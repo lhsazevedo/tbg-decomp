@@ -9,23 +9,25 @@
 int PromptHandleMultiple_8c016c58(int *option, int count)
 {
     int newOption = *option;
+    int result = 0;
+    Uint32 press = var_peripherals_8c1ba35c[0].press;
 
-    if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KL) {
+    if (press & PDD_DGT_KL) {
         if (--newOption < 0) {
             newOption = count - 1;
         }
-    } else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KR) {
+        sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
+        result = 1;
+    } else if (press & PDD_DGT_KR) {
         if (++newOption >= count) {
             newOption = 0;
         }
-    } else {
-        *option = newOption;
-        return 0;
+        sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
+        result = 1;
     }
 
-    sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
     *option = newOption;
-    return 1;
+    return result;
 }
 
 int PromptHandleBinary_8c016caa(int* option) {
