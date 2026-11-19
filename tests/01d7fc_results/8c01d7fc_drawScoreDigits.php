@@ -6,7 +6,7 @@ use Lhsazevedo\Sh4ObjTest\Simulator\CallingConventions\RiroCallingConvention;
 return new class extends TestCase {
     public function test_draws_single_digit_for_zero_value(): void
     {
-        $this->call('_drawScoreDigits_8c01d7fc')->with(0, 12.0);
+        $this->call('_drawScoreDigits_8c01d7fc')->with(12.0, 0);
 
         $this->shouldCall('__modls')->with(0, 10)->using(new RiroCallingConvention())->andReturn(0);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
@@ -21,7 +21,7 @@ return new class extends TestCase {
 
     public function test_draws_one_sprite_per_digit_scrolling_left(): void
     {
-        $this->call('_drawScoreDigits_8c01d7fc')->with(123, 12.0);
+        $this->call('_drawScoreDigits_8c01d7fc')->with(12.0, 123);
 
         $this->shouldCall('__modls')->with(123, 10)->using(new RiroCallingConvention())->andReturn(3);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(

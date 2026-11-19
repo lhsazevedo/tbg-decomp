@@ -56,7 +56,7 @@ STATIC Uint16 init_finishBonusTable_8c0451a0[10] = {
  * ====================
  */
 
-STATIC void drawScoreDigits_8c01d7fc(int value, float y)
+STATIC void drawScoreDigits_8c01d7fc(float y, int value)
 {
     float x = 464.0f;
     int digit;
@@ -167,25 +167,25 @@ STATIC void resultsTask_8c01d8e0(void)
         }
         switch (var_menuState_8c1bc7a8.counter_0x64) {
         case 7:
-            drawScoreDigits_8c01d7fc(var_scoreTotal_8c226404, 312.0f);
+            drawScoreDigits_8c01d7fc(312.0f, var_scoreTotal_8c226404);
             /* fallthrough */
         case 6:
-            drawScoreDigits_8c01d7fc(var_scoreEventBonus_8c226400, 266.0f);
+            drawScoreDigits_8c01d7fc(266.0f, var_scoreEventBonus_8c226400);
             /* fallthrough */
         case 5:
-            drawScoreDigits_8c01d7fc(var_scorePassengerBonus_8c2263fc, 232.0f);
+            drawScoreDigits_8c01d7fc(232.0f, var_scorePassengerBonus_8c2263fc);
             /* fallthrough */
         case 4:
-            drawScoreDigits_8c01d7fc(var_scoreBadgeBonus_8c2263f8, 198.0f);
+            drawScoreDigits_8c01d7fc(198.0f, var_scoreBadgeBonus_8c2263f8);
             /* fallthrough */
         case 3:
-            drawScoreDigits_8c01d7fc(var_scoreDriverPointsBonus_8c2263f4, 164.0f);
+            drawScoreDigits_8c01d7fc(164.0f, var_scoreDriverPointsBonus_8c2263f4);
             /* fallthrough */
         case 2:
-            drawScoreDigits_8c01d7fc(var_scoreFirstRunBonus_8c2263f0, 130.0f);
+            drawScoreDigits_8c01d7fc(130.0f, var_scoreFirstRunBonus_8c2263f0);
             /* fallthrough */
         case 1:
-            drawScoreDigits_8c01d7fc(var_scoreFinishBonus_8c2263ec, 96.0f);
+            drawScoreDigits_8c01d7fc(96.0f, var_scoreFinishBonus_8c2263ec);
             break;
         }
         SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8, 0x1b);
@@ -202,13 +202,13 @@ STATIC void resultsTask_8c01d8e0(void)
             }
             RenderStartFadeOut_8c022b60(10);
         }
-        drawScoreDigits_8c01d7fc(var_scoreTotal_8c226404, 312.0f);
-        drawScoreDigits_8c01d7fc(var_scoreEventBonus_8c226400, 266.0f);
-        drawScoreDigits_8c01d7fc(var_scorePassengerBonus_8c2263fc, 232.0f);
-        drawScoreDigits_8c01d7fc(var_scoreBadgeBonus_8c2263f8, 198.0f);
-        drawScoreDigits_8c01d7fc(var_scoreDriverPointsBonus_8c2263f4, 164.0f);
-        drawScoreDigits_8c01d7fc(var_scoreFirstRunBonus_8c2263f0, 130.0f);
-        drawScoreDigits_8c01d7fc(var_scoreFinishBonus_8c2263ec, 96.0f);
+        drawScoreDigits_8c01d7fc(312.0f, var_scoreTotal_8c226404);
+        drawScoreDigits_8c01d7fc(266.0f, var_scoreEventBonus_8c226400);
+        drawScoreDigits_8c01d7fc(232.0f, var_scorePassengerBonus_8c2263fc);
+        drawScoreDigits_8c01d7fc(198.0f, var_scoreBadgeBonus_8c2263f8);
+        drawScoreDigits_8c01d7fc(164.0f, var_scoreDriverPointsBonus_8c2263f4);
+        drawScoreDigits_8c01d7fc(130.0f, var_scoreFirstRunBonus_8c2263f0);
+        drawScoreDigits_8c01d7fc(96.0f, var_scoreFinishBonus_8c2263ec);
         if (var_award_8c1bb8f8 != 0) {
             SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8, 0x1f - var_award_8c1bb8f8);
         }

@@ -736,7 +736,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_sdMidiPlay')->with(0x55667788, 1, 6, 0);
 
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(96.0, 0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
@@ -762,13 +762,13 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($this->ms + 0x18, 3); // state_0x18 = 3
 
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 312.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 266.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 232.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 198.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 164.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 130.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(312.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(266.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(232.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(198.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(164.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(130.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(96.0, 0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
@@ -796,13 +796,13 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($this->ms + 0x18, 3); // state_0x18 = 3
 
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 312.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 266.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 232.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 198.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 164.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 130.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(312.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(266.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(232.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(198.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(164.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(130.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(96.0, 0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
@@ -830,13 +830,13 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($this->ms + 0x18, 3); // state_0x18 = 3
 
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 312.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 266.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 232.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 198.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 164.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 130.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(312.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(266.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(232.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(198.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(164.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(130.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(96.0, 0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
@@ -864,13 +864,13 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($this->ms + 0x18, 3); // state_0x18 = 3
 
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 312.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 266.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 232.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 198.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 164.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 130.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(312.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(266.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(232.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(198.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(164.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(130.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(96.0, 0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
@@ -885,13 +885,13 @@ return new class extends TestCase {
 
         $this->call('_resultsTask_8c01d8e0');
 
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 312.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 266.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 232.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 198.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 164.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 130.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(312.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(266.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(232.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(198.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(164.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(130.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(96.0, 0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
@@ -906,13 +906,13 @@ return new class extends TestCase {
 
         $this->call('_resultsTask_8c01d8e0');
 
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 312.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 266.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 232.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 198.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 164.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 130.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(312.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(266.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(232.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(198.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(164.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(130.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(96.0, 0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with(0.0, 0.0, -4.0, $this->ms, 0x1f - 2);
@@ -936,13 +936,13 @@ return new class extends TestCase {
 
         $this->shouldCall('_RenderStartFadeOut_8c022b60')->with(10);
 
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 312.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 266.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 232.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 198.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 164.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 130.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(312.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(266.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(232.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(198.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(164.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(130.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(96.0, 0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
@@ -965,13 +965,13 @@ return new class extends TestCase {
 
         $this->shouldCall('_RenderStartFadeOut_8c022b60')->with(10);
 
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 312.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 266.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 232.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 198.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 164.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 130.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(312.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(266.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(232.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(198.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(164.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(130.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(96.0, 0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
@@ -994,13 +994,13 @@ return new class extends TestCase {
 
         $this->shouldCall('_RenderStartFadeOut_8c022b60')->with(10);
 
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 312.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 266.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 232.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 198.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 164.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 130.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(312.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(266.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(232.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(198.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(164.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(130.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(96.0, 0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
@@ -1023,13 +1023,13 @@ return new class extends TestCase {
 
         $this->shouldCall('_RenderStartFadeOut_8c022b60')->with(10);
 
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 312.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 266.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 232.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 198.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 164.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 130.0);
-        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(312.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(266.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(232.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(198.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(164.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(130.0, 0);
+        $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(96.0, 0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
