@@ -13,7 +13,7 @@ float VecXZDot_8c0207d4(NJS_POINT3 *origin, NJS_POINT3 *a, PointXZ *b)
     float bx = b->x - origin->x;
     float bz = b->z - origin->z;
 
-    return az * bz + bx * ax;
+    return ax * bx + az * bz;
 }
 
 float VecXZCross_8c0207fa(NJS_POINT3 *origin, PointXZ *a, PointXZ *b)
