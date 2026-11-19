@@ -1381,7 +1381,8 @@ STATIC void resolveObjectChildren_8c029868(NJS_OBJECT **nodes)
     nodes[1] = child;
     child = child->sibling;
     nodes[2] = child;
-    nodes[3] = child->sibling;
+    child = child->sibling;
+    nodes[3] = child;
 }
 
 /* The three chevrons light in turn, 4 frames each. */
