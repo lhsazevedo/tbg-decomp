@@ -370,7 +370,7 @@ STATIC void drawNumber_8c018aa2(float x, float y, int value)
  * bronze sends the gold count negative and the rest of the grid floods with
  * gold marks.
  */
-STATIC void drawFileCard_8c018b4c(int kind, float x)
+STATIC void drawFileCard_8c018b4c(float x, int kind)
 {
     PlayerProgress *save;
     int cnt1;
@@ -459,7 +459,7 @@ STATIC void drawFileSelect_8c018d46(void)
     for (i = var_menuState_8c1bc7a8.cursorCol_0x3c;
          x <= 419.0 && var_fileCards_8c226018[i] != FILE_CARD_EMPTY;
          i++) {
-        drawFileCard_8c018b4c(var_fileCards_8c226018[i], x);
+        drawFileCard_8c018b4c(x, var_fileCards_8c226018[i]);
         x += 182.0;
     }
 

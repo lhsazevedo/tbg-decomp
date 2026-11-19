@@ -90,7 +90,7 @@ return new class extends TestCase {
 
     private function expectCard(int $card, float $x): void
     {
-        $this->shouldCall('_drawFileCard_8c018b4c')->with($card, $x);
+        $this->shouldCall('_drawFileCard_8c018b4c')->with($x, $card);
     }
 
     /* cursor sprite, left/right arrows, then the three static frame sprites. */

@@ -14,7 +14,7 @@ return new class extends TestCase {
         $this->doNotRandomizeMemory();
         $this->ms = $this->addressOf('_var_menuState_8c1bc7a8');
 
-        $this->call('_drawFileCard_8c018b4c')->with(0xa, 40.0);
+        $this->call('_drawFileCard_8c018b4c')->with(40.0, 0xa);
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(40.0, 0.0, -4.0, $this->ms + 0xc, 0x13);
     }
@@ -27,7 +27,7 @@ return new class extends TestCase {
         $this->course(1, 1, 3);   // unlocked, rank 3
         $this->course(2, 1, 0);   // unlocked, no rank
 
-        $this->call('_drawFileCard_8c018b4c')->with(0, 100.0);
+        $this->call('_drawFileCard_8c018b4c')->with(100.0, 0);
 
         $this->expectDate(100.0, 5);
         $this->expectIcon(100.0, 0);
@@ -44,7 +44,7 @@ return new class extends TestCase {
     {
         $this->setupSave(15, 7, 42);
 
-        $this->call('_drawFileCard_8c018b4c')->with(0, 100.0);
+        $this->call('_drawFileCard_8c018b4c')->with(100.0, 0);
 
         $this->expectDate(100.0, 15);
         $this->expectCounts(100.0, 7, 42);
@@ -57,7 +57,7 @@ return new class extends TestCase {
         $this->setupSave(5, 1, 2);
         $this->course(0, 0, 2);
 
-        $this->call('_drawFileCard_8c018b4c')->with(0, 100.0);
+        $this->call('_drawFileCard_8c018b4c')->with(100.0, 0);
 
         $this->expectDate(100.0, 5);
         $this->expectCounts(100.0, 1, 2);
@@ -71,7 +71,7 @@ return new class extends TestCase {
         $this->setupSave(5, 1, 2);
         $this->course(0, 0, 1);
 
-        $this->call('_drawFileCard_8c018b4c')->with(0, 100.0);
+        $this->call('_drawFileCard_8c018b4c')->with(100.0, 0);
 
         $this->expectDate(100.0, 5);
         $this->expectCounts(100.0, 1, 2);
