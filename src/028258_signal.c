@@ -22,10 +22,9 @@
 Task *var_trafficSignalTasks_8c227e20;
 int *var_trafficSignalFrames_8c227e24;
 STATIC TrafficSignal **var_trafficSignalStates_8c227e28; /* per-id TrafficSignal* */
-/* Per crossing, re-marked every frame: a pedestrian is on it, which traffic
- * reads; a vehicle is on it, which holds pedestrians back. */
-STATIC int var_pedCrossingFlags_8c227e2c[128];
-STATIC int var_crossingOccupiedFlags_8c22802c[128];
+/* Per crossing, re-marked every frame: [0] a pedestrian is on it, which
+ * traffic reads; [1] a vehicle is on it, which holds pedestrians back. */
+STATIC int var_crossingFlags_8c227e2c[2][128];
 
 /* ====================
  * Functions
@@ -293,9 +292,10 @@ int SignalGetFrame_8c028900(int index)
 }
 void SignalClearPedCrossing_8c02890c(void)
 {
-    int *p;
+    int *p = var_crossingFlags_8c227e2c[0];
+    int *end = var_crossingFlags_8c227e2c[0] + 128;
 
-    for (p = var_pedCrossingFlags_8c227e2c; p < var_pedCrossingFlags_8c227e2c + 128;) {
+    while (p < end) {
         *p++ = 0;
         *p++ = 0;
     }
@@ -303,29 +303,30 @@ void SignalClearPedCrossing_8c02890c(void)
 
 void SignalClearCrossingOccupied_8c028958(void)
 {
-    int i;
+    int *p = var_crossingFlags_8c227e2c[1];
+    int *end = var_crossingFlags_8c227e2c[1] + 128;
 
-    for (i = 0; i < 64; i++) {
-        var_crossingOccupiedFlags_8c22802c[i * 2] = 0;
-        var_crossingOccupiedFlags_8c22802c[i * 2 + 1] = 0;
+    while (p < end) {
+        *p++ = 0;
+        *p++ = 0;
     }
 }
 void SignalMarkPedCrossing_8c02897a(int index)
 {
-    var_pedCrossingFlags_8c227e2c[index] = 1;
+    var_crossingFlags_8c227e2c[0][index] = 1;
 }
 
 void SignalMarkCrossingOccupied_8c028984(int index)
 {
-    var_crossingOccupiedFlags_8c22802c[index] = 1;
+    var_crossingFlags_8c227e2c[1][index] = 1;
 }
 
 int SignalIsCrossingOccupied_8c02898e(int index)
 {
-    return var_crossingOccupiedFlags_8c22802c[index];
+    return var_crossingFlags_8c227e2c[1][index];
 }
 
 int SignalIsPedCrossing_8c028998(int index)
 {
-    return var_pedCrossingFlags_8c227e2c[index];
+    return var_crossingFlags_8c227e2c[0][index];
 }

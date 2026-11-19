@@ -57,8 +57,7 @@
                                                         ; 0289ac_objects
           .AIFDEF UNIT_TESTING
           .EXPORT     _var_trafficSignalStates_8c227e28
-          .EXPORT     _var_pedCrossingFlags_8c227e2c
-          .EXPORT     _var_crossingOccupiedFlags_8c22802c
+          .EXPORT     _var_crossingFlags_8c227e2c
           .AENDI
           .SECTION     P, CODE, ALIGN=4
 _headTask_8c028258:
@@ -973,7 +972,7 @@ LP_GEN_38963:
           .DATA.L _var_trafficSignalTasks_8c227e20 ; H'8C028948
           .DATA.L _TaskUninstallGroup_8c014ab4 ; H'8C02894C
           .DATA.L _var_trafficSignalFrames_8c227e24 ; H'8C028950
-          .DATA.L _var_pedCrossingFlags_8c227e2c ; H'8C028954
+          .DATA.L _var_crossingFlags_8c227e2c ; H'8C028954
 _SignalClearCrossingOccupied_8c028958:
           MOV.L       LP_GEN_59214+2,R5
           MOV.W       LP_GEN_59214,R7
@@ -1020,8 +1019,8 @@ _SignalIsPedCrossing_8c028998:
           MOV.L       @(R0,R1),R0
 LP_GEN_59214:
           .DATA.W H'0200 ; H'8C0289A2
-          .DATA.L _var_pedCrossingFlags_8c227e2c ; H'8C0289A4
-          .DATA.L _var_crossingOccupiedFlags_8c22802c ; H'8C0289A8
+          .DATA.L _var_crossingFlags_8c227e2c ; H'8C0289A4
+          .DATA.L _var_crossingFlags_8c227e2c+H'200 ; H'8C0289A8
 
           .SECTION    B,DATA,ALIGN=4
 _var_trafficSignalTasks_8c227e20:
@@ -1030,7 +1029,5 @@ _var_trafficSignalFrames_8c227e24:
           .RES.B      4
 _var_trafficSignalStates_8c227e28:
           .RES.B      4
-_var_pedCrossingFlags_8c227e2c:
-          .RES.B      512
-_var_crossingOccupiedFlags_8c22802c:
-          .RES.B      512
+_var_crossingFlags_8c227e2c:
+          .RES.B      1024

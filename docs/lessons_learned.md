@@ -387,6 +387,10 @@ Fix: compute the second address explicitly from the first
 so both the offset-folded asm reference and the C object's direct symbol
 reference agree.
 
+Better: such a fold usually means the two are one object. Here they were one
+`int [2][128]` (`var_crossingFlags_8c227e2c`), which the matching work
+confirmed byte for byte; with one symbol the tests need no `rellocate()`.
+
 ## `_quick_odd_mvn` is a struct copy, and Ghidra renders it as a bare no-arg call
 
 SHC compiles a small struct assignment (e.g. `NJS_POINT3 a = b;`) into a call to
