@@ -72,9 +72,9 @@ NM_STATIC void drawSpriteLerp_8c014ff6(
     float y;
 
     x = (end_x - start_x) / total;
-    y = (end_y - start_y) / total;
+    y = end_y - start_y;
     x = start_x + step * x;
-    y = start_y + step * y;
+    y = start_y + step * (y / total);
 
     SpriteDraw_8c014f54(x, y, priority, res_group, texture_id);
 }
