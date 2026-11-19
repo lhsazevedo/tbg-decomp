@@ -11,21 +11,21 @@
 Uint32 var_replayPackedSize_8c228ba4;
 /* signed: goes negative to trigger a refill */
 STATIC Sint16 var_readBitsLeft_8c228ba8;
-STATIC Uint16 var_writeBitsLeft_8c228baa;
+STATIC Sint16 var_writeBitsLeft_8c228baa;
 STATIC Uint16 var_bitBuf_8c228bac;
 STATIC Uint8 var_dictByte_8c228bae[0x1000];
 STATIC Sint16 var_dictParent_8c229bae[0x1000];
 STATIC Sint16 var_dictChild_8c22bbae[0x1000];
 STATIC Sint16 var_dictNext_8c22dbae[0x1000];
 STATIC Sint16 var_dictPrev_8c22fbae[0x1000];
-STATIC Uint16 var_nextCode_8c231bae;
+STATIC Sint16 var_nextCode_8c231bae;
 STATIC Sint16 var_lruPrev_8c231bb0[0x1000];
 STATIC Sint16 var_lruNext_8c233bb0[0x1000];
-STATIC Uint16 var_lruHead_8c235bb0;
-STATIC Uint16 var_lruTail_8c235bb2;
+STATIC Sint16 var_lruHead_8c235bb0;
+STATIC Sint16 var_lruTail_8c235bb2;
 STATIC Sint16 var_runBuf_8c235bb4[100];
 STATIC Uint16 var_codeBits_8c235c7c;
-STATIC Uint16 var_codeLimit_8c235c7e;
+STATIC Sint16 var_codeLimit_8c235c7e;
 
 /* ====================
  * Functions
@@ -102,7 +102,7 @@ STATIC Uint32 getBits_8c02f3e0(Sint16 count, Uint8 **src, Uint32 **countPtr)
 }
 
 /* MSB-first */
-STATIC void putBit_8c02f49c(Sint16 bit, Uint8 **dest)
+STATIC void putBit_8c02f49c(Uint16 bit, Uint8 **dest)
 {
     Uint8 *destPtr;
 
@@ -123,7 +123,7 @@ STATIC void putBit_8c02f49c(Sint16 bit, Uint8 **dest)
 }
 
 /* MSB-first */
-STATIC void putBits_8c02f4da(Sint16 count, Uint32 value, Uint8 **dest)
+STATIC void putBits_8c02f4da(Sint16 count, Uint16 value, Uint8 **dest)
 {
     Uint8 *destPtr;
 
@@ -153,7 +153,7 @@ STATIC void lruUnlink_8c02f556(Sint16 code)
     Sint16 p;
     Sint16 c;
 
-    if (code == (Sint16)var_lruTail_8c235bb2) {
+    if (code == var_lruTail_8c235bb2) {
         var_lruTail_8c235bb2 = var_lruPrev_8c231bb0[code];
         var_lruNext_8c233bb0[var_lruTail_8c235bb2] = 0x1000;
     } else {
@@ -177,7 +177,7 @@ STATIC void lruInsert_8c02f58a(Sint16 code, Sint16 before)
         var_lruPrev_8c231bb0[code] = var_lruTail_8c235bb2;
         var_lruNext_8c233bb0[var_lruTail_8c235bb2] = code;
         var_lruTail_8c235bb2 = code;
-    } else if (before == (Sint16)var_lruHead_8c235bb0) {
+    } else if (before == var_lruHead_8c235bb0) {
         var_lruNext_8c233bb0[code] = var_lruHead_8c235bb0;
         var_lruPrev_8c231bb0[code] = 0x1000;
         var_lruPrev_8c231bb0[var_lruHead_8c235bb0] = code;
@@ -191,7 +191,7 @@ STATIC void lruInsert_8c02f58a(Sint16 code, Sint16 before)
 }
 
 /* Returns 0x1000 (NIL) if absent. */
-STATIC Sint32 lzwFindChild_8c02f636(Sint16 parent, Uint16 value)
+STATIC Sint16 lzwFindChild_8c02f636(Sint16 parent, Sint16 value)
 {
     Sint16 node;
 
@@ -200,7 +200,7 @@ STATIC Sint32 lzwFindChild_8c02f636(Sint16 parent, Uint16 value)
         node = var_dictNext_8c22dbae[node];
     }
 
-    return (Sint32)node;
+    return node;
 }
 
 /* Inserts at the head of parentCode's child chain. */
@@ -275,15 +275,15 @@ STATIC void extendDict_8c02f740(Sint16 *symbols, Sint16 count, Sint16 parentCode
         }
 
         value = symbols[i];
-        newCode = (Sint16)lzwFindChild_8c02f636(parentCode, (Uint16)value);
+        newCode = lzwFindChild_8c02f636(parentCode, value);
 
         if (newCode == (Sint16)0x1000) {
             if (var_nextCode_8c231bae < 0x1000) {
-                newCode = (Sint16)var_nextCode_8c231bae;
+                newCode = var_nextCode_8c231bae;
                 var_nextCode_8c231bae++;
             } else {
-                newCode = (Sint16)var_lruTail_8c235bb2;
-                if (parentCode == (Sint16)var_lruTail_8c235bb2) {
+                newCode = var_lruTail_8c235bb2;
+                if (parentCode == var_lruTail_8c235bb2) {
                     return;
                 }
                 lruUnlink_8c02f556(newCode);
@@ -292,7 +292,7 @@ STATIC void extendDict_8c02f740(Sint16 *symbols, Sint16 count, Sint16 parentCode
 
             lzwInsertChild_8c02f668(parentCode, newCode, (Uint8)value);
 
-            beforeCode = (Sint16)var_lruHead_8c235bb0;
+            beforeCode = var_lruHead_8c235bb0;
             if (parentCode > 0xff) {
                 beforeCode = var_lruNext_8c233bb0[parentCode];
             }
@@ -394,7 +394,7 @@ void ReplayCodecPack_8c02f934(void *src, void **dest, Uint32 size)
     while (consumed <= size) {
         prevParent = matchCode;
         prevCount = count;
-        recency = (Sint16)var_lruHead_8c235bb0;
+        recency = var_lruHead_8c235bb0;
         count = 0;
         currentCode = nextByte;
 
@@ -413,7 +413,7 @@ void ReplayCodecPack_8c02f934(void *src, void **dest, Uint32 size)
             count++;
             nextByte = *srcPtr++;
             consumed++;
-            currentCode = (Sint16)lzwFindChild_8c02f636(matchCode, (Uint16)nextByte);
+            currentCode = lzwFindChild_8c02f636(matchCode, nextByte);
         } while (currentCode != 0x1000);
 
         writeCode_8c02f824((Sint32)matchCode, &destPtr);
@@ -467,7 +467,7 @@ void ReplayCodecUnpack_8c02fa14(void *src, void **dest, Uint32 size)
         if (code == -1) {
             break;
         }
-        if ((Sint16)var_nextCode_8c231bae <= code) {
+        if (var_nextCode_8c231bae <= code) {
             return;
         }
 
@@ -478,9 +478,9 @@ void ReplayCodecUnpack_8c02fa14(void *src, void **dest, Uint32 size)
 
         while (walkCode != 0x1000) {
             code = (Sint16)readResult;
-            if (code > 0xff && code != (Sint16)var_lruHead_8c235bb0) {
+            if (code > 0xff && code != var_lruHead_8c235bb0) {
                 lruUnlink_8c02f556((Sint16)readResult);
-                lruInsert_8c02f58a((Sint16)readResult, (Sint16)var_lruHead_8c235bb0);
+                lruInsert_8c02f58a((Sint16)readResult, var_lruHead_8c235bb0);
             }
             expandCount++;
             var_runBuf_8c235bb4[100 - expandCount] = var_dictByte_8c228bae[code];
