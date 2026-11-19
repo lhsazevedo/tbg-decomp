@@ -9,8 +9,7 @@ return new class extends TestCase {
     {
         $this->call('_InputCheckColdBoot_8c012984');
 
-        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($this->addressOf('_var_bootSentinel_8c157aec'), "FortyFive")
             ->andReturn(0);
         $this->shouldReturn(0);
@@ -20,19 +19,12 @@ return new class extends TestCase {
     {
         $this->call('_InputCheckColdBoot_8c012984');
 
-        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($this->addressOf('_var_bootSentinel_8c157aec'), "FortyFive")
             ->andReturn(1);
 
-        $strCpy = $this->isAsmObject() ? '_strcpy' : '__slow_strcpy';
-        $this->shouldCall($strCpy)
+        $this->shouldCall('_strcpy')
             ->with($this->addressOf('_var_bootSentinel_8c157aec'), "FortyFive");
         $this->shouldReturn(1);
-    }
-
-    protected function isAsmObject(): bool
-    {
-        return str_contains($this->objectFile, '/asm/');
     }
 };

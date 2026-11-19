@@ -3,7 +3,6 @@
 #define _011120_ASSET_QUEUES_H
 
 #include <shinobi.h>
-#include <string.h>
 #include "serial_debug.h"
 #include "014a9c_tasks.h"
 #include "stdio.h"

@@ -1,7 +1,6 @@
 /* @unit Asq */
 
 #include <shinobi.h>
-#include <string.h>
 #include "011120_asset_queues.h"
 #include "01bb48_vm_game.h"
 #include "includes.h" /* STATIC */
