@@ -38,21 +38,21 @@ return new class extends TestCase {
     public function test_zero_sits_at_left()
     {
         $base = $this->arrange();
-        $this->call('_drawSensitivityBar_8c01a42a')->with(100.0, 0);
+        $this->call('_drawSensitivityBar_8c01a42a')->with(0, 100.0);
         $this->expect($base, 100.0, 256.0);
     }
 
     public function test_max_0x80()
     {
         $base = $this->arrange();
-        $this->call('_drawSensitivityBar_8c01a42a')->with(100.0, 0x80);
+        $this->call('_drawSensitivityBar_8c01a42a')->with(0x80, 100.0);
         $this->expect($base, 100.0, 416.0);
     }
 
     public function test_mid_value()
     {
         $base = $this->arrange();
-        $this->call('_drawSensitivityBar_8c01a42a')->with(40.0, 0x40);
+        $this->call('_drawSensitivityBar_8c01a42a')->with(0x40, 40.0);
         $this->expect($base, 40.0, 336.0);
     }
 };

@@ -228,7 +228,7 @@ STATIC void cycleValue_8c01a3da(char *value, char count)
 }
 
 /* value is 0-0x80. Returns the bar's left edge. */
-STATIC float drawSensitivityBar_8c01a42a(float y, unsigned char value)
+STATIC float drawSensitivityBar_8c01a42a(unsigned char value, float y)
 {
     float x = (float)value * 320.0f / 256.0f + 256.0f;
 
@@ -388,10 +388,10 @@ STATIC void keyConfigTask_8c01a50c(Task *task)
     } else {
         float x;
 
-        x = drawSensitivityBar_8c01a42a(144.0f, var_progress_8c1ba1cc.accelSensitivity_0xd0);
+        x = drawSensitivityBar_8c01a42a(var_progress_8c1ba1cc.accelSensitivity_0xd0, 144.0f);
         SpriteDraw_8c014f54(x - 10.0f, 124.0f,
                                -5.0f, &m->resourceGroupB_0x0c, (m->state_0x18 == 3) ? 0x44 : 0x43);
-        x = drawSensitivityBar_8c01a42a(224.0f, var_progress_8c1ba1cc.brakeSensitivity_0xd1);
+        x = drawSensitivityBar_8c01a42a(var_progress_8c1ba1cc.brakeSensitivity_0xd1, 224.0f);
         SpriteDraw_8c014f54(x - 10.0f, 203.0f,
                                -5.0f, &m->resourceGroupB_0x0c, (m->state_0x18 == 4) ? 0x44 : 0x43);
         SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, 0x40);

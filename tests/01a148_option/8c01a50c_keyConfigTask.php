@@ -101,10 +101,10 @@ return new class extends TestCase {
                                                float $accelX = 256.0, float $brakeX = 256.0): void
     {
         $gB = $this->menu(0x0c);
-        $this->shouldCall('_drawSensitivityBar_8c01a42a')->with(144.0, $accel)->andReturn($accelX);
+        $this->shouldCall('_drawSensitivityBar_8c01a42a')->with($accel, 144.0)->andReturn($accelX);
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with($accelX - 10.0, 124.0, -5.0, $gB, $state === 3 ? 0x44 : 0x43);
-        $this->shouldCall('_drawSensitivityBar_8c01a42a')->with(224.0, $brake)->andReturn($brakeX);
+        $this->shouldCall('_drawSensitivityBar_8c01a42a')->with($brake, 224.0)->andReturn($brakeX);
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with($brakeX - 10.0, 203.0, -5.0, $gB, $state === 4 ? 0x44 : 0x43);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -5.0, $gB, 0x40);
