@@ -108,7 +108,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut();
 
-        $this->call('_GroundQueryFindPolygon_8c020914')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundQueryFindPolygon_8c020914')->with($out, 0.0, 0.0, 0.0);
 
         $this->shouldMiss($out);
     }
@@ -137,7 +137,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut();
 
-        $this->call('_GroundQueryFindPolygon_8c020914')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundQueryFindPolygon_8c020914')->with($out, 0.0, 0.0, 0.0);
 
         $this->shouldWriteLong($out + 0x00, 5);          // attr, sign bit already clear
         $this->shouldWriteLong($out + 0x04, $polyIds);   // &cell->polyIds[0]
@@ -172,7 +172,7 @@ return new class extends TestCase {
         $out = $this->allocOut();
 
         // Far outside the triangle.
-        $this->call('_GroundQueryFindPolygon_8c020914')->with(100.0, 0.0, 100.0, $out);
+        $this->call('_GroundQueryFindPolygon_8c020914')->with($out, 100.0, 0.0, 100.0);
 
         $this->shouldMiss($out);
     }
@@ -206,7 +206,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut();
 
-        $this->call('_GroundQueryFindPolygon_8c020914')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundQueryFindPolygon_8c020914')->with($out, 0.0, 0.0, 0.0);
 
         // iter0: prev=(3,4) cur=(5,0): dot=15 cosT=0.6, cross=-15 (negative -> acc -= t)
         // iter1: prev=(5,0) cur=(4,3): dot=20 cosT=0.8, cross=15  (positive -> acc += t)
@@ -254,7 +254,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut();
 
-        $this->call('_GroundQueryFindPolygon_8c020914')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundQueryFindPolygon_8c020914')->with($out, 0.0, 0.0, 0.0);
 
         // 0 + (int)(0.1*65536/6.283184) + (int)(0.1*65536/6.283184)
         // == 0 + 1043 + 1043 == 2086, well under 0x8000.
@@ -295,7 +295,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut();
 
-        $this->call('_GroundQueryFindPolygon_8c020914')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundQueryFindPolygon_8c020914')->with($out, 0.0, 0.0, 0.0);
 
         // dot = 25, but njSqrt is mocked to 0.1 for both calls, so
         // cosT = 25 / (0.1*0.1) = 2500 -- clamped to 1.0 before acosf.
@@ -330,7 +330,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut();
 
-        $this->call('_GroundQueryFindPolygon_8c020914')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundQueryFindPolygon_8c020914')->with($out, 0.0, 0.0, 0.0);
 
         // Both edges: dot = -25, njSqrt mocked to 0.1 each call, so
         // cosT = -25 / (0.1*0.1) = -2500 -- clamped to -1.0 before acosf.
@@ -383,7 +383,7 @@ return new class extends TestCase {
         $out = $this->allocOut();
 
         // x/150 = 1000/150 = 6 -> clamp to 1; z/150 = 1000/150 = 6 -> clamp to 1.
-        $this->call('_GroundQueryFindPolygon_8c020914')->with(1000.0, 0.0, 1000.0, $out);
+        $this->call('_GroundQueryFindPolygon_8c020914')->with($out, 1000.0, 0.0, 1000.0);
 
         $this->shouldWriteLong($out + 0x00, 5);
         $this->shouldWriteLong($out + 0x04, $polyIds);

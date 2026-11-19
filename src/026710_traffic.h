@@ -6,7 +6,7 @@
 
 #include "020914_ground_query.h" /* GroundQueryResult */
 
-typedef void (*GroundProbeFn)(float x, float y, float z, GroundQueryResult *out);
+typedef void (*GroundProbeFn)(GroundQueryResult *out, float x, float y, float z);
 
 typedef void *(*JunctionQueryFn)(float x, float y, float z, void *out);
 

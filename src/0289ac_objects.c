@@ -1026,8 +1026,8 @@ STATIC void pedestrianTask_8c028e00(Task *task, PedestrianState *ped)
         ped->nAnimPhase_0x5c = ped->nAnimPhase_0x5c + 1;
 
         if ((advancePedPathPos_8c0289ac(ped) || (ped->nKind_0x3c == 1 && !crossingStarted)) &&
-            (GroundProbeTrackPolygon_8c020b6c(ped->sprite_0x00.p.x - ped->flBaseX_0x20, ped->sprite_0x00.p.y,
-                          ped->sprite_0x00.p.z - ped->flBaseZ_0x24, &ped->aGround_0x28),
+            (GroundProbeTrackPolygon_8c020b6c(&ped->aGround_0x28, ped->sprite_0x00.p.x - ped->flBaseX_0x20,
+                          ped->sprite_0x00.p.y, ped->sprite_0x00.p.z - ped->flBaseZ_0x24),
              ped->aGround_0x28.count_0x0c != 0)) {
             GroundProbeInterpolateHeight_8c020f7e(&ped->aGround_0x28, (float *)ped);
         }
@@ -1128,8 +1128,8 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
                     state->nReverse_0x40 = spec->nReverse_0x03;
 
                     advancePedPathPos_8c0289ac(state);
-                    GroundQueryFindPolygon_8c020914(state->sprite_0x00.p.x, state->sprite_0x00.p.y, state->sprite_0x00.p.z,
-                            &state->aGround_0x28);
+                    GroundQueryFindPolygon_8c020914(&state->aGround_0x28,
+                            state->sprite_0x00.p.x, state->sprite_0x00.p.y, state->sprite_0x00.p.z);
                     GroundProbeInterpolateHeight_8c020f7e(&state->aGround_0x28, (float *)state);
                 } else {
                     pushFailed = 1;
@@ -1142,7 +1142,7 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
                     state->sprite_0x00.p.x = spec->flX_0x04;
                     state->sprite_0x00.p.z = spec->flZ_0x08;
 
-                    GroundQueryFindPolygon_8c020914(state->sprite_0x00.p.x, 0.0f, state->sprite_0x00.p.z, &state->aGround_0x28);
+                    GroundQueryFindPolygon_8c020914(&state->aGround_0x28, state->sprite_0x00.p.x, 0.0f, state->sprite_0x00.p.z);
                     GroundProbeInterpolateHeight_8c020f7e(&state->aGround_0x28, (float *)state);
 
                     state->nKindId_0x38 = spec->nKindId_0x00;
@@ -1473,10 +1473,10 @@ void ObjectsInstallRouteArrows_8c029920(void)
         var_groundQueryPoint_8c1bc460.z = p->z_0x04;
 
         var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariHum_0x28;
-        GroundQueryFindPolygon_8c020914(var_groundQueryPoint_8c1bc460.x, var_groundQueryPoint_8c1bc460.y, var_groundQueryPoint_8c1bc460.z, &result);
+        GroundQueryFindPolygon_8c020914(&result, var_groundQueryPoint_8c1bc460.x, var_groundQueryPoint_8c1bc460.y, var_groundQueryPoint_8c1bc460.z);
         if (result.count_0x0c == 0) {
             var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariBus_0x04;
-            GroundQueryFindPolygon_8c020914(var_groundQueryPoint_8c1bc460.x, var_groundQueryPoint_8c1bc460.y, var_groundQueryPoint_8c1bc460.z, &result);
+            GroundQueryFindPolygon_8c020914(&result, var_groundQueryPoint_8c1bc460.x, var_groundQueryPoint_8c1bc460.y, var_groundQueryPoint_8c1bc460.z);
             if (result.count_0x0c != 0) {
                 GroundProbeInterpolateHeight_8c020f7e(&result, (float *)&var_groundQueryPoint_8c1bc460);
             } else {

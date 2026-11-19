@@ -280,12 +280,12 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
                 var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariBus_0x04;
             }
 
-            probe(entity->probeSideAX_0x118, entity->probeSideAY_0x11c,
-                  entity->probeSideAZ_0x120, probeA);
-            probe(entity->probeSideBX_0x124, entity->probeSideBY_0x128,
-                  entity->probeSideBZ_0x12c, probeB);
-            probe(entity->frontPointX_0x100, entity->frontPointY_0x104,
-                  entity->frontPointZ_0x108, probeC);
+            probe(probeA, entity->probeSideAX_0x118, entity->probeSideAY_0x11c,
+                  entity->probeSideAZ_0x120);
+            probe(probeB, entity->probeSideBX_0x124, entity->probeSideBY_0x128,
+                  entity->probeSideBZ_0x12c);
+            probe(probeC, entity->frontPointX_0x100, entity->frontPointY_0x104,
+                  entity->frontPointZ_0x108);
 
             GroundProbeInterpolateHeight_8c020f7e(probeA, &entity->probeSideAX_0x118);
             GroundProbeInterpolateHeight_8c020f7e(probeB, &entity->probeSideBX_0x124);

@@ -268,9 +268,9 @@ return new class extends TestCase {
         $probeA = $entity + 0x190;
         $probeB = $entity + 0x1a0;
         $probeC = $entity + 0x1b0;
-        $this->shouldCall('_GroundProbeTrackPolygonAtHeight_8c021290')->with(1.0, 2.0, 3.0, $probeA);
-        $this->shouldCall('_GroundProbeTrackPolygonAtHeight_8c021290')->with(4.0, 5.0, 6.0, $probeB);
-        $this->shouldCall('_GroundProbeTrackPolygonAtHeight_8c021290')->with(7.0, 8.0, 9.0, $probeC);
+        $this->shouldCall('_GroundProbeTrackPolygonAtHeight_8c021290')->with($probeA, 1.0, 2.0, 3.0);
+        $this->shouldCall('_GroundProbeTrackPolygonAtHeight_8c021290')->with($probeB, 4.0, 5.0, 6.0);
+        $this->shouldCall('_GroundProbeTrackPolygonAtHeight_8c021290')->with($probeC, 7.0, 8.0, 9.0);
 
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($probeA, $entity + 0x118);
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($probeB, $entity + 0x124);

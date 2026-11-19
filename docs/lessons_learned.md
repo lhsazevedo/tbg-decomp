@@ -501,7 +501,7 @@ guessed signature, Ghidra's decompiler dutifully produced a plausible-looking
 grounding, since neither function had a real prototype to check against. The
 `--disasm` trace (obtained legitimately, per the skill's step-5 allowance,
 while debugging the resulting failing tests) showed the truth: both callees
-actually take a full `(x, y, z, out)` ground/junction-query quadruple built
+actually take an `(out, x, y, z)` ground / `(x, y, z, out)` junction query, built
 from *entry fields* (`entry->0xf4`, a constant `0.0`, `entry->0xfc` /
 `entry->0xf8`), and the caller's own function takes only `(entry, scriptIp)`
 -- no floats at all.

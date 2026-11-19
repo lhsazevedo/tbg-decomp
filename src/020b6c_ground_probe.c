@@ -21,7 +21,7 @@
  */
 
 /* y is unused. */
-void GroundProbeTrackPolygon_8c020b6c(float x, float y, float z, GroundQueryResult *out)
+void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, float z)
 {
     GroundGrid *grid = var_activeGroundGrid_8c2264d4;
     GroundPoly *poly;
@@ -232,7 +232,7 @@ void GroundProbeInterpolateHeight_8c020f7e(GroundQueryResult *result, float *poi
 }
 
 /* Unlike GroundQueryFindPolygon_8c020914, takes the cell size from the grid. */
-void GroundProbeFindPolygonAtHeight_8c020fe4(float x, float y, float z, GroundQueryResult *out)
+void GroundProbeFindPolygonAtHeight_8c020fe4(GroundQueryResult *out, float x, float y, float z)
 {
     GroundGrid *grid = var_activeGroundGrid_8c2264d4;
     GroundCell *cell;
@@ -335,7 +335,7 @@ void GroundProbeFindPolygonAtHeight_8c020fe4(float x, float y, float z, GroundQu
     out->count_0x0c = 0;
 }
 
-void GroundProbeTrackPolygonAtHeight_8c021290(float x, float y, float z, GroundQueryResult *out)
+void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, float y, float z)
 {
     GroundGrid *grid = var_activeGroundGrid_8c2264d4;
     GroundPoly *poly;

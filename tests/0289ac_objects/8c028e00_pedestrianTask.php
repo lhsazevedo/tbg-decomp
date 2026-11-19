@@ -128,7 +128,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($ped + self::OFF_ANIM_PHASE, 1);
         $this->shouldCall('_advancePedPathPos_8c0289ac')->with($ped)->andReturn(1);
         $this->shouldCall('_GroundProbeTrackPolygon_8c020b6c')
-            ->with(10.0, 99.0, 30.0, $ped + self::OFF_GROUND)
+            ->with($ped + self::OFF_GROUND, 10.0, 99.0, 30.0)
             ->do(function () use ($ped) {
                 $this->writeUInt32($ped + 0x28 + 0x0c, 0, U32::of(1));
             });
@@ -156,7 +156,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($ped + self::OFF_ANIM_PHASE, 1);
         $this->shouldCall('_advancePedPathPos_8c0289ac')->with($ped)->andReturn(0);
         $this->shouldCall('_GroundProbeTrackPolygon_8c020b6c')
-            ->with(0.0, 0.0, 0.0, $ped + self::OFF_GROUND)
+            ->with($ped + self::OFF_GROUND, 0.0, 0.0, 0.0)
             ->do(function () use ($ped) {
                 $this->writeUInt32($ped + 0x28 + 0x0c, 0, U32::of(0));
             });

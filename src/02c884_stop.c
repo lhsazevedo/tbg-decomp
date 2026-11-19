@@ -154,7 +154,7 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
     var_waitingPassengerCount_8c228794 = 0;
     var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariBus_0x04;
 
-    GroundQueryFindPolygon_8c020914(var_nextStopPoint_8c228900.x, var_nextStopPoint_8c228900.y, var_nextStopPoint_8c228900.z, &ground);
+    GroundQueryFindPolygon_8c020914(&ground, var_nextStopPoint_8c228900.x, var_nextStopPoint_8c228900.y, var_nextStopPoint_8c228900.z);
     GroundProbeInterpolateHeight_8c020f7e(&ground, (float *)&var_nextStopPoint_8c228900);
 
     seg = StopGetSegment_8c02cd6a(var_nextStopSegment_8c228710);
@@ -203,8 +203,8 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
                         counter * dz + z0 + (float)rand() / 32768.0f - 0.5f;
                 }
 
-                GroundQueryFindPolygon_8c020914(var_waitingPassengers_8c228798[i].pos_0x04.x, 0.0f,
-                                                var_waitingPassengers_8c228798[i].pos_0x04.z, &ground);
+                GroundQueryFindPolygon_8c020914(&ground, var_waitingPassengers_8c228798[i].pos_0x04.x, 0.0f,
+                                                var_waitingPassengers_8c228798[i].pos_0x04.z);
                 GroundProbeInterpolateHeight_8c020f7e(
                     &ground, (float *)&var_waitingPassengers_8c228798[i].pos_0x04);
 

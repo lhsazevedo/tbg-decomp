@@ -75,45 +75,45 @@ return new class extends TestCase {
         // lat=1.25 (ndz*1.25), lon=0 (ndx*1.25).
         $this->shouldWriteFloat($base + 0x118, 98.75);  // posHistory[2].x
         $this->shouldWriteFloat($base + 0x120, 200.0);  // posHistory[2].z
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(98.75, 7.0, 200.0, $base + 0x190);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($base + 0x190, 98.75, 7.0, 200.0);
 
         $this->shouldWriteFloat($base + 0x124, 101.25); // posHistory[3].x
         $this->shouldWriteFloat($base + 0x12c, 200.0);  // posHistory[3].z
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(101.25, 7.0, 200.0, $base + 0x1a0);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($base + 0x1a0, 101.25, 7.0, 200.0);
 
         $this->shouldWriteFloat($base + 0x130, 98.75);  // posHistory[4].x
         $this->shouldWriteFloat($base + 0x138, 208.0);  // posHistory[4].z
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(98.75, 7.0, 208.0, $base + 0x1b0);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($base + 0x1b0, 98.75, 7.0, 208.0);
 
         $this->shouldWriteFloat($base + 0x13c, 101.25); // posHistory[5].x
         $this->shouldWriteFloat($base + 0x144, 200.0);  // posHistory[5].z
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(101.25, 7.0, 200.0, $base + 0x1c0);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($base + 0x1c0, 101.25, 7.0, 200.0);
 
         $this->shouldWriteFloat($base + 0x178, 98.75);  // posHistory[10].x
         $this->shouldWriteFloat($base + 0x180, 208.0);  // posHistory[10].z
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(98.75, 7.0, 208.0, $base + 0x210);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($base + 0x210, 98.75, 7.0, 208.0);
 
         $this->shouldWriteFloat($base + 0x184, 101.25); // posHistory[11].x
         $this->shouldWriteFloat($base + 0x18c, 208.0);  // posHistory[11].z
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(101.25, 7.0, 208.0, $base + 0x220);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($base + 0x220, 101.25, 7.0, 208.0);
 
         $baseZ = $this->f32(200.0 - $this->f32(1.0 * 2.6));
 
         $this->shouldWriteFloat($base + 0x148, 98.75);  // posHistory[6].x
         $this->shouldWriteFloat($base + 0x150, $baseZ); // posHistory[6].z
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(98.75, 5.0, $baseZ, $base + 0x1d0);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($base + 0x1d0, 98.75, 5.0, $baseZ);
 
         $this->shouldWriteFloat($base + 0x154, 101.25); // posHistory[7].x
         $this->shouldWriteFloat($base + 0x15c, $baseZ); // posHistory[7].z
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(101.25, 5.0, $baseZ, $base + 0x1e0);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($base + 0x1e0, 101.25, 5.0, $baseZ);
 
         // lat/=2 -> 0.625, lon/=2 -> 0.
         $this->shouldWriteFloat($base + 0x160, 99.375);  // posHistory[8].x
         $this->shouldWriteFloat($base + 0x168, $baseZ);  // posHistory[8].z
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(99.375, 7.0, $baseZ, $base + 0x1f0);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($base + 0x1f0, 99.375, 7.0, $baseZ);
 
         $this->shouldWriteFloat($base + 0x16c, 100.625); // posHistory[9].x
         $this->shouldWriteFloat($base + 0x174, $baseZ);  // posHistory[9].z
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(100.625, 7.0, $baseZ, $base + 0x200);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($base + 0x200, 100.625, 7.0, $baseZ);
     }
 };

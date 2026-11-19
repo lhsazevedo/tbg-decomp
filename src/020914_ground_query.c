@@ -23,7 +23,7 @@ GroundGrid* var_activeGroundGrid_8c2264d4;
  * ====================
  */
 
-void GroundQueryFindPolygon_8c020914(float x, float y, float z, GroundQueryResult *out)
+void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, float z)
 {
     GroundGrid *grid = var_activeGroundGrid_8c2264d4;
     GroundCell *cell;

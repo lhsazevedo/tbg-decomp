@@ -7,9 +7,9 @@
  * *AtHeight reject polygons far from y, telling elevated roads from the
  * streets beneath. */
 
-void GroundProbeTrackPolygon_8c020b6c(float x, float y, float z, GroundQueryResult *out);
-void GroundProbeFindPolygonAtHeight_8c020fe4(float x, float y, float z, GroundQueryResult *out);
-void GroundProbeTrackPolygonAtHeight_8c021290(float x, float y, float z, GroundQueryResult *out);
+void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, float z);
+void GroundProbeFindPolygonAtHeight_8c020fe4(GroundQueryResult *out, float x, float y, float z);
+void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, float y, float z);
 
 /* Sets point[1] on the matched polygon's plane; a miss leaves it alone. */
 void GroundProbeInterpolateHeight_8c020f7e(GroundQueryResult *result, float *point);

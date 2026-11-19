@@ -126,7 +126,7 @@ return new class extends TestCase {
 
         /* both objects now place groundBuf at the same stack slot */
         $groundBuf = 0xffffbc;
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(105.0, 0.0, 207.0, $groundBuf);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($groundBuf, 105.0, 0.0, 207.0);
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($groundBuf, $this->entry + 0xf4);
 
         // Variant-table dimensions (variant 0).
@@ -281,7 +281,7 @@ return new class extends TestCase {
 
         /* both objects now place groundBuf at the same stack slot */
         $groundBuf = 0xffffbc;
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(54.9, 0.0, 66.8, $groundBuf);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($groundBuf, 54.9, 0.0, 66.8);
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($groundBuf, $this->entry + 0xf4);
 
         $this->shouldWriteFloat($this->entry + 0x23c, 2.42);
@@ -398,7 +398,7 @@ return new class extends TestCase {
         // entry+0xf4/0xfc are left as the caller set them.
         /* both objects now place groundBuf at the same stack slot */
         $groundBuf = 0xffffbc;
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(10.0, 0.0, 20.0, $groundBuf);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($groundBuf, 10.0, 0.0, 20.0);
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($groundBuf, $this->entry + 0xf4);
 
         $this->shouldWriteFloat($this->entry + 0x23c, 2.42);
@@ -488,7 +488,7 @@ return new class extends TestCase {
 
         /* both objects now place groundBuf at the same stack slot */
         $groundBuf = 0xffffbc;
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(10.0, 0.0, 20.0, $groundBuf);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($groundBuf, 10.0, 0.0, 20.0);
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($groundBuf, $this->entry + 0xf4);
 
         $this->shouldWriteFloat($this->entry + 0x23c, 2.42);
@@ -578,7 +578,7 @@ return new class extends TestCase {
 
         /* both objects now place groundBuf at the same stack slot */
         $groundBuf = 0xffffbc;
-        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with(10.0, 0.0, 20.0, $groundBuf);
+        $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($groundBuf, 10.0, 0.0, 20.0);
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($groundBuf, $this->entry + 0xf4);
 
         $this->shouldWriteFloat($this->entry + 0x23c, 2.42);

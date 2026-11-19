@@ -120,7 +120,7 @@ return new class extends TestCase {
         $out = $this->allocOut($slot, $ids, 3);
 
         // y (42.0) is dead -- never read.
-        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with(0.0, 42.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with($out, 0.0, 42.0, 0.0);
 
         $this->shouldWriteLong($out + 0x00, 5);
         $this->shouldWriteLong($out + 0x04, $slot);
@@ -153,7 +153,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut(0, 0, 0);
 
-        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with($out, 0.0, 0.0, 0.0);
 
         $this->shouldWriteLong($out + 0x00, 5);
         $this->shouldWriteLong($out + 0x04, $polyIds);
@@ -214,7 +214,7 @@ return new class extends TestCase {
         $slotA = $this->allocIntArray([0]);
         $out = $this->allocOut($slotA, $idsA, 1);
 
-        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with($out, 0.0, 0.0, 0.0);
 
         // Recheck of A: n=1, prev==cur vertex, dot=25, cross=0 -> acc stays
         // 0 -> reject. Only these three calls happen for A, ever (the
@@ -260,7 +260,7 @@ return new class extends TestCase {
         // Far outside the triangle -- recheck rejects, and the cell's only
         // polygon is the tracked one, so it's skipped in the fallback too:
         // no candidate left, overall miss.
-        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with(100.0, 0.0, 100.0, $out);
+        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with($out, 100.0, 0.0, 100.0);
 
         $this->shouldMiss($out);
     }
@@ -289,7 +289,7 @@ return new class extends TestCase {
         $slot = $this->allocIntArray([0]);
         $out = $this->allocOut($slot, $ids, 3);
 
-        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with($out, 0.0, 0.0, 0.0);
 
         // Same mocked sequence as GroundQueryFindPolygon_8c020914's
         // concaveWindingAccepts: iter0 has cross < 0 (acc -= 0), iter1/2 have
@@ -335,7 +335,7 @@ return new class extends TestCase {
         $slot = $this->allocIntArray([0]);
         $out = $this->allocOut($slot, $ids, 1);
 
-        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with($out, 0.0, 0.0, 0.0);
 
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(0.1);
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(0.1);
@@ -368,7 +368,7 @@ return new class extends TestCase {
         $slot = $this->allocIntArray([0]);
         $out = $this->allocOut($slot, $ids, 2);
 
-        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with($out, 0.0, 0.0, 0.0);
 
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(0.1);
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(0.1);
@@ -438,7 +438,7 @@ return new class extends TestCase {
         // x/150 = 1000/150 = 6 -> clamp to 1; z/150 likewise -> cell index 3
         // (cz=1, cx=1 of the 2x2 grid), same clamp as
         // GroundQueryFindPolygon_8c020914's test_upperClampSelectsLastCell.
-        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with(1000.0, 0.0, 1000.0, $out);
+        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with($out, 1000.0, 0.0, 1000.0);
 
         $this->shouldMiss($out);
     }
@@ -484,7 +484,7 @@ return new class extends TestCase {
         $out = $this->allocOut($prevSlot, $prevIds, 3);
 
         // Far outside the tracked triangle -- recheck rejects.
-        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with($out, 0.0, 0.0, 0.0);
 
         // Fallback candidate: n=1, prev==cur vertex, dot=25 -- same
         // deterministic shape as the recheck clamp tests, but acosf mocked
@@ -543,7 +543,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut($prevSlot, $prevIds, 3);
 
-        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with($out, 0.0, 0.0, 0.0);
 
         // Same mocked sequence as the recheck negative-cross test.
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(5.0);
@@ -602,7 +602,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut($prevSlot, $prevIds, 3);
 
-        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with($out, 0.0, 0.0, 0.0);
 
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(0.1);
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(0.1);
@@ -652,7 +652,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut($prevSlot, $prevIds, 3);
 
-        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygon_8c020b6c')->with($out, 0.0, 0.0, 0.0);
 
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(0.1);
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(0.1);

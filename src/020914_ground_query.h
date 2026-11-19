@@ -41,6 +41,6 @@ typedef struct {
 } GroundQueryResult;
 
 /* Searches var_activeGroundGrid_8c2264d4; y is unused. */
-void GroundQueryFindPolygon_8c020914(float x, float y, float z, GroundQueryResult *out);
+void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, float z);
 
 #endif // _020914_GROUND_QUERY_H

@@ -197,8 +197,8 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, int *scriptIp)
         e->posZ_0xfc = (dist - 2.0f) * seg->dirZ_0x10 + seg->z_0x08 + e->originJitterZ_0x2f0;
     }
 
-    GroundQueryFindPolygon_8c020914(e->posX_0xf4, 0.0f, e->posZ_0xfc,
-                                    (GroundQueryResult *)groundBuf);
+    GroundQueryFindPolygon_8c020914((GroundQueryResult *)groundBuf, e->posX_0xf4, 0.0f,
+                                    e->posZ_0xfc);
     GroundProbeInterpolateHeight_8c020f7e((GroundQueryResult *)groundBuf, &e->posX_0xf4);
 
     dims = init_variantDims_8c0460c8[variantIdx];

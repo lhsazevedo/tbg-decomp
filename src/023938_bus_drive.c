@@ -20,7 +20,7 @@
  */
 
 /* groundProbeFn_0x2c8's real signature. */
-typedef void (*GroundQueryFn)(float x, float y, float z, GroundQueryResult *out);
+typedef void (*GroundQueryFn)(GroundQueryResult *out, float x, float y, float z);
 
 /* ====================
  * Functions
@@ -150,52 +150,52 @@ void BusDriveSampleGround_8c023938(void)
 
     hist[2].x = origX - lat;
     hist[2].z = origZ + lon;
-    query(hist[2].x, hist[2].y, hist[2].z, &gs[0]);
+    query(&gs[0], hist[2].x, hist[2].y, hist[2].z);
 
     hist[3].x = origX + lat;
     hist[3].z = origZ - lon;
-    query(hist[3].x, hist[3].y, hist[3].z, &gs[1]);
+    query(&gs[1], hist[3].x, hist[3].y, hist[3].z);
 
     hist[4].x = hist[1].x - lat;
     hist[4].z = hist[1].z + lon;
-    query(hist[4].x, hist[4].y, hist[4].z, &gs[2]);
+    query(&gs[2], hist[4].x, hist[4].y, hist[4].z);
 
     hist[5].x = origX + lat;
     hist[5].z = origZ - lon;
-    query(hist[5].x, hist[5].y, hist[5].z, &gs[3]);
+    query(&gs[3], hist[5].x, hist[5].y, hist[5].z);
 
     /* Original quirks: hist[10] repeats hist[4]'s point, and hist[5], built
      * from origX/origZ instead of hist[1], lands on hist[3]'s, so gs[3]
      * duplicates gs[1]. hist[11] is what hist[5] should have been. */
     hist[10].x = hist[1].x - lat;
     hist[10].z = hist[1].z + lon;
-    query(hist[10].x, hist[10].y, hist[10].z, &gs[8]);
+    query(&gs[8], hist[10].x, hist[10].y, hist[10].z);
 
     hist[11].x = hist[1].x + lat;
     hist[11].z = hist[1].z - lon;
-    query(hist[11].x, hist[11].y, hist[11].z, &gs[9]);
+    query(&gs[9], hist[11].x, hist[11].y, hist[11].z);
 
     baseX = origX - ndx * 2.6f;
     baseZ = origZ - ndz * 2.6f;
 
     hist[6].x = baseX - lat;
     hist[6].z = baseZ + lon;
-    query(hist[6].x, var_busState_8c1bb9d0.posY_0x0f8, hist[6].z, &gs[4]);
+    query(&gs[4], hist[6].x, var_busState_8c1bb9d0.posY_0x0f8, hist[6].z);
 
     hist[7].x = baseX + lat;
     hist[7].z = baseZ - lon;
-    query(hist[7].x, var_busState_8c1bb9d0.posY_0x0f8, hist[7].z, &gs[5]);
+    query(&gs[5], hist[7].x, var_busState_8c1bb9d0.posY_0x0f8, hist[7].z);
 
     lat /= 2.0f;
     lon /= 2.0f;
 
     hist[8].x = baseX - lat;
     hist[8].z = baseZ + lon;
-    query(hist[8].x, hist[0].y, hist[8].z, &gs[6]);
+    query(&gs[6], hist[8].x, hist[0].y, hist[8].z);
 
     hist[9].x = baseX + lat;
     hist[9].z = baseZ - lon;
-    query(hist[9].x, hist[0].y, hist[9].z, &gs[7]);
+    query(&gs[7], hist[9].x, hist[0].y, hist[9].z);
 }
 
 void BusDriveFindLaneTarget_8c023e7e(void)

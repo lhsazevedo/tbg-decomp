@@ -129,7 +129,7 @@ return new class extends TestCase {
 
         // y (999.0) is far outside any HEIGHT_TOLERANCE window -- if the
         // re-test wrongly applied the height filter it would reject here.
-        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with(0.0, 999.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with($out, 0.0, 999.0, 0.0);
 
         $this->shouldWriteLong($out + 0x00, 5);
         $this->shouldWriteLong($out + 0x04, $slot);
@@ -180,7 +180,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut(0, 0, 0);
 
-        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with($out, 0.0, 0.0, 0.0);
 
         $this->shouldWriteLong($out + 0x00, 5);
         $this->shouldWriteLong($out + 0x04, $cellPolyIds + 4); // &cellPolyIds[1]
@@ -216,7 +216,7 @@ return new class extends TestCase {
         $out = $this->allocOut(0, 0, 0);
 
         // Far outside the triangle, but height (0.0) matches exactly.
-        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with(1000.0, 0.0, 1000.0, $out);
+        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with($out, 1000.0, 0.0, 1000.0);
 
         $this->shouldMiss($out);
     }
@@ -264,7 +264,7 @@ return new class extends TestCase {
         $slotA = $this->allocIntArray([0]);
         $out = $this->allocOut($slotA, $idsA, 1);
 
-        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with($out, 0.0, 0.0, 0.0);
 
         // Re-test of A: n=1, prev==cur vertex, dot=25, cross=0 -> acc stays
         // 0 -> reject. These three calls happen for A only once -- the
@@ -313,7 +313,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut(0, 0, 0);
 
-        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with(140.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with($out, 140.0, 0.0, 0.0);
 
         $this->shouldWriteLong($out + 0x00, 5);
         $this->shouldWriteLong($out + 0x04, $polyIds);
@@ -346,7 +346,7 @@ return new class extends TestCase {
         $slot = $this->allocIntArray([0]);
         $out = $this->allocOut($slot, $ids, 3);
 
-        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with($out, 0.0, 0.0, 0.0);
 
         // Same mocked sequence as the sibling functions' concaveWindingAccepts.
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(5.0);
@@ -378,7 +378,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut(0, 0, 0);
 
-        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeTrackPolygonAtHeight_8c021290')->with($out, 0.0, 0.0, 0.0);
 
         $this->shouldMiss($out);
     }

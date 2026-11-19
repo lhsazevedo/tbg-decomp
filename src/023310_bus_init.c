@@ -57,8 +57,8 @@ STATIC void placeBus_8c023310(void)
     var_busState_8c1bb9d0.posX_0x0f4 = stopArea->x_0x04;
     var_busState_8c1bb9d0.posZ_0x0fc = stopArea->z_0x08;
 
-    GroundQueryFindPolygon_8c020914(var_busState_8c1bb9d0.posX_0x0f4, 0.0f,
-                                     var_busState_8c1bb9d0.posZ_0x0fc, &groundResult);
+    GroundQueryFindPolygon_8c020914(&groundResult, var_busState_8c1bb9d0.posX_0x0f4, 0.0f,
+                                    var_busState_8c1bb9d0.posZ_0x0fc);
     GroundProbeInterpolateHeight_8c020f7e(&groundResult, &var_busState_8c1bb9d0.posX_0x0f4);
 
     /* BusDriveSampleGround_8c023938 hardcodes these rather than reading them

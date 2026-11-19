@@ -108,7 +108,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut();
 
-        $this->call('_GroundProbeFindPolygonAtHeight_8c020fe4')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeFindPolygonAtHeight_8c020fe4')->with($out, 0.0, 0.0, 0.0);
 
         $this->shouldMiss($out);
     }
@@ -138,7 +138,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut();
 
-        $this->call('_GroundProbeFindPolygonAtHeight_8c020fe4')->with(0.0, 105.0, 0.0, $out);
+        $this->call('_GroundProbeFindPolygonAtHeight_8c020fe4')->with($out, 0.0, 105.0, 0.0);
 
         $this->shouldWriteLong($out + 0x00, 5);
         $this->shouldWriteLong($out + 0x04, $polyIds);
@@ -173,7 +173,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut();
 
-        $this->call('_GroundProbeFindPolygonAtHeight_8c020fe4')->with(0.0, 200.0, 0.0, $out);
+        $this->call('_GroundProbeFindPolygonAtHeight_8c020fe4')->with($out, 0.0, 200.0, 0.0);
 
         $this->shouldMiss($out);
     }
@@ -211,7 +211,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut();
 
-        $this->call('_GroundProbeFindPolygonAtHeight_8c020fe4')->with(140.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeFindPolygonAtHeight_8c020fe4')->with($out, 140.0, 0.0, 0.0);
 
         $this->shouldWriteLong($out + 0x00, 5);
         $this->shouldWriteLong($out + 0x04, $polyIds);
@@ -244,7 +244,7 @@ return new class extends TestCase {
 
         $out = $this->allocOut();
 
-        $this->call('_GroundProbeFindPolygonAtHeight_8c020fe4')->with(0.0, 0.0, 0.0, $out);
+        $this->call('_GroundProbeFindPolygonAtHeight_8c020fe4')->with($out, 0.0, 0.0, 0.0);
 
         // Same mock sequence as GroundQueryFindPolygon_8c020914's concaveWindingAccepts.
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(5.0);
