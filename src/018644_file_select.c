@@ -349,7 +349,7 @@ STATIC void buildFileList_8c018a22(void)
 }
 
 /* Draws value right to left from (x, y). */
-STATIC void drawNumber_8c018aa2(int value, float x, float y)
+STATIC void drawNumber_8c018aa2(float x, float y, int value)
 {
     do {
         SpriteDraw_8c014f54(
@@ -387,7 +387,7 @@ STATIC void drawFileCard_8c018b4c(int kind, float x)
 
     save = var_saveBufCursor_8c225fe0;
 
-    drawNumber_8c018aa2(save->days_0x00, x + (save->days_0x00 >= 10 ? 63.0 : 52.0), 122.0);
+    drawNumber_8c018aa2(x + (save->days_0x00 >= 10 ? 63.0 : 52.0), 122.0, save->days_0x00);
     SpriteDraw_8c014f54(
         x + 84.0,
         122.0,
@@ -407,8 +407,8 @@ STATIC void drawFileCard_8c018b4c(int kind, float x)
         }
     }
 
-    drawNumber_8c018aa2(save->profileUnlockedCount_0x8c, x + 77.0, 244.0);
-    drawNumber_8c018aa2(save->exp_0x90, x + 77.0, 264.0);
+    drawNumber_8c018aa2(x + 77.0, 244.0, save->profileUnlockedCount_0x8c);
+    drawNumber_8c018aa2(x + 77.0, 264.0, save->exp_0x90);
 
     y = 279.0;
     while (y <= 303.0) {

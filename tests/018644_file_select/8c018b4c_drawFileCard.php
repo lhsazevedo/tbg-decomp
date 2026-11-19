@@ -111,7 +111,7 @@ return new class extends TestCase {
     private function expectDate(float $x, int $days): void
     {
         $off = $days >= 10 ? 63.0 : 52.0;
-        $this->shouldCall('_drawNumber_8c018aa2')->with($days, $x + $off, 122.0);
+        $this->shouldCall('_drawNumber_8c018aa2')->with($x + $off, 122.0, $days);
         $this->shouldCall('__modls');
         $this->shouldCall('_SpriteDraw_8c014f54')
             ->with($x + 84.0, 122.0, -4.0, $this->ms, 6 + ($days + 1) % 7);
@@ -124,8 +124,8 @@ return new class extends TestCase {
 
     private function expectCounts(float $x, int $f8c, int $exp): void
     {
-        $this->shouldCall('_drawNumber_8c018aa2')->with($f8c, $x + 77.0, 244.0);
-        $this->shouldCall('_drawNumber_8c018aa2')->with($exp, $x + 77.0, 264.0);
+        $this->shouldCall('_drawNumber_8c018aa2')->with($x + 77.0, 244.0, $f8c);
+        $this->shouldCall('_drawNumber_8c018aa2')->with($x + 77.0, 264.0, $exp);
     }
 
     private function expectMarker(int $glyph, float $x, float $y): void

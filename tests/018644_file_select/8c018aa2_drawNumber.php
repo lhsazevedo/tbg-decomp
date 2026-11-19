@@ -12,7 +12,7 @@ return new class extends TestCase {
 
         $ms = $this->addressOf('_var_menuState_8c1bc7a8');
 
-        $this->call('_drawNumber_8c018aa2')->with(100, 42.0, 69.0);
+        $this->call('_drawNumber_8c018aa2')->with(42.0, 69.0, 100);
 
         $this->shouldCall('__modls');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(42.0, 69.0, -4.0, $ms + 0, 15);
@@ -32,7 +32,7 @@ return new class extends TestCase {
 
         $ms = $this->addressOf('_var_menuState_8c1bc7a8');
 
-        $this->call('_drawNumber_8c018aa2')->with(7, 10.0, 20.0);
+        $this->call('_drawNumber_8c018aa2')->with(10.0, 20.0, 7);
 
         $this->shouldCall('__modls');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(10.0, 20.0, -4.0, $ms + 0, 22);
