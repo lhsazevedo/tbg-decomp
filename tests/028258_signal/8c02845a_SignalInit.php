@@ -11,18 +11,13 @@ return new class extends TestCase {
         return unpack('L', pack('f', $value))[1];
     }
 
-    protected function isAsmObject(): bool
-    {
-        return str_contains($this->objectFile, '/asm/');
-    }
-
     /**
      * SignalInit_8c02845a's stack slots for TaskInstall's installed_task / installed_state
-     * out-params. The two objects lay the frame out differently.
+     * out-params.
      */
     private function outParams(): array
     {
-        return $this->isAsmObject() ? [0xffffcc, 0xffffc8] : [0xffffd0, 0xffffcc];
+        return [0xffffcc, 0xffffc8];
     }
 
     /** Fills in TaskInstall's two out-params. */
@@ -206,8 +201,8 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_trafficSignalTasks_8c227e20'), $group);
         $this->shouldCall('_TaskInitGroup_8c014a9c')->with($group, 1);
 
-        // The out-params are stack locals whose addresses differ per object, so
-        // read them out of R6/R7 ($this is the simulator inside do()).
+        // The out-params are stack locals; the fill reads them out of R6/R7
+        // ($this is the simulator inside do()).
         [$taskLocal, $stateLocal] = $this->outParams();
         $this->shouldCall('_TaskInstall_8c014ae8')
             ->with(

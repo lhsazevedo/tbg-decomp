@@ -23,7 +23,9 @@ typedef struct TrafficSignal {
     NJS_MATRIX mtxB_0x74;
     NJS_TEXLIST *tlist_0xb4;
     NJS_OBJECT *model_0xb8;
-    struct TrafficSignal *attached_0xbc[3]; /* one per type 2/3/4 */
+    struct TrafficSignal *attachedType2_0xbc;
+    struct TrafficSignal *attachedType3_0xc0;
+    struct TrafficSignal *attachedType4_0xc4;
     int drawA_0xc8;
     int drawB_0xcc;
     struct TrafficSignal *attachedTo_0xd0;

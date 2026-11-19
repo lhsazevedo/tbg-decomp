@@ -351,11 +351,11 @@ STATIC void updateTask_8c01ff48() {
         int frame = SignalGetFrame_8c028900(index);
         signalMarkId = frame + 1;
 
-        if (sig->attached_0xbc[0] == 0) {
-            if (sig->attached_0xbc[2] != 0) {
+        if (sig->attachedType2_0xbc == 0) {
+            if (sig->attachedType4_0xc4 != 0) {
                 signalMarkId = frame + 4;
                 if (frame == 0) {
-                    frame = sig->attached_0xbc[2]->frame_0x0c;
+                    frame = sig->attachedType4_0xc4->frame_0x0c;
                     if (frame == 1) {
                         signalMarkId = 4 + 3;
                     }
@@ -364,7 +364,7 @@ STATIC void updateTask_8c01ff48() {
         } else {
             signalMarkId = frame + 8;
             if (frame == 0) {
-                frame = sig->attached_0xbc[0]->frame_0x0c;
+                frame = sig->attachedType2_0xbc->frame_0x0c;
                 if (frame == 1) {
                     signalMarkId = 8 + 3;
                 }
