@@ -100,7 +100,7 @@ return new class extends TestCase {
         [$out, ] = $this->makeOut(0, 0, 0);
 
         $this->call('_AttrQueryFindConvexPolygon_8c02e51c')->with(
-            $this->f32(5.0), $this->f32(0.0), $this->f32(5.0), $out
+            $out, $this->f32(5.0), $this->f32(0.0), $this->f32(5.0)
         );
 
         $this->shouldWriteLong($out + 0x00, $slotAddr0);
@@ -117,7 +117,7 @@ return new class extends TestCase {
         [$out, ] = $this->makeOut(0, 0, 0);
 
         $this->call('_AttrQueryFindConvexPolygon_8c02e51c')->with(
-            $this->f32(50.0), $this->f32(0.0), $this->f32(50.0), $out
+            $out, $this->f32(50.0), $this->f32(0.0), $this->f32(50.0)
         );
 
         $this->shouldWriteLong($out + 0x04, 0);
@@ -133,7 +133,7 @@ return new class extends TestCase {
         [$out, $slot] = $this->makeOut(0, $ids0, 4);
 
         $this->call('_AttrQueryFindConvexPolygon_8c02e51c')->with(
-            $this->f32(5.0), $this->f32(0.0), $this->f32(5.0), $out
+            $out, $this->f32(5.0), $this->f32(0.0), $this->f32(5.0)
         );
 
         $this->shouldWriteLong($out + 0x00, $slot);
@@ -152,7 +152,7 @@ return new class extends TestCase {
         [$out, ] = $this->makeOut(0, $ids0, 4);
 
         $this->call('_AttrQueryFindConvexPolygon_8c02e51c')->with(
-            $this->f32(25.0), $this->f32(0.0), $this->f32(5.0), $out
+            $out, $this->f32(25.0), $this->f32(0.0), $this->f32(5.0)
         );
 
         $this->shouldWriteLong($out + 0x00, $slotAddr1);

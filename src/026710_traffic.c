@@ -171,8 +171,8 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, int *scriptIp)
     e->blinker_0x080 = 0;
 
     if (var_timeOfDay_8c18ad20 == TIME_OF_DAY_NIGHT && type == 10 &&
-        (junction = AttrQueryFindConvexPolygon_8c02e51c(e->posX_0xf4, e->posY_0xf8,
-                                  e->posZ_0xfc, &e->junctionSlot_0x404)) != NULL &&
+        (junction = AttrQueryFindConvexPolygon_8c02e51c(&e->junctionSlot_0x404, e->posX_0xf4,
+                                  e->posY_0xf8, e->posZ_0xfc)) != NULL &&
         *(Sint32 *)((Uint8 *)junction + 4) != 0) {
         e->simpleLightIntensity0_0x0c4 = var_nightLightIntensityOn_8c1bbdb0[0];
         e->simpleLightIntensity1_0x0c8 = var_nightLightIntensityOn_8c1bbdb0[1];

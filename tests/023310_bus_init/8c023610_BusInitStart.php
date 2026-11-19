@@ -183,7 +183,7 @@ return new class extends TestCase {
         );
 
         $this->shouldCall('_AttrQueryFindPolygon_8c02e69c')
-            ->with(f32($point2[0]), f32($point2[1]), f32($point2[2]), $base + 0x340)
+            ->with($base + 0x340, f32($point2[0]), f32($point2[1]), f32($point2[2]))
             ->andReturn($lookup1 === null ? 0 : $this->allocInts($lookup1));
         if ($lookup1 !== null) {
             $this->shouldWriteLong($base + 0x34c, $lookup1[0]);
@@ -198,7 +198,7 @@ return new class extends TestCase {
         }
 
         $this->shouldCall('_AttrQueryFindPolygon_8c02e69c')
-            ->with(f32($point3[0]), f32($point3[1]), f32($point3[2]), $base + 0x35c)
+            ->with($base + 0x35c, f32($point3[0]), f32($point3[1]), f32($point3[2]))
             ->andReturn($lookup2 === null ? 0 : $this->allocInts($lookup2));
         if ($lookup2 !== null) {
             $this->shouldWriteLong($base + 0x368, $lookup2[0]);
@@ -213,7 +213,7 @@ return new class extends TestCase {
         }
 
         $this->shouldCall('_AttrQueryFindPolygon_8c02e69c')
-            ->with(f32($point3[0]), f32($point3[1]), f32($point3[2]), $base + 0x378)
+            ->with($base + 0x378, f32($point3[0]), f32($point3[1]), f32($point3[2]))
             ->andReturn($lookup3 === null ? 0 : $this->allocInts($lookup3));
         if ($lookup3 !== null) {
             $this->shouldWriteLong($base + 0x384, $lookup3[0]);

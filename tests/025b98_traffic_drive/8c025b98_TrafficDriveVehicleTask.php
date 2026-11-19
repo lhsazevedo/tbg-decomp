@@ -224,7 +224,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($entry + 0x080, 0); // cleared unconditionally at top
 
-        $this->shouldCall('_AttrQueryFindConvexPolygon_8c02e51c')->with(1.0, 2.0, 3.0, $entry + 0x404)->andReturn(0);
+        $this->shouldCall('_AttrQueryFindConvexPolygon_8c02e51c')->with($entry + 0x404, 1.0, 2.0, 3.0)->andReturn(0);
         $this->shouldWriteLong($entry + 0x2dc, 0);
         $this->shouldWriteLong($entry + 0x410, -1); // unaff_r8 = -1 on a miss
         $this->shouldWriteLong($entry + 0x50c, 0);
@@ -275,7 +275,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($entry + 0x080, 0); // cleared unconditionally at top
 
-        $this->shouldCall('_AttrQueryFindConvexPolygon_8c02e51c')->with(1.0, 2.0, 3.0, $entry + 0x404)->andReturn(0);
+        $this->shouldCall('_AttrQueryFindConvexPolygon_8c02e51c')->with($entry + 0x404, 1.0, 2.0, 3.0)->andReturn(0);
         $this->shouldWriteLong($entry + 0x2dc, 0);
         $this->shouldWriteLong($entry + 0x410, -1); // unaff_r8 = -1 on a miss
         $this->shouldWriteLong($entry + 0x50c, 0);

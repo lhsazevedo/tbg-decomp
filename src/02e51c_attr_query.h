@@ -19,17 +19,17 @@ extern void *var_activeAttrGrid_8c228b3c;
  * carries the previous hit, which is re-tested first; zero it to reset. */
 
 /* Convex polygons only; y unused. */
-void *AttrQueryFindConvexPolygon_8c02e51c(float x, float y, float z, void *out);
+void *AttrQueryFindConvexPolygon_8c02e51c(void *out, float x, float y, float z);
 
 /* Convex polygons only, and the polygon's height must be near y, to tell an
  * elevated road from the street beneath it. */
-void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(float x, float y, float z, void *out);
+void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(void *out, float x, float y, float z);
 
 /* Convex and concave polygons; y unused. */
-void *AttrQueryFindPolygon_8c02e69c(float x, float y, float z, void *out);
+void *AttrQueryFindPolygon_8c02e69c(void *out, float x, float y, float z);
 
 /* Convex and concave polygons, height-filtered as in 8c02eab4. */
-void *AttrQueryFindPolygonAtHeight_8c02ec50(float x, float y, float z, void *out);
+void *AttrQueryFindPolygonAtHeight_8c02ec50(void *out, float x, float y, float z);
 
 /* Reports whether anyone other than self stands on attr id `id`: another
  * traffic entry (signalId_0x410), or the player bus

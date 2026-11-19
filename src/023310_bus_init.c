@@ -211,10 +211,10 @@ void BusInitStart_8c023610(void)
 
     VehicleModelPlace_8c020594(&var_busState_8c1bb9d0.worldMatrix_0x084, var_playerBus_8c1bbd9c);
 
-    result = AttrQueryFindPolygon_8c02e69c(var_busState_8c1bb9d0.posHistory_0x100[2].x,
+    result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionASlot_0x340,
+                           var_busState_8c1bb9d0.posHistory_0x100[2].x,
                            var_busState_8c1bb9d0.posHistory_0x100[2].y,
-                           var_busState_8c1bb9d0.posHistory_0x100[2].z,
-                           &var_busState_8c1bb9d0.junctionASlot_0x340);
+                           var_busState_8c1bb9d0.posHistory_0x100[2].z);
     if (result != NULL) {
         var_busState_8c1bb9d0.junctionARoadFlags_0x34c = ((int *)result)[0];
         var_busState_8c1bb9d0.field_0x350 = ((int *)result)[1];
@@ -227,10 +227,10 @@ void BusInitStart_8c023610(void)
         var_busState_8c1bb9d0.junctionARoadFlags2_0x358 = 0;
     }
 
-    result = AttrQueryFindPolygon_8c02e69c(var_busState_8c1bb9d0.posHistory_0x100[3].x,
+    result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionBSlot_0x35c,
+                           var_busState_8c1bb9d0.posHistory_0x100[3].x,
                            var_busState_8c1bb9d0.posHistory_0x100[3].y,
-                           var_busState_8c1bb9d0.posHistory_0x100[3].z,
-                           &var_busState_8c1bb9d0.junctionBSlot_0x35c);
+                           var_busState_8c1bb9d0.posHistory_0x100[3].z);
     if (result != NULL) {
         var_busState_8c1bb9d0.junctionBRoadFlags_0x368 = ((int *)result)[0];
         var_busState_8c1bb9d0.junctionBAttr1_0x36c = ((int *)result)[1];
@@ -244,10 +244,10 @@ void BusInitStart_8c023610(void)
     }
 
     /* posHistory_0x100[3] again, where BusTask_8c022bdc queries [0]. */
-    result = AttrQueryFindPolygon_8c02e69c(var_busState_8c1bb9d0.posHistory_0x100[3].x,
+    result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionCSlot_0x378,
+                           var_busState_8c1bb9d0.posHistory_0x100[3].x,
                            var_busState_8c1bb9d0.posHistory_0x100[3].y,
-                           var_busState_8c1bb9d0.posHistory_0x100[3].z,
-                           &var_busState_8c1bb9d0.junctionCSlot_0x378);
+                           var_busState_8c1bb9d0.posHistory_0x100[3].z);
     if (result != NULL) {
         var_busState_8c1bb9d0.junctionCRoadFlags_0x384 = ((int *)result)[0];
         var_busState_8c1bb9d0.field_0x388 = ((int *)result)[1];

@@ -67,7 +67,7 @@ void *var_activeAttrGrid_8c228b3c;
  * ====================
  */
 
-void *AttrQueryFindConvexPolygon_8c02e51c(float x, float y, float z, void *outParam)
+void *AttrQueryFindConvexPolygon_8c02e51c(void *outParam, float x, float y, float z)
 {
     AttrQueryResult *out = (AttrQueryResult *)outParam;
     AttrGrid *grid = (AttrGrid *)var_activeAttrGrid_8c228b3c;
@@ -175,7 +175,7 @@ void *AttrQueryFindConvexPolygon_8c02e51c(float x, float y, float z, void *outPa
 }
 
 /* The re-test of the previous hit skips the height check. */
-void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(float x, float y, float z, void *outParam)
+void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(void *outParam, float x, float y, float z)
 {
     AttrQueryResult *out = (AttrQueryResult *)outParam;
     AttrGrid *grid = (AttrGrid *)var_activeAttrGrid_8c228b3c;
@@ -283,7 +283,7 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(float x, float y, float z, voi
     return NULL;
 }
 
-void *AttrQueryFindPolygon_8c02e69c(float x, float y, float z, void *outParam)
+void *AttrQueryFindPolygon_8c02e69c(void *outParam, float x, float y, float z)
 {
     AttrQueryResult *out = (AttrQueryResult *)outParam;
     AttrGrid *grid = (AttrGrid *)var_activeAttrGrid_8c228b3c;
@@ -461,7 +461,7 @@ void *AttrQueryFindPolygon_8c02e69c(float x, float y, float z, void *outParam)
 }
 
 /* The re-test of the previous hit skips the height check. */
-void *AttrQueryFindPolygonAtHeight_8c02ec50(float x, float y, float z, void *outParam)
+void *AttrQueryFindPolygonAtHeight_8c02ec50(void *outParam, float x, float y, float z)
 {
     AttrQueryResult *out = (AttrQueryResult *)outParam;
     AttrGrid *grid = (AttrGrid *)var_activeAttrGrid_8c228b3c;
