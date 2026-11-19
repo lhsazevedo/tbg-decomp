@@ -2,7 +2,7 @@
 /* 8c014f54 */
 #include <shinobi.h>
 #include "014f54_sprite.h"
-#include "includes.h" /* STATIC */
+#include "includes.h" /* NM_STATIC */
 
 /* ====================
  * Functions
@@ -28,10 +28,8 @@ void SpriteDraw_8c014f54(
             (ResourceGroupSpriteEntry *) resource_group->contents_0x08;
     } else {
         int *offset_table = resource_group->contents_0x08;
-        int texture_offset = offset_table[texture_id];
-        sprite_entry =
-            (ResourceGroupSpriteEntry *)
-            &((int *) resource_group->contents_0x08)[texture_offset];
+        int offset = offset_table[texture_id];
+        sprite_entry = (ResourceGroupSpriteEntry *) &offset_table[offset];
     }
 
     sprite.tlist = resource_group->tlist_0x00;
@@ -53,7 +51,7 @@ void SpriteDraw_8c014f54(
 }
 
 /* Unreferenced. Draws at step/total of the way from start to end. */
-STATIC void drawSpriteLerp_8c014ff6(
+NM_STATIC void drawSpriteLerp_8c014ff6(
     float start_x,
     float start_y,
     float priority,
@@ -66,9 +64,10 @@ STATIC void drawSpriteLerp_8c014ff6(
 ){
     float total_f = total;
     float step_f = step;
-
-    float x = start_x + step_f * ((end_x - start_x) / total_f);
-    float y = start_y + step_f * ((end_y - start_y) / total_f);
+    float dx = end_x - start_x;
+    float dy = end_y - start_y;
+    float x = start_x + step_f * (dx / total_f);
+    float y = start_y + step_f * (dy / total_f);
 
     SpriteDraw_8c014f54(res_group, texture_id, x, y, priority);
 }
