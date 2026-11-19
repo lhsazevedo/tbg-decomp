@@ -25,7 +25,7 @@ return new class extends TestCase {
         $this->initUint32($ids + 0, 0x23); // col=3 (3/16=0.1875), row=0x20 (32/256=0.125)
         $this->initUint32($ids + 4, 0xf5); // col=5 (5/16=0.3125), row=0xf0 (240/256=0.9375)
 
-        $this->call('_drawMsgGlyphRow_8c02b2f0')->with($ids, 2, 100.0, 50.0);
+        $this->call('_drawMsgGlyphRow_8c02b2f0')->with(100.0, 50.0, $ids, 2);
 
         $this->shouldCall('_njDrawQuadTexture')->do(function () {
             $q = $this->registers[4]->value;
@@ -66,6 +66,6 @@ return new class extends TestCase {
 
         $ids = $this->alloc(4);
 
-        $this->call('_drawMsgGlyphRow_8c02b2f0')->with($ids, 0, 0.0, 0.0);
+        $this->call('_drawMsgGlyphRow_8c02b2f0')->with(0.0, 0.0, $ids, 0);
     }
 };

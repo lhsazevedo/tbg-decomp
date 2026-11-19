@@ -42,7 +42,7 @@ DriveMsgSlot var_driveMsgQueue_8c228564[4];
  * ====================
  */
 
-STATIC void drawMsgGlyphRow_8c02b2f0(Uint32 *ids, int count, float x, float y)
+STATIC void drawMsgGlyphRow_8c02b2f0(float x, float y, Uint32 *ids, int count)
 {
     NJS_QUAD_TEXTURE q;
     int i;
@@ -92,8 +92,8 @@ void DriveMsgDraw_8c02b388(int unused)
     for (i = 0; i < MSG_SLOTS; i++) {
         DriveMsgSlot *slot = &var_driveMsgQueue_8c228564[i];
         if (slot->holdFrames != 0) {
-            drawMsgGlyphRow_8c02b2f0((Uint32 *)slot->ids, slot->revealed,
-                                     slot->x, y);
+            drawMsgGlyphRow_8c02b2f0(slot->x, y,
+                                     (Uint32 *)slot->ids, slot->revealed);
         }
         y -= GLYPH_SIZE;
     }

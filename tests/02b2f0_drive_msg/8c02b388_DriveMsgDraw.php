@@ -71,8 +71,8 @@ return new class extends TestCase {
         $this->shouldCall('_njSetTexture')->with($texlist);
         $this->shouldCall('_njQuadTextureStart')->with(1);
         $this->shouldCall('_njSetQuadTextureG')->with(0x0a8d, 0xffffffff);
-        $this->shouldCall('_drawMsgGlyphRow_8c02b2f0')->with($ids0, 3, 10.0, 192.0);
-        $this->shouldCall('_drawMsgGlyphRow_8c02b2f0')->with($ids2, 7, 20.0, 128.0);
+        $this->shouldCall('_drawMsgGlyphRow_8c02b2f0')->with(10.0, 192.0, $ids0, 3);
+        $this->shouldCall('_drawMsgGlyphRow_8c02b2f0')->with(20.0, 128.0, $ids2, 7);
         $this->shouldCall('_njQuadTextureEnd');
     }
 };
