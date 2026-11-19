@@ -114,7 +114,7 @@ typedef struct {
 typedef struct {
     // 0 = terminator; 2 = stop forced here; 3 = excluded from the random-stop
     // pick
-    Uint16 type_0x00;
+    Sint16 type_0x00;
     // id, 0..0x16c
     Uint16 stopAreaId_0x02;
     // always 0
