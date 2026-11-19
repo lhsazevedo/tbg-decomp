@@ -44,12 +44,22 @@ decompiled_code = [
   100.0,
 ]
 
+# Share of original code bytes the C reproduces byte-for-byte.
+matched_dates = [
+  datetime(2026, 11, 19),
+]
+
+matched_code = [
+  3.2,
+]
+
 
 fig, ax = plt.subplots()
 
-ax.plot(dates, decompiled_code, color='#4659eb', marker='.', markersize=8, linewidth=2.5)
+ax.plot(dates, decompiled_code, color='#4659eb', marker='.', markersize=8, linewidth=2.5, label="Decompiled")
+ax.plot(matched_dates, matched_code, color='#e8590c', marker='.', markersize=8, linewidth=2.5, label="Matched")
 
-ax.set_title("Decompiled Code Over Time")
+ax.set_title("Decompiled and Matched Code Over Time")
 ax.set_xlabel("Date")
 ax.set_ylabel("Percentage (%)")
 ax.legend(loc='upper left')
