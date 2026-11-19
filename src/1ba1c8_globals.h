@@ -376,7 +376,7 @@ extern float var_nightLightColorOn_8c1bbdd0[3];
 /* [26] is the player's bus (3s_bus0_l.njd/3t_bus0_l.pvm). */
 extern ModelSlot var_routeModelSlots_8c1bbddc[0x20];
 extern ModelSlot var_pedestrianAssets_8c1bbfdc[0x41];
-extern void* var_routeModels_8c1bc3ec;
+extern LoadedModel *var_routeModels_8c1bc3ec;
 extern LoadedModel *var_segmentModels_8c1bc3f0;
 extern LoadedModel *var_trafficModels_8c1bc3f4;
 extern ResourceGroup var_loadingResourceGroup_8c1bc3f8;

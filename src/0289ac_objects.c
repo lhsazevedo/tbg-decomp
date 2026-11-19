@@ -1437,7 +1437,7 @@ void ObjectsInstallRouteArrows_8c029920(void)
     RouteArrowTask *task;
     NJS_MATRIX *matrices;
 
-    var_routeArrowNodes_8c228278[0] = (NJS_OBJECT *)((int *)var_routeModels_8c1bc3ec)[9];
+    var_routeArrowNodes_8c228278[0] = (NJS_OBJECT *)var_routeModels_8c1bc3ec[4].njDest;
     resolveObjectChildren_8c029868(var_routeArrowNodes_8c228278);
 
     switch (var_route_8c18ad1c) {

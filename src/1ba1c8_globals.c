@@ -60,7 +60,7 @@ float var_nightLightColorOff_8c1bbdc4[3];
 float var_nightLightColorOn_8c1bbdd0[3];
 ModelSlot var_routeModelSlots_8c1bbddc[0x20];
 ModelSlot var_pedestrianAssets_8c1bbfdc[0x41];
-void* var_routeModels_8c1bc3ec;
+LoadedModel *var_routeModels_8c1bc3ec;
 LoadedModel *var_segmentModels_8c1bc3f0;
 LoadedModel *var_trafficModels_8c1bc3f4;
 ResourceGroup var_loadingResourceGroup_8c1bc3f8;

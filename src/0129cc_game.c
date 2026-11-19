@@ -690,7 +690,7 @@ void GameInit_8c0134ec() {
     RouteClearModelSlots_8c013bbc(var_routeModelSlots_8c1bbddc, 0x20);
     RouteClearModelSlots_8c013bbc(var_pedestrianAssets_8c1bbfdc, 0x41);
 
-    var_routeModels_8c1bc3ec = (void *) -1;
+    var_routeModels_8c1bc3ec = (LoadedModel *) -1;
     var_segmentModels_8c1bc3f0 = (LoadedModel *) -1;
     var_trafficModels_8c1bc3f4 = (LoadedModel *) -1;
 

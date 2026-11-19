@@ -183,8 +183,8 @@ void SignalInit_8c02845a(void)
         state->durations_0x08 = def->durations_0x2c;
         state->posA_0x1c = def->posA_0x10;
         state->posB_0x28 = def->posB_0x20;
-        state->tlist_0xb4 = ((LoadedModel *)var_routeModels_8c1bc3ec)[0].texlist;
-        state->model_0xb8 = (NJS_OBJECT *)((LoadedModel *)var_routeModels_8c1bc3ec)[0].njDest;
+        state->tlist_0xb4 = var_routeModels_8c1bc3ec[0].texlist;
+        state->model_0xb8 = (NJS_OBJECT *)var_routeModels_8c1bc3ec[0].njDest;
         state->lamps_0x10[0] = state->model_0xb8->child;
         state->lamps_0x10[1] = state->model_0xb8->child->sibling;
         state->lamps_0x10[2] = state->model_0xb8->child->sibling->sibling;
@@ -243,18 +243,18 @@ void SignalInit_8c02845a(void)
         state->counter_0x04 = def->durations_0x2c[0];
         switch (def->type_0x00) {
         case 2:
-            state->tlist_0xb4 = ((LoadedModel *)var_routeModels_8c1bc3ec)[1].texlist;
-            state->model_0xb8 = (NJS_OBJECT *)((LoadedModel *)var_routeModels_8c1bc3ec)[1].njDest;
+            state->tlist_0xb4 = var_routeModels_8c1bc3ec[1].texlist;
+            state->model_0xb8 = (NJS_OBJECT *)var_routeModels_8c1bc3ec[1].njDest;
             linked->attached_0xbc[0] = state;
             break;
         case 3:
-            state->tlist_0xb4 = ((LoadedModel *)var_routeModels_8c1bc3ec)[2].texlist;
-            state->model_0xb8 = (NJS_OBJECT *)((LoadedModel *)var_routeModels_8c1bc3ec)[2].njDest;
+            state->tlist_0xb4 = var_routeModels_8c1bc3ec[2].texlist;
+            state->model_0xb8 = (NJS_OBJECT *)var_routeModels_8c1bc3ec[2].njDest;
             linked->attached_0xbc[1] = state;
             break;
         case 4:
-            state->tlist_0xb4 = ((LoadedModel *)var_routeModels_8c1bc3ec)[3].texlist;
-            state->model_0xb8 = (NJS_OBJECT *)((LoadedModel *)var_routeModels_8c1bc3ec)[3].njDest;
+            state->tlist_0xb4 = var_routeModels_8c1bc3ec[3].texlist;
+            state->model_0xb8 = (NJS_OBJECT *)var_routeModels_8c1bc3ec[3].njDest;
             linked->attached_0xbc[2] = state;
             break;
         }
