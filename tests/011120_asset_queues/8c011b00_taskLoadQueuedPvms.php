@@ -60,8 +60,7 @@ return new class extends TestCase {
 
         /// First iteration
 
-        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($dataEmptyStrAddress, $dirStrAddress)
             ->andReturn(1);
 
@@ -180,8 +179,7 @@ return new class extends TestCase {
 
         // Second iteration
 
-        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($dataEmptyStrAddress, $dirStrAddress)
             ->andReturn(1);
 
@@ -587,8 +585,7 @@ return new class extends TestCase {
         $this->call('_taskLoadQueuedPvms_8c011b00')->with($taskPtr, 0);
 
         // Already in the item's basedir, so no gdFsChangeDir.
-        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($dirStrAddress, $dirStrAddress)
             ->andReturn(0);
 

@@ -54,9 +54,7 @@ return new class extends TestCase {
         $this->initUint32($queue + 0 * $itemSize + 0, $dirStrAddress);
         $this->initUint32($queue + 0 * $itemSize + 4, $texlist);
 
-        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
-
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($baseDirStrAddress, $dirStrAddress)
             ->andReturn(strcmp('\\DIR', '\\DIR'));
         $this->shouldCall('_njSetTexture')->with($texlist);
@@ -124,9 +122,7 @@ return new class extends TestCase {
         $this->initUint32($queue + 0 * $itemSize + 0, $dirStrAddress);
         $this->initUint32($queue + 0 * $itemSize + 4, $texlist);
 
-        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
-
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($baseDirStrAddress, $dirStrAddress)
             ->andReturn(strcmp('\\DIR', '\\DIR'));
         $this->shouldCall('_njSetTexture')->with($texlist);
@@ -197,10 +193,8 @@ return new class extends TestCase {
         $this->initUint32($queue + 0 * $itemSize + 0, $dirStrAddress);
         $this->initUint32($queue + 0 * $itemSize + 4, $texlist);
 
-        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
-
         // Not found
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($dataEmptyStrAddress, $dirStrAddress)
             ->andReturn(strcmp('\\DIR', '\\DATA EMPTY'));
         $this->shouldWriteTo('_var_queueBaseDir_8c157a80', $dirStrAddress);
@@ -301,31 +295,29 @@ return new class extends TestCase {
         $this->initUint32($queue + 1 * $itemSize + 0, $dirStrAddress);
         $this->initUint32($queue + 1 * $itemSize + 4, $texlistB);
 
-        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
-
         // 1st iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBAFile, $texAAFile)
             ->andReturn(strcmp('TEX_B_A', 'TEX_A_A'));
 
         // 2nd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBAFile, $texABFile)
             ->andReturn(strcmp('TEX_B_A', 'TEX_A_B'));
 
         // 3rd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBAFile, $texACFile)
             ->andReturn(strcmp('TEX_B_A', 'TEX_A_C'));
 
         // Next texture
         // 1st iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBBFile, $texAAFile)
             ->andReturn(strcmp('TEX_A_B', 'TEX_A_A'));
 
         // 2nd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBBFile, $texABFile)
             ->andReturn(strcmp('TEX_A_B', 'TEX_A_B'));
 
@@ -334,21 +326,21 @@ return new class extends TestCase {
 
         // Next texture
         // 1st iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBCFile, $texAAFile)
             ->andReturn(strcmp('TEX_B_C', 'TEX_A_A'));
 
         // 2nd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBCFile, $texABFile)
             ->andReturn(strcmp('TEX_B_C', 'TEX_A_B'));
 
         // 3rd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBCFile, $texACFile)
             ->andReturn(strcmp('TEX_B_C', 'TEX_A_C'));
 
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($dirStrAddress, $dirStrAddress)
             ->andReturn(strcmp('\\DIR', '\\DIR'));
         $this->shouldCall('_njSetTexture')->with($texlistB);
@@ -449,10 +441,8 @@ return new class extends TestCase {
         $this->initUint32($queue + 1 * $itemSize + 0, $dirStrAddress);
         $this->initUint32($queue + 1 * $itemSize + 4, $texlistB);
 
-        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
-
         // 1st iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBAFile, $texAAFile)
             ->andReturn(strcmp('TEX_A_A', 'TEX_A_A'));
 
@@ -460,12 +450,12 @@ return new class extends TestCase {
 
         // Next texture
         // 1st iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBBFile, $texAAFile)
             ->andReturn(strcmp('TEX_A_B', 'TEX_A_A'));
 
         // 2nd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBBFile, $texABFile)
             ->andReturn(strcmp('TEX_A_B', 'TEX_A_B'));
 
@@ -474,17 +464,17 @@ return new class extends TestCase {
 
         // Next texture
         // 1st iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBCFile, $texAAFile)
             ->andReturn(strcmp('TEX_A_C', 'TEX_A_A'));
 
         // 2nd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBCFile, $texABFile)
             ->andReturn(strcmp('TEX_A_C', 'TEX_A_B'));
 
         // 3rd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBCFile, $texACFile)
             ->andReturn(strcmp('TEX_A_C', 'TEX_A_C'));
 
@@ -615,10 +605,8 @@ return new class extends TestCase {
         $this->initUint32($queue + 2 * $itemSize + 0, $dirStrAddress);
         $this->initUint32($queue + 2 * $itemSize + 4, $texlistC);
 
-        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
-
         // 1st iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBAFile, $texAAFile)
             ->andReturn(strcmp('TEX_A_A', 'TEX_A_A'));
 
@@ -626,12 +614,12 @@ return new class extends TestCase {
 
         // Next texture
         // 1st iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBBFile, $texAAFile)
             ->andReturn(strcmp('TEX_A_B', 'TEX_A_A'));
 
         // 2nd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBBFile, $texABFile)
             ->andReturn(strcmp('TEX_A_B', 'TEX_A_B'));
 
@@ -640,17 +628,17 @@ return new class extends TestCase {
 
         // Next texture
         // 1st iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBCFile, $texAAFile)
             ->andReturn(strcmp('TEX_A_C', 'TEX_A_A'));
 
         // 2nd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBCFile, $texABFile)
             ->andReturn(strcmp('TEX_A_C', 'TEX_A_B'));
 
         // 3rd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texBCFile, $texACFile)
             ->andReturn(strcmp('TEX_A_C', 'TEX_A_C'));
 
@@ -661,58 +649,56 @@ return new class extends TestCase {
 
         $this->shouldWriteTo('_var_texlistQueueDoneCount_8c157a68', 2);
 
-
         // Advancing to next item
 
         // 1st iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texCAFile, $texAAFile)
             ->andReturn(strcmp('TEX_C_A', 'TEX_A_A'));
 
         // 2nd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texCAFile, $texABFile)
             ->andReturn(strcmp('TEX_C_A', 'TEX_A_B'));
 
         // 3rd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texCAFile, $texACFile)
             ->andReturn(strcmp('TEX_C_A', 'TEX_A_C'));
 
         // Next texture
         // 1st iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texCBFile, $texAAFile)
             ->andReturn(strcmp('TEX_C_B', 'TEX_A_A'));
 
         // 2nd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texCBFile, $texABFile)
             ->andReturn(strcmp('TEX_C_B', 'TEX_A_B'));
 
         // 3rd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texCBFile, $texACFile)
             ->andReturn(strcmp('TEX_C_B', 'TEX_A_C'));
 
         // Next texture
         // 1st iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texCCFile, $texAAFile)
             ->andReturn(strcmp('TEX_C_C', 'TEX_A_A'));
 
         // 2nd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texCCFile, $texABFile)
             ->andReturn(strcmp('TEX_C_C', 'TEX_A_B'));
 
         // 3rd iteration
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($texCCFile, $texACFile)
             ->andReturn(strcmp('TEX_C_C', 'TEX_A_C'));
 
-
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($dirStrAddress, $dirStrAddress)
             ->andReturn(strcmp('\\DIR', '\\DIR'));
 
@@ -730,11 +716,6 @@ return new class extends TestCase {
         $this->singleCall('_taskLoadQueuedTexlists_8c01183e')
             ->with($task, 0)
             ->run();
-    }
-
-    protected function isAsmObject(): bool
-    {
-        return str_contains($this->objectFile, '/asm/');
     }
 
     /* An already-processed queue entry whose texlist has nbTexture == 0
@@ -778,8 +759,7 @@ return new class extends TestCase {
         $this->initUint32($queue + 1 * $itemSize + 4, $texlistB);
 
         // No strcmp: entry A has no filenames to compare against.
-        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
-        $this->shouldCall($strCmp)
+        $this->shouldCall('_strcmp')
             ->with($dirStrAddress, $dirStrAddress)
             ->andReturn(strcmp('\\DIR', '\\DIR'));
 

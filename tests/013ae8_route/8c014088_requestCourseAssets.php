@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
-use Lhsazevedo\Sh4ObjTest\Simulator\CallingConventions\RoriCallingConvention;
 
 return new class extends TestCase {
     /** Indexes into `files` requested as .dat rather than .nj. */
@@ -137,21 +136,8 @@ return new class extends TestCase {
         }
     }
 
-    /**
-     * SHC inlines strcpy to __slow_strcpy, which passes dst/src in R0/R1 (Rori).
-     */
     private function expectStrcpy(int $dst, $src): void
     {
-        if ($this->isAsmObject()) {
-            $this->shouldCall('_strcpy')->with($dst, $src);
-        } else {
-            $this->shouldCall('__slow_strcpy')->with($dst, $src)
-                ->using(new RoriCallingConvention());
-        }
-    }
-
-    protected function isAsmObject(): bool
-    {
-        return str_contains($this->objectFile, '/asm/');
+        $this->shouldCall('_strcpy')->with($dst, $src);
     }
 };

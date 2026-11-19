@@ -16,6 +16,9 @@
  * ====================
  */
 
+/* The original calls the library functions, not string.h's builtin macros. */
+#undef strcmp
+
 /* taskProcessQueues_8c011e80 walks the four queues in this order. */
 #define QUEUE_DAT     0
 #define QUEUE_NJ      1
