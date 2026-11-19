@@ -104,7 +104,7 @@ STATIC TaskAction init_topMenuActions_8c044e28[4] = {
 STATIC void settingTask_8c01a148(Task *task)
 {
     MenuState *m = &var_menuState_8c1bc7a8;
-    unsigned int press = var_peripherals_8c1ba35c[0].press;
+    unsigned int press = var_peripherals_8c1ba35c.press;
     int i;
 
     switch (m->state_0x18) {
@@ -210,13 +210,13 @@ STATIC void cycleValue_8c01a3da(char *value, char count)
 {
     char v = *value;
 
-    if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KL) {
+    if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
         v -= 1;
         if (v < 0) {
             v = count - 1;
         }
         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-    } else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KR) {
+    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
         v += 1;
         if (v >= count) {
             v = 0;
@@ -249,12 +249,12 @@ STATIC float drawSensitivityBar_8c01a42a(float y, unsigned char value)
 STATIC int keyConfigEditExit_8c01a4b4(void)
 {
     if (var_activeCtrlType_8c157a70 == BT_CONTROLLER || var_activeCtrlType_8c157a70 == BT_RACING) {
-        if (var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) {
+        if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_NAVIGATE;
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             return 1;
         }
-        if (!(var_peripherals_8c1ba35c[0].press & PDD_DGT_TB)) {
+        if (!(var_peripherals_8c1ba35c.press & PDD_DGT_TB)) {
             return 0;
         }
     }
@@ -270,7 +270,7 @@ STATIC int keyConfigEditExit_8c01a4b4(void)
 STATIC void keyConfigTask_8c01a50c(Task *task)
 {
     MenuState *m = &var_menuState_8c1bc7a8;
-    unsigned int press = var_peripherals_8c1ba35c[0].press;
+    unsigned int press = var_peripherals_8c1ba35c.press;
     int i;
 
     switch (m->state_0x18) {
@@ -333,7 +333,7 @@ STATIC void keyConfigTask_8c01a50c(Task *task)
 
         case 3: {
             if (!keyConfigEditExit_8c01a4b4()) {
-                var_progress_8c1ba1cc.accelSensitivity_0xd0 = var_peripherals_8c1ba35c[0].r;
+                var_progress_8c1ba1cc.accelSensitivity_0xd0 = var_peripherals_8c1ba35c.r;
                 if (var_progress_8c1ba1cc.accelSensitivity_0xd0 > 0x80) {
                     var_progress_8c1ba1cc.accelSensitivity_0xd0 = 0x80;
                 }
@@ -343,7 +343,7 @@ STATIC void keyConfigTask_8c01a50c(Task *task)
 
         case 4: {
             if (!keyConfigEditExit_8c01a4b4()) {
-                var_progress_8c1ba1cc.brakeSensitivity_0xd1 = var_peripherals_8c1ba35c[0].l;
+                var_progress_8c1ba1cc.brakeSensitivity_0xd1 = var_peripherals_8c1ba35c.l;
                 if (var_progress_8c1ba1cc.brakeSensitivity_0xd1 > 0x80) {
                     var_progress_8c1ba1cc.brakeSensitivity_0xd1 = 0x80;
                 }
@@ -417,10 +417,10 @@ STATIC void enterKeyConfig_8c01a89c(Task *task)
 
 STATIC void audioEditValue_8c01a8b6(char *value, char count)
 {
-    if (var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) {
+    if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
         var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_NAVIGATE;
         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-    } else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_TB) {
+    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
         var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_NAVIGATE;
         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
     }
@@ -442,7 +442,7 @@ STATIC int soundTestFieldRead_8c01a904(int *digits, int count)
  * leaves the field and stops its playback. */
 STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
 {
-    unsigned int press = var_peripherals_8c1ba35c[0].press;
+    unsigned int press = var_peripherals_8c1ba35c.press;
     int i;
 
     if (press & PDD_DGT_KL) {
@@ -519,7 +519,7 @@ STATIC void soundTestFieldDraw_8c01aaaa(float x, float y, int *digits, int count
 STATIC void audioTask_8c01ab08(Task *task)
 {
     MenuState *m = &var_menuState_8c1bc7a8;
-    unsigned int press = var_peripherals_8c1ba35c[0].press;
+    unsigned int press = var_peripherals_8c1ba35c.press;
     int i;
 
     switch (m->state_0x18) {
@@ -692,7 +692,7 @@ STATIC void enterAudio_8c01afd8(Task *task)
 STATIC void topMenuTask_8c01b00a(Task *task)
 {
     MenuState *m = &var_menuState_8c1bc7a8;
-    unsigned int press = var_peripherals_8c1ba35c[0].press;
+    unsigned int press = var_peripherals_8c1ba35c.press;
 
     switch (m->state_0x18) {
         case OPTION_STATE_FADE_IN: {

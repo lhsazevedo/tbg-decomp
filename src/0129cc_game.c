@@ -355,7 +355,7 @@ STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
 
     switch (task->phase_0x08) {
     case DEMO_END_PLAYING:
-        if ((var_peripherals_8c1ba35c[0].press & PDD_DGT_ST) != 0) {
+        if ((var_peripherals_8c1ba35c.press & PDD_DGT_ST) != 0) {
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             task->phase_0x08 = DEMO_END_SKIPPED;
             LOG_DEBUG(("[PAUSE] attractDemoTask_8c012d5a: demo skipped (Start), fading out\n"));

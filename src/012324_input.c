@@ -75,21 +75,21 @@ STATIC void inputMenuTask_8c012324()
         (var_peripheral_8c1ba358->info->type & PDD_DEVTYPE_CONTROLLER) &&
         (support == BT_CONTROLLER || support == BT_RACING)
     ) {
-        var_peripherals_8c1ba35c[0] = *var_peripheral_8c1ba358;
+        var_peripherals_8c1ba35c = *var_peripheral_8c1ba358;
         if (support == BT_CONTROLLER) {
             var_activeCtrlType_8c157a70 = BT_CONTROLLER;
             /* The racing controller has no stick to fold in. */
-            if (var_peripherals_8c1ba35c[0].x1 < -STICK_THRESHOLD) {
-                var_peripherals_8c1ba35c[0].on |= PDD_DGT_KL;
+            if (var_peripherals_8c1ba35c.x1 < -STICK_THRESHOLD) {
+                var_peripherals_8c1ba35c.on |= PDD_DGT_KL;
                 if (!(var_stickLatchX_8c157ae4 & PDD_DGT_KL)) {
-                    var_peripherals_8c1ba35c[0].press |= PDD_DGT_KL;
+                    var_peripherals_8c1ba35c.press |= PDD_DGT_KL;
                 }
                 var_stickLatchX_8c157ae4 = PDD_DGT_KL;
             }
-            else if (var_peripherals_8c1ba35c[0].x1 > STICK_THRESHOLD) {
-                var_peripherals_8c1ba35c[0].on |= PDD_DGT_KR;
+            else if (var_peripherals_8c1ba35c.x1 > STICK_THRESHOLD) {
+                var_peripherals_8c1ba35c.on |= PDD_DGT_KR;
                 if (!(var_stickLatchX_8c157ae4 & PDD_DGT_KR)) {
-                    var_peripherals_8c1ba35c[0].press |= PDD_DGT_KR;
+                    var_peripherals_8c1ba35c.press |= PDD_DGT_KR;
                 }
                 var_stickLatchX_8c157ae4 = PDD_DGT_KR;
             }
@@ -97,17 +97,17 @@ STATIC void inputMenuTask_8c012324()
                 var_stickLatchX_8c157ae4 = 0;
             }
 
-            if (var_peripherals_8c1ba35c[0].y1 < -STICK_THRESHOLD) {
-                var_peripherals_8c1ba35c[0].on |= PDD_DGT_KU;
+            if (var_peripherals_8c1ba35c.y1 < -STICK_THRESHOLD) {
+                var_peripherals_8c1ba35c.on |= PDD_DGT_KU;
                 if (!(var_stickLatchY_8c157ae8 & PDD_DGT_KU)) {
-                    var_peripherals_8c1ba35c[0].press |= PDD_DGT_KU;
+                    var_peripherals_8c1ba35c.press |= PDD_DGT_KU;
                 }
                 var_stickLatchY_8c157ae8 = PDD_DGT_KU;
             }
-            else if (var_peripherals_8c1ba35c[0].y1 > STICK_THRESHOLD) {
-                var_peripherals_8c1ba35c[0].on |= PDD_DGT_KD;
+            else if (var_peripherals_8c1ba35c.y1 > STICK_THRESHOLD) {
+                var_peripherals_8c1ba35c.on |= PDD_DGT_KD;
                 if (!(var_stickLatchY_8c157ae8 & PDD_DGT_KD)) {
-                    var_peripherals_8c1ba35c[0].press |= PDD_DGT_KD;
+                    var_peripherals_8c1ba35c.press |= PDD_DGT_KD;
                 }
                 var_stickLatchY_8c157ae8 = PDD_DGT_KD;
             }
@@ -134,27 +134,27 @@ STATIC void inputMenuTask_8c012324()
         }
     }
     else {
-        *var_peripherals_8c1ba35c = const_peripheralZero_8c033318;
+        var_peripherals_8c1ba35c = const_peripheralZero_8c033318;
         var_vibport_8c1ba354 = -1;
         var_activeCtrlType_8c157a70 = -1;
     }
 
     if (var_keyRepeat_8c157ad4.active_0x00 == 0) {
-        if (var_peripherals_8c1ba35c[0].on & DGT_UDLR) {
+        if (var_peripherals_8c1ba35c.on & DGT_UDLR) {
             var_keyRepeat_8c157ad4.active_0x00 = 1;
             var_keyRepeat_8c157ad4.counter_0x04 = 0;
             var_keyRepeat_8c157ad4.period_0x08 = REPEAT_DELAY;
             var_keyRepeat_8c157ad4.totalFrames_0x0c = 0;
         }
     } else if (var_keyRepeat_8c157ad4.active_0x00 == 1) {
-        if (!(var_peripherals_8c1ba35c[0].on & DGT_UDLR)) {
+        if (!(var_peripherals_8c1ba35c.on & DGT_UDLR)) {
             var_keyRepeat_8c157ad4.active_0x00 = 0;
         } else {
             if (var_keyRepeat_8c157ad4.period_0x08 <= ++var_keyRepeat_8c157ad4.counter_0x04) {
                 var_keyRepeat_8c157ad4.counter_0x04 = 0;
                 var_keyRepeat_8c157ad4.period_0x08 = REPEAT_PERIOD;
-                var_peripherals_8c1ba35c[0].press |=
-                    var_peripherals_8c1ba35c[0].on & DGT_UDLR;
+                var_peripherals_8c1ba35c.press |=
+                    var_peripherals_8c1ba35c.on & DGT_UDLR;
             }
             if (++var_keyRepeat_8c157ad4.totalFrames_0x0c > REPEAT_RAMP) {
                 var_keyRepeat_8c157ad4.period_0x08 = 1;
@@ -181,30 +181,30 @@ STATIC void inputManualTask_8c012504(void)
         (support != BT_CONTROLLER && support != BT_RACING)
     ) {
         LOG_TRACE(("[INPUT] inputManualTask_8c012504: no supported controller on port 0\n"));
-        *var_peripherals_8c1ba35c = const_peripheralZero_8c033318;
+        var_peripherals_8c1ba35c = const_peripheralZero_8c033318;
         var_vibport_8c1ba354 = -1;
         var_activeCtrlType_8c157a70 = -1;
         VmGameUpdateLcd_8c01c910();
         return;
     }
 
-    var_peripherals_8c1ba35c[0].r = var_peripheral_8c1ba358->r;
-    var_peripherals_8c1ba35c[0].l = var_peripheral_8c1ba358->l;
-    var_peripherals_8c1ba35c[0].x1 = var_peripheral_8c1ba358->x1;
-    var_peripherals_8c1ba35c[0].on = 0;
-    var_peripherals_8c1ba35c[0].press = 0;
+    var_peripherals_8c1ba35c.r = var_peripheral_8c1ba358->r;
+    var_peripherals_8c1ba35c.l = var_peripheral_8c1ba358->l;
+    var_peripherals_8c1ba35c.x1 = var_peripheral_8c1ba358->x1;
+    var_peripherals_8c1ba35c.on = 0;
+    var_peripherals_8c1ba35c.press = 0;
     var_activeCtrlType_8c157a70 = support;
 
     if (support == BT_CONTROLLER) {
         LOG_TRACE(("[INPUT] inputManualTask_8c012504: standard controller\n"));
         for (i = 0; i < 7; i++) {
             if (var_peripheral_8c1ba358->on & init_btnRemapManual_8c03be80[i].physical_0x00) {
-                var_peripherals_8c1ba35c[0].on |= init_btnRemapManual_8c03be80[i].logical_0x04;
+                var_peripherals_8c1ba35c.on |= init_btnRemapManual_8c03be80[i].logical_0x04;
             }
         }
         for (i = 0; i < 7; i++) {
             if (var_peripheral_8c1ba358->press & init_btnRemapManual_8c03be80[i].physical_0x00) {
-                var_peripherals_8c1ba35c[0].press |= init_btnRemapManual_8c03be80[i].logical_0x04;
+                var_peripherals_8c1ba35c.press |= init_btnRemapManual_8c03be80[i].logical_0x04;
             }
         }
         /* Sega's mandatory soft-reset combo. */
@@ -218,25 +218,25 @@ STATIC void inputManualTask_8c012504(void)
         LOG_TRACE(("[INPUT] inputManualTask_8c012504: racing wheel\n"));
         for (i = 0; i < 5; i++) {
             if (var_peripheral_8c1ba358->on & init_btnRemapWheelManual_8c03bef0[i].physical_0x00) {
-                var_peripherals_8c1ba35c[0].on |= init_btnRemapWheelManual_8c03bef0[i].logical_0x04;
+                var_peripherals_8c1ba35c.on |= init_btnRemapWheelManual_8c03bef0[i].logical_0x04;
             }
         }
         for (i = 0; i < 5; i++) {
             if (var_peripheral_8c1ba358->press & init_btnRemapWheelManual_8c03bef0[i].physical_0x00) {
-                var_peripherals_8c1ba35c[0].press |= init_btnRemapWheelManual_8c03bef0[i].logical_0x04;
+                var_peripherals_8c1ba35c.press |= init_btnRemapWheelManual_8c03bef0[i].logical_0x04;
             }
         }
         /* Forward/reverse selector: at a standstill with the brake past
            half, Y becomes the dpad press updateGearSelector_8c0242ce reads --
            Up to leave reverse, Down to enter it. */
-        if ((var_peripherals_8c1ba35c[0].press & PDD_DGT_TY) &&
+        if ((var_peripherals_8c1ba35c.press & PDD_DGT_TY) &&
             var_busState_8c1bb9d0.speed_0x27c == 0.0f &&
-            var_peripherals_8c1ba35c[0].l >= 0x81) {
+            var_peripherals_8c1ba35c.l >= 0x81) {
             LOG_DEBUG(("[INPUT] inputManualTask_8c012504: gear selector (gear %d)\n", var_busState_8c1bb9d0.gear_0x2f4));
             if (var_busState_8c1bb9d0.gear_0x2f4 == 5) {
-                var_peripherals_8c1ba35c[0].press ^= (PDD_DGT_TY | PDD_DGT_KU);
+                var_peripherals_8c1ba35c.press ^= (PDD_DGT_TY | PDD_DGT_KU);
             } else if (var_busState_8c1bb9d0.gear_0x2f4 == 0) {
-                var_peripherals_8c1ba35c[0].press ^= (PDD_DGT_TY | PDD_DGT_KD);
+                var_peripherals_8c1ba35c.press ^= (PDD_DGT_TY | PDD_DGT_KD);
             }
         } else {
             /* The wheel has no X/Y, so the combo is Start + A + B. */
@@ -275,30 +275,30 @@ STATIC void inputAutoTask_8c012718(void)
         (support != BT_CONTROLLER && support != BT_RACING)
     ) {
         LOG_TRACE(("[INPUT] inputAutoTask_8c012718: no supported controller on port 0\n"));
-        *var_peripherals_8c1ba35c = const_peripheralZero_8c033318;
+        var_peripherals_8c1ba35c = const_peripheralZero_8c033318;
         var_vibport_8c1ba354 = -1;
         var_activeCtrlType_8c157a70 = -1;
         VmGameUpdateLcd_8c01c910();
         return;
     }
 
-    var_peripherals_8c1ba35c[0].r = var_peripheral_8c1ba358->r;
-    var_peripherals_8c1ba35c[0].l = var_peripheral_8c1ba358->l;
-    var_peripherals_8c1ba35c[0].x1 = var_peripheral_8c1ba358->x1;
-    var_peripherals_8c1ba35c[0].on = 0;
-    var_peripherals_8c1ba35c[0].press = 0;
+    var_peripherals_8c1ba35c.r = var_peripheral_8c1ba358->r;
+    var_peripherals_8c1ba35c.l = var_peripheral_8c1ba358->l;
+    var_peripherals_8c1ba35c.x1 = var_peripheral_8c1ba358->x1;
+    var_peripherals_8c1ba35c.on = 0;
+    var_peripherals_8c1ba35c.press = 0;
     var_activeCtrlType_8c157a70 = support;
 
     if (support == BT_CONTROLLER) {
         LOG_TRACE(("[INPUT] inputAutoTask_8c012718: standard controller\n"));
         for (i = 0; i < 7; i++) {
             if (var_peripheral_8c1ba358->on & init_btnRemapAuto_8c03beb8[i].physical_0x00) {
-                var_peripherals_8c1ba35c[0].on |= init_btnRemapAuto_8c03beb8[i].logical_0x04;
+                var_peripherals_8c1ba35c.on |= init_btnRemapAuto_8c03beb8[i].logical_0x04;
             }
         }
         for (i = 0; i < 7; i++) {
             if (var_peripheral_8c1ba358->press & init_btnRemapAuto_8c03beb8[i].physical_0x00) {
-                var_peripherals_8c1ba35c[0].press |= init_btnRemapAuto_8c03beb8[i].logical_0x04;
+                var_peripherals_8c1ba35c.press |= init_btnRemapAuto_8c03beb8[i].logical_0x04;
             }
         }
         /* Sega's mandatory soft-reset combo. */
@@ -312,12 +312,12 @@ STATIC void inputAutoTask_8c012718(void)
         LOG_TRACE(("[INPUT] inputAutoTask_8c012718: racing wheel\n"));
         for (i = 0; i < 5; i++) {
             if (var_peripheral_8c1ba358->on & init_btnRemapWheelAuto_8c03bf18[i].physical_0x00) {
-                var_peripherals_8c1ba35c[0].on |= init_btnRemapWheelAuto_8c03bf18[i].logical_0x04;
+                var_peripherals_8c1ba35c.on |= init_btnRemapWheelAuto_8c03bf18[i].logical_0x04;
             }
         }
         for (i = 0; i < 5; i++) {
             if (var_peripheral_8c1ba358->press & init_btnRemapWheelAuto_8c03bf18[i].physical_0x00) {
-                var_peripherals_8c1ba35c[0].press |= init_btnRemapWheelAuto_8c03bf18[i].logical_0x04;
+                var_peripherals_8c1ba35c.press |= init_btnRemapWheelAuto_8c03bf18[i].logical_0x04;
             }
         }
         /* The wheel has no X/Y, so the combo is Start + A + B. */

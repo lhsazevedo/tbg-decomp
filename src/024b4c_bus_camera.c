@@ -199,7 +199,7 @@ void BusCameraUpdate_8c025078(void)
         }
     }
 
-    if ((var_peripherals_8c1ba35c[0].press & PDD_DGT_TY)
+    if ((var_peripherals_8c1ba35c.press & PDD_DGT_TY)
         && var_busState_8c1bb9d0.driveState_0x2b4 == 1
         && (var_cameraCueBusy_8c227dac == 0 || var_cameraMode_8c227d9c < BUS_CAMERA_THIRD_PERSON_NEAR)) {
         var_cameraMode_8c227d9c++;

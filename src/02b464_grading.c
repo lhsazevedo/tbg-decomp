@@ -685,14 +685,14 @@ STATIC void gradeFrame_8c02bcd8(void) {
 
     if (var_runState_8c2285c4.fullThrottleLatch_0x84 == 0) {
         if (var_runState_8c2285c4.firstUpshift_0x88 != 0) {
-            if (var_peripherals_8c1ba35c[0].r > 0xfe) {
+            if (var_peripherals_8c1ba35c.r > 0xfe) {
                 var_runState_8c2285c4.fullThrottleLatch_0x84 = 1;
                 var_runState_8c2285c4.fullThrottleFrames_0x8c = 0;
             }
             var_runState_8c2285c4.firstUpshift_0x88 = 0;
         }
     } else if (var_runState_8c2285c4.fullThrottleLatch_0x84 == 1) {
-        if (var_peripherals_8c1ba35c[0].r < 0xff) {
+        if (var_peripherals_8c1ba35c.r < 0xff) {
             var_runState_8c2285c4.fullThrottleLatch_0x84 = 0;
         } else {
             var_runState_8c2285c4.fullThrottleFrames_0x8c = var_runState_8c2285c4.fullThrottleFrames_0x8c + 1;

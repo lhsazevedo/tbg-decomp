@@ -130,9 +130,9 @@ STATIC void updateGearSelector_8c0242ce(void)
         return;
     }
 
-    if ((var_peripherals_8c1ba35c[0].press & PDD_DGT_KU) != 0) {
+    if ((var_peripherals_8c1ba35c.press & PDD_DGT_KU) != 0) {
         var_busState_8c1bb9d0.gear_0x2f4 = 0;
-    } else if ((var_peripherals_8c1ba35c[0].press & PDD_DGT_KD) != 0) {
+    } else if ((var_peripherals_8c1ba35c.press & PDD_DGT_KD) != 0) {
         var_busState_8c1bb9d0.gear_0x2f4 = 5;
     }
 }
@@ -147,7 +147,7 @@ STATIC void applyBraking_8c024530(void)
     int angle;
 
     prevDeadzone = var_progress_8c1ba1cc.brakeSensitivity_0xd1;
-    delta = (float)((int)var_peripherals_8c1ba35c[0].l - (int)prevDeadzone);
+    delta = (float)((int)var_peripherals_8c1ba35c.l - (int)prevDeadzone);
 
     brakeAmount = 0.002f + (var_busState_8c1bb9d0.speed_0x27c / 48.0f) *
         (delta / (255.0f - prevDeadzone)) * (delta / (255.0f - prevDeadzone));
@@ -182,7 +182,7 @@ STATIC void applyThrottle_8c024320(void)
     int step;
     int gear;
 
-    trigger = var_peripherals_8c1ba35c[0].r;
+    trigger = var_peripherals_8c1ba35c.r;
     deadzone = var_progress_8c1ba1cc.accelSensitivity_0xd0;
     delta = (float)((int)trigger - (int)deadzone);
     step = (int)((delta / (255.0f - deadzone)) * 16384.0f);
@@ -246,7 +246,7 @@ STATIC void applyBrakingSfx_8c024606(void)
     Uint16 trigger;
     Uint8 prevDeadzone;
 
-    trigger = var_peripherals_8c1ba35c[0].l;
+    trigger = var_peripherals_8c1ba35c.l;
     prevDeadzone = var_progress_8c1ba1cc.brakeSensitivity_0xd1;
 
     if (trigger > prevDeadzone) {
@@ -265,7 +265,7 @@ STATIC void applyBrakingSfx_8c024606(void)
 
 void BusInputUpdate_8c0246b2(void)
 {
-    const PDS_PERIPHERAL *pad = &var_peripherals_8c1ba35c[0];
+    const PDS_PERIPHERAL *pad = &var_peripherals_8c1ba35c;
     Uint16 brakeTrigger, throttleTrigger;
     Uint8 brakeDeadzone, throttleDeadzone;
     int mode;

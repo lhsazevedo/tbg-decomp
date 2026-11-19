@@ -149,7 +149,7 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
             break;
 
         case STATE_DESCRIPTION_VIEW:
-            if (var_peripherals_8c1ba35c[0].press & 0x4) {
+            if (var_peripherals_8c1ba35c.press & 0x4) {
                 if (var_menuState_8c1bc7a8.field_0x5c < var_menuState_8c1bc7a8.field_0x58) {
                     var_menuState_8c1bc7a8.field_0x5c++;
                 } else {
@@ -334,18 +334,18 @@ STATIC void lessonGuideTask_8c01e63c(Task *task)
             break;
 
         case GUIDE_STATE_VIEW:
-            if (var_peripherals_8c1ba35c[0].press & 0x4) {
+            if (var_peripherals_8c1ba35c.press & 0x4) {
                 var_menuState_8c1bc7a8.state_0x18 = GUIDE_STATE_FADE_OUT_TO_DESCRIPTION;
                 SndStartAdxFadeOut_8c010bae(0);
                 SndStartAdxFadeOut_8c010bae(1);
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
                 RenderStartFadeOut_8c022b60(10);
-            } else if (var_peripherals_8c1ba35c[0].press & 0x2) {
+            } else if (var_peripherals_8c1ba35c.press & 0x2) {
                 var_menuState_8c1bc7a8.state_0x18 = GUIDE_STATE_FADE_OUT_TO_MENU;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
                 RenderStartFadeOut_8c022b60(10);
-            } else if (!(var_peripherals_8c1ba35c[0].press & 0x10)) {
-                if (var_peripherals_8c1ba35c[0].press & 0x20) {
+            } else if (!(var_peripherals_8c1ba35c.press & 0x10)) {
+                if (var_peripherals_8c1ba35c.press & 0x20) {
                     if (var_menuState_8c1bc7a8.cursorRow_0x40 + 3 < (signed char)init_lessonGuideRows_8c0451ec[var_practiceLesson_8c22640c])
                         var_menuState_8c1bc7a8.cursorRow_0x40++;
                     else
@@ -360,11 +360,11 @@ STATIC void lessonGuideTask_8c01e63c(Task *task)
             break;
 
         case GUIDE_STATE_VIEW_END:
-            if (var_peripherals_8c1ba35c[0].press & 0x4) {
+            if (var_peripherals_8c1ba35c.press & 0x4) {
                 var_menuState_8c1bc7a8.state_0x18 = GUIDE_STATE_FADE_OUT_TO_MENU;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
                 RenderStartFadeOut_8c022b60(10);
-            } else if (var_peripherals_8c1ba35c[0].press & 0x10) {
+            } else if (var_peripherals_8c1ba35c.press & 0x10) {
                 var_menuState_8c1bc7a8.state_0x18 = GUIDE_STATE_VIEW;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             }
@@ -584,26 +584,26 @@ STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
             break;
 
         case LESSON_STATE_MENU:
-            if ((var_peripherals_8c1ba35c[0].press & 4) != 0) {
+            if ((var_peripherals_8c1ba35c.press & 4) != 0) {
                 var_menuState_8c1bc7a8.state_0x18 = LESSON_STATE_SELECT_FADE_OUT;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
                 RenderStartFadeOut_8c022b60(10);
             }
-            else if ((var_peripherals_8c1ba35c[0].press & 2) != 0) {
+            else if ((var_peripherals_8c1ba35c.press & 2) != 0) {
                 var_menuState_8c1bc7a8.subState_0x1c = var_menuState_8c1bc7a8.state_0x18;
                 var_menuState_8c1bc7a8.state_0x18 = LESSON_STATE_QUIT_PROMPT;
                 var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
                 var_menuTextboxCharLimit_8c225fb8 = MessageBoxSetText_8c02aefc(const_confirmQuitMsg_8c038988);
             }
-            else if ((var_peripherals_8c1ba35c[0].press & 0x10) != 0) {
+            else if ((var_peripherals_8c1ba35c.press & 0x10) != 0) {
                 if (var_menuState_8c1bc7a8.selected_0x38 != 0) {
                     var_menuState_8c1bc7a8.selected_0x38--;
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
                     MessageBoxSetText_8c02aefc(const_emptyMsg_8c038984);
                 }
             }
-            else if ((var_peripherals_8c1ba35c[0].press & 0x20) != 0) {
+            else if ((var_peripherals_8c1ba35c.press & 0x20) != 0) {
                 var_menuState_8c1bc7a8.selected_0x38++;
                 MessageBoxSetText_8c02aefc(const_emptyMsg_8c038984);
                 if (var_menuState_8c1bc7a8.selected_0x38 > 10) {
@@ -615,14 +615,14 @@ STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
             break;
 
         case LESSON_STATE_QUIT_ROW:
-            if ((var_peripherals_8c1ba35c[0].press & 4) != 0) {
+            if ((var_peripherals_8c1ba35c.press & 4) != 0) {
                 var_menuState_8c1bc7a8.subState_0x1c = var_menuState_8c1bc7a8.state_0x18;
                 var_menuState_8c1bc7a8.state_0x18 = LESSON_STATE_QUIT_PROMPT;
                 var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
                 var_menuTextboxCharLimit_8c225fb8 = MessageBoxSetText_8c02aefc(const_confirmQuitMsg_8c038988);
             }
-            else if ((var_peripherals_8c1ba35c[0].press & 0x10) != 0) {
+            else if ((var_peripherals_8c1ba35c.press & 0x10) != 0) {
                 var_menuState_8c1bc7a8.selected_0x38--;
                 var_menuState_8c1bc7a8.state_0x18 = LESSON_STATE_MENU;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);

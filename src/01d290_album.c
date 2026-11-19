@@ -108,7 +108,7 @@ STATIC void drawGrid_8c01d290(void)
 STATIC void albumMenuTask_8c01d300(Task *task, void *state)
 {
     int slot = var_menuState_8c1bc7a8.selected_0x38;
-    int press = var_peripherals_8c1ba35c[0].press;
+    int press = var_peripherals_8c1ba35c.press;
 
     switch (var_menuState_8c1bc7a8.state_0x18) {
         case ALBUM_STATE_INIT: {

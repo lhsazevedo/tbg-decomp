@@ -183,11 +183,11 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
 
     case SAVE_STATE_TOP_MENU:
         PromptHandleMultiple_8c016c58(&var_menuState_8c1bc7a8.selected_0x38, 4);
-        if ((var_peripherals_8c1ba35c[0].press & (PDD_DGT_KR | PDD_DGT_KL)) != 0) {
+        if ((var_peripherals_8c1ba35c.press & (PDD_DGT_KR | PDD_DGT_KL)) != 0) {
             MessageBoxSetText_8c02aefc("");
         }
-        if ((var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) == 0) {
-            if ((var_peripherals_8c1ba35c[0].press & PDD_DGT_TB) == 0) {
+        if ((var_peripherals_8c1ba35c.press & PDD_DGT_TA) == 0) {
+            if ((var_peripherals_8c1ba35c.press & PDD_DGT_TB) == 0) {
                 break;
             }
             var_menuState_8c1bc7a8.state_0x18 = SAVE_STATE_EXIT_TO_COURSE;
@@ -334,7 +334,7 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
         break;
 
     case SAVE_STATE_LOAD_FAILED:
-        if ((var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) != 0) {
+        if ((var_peripherals_8c1ba35c.press & PDD_DGT_TA) != 0) {
             ReplayMenuFreeSessionAssets_8c016182();
             TitleStart_8c015fd6(0);
             return;

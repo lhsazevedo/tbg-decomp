@@ -484,7 +484,7 @@ STATIC void drawFileSelect_8c018d46(void)
 
 STATIC void fileSelectTask_8c018e7e(Task *task)
 {
-    unsigned int press = var_peripherals_8c1ba35c[0].press;
+    unsigned int press = var_peripherals_8c1ba35c.press;
     int i;
 
     switch (var_menuState_8c1bc7a8.state_0x18) {

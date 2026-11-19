@@ -77,7 +77,7 @@ void BusTask_8c022bdc(Task *task, void *state)
     } else if (var_busState_8c1bb9d0.driveState_0x2b4 == 1) {
         /* A, or a scripted request, closes the doors. */
         if (var_busState_8c1bb9d0.doorState_0x3c0 == 2) {
-            if ((var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) != 0) {
+            if ((var_peripherals_8c1ba35c.press & PDD_DGT_TA) != 0) {
                 var_busState_8c1bb9d0.doorRequest_0x3c4 = 1;
             }
             if (var_busState_8c1bb9d0.doorRequest_0x3c4 != 0) {
@@ -96,7 +96,7 @@ void BusTask_8c022bdc(Task *task, void *state)
 
         /* The first A press of a drive requests the stop announcement. */
         if (var_driveCueState_8c2264b8.announceRequested_0x0c == 0 &&
-            (var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) != 0) {
+            (var_peripherals_8c1ba35c.press & PDD_DGT_TA) != 0) {
             var_driveCueState_8c2264b8.announceRequested_0x0c = 1;
         }
 

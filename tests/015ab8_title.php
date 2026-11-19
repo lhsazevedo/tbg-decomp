@@ -1053,7 +1053,7 @@ return new class extends TestCase {
     private function resolveImports() {
         $this->setSize('_SpriteDraw_8c014f54', 4);
         // sizeof PERIPHERAL = 52
-        $this->setSize('_var_peripherals_8c1ba35c', 52 * 2);
+        $this->setSize('_var_peripherals_8c1ba35c', 52);
         $this->setSize('_var_midiHandles_8c0fcd28', 0x8);
         $this->setSize('_var_isFading_8c226568', 4);
 

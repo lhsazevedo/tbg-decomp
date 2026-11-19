@@ -153,7 +153,7 @@ return new class extends TestCase {
         $this->setSize('_init_adxPlaying_8c03bd80', 4);
         $this->setSize('_init_soundOk_8c03bd84', 4);
         $this->setSize('_var_isFading_8c226568', 4);
-        $this->setSize('_var_peripherals_8c1ba35c', 0x68);
+        $this->setSize('_var_peripherals_8c1ba35c', 0x34);
         $this->setSize('_var_midiHandles_8c0fcd28', 4);
 
         $this->initUint32($this->addressOf('_var_peripherals_8c1ba35c') + 0x10, $press);

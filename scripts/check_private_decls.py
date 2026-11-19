@@ -94,6 +94,9 @@ KEEP_PUBLIC = {
     "var_segmentHasStop_8c2286a4",
     # SHC changes the data layout otherwise
     "var_passengerActed_8c228958",
+    # unreferenced tail after var_peripherals_8c1ba35c; SHC changes the data
+    # layout otherwise
+    "var_8c1ba390",
 }
 
 # SDK-mirrored / infra names (scif_*, BupExit, main, serialprintf, ...) whose

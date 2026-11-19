@@ -504,7 +504,7 @@ STATIC void enterPage_8c01cbec(void)
 
 STATIC void menuTask_8c01ccec(Task *task, void *state)
 {
-    int press = var_peripherals_8c1ba35c[0].press;
+    int press = var_peripherals_8c1ba35c.press;
 
     switch (var_menuState_8c1bc7a8.state_0x18) {
         case STATE_INIT:

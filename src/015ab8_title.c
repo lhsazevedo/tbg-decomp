@@ -75,10 +75,10 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
 
     if (var_menuState_8c1bc7a8.state_0x18 >= TITLE_STATE_0X0B_BUS_SLIDE
         && var_menuState_8c1bc7a8.state_0x18 <= TITLE_STATE_0X0C_FLAG_REVEAL) {
-            if (var_peripherals_8c1ba35c[0].press & PDD_DGT_ST) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_ST) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
 
-                var_peripherals_8c1ba35c[0].press = 0;
+                var_peripherals_8c1ba35c.press = 0;
                 var_menuState_8c1bc7a8.state_0x18 = TITLE_STATE_0X0E_PRESS_START;
                 LOG_DEBUG(("[TITLE] State changed: 0X0E_PRESS_START\n"));
                 var_isFading_8c226568 = FALSE;
@@ -208,7 +208,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
 
         case TITLE_STATE_0X08_VMU_WARNING: {
             if (
-                var_peripherals_8c1ba35c[0].press & (PDD_DGT_TA | PDD_DGT_ST)
+                var_peripherals_8c1ba35c.press & (PDD_DGT_TA | PDD_DGT_ST)
                 || VmSelectUpdateAllStatus_8c019550(init_saveNames_8c044d50, 3)
             ) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
@@ -312,7 +312,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
         }
 
         case TITLE_STATE_0X0E_PRESS_START: {
-            if (var_peripherals_8c1ba35c[0].press & PDD_DGT_ST) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_ST) {
                 SndStartAdxFadeOut_8c010bae(0);
                 SndStartAdxFadeOut_8c010bae(1);
 

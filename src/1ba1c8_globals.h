@@ -311,7 +311,8 @@ extern int var_selectedVm_8c1ba34c;
 extern int var_saveSlot_8c1ba350;        // index into init_saveNames_8c044d50
 extern Uint32 var_vibport_8c1ba354;
 extern PDS_PERIPHERAL *var_peripheral_8c1ba358;
-extern PDS_PERIPHERAL var_peripherals_8c1ba35c[2];
+extern PDS_PERIPHERAL var_peripherals_8c1ba35c;
+extern PDS_PERIPHERAL var_8c1ba390;
 extern int* var_demoBuf_8c1ba3c4;
 extern Task var_tasks_8c1ba3c8[];
 extern Task var_tasks_8c1ba5e8[];

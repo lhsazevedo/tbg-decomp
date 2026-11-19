@@ -82,7 +82,7 @@ STATIC void drawPrompt_8c01d864(void)
 
 STATIC void resultsTask_8c01d8e0(void)
 {
-    Bool pressedA = var_peripherals_8c1ba35c[0].press & PDD_DGT_TA;
+    Bool pressedA = var_peripherals_8c1ba35c.press & PDD_DGT_TA;
 
     switch (var_menuState_8c1bc7a8.state_0x18) {
     case 0:

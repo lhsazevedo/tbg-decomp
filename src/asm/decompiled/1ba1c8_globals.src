@@ -78,6 +78,7 @@
                                                 ; 024280
                                                 ; 024b4c
                                                 ; 02b464
+          .EXPORT     _var_8c1ba390
           .EXPORT     _var_demoBuf_8c1ba3c4 ; 0129cc_game
                                             ; 014f54_text
                                             ; 01614c_replay_menu
@@ -386,7 +387,9 @@ _var_vibport_8c1ba354:
 _var_peripheral_8c1ba358:
           .RES.B      4
 _var_peripherals_8c1ba35c:
-          .RES.B      104
+          .RES.B      52
+_var_8c1ba390:
+          .RES.B      52
 _var_demoBuf_8c1ba3c4:
           .RES.B      4
 _var_tasks_8c1ba3c8:

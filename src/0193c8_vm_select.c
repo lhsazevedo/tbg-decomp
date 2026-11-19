@@ -463,32 +463,32 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                 for (slot = 0; !var_vmuStatus_8c226048[slot]; slot++);
             } else {
                 if (slot < 4) {
-                    if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KL) {
+                    if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
                         do {
                             if (--slot < 0) slot = 3;
                         } while (!var_vmuStatus_8c226048[slot]);
                     }
-                    else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KR) {
+                    else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
                         do {
                             if (++slot > 3) slot = 0;
                         } while (!var_vmuStatus_8c226048[slot]);
                     }
-                    else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KD) {
+                    else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
                         for (slot += 4; !var_vmuStatus_8c226048[slot]; slot++);
                     }
                 }
                 else {
-                    if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KL) {
+                    if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
                         do {
                             if (--slot < 4) slot = 8; 
                         } while (!var_vmuStatus_8c226048[slot]);
                     }
-                    else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KR) {
+                    else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
                         do {
                             if (++slot > 8) slot = 8;
                         } while (!var_vmuStatus_8c226048[slot]);
                     }
-                    else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KU) {
+                    else if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
                         int i;
                         for (i = 0; !var_vmuStatus_8c226048[i]; i++);
 
@@ -510,7 +510,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                 }
 
                 if (slot == var_menuState_8c1bc7a8.selected_0x38
-                    && (var_peripherals_8c1ba35c[0].press & PDD_DGT_TA))
+                    && (var_peripherals_8c1ba35c.press & PDD_DGT_TA))
                 {
                     int status = var_vmuStatus_8c226048[slot];
                     if (

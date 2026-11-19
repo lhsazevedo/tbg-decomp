@@ -222,7 +222,7 @@ STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
             /* selected slot vanished: snap forward to first present slot */
             for (selectedVmu = 0; var_vmuStatus_8c226048[selectedVmu] == VMU_STATUS_NOT_CONNECTED; selectedVmu++) {
             }
-        } else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KU) {
+        } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
             do {                                 /* prev present slot, wrapping */
                 selectedVmu--;
                 if (var_vmuStatus_8c226048[selectedVmu] != VMU_STATUS_NOT_CONNECTED) break;
@@ -231,7 +231,7 @@ STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
                 for (selectedVmu = 8; var_vmuStatus_8c226048[selectedVmu] == VMU_STATUS_NOT_CONNECTED; selectedVmu--) {
                 }
             }
-        } else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KD) {
+        } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
             do {                                 /* next present slot, wrapping */
                 selectedVmu++;
                 if (var_vmuStatus_8c226048[selectedVmu] != VMU_STATUS_NOT_CONNECTED) break;
@@ -240,7 +240,7 @@ STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
                 for (selectedVmu = 0; var_vmuStatus_8c226048[selectedVmu] == VMU_STATUS_NOT_CONNECTED; selectedVmu++) {
                 }
             }
-        } else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) {
+        } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             if (selectedVmu == 8) {
                 state->state_0x00 = REPLAY_SAVE_MENU_NO_SAVING; /* the "NO SAVING" slot */
             } else {
@@ -267,10 +267,10 @@ STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
         }
         break;
     case REPLAY_SAVE_MENU_CONFIRM:
-        if (var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) {
+        if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             state->state_0x00 = REPLAY_SAVE_MENU_EXIT;
             var_selectedVm_8c1ba34c = state->port_0x08;
-        } else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_TB) {
+        } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
             state->state_0x00 = REPLAY_SAVE_MENU_SELECT;
             state->selectedVmu_0x04 = 0;
             if (state->bupInfo_0x10->Work != NULL) {
@@ -283,24 +283,24 @@ STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
         }
         break;
     case REPLAY_SAVE_MENU_NO_SAVING:
-        if (var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) {
+        if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             state->state_0x00 = REPLAY_SAVE_MENU_EXIT;
             var_selectedVm_8c1ba34c = -1;        /* -1: no drive */
-        } else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_TB) {
+        } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
             state->state_0x00 = REPLAY_SAVE_MENU_SELECT;
             state->selectedVmu_0x04 = 0;
         }
         njPrintC(NJM_LOCATION(10, 10), "NO SAVING OK?");
         break;
     case REPLAY_SAVE_MENU_UNFORMATTED:
-        if (var_peripherals_8c1ba35c[0].press & (PDD_DGT_TA | PDD_DGT_TB)) {
+        if (var_peripherals_8c1ba35c.press & (PDD_DGT_TA | PDD_DGT_TB)) {
             state->state_0x00 = REPLAY_SAVE_MENU_SELECT;
             state->selectedVmu_0x04 = 0;
         }
         njPrintC(NJM_LOCATION(10, 10), "MEMORY_CARD IS UNFORMAT");
         break;
     case REPLAY_SAVE_MENU_NO_SPACE:
-        if (var_peripherals_8c1ba35c[0].press & (PDD_DGT_TA | PDD_DGT_TB)) {
+        if (var_peripherals_8c1ba35c.press & (PDD_DGT_TA | PDD_DGT_TB)) {
             state->state_0x00 = REPLAY_SAVE_MENU_SELECT;
             state->selectedVmu_0x04 = 0;
         }
@@ -340,7 +340,7 @@ STATIC void listMenuTask_8c01666a(Task *task)
 
     cursor = task->field_0x08;
 
-    if (var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) {
+    if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
         TaskUninstall_8c014b66(task);
         var_replayMenuCourseSel_8c1bc824 = &init_replayMenuEntries_8c04429c[cursor].courseSel_0x08;
         init_replayMenuEntries_8c04429c[cursor].func_0x04();
@@ -351,12 +351,12 @@ STATIC void listMenuTask_8c01666a(Task *task)
         njPrintC(NJM_LOCATION(0xc, 8 + count), init_replayMenuEntries_8c04429c[count].name_0x00);
     }
 
-    if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KU) {
+    if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
         cursor--;
         if (cursor < 0) {
             cursor = count - 1;
         }
-    } else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KD) {
+    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
         cursor++;
         if (cursor >= count) {
             cursor = 0;
@@ -391,10 +391,10 @@ void ReplayMenuResetDemoCursor_8c016770(void)
 void ReplayMenuDemoRecordTask_8c01677e(Task *task, void *state)
 {
     if (var_busState_8c1bb9d0.driveState_0x2b4 > 0 && var_demoCursor_8c225fa8 < &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY]) {
-        var_demoCursor_8c225fa8->on = var_peripherals_8c1ba35c[0].on != 0;
-        var_demoCursor_8c225fa8->x1 = (Sint8)var_peripherals_8c1ba35c[0].x1;
-        var_demoCursor_8c225fa8->r = (Uint8)var_peripherals_8c1ba35c[0].r;
-        var_demoCursor_8c225fa8->l = (Uint8)var_peripherals_8c1ba35c[0].l;
+        var_demoCursor_8c225fa8->on = var_peripherals_8c1ba35c.on != 0;
+        var_demoCursor_8c225fa8->x1 = (Sint8)var_peripherals_8c1ba35c.x1;
+        var_demoCursor_8c225fa8->r = (Uint8)var_peripherals_8c1ba35c.r;
+        var_demoCursor_8c225fa8->l = (Uint8)var_peripherals_8c1ba35c.l;
         var_demoCursor_8c225fa8++;
     }
 }
@@ -598,12 +598,12 @@ void ReplayMenuDemoPlayTask_8c016bf4()
 
     if ((var_busState_8c1bb9d0.driveState_0x2b4 > 0) && (var_demoCursor_8c225fa8 < &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY])) {
         on = var_demoCursor_8c225fa8->on;
-        var_peripherals_8c1ba35c[0].on = on;
-        var_peripherals_8c1ba35c[0].press = on & (var_demoPrevOn_8c225fac ^ on);
-        var_demoPrevOn_8c225fac = var_peripherals_8c1ba35c[0].on;
-        var_peripherals_8c1ba35c[0].x1 = var_demoCursor_8c225fa8->x1;
-        var_peripherals_8c1ba35c[0].r = var_demoCursor_8c225fa8->r;
-        var_peripherals_8c1ba35c[0].l = var_demoCursor_8c225fa8->l;
+        var_peripherals_8c1ba35c.on = on;
+        var_peripherals_8c1ba35c.press = on & (var_demoPrevOn_8c225fac ^ on);
+        var_demoPrevOn_8c225fac = var_peripherals_8c1ba35c.on;
+        var_peripherals_8c1ba35c.x1 = var_demoCursor_8c225fa8->x1;
+        var_peripherals_8c1ba35c.r = var_demoCursor_8c225fa8->r;
+        var_peripherals_8c1ba35c.l = var_demoCursor_8c225fa8->l;
         var_demoCursor_8c225fa8++;
     }
 }

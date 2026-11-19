@@ -306,7 +306,7 @@ STATIC void instructorDialogTask_8c016f98(InstructorDialogTask *task, Instructor
         }
 
         case 1: {
-            if (var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 state->charRevealTimer_0x10 = 99;
                 state->state_0x00 = 2;
                 SndStopAdx_8c010ca6(1);
@@ -326,7 +326,7 @@ STATIC void instructorDialogTask_8c016f98(InstructorDialogTask *task, Instructor
         }
 
         case 2: {
-            if (!(var_peripherals_8c1ba35c[0].on & PDD_DGT_TA)) {
+            if (!(var_peripherals_8c1ba35c.on & PDD_DGT_TA)) {
                 state->state_0x00 = 1;
                 break;
             }
@@ -340,7 +340,7 @@ STATIC void instructorDialogTask_8c016f98(InstructorDialogTask *task, Instructor
         }
 
         case 3: {
-            if (var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 state->dialog_0x04++;
                 state->state_0x00 = 0;
             }
@@ -389,7 +389,7 @@ STATIC void swapDialogMessageBox_8c017108(int sequence)
 
 STATIC void handleCourseMenuInput_8c017126()
 {
-    if (var_peripherals_8c1ba35c[0].press & PDD_DGT_TA) {
+    if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
         if (
             init_courseMenuButtons_8c04442c[
                 var_menuState_8c1bc7a8.cursorCol_0x3c
@@ -408,7 +408,7 @@ STATIC void handleCourseMenuInput_8c017126()
         }
     }
 
-    if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KU) {
+    if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
         do {
             if (--var_menuState_8c1bc7a8.cursorRow_0x40 < 0) {
                 var_menuState_8c1bc7a8.cursorRow_0x40 = 2;
@@ -422,7 +422,7 @@ STATIC void handleCourseMenuInput_8c017126()
         if (startCursorMove_8c016dc6()) {
             CHANGE_STATE(COURSE_MENU_STATE_ANIMATING);
         }
-    } else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KD) {
+    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
         do {
             if (++var_menuState_8c1bc7a8.cursorRow_0x40 > 2) {
                 var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
@@ -436,7 +436,7 @@ STATIC void handleCourseMenuInput_8c017126()
         if (startCursorMove_8c016dc6()) {
             CHANGE_STATE(COURSE_MENU_STATE_ANIMATING);
         }
-    } else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KL) {
+    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
         do {
             if (--var_menuState_8c1bc7a8.cursorCol_0x3c < 0) {
                 var_menuState_8c1bc7a8.cursorCol_0x3c = 4;
@@ -450,7 +450,7 @@ STATIC void handleCourseMenuInput_8c017126()
         if (startCursorMove_8c016dc6()) {
             CHANGE_STATE(COURSE_MENU_STATE_ANIMATING);
         }
-    } else if (var_peripherals_8c1ba35c[0].press & PDD_DGT_KR) {
+    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
         do {
             if (++var_menuState_8c1bc7a8.cursorCol_0x3c > 4) {
                 var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
