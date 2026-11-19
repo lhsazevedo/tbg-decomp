@@ -442,22 +442,21 @@ STATIC int soundTestFieldRead_8c01a904(int *digits, int count)
  * leaves the field and stops its playback. */
 STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
 {
-    unsigned int press = var_peripherals_8c1ba35c.press;
     int i;
 
-    if (press & PDD_DGT_KL) {
+    if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
         if (var_menuState_8c1bc7a8.cursorCol_0x3c < count - 1) {
             var_menuState_8c1bc7a8.cursorCol_0x3c += 1;
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
         }
-    } else if (press & PDD_DGT_KR) {
+    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
         if (var_menuState_8c1bc7a8.cursorCol_0x3c > 0) {
             var_menuState_8c1bc7a8.cursorCol_0x3c -= 1;
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
         }
     }
 
-    if (press & PDD_DGT_KU) {
+    if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
         for (i = var_menuState_8c1bc7a8.cursorCol_0x3c; i < count; i++) {
             int v = digits[i] + 1;
             digits[i] = v;
@@ -471,7 +470,7 @@ STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
                 digits[i] = 0;
             }
         }
-    } else if (press & PDD_DGT_KD) {
+    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
         for (i = var_menuState_8c1bc7a8.cursorCol_0x3c; i < count; i++) {
             int v = digits[i] - 1;
             digits[i] = v;
@@ -488,7 +487,7 @@ STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
         }
     }
 
-    if (!(press & PDD_DGT_TB)) {
+    if (!(var_peripherals_8c1ba35c.press & PDD_DGT_TB)) {
         return;
     }
     if (var_menuState_8c1bc7a8.state_0x18 == 6) {

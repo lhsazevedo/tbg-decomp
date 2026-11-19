@@ -504,8 +504,6 @@ STATIC void enterPage_8c01cbec(void)
 
 STATIC void menuTask_8c01ccec(Task *task, void *state)
 {
-    int press = var_peripherals_8c1ba35c.press;
-
     switch (var_menuState_8c1bc7a8.state_0x18) {
         case STATE_INIT:
             if (RouteGetLatch_8c01432a())
@@ -525,13 +523,13 @@ STATIC void menuTask_8c01ccec(Task *task, void *state)
             Bool moved = FALSE;
 
             /* 5 full rows of 10, plus a 5-wide row 5 -- 55 slots. */
-            if (press & PDD_DGT_KU) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
                 if (--var_menuState_8c1bc7a8.cursorRow_0x40 < 0) {
                     var_menuState_8c1bc7a8.cursorRow_0x40 =
                         (var_menuState_8c1bc7a8.cursorCol_0x3c < 5) ? 5 : 4;
                 }
                 moved = TRUE;
-            } else if (press & PDD_DGT_KD) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
                 ++var_menuState_8c1bc7a8.cursorRow_0x40;
                 if ((var_menuState_8c1bc7a8.cursorCol_0x3c < 5 &&
                      var_menuState_8c1bc7a8.cursorRow_0x40 > 5) ||
@@ -540,13 +538,13 @@ STATIC void menuTask_8c01ccec(Task *task, void *state)
                     var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
                 }
                 moved = TRUE;
-            } else if (press & PDD_DGT_KL) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
                 if (--var_menuState_8c1bc7a8.cursorCol_0x3c < 0) {
                     var_menuState_8c1bc7a8.cursorCol_0x3c =
                         (var_menuState_8c1bc7a8.cursorRow_0x40 < 5) ? 9 : 4;
                 }
                 moved = TRUE;
-            } else if (press & PDD_DGT_KR) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
                 ++var_menuState_8c1bc7a8.cursorCol_0x3c;
                 if ((var_menuState_8c1bc7a8.cursorRow_0x40 < 5 &&
                      var_menuState_8c1bc7a8.cursorCol_0x3c > 9) ||
@@ -571,13 +569,13 @@ STATIC void menuTask_8c01ccec(Task *task, void *state)
                     (var_menuState_8c1bc7a8.pos.cursor.cursorTarget_0x28.y
                         - var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.y) / 6.0f;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-            } else if (press & PDD_DGT_TA) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 var_menuState_8c1bc7a8.state_0x18 =
                     STATE_CONFIRM_FADE_OUT;
                 var_menuState_8c1bc7a8.selected_0x38 = PAGE_OPTION_NEXT;
                 RenderStartFadeOut_8c022b60(10);
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 7, 0);
-            } else if (press & PDD_DGT_TB) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
                 var_menuState_8c1bc7a8.state_0x18 =
                     STATE_EXIT_TO_COURSE_MENU;
                 RenderStartFadeOut_8c022b60(10);
@@ -629,7 +627,7 @@ STATIC void menuTask_8c01ccec(Task *task, void *state)
         case STATE_PAGE_VIEW:
             PromptHandleMultiple_8c016c58(&var_menuState_8c1bc7a8.selected_0x38, 5);
 
-            if (press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 if (var_menuState_8c1bc7a8.selected_0x38 < PAGE_OPTION_EXIT) {
                     var_menuState_8c1bc7a8.state_0x18 =
                         STATE_PAGE_EXIT_FADE_OUT;
@@ -638,7 +636,7 @@ STATIC void menuTask_8c01ccec(Task *task, void *state)
                         STATE_GRID_FADE_OUT;
                 }
                 RenderStartFadeOut_8c022b60(10);
-            } else if (press & PDD_DGT_TB) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
                 var_menuState_8c1bc7a8.state_0x18 =
                     STATE_GRID_FADE_OUT;
                 RenderStartFadeOut_8c022b60(10);
