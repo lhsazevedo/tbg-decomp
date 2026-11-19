@@ -252,7 +252,7 @@ STATIC DemoEntry init_demos_8c044154[20] = {
  * ====================
  */
 
-STATIC Uint16 getGlyphIndex_8c015034(Uint16 character_code)
+STATIC int getGlyphIndex_8c015034(Uint16 character_code)
 {
     static const Uint16 font_section_offsets[40] = {
         0x0000, /* Special characters */
