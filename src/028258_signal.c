@@ -34,12 +34,14 @@ STATIC int var_crossingOccupiedFlags_8c22802c[128];
 
 STATIC void headTask_8c028258(Task *task, TrafficSignal *obj)
 {
+    float busX, busZ;
     float dx, dz;
     float dist;
 
     if (++obj->counter_0x04 >= obj->durations_0x08[obj->frame_0x0c]) {
         obj->counter_0x04 = 0;
-        if (++obj->frame_0x0c > 2) {
+        obj->frame_0x0c++;
+        if (obj->frame_0x0c > 2) {
             obj->frame_0x0c = 0;
         }
         var_trafficSignalFrames_8c227e24[obj->id_0x00] = obj->frame_0x0c;
@@ -47,10 +49,12 @@ STATIC void headTask_8c028258(Task *task, TrafficSignal *obj)
 
     obj->drawB_0xcc = 0;
     obj->drawA_0xc8 = 0;
+    busX = var_busState_8c1bb9d0.posX_0x2fc;
+    busZ = var_busState_8c1bb9d0.posZ_0x304;
 
     if (obj->posA_0x1c.x != 0.0f) {
-        dx = var_busState_8c1bb9d0.posX_0x2fc - obj->posA_0x1c.x;
-        dz = var_busState_8c1bb9d0.posZ_0x304 - obj->posA_0x1c.z;
+        dx = busX - obj->posA_0x1c.x;
+        dz = busZ - obj->posA_0x1c.z;
         dist = njSqrt(dx * dx + dz * dz);
         if (dist < 200.0f) {
             RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, BusDrawSignal_8c0281ac, (int)obj, (int)&obj->mtxA_0x34);
@@ -59,8 +63,8 @@ STATIC void headTask_8c028258(Task *task, TrafficSignal *obj)
     }
 
     if (obj->posB_0x28.x != 0.0f) {
-        dx = var_busState_8c1bb9d0.posX_0x2fc - obj->posB_0x28.x;
-        dz = var_busState_8c1bb9d0.posZ_0x304 - obj->posB_0x28.z;
+        dx = busX - obj->posB_0x28.x;
+        dz = busZ - obj->posB_0x28.z;
         dist = njSqrt(dx * dx + dz * dz);
         if (dist < 200.0f) {
             RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, BusDrawSignal_8c0281ac, (int)obj, (int)&obj->mtxB_0x74);
@@ -73,14 +77,16 @@ STATIC void attachmentTask_8c02833c(Task *task, TrafficSignal *obj)
 {
     TrafficSignal *linked = obj->attachedTo_0xd0;
 
-    if (linked->frame_0x0c != 0) {
-        obj->frame_0x0c = 1;
-        obj->drawA_0xc8 = 0;
-    } else if (linked->counter_0x04 <= obj->counter_0x04) {
-        obj->frame_0x0c = 1;
-        obj->drawA_0xc8 = 1;
+    if (linked->frame_0x0c == 0) {
+        if (obj->counter_0x04 < linked->counter_0x04) {
+            obj->frame_0x0c = 0;
+            obj->drawA_0xc8 = 0;
+        } else {
+            obj->frame_0x0c = 1;
+            obj->drawA_0xc8 = 1;
+        }
     } else {
-        obj->frame_0x0c = 0;
+        obj->frame_0x0c = 1;
         obj->drawA_0xc8 = 0;
     }
 
@@ -133,7 +139,6 @@ void SignalInit_8c02845a(void)
     TrafficSignal *state;
     Task *slot;
     TrafficSignal *linked;
-    NJS_OBJECT *frame;
 
     maxId = 0;
     for (def = var_currentCourse_8c1bb868.macSignal_0x38; def->type_0x00 != 0; def++) {
@@ -166,10 +171,6 @@ void SignalInit_8c02845a(void)
     var_trafficSignalTasks_8c227e20 = syMalloc((count + 1) * 0x20);
     TaskInitGroup_8c014a9c(var_trafficSignalTasks_8c227e20, count);
 
-    /* Carried across both loops: if the link search below finds no match, the
-     * type 2/3/4 branch still writes through whatever it last pointed at. */
-    linked = (TrafficSignal *)&var_groundQueryPoint_8c1bc460;
-
     for (def = var_currentCourse_8c1bb868.macSignal_0x38; def->type_0x00 != 0; def++) {
         if (var_trafficSignalFrames_8c227e24[def->id_0x04] == 0 || def->type_0x00 != 1) {
             continue;
@@ -182,12 +183,11 @@ void SignalInit_8c02845a(void)
         state->durations_0x08 = def->durations_0x2c;
         state->posA_0x1c = def->posA_0x10;
         state->posB_0x28 = def->posB_0x20;
-        state->tlist_0xb4 = (NJS_TEXLIST *)((int *)var_routeModels_8c1bc3ec)[0];
-        state->model_0xb8 = (NJS_OBJECT *)((int *)var_routeModels_8c1bc3ec)[1];
-        frame = state->model_0xb8->child;
-        state->lamps_0x10[0] = frame;
-        state->lamps_0x10[1] = frame->sibling;
-        state->lamps_0x10[2] = frame->sibling->sibling;
+        state->tlist_0xb4 = ((LoadedModel *)var_routeModels_8c1bc3ec)[0].texlist;
+        state->model_0xb8 = (NJS_OBJECT *)((LoadedModel *)var_routeModels_8c1bc3ec)[0].njDest;
+        state->lamps_0x10[0] = state->model_0xb8->child;
+        state->lamps_0x10[1] = state->model_0xb8->child->sibling;
+        state->lamps_0x10[2] = state->model_0xb8->child->sibling->sibling;
         if (def->posA_0x10.x != 0.0f) {
             var_groundQueryPoint_8c1bc460 = def->posA_0x10;
             snapPointToGround_8c02840c();
@@ -207,8 +207,8 @@ void SignalInit_8c02845a(void)
                       (int)((float)def->rotBDeg_0x1c * 65536.0f / 360.0f));
         }
         state->frame_0x0c = 0;
-        while (state->durations_0x08[state->frame_0x0c] <= state->counter_0x04) {
-            state->counter_0x04 -= state->durations_0x08[state->frame_0x0c];
+        while (state->counter_0x04 >= def->durations_0x2c[state->frame_0x0c]) {
+            state->counter_0x04 -= def->durations_0x2c[state->frame_0x0c];
             state->frame_0x0c++;
         }
         state->attached_0xbc[2] = NULL;
@@ -218,6 +218,9 @@ void SignalInit_8c02845a(void)
         var_trafficSignalStates_8c227e28[state->id_0x00] = state;
     }
 
+    /* If the link search below finds no match, the type 2/3/4 branch still
+     * writes through whatever it last pointed at. */
+    linked = (TrafficSignal *)&var_groundQueryPoint_8c1bc460;
     for (def = var_currentCourse_8c1bb868.macSignal_0x38; def->type_0x00 != 0; def++) {
         if (var_trafficSignalFrames_8c227e24[def->id_0x04] == 0 || def->type_0x00 == 1) {
             continue;
@@ -238,18 +241,22 @@ void SignalInit_8c02845a(void)
         state->id_0x00 = def->id_0x04;
         /* An attachment's first duration is the head counter it waits for. */
         state->counter_0x04 = def->durations_0x2c[0];
-        if (def->type_0x00 == 2) {
-            state->tlist_0xb4 = (NJS_TEXLIST *)((int *)var_routeModels_8c1bc3ec)[2];
-            state->model_0xb8 = (NJS_OBJECT *)((int *)var_routeModels_8c1bc3ec)[3];
+        switch (def->type_0x00) {
+        case 2:
+            state->tlist_0xb4 = ((LoadedModel *)var_routeModels_8c1bc3ec)[1].texlist;
+            state->model_0xb8 = (NJS_OBJECT *)((LoadedModel *)var_routeModels_8c1bc3ec)[1].njDest;
             linked->attached_0xbc[0] = state;
-        } else if (def->type_0x00 == 3) {
-            state->tlist_0xb4 = (NJS_TEXLIST *)((int *)var_routeModels_8c1bc3ec)[4];
-            state->model_0xb8 = (NJS_OBJECT *)((int *)var_routeModels_8c1bc3ec)[5];
+            break;
+        case 3:
+            state->tlist_0xb4 = ((LoadedModel *)var_routeModels_8c1bc3ec)[2].texlist;
+            state->model_0xb8 = (NJS_OBJECT *)((LoadedModel *)var_routeModels_8c1bc3ec)[2].njDest;
             linked->attached_0xbc[1] = state;
-        } else if (def->type_0x00 == 4) {
-            state->tlist_0xb4 = (NJS_TEXLIST *)((int *)var_routeModels_8c1bc3ec)[6];
-            state->model_0xb8 = (NJS_OBJECT *)((int *)var_routeModels_8c1bc3ec)[7];
+            break;
+        case 4:
+            state->tlist_0xb4 = ((LoadedModel *)var_routeModels_8c1bc3ec)[3].texlist;
+            state->model_0xb8 = (NJS_OBJECT *)((LoadedModel *)var_routeModels_8c1bc3ec)[3].njDest;
             linked->attached_0xbc[2] = state;
+            break;
         }
         state->lamps_0x10[0] = state->model_0xb8->child;
         if (linked->frame_0x0c == 0 && state->counter_0x04 < linked->counter_0x04) {
@@ -286,11 +293,11 @@ int SignalGetFrame_8c028900(int index)
 }
 void SignalClearPedCrossing_8c02890c(void)
 {
-    int i;
+    int *p;
 
-    for (i = 0; i < 64; i++) {
-        var_pedCrossingFlags_8c227e2c[i * 2] = 0;
-        var_pedCrossingFlags_8c227e2c[i * 2 + 1] = 0;
+    for (p = var_pedCrossingFlags_8c227e2c; p < var_pedCrossingFlags_8c227e2c + 128;) {
+        *p++ = 0;
+        *p++ = 0;
     }
 }
 
