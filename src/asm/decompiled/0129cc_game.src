@@ -115,7 +115,7 @@
           .IMPORT     _TileStreamClearSlots_8c02171c
           .IMPORT     _ObjectsClearAssetRequestTable_8c029acc
           .IMPORT     _MessageBoxClearAssets_8c02aa28
-          .IMPORT     _var_messageTextBoxA_8c1bc404
+          .IMPORT     _var_messageTextBoxes_8c1bc404
           .IMPORT     _var_8c226434
           .IMPORT     _var_8c226438
           .IMPORT     _var_pedGroupCount_8c228234
@@ -1916,7 +1916,7 @@ LP_GEN_90231:
           .DATA.L _TileStreamClearSlots_8c02171c
           .DATA.L _ObjectsClearAssetRequestTable_8c029acc
           .DATA.L _MessageBoxClearAssets_8c02aa28
-          .DATA.L _var_messageTextBoxA_8c1bc404
+          .DATA.L _var_messageTextBoxes_8c1bc404
           .DATA.L _var_8c226434
           .DATA.L _var_8c226438
           .DATA.L _var_pedGroupCount_8c228234

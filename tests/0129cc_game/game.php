@@ -425,7 +425,7 @@ return new class extends TestCase {
         $this->shouldCall('_ObjectsClearAssetRequestTable_8c029acc');
         $this->shouldCall('_MessageBoxClearAssets_8c02aa28');
 
-        $this->shouldWriteTo('_var_messageTextBoxA_8c1bc404', -1);
+        $this->shouldWriteTo('_var_messageTextBoxes_8c1bc404', -1);
         $this->shouldWriteTo('_var_8c226434', -1);
         $this->shouldWriteTo('_var_8c226438', -1);
         $this->shouldWriteTo('_var_pedGroupCount_8c228234', -1);
@@ -579,7 +579,7 @@ return new class extends TestCase {
         $this->shouldCall('_ObjectsClearAssetRequestTable_8c029acc');
         $this->shouldCall('_MessageBoxClearAssets_8c02aa28');
 
-        $this->shouldWriteTo('_var_messageTextBoxA_8c1bc404', -1);
+        $this->shouldWriteTo('_var_messageTextBoxes_8c1bc404', -1);
         $this->shouldWriteTo('_var_8c226434', -1);
         $this->shouldWriteTo('_var_8c226438', -1);
         $this->shouldWriteTo('_var_pedGroupCount_8c228234', -1);
@@ -733,7 +733,7 @@ return new class extends TestCase {
         $this->shouldCall('_ObjectsClearAssetRequestTable_8c029acc');
         $this->shouldCall('_MessageBoxClearAssets_8c02aa28');
 
-        $this->shouldWriteTo('_var_messageTextBoxA_8c1bc404', -1);
+        $this->shouldWriteTo('_var_messageTextBoxes_8c1bc404', -1);
         $this->shouldWriteTo('_var_8c226434', -1);
         $this->shouldWriteTo('_var_8c226438', -1);
         $this->shouldWriteTo('_var_pedGroupCount_8c228234', -1);
@@ -887,7 +887,7 @@ return new class extends TestCase {
         $this->shouldCall('_ObjectsClearAssetRequestTable_8c029acc');
         $this->shouldCall('_MessageBoxClearAssets_8c02aa28');
 
-        $this->shouldWriteTo('_var_messageTextBoxA_8c1bc404', -1);
+        $this->shouldWriteTo('_var_messageTextBoxes_8c1bc404', -1);
         $this->shouldWriteTo('_var_8c226434', -1);
         $this->shouldWriteTo('_var_8c226438', -1);
         $this->shouldWriteTo('_var_pedGroupCount_8c228234', -1);

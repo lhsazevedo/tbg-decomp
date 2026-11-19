@@ -698,7 +698,7 @@ void GameInit_8c0134ec() {
     ObjectsClearAssetRequestTable_8c029acc();
     MessageBoxClearAssets_8c02aa28();
 
-    var_messageTextBoxA_8c1bc404 = (void *) -1;
+    var_messageTextBoxes_8c1bc404[0] = (TextBox *) -1;
     var_8c226434 = (void *) -1;
     var_8c226438 = (void *) -1;
     var_pedGroupCount_8c228234 = -1;

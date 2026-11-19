@@ -381,9 +381,8 @@ extern LoadedModel *var_routeModels_8c1bc3ec;
 extern LoadedModel *var_segmentModels_8c1bc3f0;
 extern LoadedModel *var_trafficModels_8c1bc3f4;
 extern ResourceGroup var_loadingResourceGroup_8c1bc3f8;
-extern void* var_messageTextBoxA_8c1bc404;
-extern void* var_messageTextBoxB_8c1bc408;
-extern int var_messageTextBoxIndex_8c1bc40c;   /* indexes (&var_messageTextBoxA_8c1bc404)[idx] */
+extern TextBox *var_messageTextBoxes_8c1bc404[2];
+extern int var_messageTextBoxIndex_8c1bc40c;   /* indexes var_messageTextBoxes_8c1bc404 */
 extern NJS_MOTION* var_busDoorMotion_8c1bc410;
 extern void* var_busDoorShape_8c1bc414;
 /* These three are one ResourceGroup (mark.pvm, mark_parts.dat, mark.dat),

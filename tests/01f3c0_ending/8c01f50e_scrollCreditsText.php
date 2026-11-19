@@ -24,16 +24,10 @@ return new class extends TestCase {
 
     private function resolveSymbols(): void
     {
+        $this->setSize('_var_messageTextBoxes_8c1bc404', 8);
         $this->setSize('_var_menuState_8c1bc7a8', self::MENU_STATE_SIZE);
         $this->setSize('_TxtPrepareTextBoxLayout_8c01543a', 4);
         $this->setSize('_TxtDrawTextBox_8c0155e0', 4);
-
-        // var_messageTextBoxA/B are consecutive words in the real binary and
-        // are external to this unit (defined in 0129cc_game.c) -- force the
-        // same adjacency here since the linker doesn't place separately
-        // declared symbols next to each other by default.
-        $mbBase = $this->addressOf('_var_messageTextBoxA_8c1bc404');
-        $this->rellocate('_var_messageTextBoxB_8c1bc408', $mbBase + 4);
 
         // init_endingCreditsHead_8c04528c/init_endingCreditsTail_8c045290 are defined by *this* unit (real
         // internal relocations, not test-relocatable), so no rellocate is
@@ -57,8 +51,8 @@ return new class extends TestCase {
     {
         $box0 = $this->alloc(self::TEXTBOX_SIZE);
         $box1 = $this->alloc(self::TEXTBOX_SIZE);
-        $this->initUint32($this->addressOf('_var_messageTextBoxA_8c1bc404'), $box0);
-        $this->initUint32($this->addressOf('_var_messageTextBoxB_8c1bc408'), $box1);
+        $this->initUint32($this->addressOf('_var_messageTextBoxes_8c1bc404'), $box0);
+        $this->initUint32($this->addressOf('_var_messageTextBoxes_8c1bc404') + 4, $box1);
         return [$box0, $box1];
     }
 

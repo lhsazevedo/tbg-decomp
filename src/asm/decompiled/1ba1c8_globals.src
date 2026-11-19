@@ -303,10 +303,8 @@
                                                   ; 026710
           .EXPORT     _var_loadingResourceGroup_8c1bc3f8 ; 0129cc_game
                                                          ; 013ae8_route
-          .EXPORT     _var_messageTextBoxA_8c1bc404 ; 0129cc_game
+          .EXPORT     _var_messageTextBoxes_8c1bc404 ; 0129cc_game
                                     ; 01f3c0
-                                    ; 028258
-          .EXPORT     _var_messageTextBoxB_8c1bc408 ; 01f3c0
                                     ; 028258
           .EXPORT     _var_messageTextBoxIndex_8c1bc40c ; 028258
           .EXPORT     _var_busDoorMotion_8c1bc410 ; 0129cc_game
@@ -478,10 +476,8 @@ _var_trafficModels_8c1bc3f4:
           .RES.B      4
 _var_loadingResourceGroup_8c1bc3f8:
           .RES.B      12
-_var_messageTextBoxA_8c1bc404:
-          .RES.B      4
-_var_messageTextBoxB_8c1bc408:
-          .RES.B      4
+_var_messageTextBoxes_8c1bc404:
+          .RES.B      8
 _var_messageTextBoxIndex_8c1bc40c:
           .RES.B      4
 _var_busDoorMotion_8c1bc410:

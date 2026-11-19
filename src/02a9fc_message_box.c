@@ -4026,13 +4026,13 @@ void MessageBoxFreeAssets_8c02adee(void)
  * &var_menuTextboxCharLimit_8c225fb8, which no caller uses. */
 void MessageBoxOpenTextbox_8c02ae3e(int x, int y, float priority, int width, int height, int x2, int y2, int enable_offset)
 {
-    if (var_messageTextBoxA_8c1bc404 != (void *) -1) {
+    if (var_messageTextBoxes_8c1bc404[0] != (TextBox *) -1) {
         MessageBoxFreeTextboxes_8c02af32();
     }
 
     TxtInit_8c01524c();
-    var_messageTextBoxA_8c1bc404 = TxtCreateTextBox_8c0152fc(x, y, priority, width, height, x2, y2, enable_offset);
-    var_messageTextBoxB_8c1bc408 = TxtCreateTextBox_8c0152fc(x, y, priority, width, height, x2, y2, enable_offset);
+    var_messageTextBoxes_8c1bc404[0] = TxtCreateTextBox_8c0152fc(x, y, priority, width, height, x2, y2, enable_offset);
+    var_messageTextBoxes_8c1bc404[1] = TxtCreateTextBox_8c0152fc(x, y, priority, width, height, x2, y2, enable_offset);
     var_messageTextBoxIndex_8c1bc40c = 1;
     var_menuTextboxCharLimit_8c225fb8 = 0;
 }
@@ -4041,19 +4041,19 @@ void MessageBoxOpenTextbox_8c02ae3e(int x, int y, float priority, int width, int
 int MessageBoxSetText_8c02aefc(char *string)
 {
     var_messageTextBoxIndex_8c1bc40c ^= 1;
-    return TxtPrepareTextBoxLayout_8c01543a((TextBox *)(&var_messageTextBoxA_8c1bc404)[var_messageTextBoxIndex_8c1bc40c], string);
+    return TxtPrepareTextBoxLayout_8c01543a(var_messageTextBoxes_8c1bc404[var_messageTextBoxIndex_8c1bc40c], string);
 }
 /* Draws the first `limit` chars. */
 int MessageBoxDrawText_8c02af1c(int limit)
 {
-    return TxtDrawTextBox_8c0155e0((TextBox *)(&var_messageTextBoxA_8c1bc404)[var_messageTextBoxIndex_8c1bc40c], limit);
+    return TxtDrawTextBox_8c0155e0(var_messageTextBoxes_8c1bc404[var_messageTextBoxIndex_8c1bc40c], limit);
 }
 void MessageBoxFreeTextboxes_8c02af32(void)
 {
-    if (var_messageTextBoxA_8c1bc404 != (void *) -1) {
-        TxtDestroyTextBox_8c015410((TextBox *)var_messageTextBoxA_8c1bc404);
-        TxtDestroyTextBox_8c015410((TextBox *)var_messageTextBoxB_8c1bc408);
+    if (var_messageTextBoxes_8c1bc404[0] != (TextBox *) -1) {
+        TxtDestroyTextBox_8c015410(var_messageTextBoxes_8c1bc404[0]);
+        TxtDestroyTextBox_8c015410(var_messageTextBoxes_8c1bc404[1]);
         TxtDestroy_8c01529c();
-        var_messageTextBoxA_8c1bc404 = (void *) -1;
+        var_messageTextBoxes_8c1bc404[0] = (TextBox *) -1;
     }
 }

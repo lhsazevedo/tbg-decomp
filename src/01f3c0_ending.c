@@ -195,10 +195,10 @@ STATIC int scrollCreditsText_8c01f50e(void)
         int idx = var_menuState_8c1bc7a8.field_0x5c;
         int other = idx ^ 1;
 
-        ((TextBox *) (&var_messageTextBoxA_8c1bc404)[idx])->y_0x04 -= 2;
-        ((TextBox *) (&var_messageTextBoxA_8c1bc404)[other])->y_0x04 -= 2;
+        var_messageTextBoxes_8c1bc404[idx]->y_0x04 -= 2;
+        var_messageTextBoxes_8c1bc404[other]->y_0x04 -= 2;
 
-        box = (TextBox *) (&var_messageTextBoxA_8c1bc404)[idx];
+        box = var_messageTextBoxes_8c1bc404[idx];
         if ((float) box->y_0x04 < -480.0f) {
             box->y_0x04 += 960;
 
@@ -223,8 +223,8 @@ STATIC int scrollCreditsText_8c01f50e(void)
         var_menuState_8c1bc7a8.field_0x58 = 0xFF;
     }
 
-    TxtDrawTextBox_8c0155e0((TextBox *) var_messageTextBoxA_8c1bc404, var_menuState_8c1bc7a8.field_0x54);
-    return TxtDrawTextBox_8c0155e0((TextBox *) var_messageTextBoxB_8c1bc408, var_menuState_8c1bc7a8.field_0x58);
+    TxtDrawTextBox_8c0155e0(var_messageTextBoxes_8c1bc404[0], var_menuState_8c1bc7a8.field_0x54);
+    return TxtDrawTextBox_8c0155e0(var_messageTextBoxes_8c1bc404[1], var_menuState_8c1bc7a8.field_0x58);
 }
 
 STATIC void creditsTask_8c01f658(void)
@@ -276,10 +276,10 @@ STATIC void creditsTask_8c01f658(void)
         var_menuState_8c1bc7a8.timer_0x68 = 0;
         MessageBoxFreeTextboxes_8c02af32();
         TxtInit_8c01524c();
-        var_messageTextBoxA_8c1bc404 = TxtCreateTextBox_8c0152fc(0, 480, -5.0f, 640, 480, 0, 0, -1);
-        var_messageTextBoxB_8c1bc408 = TxtCreateTextBox_8c0152fc(0, 960, -5.0f, 640, 480, 0, 0, -1);
-        TxtPrepareTextBoxLayout_8c01543a((TextBox *) var_messageTextBoxA_8c1bc404, init_endingCreditsHead_8c04528c[0]);
-        TxtPrepareTextBoxLayout_8c01543a((TextBox *) var_messageTextBoxB_8c1bc408, init_endingCreditsTail_8c045290[0]);
+        var_messageTextBoxes_8c1bc404[0] = TxtCreateTextBox_8c0152fc(0, 480, -5.0f, 640, 480, 0, 0, -1);
+        var_messageTextBoxes_8c1bc404[1] = TxtCreateTextBox_8c0152fc(0, 960, -5.0f, 640, 480, 0, 0, -1);
+        TxtPrepareTextBoxLayout_8c01543a(var_messageTextBoxes_8c1bc404[0], init_endingCreditsHead_8c04528c[0]);
+        TxtPrepareTextBoxLayout_8c01543a(var_messageTextBoxes_8c1bc404[1], init_endingCreditsTail_8c045290[0]);
         var_menuState_8c1bc7a8.subState_0x1c = 0;
         var_menuState_8c1bc7a8.field_0x5c = 0;
         var_menuState_8c1bc7a8.counter_0x64 = 2;

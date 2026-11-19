@@ -19,7 +19,7 @@
           .IMPORT     _SndPollVoiceEnd_8c0106ac
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_eventCount_8c1bb8e8
-          .IMPORT     _var_messageTextBoxA_8c1bc404
+          .IMPORT     _var_messageTextBoxes_8c1bc404
           .IMPORT     _TxtInit_8c01524c
           .IMPORT     _TxtCreateTextBox_8c0152fc
           .IMPORT     _var_messageTextBoxIndex_8c1bc40c
@@ -27,7 +27,6 @@
           .IMPORT     _TxtPrepareTextBoxLayout_8c01543a
           .IMPORT     _TxtDrawTextBox_8c0155e0
           .IMPORT     _TxtDestroyTextBox_8c015410
-          .IMPORT     _var_messageTextBoxB_8c1bc408
           .IMPORT     _TxtDestroy_8c01529c
           .AIFDEF UNIT_TESTING
           .EXPORT     _relocateMessageText_8c02a9fc
@@ -692,7 +691,7 @@ LP_GEN_16602:
           .DATA.L _syFree ; H'8C02AEDC
           .DATA.L _var_messageAssetCount_8c228514 ; H'8C02AEE0
           .DATA.L _var_messageAssets_8c228484 ; H'8C02AEE4
-          .DATA.L _var_messageTextBoxA_8c1bc404 ; H'8C02AEE8
+          .DATA.L _var_messageTextBoxes_8c1bc404 ; H'8C02AEE8
           .DATA.L _TxtInit_8c01524c ; H'8C02AEEC
           .DATA.L _TxtCreateTextBox_8c0152fc ; H'8C02AEF0
           .DATA.L _var_messageTextBoxIndex_8c1bc40c ; H'8C02AEF4
@@ -751,11 +750,11 @@ LAB_8c02af56:
           MOV.L       @R15+,R14
 LP_GEN_47883:
           .DATA.L _var_messageTextBoxIndex_8c1bc40c ; H'8C02AF5C
-          .DATA.L _var_messageTextBoxA_8c1bc404 ; H'8C02AF60
+          .DATA.L _var_messageTextBoxes_8c1bc404 ; H'8C02AF60
           .DATA.L _TxtPrepareTextBoxLayout_8c01543a ; H'8C02AF64
           .DATA.L _TxtDrawTextBox_8c0155e0 ; H'8C02AF68
           .DATA.L _TxtDestroyTextBox_8c015410 ; H'8C02AF6C
-          .DATA.L _var_messageTextBoxB_8c1bc408 ; H'8C02AF70
+          .DATA.L _var_messageTextBoxes_8c1bc404+H'4 ; H'8C02AF70
           .DATA.L _TxtDestroy_8c01529c ; H'8C02AF74
           .SECTION    C, DATA, ALIGN=4
 _const_8c03a17c:        ; from defines

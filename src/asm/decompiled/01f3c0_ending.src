@@ -6,7 +6,7 @@
           .IMPORT     _var_menuTextboxCharLimit_8c225fb8
           .IMPORT     _MessageBoxDrawText_8c02af1c
           .IMPORT     _njSetBackColor
-          .IMPORT     _var_messageTextBoxA_8c1bc404
+          .IMPORT     _var_messageTextBoxes_8c1bc404
           .IMPORT     _TxtPrepareTextBoxLayout_8c01543a
           .IMPORT     _TxtDrawTextBox_8c0155e0
           .IMPORT     _init_adxPlaying_8c03bd80
@@ -22,7 +22,6 @@
           .IMPORT     _MessageBoxFreeTextboxes_8c02af32
           .IMPORT     _TxtInit_8c01524c
           .IMPORT     _TxtCreateTextBox_8c0152fc
-          .IMPORT     _var_messageTextBoxB_8c1bc408
           .IMPORT     _ReplayMenuFreeSessionAssets_8c016182
           .IMPORT     _var_selectedVm_8c1ba34c
           .IMPORT     _TitleStart_8c015fd6
@@ -357,7 +356,7 @@ LP_GEN_39506:
           .DATA.L H'C1000000 ; H'8C01F5FC
           .DATA.L H'005CA3D9 ; H'8C01F600
           .DATA.L _njSetBackColor ; H'8C01F604
-          .DATA.L _var_messageTextBoxA_8c1bc404 ; H'8C01F608
+          .DATA.L _var_messageTextBoxes_8c1bc404 ; H'8C01F608
           .DATA.L H'C3F00000 ; H'8C01F60C
           .DATA.L H'44700000 ; H'8C01F610
           .DATA.L _init_endingCreditsHead_8c04528c ; H'8C01F614
@@ -682,9 +681,9 @@ LP_GEN_41910:
           .DATA.L _MessageBoxFreeTextboxes_8c02af32 ; H'8C01F888
           .DATA.L _TxtInit_8c01524c ; H'8C01F88C
           .DATA.L H'C0A00000 ; H'8C01F890
-          .DATA.L _var_messageTextBoxA_8c1bc404 ; H'8C01F894
+          .DATA.L _var_messageTextBoxes_8c1bc404 ; H'8C01F894
           .DATA.L _TxtCreateTextBox_8c0152fc ; H'8C01F898
-          .DATA.L _var_messageTextBoxB_8c1bc408 ; H'8C01F89C
+          .DATA.L _var_messageTextBoxes_8c1bc404+H'4 ; H'8C01F89C
           .DATA.L _init_endingCreditsHead_8c04528c ; H'8C01F8A0
           .DATA.L _TxtPrepareTextBoxLayout_8c01543a ; H'8C01F8A4
           .DATA.L _init_endingCreditsTail_8c045290 ; H'8C01F8A8

@@ -30,8 +30,7 @@ return new class extends TestCase {
         $this->setSize('_var_instructorDialogActive_8c225fb4', 4);
         $this->setSize('_init_adxPlaying_8c03bd80', 4);
         $this->setSize('_var_selectedVm_8c1ba34c', 4);
-        $this->setSize('_var_messageTextBoxA_8c1bc404', 4);
-        $this->setSize('_var_messageTextBoxB_8c1bc408', 4);
+        $this->setSize('_var_messageTextBoxes_8c1bc404', 8);
         $this->setSize('_RouteGetLatch_8c01432a', 4);
         $this->setSize('_AsqFreeQueues_8c011f7e', 4);
         $this->setSize('_SndPlayAdx_8c010cd6', 4);
@@ -208,13 +207,13 @@ return new class extends TestCase {
             ->with(0, 480, -5.0, 640, 480)
             ->do($this->stackArgsCheck(0, 0, -1))
             ->andReturn($box0);
-        $this->shouldWriteLongTo('_var_messageTextBoxA_8c1bc404', $box0);
+        $this->shouldWriteLongTo('_var_messageTextBoxes_8c1bc404', $box0);
 
         $this->shouldCall('_TxtCreateTextBox_8c0152fc')
             ->with(0, 960, -5.0, 640, 480)
             ->do($this->stackArgsCheck(0, 0, -1))
             ->andReturn($box1);
-        $this->shouldWriteLongTo('_var_messageTextBoxB_8c1bc408', $box1);
+        $this->shouldWriteLong($this->addressOf('_var_messageTextBoxes_8c1bc404') + 4, $box1);
 
         // The credit text pointers are compile-time constants, but not
         // expressible as ASCII PHP literals (Shift-JIS) or reachable via
