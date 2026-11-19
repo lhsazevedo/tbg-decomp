@@ -618,7 +618,7 @@ return new class extends TestCase {
             $row = $scroll + $i;
             $spriteId = ($row === $selected && $state !== 4) ? $row + 0x34 : $row + 1;
             $this->shouldCall('_SpriteDraw_8c014f54')->with(48.0, $y, -4.5, $groupB, $spriteId);
-            $this->shouldCall('_drawDigits_8c01ead8')->with($row, $y);
+            $this->shouldCall('_drawDigits_8c01ead8')->with($y, $row);
             $y += 33.0;
         }
 

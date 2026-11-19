@@ -10,7 +10,7 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
 
-        $this->call('_drawDigits_8c01ead8')->with(7, 100.0);
+        $this->call('_drawDigits_8c01ead8')->with(100.0, 7);
 
         $resGrp = $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c;
 
@@ -25,7 +25,7 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
 
-        $this->call('_drawDigits_8c01ead8')->with(123, 0.0);
+        $this->call('_drawDigits_8c01ead8')->with(0.0, 123);
 
         $resGrp = $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c;
         $remaining = [123, 12, 1];

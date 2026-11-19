@@ -519,7 +519,7 @@ STATIC void buildDialogQueue_8c01e992(void)
     var_lessonDialogQueue_8c226414[i] = -1;
 }
 
-STATIC void drawDigits_8c01ead8(int value, float y)
+STATIC void drawDigits_8c01ead8(float y, int value)
 {
     float x = 362.0f;
 
@@ -718,7 +718,7 @@ STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
             spriteId = row + 1;
         }
         SpriteDraw_8c014f54(48.0f, y, -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, spriteId);
-        drawDigits_8c01ead8(var_progress_8c1ba1cc.practiceLessonBestScores_0x98[row], y);
+        drawDigits_8c01ead8(y, var_progress_8c1ba1cc.practiceLessonBestScores_0x98[row]);
         row++;
         y += 33.0f;
     }
