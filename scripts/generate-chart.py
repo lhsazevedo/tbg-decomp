@@ -47,10 +47,12 @@ decompiled_code = [
 # Share of original code bytes the C reproduces byte-for-byte.
 matched_dates = [
   datetime(2026, 11, 19),
+  datetime(2026, 11, 19),
 ]
 
 matched_code = [
-  3.2,
+  3.2,  # before any matching work
+  5.5,
 ]
 
 
