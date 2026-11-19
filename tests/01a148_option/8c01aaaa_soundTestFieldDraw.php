@@ -26,7 +26,7 @@ return new class extends TestCase {
         $this->setSize('_var_menuState_8c1bc7a8', 0x7c);
         $this->setSize('_SpriteDraw_8c014f54', 4);
         $d = $this->digits([5, 3]);   // index 0 = ones, drawn at the right (largest x)
-        $this->call('_soundTestFieldDraw_8c01aaaa')->with(100.0, 50.0, $d, 2);
+        $this->call('_soundTestFieldDraw_8c01aaaa')->with($d, 2, 100.0, 50.0);
         // sprite index = digit + 0x54 ('0'); x steps left by 26.0 each digit
         $this->shouldCall('_SpriteDraw_8c014f54')->with(100.0, 50.0, -4.0, $this->group(), 0x59);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(74.0, 50.0, -4.0, $this->group(), 0x57);
@@ -37,6 +37,6 @@ return new class extends TestCase {
         $this->setSize('_var_menuState_8c1bc7a8', 0x7c);
         $this->setSize('_SpriteDraw_8c014f54', 4);
         $d = $this->digits([7]);
-        $this->call('_soundTestFieldDraw_8c01aaaa')->with(100.0, 50.0, $d, 0);
+        $this->call('_soundTestFieldDraw_8c01aaaa')->with($d, 0, 100.0, 50.0);
     }
 };

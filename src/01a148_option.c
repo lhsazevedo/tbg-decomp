@@ -502,7 +502,7 @@ STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
 }
 
 /* Right to left from x; sprite 0x54 is '0'. */
-STATIC void soundTestFieldDraw_8c01aaaa(float x, float y, int *digits, int count)
+STATIC void soundTestFieldDraw_8c01aaaa(int *digits, int count, float x, float y)
 {
     int i;
 
@@ -657,9 +657,9 @@ STATIC void audioTask_8c01ab08(Task *task)
                                -4.0f, &m->resourceGroupB_0x0c, 0x5e);
     }
 
-    soundTestFieldDraw_8c01aaaa(441.0f, 225.0f, var_musicTestDigits_8c226078, 2);
-    soundTestFieldDraw_8c01aaaa(441.0f, 261.0f, var_sfxTestDigits_8c226080, 2);
-    soundTestFieldDraw_8c01aaaa(441.0f, 298.0f, var_voiceTestDigits_8c226088, 4);
+    soundTestFieldDraw_8c01aaaa(var_musicTestDigits_8c226078, 2, 441.0f, 225.0f);
+    soundTestFieldDraw_8c01aaaa(var_sfxTestDigits_8c226080, 2, 441.0f, 261.0f);
+    soundTestFieldDraw_8c01aaaa(var_voiceTestDigits_8c226088, 4, 441.0f, 298.0f);
 
     if (m->selected_0x38 < 7) {
         SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &m->resourceGroupB_0x0c, 0x61);

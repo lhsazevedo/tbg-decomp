@@ -109,9 +109,9 @@ return new class extends TestCase {
     /* The 3 sound-test digit fields (soundTestFieldDraw has its own test -> mocked). */
     private function shouldDrawTestFields(): void
     {
-        $this->shouldCall('_soundTestFieldDraw_8c01aaaa')->with(441.0, 225.0, $this->addressOf('_var_musicTestDigits_8c226078'), 2);
-        $this->shouldCall('_soundTestFieldDraw_8c01aaaa')->with(441.0, 261.0, $this->addressOf('_var_sfxTestDigits_8c226080'), 2);
-        $this->shouldCall('_soundTestFieldDraw_8c01aaaa')->with(441.0, 298.0, $this->addressOf('_var_voiceTestDigits_8c226088'), 4);
+        $this->shouldCall('_soundTestFieldDraw_8c01aaaa')->with($this->addressOf('_var_musicTestDigits_8c226078'), 2, 441.0, 225.0);
+        $this->shouldCall('_soundTestFieldDraw_8c01aaaa')->with($this->addressOf('_var_sfxTestDigits_8c226080'), 2, 441.0, 261.0);
+        $this->shouldCall('_soundTestFieldDraw_8c01aaaa')->with($this->addressOf('_var_voiceTestDigits_8c226088'), 4, 441.0, 298.0);
     }
 
     /* Sound-test digit cursor (0x70) at row height $y, x = 436 - 26*off. */
