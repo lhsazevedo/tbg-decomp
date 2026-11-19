@@ -4,8 +4,9 @@
 
 #include <shinobi.h>
 
-/* a is an NJS_POINT3, b a PointXZ. */
-float GeomDistanceXZ_8c02081c(void *a, void *b);
+#include "0207d4_vec_xz.h"
+
+float GeomDistanceXZ_8c02081c(NJS_POINT3 *a, PointXZ *b);
 
 /* Convex quads, x/z only. TRUE only if one holds a vertex of the other, so a
  * cross-shaped overlap misses. A one-sided height cull on vertex 1 runs

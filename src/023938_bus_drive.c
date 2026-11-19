@@ -276,7 +276,7 @@ void BusDriveFindLaneTarget_8c023e7e(void)
                 var_busState_8c1bb9d0.laneTargetX_0x0ec = cand[0];
                 var_busState_8c1bb9d0.laneTargetZ_0x0f0 = cand[1];
                 var_busState_8c1bb9d0.laneOffset_0x2c4 =
-                    GeomDistanceXZ_8c02081c(&var_busState_8c1bb9d0.posX_0x0f4, cand);
+                    GeomDistanceXZ_8c02081c((NJS_POINT3 *)&var_busState_8c1bb9d0.posX_0x0f4, (PointXZ *)cand);
                 var_busState_8c1bb9d0.laneTargetSearchDone_0x334 = 1;
                 var_busState_8c1bb9d0.currentLineNodeIdx_0x33c = idx;
                 var_busState_8c1bb9d0.lineSegmentRemaining_0x2bc = remaining;

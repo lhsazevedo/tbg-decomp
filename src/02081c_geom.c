@@ -8,12 +8,10 @@
  * ====================
  */
 
-float GeomDistanceXZ_8c02081c(void *a, void *b)
+float GeomDistanceXZ_8c02081c(NJS_POINT3 *a, PointXZ *b)
 {
-    Float *pa = (Float *)a;
-    Float *pb = (Float *)b;
-    register Float dx = pa[0] - pb[0];
-    Float dz = pa[2] - pb[1];
+    float dx = a->x - b->x;
+    float dz = a->z - b->z;
 
     return njSqrt(dx * dx + dz * dz);
 }
