@@ -9,7 +9,7 @@ return new class extends TestCase {
         $x = 300.0;
         $y = 128.0;
 
-        $this->call('_drawFixedInteger_8c01803e')->with($x, $y, 42, 5);
+        $this->call('_drawFixedInteger_8c01803e')->with($x, 42, $y, 5);
 
         $this->shouldCall('__modls');
         $this->shouldDrawDigit($x, $y, 2);
@@ -43,7 +43,7 @@ return new class extends TestCase {
         $x = 256.0;
         $y = 64.0;
 
-        $this->call('_drawFixedInteger_8c01803e')->with($x, $y, 12345, 3);
+        $this->call('_drawFixedInteger_8c01803e')->with($x, 12345, $y, 3);
 
         $this->shouldCall('__modls');
         $this->shouldDrawDigit($x, $y, 5);
@@ -77,7 +77,7 @@ return new class extends TestCase {
         $x = 512.0;
         $y = 32.0;
 
-        $this->call('_drawFixedInteger_8c01803e')->with($x, $y, 907, 3);
+        $this->call('_drawFixedInteger_8c01803e')->with($x, 907, $y, 3);
 
         $this->shouldCall('__modls');
         $this->shouldDrawDigit($x, $y, 7);
@@ -101,7 +101,7 @@ return new class extends TestCase {
         $x = 100.0;
         $y = 200.0;
 
-        $this->call('_drawFixedInteger_8c01803e')->with($x, $y, 0, 4);
+        $this->call('_drawFixedInteger_8c01803e')->with($x, 0, $y, 4);
 
         $this->shouldCall('__modls');
         $this->shouldDrawDigit($x, $y, 0);
