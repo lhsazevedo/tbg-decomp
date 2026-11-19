@@ -110,14 +110,16 @@ int HeapFree_8c0110c4(void *ptr)
     if ((next != var_heapTail_8c157a5c) && ((next->flags_0x0c & 1) == 0)) {
         chunk->next_0x04 = next->next_0x04;
         chunk->units_0x08 += next->units_0x08;
-        chunk->next_0x04->prev_0x00 = chunk;
+        next = chunk->next_0x04;
+        next->prev_0x00 = chunk;
     }
 
     prev = chunk->prev_0x00;
     if ((chunk != var_heapHead_8c157a58) && ((prev->flags_0x0c & 1) == 0)) {
         prev->next_0x04 = chunk->next_0x04;
         prev->units_0x08 += chunk->units_0x08;
-        chunk->next_0x04->prev_0x00 = prev;
+        next = chunk->next_0x04;
+        next->prev_0x00 = prev;
     }
 
     return 0;
