@@ -27,9 +27,15 @@ void SpriteDraw_8c014f54(
         sprite_entry =
             (ResourceGroupSpriteEntry *) resource_group->contents_0x08;
     } else {
+#ifdef MATCHING
+        /* Integer arithmetic: a subscript would load through @(r0,Rn). */
+        int table = (int) resource_group->contents_0x08;
+        sprite_entry = (ResourceGroupSpriteEntry *) (table + *(int *) (table + texture_id * 4) * 4);
+#else
         int *offset_table = resource_group->contents_0x08;
         int offset = offset_table[texture_id];
         sprite_entry = (ResourceGroupSpriteEntry *) &offset_table[offset];
+#endif
     }
 
     sprite.tlist = resource_group->tlist_0x00;
@@ -62,12 +68,13 @@ NM_STATIC void drawSpriteLerp_8c014ff6(
     ResourceGroup *res_group,
     int texture_id
 ){
-    float total_f = total;
-    float step_f = step;
-    float dx = end_x - start_x;
-    float dy = end_y - start_y;
-    float x = start_x + step_f * (dx / total_f);
-    float y = start_y + step_f * (dy / total_f);
+    float x;
+    float y;
+
+    x = (end_x - start_x) / total;
+    y = (end_y - start_y) / total;
+    x = start_x + step * x;
+    y = start_y + step * y;
 
     SpriteDraw_8c014f54(x, y, priority, res_group, texture_id);
 }
