@@ -78,10 +78,12 @@ void *CollisionQueueTest_8c02e4ac(void)
     Sint32 i;
 
     for (i = 0; i < var_collisionQueueCount_8c228b38; i++) {
-        if (njCollisionCheckBS(&var_collisionSelfBox_8c228978,
-                               var_collisionQueue_8c228a38[i])) {
-            return var_collisionQueue_8c228a38[i];
+        if (!njCollisionCheckBS(&var_collisionSelfBox_8c228978,
+                                var_collisionQueue_8c228a38[i])) {
+            continue;
         }
+
+        return var_collisionQueue_8c228a38[i];
     }
 
     return NULL;
