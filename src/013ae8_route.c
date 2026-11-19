@@ -546,10 +546,10 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
         }
     }
 
-    SpriteDraw_8c014f54(&var_loadingResourceGroup_8c1bc3f8, 0, 0.0f, 0.0f, -5.0f);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
     frame = task->frame_0x0c;
     task->frame_0x0c = frame + 1;
-    SpriteDraw_8c014f54(&var_loadingResourceGroup_8c1bc3f8, (frame >> 2) % 6 + 1, 0.0f, 0.0f, -4.0f);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (frame >> 2) % 6 + 1);
 }
 
 void RouteInstallLoad_8c0144fc(void)
@@ -613,10 +613,10 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
         }
     }
 
-    SpriteDraw_8c014f54(&var_loadingResourceGroup_8c1bc3f8, 0, 0.0f, 0.0f, -5.0f);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
     frame = task->frame_0x0c;
     task->frame_0x0c = frame + 1;
-    SpriteDraw_8c014f54(&var_loadingResourceGroup_8c1bc3f8, (frame >> 2) % 6 + 1, 0.0f, 0.0f, -4.0f);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (frame >> 2) % 6 + 1);
 }
 
 void RouteInstallSegmentReload_8c01468e(void)
@@ -711,8 +711,8 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
         }
     }
 
-    SpriteDraw_8c014f54(&var_loadingResourceGroup_8c1bc3f8, 0, 0.0f, 0.0f, -5.0f);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
     frame = task->frame_0x0c;
     task->frame_0x0c = frame + 1;
-    SpriteDraw_8c014f54(&var_loadingResourceGroup_8c1bc3f8, (frame >> 2) % 6 + 1, 0.0f, 0.0f, -4.0f);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (frame >> 2) % 6 + 1);
 }

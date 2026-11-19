@@ -29,7 +29,7 @@ return new class extends TestCase {
             ->with($spriteLocal, 52, 4.5, 32);
 
         $this->singleCall('_SpriteDraw_8c014f54')
-            ->with($res, 2, 42.0, 69.0, 4.5)
+            ->with(42.0, 69.0, 4.5, $res, 2)
             ->run();
     }
 
@@ -103,7 +103,7 @@ return new class extends TestCase {
 
         // SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0, 0.0, 0.0, -5.0);
         $this->singleCall('_SpriteDraw_8c014f54')
-            ->with($res, 0, 0.0, 0.0, -5.0)
+            ->with(0.0, 0.0, -5.0, $res, 0)
             ->run();
     }
 
@@ -132,7 +132,7 @@ return new class extends TestCase {
 
         // SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1, 180, 0, -4.0);
         $this->singleCall('_SpriteDraw_8c014f54')
-            ->with($res, 1, 180.0, 0.0, -4.0)
+            ->with(180.0, 0.0, -4.0, $res, 1)
             ->run();
     }
 

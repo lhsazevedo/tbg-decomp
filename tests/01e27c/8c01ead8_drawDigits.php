@@ -16,7 +16,7 @@ return new class extends TestCase {
 
         $this->shouldCall('__modls')->with(7, 10)->using(new RiroCallingConvention())->andReturn(7);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $resGrp, 7 + 0xc, 362.0, 106.0, -4.3
+            362.0, 106.0, -4.3, $resGrp, 7 + 0xc
         );
         $this->shouldCall('__divls')->with(7, 10)->using(new RiroCallingConvention())->andReturn(0);
     }
@@ -34,7 +34,7 @@ return new class extends TestCase {
             $digit = $value % 10;
             $rest = intdiv($value, 10);
             $this->shouldCall('__modls')->with($value, 10)->using(new RiroCallingConvention())->andReturn($digit);
-            $this->shouldCall('_SpriteDraw_8c014f54')->with($resGrp, $digit + 0xc, $x, 6.0, -4.3);
+            $this->shouldCall('_SpriteDraw_8c014f54')->with($x, 6.0, -4.3, $resGrp, $digit + 0xc);
             $this->shouldCall('__divls')->with($value, 10)->using(new RiroCallingConvention())->andReturn($rest);
             $x -= 18.0;
         }

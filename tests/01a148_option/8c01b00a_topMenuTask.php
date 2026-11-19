@@ -52,9 +52,9 @@ return new class extends TestCase {
     private function shouldDraw(int $selected): void
     {
         $gB = $this->menu(0x0c);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($gB, $selected + 0x1a, 0.0, 0.0, -4.0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($gB, 0x19, 0.0, 0.0, -5.0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($this->menu(0x00), 0, 0.0, 0.0, -7.0);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -4.0, $gB, $selected + 0x1a);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -5.0, $gB, 0x19);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -7.0, $this->menu(0x00), 0);
     }
 
     public function test_phase0_waits_while_fading()

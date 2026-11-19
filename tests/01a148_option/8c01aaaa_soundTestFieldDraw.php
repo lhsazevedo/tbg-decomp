@@ -28,8 +28,8 @@ return new class extends TestCase {
         $d = $this->digits([5, 3]);   // index 0 = ones, drawn at the right (largest x)
         $this->call('_soundTestFieldDraw_8c01aaaa')->with(100.0, 50.0, $d, 2);
         // sprite index = digit + 0x54 ('0'); x steps left by 26.0 each digit
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($this->group(), 0x59, 100.0, 50.0, -4.0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($this->group(), 0x57, 74.0, 50.0, -4.0);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(100.0, 50.0, -4.0, $this->group(), 0x59);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(74.0, 50.0, -4.0, $this->group(), 0x57);
     }
 
     public function test_zero_count_draws_nothing()

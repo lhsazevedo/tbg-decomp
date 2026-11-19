@@ -142,9 +142,9 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
                 var_menuState_8c1bc7a8.state_0x18 = STATE_DESCRIPTION_VIEW;
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                var_menuState_8c1bc7a8.field_0x5c,
-                0.0f, 0.0f, -4.5f
+                0.0f,
+                0.0f,
+                -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_menuState_8c1bc7a8.field_0x5c
             );
             break;
 
@@ -162,9 +162,9 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                var_menuState_8c1bc7a8.field_0x5c,
-                0.0f, 0.0f, -4.5f
+                0.0f,
+                0.0f,
+                -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_menuState_8c1bc7a8.field_0x5c
             );
             break;
 
@@ -184,22 +184,22 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                var_menuState_8c1bc7a8.selected_0x38 + 2,
-                224.0f, 300.0f, -4.0f
+                224.0f,
+                300.0f,
+                -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, var_menuState_8c1bc7a8.selected_0x38 + 2
             );
 
             if (MessageBoxDrawText_8c02af1c(0xff))
                 SpriteDraw_8c014f54(
-                    &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                    1,
-                    0.0f, 0.0f, -5.0f
+                    0.0f,
+                    0.0f,
+                    -5.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1
                 );
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                0,
-                0.0f, 0.0f, -8.0f
+                0.0f,
+                0.0f,
+                -8.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0
             );
             break;
         }
@@ -214,22 +214,22 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                var_menuState_8c1bc7a8.selected_0x38 + 2,
-                224.0f, 300.0f, -4.0f
+                224.0f,
+                300.0f,
+                -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, var_menuState_8c1bc7a8.selected_0x38 + 2
             );
 
             if (MessageBoxDrawText_8c02af1c(0xff))
                 SpriteDraw_8c014f54(
-                    &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                    1,
-                    0.0f, 0.0f, -5.0f
+                    0.0f,
+                    0.0f,
+                    -5.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1
                 );
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                0,
-                0.0f, 0.0f, -8.0f
+                0.0f,
+                0.0f,
+                -8.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0
             );
             break;
 
@@ -238,9 +238,9 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
                 var_menuState_8c1bc7a8.state_0x18 = STATE_LOADING_HOLD;
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                var_practiceLesson_8c22640c + 0x19,
-                0.0f, 0.0f, -4.5f
+                0.0f,
+                0.0f,
+                -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_practiceLesson_8c22640c + 0x19
             );
             break;
 
@@ -251,9 +251,9 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                var_practiceLesson_8c22640c + 0x19,
-                0.0f, 0.0f, -4.5f
+                0.0f,
+                0.0f,
+                -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_practiceLesson_8c22640c + 0x19
             );
             break;
 
@@ -271,9 +271,9 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                var_practiceLesson_8c22640c + 0x19,
-                0.0f, 0.0f, -4.5f
+                0.0f,
+                0.0f,
+                -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_practiceLesson_8c22640c + 0x19
             );
             break;
 
@@ -286,16 +286,16 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                var_menuState_8c1bc7a8.selected_0x38 + 2,
-                224.0f, 300.0f, -4.0f
+                224.0f,
+                300.0f,
+                -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, var_menuState_8c1bc7a8.selected_0x38 + 2
             );
 
             if (MessageBoxDrawText_8c02af1c(0xff))
                 SpriteDraw_8c014f54(
-                    &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                    1,
-                    0.0f, 0.0f, -4.5f
+                    0.0f,
+                    0.0f,
+                    -4.5f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1
                 );
             break;
     }
@@ -391,63 +391,63 @@ STATIC void lessonGuideTask_8c01e63c(Task *task)
         CourseMenuDrawDateAndExp_8c016ee6();
 
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        var_practiceLesson_8c22640c + 0x1c,
-        0.0f, 0.0f, -4.0f
+        0.0f,
+        0.0f,
+        -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_practiceLesson_8c22640c + 0x1c
     );
 
     njUserClipping(2, init_guideClipRect_8c0451f8);
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        var_practiceLesson_8c22640c + 0x27,
-        65.0f, 195.0f - (float)var_menuState_8c1bc7a8.cursorRow_0x40 * 24.0f, -4.0f
+        65.0f,
+        195.0f - (float)var_menuState_8c1bc7a8.cursorRow_0x40 * 24.0f,
+        -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_practiceLesson_8c22640c + 0x27
     );
     njUserClipping(0, init_guideClipRect_8c0451f8);
 
     if (var_menuState_8c1bc7a8.cursorRow_0x40 > 0)
         SpriteDraw_8c014f54(
-            &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-            0x18,
-            0.0f, 0.0f, -4.5f
+            0.0f,
+            0.0f,
+            -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x18
         );
 
     if (var_menuState_8c1bc7a8.cursorRow_0x40 + 3 != (signed char)init_lessonGuideRows_8c0451ec[var_practiceLesson_8c22640c])
         SpriteDraw_8c014f54(
-            &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-            0x19,
-            0.0f, 0.0f, -4.5f
+            0.0f,
+            0.0f,
+            -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x19
         );
 
     if (var_menuState_8c1bc7a8.state_0x18 == GUIDE_STATE_VIEW_END)
         SpriteDraw_8c014f54(
-            &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-            0x1b,
-            0.0f, 0.0f, -4.5f
+            0.0f,
+            0.0f,
+            -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x1b
         );
 
     if (MessageBoxDrawText_8c02af1c(0xff))
         SpriteDraw_8c014f54(
-            &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-            1,
-            0.0f, 0.0f, -5.0f
+            0.0f,
+            0.0f,
+            -5.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1
         );
 
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        0x32,
-        0.0f, 0.0f, -6.0f
+        0.0f,
+        0.0f,
+        -6.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x32
     );
 
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        var_gameMode_8c1bb8fc == 0 ? 0x17 : 0x41,
-        0.0f, 0.0f, -7.0f
+        0.0f,
+        0.0f,
+        -7.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_gameMode_8c1bb8fc == 0 ? 0x17 : 0x41
     );
 
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-        0,
-        0.0f, 0.0f, -8.0f
+        0.0f,
+        0.0f,
+        -8.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0
     );
 }
 
@@ -525,9 +525,9 @@ STATIC void drawDigits_8c01ead8(int value, float y)
 
     do {
         SpriteDraw_8c014f54(
-            &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-            value % 10 + 0xc,
-            x, y + 6.0f, -4.3f
+            x,
+            y + 6.0f,
+            -4.3f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, value % 10 + 0xc
         );
 
         value /= 10;
@@ -645,9 +645,9 @@ STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8,
-                var_menuState_8c1bc7a8.cursorCol_0x3c + 2,
-                228.0f, 320.0f, -5.0f
+                228.0f,
+                320.0f,
+                -5.0f, &var_menuState_8c1bc7a8, var_menuState_8c1bc7a8.cursorCol_0x3c + 2
             );
             break;
         }
@@ -697,9 +697,9 @@ STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8,
-                var_menuState_8c1bc7a8.cursorCol_0x3c + 2,
-                228.0f, 320.0f, -5.0f
+                228.0f,
+                320.0f,
+                -5.0f, &var_menuState_8c1bc7a8, var_menuState_8c1bc7a8.cursorCol_0x3c + 2
             );
             break;
     }
@@ -717,38 +717,38 @@ STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
         } else {
             spriteId = row + 1;
         }
-        SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, spriteId, 48.0f, y, -4.5f);
+        SpriteDraw_8c014f54(48.0f, y, -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, spriteId);
         drawDigits_8c01ead8(var_progress_8c1ba1cc.practiceLessonBestScores_0x98[row], y);
         row++;
         y += 33.0f;
     }
 
     if (var_menuState_8c1bc7a8.selected_0x38 > 10) {
-        SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x1b, 0.0f, 0.0f, -2.0f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -2.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x1b);
     }
     if (var_menuState_8c1bc7a8.scrollTopRow_0x44 > 0) {
-        SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x1a, 0.0f, 0.0f, -2.0f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -2.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x1a);
     }
     if (var_menuState_8c1bc7a8.scrollTopRow_0x44 < 6) {
-        SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x19, 0.0f, 0.0f, -2.0f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -2.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x19);
     }
 
     if (MessageBoxDrawText_8c02af1c(var_menuTextboxCharLimit_8c225fb8)) {
-        SpriteDraw_8c014f54(&var_menuState_8c1bc7a8, 1, 0.0f, 0.0f, -5.0f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8, 1);
     }
 
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        var_menuState_8c1bc7a8.instructorSprite_0x60 + 0x32, 0.0f, 0.0f, -6.0f);
+        0.0f,
+        0.0f, -6.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_menuState_8c1bc7a8.instructorSprite_0x60 + 0x32);
 
     if (var_gameMode_8c1bb8fc == 0) {
         modeIcon = 0;
     } else {
         modeIcon = 0x40;
     }
-    SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, modeIcon, 0.0f, 0.0f, -3.0f);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, modeIcon);
 
-    SpriteDraw_8c014f54(&var_menuState_8c1bc7a8, 0, 0.0f, 0.0f, -8.0f);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -8.0f, &var_menuState_8c1bc7a8, 0);
 }
 
 void PracticeMenuEnter_8c01f114(Task *task)

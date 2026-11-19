@@ -26,53 +26,53 @@ return new class extends TestCase {
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x10,
-            290.0, 194.0, -4.0
+            290.0, 194.0,
+            -4.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x10
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x09,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x09
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0a,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0a
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0b,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0b
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0c,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0c
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0d,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0d
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0f,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0f
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x07,
-            0.0, 0.0, -6.0
+            0.0, 0.0,
+            -6.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x07
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 0x01,
-            0.0, 0.0, -4.3
+            0.0, 0.0,
+            -4.3, $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 0x01
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 0x00,
-            0.0, 0.0, -7.0
+            0.0, 0.0,
+            -7.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 0x00
         );
 
         $this->singleCall('_drawVmMenu_8c0197c0')->run();
@@ -92,58 +92,58 @@ return new class extends TestCase {
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x10,
-            290.0, 194.0, -4.0
+            290.0, 194.0,
+            -4.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x10
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x08,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x08
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x09,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x09
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0b,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0b
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0c,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0c
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0d,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0d
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0e,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0e
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0f,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x0f
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x07,
-            0.0, 0.0, -6.0
+            0.0, 0.0,
+            -6.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x07
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 0x01,
-            0.0, 0.0, -4.3
+            0.0, 0.0,
+            -4.3, $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 0x01
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 0x00,
-            0.0, 0.0, -7.0
+            0.0, 0.0,
+            -7.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 0x00
         );
 
         $this->singleCall('_drawVmMenu_8c0197c0')->run();

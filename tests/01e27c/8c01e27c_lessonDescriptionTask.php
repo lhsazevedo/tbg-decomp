@@ -54,9 +54,9 @@ return new class extends TestCase {
 
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase + 0x0c,
-            4,
-            0.0, 0.0, -4.5
+            0.0,
+            0.0,
+            -4.5, $menuStateBase + 0x0c, 4
         );
     }
 
@@ -74,9 +74,9 @@ return new class extends TestCase {
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldWriteLong($menuStateBase + 0x18, 2);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase + 0x0c,
-            4,
-            0.0, 0.0, -4.5
+            0.0,
+            0.0,
+            -4.5, $menuStateBase + 0x0c, 4
         );
     }
 
@@ -93,9 +93,9 @@ return new class extends TestCase {
 
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase + 0x0c,
-            4,
-            0.0, 0.0, -4.5
+            0.0,
+            0.0,
+            -4.5, $menuStateBase + 0x0c, 4
         );
     }
 
@@ -118,9 +118,9 @@ return new class extends TestCase {
             1, 0, 0
         );
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase + 0x0c,
-            5,
-            0.0, 0.0, -4.5
+            0.0,
+            0.0,
+            -4.5, $menuStateBase + 0x0c, 5
         );
     }
 
@@ -146,9 +146,9 @@ return new class extends TestCase {
             1, 0, 0
         );
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase + 0x0c,
-            5,
-            0.0, 0.0, -4.5
+            0.0,
+            0.0,
+            -4.5, $menuStateBase + 0x0c, 5
         );
     }
 
@@ -167,15 +167,15 @@ return new class extends TestCase {
 
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            2,
-            224.0, 300.0, -4.0
+            224.0,
+            300.0,
+            -4.0, $menuStateBase, 2
         );
         $this->shouldCall('_MessageBoxDrawText_8c02af1c')->with(0xff)->andReturn(0);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            0,
-            0.0, 0.0, -8.0
+            0.0,
+            0.0,
+            -8.0, $menuStateBase, 0
         );
     }
 
@@ -199,15 +199,15 @@ return new class extends TestCase {
         $this->shouldCall('_RenderStartFadeOut_8c022b60')->with(10);
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            2,
-            224.0, 300.0, -4.0
+            224.0,
+            300.0,
+            -4.0, $menuStateBase, 2
         );
         $this->shouldCall('_MessageBoxDrawText_8c02af1c')->with(0xff)->andReturn(0);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            0,
-            0.0, 0.0, -8.0
+            0.0,
+            0.0,
+            -8.0, $menuStateBase, 0
         );
     }
 
@@ -231,15 +231,15 @@ return new class extends TestCase {
         $this->shouldCall('_RenderStartFadeOut_8c022b60')->with(10);
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            3,
-            224.0, 300.0, -4.0
+            224.0,
+            300.0,
+            -4.0, $menuStateBase, 3
         );
         $this->shouldCall('_MessageBoxDrawText_8c02af1c')->with(0xff)->andReturn(0);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            0,
-            0.0, 0.0, -8.0
+            0.0,
+            0.0,
+            -8.0, $menuStateBase, 0
         );
     }
 
@@ -258,20 +258,20 @@ return new class extends TestCase {
 
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            2,
-            224.0, 300.0, -4.0
+            224.0,
+            300.0,
+            -4.0, $menuStateBase, 2
         );
         $this->shouldCall('_MessageBoxDrawText_8c02af1c')->with(0xff)->andReturn(1);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            1,
-            0.0, 0.0, -5.0
+            0.0,
+            0.0,
+            -5.0, $menuStateBase, 1
         );
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            0,
-            0.0, 0.0, -8.0
+            0.0,
+            0.0,
+            -8.0, $menuStateBase, 0
         );
     }
 
@@ -305,15 +305,15 @@ return new class extends TestCase {
 
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            2,
-            224.0, 300.0, -4.0
+            224.0,
+            300.0,
+            -4.0, $menuStateBase, 2
         );
         $this->shouldCall('_MessageBoxDrawText_8c02af1c')->with(0xff)->andReturn(0);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            0,
-            0.0, 0.0, -8.0
+            0.0,
+            0.0,
+            -8.0, $menuStateBase, 0
         );
     }
 
@@ -330,9 +330,9 @@ return new class extends TestCase {
 
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase + 0x0c,
-            3 + 0x19,
-            0.0, 0.0, -4.5
+            0.0,
+            0.0,
+            -4.5, $menuStateBase + 0x0c, 3 + 0x19
         );
     }
 
@@ -350,9 +350,9 @@ return new class extends TestCase {
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldWriteLong($menuStateBase + 0x18, 6);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase + 0x0c,
-            3 + 0x19,
-            0.0, 0.0, -4.5
+            0.0,
+            0.0,
+            -4.5, $menuStateBase + 0x0c, 3 + 0x19
         );
     }
 
@@ -370,9 +370,9 @@ return new class extends TestCase {
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldWriteLong($menuStateBase + 0x68, 4);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase + 0x0c,
-            3 + 0x19,
-            0.0, 0.0, -4.5
+            0.0,
+            0.0,
+            -4.5, $menuStateBase + 0x0c, 3 + 0x19
         );
     }
 
@@ -392,9 +392,9 @@ return new class extends TestCase {
         $this->shouldWriteLong($menuStateBase + 0x18, 7);
         $this->shouldCall('_RenderStartFadeOut_8c022b60')->with(0x14);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase + 0x0c,
-            3 + 0x19,
-            0.0, 0.0, -4.5
+            0.0,
+            0.0,
+            -4.5, $menuStateBase + 0x0c, 3 + 0x19
         );
     }
 
@@ -411,9 +411,9 @@ return new class extends TestCase {
 
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase + 0x0c,
-            3 + 0x19,
-            0.0, 0.0, -4.5
+            0.0,
+            0.0,
+            -4.5, $menuStateBase + 0x0c, 3 + 0x19
         );
     }
 
@@ -488,9 +488,9 @@ return new class extends TestCase {
 
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            2,
-            224.0, 300.0, -4.0
+            224.0,
+            300.0,
+            -4.0, $menuStateBase, 2
         );
         $this->shouldCall('_MessageBoxDrawText_8c02af1c')->with(0xff)->andReturn(0);
     }
@@ -508,15 +508,15 @@ return new class extends TestCase {
 
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            2,
-            224.0, 300.0, -4.0
+            224.0,
+            300.0,
+            -4.0, $menuStateBase, 2
         );
         $this->shouldCall('_MessageBoxDrawText_8c02af1c')->with(0xff)->andReturn(1);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuStateBase,
-            1,
-            0.0, 0.0, -4.5
+            0.0,
+            0.0,
+            -4.5, $menuStateBase, 1
         );
     }
 

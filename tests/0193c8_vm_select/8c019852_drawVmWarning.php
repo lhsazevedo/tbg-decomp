@@ -13,19 +13,19 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_menuState_8c1bc7a8') + 0x3c, 0x0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x11,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x11
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x00,
-            2,
-            228.0, 304.0, -5.0
+            228.0,
+            304.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 2
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 0,
-            0.0, 0.0, -7.0
+            0.0, 0.0,
+            -7.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 0
         );
 
         $this->singleCall('_drawVmWarning_8c019852')->run();
@@ -38,19 +38,19 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_menuState_8c1bc7a8') + 0x3c, 0x1);
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x11,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0x11
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x00,
-            3,
-            228.0, 304.0, -5.0
+            228.0,
+            304.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 3
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 0,
-            0.0, 0.0, -7.0
+            0.0, 0.0,
+            -7.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x00, 0
         );
 
         $this->singleCall('_drawVmWarning_8c019852')->run();

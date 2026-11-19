@@ -339,11 +339,11 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
             TitleStart_8c015fd6(0);
             return;
         }
-        SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                               4, 0.0f, 0.0f, -5.0f);
+        SpriteDraw_8c014f54(0.0f,
+                               0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4);
         if (MessageBoxDrawText_8c02af1c(0xff) != 0) {
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                                   1, 0.0f, 0.0f, -5.0f);
+            SpriteDraw_8c014f54(0.0f,
+                                   0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
         }
         return;
 
@@ -357,16 +357,16 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
                 var_menuState_8c1bc7a8.subState_0x1c = SAVE_PHASE_IN_PROGRESS;
                 MessageBoxSetText_8c02aefc(MSG_SAVING_NO_POWER_OFF);
                 VmGameSetLcdAnim_8c01c8fc(1);
-                SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                                       var_menuState_8c1bc7a8.cursorCol_0x3c + 2,
-                                       228.0f, 266.0f, -4.0f);
+                SpriteDraw_8c014f54(228.0f,
+                                       266.0f,
+                                       -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, var_menuState_8c1bc7a8.cursorCol_0x3c + 2);
             } else if (result == 2) {
                 /* no */
                 var_menuState_8c1bc7a8.state_0x18 = SAVE_STATE_TOP_MENU;
                 MessageBoxSetText_8c02aefc("");
-                SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                                       var_menuState_8c1bc7a8.cursorCol_0x3c + 2,
-                                       228.0f, 266.0f, -4.0f);
+                SpriteDraw_8c014f54(228.0f,
+                                       266.0f,
+                                       -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, var_menuState_8c1bc7a8.cursorCol_0x3c + 2);
             } else if (vmStatus != VMU_STATUS_SAVING_POSSIBLE &&
                        vmStatus != VMU_STATUS_SAVE_EXISTS_NO_SPACE &&
                        vmStatus != VMU_STATUS_SAVE_EXISTS) {
@@ -432,21 +432,21 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
     }
 
     if (drawPrompt) {
-        SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                               var_menuState_8c1bc7a8.cursorCol_0x3c + 2,
-                               228.0f, 266.0f, -4.0f);
+        SpriteDraw_8c014f54(228.0f,
+                               266.0f,
+                               -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, var_menuState_8c1bc7a8.cursorCol_0x3c + 2);
     }
 
-    SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                           var_menuState_8c1bc7a8.selected_0x38 + 5, 0.0f, 0.0f, -4.0f);
-    SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                           4, 0.0f, 0.0f, -5.0f);
+    SpriteDraw_8c014f54(0.0f,
+                           0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_menuState_8c1bc7a8.selected_0x38 + 5);
+    SpriteDraw_8c014f54(0.0f,
+                           0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4);
     if (MessageBoxDrawText_8c02af1c(0xff)) {
-        SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                               1, 0.0f, 0.0f, -5.0f);
+        SpriteDraw_8c014f54(0.0f,
+                               0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
     }
-    SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                           0, 0.0f, 0.0f, -7.0f);
+    SpriteDraw_8c014f54(0.0f,
+                           0.0f, -7.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
 }
 
 void SystemMenuEnter_8c01ba64(Task *task)

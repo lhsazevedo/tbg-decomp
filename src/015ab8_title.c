@@ -118,7 +118,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 var_menuState_8c1bc7a8.timer_0x68 = 0;
             }
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0, 0.0, 0.0, -5.0);
+            SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0);
 
             break;
         }
@@ -130,7 +130,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 RenderStartFadeOut_8c022b60(20);
             }
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0, 0.0, 0.0, -5.0);
+            SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0);
 
             break;
         }
@@ -143,7 +143,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 return;
             }
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0, 0.0, 0.0, -5.0);
+            SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0);
 
             break;
         }
@@ -155,7 +155,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 var_menuState_8c1bc7a8.timer_0x68 = 0;
             }
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 3, 0.0, 0.0, -5.0);
+            SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 3);
 
             break;
         }
@@ -167,7 +167,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 RenderStartFadeOut_8c022b60(20);
             }
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 3, 0.0, 0.0, -5.0);
+            SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 3);
 
             break;
         }
@@ -189,7 +189,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 return;
             } 
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 3, 0.0, 0.0, -5.0);
+            SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 3);
 
             break;
         }
@@ -200,7 +200,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 LOG_DEBUG(("[TITLE] State changed: 0X08_VMU_WARNING\n"));
             }
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 17, 0.0, 0.0, -5.0);
+            SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 17);
 
             njSetBackColor(0xffffffff, 0xffffffff, 0xffffffff);
             break;
@@ -217,7 +217,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 RenderStartFadeOut_8c022b60(10);
             }
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 17, 0.0, 0.0, -5.0);
+            SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 17);
 
             break;
         }
@@ -230,7 +230,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 return;
             }
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 17, 0.0, 0.0, -5.0);
+            SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 17);
             break;
         }
 
@@ -244,8 +244,8 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
             }
 
             /* Draw title */
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2, 0.0, 0.0, -5.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00, 46, 0.0, 0.0, -7.0);
+            SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2);
+            SpriteDraw_8c014f54(0.0, 0.0, -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 46);
 
             break;
         }
@@ -264,11 +264,11 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
             }
 
             /* Draw bus */
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1, var_menuState_8c1bc7a8.pos.title.busX_0x20, 0.0, -4.0);
+            SpriteDraw_8c014f54(var_menuState_8c1bc7a8.pos.title.busX_0x20, 0.0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1);
 
             /* Draw title */
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2, 0.0, 0.0, -5.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00, 46, 0.0, 0.0, -7.0);
+            SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2);
+            SpriteDraw_8c014f54(0.0, 0.0, -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 46);
 
             break;
         }
@@ -283,14 +283,14 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
             }
 
             /* Draw flag */
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4, 302, var_menuState_8c1bc7a8.pos.title.flagY_0x24, -4.5);
+            SpriteDraw_8c014f54(302, var_menuState_8c1bc7a8.pos.title.flagY_0x24, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4);
 
             /* Draw bus */
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1, 180, 0.0, -4.0);
+            SpriteDraw_8c014f54(180, 0.0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1);
 
             /* Draw title */
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2, 0.0, 0.0, -5.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00, 46, 0.0, 0.0, -7.0);
+            SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2);
+            SpriteDraw_8c014f54(0.0, 0.0, -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 46);
 
             break;
         }
@@ -301,12 +301,12 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 LOG_DEBUG(("[TITLE] State changed: 0X0E_PRESS_START\n"));
             }
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 5, 0, 0, -4.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 6, 0, 0, -4.5);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4, 302, 97, -4.5);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1, 180, 0, -4.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2, 0, 0, -5.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00, 46, 0, 0, -7.0);
+            SpriteDraw_8c014f54(0, 0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 5);
+            SpriteDraw_8c014f54(0, 0, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 6);
+            SpriteDraw_8c014f54(302, 97, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4);
+            SpriteDraw_8c014f54(180, 0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1);
+            SpriteDraw_8c014f54(0, 0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2);
+            SpriteDraw_8c014f54(0, 0, -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 46);
 
             break;
         }
@@ -333,12 +333,12 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 }
             }
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 5, 0, 0, -4.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 6, 0, 0, -4.5);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4, 302, 97, -4.5);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1, 180, 0, -4.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2, 0, 0, -5.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00, 46, 0, 0, -7.0);
+            SpriteDraw_8c014f54(0, 0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 5);
+            SpriteDraw_8c014f54(0, 0, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 6);
+            SpriteDraw_8c014f54(302, 97, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4);
+            SpriteDraw_8c014f54(180, 0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1);
+            SpriteDraw_8c014f54(0, 0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2);
+            SpriteDraw_8c014f54(0, 0, -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 46);
 
             break;
         }
@@ -350,14 +350,14 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 RenderStartFadeOut_8c022b60(10);
             }
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 5, 0, 0, -4.0);
+            SpriteDraw_8c014f54(0, 0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 5);
             if ((var_menuState_8c1bc7a8.timer_0x68 & 1) != 0) {
-                SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 6, 0, 0, -4.5);
+                SpriteDraw_8c014f54(0, 0, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 6);
             }
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4, 302, 97, -4.5);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1, 180, 0, -4.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2, 0, 0, -5.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00, 46, 0, 0, -7.0);
+            SpriteDraw_8c014f54(302, 97, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4);
+            SpriteDraw_8c014f54(180, 0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1);
+            SpriteDraw_8c014f54(0, 0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2);
+            SpriteDraw_8c014f54(0, 0, -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 46);
             break;
         }
 
@@ -374,15 +374,15 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 return;
             }
             
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 5, 0, 0, -4.0);
+            SpriteDraw_8c014f54(0, 0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 5);
 
             if ((++var_menuState_8c1bc7a8.timer_0x68 & 1) != 0) {
-                SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 6, 0, 0, -4.5);
+                SpriteDraw_8c014f54(0, 0, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 6);
             }
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4, 302, 97, -4.5);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1, 180, 0, -4.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2, 0, 0, -5.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00, 46, 0, 0, -7.0);
+            SpriteDraw_8c014f54(302, 97, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4);
+            SpriteDraw_8c014f54(180, 0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1);
+            SpriteDraw_8c014f54(0, 0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2);
+            SpriteDraw_8c014f54(0, 0, -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 46);
 
             break;
         }
@@ -397,12 +397,12 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 return;
             }
 
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 5, 0, 0, -4.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 6, 0, 0, -4.5);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4, 302, 97, -4.5);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1, 180, 0, -4.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2, 0, 0, -5.0);
-            SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00, 46, 0, 0, -7.0);
+            SpriteDraw_8c014f54(0, 0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 5);
+            SpriteDraw_8c014f54(0, 0, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 6);
+            SpriteDraw_8c014f54(302, 97, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4);
+            SpriteDraw_8c014f54(180, 0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 1);
+            SpriteDraw_8c014f54(0, 0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2);
+            SpriteDraw_8c014f54(0, 0, -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 46);
             break;
         }
 

@@ -837,7 +837,7 @@ STATIC void driveEndFadeTask_8c02c69a(Task *task, void *state) {
         return;
     }
 
-    SpriteDraw_8c014f54((ResourceGroup *)&var_markTexlist_8c1bc418, 0x79, 0.0f, 0.0f, priority);
+    SpriteDraw_8c014f54(0.0f, 0.0f, priority, (ResourceGroup *)&var_markTexlist_8c1bc418, 0x79);
 }
 
 STATIC void enterDriveEnd_8c02c738(void) {

@@ -210,7 +210,7 @@ STATIC int pauseUpdate_8c0129cc(void)
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: cursor -> RETIRE\n"));
         }
-        SpriteDraw_8c014f54((ResourceGroup *)&var_markTexlist_8c1bc418, MARK_CONTINUE, 0.0f, 0.0f, MARK_Z_ARROW);
+        SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_ARROW, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_CONTINUE);
     } else {
         switch (var_retirePhase_8c18ad08) {
         case RETIRE_PHASE_IDLE:
@@ -222,13 +222,13 @@ STATIC int pauseUpdate_8c0129cc(void)
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
                 LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: cursor -> CONTINUE\n"));
             }
-            SpriteDraw_8c014f54((ResourceGroup *)&var_markTexlist_8c1bc418, MARK_RETIRE, 0.0f, 0.0f, MARK_Z_ARROW);
+            SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_ARROW, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_RETIRE);
             break;
 
         case RETIRE_PHASE_CONFIRM:
             if ((p->press & PDD_DGT_TB) != 0) {
                 CHANGE_RETIRE_PHASE(RETIRE_PHASE_IDLE);
-                SpriteDraw_8c014f54((ResourceGroup *)&var_markTexlist_8c1bc418, MARK_RETIRE, 0.0f, 0.0f, MARK_Z_ARROW);
+                SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_ARROW, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_RETIRE);
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
                 break;
             }
@@ -246,7 +246,7 @@ STATIC int pauseUpdate_8c0129cc(void)
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
                     LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: confirm choice -> NO\n"));
                 }
-                SpriteDraw_8c014f54((ResourceGroup *)&var_markTexlist_8c1bc418, MARK_CONFIRM_YES, 0.0f, 0.0f, MARK_Z_ARROW);
+                SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_ARROW, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_CONFIRM_YES);
                 break;
             }
             if ((p->press & PDD_DGT_TA) != 0) {
@@ -257,12 +257,12 @@ STATIC int pauseUpdate_8c0129cc(void)
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
                 LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: confirm choice -> YES\n"));
             }
-            SpriteDraw_8c014f54((ResourceGroup *)&var_markTexlist_8c1bc418, MARK_CONFIRM_NO, 0.0f, 0.0f, MARK_Z_ARROW);
+            SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_ARROW, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_CONFIRM_NO);
             break;
 
         case RETIRE_PHASE_FADING:
             if (var_isFading_8c226568 != 0) {
-                SpriteDraw_8c014f54((ResourceGroup *)&var_markTexlist_8c1bc418, MARK_CONFIRM_YES, 0.0f, 0.0f, MARK_Z_ARROW);
+                SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_ARROW, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_CONFIRM_YES);
                 njDrawPolygon(init_pauseDimQuad_8c03bf4c, 4, 1);
                 return 0;
             }
@@ -286,7 +286,7 @@ STATIC int pauseUpdate_8c0129cc(void)
         }
     }
 
-    SpriteDraw_8c014f54((ResourceGroup *)&var_markTexlist_8c1bc418, MARK_BASE, 0.0f, 0.0f, MARK_Z_BASE);
+    SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_BASE, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_BASE);
     njDrawPolygon(init_pauseDimQuad_8c03bf4c, 4, 1);
     return 0;
 }
@@ -390,9 +390,9 @@ STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
     RenderResetQueues_8c02239c();
     TaskRunGroup_8c014b42(var_tasks_8c1ba5e8);
     RenderDrawFrameMainOnly_8c022910();
-    SpriteDraw_8c014f54((ResourceGroup *)&var_markTexlist_8c1bc418, MARK_DEMO, 0.0f, 0.0f, MARK_Z_BASE);
+    SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_BASE, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_DEMO);
     if ((task->counter_0x0c & 0x18) != 0) {
-        SpriteDraw_8c014f54((ResourceGroup *)&var_markTexlist_8c1bc418, MARK_DEMO_BLINK, 0.0f, 0.0f, MARK_Z_BASE);
+        SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_BASE, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_DEMO_BLINK);
     }
 }
 

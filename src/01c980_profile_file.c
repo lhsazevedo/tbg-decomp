@@ -376,29 +376,29 @@ STATIC void drawUnlockGrid_8c01c9f2(void)
             int col = i % ROW_LENGTH;
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                2,
                 col * COL_WIDTH + GRID_X,
                 row * ROW_HEIGHT + GRID_Y,
-                -3.0f
+                -3.0f,
+                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
+                2
             );
         }
     }
 
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        3,
         var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x,
         var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.y,
-        -2.0f
+        -2.0f,
+        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
+        3
     );
 
     SpriteDraw_8c014f54(
+        0.0f,
+        0.0f,
+        -4.0f,
         &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        1,
-        0.0f,
-        0.0f,
-        -4.0f
+        1
     );
 }
 
@@ -420,8 +420,8 @@ STATIC void drawPage_8c01cac8(void)
     while (*flags != 0xff) {
         if (EventHasProfileProgressFlag_8c02aff0(*flags)) {
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                9, x, y, -2.0f
+                x,
+                y, -2.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 9
             );
             anyChecked = TRUE;
         }
@@ -436,36 +436,36 @@ STATIC void drawPage_8c01cac8(void)
 
     if (anyChecked) {
         SpriteDraw_8c014f54(
-            &var_resourceGroup_8c2263a8,
-            var_menuState_8c1bc7a8.cursorCol_0x3c,
-            0.0f, 0.0f, -3.0f
+            0.0f,
+            0.0f,
+            -3.0f, &var_resourceGroup_8c2263a8, var_menuState_8c1bc7a8.cursorCol_0x3c
         );
     }
 
     if (var_menuState_8c1bc7a8.selected_0x38 < PAGE_OPTION_EXIT) {
         SpriteDraw_8c014f54(
-            &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-            var_menuState_8c1bc7a8.selected_0x38 + 5,
-            0.0f, 0.0f, -3.0f
+            0.0f,
+            0.0f,
+            -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_menuState_8c1bc7a8.selected_0x38 + 5
         );
 
         SpriteDraw_8c014f54(
-            &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-            10,
-            0.0f, 0.0f, -3.0f
+            0.0f,
+            0.0f,
+            -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 10
         );
     } else {
         SpriteDraw_8c014f54(
-            &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-            11,
-            0.0f, 0.0f, -3.0f
+            0.0f,
+            0.0f,
+            -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 11
         );
     }
 
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        4,
-        0.0f, 0.0f, -4.0f
+        0.0f,
+        0.0f,
+        -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4
     );
 }
 
@@ -745,8 +745,8 @@ STATIC void menuTask_8c01ccec(Task *task, void *state)
     }
 
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        0, 0.0f, 0.0f, -5.0f
+        0.0f,
+        0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0
     );
     njSetBackColor(0xff000000, 0xff000000, 0xff000000);
 }

@@ -687,7 +687,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->ms + 0x68, 0); // timer_0x68 = 0
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -700,7 +700,7 @@ return new class extends TestCase {
         $this->call('_resultsTask_8c01d8e0');
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -716,7 +716,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->ms + 0x68, 1); // timer_0x68 = 1
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -739,7 +739,7 @@ return new class extends TestCase {
         $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -771,7 +771,7 @@ return new class extends TestCase {
         $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -805,7 +805,7 @@ return new class extends TestCase {
         $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -839,7 +839,7 @@ return new class extends TestCase {
         $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -873,7 +873,7 @@ return new class extends TestCase {
         $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -894,7 +894,7 @@ return new class extends TestCase {
         $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -915,10 +915,10 @@ return new class extends TestCase {
         $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1f - 2, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1f - 2);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -945,7 +945,7 @@ return new class extends TestCase {
         $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -974,7 +974,7 @@ return new class extends TestCase {
         $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -1003,7 +1003,7 @@ return new class extends TestCase {
         $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -1032,7 +1032,7 @@ return new class extends TestCase {
         $this->shouldCall('_drawScoreDigits_8c01d7fc')->with(0, 96.0);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 0x1b, 0.0, 0.0, -4.0);
+            ->with(0.0, 0.0, -4.0, $this->ms, 0x1b);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -1131,7 +1131,7 @@ return new class extends TestCase {
         $this->shouldCall('_MessageBoxDrawText_8c02af1c')->with(0xff)->andReturn(1);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 1, 0.0, 0.0, -4.3);
+            ->with(0.0, 0.0, -4.3, $this->ms, 1);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }
@@ -1212,7 +1212,7 @@ return new class extends TestCase {
         $this->shouldCall('_MessageBoxDrawText_8c02af1c')->with(0xff)->andReturn(1);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->ms, 1, 0.0, 0.0, -4.3);
+            ->with(0.0, 0.0, -4.3, $this->ms, 1);
 
         $this->shouldCall('_njSetBackColor')->with(0xff418dff, 0xff418dff, 0xff418dff);
     }

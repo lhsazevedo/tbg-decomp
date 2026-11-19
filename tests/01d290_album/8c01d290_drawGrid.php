@@ -26,22 +26,22 @@ return new class extends TestCase {
 
         // One sprite per received letter; spriteNo is slot + 1.
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 1,
-            0.0, 0.0, -4.0
+            0.0, 0.0,
+            -4.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 1
         );
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 3,
-            0.0, 0.0, -4.0
+            0.0, 0.0,
+            -4.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 3
         );
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 5,
-            0.0, 0.0, -4.0
+            0.0, 0.0,
+            -4.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 5
         );
 
         // Grid frame.
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0,
-            0.0, 0.0, -5.0
+            0.0, 0.0,
+            -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0
         );
 
         $this->singleCall('_drawGrid_8c01d290')->run();
@@ -56,26 +56,26 @@ return new class extends TestCase {
         $this->initLetters([1, 1, 1, 1, 1, 1]);
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 1, 0.0, 0.0, -4.0
+            0.0, 0.0, -4.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 1
         );
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 2, 0.0, 0.0, -4.0
+            0.0, 0.0, -4.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 2
         );
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 3, 0.0, 0.0, -4.0
+            0.0, 0.0, -4.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 3
         );
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 4, 0.0, 0.0, -4.0
+            0.0, 0.0, -4.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 4
         );
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 5, 0.0, 0.0, -4.0
+            0.0, 0.0, -4.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 5
         );
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 6, 0.0, 0.0, -4.0
+            0.0, 0.0, -4.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 6
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0, 0.0, 0.0, -5.0
+            0.0, 0.0, -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0
         );
 
         $this->singleCall('_drawGrid_8c01d290')->run();
@@ -90,7 +90,7 @@ return new class extends TestCase {
         $this->initLetters([0, 0, 0, 0, 0, 0]);
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0, 0.0, 0.0, -5.0
+            0.0, 0.0, -5.0, $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c, 0
         );
 
         $this->singleCall('_drawGrid_8c01d290')->run();

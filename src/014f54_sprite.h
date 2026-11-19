@@ -12,11 +12,11 @@ typedef struct {
 } ResourceGroupSpriteEntry;
 
 void SpriteDraw_8c014f54(
-    ResourceGroup *resource_group,
-    int texture_id,
     float x,
     float y,
-    float priority
+    float priority,
+    ResourceGroup *resource_group,
+    int texture_id
 );
 
 #endif /* _014F54_SPRITE_H */

@@ -72,7 +72,7 @@ return new class extends TestCase {
         $this->shouldCall('_RenderDrawFrame_8c022560');
         $this->shouldWriteLong($this->addressOf('_var_pauseActive_8c1bb8cc'), 0);
         $this->shouldCall('_SndSetPaused_8c0107d2')->with(0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -88,8 +88,8 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_pauseActive_8c1bb8cc'), 0);
         $this->shouldCall('_SndSetPaused_8c0107d2')->with(0);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 0, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x75, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x75);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -106,8 +106,8 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_retirePhase_8c18ad08'), 0);
         $this->shouldWriteLong($this->addressOf('_var_confirmChoice_8c18ad0c'), 1);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 3, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x75, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x75);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -124,8 +124,8 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_retirePhase_8c18ad08'), 0);
         $this->shouldWriteLong($this->addressOf('_var_confirmChoice_8c18ad0c'), 1);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 3, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x75, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x75);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -138,8 +138,8 @@ return new class extends TestCase {
         $this->call('_pauseUpdate_8c0129cc');
 
         $this->shouldCall('_RenderDrawFrame_8c022560');
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x75, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x75);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -154,8 +154,8 @@ return new class extends TestCase {
         $this->shouldCall('_RenderDrawFrame_8c022560');
         $this->shouldWriteLong($this->addressOf('_var_retirePhase_8c18ad08'), 1);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 0, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x7a, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x7a);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -170,8 +170,8 @@ return new class extends TestCase {
         $this->shouldCall('_RenderDrawFrame_8c022560');
         $this->shouldWriteLong($this->addressOf('_var_onRetire_8c18ad10'), 0);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 3, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x7a, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x7a);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -187,8 +187,8 @@ return new class extends TestCase {
         $this->shouldCall('_RenderDrawFrame_8c022560');
         $this->shouldWriteLong($this->addressOf('_var_onRetire_8c18ad10'), 0);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 3, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x7a, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x7a);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -201,8 +201,8 @@ return new class extends TestCase {
         $this->call('_pauseUpdate_8c0129cc');
 
         $this->shouldCall('_RenderDrawFrame_8c022560');
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x7a, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x7a);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -217,9 +217,9 @@ return new class extends TestCase {
         // The RETIRE mark is drawn before the cancel sound, not after.
         $this->shouldCall('_RenderDrawFrame_8c022560');
         $this->shouldWriteLong($this->addressOf('_var_retirePhase_8c18ad08'), 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x7a, 0.0, 0.0, -1.09);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x7a);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 1, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -236,7 +236,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_retirePhase_8c18ad08'), 2);
         $this->shouldCall('_RenderStartFadeOut_8c022b60')->with(10);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 0, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -251,8 +251,8 @@ return new class extends TestCase {
         $this->shouldCall('_RenderDrawFrame_8c022560');
         $this->shouldWriteLong($this->addressOf('_var_confirmChoice_8c18ad0c'), 1);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 3, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x76, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x76);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -267,8 +267,8 @@ return new class extends TestCase {
         $this->shouldCall('_RenderDrawFrame_8c022560');
         $this->shouldWriteLong($this->addressOf('_var_confirmChoice_8c18ad0c'), 1);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 3, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x76, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x76);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -281,8 +281,8 @@ return new class extends TestCase {
         $this->call('_pauseUpdate_8c0129cc');
 
         $this->shouldCall('_RenderDrawFrame_8c022560');
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x76, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x76);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -297,8 +297,8 @@ return new class extends TestCase {
         $this->shouldCall('_RenderDrawFrame_8c022560');
         $this->shouldWriteLong($this->addressOf('_var_retirePhase_8c18ad08'), 0);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 0, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x77, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x77);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -313,8 +313,8 @@ return new class extends TestCase {
         $this->shouldCall('_RenderDrawFrame_8c022560');
         $this->shouldWriteLong($this->addressOf('_var_confirmChoice_8c18ad0c'), 0);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 3, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x77, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x77);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -329,8 +329,8 @@ return new class extends TestCase {
         $this->shouldCall('_RenderDrawFrame_8c022560');
         $this->shouldWriteLong($this->addressOf('_var_confirmChoice_8c18ad0c'), 0);
         $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 3, 0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x77, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x77);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -343,8 +343,8 @@ return new class extends TestCase {
         $this->call('_pauseUpdate_8c0129cc');
 
         $this->shouldCall('_RenderDrawFrame_8c022560');
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x77, 0.0, 0.0, -1.09);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x74, 0.0, 0.0, -1.1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x77);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.1, $mark, 0x74);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }
@@ -358,7 +358,7 @@ return new class extends TestCase {
 
         // The base mark is skipped on this path.
         $this->shouldCall('_RenderDrawFrame_8c022560');
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($mark, 0x76, 0.0, 0.0, -1.09);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.09, $mark, 0x76);
         $this->shouldCall('_njDrawPolygon');
         $this->shouldReturn(0);
     }

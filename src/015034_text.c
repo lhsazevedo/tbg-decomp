@@ -738,21 +738,21 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
 #endif
 
                     SpriteDraw_8c014f54(
-                        &var_fontResourceGroup_8c1bc794,
-                        2000,
                         x,
                         y,
-                        box->priority_0x08
+                        box->priority_0x08,
+                        &var_fontResourceGroup_8c1bc794,
+                        2000
                     );
                 } else {
                     int x = col + box->x_0x00 + box->x2_0x14;
                     int y = row + box->y_0x04 + box->y2_0x18;
                     SpriteDraw_8c014f54(
-                        &var_fontResourceGroup_8c1bc794,
-                        2000,
                         x,
                         y,
-                        box->priority_0x08
+                        box->priority_0x08,
+                        &var_fontResourceGroup_8c1bc794,
+                        2000
                     );
                 }
 

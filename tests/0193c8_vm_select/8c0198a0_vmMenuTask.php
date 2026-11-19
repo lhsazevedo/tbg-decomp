@@ -1053,11 +1053,11 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_isFading_8c226568'), 1);
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8') + 0x00,
-            2,
             228.0,
             304.0,
-            -5.0
+            -5.0,
+            $this->addressOf('_var_menuState_8c1bc7a8') + 0x00,
+            2
         );
 
         $this->shouldCall('_drawVmMenu_8c0197c0');

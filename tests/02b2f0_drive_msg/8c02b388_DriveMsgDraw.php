@@ -43,7 +43,7 @@ return new class extends TestCase {
         // &var_markTexlist_8c1bc418 is the mark ResourceGroup's own address
         // (its first field is the texlist), not a cast of its value.
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_markTexlist_8c1bc418'), 0x78, 0.0, 0.0, -1.16
+            0.0, 0.0, -1.16, $this->addressOf('_var_markTexlist_8c1bc418'), 0x78
         );
     }
 

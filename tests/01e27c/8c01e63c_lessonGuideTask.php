@@ -54,23 +54,23 @@ return new class extends TestCase {
         $this->shouldCall('_CourseMenuDrawDateAndExp_8c016ee6');
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuState + 0x0c, 5 + 0x1c, 0.0, 0.0, -4.0
+            0.0, 0.0, -4.0, $menuState + 0x0c, 5 + 0x1c
         );
 
         $this->shouldCall('_njUserClipping')->with(2, $this->addressOf('_init_guideClipRect_8c0451f8'));
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuState + 0x0c, 5 + 0x27, 65.0, 195.0 - 2.0 * 24.0, -4.0
+            65.0, 195.0 - 2.0 * 24.0, -4.0, $menuState + 0x0c, 5 + 0x27
         );
         $this->shouldCall('_njUserClipping')->with(0, $this->addressOf('_init_guideClipRect_8c0451f8'));
 
         // cursorRow_0x40 (2) > 0 -> up arrow
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuState + 0x0c, 0x18, 0.0, 0.0, -4.5
+            0.0, 0.0, -4.5, $menuState + 0x0c, 0x18
         );
 
         // cursorRow_0x40 + 3 (5) != init_lessonGuideRows_8c0451ec[5] (10) -> down arrow
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuState + 0x0c, 0x19, 0.0, 0.0, -4.5
+            0.0, 0.0, -4.5, $menuState + 0x0c, 0x19
         );
 
         // not GUIDE_STATE_VIEW_END -> no 0x1b sprite
@@ -79,16 +79,16 @@ return new class extends TestCase {
         // menuTextboxText returned 0 -> no id=1 sprite
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuState + 0x0c, 0x32, 0.0, 0.0, -6.0
+            0.0, 0.0, -6.0, $menuState + 0x0c, 0x32
         );
 
         // gameMode == 0 -> id 0x17
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuState + 0x0c, 0x17, 0.0, 0.0, -7.0
+            0.0, 0.0, -7.0, $menuState + 0x0c, 0x17
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuState + 0x00, 0, 0.0, 0.0, -8.0
+            0.0, 0.0, -8.0, $menuState + 0x00, 0
         );
     }
 
@@ -337,30 +337,30 @@ return new class extends TestCase {
         $this->shouldCall('_CourseMenuDrawDateAndExp_8c016ee6');
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuState + 0x0c, $course + 0x1c, 0.0, 0.0, -4.0
+            0.0, 0.0, -4.0, $menuState + 0x0c, $course + 0x1c
         );
 
         $this->shouldCall('_njUserClipping')->with(2, $this->addressOf('_init_guideClipRect_8c0451f8'));
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuState + 0x0c, $course + 0x27, 65.0, 195.0 - (float)$field * 24.0, -4.0
+            65.0, 195.0 - (float)$field * 24.0, -4.0, $menuState + 0x0c, $course + 0x27
         );
         $this->shouldCall('_njUserClipping')->with(0, $this->addressOf('_init_guideClipRect_8c0451f8'));
 
         if ($field > 0) {
             $this->shouldCall('_SpriteDraw_8c014f54')->with(
-                $menuState + 0x0c, 0x18, 0.0, 0.0, -4.5
+                0.0, 0.0, -4.5, $menuState + 0x0c, 0x18
             );
         }
 
         if ($field + 3 != $pageCount) {
             $this->shouldCall('_SpriteDraw_8c014f54')->with(
-                $menuState + 0x0c, 0x19, 0.0, 0.0, -4.5
+                0.0, 0.0, -4.5, $menuState + 0x0c, 0x19
             );
         }
 
         if ($viewEnd) {
             $this->shouldCall('_SpriteDraw_8c014f54')->with(
-                $menuState + 0x0c, 0x1b, 0.0, 0.0, -4.5
+                0.0, 0.0, -4.5, $menuState + 0x0c, 0x1b
             );
         }
 
@@ -368,20 +368,20 @@ return new class extends TestCase {
 
         if ($textboxHasText) {
             $this->shouldCall('_SpriteDraw_8c014f54')->with(
-                $menuState + 0x00, 1, 0.0, 0.0, -5.0
+                0.0, 0.0, -5.0, $menuState + 0x00, 1
             );
         }
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuState + 0x0c, 0x32, 0.0, 0.0, -6.0
+            0.0, 0.0, -6.0, $menuState + 0x0c, 0x32
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuState + 0x0c, $gameMode == 0 ? 0x17 : 0x41, 0.0, 0.0, -7.0
+            0.0, 0.0, -7.0, $menuState + 0x0c, $gameMode == 0 ? 0x17 : 0x41
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $menuState + 0x00, 0, 0.0, 0.0, -8.0
+            0.0, 0.0, -8.0, $menuState + 0x00, 0
         );
     }
 

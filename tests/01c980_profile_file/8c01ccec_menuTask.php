@@ -56,7 +56,7 @@ return new class extends TestCase {
     {
         $resGroup = $this->menu(0x0c);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $resGroup, 0, 0.0, 0.0, -5.0
+            0.0, 0.0, -5.0, $resGroup, 0
         );
         $this->shouldCall('_njSetBackColor')->with(0xff000000, 0xff000000, 0xff000000);
     }

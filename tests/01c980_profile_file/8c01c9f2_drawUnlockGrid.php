@@ -54,10 +54,10 @@ return new class extends TestCase {
         $this->shouldCall('__divls');
         $this->shouldCall('__modls');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $resGroup, 2,
-            (float) ($col * 0x2d + 0x60),
-            (float) ($row * 0x30 + 0x80),
-            -3.0
+            (float) ($col * 0x2d + 0x60), (float) ($row * 0x30 + 0x80),
+            -3.0,
+            $resGroup,
+            2
         );
     }
 
@@ -66,11 +66,11 @@ return new class extends TestCase {
         $resGroup = $this->addressOf('_var_menuState_8c1bc7a8') + 0x0c;
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $resGroup, 3, $cursorX, $cursorY, -2.0
+            $cursorX, $cursorY, -2.0, $resGroup, 3
         );
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $resGroup, 1, 0.0, 0.0, -4.0
+            0.0, 0.0, -4.0, $resGroup, 1
         );
     }
 

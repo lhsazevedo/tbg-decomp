@@ -63,17 +63,17 @@ return new class extends TestCase {
             $this->shouldCall('_EventHasProfileProgressFlag_8c02aff0')->with($flag)->andReturn($isHit ? 1 : 0);
             if ($isHit) {
                 $this->shouldCall('_SpriteDraw_8c014f54')->with(
-                    $resGroup, 9,
                     96.0 + $i * 38.0, 267.0,
-                    -2.0
+                    -2.0, $resGroup,
+                    9
                 );
             }
         }
 
         // Any hit at all draws the slot's bio art (sprite = grid column).
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_resourceGroup_8c2263a8'), 0,
-            0.0, 0.0, -3.0
+            0.0, 0.0,
+            -3.0, $this->addressOf('_var_resourceGroup_8c2263a8'), 0
         );
 
         $this->expectNavOptionsAndFrame(0);
@@ -101,7 +101,7 @@ return new class extends TestCase {
         $y = 267.0;
         foreach ($flags as $i => $flag) {
             $this->shouldCall('_EventHasProfileProgressFlag_8c02aff0')->with($flag)->andReturn(1);
-            $this->shouldCall('_SpriteDraw_8c014f54')->with($resGroup, 9, $x, $y, -2.0);
+            $this->shouldCall('_SpriteDraw_8c014f54')->with($x, $y, -2.0, $resGroup, 9);
             $x += 38.0;
             if ($x > 515.0) {
                 $x = 96.0;
@@ -110,8 +110,8 @@ return new class extends TestCase {
         }
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_resourceGroup_8c2263a8'), 2,
-            0.0, 0.0, -3.0
+            0.0, 0.0,
+            -3.0, $this->addressOf('_var_resourceGroup_8c2263a8'), 2
         );
 
         $this->expectNavOptionsAndFrame(0);
@@ -141,19 +141,19 @@ return new class extends TestCase {
 
         if ($selectedOption < 4) { // PAGE_OPTION_EXIT
             $this->shouldCall('_SpriteDraw_8c014f54')->with(
-                $resGroup, $selectedOption + 5, 0.0, 0.0, -3.0
+                0.0, 0.0, -3.0, $resGroup, $selectedOption + 5
             );
             $this->shouldCall('_SpriteDraw_8c014f54')->with(
-                $resGroup, 10, 0.0, 0.0, -3.0
+                0.0, 0.0, -3.0, $resGroup, 10
             );
         } else {
             $this->shouldCall('_SpriteDraw_8c014f54')->with(
-                $resGroup, 11, 0.0, 0.0, -3.0
+                0.0, 0.0, -3.0, $resGroup, 11
             );
         }
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $resGroup, 4, 0.0, 0.0, -4.0
+            0.0, 0.0, -4.0, $resGroup, 4
         );
     }
 };

@@ -537,7 +537,7 @@ return new class extends TestCase {
     /* The two frame sprites drawn on the way out of states 0/1/2. */
     private function expectFrame(): void
     {
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($this->ms, 1, 0.0, 0.0, -4.3);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($this->ms, 0, 0.0, 0.0, -5.0);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -4.3, $this->ms, 1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -5.0, $this->ms, 0);
     }
 };

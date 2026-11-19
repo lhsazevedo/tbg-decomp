@@ -170,15 +170,15 @@ STATIC void updateDialogScene_8c01f42c(void)
         var_menuState_8c1bc7a8.cursorVelocity_0x30.x = -var_menuState_8c1bc7a8.cursorVelocity_0x30.x;
     }
 
-    SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4,
-        var_menuState_8c1bc7a8.pos.title.busX_0x20, var_menuState_8c1bc7a8.pos.title.flagY_0x24, -8.5f);
+    SpriteDraw_8c014f54(var_menuState_8c1bc7a8.pos.title.busX_0x20, var_menuState_8c1bc7a8.pos.title.flagY_0x24,
+        -8.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4);
 
     if (MessageBoxDrawText_8c02af1c(var_menuTextboxCharLimit_8c225fb8) != 0) {
-        SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupA_0x00, 1, 0.0f, 0.0f, -7.0f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
     }
 
-    SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        var_menuState_8c1bc7a8.instructorSprite_0x60, 0.0f, 0.0f, -8.0f);
+    SpriteDraw_8c014f54(0.0f,
+        0.0f, -8.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_menuState_8c1bc7a8.instructorSprite_0x60);
 
     njSetBackColor(0x5CA3D9, 0x5CA3D9, 0x5CA3D9);
 }

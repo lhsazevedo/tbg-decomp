@@ -79,8 +79,8 @@ void DriveMsgDraw_8c02b388(int unused)
     if (var_runState_8c2285c4.runPassed_0x04 != 0) {
         /* &var_markTexlist_8c1bc418 is the mark ResourceGroup's own address,
          * not a cast of its value -- see 1ba1c8_globals.h. */
-        SpriteDraw_8c014f54((ResourceGroup *)&var_markTexlist_8c1bc418,
-                               MARK_RUN_PASSED, 0.0f, 0.0f, MARK_Z_RUN_PASSED);
+        SpriteDraw_8c014f54(0.0f,
+                               0.0f, MARK_Z_RUN_PASSED, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_RUN_PASSED);
         return;
     }
 

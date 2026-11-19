@@ -10,11 +10,11 @@
  */
 
 void SpriteDraw_8c014f54(
-    ResourceGroup *resource_group,
-    int texture_id,
     float x,
     float y,
-    float priority
+    float priority,
+    ResourceGroup *resource_group,
+    int texture_id
 ) {
     ResourceGroupSpriteEntry *sprite_entry;
     int *dat_section_base;
@@ -69,5 +69,5 @@ NM_STATIC void drawSpriteLerp_8c014ff6(
     float x = start_x + step_f * (dx / total_f);
     float y = start_y + step_f * (dy / total_f);
 
-    SpriteDraw_8c014f54(res_group, texture_id, x, y, priority);
+    SpriteDraw_8c014f54(x, y, priority, res_group, texture_id);
 }

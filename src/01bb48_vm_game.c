@@ -351,9 +351,9 @@ STATIC void drawSelectScreen_8c01be90(void)
         && m->state_0x18 != STATE_NO_VM
     ) {
         SpriteDraw_8c014f54(
-            &var_resourceGroup_8c2263a8, 9,
-            m->pos.vmSelect.cursor_0x20.x,
-            m->pos.vmSelect.cursor_0x20.y, -4.0f
+            m->pos.vmSelect.cursor_0x20.x, m->pos.vmSelect.cursor_0x20.y,
+            -4.0f,
+            &var_resourceGroup_8c2263a8, 9
         );
     }
 
@@ -361,12 +361,12 @@ STATIC void drawSelectScreen_8c01be90(void)
         if (var_vmuStatus_8c226048[i] == VMU_STATUS_NOT_CONNECTED)
             continue;
 
-        SpriteDraw_8c014f54(&var_resourceGroup_8c2263a8, i + 1, 0.0f, 0.0f, -5.0f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_resourceGroup_8c2263a8, i + 1);
     }
 
-    SpriteDraw_8c014f54(&var_resourceGroup_8c2263a8, 0, 0.0f, 0.0f, -6.0f);
-    SpriteDraw_8c014f54(&m->resourceGroupA_0x00, 1, 0.0f, 0.0f, -4.3f);
-    SpriteDraw_8c014f54(&m->resourceGroupA_0x00, 0, 0.0f, 0.0f, -7.0f);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -6.0f, &var_resourceGroup_8c2263a8, 0);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.3f, &m->resourceGroupA_0x00, 1);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &m->resourceGroupA_0x00, 0);
 }
 
 /* In EXP load mode, also says whether the slot holds the quiz. */
@@ -424,9 +424,9 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
             m->state_0x18 = STATE_MENU;
         }
         SpriteDraw_8c014f54(
-            &m->resourceGroupB_0x0c, 0x6c, 0.0f, 0.0f, -5.0f
+            0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, 0x6c
         );
-        SpriteDraw_8c014f54(&m->resourceGroupA_0x00, 0, 0.0f, 0.0f, -7.0f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &m->resourceGroupA_0x00, 0);
         break;
 
     case STATE_MENU:
@@ -457,9 +457,9 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
             RenderStartFadeOut_8c022b60(10);
         }
         SpriteDraw_8c014f54(
-            &m->resourceGroupB_0x0c, slot + 109, 0.0f, 0.0f, -5.0f
+            0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, slot + 109
         );
-        SpriteDraw_8c014f54(&m->resourceGroupA_0x00, 0, 0.0f, 0.0f, -7.0f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &m->resourceGroupA_0x00, 0);
         break;
 
     case STATE_MENU_FADE_OUT:
@@ -469,9 +469,9 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
             return;
         }
         SpriteDraw_8c014f54(
-            &m->resourceGroupB_0x0c, slot + 109, 0.0f, 0.0f, -5.0f
+            0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, slot + 109
         );
-        SpriteDraw_8c014f54(&m->resourceGroupA_0x00, 0, 0.0f, 0.0f, -7.0f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &m->resourceGroupA_0x00, 0);
         break;
 
     case STATE_SELECT_ENTER:
@@ -708,7 +708,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                         break;
                     }
                 }
-                SpriteDraw_8c014f54(&m->resourceGroupA_0x00, m->cursorCol_0x3c + 2, 228.0f, 300.0f, -5.0f);
+                SpriteDraw_8c014f54(228.0f, 300.0f, -5.0f, &m->resourceGroupA_0x00, m->cursorCol_0x3c + 2);
                 break;
             }
 
@@ -785,7 +785,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                         break;
                     }
                 }
-                SpriteDraw_8c014f54(&m->resourceGroupA_0x00, m->cursorCol_0x3c + 2, 228.0f, 300.0f, -5.0f);
+                SpriteDraw_8c014f54(228.0f, 300.0f, -5.0f, &m->resourceGroupA_0x00, m->cursorCol_0x3c + 2);
                 break;
             }
 
@@ -924,7 +924,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
     }
 
     MessageBoxDrawText_8c02af1c(0xff);
-    SpriteDraw_8c014f54(&m->resourceGroupA_0x00, 1, 0.0f, 0.0f, -4.0f);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &m->resourceGroupA_0x00, 1);
     m->selected_0x38 = slot;
 }
 

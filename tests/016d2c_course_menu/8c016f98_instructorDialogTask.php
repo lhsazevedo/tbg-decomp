@@ -314,11 +314,11 @@ return new class extends TestCase {
             ->andReturn(0.5);
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
-            $this->addressOf('_var_menuState_8c1bc7a8'),
-            44,
             32.0,
             -16.0 + 8 * 0.5,
-            -3.0
+            -3.0,
+            $this->addressOf('_var_menuState_8c1bc7a8'),
+            44
         );
 
         $this->shouldWriteLongTo('_var_menuTextboxCharLimit_8c225fb8', 3);

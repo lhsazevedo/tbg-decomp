@@ -91,17 +91,17 @@ STATIC void drawGrid_8c01d290(void)
     for (i = 0; i < 6; i++, spriteNo++) {
         if (var_progress_8c1ba1cc.letters_0x2c[i]) {
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                spriteNo,
-                0.0, 0.0, -4.0
+                0.0,
+                0.0,
+                -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, spriteNo
             );
         }
     }
 
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        0,
-        0.0, 0.0, -5.0
+        0.0,
+        0.0,
+        -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0
     );
 }
 
@@ -230,11 +230,11 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                0xd,
                 var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x,
                 var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.y,
-                -2.0
+                -2.0,
+                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
+                0xd
             );
             break;
         }
@@ -245,11 +245,11 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                0xd,
                 var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x,
                 var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.y,
-                -2.0
+                -2.0,
+                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
+                0xd
             );
             break;
         }
@@ -261,9 +261,9 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                slot + 7,
-                0.0, 0.0, -3.0
+                0.0,
+                0.0,
+                -3.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, slot + 7
             );
             break;
         }

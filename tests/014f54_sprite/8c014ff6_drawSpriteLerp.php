@@ -28,6 +28,6 @@ return new class extends TestCase {
             ->with(10.0, 20.0, 2.5, 110.0, 220.0, 4, $step, $res, 7);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($res, 7, $x, $y, 2.5);
+            ->with($x, $y, 2.5, $res, 7);
     }
 };

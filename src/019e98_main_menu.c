@@ -179,27 +179,27 @@ STATIC void mainMenuTask_8c019e98(Task *task) {
     }
 
     SpriteDraw_8c014f54(
+        0,
+        0,
+        -4.0,
         &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        0x65 + var_menuState_8c1bc7a8.field_0x5c,
-        0,
-        0,
-        -4.0
+        0x65 + var_menuState_8c1bc7a8.field_0x5c
     );
 
     SpriteDraw_8c014f54(
+        0,
+        0,
+        -5.0,
         &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        0x64,
-        0,
-        0,
-        -5.0
+        0x64
     );
 
     SpriteDraw_8c014f54(
+        0,
+        0,
+        -7.0,
         &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-        0x2d,
-        0,
-        0,
-        -7.0
+        0x2d
     );
 }
 

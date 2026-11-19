@@ -109,10 +109,10 @@ return new class extends TestCase {
         });
 
         $res = $this->addressOf('_var_loadingResourceGroup_8c1bc3f8');
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($res, 0, 0.0, 0.0, -5.0);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -5.0, $res, 0);
         $this->shouldWriteLong($task + 0x0c, 1);
         $this->shouldCall('__modls');
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($res, 1, 0.0, 0.0, -4.0);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -4.0, $res, 1);
     }
 
     private function makeTask(int $state, int $frame): int

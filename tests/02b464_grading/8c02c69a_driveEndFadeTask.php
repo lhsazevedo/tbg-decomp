@@ -28,7 +28,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($task + 8, 1);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->addressOf('_var_markTexlist_8c1bc418'), 0x79, 0.0, 0.0, -3.0);
+            ->with(0.0, 0.0, -3.0, $this->addressOf('_var_markTexlist_8c1bc418'), 0x79);
     }
 
     public function test_phase_1_counts_up_to_fade_out(): void
@@ -46,7 +46,7 @@ return new class extends TestCase {
         $this->shouldCall('_RenderStartFadeOut_8c022b60')->with(10);
 
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->addressOf('_var_markTexlist_8c1bc418'), 0x79, 0.0, 0.0, -3.0);
+            ->with(0.0, 0.0, -3.0, $this->addressOf('_var_markTexlist_8c1bc418'), 0x79);
     }
 
     public function test_phase_2_not_fading_free_run_shows_results(): void

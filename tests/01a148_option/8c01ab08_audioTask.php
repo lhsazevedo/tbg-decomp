@@ -79,7 +79,7 @@ return new class extends TestCase {
         $gB = $this->menu(0x0c);
         for ($i = 0; $i < 7; $i++) {
             $idx = ($i === $selected) ? $i + 0x4c : $i + 0x45;
-            $this->shouldCall('_SpriteDraw_8c014f54')->with($gB, $idx, 0.0, 0.0, -5.0);
+            $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -5.0, $gB, $idx);
         }
     }
 
@@ -87,14 +87,14 @@ return new class extends TestCase {
     private function shouldDrawSoundModeMarker(int $soundMode): void
     {
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->menu(0x0c), 0x29, 64.0 * $soundMode + 401.0, 69.0, -4.0);
+            ->with(64.0 * $soundMode + 401.0, 69.0, -4.0, $this->menu(0x0c), 0x29);
     }
 
     /* A volume slider marker (0x5e) at row height $y, x = 400 + 20*value. */
     private function shouldDrawVolMarker(float $y, int $value): void
     {
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->menu(0x0c), 0x5e, 20.0 * $value + 400.0, $y, -4.0);
+            ->with(20.0 * $value + 400.0, $y, -4.0, $this->menu(0x0c), 0x5e);
     }
 
     /* All 4 markers unconditionally (no edit-blink) -- for non-2..5 states. */
@@ -118,7 +118,7 @@ return new class extends TestCase {
     private function shouldDrawTestCursor(float $y, int $off): void
     {
         $this->shouldCall('_SpriteDraw_8c014f54')
-            ->with($this->menu(0x0c), 0x70, 436.0 - 26.0 * $off, $y, -3.0);
+            ->with(436.0 - 26.0 * $off, $y, -3.0, $this->menu(0x0c), 0x70);
     }
 
     /* Row highlight (0x61 row<7, 0x62 DEFAULT, 0x63 RETURN) + title + frame. */
@@ -126,13 +126,13 @@ return new class extends TestCase {
     {
         $gB = $this->menu(0x0c);
         if ($selected < 7) {
-            $this->shouldCall('_SpriteDraw_8c014f54')->with($gB, 0x61, 0.0, 0.0, -4.0);
+            $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -4.0, $gB, 0x61);
         } else {
             $this->shouldCall('_SpriteDraw_8c014f54')
-                ->with($gB, $selected === 7 ? 0x62 : 0x63, 0.0, 0.0, -4.0);
+                ->with(0.0, 0.0, -4.0, $gB, $selected === 7 ? 0x62 : 0x63);
         }
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($gB, 0x53, 0.0, 0.0, -5.0);
-        $this->shouldCall('_SpriteDraw_8c014f54')->with($this->menu(0x00), 0, 0.0, 0.0, -7.0);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -5.0, $gB, 0x53);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -7.0, $this->menu(0x00), 0);
     }
 
     public function test_phase0_waits_while_fading()

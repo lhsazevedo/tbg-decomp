@@ -123,12 +123,12 @@ STATIC void drawTimeDigits_8c01fa80(int frames, float y, int spriteBase) {
     int minutes = (frames % 108000) / 1800;
     int seconds = (frames % 1800) / 30;
 
-    SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, spriteBase + hours % 10, 448.0f, y, -1.21f);
-    SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, spriteBase + hours / 10, 436.0f, y, -1.21f);
-    SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, spriteBase + minutes % 10, 477.0f, y, -1.21f);
-    SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, spriteBase + minutes / 10, 465.0f, y, -1.21f);
-    SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, spriteBase + seconds % 10, 506.0f, y, -1.21f);
-    SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, spriteBase + seconds / 10, 494.0f, y, -1.21f);
+    SpriteDraw_8c014f54(448.0f, y, -1.21f, &var_busStopTexlist_8c1bc424, spriteBase + hours % 10);
+    SpriteDraw_8c014f54(436.0f, y, -1.21f, &var_busStopTexlist_8c1bc424, spriteBase + hours / 10);
+    SpriteDraw_8c014f54(477.0f, y, -1.21f, &var_busStopTexlist_8c1bc424, spriteBase + minutes % 10);
+    SpriteDraw_8c014f54(465.0f, y, -1.21f, &var_busStopTexlist_8c1bc424, spriteBase + minutes / 10);
+    SpriteDraw_8c014f54(506.0f, y, -1.21f, &var_busStopTexlist_8c1bc424, spriteBase + seconds % 10);
+    SpriteDraw_8c014f54(494.0f, y, -1.21f, &var_busStopTexlist_8c1bc424, spriteBase + seconds / 10);
 }
 
 STATIC void drawHud_8c01fbac(int signalMarkId) {
@@ -141,13 +141,13 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
     }
 
     if (var_hudMark_8c2264a8.displayTimer_0x08 != 0) {
-        SpriteDraw_8c014f54(&var_markTexlist_8c1bc418, var_hudMark_8c2264a8.markSpriteId_0x00, 0.0f, 0.0f, -1.21f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -1.21f, &var_markTexlist_8c1bc418, var_hudMark_8c2264a8.markSpriteId_0x00);
     }
     if (var_hudMark_8c2264a8.blinkIconId_0x04 != 0) {
-        SpriteDraw_8c014f54(&var_markTexlist_8c1bc418, var_hudMark_8c2264a8.blinkIconId_0x04, 0.0f, 0.0f, -1.2f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -1.2f, &var_markTexlist_8c1bc418, var_hudMark_8c2264a8.blinkIconId_0x04);
     }
     if (signalMarkId != 0) {
-        SpriteDraw_8c014f54(&var_markTexlist_8c1bc418, signalMarkId, 0.0f, 0.0f, -1.21f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -1.21f, &var_markTexlist_8c1bc418, signalMarkId);
     }
 
     /* One slot, by stopPhase_0x20: the drive instruction, a fixed
@@ -157,19 +157,19 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
         if (var_hudState_8c22643c.driveMarkIcon_0x14 != -1
             && (60 < (Sint32)var_hudState_8c22643c.blinkTimer_0x18
                 || (var_hudState_8c22643c.blinkTimer_0x18 & 6) != 0)) {
-            SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424,
-                var_hudState_8c22643c.driveMarkIcon_0x14, 0.0f, 0.0f, -1.2f);
+            SpriteDraw_8c014f54(0.0f,
+                0.0f, -1.2f, &var_busStopTexlist_8c1bc424, var_hudState_8c22643c.driveMarkIcon_0x14);
         }
     } else if (var_runState_8c2285c4.stopPhase_0x20 == 1) {
         if (var_hudState_8c22643c.driveMarkIcon_0x14 != -1
             && (60 < (Sint32)var_hudState_8c22643c.blinkTimer_0x18
                 || (var_hudState_8c22643c.blinkTimer_0x18 & 6) != 0)) {
-            SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, 0x1e, 0.0f, 0.0f, -1.2f);
+            SpriteDraw_8c014f54(0.0f, 0.0f, -1.2f, &var_busStopTexlist_8c1bc424, 0x1e);
         }
     } else if (var_runState_8c2285c4.stopPhase_0x20 == 2) {
         if (60 < (Sint32)var_hudState_8c22643c.blinkTimer_0x18
             || (var_hudState_8c22643c.blinkTimer_0x18 & 6) != 0) {
-            SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, 0x1f, 0.0f, 0.0f, -1.2f);
+            SpriteDraw_8c014f54(0.0f, 0.0f, -1.2f, &var_busStopTexlist_8c1bc424, 0x1f);
         }
     }
 
@@ -188,10 +188,10 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
     njDrawPolygon((NJS_POLYGON_VTX *)init_hudPanel_8c0453b4, 6, 1);
 
     if (var_busState_8c1bb9d0.blinker_0x080 & 2) {
-        SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, 0x25, 0.0f, 0.0f, -1.21f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -1.21f, &var_busStopTexlist_8c1bc424, 0x25);
     }
     if (var_busState_8c1bb9d0.blinker_0x080 & 4) {
-        SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, 0x26, 0.0f, 0.0f, -1.21f);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -1.21f, &var_busStopTexlist_8c1bc424, 0x26);
     }
 
     /* The needle eases 200 rpm/frame toward 0 when off, 500 when cranking,
@@ -263,14 +263,14 @@ STATIC void drawSpeedAndTimers_8c01fe84(Sint32 speed) {
     }
 
     units = speed % 10;
-    SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, units, 320.0f, 420.0f, -1.21f);
+    SpriteDraw_8c014f54(320.0f, 420.0f, -1.21f, &var_busStopTexlist_8c1bc424, units);
     tens = speed / 10;
-    SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, tens, 308.0f, 420.0f, -1.21f);
+    SpriteDraw_8c014f54(308.0f, 420.0f, -1.21f, &var_busStopTexlist_8c1bc424, tens);
 
     drawTimeDigits_8c01fa80(var_runState_8c2285c4.scheduleTime_0x14, 402.0f, 10);
     drawTimeDigits_8c01fa80(var_runState_8c2285c4.runClock_0x18, 423.0f, 20);
 
-    SpriteDraw_8c014f54(&var_busStopTexlist_8c1bc424, 0x24, 0.0f, 0.0f, -1.23f);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -1.23f, &var_busStopTexlist_8c1bc424, 0x24);
 }
 
 /* Turns the map's marks (wipers, gear, headlights, lane change) into

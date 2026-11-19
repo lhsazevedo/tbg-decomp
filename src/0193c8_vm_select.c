@@ -363,19 +363,19 @@ STATIC void drawVmMenu_8c0197c0()
 
     // Draw cursor
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        0x10,
         var_menuState_8c1bc7a8.pos.vmSelect.cursor_0x20.x,
         var_menuState_8c1bc7a8.pos.vmSelect.cursor_0x20.y,
-        -4.0
+        -4.0,
+        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
+        0x10
     );
 
     // Draw connected VMUs
     for (drive = 0; drive < 8; drive++) {
         if (var_vmuStatus_8c226048[drive]) {
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                textureId, 0.0, 0.0, -5.0
+                0.0,
+                0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, textureId
             );
         }
         textureId++;
@@ -383,34 +383,34 @@ STATIC void drawVmMenu_8c0197c0()
 
     // Draw default VMU icons
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-        7, 0.0, 0.0, -6.0
+        0.0,
+        0.0, -6.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 7
     );
 
     // Draw textbox background
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-        1, 0.0, 0.0, -4.3
+        0.0,
+        0.0, -4.3, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1
     );
 
     // Draw background
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-        0, 0.0, 0.0, -7.0
+        0.0,
+        0.0, -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0
     );
 }
 
 STATIC void drawVmWarning_8c019852()
 {
-    SpriteDraw_8c014f54(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x11, 0.0, 0.0, -5.0);
+    SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x11);
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-        var_menuState_8c1bc7a8.cursorCol_0x3c + 2,
-        228.0, 304.0, -5.0
+        228.0,
+        304.0,
+        -5.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, var_menuState_8c1bc7a8.cursorCol_0x3c + 2
     );
     SpriteDraw_8c014f54(
-        &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0,
-        0.0, 0.0, -7.0
+        0.0, 0.0,
+        -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0
     );
 }
 
@@ -575,11 +575,11 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                var_menuState_8c1bc7a8.cursorCol_0x3c + 2,
                 228.0,
                 304.0,
-                -5.0
+                -5.0,
+                &var_menuState_8c1bc7a8.resourceGroupA_0x00,
+                var_menuState_8c1bc7a8.cursorCol_0x3c + 2
             );
             drawVmMenu_8c0197c0();
             MessageBoxDrawText_8c02af1c(0xff);
@@ -602,11 +602,11 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                var_menuState_8c1bc7a8.cursorCol_0x3c + 2,
                 228.0,
                 304.0,
-                -5.0
+                -5.0,
+                &var_menuState_8c1bc7a8.resourceGroupA_0x00,
+                var_menuState_8c1bc7a8.cursorCol_0x3c + 2
             );
             drawVmMenu_8c0197c0();
             MessageBoxDrawText_8c02af1c(0xff);
@@ -690,11 +690,11 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
             }
 
             SpriteDraw_8c014f54(
-                &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                var_menuState_8c1bc7a8.cursorCol_0x3c + 2,
                 228.0,
                 304.0,
-                -5.0
+                -5.0,
+                &var_menuState_8c1bc7a8.resourceGroupA_0x00,
+                var_menuState_8c1bc7a8.cursorCol_0x3c + 2
             );
 
             drawVmMenu_8c0197c0();
