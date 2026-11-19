@@ -40,11 +40,12 @@ return new class extends TestCase {
             ->andReturn($tempQueuedNj);
 
         // 1st iteration
-        $this->shouldCall('_strcmp')
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($fileAStrAddr, $fileCStrAddr)
             ->andReturn(strcmp('FILEA.BIN', 'FILEC.BIN'));
 
-        $this->shouldCall('_strcmp')
+        $this->shouldCall($strCmp)
             ->with($fileCStrAddr, $fileBStrAddr)
             ->andReturn(strcmp('FILEC.BIN', 'FILEB.BIN'));
 
@@ -62,11 +63,11 @@ return new class extends TestCase {
         $this->shouldCall('__quick_evn_mvn')->do($evnMvn);
         $this->shouldCall('__quick_evn_mvn')->do($evnMvn);
 
-        $this->shouldCall('_strcmp')
+        $this->shouldCall($strCmp)
             ->with($fileAStrAddr, $fileBStrAddr)
             ->andReturn(strcmp('FILEA.BIN', 'FILEB.BIN'));
 
-        $this->shouldCall('_strcmp')
+        $this->shouldCall($strCmp)
             ->with($fileBStrAddr, $fileCStrAddr)
             ->andReturn(strcmp('FILEB.BIN', 'FILEC.BIN'));
 
@@ -203,5 +204,10 @@ return new class extends TestCase {
         $this->singleCall('_sortAndLoadPvmQueue_8c011d24')
             ->singleShouldReturn(0)
             ->run();
+    }
+
+    protected function isAsmObject(): bool
+    {
+        return str_contains($this->objectFile, '/asm/');
     }
 };

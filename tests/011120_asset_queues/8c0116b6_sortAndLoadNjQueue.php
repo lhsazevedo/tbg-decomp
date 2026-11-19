@@ -27,6 +27,7 @@ return new class extends TestCase {
         $queuedNjC = $currentQueuedNj += $sizeOfQueuedNj;
         $this->initQueuedNj($currentQueuedNj, $dirStrAddress, $fileBStrAddr, 0xcafe2003, 0xcafe2004, 0);
 
+
         $this->initUint32($this->addressOf('_var_njQueue_8c157a9c'), $njQueue);
         $this->initUint32(
             $this->addressOf('_var_njQueueRear_8c157aa0'),
@@ -43,6 +44,7 @@ return new class extends TestCase {
             ->andReturn($tempQueuedNj);
 
         // 1st iteration
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
         $strCmpFn = function ($params) {
             $this->registers[0] = U32::of(strcmp(
                 $this->memory->readString($params[0]),
@@ -50,13 +52,14 @@ return new class extends TestCase {
             ) & 0xffffffff);
         };
 
-        $this->shouldCall('_strcmp')
+        $this->shouldCall($strCmp)
             ->with($fileAStrAddr, $fileCStrAddr)
             ->do($strCmpFn);
 
-        $this->shouldCall('_strcmp')
+        $this->shouldCall($strCmp)
             ->with($fileCStrAddr, $fileBStrAddr)
             ->do($strCmpFn);
+
 
         $oddMvn = function () {
             $src = $this->registers[2];
@@ -72,11 +75,11 @@ return new class extends TestCase {
         $this->shouldCall('__quick_odd_mvn')->do($oddMvn);
         $this->shouldCall('__quick_odd_mvn')->do($oddMvn);
 
-        $this->shouldCall('_strcmp')
+        $this->shouldCall($strCmp)
             ->with($fileAStrAddr, $fileBStrAddr)
             ->do($strCmpFn);
 
-        $this->shouldCall('_strcmp')
+        $this->shouldCall($strCmp)
             ->with($fileBStrAddr, $fileCStrAddr)
             ->do($strCmpFn);
 
@@ -167,6 +170,11 @@ return new class extends TestCase {
         $this->singleCall('_sortAndLoadNjQueue_8c0116b6')
             ->singleShouldReturn(0)
             ->run();
+    }
+
+    protected function isAsmObject(): bool
+    {
+        return str_contains($this->objectFile, '/asm/');
     }
 
     protected function initQueuedNj(int $address, int $basedir, int $filename, int $dest, int $dest2, int $flag): void

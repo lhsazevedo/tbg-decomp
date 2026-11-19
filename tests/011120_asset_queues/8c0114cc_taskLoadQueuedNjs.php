@@ -70,7 +70,9 @@ return new class extends TestCase {
 
         /// First iteration
 
-        $this->shouldCall('_strcmp')
+
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($dataEmptyStrAddress, $dirAStrAddress)
             ->andReturn(strcmp('\\DIR_A', 'DATA EMPTY'));
 
@@ -193,7 +195,9 @@ return new class extends TestCase {
 
         /// First iteration
 
-        $this->shouldCall('_strcmp')
+
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($dataEmptyStrAddress, $dirAStrAddress)
             ->andReturn(strcmp('\\DIR_A', 'DATA EMPTY'));
 
@@ -431,7 +435,9 @@ return new class extends TestCase {
 
         /// First iteration
 
-        $this->shouldCall('_strcmp')
+
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($dataEmptyStrAddress, $dirAStrAddress)
             ->andReturn(strcmp('\\DIR_A', 'DATA EMPTY'));
 
@@ -510,7 +516,9 @@ return new class extends TestCase {
         $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
         $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
 
-        $this->shouldCall('_strcmp')
+
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($dataEmptyStrAddress, $dirAStrAddress)
             ->andReturn(strcmp('\\DIR_A', 'DATA EMPTY'));
 
@@ -598,7 +606,9 @@ return new class extends TestCase {
         $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
         $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
 
-        $this->shouldCall('_strcmp')
+
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($dataEmptyStrAddress, $dirAStrAddress)
             ->andReturn(strcmp('\\DIR_A', 'DATA EMPTY'));
 
@@ -711,7 +721,9 @@ return new class extends TestCase {
         $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
         $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
 
-        $this->shouldCall('_strcmp')
+
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($dataEmptyStrAddress, $dirBStrAddress)
             ->andReturn(1);
 
@@ -807,7 +819,9 @@ return new class extends TestCase {
         $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
         $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
 
-        $this->shouldCall('_strcmp')
+
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($dataEmptyStrAddress, $dirAStrAddress)
             ->andReturn(1);
 
@@ -871,7 +885,9 @@ return new class extends TestCase {
         $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
         $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
 
-        $this->shouldCall('_strcmp')
+
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($dataEmptyStrAddress, $dirAStrAddress)
             ->andReturn(1);
 
@@ -934,7 +950,9 @@ return new class extends TestCase {
         $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
         $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
 
-        $this->shouldCall('_strcmp')
+
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($dataEmptyStrAddress, $dirAStrAddress)
             ->andReturn(1);
 
@@ -1004,7 +1022,9 @@ return new class extends TestCase {
         $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
         $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
 
-        $this->shouldCall('_strcmp')
+
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($dataEmptyStrAddress, $dirAStrAddress)
             ->andReturn(1);
 
@@ -1074,7 +1094,9 @@ return new class extends TestCase {
         $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
         $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
 
-        $this->shouldCall('_strcmp')
+
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($dataEmptyStrAddress, $dirAStrAddress)
             ->andReturn(1);
 
@@ -1148,7 +1170,9 @@ return new class extends TestCase {
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
 
-        $this->shouldCall('_strcmp')
+
+        $strCmp = $this->isAsmObject() ? '_strcmp' : '__slow_strcmp1';
+        $this->shouldCall($strCmp)
             ->with($dataEmptyStrAddress, $dirAStrAddress)
             ->andReturn(1);
 

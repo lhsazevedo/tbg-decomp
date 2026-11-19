@@ -23,14 +23,6 @@
 #include "strings.h"
 
 /* ====================
- * Compiler Definitions
- * ====================
- */
-
-/* The original calls the library functions, not string.h's builtin macros. */
-#undef strcpy
-
-/* ====================
  * Type Declarations
  * ====================
  */

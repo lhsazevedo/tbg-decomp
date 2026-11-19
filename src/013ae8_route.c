@@ -26,9 +26,6 @@
  * ====================
  */
 
-/* The original calls the library functions, not string.h's builtin macros. */
-#undef strcpy
-
 #ifdef SERIAL_DEBUG
 char *DEBUG_routeLoadStateNames[] = {
     "INIT",

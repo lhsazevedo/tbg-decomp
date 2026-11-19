@@ -14,10 +14,6 @@
  * ====================
  */
 
-/* The original calls the library functions, not string.h's builtin macros. */
-#undef strcmp
-#undef strcpy
-
 #define DGT_ABXY (PDD_DGT_TA | PDD_DGT_TB | PDD_DGT_TX | PDD_DGT_TY)
 #define DGT_UDLR (PDD_DGT_KU | PDD_DGT_KD | PDD_DGT_KL | PDD_DGT_KR)
 

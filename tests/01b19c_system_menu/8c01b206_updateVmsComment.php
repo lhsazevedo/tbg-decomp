@@ -3,11 +3,23 @@
 declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
+use Lhsazevedo\Sh4ObjTest\Simulator\CallingConventions\RoriCallingConvention;
 
 return new class extends TestCase {
+    protected function isAsmObject(): bool
+    {
+        return str_contains($this->objectFile, '/asm/');
+    }
+
+    /* SHC lowers strcpy to __slow_strcpy (dst/src in R0/R1, Rori). */
     private function expectStrcpy(int $dst, $src): void
     {
-        $this->shouldCall('_strcpy')->with($dst, $src);
+        if ($this->isAsmObject()) {
+            $this->shouldCall('_strcpy')->with($dst, $src);
+        } else {
+            $this->shouldCall('__slow_strcpy')->with($dst, $src)
+                ->using(new RoriCallingConvention());
+        }
     }
 
     public function test_builds_vms_comment(): void
