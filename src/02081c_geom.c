@@ -12,10 +12,10 @@ float GeomDistanceXZ_8c02081c(void *a, void *b)
 {
     Float *pa = (Float *)a;
     Float *pb = (Float *)b;
-    Float dx = pa[0] - pb[0];
+    register Float dx = pa[0] - pb[0];
     Float dz = pa[2] - pb[1];
 
-    return njSqrt(dz * dz + dx * dx);
+    return njSqrt(dx * dx + dz * dz);
 }
 
 Bool GeomQuadOverlap_8c020842(NJS_POINT3 *a, NJS_POINT3 *b)
