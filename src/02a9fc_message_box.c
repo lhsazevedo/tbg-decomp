@@ -38,13 +38,6 @@ typedef struct {
     int voiceId_0x04;
 } EventLine;
 
-/* The stages fall through in order; phase_0x00 only picks where to enter. */
-typedef enum {
-    SLIDESHOW_STAGE_SWAP,
-    SLIDESHOW_STAGE_WAIT,
-    SLIDESHOW_STAGE_DRAW
-} SlideshowStage;
-
 typedef struct {
     int phase_0x00;
     int charCount_0x04;
@@ -3885,37 +3878,46 @@ void MessageBoxRequestAssets_8c02aa36(void)
  * then waits for A to advance. */
 STATIC void slideshowTask_8c02ab7a(Task *task, SlideshowState *state)
 {
-    SlideshowStage stage;
     int i;
     unsigned short *ids;
     unsigned short id;
-    char *nextString;
-
-    stage = SLIDESHOW_STAGE_DRAW;
 
     switch (state->phase_0x00) {
     case 0:
         state->layers_0x14 = state->slide_0x10->layers_0x00;
         state->line_0x18 = var_messageTextDat_8c228518[state->slide_0x10->lineListIndex_0x04];
-        stage = SLIDESHOW_STAGE_SWAP;
-        break;
+        /* fallthrough */
 
     case 1:
-        stage = SLIDESHOW_STAGE_SWAP;
-        break;
+        state->charCount_0x04 = MessageBoxSetText_8c02aefc(state->line_0x18->text_0x00);
+        SndPlayAdx_8c010cd6(2, state->line_0x18->voiceId_0x04);
+        state->revealedChars_0x08 = 1;
+        state->frameCounter_0x0c = 0;
+        state->phase_0x00 = 2;
+        /* fallthrough */
 
     case 2:
-        stage = SLIDESHOW_STAGE_WAIT;
+        if ((var_peripheral_8c1ba358->press & PDD_DGT_TA) != 0) {
+            state->frameCounter_0x0c = 99;
+            state->phase_0x00 = 3;
+            SndStopAdx_8c010ca6(1);
+        }
+        if (++state->frameCounter_0x0c > 2) {
+            if (++state->revealedChars_0x08 < state->charCount_0x04) {
+                state->frameCounter_0x0c = 0;
+            } else {
+                state->phase_0x00 = 4;
+            }
+        }
         break;
 
     case 3:
-        if ((var_peripheral_8c1ba358->on & PDD_DGT_TA) == 0) {
-            state->phase_0x00 = 2;
-        } else {
-            state->revealedChars_0x08 += 2;
-            if (state->revealedChars_0x08 >= state->charCount_0x04) {
+        if ((var_peripheral_8c1ba358->on & PDD_DGT_TA) != 0) {
+            if ((state->revealedChars_0x08 += 2) >= state->charCount_0x04) {
                 state->phase_0x00 = 4;
             }
+        } else {
+            state->phase_0x00 = 2;
         }
         break;
 
@@ -3923,17 +3925,16 @@ STATIC void slideshowTask_8c02ab7a(Task *task, SlideshowState *state)
         if ((var_peripheral_8c1ba358->press & PDD_DGT_TA) != 0) {
             SndStopAdx_8c010ca6(1);
             state->line_0x18++;
-            nextString = state->line_0x18->text_0x00;
-            if (*nextString == '\0') {
+            if (*state->line_0x18->text_0x00 != '\0') {
+                state->phase_0x00 = 1;
+            } else {
                 state->slide_0x10++;
-                if ((int)state->slide_0x10->layers_0x00 == -1) {
+                if ((int)state->slide_0x10->layers_0x00 != -1) {
+                    state->phase_0x00 = 0;
+                } else {
                     var_fadeRequest_8c226564 = FADE_REQUEST_OUT;
                     state->phase_0x00 = 5;
-                } else {
-                    state->phase_0x00 = 0;
                 }
-            } else {
-                state->phase_0x00 = 1;
             }
         }
         break;
@@ -3952,36 +3953,8 @@ STATIC void slideshowTask_8c02ab7a(Task *task, SlideshowState *state)
         break;
     }
 
-    if (stage == SLIDESHOW_STAGE_SWAP) {
-        state->charCount_0x04 = MessageBoxSetText_8c02aefc(state->line_0x18->text_0x00);
-        SndPlayAdx_8c010cd6(2, state->line_0x18->voiceId_0x04);
-        state->revealedChars_0x08 = 1;
-        state->frameCounter_0x0c = 0;
-        state->phase_0x00 = 2;
-        stage = SLIDESHOW_STAGE_WAIT;
-    }
-
-    if (stage == SLIDESHOW_STAGE_WAIT) {
-        if ((var_peripheral_8c1ba358->press & PDD_DGT_TA) != 0) {
-            state->frameCounter_0x0c = 99;
-            state->phase_0x00 = 3;
-            SndStopAdx_8c010ca6(1);
-        }
-        state->frameCounter_0x0c++;
-        if (state->frameCounter_0x0c >= 3) {
-            state->revealedChars_0x08++;
-            if (state->revealedChars_0x08 < state->charCount_0x04) {
-                state->frameCounter_0x0c = 0;
-            } else {
-                state->phase_0x00 = 4;
-            }
-        }
-    }
-
     init_slideScroll_8c04ab3c.pr = -3.0f;
-    ids = state->layers_0x14;
-    for (; *ids != 0xffff; ids++) {
-        id = *ids;
+    for (ids = state->layers_0x14; (id = *ids) != 0xffff; ids++) {
         for (i = 0; i < var_messageAssetCount_8c228514; i++) {
             if (var_messageAssets_8c228484[i].id_0x00 == id) {
                 init_slideScroll_8c04ab3c.list = (NJS_TEXLIST *)var_messageAssets_8c228484[i].pvm_0x04;
