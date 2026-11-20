@@ -20,7 +20,7 @@ Bool GeomQuadOverlap_8c020842(NJS_POINT3 *a, NJS_POINT3 *b)
 {
     Sint32 i, j;
 
-    if (a[1].y - b[1].y > 5.0f) {
+    if (a->y - b->y > 5.0f) {
         return FALSE;
     }
 
