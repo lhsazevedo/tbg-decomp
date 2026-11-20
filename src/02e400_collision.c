@@ -37,28 +37,24 @@ TrafficEntry *CollisionFindTaskHit_8c02e400(Task *self, TrafficEntry *entry)
 
     njCalcPoints(&entry->worldMatrix_0x84,
                  (NJS_POINT3 *)&init_variantBoxes_8c04c940[entry->variantIndex_0x2e0],
-                 var_collisionSelfBox_8c228978.v, 8);
+                 (NJS_POINT3 *)&var_collisionSelfBox_8c228978, 8);
 
     var_collisionScanCursor_8c228974 = var_tasks_8c1bac28;
-    for (;;) {
-        if (var_collisionScanCursor_8c228974->action == NULL) {
-            return NULL;
-        }
-
+    for (; var_collisionScanCursor_8c228974->action != NULL; var_collisionScanCursor_8c228974++) {
         if (var_collisionScanCursor_8c228974 != self
             && var_collisionScanCursor_8c228974->action != (TaskAction)-1) {
             candidateEntry = (TrafficEntry *)var_collisionScanCursor_8c228974->state;
             njCalcPoints(&candidateEntry->worldMatrix_0x84,
                          init_variantBoxes_8c04c940[candidateEntry->variantIndex_0x2e0],
-                         var_collisionCandidateBox_8c2289d8.v, 8);
+                         (NJS_POINT3 *)&var_collisionCandidateBox_8c2289d8, 8);
             if (njCollisionCheckBB(&var_collisionSelfBox_8c228978,
                                    &var_collisionCandidateBox_8c2289d8)) {
                 return candidateEntry;
             }
         }
-
-        var_collisionScanCursor_8c228974++;
     }
+
+    return NULL;
 }
 
 void CollisionQueueReset_8c02e486(void)
