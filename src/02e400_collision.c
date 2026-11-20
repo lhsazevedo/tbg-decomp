@@ -64,9 +64,10 @@ void CollisionQueueReset_8c02e486(void)
 
 void CollisionQueueAdd_8c02e48e(void *obj)
 {
-    if (var_collisionQueueCount_8c228b38 < 64) {
-        var_collisionQueue_8c228a38[var_collisionQueueCount_8c228b38++] = obj;
+    if (var_collisionQueueCount_8c228b38 >= 64) {
+        return;
     }
+    var_collisionQueue_8c228a38[var_collisionQueueCount_8c228b38++] = obj;
 }
 
 void *CollisionQueueTest_8c02e4ac(void)
