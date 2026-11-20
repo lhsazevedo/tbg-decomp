@@ -26,20 +26,18 @@ void heapAllocOutOfMemoryHook_8c01102a(void) {}
 
 void HeapInit_8c010fe8(void *start, void *end)
 {
-    HeapChunk *head = (HeapChunk *)start;
     HeapChunk *tail = (HeapChunk *)((char *)end - sizeof(HeapChunk));
 
-    var_heapHead_8c157a58 = head;
-    head->flags_0x0c = 0;
-    head->units_0x08 = ((char *)tail - (char *)head) / sizeof(HeapChunk);
-    head->prev_0x00 = head;
-    head->next_0x04 = tail;
-
-    var_heapTail_8c157a5c = tail;
-    tail->flags_0x0c = 0;
-    tail->units_0x08 = 0;
-    tail->prev_0x00 = head;
-    tail->next_0x04 = NULL;
+    var_heapHead_8c157a58 = (HeapChunk *)start;
+    var_heapHead_8c157a58->flags_0x0c = 0;
+    var_heapHead_8c157a58->units_0x08 = ((char *)tail - (char *)start) / sizeof(HeapChunk);
+    var_heapHead_8c157a58->prev_0x00 = var_heapHead_8c157a58;
+    var_heapHead_8c157a58->next_0x04 = tail;
+    var_heapTail_8c157a5c = var_heapHead_8c157a58->next_0x04;
+    var_heapTail_8c157a5c->flags_0x0c = 0;
+    var_heapTail_8c157a5c->units_0x08 = 0;
+    var_heapTail_8c157a5c->prev_0x00 = var_heapHead_8c157a58;
+    var_heapTail_8c157a5c->next_0x04 = NULL;
 }
 
 void *HeapAlloc_8c01102a(int size)
