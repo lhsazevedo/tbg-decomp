@@ -14,21 +14,22 @@
 void StopDrawWaitingPassengers_8c02d06c(int layer)
 {
     int i;
-    Sint8 val;
-    NJS_TEXLIST *tlist;
+    int type;
     int spriteIndex;
 
     for (i = 0; i < var_waitingPassengerCount_8c228794; i++) {
-        val = *(Sint8 *)var_waitingPassengers_8c228798[i].spot_0x00;
-        if (val < 0x41) {
-            tlist = var_pedestrianAssets_8c1bbfdc[(int)val].texlist_0x08;
-            if (tlist != (NJS_TEXLIST *)-1) {
-                var_passengerSprite_8c2288d8.tlist = tlist;
-                var_passengerSprite_8c2288d8.p = var_waitingPassengers_8c228798[i].pos_0x04;
-                spriteIndex = (layer == 0) ? 0x23 : 0x22;
-                njDrawSprite3D(&var_passengerSprite_8c2288d8, spriteIndex, 0x30);
-            }
+        type = *(Sint8 *)var_waitingPassengers_8c228798[i].spot_0x00;
+        if (type >= 0x41 || var_pedestrianAssets_8c1bbfdc[type].texlist_0x08 == (NJS_TEXLIST *)-1) {
+            continue;
         }
+        var_passengerSprite_8c2288d8.tlist = var_pedestrianAssets_8c1bbfdc[*(Sint8 *)var_waitingPassengers_8c228798[i].spot_0x00].texlist_0x08;
+        if (layer == 0) {
+            spriteIndex = 0x23;
+        } else {
+            spriteIndex = 0x22;
+        }
+        var_passengerSprite_8c2288d8.p = var_waitingPassengers_8c228798[i].pos_0x04;
+        njDrawSprite3D(&var_passengerSprite_8c2288d8, spriteIndex, 0x30);
     }
 }
 
