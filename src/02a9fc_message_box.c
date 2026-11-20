@@ -3845,36 +3845,39 @@ void MessageBoxRequestAssets_8c02aa36(void)
     unsigned short id;
     int i;
 
-    if (var_route_8c18ad1c == ROUTE_SHINJUKU) {
+    switch (var_route_8c18ad1c) {
+    case ROUTE_SHINJUKU:
         var_eventSlides_8c228480 = init_shinjukuEvents_8c049a6c;
         AsqRequestDat_8c011182(var_commonDir_8c18ad6c, "s_text.dat", &var_messageTextDat_8c228518);
-    } else if (var_route_8c18ad1c == ROUTE_WANGAN) {
+        break;
+    case ROUTE_WANGAN:
         var_eventSlides_8c228480 = init_wanganEvents_8c04843c;
         AsqRequestDat_8c011182(var_commonDir_8c18ad6c, "w_text.dat", &var_messageTextDat_8c228518);
-    } else if (var_route_8c18ad1c == ROUTE_OME) {
+        break;
+    case ROUTE_OME:
         var_eventSlides_8c228480 = init_omeEvents_8c04a9c8;
         AsqRequestDat_8c011182(var_commonDir_8c18ad6c, "o_text.dat", &var_messageTextDat_8c228518);
+        break;
     }
 
     var_messageAssetCount_8c228514 = 0;
 
-    for (slide = var_eventSlides_8c228480[var_selectedEventEntry_8c228478]; (int)slide->layers_0x00 != -1; slide++) {
-        for (ids = slide->layers_0x00; *ids != 0xffff; ids++) {
-            id = *ids;
-
-            for (i = 0; i < var_messageAssetCount_8c228514 && var_messageAssets_8c228484[i].id_0x00 != (int)id; i++) {
+    for (slide = var_eventSlides_8c228480[var_selectedEventEntry_8c228478]; (int)(ids = slide->layers_0x00) != -1; slide++) {
+        for (; (id = *ids) != 0xffff; ids++) {
+            for (i = 0; i < var_messageAssetCount_8c228514; i++) {
+                if (var_messageAssets_8c228484[i].id_0x00 == id) {
+                    break;
+                }
             }
 
-            if (i != var_messageAssetCount_8c228514) {
-                continue;
+            if (i == var_messageAssetCount_8c228514) {
+                var_messageAssets_8c228484[var_messageAssetCount_8c228514].id_0x00 = id;
+                AsqRequestPvm_8c011ac0(var_commonDir_8c18ad6c, init_slideAssetFiles_8c046758[id].pvm_0x04,
+                                       &var_messageAssets_8c228484[var_messageAssetCount_8c228514].pvm_0x04, 0xde, 0);
+                AsqRequestDat_8c011182(var_commonDir_8c18ad6c, init_slideAssetFiles_8c046758[id].map_0x00,
+                                       &var_messageAssets_8c228484[var_messageAssetCount_8c228514].dat_0x08);
+                var_messageAssetCount_8c228514++;
             }
-
-            var_messageAssets_8c228484[i].id_0x00 = id;
-            AsqRequestPvm_8c011ac0(var_commonDir_8c18ad6c, init_slideAssetFiles_8c046758[id].pvm_0x04,
-                                   &var_messageAssets_8c228484[i].pvm_0x04, 0xde, 0);
-            AsqRequestDat_8c011182(var_commonDir_8c18ad6c, init_slideAssetFiles_8c046758[id].map_0x00,
-                                   &var_messageAssets_8c228484[i].dat_0x08);
-            var_messageAssetCount_8c228514++;
         }
     }
 }
