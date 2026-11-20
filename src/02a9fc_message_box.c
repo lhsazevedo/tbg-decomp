@@ -3813,17 +3813,17 @@ void MessageBoxFreeTextboxes_8c02af32(void);
  * relative to the file start. */
 STATIC void relocateMessageText_8c02a9fc(void *handle)
 {
+    int base;
     int *group;
     int *entry;
-    int offset;
 
+    base = (int)handle;
     for (group = (int *)handle; *group != 0; group++) {
-        entry = (int *)(*group + (int)handle);
-        *group = (int)entry;
-        for (;;) {
-            offset = *entry;
-            *entry = offset + (int)handle;
-            if (*(char *)(offset + (int)handle) == '\0') {
+        *group += base;
+        entry = (int *)*group;
+        while (1) {
+            *entry += base;
+            if (*(char *)*entry == '\0') {
                 break;
             }
             entry += 2;
