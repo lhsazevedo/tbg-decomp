@@ -202,7 +202,7 @@ ButtonRemap init_btnRemapWheelAuto_8c03bf18[5] = {
 void AsqNop_8c011120() {
 }
 
-STATIC int initDatQueue_8c011124(int n) {
+STATIC int initDatQueue_8c011124(Uint32 n) {
     if (n != 0) {
         if ((var_datQueue_8c157a8c = syMalloc(n * sizeof(QueuedDat))) == NULL) {
             return 0;
@@ -399,7 +399,7 @@ STATIC void freeDatQueue_8c0113d8() {
     }
 }
 
-STATIC int initNjQueue_8c011430(int param) {
+STATIC int initNjQueue_8c011430(Uint32 param) {
     if (param != 0) {
         if ((var_njQueue_8c157a9c = syMalloc(param * sizeof(QueuedNj))) == NULL) {
             return 0;
@@ -647,7 +647,7 @@ STATIC void freeNjQueue_8c0117a4() {
     }
 }
 
-STATIC int initTexlistQueue_8c0117b8(int n) {
+STATIC int initTexlistQueue_8c0117b8(Uint32 n) {
     if (n != 0) {
         if ((var_texlistQueue_8c157aac = syMalloc(n * sizeof(QueuedTexlist))) == NULL) {
             return 0;
@@ -786,7 +786,7 @@ STATIC void freeTexlistQueue_8c011a48() {
     }
 }
 
-STATIC int initPvmQueue_8c011a5c(int count) {
+STATIC int initPvmQueue_8c011a5c(Uint32 count) {
     if (count != 0) {
         if ((var_pvmQueue_8c157abc = syMalloc(count * sizeof(QueuedPvm))) == NULL) {
             return 0;
