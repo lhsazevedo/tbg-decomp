@@ -793,9 +793,10 @@ STATIC void gradeFrame_8c02bcd8(void) {
     if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 2) == 2) {
         var_runState_8c2285c4.runClock_0x18++;
         if (var_hudState_8c22643c.driveMarkIcon_0x14 != -1
-            && var_runState_8c2285c4.runClock_0x18 > var_runState_8c2285c4.scheduleTime_0x14
-            && var_runState_8c2285c4.runClock_0x18 % 30 == 0) {
-            adjustPoints_8c02b464(-1, -1);
+            && var_runState_8c2285c4.runClock_0x18 > var_runState_8c2285c4.scheduleTime_0x14) {
+            if (var_runState_8c2285c4.runClock_0x18 % 30 == 0) {
+                adjustPoints_8c02b464(-1, -1);
+            }
         }
     } else {
         var_runState_8c2285c4.runClock_0x18--;
