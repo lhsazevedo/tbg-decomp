@@ -276,35 +276,32 @@ void TrafficUpdateHeading_8c026bc4(float unused, TrafficEntry *entry)
 {
     TrafficEntry *e = entry;
     float dx = e->frontPointX_0x100 - e->posX_0xf4;
-    float dy = e->frontPointZ_0x108 - e->posZ_0xfc;
-    float dist = njSqrt(dx * dx + dy * dy);
-    float halfDx, halfDy;
-    float angle;
-    int iAngle;
+    float dz = e->frontPointZ_0x108 - e->posZ_0xfc;
+    float dist = njSqrt(dx * dx + dz * dz);
+    float dirX, dirZ;
+    float halfDx, halfDz;
+    int angle;
 
-    dx = dx / dist;
-    dy = dy / dist;
-    e->headingDirX_0x274 = dx;
-    e->headingDirZ_0x278 = dy;
+    e->headingDirX_0x274 = dirX = dx / dist;
+    e->headingDirZ_0x278 = dirZ = dz / dist;
 
-    e->frontPointX_0x100 = dx * e->width_0x23c + e->posX_0xf4;
-    e->frontPointZ_0x108 = dy * e->width_0x23c + e->posZ_0xfc;
-    e->rearPointX_0x10c = dx * e->length_0x240 + e->posX_0xf4;
-    e->rearPointZ_0x114 = dy * e->length_0x240 + e->posZ_0xfc;
+    e->frontPointX_0x100 = dirX * e->width_0x23c + e->posX_0xf4;
+    e->frontPointZ_0x108 = dirZ * e->width_0x23c + e->posZ_0xfc;
+    e->rearPointX_0x10c = dirX * e->length_0x240 + e->posX_0xf4;
+    e->rearPointZ_0x114 = dirZ * e->length_0x240 + e->posZ_0xfc;
 
-    halfDy = e->halfHeight_0x248 * dy;
-    halfDx = e->halfHeight_0x248 * dx;
-    e->probeSideAX_0x118 = e->posX_0xf4 - halfDy;
+    halfDz = e->halfHeight_0x248 * dirZ;
+    halfDx = e->halfHeight_0x248 * dirX;
+    e->probeSideAX_0x118 = e->posX_0xf4 - halfDz;
     e->probeSideAZ_0x120 = e->posZ_0xfc + halfDx;
-    e->probeSideBX_0x124 = e->posX_0xf4 + halfDy;
+    e->probeSideBX_0x124 = e->posX_0xf4 + halfDz;
     e->probeSideBZ_0x12c = e->posZ_0xfc - halfDx;
 
-    angle = acosf(dy);
-    iAngle = (int)((angle * 65536.0) / 6.283184);
-    if (dx < 0.0f) {
-        iAngle = -iAngle;
+    angle = (int)((acosf(dirZ) * 65536.0) / 6.283184);
+    if (dirX < 0.0f) {
+        angle = -angle;
     }
-    e->heading_0x250 = iAngle;
+    e->heading_0x250 = angle;
 }
 
 
