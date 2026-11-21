@@ -758,8 +758,11 @@ void ProfileFileEnter_8c01d1c4(Task *task)
     var_menuState_8c1bc7a8.state_0x18 = STATE_INIT;
     var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
     var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
-    var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x = GRID_X;
-    var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.y = GRID_Y;
+    var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x =
+        var_menuState_8c1bc7a8.cursorCol_0x3c * COL_WIDTH + GRID_X;
+    /* 49, not ROW_HEIGHT: harmless at row 0. */
+    var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.y =
+        var_menuState_8c1bc7a8.cursorRow_0x40 * 49 + GRID_Y;
 
     ProfileFileUpdateUnlocks_8c01c980();
 
