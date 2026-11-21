@@ -37,9 +37,8 @@ void TileStreamInit_8c02175a(void)
     }
 
     for (i = 0; i < 5; i++) {
-        var_tileLayerSlots_8c226520[i] =
+        slot = var_tileLayerSlots_8c226520[i] =
             syMalloc(var_tileLayerIndexes_8c22650c[i]->width * var_tileLayerIndexes_8c22650c[i]->height * sizeof(LoadedModel));
-        slot = var_tileLayerSlots_8c226520[i];
         for (count = var_tileLayerIndexes_8c22650c[i]->width * var_tileLayerIndexes_8c22650c[i]->height;
              count > 0; count--) {
             slot->texlist = NULL;
