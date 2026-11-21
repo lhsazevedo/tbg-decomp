@@ -1367,10 +1367,10 @@ STATIC void drawRouteArrows_8c029878(int taskArg, int matricesArg)
     RouteArrowTask *task = (RouteArrowTask *)taskArg;
     NJS_MATRIX *matrix = (NJS_MATRIX *)matricesArg;
     int count = task->count_0x08;
-    int phase = (task->frameCounter_0x0c >> 2) % 3;
     int i;
+    NJS_OBJECT **nodes = var_routeArrowNodes_8c228278;
 
-    switch (phase) {
+    switch ((task->frameCounter_0x0c >> 2) % 3) {
     case 0:
         var_routeArrowNodes_8c228278[1]->evalflags = 0x3f;
         var_routeArrowNodes_8c228278[2]->evalflags = 0x3f;
@@ -1386,14 +1386,12 @@ STATIC void drawRouteArrows_8c029878(int taskArg, int matricesArg)
         var_routeArrowNodes_8c228278[2]->evalflags = 0x3f;
         var_routeArrowNodes_8c228278[3]->evalflags = 0x3f;
         break;
-    default:
-        break;
     }
 
     for (i = 0; i < count; i++) {
         njSetCamera(var_drawCamera_8c226558);
         njMultiMatrix(0, matrix);
-        njCnkSimpleDrawObject((NJS_CNK_OBJECT *)var_routeArrowNodes_8c228278[0]);
+        njCnkSimpleDrawObject((NJS_CNK_OBJECT *)nodes[0]);
         matrix++;
     }
 }
