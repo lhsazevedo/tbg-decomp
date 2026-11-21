@@ -170,13 +170,12 @@ void VmSelectMountAll_8c01940e()
 
 STATIC void unmountTask_8c01946a(Task *task, void *state)
 {
-    int drive;
+    Uint32 drive;
     Bool isBusy = FALSE;
     for (drive = 0; drive < 8; drive++) {
         const BACKUPINFO *bupInfo = BupGetInfo_8c014bba(drive);
         if (bupInfo->Connect) {
-            int stat = buStat(drive);
-            if (stat == BUD_STAT_BUSY) {
+            if (buStat(drive) == BUD_STAT_BUSY) {
                 isBusy = TRUE;
                 continue;
             }
@@ -335,15 +334,13 @@ void VmSelectUpdateStatus_8c01967c(Sint32 drive, char* saveName, Uint16 blocks)
 NM_STATIC int saveFileExists_8c019730(Sint32 drive, char* saveName)
 {
     const BACKUPINFO *bupInfo = BupGetInfo_8c014bba(drive);
-    if (!bupInfo->Connect
-        || !bupInfo->Work
-        || !bupInfo->Ready
-        || buIsExistFile(drive, saveName) != BUD_ERR_OK)
-    {
-        return 0;
-    }
 
-    return 1;
+    if (bupInfo->Connect && bupInfo->Work && bupInfo->Ready) {
+        if (buIsExistFile(drive, saveName) == BUD_ERR_OK) {
+            return 1;
+        }
+    }
+    return 0;
 }
 
 STATIC void initCursorLerp_8c019788(int drive)
