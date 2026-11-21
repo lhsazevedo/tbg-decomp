@@ -189,7 +189,7 @@ STATIC float var_busAxisA_8c228268[2]; /* world X/Z */
 STATIC float var_busAxisB_8c228270[2]; /* world X/Z */
 /* The arrow model (yaji.njd) and its three chevron children. */
 STATIC NJS_OBJECT *var_routeArrowNodes_8c228278[4];
-STATIC Uint8 var_assetRequestSlots_8c228288[16 * 0x18]; /* AssetRequestSlot[16] */
+STATIC AssetRequestSlot var_assetRequestSlots_8c228288[16];
 /* {type, data} pairs terminated by type -1; -1 when no table is loaded. */
 STATIC int *var_assetRequestTable_8c228408;
 /* Type-6 (railway crossing) assets: fixed files, so at most one crossing. */
@@ -1472,87 +1472,75 @@ void ObjectsClearAssetRequestTable_8c029acc(void)
 
 void ObjectsStartAssetRequests_8c029ad4(int *table)
 {
-    AssetRequestSlot *slots;
     AssetRequestSlot *slot;
-    int rowType;
-    char *name;
     int rowIndex;
     int *data;
 
-    if (table == NULL) {
+    if (table != NULL) {
+        if (var_assetRequestTable_8c228408 != table) {
+            ObjectsFreeAssetRequests_8c029cfe();
+            var_assetRequestTable_8c228408 = table;
+            for (rowIndex = 0; *table != -1; table += 2, rowIndex++) {
+                slot = &var_assetRequestSlots_8c228288[rowIndex];
+                switch (*table) {
+                case 0:
+                    data = *(int **)(table + 1);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[3], &slot->dat_0x08, 0);
+                    break;
+                case 1:
+                    data = *(int **)(table + 1);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00, data[2], 0);
+                    AsqRequestDat_8c011182(var_commonDirCopy_8c18ad8c, (void *)data[3], &slot->dat_0x08);
+                    break;
+                case 2:
+                    data = *(int **)(table + 1);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00, data[2], 0);
+                    slot->sceneGate_0x14 = ((Sint8 *)data)[0xc];
+                    slot->taskFlag_0x15 = ((Sint8 *)data)[0xd];
+                    slot->fogEnable_0x16 = ((Uint8 *)data)[0xe];
+                    slot->control3DEnable_0x17 = ((Uint8 *)data)[0xf];
+                    break;
+                case 3:
+                    data = *(int **)(table + 1);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00, data[2], 0);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[3], &slot->dat_0x08, 0);
+                    slot->sceneGate_0x14 = ((Sint8 *)data)[0x10];
+                    slot->taskFlag_0x15 = ((Sint8 *)data)[0x11];
+                    slot->fogEnable_0x16 = ((Uint8 *)data)[0x12];
+                    slot->control3DEnable_0x17 = ((Uint8 *)data)[0x13];
+                    break;
+                case 4:
+                    data = *(int **)(table + 1);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00, data[2], 0);
+                    slot->taskFlag_0x15 = (Sint8)data[3];
+                    break;
+                case 5:
+                    data = *(int **)(table + 1);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00, data[2], 0);
+                    slot->pos_0x0c = *(ObjectAssetType5Extra *)((Uint8 *)data + 0xc);
+                    break;
+                case 6:
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "O_FUMI_00.njd", &var_fumiGateModel_8c22840c, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, "O_FUMI.pvm", &var_fumiTexlist_8c228410, 2, 0);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "O_FUMI_00.njm", &var_fumiCloseMotion_8c228414, 0);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "O_FUMI_01.njm", &var_fumiOpenMotion_8c228418, 0);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "O_FUMI_LAMP.njd", &var_fumiLampModel_8c22841c, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, "O_FUMI_LAMP.pvm", &var_fumiLampTexlist_8c228420, 0x10, 0);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "od_chu00.njd", &var_fumiTrainModel_8c228424, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, "od_chu00.pvm", &var_fumiTrainTexlist_8c228428, 0x10, 0);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "o01_tra0.njm", &var_fumiTrainMotionA_8c22842c, 0);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "o01_tra1.njm", &var_fumiTrainMotionB_8c228430, 0);
+                    break;
+                }
+            }
+        }
+    } else {
         ObjectsFreeAssetRequests_8c029cfe();
-        return;
-    }
-    if (var_assetRequestTable_8c228408 == table) {
-        return;
-    }
-
-    ObjectsFreeAssetRequests_8c029cfe();
-    slots = (AssetRequestSlot *)var_assetRequestSlots_8c228288;
-    rowIndex = 0;
-    var_assetRequestTable_8c228408 = table;
-    for (; *table != -1; table = table + 2) {
-        rowType = *table;
-        slot = &slots[rowIndex];
-        if (rowType == 0) {
-            name = *(char **)(table[1] + 0xc);
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, name, &slot->dat_0x08, 0);
-        }
-        else if (rowType == 1) {
-            data = (int *)table[1];
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
-            AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00,
-                data[2], 0);
-            AsqRequestDat_8c011182(var_commonDirCopy_8c18ad8c, (void *)data[3], &slot->dat_0x08);
-        }
-        else if (rowType == 2) {
-            data = (int *)table[1];
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
-            AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00,
-                data[2], 0);
-            slot->sceneGate_0x14 = ((Sint8 *)data)[0xc];
-            slot->taskFlag_0x15 = ((Sint8 *)data)[0xd];
-            slot->fogEnable_0x16 = ((Uint8 *)data)[0xe];
-            slot->control3DEnable_0x17 = ((Uint8 *)data)[0xf];
-        }
-        else if (rowType == 3) {
-            data = (int *)table[1];
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
-            AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00,
-                data[2], 0);
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[3], &slot->dat_0x08, 0);
-            slot->sceneGate_0x14 = ((Sint8 *)data)[0x10];
-            slot->taskFlag_0x15 = ((Sint8 *)data)[0x11];
-            slot->fogEnable_0x16 = ((Uint8 *)data)[0x12];
-            slot->control3DEnable_0x17 = ((Uint8 *)data)[0x13];
-        }
-        else if (rowType == 4) {
-            data = (int *)table[1];
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
-            AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00,
-                data[2], 0);
-            slot->taskFlag_0x15 = (Sint8)data[3];
-        }
-        else if (rowType == 5) {
-            data = (int *)table[1];
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
-            AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00,
-                data[2], 0);
-            slot->pos_0x0c = *(ObjectAssetType5Extra *)((Uint8 *)data + 0xc);
-        }
-        else if (rowType == 6) {
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "O_FUMI_00.njd", &var_fumiGateModel_8c22840c, 0);
-            AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, "O_FUMI.pvm", &var_fumiTexlist_8c228410, 2, 0);
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "O_FUMI_00.njm", &var_fumiCloseMotion_8c228414, 0);
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "O_FUMI_01.njm", &var_fumiOpenMotion_8c228418, 0);
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "O_FUMI_LAMP.njd", &var_fumiLampModel_8c22841c, 0);
-            AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, "O_FUMI_LAMP.pvm", &var_fumiLampTexlist_8c228420, 0x10, 0);
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "od_chu00.njd", &var_fumiTrainModel_8c228424, 0);
-            AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, "od_chu00.pvm", &var_fumiTrainTexlist_8c228428, 0x10, 0);
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "o01_tra0.njm", &var_fumiTrainMotionA_8c22842c, 0);
-            AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "o01_tra1.njm", &var_fumiTrainMotionB_8c228430, 0);
-        }
-        rowIndex = rowIndex + 1;
     }
 }
 void ObjectsFreeAssetRequests_8c029cfe(void)
