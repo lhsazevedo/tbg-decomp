@@ -1045,51 +1045,39 @@ STATIC void pedStaticObjectTask_8c02903e() {}
 /* Spawns one pedestrian per frame from the group's spec list. */
 STATIC void pedGroupTask_8c029078(PedGroupTask *task)
 {
-    PedGroupEntry *group;
     PedGroupSpawnSpec *spec;
-    PedPathInfo *path;
     Task *subTask;
     PedestrianState *state;
-    float radius;
     float targetDist;
     PedPathNode *node;
     int pageListIndex;
-    int pushFailed;
 
-    pageListIndex = task->pageListIndex_0x08;
-    group = &var_pedGroups_8c228230[pageListIndex];
+    if (var_pedGroups_8c228230[task->pageListIndex_0x08].wanted_0x04 != 0) {
+        spec = task->spec_0x1c;
+        if (spec->nKindId_0x00 != 0xffff) {
+            pageListIndex = task->pageListIndex_0x08;
 
-    if (group->wanted_0x04 == 0) {
-        group->active_0x00 = 0;
-        TaskUninstallGroup_8c014ab4(task->subTasks_0x18);
-        syFree(task->subTasks_0x18);
-        TaskUninstall_8c014b66((Task *)task);
-        return;
-    }
+            if (spec->flX_0x04 == 0.0f || spec->flX_0x04 <= var_pedPaths_8c228238[pageListIndex].flLength_0x08) {
+                /* Faithful to the original: an unrecognised nKind falls into the
+                 * sprite setup below with subTask/state still uninitialised. */
+                switch (spec->nKind_0x02) {
+                case 0:
+                case 1:
+                    if (!TaskInstall_8c014ae8(task->subTasks_0x18, pedestrianTask_8c028e00,
+                            &subTask, (void **)&state, sizeof(PedestrianState))) {
+                        goto next;
+                    }
 
-    spec = task->spec_0x1c;
-    if (spec->nKindId_0x00 != 0xffff) {
-        path = &var_pedPaths_8c228238[pageListIndex];
-
-        if (spec->flX_0x04 == 0.0f || spec->flX_0x04 <= path->flLength_0x08) {
-            /* Faithful to the original: an unrecognised nKind falls into the
-             * sprite setup below with subTask/state still uninitialised. Only a
-             * failed TaskInstall skips it. */
-            pushFailed = 0;
-            if (spec->nKind_0x02 == 0 || spec->nKind_0x02 == 1) {
-                if (TaskInstall_8c014ae8(task->subTasks_0x18, pedestrianTask_8c028e00,
-                        &subTask, (void **)&state, sizeof(PedestrianState))) {
-                    radius = task->radius_0x10;
-                    state->flBaseX_0x20 = ((float)rand() / 32768.0f) * radius * 2.0f - radius;
-                    state->flBaseZ_0x24 = ((float)rand() / 32768.0f) * radius * 2.0f - radius;
+                    state->flBaseX_0x20 = ((float)rand() / 32768.0f) * task->radius_0x10 * 2.0f - task->radius_0x10;
+                    state->flBaseZ_0x24 = ((float)rand() / 32768.0f) * task->radius_0x10 * 2.0f - task->radius_0x10;
                     /* 0.04 to 0.06 units per frame */
                     state->flSpeed_0x58 =
-                            ((float)(Uint16)AsqGetRandomA_8c012166() / 65536.0f) / 50.0f + 0.04f;
+                            ((Uint32)(Uint16)AsqGetRandomA_8c012166() / 65536.0f) / 50.0f + 0.04f;
                     state->nAnimPhase_0x5c = AsqGetRandomA_8c012166();
                     state->nState_0x64 = 0;
-                    state->pPathFirst_0x44 = path->pFirst_0x00;
-                    state->pPathLast_0x48 = path->pLast_0x04;
-                    state->flPathLength_0x50 = path->flLength_0x08;
+                    state->pPathFirst_0x44 = node = var_pedPaths_8c228238[pageListIndex].pFirst_0x00;
+                    state->pPathLast_0x48 = var_pedPaths_8c228238[pageListIndex].pLast_0x04;
+                    state->flPathLength_0x50 = var_pedPaths_8c228238[pageListIndex].flLength_0x08;
 
                     if (spec->flX_0x04 == 0.0f) {
                         targetDist = ((float)rand() / 32768.0f) * state->flPathLength_0x50;
@@ -1099,8 +1087,10 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
                         targetDist = state->flPathLength_0x50 - spec->flX_0x04;
                     }
 
-                    node = state->pPathFirst_0x44;
-                    while (node->flLength_0x00 <= targetDist) {
+                    while (1) {
+                        if (node->flLength_0x00 > targetDist) {
+                            break;
+                        }
                         targetDist -= node->flLength_0x00;
                         node++;
                         if (node->flLength_0x00 == 0.0f) {
@@ -1111,18 +1101,18 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
                     state->nNodeFlags_0x60 = node->nFlags_0x14;
                     while ((state->nNodeFlags_0x60 & 0xfff) != 0) {
                         if (spec->nReverse_0x03 == 0) {
-                            if (node == state->pPathFirst_0x44) {
-                                node = state->pPathLast_0x48;
-                            } else {
+                            if (node != state->pPathFirst_0x44) {
                                 node--;
+                            } else {
+                                node = state->pPathLast_0x48;
                             }
                             targetDist = node->flLength_0x00;
                         } else {
                             targetDist = 0.0f;
-                            if (node == state->pPathLast_0x48) {
-                                node = state->pPathFirst_0x44;
-                            } else {
+                            if (node != state->pPathLast_0x48) {
                                 node++;
+                            } else {
+                                node = state->pPathFirst_0x44;
                             }
                         }
                         state->nNodeFlags_0x60 = node->nFlags_0x14;
@@ -1138,29 +1128,28 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
                     GroundQueryFindPolygon_8c020914(&state->aGround_0x28,
                             state->sprite_0x00.p.x, state->sprite_0x00.p.y, state->sprite_0x00.p.z);
                     GroundProbeInterpolateHeight_8c020f7e(&state->aGround_0x28, (float *)state);
-                } else {
-                    pushFailed = 1;
-                }
-            } else if (spec->nKind_0x02 == 2) {
-                if (TaskInstall_8c014ae8(task->subTasks_0x18, pedStaticObjectTask_8c02903e,
-                        &subTask, (void **)&state, sizeof(PedestrianState))) {
+                    break;
+
+                case 2:
+                    if (!TaskInstall_8c014ae8(task->subTasks_0x18, pedStaticObjectTask_8c02903e,
+                            &subTask, (void **)&state, sizeof(PedestrianState))) {
+                        goto next;
+                    }
+
                     state->flBaseX_0x20 = 0.0f;
                     state->flBaseZ_0x24 = 0.0f;
                     state->sprite_0x00.p.x = spec->flX_0x04;
                     state->sprite_0x00.p.z = spec->flZ_0x08;
 
-                    GroundQueryFindPolygon_8c020914(&state->aGround_0x28, state->sprite_0x00.p.x, 0.0f, state->sprite_0x00.p.z);
+                    GroundQueryFindPolygon_8c020914(&state->aGround_0x28, spec->flX_0x04, 0.0f, spec->flZ_0x08);
                     GroundProbeInterpolateHeight_8c020f7e(&state->aGround_0x28, (float *)state);
 
                     state->nKindId_0x38 = spec->nKindId_0x00;
                     state->nKind_0x3c = spec->nKind_0x02;
                     state->nReverse_0x40 = spec->nReverse_0x03;
-                } else {
-                    pushFailed = 1;
+                    break;
                 }
-            }
 
-            if (!pushFailed) {
                 state->sprite_0x00.sx = 0.015f;
                 state->sprite_0x00.sy = 0.015f;
                 state->sprite_0x00.ang = 0;
@@ -1172,12 +1161,18 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
                     state->sprite_0x00.tanim = init_pedestrianTexAnims_8c04623c;
                 }
             }
+
+        next:
+            task->spec_0x1c = spec + 1;
         }
 
-        task->spec_0x1c = spec + 1;
+        TaskRunGroup_8c014b42(task->subTasks_0x18);
+    } else {
+        var_pedGroups_8c228230[task->pageListIndex_0x08].active_0x00 = 0;
+        TaskUninstallGroup_8c014ab4(task->subTasks_0x18);
+        syFree(task->subTasks_0x18);
+        TaskUninstall_8c014b66((Task *)task);
     }
-
-    TaskRunGroup_8c014b42(task->subTasks_0x18);
 }
 
 STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
