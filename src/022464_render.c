@@ -170,44 +170,50 @@ NM_STATIC void queueObjectDraw_8c0223b2(RenderLayer layer, DrawCommandType type,
 {
     DrawCommand *cmd;
 
-    if (var_drawCommandCount_8c226570[layer] < 0x80) {
-        cmd = var_drawCommands_8c22657c[layer]
-            + var_drawCommandCount_8c226570[layer];
-        cmd->type = type;
-        cmd->u.draw.matrix = matrix;
-        cmd->u.draw.texlist = texlist;
-        cmd->u.draw.obj.object = object;
-        var_drawCommandCount_8c226570[layer]++;
+    if (var_drawCommandCount_8c226570[layer] >= 0x80) {
+        return;
     }
+
+    cmd = var_drawCommands_8c22657c[layer]
+        + var_drawCommandCount_8c226570[layer];
+    cmd->type = type;
+    cmd->u.draw.matrix = matrix;
+    cmd->u.draw.texlist = texlist;
+    cmd->u.draw.obj.object = object;
+    var_drawCommandCount_8c226570[layer]++;
 }
 
 void RenderQueueDraw_8c0223ea(RenderLayer layer, DrawFn fn, int arg0)
 {
     DrawCommand *cmd;
 
-    if (var_drawCommandCount_8c226570[layer] < 0x80) {
-        cmd = var_drawCommands_8c22657c[layer]
-            + var_drawCommandCount_8c226570[layer];
-        cmd->type = DRAW_CMD_CALL;
-        cmd->u.call.fn = fn;
-        cmd->u.call.arg0 = arg0;
-        var_drawCommandCount_8c226570[layer]++;
+    if (var_drawCommandCount_8c226570[layer] >= 0x80) {
+        return;
     }
+
+    cmd = var_drawCommands_8c22657c[layer]
+        + var_drawCommandCount_8c226570[layer];
+    cmd->type = DRAW_CMD_CALL;
+    cmd->u.call.fn = fn;
+    cmd->u.call.arg0 = arg0;
+    var_drawCommandCount_8c226570[layer]++;
 }
 
 void RenderQueueDraw2_8c022420(RenderLayer layer, DrawFn2 fn, int arg0, int arg1)
 {
     DrawCommand *cmd;
 
-    if (var_drawCommandCount_8c226570[layer] < 0x80) {
-        cmd = var_drawCommands_8c22657c[layer]
-            + var_drawCommandCount_8c226570[layer];
-        cmd->type = DRAW_CMD_CALL2;
-        cmd->u.call2.fn = fn;
-        cmd->u.call2.arg0 = arg0;
-        cmd->u.call2.arg1 = arg1;
-        var_drawCommandCount_8c226570[layer]++;
+    if (var_drawCommandCount_8c226570[layer] >= 0x80) {
+        return;
     }
+
+    cmd = var_drawCommands_8c22657c[layer]
+        + var_drawCommandCount_8c226570[layer];
+    cmd->type = DRAW_CMD_CALL2;
+    cmd->u.call2.fn = fn;
+    cmd->u.call2.arg0 = arg0;
+    cmd->u.call2.arg1 = arg1;
+    var_drawCommandCount_8c226570[layer]++;
 }
 
 STATIC void drawLayer_8c022464(RenderLayer layer)
@@ -484,13 +490,11 @@ void RenderDrawFrameMainOnly_8c022910(void)
 
 STATIC void fadeInTask_8c022a54(FadeInTask *task, void *state)
 {
-  Uint32 level;
   (void)state;
 
-  level = var_fadeProgress_8c227d80 - 0xff000000 / task->frames_0x08;
-  var_fadeProgress_8c227d80 = level;
-  if (level > 0x1000000) {
-    Uint32 color = level & 0xff000000;
+  var_fadeProgress_8c227d80 -= 0xff000000 / task->frames_0x08;
+  if (var_fadeProgress_8c227d80 > 0x1000000) {
+    Uint32 color = var_fadeProgress_8c227d80 & 0xff000000;
     init_fadeQuad_8c0455a8[0].col = color;
     init_fadeQuad_8c0455a8[1].col = color;
     init_fadeQuad_8c0455a8[2].col = color;
@@ -515,34 +519,29 @@ void RenderStartFadeIn_8c022a9c(int frames)
 
 STATIC void fadeOutTask_8c022ad0(FadeOutTask *task, void *state)
 {
-  FadeOutPhase phase;
   Uint32 color;
   (void)state;
 
-  phase = task->phase_0x0c;
-  switch (phase) {
+  switch (task->phase_0x0c) {
     case FADE_OUT_PHASE_RAMP:
       var_fadeProgress_8c227d80 = var_fadeProgress_8c227d80 + 0xff0000 / task->frames_0x08;
-      if (var_fadeProgress_8c227d80 > 0xffffff) {
+      if (var_fadeProgress_8c227d80 >= 0x1000000) {
         var_fadeProgress_8c227d80 = 0xff0000;
         njSetBackColor(0, 0, 0);
         task->frames_0x08 = 0; /* reused as the hold counter */
         task->phase_0x0c = FADE_OUT_PHASE_HOLD;
       }
       break;
-    case FADE_OUT_PHASE_HOLD: {
-      Uint32 holdCount = task->frames_0x08;
-      task->frames_0x08 = holdCount + 1;
-      if (holdCount > 1) {
+    case FADE_OUT_PHASE_HOLD:
+      if (task->frames_0x08++ > 1) {
         var_isFading_8c226568 = 0;
         TaskUninstall_8c014b66((Task *)task);
         njSetBackColor(0, 0, 0);
       }
       var_fadeProgress_8c227d80 = 0xff0000;
       break;
-    }
   }
-  color = (var_fadeProgress_8c227d80 & 0xff0000) << 8;
+  color = (var_fadeProgress_8c227d80 << 8) & 0xff000000;
   init_fadeQuad_8c0455a8[0].col = color;
   init_fadeQuad_8c0455a8[1].col = color;
   init_fadeQuad_8c0455a8[2].col = color;
