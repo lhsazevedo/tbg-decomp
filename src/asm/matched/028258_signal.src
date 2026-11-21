@@ -54,7 +54,7 @@
           .EXPORT     _var_trafficSignalTasks_8c227e20 ; 0129cc_game
           .EXPORT     _var_trafficSignalFrames_8c227e24 ; 0129cc_game
                                                         ; 026710_traffic
-                                                        ; 0289ac_objects
+                                                        ; 029acc_scene_objects
           .AIFDEF UNIT_TESTING
           .EXPORT     _var_trafficSignalStates_8c227e28
           .EXPORT     _var_crossingFlags_8c227e2c

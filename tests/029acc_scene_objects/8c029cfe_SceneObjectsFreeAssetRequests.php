@@ -38,7 +38,7 @@ return new class extends TestCase {
 
         $this->initUint32($this->addressOf('_var_assetRequestTable_8c228408'), -1);
 
-        $this->call('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->call('_SceneObjectsFreeAssetRequests_8c029cfe');
     }
 
     public function test_type_0_frees_only_the_slot_at_offset_8(): void
@@ -53,7 +53,7 @@ return new class extends TestCase {
         $row = $this->addressOf('_var_assetRequestSlots_8c228288');
         $this->initUint32($row + 0x08, 0x8c210008);
 
-        $this->call('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->call('_SceneObjectsFreeAssetRequests_8c029cfe');
 
         $this->shouldCall('_syFree')->with(0x8c210008);
         $this->shouldWriteLongTo('_var_assetRequestTable_8c228408', -1);
@@ -73,7 +73,7 @@ return new class extends TestCase {
         $this->initUint32($row + 0x04, 0x8c210004);
         $this->initUint32($row + 0x08, 0x8c210008);
 
-        $this->call('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->call('_SceneObjectsFreeAssetRequests_8c029cfe');
 
         $this->shouldCall('_syFree')->with(0x8c210004);
         $this->shouldCall('_AsqReleaseAndFreeTexlist_8c011e3c')->with(0x8c210000);
@@ -95,7 +95,7 @@ return new class extends TestCase {
         $this->initUint32($row + 0x04, 0x8c210004);
         $this->initUint32($row + 0x08, 0x8c210008);
 
-        $this->call('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->call('_SceneObjectsFreeAssetRequests_8c029cfe');
 
         $this->shouldCall('_syFree')->with(0x8c210004);
         $this->shouldCall('_AsqReleaseAndFreeTexlist_8c011e3c')->with(0x8c210000);
@@ -116,7 +116,7 @@ return new class extends TestCase {
         $this->initUint32($row + 0x00, 0x8c210000);
         $this->initUint32($row + 0x04, 0x8c210004);
 
-        $this->call('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->call('_SceneObjectsFreeAssetRequests_8c029cfe');
 
         $this->shouldCall('_syFree')->with(0x8c210004);
         $this->shouldCall('_AsqReleaseAndFreeTexlist_8c011e3c')->with(0x8c210000);
@@ -136,7 +136,7 @@ return new class extends TestCase {
         $this->initUint32($row + 0x00, 0x8c210000);
         $this->initUint32($row + 0x04, 0x8c210004);
 
-        $this->call('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->call('_SceneObjectsFreeAssetRequests_8c029cfe');
 
         $this->shouldCall('_syFree')->with(0x8c210004);
         $this->shouldCall('_AsqReleaseAndFreeTexlist_8c011e3c')->with(0x8c210000);
@@ -156,7 +156,7 @@ return new class extends TestCase {
         $this->initUint32($row + 0x00, 0x8c210000);
         $this->initUint32($row + 0x04, 0x8c210004);
 
-        $this->call('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->call('_SceneObjectsFreeAssetRequests_8c029cfe');
 
         $this->shouldCall('_syFree')->with(0x8c210004);
         $this->shouldCall('_AsqReleaseAndFreeTexlist_8c011e3c')->with(0x8c210000);
@@ -177,7 +177,7 @@ return new class extends TestCase {
         $this->initUint32($base + 0 * self::ROW_SIZE + 0x08, 0x8c210008);
         $this->initUint32($base + 1 * self::ROW_SIZE + 0x08, 0x8c210108);
 
-        $this->call('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->call('_SceneObjectsFreeAssetRequests_8c029cfe');
 
         $this->shouldCall('_syFree')->with(0x8c210008);
         $this->shouldCall('_syFree')->with(0x8c210108);
@@ -204,7 +204,7 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_fumiTrainMotionA_8c22842c'), 0x8c220020);
         $this->initUint32($this->addressOf('_var_fumiTrainMotionB_8c228430'), 0x8c220024);
 
-        $this->call('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->call('_SceneObjectsFreeAssetRequests_8c029cfe');
 
         $this->shouldCall('_syFree')->with(0x8c220000);
         $this->shouldCall('_AsqReleaseAndFreeTexlist_8c011e3c')->with(0x8c220004);

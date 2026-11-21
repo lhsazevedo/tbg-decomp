@@ -29,7 +29,7 @@ return new class extends TestCase {
         $this->shouldCall('_ReplayMenuUninstallDrive_8c01614c');
         $this->shouldCall('_TaskUninstallGroup_8c014ab4')->with($this->addressOf('_var_tasks_8c1ba3c8'));
         $this->shouldCall('_MessageBoxFreeAssets_8c02adee');
-        $this->shouldCall('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->shouldCall('_SceneObjectsFreeAssetRequests_8c029cfe');
         $this->shouldCall('_RouteFreePedestrianAssets_8c013ee4');
         $this->shouldCall('_RouteFreeAllModels_8c013dae');
         $this->shouldCall('_AsqFreeModels_8c0120fe')->with($this->addressOf('_var_routeModels_8c1bc3ec'));
@@ -74,7 +74,7 @@ return new class extends TestCase {
         $this->shouldCall('_ReplayMenuUninstallDrive_8c01614c');
         $this->shouldCall('_TaskUninstallGroup_8c014ab4')->with($this->addressOf('_var_tasks_8c1ba3c8'));
         $this->shouldCall('_MessageBoxFreeAssets_8c02adee');
-        $this->shouldCall('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->shouldCall('_SceneObjectsFreeAssetRequests_8c029cfe');
         $this->shouldCall('_RouteFreePedestrianAssets_8c013ee4');
         $this->shouldCall('_RouteFreeAllModels_8c013dae');
         $this->shouldCall('_AsqFreeModels_8c0120fe')->with($this->addressOf('_var_routeModels_8c1bc3ec'));

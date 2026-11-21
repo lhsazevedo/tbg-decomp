@@ -33,7 +33,7 @@ return new class extends TestCase {
     const ST_79 = 0x79;
 
     /**
-     * ObjectsInstall_8c02a6ac's stack slots for TaskInstall's installed_task /
+     * SceneObjectsInstall_8c02a6ac's stack slots for TaskInstall's installed_task /
      * installed_state out-params (a single pair of locals reused across every
      * row and the closing TaskInstall call).
      */
@@ -73,7 +73,7 @@ return new class extends TestCase {
     {
         $this->initUint32($this->addressOf('_var_assetRequestTable_8c228408'), -1);
 
-        $this->call('_ObjectsInstall_8c02a6ac');
+        $this->call('_SceneObjectsInstall_8c02a6ac');
     }
 
     public function test_empty_table_still_pushes_the_closing_group_task(): void
@@ -84,7 +84,7 @@ return new class extends TestCase {
         $table = $this->makeTable([]);
         $this->initUint32($this->addressOf('_var_assetRequestTable_8c228408'), $table);
 
-        $this->call('_ObjectsInstall_8c02a6ac');
+        $this->call('_SceneObjectsInstall_8c02a6ac');
 
         $this->mockCloseTaskInstall();
     }
@@ -108,7 +108,7 @@ return new class extends TestCase {
         $task1 = $this->alloc(0x20);
         $state1 = $this->alloc(0x7c);
 
-        $this->call('_ObjectsInstall_8c02a6ac');
+        $this->call('_SceneObjectsInstall_8c02a6ac');
 
         [$taskLocal, $stateLocal] = $this->outParams();
 
@@ -145,7 +145,7 @@ return new class extends TestCase {
         $closeTask = $this->alloc(0x20);
         $closeState = $this->alloc(4);
 
-        $this->call('_ObjectsInstall_8c02a6ac');
+        $this->call('_SceneObjectsInstall_8c02a6ac');
 
         [$taskLocal, $stateLocal] = $this->outParams();
 
@@ -197,7 +197,7 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->alloc(0x7c);
 
-        $this->call('_ObjectsInstall_8c02a6ac');
+        $this->call('_SceneObjectsInstall_8c02a6ac');
 
         [$taskLocal, $stateLocal] = $this->outParams();
 
@@ -237,7 +237,7 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->alloc(0x7c);
 
-        $this->call('_ObjectsInstall_8c02a6ac');
+        $this->call('_SceneObjectsInstall_8c02a6ac');
 
         [$taskLocal, $stateLocal] = $this->outParams();
 
@@ -284,7 +284,7 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->alloc(0x7c);
 
-        $this->call('_ObjectsInstall_8c02a6ac');
+        $this->call('_SceneObjectsInstall_8c02a6ac');
 
         [$taskLocal, $stateLocal] = $this->outParams();
 
@@ -329,7 +329,7 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->alloc(0x7c);
 
-        $this->call('_ObjectsInstall_8c02a6ac');
+        $this->call('_SceneObjectsInstall_8c02a6ac');
 
         [$taskLocal, $stateLocal] = $this->outParams();
 
@@ -371,7 +371,7 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->alloc(0x7c);
 
-        $this->call('_ObjectsInstall_8c02a6ac');
+        $this->call('_SceneObjectsInstall_8c02a6ac');
 
         [$taskLocal, $stateLocal] = $this->outParams();
 
@@ -392,7 +392,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($state + self::ST_11, $nj);
         // The trailing 8-byte struct copy compiles to a call to the SHC
         // runtime helper __quick_evn_mvn; its memory effect isn't visible to
-        // this harness (see ObjectsStartAssetRequests_8c029ad4's type-5 case
+        // this harness (see SceneObjectsStartAssetRequests_8c029ad4's type-5 case
         // for the same reason), so just assert the call.
         $this->shouldCall('__quick_evn_mvn');
         $this->shouldWriteLong($state + 0x74, 0); // ST_1D
@@ -443,7 +443,7 @@ return new class extends TestCase {
         $state0 = $this->alloc(0x7c);
         $task1 = $this->alloc(0x20);
 
-        $this->call('_ObjectsInstall_8c02a6ac');
+        $this->call('_SceneObjectsInstall_8c02a6ac');
 
         [$taskLocal, $stateLocal] = $this->outParams();
 
@@ -510,7 +510,7 @@ return new class extends TestCase {
         $task1 = $this->alloc(0x20);
         $state1 = $this->alloc(0x7c);
 
-        $this->call('_ObjectsInstall_8c02a6ac');
+        $this->call('_SceneObjectsInstall_8c02a6ac');
 
         $this->shouldCall('_TaskInstall_8c014ae8')
             ->do(function () use ($task0, $state0) {

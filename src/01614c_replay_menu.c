@@ -16,6 +16,7 @@
 #include "02171c_tile_stream.h"
 #include "028258_signal.h"
 #include "0289ac_objects.h"
+#include "029acc_scene_objects.h"
 #include "02a9fc_message_box.h"
 #include "02c884_stop.h"
 #include "02f320_replay_codec.h"
@@ -144,7 +145,7 @@ void ReplayMenuFreeSessionAssets_8c016182(void)
     ReplayMenuUninstallDrive_8c01614c();
     TaskUninstallGroup_8c014ab4(var_tasks_8c1ba3c8);
     MessageBoxFreeAssets_8c02adee();
-    ObjectsFreeAssetRequests_8c029cfe();
+    SceneObjectsFreeAssetRequests_8c029cfe();
     RouteFreePedestrianAssets_8c013ee4();
     RouteFreeAllModels_8c013dae();
     AsqFreeModels_8c0120fe(&var_routeModels_8c1bc3ec);

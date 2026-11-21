@@ -9,7 +9,7 @@ return new class extends TestCase {
         $var = $this->addressOf('_var_assetRequestTable_8c228408');
         $this->initUint32($var, 0);
 
-        $this->call('_ObjectsClearAssetRequestTable_8c029acc')->with();
+        $this->call('_SceneObjectsClearAssetRequestTable_8c029acc')->with();
 
         $this->shouldWriteLong($var, 0xffffffff);
     }

@@ -50,7 +50,7 @@
                                                ; 023310_bus_init
                                                ; 024280_bus_input
                                                ; 025870_cinematic
-                                               ; 0289ac_objects
+                                               ; 029acc_scene_objects
                                                ; 02d19c_passenger
           .EXPORT     _var_savedCameraMode_8c227da0 ; 0129cc_game
           .EXPORT     _var_cameraCueState_8c227da4 ; 02d19c_passenger

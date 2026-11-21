@@ -48,7 +48,7 @@
           .AENDI
           .EXPORT     _RenderStartFadeOut_8c022b60
           .EXPORT     _var_drawCamera_8c226558 ; 021b9c_tile_draw
-                                               ; 0289ac_objects
+                                               ; 029868_route_arrows
           .EXPORT     _var_viewLayout_8c22655c ; 0129cc_game
                                                           ; 02d19c_passenger
           .EXPORT     _var_sceneVisible_8c226560 ; 0289ac_objects

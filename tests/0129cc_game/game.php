@@ -68,12 +68,12 @@ return new class extends TestCase {
         $this->shouldCall('_BusInitStart_8c023610');
         $this->shouldCall('_SignalInit_8c02845a');
         
-        $this->shouldCall('_ObjectsInstallRouteArrows_8c029920');
+        $this->shouldCall('_RouteArrowsInstall_8c029920');
         
         $this->shouldCall('_ObjectsInstallPedestrianGroups_8c0296d6');
         $this->shouldCall('_TrafficInit_8c02769e');
         $this->shouldCall('_TileDrawInstall_8c0222dc');
-        $this->shouldCall('_ObjectsInstall_8c02a6ac');
+        $this->shouldCall('_SceneObjectsInstall_8c02a6ac');
         $this->shouldCall('_GradeInstall_8c02c46a');
         $this->shouldCall('_HudInstall_8c02018c');
         $this->shouldCall('_StopSpawnInit_8c02d968');
@@ -148,7 +148,7 @@ return new class extends TestCase {
         $this->shouldCall('_ObjectsInstallPedestrianGroups_8c0296d6');
         $this->shouldCall('_TrafficInit_8c02769e');
         $this->shouldCall('_TileDrawInstall_8c0222dc');
-        $this->shouldCall('_ObjectsInstall_8c02a6ac');
+        $this->shouldCall('_SceneObjectsInstall_8c02a6ac');
         $this->shouldCall('_GradeInstall_8c02c46a');
         $this->shouldCall('_HudInstall_8c02018c');
         $this->shouldCall('_StopSpawnInit_8c02d968');
@@ -243,7 +243,7 @@ return new class extends TestCase {
         $this->shouldCall('_ObjectsInstallPedestrianGroups_8c0296d6');
         $this->shouldCall('_TrafficInit_8c02769e');
         $this->shouldCall('_TileDrawInstall_8c0222dc');
-        $this->shouldCall('_ObjectsInstall_8c02a6ac');
+        $this->shouldCall('_SceneObjectsInstall_8c02a6ac');
         $this->shouldCall('_GradeInstall_8c02c46a');
         $this->shouldCall('_HudInstall_8c02018c');
         $this->shouldCall('_StopSpawnInit_8c02d968');
@@ -422,7 +422,7 @@ return new class extends TestCase {
         $this->shouldWriteTo('_var_trafficModels_8c1bc3f4', -1);
 
         $this->shouldCall('_TileStreamClearSlots_8c02171c');
-        $this->shouldCall('_ObjectsClearAssetRequestTable_8c029acc');
+        $this->shouldCall('_SceneObjectsClearAssetRequestTable_8c029acc');
         $this->shouldCall('_MessageBoxClearAssets_8c02aa28');
 
         $this->shouldWriteTo('_var_messageTextBoxes_8c1bc404', -1);
@@ -576,7 +576,7 @@ return new class extends TestCase {
         $this->shouldWriteTo('_var_trafficModels_8c1bc3f4', -1);
 
         $this->shouldCall('_TileStreamClearSlots_8c02171c');
-        $this->shouldCall('_ObjectsClearAssetRequestTable_8c029acc');
+        $this->shouldCall('_SceneObjectsClearAssetRequestTable_8c029acc');
         $this->shouldCall('_MessageBoxClearAssets_8c02aa28');
 
         $this->shouldWriteTo('_var_messageTextBoxes_8c1bc404', -1);
@@ -730,7 +730,7 @@ return new class extends TestCase {
         $this->shouldWriteTo('_var_trafficModels_8c1bc3f4', -1);
 
         $this->shouldCall('_TileStreamClearSlots_8c02171c');
-        $this->shouldCall('_ObjectsClearAssetRequestTable_8c029acc');
+        $this->shouldCall('_SceneObjectsClearAssetRequestTable_8c029acc');
         $this->shouldCall('_MessageBoxClearAssets_8c02aa28');
 
         $this->shouldWriteTo('_var_messageTextBoxes_8c1bc404', -1);
@@ -884,7 +884,7 @@ return new class extends TestCase {
         $this->shouldWriteTo('_var_trafficModels_8c1bc3f4', -1);
 
         $this->shouldCall('_TileStreamClearSlots_8c02171c');
-        $this->shouldCall('_ObjectsClearAssetRequestTable_8c029acc');
+        $this->shouldCall('_SceneObjectsClearAssetRequestTable_8c029acc');
         $this->shouldCall('_MessageBoxClearAssets_8c02aa28');
 
         $this->shouldWriteTo('_var_messageTextBoxes_8c1bc404', -1);

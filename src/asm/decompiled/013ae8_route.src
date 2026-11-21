@@ -32,7 +32,7 @@
           .IMPORT     _var_farClipDepth_8c227dd0
           .IMPORT     _var_cutsceneActive_8c1bb900
           .IMPORT     _var_playMode_8c1bb8d0
-          .IMPORT     _ObjectsStartAssetRequests_8c029ad4
+          .IMPORT     _SceneObjectsStartAssetRequests_8c029ad4
           .IMPORT     _var_currentTileRegionList_8c226534
           .IMPORT     _AsqRequestDat_8c011182
           .IMPORT     _MessageBoxRequestAssets_8c02aa36
@@ -961,7 +961,7 @@ LP_GEN_25668:
           .DATA.L _var_cutsceneActive_8c1bb900
           .DATA.L _var_playMode_8c1bb8d0
           .DATA.L _init_cutsceneRouteModels_8c043fd4
-          .DATA.L _ObjectsStartAssetRequests_8c029ad4
+          .DATA.L _SceneObjectsStartAssetRequests_8c029ad4
           .DATA.L _var_currentTileRegionList_8c226534
           .DATA.L _var_datFiles_8c18adb4
           .DATA.L _var_datDir_8c18ad2c

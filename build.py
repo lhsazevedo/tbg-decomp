@@ -77,6 +77,8 @@ UNITS = [
     "027958_bus_draw",
     "028258_signal",
     "0289ac_objects",
+    "029868_route_arrows",
+    "029acc_scene_objects",
     "02a9fc_message_box",
     "02af78_event",
     "02b2f0_drive_msg",

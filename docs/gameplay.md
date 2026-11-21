@@ -40,7 +40,7 @@ bus along a predefined route with predefined passenger stop requests.
 - The VMU LCD shows art during gameplay (see `01bb48` `vmsLcd_*`).
 - **Route arrows** (yaji.njd): three green chevrons block off-course roads
   and point back to the route, lit one after another
-  (`ObjectsInstallRouteArrows_8c029920`).
+  (`RouteArrowsInstall_8c029920`).
 
 ## Results bonuses
 

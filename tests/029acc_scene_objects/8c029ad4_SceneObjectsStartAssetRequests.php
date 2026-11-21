@@ -13,15 +13,15 @@ return new class extends TestCase {
         $this->setSize('_AsqRequestPvm_8c011ac0', 4);
         $this->setSize('_AsqRequestDat_8c011182', 4);
 
-        $this->call('_ObjectsStartAssetRequests_8c029ad4')->with(0);
+        $this->call('_SceneObjectsStartAssetRequests_8c029ad4')->with(0);
 
-        $this->shouldCall('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->shouldCall('_SceneObjectsFreeAssetRequests_8c029cfe');
     }
 
     public function test_same_table_as_in_flight_is_a_noop(): void
     {
         // A real (non-sentinel-only) row: if the early-return guard were
-        // dropped or inverted, ObjectsFreeAssetRequests_8c029cfe would run
+        // dropped or inverted, SceneObjectsFreeAssetRequests_8c029cfe would run
         // for real (it's a linked intra-object call, not an external stub,
         // so the DSL can't just assert it wasn't called) and this type-0 row
         // would make it attempt a genuine, unmocked _syFree call, which the
@@ -38,7 +38,7 @@ return new class extends TestCase {
 
         $this->initUint32($this->addressOf('_var_assetRequestTable_8c228408'), $table);
 
-        $this->call('_ObjectsStartAssetRequests_8c029ad4')->with($table);
+        $this->call('_SceneObjectsStartAssetRequests_8c029ad4')->with($table);
 
         // No expectations at all: any call (AsqRequestNj, syFree, ...) that
         // the broken path would make now surfaces as an unexpected-call
@@ -61,9 +61,9 @@ return new class extends TestCase {
         $this->initUint32($table + 0x04, $src);
         $this->initUint32($table + self::ROW_SIZE, -1);
 
-        $this->call('_ObjectsStartAssetRequests_8c029ad4')->with($table);
+        $this->call('_SceneObjectsStartAssetRequests_8c029ad4')->with($table);
 
-        $this->shouldCall('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->shouldCall('_SceneObjectsFreeAssetRequests_8c029cfe');
         $this->shouldWriteLongTo('_var_assetRequestTable_8c228408', $table);
         $this->shouldCall('_AsqRequestNj_8c011492')->with(
             $this->addressOf('_var_commonDirCopy_8c18ad8c'),
@@ -95,9 +95,9 @@ return new class extends TestCase {
         $this->initUint32($table + 1 * self::ROW_SIZE + 0x04, $src1);
         $this->initUint32($table + 2 * self::ROW_SIZE, -1);
 
-        $this->call('_ObjectsStartAssetRequests_8c029ad4')->with($table);
+        $this->call('_SceneObjectsStartAssetRequests_8c029ad4')->with($table);
 
-        $this->shouldCall('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->shouldCall('_SceneObjectsFreeAssetRequests_8c029cfe');
         $this->shouldWriteLongTo('_var_assetRequestTable_8c228408', $table);
         $this->shouldCall('_AsqRequestNj_8c011492')->with(
             $this->addressOf('_var_commonDirCopy_8c18ad8c'),
@@ -136,9 +136,9 @@ return new class extends TestCase {
         $this->initUint32($table + 0x04, $src);
         $this->initUint32($table + self::ROW_SIZE, -1);
 
-        $this->call('_ObjectsStartAssetRequests_8c029ad4')->with($table);
+        $this->call('_SceneObjectsStartAssetRequests_8c029ad4')->with($table);
 
-        $this->shouldCall('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->shouldCall('_SceneObjectsFreeAssetRequests_8c029cfe');
         $this->shouldWriteLongTo('_var_assetRequestTable_8c228408', $table);
         $this->shouldCall('_AsqRequestNj_8c011492')->with(
             $this->addressOf('_var_commonDirCopy_8c18ad8c'),
@@ -184,9 +184,9 @@ return new class extends TestCase {
         $this->initUint32($table + 0x04, $src);
         $this->initUint32($table + self::ROW_SIZE, -1);
 
-        $this->call('_ObjectsStartAssetRequests_8c029ad4')->with($table);
+        $this->call('_SceneObjectsStartAssetRequests_8c029ad4')->with($table);
 
-        $this->shouldCall('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->shouldCall('_SceneObjectsFreeAssetRequests_8c029cfe');
         $this->shouldWriteLongTo('_var_assetRequestTable_8c228408', $table);
         $this->shouldCall('_AsqRequestNj_8c011492')->with(
             $this->addressOf('_var_commonDirCopy_8c18ad8c'),
@@ -233,9 +233,9 @@ return new class extends TestCase {
         $this->initUint32($table + 0x04, $src);
         $this->initUint32($table + self::ROW_SIZE, -1);
 
-        $this->call('_ObjectsStartAssetRequests_8c029ad4')->with($table);
+        $this->call('_SceneObjectsStartAssetRequests_8c029ad4')->with($table);
 
-        $this->shouldCall('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->shouldCall('_SceneObjectsFreeAssetRequests_8c029cfe');
         $this->shouldWriteLongTo('_var_assetRequestTable_8c228408', $table);
         $this->shouldCall('_AsqRequestNj_8c011492')->with(
             $this->addressOf('_var_commonDirCopy_8c18ad8c'),
@@ -283,9 +283,9 @@ return new class extends TestCase {
         $this->initUint32($table + 0x04, $src);
         $this->initUint32($table + self::ROW_SIZE, -1);
 
-        $this->call('_ObjectsStartAssetRequests_8c029ad4')->with($table);
+        $this->call('_SceneObjectsStartAssetRequests_8c029ad4')->with($table);
 
-        $this->shouldCall('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->shouldCall('_SceneObjectsFreeAssetRequests_8c029cfe');
         $this->shouldWriteLongTo('_var_assetRequestTable_8c228408', $table);
         $this->shouldCall('_AsqRequestNj_8c011492')->with(
             $this->addressOf('_var_commonDirCopy_8c18ad8c'),
@@ -326,9 +326,9 @@ return new class extends TestCase {
         $this->initUint32($table + 0x04, $src);
         $this->initUint32($table + self::ROW_SIZE, -1);
 
-        $this->call('_ObjectsStartAssetRequests_8c029ad4')->with($table);
+        $this->call('_SceneObjectsStartAssetRequests_8c029ad4')->with($table);
 
-        $this->shouldCall('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->shouldCall('_SceneObjectsFreeAssetRequests_8c029cfe');
         $this->shouldWriteLongTo('_var_assetRequestTable_8c228408', $table);
         $this->shouldCall('_AsqRequestNj_8c011492')->with(
             $this->addressOf('_var_commonDirCopy_8c18ad8c'),
@@ -363,9 +363,9 @@ return new class extends TestCase {
         $this->initUint32($table + 0x04, 0);
         $this->initUint32($table + self::ROW_SIZE, -1);
 
-        $this->call('_ObjectsStartAssetRequests_8c029ad4')->with($table);
+        $this->call('_SceneObjectsStartAssetRequests_8c029ad4')->with($table);
 
-        $this->shouldCall('_ObjectsFreeAssetRequests_8c029cfe');
+        $this->shouldCall('_SceneObjectsFreeAssetRequests_8c029cfe');
         $this->shouldWriteLongTo('_var_assetRequestTable_8c228408', $table);
         $commonDir = $this->addressOf('_var_commonDirCopy_8c18ad8c');
         $this->shouldCall('_AsqRequestNj_8c011492')->with(

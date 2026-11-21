@@ -22,7 +22,7 @@ return new class extends TestCase {
     }
 
     /**
-     * ObjectsInstallRouteArrows_8c029920's stack slots for TaskInstall's
+     * RouteArrowsInstall_8c029920's stack slots for TaskInstall's
      * installed_task / installed_state out-params. The two objects lay the
      * frame out differently.
      */
@@ -60,7 +60,7 @@ return new class extends TestCase {
         $table = $this->addressOf($tableSymbol);
         $this->setPoint($table, 0, 0.0, 0.0, 0);
 
-        $this->call('_ObjectsInstallRouteArrows_8c029920');
+        $this->call('_RouteArrowsInstall_8c029920');
 
         $this->shouldWriteLongTo('_var_routeArrowNodes_8c228278', $node0);
         $this->shouldCall('_resolveObjectChildren_8c029868')->with($this->addressOf('_var_routeArrowNodes_8c228278'));
@@ -120,7 +120,7 @@ return new class extends TestCase {
         $matrices = 0x30007000;
         $count = count(self::SHINJUKU_POINTS);
 
-        $this->call('_ObjectsInstallRouteArrows_8c029920');
+        $this->call('_RouteArrowsInstall_8c029920');
 
         $this->shouldWriteLongTo('_var_routeArrowNodes_8c228278', $node0);
         $this->shouldCall('_resolveObjectChildren_8c029868')->with($this->addressOf('_var_routeArrowNodes_8c228278'));

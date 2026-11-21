@@ -46,11 +46,11 @@
           .IMPORT     _var_messageBoxActive_8c22847c
           .IMPORT     _BusInitStart_8c023610
           .IMPORT     _SignalInit_8c02845a
-          .IMPORT     _ObjectsInstallRouteArrows_8c029920
+          .IMPORT     _RouteArrowsInstall_8c029920
           .IMPORT     _ObjectsInstallPedestrianGroups_8c0296d6
           .IMPORT     _TrafficInit_8c02769e
           .IMPORT     _TileDrawInstall_8c0222dc
-          .IMPORT     _ObjectsInstall_8c02a6ac
+          .IMPORT     _SceneObjectsInstall_8c02a6ac
           .IMPORT     _GradeInstall_8c02c46a
           .IMPORT     _HudInstall_8c02018c
           .IMPORT     _StopSpawnInit_8c02d968
@@ -113,7 +113,7 @@
           .IMPORT     _var_segmentModels_8c1bc3f0
           .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _TileStreamClearSlots_8c02171c
-          .IMPORT     _ObjectsClearAssetRequestTable_8c029acc
+          .IMPORT     _SceneObjectsClearAssetRequestTable_8c029acc
           .IMPORT     _MessageBoxClearAssets_8c02aa28
           .IMPORT     _var_messageTextBoxes_8c1bc404
           .IMPORT     _var_8c226434
@@ -1486,11 +1486,11 @@ LP_GEN_38000:
           .DATA.L _BusInitStart_8c023610
           .DATA.L _SignalInit_8c02845a
           .DATA.L _var_playMode_8c1bb8d0
-          .DATA.L _ObjectsInstallRouteArrows_8c029920
+          .DATA.L _RouteArrowsInstall_8c029920
           .DATA.L _ObjectsInstallPedestrianGroups_8c0296d6
           .DATA.L _TrafficInit_8c02769e
           .DATA.L _TileDrawInstall_8c0222dc
-          .DATA.L _ObjectsInstall_8c02a6ac
+          .DATA.L _SceneObjectsInstall_8c02a6ac
           .DATA.L _GradeInstall_8c02c46a
           .DATA.L _HudInstall_8c02018c
           .DATA.L _StopSpawnInit_8c02d968
@@ -1914,7 +1914,7 @@ LP_GEN_90231:
           .DATA.L _var_segmentModels_8c1bc3f0
           .DATA.L _var_trafficModels_8c1bc3f4
           .DATA.L _TileStreamClearSlots_8c02171c
-          .DATA.L _ObjectsClearAssetRequestTable_8c029acc
+          .DATA.L _SceneObjectsClearAssetRequestTable_8c029acc
           .DATA.L _MessageBoxClearAssets_8c02aa28
           .DATA.L _var_messageTextBoxes_8c1bc404
           .DATA.L _var_8c226434

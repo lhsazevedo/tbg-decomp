@@ -57,7 +57,7 @@
           .IMPORT     _SignalFree_8c0288be
           .IMPORT     _StopUninstallGroup_8c02ca96
           .IMPORT     _MessageBoxFreeAssets_8c02adee
-          .IMPORT     _ObjectsFreeAssetRequests_8c029cfe
+          .IMPORT     _SceneObjectsFreeAssetRequests_8c029cfe
           .IMPORT     _TileStreamTeardown_8c021724
           .IMPORT     _FileSelectFreeBuffers_8c0187d0
           .IMPORT     _VmSelectFreeAndClear_8c019504
@@ -405,7 +405,7 @@ LP_GEN_42967:
           .DATA.L _VibClear_8c010fbe ; H'8C0163AC
           .DATA.L _var_tasks_8c1ba3c8 ; H'8C0163B0
           .DATA.L _MessageBoxFreeAssets_8c02adee ; H'8C0163B4
-          .DATA.L _ObjectsFreeAssetRequests_8c029cfe ; H'8C0163B8
+          .DATA.L _SceneObjectsFreeAssetRequests_8c029cfe ; H'8C0163B8
           .DATA.L _RouteFreePedestrianAssets_8c013ee4 ; H'8C0163BC
           .DATA.L _RouteFreeAllModels_8c013dae ; H'8C0163C0
           .DATA.L _AsqFreeModels_8c0120fe ; H'8C0163C4

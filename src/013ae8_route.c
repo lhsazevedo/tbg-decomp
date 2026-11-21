@@ -11,6 +11,7 @@
 #include "021b9c_tile_draw.h"
 #include "026710_traffic.h"
 #include "0289ac_objects.h"
+#include "029acc_scene_objects.h"
 #include "02a9fc_message_box.h"
 #include "02af78_event.h"
 #include "02c884_stop.h"
@@ -357,7 +358,7 @@ STATIC void syncSegmentAssets_8c013f78(void)
         syncPedestrianAssets_8c013df6(entry->pedestrianModelList_0x18);
     }
 
-    ObjectsStartAssetRequests_8c029ad4(entry->sceneObjectList_0x1c);
+    SceneObjectsStartAssetRequests_8c029ad4(entry->sceneObjectList_0x1c);
 
     if (entry->tileRegionList_0x0c != 0) {
         var_currentTileRegionList_8c226534 = entry->tileRegionList_0x0c;

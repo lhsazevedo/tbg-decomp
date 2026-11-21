@@ -1,0 +1,380 @@
+; 8c029868
+          .IMPORT     _var_busState_8c1bb9d0
+          .IMPORT     _RenderQueueDraw2_8c022420
+          .IMPORT     _var_activeGroundGrid_8c2264d4
+          .IMPORT     _var_groundQueryPoint_8c1bc460
+          .IMPORT     _GroundQueryFindPolygon_8c020914
+          .IMPORT     _GroundProbeInterpolateHeight_8c020f7e
+          .IMPORT     _var_routeModels_8c1bc3ec
+          .IMPORT     _TaskInstall_8c014ae8
+          .IMPORT     _njUnitMatrix
+          .IMPORT     _njTranslate
+          .IMPORT     _njRotateY
+          .IMPORT     _var_tasks_8c1ba5e8
+          .IMPORT     _var_currentCourse_8c1bb868
+          .IMPORT     __modls
+          .IMPORT     _njMultiMatrix
+          .IMPORT     _var_drawCamera_8c226558
+          .IMPORT     _njSetCamera
+          .IMPORT     _njCnkSimpleDrawObject
+          .IMPORT     _var_route_8c18ad1c
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _resolveObjectChildren_8c029868
+          .EXPORT     _drawRouteArrows_8c029878
+          .EXPORT     _routeArrowTask_8c029904
+          .AENDI
+          .EXPORT     _RouteArrowsInstall_8c029920
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _init_wanganArrowPoints_8c0465d8
+          .EXPORT     _init_shinjukuArrowPoints_8c046524
+          .EXPORT     _init_omeArrowPoints_8c0466a4
+          .EXPORT     _var_routeArrowNodes_8c228278
+          .AENDI
+          .SECTION     P, CODE, ALIGN=4
+_resolveObjectChildren_8c029868:
+          MOV.L       @R4,R5
+          MOV.L       @(H'2c,R5),R5
+          MOV.L       R5,@(H'4,R4)
+          MOV.L       @(H'30,R5),R5
+          MOV.L       R5,@(H'8,R4)
+          MOV.L       @(H'30,R5),R5
+          RTS
+          MOV.L       R5,@(H'c,R4)
+_drawRouteArrows_8c029878:
+          MOV.L       R14,@-R15
+          MOV         #H'37,R7
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV         R5,R11
+          MOV.L       R10,@-R15
+          MOV         #H'3f,R5
+          MOV.L       R9,@-R15
+          MOV.L       LP_GEN_39842+2,R14
+          MOV.L       R8,@-R15
+          STS.L       PR,@-R15
+          MOV.L       @(H'c,R4),R1
+          MOV.L       @(H'4,R14),R6
+          SHAR        R1
+          MOV.L       @(H'8,R4),R12
+          MOV.L       LP_GEN_39842+6,R2
+          SHAR        R1
+          JSR         @R2
+          MOV         #H'3,R0
+          CMP/EQ      #H'0,R0
+          BT          LAB_8c0298b0
+          CMP/EQ      #H'1,R0
+          BT          LAB_8c0298bc
+          CMP/EQ      #H'2,R0
+          BT          LAB_8c0298c4
+          BRA         LAB_8c0298ce
+          NOP
+LAB_8c0298b0:
+          MOV.L       R5,@R6
+          MOV.L       @(H'8,R14),R3
+          MOV.L       R5,@R3
+          MOV.L       @(H'c,R14),R2
+          BRA         LAB_8c0298ce
+          MOV.L       R7,@R2
+LAB_8c0298bc:
+          MOV.L       R5,@R6
+          MOV.L       @(H'8,R14),R2
+          BRA         LAB_8c0298ca
+          MOV.L       R7,@R2
+LAB_8c0298c4:
+          MOV.L       R7,@R6
+          MOV.L       @(H'8,R14),R3
+          MOV.L       R5,@R3
+LAB_8c0298ca:
+          MOV.L       @(H'c,R14),R2
+          MOV.L       R5,@R2
+LAB_8c0298ce:
+          CMP/PL      R12
+          BF/S        LAB_8c0298f2
+          MOV         #H'0,R13
+          MOV.L       LP_GEN_39842+18,R10
+          MOV.L       LP_GEN_39842+14,R9
+          MOV.L       LP_GEN_39842+10,R8
+LAB_8c0298da:
+          JSR         @R10
+          MOV.L       @R9,R4
+          MOV         R11,R5
+          JSR         @R8
+          MOV         #H'0,R4
+          MOV.L       LP_GEN_39842+22,R3
+          JSR         @R3
+          MOV.L       @R14,R4
+          ADD         #H'1,R13
+          CMP/GE      R12,R13
+          BF/S        LAB_8c0298da
+          ADD         #H'40,R11
+LAB_8c0298f2:
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_routeArrowTask_8c029904:
+          ADD         #-H'8,R15
+          MOV.L       R4,@R15
+          MOV         #H'0,R4
+          MOV.L       R5,@(H'4,R15)
+          MOV.L       @R15,R3
+          MOV.L       LP_GEN_39842+26,R5
+          MOV.L       @(H'c,R3),R2
+          ADD         #H'1,R2
+          MOV.L       R2,@(H'c,R3)
+          MOV.L       LP_GEN_39842+30,R3
+          MOV.L       @R15,R6
+          MOV.L       @(H'4,R15),R7
+          JMP         @R3
+          ADD         #H'8,R15
+_RouteArrowsInstall_8c029920:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          MOV.L       R9,@-R15
+          MOV.L       R8,@-R15
+          FMOV.S      FR15,@-R15
+          FMOV.S      FR14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-H'18,R15
+          MOV.L       LP_GEN_39842+34,R2
+          MOV.L       LP_GEN_39842+2,R0
+          MOV.L       @R2,R3
+          ADD         #H'20,R3
+          MOV.L       @(H'4,R3),R1
+          MOV.L       R1,@R0
+          BSR         _resolveObjectChildren_8c029868
+          MOV         R0,R4
+          MOV.L       LP_GEN_39842+38,R2
+          MOV.L       @R2,R0
+          CMP/EQ      #H'1,R0
+          BT          LAB_8c02995a
+          CMP/EQ      #H'0,R0
+          BT          LAB_8c029960
+          CMP/EQ      #H'2,R0
+          BT          LAB_8c029966
+          BRA         LAB_8c029968
+          NOP
+LAB_8c02995a:
+          MOV.L       LP_GEN_39842+42,R13
+          BRA         LAB_8c029968
+          NOP
+LAB_8c029960:
+          MOV.L       LP_GEN_39842+46,R13
+          BRA         LAB_8c029968
+          NOP
+LAB_8c029966:
+          MOV.L       LP_GEN_39842+50,R13
+LAB_8c029968:
+          MOV         #H'0,R14
+          BRA         LAB_8c029972
+          MOV         R13,R4
+LAB_8c02996e:
+          ADD         #H'c,R4
+          ADD         #H'1,R14
+LAB_8c029972:
+          FMOV.S      @R4,FR2
+          FLDI0       FR3
+          FCMP/EQ     FR3,FR2
+          BF          LAB_8c02996e
+          TST         R14,R14
+          BT          LAB_8c029a46
+          MOV         R14,R3
+          SHLL2       R3
+          SHLL2       R3
+          MOV.L       LP_GEN_39842+54,R5
+          SHLL2       R3
+          MOV.L       LP_GEN_39842+58,R4
+          MOV.L       R3,@-R15
+          MOV.L       LP_GEN_39842+62,R2
+          MOV         R15,R7
+          ADD         #H'4,R7
+          MOV         R15,R6
+          JSR         @R2
+          ADD         #H'8,R6
+          ADD         #H'4,R15
+          MOV.L       @(H'4,R15),R3
+          MOVA        LP_GEN_39842+74,R0
+          MOV.L       LP_GEN_39842+82,R10
+          MOV         #H'0,R2
+          MOV.L       R14,@(H'8,R3)
+          MOV.L       @(H'4,R15),R3
+          MOV.L       LP_GEN_39842+86,R11
+          MOV.L       LP_GEN_39842+94,R14
+          MOV.L       LP_GEN_39842+90,R12
+          MOV.L       LP_GEN_39842+66,R8
+          MOV.L       LP_GEN_39842+70,R9
+          MOV.L       R2,@(H'c,R3)
+          FMOV.S      @R0,FR14
+          MOVA        LP_GEN_39842+78,R0
+          BRA         LAB_8c029a3e
+          FMOV.S      @R0,FR15
+LAB_8c0299ba:
+          MOV         #H'4,R0
+          FMOV.S      @R13,FR3
+          MOV         R15,R4
+          FMOV.S      FR3,@R14
+          FMOV.S      @(R0,R13),FR2
+          MOV         #H'8,R0
+          FMOV        FR2,@(R0,R14)
+          MOV.L       @(H'28,R10),R3
+          MOV.L       R3,@R11
+          FMOV.S      @(R0,R14),FR6
+          MOV         #H'4,R0
+          FMOV.S      @(R0,R14),FR5
+          FMOV.S      @R14,FR4
+          JSR         @R12
+          ADD         #H'8,R4
+          MOV.L       @(H'14,R15),R3
+          TST         R3,R3
+          BF          LAB_8c029a0c
+          MOV         #H'8,R0
+          MOV.L       @(H'4,R10),R3
+          MOV         R15,R4
+          MOV.L       R3,@R11
+          FMOV.S      @(R0,R14),FR6
+          MOV         #H'4,R0
+          FMOV.S      @R14,FR4
+          FMOV.S      @(R0,R14),FR5
+          JSR         @R12
+          ADD         #H'8,R4
+          MOV.L       @(H'14,R15),R3
+          TST         R3,R3
+          BT          LAB_8c029a04
+          MOV.L       LP_GEN_39842+94,R5
+          MOV         R15,R4
+          JSR         @R8
+          ADD         #H'8,R4
+          BRA         LAB_8c029a0c
+          NOP
+LAB_8c029a04:
+          MOV.L       LP_GEN_39842+98,R3
+          MOV         #H'4,R0
+          FMOV.S      @R3,FR3
+          FMOV        FR3,@(R0,R14)
+LAB_8c029a0c:
+          MOV.L       LP_GEN_39842+102,R3
+          JSR         @R3
+          MOV.L       @R15,R4
+          MOV         #H'8,R0
+          MOV.L       LP_GEN_39842+106,R3
+          FMOV.S      @(R0,R14),FR6
+          MOV         #H'4,R0
+          FMOV.S      @R14,FR4
+          FMOV.S      @(R0,R14),FR5
+          JSR         @R3
+          MOV.L       @R15,R4
+          MOV.L       @(H'8,R13),R2
+          LDS         R2,FPUL
+          FLOAT       FPUL,FR3
+          FMOV        FR3,FR2
+          FMUL        FR14,FR2
+          FDIV        FR15,FR2
+          FTRC        FR2,FPUL
+          STS         FPUL,R5
+          JSR         @R9
+          MOV.L       @R15,R4
+          MOV.L       @R15,R3
+          ADD         #H'c,R13
+          ADD         #H'40,R3
+          MOV.L       R3,@R15
+LAB_8c029a3e:
+          FMOV.S      @R13,FR2
+          FLDI0       FR3
+          FCMP/EQ     FR3,FR2
+          BF          LAB_8c0299ba
+LAB_8c029a46:
+          ADD         #H'18,R15
+          LDS.L       @R15+,PR
+          FMOV.S      @R15+,FR14
+          FMOV.S      @R15+,FR15
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+LP_GEN_39842:
+          .RES.W 1 ; H'8C029A5E
+          .DATA.L _var_routeArrowNodes_8c228278 ; H'8C029A60
+          .DATA.L __modls ; H'8C029A64
+          .DATA.L _njMultiMatrix ; H'8C029A68
+          .DATA.L _var_drawCamera_8c226558 ; H'8C029A6C
+          .DATA.L _njSetCamera ; H'8C029A70
+          .DATA.L _njCnkSimpleDrawObject ; H'8C029A74
+          .DATA.L _drawRouteArrows_8c029878 ; H'8C029A78
+          .DATA.L _RenderQueueDraw2_8c022420 ; H'8C029A7C
+          .DATA.L _var_routeModels_8c1bc3ec ; H'8C029A80
+          .DATA.L _var_route_8c18ad1c ; H'8C029A84
+          .DATA.L _init_wanganArrowPoints_8c0465d8 ; H'8C029A88
+          .DATA.L _init_shinjukuArrowPoints_8c046524 ; H'8C029A8C
+          .DATA.L _init_omeArrowPoints_8c0466a4 ; H'8C029A90
+          .DATA.L _routeArrowTask_8c029904 ; H'8C029A94
+          .DATA.L _var_tasks_8c1ba5e8 ; H'8C029A98
+          .DATA.L _TaskInstall_8c014ae8 ; H'8C029A9C
+          .DATA.L _GroundProbeInterpolateHeight_8c020f7e ; H'8C029AA0
+          .DATA.L _njRotateY ; H'8C029AA4
+          .DATA.L H'47800000 ; H'8C029AA8
+          .DATA.L H'43B40000 ; H'8C029AAC
+          .DATA.L _var_currentCourse_8c1bb868 ; H'8C029AB0
+          .DATA.L _var_activeGroundGrid_8c2264d4 ; H'8C029AB4
+          .DATA.L _GroundQueryFindPolygon_8c020914 ; H'8C029AB8
+          .DATA.L _var_groundQueryPoint_8c1bc460 ; H'8C029ABC
+          .DATA.L _var_busState_8c1bb9d0+H'0F8 ; H'8C029AC0 (posY_0x0f8)
+          .DATA.L _njUnitMatrix ; H'8C029AC4
+          .DATA.L _njTranslate ; H'8C029AC8
+          .SECTION    D, DATA, ALIGN=4
+_init_shinjukuArrowPoints_8c046524:        ; from defines
+          .DATA.B      H'00, H'68, H'86, H'45, H'00, H'68, H'8C, H'45, H'44, H'00, H'00, H'00, H'00, H'A0, H'73, H'45
+          .DATA.B      H'00, H'18, H'89, H'45, H'06, H'00, H'00, H'00, H'00, H'B0, H'71, H'45, H'00, H'50, H'72, H'45
+          .DATA.B      H'EE, H'FF, H'FF, H'FF, H'00, H'B0, H'78, H'45, H'00, H'D0, H'67, H'45, H'46, H'00, H'00, H'00
+          .DATA.B      H'00, H'E0, H'3C, H'45, H'00, H'B0, H'3E, H'45, H'12, H'00, H'00, H'00, H'00, H'90, H'35, H'45
+          .DATA.B      H'00, H'40, H'1B, H'45, H'6D, H'00, H'00, H'00, H'00, H'40, H'2E, H'45, H'00, H'80, H'1F, H'45
+          .DATA.B      H'14, H'00, H'00, H'00, H'00, H'70, H'10, H'45, H'00, H'80, H'C8, H'44, H'1E, H'00, H'00, H'00
+          .DATA.B      H'00, H'A0, H'17, H'45, H'00, H'00, H'41, H'44, H'59, H'00, H'00, H'00, H'00, H'60, H'16, H'45
+          .DATA.B      H'00, H'80, H'54, H'44, H'FD, H'FF, H'FF, H'FF, H'00, H'E0, H'F9, H'44, H'00, H'00, H'54, H'44
+          .DATA.B      H'14, H'00, H'00, H'00, H'00, H'00, H'20, H'44, H'00, H'00, H'1A, H'43, H'5A, H'00, H'00, H'00
+          .DATA.B      H'00, H'00, H'FA, H'43, H'00, H'00, H'1A, H'43, H'B4, H'00, H'00, H'00, H'00, H'40, H'06, H'44
+          .DATA.B      H'00, H'80, H'AE, H'43, H'5A, H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00
+          .DATA.B      H'00, H'00, H'00, H'00
+_init_wanganArrowPoints_8c0465d8:        ; from defines
+          .DATA.B      H'00, H'C0, H'76, H'45, H'00, H'70, H'33, H'45, H'A6, H'FF, H'FF, H'FF, H'00, H'80, H'7B, H'45
+          .DATA.B      H'00, H'90, H'30, H'45, H'A6, H'FF, H'FF, H'FF, H'00, H'58, H'82, H'45, H'00, H'F0, H'3E, H'45
+          .DATA.B      H'7A, H'00, H'00, H'00, H'00, H'A0, H'37, H'45, H'00, H'40, H'71, H'45, H'87, H'00, H'00, H'00
+          .DATA.B      H'00, H'70, H'30, H'45, H'00, H'10, H'46, H'45, H'0A, H'00, H'00, H'00, H'00, H'60, H'24, H'45
+          .DATA.B      H'00, H'20, H'7E, H'45, H'60, H'FF, H'FF, H'FF, H'00, H'E0, H'34, H'45, H'00, H'20, H'8F, H'45
+          .DATA.B      H'7C, H'00, H'00, H'00, H'00, H'30, H'09, H'45, H'00, H'C0, H'87, H'45, H'0E, H'00, H'00, H'00
+          .DATA.B      H'00, H'B0, H'22, H'45, H'00, H'00, H'32, H'45, H'0F, H'00, H'00, H'00, H'00, H'00, H'3B, H'44
+          .DATA.B      H'00, H'C0, H'F6, H'44, H'E9, H'FF, H'FF, H'FF, H'00, H'40, H'39, H'44, H'00, H'00, H'E4, H'44
+          .DATA.B      H'F2, H'FF, H'FF, H'FF, H'00, H'00, H'3F, H'44, H'00, H'20, H'C8, H'44, H'5A, H'00, H'00, H'00
+          .DATA.B      H'00, H'00, H'17, H'44, H'00, H'40, H'C9, H'44, H'19, H'00, H'00, H'00, H'00, H'00, H'36, H'44
+          .DATA.B      H'00, H'C0, H'A2, H'44, H'90, H'FF, H'FF, H'FF, H'00, H'00, H'47, H'44, H'00, H'E0, H'A6, H'44
+          .DATA.B      H'EC, H'FF, H'FF, H'FF, H'00, H'C0, H'92, H'44, H'00, H'00, H'F3, H'43, H'46, H'00, H'00, H'00
+          .DATA.B      H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00
+_init_omeArrowPoints_8c0466a4:        ; from defines
+          .DATA.B      H'00, H'80, H'DA, H'45, H'00, H'A8, H'C2, H'45, H'85, H'FF, H'FF, H'FF, H'00, H'58, H'E0, H'45
+          .DATA.B      H'00, H'D0, H'C7, H'45, H'D0, H'FF, H'FF, H'FF, H'00, H'58, H'E4, H'45, H'00, H'C8, H'C2, H'45
+          .DATA.B      H'07, H'00, H'00, H'00, H'00, H'90, H'E3, H'45, H'00, H'78, H'C0, H'45, H'68, H'00, H'00, H'00
+          .DATA.B      H'00, H'A8, H'E0, H'45, H'00, H'68, H'C1, H'45, H'3F, H'00, H'00, H'00, H'00, H'B8, H'D6, H'45
+          .DATA.B      H'00, H'E0, H'BD, H'45, H'05, H'00, H'00, H'00, H'00, H'E8, H'D3, H'45, H'00, H'B0, H'AC, H'45
+          .DATA.B      H'2D, H'00, H'00, H'00, H'00, H'E0, H'CA, H'45, H'00, H'F0, H'A2, H'45, H'26, H'00, H'00, H'00
+          .DATA.B      H'00, H'70, H'AB, H'45, H'00, H'B0, H'63, H'45, H'37, H'00, H'00, H'00, H'00, H'28, H'8F, H'45
+          .DATA.B      H'00, H'E0, H'41, H'45, H'07, H'00, H'00, H'00, H'00, H'98, H'99, H'45, H'00, H'B0, H'1E, H'45
+          .DATA.B      H'11, H'00, H'00, H'00, H'00, H'80, H'46, H'44, H'00, H'20, H'80, H'44, H'1D, H'00, H'00, H'00
+          .DATA.B      H'00, H'80, H'3A, H'44, H'00, H'C0, H'74, H'44, H'A0, H'00, H'00, H'00, H'00, H'70, H'B8, H'45
+          .DATA.B      H'00, H'90, H'7D, H'45, H'32, H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00, H'00
+          .DATA.B      H'00, H'00, H'00, H'00
+          .SECTION    B,DATA,ALIGN=4
+_var_routeArrowNodes_8c228278:
+          .RES.B      16
+          .END

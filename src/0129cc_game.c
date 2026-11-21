@@ -9,6 +9,8 @@
 #include "01614c_replay_menu.h"
 #include "028258_signal.h"
 #include "0289ac_objects.h" /* ObjectsInstallPedestrianGroups_8c0296d6 */
+#include "029868_route_arrows.h"
+#include "029acc_scene_objects.h"
 #include "02a9fc_message_box.h"
 #include "024b4c_bus_camera.h"
 #include "1ba1c8_globals.h"
@@ -538,13 +540,13 @@ void GameEnterDrive_8c01306e(void)
     SignalInit_8c02845a();
 
     if (var_playMode_8c1bb8d0 != PLAY_MODE_DEMO) {
-        ObjectsInstallRouteArrows_8c029920();
+        RouteArrowsInstall_8c029920();
     }
 
     ObjectsInstallPedestrianGroups_8c0296d6();
     TrafficInit_8c02769e();
     TileDrawInstall_8c0222dc();
-    ObjectsInstall_8c02a6ac();
+    SceneObjectsInstall_8c02a6ac();
     GradeInstall_8c02c46a();
     HudInstall_8c02018c();
     StopSpawnInit_8c02d968();
@@ -713,7 +715,7 @@ void GameInit_8c0134ec() {
     var_trafficModels_8c1bc3f4 = (LoadedModel *) -1;
 
     TileStreamClearSlots_8c02171c();
-    ObjectsClearAssetRequestTable_8c029acc();
+    SceneObjectsClearAssetRequestTable_8c029acc();
     MessageBoxClearAssets_8c02aa28();
 
     var_messageTextBoxes_8c1bc404[0] = (TextBox *) -1;
