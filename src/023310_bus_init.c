@@ -162,8 +162,9 @@ void BusInitStart_8c023610(void)
 {
     Task *installed_task;
     void *installed_state;
-    int i;
     NJS_OBJECT **selected;
+    NJS_OBJECT **body;
+    NJS_OBJECT **last;
     CourseSegment *segment;
     void *result;
 
@@ -179,21 +180,25 @@ void BusInitStart_8c023610(void)
     var_playerBus_8c1bbd9c = &var_busState_8c1bb9d0;
     var_busState_8c1bb9d0.texlistLarge_0x004 = (int)var_routeModelSlots_8c1bbddc[26].texlist_0x08;
     var_busState_8c1bb9d0.modelLarge_0x00c = (int)var_routeModelSlots_8c1bbddc[26].nj_0x0c;
-    var_busState_8c1bb9d0.shadowModel_0x014 = *(int *)((char *)var_trafficModels_8c1bc3f4 + 0x44);
+    var_busState_8c1bb9d0.shadowModel_0x014 = (int)var_trafficModels_8c1bc3f4[8].njDest;
     VehiclePartsBind_8c02786c(&var_busState_8c1bb9d0, 0x1a);
 
     /* Hide (NJD_EVAL_HIDE) every body variant but this route and time of
      * day's. */
-    for (i = 0; i < 6; i++) {
-        var_busState_8c1bb9d0.bodyModels_0x04c[i]->evalflags = 0x3f;
+    last = &var_busState_8c1bb9d0.bodyModels_0x04c[5];
+    for (body = &var_busState_8c1bb9d0.bodyModels_0x04c[0]; body <= last; body++) {
+        (*body)->evalflags = 0x3f;
     }
 
-    if (var_timeOfDay_8c18ad20 == TIME_OF_DAY_DAY || var_timeOfDay_8c18ad20 == TIME_OF_DAY_EVENING) {
+    /* selected stays unset for any other time of day, as in the original. */
+    switch (var_timeOfDay_8c18ad20) {
+    case TIME_OF_DAY_DAY:
+    case TIME_OF_DAY_EVENING:
         selected = &var_busState_8c1bb9d0.bodyModels_0x04c[0];
-    } else {
-        /* TIME_OF_DAY_NIGHT; the original leaves selected unset for any
-         * other value. */
+        break;
+    case TIME_OF_DAY_NIGHT:
         selected = &var_busState_8c1bb9d0.bodyModels_0x04c[3];
+        break;
     }
     selected[var_route_8c18ad1c]->evalflags = 0x37;
 
