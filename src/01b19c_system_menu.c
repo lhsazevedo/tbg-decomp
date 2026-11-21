@@ -430,12 +430,12 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
         return;
 
     case SAVE_STATE_EXIT_TO_TITLE:
-        if (var_isFading_8c226568 != 0 || var_vmMountBusy_8c22606c != 0) {
-            break;
+        if (var_isFading_8c226568 == 0 && var_vmMountBusy_8c22606c == 0) {
+            ReplayMenuFreeSessionAssets_8c016182();
+            TitleStart_8c015fd6(1);
+            return;
         }
-        ReplayMenuFreeSessionAssets_8c016182();
-        TitleStart_8c015fd6(1);
-        return;
+        break;
 
     default:
         break;
