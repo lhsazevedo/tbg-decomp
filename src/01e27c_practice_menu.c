@@ -168,19 +168,21 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
             );
             break;
 
-        case STATE_PROMPT: {
-            int result = PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.selected_0x38);
+        case STATE_PROMPT:
+            switch (PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.selected_0x38)) {
+                case 1:
+                    var_menuState_8c1bc7a8.state_0x18 = STATE_CONFIRM_FADE_OUT;
+                    SndStartAdxFadeOut_8c010bae(0);
+                    SndStartAdxFadeOut_8c010bae(1);
+                    RenderStartFadeOut_8c022b60(10);
+                    break;
 
-            if (result == 1) {
-                var_menuState_8c1bc7a8.state_0x18 = STATE_CONFIRM_FADE_OUT;
-                SndStartAdxFadeOut_8c010bae(0);
-                SndStartAdxFadeOut_8c010bae(1);
-                RenderStartFadeOut_8c022b60(10);
-            } else if (result == 2) {
-                var_menuState_8c1bc7a8.state_0x18 = STATE_CANCEL_FADE_OUT;
-                SndStartAdxFadeOut_8c010bae(0);
-                SndStartAdxFadeOut_8c010bae(1);
-                RenderStartFadeOut_8c022b60(10);
+                case 2:
+                    var_menuState_8c1bc7a8.state_0x18 = STATE_CANCEL_FADE_OUT;
+                    SndStartAdxFadeOut_8c010bae(0);
+                    SndStartAdxFadeOut_8c010bae(1);
+                    RenderStartFadeOut_8c022b60(10);
+                    break;
             }
 
             SpriteDraw_8c014f54(
@@ -202,7 +204,6 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
                 -8.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0
             );
             break;
-        }
 
         case STATE_CONFIRM_FADE_OUT:
             if (var_isFading_8c226568 == 0) {
@@ -210,7 +211,7 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
                 var_menuState_8c1bc7a8.timer_0x68 = 0;
                 njSetBackColor(0, 0, 0);
                 RenderStartFadeIn_8c022a9c(0x14);
-                break;
+                return;
             }
 
             SpriteDraw_8c014f54(
