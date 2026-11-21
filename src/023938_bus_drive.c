@@ -307,7 +307,7 @@ void BusDriveFindLaneTarget_8c023e7e(void)
             var_busState_8c1bb9d0.currentLineNodeIdx_0x33c = idx;
             var_busState_8c1bb9d0.base.recordDistance_0x2bc = remaining;
             var_busState_8c1bb9d0.base.blockDistance_0x2c0 = traveled;
-            var_busState_8c1bb9d0.base.pathRecord_0x2b8 = (PathRecord *)segEnd;
+            var_busState_8c1bb9d0.base.pathRecord_0x2b8 = segEnd;
             return;
         }
 
