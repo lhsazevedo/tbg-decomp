@@ -253,8 +253,9 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
         v->headingDelta_0x258 = steerAngle;
         v->steerAngle_0x074 = steerAngle;
 
+        delta = (int)-((float)steerAngle * speed * ROLL_PER_STEER);
         prev = v->rollAngle_0x07c;
-        delta = (int)-((float)steerAngle * speed * ROLL_PER_STEER) - prev;
+        delta -= prev;
         if (delta < 0) {
             if (delta < -ROLL_STEP_MAX) {
                 delta = -ROLL_STEP_MAX;
@@ -274,8 +275,9 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
         }
         v->rollAngle_0x07c = delta;
 
+        delta = (int)(accel * PITCH_PER_ACCEL);
         prev = v->pitchAngle_0x078;
-        delta = (int)(accel * PITCH_PER_ACCEL) - prev;
+        delta -= prev;
         if (delta < 0) {
             if (delta < -PITCH_STEP_MAX) {
                 delta = -PITCH_STEP_MAX;
