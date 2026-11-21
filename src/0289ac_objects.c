@@ -1701,13 +1701,16 @@ STATIC void drawRowModel_8c02a048(int state)
 /* Appears once scenePresetIds_0x3bc's top byte matches task->field_0x08. */
 STATIC void rowModelTask_8c02a08a(Task *task, RowTaskState *state)
 {
-    if (state->phase_0x54 == 0) {
+    switch (state->phase_0x54) {
+    case 0:
         if (task->field_0x08 == (int)(var_busState_8c1bb9d0.scenePresetIds_0x3bc & 0xff000000)) {
             state->phase_0x54 = state->phase_0x54 + 1;
         }
-    } else if (state->phase_0x54 == 1) {
+        break;
+    case 1:
         RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawRowModel_8c02a048, (int)state);
         RenderQueueDraw_8c0223ea(RENDER_LAYER_MIRROR, drawRowModel_8c02a048, (int)state);
+        break;
     }
 }
 STATIC void drawRowMotionModel_8c02a0d6(int state)
