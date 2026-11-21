@@ -497,52 +497,69 @@ void CourseMenuApplyUnlocks_8c0173e6(void)
 STATIC void buildStoryDialogQueue_8c017420(void)
 {
     int cur = 0;
+    int done = 0;
+    int step;
 
-    if (var_runReportPending_8c1bb8b8 == 0) {
-        var_dialogQueue_8c225fbc[cur++] = INSTR_STORY_CHOOSE_COURSE;
-        var_dialogQueue_8c225fbc[cur]   = -1;
-        return;
-    }
+    for (step = 0; step < 5 && !done; step++) {
+        switch (step) {
+            case 0:
+                if (var_runReportPending_8c1bb8b8 == 0) {
+                    var_dialogQueue_8c225fbc[cur++] = INSTR_STORY_CHOOSE_COURSE;
+                    done = 1;
+                } else if (var_progress_8c1ba1cc.days_0x00 == 1) {
+                    var_dialogQueue_8c225fbc[cur++] = INSTR_STORY_INTRO;
+                    var_dialogQueue_8c225fbc[cur++] = INSTR_STORY_CHOOSE_COURSE;
+                    done = 1;
+                } else if (var_runWasPractice_8c1bb8bc) {
+                    var_dialogQueue_8c225fbc[cur++] = INSTR_GOOD_PRACTICE;
+                    var_dialogQueue_8c225fbc[cur++] = INSTR_STORY_CHOOSE_COURSE;
+                    done = 1;
+                } else if (var_runSucceeded_8c1bb8dc) {
+                    switch (var_award_8c1bb8f8) {
+                        case AWARD_TIER_NONE:
+                            var_dialogQueue_8c225fbc[cur++] = INSTR_SUCCESS;
+                            break;
+                        case AWARD_TIER_BRONZE:
+                            var_dialogQueue_8c225fbc[cur++] = INSTR_AWARD_BADGE_BRONZE;
+                            break;
+                        case AWARD_TIER_SILVER:
+                            var_dialogQueue_8c225fbc[cur++] = INSTR_AWARD_BADGE_SILVER;
+                            break;
+                        case AWARD_TIER_GOLD:
+                            var_dialogQueue_8c225fbc[cur++] = INSTR_AWARD_BADGE_GOLD;
+                            break;
+                    }
+                } else {
+                    var_dialogQueue_8c225fbc[cur++] = INSTR_FAILURE_RETRY;
+                }
+                break;
 
-    if (var_progress_8c1ba1cc.days_0x00 == 1) {
-        var_dialogQueue_8c225fbc[cur++] = INSTR_STORY_INTRO;
-        var_dialogQueue_8c225fbc[cur++] = INSTR_STORY_CHOOSE_COURSE;
-        var_dialogQueue_8c225fbc[cur]   = -1;
-        return;
-    }
+            case 1:
+                break;
 
-    if (var_runWasPractice_8c1bb8bc != 0) {
-        var_dialogQueue_8c225fbc[cur++] = INSTR_GOOD_PRACTICE;
-        var_dialogQueue_8c225fbc[cur++] = INSTR_STORY_CHOOSE_COURSE;
-        var_dialogQueue_8c225fbc[cur]   = -1;
-        return;
-    }
+            case 2:
+                if (CourseMenuBuildCourseUnlockList_8c0172dc() != 0) {
+                    var_dialogQueue_8c225fbc[cur++] = INSTR_COURSE_UNLOCKED;
+                }
+                break;
 
-    if (var_runSucceeded_8c1bb8dc == 0) {
-        var_dialogQueue_8c225fbc[cur++] = INSTR_FAILURE_RETRY;
-    } else {
-        int award_seq = INSTR_SUCCESS;
-        if      (var_award_8c1bb8f8 == AWARD_TIER_BRONZE) award_seq = INSTR_AWARD_BADGE_BRONZE;
-        else if (var_award_8c1bb8f8 == AWARD_TIER_SILVER) award_seq = INSTR_AWARD_BADGE_SILVER;
-        else if (var_award_8c1bb8f8 == AWARD_TIER_GOLD) award_seq = INSTR_AWARD_BADGE_GOLD;
-        var_dialogQueue_8c225fbc[cur++] = award_seq;
-    }
+            case 3:
+                /* Every seventh day, one of the six letters at random -- and
+                   none at all if that one is already held. */
+                if ((var_progress_8c1ba1cc.days_0x00 + 1) % 7 == 0) {
+                    int r = AsqGetRandomInRangeB_8c0121be(6);
+                    if (var_progress_8c1ba1cc.letters_0x2c[r] == 0) {
+                        var_progress_8c1ba1cc.letters_0x2c[r] = 1;
+                        var_dialogQueue_8c225fbc[cur++] = INSTR_PASSENGER_LETTER;
+                    }
+                }
+                break;
 
-    if (CourseMenuBuildCourseUnlockList_8c0172dc() != 0) {
-        var_dialogQueue_8c225fbc[cur++] = INSTR_COURSE_UNLOCKED;
-    }
-
-    // Every seventh day, one of the six letters at random -- and none at all if
-    // that one is already held.
-    if (((var_progress_8c1ba1cc.days_0x00 + 1) % 7) == 0) {
-        int r = AsqGetRandomInRangeB_8c0121be(6);
-        if (var_progress_8c1ba1cc.letters_0x2c[r] == 0) {
-            var_progress_8c1ba1cc.letters_0x2c[r] = 1;
-            var_dialogQueue_8c225fbc[cur++] = INSTR_PASSENGER_LETTER;
+            case 4:
+                var_dialogQueue_8c225fbc[cur++] = INSTR_STORY_CHOOSE_COURSE;
+                break;
         }
     }
-
-    var_dialogQueue_8c225fbc[cur++] = INSTR_STORY_CHOOSE_COURSE;
 
     var_dialogQueue_8c225fbc[cur] = -1;
 }
