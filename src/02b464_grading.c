@@ -1037,20 +1037,21 @@ int GradeRunComplete_8c02c586(void) {
             break;
         }
     } else {
-        if ((var_practiceRules_8c226410 & 4) != 4) {
+        if ((var_practiceRules_8c226410 & 4) == 4) {
+            switch (var_practiceLesson_8c22640c) {
+            case 7:
+                threshold = 2;
+                break;
+            case 8:
+                threshold = 1;
+                break;
+            case 9:
+            case 10:
+                threshold = 4;
+                break;
+            }
+        } else {
             return 1;
-        }
-        switch (var_practiceLesson_8c22640c) {
-        case 7:
-            threshold = 2;
-            break;
-        case 8:
-            threshold = 1;
-            break;
-        case 9:
-        case 10:
-            threshold = 4;
-            break;
         }
     }
 
