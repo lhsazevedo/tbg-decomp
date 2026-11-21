@@ -510,8 +510,7 @@ STATIC void gradeSignals_8c02b8b8(void) {
  * road flags marks a lane change as illegal; the straddle threshold depends
  * on the road's turn-direction bits. */
 STATIC void gradeLaneUse_8c02b986(void) {
-    int cmpDir;
-    int threshold;
+    int n; /* straddle side (1 or 2), then the frame limit */
 
     if (var_headingVsRoad_8c22868c != 0 && var_offCourseBits_8c228680 != 0) {
         if (var_runState_8c2285c4.wrongLaneCount_0x2c == 0) {
@@ -519,7 +518,7 @@ STATIC void gradeLaneUse_8c02b986(void) {
         } else {
             adjustPoints_8c02b464(0xc, -50); /* -> INSTR_WRONG_LANE */
         }
-        var_runState_8c2285c4.wrongLaneCount_0x2c = var_runState_8c2285c4.wrongLaneCount_0x2c + 1;
+        var_runState_8c2285c4.wrongLaneCount_0x2c++;
         armCooldowns_8c02b578(4);
     } else {
         var_runState_8c2285c4.wrongLaneCount_0x2c = 0;
@@ -531,33 +530,26 @@ STATIC void gradeLaneUse_8c02b986(void) {
         adjustPoints_8c02b464(0x12, -10); /* -> INSTR_ILLEGAL_LANE_CHANGE */
         armCooldowns_8c02b578(4);
     } else if (var_driveMode_8c1bb8c8 == 0) {
-        if (var_laneA_8c228674 != var_laneC_8c22867c) {
-            cmpDir = (var_laneA_8c228674 < var_laneC_8c22867c) ? 2 : 1;
-        } else if (var_laneB_8c228678 != var_laneC_8c22867c) {
-            cmpDir = (var_laneB_8c228678 < var_laneC_8c22867c) ? 2 : 1;
-        } else {
-            cmpDir = 0;
-        }
-
-        if (cmpDir != 0) {
+        if ((var_laneA_8c228674 != var_laneC_8c22867c && (n = (var_laneA_8c228674 < var_laneC_8c22867c) + 1))
+            || (var_laneB_8c228678 != var_laneC_8c22867c && (n = (var_laneB_8c228678 < var_laneC_8c22867c) + 1))) {
             if (var_runState_8c2285c4.straddleCount_0x48 == 0) {
-                if ((cmpDir == 2 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) == 0x40000000)
-                    || (cmpDir == 1 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) == 0x80000000)) {
-                    threshold = 0xd2;
+                if ((n == 2 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) == 0x40000000)
+                    || (n == 1 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) == 0x80000000)) {
+                    n = 0xd2;
                 } else {
-                    threshold = 0x3c;
+                    n = 0x3c;
                 }
             } else {
-                threshold = 0x78;
+                n = 0x78;
             }
-            if (var_runState_8c2285c4.straddleFrames_0x44 > threshold) {
+            if (var_runState_8c2285c4.straddleFrames_0x44 > n) {
                 var_runState_8c2285c4.straddleFrames_0x44 = 0;
                 if (var_runState_8c2285c4.straddleCount_0x48 == 0) {
                     adjustPoints_8c02b464(0xd, -10); /* -> INSTR_LANE_STRADDLE */
                 } else {
                     adjustPoints_8c02b464(0xe, -20); /* -> INSTR_LANE_STRADDLE */
                 }
-                var_runState_8c2285c4.straddleCount_0x48 = var_runState_8c2285c4.straddleCount_0x48 + 1;
+                var_runState_8c2285c4.straddleCount_0x48++;
             }
         } else {
             var_runState_8c2285c4.straddleFrames_0x44 = 0;
@@ -566,7 +558,7 @@ STATIC void gradeLaneUse_8c02b986(void) {
     }
 
     if (var_frameSpeed_8c22866c != 0.0f) {
-        var_runState_8c2285c4.straddleFrames_0x44 = var_runState_8c2285c4.straddleFrames_0x44 + 1;
+        var_runState_8c2285c4.straddleFrames_0x44++;
     }
 }
 
