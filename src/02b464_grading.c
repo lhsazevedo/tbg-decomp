@@ -810,160 +810,163 @@ STATIC void gradeFrame_8c02bcd8(void) {
  * every phase. */
 STATIC void runPhaseTask_8c02c072() {
     int i;
+    int flags;
+    int offCourseA;
+    int offCourseB;
 
-    if (var_runState_8c2285c4.runPhase_0x00 != 0) {
-        if (var_runState_8c2285c4.runPhase_0x00 == 2) {
-            unsigned int flags;
-            int vib;
-            int laneAlias;
+    switch (var_runState_8c2285c4.runPhase_0x00) {
+    case 0:
+        break;
+    case 2:
+        var_frameSpeed_8c22866c = var_busState_8c1bb9d0.speed_0x27c;
+        offCourseA = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0x30000;
+        offCourseB = var_busState_8c1bb9d0.junctionBRoadFlags_0x368 & 0x30000;
+        var_offCourseBits_8c228680 = (offCourseA > offCourseB) ? offCourseA : offCourseB;
 
-            var_frameSpeed_8c22866c = var_busState_8c1bb9d0.speed_0x27c;
-            var_offCourseBits_8c228680 = var_busState_8c1bb9d0.junctionBRoadFlags_0x368 & 0x30000;
-            if (var_offCourseBits_8c228680 < (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0x30000)) {
-                var_offCourseBits_8c228680 = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0x30000;
+        if ((var_busState_8c1bb9d0.junctionBAttr1_0x36c & 0x80) == 0) {
+            int ang = var_busState_8c1bb9d0.ang_0x250 - (var_busState_8c1bb9d0.junctionBAttr1_0x36c & 0xf) * 0x1000;
+            if (var_busState_8c1bb9d0.ang_0x250 < 0) {
+                ang += 0x10000;
             }
-
-            if ((var_busState_8c1bb9d0.junctionBAttr1_0x36c & 0x80) == 0) {
-                int ang = var_busState_8c1bb9d0.ang_0x250
-                          + (var_busState_8c1bb9d0.junctionBAttr1_0x36c & 0xf) * -0x1000;
-                if (var_busState_8c1bb9d0.ang_0x250 < 0) {
-                    ang += 0x10000;
-                }
-                if ((ang < 0x4001 || ang > 0xbfff) && (ang > -0x4001 || ang < -0xbfff)) {
-                    var_headingVsRoad_8c22868c = 1;
-                } else {
-                    var_headingVsRoad_8c22868c = 2;
-                }
+            if ((ang > 0x4000 && ang < 0xc000) || (ang < -0x4000 && ang > -0xc000)) {
+                var_headingVsRoad_8c22868c = 2;
             } else {
-                var_headingVsRoad_8c22868c = 0;
+                var_headingVsRoad_8c22868c = 1;
             }
+        } else {
+            var_headingVsRoad_8c22868c = 0;
+        }
 
-            var_prevLane_8c228684 = var_runState_8c2285c4.lane_0x6c;
-            var_prevLaneFlags_8c228688 = var_runState_8c2285c4.field_0x70[0];
-            laneAlias = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf0000001;
-            var_laneA_8c228674 = laneAlias;
-            var_laneB_8c228678 = var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 & 0xf0000001;
-            var_laneC_8c22867c = var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & 0xf0000001;
-            if (laneAlias == var_laneB_8c228678) {
-                var_runState_8c2285c4.field_0x70[0] = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000;
-                var_runState_8c2285c4.lane_0x6c = laneAlias;
+        var_prevLane_8c228684 = var_runState_8c2285c4.lane_0x6c;
+        var_prevLaneFlags_8c228688 = var_runState_8c2285c4.field_0x70[0];
+        var_laneA_8c228674 = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf0000001;
+        var_laneB_8c228678 = var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 & 0xf0000001;
+        var_laneC_8c22867c = var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & 0xf0000001;
+        if (var_laneA_8c228674 == var_laneB_8c228678) {
+            var_runState_8c2285c4.lane_0x6c = var_laneA_8c228674;
+            var_runState_8c2285c4.field_0x70[0] = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000;
+        }
+
+        handleBump_8c02b6d4();
+
+        if ((flags = var_wallHitBits_8c228660 & 6) != 0) {
+            switch (flags) {
+            case 2:
+                VibStart_8c010f7a(4);
+                break;
+            case 4:
+                VibStart_8c010f7a(5);
+                break;
+            case 6:
+                VibStart_8c010f7a(6);
+                break;
             }
+        }
 
-            handleBump_8c02b6d4();
-
-            flags = var_wallHitBits_8c228660 & 6;
-            if (flags != 0) {
-                vib = 0;
-                if (flags == 2) {
-                    vib = 4;
-                } else if (flags == 4) {
-                    vib = 5;
-                } else if (flags == 6) {
-                    vib = 6;
-                }
-                if (vib != 0) {
-                    VibStart_8c010f7a(vib);
-                }
-            }
-
-            /* A priority chain: an offense's cooldown silences every lesser
-             * category too. */
-            gradeOffCourseSevere_8c02b864();
-            if (--var_cooldownCollision_8c228690 < 0) {
-                gradeWallHit_8c02b7ea();
-                if (--var_cooldownOffCourse_8c228694 < 0) {
-                    gradeOffCourse_8c02b886();
-                    if (--var_cooldownSignal_8c228698 < 0) {
-                        gradeSignals_8c02b8b8();
-                        if (--var_cooldownLane_8c22869c < 0) {
-                            gradeLaneUse_8c02b986();
-                            if (--var_cooldownIntersection_8c2286a0 < 0) {
-                                gradeIntersection_8c02bb1c();
-                            }
+        /* A priority chain: an offense's cooldown silences every lesser
+         * category too. */
+        gradeOffCourseSevere_8c02b864();
+        if (--var_cooldownCollision_8c228690 < 0) {
+            gradeWallHit_8c02b7ea();
+            if (--var_cooldownOffCourse_8c228694 < 0) {
+                gradeOffCourse_8c02b886();
+                if (--var_cooldownSignal_8c228698 < 0) {
+                    gradeSignals_8c02b8b8();
+                    if (--var_cooldownLane_8c22869c < 0) {
+                        gradeLaneUse_8c02b986();
+                        if (--var_cooldownIntersection_8c2286a0 < 0) {
+                            gradeIntersection_8c02bb1c();
                         }
                     }
                 }
             }
+        }
 
-            gradeFrame_8c02bcd8();
-            var_runState_8c2285c4.field_0x70[1] = var_busState_8c1bb9d0.junctionARoadFlags_0x34c;
-            var_runState_8c2285c4.field_0x70[2] = var_busState_8c1bb9d0.junctionBRoadFlags_0x368;
+        gradeFrame_8c02bcd8();
+        var_runState_8c2285c4.field_0x70[1] = var_busState_8c1bb9d0.junctionARoadFlags_0x34c;
+        var_runState_8c2285c4.field_0x70[2] = var_busState_8c1bb9d0.junctionBRoadFlags_0x368;
 
-            if (var_runState_8c2285c4.driverPoints_0x0c == 0) {
-                var_busState_8c1bb9d0.driveState_0x2b4 = 4;
-                var_runState_8c2285c4.runPhase_0x00 = 4;
-                var_runState_8c2285c4.driveEndHold_0x08 = 0x1e;
-                var_messageBoxActive_8c22847c = 1;
-                if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE) {
-                    var_fadeCompleteCallback_8c22656c = GradeOnFadePracticeEnd_8c02c784;
-                } else {
-                    var_fadeCompleteCallback_8c22656c = onFadeRunFailed_8c02c76a;
-                }
-
-                SndStartAdxFadeOut_8c010bae(0);
-                SndStartAdxFadeOut_8c010bae(1);
-            }
-        } else if (var_runState_8c2285c4.runPhase_0x00 == 3) {
-            if (var_runState_8c2285c4.stopArrivalGrade_0x24 == 0) {
-                if (var_driveMode_8c1bb8c8 == 0) {
-                    int diff = var_nextStopHeading_8c228714 - var_busState_8c1bb9d0.ang_0x250;
-                    if ((diff < -0x71c && diff > -0xf8e3) || (diff > 0x71c && diff < 0xf8e3)) {
-                        adjustPoints_8c02b464(0x1b, -3); /* -> INSTR_BAD_STOP_POSITION_1 */
-                    }
-                }
-                if (var_busState_8c1bb9d0.signalSide_0x25c != 1 || var_runState_8c2285c4.signalHeldFrames_0x58 < 0x3c) {
-                    adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
-                }
-            } else if (var_runState_8c2285c4.stopArrivalGrade_0x24 == 1) {
-                adjustPoints_8c02b464(0x1c, -10); /* -> INSTR_BAD_STOP_POSITION_1 */
-            } else if (var_runState_8c2285c4.stopArrivalGrade_0x24 == 2) {
-                adjustPoints_8c02b464(0x1a, -20); /* -> INSTR_MISSED_STOP */
-            }
-
+        if (var_runState_8c2285c4.driverPoints_0x0c == 0) {
+            var_busState_8c1bb9d0.driveState_0x2b4 = 4;
             var_runState_8c2285c4.runPhase_0x00 = 4;
             var_runState_8c2285c4.driveEndHold_0x08 = 0x1e;
             var_messageBoxActive_8c22847c = 1;
-            if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE) {
-                var_fadeCompleteCallback_8c22656c = GradeOnFadePracticeEnd_8c02c784;
-            } else if (var_runState_8c2285c4.driverPoints_0x0c == 0) {
+            if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE) {
                 var_fadeCompleteCallback_8c22656c = onFadeRunFailed_8c02c76a;
             } else {
-                var_fadeCompleteCallback_8c22656c = onFadeStopEnded_8c02c624;
-            }
-
-            if (var_runState_8c2285c4.driverPoints_0x0c > 0 && GradeRunComplete_8c02c586() != 0) {
-                var_runState_8c2285c4.runPassed_0x04 = 1;
+                var_fadeCompleteCallback_8c22656c = GradeOnFadePracticeEnd_8c02c784;
             }
 
             SndStartAdxFadeOut_8c010bae(0);
             SndStartAdxFadeOut_8c010bae(1);
-        } else {
-            if (var_runState_8c2285c4.runPhase_0x00 == 4) {
-                var_runState_8c2285c4.driveEndHold_0x08 = var_runState_8c2285c4.driveEndHold_0x08 - 1;
-                if (var_runState_8c2285c4.driveEndHold_0x08 < 0 && init_adxPlaying_8c03bd80 == 0) {
-                    sdMidiStopAll();
-                    if (var_vibport_8c1ba354 != -1) {
-                        pdVibMxStop(var_vibport_8c1ba354);
-                    }
-                    var_runState_8c2285c4.runPhase_0x00 = 5;
-                    var_fadeRequest_8c226564 = FADE_REQUEST_OUT;
-                    BusCameraSaveState_8c024b4c();
-                } else {
-                    SndUpdateAdxVolFade_8c010a40();
+        }
+        break;
+    case 3:
+        switch (var_runState_8c2285c4.stopArrivalGrade_0x24) {
+        case 0:
+            if (var_driveMode_8c1bb8c8 == 0) {
+                int diff = var_nextStopHeading_8c228714 - var_busState_8c1bb9d0.ang_0x250;
+                if ((diff < -0x71c && diff > -0xf8e3) || (diff > 0x71c && diff < 0xf8e3)) {
+                    adjustPoints_8c02b464(0x1b, -3); /* -> INSTR_BAD_STOP_POSITION_1 */
                 }
             }
+            if (var_busState_8c1bb9d0.signalSide_0x25c != 1 || var_runState_8c2285c4.signalHeldFrames_0x58 < 0x3c) {
+                adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
+            }
+            break;
+        case 1:
+            adjustPoints_8c02b464(0x1c, -10); /* -> INSTR_BAD_STOP_POSITION_1 */
+            break;
+        case 2:
+            adjustPoints_8c02b464(0x1a, -20); /* -> INSTR_MISSED_STOP */
+            break;
         }
+
+        var_runState_8c2285c4.runPhase_0x00 = 4;
+        var_runState_8c2285c4.driveEndHold_0x08 = 0x1e;
+        var_messageBoxActive_8c22847c = 1;
+        if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE) {
+            if (var_runState_8c2285c4.driverPoints_0x0c == 0) {
+                var_fadeCompleteCallback_8c22656c = onFadeRunFailed_8c02c76a;
+            } else {
+                var_fadeCompleteCallback_8c22656c = onFadeStopEnded_8c02c624;
+            }
+        } else {
+            var_fadeCompleteCallback_8c22656c = GradeOnFadePracticeEnd_8c02c784;
+        }
+
+        if (var_runState_8c2285c4.driverPoints_0x0c > 0 && GradeRunComplete_8c02c586() != 0) {
+            var_runState_8c2285c4.runPassed_0x04 = 1;
+        }
+
+        SndStartAdxFadeOut_8c010bae(0);
+        SndStartAdxFadeOut_8c010bae(1);
+        break;
+    case 4:
+        if (--var_runState_8c2285c4.driveEndHold_0x08 < 0 && init_adxPlaying_8c03bd80 == 0) {
+            sdMidiStopAll();
+            if (var_vibport_8c1ba354 != -1) {
+                pdVibMxStop(var_vibport_8c1ba354);
+            }
+            var_runState_8c2285c4.runPhase_0x00 = 5;
+            var_fadeRequest_8c226564 = FADE_REQUEST_OUT;
+            BusCameraSaveState_8c024b4c();
+        } else {
+            SndUpdateAdxVolFade_8c010a40();
+        }
+        break;
+    case 5:
+        break;
     }
 
     for (i = 0; i < 4; i++) {
-        DriveMsgSlot *slot = &var_driveMsgQueue_8c228564[i];
-        if (slot->holdFrames != 0) {
-            if (slot->revealed < slot->count) {
-                slot->revealCounter = slot->revealCounter + 1;
-                slot->revealed = slot->revealCounter >> 1;
-            } else {
-                slot->holdFrames = slot->holdFrames - 1;
-            }
+        if (var_driveMsgQueue_8c228564[i].holdFrames == 0) {
+            continue;
+        }
+        if (var_driveMsgQueue_8c228564[i].revealed < var_driveMsgQueue_8c228564[i].count) {
+            var_driveMsgQueue_8c228564[i].revealed = ++var_driveMsgQueue_8c228564[i].revealCounter >> 1;
+        } else {
+            var_driveMsgQueue_8c228564[i].holdFrames--;
         }
     }
 
