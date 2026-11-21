@@ -63,7 +63,7 @@ STATIC void drawScoreDigits_8c01d7fc(float y, int value)
 
     do {
         digit = value % 10;
-        SpriteDraw_8c014f54(x, y, -3.0f, &var_menuState_8c1bc7a8, digit + 0x1f);
+        SpriteDraw_8c014f54(x, y, -3.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, digit + 0x1f);
         value = value / 10;
         x -= 18.0f;
     } while (value != 0);
@@ -71,13 +71,13 @@ STATIC void drawScoreDigits_8c01d7fc(float y, int value)
 
 STATIC void drawPrompt_8c01d864(void)
 {
-    SpriteDraw_8c014f54(224.0f, 300.0f, -5.0f, &var_menuState_8c1bc7a8, var_menuState_8c1bc7a8.selected_0x38 + 2);
+    SpriteDraw_8c014f54(224.0f, 300.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, var_menuState_8c1bc7a8.selected_0x38 + 2);
 
     if (MessageBoxDrawText_8c02af1c(0xff) == 0) {
         return;
     }
 
-    SpriteDraw_8c014f54(0.0f, 0.0f, -4.3f, &var_menuState_8c1bc7a8, 1);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.3f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
 }
 
 STATIC void resultsTask_8c01d8e0(void)
@@ -145,7 +145,7 @@ STATIC void resultsTask_8c01d8e0(void)
             var_menuState_8c1bc7a8.counter_0x64 = 0;
             var_menuState_8c1bc7a8.timer_0x68 = 0;
         }
-        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8, 0x1b);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0x1b);
         goto tail;
 
     case 2:
@@ -188,7 +188,7 @@ STATIC void resultsTask_8c01d8e0(void)
             drawScoreDigits_8c01d7fc(96.0f, var_scoreFinishBonus_8c2263ec);
             break;
         }
-        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8, 0x1b);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0x1b);
         goto tail;
 
     case 3:
@@ -210,9 +210,9 @@ STATIC void resultsTask_8c01d8e0(void)
         drawScoreDigits_8c01d7fc(130.0f, var_scoreFirstRunBonus_8c2263f0);
         drawScoreDigits_8c01d7fc(96.0f, var_scoreFinishBonus_8c2263ec);
         if (var_award_8c1bb8f8 != 0) {
-            SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8, 0x1f - var_award_8c1bb8f8);
+            SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0x1f - var_award_8c1bb8f8);
         }
-        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8, 0x1b);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0x1b);
         goto tail;
 
     case 5: {
@@ -232,7 +232,7 @@ STATIC void resultsTask_8c01d8e0(void)
         }
         textboxActive = MessageBoxDrawText_8c02af1c(0xff);
         if (textboxActive != 0) {
-            SpriteDraw_8c014f54(0.0f, 0.0f, -4.3f, &var_menuState_8c1bc7a8, 1);
+            SpriteDraw_8c014f54(0.0f, 0.0f, -4.3f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
         }
         goto tail;
     }
@@ -345,7 +345,7 @@ STATIC void resultsTask_8c01d8e0(void)
         }
         textboxActive = MessageBoxDrawText_8c02af1c(0xff);
         if (textboxActive != 0) {
-            SpriteDraw_8c014f54(0.0f, 0.0f, -4.3f, &var_menuState_8c1bc7a8, 1);
+            SpriteDraw_8c014f54(0.0f, 0.0f, -4.3f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
         }
         goto tail;
     }
