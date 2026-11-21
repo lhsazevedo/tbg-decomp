@@ -2393,13 +2393,15 @@ void EventPickForSegment_8c02b170(void)
     Uint32 conditions;
     /* Only 4: a fifth eligible event would overrun it, as in the original. */
     int candidates[4];
+    int *cand;
 
     if (var_playMode_8c1bb8d0 == PLAY_MODE_NORMAL && var_gameMode_8c1bb8fc == 0 &&
         var_runState_8c2285c4.scheduleTime_0x14 >= var_runState_8c2285c4.runClock_0x18) {
         count = 0;
+        cand = var_eventCandidates_8c228520;
 
         for (i = 0; i < var_eventCandidateCount_8c228560; i++) {
-            entry = &var_routeEvents_8c22851c[var_eventCandidates_8c228520[i]];
+            entry = &var_routeEvents_8c22851c[*cand++];
 
             if (var_currentSegment_8c228708 != entry->segmentId_0x02) {
                 continue;
