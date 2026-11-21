@@ -417,55 +417,50 @@ STATIC void replaySaveTask_8c0167ca(ReplaySaveTask *task, void *state)
     if (task->active_0x08 == 0) {
         TaskUninstall_8c014b66((Task *)task);
         CourseMenuReturn_8c017ef2();
-        return;
-    }
-
-    switch (task->phase_0x0c) {
-    case 0:
-        info = BupGetInfo_8c014bba(var_selectedVm_8c1ba34c);
-        if (info->Connect != 0) {
-            if (info->Work == 0) {
-                BupMount_8c014c00(var_selectedVm_8c1ba34c);
-                task->phase_0x0c = 1;
-                return;
+    } else {
+        switch (task->phase_0x0c) {
+        case 0:
+            info = BupGetInfo_8c014bba(var_selectedVm_8c1ba34c);
+            if (info->Connect != 0) {
+                if (info->Work == 0) {
+                    BupMount_8c014c00(var_selectedVm_8c1ba34c);
+                    task->phase_0x0c = 1;
+                } else {
+                    task->phase_0x0c = 2;
+                }
+            } else {
+                task->active_0x08 = 0;
+            }
+            break;
+        case 1:
+            info = BupGetInfo_8c014bba(var_selectedVm_8c1ba34c);
+            if (info->Ready == 0) {
+                break;
             }
             task->phase_0x0c = 2;
-            return;
+            break;
+        case 2:
+            /* 512-byte blocks, header included */
+            BupSave_8c014bcc(var_selectedVm_8c1ba34c, "BUS_REPLAY", var_demoBuf_8c1ba3c4,
+                             ((var_replayPackedSize_8c228ba4 + 0x10) >> 9) + 1);
+            task->phase_0x0c = 3;
+            /* fallthrough */
+        case 3:
+            info = BupGetInfo_8c014bba(var_selectedVm_8c1ba34c);
+            njPrint(NJM_LOCATION(4, 8), "NOW SAVING...(%03d%%)",
+                    (info->ProgressCount * 100) / info->ProgressMax);
+            if (buStat(var_selectedVm_8c1ba34c) != 0) {
+                break;
+            }
+            syFree(var_demoBuf_8c1ba3c4);
+            var_demoBuf_8c1ba3c4 = (int *)-1;
+            BupUnmount_8c014c46(var_selectedVm_8c1ba34c);
+            TaskUninstall_8c014b66((Task *)task);
+            CourseMenuReturn_8c017ef2();
+            break;
+        default:
+            break;
         }
-        task->active_0x08 = 0;
-        return;
-    case 1:
-        info = BupGetInfo_8c014bba(var_selectedVm_8c1ba34c);
-        if (info->Ready == 0) {
-            return;
-        }
-        task->phase_0x0c = 2;
-        return;
-    case 2: {
-        /* 512-byte blocks, header included */
-        BupSave_8c014bcc(var_selectedVm_8c1ba34c, "BUS_REPLAY", var_demoBuf_8c1ba3c4,
-                         ((var_replayPackedSize_8c228ba4 + 0x10) >> 9) + 1);
-        task->phase_0x0c = 3;
-        /* fallthrough */
-    }
-    case 3: {
-        Uint32 percent;
-
-        info = BupGetInfo_8c014bba(var_selectedVm_8c1ba34c);
-        percent = (info->ProgressCount * 100) / info->ProgressMax;
-        njPrint(NJM_LOCATION(4, 8), "NOW SAVING...(%03d%%)", percent);
-        if (buStat(var_selectedVm_8c1ba34c) != 0) {
-            return;
-        }
-        syFree(var_demoBuf_8c1ba3c4);
-        var_demoBuf_8c1ba3c4 = (int *)-1;
-        BupUnmount_8c014c46(var_selectedVm_8c1ba34c);
-        TaskUninstall_8c014b66((Task *)task);
-        CourseMenuReturn_8c017ef2();
-        return;
-    }
-    default:
-        return;
     }
 }
 
