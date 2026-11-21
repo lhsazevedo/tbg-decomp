@@ -375,15 +375,17 @@ STATIC void drawFileCard_8c018b4c(float x, int kind)
         return;
     }
 
-    drawNumber_8c018aa2(x + (var_saveBufCursor_8c225fe0->progress.days_0x00 < 10 ? 52.0 : 63.0), 122.0, var_saveBufCursor_8c225fe0->progress.days_0x00);
+    if (var_saveBufCursor_8c225fe0->progress.days_0x00 < 10) {
+        drawNumber_8c018aa2(x + 52.0, 122.0, var_saveBufCursor_8c225fe0->progress.days_0x00);
+    } else {
+        drawNumber_8c018aa2(x + 63.0, 122.0, var_saveBufCursor_8c225fe0->progress.days_0x00);
+    }
     SpriteDraw_8c014f54(
         x + 84.0,
         122.0,
         -4.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 6 + (var_saveBufCursor_8c225fe0->progress.days_0x00 + 1) % 7);
 
-    cnt1 = 0;
-    cnt2 = 0;
-    cnt3 = 0;
+    cnt3 = cnt2 = cnt1 = 0;
     for (i = 0; i < 9; i++) {
         if (var_saveBufCursor_8c225fe0->progress.courses_0x44[i].unlocked_0x00 != 0) {
             SpriteDraw_8c014f54(x, 0.0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x26 + i);
