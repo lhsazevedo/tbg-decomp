@@ -75,6 +75,28 @@ return new class extends TestCase {
         $this->shouldPushSequence(-1);
     }
 
+    /* An award outside 0-3 adds no award line. */
+    public function test_success_with_unknown_award_pushes_no_award_line()
+    {
+        $this->setSize('_var_progress_8c1ba1cc', 0x94);
+        $this->setSize('__modls', 4);
+        $this->onCall('__modls', function () {
+            $this->setRegister(0, $this->getRegister(1)->mod($this->getRegister(0)));
+        });
+
+        $this->initUint32($this->addressOf('_var_runReportPending_8c1bb8b8'), 1);
+        $this->initUint32($this->addressOf('_var_progress_8c1ba1cc') + 0, 0);
+        $this->initUint32($this->addressOf('_var_runWasPractice_8c1bb8bc'), 0);
+        $this->initUint32($this->addressOf('_var_runSucceeded_8c1bb8dc'), 1);
+        $this->initUint32($this->addressOf('_var_award_8c1bb8f8'), 4);
+
+        $this->call('_buildStoryDialogQueue_8c017420');
+        $this->shouldCall('_CourseMenuBuildCourseUnlockList_8c0172dc')->andReturn(0);
+        $this->shouldCall('__modls');
+        $this->shouldPushSequence(self::INSTR_STORY_CHOOSE_COURSE);
+        $this->shouldPushSequence(-1);
+    }
+
     public function test_success_without_unlocked_with_letter()
     {
         $this->setSize('_var_progress_8c1ba1cc', 0x94);
