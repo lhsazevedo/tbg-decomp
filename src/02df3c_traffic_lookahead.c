@@ -48,14 +48,7 @@ void TrafficLookaheadInit_8c02df3c(TrafficEntry *entry)
     PathRecord *cursor = entry->lookaheadCursor_0x4f4;
     float dist = entry->lookaheadCursorDist_0x4fc;
 
-    for (;;) {
-        if (entry->lookaheadCacheLen_0x4ec >= SEED_RANGE) {
-            *out = CACHE_END;
-            entry->lookaheadCursor_0x4f4 = cursor;
-            entry->lookaheadCursorDist_0x4fc = dist;
-            return;
-        }
-
+    while (entry->lookaheadCacheLen_0x4ec < SEED_RANGE) {
         for (;;) {
             if (cursor == (PathRecord *)-1) {
                 entry->lookaheadCacheLen_0x4ec += SAMPLE_STEP;
@@ -70,17 +63,19 @@ void TrafficLookaheadInit_8c02df3c(TrafficEntry *entry)
             dist -= cursor->length_0x00;
             cursor++;
             if (cursor->length_0x00 == 0.0f) {
-                entry->lookaheadCursorBlock_0x4f8++;
-                cursor = entry->pathBlocks_0x304[entry->lookaheadCursorBlock_0x4f8];
+                cursor = entry->pathBlocks_0x304[++entry->lookaheadCursorBlock_0x4f8];
             }
         }
 
-        out[0] = dist * cursor->dirX_0x0c + cursor->x_0x04;
-        out[1] = dist * cursor->dirZ_0x10 + cursor->z_0x08;
-        out += 2;
+        *out++ = dist * cursor->dirX_0x0c + cursor->x_0x04;
+        *out++ = dist * cursor->dirZ_0x10 + cursor->z_0x08;
         entry->lookaheadCacheLen_0x4ec += SAMPLE_STEP;
         dist += SAMPLE_STEP;
     }
+
+    *out = CACHE_END;
+    entry->lookaheadCursor_0x4f4 = cursor;
+    entry->lookaheadCursorDist_0x4fc = dist;
 }
 
 void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float lookahead)
