@@ -15,7 +15,7 @@
 #include "018644_file_select.h"
 #include "02171c_tile_stream.h"
 #include "028258_signal.h"
-#include "0289ac_objects.h"
+#include "0289ac_pedestrians.h"
 #include "029acc_scene_objects.h"
 #include "02a9fc_message_box.h"
 #include "02c884_stop.h"
@@ -125,7 +125,7 @@ ReplayMenuEntry init_replayMenuEntries_8c04429c[] = {
 
 void ReplayMenuUninstallDrive_8c01614c(void)
 {
-    ObjectsUninstallPedestrianGroups_8c0297da();
+    PedestriansUninstallGroups_8c0297da();
     SignalFree_8c0288be();
     StopUninstallGroup_8c02ca96();
     TaskUninstallGroup_8c014ab4(var_tasks_8c1bb448);

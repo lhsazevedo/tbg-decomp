@@ -33,7 +33,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_GradeRunComplete_8c02c586')->andReturn(0);
 
-        $this->shouldCall('_ObjectsUninstallPedestrianGroups_8c0297da');
+        $this->shouldCall('_PedestriansUninstallGroups_8c0297da');
         $this->shouldCall('_SignalFree_8c0288be');
         $this->shouldCall('_TaskUninstallGroup_8c014ab4')->with($this->addressOf('_var_tasks_8c1bb448'));
         $this->shouldCall('_TaskUninstallGroup_8c014ab4')->with($this->addressOf('_var_tasks_8c1bac28'));

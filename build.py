@@ -76,7 +76,7 @@ UNITS = [
     "02786c_vehicle_parts",
     "027958_bus_draw",
     "028258_signal",
-    "0289ac_objects",
+    "0289ac_pedestrians",
     "029868_route_arrows",
     "029acc_scene_objects",
     "02a9fc_message_box",

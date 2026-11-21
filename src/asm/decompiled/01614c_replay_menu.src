@@ -53,7 +53,7 @@
           .IMPORT     _buStat
           .IMPORT     _syMalloc
           .IMPORT     _ReplayCodecInit_8c02f320
-          .IMPORT     _ObjectsUninstallPedestrianGroups_8c0297da
+          .IMPORT     _PedestriansUninstallGroups_8c0297da
           .IMPORT     _SignalFree_8c0288be
           .IMPORT     _StopUninstallGroup_8c02ca96
           .IMPORT     _MessageBoxFreeAssets_8c02adee
@@ -390,7 +390,7 @@ LAB_8c01636c:
           NOP
 LP_GEN_42967:
           .RES.W 1 ; H'8C01637A
-          .DATA.L _ObjectsUninstallPedestrianGroups_8c0297da ; H'8C01637C
+          .DATA.L _PedestriansUninstallGroups_8c0297da ; H'8C01637C
           .DATA.L _SignalFree_8c0288be ; H'8C016380
           .DATA.L _StopUninstallGroup_8c02ca96 ; H'8C016384
           .DATA.L _TaskUninstallGroup_8c014ab4 ; H'8C016388

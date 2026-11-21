@@ -15,7 +15,7 @@
 #include "02e2dc_bus_collision.h"
 #include "023938_bus_drive.h"
 #include "028258_signal.h"
-#include "0289ac_objects.h"
+#include "0289ac_pedestrians.h"
 #include "02a9fc_message_box.h"
 #include "02c884_stop.h"
 #include "014a9c_tasks.h"
@@ -1066,7 +1066,7 @@ int GradeRunComplete_8c02c586(void) {
  * loads the next segment while a stop is owed, otherwise the run passed. */
 STATIC void onFadeStopEnded_8c02c624(void) {
     if (GradeRunComplete_8c02c586() == 0) {
-        ObjectsUninstallPedestrianGroups_8c0297da();
+        PedestriansUninstallGroups_8c0297da();
         SignalFree_8c0288be();
         TaskUninstallGroup_8c014ab4(var_tasks_8c1bb448);
         TaskUninstallGroup_8c014ab4(var_tasks_8c1bac28);
@@ -1146,7 +1146,7 @@ STATIC void onFadeRunFailed_8c02c76a(void) {
 
 void GradeOnFadePracticeEnd_8c02c784(void) {
     if (GradeRunComplete_8c02c586() == 0 && var_runState_8c2285c4.driverPoints_0x0c > 0) {
-        ObjectsUninstallPedestrianGroups_8c0297da();
+        PedestriansUninstallGroups_8c0297da();
         SignalFree_8c0288be();
         TaskUninstallGroup_8c014ab4(var_tasks_8c1bb448);
         TaskUninstallGroup_8c014ab4(var_tasks_8c1bac28);

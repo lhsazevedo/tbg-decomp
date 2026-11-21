@@ -10,7 +10,7 @@
 #include "01fa78_hud.h" /* var_hudState_8c22643c */
 #include "020214_drive_cue.h" /* var_driveCueState_8c2264b8 */
 #include "01e27c_practice_menu.h" /* var_practiceRules_8c226410 */
-#include "0289ac_objects.h"
+#include "0289ac_pedestrians.h"
 #include "013ae8_route.h" /* enum ROUTE */
 #include "011120_asset_queues.h" /* AsqGetRandomInRangeA_8c012178 */
 #include "014a9c_tasks.h" /* TaskUninstallGroup_8c014ab4 */

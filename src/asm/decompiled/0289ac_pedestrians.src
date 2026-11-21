@@ -38,16 +38,16 @@
           .EXPORT     _drawPedestriansMirror_8c028a38
           .EXPORT     _drawPedestrians_8c028b74
           .AENDI
-          .EXPORT     _ObjectsRelocatePedGroupLists_8c028dd0
-          .EXPORT     _ObjectsRelocatePedGroupDefs_8c028de8
+          .EXPORT     _PedestriansRelocateGroupLists_8c028dd0
+          .EXPORT     _PedestriansRelocateGroupDefs_8c028de8
           .AIFDEF UNIT_TESTING
           .EXPORT     _pedestrianTask_8c028e00
           .EXPORT     _pedStaticObjectTask_8c02903e
           .EXPORT     _pedGroupTask_8c029078
           .EXPORT     _pedestriansTask_8c0293f6
           .AENDI
-          .EXPORT     _ObjectsInstallPedestrianGroups_8c0296d6
-          .EXPORT     _ObjectsUninstallPedestrianGroups_8c0297da
+          .EXPORT     _PedestriansInstallGroups_8c0296d6
+          .EXPORT     _PedestriansUninstallGroups_8c0297da
           .EXPORT     _init_pedestrianTexAnims_8c04623c ; 028258.src, 02c884.src
           .AIFDEF UNIT_TESTING
           .EXPORT     _init_busAxisLocalA_8c04650c
@@ -648,7 +648,7 @@ LAB_8c028db4:
           MOV.L       @R15+,R13
           JMP         @R3
           MOV.L       @R15+,R14
-_ObjectsRelocatePedGroupLists_8c028dd0:
+_PedestriansRelocateGroupLists_8c028dd0:
           MOV         R4,R6
           BRA         LAB_8c028dde
           MOV         R4,R5
@@ -663,7 +663,7 @@ LAB_8c028dde:
           BF          LAB_8c028dd6
           RTS
           NOP
-_ObjectsRelocatePedGroupDefs_8c028de8:
+_PedestriansRelocateGroupDefs_8c028de8:
           MOV         R4,R6
           BRA         LAB_8c028df6
           MOV         R4,R5
@@ -1822,7 +1822,7 @@ LAB_8c0296c2:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_ObjectsInstallPedestrianGroups_8c0296d6:
+_PedestriansInstallGroups_8c0296d6:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1946,7 +1946,7 @@ LAB_8c0297ce:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_ObjectsUninstallPedestrianGroups_8c0297da:
+_PedestriansUninstallGroups_8c0297da:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15

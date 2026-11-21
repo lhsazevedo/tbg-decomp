@@ -51,9 +51,9 @@
                                                ; 029868_route_arrows
           .EXPORT     _var_viewLayout_8c22655c ; 0129cc_game
                                                           ; 02d19c_passenger
-          .EXPORT     _var_sceneVisible_8c226560 ; 0289ac_objects
+          .EXPORT     _var_sceneVisible_8c226560 ; 02a9fc_message_box
                                                        ; 02d19c_passenger
-          .EXPORT     _var_fadeRequest_8c226564 ; 0289ac_objects
+          .EXPORT     _var_fadeRequest_8c226564 ; 02a9fc_message_box
                                                 ; 02b464_grading
                                                 ; 02d19c_passenger
           .EXPORT     _var_isFading_8c226568 ; 0129cc_game
@@ -70,7 +70,7 @@
                                              ; 01d7fc_results
                                              ; 01e27c_practice_menu
                                              ; 01f3c0_ending
-                                             ; 0289ac_objects
+                                             ; 02a9fc_message_box
                                              ; 02b464_grading
                                              ; 02d19c_passenger
           .EXPORT     _var_fadeCompleteCallback_8c22656c ; 02b464_grading

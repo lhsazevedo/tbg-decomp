@@ -10,7 +10,7 @@
 #include "02171c_tile_stream.h"
 #include "021b9c_tile_draw.h"
 #include "026710_traffic.h"
-#include "0289ac_objects.h"
+#include "0289ac_pedestrians.h"
 #include "029acc_scene_objects.h"
 #include "02a9fc_message_box.h"
 #include "02af78_event.h"
@@ -502,8 +502,8 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
             if (RouteGetLatch_8c01432a() != 0) {
                 TileStreamInit_8c02175a();
                 TrafficRelocatePlacementTable_8c026da4(var_currentCourse_8c1bb868.macCpu1_0x24);
-                ObjectsRelocatePedGroupDefs_8c028de8(var_currentCourse_8c1bb868.macHumG0_0x30);
-                ObjectsRelocatePedGroupLists_8c028dd0(var_currentCourse_8c1bb868.macHumM0_0x34);
+                PedestriansRelocateGroupDefs_8c028de8(var_currentCourse_8c1bb868.macHumG0_0x30);
+                PedestriansRelocateGroupLists_8c028dd0(var_currentCourse_8c1bb868.macHumM0_0x34);
                 StopSetup_8c02caba();
                 // Arm this segment's cutscene first: syncSegmentAssets reads cutsceneActive.
                 EventPickForSegment_8c02b170();
@@ -655,8 +655,8 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
             if (RouteGetLatch_8c01432a() != 0) {
                 TileStreamInit_8c02175a();
                 TrafficRelocatePlacementTable_8c026da4(var_currentCourse_8c1bb868.macCpu1_0x24);
-                ObjectsRelocatePedGroupDefs_8c028de8(var_currentCourse_8c1bb868.macHumG0_0x30);
-                ObjectsRelocatePedGroupLists_8c028dd0(var_currentCourse_8c1bb868.macHumM0_0x34);
+                PedestriansRelocateGroupDefs_8c028de8(var_currentCourse_8c1bb868.macHumG0_0x30);
+                PedestriansRelocateGroupLists_8c028dd0(var_currentCourse_8c1bb868.macHumM0_0x34);
                 StopSetup_8c02caba();
                 // Arm this segment's cutscene first: syncSegmentAssets reads cutsceneActive.
                 EventPickForSegment_8c02b170();

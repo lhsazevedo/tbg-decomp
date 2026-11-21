@@ -1,6 +1,6 @@
 /* 8c0289ac */
-#ifndef _0289AC_OBJECTS_H
-#define _0289AC_OBJECTS_H
+#ifndef _0289AC_PEDESTRIANS_H
+#define _0289AC_PEDESTRIANS_H
 
 #include <shinobi.h>
 
@@ -16,11 +16,11 @@ extern int var_activePedPreset_8c22822c;
 extern PedGroupEntry *var_pedGroups_8c228230;
 extern int var_pedGroupCount_8c228234; /* -1 when not loaded */
 
-void ObjectsInstallPedestrianGroups_8c0296d6(void);
-void ObjectsUninstallPedestrianGroups_8c0297da(void);
-void ObjectsRelocatePedGroupLists_8c028dd0(void *handle);
-void ObjectsRelocatePedGroupDefs_8c028de8(void *handle);
+void PedestriansInstallGroups_8c0296d6(void);
+void PedestriansUninstallGroups_8c0297da(void);
+void PedestriansRelocateGroupLists_8c028dd0(void *handle);
+void PedestriansRelocateGroupDefs_8c028de8(void *handle);
 
 extern NJS_TEXANIM init_pedestrianTexAnims_8c04623c[];
 
-#endif // _0289AC_OBJECTS_H
+#endif // _0289AC_PEDESTRIANS_H

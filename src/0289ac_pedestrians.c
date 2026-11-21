@@ -1,9 +1,9 @@
-/* @unit Objects */
+/* @unit Pedestrians */
 /* 8c0289ac */
 #include <shinobi.h>
 #include <stdlib.h> /* rand */
 
-#include "0289ac_objects.h"
+#include "0289ac_pedestrians.h"
 #include "011120_asset_queues.h"
 #include "014a9c_tasks.h"
 #include "0206f0_intersect.h"
@@ -628,7 +628,7 @@ STATIC void drawPedestrians_8c028b74(int arg0)
 }
 
 /* macHumM0: 0-terminated offsets, made absolute in place. */
-void ObjectsRelocatePedGroupLists_8c028dd0(void *handle)
+void PedestriansRelocateGroupLists_8c028dd0(void *handle)
 {
     int base = (int)handle;
     int *entry = handle;
@@ -639,7 +639,7 @@ void ObjectsRelocatePedGroupLists_8c028dd0(void *handle)
     }
 }
 /* macHumG0: makes each PedGroupDef's specs_0x08 offset absolute. */
-void ObjectsRelocatePedGroupDefs_8c028de8(void *handle)
+void PedestriansRelocateGroupDefs_8c028de8(void *handle)
 {
     int base = (int)handle;
     PedGroupDef *def = handle;
@@ -999,7 +999,7 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
     }
 }
 
-void ObjectsInstallPedestrianGroups_8c0296d6(void)
+void PedestriansInstallGroups_8c0296d6(void)
 {
     int *ids;
     int i;
@@ -1035,7 +1035,7 @@ void ObjectsInstallPedestrianGroups_8c0296d6(void)
     task->armed_0x0c = 1;
 }
 
-void ObjectsUninstallPedestrianGroups_8c0297da(void)
+void PedestriansUninstallGroups_8c0297da(void)
 {
     int i;
 

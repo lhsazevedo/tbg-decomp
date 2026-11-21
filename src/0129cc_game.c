@@ -8,7 +8,7 @@
 #include "01fa78_hud.h" /* HudInstall_8c02018c, var_8c226434, var_8c226438 */
 #include "01614c_replay_menu.h"
 #include "028258_signal.h"
-#include "0289ac_objects.h" /* ObjectsInstallPedestrianGroups_8c0296d6 */
+#include "0289ac_pedestrians.h" /* PedestriansInstallGroups_8c0296d6 */
 #include "029868_route_arrows.h"
 #include "029acc_scene_objects.h"
 #include "02a9fc_message_box.h"
@@ -549,7 +549,7 @@ void GameEnterDrive_8c01306e(void)
         RouteArrowsInstall_8c029920();
     }
 
-    ObjectsInstallPedestrianGroups_8c0296d6();
+    PedestriansInstallGroups_8c0296d6();
     TrafficInit_8c02769e();
     TileDrawInstall_8c0222dc();
     SceneObjectsInstall_8c02a6ac();

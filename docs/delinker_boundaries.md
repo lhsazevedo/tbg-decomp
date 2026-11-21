@@ -130,8 +130,8 @@ vars from `8c228478`). `02a9fc` is 4-aligned and no PC-relative reference
 crosses it.
 
 `0289ac_objects` was split once more, at `029868` and `029acc`, into
-`0289ac_objects` (pedestrians), `029868_route_arrows` and
-`029acc_scene_objects`. No call or data reference crosses either boundary
+`0289ac_objects` (pedestrians, since renamed `0289ac_pedestrians`),
+`029868_route_arrows` and `029acc_scene_objects`. No call or data reference crosses either boundary
 (every call inside a part is a BSR), and each part's data is a contiguous run:
 D before `8c046524` and B before `8c228278` are the pedestrians', the arrow
 point tables and `var_routeArrowNodes_8c228278` the route arrows', all of C and

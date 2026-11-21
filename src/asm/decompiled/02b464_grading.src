@@ -40,7 +40,7 @@
           .IMPORT     _var_route_8c18ad1c
           .IMPORT     _var_practiceLesson_8c22640c
           .IMPORT     _var_nextStopSegment_8c228710
-          .IMPORT     _ObjectsUninstallPedestrianGroups_8c0297da
+          .IMPORT     _PedestriansUninstallGroups_8c0297da
           .IMPORT     _SignalFree_8c0288be
           .IMPORT     _TaskUninstallGroup_8c014ab4
           .IMPORT     _var_tasks_8c1bb448
@@ -2632,7 +2632,7 @@ LAB_8c02c7f2:
           MOV.L       @R15+,R14
 LP_GEN_25024:
           .DATA.L _var_nextStopSegment_8c228710 ; H'8C02C800
-          .DATA.L _ObjectsUninstallPedestrianGroups_8c0297da ; H'8C02C804
+          .DATA.L _PedestriansUninstallGroups_8c0297da ; H'8C02C804
           .DATA.L _SignalFree_8c0288be ; H'8C02C808
           .DATA.L _TaskUninstallGroup_8c014ab4 ; H'8C02C80C
           .DATA.L _var_tasks_8c1bb448 ; H'8C02C810
