@@ -123,7 +123,7 @@ STATIC void putBits_8c02f4da(Sint16 count, Uint16 value, Uint8 **dest)
     Uint8 *destPtr;
 
     destPtr = *dest;
-    while (count >= var_writeBitsLeft_8c228baa) {
+    while (var_writeBitsLeft_8c228baa <= count) {
         count -= var_writeBitsLeft_8c228baa;
         var_bitBuf_8c228bac |= ((1U << var_writeBitsLeft_8c228baa) - 1) & (value >> count);
         *destPtr++ = var_bitBuf_8c228bac;
