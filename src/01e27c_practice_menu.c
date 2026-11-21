@@ -345,17 +345,17 @@ STATIC void lessonGuideTask_8c01e63c(Task *task)
                 var_menuState_8c1bc7a8.state_0x18 = GUIDE_STATE_FADE_OUT_TO_MENU;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
                 RenderStartFadeOut_8c022b60(10);
-            } else if (!(var_peripherals_8c1ba35c.press & 0x10)) {
-                if (var_peripherals_8c1ba35c.press & 0x20) {
-                    if (var_menuState_8c1bc7a8.cursorRow_0x40 + 3 < (signed char)init_lessonGuideRows_8c0451ec[var_practiceLesson_8c22640c])
-                        var_menuState_8c1bc7a8.cursorRow_0x40++;
-                    else
-                        var_menuState_8c1bc7a8.state_0x18 = GUIDE_STATE_VIEW_END;
-
+            } else if (var_peripherals_8c1ba35c.press & 0x10) {
+                if (var_menuState_8c1bc7a8.cursorRow_0x40 > 0) {
+                    var_menuState_8c1bc7a8.cursorRow_0x40--;
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
                 }
-            } else if (var_menuState_8c1bc7a8.cursorRow_0x40 >= 1) {
-                var_menuState_8c1bc7a8.cursorRow_0x40--;
+            } else if (var_peripherals_8c1ba35c.press & 0x20) {
+                if (var_menuState_8c1bc7a8.cursorRow_0x40 + 3 < (signed char)init_lessonGuideRows_8c0451ec[var_practiceLesson_8c22640c])
+                    var_menuState_8c1bc7a8.cursorRow_0x40++;
+                else
+                    var_menuState_8c1bc7a8.state_0x18 = GUIDE_STATE_VIEW_END;
+
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             }
             break;
@@ -439,11 +439,10 @@ STATIC void lessonGuideTask_8c01e63c(Task *task)
         -6.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x32
     );
 
-    SpriteDraw_8c014f54(
-        0.0f,
-        0.0f,
-        -7.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_gameMode_8c1bb8fc == 0 ? 0x17 : 0x41
-    );
+    if (var_gameMode_8c1bb8fc == 0)
+        SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x17);
+    else
+        SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x41);
 
     SpriteDraw_8c014f54(
         0.0f,
