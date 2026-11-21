@@ -439,7 +439,6 @@ return new class extends TestCase {
             }
         };
 
-        $movn = $this->isAsmObject() ? $movn : 0;
         for ($i = 0; $i < $movn; $i++) {
             $this->shouldCall('__slow_mvn')->do($mvn);
         }

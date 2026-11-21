@@ -254,7 +254,7 @@ STATIC DemoEntry init_demos_8c044154[20] = {
 
 STATIC int getGlyphIndex_8c015034(Uint16 character_code)
 {
-    static const Uint16 font_section_offsets[40] = {
+    Sint16 font_section_offsets[39] = {
         0x0000, /* Special characters */
         0x005E, /* Special characters */
         0x006C, /* Digits and Roman */
@@ -266,74 +266,59 @@ STATIC int getGlyphIndex_8c015034(Uint16 character_code)
         0x01C5, 0x0223, 0x0281, 0x02DF, 0x033D, 0x039B, 0x03F9, 0x0457,
         0x04B5, 0x0513, 0x0571, 0x05CF, 0x062D, 0x068B, 0x06E9, 0x0747,
         0x07A5, 0x0803, 0x0861, 0x08BF, 0x091D, 0x097B, 0x09D9, 0x0A37,
-        0x0A95, 0x0AF3, 0x0B51, 0x0BAF, 0x0C0D, 0x0C6B, 0x0CC9, 0x0D27,
-        0x0000
+        0x0A95, 0x0AF3, 0x0B51, 0x0BAF, 0x0C0D, 0x0C6B, 0x0CC9, 0x0D27
     };
+    Uint8 high_byte = (character_code >> 8) + 0x7f;
+    Uint8 low_byte;
+    Uint8 offset_index;
 
-    while (1) {
-        Uint8 high_byte = (character_code >> 8) + 0x7f;
-        Uint8 low_byte;
-        Uint8 offset_index;
-
-        if (high_byte >= 0x6f || (high_byte >= 0x1f && high_byte < 0x3f)) {
-            character_code = 0x81A6;
-            continue;
-        }
-
-        if (high_byte >= 0x1f) high_byte -= 0x40;
-        offset_index = (high_byte * 2) + 0x21;
-        character_code += 0xc0;
-        low_byte = (Uint8) character_code;
-
-        if (low_byte >= 0xbd || low_byte == 0x3f) {
-            character_code = 0x81A6;
-            continue;
-        }
-
-        if (low_byte < 0x3f) low_byte++;
-
-        if (low_byte >= 0x5f) {
-            low_byte -= 0x3e;
-            offset_index++;
-        } else {
-            low_byte += 0x20;
-        }
-
-        switch (offset_index) {
-            case 0x23:
-                if (low_byte >= 0x61) low_byte -= 0x6;
-                if (low_byte >= 0x41) low_byte -= 0x7;
-                low_byte -= 0xf;
-                break;
-
-            case 0x26:
-                if (low_byte >= 0x41) low_byte -= 0x8;
-                break;
-
-            case 0x27:
-                if ((low_byte) >= 0x51) low_byte -= 0xf;
-                break;
-
-            default:
-                if (offset_index >= 0x28) {
-                    if (offset_index >= 0x30) {
-                        if (offset_index >= 0x50) {
-                            character_code = 0x81A6;
-                            continue;
-                        }
-                        offset_index -= 0x8;
-                    } else {
-                        character_code = 0x81A6;
-                        continue;
-                    }
-                }
-                break;
-        }
-
-        offset_index -= 0x21;
-        low_byte -= 0x21;
-        return font_section_offsets[offset_index] + low_byte;
+    /* Codes outside the font fall back to 0x81A6 */
+    if (high_byte >= 0x6f) {
+        return getGlyphIndex_8c015034(0x81A6);
     }
+    if (high_byte >= 0x1f) {
+        if (high_byte < 0x3f) {
+            return getGlyphIndex_8c015034(0x81A6);
+        }
+        high_byte -= 0x40;
+    }
+
+    offset_index = (high_byte * 2) + 0x21;
+    character_code += 0xc0;
+    low_byte = (Uint8) character_code;
+
+    if (low_byte >= 0xbd || low_byte == 0x3f) {
+        return getGlyphIndex_8c015034(0x81A6);
+    }
+
+    if (low_byte < 0x3f) low_byte++;
+
+    if (low_byte < 0x5f) {
+        low_byte += 0x20;
+    } else {
+        low_byte -= 0x3e;
+        offset_index++;
+    }
+
+    if (offset_index == 0x23) {
+        if (low_byte >= 0x61) low_byte -= 0x6;
+        if (low_byte >= 0x41) low_byte -= 0x7;
+        low_byte -= 0xf;
+    } else if (offset_index == 0x26) {
+        if (low_byte >= 0x41) low_byte -= 0x8;
+    } else if (offset_index == 0x27) {
+        if (low_byte >= 0x51) low_byte -= 0xf;
+    } else if (offset_index >= 0x28) {
+        if (offset_index < 0x30) {
+            return getGlyphIndex_8c015034(0x81A6);
+        }
+        if (offset_index >= 0x50) {
+            return getGlyphIndex_8c015034(0x81A6);
+        }
+        offset_index -= 0x8;
+    }
+
+    return font_section_offsets[(Uint8)(offset_index - 0x21)] + (low_byte - 0x21);
 }
 
 STATIC unpackGlyph_8c015110(
