@@ -699,16 +699,16 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
 /* DrawFn; flag selects the mirror view's light direction. */
 STATIC void applyLighting_8c02756a(int flag)
 {
-    float *dir;
+    NJS_VECTOR *dir;
 
-    if (flag != 0) {
-        dir = var_mirrorLightDir_8c227dc4;
+    if (flag == 0) {
+        dir = (NJS_VECTOR *)var_busSimpleLightDir_8c227db8;
     } else {
-        dir = var_busSimpleLightDir_8c227db8;
+        dir = (NJS_VECTOR *)var_mirrorLightDir_8c227dc4;
     }
 
-    njCnkSetSimpleLight(dir[0], dir[1], dir[2]);
-    njCnkSetEasyLight(dir[0], dir[1], dir[2]);
+    njCnkSetSimpleLight(dir->x, dir->y, dir->z);
+    njCnkSetEasyLight(dir->x, dir->y, dir->z);
 }
 
 /* Spawns the active preset's placements in turn and runs the traffic tasks. */
