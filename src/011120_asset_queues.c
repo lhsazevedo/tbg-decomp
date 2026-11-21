@@ -645,17 +645,17 @@ STATIC void freeNjQueue_8c0117a4() {
 }
 
 STATIC int initTexlistQueue_8c0117b8(int n) {
-  if (n != 0) {
-    var_texlistQueue_8c157aac = syMalloc(n * sizeof(QueuedTexlist));
-    if (var_texlistQueue_8c157aac == NULL) {
-      return 0;
+    if (n != 0) {
+        if ((var_texlistQueue_8c157aac = syMalloc(n * sizeof(QueuedTexlist))) == NULL) {
+            return 0;
+        }
+
+        var_texlistQueueTail_8c157ab4 = var_texlistQueue_8c157aac + n;
+    } else {
+        var_texlistQueue_8c157aac = var_texlistQueueTail_8c157ab4 = ((void *) -1);
     }
-    var_texlistQueueTail_8c157ab4 = (void *) ((char*) var_texlistQueue_8c157aac + n * sizeof(QueuedTexlist));
-  } else {
-    var_texlistQueueTail_8c157ab4 = (void *) -1;
-    var_texlistQueue_8c157aac = (void *) -1;
-  }
-  return 1;
+
+    return 1;
 }
 
 STATIC void resetTexlistQueue_8c0117fe() {
@@ -789,16 +789,14 @@ STATIC void freeTexlistQueue_8c011a48() {
 }
 
 STATIC int initPvmQueue_8c011a5c(int count) {
-    if (count) {
-        var_pvmQueue_8c157abc = syMalloc(count * sizeof(QueuedPvm));
-        if (var_pvmQueue_8c157abc == NULL) {
+    if (count != 0) {
+        if ((var_pvmQueue_8c157abc = syMalloc(count * sizeof(QueuedPvm))) == NULL) {
             return 0;
         }
 
         var_pvmQueueTail_8c157ac4 = var_pvmQueue_8c157abc + count;
     } else {
-        var_pvmQueueTail_8c157ac4 = (void*) -1;
-        var_pvmQueue_8c157abc = (void*) -1;
+        var_pvmQueue_8c157abc = var_pvmQueueTail_8c157ac4 = ((void *) -1);
     }
 
     return 1;
