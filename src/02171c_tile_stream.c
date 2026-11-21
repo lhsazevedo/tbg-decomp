@@ -49,13 +49,14 @@ void TileStreamInit_8c02175a(void)
 
 STATIC Bool lookupTile_8c0217de(int col, int row, void **out, TileIndex *index)
 {
-    int offset = index->tileOffsets[col + row * index->width];
+    int width = index->width;
+    int *offsets = &index->tileOffsets[0];
 
-    if (offset == 0) {
+    if (*(offsets + col + row * width) == 0) {
         return FALSE;
     }
 
-    *out = (char *)index + offset;
+    *out = (char *)index + *(offsets + col + row * width);
     return TRUE;
 }
 
