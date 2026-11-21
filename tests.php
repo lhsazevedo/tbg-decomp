@@ -712,11 +712,13 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02786c_vehicle_parts/8c02786c_VehiclePartsBind.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02786c_vehicle_parts.obj",
                 "build/output_test/src/02786c_vehicle_parts.obj",
             ]
         ],
@@ -746,12 +748,14 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02b2f0_drive_msg/8c02b2f0_drawMsgGlyphRow.php",
                 "tests/02b2f0_drive_msg/8c02b388_DriveMsgDraw.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02b2f0_drive_msg.obj",
                 "build/output_test/src/02b2f0_drive_msg.obj",
             ]
         ],
@@ -816,12 +820,14 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02e2dc_bus_collision/8c02e2dc_BusCollisionFindHit.php",
                 "tests/02e2dc_bus_collision/8c02e35a_findNextHit.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02e2dc_bus_collision.obj",
                 "build/output_test/src/02e2dc_bus_collision.obj",
             ]
         ],
@@ -873,6 +879,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/025870_cinematic/8c025870_CinematicBoardingCamera.php",
                 "tests/025870_cinematic/8c0258ba_applyShotPosition.php",
@@ -881,7 +890,6 @@ return [
                 "tests/025870_cinematic/8c025af4_CinematicStartTour.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/025870_cinematic.obj",
                 "build/output_test/src/025870_cinematic.obj",
             ]
         ],
