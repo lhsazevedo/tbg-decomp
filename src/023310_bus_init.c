@@ -37,7 +37,6 @@ STATIC void placeBus_8c023310(void)
 {
     StopAreaRecord *stopArea = StopGetArea_8c02cd7a(var_currentSegment_8c228708);
     GroundQueryResult groundResult;
-    float angle;
     int ang;
     int i;
 
@@ -71,12 +70,12 @@ STATIC void placeBus_8c023310(void)
     var_busState_8c1bb9d0.groundOffset_0x24c = 2.6f;
     var_busState_8c1bb9d0.ang_0x258 = 0;
 
-    if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE && (var_practiceRules_8c226410 & 8) != 8) {
-        var_busState_8c1bb9d0.signalSide_0x25c = 2;
-        var_busState_8c1bb9d0.mirror_0x268 = 2;
-    } else {
+    if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 8) == 8) {
         var_busState_8c1bb9d0.signalSide_0x25c = 0;
         var_busState_8c1bb9d0.mirror_0x268 = 3;
+    } else {
+        var_busState_8c1bb9d0.signalSide_0x25c = 2;
+        var_busState_8c1bb9d0.mirror_0x268 = 2;
     }
 
     var_busState_8c1bb9d0.pitchCos_0x270 = 1.0f;
@@ -97,20 +96,43 @@ STATIC void placeBus_8c023310(void)
         var_busState_8c1bb9d0.posZ_0x0fc - var_busState_8c1bb9d0.headingDirZ_0x278 * 8.0f;
     var_busState_8c1bb9d0.posHistory_0x100[1].y = var_busState_8c1bb9d0.posY_0x0f8;
 
-    for (i = 2; i < 12; i++) {
-        var_busState_8c1bb9d0.posHistory_0x100[i].y = var_busState_8c1bb9d0.posY_0x0f8;
-    }
+    var_busState_8c1bb9d0.posHistory_0x100[2].y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.posHistory_0x100[3].y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.posHistory_0x100[4].y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.posHistory_0x100[5].y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.posHistory_0x100[6].y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.posHistory_0x100[7].y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.posHistory_0x100[8].y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.posHistory_0x100[9].y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.posHistory_0x100[10].y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.posHistory_0x100[11].y = var_busState_8c1bb9d0.posY_0x0f8;
 
     /* Seeded as misses; attr_0x00/polyIdSlot_0x04 are left stale. */
-    for (i = 0; i < 10; i++) {
-        var_busState_8c1bb9d0.groundSamples_0x190[i].vertexIds_0x08 = 0;
-        var_busState_8c1bb9d0.groundSamples_0x190[i].count_0x0c = 0;
-    }
+    var_busState_8c1bb9d0.groundSamples_0x190[0].vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[0].count_0x0c = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[1].vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[1].count_0x0c = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[2].vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[2].count_0x0c = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[3].vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[3].count_0x0c = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[4].vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[4].count_0x0c = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[5].vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[5].count_0x0c = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[6].vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[6].count_0x0c = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[7].vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[7].count_0x0c = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[8].vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[8].count_0x0c = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[9].vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundSamples_0x190[9].count_0x0c = 0;
 
     var_busState_8c1bb9d0.speed_0x27c = 0.0f;
-    var_busState_8c1bb9d0.acc_hist_0x280[1] = 0.0f;
-    var_busState_8c1bb9d0.acc_hist_0x280[2] = 0.0f;
-    var_busState_8c1bb9d0.acc_hist_0x280[3] = 0.0f;
+    for (i = 1; i < 4; i++) {
+        var_busState_8c1bb9d0.acc_hist_0x280[i] = 0.0f;
+    }
 
     var_busState_8c1bb9d0.driveState_0x2b4 = 0;
     var_busState_8c1bb9d0.currentLinePointPtr_0x2b8 = (int)stopArea;
@@ -121,19 +143,18 @@ STATIC void placeBus_8c023310(void)
 
     BusDriveSampleGround_8c023938();
 
-    angle = acosf(var_busState_8c1bb9d0.headingDirZ_0x278);
-    ang = (int)(angle * 65536.0f / TWO_PI);
+    ang = (int)(acosf(var_busState_8c1bb9d0.headingDirZ_0x278) * 65536.0f / TWO_PI);
     if (var_busState_8c1bb9d0.posX_0x0f4 > var_busState_8c1bb9d0.posHistory_0x100[0].x) {
         ang = -ang;
     }
     var_busState_8c1bb9d0.ang_0x250 = ang;
     var_busState_8c1bb9d0.targetHeadingAngle_0x254 = ang;
 
-    if (var_playMode_8c1bb8d0 == PLAY_MODE_DEMO) {
-        var_cameraMode_8c227d9c = 5;
-    } else {
+    if (var_playMode_8c1bb8d0 != PLAY_MODE_DEMO) {
         var_cameraMode_8c227d9c = 0;
         var_cameraCueBusy_8c227dac = 0;
+    } else {
+        var_cameraMode_8c227d9c = 5;
     }
 }
 
