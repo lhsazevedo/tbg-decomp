@@ -657,8 +657,11 @@ STATIC void audioTask_8c01ab08(Task *task)
     }
 
     for (i = 0; i < 7; i++) {
-        int idx = (i != var_menuState_8c1bc7a8.selected_0x38) ? i + 0x45 : i + 0x4c;
-        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, idx);
+        if (i != var_menuState_8c1bc7a8.selected_0x38) {
+            SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, i + 0x45);
+        } else {
+            SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, i + 0x4c);
+        }
     }
 
     /* SOUND mode and volume markers; each blinks while being edited. */
