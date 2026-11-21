@@ -636,7 +636,7 @@ STATIC void bootTask_8c013388(Task *task, void *state) {
                 /* The debug menu, compiled out of retail. Course entries
                  * work; *_EVENT / REPLAY / VISUAL_MEMORY hang on the loading
                  * screen. */
-                ReplayMenuOpen_8c01673a();
+                ReplayMenuOpen_8c01673a(0);
 #else
                 TitleStart_8c015fd6(0);
 #endif

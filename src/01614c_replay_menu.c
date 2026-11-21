@@ -317,7 +317,7 @@ STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
         break;
     case REPLAY_SAVE_MENU_EXIT:
         TaskUninstall_8c014b66(task);
-        ReplayMenuOpen_8c01673a();
+        ReplayMenuOpen_8c01673a(0);
         return;               /* no epilogue write -- task is freed */
     }
     state->selectedVmu_0x04 = selectedVmu;
@@ -371,7 +371,7 @@ STATIC void listMenuTask_8c01666a(Task *task)
 }
 
 /* Public on purpose: KEEP_PUBLIC in check_private_decls.py. */
-void ReplayMenuOpen_8c01673a(void)
+void ReplayMenuOpen_8c01673a(int unused)
 {
     Task *task;
     void *state;

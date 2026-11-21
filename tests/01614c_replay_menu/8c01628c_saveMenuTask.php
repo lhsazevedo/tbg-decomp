@@ -521,7 +521,7 @@ return new class extends TestCase {
         $this->call('_saveMenuTask_8c01628c')->with(0x1234, $p);   // r4 = task
 
         $this->shouldCall('_TaskUninstall_8c014b66')->with(0x1234);
-        $this->shouldCall('_ReplayMenuOpen_8c01673a');
+        $this->shouldCall('_ReplayMenuOpen_8c01673a')->with(0);
     }
 
     /* Zero all 9 VMU-status slots, then set the given present ones. External

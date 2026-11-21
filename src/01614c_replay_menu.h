@@ -5,7 +5,7 @@
 #include "014a9c_tasks.h"
 #include "014b8c_backup.h"
 
-void ReplayMenuOpen_8c01673a(void);
+void ReplayMenuOpen_8c01673a(int unused);
 void ReplayMenuDemoRecordTask_8c01677e(Task *task, void *state);
 
 typedef struct {
