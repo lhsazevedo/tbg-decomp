@@ -175,8 +175,7 @@ STATIC void startVmLoad_8c018784(void)
     task->phase_0x08 = 0;
     task->fileIndex_0x0c = 0;
     task->names_0x18 = init_saveNames_8c044d50;
-    var_saveBuf_8c1ba2e0 = syMalloc(0x3c00);
-    var_saveBufCursor_8c225fe0 = var_saveBuf_8c1ba2e0;
+    var_saveBufCursor_8c225fe0 = var_saveBuf_8c1ba2e0 = syMalloc(0x3c00);
     var_saveLoadResult_8c226010 = SAVE_LOAD_RUNNING;
 }
 
