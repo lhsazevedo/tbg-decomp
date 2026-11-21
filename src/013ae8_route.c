@@ -49,10 +49,22 @@ char *DEBUG_segmentReloadStateNames[] = {
         LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[x])); \
     } while (0)
 
+#define ADVANCE_LOAD_STATE(task) \
+    do { \
+        (task)->stage_0x08++; \
+        LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[(task)->stage_0x08])); \
+    } while (0)
+
 #define CHANGE_SEGMENT_RELOAD_STATE(task, x) \
     do { \
         (task)->stage_0x08 = x; \
         LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[x])); \
+    } while (0)
+
+#define ADVANCE_SEGMENT_RELOAD_STATE(task) \
+    do { \
+        (task)->stage_0x08++; \
+        LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[(task)->stage_0x08])); \
     } while (0)
 
 /* ====================
@@ -486,8 +498,6 @@ void RouteSetLatch_8c014330(void)
 
 STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
 {
-    int frame;
-
     switch (task->stage_0x08) {
         case ROUTE_LOAD_STATE_INIT: {
             AsqResetQueues_8c011f6c();
@@ -496,7 +506,7 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
             requestCourseAssets_8c014088();
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteSetLatch_8c014330);
-            CHANGE_LOAD_STATE(task, ROUTE_LOAD_STATE_POST_LOAD);
+            ADVANCE_LOAD_STATE(task);
             return;
         }
 
@@ -513,21 +523,21 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
                 syncSegmentAssets_8c013f78();
                 RouteClearLatch_8c014322();
                 AsqProcessQueues_8c011fe0(AsqNop_8c011120, TileStreamLoad_8c021810, TileStreamRequestUpload_8c02190a, 0, RouteSetLatch_8c014330);
-                CHANGE_LOAD_STATE(task, ROUTE_LOAD_STATE_WAIT);
+                ADVANCE_LOAD_STATE(task);
             }
             break;
         }
 
         case ROUTE_LOAD_STATE_WAIT: {
             if (RouteGetLatch_8c01432a() != 0) {
-                CHANGE_LOAD_STATE(task, ROUTE_LOAD_STATE_IDLE);
+                ADVANCE_LOAD_STATE(task);
                 return;
             }
             break;
         }
 
         case ROUTE_LOAD_STATE_IDLE: {
-            CHANGE_LOAD_STATE(task, ROUTE_LOAD_STATE_DONE);
+            ADVANCE_LOAD_STATE(task);
             return;
         }
 
@@ -543,9 +553,7 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
     }
 
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
-    frame = task->frame_0x0c;
-    task->frame_0x0c = frame + 1;
-    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (frame >> 2) % 6 + 1);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (task->frame_0x0c++ >> 2) % 6 + 1);
 }
 
 void RouteInstallLoad_8c0144fc(void)
@@ -569,8 +577,6 @@ void RouteInstallLoad_8c0144fc(void)
 
 STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
 {
-    int frame;
-
     switch (task->stage_0x08) {
         case SEGMENT_RELOAD_STATE_POST_LOAD: {
             // Arm this segment's cutscene first: syncSegmentAssets reads cutsceneActive.
@@ -579,20 +585,20 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
             syncSegmentAssets_8c013f78();
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, TileStreamLoad_8c021810, TileStreamRequestUpload_8c02190a, 0, RouteSetLatch_8c014330);
-            CHANGE_SEGMENT_RELOAD_STATE(task, SEGMENT_RELOAD_STATE_WAIT);
+            ADVANCE_SEGMENT_RELOAD_STATE(task);
             break;
         }
 
         case SEGMENT_RELOAD_STATE_WAIT: {
             if (RouteGetLatch_8c01432a() != 0) {
-                CHANGE_SEGMENT_RELOAD_STATE(task, SEGMENT_RELOAD_STATE_IDLE);
+                ADVANCE_SEGMENT_RELOAD_STATE(task);
                 return;
             }
             break;
         }
 
         case SEGMENT_RELOAD_STATE_IDLE: {
-            CHANGE_SEGMENT_RELOAD_STATE(task, SEGMENT_RELOAD_STATE_DONE);
+            ADVANCE_SEGMENT_RELOAD_STATE(task);
             return;
         }
 
@@ -610,9 +616,7 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
     }
 
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
-    frame = task->frame_0x0c;
-    task->frame_0x0c = frame + 1;
-    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (frame >> 2) % 6 + 1);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (task->frame_0x0c++ >> 2) % 6 + 1);
 }
 
 void RouteInstallSegmentReload_8c01468e(void)
@@ -649,8 +653,6 @@ void RouteInstallSegmentReload_8c01468e(void)
  * nothing calls that. */
 void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
 {
-    int frame;
-
     switch (task->stage_0x08) {
         case ROUTE_LOAD_STATE_INIT: {
             AsqResetQueues_8c011f6c();
@@ -659,7 +661,7 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
             requestCourseAssets_8c014088();
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteSetLatch_8c014330);
-            CHANGE_LOAD_STATE(task, ROUTE_LOAD_STATE_POST_LOAD);
+            ADVANCE_LOAD_STATE(task);
             break;
         }
 
@@ -676,21 +678,21 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
                 syncSegmentAssets_8c013f78();
                 RouteClearLatch_8c014322();
                 AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, TileStreamRequestUpload_8c02190a, 0, RouteSetLatch_8c014330);
-                CHANGE_LOAD_STATE(task, ROUTE_LOAD_STATE_WAIT);
+                ADVANCE_LOAD_STATE(task);
             }
             break;
         }
 
         case ROUTE_LOAD_STATE_WAIT: {
             if (RouteGetLatch_8c01432a() != 0) {
-                CHANGE_LOAD_STATE(task, ROUTE_LOAD_STATE_IDLE);
+                ADVANCE_LOAD_STATE(task);
                 return;
             }
             break;
         }
 
         case ROUTE_LOAD_STATE_IDLE: {
-            CHANGE_LOAD_STATE(task, ROUTE_LOAD_STATE_DONE);
+            ADVANCE_LOAD_STATE(task);
             return;
         }
 
@@ -708,7 +710,5 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
     }
 
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
-    frame = task->frame_0x0c;
-    task->frame_0x0c = frame + 1;
-    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (frame >> 2) % 6 + 1);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (task->frame_0x0c++ >> 2) % 6 + 1);
 }
