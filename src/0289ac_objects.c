@@ -947,96 +947,106 @@ void ObjectsRelocatePedGroupDefs_8c028de8(void *handle)
 }
 STATIC void pedestrianTask_8c028e00(Task *task, PedestrianState *ped)
 {
-    int state;
     Bool shouldMove;
     Bool crossingStarted;
     int *entry;
-    float pos[2];
+    NJS_POINT2 pos;
 
-    state = ped->nState_0x64;
     shouldMove = TRUE;
     crossingStarted = FALSE;
 
-    if (state == 0 && (ped->nNodeFlags_0x60 & 0xfff) == 0) {
-        /* Nothing ahead on this node: keep walking. */
-    } else if (state == 0 || state == 1) {
-        if (state == 0) {
-            ped->nState_0x64 = 1;
-            ped->nSignalIdA_0x68 = (int)(short)((ped->nNodeFlags_0x60 >> 16) & 0xfff);
-            ped->nSignalIdB_0x6c = ped->nNodeFlags_0x60 & 0xfff;
-            ped->nAnimPhase_0x5c = 0;
+    switch (ped->nState_0x64) {
+    case 0:
+        if ((ped->nNodeFlags_0x60 & 0xfff) == 0) {
+            /* Nothing ahead on this node: keep walking. */
+            break;
         }
+        ped->nState_0x64 = 1;
+        ped->nSignalIdA_0x68 = (ped->nNodeFlags_0x60 & 0xfff0000) >> 16;
+        ped->nSignalIdB_0x6c = ped->nNodeFlags_0x60 & 0xfff;
+        ped->nAnimPhase_0x5c = 0;
+        /* fall through */
+    case 1:
         /* Frame 1 is green: a pedestrian arriving mid-green waits for the next one. */
         if (SignalGetFrame_8c028900(ped->nSignalIdA_0x68) != 1) {
             ped->nState_0x64 = 2;
         }
         shouldMove = FALSE;
-    } else if (state == 4 ||
-               (state == 2 && SignalGetFrame_8c028900(ped->nSignalIdA_0x68) == 1 &&
-                SignalIsCrossingOccupied_8c02898e(ped->nSignalIdB_0x6c) == 0)) {
-        if (state == 2) {
-            ped->nState_0x64 = 4;
+        break;
+    case 2:
+        if (SignalGetFrame_8c028900(ped->nSignalIdA_0x68) != 1 ||
+                SignalIsCrossingOccupied_8c02898e(ped->nSignalIdB_0x6c) != 0) {
+            shouldMove = FALSE;
+            break;
         }
+        ped->nState_0x64 = 4;
+        /* fall through */
+    case 4:
         if ((ped->nNodeFlags_0x60 & 0xfff) == 0) {
             ped->nState_0x64 = 0;
-        } else {
-            for (entry = var_blockedCrosswalks_8c228248; entry < var_blockedCrosswalksEnd_8c228244; entry += 2) {
-                if (ped->pPathNode_0x4c == (PedPathNode *)*entry) {
-                    pos[0] = ped->sprite_0x00.p.x;
-                    pos[1] = ped->sprite_0x00.p.z;
-                    if (ped->nReverse_0x40 == 0) {
-                        if (IntersectSegments_8c0206f0(var_busAxisA_8c228268, var_busAxisB_8c228270, pos,
-                                (float *)(entry[1] + 4), &var_crossingIntersectPoint_8c1bc458) != 0) {
-                            shouldMove = FALSE;
-                        }
-                    } else {
-                        if (IntersectSegments_8c0206f0(var_busAxisA_8c228268, var_busAxisB_8c228270, pos,
-                                (float *)(*entry + 4), &var_crossingIntersectPoint_8c1bc458) != 0) {
-                            shouldMove = FALSE;
-                        }
-                    }
-                    break;
-                }
-            }
-            SignalMarkPedCrossing_8c02897a(ped->nSignalIdB_0x6c);
-            CollisionQueueAdd_8c02e48e(ped);
-            crossingStarted = TRUE;
+            break;
         }
-    } else if (state == 2) {
-        shouldMove = FALSE;
+        for (entry = var_blockedCrosswalks_8c228248; entry < var_blockedCrosswalksEnd_8c228244; entry += 2) {
+            if (ped->pPathNode_0x4c == (PedPathNode *)*entry) {
+                pos.x = ped->sprite_0x00.p.x;
+                pos.y = ped->sprite_0x00.p.z;
+                if (ped->nReverse_0x40 == 0) {
+                    if (IntersectSegments_8c0206f0(var_busAxisA_8c228268, var_busAxisB_8c228270, (float *)&pos,
+                            (float *)(entry[1] + 4), &var_crossingIntersectPoint_8c1bc458)) {
+                        shouldMove = FALSE;
+                    }
+                } else {
+                    if (IntersectSegments_8c0206f0(var_busAxisA_8c228268, var_busAxisB_8c228270, (float *)&pos,
+                            (float *)(*entry + 4), &var_crossingIntersectPoint_8c1bc458)) {
+                        shouldMove = FALSE;
+                    }
+                }
+                break;
+            }
+        }
+        SignalMarkPedCrossing_8c02897a(ped->nSignalIdB_0x6c);
+        CollisionQueueAdd_8c02e48e(ped);
+        crossingStarted = TRUE;
+        break;
     }
 
     if (shouldMove) {
-        state = ped->nState_0x64;
-        if (state == 0) {
+        switch (ped->nState_0x64) {
+        case 0:
             if (ped->nReverse_0x40 == 0) {
-                ped->flPathPos_0x54 = ped->flPathPos_0x54 + ped->flSpeed_0x58;
+                ped->flPathPos_0x54 += ped->flSpeed_0x58;
             } else {
-                ped->flPathPos_0x54 = ped->flPathPos_0x54 - ped->flSpeed_0x58;
+                ped->flPathPos_0x54 -= ped->flSpeed_0x58;
             }
-        } else if (state == 4) {
+            break;
+        case 1:
+        case 2:
+            break;
+        case 4:
             if (SignalGetFrame_8c028900(ped->nSignalIdA_0x68) == 1) {
                 if (ped->nReverse_0x40 == 0) {
-                    ped->flPathPos_0x54 = ped->flPathPos_0x54 + ped->flSpeed_0x58 * 2.0f;
+                    ped->flPathPos_0x54 += ped->flSpeed_0x58 * 2.0f;
                 } else {
-                    ped->flPathPos_0x54 = ped->flPathPos_0x54 - ped->flSpeed_0x58 * 2.0f;
+                    ped->flPathPos_0x54 -= ped->flSpeed_0x58 * 2.0f;
                 }
             } else {
                 if (ped->nReverse_0x40 == 0) {
-                    ped->flPathPos_0x54 = ped->flPathPos_0x54 + ped->flSpeed_0x58 * 3.0f;
+                    ped->flPathPos_0x54 += ped->flSpeed_0x58 * 3.0f;
                 } else {
-                    ped->flPathPos_0x54 = ped->flPathPos_0x54 - ped->flSpeed_0x58 * 3.0f;
+                    ped->flPathPos_0x54 -= ped->flSpeed_0x58 * 3.0f;
                 }
                 ped->nAnimPhase_0x5c = ped->nAnimPhase_0x5c + 1;
             }
+            break;
         }
         ped->nAnimPhase_0x5c = ped->nAnimPhase_0x5c + 1;
 
-        if ((advancePedPathPos_8c0289ac(ped) || (ped->nKind_0x3c == 1 && !crossingStarted)) &&
-            (GroundProbeTrackPolygon_8c020b6c(&ped->aGround_0x28, ped->sprite_0x00.p.x - ped->flBaseX_0x20,
-                          ped->sprite_0x00.p.y, ped->sprite_0x00.p.z - ped->flBaseZ_0x24),
-             ped->aGround_0x28.count_0x0c != 0)) {
-            GroundProbeInterpolateHeight_8c020f7e(&ped->aGround_0x28, (float *)ped);
+        if (advancePedPathPos_8c0289ac(ped) || (ped->nKind_0x3c == 1 && !crossingStarted)) {
+            GroundProbeTrackPolygon_8c020b6c(&ped->aGround_0x28, ped->sprite_0x00.p.x - ped->flBaseX_0x20,
+                    ped->sprite_0x00.p.y, ped->sprite_0x00.p.z - ped->flBaseZ_0x24);
+            if (ped->aGround_0x28.count_0x0c != 0) {
+                GroundProbeInterpolateHeight_8c020f7e(&ped->aGround_0x28, (float *)ped);
+            }
         }
     }
 }
