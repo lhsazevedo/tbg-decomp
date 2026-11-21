@@ -961,13 +961,12 @@ STATIC void runPhaseTask_8c02c072() {
     }
 
     for (i = 0; i < 4; i++) {
-        if (var_driveMsgQueue_8c228564[i].holdFrames == 0) {
-            continue;
-        }
-        if (var_driveMsgQueue_8c228564[i].revealed < var_driveMsgQueue_8c228564[i].count) {
-            var_driveMsgQueue_8c228564[i].revealed = ++var_driveMsgQueue_8c228564[i].revealCounter >> 1;
-        } else {
-            var_driveMsgQueue_8c228564[i].holdFrames--;
+        if (var_driveMsgQueue_8c228564[i].holdFrames != 0) {
+            if (var_driveMsgQueue_8c228564[i].revealed < var_driveMsgQueue_8c228564[i].count) {
+                var_driveMsgQueue_8c228564[i].revealed = ++var_driveMsgQueue_8c228564[i].revealCounter >> 1;
+            } else {
+                var_driveMsgQueue_8c228564[i].holdFrames--;
+            }
         }
     }
 
