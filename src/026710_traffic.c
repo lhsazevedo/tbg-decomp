@@ -612,6 +612,7 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
 {
     Task *task;
     TrafficEntry *e;
+    Vehicle *v;
 
     if ((typeCode & 0xff) == 0x1c || (typeCode & 0xff) == 0x1e) {
         if (((1u << (var_progress_8c1ba1cc.days_0x00 - 1)) &
@@ -632,14 +633,15 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
         e->isParked_0x2e4 = 1;
     }
 
+    v = &e->base;
     e->animKind_0x48c = (typeCode & 0x8000) ? 4 : 3;
 
     if (typeCode & 0x4000) {
-        e->base.probeFn_0x2c8 = GroundProbeTrackPolygonAtHeight_8c021290;
-        e->base.junctionQueryFn_0x2cc = AttrQueryFindConvexPolygonAtHeight_8c02eab4;
+        v->probeFn_0x2c8 = GroundProbeTrackPolygonAtHeight_8c021290;
+        v->junctionQueryFn_0x2cc = AttrQueryFindConvexPolygonAtHeight_8c02eab4;
     } else {
-        e->base.probeFn_0x2c8 = GroundProbeTrackPolygon_8c020b6c;
-        e->base.junctionQueryFn_0x2cc = AttrQueryFindConvexPolygon_8c02e51c;
+        v->probeFn_0x2c8 = GroundProbeTrackPolygon_8c020b6c;
+        v->junctionQueryFn_0x2cc = AttrQueryFindConvexPolygon_8c02e51c;
     }
 
     typeCode &= 0xfff;
