@@ -300,7 +300,7 @@ STATIC void adjustPoints_8c02b464(int msgSet, int delta) {
         return;
     }
 
-    var_runState_8c2285c4.driverPoints_0x0c = var_runState_8c2285c4.driverPoints_0x0c + delta;
+    var_runState_8c2285c4.driverPoints_0x0c += delta;
 
     if (var_worstPenaltyDelta_8c1bb8f0 > delta) {
         var_worstPenaltyDelta_8c1bb8f0 = delta;
