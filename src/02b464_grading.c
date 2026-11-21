@@ -1004,26 +1004,41 @@ void GradeInstall_8c02c46a(void) {
 }
 
 int GradeRunComplete_8c02c586(void) {
-    int threshold = 0;
+    /* Left unset for other routes and lessons, as in the original. */
+    int threshold;
 
-    if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE) {
+    if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE) {
+        switch (var_route_8c18ad1c) {
+        case 1:
+            threshold = 0xf;
+            break;
+        case 0:
+        case 2:
+            threshold = 0x16;
+            break;
+        }
+    } else {
         if ((var_practiceRules_8c226410 & 4) != 4) {
             return 1;
         }
-        if (var_practiceLesson_8c22640c == 7) {
+        switch (var_practiceLesson_8c22640c) {
+        case 7:
             threshold = 2;
-        } else if (var_practiceLesson_8c22640c == 8) {
+            break;
+        case 8:
             threshold = 1;
-        } else if (var_practiceLesson_8c22640c == 9 || var_practiceLesson_8c22640c == 10) {
+            break;
+        case 9:
+        case 10:
             threshold = 4;
+            break;
         }
-    } else if (var_route_8c18ad1c == 1) {
-        threshold = 0xf;
-    } else if (var_route_8c18ad1c == 0 || var_route_8c18ad1c == 2) {
-        threshold = 0x16;
     }
 
-    return threshold <= var_nextStopSegment_8c228710;
+    if (var_nextStopSegment_8c228710 < threshold) {
+        return 0;
+    }
+    return 1;
 }
 
 /* Fade-complete callback for a non-practice stop reached with points left:
