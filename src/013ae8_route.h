@@ -120,7 +120,7 @@ typedef struct {
     // always 0
     Uint16 ukn_0x04;
     // id, 0..0xa9
-    Uint16 ukn_0x06;
+    Sint16 ukn_0x06;
     // candidate stop spots, {count,rec*}-style entries
     void *stopCandidates_0x08;
     // tile-region list (gates dat-file requests); element layout unconfirmed

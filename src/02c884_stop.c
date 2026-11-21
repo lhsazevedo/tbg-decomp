@@ -120,9 +120,10 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
     list = (char *)seg->stopCandidates_0x08;
     candidateCount = 0;
     if (list != 0) {
-        for (; list[1] != 0; list += 2) {
-            if (var_segmentHasStop_8c2286a4[(int)list[1]] != 0) {
-                candidates[candidateCount++] = list;
+        for (; list[1]; list += 2) {
+            if (var_segmentHasStop_8c2286a4[list[1]]) {
+                candidates[candidateCount] = list;
+                candidateCount++;
             }
         }
 
@@ -134,8 +135,9 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
                 var_waitingPassengerCount_8c228794 = MAX_WAITING;
             }
 
+            i = 0;
             counter = 0.0f;
-            for (i = 0; i < var_waitingPassengerCount_8c228794; i++, counter += 1.0f) {
+            for (; i < var_waitingPassengerCount_8c228794; i++, counter += 1.0f) {
                 do {
                     pick = AsqGetRandomInRangeA_8c012178(candidateCount);
                     slot = &candidates[pick];
