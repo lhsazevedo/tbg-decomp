@@ -157,4 +157,45 @@ return new class extends TestCase {
         $this->shouldCall('_njControl3D')->with(0x2500);
         $this->shouldCall('_njControl3D')->with(0x100);
     }
+
+    /** Allocates a zeroed width*height LoadedModel grid and returns its address. */
+    private function allocGrid(int $tiles): int
+    {
+        $addr = $this->alloc($tiles * 8);
+        for ($i = 0; $i < $tiles * 2; $i++) {
+            $this->initUint32($addr + $i * 4, 0);
+        }
+        return $addr;
+    }
+
+    /** The window is a fixed 3x3 around the bus, not var_tileDrawRadius/Span. */
+    public function test_window_ignores_draw_radius_and_span(): void
+    {
+        $this->resolveSymbols();
+        $this->seedLightGlobals();
+
+        // Bus on tile (col 2, row 2) of a 4x4 grid.
+        $this->initUint32($this->addressOf('_var_busState_8c1bb9d0') + 0x2fc, $this->f(300.0));
+        $this->initUint32($this->addressOf('_var_busState_8c1bb9d0') + 0x304, $this->f(300.0));
+        $this->initUint32($this->addressOf('_var_tileDrawRadius_8c226508'), 0);
+        $this->initUint32($this->addressOf('_var_tileDrawSpan_8c226504'), 0);
+
+        $slots = $this->addressOf('_var_tileLayerSlots_8c226520');
+        for ($layer = 0; $layer < 4; $layer++) {
+            $this->initUint32($slots + $layer * 4, $this->allocGrid(16));
+        }
+        // Only tile (col 1, row 1) of layer 0 is loaded.
+        $grid0 = $this->allocGrid(16);
+        $this->initUint32($grid0 + 5 * 8 + 0, 0x1000);
+        $this->initUint32($grid0 + 5 * 8 + 4, 0x2000);
+        $this->initUint32($slots + 0, $grid0);
+
+        $this->call('_drawTileGridMirror_8c021ec4')->with(4, 4);
+
+        $this->shouldCall('__divls');
+        $this->shouldCall('__divls');
+        $this->shouldCall('_njControl3D')->with(0x2500);
+        $this->assertEasyDraw(0x1000, 0x2000);
+        $this->shouldCall('_njControl3D')->with(0x100);
+    }
 };

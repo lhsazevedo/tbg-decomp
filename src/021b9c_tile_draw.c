@@ -119,15 +119,16 @@ STATIC void drawTileGrid_8c021b9c(int width, int height)
     njControl3D(NJD_CONTROL_3D_MODEL_CLIP);
 }
 
-/* Differs from drawTileGrid_8c021b9c only in layer 1's light direction. */
+/* Differs from drawTileGrid_8c021b9c in layer 1's light direction and its
+ * fixed 3x3 window. */
 STATIC void drawTileGridMirror_8c021ec4(int width, int height)
 {
     int colStart, colEnd, rowStart, rowEnd;
     int row, col, flatIndex, rowBase;
     LoadedModel *slot;
 
-    colStart = (int)var_busState_8c1bb9d0.posX_0x2fc / 150 - var_tileDrawRadius_8c226508;
-    colEnd = colStart + var_tileDrawSpan_8c226504;
+    colStart = (int)var_busState_8c1bb9d0.posX_0x2fc / 150 - 1;
+    colEnd = colStart + 2;
     if (colStart < 0) {
         colStart = 0;
     }
@@ -135,8 +136,8 @@ STATIC void drawTileGridMirror_8c021ec4(int width, int height)
         colEnd = width - 1;
     }
 
-    rowStart = (int)var_busState_8c1bb9d0.posZ_0x304 / 150 - var_tileDrawRadius_8c226508;
-    rowEnd = rowStart + var_tileDrawSpan_8c226504;
+    rowStart = (int)var_busState_8c1bb9d0.posZ_0x304 / 150 - 1;
+    rowEnd = rowStart + 2;
     if (rowStart < 0) {
         rowStart = 0;
     }
