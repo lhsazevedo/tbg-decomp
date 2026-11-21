@@ -214,52 +214,43 @@ STATIC void drawLayer_8c022464(RenderLayer layer)
 {
   int count;
   int i;
-  DrawCommandType type;
   DrawCommand *cmd;
 
   count = var_drawCommandCount_8c226570[layer];
   cmd = var_drawCommands_8c22657c[layer];
   for (i = 0; i < count; i++, cmd++) {
     njSetCamera(var_drawCamera_8c226558);
-    type = cmd->type;
-    switch (type) {
-      case DRAW_CMD_DRAW_OBJECT:
-      case DRAW_CMD_CNK_DRAW_OBJECT:
-      case DRAW_CMD_CNK_EASY_DRAW_OBJECT:
-      case DRAW_CMD_CNK_SIMPLE_DRAW_OBJECT:
-      case DRAW_CMD_CNK_MOD_DRAW_OBJECT:
-        njMultiMatrix(0, cmd->u.draw.matrix);
-        if (type != DRAW_CMD_CNK_MOD_DRAW_OBJECT) {
-          njSetTexture(cmd->u.draw.texlist);
-        }
-        switch (type) {
-          case DRAW_CMD_DRAW_OBJECT:
-            njDrawObject(cmd->u.draw.obj.object);
-            break;
-          case DRAW_CMD_CNK_DRAW_OBJECT:
-            njCnkDrawObject(cmd->u.draw.obj.cnkObject);
-            break;
-          case DRAW_CMD_CNK_EASY_DRAW_OBJECT:
-            njCnkEasyDrawObject(cmd->u.draw.obj.cnkObject);
-            break;
-          case DRAW_CMD_CNK_SIMPLE_DRAW_OBJECT:
-            njCnkSimpleDrawObject(cmd->u.draw.obj.cnkObject);
-            break;
-          case DRAW_CMD_CNK_MOD_DRAW_OBJECT:
-            njCnkModDrawObject(cmd->u.draw.obj.cnkObject);
-            break;
-          default:
-            break;
-        }
-        break;
-      case DRAW_CMD_CALL:
-        cmd->u.call.fn(cmd->u.call.arg0);
-        break;
-      case DRAW_CMD_CALL2:
-        cmd->u.call2.fn(cmd->u.call2.arg0, cmd->u.call2.arg1);
-        break;
-      default:
-        break;
+    if (cmd->type < DRAW_CMD_CALL) {
+      njMultiMatrix(0, cmd->u.draw.matrix);
+      if (cmd->type != DRAW_CMD_CNK_MOD_DRAW_OBJECT) {
+        njSetTexture(cmd->u.draw.texlist);
+      }
+      switch (cmd->type) {
+        case DRAW_CMD_DRAW_OBJECT:
+          njDrawObject(cmd->u.draw.obj.object);
+          break;
+        case DRAW_CMD_CNK_DRAW_OBJECT:
+          njCnkDrawObject(cmd->u.draw.obj.cnkObject);
+          break;
+        case DRAW_CMD_CNK_EASY_DRAW_OBJECT:
+          njCnkEasyDrawObject(cmd->u.draw.obj.cnkObject);
+          break;
+        case DRAW_CMD_CNK_SIMPLE_DRAW_OBJECT:
+          njCnkSimpleDrawObject(cmd->u.draw.obj.cnkObject);
+          break;
+        case DRAW_CMD_CNK_MOD_DRAW_OBJECT:
+          njCnkModDrawObject(cmd->u.draw.obj.cnkObject);
+          break;
+      }
+    } else {
+      switch (cmd->type) {
+        case DRAW_CMD_CALL:
+          cmd->u.call.fn(cmd->u.call.arg0);
+          break;
+        case DRAW_CMD_CALL2:
+          cmd->u.call2.fn(cmd->u.call2.arg0, cmd->u.call2.arg1);
+          break;
+      }
     }
   }
 }
