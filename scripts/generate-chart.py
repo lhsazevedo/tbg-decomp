@@ -49,12 +49,14 @@ matched_dates = [
   datetime(2026, 11, 19),
   datetime(2026, 11, 19),
   datetime(2026, 11, 20),
+  datetime(2026, 11, 22),
 ]
 
 matched_code = [
   3.2,  # before any matching work
   6.0,
   19.7,
+  35.8,
 ]
 
 
