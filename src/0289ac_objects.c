@@ -1596,12 +1596,12 @@ STATIC void drawFlyByModel_8c029e46(int state)
 }
 STATIC void flyByModelTask_8c029e68(Task *task, RowTaskState *state)
 {
-    state->frame_0x58 = state->frame_0x58 + 1.0f;
-    if (state->frameLimit_0x5c <= state->frame_0x58) {
+    state->frame_0x58 += 1.0f;
+    if (state->frame_0x58 < state->frameLimit_0x5c) {
+        RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawFlyByModel_8c029e46, (int)state);
+    } else {
         TaskUninstall_8c014b66(task);
-        return;
     }
-    RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawFlyByModel_8c029e46, (int)state);
 }
 /* Every 16-63 frames, runs the row's motion once on a random route model. */
 STATIC void rowFlyByTask_8c029e94(Task *task, RowTaskState *state)
