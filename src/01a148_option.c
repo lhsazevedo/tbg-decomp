@@ -459,9 +459,8 @@ STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
 
     if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
         for (i = var_menuState_8c1bc7a8.cursorCol_0x3c; i < count; i++) {
-            int v = digits[i] + 1;
-            digits[i] = v;
-            if (v <= 9) {
+            digits[i] += 1;
+            if (digits[i] <= 9) {
                 break;
             }
             digits[i] = 0;
@@ -473,9 +472,8 @@ STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
         }
     } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
         for (i = var_menuState_8c1bc7a8.cursorCol_0x3c; i < count; i++) {
-            int v = digits[i] - 1;
-            digits[i] = v;
-            if (v >= 0) {
+            digits[i] -= 1;
+            if (digits[i] >= 0) {
                 break;
             }
             digits[i] = 9;
@@ -491,12 +489,16 @@ STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
     if (!(var_peripherals_8c1ba35c.press & PDD_DGT_TB)) {
         return;
     }
-    if (var_menuState_8c1bc7a8.state_0x18 == 6) {
-        SndStopAdx_8c010ca6(0);
-    } else if (var_menuState_8c1bc7a8.state_0x18 == 7) {
-        sdMidiStop(var_midiHandles_8c0fcd28[0]);
-    } else if (var_menuState_8c1bc7a8.state_0x18 == 8) {
-        SndStopAdx_8c010ca6(1);
+    switch (var_menuState_8c1bc7a8.state_0x18) {
+        case 6:
+            SndStopAdx_8c010ca6(0);
+            break;
+        case 7:
+            sdMidiStop(var_midiHandles_8c0fcd28[0]);
+            break;
+        case 8:
+            SndStopAdx_8c010ca6(1);
+            break;
     }
     var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_NAVIGATE;
     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
