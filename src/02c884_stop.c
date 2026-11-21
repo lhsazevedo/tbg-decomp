@@ -135,7 +135,7 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
             }
 
             counter = 0.0f;
-            for (i = 0; i < var_waitingPassengerCount_8c228794; i++) {
+            for (i = 0; i < var_waitingPassengerCount_8c228794; i++, counter += 1.0f) {
                 do {
                     pick = AsqGetRandomInRangeA_8c012178(candidateCount);
                     slot = &candidates[pick];
@@ -161,7 +161,6 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
                     &ground, (float *)&var_waitingPassengers_8c228798[i].pos_0x04);
 
                 var_waitingPassengers_8c228798[i].index_0x10 = counter;
-                counter += 1.0f;
 
                 *slot = (void *)-1;
             }
