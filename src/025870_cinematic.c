@@ -50,7 +50,7 @@ typedef struct {
 
 STATIC NJS_POINT3 var_demoShotPos_8c227e00;
 /* DemoShot[] of the current route. */
-STATIC int *var_demoShots_8c227e0c;
+STATIC DemoShot *var_demoShots_8c227e0c;
 /* Cut to var_demoShotId_8c227dd4's shot without waiting for a cue. */
 STATIC int var_demoShotRearm_8c227e10;
 
@@ -274,14 +274,13 @@ void CinematicUpdateCamera_8c025906(void)
  * then waits for the cue to clear. */
 STATIC void demoShotTask_8c0259e8(Task *task, DemoShotState *state)
 {
-    Uint32 cue;
-
-    cue = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & DEMO_CUE_MASK;
+    Uint32 shotId;
 
     switch (state->phase_0x00) {
     case 0:
-        if (cue != 0 || var_demoShotRearm_8c227e10 != 0) {
-            int shotId = (int)(cue >> DEMO_CUE_SHIFT);
+        shotId = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & DEMO_CUE_MASK;
+        if (shotId != 0 || var_demoShotRearm_8c227e10 != 0) {
+            shotId >>= DEMO_CUE_SHIFT;
 
             if (var_demoShotRearm_8c227e10 != 0) {
                 shotId = var_demoShotId_8c227dd4;
@@ -290,15 +289,14 @@ STATIC void demoShotTask_8c0259e8(Task *task, DemoShotState *state)
             }
 
             if (var_demoShotId_8c227dd4 != shotId) {
-                DemoShot *shot = (DemoShot *)var_demoShots_8c227e0c + shotId;
-
                 var_demoShotId_8c227dd4 = shotId;
                 var_cameraMode_8c227d9c =
-                    BUS_CAMERA_DEMO_WORLD_POINT + shot->cameraKind_0x00;
-                var_demoShotPos_8c227e00 = shot->pos_0x04;
+                    BUS_CAMERA_DEMO_WORLD_POINT + var_demoShots_8c227e0c[shotId].cameraKind_0x00;
+                var_demoShotPos_8c227e00 = var_demoShots_8c227e0c[shotId].pos_0x04;
 
-                if (shot->name_0x10[0] != 0) {
-                    state->textboxHandle_0x08 = MessageBoxSetText_8c02aefc(shot->name_0x10);
+                if (var_demoShots_8c227e0c[shotId].name_0x10[0] != 0) {
+                    state->textboxHandle_0x08 =
+                        MessageBoxSetText_8c02aefc(var_demoShots_8c227e0c[shotId].name_0x10);
                     state->revealCount_0x04 = 0;
                 } else {
                     state->textboxHandle_0x08 = 0;
@@ -311,7 +309,7 @@ STATIC void demoShotTask_8c0259e8(Task *task, DemoShotState *state)
         break;
 
     case 1:
-        if (cue == 0) {
+        if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & DEMO_CUE_MASK) == 0) {
             state->phase_0x00 = 0;
         }
         break;
@@ -332,13 +330,13 @@ void CinematicStartTour_8c025af4(void)
 
     switch (var_route_8c18ad1c) {
     case ROUTE_SHINJUKU:
-        var_demoShots_8c227e0c = (int *)init_demoShotsShinjuku_8c045674;
+        var_demoShots_8c227e0c = init_demoShotsShinjuku_8c045674;
         break;
     case ROUTE_WANGAN:
-        var_demoShots_8c227e0c = (int *)init_demoShotsWangan_8c045b60;
+        var_demoShots_8c227e0c = init_demoShotsWangan_8c045b60;
         break;
     case ROUTE_OME:
-        var_demoShots_8c227e0c = (int *)init_demoShotsOme_8c045ee4;
+        var_demoShots_8c227e0c = init_demoShotsOme_8c045ee4;
         break;
     }
 
