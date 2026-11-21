@@ -114,17 +114,18 @@ STATIC void selectEndingDialog_8c01f3c0(void)
     int i;
     int perfectCount;
     int attemptedCount;
-    Uint8 state;
 
     perfectCount = 0;
     attemptedCount = 0;
     for (i = 0; i < 9; i++) {
-        state = var_progress_8c1ba1cc.courses_0x44[i].storyAward_0x03;
-        if (state == AWARD_TIER_GOLD) {
+        switch (var_progress_8c1ba1cc.courses_0x44[i].storyAward_0x03) {
+        case AWARD_TIER_GOLD:
             perfectCount++;
+            /* fall through */
+        case AWARD_TIER_SILVER:
+        case AWARD_TIER_BRONZE:
             attemptedCount++;
-        } else if (state == AWARD_TIER_SILVER || state == AWARD_TIER_BRONZE) {
-            attemptedCount++;
+            break;
         }
     }
 
