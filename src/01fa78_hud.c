@@ -77,13 +77,6 @@ STATIC NJS_POINT3 init_tachoNeedle_8c045414[3] = {
 };
 
 /* ====================
- * Forward Declarations
- * ====================
- */
-
-STATIC void drawSpeedAndTimers_8c01fe84(Sint32 speed);
-
-/* ====================
  * Functions
  * ====================
  */
@@ -110,6 +103,7 @@ STATIC void drawTimeDigits_8c01fa80(int frames, float y, int spriteBase) {
 STATIC void drawHud_8c01fbac(int signalMarkId) {
     Angle angle;
     Sint32 speed;
+    Sint32 units, tens;
 
     if (var_playMode_8c1bb8d0 == PLAY_MODE_DEMO) {
         return;
@@ -228,15 +222,6 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
     njDrawPolygon(var_tachoNeedleVerts_8c226478, 3, 0);
 
     speed = (Sint32)((var_busState_8c1bb9d0.speed_0x27c * 108000.0f) / 1000.0f);
-    drawSpeedAndTimers_8c01fe84(speed);
-}
-
-/* In the original, a label drawHud_8c01fbac falls through into, with no
- * prologue of its own. It has no standalone test; drawHud_8c01fbac's tests
- * cover it. */
-STATIC void drawSpeedAndTimers_8c01fe84(Sint32 speed) {
-    Sint32 units, tens;
-
     if (speed < 0) {
         speed = -speed;
     }

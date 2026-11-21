@@ -23,7 +23,6 @@
           .EXPORT     _showMark_8c01fa78
           .EXPORT     _drawTimeDigits_8c01fa80
           .EXPORT     _drawHud_8c01fbac
-          .EXPORT     _drawSpeedAndTimers_8c01fe84
           .EXPORT     _updateTask_8c01ff48
           .EXPORT     _init_pointsMeterFill_8c045334
           .EXPORT     _init_pointsMeterTrack_8c045374
@@ -553,7 +552,6 @@ LAB_8c01fe04:
           FDIV        FR1,FR2
           FTRC        FR2,FPUL
           STS         FPUL,R9
-_drawSpeedAndTimers_8c01fe84:
           CMP/PZ      R9
           BT          LAB_8c01fe8a
           NEG         R9,R9

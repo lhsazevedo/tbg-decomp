@@ -11,7 +11,6 @@ use Lhsazevedo\Sh4ObjTest\Simulator\CallingConventions\RiroCallingConvention;
  * init_pointsMeterFill_8c045334/374/3b4/414 were local (unexported) labels in the .src
  * object; gated .EXPORTs under .AIFDEF UNIT_TESTING were added so tests can
  * see them, matching init_fadeQuad_8c0455a8's convention in 022464_render.
- * The drawSpeedAndTimers_8c01fe84 tail is exercised in its own test file and mocked here.
  */
 return new class extends TestCase {
     private function setup(): array
@@ -60,35 +59,21 @@ return new class extends TestCase {
         return [$base, $runState];
     }
 
-    protected function isAsmObject(): bool
-    {
-        return str_contains($this->objectFile, '/asm/');
-    }
-
-    // drawHud_8c01fbac falls through into drawSpeedAndTimers_8c01fe84's code in the original
-    // asm (no BSR/JSR anywhere reaches that label -- see drawHud_8c01fbac's own
-    // comment), so the .src object can't have that call mocked away: it
-    // just keeps executing the real digit/timer draws. The C object made
-    // it a real call, which can be mocked. scheduleTime_0x14/runClock_0x18 are assumed 0
-    // (this file's default zero-fill) wherever this is used.
-    private function assertSpeedTail(int $speed): void
+    // Speed digits, then the schedule/run clocks.
+    private function assertSpeedTail(int $speed, int $scheduleTime = 0, int $runClock = 0): void
     {
         $busStop = $this->addressOf('_var_busStopTexlist_8c1bc424');
 
-        if ($this->isAsmObject()) {
-            $abs = abs($speed);
-            $units = $abs % 10;
-            $tens = intdiv($abs, 10);
-            $this->shouldCall('__modls')->with($abs, 10)->using(new RiroCallingConvention())->andReturn($units);
-            $this->shouldCall('_SpriteDraw_8c014f54')->with(320.0, 420.0, -1.21, $busStop, $units);
-            $this->shouldCall('__divls')->with($abs, 10)->using(new RiroCallingConvention())->andReturn($tens);
-            $this->shouldCall('_SpriteDraw_8c014f54')->with(308.0, 420.0, -1.21, $busStop, $tens);
-            $this->shouldCall('_drawTimeDigits_8c01fa80')->with(0, 402.0, 10);
-            $this->shouldCall('_drawTimeDigits_8c01fa80')->with(0, 423.0, 20);
-            $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.23, $busStop, 0x24);
-        } else {
-            $this->shouldCall('_drawSpeedAndTimers_8c01fe84')->with($speed);
-        }
+        $abs = abs($speed);
+        $units = $abs % 10;
+        $tens = intdiv($abs, 10);
+        $this->shouldCall('__modls')->with($abs, 10)->using(new RiroCallingConvention())->andReturn($units);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(320.0, 420.0, -1.21, $busStop, $units);
+        $this->shouldCall('__divls')->with($abs, 10)->using(new RiroCallingConvention())->andReturn($tens);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(308.0, 420.0, -1.21, $busStop, $tens);
+        $this->shouldCall('_drawTimeDigits_8c01fa80')->with($scheduleTime, 402.0, 10);
+        $this->shouldCall('_drawTimeDigits_8c01fa80')->with($runClock, 423.0, 20);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -1.23, $busStop, 0x24);
     }
 
     // Meter bar + both border quads. Assumes the baseline meter bar inputs
@@ -110,7 +95,7 @@ return new class extends TestCase {
 
     // The needle matrix/CalcPoint sequence + the speed tail, run
     // unconditionally every frame after the needle-position update.
-    private function assertNeedleAndSpeedTail(int $angleDividend, int $angleReturn, int $speed): void
+    private function assertNeedleAndSpeedTail(int $angleDividend, int $angleReturn, int $speed, int $scheduleTime = 0, int $runClock = 0): void
     {
         $mat = $this->addressOf('_var_scratchMatrix_8c1bc46c');
         $init045414 = $this->addressOf('_init_tachoNeedle_8c045414');
@@ -125,7 +110,7 @@ return new class extends TestCase {
         $this->shouldCall('_njCalcPoint')->with($mat, $init045414 + 24, $vtx + 32);
         $this->shouldCall('_njDrawPolygon')->with($vtx, 3, 0);
 
-        $this->assertSpeedTail($speed);
+        $this->assertSpeedTail($speed, $scheduleTime, $runClock);
     }
 
     // Full unconditional tail (meter/borders, then needle/speed) for tests
@@ -297,5 +282,22 @@ return new class extends TestCase {
         $this->shouldWriteFloat($base + 0x2c, 650.0);
 
         $this->assertNeedleAndSpeedTail((int)(650.0) * 32768, 0, 0);
+    }
+
+    public function test_negative_speed_and_clocks(): void
+    {
+        [$base, $runState] = $this->setup();
+
+        $this->initUint32($runState + 0x10, 100); // var_runState_8c2285c4.driverPointsMax_0x10
+        $this->initUint32($runState + 0x14, 1234); // scheduleTime_0x14
+        $this->initUint32($runState + 0x18, 5678); // runClock_0x18
+
+        // Reversing: -0.5 * 108000.0 / 1000.0 = -54.0, shown as 54.
+        $this->initUint32($this->addressOf('_var_busState_8c1bb9d0') + 0x27c, unpack('L', pack('f', -0.5))[1]);
+
+        $this->call('_drawHud_8c01fbac')->with(0);
+
+        $this->assertMeterAndBorders();
+        $this->assertNeedleAndSpeedTail(0, 0, -54, 1234, 5678);
     }
 };
