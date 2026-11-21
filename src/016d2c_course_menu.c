@@ -1054,19 +1054,16 @@ void CourseMenuReturn_8c017ef2(void)
 
 STATIC void drawFixedInteger_8c01803e(float x, int value, float y, int digits)
 {
-    float tracking = 19.0;
+    int digit;
+
     do {
         do {
-            SpriteDraw_8c014f54(
-                x,
-                y,
-                -4.0,
-                &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-                12 + value % 10
-            );
-            x -= tracking;
+            digit = value % 10;
+            SpriteDraw_8c014f54(x, y, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 12 + digit);
+            value /= 10;
+            x -= 19.0;
             digits--;
-        } while (value /= 10);
+        } while (value != 0);
     } while (digits > 0);
 }
 
