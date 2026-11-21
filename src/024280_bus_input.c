@@ -200,35 +200,31 @@ STATIC void applyThrottle_8c024320(void)
 
 STATIC void applyBraking_8c024530(void)
 {
-    Uint8 prevDeadzone;
-    float delta;
+    Uint16 trigger;
+    Uint8 deadzone;
+    float ratio;
     float brakeAmount;
-    int gear;
-    float rpm;
-    int angle;
 
-    prevDeadzone = var_progress_8c1ba1cc.brakeSensitivity_0xd1;
-    delta = (float)((int)var_peripherals_8c1ba35c.l - (int)prevDeadzone);
-
-    brakeAmount = 0.002f + (var_busState_8c1bb9d0.speed_0x27c / 48.0f) *
-        (delta / (255.0f - prevDeadzone)) * (delta / (255.0f - prevDeadzone));
+    trigger = var_peripherals_8c1ba35c.l;
+    deadzone = var_progress_8c1ba1cc.brakeSensitivity_0xd1;
+    ratio = (float)((int)trigger - (int)deadzone) / (255.0f - deadzone);
+    brakeAmount = 0.002f + ratio * ratio * (var_busState_8c1bb9d0.speed_0x27c / 48.0f);
 
     var_busState_8c1bb9d0.speed_0x27c -= brakeAmount;
     if (var_busState_8c1bb9d0.speed_0x27c < 0.0f) {
         var_busState_8c1bb9d0.speed_0x27c = 0.0f;
     }
 
-    gear = var_busState_8c1bb9d0.gear_0x2f4;
-    if (gear != 0 && init_gears_8c045638[gear - 1].upshiftSpeed_0x08 > var_busState_8c1bb9d0.speed_0x27c) {
-        gear -= 1;
-        var_busState_8c1bb9d0.gear_0x2f4 = gear;
+    if (var_busState_8c1bb9d0.gear_0x2f4 != 0) {
+        if (var_busState_8c1bb9d0.speed_0x27c < init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4 - 1].upshiftSpeed_0x08) {
+            var_busState_8c1bb9d0.gear_0x2f4--;
+        }
     }
 
-    rpm = var_busState_8c1bb9d0.speed_0x27c / init_gears_8c045638[gear].speedRatio_0x04;
-    var_busState_8c1bb9d0.targetRpm_0x2e8 = rpm;
-
-    angle = (int)((asinf(rpm / MAX_RPM) * 65536.0f) / TWO_PI);
-    var_busState_8c1bb9d0.rpmRampAngle_0x2e4 = angle;
+    var_busState_8c1bb9d0.targetRpm_0x2e8 =
+        var_busState_8c1bb9d0.speed_0x27c / init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4].speedRatio_0x04;
+    var_busState_8c1bb9d0.rpmRampAngle_0x2e4 =
+        (int)((asinf(var_busState_8c1bb9d0.targetRpm_0x2e8 / MAX_RPM) * 65536.0f) / TWO_PI);
 
     /* Graded as INSTR_HARD_BRAKE past 0.01. */
     var_runState_8c2285c4.brakeAverage_0x90 += brakeAmount;
