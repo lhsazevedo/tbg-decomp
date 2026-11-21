@@ -24,7 +24,7 @@ typedef struct {
  * of these is ended by script == NULL. `script` is stored as an offset from
  * the file base until relocated. */
 typedef struct {
-    Uint16 typeCode_0x00;
+    Sint16 typeCode_0x00;
     Uint16 threshold_0x02; /* frames after the previous record */
     Uint16 *script_0x04;
     float progress_0x08; /* start distance along the path */
