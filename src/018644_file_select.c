@@ -472,9 +472,12 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
 
     switch (var_menuState_8c1bc7a8.state_0x18) {
     case FILE_SELECT_STATE_LOADING:
-        if (var_saveLoadResult_8c226010 == SAVE_LOAD_RUNNING) {
+        switch (var_saveLoadResult_8c226010) {
+        case SAVE_LOAD_RUNNING:
             MessageBoxDrawText_8c02af1c(0xff);
-        } else if (var_saveLoadResult_8c226010 == SAVE_LOAD_DONE) {
+            break;
+
+        case SAVE_LOAD_DONE:
             var_vmBusy_8c157a7c = 0;
             VmGameSetLcdAnim_8c01c8fc(0);
             var_saveBufCursor_8c225fe0 = var_saveBuf_8c1ba2e0;
@@ -492,13 +495,16 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
                 buildFileList_8c018a22();
                 CHANGE_STATE(FILE_SELECT_STATE_READY);
             }
-        } else if (var_saveLoadResult_8c226010 == SAVE_LOAD_FAILED) {
+            break;
+
+        case SAVE_LOAD_FAILED:
             LOG_WARN(("[FILE_SELECT] fileSelectTask_8c018e7e: file load failed\n"));
             var_vmBusy_8c157a7c = 0;
             FileSelectFreeBuffers_8c0187d0();
             MessageBoxSetText_8c02aefc(MSG_LOAD_FAIL);
             CHANGE_STATE(FILE_SELECT_STATE_LOAD_ERROR);
             VmGameSetLcdAnim_8c01c8fc(0);
+            break;
         }
         SpriteDraw_8c014f54(0.0, 0.0, -4.3, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
         SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
@@ -528,12 +534,14 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
 
     case FILE_SELECT_STATE_READY:
         if (press & PDD_DGT_KL) {
-            if (var_menuState_8c1bc7a8.selected_0x38 != 0) {
+            if (var_menuState_8c1bc7a8.selected_0x38 == 0) {
+                if (var_menuState_8c1bc7a8.cursorCol_0x3c > 0) {
+                    sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
+                    var_menuState_8c1bc7a8.cursorCol_0x3c--;
+                }
+            } else {
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
                 var_menuState_8c1bc7a8.selected_0x38--;
-            } else if (var_menuState_8c1bc7a8.cursorCol_0x3c > 0) {
-                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-                var_menuState_8c1bc7a8.cursorCol_0x3c--;
             }
         } else if (press & PDD_DGT_KR) {
             if (var_menuState_8c1bc7a8.selected_0x38 >= 2) {
