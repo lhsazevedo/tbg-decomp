@@ -674,13 +674,13 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     e->scriptBase_0x2f8 = script;
     e->scriptCursor_0x2fc = script;
 
-    e->base.texlistLarge_0x004 = var_routeModelSlots_8c1bbddc[typeCode].texlist_0x08;
-    e->base.modelLarge_0x00c = var_routeModelSlots_8c1bbddc[typeCode].nj_0x0c;
-    e->base.texlistSmall_0x008 = var_routeModelSlots_8c1bbddc[typeCode + 1].texlist_0x08;
-    e->base.modelSmall_0x010 = var_routeModelSlots_8c1bbddc[typeCode + 1].nj_0x0c;
-    e->base.shadowModel_0x014 = var_trafficModels_8c1bc3f4[init_variantBodyType_8c04622c[e->variantIndex_0x2e0]].njDest;
+    e->base.parts.texlistLarge_0x004 = var_routeModelSlots_8c1bbddc[typeCode].texlist_0x08;
+    e->base.parts.modelLarge_0x00c = var_routeModelSlots_8c1bbddc[typeCode].nj_0x0c;
+    e->base.parts.texlistSmall_0x008 = var_routeModelSlots_8c1bbddc[typeCode + 1].texlist_0x08;
+    e->base.parts.modelSmall_0x010 = var_routeModelSlots_8c1bbddc[typeCode + 1].nj_0x0c;
+    e->base.parts.shadowModel_0x014 = var_trafficModels_8c1bc3f4[init_variantBodyType_8c04622c[e->variantIndex_0x2e0]].njDest;
 
-    VehiclePartsBind_8c02786c(&e->base, typeCode);
+    VehiclePartsBind_8c02786c(&e->base.parts, typeCode);
     TrafficRunEntryScript_8c027012(e);
 
     if (*script != 10) {

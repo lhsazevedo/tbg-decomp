@@ -29,9 +29,8 @@ typedef struct {
     float progress_0x08; /* start distance along the path */
 } TrafficPlacement;
 
-/* State common to every vehicle: the first member of TrafficEntry and of
- * BusState (1ba1c8_globals.h). Where a slot means different things on the
- * bus and on CPU traffic, its comment says what it is on each. */
+/* A vehicle's models and the nodes VehiclePartsBind_8c02786c picks out of
+ * them. */
 typedef struct {
     Uint32 typeCode_0x000;
     NJS_TEXLIST *texlistLarge_0x004;
@@ -61,6 +60,13 @@ typedef struct {
     NJS_OBJECT *bodyNight0_0x058;
     NJS_OBJECT *bodyNight1_0x05c;
     NJS_OBJECT *bodyNight2_0x060;
+} VehicleParts;
+
+/* State common to every vehicle: the first member of TrafficEntry and of
+ * BusState (1ba1c8_globals.h). Where a slot means different things on the
+ * bus and on CPU traffic, its comment says what it is on each. */
+typedef struct {
+    VehicleParts parts;
     /* Zeroed, never read. */
     Uint32 field_0x064;
     Uint32 field_0x068;

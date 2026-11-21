@@ -87,17 +87,17 @@ void BusCameraDrawBusModel_8c024bb8(void *altLight)
                               var_busState_8c1bb9d0.base.simpleLightColor_0x0cc[2]);
     BusDrawUpdateModels_8c027958(&var_busState_8c1bb9d0.base);
     njMultiMatrix(NULL, &var_busState_8c1bb9d0.base.worldMatrix_0x084);
-    njSetTexture(var_busState_8c1bb9d0.base.texlistLarge_0x004);
+    njSetTexture(var_busState_8c1bb9d0.base.parts.texlistLarge_0x004);
     if (var_busState_8c1bb9d0.doorState_0x3c0 == 0) {
-        njCnkSimpleDrawShapeMotion((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.base.modelLarge_0x00c,
+        njCnkSimpleDrawShapeMotion((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.base.parts.modelLarge_0x00c,
                                     var_busDoorMotion_8c1bc410, var_busDoorShape_8c1bc414, 0.0f);
     } else {
-        njCnkSimpleDrawShapeMotion((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.base.modelLarge_0x00c,
+        njCnkSimpleDrawShapeMotion((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.base.parts.modelLarge_0x00c,
                                     var_busDoorMotion_8c1bc410, var_busDoorShape_8c1bc414, var_busDoorFrame_8c227db0);
     }
 
     njControl3D(NJD_CONTROL_3D_MODEL_CLIP | NJD_CONTROL_3D_SHADOW | NJD_CONTROL_3D_TRANS_MODIFIER);
-    njCnkModDrawObject((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.base.shadowModel_0x014);
+    njCnkModDrawObject((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.base.parts.shadowModel_0x014);
     njControl3D(NJD_CONTROL_3D_MODEL_CLIP);
 }
 
