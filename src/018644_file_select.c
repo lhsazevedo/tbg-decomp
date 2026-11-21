@@ -110,15 +110,15 @@ STATIC void loadFileTask_8c018644(LoadFileTask *task)
 
                 if ((err = buIsExistFile(var_selectedVm_8c1ba34c, *name)) == BUD_ERR_OK) {
                     LOG_DEBUG(("[FILE_SELECT] requesting load for \"%s\"\n", *name));
-                    BupLoad_8c014bc6(var_selectedVm_8c1ba34c, *name++, var_saveBufCursor_8c225fe0);
+                    BupLoad_8c014bc6(var_selectedVm_8c1ba34c, *name, var_saveBufCursor_8c225fe0);
+                    name++;
                     var_loadedSaveSlots_8c225fe4[var_loadedSaveCount_8c22600c] = task->fileIndex_0x0c;
                     var_loadedSaveCount_8c22600c++;
                     task->names_0x18 = name;
                     task->phase_0x08 = 1;
                     task->fileIndex_0x0c++;
                     return;
-                }
-                if (err != BUD_ERR_FILE_NOT_FOUND) {
+                } else if (err != BUD_ERR_FILE_NOT_FOUND) {
                     LOG_WARN(("[FILE_SELECT] enumeration failed for \"%s\" (err=%d)\n", *name, err));
                     TaskUninstall_8c014b66((Task *)task);
                     var_saveLoadResult_8c226010 = SAVE_LOAD_FAILED;
@@ -135,7 +135,7 @@ STATIC void loadFileTask_8c018644(LoadFileTask *task)
 
         case 1: {
             if (buStat(var_selectedVm_8c1ba34c) != BUD_STAT_READY) {
-                return;
+                break;
             }
 
             if (buGetLastError(var_selectedVm_8c1ba34c) == BUD_ERR_OK) {
@@ -155,7 +155,7 @@ STATIC void loadFileTask_8c018644(LoadFileTask *task)
                 TaskUninstall_8c014b66((Task *)task);
                 var_saveLoadResult_8c226010 = SAVE_LOAD_FAILED;
             }
-            return;
+            break;
         }
     }
 }
