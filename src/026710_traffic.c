@@ -651,8 +651,10 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     }
 
     e->extraLightFlags_0x510 = 0;
-    if ((typeCode == 0x14 || typeCode == 0x16) && (AsqGetRandomA_8c012166() & 1)) {
-        e->extraLightFlags_0x510 |= 0x40;
+    if (typeCode == 0x14 || typeCode == 0x16) {
+        if (AsqGetRandomA_8c012166() & 1) {
+            e->extraLightFlags_0x510 |= 0x40;
+        }
     }
 
     if (*script != 10) {

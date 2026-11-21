@@ -46,19 +46,14 @@ return new class extends TestCase {
         return $table;
     }
 
-    private function isAsmObject(): bool {
-        return str_contains($this->objectFile, '/asm/');
-    }
-
-    // &task and &e are spawnEntry_8c0272b8's own stack locals; the two
-    // objects' frames differ.
+    // &task and &e are spawnEntry_8c0272b8's own stack locals.
     private function mockTaskInstall(int $action, int $task, int $entry): void {
         $this->shouldCall('_TaskInstall_8c014ae8')
             ->with(
                 $this->addressOf('_var_tasks_8c1bac28'),
                 $action,
-                $this->isAsmObject() ? 0xffffcc : 0xffffd4,
-                $this->isAsmObject() ? 0xffffc8 : 0xffffd0,
+                0xffffcc,
+                0xffffc8,
                 0x514,
             )
             ->do(function () use ($task, $entry) {
@@ -212,8 +207,8 @@ return new class extends TestCase {
             ->with(
                 $this->addressOf('_var_tasks_8c1bac28'),
                 $this->addressOf('_TrafficDriveVehicleTask_8c025b98'),
-                $this->isAsmObject() ? 0xffffcc : 0xffffd4,
-                $this->isAsmObject() ? 0xffffc8 : 0xffffd0,
+                0xffffcc,
+                0xffffc8,
                 0x514,
             )
             ->andReturn(0);
