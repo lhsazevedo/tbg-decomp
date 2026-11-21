@@ -255,38 +255,35 @@ STATIC void taskLoadQueuedDats_8c0111b4(TaskLoadQueuedDats* task, void* state) {
                     break;
                 }
 
-                if (item->loaded_0x0c == 0) {
-                    if (*item->basedir != 0 &&
-                        strcmp(var_queueBaseDir_8c157a80, item->basedir) != 0
-                    ) {
+                if (item->loaded_0x0c != 0) {
+                    item++;
+                    continue;
+                }
+
+                if (*item->basedir != 0) {
+                    if (strcmp(var_queueBaseDir_8c157a80, item->basedir) != 0) {
                         var_queueBaseDir_8c157a80 = item->basedir;
-                        gdFsChangeDir(item->basedir);
+                        gdFsChangeDir(var_queueBaseDir_8c157a80);
                     }
+                }
 
-                    task->gdfs_0x0c = gdFsOpen(item->filename, 0);
-                    if (task->gdfs_0x0c == NULL) {
-                        var_loadRetryNeeded_8c157a88 = 1;
-                        task->queuedDat_0x18 = item + 1;
-                        task->phase_0x08 = 0;
-                        return;
-                    }
+                if ((task->gdfs_0x0c = gdFsOpen(item->filename, 0)) == NULL) {
+                    var_loadRetryNeeded_8c157a88 = 1;
+                    task->queuedDat_0x18 = item + 1;
+                    task->phase_0x08 = 0;
+                    return;
+                }
 
-                    if (!gdFsGetFileSctSize(task->gdfs_0x0c, &size)) {
-                        var_loadRetryNeeded_8c157a88 = 1;
-                        task->queuedDat_0x18 = item + 1;
-                        task->phase_0x08 = 0;
-                        return;
-                    }
+                if (!gdFsGetFileSctSize(task->gdfs_0x0c, &size)) {
+                    var_loadRetryNeeded_8c157a88 = 1;
+                    task->queuedDat_0x18 = item + 1;
+                    task->phase_0x08 = 0;
+                    return;
+                }
 
-                    *item->dest = syMalloc(size * 2048);
+                *item->dest = syMalloc(size * 2048);
 
-                    if (gdFsRead(task->gdfs_0x0c, size, *item->dest) != GDD_ERR_OK) {
-                        var_loadRetryNeeded_8c157a88 = 1;
-                        task->queuedDat_0x18 = item + 1;
-                        task->phase_0x08 = 0;
-                        return;
-                    }
-
+                if (gdFsRead(task->gdfs_0x0c, size, *item->dest) == GDD_ERR_OK) {
                     gdFsClose(task->gdfs_0x0c);
                     item->loaded_0x0c = 1;
                     task->queuedDat_0x18 = item + 1;
@@ -294,7 +291,10 @@ STATIC void taskLoadQueuedDats_8c0111b4(TaskLoadQueuedDats* task, void* state) {
                     return;
                 }
 
-                item++;
+                var_loadRetryNeeded_8c157a88 = 1;
+                task->queuedDat_0x18 = item + 1;
+                task->phase_0x08 = 0;
+                return;
             }
 
             if (var_loadRetryNeeded_8c157a88 != 0) {
