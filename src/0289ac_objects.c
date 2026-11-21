@@ -771,45 +771,33 @@ STATIC Bool advancePedPathPos_8c0289ac(PedestrianState *ped)
  * direction of travel. */
 STATIC void drawPedestriansMirror_8c028a38(int arg0)
 {
-    PedGroupEntry *groups = var_pedGroups_8c228230;
     int pageListIndex;
     Task *slot;
     PedestrianState *ped;
-    int facing;
-    int bucket;
     int spriteIndex;
 
     for (pageListIndex = 0; pageListIndex < var_pedGroupCount_8c228234; pageListIndex++) {
-        if (groups[pageListIndex].active_0x00 == 0) {
+        if (var_pedGroups_8c228230[pageListIndex].active_0x00 == 0) {
             continue;
         }
 
-        for (slot = groups[pageListIndex].list_0x08; slot->action != NULL; slot++) {
+        for (slot = var_pedGroups_8c228230[pageListIndex].list_0x08; slot->action != NULL; slot++) {
             if (slot->action == (TaskAction)-1) {
                 continue;
             }
 
             ped = (PedestrianState *)slot->state;
-            facing = ped->nReverse_0x40;
 
-            if (ped->nKind_0x3c == 2) {
-                switch (facing) {
-                    case 0: spriteIndex = 0x20; break;
-                    case 1: spriteIndex = 0x21; break;
-                    case 2: spriteIndex = 0x22; break;
-                    case 3: spriteIndex = 0x23; break;
-                }
-            } else {
-                bucket = ped->nNodeFlags_0x60 & 0x30000000;
-                if (facing == 1) {
-                    switch (bucket) {
+            if (ped->nKind_0x3c != 2) {
+                if (ped->nReverse_0x40 == 1) {
+                    switch (ped->nNodeFlags_0x60 & 0x30000000) {
                         case 0: spriteIndex = 0; break;
                         case 0x10000000: spriteIndex = 8; break;
                         case 0x20000000: spriteIndex = 0x10; break;
                         case 0x30000000: spriteIndex = 0x18; break;
                     }
                 } else {
-                    switch (bucket) {
+                    switch (ped->nNodeFlags_0x60 & 0x30000000) {
                         case 0: spriteIndex = 8; break;
                         case 0x10000000: spriteIndex = 0; break;
                         case 0x20000000: spriteIndex = 0x18; break;
@@ -817,6 +805,13 @@ STATIC void drawPedestriansMirror_8c028a38(int arg0)
                     }
                 }
                 spriteIndex += (ped->nAnimPhase_0x5c >> 2) & 7;
+            } else {
+                switch (ped->nReverse_0x40) {
+                    case 0: spriteIndex = 0x20; break;
+                    case 1: spriteIndex = 0x21; break;
+                    case 2: spriteIndex = 0x22; break;
+                    case 3: spriteIndex = 0x23; break;
+                }
             }
 
             njDrawSprite3D(&ped->sprite_0x00, spriteIndex, 0x30);
