@@ -1731,21 +1731,22 @@ STATIC void drawRowMotionModel_8c02a0d6(int state)
 /* Triggered like rowModelTask_8c02a08a; task->field_0x0c loops the motion. */
 STATIC void rowMotionModelTask_8c02a120(Task *task, RowTaskState *state)
 {
-    if (state->phase_0x54 == 0) {
+    switch (state->phase_0x54) {
+    case 0:
         if (task->field_0x08 == (int)(var_busState_8c1bb9d0.scenePresetIds_0x3bc & 0xff000000)) {
             state->phase_0x54 = state->phase_0x54 + 1;
         }
-    } else if (state->phase_0x54 == 1) {
-        state->frame_0x58 = state->frame_0x58 + 1.0f;
+        return;
+    case 1:
+        state->frame_0x58 += 1.0f;
         if (state->frame_0x58 < state->frameLimit_0x5c) {
             RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawRowMotionModel_8c02a0d6, (int)state);
-            return;
-        }
-        if (task->field_0x0c == 0) {
+        } else if (task->field_0x0c != 0) {
+            state->frame_0x58 = 0.0f;
+        } else {
             TaskUninstall_8c014b66(task);
-            return;
         }
-        state->frame_0x58 = 0.0f;
+        break;
     }
 }
 STATIC void drawRowSimpleModel_8c02a1b2(int state, int fogEnable)
