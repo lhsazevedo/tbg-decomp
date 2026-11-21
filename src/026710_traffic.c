@@ -281,36 +281,36 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
 }
 
 /* Re-aims the body at its front point. */
-void TrafficUpdateHeading_8c026bc4(TrafficEntry *entry)
+void TrafficUpdateHeading_8c026bc4(Vehicle *vehicle)
 {
-    TrafficEntry *e = entry;
-    float dx = e->base.probe0_0x100.x - e->base.posX_0x0f4;
-    float dz = e->base.probe0_0x100.z - e->base.posZ_0x0fc;
+    Vehicle *v = vehicle;
+    float dx = v->probe0_0x100.x - v->posX_0x0f4;
+    float dz = v->probe0_0x100.z - v->posZ_0x0fc;
     float dist = njSqrt(dx * dx + dz * dz);
     float dirX, dirZ;
     float halfDx, halfDz;
     int angle;
 
-    e->base.headingDirX_0x274 = dirX = dx / dist;
-    e->base.headingDirZ_0x278 = dirZ = dz / dist;
+    v->headingDirX_0x274 = dirX = dx / dist;
+    v->headingDirZ_0x278 = dirZ = dz / dist;
 
-    e->base.probe0_0x100.x = dirX * e->base.width_0x23c + e->base.posX_0x0f4;
-    e->base.probe0_0x100.z = dirZ * e->base.width_0x23c + e->base.posZ_0x0fc;
-    e->base.probe1_0x10c.x = dirX * e->base.length_0x240 + e->base.posX_0x0f4;
-    e->base.probe1_0x10c.z = dirZ * e->base.length_0x240 + e->base.posZ_0x0fc;
+    v->probe0_0x100.x = dirX * v->width_0x23c + v->posX_0x0f4;
+    v->probe0_0x100.z = dirZ * v->width_0x23c + v->posZ_0x0fc;
+    v->probe1_0x10c.x = dirX * v->length_0x240 + v->posX_0x0f4;
+    v->probe1_0x10c.z = dirZ * v->length_0x240 + v->posZ_0x0fc;
 
-    halfDz = e->base.halfHeight_0x248 * dirZ;
-    halfDx = e->base.halfHeight_0x248 * dirX;
-    e->base.probe2_0x118.x = e->base.posX_0x0f4 - halfDz;
-    e->base.probe2_0x118.z = e->base.posZ_0x0fc + halfDx;
-    e->base.probe3_0x124.x = e->base.posX_0x0f4 + halfDz;
-    e->base.probe3_0x124.z = e->base.posZ_0x0fc - halfDx;
+    halfDz = v->halfHeight_0x248 * dirZ;
+    halfDx = v->halfHeight_0x248 * dirX;
+    v->probe2_0x118.x = v->posX_0x0f4 - halfDz;
+    v->probe2_0x118.z = v->posZ_0x0fc + halfDx;
+    v->probe3_0x124.x = v->posX_0x0f4 + halfDz;
+    v->probe3_0x124.z = v->posZ_0x0fc - halfDx;
 
     angle = (int)((acosf(dirZ) * 65536.0) / 6.283184);
     if (dirX < 0.0f) {
         angle = -angle;
     }
-    e->base.heading_0x250 = angle;
+    v->heading_0x250 = angle;
 }
 
 
@@ -686,7 +686,7 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     if (*script != 10) {
         TrafficAdvanceOnPath_8c026ca2(e);
     }
-    TrafficUpdateHeading_8c026bc4(e);
+    TrafficUpdateHeading_8c026bc4(v);
 
     return 1;
 }

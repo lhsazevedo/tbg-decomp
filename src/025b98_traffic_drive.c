@@ -411,7 +411,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
     }
 
     if (speed != 0.0f) {
-        TrafficUpdateHeading_8c026bc4(e);
+        TrafficUpdateHeading_8c026bc4(v);
     }
 
     {
@@ -498,7 +498,7 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
             speed = 0.0f;
         }
         v->speed_0x27c = speed;
-        TrafficUpdateHeading_8c026bc4(e);
+        TrafficUpdateHeading_8c026bc4(v);
     }
 
     dz = var_busState_8c1bb9d0.base.posZ_0x0fc - v->posZ_0x0fc;
