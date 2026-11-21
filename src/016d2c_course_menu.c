@@ -264,7 +264,7 @@ STATIC void instructorDialogTask_8c016f98(InstructorDialogTask *task, Instructor
         case 0: {
             int *cue;
 
-            if (!*(state->dialog_0x04->text_0x00)) {
+            if (*(state->dialog_0x04->text_0x00) == 0) {
                 var_instructorDialogActive_8c225fb4 = 0;
                 TaskUninstall_8c014b66((void *) task);
                 return;
