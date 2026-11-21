@@ -390,13 +390,14 @@ void ReplayMenuResetDemoCursor_8c016770(void)
 void ReplayMenuDemoRecordTask_8c01677e(Task *task, void *state)
 {
     if (var_busState_8c1bb9d0.driveState_0x2b4 >= 1) {
-        if (var_demoCursor_8c225fa8 < &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY]) {
-            var_demoCursor_8c225fa8->on = var_peripherals_8c1ba35c.on ? 1 : 0;
-            var_demoCursor_8c225fa8->x1 = (Sint8)var_peripherals_8c1ba35c.x1;
-            var_demoCursor_8c225fa8->r = (Uint8)var_peripherals_8c1ba35c.r;
-            var_demoCursor_8c225fa8->l = (Uint8)var_peripherals_8c1ba35c.l;
-            var_demoCursor_8c225fa8++;
+        if (var_demoCursor_8c225fa8 >= &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY]) {
+            return;
         }
+        var_demoCursor_8c225fa8->on = var_peripherals_8c1ba35c.on ? 1 : 0;
+        var_demoCursor_8c225fa8->x1 = (Sint8)var_peripherals_8c1ba35c.x1;
+        var_demoCursor_8c225fa8->r = (Uint8)var_peripherals_8c1ba35c.r;
+        var_demoCursor_8c225fa8->l = (Uint8)var_peripherals_8c1ba35c.l;
+        var_demoCursor_8c225fa8++;
     }
 }
 
