@@ -14,13 +14,6 @@ if (!function_exists('fdec')) {
  * _BusCameraRestoreState_8c024b86(void): reverse-direction mirror of _BusCameraSaveState_8c024b4c -- shifts
  * 6 of the 7 prev/current pairs backward (var_cameraHeightPhase_8c227df8/dfc untouched), then
  * tail-calls _BusCameraApplyMode_8c024f32.
- *
- * _BusCameraApplyMode_8c024f32 is defined in this same unit. The asm object still traps
- * the BSR and requires an explicit shouldCall(); the C object's direct call
- * to a locally-defined function is not interceptable, so it genuinely runs
- * -- var_savedCameraMode_8c227da0 is seeded with 1 so that after the shift var_cameraMode_8c227d9c ==
- * 1, _BusCameraApplyMode_8c024f32's no-op state (its own behavior is covered by
- * 8c024f32_FUN.php).
  */
 return new class extends TestCase {
     private function resolveSymbols(): void
@@ -61,8 +54,6 @@ return new class extends TestCase {
         $this->shouldWriteFloat($this->addressOf('_var_cameraHeightDelta_8c227de8'), -3.5);
         $this->shouldWriteFloat($this->addressOf('_var_cameraHeight_8c227df0'), 4.5);
 
-        if ($this->isAsmObject()) {
-            $this->shouldCall('_BusCameraApplyMode_8c024f32');
-        }
+        $this->shouldCall('_BusCameraApplyMode_8c024f32');
     }
 };
