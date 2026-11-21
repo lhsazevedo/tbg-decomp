@@ -184,26 +184,67 @@ STATIC void positionCamera_8c024d6c(float dist, float dyOffset, float interestDy
 
 void BusCameraApplyMode_8c024f32(void)
 {
-    float dx = 0.0f;
-    float dz = 0.0f;
+    /* Unset for the demo modes, as in the original. */
+    float dx;
+    float dz;
 
     switch (var_cameraMode_8c227d9c) {
     case BUS_CAMERA_COCKPIT:
         var_busState_8c1bb9d0.cameraYawEase_0x3c8 = 0;
         return;
     case BUS_CAMERA_FIRST_PERSON:
-    case BUS_CAMERA_FIXED_TARGET:
         return;
     case BUS_CAMERA_THIRD_PERSON_NEAR:
         dx = var_busState_8c1bb9d0.headingDirX_0x274 * 18.0f;
         dz = var_busState_8c1bb9d0.headingDirZ_0x278 * 18.0f;
-        var_cameraHeight_8c227df0 = (var_cameraCueState_8c227da4 != 0) ? var_cameraHeightTo_8c227de0 : 5.0f;
+        if (var_cameraCueState_8c227da4 == 0) {
+            var_cameraHeight_8c227df0 = 5.0f;
+        } else {
+            var_cameraHeight_8c227df0 = var_cameraHeightTo_8c227de0;
+        }
         break;
     case BUS_CAMERA_THIRD_PERSON_FAR:
         dx = var_busState_8c1bb9d0.headingDirX_0x274 * 30.0f;
         dz = var_busState_8c1bb9d0.headingDirZ_0x278 * 30.0f;
-        var_cameraHeight_8c227df0 = (var_cameraCueState_8c227da4 != 0) ? var_cameraHeightTo_8c227de0 : 18.0f;
+        if (var_cameraCueState_8c227da4 == 0) {
+            var_cameraHeight_8c227df0 = 18.0f;
+        } else {
+            var_cameraHeight_8c227df0 = var_cameraHeightTo_8c227de0;
+        }
         break;
+    case BUS_CAMERA_FIXED_TARGET:
+        return;
+    }
+
+    var_busState_8c1bb9d0.posX_0x2fc = var_busState_8c1bb9d0.posX_0x0f4 + dx;
+
+    /* The original repeats the switch. */
+    switch (var_cameraMode_8c227d9c) {
+    case BUS_CAMERA_COCKPIT:
+        var_busState_8c1bb9d0.cameraYawEase_0x3c8 = 0;
+        return;
+    case BUS_CAMERA_FIRST_PERSON:
+        return;
+    case BUS_CAMERA_THIRD_PERSON_NEAR:
+        dx = var_busState_8c1bb9d0.headingDirX_0x274 * 18.0f;
+        dz = var_busState_8c1bb9d0.headingDirZ_0x278 * 18.0f;
+        if (var_cameraCueState_8c227da4 == 0) {
+            var_cameraHeight_8c227df0 = 5.0f;
+        } else {
+            var_cameraHeight_8c227df0 = var_cameraHeightTo_8c227de0;
+        }
+        break;
+    case BUS_CAMERA_THIRD_PERSON_FAR:
+        dx = var_busState_8c1bb9d0.headingDirX_0x274 * 30.0f;
+        dz = var_busState_8c1bb9d0.headingDirZ_0x278 * 30.0f;
+        if (var_cameraCueState_8c227da4 == 0) {
+            var_cameraHeight_8c227df0 = 18.0f;
+        } else {
+            var_cameraHeight_8c227df0 = var_cameraHeightTo_8c227de0;
+        }
+        break;
+    case BUS_CAMERA_FIXED_TARGET:
+        return;
     }
 
     var_busState_8c1bb9d0.posX_0x2fc = var_busState_8c1bb9d0.posX_0x0f4 + dx;

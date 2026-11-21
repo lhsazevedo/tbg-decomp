@@ -27,25 +27,16 @@ return new class extends TestCase {
         $this->initUint32($address, unpack('L', pack('f', $value))[1]);
     }
 
-    protected function isAsmObject(): bool
-    {
-        return str_contains($this->objectFile, '/asm/');
-    }
-
     /*
-     * The asm's two duplicated switch statements make cases 2/3 write
-     * var_cameraHeight_8c227df0 and busState.posX_0x2fc twice each (identical values);
-     * the collapsed C only writes them once. Assert the duplicates only
-     * against the asm object.
+     * The two switch statements make cases 2/3 write var_cameraHeight_8c227df0
+     * and busState.posX_0x2fc twice each (identical values).
      */
     private function assertTurnRateWrites(int $base, float $df0, float $posX): void
     {
         $this->shouldWriteFloat($this->addressOf('_var_cameraHeight_8c227df0'), $df0);
         $this->shouldWriteFloat($base + 0x2fc, $posX);
-        if ($this->isAsmObject()) {
-            $this->shouldWriteFloat($this->addressOf('_var_cameraHeight_8c227df0'), $df0);
-            $this->shouldWriteFloat($base + 0x2fc, $posX);
-        }
+        $this->shouldWriteFloat($this->addressOf('_var_cameraHeight_8c227df0'), $df0);
+        $this->shouldWriteFloat($base + 0x2fc, $posX);
     }
 
     public function test_state_zero_clears_and_returns(): void
