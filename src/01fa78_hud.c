@@ -26,12 +26,6 @@ typedef struct {
     int blinkCounter_0x0c;
 } HudMarkState;
 
-/* njDrawPolygon vertex. */
-typedef struct {
-    float x, y, z;
-    Uint32 color;
-} HudVertex;
-
 /* ====================
  * Non-initialized Globals
  * ====================
@@ -40,7 +34,7 @@ typedef struct {
 void* var_8c226434;
 void* var_8c226438;
 HudState var_hudState_8c22643c;
-STATIC HudVertex var_tachoNeedleVerts_8c226478[3];
+STATIC NJS_POLYGON_VTX var_tachoNeedleVerts_8c226478[3];
 STATIC HudMarkState var_hudMark_8c2264a8;
 
 /* ====================
@@ -48,56 +42,38 @@ STATIC HudMarkState var_hudMark_8c2264a8;
  * ====================
  */
 
-/* HudVertex arrays as raw bytes.
- *
- * Green fill of the driver-points meter; drawHud_8c01fbac moves its right
+/* Green fill of the driver-points meter; drawHud_8c01fbac moves its right
  * edge. */
-STATIC Uint8 init_pointsMeterFill_8c045334[] = {
-    0x00, 0x00, 0x18, 0x42, 0x00, 0x00, 0xD8, 0x43,
-    0xFB, 0x91, 0x53, 0x3F, 0x00, 0xF4, 0x00, 0xFF,
-    0x00, 0x00, 0x18, 0x42, 0x00, 0x00, 0xDE, 0x43,
-    0xFB, 0x91, 0x53, 0x3F, 0x00, 0xF4, 0x00, 0xFF,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xD8, 0x43,
-    0xFB, 0x91, 0x53, 0x3F, 0x00, 0xF4, 0x00, 0xFF,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xDE, 0x43,
-    0xFB, 0x91, 0x53, 0x3F, 0x00, 0xF4, 0x00, 0xFF,
+STATIC NJS_POLYGON_VTX init_pointsMeterFill_8c045334[4] = {
+    { 38.0f, 432.0f, 0.82644624f, 0xFF00F400 },
+    { 38.0f, 444.0f, 0.82644624f, 0xFF00F400 },
+    { 0.0f, 432.0f, 0.82644624f, 0xFF00F400 },
+    { 0.0f, 444.0f, 0.82644624f, 0xFF00F400 },
 };
 
 /* The meter's red full-scale track, x=38..240, behind the fill. */
-STATIC Uint8 init_pointsMeterTrack_8c045374[] = {
-    0x00, 0x00, 0x18, 0x42, 0x00, 0x00, 0xD8, 0x43,
-    0x4D, 0x21, 0x50, 0x3F, 0x00, 0x00, 0xB8, 0xFF,
-    0x00, 0x00, 0x18, 0x42, 0x00, 0x00, 0xDE, 0x43,
-    0x4D, 0x21, 0x50, 0x3F, 0x00, 0x00, 0xB8, 0xFF,
-    0x00, 0x00, 0x70, 0x43, 0x00, 0x00, 0xD8, 0x43,
-    0x4D, 0x21, 0x50, 0x3F, 0x00, 0x00, 0xB8, 0xFF,
-    0x00, 0x00, 0x60, 0x43, 0x00, 0x00, 0xDE, 0x43,
-    0x4D, 0x21, 0x50, 0x3F, 0x00, 0x00, 0xB8, 0xFF,
+STATIC NJS_POLYGON_VTX init_pointsMeterTrack_8c045374[4] = {
+    { 38.0f, 432.0f, 0.8130081f, 0xFFB80000 },
+    { 38.0f, 444.0f, 0.8130081f, 0xFFB80000 },
+    { 240.0f, 432.0f, 0.8130081f, 0xFFB80000 },
+    { 224.0f, 444.0f, 0.8130081f, 0xFFB80000 },
 };
 
 /* Half-transparent backdrop under the bottom HUD strip. */
-STATIC Uint8 init_hudPanel_8c0453b4[] = {
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0xD4, 0x43,
-    0x9D, 0x73, 0x4E, 0x3F, 0x00, 0x00, 0x00, 0x80,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0xEF, 0x43,
-    0x9D, 0x73, 0x4E, 0x3F, 0x00, 0x00, 0x00, 0x80,
-    0x00, 0x00, 0x72, 0x43, 0x00, 0x80, 0xD4, 0x43,
-    0x9D, 0x73, 0x4E, 0x3F, 0x00, 0x00, 0x00, 0x80,
-    0x00, 0xC0, 0x1F, 0x44, 0x00, 0x80, 0xEF, 0x43,
-    0x9D, 0x73, 0x4E, 0x3F, 0x00, 0x00, 0x00, 0x80,
-    0x00, 0x80, 0x90, 0x43, 0x00, 0x00, 0xC1, 0x43,
-    0x9D, 0x73, 0x4E, 0x3F, 0x00, 0x00, 0x00, 0x80,
-    0x00, 0xC0, 0x1F, 0x44, 0x00, 0x00, 0xC1, 0x43,
-    0x9D, 0x73, 0x4E, 0x3F, 0x00, 0x00, 0x00, 0x80,
+STATIC NJS_POLYGON_VTX init_hudPanel_8c0453b4[6] = {
+    { 0.0f, 425.0f, 0.8064516f, 0x80000000 },
+    { 0.0f, 479.0f, 0.8064516f, 0x80000000 },
+    { 242.0f, 425.0f, 0.8064516f, 0x80000000 },
+    { 639.0f, 479.0f, 0.8064516f, 0x80000000 },
+    { 289.0f, 386.0f, 0.8064516f, 0x80000000 },
+    { 639.0f, 386.0f, 0.8064516f, 0x80000000 },
 };
 
-/* Tachometer needle triangle, 3 local-space NJS_POINT3s. */
-STATIC Uint8 init_tachoNeedle_8c045414[] = {
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC0,
-    0x08, 0xD6, 0x51, 0x3F, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x40, 0x08, 0xD6, 0x51, 0x3F,
-    0x00, 0x00, 0x20, 0xC2, 0x00, 0x00, 0x00, 0x00,
-    0x08, 0xD6, 0x51, 0x3F,
+/* Tachometer needle triangle, in local space. */
+STATIC NJS_POINT3 init_tachoNeedle_8c045414[3] = {
+    { 0.0f, -2.0f, 0.8196721f },
+    { 0.0f, 2.0f, 0.8196721f },
+    { -40.0f, 0.0f, 0.8196721f },
 };
 
 /* ====================
@@ -179,17 +155,16 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
 
     /* The bottom corner sits 16px left of the top, for the track's slanted
      * end. */
-    *(float *)&init_pointsMeterFill_8c045334[0x20] =
+    init_pointsMeterFill_8c045334[2].x =
         (var_hudState_8c22643c.pointsMeter_0x1c.displayedValue_0x00 * 202.0f)
         / (float)var_runState_8c2285c4.driverPointsMax_0x10 + 38.0f;
-    *(float *)&init_pointsMeterFill_8c045334[0x30] =
-        *(float *)&init_pointsMeterFill_8c045334[0x20] - 16.0f;
-    if (*(float *)&init_pointsMeterFill_8c045334[0x30] < 38.0f) {
-        *(float *)&init_pointsMeterFill_8c045334[0x30] = 38.0f;
+    init_pointsMeterFill_8c045334[3].x = init_pointsMeterFill_8c045334[2].x - 16.0f;
+    if (init_pointsMeterFill_8c045334[3].x < 38.0f) {
+        init_pointsMeterFill_8c045334[3].x = 38.0f;
     }
-    njDrawPolygon((NJS_POLYGON_VTX *)init_pointsMeterFill_8c045334, 4, 0);
-    njDrawPolygon((NJS_POLYGON_VTX *)init_pointsMeterTrack_8c045374, 4, 0);
-    njDrawPolygon((NJS_POLYGON_VTX *)init_hudPanel_8c0453b4, 6, 1);
+    njDrawPolygon(init_pointsMeterFill_8c045334, 4, 0);
+    njDrawPolygon(init_pointsMeterTrack_8c045374, 4, 0);
+    njDrawPolygon(init_hudPanel_8c0453b4, 6, 1);
 
     if (var_busState_8c1bb9d0.blinker_0x080 & 2) {
         SpriteDraw_8c014f54(0.0f, 0.0f, -1.21f, &var_busStopTexlist_8c1bc424, 0x25);
@@ -247,10 +222,10 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
     njTranslate(&var_scratchMatrix_8c1bc46c, 320.0f, 436.0f, 0.0f);
     angle = ((Sint32)var_hudState_8c22643c.engineRpm_0x2c * 32768) / 6000;
     njRotateZ(&var_scratchMatrix_8c1bc46c, angle);
-    njCalcPoint(&var_scratchMatrix_8c1bc46c, (NJS_POINT3 *)&init_tachoNeedle_8c045414[0], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[0]);
-    njCalcPoint(&var_scratchMatrix_8c1bc46c, (NJS_POINT3 *)&init_tachoNeedle_8c045414[12], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[1]);
-    njCalcPoint(&var_scratchMatrix_8c1bc46c, (NJS_POINT3 *)&init_tachoNeedle_8c045414[24], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[2]);
-    njDrawPolygon((NJS_POLYGON_VTX *)var_tachoNeedleVerts_8c226478, 3, 0);
+    njCalcPoint(&var_scratchMatrix_8c1bc46c, &init_tachoNeedle_8c045414[0], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[0]);
+    njCalcPoint(&var_scratchMatrix_8c1bc46c, &init_tachoNeedle_8c045414[1], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[1]);
+    njCalcPoint(&var_scratchMatrix_8c1bc46c, &init_tachoNeedle_8c045414[2], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[2]);
+    njDrawPolygon(var_tachoNeedleVerts_8c226478, 3, 0);
 
     speed = (Sint32)((var_busState_8c1bb9d0.speed_0x27c * 108000.0f) / 1000.0f);
     drawSpeedAndTimers_8c01fe84(speed);
@@ -426,7 +401,7 @@ void HudInstall_8c02018c(void) {
     var_hudState_8c22643c.gearLatch_0x34 = 0;
     var_hudState_8c22643c.laneLatch_0x38 = 0;
 
-    var_tachoNeedleVerts_8c226478[0].color = 0xffff0000;
-    var_tachoNeedleVerts_8c226478[1].color = 0xffff0000;
-    var_tachoNeedleVerts_8c226478[2].color = 0xffff0000;
+    var_tachoNeedleVerts_8c226478[0].col = 0xffff0000;
+    var_tachoNeedleVerts_8c226478[1].col = 0xffff0000;
+    var_tachoNeedleVerts_8c226478[2].col = 0xffff0000;
 }
