@@ -175,15 +175,16 @@ STATIC void unmountTask_8c01946a(Task *task, void *state)
     Bool isBusy = FALSE;
     for (drive = 0; drive < 8; drive++) {
         const BACKUPINFO *bupInfo = BupGetInfo_8c014bba(drive);
-        if (bupInfo->Connect) {
-            if (buStat(drive) == BUD_STAT_BUSY) {
-                isBusy = TRUE;
-                continue;
-            }
+        if (!bupInfo->Connect)
+            continue;
 
-            if (bupInfo->Work)
-                BupUnmount_8c014c46(drive);
+        if (buStat(drive) == BUD_STAT_BUSY) {
+            isBusy = TRUE;
+            continue;
         }
+
+        if (bupInfo->Work)
+            BupUnmount_8c014c46(drive);
     }
 
     if (!isBusy) {
