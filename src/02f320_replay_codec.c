@@ -261,10 +261,10 @@ STATIC void extendDict_8c02f740(Sint16 *symbols, Sint16 count, Sint16 parentCode
             if (var_nextCode_8c231bae < 0x1000) {
                 newCode = var_nextCode_8c231bae++;
             } else {
-                newCode = var_lruTail_8c235bb2;
-                if (newCode == parentCode) {
+                if (var_lruTail_8c235bb2 == parentCode) {
                     return;
                 }
+                newCode = var_lruTail_8c235bb2;
                 lruUnlink_8c02f556(newCode);
                 lzwRemoveChild_8c02f6ac(newCode);
             }
