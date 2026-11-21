@@ -420,7 +420,6 @@ TextBox* TxtCreateTextBox_8c0152fc(
     int enable_offset
 )
 {
-    int max_chars;
     int i;
     TextBox *box = syMalloc(sizeof(TextBox));
 
@@ -442,12 +441,13 @@ TextBox* TxtCreateTextBox_8c0152fc(
     box->palette_0x24[1] = ARGB1555(1, 10, 10, 10);
     box->palette_0x24[2] = ARGB1555(1, 15, 15, 15);
     box->palette_0x24[3] = ARGB1555(1, 17, 17, 17);
-    max_chars = 0x28 + (width / GLYPH_ADVANCE_MIN) * (height / GLYPH_HEIGHT);
-    box->tokens_0x2c = syMalloc(max_chars * sizeof(Uint16));
-    box->line_offsets_0x34 = syMalloc(height / GLYPH_HEIGHT * sizeof(Float));
+    box->tokens_0x2c = syMalloc(
+        (box->width_0x0c / GLYPH_ADVANCE_MIN * box->height_0x10 / GLYPH_HEIGHT + 0x28) * sizeof(Uint16)
+    );
+    box->line_offsets_0x34 = syMalloc(box->height_0x10 * sizeof(Float) / GLYPH_HEIGHT);
     box->enable_offset_0x30 = enable_offset;
 
-    for (i = 0; i < max_chars; i++) {
+    for (i = 0; i < box->width_0x0c / GLYPH_ADVANCE_MIN * box->height_0x10 / GLYPH_HEIGHT + 0x28; i++) {
         box->tokens_0x2c[i] = (Uint16) -1;
     }
 
