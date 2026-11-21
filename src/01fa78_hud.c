@@ -103,7 +103,6 @@ STATIC void drawTimeDigits_8c01fa80(int frames, float y, int spriteBase) {
 STATIC void drawHud_8c01fbac(int signalMarkId) {
     Angle angle;
     Sint32 speed;
-    Sint32 units, tens;
 
     if (var_playMode_8c1bb8d0 == PLAY_MODE_DEMO) {
         return;
@@ -126,7 +125,7 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
     case 0:
     case 4:
         if (var_hudState_8c22643c.driveMarkIcon_0x14 != -1
-            && (60 < var_hudState_8c22643c.blinkTimer_0x18
+            && (var_hudState_8c22643c.blinkTimer_0x18 > 60
                 || (var_hudState_8c22643c.blinkTimer_0x18 & 6) != 0)) {
             SpriteDraw_8c014f54(0.0f,
                 0.0f, -1.2f, &var_busStopTexlist_8c1bc424, var_hudState_8c22643c.driveMarkIcon_0x14);
@@ -134,13 +133,13 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
         break;
     case 1:
         if (var_hudState_8c22643c.driveMarkIcon_0x14 != -1
-            && (60 < var_hudState_8c22643c.blinkTimer_0x18
+            && (var_hudState_8c22643c.blinkTimer_0x18 > 60
                 || (var_hudState_8c22643c.blinkTimer_0x18 & 6) != 0)) {
             SpriteDraw_8c014f54(0.0f, 0.0f, -1.2f, &var_busStopTexlist_8c1bc424, 0x1e);
         }
         break;
     case 2:
-        if (60 < var_hudState_8c22643c.blinkTimer_0x18
+        if (var_hudState_8c22643c.blinkTimer_0x18 > 60
             || (var_hudState_8c22643c.blinkTimer_0x18 & 6) != 0) {
             SpriteDraw_8c014f54(0.0f, 0.0f, -1.2f, &var_busStopTexlist_8c1bc424, 0x1f);
         }
@@ -180,33 +179,33 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
         break;
 
     case 1:
-        if (var_hudState_8c22643c.engineRpm_0x2c > 500.0f) {
+        if (var_hudState_8c22643c.engineRpm_0x2c <= 500.0f) {
+            var_hudState_8c22643c.engineRpm_0x2c += 200.0f;
+            if (var_hudState_8c22643c.engineRpm_0x2c > 500.0f) {
+                var_hudState_8c22643c.engineRpm_0x2c = 500.0f;
+            }
+        } else {
             var_hudState_8c22643c.engineRpm_0x2c -= 200.0f;
             if (var_hudState_8c22643c.engineRpm_0x2c >= 500.0f) break;
-            var_hudState_8c22643c.engineRpm_0x2c = 500.0f;
-        } else {
-            var_hudState_8c22643c.engineRpm_0x2c += 200.0f;
-            if (var_hudState_8c22643c.engineRpm_0x2c <= 500.0f) break;
             var_hudState_8c22643c.engineRpm_0x2c = 500.0f;
         }
         break;
 
-    case 2: {
-        float target = var_busState_8c1bb9d0.targetRpm_0x2e8;
-        if (target > 500.0f) {
-            if (target < var_hudState_8c22643c.engineRpm_0x2c) {
-                var_hudState_8c22643c.engineRpm_0x2c -= 200.0f;
-                if (target <= var_hudState_8c22643c.engineRpm_0x2c) break;
-            } else {
-                var_hudState_8c22643c.engineRpm_0x2c += 200.0f;
-                if (var_hudState_8c22643c.engineRpm_0x2c <= target) break;
+    case 2:
+        if (var_busState_8c1bb9d0.targetRpm_0x2e8 <= 500.0f) {
+            var_hudState_8c22643c.engineRpm_0x2c = 500.0f;
+        } else if (var_hudState_8c22643c.engineRpm_0x2c <= var_busState_8c1bb9d0.targetRpm_0x2e8) {
+            var_hudState_8c22643c.engineRpm_0x2c += 200.0f;
+            if (var_hudState_8c22643c.engineRpm_0x2c > var_busState_8c1bb9d0.targetRpm_0x2e8) {
+                var_hudState_8c22643c.engineRpm_0x2c = var_busState_8c1bb9d0.targetRpm_0x2e8;
             }
-            var_hudState_8c22643c.engineRpm_0x2c = target;
-            break;
+        } else {
+            var_hudState_8c22643c.engineRpm_0x2c -= 200.0f;
+            if (var_hudState_8c22643c.engineRpm_0x2c < var_busState_8c1bb9d0.targetRpm_0x2e8) {
+                var_hudState_8c22643c.engineRpm_0x2c = var_busState_8c1bb9d0.targetRpm_0x2e8;
+            }
         }
-        var_hudState_8c22643c.engineRpm_0x2c = 500.0f;
         break;
-    }
 
     default:
         break;
@@ -226,10 +225,8 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
         speed = -speed;
     }
 
-    units = speed % 10;
-    SpriteDraw_8c014f54(320.0f, 420.0f, -1.21f, &var_busStopTexlist_8c1bc424, units);
-    tens = speed / 10;
-    SpriteDraw_8c014f54(308.0f, 420.0f, -1.21f, &var_busStopTexlist_8c1bc424, tens);
+    SpriteDraw_8c014f54(320.0f, 420.0f, -1.21f, &var_busStopTexlist_8c1bc424, speed % 10);
+    SpriteDraw_8c014f54(308.0f, 420.0f, -1.21f, &var_busStopTexlist_8c1bc424, speed / 10);
 
     drawTimeDigits_8c01fa80(var_runState_8c2285c4.scheduleTime_0x14, 402.0f, 10);
     drawTimeDigits_8c01fa80(var_runState_8c2285c4.runClock_0x18, 423.0f, 20);
