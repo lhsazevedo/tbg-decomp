@@ -55,12 +55,6 @@ char *DEBUG_segmentReloadStateNames[] = {
         LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[x])); \
     } while (0)
 
-#define ADVANCE_SEGMENT_RELOAD_STATE(task) \
-    do { \
-        (task)->stage_0x08++; \
-        LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[(task)->stage_0x08])); \
-    } while (0)
-
 /* ====================
  * Type Declarations
  * ====================
@@ -577,18 +571,21 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
             syncSegmentAssets_8c013f78();
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, TileStreamLoad_8c021810, TileStreamRequestUpload_8c02190a, 0, RouteSetLatch_8c014330);
-            ADVANCE_SEGMENT_RELOAD_STATE(task);
+            task->stage_0x08++;
+            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[task->stage_0x08]));
             break;
 
         case SEGMENT_RELOAD_STATE_WAIT:
             if (RouteGetLatch_8c01432a() != 0) {
-                ADVANCE_SEGMENT_RELOAD_STATE(task);
+                task->stage_0x08++;
+                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[task->stage_0x08]));
                 return;
             }
             break;
 
         case SEGMENT_RELOAD_STATE_IDLE:
-            ADVANCE_SEGMENT_RELOAD_STATE(task);
+            task->stage_0x08++;
+            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[task->stage_0x08]));
             return;
 
         case SEGMENT_RELOAD_STATE_DONE:
