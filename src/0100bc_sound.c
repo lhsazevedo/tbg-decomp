@@ -7,7 +7,7 @@
 #include "01fa78_hud.h" /* var_hudState_8c22643c */
 #include <cri_adxf.h>
 #include <string.h>
-#include "includes.h" /* STATIC */
+#include "includes.h" /* STATIC, NM_STATIC */
 #include "serial_debug.h"
 
 /* ====================
@@ -262,13 +262,13 @@ STATIC void createAdxAndMidiHandles_8c01048e()
     createMidiHandles_8c010468();
 }
 
-STATIC Sint32 unusedSectorAlign_8c0104bc(Sint32 fsize)
+NM_STATIC Sint32 unusedSectorAlign_8c0104bc(Sint32 fsize)
 {
     fsize += 2047;
     return (fsize / 2048) * 2048;
 }
 
-STATIC void* unusedReadFile_8c0104d6(char* fname)
+NM_STATIC void* unusedReadFile_8c0104d6(char* fname)
 {
     void* dat;
     Sint32 fsize, nsct;
@@ -639,7 +639,7 @@ void SndStartAdxFadeOut_8c010bae(int handle) {
     }
 }
 
-STATIC void unusedStartAdxCh1FadeIn_8c010c2c(Bool handle) {
+NM_STATIC void unusedStartAdxCh1FadeIn_8c010c2c(Bool handle) {
     if ((var_adxFade_8c157a34.fadeFlags_0x00 & 0xf) == 0
         && handle == 1
         && (var_adxFade_8c157a34.fadeFlags_0x00 & 0xf0) != 0x20)
@@ -718,7 +718,7 @@ void SndStopBgm_8c010d8a() {
     init_adxPlaying_8c03bd80 &= ~SND_ADX_BGM;
 }
 
-STATIC void unusedStopMidiAdx_8c010de6() {
+NM_STATIC void unusedStopMidiAdx_8c010de6() {
     sdMidiStopAll();
     ADXT_Stop(var_adxtHandles_8c0fcd20[0]);
     ADXT_Stop(var_adxtHandles_8c0fcd20[1]);
