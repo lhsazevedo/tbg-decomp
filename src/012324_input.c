@@ -178,6 +178,7 @@ STATIC void inputMenuTask_8c012324(Task *task, void *state)
 STATIC void inputManualTask_8c012504(Task *task, void *state)
 {
     int support;
+    PDS_PERIPHERAL *per;
     int i;
 
     var_resetRequested_8c157a78 = 0;
@@ -185,84 +186,89 @@ STATIC void inputManualTask_8c012504(Task *task, void *state)
 
     support = var_peripheral_8c1ba358->support & BT_CONTROLLER;
     if (
-        !(var_peripheral_8c1ba358->info->type & PDD_DEVTYPE_CONTROLLER) ||
-        (support != BT_CONTROLLER && support != BT_RACING)
+        (var_peripheral_8c1ba358->info->type & PDD_DEVTYPE_CONTROLLER) &&
+        (support == BT_CONTROLLER || support == BT_RACING)
     ) {
+        var_peripherals_8c1ba35c.r = var_peripheral_8c1ba358->r;
+        var_peripherals_8c1ba35c.l = var_peripheral_8c1ba358->l;
+        var_peripherals_8c1ba35c.x1 = var_peripheral_8c1ba358->x1;
+        var_peripherals_8c1ba35c.on = 0;
+        var_peripherals_8c1ba35c.press = 0;
+        var_activeCtrlType_8c157a70 = support;
+
+        switch (support) {
+        case BT_CONTROLLER:
+            LOG_TRACE(("[INPUT] inputManualTask_8c012504: standard controller\n"));
+            for (i = 0; i < 7; i++) {
+                if (var_peripheral_8c1ba358->on & init_btnRemapManual_8c03be80[i].physical_0x00) {
+                    var_peripherals_8c1ba35c.on |= init_btnRemapManual_8c03be80[i].logical_0x04;
+                }
+            }
+            for (i = 0; i < 7; i++) {
+                if (var_peripheral_8c1ba358->press & init_btnRemapManual_8c03be80[i].physical_0x00) {
+                    var_peripherals_8c1ba35c.press |= init_btnRemapManual_8c03be80[i].logical_0x04;
+                }
+            }
+            /* Sega's mandatory soft-reset combo. */
+            if ((var_peripheral_8c1ba358->press & PDD_DGT_ST) &&
+                (var_peripheral_8c1ba358->on & DGT_ABXY) == DGT_ABXY) {
+                LOG_DEBUG(("[INPUT] inputManualTask_8c012504: soft-reset combo held\n"));
+                var_resetRequested_8c157a78 = 1;
+            }
+            break;
+
+        case BT_RACING:
+            LOG_TRACE(("[INPUT] inputManualTask_8c012504: racing wheel\n"));
+            for (i = 0; i < 5; i++) {
+                if (var_peripheral_8c1ba358->on & init_btnRemapWheelManual_8c03bef0[i].physical_0x00) {
+                    var_peripherals_8c1ba35c.on |= init_btnRemapWheelManual_8c03bef0[i].logical_0x04;
+                }
+            }
+            for (i = 0; i < 5; i++) {
+                if (var_peripheral_8c1ba358->press & init_btnRemapWheelManual_8c03bef0[i].physical_0x00) {
+                    var_peripherals_8c1ba35c.press |= init_btnRemapWheelManual_8c03bef0[i].logical_0x04;
+                }
+            }
+            /* Forward/reverse selector: at a standstill with the brake past
+               half, Y becomes the dpad press updateGearSelector_8c0242ce reads --
+               Up to leave reverse, Down to enter it. */
+            if ((var_peripherals_8c1ba35c.press & PDD_DGT_TY) &&
+                var_busState_8c1bb9d0.speed_0x27c == 0.0f &&
+                var_peripherals_8c1ba35c.l > 0x80) {
+                LOG_DEBUG(("[INPUT] inputManualTask_8c012504: gear selector (gear %d)\n", var_busState_8c1bb9d0.gear_0x2f4));
+                if (var_busState_8c1bb9d0.gear_0x2f4 == 5) {
+                    var_peripherals_8c1ba35c.press ^= (PDD_DGT_TY | PDD_DGT_KU);
+                } else if (var_busState_8c1bb9d0.gear_0x2f4 == 0) {
+                    var_peripherals_8c1ba35c.press ^= (PDD_DGT_TY | PDD_DGT_KD);
+                }
+            } else {
+                /* The wheel has no X/Y, so the combo is Start + A + B. */
+                if ((var_peripheral_8c1ba358->press & PDD_DGT_ST) &&
+                    (var_peripheral_8c1ba358->on & (PDD_DGT_TA | PDD_DGT_TB)) ==
+                        (PDD_DGT_TA | PDD_DGT_TB)) {
+                    LOG_DEBUG(("[INPUT] inputManualTask_8c012504: soft-reset combo held (wheel)\n"));
+                    var_resetRequested_8c157a78 = 1;
+                }
+            }
+            break;
+        }
+
+        per = pdGetPeripheral(1);
+        if (per->info->type & PDD_DEVTYPE_VIBRATION) {
+            var_vibport_8c1ba354 = 1;
+        } else {
+            per = pdGetPeripheral(2);
+            if (per->info->type & PDD_DEVTYPE_VIBRATION) {
+                var_vibport_8c1ba354 = 2;
+            } else {
+                var_vibport_8c1ba354 = -1;
+            }
+        }
+    } else {
         LOG_TRACE(("[INPUT] inputManualTask_8c012504: no supported controller on port 0\n"));
         var_peripherals_8c1ba35c = const_peripheralZero_8c033318;
         var_vibport_8c1ba354 = -1;
         var_activeCtrlType_8c157a70 = -1;
-        VmGameUpdateLcd_8c01c910();
-        return;
-    }
-
-    var_peripherals_8c1ba35c.r = var_peripheral_8c1ba358->r;
-    var_peripherals_8c1ba35c.l = var_peripheral_8c1ba358->l;
-    var_peripherals_8c1ba35c.x1 = var_peripheral_8c1ba358->x1;
-    var_peripherals_8c1ba35c.on = 0;
-    var_peripherals_8c1ba35c.press = 0;
-    var_activeCtrlType_8c157a70 = support;
-
-    if (support == BT_CONTROLLER) {
-        LOG_TRACE(("[INPUT] inputManualTask_8c012504: standard controller\n"));
-        for (i = 0; i < 7; i++) {
-            if (var_peripheral_8c1ba358->on & init_btnRemapManual_8c03be80[i].physical_0x00) {
-                var_peripherals_8c1ba35c.on |= init_btnRemapManual_8c03be80[i].logical_0x04;
-            }
-        }
-        for (i = 0; i < 7; i++) {
-            if (var_peripheral_8c1ba358->press & init_btnRemapManual_8c03be80[i].physical_0x00) {
-                var_peripherals_8c1ba35c.press |= init_btnRemapManual_8c03be80[i].logical_0x04;
-            }
-        }
-        /* Sega's mandatory soft-reset combo. */
-        if ((var_peripheral_8c1ba358->press & PDD_DGT_ST) &&
-            (var_peripheral_8c1ba358->on & (PDD_DGT_TA | PDD_DGT_TB | PDD_DGT_TX | PDD_DGT_TY)) ==
-                (PDD_DGT_TA | PDD_DGT_TB | PDD_DGT_TX | PDD_DGT_TY)) {
-            LOG_DEBUG(("[INPUT] inputManualTask_8c012504: soft-reset combo held\n"));
-            var_resetRequested_8c157a78 = 1;
-        }
-    } else if (support == BT_RACING) {
-        LOG_TRACE(("[INPUT] inputManualTask_8c012504: racing wheel\n"));
-        for (i = 0; i < 5; i++) {
-            if (var_peripheral_8c1ba358->on & init_btnRemapWheelManual_8c03bef0[i].physical_0x00) {
-                var_peripherals_8c1ba35c.on |= init_btnRemapWheelManual_8c03bef0[i].logical_0x04;
-            }
-        }
-        for (i = 0; i < 5; i++) {
-            if (var_peripheral_8c1ba358->press & init_btnRemapWheelManual_8c03bef0[i].physical_0x00) {
-                var_peripherals_8c1ba35c.press |= init_btnRemapWheelManual_8c03bef0[i].logical_0x04;
-            }
-        }
-        /* Forward/reverse selector: at a standstill with the brake past
-           half, Y becomes the dpad press updateGearSelector_8c0242ce reads --
-           Up to leave reverse, Down to enter it. */
-        if ((var_peripherals_8c1ba35c.press & PDD_DGT_TY) &&
-            var_busState_8c1bb9d0.speed_0x27c == 0.0f &&
-            var_peripherals_8c1ba35c.l >= 0x81) {
-            LOG_DEBUG(("[INPUT] inputManualTask_8c012504: gear selector (gear %d)\n", var_busState_8c1bb9d0.gear_0x2f4));
-            if (var_busState_8c1bb9d0.gear_0x2f4 == 5) {
-                var_peripherals_8c1ba35c.press ^= (PDD_DGT_TY | PDD_DGT_KU);
-            } else if (var_busState_8c1bb9d0.gear_0x2f4 == 0) {
-                var_peripherals_8c1ba35c.press ^= (PDD_DGT_TY | PDD_DGT_KD);
-            }
-        } else {
-            /* The wheel has no X/Y, so the combo is Start + A + B. */
-            if ((var_peripheral_8c1ba358->press & PDD_DGT_ST) &&
-                (var_peripheral_8c1ba358->on & (PDD_DGT_TA | PDD_DGT_TB)) ==
-                    (PDD_DGT_TA | PDD_DGT_TB)) {
-                LOG_DEBUG(("[INPUT] inputManualTask_8c012504: soft-reset combo held (wheel)\n"));
-                var_resetRequested_8c157a78 = 1;
-            }
-        }
-    }
-
-    if (pdGetPeripheral(1)->info->type & PDD_DEVTYPE_VIBRATION) {
-        var_vibport_8c1ba354 = 1;
-    } else if (pdGetPeripheral(2)->info->type & PDD_DEVTYPE_VIBRATION) {
-        var_vibport_8c1ba354 = 2;
-    } else {
-        var_vibport_8c1ba354 = -1;
     }
 
     VmGameUpdateLcd_8c01c910();
