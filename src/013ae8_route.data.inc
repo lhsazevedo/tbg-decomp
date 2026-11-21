@@ -1116,7 +1116,11 @@ STATIC CourseConfig init_courseOmeDay0_8c03d1ec = {
     /* macHumG0File_0x48 */ "od_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "od_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "o_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "od_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "od_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "od_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "od_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseOmeDay1_8c03d254 = {
@@ -1141,7 +1145,11 @@ STATIC CourseConfig init_courseOmeDay1_8c03d254 = {
     /* macHumG0File_0x48 */ "od_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "od_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "o_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "od_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "od_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "od_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "od_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseOmeDay2_8c03d2bc = {
@@ -1166,7 +1174,11 @@ STATIC CourseConfig init_courseOmeDay2_8c03d2bc = {
     /* macHumG0File_0x48 */ "od_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "od_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "o_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "od_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "od_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "od_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "od_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseOmeEvening0_8c03d324 = {
@@ -1191,7 +1203,11 @@ STATIC CourseConfig init_courseOmeEvening0_8c03d324 = {
     /* macHumG0File_0x48 */ "oe_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "oe_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "o_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "od_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "on_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "od_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "on_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseOmeEvening1_8c03d38c = {
@@ -1216,7 +1232,11 @@ STATIC CourseConfig init_courseOmeEvening1_8c03d38c = {
     /* macHumG0File_0x48 */ "oe_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "oe_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "o_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "od_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "on_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "od_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "on_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseOmeEvening2_8c03d3f4 = {
@@ -1241,7 +1261,11 @@ STATIC CourseConfig init_courseOmeEvening2_8c03d3f4 = {
     /* macHumG0File_0x48 */ "oe_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "oe_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "o_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "od_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "on_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "od_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "on_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseOmeNight0_8c03d45c = {
@@ -1266,7 +1290,11 @@ STATIC CourseConfig init_courseOmeNight0_8c03d45c = {
     /* macHumG0File_0x48 */ "on_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "on_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "o_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "on_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "on_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "on_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "on_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseOmeNight1_8c03d4c4 = {
@@ -1291,7 +1319,11 @@ STATIC CourseConfig init_courseOmeNight1_8c03d4c4 = {
     /* macHumG0File_0x48 */ "on_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "on_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "o_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "on_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "on_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "on_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "on_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseOmeNight2_8c03d52c = {
@@ -1316,7 +1348,11 @@ STATIC CourseConfig init_courseOmeNight2_8c03d52c = {
     /* macHumG0File_0x48 */ "on_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "on_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "o_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "on_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "on_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "on_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "on_shadow_x.dat",
 };
 STATIC Uint8 init_8c03d594[92] = { 0xa8, 0xe9, 0x13, 0x00, 0xe4, 0xf8, 0x13, 0x00, 0xc8, 0x05, 0x14, 0x00, 0xfc, 0x0d, 0x14, 0x00, 0xa2, 0x1c, 0x14, 0x00, 0x98, 0x26, 0x14, 0x00, 0x36, 0x2e, 0x14, 0x00, 0xa8, 0x34, 0x14, 0x00, 0x58, 0x39, 0x14, 0x00, 0x4e, 0x43, 0x14, 0x00, 0x56, 0x4a, 0x14, 0x00, 0xf4, 0x51, 0x14, 0x00, 0xd0, 0x57, 0x14, 0x00, 0x42, 0x5e, 0x14, 0x00, 0x1e, 0x64, 0x14, 0x00, 0x40, 0x6f, 0x14, 0x00, 0x86, 0x74, 0x14, 0x00, 0x58, 0x84, 0x14, 0x00, 0x34, 0x8a, 0x14, 0x00, 0xda, 0x98, 0x14, 0x00, 0x3a, 0xa2, 0x14, 0x00, 0x88, 0xae, 0x14, 0x00, 0x48, 0xc1, 0x14, 0x00 };
 STATIC Uint8 init_8c03d5f0[92] = { 0x60, 0x93, 0x1b, 0x00, 0x9c, 0xa2, 0x1b, 0x00, 0x80, 0xaf, 0x1b, 0x00, 0xb4, 0xb7, 0x1b, 0x00, 0x5a, 0xc6, 0x1b, 0x00, 0x50, 0xd0, 0x1b, 0x00, 0xee, 0xd7, 0x1b, 0x00, 0x60, 0xde, 0x1b, 0x00, 0x10, 0xe3, 0x1b, 0x00, 0x06, 0xed, 0x1b, 0x00, 0x0e, 0xf4, 0x1b, 0x00, 0xac, 0xfb, 0x1b, 0x00, 0x88, 0x01, 0x1c, 0x00, 0xfa, 0x07, 0x1c, 0x00, 0xd6, 0x0d, 0x1c, 0x00, 0xf8, 0x18, 0x1c, 0x00, 0x3e, 0x1e, 0x1c, 0x00, 0x10, 0x2e, 0x1c, 0x00, 0xec, 0x33, 0x1c, 0x00, 0x92, 0x42, 0x1c, 0x00, 0xf2, 0x4b, 0x1c, 0x00, 0x40, 0x58, 0x1c, 0x00, 0x00, 0x6b, 0x1c, 0x00 };
@@ -4560,7 +4596,11 @@ STATIC CourseConfig init_courseShinjukuDay0_8c0406cc = {
     /* macHumG0File_0x48 */ "sd_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sd_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "s_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sd_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseShinjukuDay1_8c040734 = {
@@ -4585,7 +4625,11 @@ STATIC CourseConfig init_courseShinjukuDay1_8c040734 = {
     /* macHumG0File_0x48 */ "sd_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sd_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "s_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sd_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseShinjukuDay2_8c04079c = {
@@ -4610,7 +4654,11 @@ STATIC CourseConfig init_courseShinjukuDay2_8c04079c = {
     /* macHumG0File_0x48 */ "sd_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sd_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "s_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sd_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseShinjukuEvening0_8c040804 = {
@@ -4635,7 +4683,11 @@ STATIC CourseConfig init_courseShinjukuEvening0_8c040804 = {
     /* macHumG0File_0x48 */ "se_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "se_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "s_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sd_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseShinjukuEvening1_8c04086c = {
@@ -4660,7 +4712,11 @@ STATIC CourseConfig init_courseShinjukuEvening1_8c04086c = {
     /* macHumG0File_0x48 */ "se_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "se_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "s_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sd_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseShinjukuEvening2_8c0408d4 = {
@@ -4685,7 +4741,11 @@ STATIC CourseConfig init_courseShinjukuEvening2_8c0408d4 = {
     /* macHumG0File_0x48 */ "se_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "se_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "s_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sd_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseShinjukuNight0_8c04093c = {
@@ -4710,7 +4770,11 @@ STATIC CourseConfig init_courseShinjukuNight0_8c04093c = {
     /* macHumG0File_0x48 */ "sn_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sn_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "s_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sn_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sn_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseShinjukuNight1_8c0409a4 = {
@@ -4735,7 +4799,11 @@ STATIC CourseConfig init_courseShinjukuNight1_8c0409a4 = {
     /* macHumG0File_0x48 */ "sn_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sn_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "s_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sn_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sn_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseShinjukuNight2_8c040a0c = {
@@ -4760,7 +4828,11 @@ STATIC CourseConfig init_courseShinjukuNight2_8c040a0c = {
     /* macHumG0File_0x48 */ "sn_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sn_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "s_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sn_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sn_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 STATIC Uint8 init_8c040a74[64] = { 0x60, 0x8b, 0x14, 0x00, 0xae, 0x97, 0x14, 0x00, 0x8a, 0x9d, 0x14, 0x00, 0x3a, 0xa2, 0x14, 0x00, 0x1e, 0xaf, 0x14, 0x00, 0x98, 0xbc, 0x14, 0x00, 0x8c, 0xd7, 0x14, 0x00, 0x82, 0xe1, 0x14, 0x00, 0xc8, 0xe6, 0x14, 0x00, 0x66, 0xee, 0x14, 0x00, 0x6e, 0xf5, 0x14, 0x00, 0xe4, 0x24, 0x15, 0x00, 0x78, 0x36, 0x15, 0x00, 0x88, 0x44, 0x15, 0x00, 0xaa, 0x4f, 0x15, 0x00, 0xf0, 0x54, 0x15, 0x00 };
 STATIC Uint8 init_8c040ab4[64] = { 0xa0, 0xcb, 0x1b, 0x00, 0xee, 0xd7, 0x1b, 0x00, 0xca, 0xdd, 0x1b, 0x00, 0x7a, 0xe2, 0x1b, 0x00, 0x5e, 0xef, 0x1b, 0x00, 0xd8, 0xfc, 0x1b, 0x00, 0xcc, 0x17, 0x1c, 0x00, 0xc2, 0x21, 0x1c, 0x00, 0x08, 0x27, 0x1c, 0x00, 0xa6, 0x2e, 0x1c, 0x00, 0xae, 0x35, 0x1c, 0x00, 0x24, 0x65, 0x1c, 0x00, 0xb8, 0x76, 0x1c, 0x00, 0xc8, 0x84, 0x1c, 0x00, 0xea, 0x8f, 0x1c, 0x00, 0x30, 0x95, 0x1c, 0x00 };
@@ -5854,7 +5926,11 @@ STATIC CourseConfig init_courseWanganDay0_8c041c48 = {
     /* macHumG0File_0x48 */ "wd_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "wd_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "w_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wd_machi_x.dat", "wd_uv_x.dat", "wd_shadow_x.dat", "wd_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wd_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wd_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseWanganDay1_8c041cb0 = {
@@ -5879,7 +5955,11 @@ STATIC CourseConfig init_courseWanganDay1_8c041cb0 = {
     /* macHumG0File_0x48 */ "wd_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "wd_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "w_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wd_machi_x.dat", "wd_uv_x.dat", "wd_shadow_x.dat", "wd_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wd_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wd_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseWanganDay2_8c041d18 = {
@@ -5904,7 +5984,11 @@ STATIC CourseConfig init_courseWanganDay2_8c041d18 = {
     /* macHumG0File_0x48 */ "wd_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "wd_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "w_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wd_machi_x.dat", "wd_uv_x.dat", "wd_shadow_x.dat", "wd_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wd_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wd_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseWanganEvening0_8c041d80 = {
@@ -5929,7 +6013,11 @@ STATIC CourseConfig init_courseWanganEvening0_8c041d80 = {
     /* macHumG0File_0x48 */ "we_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "we_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "w_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wd_machi_x.dat", "wd_uv_x.dat", "wd_shadow_x.dat", "wd_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wd_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wd_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseWanganEvening1_8c041de8 = {
@@ -5954,7 +6042,11 @@ STATIC CourseConfig init_courseWanganEvening1_8c041de8 = {
     /* macHumG0File_0x48 */ "we_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "we_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "w_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wd_machi_x.dat", "wd_uv_x.dat", "wd_shadow_x.dat", "wd_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wd_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wd_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseWanganEvening2_8c041e50 = {
@@ -5979,7 +6071,11 @@ STATIC CourseConfig init_courseWanganEvening2_8c041e50 = {
     /* macHumG0File_0x48 */ "we_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "we_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "w_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wd_machi_x.dat", "wd_uv_x.dat", "wd_shadow_x.dat", "wd_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wd_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wd_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseWanganNight0_8c041eb8 = {
@@ -6004,7 +6100,11 @@ STATIC CourseConfig init_courseWanganNight0_8c041eb8 = {
     /* macHumG0File_0x48 */ "wn_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "wn_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "w_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wn_machi_x.dat", "wd_uv_x.dat", "wn_shadow_x.dat", "wn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wn_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseWanganNight1_8c041f20 = {
@@ -6029,7 +6129,11 @@ STATIC CourseConfig init_courseWanganNight1_8c041f20 = {
     /* macHumG0File_0x48 */ "wn_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "wn_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "w_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wn_machi_x.dat", "wd_uv_x.dat", "wn_shadow_x.dat", "wn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wn_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_courseWanganNight2_8c041f88 = {
@@ -6054,7 +6158,11 @@ STATIC CourseConfig init_courseWanganNight2_8c041f88 = {
     /* macHumG0File_0x48 */ "wn_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "wn_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "w_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wn_machi_x.dat", "wd_uv_x.dat", "wn_shadow_x.dat", "wn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wn_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wn_shadow_x.dat",
 };
 STATIC char *init_course27Seg0PacFiles[4] = {
     "l_road0.pac",
@@ -6126,7 +6234,11 @@ STATIC CourseConfig init_course27_8c042094 = {
     /* macHumG0File_0x48 */ "op_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "op_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "op_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "od_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "od_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "od_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "od_shadow_x.dat",
 };
 STATIC char *init_course28Seg0PacFiles[4] = {
     "l_road1.pac",
@@ -6198,7 +6310,11 @@ STATIC CourseConfig init_course28_8c0421a0 = {
     /* macHumG0File_0x48 */ "op_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "op_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "op_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "od_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "od_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "od_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "od_shadow_x.dat",
 };
 STATIC char *init_course29Seg0PacFiles[4] = {
     "l_road2.pac",
@@ -6270,7 +6386,11 @@ STATIC CourseConfig init_course29_8c0422ac = {
     /* macHumG0File_0x48 */ "op_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "op_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "op_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "od_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "od_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "od_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "od_shadow_x.dat",
 };
 STATIC char *init_course30Seg0PacFiles[4] = {
     "l_road3.pac",
@@ -6342,7 +6462,11 @@ STATIC CourseConfig init_course30_8c0423b8 = {
     /* macHumG0File_0x48 */ "sp_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sp_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "sp_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sd_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 
 STATIC char *init_course31Seg0PacFiles[4] = {
@@ -6415,7 +6539,11 @@ STATIC CourseConfig init_course31_8c0424c4 = {
     /* macHumG0File_0x48 */ "sp_mac_hum_g1.dat",
     /* macHumM0File_0x4c */ "sp_mac_hum_m1.dat",
     /* macSignalFile_0x50 */ "sp_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sd_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 STATIC char *init_course32Seg0PacFiles[4] = {
     "l_road5.pac",
@@ -6487,7 +6615,11 @@ STATIC CourseConfig init_course32_8c0425d0 = {
     /* macHumG0File_0x48 */ "wp_mac_hum_g1.dat",
     /* macHumM0File_0x4c */ "wp_mac_hum_m1.dat",
     /* macSignalFile_0x50 */ "wp_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wd_machi_x.dat", "wd_uv_x.dat", "wn_shadow_x.dat", "wn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wn_shadow_x.dat",
 };
 STATIC char *init_course33Seg0PacFiles[4] = {
     "l_road6.pac",
@@ -6559,7 +6691,11 @@ STATIC CourseConfig init_course33_8c0426dc = {
     /* macHumG0File_0x48 */ "sp_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sp_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "sp_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sd_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 STATIC char *init_course34Seg0PacFiles[4] = {
     "l_road7.pac",
@@ -6643,7 +6779,11 @@ STATIC CourseConfig init_course34_8c042818 = {
     /* macHumG0File_0x48 */ "wp_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "wp_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "wp_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wd_machi_x.dat", "wd_uv_x.dat", "wn_shadow_x.dat", "wn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wn_shadow_x.dat",
 };
 STATIC Uint8 init_8c042880[10] = { 0x00, 0x01, 0x01, 0x01, 0x04, 0x01, 0x06, 0x01, 0x00, 0x00 };
 STATIC Uint8 init_8c04288a[6] = { 0x00, 0x01, 0x00, 0x00, 0x00, 0x00 };
@@ -6717,7 +6857,11 @@ STATIC CourseConfig init_course35_8c042934 = {
     /* macHumG0File_0x48 */ "wp_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "wp_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "wp_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wd_machi_x.dat", "wd_uv_x.dat", "wn_shadow_x.dat", "wn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wn_shadow_x.dat",
 };
 STATIC Uint8 init_8c04299c[8] = { 0x02, 0x01, 0x04, 0x04, 0x05, 0x04, 0x00, 0x00 };
 STATIC Uint8 init_8c0429a4[4] = { 0x01, 0x04, 0x00, 0x00 };
@@ -6830,7 +6974,11 @@ STATIC CourseConfig init_course36_8c042aec = {
     /* macHumG0File_0x48 */ "sp_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sp_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "sp_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sd_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 STATIC Uint8 init_8c042b54[6] = { 0x06, 0x03, 0x03, 0x04, 0x00, 0x00 };
 STATIC Uint8 init_8c042b5a[4] = { 0x06, 0x03, 0x00, 0x00 };
@@ -6950,7 +7098,11 @@ STATIC CourseConfig init_course37_8c042cc0 = {
     /* macHumG0File_0x48 */ "sp_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sp_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "sp_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sn_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sn_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 STATIC char *init_course38Seg0PacFiles[4] = {
     "d_road0.pac",
@@ -7293,7 +7445,11 @@ STATIC CourseConfig init_course38_8c043190 = {
     /* macHumG0File_0x48 */ "sn_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sn_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "so_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sn_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sn_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_course39_8c0431f8 = {
@@ -7318,7 +7474,11 @@ STATIC CourseConfig init_course39_8c0431f8 = {
     /* macHumG0File_0x48 */ "sd_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sd_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "so_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sd_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_course40_8c043260 = {
@@ -7343,7 +7503,11 @@ STATIC CourseConfig init_course40_8c043260 = {
     /* macHumG0File_0x48 */ "sn_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "sn_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "so_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "sd_road_x.dat", "sn_machi_x.dat", "sd_uv_x.dat", "sn_shadow_x.dat", "sn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "sd_road_x.dat",
+    /* tileLayer1File_0x58 */ "sn_machi_x.dat",
+    /* tileLayer2File_0x5c */ "sd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "sn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "sn_shadow_x.dat",
 };
 STATIC char *init_course41Seg0PacFiles[4] = {
     "d_road3.pac",
@@ -7706,7 +7870,11 @@ STATIC CourseConfig init_course41_8c043760 = {
     /* macHumG0File_0x48 */ "wd_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "wd_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "wo_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wd_machi_x.dat", "wd_uv_x.dat", "wd_shadow_x.dat", "wd_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wd_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wd_shadow_x.dat",
 };
 
 STATIC CourseConfig init_course42_8c0437c8 = {
@@ -7731,7 +7899,11 @@ STATIC CourseConfig init_course42_8c0437c8 = {
     /* macHumG0File_0x48 */ "we_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "we_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "wo_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wd_machi_x.dat", "wd_uv_x.dat", "wd_shadow_x.dat", "wd_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wd_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wd_shadow_x.dat",
 };
 
 STATIC CourseConfig init_course43_8c043830 = {
@@ -7756,7 +7928,11 @@ STATIC CourseConfig init_course43_8c043830 = {
     /* macHumG0File_0x48 */ "wn_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "wn_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "wo_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wn_machi_x.dat", "wd_uv_x.dat", "wn_shadow_x.dat", "wn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wn_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wn_shadow_x.dat",
 };
 
 STATIC CourseConfig init_course44_8c043898 = {
@@ -7781,7 +7957,11 @@ STATIC CourseConfig init_course44_8c043898 = {
     /* macHumG0File_0x48 */ "we_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "we_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "wo_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wd_machi_x.dat", "wd_uv_x.dat", "wd_shadow_x.dat", "wd_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wd_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wd_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wd_shadow_x.dat",
 };
 
 STATIC CourseConfig init_course45_8c043900 = {
@@ -7806,7 +7986,11 @@ STATIC CourseConfig init_course45_8c043900 = {
     /* macHumG0File_0x48 */ "wn_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "wn_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "wo_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "wd_road_x.dat", "wn_machi_x.dat", "wd_uv_x.dat", "wn_shadow_x.dat", "wn_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "wd_road_x.dat",
+    /* tileLayer1File_0x58 */ "wn_machi_x.dat",
+    /* tileLayer2File_0x5c */ "wd_uv_x.dat",
+    /* tileLayer3File_0x60 */ "wn_shadow_x.dat",
+    /* tileLayer4File_0x64 */ "wn_shadow_x.dat",
 };
 STATIC char *init_course46Seg0PacFiles[4] = {
     "d_road8.pac",
@@ -8007,7 +8191,11 @@ STATIC CourseConfig init_course46_8c043bd4 = {
     /* macHumG0File_0x48 */ "od_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "od_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "oo_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "od_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "od_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "od_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "od_shadow_x.dat",
 };
 
 STATIC CourseConfig init_course47_8c043c3c = {
@@ -8032,7 +8220,11 @@ STATIC CourseConfig init_course47_8c043c3c = {
     /* macHumG0File_0x48 */ "oe_mac_hum_g0.dat",
     /* macHumM0File_0x4c */ "oe_mac_hum_m0.dat",
     /* macSignalFile_0x50 */ "oo_mac_signal.dat",
-    /* tileLayerFiles_0x54 */ { "od_road_x.dat", "od_machi_x.dat", "od_uv1_x.dat", "od_uv2_x.dat", "on_shadow_x.dat" },
+    /* tileLayer0File_0x54 */ "od_road_x.dat",
+    /* tileLayer1File_0x58 */ "od_machi_x.dat",
+    /* tileLayer2File_0x5c */ "od_uv1_x.dat",
+    /* tileLayer3File_0x60 */ "od_uv2_x.dat",
+    /* tileLayer4File_0x64 */ "on_shadow_x.dat",
 };
 
 /* Per-course config, indexed by courseId (var_currentCourse_8c1bb868.courseId_0x00).

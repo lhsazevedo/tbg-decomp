@@ -464,11 +464,11 @@ STATIC void requestCourseAssets_8c014088(void)
     AsqRequestDat_8c011182(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->macHumG0File_0x48, &var_currentCourse_8c1bb868.macHumG0_0x30);
     AsqRequestDat_8c011182(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->macHumM0File_0x4c, &var_currentCourse_8c1bb868.macHumM0_0x34);
     AsqRequestDat_8c011182(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->macSignalFile_0x50, &var_currentCourse_8c1bb868.macSignal_0x38);
-    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayerFiles_0x54[0], &var_currentCourse_8c1bb868.tileLayers_0x3c[0], 0);
-    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayerFiles_0x54[1], &var_currentCourse_8c1bb868.tileLayers_0x3c[1], 0);
-    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayerFiles_0x54[2], &var_currentCourse_8c1bb868.tileLayers_0x3c[2], 0);
-    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayerFiles_0x54[3], &var_currentCourse_8c1bb868.tileLayers_0x3c[3], 0);
-    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayerFiles_0x54[4], &var_currentCourse_8c1bb868.tileLayers_0x3c[4], 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayer0File_0x54, &var_currentCourse_8c1bb868.tileLayers_0x3c[0], 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayer1File_0x58, &var_currentCourse_8c1bb868.tileLayers_0x3c[1], 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayer2File_0x5c, &var_currentCourse_8c1bb868.tileLayers_0x3c[2], 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayer3File_0x60, &var_currentCourse_8c1bb868.tileLayers_0x3c[3], 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayer4File_0x64, &var_currentCourse_8c1bb868.tileLayers_0x3c[4], 0);
 
     requestVehicleAssets_8c013ae8();
     var_routeModels_8c1bc3ec = AsqRequestModels_8c012030(var_commonDir_8c18ad6c, init_signalModelFiles_8c0440dc, 0x10);

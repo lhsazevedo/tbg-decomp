@@ -163,7 +163,11 @@ typedef struct {
     char *macHumG0File_0x48;
     char *macHumM0File_0x4c;
     char *macSignalFile_0x50;
-    char *tileLayerFiles_0x54[5];
+    char *tileLayer0File_0x54;
+    char *tileLayer1File_0x58;
+    char *tileLayer2File_0x5c;
+    char *tileLayer3File_0x60;
+    char *tileLayer4File_0x64;
 } CourseConfig;
 
 extern CourseConfig *var_currentCourseConfig_8c18ad18;
