@@ -44,8 +44,8 @@ STATIC void drawTileGridMirror_8c021ec4(int width, int height);
 /* Layers 0, 2 and 3 use the Easy light model, layer 1 Simple. */
 STATIC void drawTileGrid_8c021b9c(int width, int height)
 {
-    int colStart, colEnd, rowStart, rowEnd;
-    int row, col, flatIndex;
+    int colStart, colEnd, row, rowEnd;
+    int col, flatIndex;
 
     colStart = (int)var_busState_8c1bb9d0.posX_0x2fc / 150 - var_tileDrawRadius_8c226508;
     colEnd = colStart + var_tileDrawSpan_8c226504;
@@ -56,10 +56,10 @@ STATIC void drawTileGrid_8c021b9c(int width, int height)
         colEnd = width - 1;
     }
 
-    rowStart = (int)var_busState_8c1bb9d0.posZ_0x304 / 150 - var_tileDrawRadius_8c226508;
-    rowEnd = rowStart + var_tileDrawSpan_8c226504;
-    if (rowStart < 0) {
-        rowStart = 0;
+    row = (int)var_busState_8c1bb9d0.posZ_0x304 / 150 - var_tileDrawRadius_8c226508;
+    rowEnd = row + var_tileDrawSpan_8c226504;
+    if (row < 0) {
+        row = 0;
     }
     if (rowEnd >= height) {
         rowEnd = height - 1;
@@ -67,7 +67,7 @@ STATIC void drawTileGrid_8c021b9c(int width, int height)
 
     njControl3D(NJD_CONTROL_3D_MODEL_CLIP | NJD_CONTROL_3D_SHADOW | NJD_CONTROL_3D_TRANS_MODIFIER);
 
-    for (row = rowStart; row <= rowEnd; row++) {
+    for (; row <= rowEnd; row++) {
         for (col = colStart; col <= colEnd; col++) {
             flatIndex = row * width + col;
 
