@@ -298,6 +298,19 @@ return new class extends TestCase {
         );
     }
 
+    public function test_case2_loopRightOnLowerRowWrapsToFirstLowerSlot()
+    {
+        $this->runSelectTest(
+            slots: [
+                0, 4, 0, 4,
+                0, 4, 0, 0, 3,
+            ],
+            initialSlot: 8,
+            expectedSlot: 5,
+            press: PDD_DGT_KR
+        );
+    }
+
     public function test_case2_moveLeftOnLowerRow()
     {
         $this->runSelectTest(

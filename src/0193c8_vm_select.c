@@ -479,7 +479,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                     }
                     else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
                         do {
-                            if (++slot > 8) slot = 8;
+                            if (++slot > 8) slot = 4;
                         } while (!var_vmuStatus_8c226048[slot]);
                     }
                     else if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
