@@ -227,8 +227,7 @@ STATIC void drawInteger_8c016e6c(int value, float x, float y)
 
 STATIC unsigned int getWeekDayIndex_8c016ed2()
 {
-    unsigned int r = var_progress_8c1ba1cc.days_0x00 + 1;
-    return r % 7;
+    return (var_progress_8c1ba1cc.days_0x00 + 1) % 7u;
 }
 
 void CourseMenuDrawDateAndExp_8c016ee6()
