@@ -142,14 +142,16 @@ void *TrafficPathScanFirst_8c02f0c8(
 {
     PathRecord *seg = firstRecord;
     float remaining = startProgress;
-    float traveled;
     float *cursor;
     float *p;
     float x, z;
     Task *t;
     TrafficEntry *candidateEntry;
 
-    while (seg->length_0x00 <= remaining) {
+    for (;;) {
+        if (seg->length_0x00 > remaining) {
+            break;
+        }
         remaining -= seg->length_0x00;
         seg++;
         if (seg->length_0x00 == 0.0f) {
@@ -159,36 +161,41 @@ void *TrafficPathScanFirst_8c02f0c8(
     }
 
     cursor = var_samples_8c228b48;
-    for (traveled = startProgress; traveled < startProgress + window; traveled += 5.0f) {
-        while (seg != (PathRecord *)-1 && seg->length_0x00 <= remaining) {
+    window += startProgress;
+    for (; startProgress < window; startProgress += 5.0f) {
+        for (;;) {
+            if (seg->length_0x00 > remaining) {
+                break;
+            }
             remaining -= seg->length_0x00;
             seg++;
             if (seg->length_0x00 == 0.0f) {
                 blockIndex++;
                 seg = entry->pathBlocks_0x304[blockIndex];
+                if (seg == (PathRecord *)-1) {
+                    goto scanned;
+                }
             }
         }
-        if (seg == (PathRecord *)-1) {
-            break;
-        }
 
-        cursor[0] = remaining * seg->dirX_0x0c + seg->x_0x04;
-        cursor[1] = remaining * seg->dirZ_0x10 + seg->z_0x08;
-        cursor += 2;
+        *cursor++ = remaining * seg->dirX_0x0c + seg->x_0x04;
+        *cursor++ = remaining * seg->dirZ_0x10 + seg->z_0x08;
         remaining += 5.0f;
     }
 
+scanned:
     if (cursor != var_samples_8c228b48) {
         var_sampleEnd_8c228ba0 = cursor;
-        for (p = var_samples_8c228b48; p < cursor; p += 2) {
-            x = p[0];
-            z = p[1];
+        p = var_samples_8c228b48;
+        while (p < cursor) {
+            x = *p++;
+            z = *p++;
 
             if ((fabsf(var_busState_8c1bb9d0.posX_0x0f4 - x) < 2.5f &&
                  fabsf(var_busState_8c1bb9d0.posZ_0x0fc - z) < 2.5f) ||
                 (fabsf(var_busState_8c1bb9d0.posHistory_0x100[0].x - x) < 2.5f &&
                  fabsf(var_busState_8c1bb9d0.posHistory_0x100[0].z - z) < 2.5f)) {
-                var_sampleCursor_8c228b9c = p + 2;
+                var_sampleCursor_8c228b9c = p;
                 return var_playerBus_8c1bbd9c;
             }
 
@@ -197,7 +204,7 @@ void *TrafficPathScanFirst_8c02f0c8(
                     candidateEntry = t->state;
                     if (fabsf(candidateEntry->posX_0xf4 - x) < 2.5f &&
                         fabsf(candidateEntry->posZ_0xfc - z) < 2.5f) {
-                        var_sampleCursor_8c228b9c = p + 2;
+                        var_sampleCursor_8c228b9c = p;
                         return candidateEntry;
                     }
                 }
