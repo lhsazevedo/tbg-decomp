@@ -27,6 +27,12 @@
  * ====================
  */
 
+/* The crossing lamp model and its 16 grandchildren. */
+typedef struct {
+    NJS_OBJECT *root;
+    NJS_OBJECT *lamps[16];
+} FumiLampNodes;
+
 /* Tables end with an all-zero entry. */
 typedef struct {
     float x_0x00;
@@ -203,8 +209,7 @@ STATIC void *var_fumiTrainModel_8c228424;
 STATIC void *var_fumiTrainTexlist_8c228428;
 STATIC void *var_fumiTrainMotionA_8c22842c;
 STATIC void *var_fumiTrainMotionB_8c228430;
-/* The lamp model and its 16 grandchildren. */
-STATIC NJS_OBJECT *var_fumiLampNodes_8c228434[17];
+STATIC FumiLampNodes var_fumiLampNodes_8c228434;
 
 /* ====================
  * Initialized Globals
@@ -1795,86 +1800,106 @@ STATIC void rowMaterialModelTask_8c02a27c(void *task, RowTaskState *state)
     RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawRowMaterialModel_8c02a206, (int)state);
     RenderQueueDraw_8c0223ea(RENDER_LAYER_MIRROR, drawRowMaterialModel_8c02a206, (int)state);
 }
-/* nodes[1..8] and [9..16]: the children of nodes[0]'s first two children. */
-STATIC void resolveObjectGrandchildren_8c02a322(NJS_OBJECT **nodes)
+/* lamps[0..7] and [8..15]: the children of the root's first two children. */
+STATIC void resolveObjectGrandchildren_8c02a322(FumiLampNodes *nodes)
 {
     NJS_OBJECT *node;
-    int i;
 
-    node = nodes[0]->child->child;
-    nodes[1] = node;
-    for (i = 2; i <= 8; i++) {
-        node = node->sibling;
-        nodes[i] = node;
-    }
+    node = nodes->root->child->child;
+    nodes->lamps[0] = node;
+    node = node->sibling;
+    nodes->lamps[1] = node;
+    node = node->sibling;
+    nodes->lamps[2] = node;
+    node = node->sibling;
+    nodes->lamps[3] = node;
+    node = node->sibling;
+    nodes->lamps[4] = node;
+    node = node->sibling;
+    nodes->lamps[5] = node;
+    node = node->sibling;
+    nodes->lamps[6] = node;
+    node = node->sibling;
+    nodes->lamps[7] = node;
 
-    node = nodes[0]->child->sibling->child;
-    nodes[9] = node;
-    for (i = 10; i <= 16; i++) {
-        node = node->sibling;
-        nodes[i] = node;
-    }
+    node = nodes->root->child->sibling->child;
+    nodes->lamps[8] = node;
+    node = node->sibling;
+    nodes->lamps[9] = node;
+    node = node->sibling;
+    nodes->lamps[10] = node;
+    node = node->sibling;
+    nodes->lamps[11] = node;
+    node = node->sibling;
+    nodes->lamps[12] = node;
+    node = node->sibling;
+    nodes->lamps[13] = node;
+    node = node->sibling;
+    nodes->lamps[14] = node;
+    node = node->sibling;
+    nodes->lamps[15] = node;
 }
 /* Never called in the original. */
-STATIC void setGrandchildEvalFlags_8c02a370(NJS_OBJECT **nodes, char selector)
+NM_STATIC void setGrandchildEvalFlags_8c02a370(FumiLampNodes *nodes, Uint8 selector)
 {
     switch (selector) {
     case 0:
-        nodes[1]->evalflags = 0x37;
-        nodes[2]->evalflags = 0x37;
-        nodes[3]->evalflags = 0x3f;
-        nodes[4]->evalflags = 0x3f;
-        nodes[5]->evalflags = 0x3f;
-        nodes[6]->evalflags = 0x3f;
-        nodes[7]->evalflags = 0x3f;
-        nodes[8]->evalflags = 0x3f;
-        nodes[9]->evalflags = 0x37;
-        nodes[10]->evalflags = 0x37;
-        nodes[11]->evalflags = 0x3f;
-        nodes[12]->evalflags = 0x3f;
-        nodes[13]->evalflags = 0x3f;
-        nodes[14]->evalflags = 0x3f;
-        nodes[15]->evalflags = 0x3f;
+        nodes->lamps[0]->evalflags = 0x37;
+        nodes->lamps[1]->evalflags = 0x37;
+        nodes->lamps[2]->evalflags = 0x3f;
+        nodes->lamps[3]->evalflags = 0x3f;
+        nodes->lamps[4]->evalflags = 0x3f;
+        nodes->lamps[5]->evalflags = 0x3f;
+        nodes->lamps[6]->evalflags = 0x3f;
+        nodes->lamps[7]->evalflags = 0x3f;
+        nodes->lamps[8]->evalflags = 0x37;
+        nodes->lamps[9]->evalflags = 0x37;
+        nodes->lamps[10]->evalflags = 0x3f;
+        nodes->lamps[11]->evalflags = 0x3f;
+        nodes->lamps[12]->evalflags = 0x3f;
+        nodes->lamps[13]->evalflags = 0x3f;
+        nodes->lamps[14]->evalflags = 0x3f;
+        nodes->lamps[15]->evalflags = 0x3f;
         break;
     case 1:
-        nodes[1]->evalflags = 0x3f;
-        nodes[2]->evalflags = 0x3f;
-        nodes[3]->evalflags = 0x37;
-        nodes[4]->evalflags = 0x37;
-        nodes[5]->evalflags = 0x3f;
-        nodes[6]->evalflags = 0x3f;
-        nodes[7]->evalflags = 0x3f;
-        nodes[8]->evalflags = 0x37;
-        nodes[9]->evalflags = 0x3f;
-        nodes[10]->evalflags = 0x3f;
-        nodes[11]->evalflags = 0x37;
-        nodes[12]->evalflags = 0x37;
-        nodes[13]->evalflags = 0x3f;
-        nodes[14]->evalflags = 0x3f;
-        nodes[15]->evalflags = 0x3f;
-        nodes[16]->evalflags = 0x37;
-        return;
+        nodes->lamps[0]->evalflags = 0x3f;
+        nodes->lamps[1]->evalflags = 0x3f;
+        nodes->lamps[2]->evalflags = 0x37;
+        nodes->lamps[3]->evalflags = 0x37;
+        nodes->lamps[4]->evalflags = 0x3f;
+        nodes->lamps[5]->evalflags = 0x3f;
+        nodes->lamps[6]->evalflags = 0x3f;
+        nodes->lamps[7]->evalflags = 0x37;
+        nodes->lamps[8]->evalflags = 0x3f;
+        nodes->lamps[9]->evalflags = 0x3f;
+        nodes->lamps[10]->evalflags = 0x37;
+        nodes->lamps[11]->evalflags = 0x37;
+        nodes->lamps[12]->evalflags = 0x3f;
+        nodes->lamps[13]->evalflags = 0x3f;
+        nodes->lamps[14]->evalflags = 0x3f;
+        nodes->lamps[15]->evalflags = 0x37;
+        break;
     case 2:
-        nodes[1]->evalflags = 0x3f;
-        nodes[2]->evalflags = 0x3f;
-        nodes[3]->evalflags = 0x3f;
-        nodes[4]->evalflags = 0x3f;
-        nodes[5]->evalflags = 0x37;
-        nodes[6]->evalflags = 0x37;
-        nodes[7]->evalflags = 0x37;
-        nodes[8]->evalflags = 0x3f;
-        nodes[9]->evalflags = 0x3f;
-        nodes[10]->evalflags = 0x3f;
-        nodes[11]->evalflags = 0x3f;
-        nodes[12]->evalflags = 0x3f;
-        nodes[13]->evalflags = 0x37;
-        nodes[14]->evalflags = 0x37;
-        nodes[15]->evalflags = 0x37;
+        nodes->lamps[0]->evalflags = 0x3f;
+        nodes->lamps[1]->evalflags = 0x3f;
+        nodes->lamps[2]->evalflags = 0x3f;
+        nodes->lamps[3]->evalflags = 0x3f;
+        nodes->lamps[4]->evalflags = 0x37;
+        nodes->lamps[5]->evalflags = 0x37;
+        nodes->lamps[6]->evalflags = 0x37;
+        nodes->lamps[7]->evalflags = 0x3f;
+        nodes->lamps[8]->evalflags = 0x3f;
+        nodes->lamps[9]->evalflags = 0x3f;
+        nodes->lamps[10]->evalflags = 0x3f;
+        nodes->lamps[11]->evalflags = 0x3f;
+        nodes->lamps[12]->evalflags = 0x37;
+        nodes->lamps[13]->evalflags = 0x37;
+        nodes->lamps[14]->evalflags = 0x37;
+        nodes->lamps[15]->evalflags = 0x3f;
         break;
     default:
-        return;
+        break;
     }
-    nodes[16]->evalflags = 0x3f;
 }
 STATIC void drawFumiCrossing_8c02a47c(int state)
 {
@@ -2029,8 +2054,8 @@ void ObjectsInstall_8c02a6ac(void)
             chosen = (AsqGetRandomInRangeA_8c012178(2) == 0) ? var_fumiTrainMotionB_8c228430 : var_fumiTrainMotionA_8c22842c;
             state->dat_0x48 = chosen;
             state->trainFrameLimit_0x64 = (float)*(Uint32 *)((Uint8 *)chosen + 4) - 1.0f;
-            var_fumiLampNodes_8c228434[0] = (NJS_OBJECT *)var_fumiLampModel_8c22841c;
-            resolveObjectGrandchildren_8c02a322(var_fumiLampNodes_8c228434);
+            var_fumiLampNodes_8c228434.root = (NJS_OBJECT *)var_fumiLampModel_8c22841c;
+            resolveObjectGrandchildren_8c02a322(&var_fumiLampNodes_8c228434);
         }
 
         rowIndex++;
