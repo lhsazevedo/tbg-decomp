@@ -108,13 +108,11 @@ STATIC Uint8 init_variantBodyType_8c04622c[] = {
 void TrafficResolvePathBlocks_8c026710(TrafficEntry *entry, Uint16 *script)
 {
     PathRecord **out;
-    Uint16 *ip;
 
     out = entry->pathBlocks_0x304;
-    for (ip = (Uint16 *)((Uint8 *)script + 2); *ip != 9; ip += init_scriptOpWords_8c0460bc[*ip]) {
-        if (*ip == 1) {
-            *out = var_cpuPathBlocks_8c227e1c[ip[1]];
-            out++;
+    for (script++; *script != 9; script += init_scriptOpWords_8c0460bc[*script]) {
+        if (*script == 1) {
+            *out++ = var_cpuPathBlocks_8c227e1c[script[1]];
         }
     }
     *out = (PathRecord *)-1;
