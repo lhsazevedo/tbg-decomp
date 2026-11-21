@@ -193,27 +193,23 @@ void FileSelectFreeBuffers_8c0187d0(void)
 
 /* save is a PlayerProgress read as int[]: save[0] is days_0x00, save + 0x11
  * the courses_0x44 records, save[0x24] exp_0x90. */
-int FileSelectIsSaveValid_8c018804(int *save)
+int FileSelectIsSaveValid_8c018804(PlayerProgress *save)
 {
-    unsigned char *base;
-    unsigned char *rec;
-    int i;
+    CourseProgress *rec;
 
-    if (0 < save[0] && save[0] < 0x1f) {
-        base = (unsigned char *)(save + 0x11);
-        for (i = 0; i < 9; i++) {
-            rec = base + i * 8;
-            if (rec[0] > 1) return 0;
-            if (rec[1] > 1) return 0;
-            if (rec[2] > 1) return 0;
-            if (rec[3] > 3) return 0;
-            if (rec[4] > 3) return 0;
-        }
-        if (save[0x24] <= 99999) {
-            return 1;
+    if (save->days_0x00 < 1 || save->days_0x00 > 30) {
+        return 0;
+    }
+    for (rec = &save->courses_0x44[0]; rec < &save->courses_0x44[9]; rec++) {
+        if (rec->unlocked_0x00 > 1 || rec->new_0x01 > 1 || rec->everPlayed_0x02 > 1
+            || rec->storyAward_0x03 > 3 || rec->freeRunAward_0x04 > 3) {
+            return 0;
         }
     }
-    return 0;
+    if (save->exp_0x90 > 99999) {
+        return 0;
+    }
+    return 1;
 }
 
 void FileSelectResetSettingDefaults_8c018862(void)
@@ -482,7 +478,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             VmGameSetLcdAnim_8c01c8fc(0);
             var_saveBufCursor_8c225fe0 = var_saveBuf_8c1ba2e0;
             for (i = 0; i < var_loadedSaveCount_8c22600c; i++) {
-                if (!FileSelectIsSaveValid_8c018804((int *)var_saveBufCursor_8c225fe0)) {
+                if (!FileSelectIsSaveValid_8c018804(var_saveBufCursor_8c225fe0)) {
                     LOG_WARN(("[FILE_SELECT] fileSelectTask_8c018e7e: save %d failed validation\n", i));
                     FileSelectFreeBuffers_8c0187d0();
                     MessageBoxSetText_8c02aefc(MSG_LOAD_FAIL);

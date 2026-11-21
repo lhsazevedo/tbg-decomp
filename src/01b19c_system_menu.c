@@ -307,7 +307,7 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
             if (buGetLastError(var_selectedVm_8c1ba34c) == 0) {
                 buAnalyzeBackupFileImage(&var_backupFileHeader_8c1ba2e4, var_saveBuf_8c1ba2e0);
                 njMemCopy(&var_progress_8c1ba1cc, var_backupFileHeader_8c1ba2e4.save_data, 0xe8);
-                if (FileSelectIsSaveValid_8c018804((int *)&var_progress_8c1ba1cc) != 0) {
+                if (FileSelectIsSaveValid_8c018804(&var_progress_8c1ba1cc) != 0) {
                     SystemMenuApplyLoadedProgress_8c01b19c();
                     FileSelectApplySoundSettings_8c0189fc();
                     MessageBoxSetText_8c02aefc(MSG_LOAD_DONE);

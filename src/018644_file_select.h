@@ -3,9 +3,10 @@
 #define _018644_FILE_SELECT_H
 
 #include "014a9c_tasks.h"
+#include "1ba1c8_globals.h" /* PlayerProgress */
 
 void FileSelectFreeBuffers_8c0187d0(void);
-int FileSelectIsSaveValid_8c018804(int *save);
+int FileSelectIsSaveValid_8c018804(PlayerProgress *save);
 void FileSelectResetSettingDefaults_8c018862(void);
 void FileSelectResetKeyConfigDefaults_8c0188bc(void);
 void FileSelectResetSoundDefaults_8c0188dc(void);
