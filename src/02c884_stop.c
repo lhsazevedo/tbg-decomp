@@ -63,6 +63,14 @@ STATIC int var_currentStopHeading_8c2288fc;
 STATIC NJS_POINT3 var_nextStopPoint_8c228900;
 
 STATIC StopAreaRecord *var_nextStopArea_8c22890c;
+
+/* ====================
+ * Forward Declarations
+ * ====================
+ */
+
+STATIC void advanceStopSegment_8c02ccae(void);
+
 /* ====================
  * Functions
  * ====================
@@ -81,58 +89,6 @@ STATIC void resetStopState_8c02c884(void)
     var_passengerSprite_8c2288d8.sy = 0.014f;
     var_passengerSprite_8c2288d8.ang = 0;
     var_passengerSprite_8c2288d8.tanim = init_pedestrianTexAnims_8c04623c;
-}
-
-CourseSegment *StopGetSegment_8c02cd6a(int segmentIndex)
-{
-    return &var_currentCourseConfig_8c18ad18->segments_0x08[segmentIndex];
-}
-
-STATIC void advanceStopSegment_8c02ccae(void)
-{
-    var_prevStopSegment_8c22870c++;
-    var_runState_8c2285c4.scheduleTime_0x14 = ((int *)var_currentCourseConfig_8c18ad18->ukn_0x0c)[var_prevStopSegment_8c22870c];
-}
-
-StopAreaRecord *StopGetArea_8c02cd7a(int segmentIndex)
-{
-    CourseSegment *seg = StopGetSegment_8c02cd6a(segmentIndex);
-    return *(StopAreaRecord **)((char *)var_currentCourse_8c1bb868.lineBus_0x08 + seg->stopAreaId_0x02 * 8);
-}
-
-void StopAdvance_8c02ccc6(void)
-{
-    StopAreaRecord *rec;
-    int seg;
-    int angle;
-
-    var_currentSegment_8c228708 = var_nextStopSegment_8c228710;
-    rec = StopGetArea_8c02cd7a(var_nextStopSegment_8c228710);
-    var_currentStopHeading_8c2288fc = (int)(njArcTan2(rec->dx_0x0c, rec->dz_0x10) + 0x8000) & 0xffff;
-
-    seg = var_currentSegment_8c228708;
-    do {
-        seg++;
-        var_nextStopSegment_8c228710 = seg;
-    } while (var_segmentHasStop_8c2286a4[seg] == 0);
-
-    rec = StopGetArea_8c02cd7a(var_nextStopSegment_8c228710);
-    var_nextStopPoint_8c228900.x = rec->x_0x04;
-    var_nextStopPoint_8c228900.z = rec->z_0x08;
-    angle = njArcTan2(rec->dx_0x0c, rec->dz_0x10) + 0x8000;
-    var_nextStopHeading_8c228714 = angle;
-    if ((angle & 0x8000) != 0) {
-        var_nextStopHeading_8c228714 = angle | 0xffff0000;
-    }
-}
-
-void StopUninstallGroup_8c02ca96(void)
-{
-    if (var_stopTaskGroup_8c2288f8 != (void *)-1) {
-        TaskUninstallGroup_8c014ab4((Task *)var_stopTaskGroup_8c2288f8);
-        syFree(var_stopTaskGroup_8c2288f8);
-        var_stopTaskGroup_8c2288f8 = (void *)-1;
-    }
 }
 
 /* A candidate is only offered if its destination segment has a stop. Ome
@@ -219,6 +175,15 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
     syFree(candidates);
 }
 
+void StopUninstallGroup_8c02ca96(void)
+{
+    if (var_stopTaskGroup_8c2288f8 != (void *)-1) {
+        TaskUninstallGroup_8c014ab4((Task *)var_stopTaskGroup_8c2288f8);
+        syFree(var_stopTaskGroup_8c2288f8);
+        var_stopTaskGroup_8c2288f8 = (void *)-1;
+    }
+}
+
 /* Story-event segments and type-2 segments always get a stop; random
  * non-type-3 segments are added up to the course's stop count. */
 void StopSetup_8c02caba(void)
@@ -299,6 +264,49 @@ void StopSetup_8c02caba(void)
     } else {
         var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.scheduleTime_0x14 - 0x1c2;
     }
+}
+
+STATIC void advanceStopSegment_8c02ccae(void)
+{
+    var_prevStopSegment_8c22870c++;
+    var_runState_8c2285c4.scheduleTime_0x14 = ((int *)var_currentCourseConfig_8c18ad18->ukn_0x0c)[var_prevStopSegment_8c22870c];
+}
+
+void StopAdvance_8c02ccc6(void)
+{
+    StopAreaRecord *rec;
+    int seg;
+    int angle;
+
+    var_currentSegment_8c228708 = var_nextStopSegment_8c228710;
+    rec = StopGetArea_8c02cd7a(var_nextStopSegment_8c228710);
+    var_currentStopHeading_8c2288fc = (int)(njArcTan2(rec->dx_0x0c, rec->dz_0x10) + 0x8000) & 0xffff;
+
+    seg = var_currentSegment_8c228708;
+    do {
+        seg++;
+        var_nextStopSegment_8c228710 = seg;
+    } while (var_segmentHasStop_8c2286a4[seg] == 0);
+
+    rec = StopGetArea_8c02cd7a(var_nextStopSegment_8c228710);
+    var_nextStopPoint_8c228900.x = rec->x_0x04;
+    var_nextStopPoint_8c228900.z = rec->z_0x08;
+    angle = njArcTan2(rec->dx_0x0c, rec->dz_0x10) + 0x8000;
+    var_nextStopHeading_8c228714 = angle;
+    if ((angle & 0x8000) != 0) {
+        var_nextStopHeading_8c228714 = angle | 0xffff0000;
+    }
+}
+
+CourseSegment *StopGetSegment_8c02cd6a(int segmentIndex)
+{
+    return &var_currentCourseConfig_8c18ad18->segments_0x08[segmentIndex];
+}
+
+StopAreaRecord *StopGetArea_8c02cd7a(int segmentIndex)
+{
+    CourseSegment *seg = StopGetSegment_8c02cd6a(segmentIndex);
+    return *(StopAreaRecord **)((char *)var_currentCourse_8c1bb868.lineBus_0x08 + seg->stopAreaId_0x02 * 8);
 }
 
 STATIC void drawStopMarker_8c02cd92(int arg0)
