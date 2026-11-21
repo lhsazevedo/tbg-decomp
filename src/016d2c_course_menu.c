@@ -912,9 +912,8 @@ STATIC void freeRunMenuTask_8c017ada(Task * task, void *state)
 /* Also snaps the cursor onto the current button. */
 STATIC void refreshCourseGrid_8c017d54(void)
 {
-    int enabled;
     int row;
-    int game_mode = var_gameMode_8c1bb8fc;
+    int col;
 
     var_menuState_8c1bc7a8.cursorVisible_0x48 = 1;
 
@@ -922,20 +921,25 @@ STATIC void refreshCourseGrid_8c017d54(void)
 
     var_menuState_8c1bc7a8.pos.cursor.cursor_0x20 = var_menuState_8c1bc7a8.pos.cursor.cursorTarget_0x28;
 
-    // PROFILE FILE and ALBUM are story-mode only
-    enabled = game_mode == 0 ? 1 : 0;
-    init_courseMenuButtons_8c04442c[1][0].enabled_0x00 = enabled;
-    init_courseMenuButtons_8c04442c[1][1].enabled_0x00 = enabled;
-
-    /* Free run lights a course by new_0x01 rather than unlocked_0x00. */
-    for (row = 0; row < 3; row++) {
-        int col;
-        for (col = 0; col < 3; col++) {
-            int courseIdx = row * 3 + col;
-            init_courseMenuButtons_8c04442c[row][2 + col].unlocked_0x04 =
-                game_mode == 0
-                    ? var_progress_8c1ba1cc.courses_0x44[courseIdx].unlocked_0x00
-                    : var_progress_8c1ba1cc.courses_0x44[courseIdx].new_0x01;
+    /* PROFILE FILE and ALBUM are story-mode only; free run lights a course
+       by new_0x01 rather than unlocked_0x00. */
+    if (var_gameMode_8c1bb8fc == 0) {
+        init_courseMenuButtons_8c04442c[1][0].enabled_0x00 = 1;
+        init_courseMenuButtons_8c04442c[1][1].enabled_0x00 = 1;
+        for (row = 0; row < 3; row++) {
+            for (col = 0; col < 3; col++) {
+                init_courseMenuButtons_8c04442c[row][2 + col].unlocked_0x04 =
+                    var_progress_8c1ba1cc.courses_0x44[row * 3 + col].unlocked_0x00;
+            }
+        }
+    } else {
+        init_courseMenuButtons_8c04442c[1][0].enabled_0x00 = 0;
+        init_courseMenuButtons_8c04442c[1][1].enabled_0x00 = 0;
+        for (row = 0; row < 3; row++) {
+            for (col = 0; col < 3; col++) {
+                init_courseMenuButtons_8c04442c[row][2 + col].unlocked_0x04 =
+                    var_progress_8c1ba1cc.courses_0x44[row * 3 + col].new_0x01;
+            }
         }
     }
 }
