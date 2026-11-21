@@ -711,8 +711,8 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
             }
 #else
             if (box->width_0x0c < (col + 1) * GLYPH_WIDTH) {
-                col = 0;
                 row++;
+                col = 0;
             }
 #endif
 
@@ -772,8 +772,8 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
         }
         // Line break
         else if (box->tokens_0x2c[token_idx] == 0xfffe) {
-            col = 0;
             row++;
+            col = 0;
         }
 
 #ifdef GAME_LANG_EN
