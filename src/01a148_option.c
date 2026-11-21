@@ -103,11 +103,9 @@ STATIC TaskAction init_topMenuActions_8c044e28[4] = {
 /* Rows 0-4 are the toggles, row 5 DEFAULT, row 6 RETURN. */
 STATIC void settingTask_8c01a148(Task *task)
 {
-    MenuState *m = &var_menuState_8c1bc7a8;
-    unsigned int press = var_peripherals_8c1ba35c.press;
     int i;
 
-    switch (m->state_0x18) {
+    switch (var_menuState_8c1bc7a8.state_0x18) {
         case OPTION_STATE_FADE_IN: {
             if (var_isFading_8c226568 == 0) {
                 CHANGE_STATE(OPTION_STATE_NAVIGATE);
@@ -116,30 +114,30 @@ STATIC void settingTask_8c01a148(Task *task)
         }
 
         case OPTION_STATE_NAVIGATE: {
-            if (press & PDD_DGT_TA) {
-                if (m->selected_0x38 < 5) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
+                if (var_menuState_8c1bc7a8.selected_0x38 < 5) {
                     CHANGE_STATE(OPTION_STATE_EDIT);
-                } else if (m->selected_0x38 == 5) {
+                } else if (var_menuState_8c1bc7a8.selected_0x38 == 5) {
                     FileSelectResetSettingDefaults_8c018862();
                 } else {
                     CHANGE_STATE(OPTION_STATE_FADE_OUT);
                     RenderStartFadeOut_8c022b60(10);
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-            } else if (press & PDD_DGT_TB) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
                 CHANGE_STATE(OPTION_STATE_FADE_OUT);
                 RenderStartFadeOut_8c022b60(10);
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
-            } else if (press & PDD_DGT_KU) {
-                m->selected_0x38 -= 1;
-                if (m->selected_0x38 < 0) {
-                    m->selected_0x38 = 6;
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
+                var_menuState_8c1bc7a8.selected_0x38 -= 1;
+                if (var_menuState_8c1bc7a8.selected_0x38 < 0) {
+                    var_menuState_8c1bc7a8.selected_0x38 = 6;
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-            } else if (press & PDD_DGT_KD) {
-                m->selected_0x38 += 1;
-                if (m->selected_0x38 > 6) {
-                    m->selected_0x38 = 0;
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
+                var_menuState_8c1bc7a8.selected_0x38 += 1;
+                if (var_menuState_8c1bc7a8.selected_0x38 > 6) {
+                    var_menuState_8c1bc7a8.selected_0x38 = 0;
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             }
@@ -147,19 +145,19 @@ STATIC void settingTask_8c01a148(Task *task)
         }
 
         case OPTION_STATE_EDIT: {
-            if (press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 CHANGE_STATE(OPTION_STATE_NAVIGATE);
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-            } else if (press & PDD_DGT_KL) {
-                var_settingValues_8c226074[m->selected_0x38] -= 1;
-                if (var_settingValues_8c226074[m->selected_0x38] < 0) {
-                    var_settingValues_8c226074[m->selected_0x38] = init_settingOptionCounts_8c044de0[m->selected_0x38] - 1;
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
+                var_settingValues_8c226074[var_menuState_8c1bc7a8.selected_0x38] -= 1;
+                if (var_settingValues_8c226074[var_menuState_8c1bc7a8.selected_0x38] < 0) {
+                    var_settingValues_8c226074[var_menuState_8c1bc7a8.selected_0x38] = init_settingOptionCounts_8c044de0[var_menuState_8c1bc7a8.selected_0x38] - 1;
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-            } else if (press & PDD_DGT_KR) {
-                var_settingValues_8c226074[m->selected_0x38] += 1;
-                if (var_settingValues_8c226074[m->selected_0x38] >= init_settingOptionCounts_8c044de0[m->selected_0x38]) {
-                    var_settingValues_8c226074[m->selected_0x38] = 0;
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
+                var_settingValues_8c226074[var_menuState_8c1bc7a8.selected_0x38] += 1;
+                if (var_settingValues_8c226074[var_menuState_8c1bc7a8.selected_0x38] >= init_settingOptionCounts_8c044de0[var_menuState_8c1bc7a8.selected_0x38]) {
+                    var_settingValues_8c226074[var_menuState_8c1bc7a8.selected_0x38] = 0;
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             }
@@ -176,26 +174,26 @@ STATIC void settingTask_8c01a148(Task *task)
     }
 
     for (i = 0; i < 5; i++) {
-        int idx = (i == m->selected_0x38) ? i + 0x23 : i + 0x1e;
-        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, idx);
+        int idx = (i != var_menuState_8c1bc7a8.selected_0x38) ? i + 0x1e : i + 0x23;
+        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, idx);
         /* Value marker; blinks while its row is being edited. */
-        if (m->state_0x18 != OPTION_STATE_EDIT || i != m->selected_0x38 ||
-            (m->timer_0x68++ & 1)) {
+        if (var_menuState_8c1bc7a8.state_0x18 != OPTION_STATE_EDIT || i != var_menuState_8c1bc7a8.selected_0x38 ||
+            (var_menuState_8c1bc7a8.timer_0x68++ & 1)) {
             SpriteDraw_8c014f54(337.0f + 64.0f * var_settingValues_8c226074[i], 77.0f + 56.0f * i,
                                    -4.0f,
-                                   &m->resourceGroupB_0x0c, 0x29);
+                                   &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x29);
         }
     }
 
-    if (m->selected_0x38 < 5) {
-        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &m->resourceGroupB_0x0c, 0x61);
+    if (var_menuState_8c1bc7a8.selected_0x38 < 5) {
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x61);
+    } else if (var_menuState_8c1bc7a8.selected_0x38 == 5) {
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x62);
     } else {
-        SpriteDraw_8c014f54(0.0f,
-                               0.0f,
-                               -4.0f, &m->resourceGroupB_0x0c, (m->selected_0x38 == 5) ? 0x62 : 0x63);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x63);
     }
-    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, 0x28);
-    SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &m->resourceGroupA_0x00, 0);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x28);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
 }
 
 STATIC void enterSetting_8c01a3c0(Task *task)
@@ -269,11 +267,9 @@ STATIC int keyConfigEditExit_8c01a4b4(void)
  *   4 = BRAKE sensitivity */
 STATIC void keyConfigTask_8c01a50c(Task *task)
 {
-    MenuState *m = &var_menuState_8c1bc7a8;
-    unsigned int press = var_peripherals_8c1ba35c.press;
     int i;
 
-    switch (m->state_0x18) {
+    switch (var_menuState_8c1bc7a8.state_0x18) {
         case OPTION_STATE_FADE_IN: {
             if (var_isFading_8c226568 == 0) {
                 CHANGE_STATE(OPTION_STATE_NAVIGATE);
@@ -282,30 +278,30 @@ STATIC void keyConfigTask_8c01a50c(Task *task)
         }
 
         case OPTION_STATE_NAVIGATE: {
-            if (press & PDD_DGT_TA) {
-                if (m->selected_0x38 < 3) {
-                    CHANGE_STATE(m->selected_0x38 + 2);
-                } else if (m->selected_0x38 == 3) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
+                if (var_menuState_8c1bc7a8.selected_0x38 < 3) {
+                    CHANGE_STATE(var_menuState_8c1bc7a8.selected_0x38 + 2);
+                } else if (var_menuState_8c1bc7a8.selected_0x38 == 3) {
                     FileSelectResetKeyConfigDefaults_8c0188bc();
                 } else {
                     CHANGE_STATE(KEY_CONFIG_FADE_OUT);
                     RenderStartFadeOut_8c022b60(10);
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-            } else if (press & PDD_DGT_TB) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
                 CHANGE_STATE(KEY_CONFIG_FADE_OUT);
                 RenderStartFadeOut_8c022b60(10);
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
-            } else if (press & PDD_DGT_KU) {
-                m->selected_0x38 -= 1;
-                if (m->selected_0x38 < 0) {
-                    m->selected_0x38 = 4;
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
+                var_menuState_8c1bc7a8.selected_0x38 -= 1;
+                if (var_menuState_8c1bc7a8.selected_0x38 < 0) {
+                    var_menuState_8c1bc7a8.selected_0x38 = 4;
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-            } else if (press & PDD_DGT_KD) {
-                m->selected_0x38 += 1;
-                if (m->selected_0x38 > 4) {
-                    m->selected_0x38 = 0;
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
+                var_menuState_8c1bc7a8.selected_0x38 += 1;
+                if (var_menuState_8c1bc7a8.selected_0x38 > 4) {
+                    var_menuState_8c1bc7a8.selected_0x38 = 0;
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             }
@@ -361,11 +357,11 @@ STATIC void keyConfigTask_8c01a50c(Task *task)
     }
 
     for (i = 0; i < 3; i++) {
-        int idx = (i == m->selected_0x38) ? i + 0x2e : i + 0x2a;
-        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, idx);
+        int idx = (i != var_menuState_8c1bc7a8.selected_0x38) ? i + 0x2a : i + 0x2e;
+        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, idx);
     }
 
-    if (m->state_0x18 == 2) {
+    if (var_menuState_8c1bc7a8.state_0x18 == 2) {
         int idx = -1;
 
         if (var_progress_8c1ba1cc.driveMode_0xc5 == 0) {
@@ -383,28 +379,29 @@ STATIC void keyConfigTask_8c01a50c(Task *task)
         }
 
         if (idx != -1) {
-            SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, idx);
+            SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, idx);
         }
     } else {
         float x;
 
         x = drawSensitivityBar_8c01a42a(var_progress_8c1ba1cc.accelSensitivity_0xd0, 144.0f);
         SpriteDraw_8c014f54(x - 10.0f, 124.0f,
-                               -5.0f, &m->resourceGroupB_0x0c, (m->state_0x18 == 3) ? 0x44 : 0x43);
+                               -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, (var_menuState_8c1bc7a8.state_0x18 == 3) ? 0x44 : 0x43);
         x = drawSensitivityBar_8c01a42a(var_progress_8c1ba1cc.brakeSensitivity_0xd1, 224.0f);
         SpriteDraw_8c014f54(x - 10.0f, 203.0f,
-                               -5.0f, &m->resourceGroupB_0x0c, (m->state_0x18 == 4) ? 0x44 : 0x43);
-        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, 0x40);
-        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, 0x41);
+                               -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, (var_menuState_8c1bc7a8.state_0x18 == 4) ? 0x44 : 0x43);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x40);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x41);
     }
 
-    if (m->selected_0x38 < 3) {
-        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, 0x61);
+    if (var_menuState_8c1bc7a8.selected_0x38 < 3) {
+        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x61);
+    } else if (var_menuState_8c1bc7a8.selected_0x38 == 3) {
+        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x62);
     } else {
-        SpriteDraw_8c014f54(0.0f, 0.0f,
-                               -5.0f, &m->resourceGroupB_0x0c, (m->selected_0x38 == 3) ? 0x62 : 0x63);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x63);
     }
-    SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &m->resourceGroupA_0x00, 0);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
 }
 
 STATIC void enterKeyConfig_8c01a89c(Task *task)
@@ -520,11 +517,9 @@ STATIC void soundTestFieldDraw_8c01aaaa(int *digits, int count, float x, float y
  * cursorCol_0x3c is the sound-test digit being edited. */
 STATIC void audioTask_8c01ab08(Task *task)
 {
-    MenuState *m = &var_menuState_8c1bc7a8;
-    unsigned int press = var_peripherals_8c1ba35c.press;
     int i;
 
-    switch (m->state_0x18) {
+    switch (var_menuState_8c1bc7a8.state_0x18) {
         case OPTION_STATE_FADE_IN: {
             if (var_isFading_8c226568 == 0) {
                 CHANGE_STATE(OPTION_STATE_NAVIGATE);
@@ -533,11 +528,11 @@ STATIC void audioTask_8c01ab08(Task *task)
         }
 
         case OPTION_STATE_NAVIGATE: {
-            if (press & PDD_DGT_TA) {
-                if (m->selected_0x38 < 7) {
-                    CHANGE_STATE(m->selected_0x38 + 2);
-                    m->cursorCol_0x3c = 0;
-                } else if (m->selected_0x38 == 7) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
+                if (var_menuState_8c1bc7a8.selected_0x38 < 7) {
+                    CHANGE_STATE(var_menuState_8c1bc7a8.selected_0x38 + 2);
+                    var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
+                } else if (var_menuState_8c1bc7a8.selected_0x38 == 7) {
                     FileSelectResetSoundDefaults_8c0188dc();
                 } else {
                     CHANGE_STATE(AUDIO_FADE_OUT);
@@ -545,21 +540,21 @@ STATIC void audioTask_8c01ab08(Task *task)
                     RenderStartFadeOut_8c022b60(10);
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-            } else if (press & PDD_DGT_TB) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
                 CHANGE_STATE(AUDIO_FADE_OUT);
                 SndSetSoundMode_8c0108c0(var_soundMode_8c226070);
                 RenderStartFadeOut_8c022b60(10);
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
-            } else if (press & PDD_DGT_KU) {
-                m->selected_0x38 -= 1;
-                if (m->selected_0x38 < 0) {
-                    m->selected_0x38 = 8;
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
+                var_menuState_8c1bc7a8.selected_0x38 -= 1;
+                if (var_menuState_8c1bc7a8.selected_0x38 < 0) {
+                    var_menuState_8c1bc7a8.selected_0x38 = 8;
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-            } else if (press & PDD_DGT_KD) {
-                m->selected_0x38 += 1;
-                if (m->selected_0x38 > 8) {
-                    m->selected_0x38 = 0;
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
+                var_menuState_8c1bc7a8.selected_0x38 += 1;
+                if (var_menuState_8c1bc7a8.selected_0x38 > 8) {
+                    var_menuState_8c1bc7a8.selected_0x38 = 0;
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             }
@@ -573,7 +568,7 @@ STATIC void audioTask_8c01ab08(Task *task)
 
         case 3: {   /* MUSIC volume */
             audioEditValue_8c01a8b6(&var_progress_8c1ba1cc.musicVolume_0xd4, 10);
-            if (press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 SndSetAdxVol_8c010972(var_progress_8c1ba1cc.musicVolume_0xd4, 0);
             }
             break;
@@ -581,7 +576,7 @@ STATIC void audioTask_8c01ab08(Task *task)
 
         case 4: {   /* SFX volume */
             audioEditValue_8c01a8b6(&var_progress_8c1ba1cc.sfxVolume_0xd5, 10);
-            if (press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 SndSetMidiVol_8c0109f4(var_progress_8c1ba1cc.sfxVolume_0xd5);
             }
             break;
@@ -589,42 +584,42 @@ STATIC void audioTask_8c01ab08(Task *task)
 
         case 5: {   /* VOICE volume */
             audioEditValue_8c01a8b6(&var_progress_8c1ba1cc.voiceVolume_0xd6, 10);
-            if (press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 SndSetAdxVol_8c010972(var_progress_8c1ba1cc.voiceVolume_0xd6, 1);
             }
             break;
         }
 
         case 6: {   /* MUSIC test */
-            if (press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 SndPlayBgm_8c0107ac(soundTestFieldRead_8c01a904(var_musicTestDigits_8c226078, 2));
             } else {
                 soundTestFieldAdjust_8c01a926(var_musicTestDigits_8c226078, 2, 0x10);
             }
-            SpriteDraw_8c014f54(436.0f - (float)m->cursorCol_0x3c * 26.0f, 220.0f,
-                                   -3.0f, &m->resourceGroupB_0x0c, 0x70);
+            SpriteDraw_8c014f54(436.0f - (float)var_menuState_8c1bc7a8.cursorCol_0x3c * 26.0f, 220.0f,
+                                   -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x70);
             break;
         }
 
         case 7: {   /* SFX test */
-            if (press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 SndPlaySfx_8c0106d2(soundTestFieldRead_8c01a904(var_sfxTestDigits_8c226080, 2));
             } else {
                 soundTestFieldAdjust_8c01a926(var_sfxTestDigits_8c226080, 2, 0x44);
             }
-            SpriteDraw_8c014f54(436.0f - (float)m->cursorCol_0x3c * 26.0f, 256.0f,
-                                   -3.0f, &m->resourceGroupB_0x0c, 0x70);
+            SpriteDraw_8c014f54(436.0f - (float)var_menuState_8c1bc7a8.cursorCol_0x3c * 26.0f, 256.0f,
+                                   -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x70);
             break;
         }
 
         case 8: {   /* VOICE test */
-            if (press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 SndPlayVoice_8c010720(soundTestFieldRead_8c01a904(var_voiceTestDigits_8c226088, 4));
             } else {
                 soundTestFieldAdjust_8c01a926(var_voiceTestDigits_8c226088, 4, 0x56c);
             }
-            SpriteDraw_8c014f54(436.0f - (float)m->cursorCol_0x3c * 26.0f, 292.0f,
-                                   -3.0f, &m->resourceGroupB_0x0c, 0x70);
+            SpriteDraw_8c014f54(436.0f - (float)var_menuState_8c1bc7a8.cursorCol_0x3c * 26.0f, 292.0f,
+                                   -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x70);
             break;
         }
 
@@ -638,40 +633,41 @@ STATIC void audioTask_8c01ab08(Task *task)
     }
 
     for (i = 0; i < 7; i++) {
-        int idx = (i == m->selected_0x38) ? i + 0x4c : i + 0x45;
-        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, idx);
+        int idx = (i != var_menuState_8c1bc7a8.selected_0x38) ? i + 0x45 : i + 0x4c;
+        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, idx);
     }
 
     /* SOUND mode and volume markers; each blinks while being edited. */
-    if (m->state_0x18 != 2 || m->selected_0x38 != 0 || (m->timer_0x68++ & 1)) {
+    if (var_menuState_8c1bc7a8.state_0x18 != 2 || var_menuState_8c1bc7a8.selected_0x38 != 0 || (var_menuState_8c1bc7a8.timer_0x68++ & 1)) {
         SpriteDraw_8c014f54((float)var_soundMode_8c226070 * 64.0f + 401.0f, 69.0f,
-                               -4.0f, &m->resourceGroupB_0x0c, 0x29);
+                               -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x29);
     }
-    if (m->state_0x18 != 3 || (m->timer_0x68++ & 1)) {
+    if (var_menuState_8c1bc7a8.state_0x18 != 3 || (var_menuState_8c1bc7a8.timer_0x68++ & 1)) {
         SpriteDraw_8c014f54((float)var_progress_8c1ba1cc.musicVolume_0xd4 * 20.0f + 400.0f, 110.0f,
-                               -4.0f, &m->resourceGroupB_0x0c, 0x5e);
+                               -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x5e);
     }
-    if (m->state_0x18 != 4 || (m->timer_0x68++ & 1)) {
+    if (var_menuState_8c1bc7a8.state_0x18 != 4 || (var_menuState_8c1bc7a8.timer_0x68++ & 1)) {
         SpriteDraw_8c014f54((float)var_progress_8c1ba1cc.sfxVolume_0xd5 * 20.0f + 400.0f, 146.0f,
-                               -4.0f, &m->resourceGroupB_0x0c, 0x5e);
+                               -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x5e);
     }
-    if (m->state_0x18 != 5 || (m->timer_0x68++ & 1)) {
+    if (var_menuState_8c1bc7a8.state_0x18 != 5 || (var_menuState_8c1bc7a8.timer_0x68++ & 1)) {
         SpriteDraw_8c014f54((float)var_progress_8c1ba1cc.voiceVolume_0xd6 * 20.0f + 400.0f, 182.0f,
-                               -4.0f, &m->resourceGroupB_0x0c, 0x5e);
+                               -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x5e);
     }
 
     soundTestFieldDraw_8c01aaaa(var_musicTestDigits_8c226078, 2, 441.0f, 225.0f);
     soundTestFieldDraw_8c01aaaa(var_sfxTestDigits_8c226080, 2, 441.0f, 261.0f);
     soundTestFieldDraw_8c01aaaa(var_voiceTestDigits_8c226088, 4, 441.0f, 298.0f);
 
-    if (m->selected_0x38 < 7) {
-        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &m->resourceGroupB_0x0c, 0x61);
+    if (var_menuState_8c1bc7a8.selected_0x38 < 7) {
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x61);
+    } else if (var_menuState_8c1bc7a8.selected_0x38 == 7) {
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x62);
     } else {
-        SpriteDraw_8c014f54(0.0f, 0.0f,
-                               -4.0f, &m->resourceGroupB_0x0c, (m->selected_0x38 == 7) ? 0x62 : 0x63);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x63);
     }
-    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, 0x53);
-    SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &m->resourceGroupA_0x00, 0);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x53);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
 }
 
 STATIC void enterAudio_8c01afd8(Task *task)
@@ -693,10 +689,7 @@ STATIC void enterAudio_8c01afd8(Task *task)
 
 STATIC void topMenuTask_8c01b00a(Task *task)
 {
-    MenuState *m = &var_menuState_8c1bc7a8;
-    unsigned int press = var_peripherals_8c1ba35c.press;
-
-    switch (m->state_0x18) {
+    switch (var_menuState_8c1bc7a8.state_0x18) {
         case OPTION_STATE_FADE_IN: {
             if (var_isFading_8c226568 == 0) {
                 CHANGE_STATE(OPTION_STATE_NAVIGATE);
@@ -705,28 +698,28 @@ STATIC void topMenuTask_8c01b00a(Task *task)
         }
 
         case OPTION_STATE_NAVIGATE: {
-            if (press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 CHANGE_STATE(TOP_MENU_FADE_OUT);
-                m->returnAction_0x70 = (int)init_topMenuActions_8c044e28[m->selected_0x38];
-                m->returnActionArg_0x74 = 2;
+                var_menuState_8c1bc7a8.returnAction_0x70 = (int)init_topMenuActions_8c044e28[var_menuState_8c1bc7a8.selected_0x38];
+                var_menuState_8c1bc7a8.returnActionArg_0x74 = 2;
                 RenderStartFadeOut_8c022b60(10);
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-            } else if (press & PDD_DGT_TB) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
                 CHANGE_STATE(TOP_MENU_FADE_OUT);
-                m->returnAction_0x70 = (int)MainMenuEnter_8c01a09a;
-                m->returnActionArg_0x74 = 2;
+                var_menuState_8c1bc7a8.returnAction_0x70 = (int)MainMenuEnter_8c01a09a;
+                var_menuState_8c1bc7a8.returnActionArg_0x74 = 2;
                 RenderStartFadeOut_8c022b60(10);
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
-            } else if (press & PDD_DGT_KU) {
-                m->selected_0x38 -= 1;
-                if (m->selected_0x38 < 0) {
-                    m->selected_0x38 = 3;
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
+                var_menuState_8c1bc7a8.selected_0x38 -= 1;
+                if (var_menuState_8c1bc7a8.selected_0x38 < 0) {
+                    var_menuState_8c1bc7a8.selected_0x38 = 3;
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-            } else if (press & PDD_DGT_KD) {
-                m->selected_0x38 += 1;
-                if (m->selected_0x38 > 3) {
-                    m->selected_0x38 = 0;
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
+                var_menuState_8c1bc7a8.selected_0x38 += 1;
+                if (var_menuState_8c1bc7a8.selected_0x38 > 3) {
+                    var_menuState_8c1bc7a8.selected_0x38 = 0;
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             }
@@ -735,16 +728,16 @@ STATIC void topMenuTask_8c01b00a(Task *task)
 
         case TOP_MENU_FADE_OUT: {
             if (var_isFading_8c226568 == 0) {
-                ((TaskAction)m->returnAction_0x70)(task, (void *)m->returnActionArg_0x74);
+                ((TaskAction)var_menuState_8c1bc7a8.returnAction_0x70)(task, (void *)var_menuState_8c1bc7a8.returnActionArg_0x74);
                 return;
             }
             break;
         }
     }
 
-    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &m->resourceGroupB_0x0c, m->selected_0x38 + 0x1a);
-    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, 0x19);
-    SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &m->resourceGroupA_0x00, 0);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_menuState_8c1bc7a8.selected_0x38 + 0x1a);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x19);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
 }
 
 void OptionEnter_8c01b122(Task *task, int row)
