@@ -271,7 +271,7 @@ void BusInitStart_8c023610(void)
         var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 = 0;
     }
 
-    /* probeSideB_0x124 again, where BusTask_8c022bdc queries [0]. */
+    /* probeSideB_0x124 again, where BusTask_8c022bdc queries frontPoint_0x100. */
     result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionC_0x378,
                            var_busState_8c1bb9d0.probeSideB_0x124.x,
                            var_busState_8c1bb9d0.probeSideB_0x124.y,
