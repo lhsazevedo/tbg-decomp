@@ -394,10 +394,10 @@ void BusDrawSignalAttachment_8c028206(int objArg, int matrixArg)
     TrafficSignal *obj = (TrafficSignal *)objArg;
     NJS_MATRIX *matrix = (NJS_MATRIX *)matrixArg;
 
-    if (obj->drawA_0xc8 == 0) {
-        obj->lamps_0x10[0]->evalflags |= NJD_EVAL_HIDE;
-    } else {
+    if (obj->drawA_0xc8 != 0) {
         obj->lamps_0x10[0]->evalflags &= ~NJD_EVAL_HIDE;
+    } else {
+        obj->lamps_0x10[0]->evalflags |= NJD_EVAL_HIDE;
     }
 
     njMultiMatrix(0, matrix);
