@@ -189,7 +189,6 @@ void StopUninstallGroup_8c02ca96(void)
 void StopSetup_8c02caba(void)
 {
     int i;
-    int candidateId;
     int activeStopCount;
     int extraStopCount;
     int totalSegments;
@@ -202,8 +201,7 @@ void StopSetup_8c02caba(void)
 
     EventScanCandidates_8c02b03c();
     for (i = 0; i < var_eventCandidateCount_8c228560; i++) {
-        candidateId = var_eventCandidates_8c228520[i];
-        var_segmentHasStop_8c2286a4[var_routeEvents_8c22851c[candidateId].segmentId_0x02] = 1;
+        var_segmentHasStop_8c2286a4[var_routeEvents_8c22851c[var_eventCandidates_8c228520[i]].segmentId_0x02] = 1;
     }
 
     segments = var_currentCourseConfig_8c18ad18->segments_0x08;
@@ -216,8 +214,8 @@ void StopSetup_8c02caba(void)
             var_segmentHasStop_8c2286a4[totalSegments] = 1;
             activeStopCount++;
         }
-        totalSegments++;
         segments++;
+        totalSegments++;
     }
 
     extraStopCount = AsqGetRandomInRangeA_8c012178(
@@ -228,11 +226,15 @@ void StopSetup_8c02caba(void)
 
     /* Original bug: segments is left at the terminator, so the type-3 check
      * below reads past the end of the table. */
-    while (extraStopCount > 0) {
-        pick = AsqGetRandomInRangeA_8c012178(totalSegments);
-        if (segments[pick].type_0x00 != 3 && var_segmentHasStop_8c2286a4[pick] == 0) {
-            extraStopCount--;
-            var_segmentHasStop_8c2286a4[pick] = 1;
+    if (extraStopCount > 0) {
+        while (extraStopCount != 0) {
+            pick = AsqGetRandomInRangeA_8c012178(totalSegments);
+            if (segments[pick].type_0x00 != 3) {
+                if (var_segmentHasStop_8c2286a4[pick] == 0) {
+                    var_segmentHasStop_8c2286a4[pick] = 1;
+                    extraStopCount--;
+                }
+            }
         }
     }
 
@@ -258,11 +260,11 @@ void StopSetup_8c02caba(void)
     }
     var_runState_8c2285c4.driverPoints_0x0c = var_runState_8c2285c4.driverPointsMax_0x10;
 
-    if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE && (var_practiceRules_8c226410 & 2) != 2) {
+    if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 2) == 2) {
+        var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.scheduleTime_0x14 - 0x1c2;
+    } else {
         var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.scheduleTime_0x14;
         var_runState_8c2285c4.scheduleTime_0x14 = 0;
-    } else {
-        var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.scheduleTime_0x14 - 0x1c2;
     }
 }
 
@@ -275,18 +277,16 @@ STATIC void advanceStopSegment_8c02ccae(void)
 void StopAdvance_8c02ccc6(void)
 {
     StopAreaRecord *rec;
-    int seg;
     int angle;
 
     var_currentSegment_8c228708 = var_nextStopSegment_8c228710;
-    rec = StopGetArea_8c02cd7a(var_nextStopSegment_8c228710);
-    var_currentStopHeading_8c2288fc = (int)(njArcTan2(rec->dx_0x0c, rec->dz_0x10) + 0x8000) & 0xffff;
+    rec = StopGetArea_8c02cd7a(var_currentSegment_8c228708);
+    var_currentStopHeading_8c2288fc = (Uint16)(njArcTan2(rec->dx_0x0c, rec->dz_0x10) + 0x8000);
 
-    seg = var_currentSegment_8c228708;
-    do {
-        seg++;
-        var_nextStopSegment_8c228710 = seg;
-    } while (var_segmentHasStop_8c2286a4[seg] == 0);
+    var_nextStopSegment_8c228710 = var_currentSegment_8c228708 + 1;
+    while (var_segmentHasStop_8c2286a4[var_nextStopSegment_8c228710] == 0) {
+        var_nextStopSegment_8c228710++;
+    }
 
     rec = StopGetArea_8c02cd7a(var_nextStopSegment_8c228710);
     var_nextStopPoint_8c228900.x = rec->x_0x04;
@@ -294,7 +294,7 @@ void StopAdvance_8c02ccc6(void)
     angle = njArcTan2(rec->dx_0x0c, rec->dz_0x10) + 0x8000;
     var_nextStopHeading_8c228714 = angle;
     if ((angle & 0x8000) != 0) {
-        var_nextStopHeading_8c228714 = angle | 0xffff0000;
+        var_nextStopHeading_8c228714 |= 0xffff0000;
     }
 }
 
@@ -311,15 +311,12 @@ StopAreaRecord *StopGetArea_8c02cd7a(int segmentIndex)
 
 STATIC void drawStopMarker_8c02cd92(int arg0)
 {
-    float frame;
-
     njUnitMatrix(&var_scratchMatrix_8c1bc46c);
-    frame = var_fuuFrame_8c1bc44c;
     njTranslate(&var_scratchMatrix_8c1bc46c, var_nextStopPoint_8c228900.x, var_nextStopPoint_8c228900.y, var_nextStopPoint_8c228900.z);
     njRotateY(&var_scratchMatrix_8c1bc46c, var_nextStopHeading_8c228714);
     njMultiMatrix(0, &var_scratchMatrix_8c1bc46c);
     njSetTexture(var_fuuTexlist_8c1bc440);
-    njCnkSimpleDrawMotion(var_fuuNj_8c1bc444, var_fuuNjm_8c1bc448, frame);
+    njCnkSimpleDrawMotion(var_fuuNj_8c1bc444, var_fuuNjm_8c1bc448, var_fuuFrame_8c1bc44c);
 }
 
 /* 0 cruising, 1 just departed, 2 approaching (marker drawn), 3 at the stop
@@ -328,11 +325,11 @@ void StopUpdateArrival_8c02ce48(void)
 {
     int crossedSegment;
     float distance;
-    float dx, dz;
 
-    if (var_runState_8c2285c4.stopPhase_0x20 == 0) {
-        if ((var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff00) != 0) {
-            crossedSegment = (var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff00) >> 8;
+    switch (var_runState_8c2285c4.stopPhase_0x20) {
+    case 0:
+        if ((crossedSegment = var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff00) != 0) {
+            crossedSegment >>= 8;
             if (crossedSegment == var_nextStopSegment_8c228710) {
                 var_runState_8c2285c4.stopPhase_0x20 = 2;
                 var_runState_8c2285c4.stopMinDistance_0x28 = 9999.0f;
@@ -344,7 +341,8 @@ void StopUpdateArrival_8c02ce48(void)
                 var_hudState_8c22643c.blinkTimer_0x18 = 0;
             }
         }
-    } else if (var_runState_8c2285c4.stopPhase_0x20 == 1) {
+        break;
+    case 1:
         if ((var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff) != 0) {
             var_runState_8c2285c4.stopPhase_0x20 = 0;
             if (var_hudState_8c22643c.driveMarkIcon_0x14 != -1) {
@@ -353,12 +351,15 @@ void StopUpdateArrival_8c02ce48(void)
             var_driveCueState_8c2264b8.announceRequested_0x0c = 0;
             advanceStopSegment_8c02ccae();
         }
-    } else if (var_runState_8c2285c4.stopPhase_0x20 == 2) {
-        dx = var_nextStopPoint_8c228900.x - var_busState_8c1bb9d0.posX_0x0f4;
-        dz = var_nextStopPoint_8c228900.z - var_busState_8c1bb9d0.posZ_0x0fc;
-        distance = njSqrt(dx * dx + dz * dz);
+        break;
+    case 2:
+        distance = njSqrt(
+            (var_nextStopPoint_8c228900.x - var_busState_8c1bb9d0.posX_0x0f4) *
+                (var_nextStopPoint_8c228900.x - var_busState_8c1bb9d0.posX_0x0f4) +
+            (var_nextStopPoint_8c228900.z - var_busState_8c1bb9d0.posZ_0x0fc) *
+                (var_nextStopPoint_8c228900.z - var_busState_8c1bb9d0.posZ_0x0fc));
         var_fuuFrame_8c1bc44c += 1.0f;
-        if (var_fuuLastFrame_8c1bc450 <= var_fuuFrame_8c1bc44c) {
+        if (var_fuuFrame_8c1bc44c >= var_fuuLastFrame_8c1bc450) {
             var_fuuFrame_8c1bc44c = 0.0f;
         }
         RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawStopMarker_8c02cd92, 0);
@@ -377,7 +378,10 @@ void StopUpdateArrival_8c02ce48(void)
             var_runState_8c2285c4.runPhase_0x00 = 3;
             var_runState_8c2285c4.stopArrivalGrade_0x24 = 2;
         }
-    } else if (var_runState_8c2285c4.stopPhase_0x20 == 4) {
+        break;
+    case 3:
+        break;
+    case 4:
         if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 0xff000000) != 0) {
             var_busState_8c1bb9d0.driveState_0x2b4 = 4;
             var_runState_8c2285c4.stopPhase_0x20 = 3;
@@ -391,5 +395,6 @@ void StopUpdateArrival_8c02ce48(void)
             SndStartAdxFadeOut_8c010bae(0);
             SndStartAdxFadeOut_8c010bae(1);
         }
+        break;
     }
 }
