@@ -198,14 +198,11 @@ STATIC void applyThrottle_8c024320(void)
 
 STATIC void applyBraking_8c024530(void)
 {
-    Uint16 trigger;
-    Uint8 deadzone;
     float ratio;
     float brakeAmount;
 
-    trigger = var_peripherals_8c1ba35c.l;
-    deadzone = var_progress_8c1ba1cc.brakeSensitivity_0xd1;
-    ratio = (float)((int)trigger - (int)deadzone) / (255.0f - deadzone);
+    ratio = (float)(var_peripherals_8c1ba35c.l - var_progress_8c1ba1cc.brakeSensitivity_0xd1) /
+        (255.0f - var_progress_8c1ba1cc.brakeSensitivity_0xd1);
     brakeAmount = 0.002f + ratio * ratio * (var_busState_8c1bb9d0.speed_0x27c / 48.0f);
 
     var_busState_8c1bb9d0.speed_0x27c -= brakeAmount;
