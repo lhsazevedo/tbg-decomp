@@ -383,49 +383,53 @@ void ResultsShowPassedRun_8c01e0b4(void)
     int courseGroup;
     int courseIndex;
 
-    if (var_runSucceeded_8c1bb8dc == 0) {
-        var_scoreFinishBonus_8c2263ec = 0;
-    } else {
+    if (var_runSucceeded_8c1bb8dc != 0) {
         var_scoreFinishBonus_8c2263ec =
             init_finishBonusTable_8c0451a0[var_route_8c18ad1c * 3 + var_timeOfDay_8c18ad20];
-    }
-    if (var_firstRunOfCourse_8c1bb8e0 == 0) {
-        var_scoreFirstRunBonus_8c2263f0 = 0;
     } else {
+        var_scoreFinishBonus_8c2263ec = 0;
+    }
+    if (var_firstRunOfCourse_8c1bb8e0 != 0) {
         var_scoreFirstRunBonus_8c2263f0 = 100;
+    } else {
+        var_scoreFirstRunBonus_8c2263f0 = 0;
     }
     var_scoreDriverPointsBonus_8c2263f4 = var_runState_8c2285c4.driverPoints_0x0c * 10;
-    if (var_route_8c18ad1c == ROUTE_SHINJUKU) {
+    /* courses_0x44 orders routes Wangan, Shinjuku, Ome; ROUTE_* and the
+     * score table are Shinjuku, Wangan, Ome. The original leaves courseGroup
+     * unset for any other route. */
+    switch (var_route_8c18ad1c) {
+    case ROUTE_SHINJUKU:
         courseGroup = 1;
-    } else if (var_route_8c18ad1c == ROUTE_WANGAN) {
+        break;
+    case ROUTE_WANGAN:
         courseGroup = 0;
-    } else {
-        /* courses_0x44 orders routes Wangan, Shinjuku, Ome; ROUTE_* and the
-         * score table are Shinjuku, Wangan, Ome. The original leaves the
-         * register unset for any other route. */
+        break;
+    case ROUTE_OME:
         courseGroup = 2;
+        break;
     }
     courseIndex = courseGroup * 3 + var_timeOfDay_8c18ad20;
-    if (var_runState_8c2285c4.driverPoints_0x0c < 0x5a) {
-        if (var_runState_8c2285c4.driverPoints_0x0c < 0x50) {
-            if (var_runState_8c2285c4.driverPoints_0x0c < 0x46) {
-                var_award_8c1bb8f8 = AWARD_TIER_NONE;
-            } else {
-                var_award_8c1bb8f8 = AWARD_TIER_BRONZE;
-            }
-        } else {
-            var_award_8c1bb8f8 = AWARD_TIER_SILVER;
-        }
-    } else {
+    if (var_runState_8c2285c4.driverPoints_0x0c >= 90) {
         var_award_8c1bb8f8 = AWARD_TIER_GOLD;
+    } else if (var_runState_8c2285c4.driverPoints_0x0c >= 80) {
+        var_award_8c1bb8f8 = AWARD_TIER_SILVER;
+    } else if (var_runState_8c2285c4.driverPoints_0x0c >= 70) {
+        var_award_8c1bb8f8 = AWARD_TIER_BRONZE;
+    } else {
+        var_award_8c1bb8f8 = AWARD_TIER_NONE;
     }
     if (var_progress_8c1ba1cc.courses_0x44[courseIndex].storyAward_0x03 < var_award_8c1bb8f8) {
-        if (var_award_8c1bb8f8 == AWARD_TIER_GOLD) {
+        switch (var_award_8c1bb8f8) {
+        case AWARD_TIER_GOLD:
             var_scoreBadgeBonus_8c2263f8 = 200;
-        } else if (var_award_8c1bb8f8 == AWARD_TIER_SILVER) {
+            break;
+        case AWARD_TIER_SILVER:
             var_scoreBadgeBonus_8c2263f8 = 100;
-        } else if (var_award_8c1bb8f8 == AWARD_TIER_BRONZE) {
+            break;
+        case AWARD_TIER_BRONZE:
             var_scoreBadgeBonus_8c2263f8 = 50;
+            break;
         }
         var_progress_8c1ba1cc.courses_0x44[courseIndex].storyAward_0x03 = var_award_8c1bb8f8;
         if (var_progress_8c1ba1cc.courses_0x44[courseIndex].freeRunAward_0x04 < var_award_8c1bb8f8) {
