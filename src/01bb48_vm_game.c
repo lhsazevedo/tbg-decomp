@@ -336,11 +336,14 @@ STATIC int loadFileEx_8c01be30(
 }
 
 STATIC int rewriteExecFile_8c01be60(
-    int drive, const char *fname, const void *buf, Uint32 start, Uint32 nblock
+    int drive, const char *fname, const void *buf, int start, int nblock
 )
 {
+    int result;
+
     var_bupPhase_8c2260d0 = VMGAME_BUP_IDLE;
-    if (buRewriteExecFile(drive, fname, buf, start, nblock) != BUD_ERR_OK)
+    result = buRewriteExecFile(drive, fname, buf, start, nblock);
+    if (result != BUD_ERR_OK)
         return -1;
 
     return 0;
