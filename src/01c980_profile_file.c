@@ -350,13 +350,11 @@ void ProfileFileUpdateUnlocks_8c01c980(void)
         Uint8 *flags;
 
         for (flags = init_profileUnlockFlags_8c044ffc[i]; *flags != 0xff; flags++) {
-            if (!EventHasProfileProgressFlag_8c02aff0(*flags))
-                continue;
-
-            var_profileUnlocked_8c2263b4[i] = 1;
-            var_profileUnlockedCount_8c2263a4++;
-
-            break;
+            if (EventHasProfileProgressFlag_8c02aff0(*flags)) {
+                var_profileUnlocked_8c2263b4[i] = 1;
+                var_profileUnlockedCount_8c2263a4++;
+                break;
+            }
         }
 
         if (*flags == 0xff) {
