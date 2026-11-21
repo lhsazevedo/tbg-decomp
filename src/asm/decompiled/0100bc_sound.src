@@ -75,7 +75,7 @@
           .EXPORT     _downloadSoundBank_8c010614
           .EXPORT     _adxInit_8c01064c
           .EXPORT     _initSoundDriver_8c01065e
-          .EXPORT     _unusedStartAdxCh1FadeIn_8c010c2c
+          .EXPORT     _unusedStartAdxFadeIn_8c010c2c
           .EXPORT     _unusedStopMidiAdx_8c010de6
           .EXPORT     _adxErrFunc_8c010532
           .AENDI
@@ -1587,7 +1587,7 @@ L67:
           .DATA.L     _var_adxFade_8c157a34
           .DATA.L     __divls
 
-_unusedStartAdxCh1FadeIn_8c010c2c:                   ; function: unusedStartAdxCh1FadeIn_8c010c2c
+_unusedStartAdxFadeIn_8c010c2c:                   ; function: unusedStartAdxFadeIn_8c010c2c
                                  ; frame size=4
                                  ; used runtime library name:
                                  ; __divls

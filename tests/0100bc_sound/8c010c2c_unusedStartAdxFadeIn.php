@@ -22,7 +22,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_adxFade_8c157a34') + 0x10, -990);
         $this->shouldWriteLong($this->addressOf('_init_adxPlaying_8c03bd80'), 0b0100_0101);
 
-        $this->singleCall('_unusedStartAdxCh1FadeIn_8c010c2c')->with(1)->run();
+        $this->singleCall('_unusedStartAdxFadeIn_8c010c2c')->with(1)->run();
     }
 
     public function test_skipsWhenParamIsZero()
@@ -33,7 +33,7 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_init_adxVoiceVol_8c03bd8c'), 660);
         $this->initUint32($this->addressOf('_init_adxPlaying_8c03bd80'), 0b0101_0101);
 
-        $this->singleCall('_unusedStartAdxCh1FadeIn_8c010c2c')->with(0)->run();
+        $this->singleCall('_unusedStartAdxFadeIn_8c010c2c')->with(0)->run();
     }
 
     public function test_skipsWhenParamIsTwo()
@@ -44,7 +44,7 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_init_adxVoiceVol_8c03bd8c'), 660);
         $this->initUint32($this->addressOf('_init_adxPlaying_8c03bd80'), 0b0101_0101);
 
-        $this->singleCall('_unusedStartAdxCh1FadeIn_8c010c2c')->with(2)->run();
+        $this->singleCall('_unusedStartAdxFadeIn_8c010c2c')->with(2)->run();
     }
 
     // Only bit 0 of the parameter is tested.
@@ -62,7 +62,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_adxFade_8c157a34') + 0x10, -990);
         $this->shouldWriteLong($this->addressOf('_init_adxPlaying_8c03bd80'), 0b0100_0101);
 
-        $this->singleCall('_unusedStartAdxCh1FadeIn_8c010c2c')->with(3)->run();
+        $this->singleCall('_unusedStartAdxFadeIn_8c010c2c')->with(3)->run();
     }
 
     public function test_skipsWhenLowerNibbleIsNotZero()
@@ -73,7 +73,7 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_init_adxVoiceVol_8c03bd8c'), 660);
         $this->initUint32($this->addressOf('_init_adxPlaying_8c03bd80'), 0b0101_0101);
 
-        $this->singleCall('_unusedStartAdxCh1FadeIn_8c010c2c')->with(1)->run();
+        $this->singleCall('_unusedStartAdxFadeIn_8c010c2c')->with(1)->run();
     }
 
     public function test_skipsWhenUpperNibbleIs2()
@@ -84,7 +84,7 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_init_adxVoiceVol_8c03bd8c'), 660);
         $this->initUint32($this->addressOf('_init_adxPlaying_8c03bd80'), 0b0101_0101);
 
-        $this->singleCall('_unusedStartAdxCh1FadeIn_8c010c2c')->with(1)->run();
+        $this->singleCall('_unusedStartAdxFadeIn_8c010c2c')->with(1)->run();
     }
 
     private function resolveSymbols(): void

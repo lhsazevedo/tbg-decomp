@@ -540,7 +540,7 @@ void SndSetMidiVol_8c0109f4(int volNo) {
     initEngineVol_8c0100bc();
 }
 
-/* Per frame. The fade-in half is dead: only unusedStartAdxCh1FadeIn_8c010c2c
+/* Per frame. The fade-in half is dead: only unusedStartAdxFadeIn_8c010c2c
  * raises a 0xf0 bit. */
 void SndUpdateAdxVolFade_8c010a40() {
     if ((var_adxFade_8c157a34.fadeFlags_0x00 & 0xf) != 0)
@@ -633,7 +633,7 @@ void SndStartAdxFadeOut_8c010bae(int handle) {
 
 /* `handle & 0` is never true, so only stream 1 fades in; the original has
  * the same test (its dead stream 0 arm still shapes the code). */
-NM_STATIC void unusedStartAdxCh1FadeIn_8c010c2c(Bool handle) {
+NM_STATIC void unusedStartAdxFadeIn_8c010c2c(Bool handle) {
     if ((var_adxFade_8c157a34.fadeFlags_0x00 & 0xf) == 0) {
         if ((handle & 0) && (var_adxFade_8c157a34.fadeFlags_0x00 & 0xf0) != 0x10) {
             var_adxFade_8c157a34.fadeFlags_0x00 |= 0x10;

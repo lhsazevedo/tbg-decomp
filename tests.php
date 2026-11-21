@@ -71,7 +71,7 @@ return [
                 "tests/0100bc_sound/8c010972_SndSetAdxVol.php",
                 "tests/0100bc_sound/8c010a40_SndUpdateAdxVolFade.php",
                 "tests/0100bc_sound/8c010bae_SndStartAdxFadeOut.php",
-                "tests/0100bc_sound/8c010c2c_unusedStartAdxCh1FadeIn.php",
+                "tests/0100bc_sound/8c010c2c_unusedStartAdxFadeIn.php",
                 "tests/0100bc_sound/8c010cd6_SndPlayAdx.php",
             ],
             'objects' => [
