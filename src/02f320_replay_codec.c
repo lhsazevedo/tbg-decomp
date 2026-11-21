@@ -79,9 +79,9 @@ STATIC Uint32 getBits_8c02f3e0(Sint16 count, Uint8 **src, Uint32 **countPtr)
     Uint8 *srcPtr;
     Uint32 *count32;
 
-    result = 0;
     count32 = *countPtr;
     srcPtr = *src;
+    result = 0;
     while (count > var_readBitsLeft_8c228ba8) {
         count -= var_readBitsLeft_8c228ba8;
         result |= (((1U << var_readBitsLeft_8c228ba8) - 1) & var_bitBuf_8c228bac) << count;
