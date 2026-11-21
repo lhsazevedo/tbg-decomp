@@ -29,17 +29,19 @@ void TileStreamTeardown_8c021724(void)
 void TileStreamInit_8c02175a(void)
 {
     int i;
+    int count;
+    LoadedModel *slot;
 
     for (i = 0; i < 5; i++) {
         var_tileLayerIndexes_8c22650c[i] = var_currentCourse_8c1bb868.tileLayers_0x3c[i];
     }
 
     for (i = 0; i < 5; i++) {
-        TileIndex *index = var_tileLayerIndexes_8c22650c[i];
-        int count = index->width * index->height;
-        LoadedModel *slot = (LoadedModel *)syMalloc(count * sizeof(LoadedModel));
-        var_tileLayerSlots_8c226520[i] = slot;
-        for (; count > 0; count--) {
+        var_tileLayerSlots_8c226520[i] =
+            syMalloc(var_tileLayerIndexes_8c22650c[i]->width * var_tileLayerIndexes_8c22650c[i]->height * sizeof(LoadedModel));
+        slot = var_tileLayerSlots_8c226520[i];
+        for (count = var_tileLayerIndexes_8c22650c[i]->width * var_tileLayerIndexes_8c22650c[i]->height;
+             count > 0; count--) {
             slot->texlist = NULL;
             slot->njDest = NULL;
             slot++;
