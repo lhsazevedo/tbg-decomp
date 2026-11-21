@@ -378,7 +378,6 @@ void TrafficMarkSignalIdsInUse_8c026dcc(int maxId)
 {
     CourseSegment *seg;
     Uint8 *typeIds;
-    void **table;
     TrafficPlacement *rec;
     Uint16 *ip;
     int i;
@@ -386,25 +385,23 @@ void TrafficMarkSignalIdsInUse_8c026dcc(int maxId)
     seg = StopGetSegment_8c02cd6a(var_currentSegment_8c228708);
     typeIds = seg->sceneObjectTypeIds_0x14;
 
-    if (typeIds == NULL) {
-        for (i = 0; i <= maxId; i++) {
-            var_trafficSignalFrames_8c227e24[i] = 1;
+    if (typeIds != NULL) {
+        for (i = 0; i < maxId; i++) {
+            var_trafficSignalFrames_8c227e24[i] = 0;
         }
-        return;
-    }
 
-    for (i = 0; i < maxId; i++) {
-        var_trafficSignalFrames_8c227e24[i] = 0;
-    }
-
-    table = (void **)var_currentCourse_8c1bb868.macCpu1_0x24;
-    for (; *typeIds != 0xff; typeIds++) {
-        for (rec = (TrafficPlacement *)table[*typeIds]; rec->script_0x04 != NULL; rec++) {
-            for (ip = rec->script_0x04; *ip != 9; ip += init_scriptOpWords_8c0460bc[*ip]) {
-                if (*ip == 5) {
-                    var_trafficSignalFrames_8c227e24[ip[1]] = 1;
+        for (; *typeIds != 0xff; typeIds++) {
+            for (rec = ((TrafficPlacement **)var_currentCourse_8c1bb868.macCpu1_0x24)[*typeIds]; rec->script_0x04 != NULL; rec++) {
+                for (ip = rec->script_0x04; *ip != 9; ip += init_scriptOpWords_8c0460bc[*ip]) {
+                    if (*ip == 5) {
+                        var_trafficSignalFrames_8c227e24[ip[1]] = 1;
+                    }
                 }
             }
+        }
+    } else {
+        for (i = 0; i <= maxId; i++) {
+            var_trafficSignalFrames_8c227e24[i] = 1;
         }
     }
 }
