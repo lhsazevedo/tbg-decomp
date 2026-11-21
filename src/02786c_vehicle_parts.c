@@ -12,37 +12,28 @@
 
 void VehiclePartsBind_8c02786c(TrafficEntry *entry, Uint32 typeCode)
 {
-    NJS_OBJECT *nj;
     NJS_OBJECT *node;
 
     entry->typeCode_0x000 = typeCode;
 
-    nj = entry->modelLarge_0x0c;
+    entry->bodyNode_0x018 = entry->modelLarge_0x0c->child;
+    entry->bodyNode_0x018->evalflags &= ~NJD_EVAL_UNIT_ANG;
 
-    node = nj->child;
-    entry->bodyNode_0x018 = node;
-    node->evalflags &= ~NJD_EVAL_UNIT_ANG;
+    entry->frontWheelA_0x01c = entry->bodyNode_0x018->sibling;
+    entry->frontWheelA_0x01c->evalflags &= ~NJD_EVAL_UNIT_ANG;
 
-    node = node->sibling;
-    entry->frontWheelA_0x01c = node;
-    node->evalflags &= ~NJD_EVAL_UNIT_ANG;
+    entry->frontWheelB_0x020 = entry->frontWheelA_0x01c->sibling;
+    entry->frontWheelB_0x020->evalflags &= ~NJD_EVAL_UNIT_ANG;
 
-    node = node->sibling;
-    entry->frontWheelB_0x020 = node;
-    node->evalflags &= ~NJD_EVAL_UNIT_ANG;
-
-    node = node->sibling;
-    entry->rearWheelA_0x024 = node;
-    node->evalflags &= ~NJD_EVAL_UNIT_ANG;
+    entry->rearWheelA_0x024 = entry->frontWheelB_0x020->sibling;
+    entry->rearWheelA_0x024->evalflags &= ~NJD_EVAL_UNIT_ANG;
 
     if (typeCode == 0x14 || typeCode == 0x16 || typeCode == 0x0e || typeCode == 0x10) {
-        node = node->sibling;
-        entry->rearWheelB_0x028 = node;
-        node->evalflags &= ~NJD_EVAL_UNIT_ANG;
+        entry->rearWheelB_0x028 = entry->rearWheelA_0x024->sibling;
+        entry->rearWheelB_0x028->evalflags &= ~NJD_EVAL_UNIT_ANG;
     }
 
-    nj = entry->modelLarge_0x0c;
-    node = nj->child->child;
+    node = entry->modelLarge_0x0c->child->child;
     entry->blinkerLights_0x02c[0] = node;
 
     node = node->sibling;
@@ -86,7 +77,8 @@ void VehiclePartsBind_8c02786c(TrafficEntry *entry, Uint32 typeCode)
                 node = node->sibling;
                 entry->field_0x050 = node;
 
-                entry->field_0x054 = node->sibling;
+                node = node->sibling;
+                entry->field_0x054 = node;
             }
         }
     }
