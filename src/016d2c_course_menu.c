@@ -694,29 +694,30 @@ STATIC void storyMenuTask_8c017718(Task * task, void *state)
         }
 
         case COURSE_MENU_STATE_FADE_OUT: {
-            if (var_isFading_8c226568 != 0) {
-                var_menuState_8c1bc7a8.cursorVisible_0x48 = ++var_menuState_8c1bc7a8.timer_0x68 & 1;
-                break;
-            }
+            if (var_isFading_8c226568 == 0) {
+                if (init_adxPlaying_8c03bd80 != 0)
+                    return;
 
-            if (init_adxPlaying_8c03bd80 != 0)
+                if (var_menuState_8c1bc7a8.cursorCol_0x3c != 1 || var_menuState_8c1bc7a8.cursorRow_0x40 != 0) {
+                    CourseMenuFreeResourceGroup_8c0185c4(&var_menuState_8c1bc7a8.resourceGroupB_0x0c);
+                    var_currentSysResGroupInfo_8c225fb0 = (void *) -1;
+                }
+
+                var_menuState_8c1bc7a8.selected_0x38 = 0;
+                var_menuState_8c1bc7a8.courseId_0x50 =
+                    init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].courseId_0x18;
+
+                var_runSucceeded_8c1bb8dc = 1;
+                var_runReportPending_8c1bb8b8 = 0;
+                var_runWasPractice_8c1bb8bc = 1;
+
+                init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].onSelect_0x14(task);
                 return;
-
-            if (var_menuState_8c1bc7a8.cursorCol_0x3c != 1 || var_menuState_8c1bc7a8.cursorRow_0x40 != 0) {
-                CourseMenuFreeResourceGroup_8c0185c4(&var_menuState_8c1bc7a8.resourceGroupB_0x0c);
-                var_currentSysResGroupInfo_8c225fb0 = (void *) -1;
             }
 
-            var_menuState_8c1bc7a8.selected_0x38 = 0;
-            var_menuState_8c1bc7a8.courseId_0x50 =
-                init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].courseId_0x18;
-
-            var_runSucceeded_8c1bb8dc = 1;
-            var_runReportPending_8c1bb8b8 = 0;
-            var_runWasPractice_8c1bb8bc = 1;
-
-            init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].onSelect_0x14(task);
-            return;
+            var_menuState_8c1bc7a8.timer_0x68++;
+            var_menuState_8c1bc7a8.cursorVisible_0x48 = var_menuState_8c1bc7a8.timer_0x68 & 1;
+            break;
         }
 
         case COURSE_MENU_STATE_FADE_OUT_TO_MAIN_MENU: {
