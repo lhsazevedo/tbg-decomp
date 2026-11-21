@@ -21,7 +21,7 @@
 #include "02f320_replay_codec.h"
 #include "0193c8_vm_select.h"
 #include "1ba1c8_globals.h"
-#include "includes.h" /* STATIC */
+#include "includes.h" /* STATIC, NM_STATIC */
 #include "serial_debug.h"
 
 /* ====================
@@ -467,7 +467,7 @@ STATIC void replaySaveTask_8c0167ca(ReplaySaveTask *task, void *state)
 
 /* Saved layout: a 0x10-byte header (packed size, courseId, driveMode, seed),
  * then the LZW-packed inputs. Unreachable in the shipped build. */
-STATIC void startReplaySave_8c016924(void)
+NM_STATIC void startReplaySave_8c016924(void)
 {
     ReplaySaveTask *task;
     void *state;

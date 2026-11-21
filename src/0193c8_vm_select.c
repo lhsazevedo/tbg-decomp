@@ -13,7 +13,7 @@
 #include "022464_render.h"
 #include "02a9fc_message_box.h"
 #include "1ba1c8_globals.h"
-#include "includes.h" /* STATIC */
+#include "includes.h" /* STATIC, NM_STATIC */
 #include "serial_debug.h"
 #include "strings.h"
 
@@ -332,7 +332,7 @@ void VmSelectUpdateStatus_8c01967c(Sint32 drive, char* saveName, Uint16 blocks)
 }
 
 /* Unused */
-STATIC int saveFileExists_8c019730(Sint32 drive, char* saveName)
+NM_STATIC int saveFileExists_8c019730(Sint32 drive, char* saveName)
 {
     const BACKUPINFO *bupInfo = BupGetInfo_8c014bba(drive);
     if (!bupInfo->Connect
