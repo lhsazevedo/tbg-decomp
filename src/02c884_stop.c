@@ -98,18 +98,18 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
     GroundQueryResult ground;
     void **candidates;
     CourseSegment *seg;
-    StopAreaRecord *area;
     char *list;
     void **slot;
     int candidateCount;
     int pick;
     int i;
-    float x0, z0, dx, dz;
     float counter;
 
     var_waitingPassengerCount_8c228794 = 0;
     var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariBus_0x04;
 
+    ground.count_0x0c = 0;
+    ground.vertexIds_0x08 = 0;
     GroundQueryFindPolygon_8c020914(&ground, var_nextStopPoint_8c228900.x, var_nextStopPoint_8c228900.y, var_nextStopPoint_8c228900.z);
     GroundProbeInterpolateHeight_8c020f7e(&ground, (float *)&var_nextStopPoint_8c228900);
 
@@ -134,12 +134,6 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
                 var_waitingPassengerCount_8c228794 = MAX_WAITING;
             }
 
-            area = var_nextStopArea_8c22890c;
-            x0 = area->x_0x04;
-            z0 = area->z_0x08;
-            dx = area->dx_0x0c;
-            dz = area->dz_0x10;
-
             counter = 0.0f;
             for (i = 0; i < var_waitingPassengerCount_8c228794; i++) {
                 do {
@@ -149,16 +143,18 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
 
                 var_waitingPassengers_8c228798[i].spot_0x00 = *slot;
 
-                if (var_route_8c18ad1c == ROUTE_OME) {
-                    var_waitingPassengers_8c228798[i].pos_0x04.x = counter * dx + x0;
-                    var_waitingPassengers_8c228798[i].pos_0x04.z = counter * dz + z0;
-                } else {
+                if (var_route_8c18ad1c != ROUTE_OME) {
                     var_waitingPassengers_8c228798[i].pos_0x04.x =
-                        counter * dx + x0 + (float)rand() / 32768.0f - 0.5f;
+                        counter * var_nextStopArea_8c22890c->dx_0x0c + var_nextStopArea_8c22890c->x_0x04 + (float)rand() / 32768.0f - 0.5f;
                     var_waitingPassengers_8c228798[i].pos_0x04.z =
-                        counter * dz + z0 + (float)rand() / 32768.0f - 0.5f;
+                        counter * var_nextStopArea_8c22890c->dz_0x10 + var_nextStopArea_8c22890c->z_0x08 + (float)rand() / 32768.0f - 0.5f;
+                } else {
+                    var_waitingPassengers_8c228798[i].pos_0x04.x = counter * var_nextStopArea_8c22890c->dx_0x0c + var_nextStopArea_8c22890c->x_0x04;
+                    var_waitingPassengers_8c228798[i].pos_0x04.z = counter * var_nextStopArea_8c22890c->dz_0x10 + var_nextStopArea_8c22890c->z_0x08;
                 }
 
+                ground.count_0x0c = 0;
+                ground.vertexIds_0x08 = 0;
                 GroundQueryFindPolygon_8c020914(&ground, var_waitingPassengers_8c228798[i].pos_0x04.x, 0.0f,
                                                 var_waitingPassengers_8c228798[i].pos_0x04.z);
                 GroundProbeInterpolateHeight_8c020f7e(
