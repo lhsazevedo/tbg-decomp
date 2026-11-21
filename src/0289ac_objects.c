@@ -729,15 +729,17 @@ void ObjectsFreeAssetRequests_8c029cfe(void);
 STATIC Bool advancePedPathPos_8c0289ac(PedestrianState *ped)
 {
     PedPathNode *node;
-    PedPathNode *startNode;
     float pathPos;
+    Bool changed;
 
     node = ped->pPathNode_0x4c;
-    startNode = node;
     pathPos = ped->flPathPos_0x54;
 
     if (ped->nReverse_0x40 == 0) {
-        while (node->flLength_0x00 <= pathPos) {
+        while (1) {
+            if (node->flLength_0x00 > pathPos) {
+                break;
+            }
             pathPos -= node->flLength_0x00;
             node++;
             if (node->flLength_0x00 == 0.0f) {
@@ -745,23 +747,30 @@ STATIC Bool advancePedPathPos_8c0289ac(PedestrianState *ped)
             }
         }
     } else {
-        for (; pathPos <= 0.0f; pathPos += node->flLength_0x00) {
-            if (node == ped->pPathFirst_0x44) {
-                node = ped->pPathLast_0x48;
-            } else {
-                node--;
+        while (1) {
+            if (pathPos > 0.0f) {
+                break;
             }
+            if (node != ped->pPathFirst_0x44) {
+                node--;
+            } else {
+                node = ped->pPathLast_0x48;
+            }
+            pathPos += node->flLength_0x00;
         }
     }
 
-    if (startNode != node) {
+    if (ped->pPathNode_0x4c != node) {
         ped->pPathNode_0x4c = node;
         ped->nNodeFlags_0x60 = node->nFlags_0x14;
+        changed = TRUE;
+    } else {
+        changed = FALSE;
     }
     ped->flPathPos_0x54 = pathPos;
     ped->sprite_0x00.p.x = pathPos * node->flStepX_0x0c + node->flBaseX_0x04 + ped->flBaseX_0x20;
     ped->sprite_0x00.p.z = pathPos * node->flStepZ_0x10 + node->flBaseZ_0x08 + ped->flBaseZ_0x24;
-    return startNode != node;
+    return changed;
 }
 
 /* Takes the facing bucket from the path node's flags instead of the bus's
