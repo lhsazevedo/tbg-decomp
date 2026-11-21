@@ -1441,11 +1441,11 @@ void ObjectsInstallRouteArrows_8c029920(void)
     task->count_0x08 = count;
     task->frameCounter_0x0c = 0;
 
-    for (p = points; p->x_0x00 != 0.0f; p++) {
+    for (; points->x_0x00 != 0.0f; points++) {
         GroundQueryResult result;
 
-        var_groundQueryPoint_8c1bc460.x = p->x_0x00;
-        var_groundQueryPoint_8c1bc460.z = p->z_0x04;
+        var_groundQueryPoint_8c1bc460.x = points->x_0x00;
+        var_groundQueryPoint_8c1bc460.z = points->z_0x04;
 
         var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariHum_0x28;
         GroundQueryFindPolygon_8c020914(&result, var_groundQueryPoint_8c1bc460.x, var_groundQueryPoint_8c1bc460.y, var_groundQueryPoint_8c1bc460.z);
@@ -1461,7 +1461,7 @@ void ObjectsInstallRouteArrows_8c029920(void)
 
         njUnitMatrix(matrices);
         njTranslate(matrices, var_groundQueryPoint_8c1bc460.x, var_groundQueryPoint_8c1bc460.y, var_groundQueryPoint_8c1bc460.z);
-        njRotateY(matrices, (int)((float)p->angleDeg_0x08 * 65536.0f / 360.0f));
+        njRotateY(matrices, (int)((float)points->angleDeg_0x08 * 65536.0f / 360.0f));
         matrices++;
     }
 }
