@@ -219,8 +219,8 @@ STATIC ResourceGroupSpriteEntry init_glyphSprite_8c04413c[2] = {
     { -1, 0, 0 }
 };
 
-/* Five demos, listed four times over: the attract loop steps one entry per
- * timeout and wraps at 20, so each demo comes round every fifth pass. */
+/* Five demos, listed four times over. The attract loop steps one entry per
+ * timeout but wraps at 10, so only the first two listings ever play. */
 STATIC DemoEntry init_demos_8c044154[20] = {
     { "demo2.bin", 0x1E, 0x15 },
     { "demo6.bin", 0x0F, 0x06 },
@@ -797,7 +797,7 @@ void TxtStartAttractDemo_8c0159ac()
     installed_task->field_0x08 = 0;
     var_playMode_8c1bb8d0 = 2;
     var_isAttractDemo_8c1bb8d4 = 1;
-    if (++var_demoIndex_8c1bb8d8 >= 20) {
+    if (++var_demoIndex_8c1bb8d8 >= 10) {
         var_demoIndex_8c1bb8d8 = 0;
     }
     AsqInitQueues_8c011f36(1,0,0,0);
