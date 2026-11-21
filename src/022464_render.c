@@ -261,34 +261,31 @@ void RenderDrawFrame_8c022560(void)
     switch (var_viewLayout_8c22655c) {
     case 0:
       njControl3D(NJD_CONTROL_3D_MODEL_CLIP);
-      switch (var_busState_8c1bb9d0.mirror_0x268) {
-        case MIRROR_NONE:
-          njUserClipping(NJD_CLIP_DISABLE, init_clipMirrorView_8c045578);
-          break;
-        case MIRROR_LEFT:
-        case MIRROR_RIGHT:
-        default:
-          njUserClipping(NJD_CLIP_INSIDE, init_clipMirrorView_8c045578);
-          njSetScreen(&init_screenMirror_8c0455fc);
-          var_drawCamera_8c226558 = &var_mirrorCamera_8c1bb944;
-          drawLayer_8c022464(RENDER_LAYER_MIRROR);
-          njSetTexture(&init_renderTexlist_8c03bf44);
-          njRenderTextureNumG(999);
-          if (var_busState_8c1bb9d0.mirror_0x268 == MIRROR_LEFT) {
+      if (var_busState_8c1bb9d0.mirror_0x268 != MIRROR_NONE) {
+        njUserClipping(NJD_CLIP_INSIDE, init_clipMirrorView_8c045578);
+        njSetScreen(&init_screenMirror_8c0455fc);
+        var_drawCamera_8c226558 = &var_mirrorCamera_8c1bb944;
+        drawLayer_8c022464(RENDER_LAYER_MIRROR);
+        njSetTexture(&init_renderTexlist_8c03bf44);
+        njRenderTextureNumG(999);
+        switch (var_busState_8c1bb9d0.mirror_0x268) {
+          case MIRROR_LEFT:
             njUserClipping(NJD_CLIP_INSIDE, init_clipMirrorLeft_8c045558);
             njDrawTexture(init_mirrorQuadLeft_8c045438, 4, 999, 0);
             njUserClipping(NJD_CLIP_DISABLE, init_clipMirrorLeft_8c045558);
             SpriteDraw_8c014f54(0.0f, 0.0f, -1.17f, (ResourceGroup *)&var_busStopTexlist_8c1bc424, 0x27);
             njUserClipping(NJD_CLIP_OUTSIDE, init_clipMirrorLeft_8c045558);
-          }
-          else if (var_busState_8c1bb9d0.mirror_0x268 == MIRROR_RIGHT) {
+            break;
+          case MIRROR_RIGHT:
             njUserClipping(NJD_CLIP_INSIDE, init_clipMirrorRight_8c045568);
             njDrawTexture(init_mirrorQuadRight_8c045498, 4, 999, 0);
             njUserClipping(NJD_CLIP_DISABLE, init_clipMirrorRight_8c045568);
             SpriteDraw_8c014f54(0.0f, 0.0f, -1.17f, (ResourceGroup *)&var_busStopTexlist_8c1bc424, 0x29);
             njUserClipping(NJD_CLIP_OUTSIDE, init_clipMirrorRight_8c045568);
-          }
-          break;
+            break;
+        }
+      } else {
+        njUserClipping(NJD_CLIP_DISABLE, init_clipMirrorView_8c045578);
       }
       njSetScreen(&init_screenFull_8c0455e8);
       var_drawCamera_8c226558 = &var_camera_8c1bb904;
@@ -333,28 +330,28 @@ void RenderDrawFrame_8c022560(void)
   }
   njUserClipping(NJD_CLIP_DISABLE, init_clipCabin_8c045598);
 
-  if (var_fadePhase_8c227d7c == FADE_PHASE_IDLE) {
-    if (var_fadeRequest_8c226564 == FADE_REQUEST_IN) {
-      var_fadePhase_8c227d7c = FADE_PHASE_IN;
-      var_fadeProgress_8c227d80 = 0xff000000;
-      var_isFading_8c226568 = 1;
-    }
-    else if (var_fadeRequest_8c226564 == FADE_REQUEST_OUT) {
-      var_fadePhase_8c227d7c = FADE_PHASE_OUT;
-      var_fadeProgress_8c227d80 = 0;
-      var_isFading_8c226568 = 1;
-    }
-    else {
-      return;
-    }
-  }
-
   switch (var_fadePhase_8c227d7c) {
-    case FADE_PHASE_IN: {
-      Uint32 progress = var_fadeProgress_8c227d80 - 0x4400000;
-      var_fadeProgress_8c227d80 = progress;
-      if (progress > 0x1000000) {
-        Uint32 color = progress & 0xff000000;
+    case FADE_PHASE_IDLE:
+      switch (var_fadeRequest_8c226564) {
+        case FADE_REQUEST_NONE:
+          return;
+        case FADE_REQUEST_IN:
+          var_fadePhase_8c227d7c = FADE_PHASE_IN;
+          var_fadeProgress_8c227d80 = 0xff000000;
+          var_isFading_8c226568 = 1;
+          goto fadeIn;
+        case FADE_REQUEST_OUT:
+          var_fadePhase_8c227d7c = FADE_PHASE_OUT;
+          var_fadeProgress_8c227d80 = 0;
+          var_isFading_8c226568 = 1;
+          goto fadeOut;
+      }
+      return;
+    case FADE_PHASE_IN:
+    fadeIn:
+      var_fadeProgress_8c227d80 -= 0x4400000;
+      if (var_fadeProgress_8c227d80 > 0x1000000) {
+        Uint32 color = var_fadeProgress_8c227d80 & 0xff000000;
         init_fadeQuad_8c0455a8[0].col = color;
         init_fadeQuad_8c0455a8[1].col = color;
         init_fadeQuad_8c0455a8[2].col = color;
@@ -363,11 +360,11 @@ void RenderDrawFrame_8c022560(void)
         return;
       }
       break;
-    }
-    case FADE_PHASE_OUT: {
+    case FADE_PHASE_OUT:
+    fadeOut: {
       Uint32 color;
       var_fadeProgress_8c227d80 = var_fadeProgress_8c227d80 + 0x44000;
-      if (var_fadeProgress_8c227d80 > 0xffffff) {
+      if (var_fadeProgress_8c227d80 >= 0x1000000) {
         var_fadePhase_8c227d7c = FADE_PHASE_HELD;
         var_sceneVisible_8c226560 = 0;
         var_fadeProgress_8c227d80 = 0xff0000;
@@ -422,28 +419,28 @@ void RenderDrawFrameMainOnly_8c022910(void)
     var_drawCamera_8c226558 = &var_camera_8c1bb904;
     drawLayer_8c022464(RENDER_LAYER_MAIN);
   }
-  if (var_fadePhase_8c227d7c == FADE_PHASE_IDLE) {
-    if (var_fadeRequest_8c226564 == FADE_REQUEST_IN) {
-      var_fadePhase_8c227d7c = FADE_PHASE_IN;
-      var_fadeProgress_8c227d80 = 0xff000000;
-      var_isFading_8c226568 = 1;
-    }
-    else if (var_fadeRequest_8c226564 == FADE_REQUEST_OUT) {
-      var_fadePhase_8c227d7c = FADE_PHASE_OUT;
-      var_fadeProgress_8c227d80 = 0;
-      var_isFading_8c226568 = 1;
-    }
-    else {
-      return;
-    }
-  }
-
   switch (var_fadePhase_8c227d7c) {
-    case FADE_PHASE_IN: {
-      Uint32 progress = var_fadeProgress_8c227d80 - 0x4400000;
-      var_fadeProgress_8c227d80 = progress;
-      if (progress > 0x1000000 && var_isFading_8c226568 != 0) {
-        Uint32 color = progress & 0xff000000;
+    case FADE_PHASE_IDLE:
+      switch (var_fadeRequest_8c226564) {
+        case FADE_REQUEST_NONE:
+          return;
+        case FADE_REQUEST_IN:
+          var_fadePhase_8c227d7c = FADE_PHASE_IN;
+          var_fadeProgress_8c227d80 = 0xff000000;
+          var_isFading_8c226568 = 1;
+          goto fadeIn;
+        case FADE_REQUEST_OUT:
+          var_fadePhase_8c227d7c = FADE_PHASE_OUT;
+          var_fadeProgress_8c227d80 = 0;
+          var_isFading_8c226568 = 1;
+          goto fadeOut;
+      }
+      return;
+    case FADE_PHASE_IN:
+    fadeIn:
+      var_fadeProgress_8c227d80 -= 0x4400000;
+      if (var_fadeProgress_8c227d80 > 0x1000000 && var_isFading_8c226568 != 0) {
+        Uint32 color = var_fadeProgress_8c227d80 & 0xff000000;
         init_fadeQuad_8c0455a8[0].col = color;
         init_fadeQuad_8c0455a8[1].col = color;
         init_fadeQuad_8c0455a8[2].col = color;
@@ -452,11 +449,11 @@ void RenderDrawFrameMainOnly_8c022910(void)
         return;
       }
       break;
-    }
-    case FADE_PHASE_OUT: {
+    case FADE_PHASE_OUT:
+    fadeOut: {
       Uint32 color;
       var_fadeProgress_8c227d80 = var_fadeProgress_8c227d80 + 0x44000;
-      if (var_fadeProgress_8c227d80 > 0xffffff || var_isFading_8c226568 == 0) {
+      if (var_fadeProgress_8c227d80 >= 0x1000000 || var_isFading_8c226568 == 0) {
         var_fadePhase_8c227d7c = FADE_PHASE_HELD;
         var_sceneVisible_8c226560 = 0;
         var_fadeProgress_8c227d80 = 0xff0000;
