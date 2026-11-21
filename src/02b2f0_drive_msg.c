@@ -42,29 +42,25 @@ DriveMsgSlot var_driveMsgQueue_8c228564[4];
  * ====================
  */
 
-STATIC void drawMsgGlyphRow_8c02b2f0(float x, float y, Uint32 *ids, int count)
+STATIC void drawMsgGlyphRow_8c02b2f0(float x, float y, int *ids, int count)
 {
     NJS_QUAD_TEXTURE q;
-    int i;
 
     q.y1 = y;
     q.y2 = y + GLYPH_SIZE;
 
-    for (i = 0; i < count; i++) {
-        Uint32 id = ids[i];
-        float col, row;
+    for (; count > 0; count--, ids++) {
+        int id = *ids;
 
         q.x1 = x;
         x += GLYPH_SIZE;
         q.x2 = x;
 
-        col = (float)(id & 0xf);
-        q.u1 = col / ATLAS_CELLS;
+        q.u1 = (float)(id & 0xf) / ATLAS_CELLS;
         q.u2 = q.u1 + CELL_UV;
 
         /* Masked, not shifted, so the row still carries its factor of 16. */
-        row = (float)(id & 0xfffffff0);
-        q.v1 = row / (ATLAS_CELLS * ATLAS_CELLS);
+        q.v1 = (float)(id & ~0xf) / (ATLAS_CELLS * ATLAS_CELLS);
         q.v2 = q.v1 + CELL_UV;
 
         njDrawQuadTexture(&q, GLYPH_Z);
@@ -73,30 +69,28 @@ STATIC void drawMsgGlyphRow_8c02b2f0(float x, float y, Uint32 *ids, int count)
 
 void DriveMsgDraw_8c02b388(int unused)
 {
+    NJS_QUAD_TEXTURE q; /* unused; the original reserves its frame */
     int i;
     float y;
 
-    if (var_runState_8c2285c4.runPassed_0x04 != 0) {
+    if (var_runState_8c2285c4.runPassed_0x04 == 0) {
+        njSetTexture(var_markTexlist_8c1bc418);
+        njQuadTextureStart(1);
+        njSetQuadTextureG(0x0a8d, 0xffffffff);
+
+        for (i = 0, y = FIRST_ROW_Y; i < MSG_SLOTS; i++, y -= GLYPH_SIZE) {
+            DriveMsgSlot *slot = &var_driveMsgQueue_8c228564[i];
+            if (slot->holdFrames != 0) {
+                drawMsgGlyphRow_8c02b2f0(slot->x, y, slot->ids, slot->revealed);
+            }
+        }
+
+        njQuadTextureEnd();
+    } else {
         /* &var_markTexlist_8c1bc418 is the mark ResourceGroup's own address,
          * not a cast of its value -- see 1ba1c8_globals.h. */
-        SpriteDraw_8c014f54(0.0f,
-                               0.0f, MARK_Z_RUN_PASSED, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_RUN_PASSED);
-        return;
+        SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_RUN_PASSED,
+                            (ResourceGroup *)&var_markTexlist_8c1bc418,
+                            MARK_RUN_PASSED);
     }
-
-    njSetTexture(var_markTexlist_8c1bc418);
-    njQuadTextureStart(1);
-    njSetQuadTextureG(0x0a8d, 0xffffffff);
-
-    y = FIRST_ROW_Y;
-    for (i = 0; i < MSG_SLOTS; i++) {
-        DriveMsgSlot *slot = &var_driveMsgQueue_8c228564[i];
-        if (slot->holdFrames != 0) {
-            drawMsgGlyphRow_8c02b2f0(slot->x, y,
-                                     (Uint32 *)slot->ids, slot->revealed);
-        }
-        y -= GLYPH_SIZE;
-    }
-
-    njQuadTextureEnd();
 }
