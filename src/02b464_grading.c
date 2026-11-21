@@ -464,13 +464,15 @@ STATIC void gradeOffCourseSevere_8c02b864(void) {
 }
 
 STATIC void gradeOffCourse_8c02b886(void) {
-    if (var_offCourseBits_8c228680 != 0 && var_headingVsRoad_8c22868c != 2) {
-        if (var_offCourseBits_8c228680 == 0x20000) {
-            adjustPoints_8c02b464(7, -40); /* -> INSTR_OFF_COURSE_MEDIUM */
-        } else {
-            adjustPoints_8c02b464(6, -15); /* -> INSTR_OFF_COURSE_MINOR */
+    if (var_offCourseBits_8c228680 != 0) {
+        if (var_headingVsRoad_8c22868c != 2) {
+            if (var_offCourseBits_8c228680 == 0x20000) {
+                adjustPoints_8c02b464(7, -40); /* -> INSTR_OFF_COURSE_MEDIUM */
+            } else {
+                adjustPoints_8c02b464(6, -15); /* -> INSTR_OFF_COURSE_MINOR */
+            }
+            armCooldowns_8c02b578(2);
         }
-        armCooldowns_8c02b578(2);
     }
 }
 
