@@ -174,8 +174,11 @@ STATIC void settingTask_8c01a148(Task *task)
     }
 
     for (i = 0; i < 5; i++) {
-        int idx = (i != var_menuState_8c1bc7a8.selected_0x38) ? i + 0x1e : i + 0x23;
-        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, idx);
+        if (i != var_menuState_8c1bc7a8.selected_0x38) {
+            SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, i + 0x1e);
+        } else {
+            SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, i + 0x23);
+        }
         /* Value marker; blinks while its row is being edited. */
         if (var_menuState_8c1bc7a8.state_0x18 != OPTION_STATE_EDIT || i != var_menuState_8c1bc7a8.selected_0x38 ||
             (var_menuState_8c1bc7a8.timer_0x68++ & 1)) {
