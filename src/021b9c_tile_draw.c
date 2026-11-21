@@ -223,8 +223,8 @@ STATIC void enqueueTask_8c0221d0(Task *task, void *state)
 
     RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, drawTileGrid_8c021b9c, var_tileLayerIndexes_8c22650c[0]->width, var_tileLayerIndexes_8c22650c[0]->height);
     RenderQueueDraw2_8c022420(RENDER_LAYER_MIRROR, drawTileGridMirror_8c021ec4, var_tileLayerIndexes_8c22650c[0]->width, var_tileLayerIndexes_8c22650c[0]->height);
-    RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, (DrawFn)TileStreamDrawTile_8c021b34, (int)state);
-    RenderQueueDraw_8c0223ea(RENDER_LAYER_MIRROR, (DrawFn)TileStreamDrawTile_8c021b34, (int)state);
+    RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, TileStreamDrawTile_8c021b34, (int)state);
+    RenderQueueDraw_8c0223ea(RENDER_LAYER_MIRROR, TileStreamDrawTile_8c021b34, (int)state);
 }
 
 void TileDrawInstall_8c0222dc(void)
