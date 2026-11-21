@@ -341,16 +341,15 @@ STATIC void buildFileList_8c018a22(void)
 /* Draws value right to left from (x, y). */
 STATIC void drawNumber_8c018aa2(float x, float y, int value)
 {
+    int digit;
+
     do {
-        SpriteDraw_8c014f54(
-            // digit glyphs start at 15
-            x,
-            y, -4.0,
-            &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-            15 + value % 10
-        );
+        digit = value % 10;
+        /* digit glyphs start at 15 */
+        SpriteDraw_8c014f54(x, y, -4.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 15 + digit);
+        value /= 10;
         x -= 10.0;
-    } while (value /= 10);
+    } while (value != 0);
 }
 
 /*
