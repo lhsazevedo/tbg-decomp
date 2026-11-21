@@ -210,18 +210,14 @@ void PassengerExitTask_8c02d46c(Task *task, PassengerState *state)
 {
     switch (state->state_0x04) {
     case 0:
-        if (var_passengersFadedOut_8c22895c) {
-            Sint32 n = state->delay_0x20 - 1;
-            state->delay_0x20 = n;
-            if (n < 0) {
-                state->state_0x04 = 6;
-            }
+        if (var_passengersFadedOut_8c22895c != 0 && --state->delay_0x20 < 0) {
+            state->state_0x04 = 6;
         }
         RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);
         break;
 
     case 6:
-        if (!(1.0f > var_passengerFadeColor_8c228960[0])) {
+        if (var_passengerFadeColor_8c228960[0] >= 1.0f) {
             state->isSeated_0x28 = 0;
         }
         if (var_passengersFadedOut_8c22895c) {
@@ -273,9 +269,6 @@ void PassengerExitTask_8c02d46c(Task *task, PassengerState *state)
             return;
         }
         RenderQueueDraw_8c0223ea(1, drawPassengerSprite_8c02d19c, (int)state);
-        break;
-
-    default:
         break;
     }
 
