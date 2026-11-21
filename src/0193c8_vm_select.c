@@ -703,13 +703,13 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
         }
 
         case VM_SELECT_STATE_FADE_OUT_TO_MAIN_MENU: {
-            if (var_isFading_8c226568) {
-                break;
+            if (!var_isFading_8c226568) {
+                // Wait for both ADX fade-outs to finish.
+                if (init_adxPlaying_8c03bd80) return;
+                MainMenuEnter_8c01a09a(task, 0);
+                return;
             }
-            // Wait for both ADX fade-outs to finish.
-            if (init_adxPlaying_8c03bd80) return;
-            MainMenuEnter_8c01a09a(task, 0);
-            return;
+            break;
         }
 
         case VM_SELECT_STATE_FADE_IN_FROM_VM_WARNING: {
