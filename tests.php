@@ -614,6 +614,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/029868_route_arrows/8c029868_resolveObjectChildren.php",
                 "tests/029868_route_arrows/8c029878_drawRouteArrows.php",
@@ -621,7 +624,6 @@ return [
                 "tests/029868_route_arrows/8c029920_RouteArrowsInstall.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/029868_route_arrows.obj",
                 "build/output_test/src/029868_route_arrows.obj",
             ]
         ],
