@@ -506,89 +506,89 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
 {
     TrafficEntry *e = entry;
     Uint16 *ip = e->scriptCursor_0x2fc;
-    Uint16 *cur;
-    Uint16 op;
-    Sint32 spawned = 0;
-    Sint32 blockIdx;
+    Sint32 spawned = FALSE;
+    Sint32 running = TRUE;
 
-    for (;;) {
-        cur = ip;
-        op = *ip;
-
-        if (op == 0) {
-            initEntryState_8c026748(entry, (int *)&ip);
-            e->spawnProgress_0x2e8 = 0;
-            spawned = 1;
-            continue;
-        }
-
-        if (op == 1) {
+    /* An unknown opcode hangs, as in the original. */
+    while (running) {
+        switch (*ip) {
+        case 0:
+            initEntryState_8c026748(e, (int *)&ip);
+            e->spawnProgress_0x2e8 = 0.0f;
+            spawned = TRUE;
+            break;
+        case 1:
+            /* Halts without consuming itself: it runs on the next call. */
             if (spawned) {
-                /* Halts without consuming itself: it runs on the next call. */
+                running = FALSE;
                 break;
             }
-            spawned = 1;
-            blockIdx = e->blockIndex_0x300 + 1;
-            e->blockIndex_0x300 = blockIdx;
-            e->pathRecord_0x2b8 = e->pathBlocks_0x304[blockIdx];
-            ip = cur + 3;
-            e->cruiseSpeed_0x414 = (float)cur[2] / 65536.0f;
-            continue;
-        }
-
-        if (op == 2 || op == 3) {
+            spawned = TRUE;
+            ip += 2;
+            e->pathRecord_0x2b8 = e->pathBlocks_0x304[++e->blockIndex_0x300];
+            e->cruiseSpeed_0x414 = (float)*ip++ / 65536.0f;
+            break;
+        case 2:
+            ip++;
             e->turnState_0x42c = 1;
-            e->turnDir_0x430 = (op == 3) ? 1 : 0;
-            e->turnStartSignalId_0x434 = cur[1];
-            e->turnEndSignalId_0x438 = cur[2];
-            ip = cur + 3;
-            continue;
-        } else if (op == 4) {
-            ip = cur + 3;
-            continue;
-        } else if (op == 5) {
+            e->turnDir_0x430 = 0;
+            e->turnStartSignalId_0x434 = *ip++;
+            e->turnEndSignalId_0x438 = *ip++;
+            break;
+        case 3:
+            ip++;
+            e->turnState_0x42c = 1;
+            e->turnDir_0x430 = 1;
+            e->turnStartSignalId_0x434 = *ip++;
+            e->turnEndSignalId_0x438 = *ip++;
+            break;
+        case 4:
+            ip++;
+            ip++;
+            ip++;
+            break;
+        case 5:
+            ip++;
             e->signalWaitState_0x448 = 2;
-            e->signalWaitId_0x450 = cur[1];
+            e->signalWaitId_0x450 = *ip++;
             e->signalWaitArmedBlock_0x454 = e->blockIndex_0x300;
-            ip = cur + 2;
-            continue;
-        } else if (op == 6) {
+            break;
+        case 6:
+            ip++;
             e->crossingWaitState_0x458 = 2;
-            e->crossingId_0x45c = cur[1];
-            e->crossingExitSignalId_0x460 = cur[2];
+            e->crossingId_0x45c = *ip++;
+            e->crossingExitSignalId_0x460 = *ip++;
             e->crossingArmedBlock_0x464 = e->blockIndex_0x300;
-            ip = cur + 3;
-            continue;
-        } else if (op == 7) {
+            break;
+        case 7:
+            ip++;
             e->mergeWaitState_0x468 = 2;
-            e->mergeWaitSignalId_0x46c = cur[1];
+            e->mergeWaitSignalId_0x46c = *ip++;
             e->mergeWaitArmedBlock_0x470 = e->blockIndex_0x300;
-            ip = cur + 2;
-            continue;
-        } else if (op == 8) {
+            break;
+        case 8:
+            ip++;
             e->laneChangeState_0x474 = 1;
-            e->laneChangeSignalId_0x478 = cur[1];
-            e->laneChangeDir_0x47c = cur[2];
-            e->laneChangePath_0x484 = var_cpuPathBlocks_8c227e1c[cur[3]];
+            e->laneChangeSignalId_0x478 = *ip++;
+            e->laneChangeDir_0x47c = *ip++;
+            e->laneChangePath_0x484 = var_cpuPathBlocks_8c227e1c[*ip++];
             e->laneChangeArmedBlock_0x480 = e->blockIndex_0x300;
-            ip = cur + 4;
-            continue;
-        } else if (op == 9) {
+            break;
+        case 9:
             if (!spawned) {
                 return 0;
             }
+            running = FALSE;
             break;
-        } else if (op == 10) {
-            e->posX_0xf4 = (float)cur[1] / 10.0f;
-            e->posZ_0xfc = (float)cur[2] / 10.0f;
-            e->heading_0x250 = cur[3];
+        case 10:
+            ip++;
+            e->posX_0xf4 = (float)*ip++ / 10.0f;
+            e->posZ_0xfc = (float)*ip++ / 10.0f;
+            e->heading_0x250 = *ip;
             e->headingAlt_0x254 = e->heading_0x250 + 0x8000;
-            ip = cur + 3;
-            initEntryState_8c026748(entry, (int *)&ip);
+            initEntryState_8c026748(e, (int *)&ip);
+            running = FALSE;
             break;
-        } else {
-            /* An unknown opcode hangs, as in the original. */
-            continue;
         }
     }
 
