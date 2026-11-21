@@ -1614,7 +1614,8 @@ STATIC void rowFlyByTask_8c029e94(Task *task, RowTaskState *state)
         if (TaskInstall_8c014ae8(var_tasks_8c1bb448, &flyByModelTask_8c029e68, &newTask,
                 (void **)&newState, sizeof(RowTaskState))) {
             do {
-                idx = AsqGetRandomInRangeA_8c012178(0xd) * 2 + 1;
+                idx = AsqGetRandomInRangeA_8c012178(0xd);
+                idx = idx * 2 + 1;
             } while (var_routeModelSlots_8c1bbddc[idx].texlist_0x08 == (NJS_TEXLIST *)-1);
             newState->texlist_0x40 = var_routeModelSlots_8c1bbddc[idx].texlist_0x08;
             newState->model_0x44 = var_routeModelSlots_8c1bbddc[idx].nj_0x0c;
