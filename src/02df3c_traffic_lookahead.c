@@ -21,19 +21,17 @@
 #define NEAR_XZ(bx, bz, px, pz, r) \
     (fabsf((bx) - (px)) < (r) && fabsf((bz) - (pz)) < (r))
 
-/* Where the player's bus blocks a sample point: its current position and the
- * newest history sample within 2.5 units, four older samples within 2.0. */
+/* Where the player's bus blocks a sample point: its position and frontPoint
+ * within 2.5 units, its rear corners and nose points within 2.0. */
 #define BUS_BLOCKS(b, px, pz) (                                               \
-    NEAR_XZ((b)->rearCornerA_0x178.x, (b)->rearCornerA_0x178.z,         \
+    NEAR_XZ((b)->rearCornerA_0x178.x, (b)->rearCornerA_0x178.z,             \
             px, pz, 2.0f) ||                                                  \
-    NEAR_XZ((b)->rearCornerB_0x184.x, (b)->rearCornerB_0x184.z,         \
+    NEAR_XZ((b)->rearCornerB_0x184.x, (b)->rearCornerB_0x184.z,             \
             px, pz, 2.0f) ||                                                  \
-    NEAR_XZ((b)->noseA_0x160.x, (b)->noseA_0x160.z,           \
-            px, pz, 2.0f) ||                                                  \
-    NEAR_XZ((b)->noseB_0x16c.x, (b)->noseB_0x16c.z,           \
-            px, pz, 2.0f) ||                                                  \
+    NEAR_XZ((b)->noseA_0x160.x, (b)->noseA_0x160.z, px, pz, 2.0f) ||          \
+    NEAR_XZ((b)->noseB_0x16c.x, (b)->noseB_0x16c.z, px, pz, 2.0f) ||          \
     NEAR_XZ((b)->posX_0x0f4, (b)->posZ_0x0fc, px, pz, 2.5f) ||                \
-    NEAR_XZ((b)->frontPoint_0x100.x, (b)->frontPoint_0x100.z,           \
+    NEAR_XZ((b)->frontPoint_0x100.x, (b)->frontPoint_0x100.z,                 \
             px, pz, 2.5f))
 
 /* ====================
