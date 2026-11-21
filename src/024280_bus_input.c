@@ -100,24 +100,17 @@ void BusInputCapMirrorTraffic_8c024280(void)
     }
 
     for (task = var_tasks_8c1bac28; task->action != NULL; task++) {
-        TrafficEntry *entry;
-        int diff;
-
-        if (task->action == (TaskAction)-1) {
-            continue;
-        }
-
-        entry = (TrafficEntry *)task->state;
-        if (entry->base.mirrorVisible_0x268 == 0) {
-            continue;
-        }
-
-        diff = var_busState_8c1bb9d0.ang_0x250 - entry->base.heading_0x250;
-        if (diff < 0) {
-            diff = -diff;
-        }
-        if (diff < 0x4000) {
-            entry->followSpeedCap_0x418 = speedCap;
+        if (task->action != (TaskAction)-1) {
+            TrafficEntry *entry = (TrafficEntry *)task->state;
+            if (entry->base.mirrorVisible_0x268 != 0) {
+                int diff = var_busState_8c1bb9d0.ang_0x250 - entry->base.heading_0x250;
+                if (diff < 0) {
+                    diff = -diff;
+                }
+                if (diff < 0x4000) {
+                    entry->followSpeedCap_0x418 = speedCap;
+                }
+            }
         }
     }
 }
