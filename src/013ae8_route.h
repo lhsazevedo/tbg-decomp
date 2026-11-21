@@ -116,7 +116,7 @@ typedef struct {
     // pick
     Sint16 type_0x00;
     // id, 0..0x16c
-    Uint16 stopAreaId_0x02;
+    Sint16 stopAreaId_0x02;
     // always 0
     Uint16 ukn_0x04;
     // id, 0..0xa9
