@@ -544,15 +544,14 @@ STATIC void buildDialogQueue_8c01e992(void)
 
 STATIC void drawDigits_8c01ead8(float y, int value)
 {
-    float x = 362.0f;
+    float x;
+    int digit;
 
+    y += 6.0f;
+    x = 362.0f;
     do {
-        SpriteDraw_8c014f54(
-            x,
-            y + 6.0f,
-            -4.3f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, value % 10 + 0xc
-        );
-
+        digit = value % 10;
+        SpriteDraw_8c014f54(x, y, -4.3f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, digit + 0xc);
         value /= 10;
         x -= 18.0f;
     } while (value != 0);
