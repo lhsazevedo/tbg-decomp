@@ -93,7 +93,7 @@ STATIC NJS_TEXNAME *var_glyphTexnames_8c1bc78c;
 STATIC NJS_TEXLIST *var_glyphTexlists_8c1bc790;
 STATIC ResourceGroup var_fontResourceGroup_8c1bc794;
 /* Per glyph texture slot: 0xffff free, otherwise the slot's own index. */
-STATIC Sint16 *var_glyphSlotUsed_8c1bc7a0;
+STATIC Uint16 *var_glyphSlotUsed_8c1bc7a0;
 STATIC void *var_glyphBuffer_8c1bc7a4;
 
 /* ====================
@@ -377,9 +377,9 @@ void TxtInit_8c01524c()
 
     LOG_INFO(("[TXT] Initializing text module\n"));
 
-    var_glyphSlotUsed_8c1bc7a0 = syMalloc(GLYPH_COUNT * sizeof(Sint16));
+    var_glyphSlotUsed_8c1bc7a0 = syMalloc(GLYPH_COUNT * sizeof(Uint16));
     for (i = 0; i < GLYPH_COUNT; i++) {
-        var_glyphSlotUsed_8c1bc7a0[i] = (Uint16) -1;
+        var_glyphSlotUsed_8c1bc7a0[i] = 0xffff;
     }
 
     var_glyphBuffer_8c1bc7a4 = syMalloc(GLYPH_TEXTURE_SIZE * sizeof(Uint16));
@@ -396,10 +396,10 @@ void TxtDestroy_8c01529c()
     LOG_INFO(("[TXT] Destroying text module\n"));
 
     for (i = 0; i < GLYPH_COUNT; i++) {
-        /* Unsigned, as in the asm (EXTU.W). Signed, every slot looks free,
-         * the textures leak, and a later njLoadTexture at the same global
-         * index keeps the old glyph. */
-        if ((Uint16) var_glyphSlotUsed_8c1bc7a0[i] < 0xffed) {
+        /* Unsigned compare: signed, every slot looks free, the textures
+         * leak, and a later njLoadTexture at the same global index keeps the
+         * old glyph. */
+        if (var_glyphSlotUsed_8c1bc7a0[i] < 0xffed) {
             njReleaseTexture(&var_glyphTexlists_8c1bc790[i]);
         }
     };
@@ -486,7 +486,7 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
                 njReleaseTexture(
                     &var_glyphTexlists_8c1bc790[box->tokens_0x2c[i]]
                 );
-                var_glyphSlotUsed_8c1bc7a0[box->tokens_0x2c[i]] = -1;
+                var_glyphSlotUsed_8c1bc7a0[box->tokens_0x2c[i]] = 0xffff;
             }
         }
 
@@ -642,7 +642,7 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
                 int glyphIndex = 0;
 
                 while (glyphIndex < GLYPH_COUNT) {
-                    if (var_glyphSlotUsed_8c1bc7a0[glyphIndex] == -1) {
+                    if (var_glyphSlotUsed_8c1bc7a0[glyphIndex] == 0xffff) {
                         NJS_TEXINFO texInfo;
 
                         unpackGlyph_8c015110(
