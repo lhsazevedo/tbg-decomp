@@ -422,21 +422,22 @@ STATIC void handleBump_8c02b6d4(void) {
 }
 
 STATIC void gradeWallHit_8c02b7ea(void) {
-    unsigned int flags = var_wallHitBits_8c228660 & 6;
+    int flags;
 
-    if (flags == 0) {
-        return;
+    if ((flags = var_wallHitBits_8c228660 & 6) != 0) {
+        switch (flags) {
+        case 2:
+            adjustPoints_8c02b464(3, -30); /* -> INSTR_COLLISION_WALL_MINOR */
+            break;
+        case 4:
+            adjustPoints_8c02b464(4, -60); /* -> INSTR_COLLISION_WALL_MEDIUM */
+            break;
+        case 6:
+            adjustPoints_8c02b464(5, -200); /* -> INSTR_COLLISION_WALL_SEVERE */
+            break;
+        }
+        armCooldowns_8c02b578(1);
     }
-
-    if (flags == 2) {
-        adjustPoints_8c02b464(3, -30); /* -> INSTR_COLLISION_WALL_MINOR */
-    } else if (flags == 4) {
-        adjustPoints_8c02b464(4, -60); /* -> INSTR_COLLISION_WALL_MEDIUM */
-    } else if (flags == 6) {
-        adjustPoints_8c02b464(5, -200); /* -> INSTR_COLLISION_WALL_SEVERE */
-    }
-
-    armCooldowns_8c02b578(1);
 }
 
 STATIC void gradeOffCourseSevere_8c02b864(void) {
