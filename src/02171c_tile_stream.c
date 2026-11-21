@@ -105,34 +105,32 @@ void TileStreamRequestUpload_8c02190a(void)
     int idx;
     int layer;
 
-    if (var_currentTileRegionList_8c226534 == (void *)-1) {
-        return;
-    }
+    if (var_currentTileRegionList_8c226534 != (void *)-1) {
+        area = var_tileLayerIndexes_8c22650c[0]->width * var_tileLayerIndexes_8c22650c[0]->height;
+        requested = (char *)syMalloc(area);
+        for (idx = 0; idx < area; idx++) {
+            requested[idx] = 0;
+        }
 
-    area = var_tileLayerIndexes_8c22650c[0]->width * var_tileLayerIndexes_8c22650c[0]->height;
-    requested = (char *)syMalloc(area);
-    for (idx = 0; idx < area; idx++) {
-        requested[idx] = 0;
-    }
-
-    for (rect = var_currentTileRegionList_8c226534; rect->endCol != 0 || rect->endRow != 0; rect++) {
-        for (row = rect->startRow; row <= rect->endRow; row++) {
-            for (col = rect->startCol; col <= rect->endCol; col++) {
-                idx = row * var_tileLayerIndexes_8c22650c[0]->width + col;
-                if (requested[idx] == 0) {
-                    for (layer = 0; layer < 4; layer++) {
-                        if (var_tileLayerSlots_8c226520[layer][idx].texlist == NULL) {
-                            continue;
+        for (rect = var_currentTileRegionList_8c226534; rect->endCol != 0 || rect->endRow != 0; rect++) {
+            for (row = rect->startRow; row <= rect->endRow; row++) {
+                for (col = rect->startCol; col <= rect->endCol; col++) {
+                    idx = row * var_tileLayerIndexes_8c22650c[0]->width + col;
+                    if (requested[idx] == 0) {
+                        for (layer = 0; layer < 4; layer++) {
+                            if (var_tileLayerSlots_8c226520[layer][idx].texlist == NULL) {
+                                continue;
+                            }
+                            AsqRequestTexlist_8c01181c(var_pvrDir_8c18ad4c, var_tileLayerSlots_8c226520[layer][idx].texlist);
                         }
-                        AsqRequestTexlist_8c01181c(var_pvrDir_8c18ad4c, var_tileLayerSlots_8c226520[layer][idx].texlist);
+                        requested[idx] = 1;
                     }
-                    requested[idx] = 1;
                 }
             }
         }
-    }
 
-    syFree(requested);
+        syFree(requested);
+    }
 }
 
 /* Layer 4 is model-only. */
