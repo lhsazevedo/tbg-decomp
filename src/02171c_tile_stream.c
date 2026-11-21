@@ -151,13 +151,14 @@ void TileStreamReleaseAll_8c021a24(void)
         for (col = 0; col < width; col++) {
             for (layer = 0; layer < 4; layer++) {
                 idx = row * var_tileLayerIndexes_8c22650c[layer]->width + col;
-                if (var_tileLayerSlots_8c226520[layer][idx].texlist != NULL) {
-                    njReleaseTexture(var_tileLayerSlots_8c226520[layer][idx].texlist);
-                    syFree(var_tileLayerSlots_8c226520[layer][idx].texlist);
-                    syFree(var_tileLayerSlots_8c226520[layer][idx].njDest);
-                    var_tileLayerSlots_8c226520[layer][idx].texlist = NULL;
-                    var_tileLayerSlots_8c226520[layer][idx].njDest = NULL;
+                if (var_tileLayerSlots_8c226520[layer][idx].texlist == NULL) {
+                    continue;
                 }
+                njReleaseTexture(var_tileLayerSlots_8c226520[layer][idx].texlist);
+                syFree(var_tileLayerSlots_8c226520[layer][idx].texlist);
+                syFree(var_tileLayerSlots_8c226520[layer][idx].njDest);
+                var_tileLayerSlots_8c226520[layer][idx].texlist = NULL;
+                var_tileLayerSlots_8c226520[layer][idx].njDest = NULL;
             }
 
             idx = row * var_tileLayerIndexes_8c22650c[4]->width + col;
