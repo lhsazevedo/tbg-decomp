@@ -524,7 +524,7 @@ STATIC void fadeOutTask_8c022ad0(FadeOutTask *task, void *state)
 
   switch (task->phase_0x0c) {
     case FADE_OUT_PHASE_RAMP:
-      var_fadeProgress_8c227d80 = var_fadeProgress_8c227d80 + 0xff0000 / task->frames_0x08;
+      var_fadeProgress_8c227d80 += 0xff0000 / task->frames_0x08;
       if (var_fadeProgress_8c227d80 >= 0x1000000) {
         var_fadeProgress_8c227d80 = 0xff0000;
         njSetBackColor(0, 0, 0);
