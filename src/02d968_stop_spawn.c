@@ -60,8 +60,6 @@ void StopSpawnInit_8c02d968(void)
     PassengerState *state;
     PassengerStopSceneState *rawState;
     int i, n, count, midiSlot, randIdx;
-    void *spot;
-    void *matchedBuf;
     ExitingSeat *matched;
     ExitingSeat tmp;
 
@@ -171,22 +169,20 @@ void StopSpawnInit_8c02d968(void)
     }
 
     /* Passengers whose destination is this segment get off, in random order. */
-    matchedBuf = (void *)syMalloc(SEAT_COUNT * sizeof(ExitingSeat));
-    matched = (ExitingSeat *)matchedBuf;
+    matched = (ExitingSeat *)syMalloc(SEAT_COUNT * sizeof(ExitingSeat));
     count = 0;
     for (i = 0; i < SEAT_COUNT; i++) {
         if (var_seats_8c228718[i] == -1) {
             continue;
         }
-        spot = (void *)var_seats_8c228718[i];
-        if (*((char *)spot + 1) == (char)var_currentSegment_8c228708) {
-            matched[count].spot_0x00 = spot;
+        if (*((char *)var_seats_8c228718[i] + 1) == (char)var_currentSegment_8c228708) {
+            matched[count].spot_0x00 = (void *)var_seats_8c228718[i];
             matched[count].seat_0x04 = i;
             count++;
         } else {
             TaskInstall_8c014ae8((Task *)var_stopTaskGroup_8c2288f8, &PassengerSeatedTask_8c02d5ca, &task,
                                (void **)&state, sizeof(PassengerState));
-            state->spot_0x00 = spot;
+            state->spot_0x00 = (void *)var_seats_8c228718[i];
             state->pos_0x08.x = init_seatPositions_8c04c3e4[i].x;
             state->pos_0x08.y = var_exitSpot1_8c228934.y;
             state->pos_0x08.z = init_seatPositions_8c04c3e4[i].z;
@@ -237,5 +233,5 @@ void StopSpawnInit_8c02d968(void)
         state->soundIdB_0x34 = state->soundIdA_0x30 - 8;
     }
 
-    syFree(matchedBuf);
+    syFree(matched);
 }
