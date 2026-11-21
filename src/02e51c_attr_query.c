@@ -374,6 +374,7 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
     int acc;
     float dx, dz, pdx, pdz;
     float dot, cross, cosT;
+    float len1, len2;
 
     /* A re-test hit leaves *out as is, unlike the convex-only variants. */
     n = out->count;
@@ -394,7 +395,9 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
 
                 dot = pdx * dx + pdz * dz;
                 cross = pdx * dz - pdz * dx;
-                cosT = dot / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
+                len1 = njSqrt(pdx * pdx + pdz * pdz);
+                len2 = njSqrt(dx * dx + dz * dz);
+                cosT = dot / (len1 * len2);
 
                 if (cosT > 1.0f) {
                     cosT = 1.0f;
@@ -466,7 +469,9 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
 
                     dot = pdx * dx + pdz * dz;
                     cross = pdx * dz - pdz * dx;
-                    cosT = dot / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
+                    len1 = njSqrt(pdx * pdx + pdz * pdz);
+                    len2 = njSqrt(dx * dx + dz * dz);
+                    cosT = dot / (len1 * len2);
 
                     if (cosT > 1.0f) {
                         cosT = 1.0f;
