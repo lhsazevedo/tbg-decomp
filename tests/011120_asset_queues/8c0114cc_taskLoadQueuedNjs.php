@@ -64,9 +64,9 @@ return new class extends TestCase {
         // task->queuedNj_0x18 points to the first item in the queue
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         /// First iteration
 
@@ -187,9 +187,9 @@ return new class extends TestCase {
         
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xdeadbeef);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         /// First iteration
 
@@ -425,9 +425,9 @@ return new class extends TestCase {
         // task->queuedNj_0x18 points to the first item in the queue
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         /// First iteration
 
@@ -506,9 +506,9 @@ return new class extends TestCase {
         // task->queuedNj_0x18 points to the first item in the queue
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->shouldCall('_strcmp')
             ->with($dataEmptyStrAddress, $dirAStrAddress)
@@ -594,9 +594,9 @@ return new class extends TestCase {
         // task->queuedNj_0x18 points to the first item in the queue
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->shouldCall('_strcmp')
             ->with($dataEmptyStrAddress, $dirAStrAddress)
@@ -707,9 +707,9 @@ return new class extends TestCase {
         // task->queuedNj_0x18 points to the first item in the queue
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->shouldCall('_strcmp')
             ->with($dataEmptyStrAddress, $dirBStrAddress)
@@ -803,9 +803,9 @@ return new class extends TestCase {
         
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $this->addressOf('_var_texbuf_8c277ca0'));
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->shouldCall('_strcmp')
             ->with($dataEmptyStrAddress, $dirAStrAddress)
@@ -822,6 +822,77 @@ return new class extends TestCase {
 
         $this->shouldWriteTo('_var_loadRetryNeeded_8c157a88', 1);
         $this->shouldWrite($taskPtr + 0x18, $njQueue + 1 * $sizeOfQueuedNj);
+        $this->shouldWrite($taskPtr + 0x08, 0);
+
+        $this->singleCall('_taskLoadQueuedNjs_8c0114cc')
+            ->with($taskPtr, 0)
+            ->run();
+    }
+
+    public function test_case0_gdFsOpenFailureAfterLoadedItem()
+    {
+        $this->resolveImports();
+
+        $sizeOfQueuedNj = 0x14;
+        $queueSize = 16;
+        $njQueue = $this->alloc($queueSize * $sizeOfQueuedNj);
+
+        $dataEmptyStrAddress = $this->allocString('DATA EMPTY');
+        $dirAStrAddress = $this->allocString('\\DIR_A');
+
+        $this->initUint32($this->addressOf('_var_queueBaseDir_8c157a80'), $dataEmptyStrAddress);
+
+        $this->initQueuedNj(
+            address:  $njQueue,
+            basedir:  0xcafe0001,
+            filename: 0xcafe0002,
+            dest:     0xcafe0003,
+            dest2:    0xcafe0004,
+            flag:     1,
+        );
+
+        $this->initQueuedNj(
+            address:  $njQueue + $sizeOfQueuedNj,
+            basedir:  $dirAStrAddress,
+            filename: 0xcafe1002,
+            dest:     0xcafe1003,
+            dest2:    0xcafe1004,
+            flag:     0,
+        );
+
+        $this->initUint32(
+            $this->addressOf('_var_njQueueRear_8c157aa0'),
+            $njQueue + 2 * $sizeOfQueuedNj
+        );
+        
+        $taskPtr = $this->alloc(0x20);
+        // task->phase_0x08
+        $this->initUint32($taskPtr + 0x08, 0);
+        // task->queuedNj_0x18 points to the first item in the queue
+        $this->initUint32($taskPtr + 0x18, $njQueue);
+        
+        $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $this->addressOf('_var_texbuf_8c277ca0'));
+
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
+
+        $this->shouldCall('_strcmp')
+            ->with($dataEmptyStrAddress, $dirAStrAddress)
+            ->andReturn(1);
+
+        $this->shouldWriteTo('_var_queueBaseDir_8c157a80', $dirAStrAddress);
+        $this->shouldCall('_gdFsChangeDir')->with($dirAStrAddress);
+
+        // task->gdfs_0x0c = gdFsOpen(...)
+        $this->shouldCall('_gdFsOpen')
+            ->with(0xcafe1002, 0)
+            ->andReturn(0);
+        $this->shouldWrite($taskPtr + 0x0c, 0);
+
+        $this->shouldWriteTo('_var_loadRetryNeeded_8c157a88', 1);
+        // Past the failed item, not past the queue position the task started at.
+        $this->shouldWrite($taskPtr + 0x18, $njQueue + 2 * $sizeOfQueuedNj);
         $this->shouldWrite($taskPtr + 0x08, 0);
 
         $this->singleCall('_taskLoadQueuedNjs_8c0114cc')
@@ -867,9 +938,9 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $readTarget);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->shouldCall('_strcmp')
             ->with($dataEmptyStrAddress, $dirAStrAddress)
@@ -930,9 +1001,9 @@ return new class extends TestCase {
         
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $this->addressOf('_var_texbuf_8c277ca0'));
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->shouldCall('_strcmp')
             ->with($dataEmptyStrAddress, $dirAStrAddress)
@@ -1000,9 +1071,9 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $readTarget);
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->shouldCall('_strcmp')
             ->with($dataEmptyStrAddress, $dirAStrAddress)
@@ -1070,9 +1141,9 @@ return new class extends TestCase {
         
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $this->addressOf('_var_texbuf_8c277ca0'));
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->shouldCall('_strcmp')
             ->with($dataEmptyStrAddress, $dirAStrAddress)
@@ -1142,9 +1213,9 @@ return new class extends TestCase {
         // task->queuedNj_0x18 points to the first item in the queue
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
 
@@ -1213,9 +1284,9 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x0c, 0xf5f50000);
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $this->addressOf('_var_texbuf_8c277ca0'));
@@ -1279,9 +1350,9 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x0c, 0xf5f50000);
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $this->addressOf('_var_texbuf_8c277ca0'));
@@ -1327,9 +1398,9 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x0c, 0xf5f50000);
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $this->addressOf('_var_texbuf_8c277ca0'));
@@ -1384,9 +1455,9 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x0c, 0xf5f50000);
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $this->addressOf('_var_texbuf_8c277ca0'));
@@ -1441,9 +1512,9 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x0c, 0xf5f50000);
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
         $readTarget = $this->alloc(0x4);
@@ -1492,9 +1563,9 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x0c, 0xf5f50000);
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $this->addressOf('_var_texbuf_8c277ca0'));
@@ -1539,9 +1610,9 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x0c, 0xf5f50000);
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $this->addressOf('_var_texbuf_8c277ca0'));
@@ -1583,9 +1654,9 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x0c, 0xf5f50000);
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
         $readTarget = $this->alloc(0x4);
@@ -1633,9 +1704,9 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x0c, 0xf5f50000);
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xbebacafe);
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), $this->addressOf('_var_texbuf_8c277ca0'));
@@ -1680,9 +1751,9 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x0c, 0xf5f50000);
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xdeadbeef);
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), 0xbebacafe);
@@ -1773,9 +1844,9 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x0c, 0xf5f50000);
         $this->initUint32($taskPtr + 0x18, $njQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffd0 : 0xffffcc;
-        $fposLocal = $this->isAsmObject() ? 0xffffd4 : 0xffffd0;
-        $rtypeLocal = $this->isAsmObject() ? 0xffffd8 : 0xffffd4;
+        $sizeLocal = 0xffffd0;
+        $fposLocal = 0xffffd4;
+        $rtypeLocal = 0xffffd8;
 
         $this->initUint32($this->addressOf('_var_texbuf_8c277ca0'), 0xdeadbeef);
         $this->initUint32($this->addressOf('_var_queueBuffer_8c157a84'), 0xbebacafe);

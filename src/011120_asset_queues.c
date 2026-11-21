@@ -453,53 +453,45 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                     break;
                 }
 
-                if (qnj->loaded_0x10 == 0) {
-                    if (
-                        *qnj->basedir != 0 &&
-                        strcmp(var_queueBaseDir_8c157a80, qnj->basedir) != 0
-                    ) {
+                if (qnj->loaded_0x10 != 0) {
+                    qnj++;
+                    continue;
+                }
+
+                if (*qnj->basedir != 0) {
+                    if (strcmp(var_queueBaseDir_8c157a80, qnj->basedir) != 0) {
                         var_queueBaseDir_8c157a80 = qnj->basedir;
-                        gdFsChangeDir(qnj->basedir);
+                        gdFsChangeDir(var_queueBaseDir_8c157a80);
                     }
+                }
 
-                    task->gdfs_0x0c = gdFsOpen(qnj->filename, 0);
-
-                    if (task->gdfs_0x0c == NULL) {
-                        if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
-                            syFree(var_queueBuffer_8c157a84);
-                        }
-                        var_loadRetryNeeded_8c157a88 = 1;
-                        task->queuedNj_0x18++;
-                        task->phase_0x08 = 0;
-                        return;
+                if ((task->gdfs_0x0c = gdFsOpen(qnj->filename, 0)) == NULL) {
+                    if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
+                        syFree(var_queueBuffer_8c157a84);
                     }
+                    var_loadRetryNeeded_8c157a88 = 1;
+                    task->queuedNj_0x18 = ++qnj;
+                    task->phase_0x08 = 0;
+                    return;
+                }
 
-                    if (!gdFsGetFileSctSize(task->gdfs_0x0c, &size)) {
-                        if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
-                            syFree(var_queueBuffer_8c157a84);
-                        }
-                        var_loadRetryNeeded_8c157a88 = 1;
-                        task->queuedNj_0x18++;
-                        task->phase_0x08 = 0;
-                        return;
+                if (!gdFsGetFileSctSize(task->gdfs_0x0c, &size)) {
+                    if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
+                        syFree(var_queueBuffer_8c157a84);
                     }
+                    var_loadRetryNeeded_8c157a88 = 1;
+                    task->queuedNj_0x18 = ++qnj;
+                    task->phase_0x08 = 0;
+                    return;
+                }
 
-                    if (size > BIG_FILE_SECTORS) {
-                        var_queueBuffer_8c157a84 = syMalloc(size * 2048);
-                    } else {
-                        var_queueBuffer_8c157a84 = var_texbuf_8c277ca0;
-                    }
+                if (size > BIG_FILE_SECTORS) {
+                    var_queueBuffer_8c157a84 = syMalloc(size * 2048);
+                } else {
+                    var_queueBuffer_8c157a84 = var_texbuf_8c277ca0;
+                }
 
-                    if (gdFsRead(task->gdfs_0x0c, size, var_queueBuffer_8c157a84) != GDD_ERR_OK) {
-                        if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
-                            syFree(var_queueBuffer_8c157a84);
-                        }
-                        var_loadRetryNeeded_8c157a88 = 1;
-                        task->queuedNj_0x18++;
-                        task->phase_0x08 = 0;
-                        return; 
-                    }
-
+                if (gdFsRead(task->gdfs_0x0c, size, var_queueBuffer_8c157a84) == GDD_ERR_OK) {
                     gdFsClose(task->gdfs_0x0c);
                     qnj->loaded_0x10 = 1;
 
@@ -519,7 +511,13 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                     return;
                 }
 
-                qnj++;
+                if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
+                    syFree(var_queueBuffer_8c157a84);
+                }
+                var_loadRetryNeeded_8c157a88 = 1;
+                task->queuedNj_0x18 = ++qnj;
+                task->phase_0x08 = 0;
+                return;
             }
 
             if (var_loadRetryNeeded_8c157a88 != 0) {
