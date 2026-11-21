@@ -211,9 +211,10 @@ STATIC void updateEngineVoices_8c0102d8()
         sdMidiSetVol(var_midiHandles_8c0fcd28[6], var_engineSound_8c0fcd50.idleVol_0x14 - 127, 0);
         sdMidiPlay(var_midiHandles_8c0fcd28[6], 1, 43, 0);
 
-        /* An assignment, not |=: the other two layers are marked down without
-         * being stopped. */
-        var_engineSound_8c0fcd50.activeFlags_0x00 = 1;
+        /* Cleared first: the other two layers are marked down without being
+         * stopped. */
+        var_engineSound_8c0fcd50.activeFlags_0x00 = 0;
+        var_engineSound_8c0fcd50.activeFlags_0x00 |= 1;
     } else if ((var_engineSound_8c0fcd50.activeFlags_0x00 & 1) == 1 && engineState != 1) {
         sdMidiSetVol(var_midiHandles_8c0fcd28[6], -127, 2000);
         var_engineSound_8c0fcd50.activeFlags_0x00 &= ~1;
