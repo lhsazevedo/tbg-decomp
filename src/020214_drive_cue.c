@@ -50,13 +50,12 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
             var_driveCueState_8c2264b8.ambientChimeState_0x00 = 1;
         } else if (var_busState_8c1bb9d0.speed_0x27c > 0.09259258955717087f) {
             if (--var_driveCueState_8c2264b8.ambientChimeTimer_0x04 < 0) {
-                int r = AsqGetRandomB_8c0121a8();
-                if ((r & 1) == 0) {
-                    sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x3c, 0);
-                    VibStart_8c010f7a(2);
-                } else {
+                if (AsqGetRandomB_8c0121a8() & 1) {
                     sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x3b, 0);
                     VibStart_8c010f7a(1);
+                } else {
+                    sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x3c, 0);
+                    VibStart_8c010f7a(2);
                 }
                 var_driveCueState_8c2264b8.ambientChimeTimer_0x04 = 60;
                 var_driveCueState_8c2264b8.ambientChimeState_0x00 = 1;
@@ -107,18 +106,24 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
     case 1: {
         int local0, local1;
 
-        var_driveCueState_8c2264b8.stopAnnounceTimer_0x10++;
-        if (var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 <= 60) {
+        if (++var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 <= 60) {
             break;
         }
 
-        local0 = 0;
         if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE) {
-            if (var_practiceLesson_8c22640c == 8) {
+            switch (var_practiceLesson_8c22640c) {
+            case 8:
                 local0 = 6;
-            } else if (var_practiceLesson_8c22640c == 9) {
+                break;
+            case 9:
                 local0 = 10;
+                break;
+            default:
+                local0 = 0;
+                break;
             }
+        } else {
+            local0 = 0;
         }
 
         switch (var_route_8c18ad1c) {
@@ -126,7 +131,6 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
             local1 = var_prevStopSegment_8c22870c + 0x3f;
             break;
         case ROUTE_SHINJUKU:
-        default:
             local1 = var_prevStopSegment_8c22870c + 0x28;
             break;
         case ROUTE_OME:
@@ -173,17 +177,15 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
      * Third-person camera only. */
     atCueSegment = 0;
     if (var_cameraMode_8c227d9c >= 2) {
-        int prevSeg = var_prevStopSegment_8c22870c;
-
         switch (var_route_8c18ad1c) {
         case ROUTE_SHINJUKU:
-            if (prevSeg == 4 || prevSeg == 5 || prevSeg == 10 ||
-                prevSeg == 21 || prevSeg == 22 || prevSeg == 23) {
+            if (var_prevStopSegment_8c22870c == 4 || var_prevStopSegment_8c22870c == 5 || var_prevStopSegment_8c22870c == 10 ||
+                var_prevStopSegment_8c22870c == 21 || var_prevStopSegment_8c22870c == 22 || var_prevStopSegment_8c22870c == 23) {
                 atCueSegment = 1;
             }
             break;
         case ROUTE_WANGAN:
-            if (prevSeg == 10 || prevSeg == 11 || prevSeg == 16) {
+            if (var_prevStopSegment_8c22870c == 10 || var_prevStopSegment_8c22870c == 11 || var_prevStopSegment_8c22870c == 16) {
                 atCueSegment = 1;
             }
             break;
@@ -194,12 +196,13 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
     }
 
     if (atCueSegment != 0) {
-        if (var_driveCueState_8c2264b8.segmentChimeLatch_0x14 == 0) {
-            int r = AsqGetRandomB_8c0121a8();
-            int soundId = (r & 1) == 0 ? 0x12 : 0x11;
-
-            sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, soundId, 0);
+        switch (var_driveCueState_8c2264b8.segmentChimeLatch_0x14) {
+        case 0:
+            sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, (AsqGetRandomB_8c0121a8() & 1) ? 0x11 : 0x12, 0);
             var_driveCueState_8c2264b8.segmentChimeLatch_0x14 = 1;
+            break;
+        case 1:
+            break;
         }
     } else {
         var_driveCueState_8c2264b8.segmentChimeLatch_0x14 = 0;
