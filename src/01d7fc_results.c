@@ -64,7 +64,7 @@ STATIC void drawScoreDigits_8c01d7fc(float y, int value)
     do {
         digit = value % 10;
         SpriteDraw_8c014f54(x, y, -3.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, digit + 0x1f);
-        value = value / 10;
+        value /= 10;
         x -= 18.0f;
     } while (value != 0);
 }
