@@ -27,9 +27,9 @@
  * ====================
  */
 
-/* A random float in [lo, hi). */
-#define RAND_RANGE(lo, hi) \
-    ((lo) + ((hi) - (lo)) * ((Uint32)(Uint16)AsqGetRandomA_8c012166() / 65536.0f))
+/* Random floats in [0, 1) and [lo, hi). */
+#define RAND_UNIT() ((Uint32)(Uint16)AsqGetRandomA_8c012166() / 65536.0f)
+#define RAND_RANGE(lo, hi) ((lo) + ((hi) - (lo)) * RAND_UNIT())
 
 /* ====================
  * Type Declarations
@@ -128,36 +128,34 @@ void TrafficResolvePathBlocks_8c026710(TrafficEntry *entry, Uint16 *script)
 }
 
 /* For opcode 0 (spawn on the path) or 10 (park at a fixed position). */
-STATIC void initEntryState_8c026748(TrafficEntry *entry, int *scriptIp)
+STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
 {
     TrafficEntry *e = entry;
-    Uint16 type = *e->scriptBase_0x2f8;
-    PathRecord *seg = NULL;
-    int scriptCursor = 0;
-    float dist = 0.0f;
-    Sint32 segIdx;
+    /* Left unset for opcode 10, which still stores them below, as in the
+     * original. */
+    PathRecord *seg;
+    Uint16 *ip;
+    float dist;
     Sint32 variantIdx;
+    Sint32 *junction;
     const float *dims;
-    void *junction;
-    /* 4 bytes larger than GroundQueryResult; the extra word keeps the frame
-     * layout the original build had. */
-    Uint8 groundBuf[20];
+    GroundQueryResult ground;
     Sint32 i;
-    Uint16 speedRandom;
 
-    if (type != 10) {
+    if (*e->scriptBase_0x2f8 != 10) {
         seg = e->pathBlocks_0x304[0];
-        scriptCursor = *scriptIp + 2;
+        ip = *scriptIp + init_scriptOpWords_8c0460bc[0];
         e->blockIndex_0x300 = 0;
         dist = e->spawnProgress_0x2e8 + 2.0f;
-        while (seg->length_0x00 <= dist) {
+        while (1) {
+            if (seg->length_0x00 > dist) {
+                break;
+            }
             dist -= seg->length_0x00;
             seg++;
             if (seg->length_0x00 == 0.0f) {
-                segIdx = e->blockIndex_0x300 + 1;
-                e->blockIndex_0x300 = segIdx;
-                seg = e->pathBlocks_0x304[segIdx];
-                scriptCursor += 6;
+                seg = e->pathBlocks_0x304[++e->blockIndex_0x300];
+                ip += init_scriptOpWords_8c0460bc[1];
             }
         }
     }
@@ -177,16 +175,10 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, int *scriptIp)
     e->rollAngle_0x07c = 0;
     e->blinker_0x080 = 0;
 
-    if (var_timeOfDay_8c18ad20 == TIME_OF_DAY_NIGHT && type == 10 &&
+    if (var_timeOfDay_8c18ad20 != TIME_OF_DAY_NIGHT || *e->scriptBase_0x2f8 != 10 ||
         (junction = AttrQueryFindConvexPolygon_8c02e51c(&e->junctionSlot_0x404, e->posX_0xf4,
-                                  e->posY_0xf8, e->posZ_0xfc)) != NULL &&
-        *(Sint32 *)((Uint8 *)junction + 4) != 0) {
-        e->simpleLightIntensity0_0x0c4 = var_nightLightIntensityOn_8c1bbdb0[0];
-        e->simpleLightIntensity1_0x0c8 = var_nightLightIntensityOn_8c1bbdb0[1];
-        e->simpleLightColorR_0x0cc = var_nightLightColorOn_8c1bbdd0[0];
-        e->simpleLightColorG_0x0d0 = var_nightLightColorOn_8c1bbdd0[1];
-        e->simpleLightColorB_0x0d4 = var_nightLightColorOn_8c1bbdd0[2];
-    } else {
+                                                        e->posY_0xf8, e->posZ_0xfc)) == NULL ||
+        *++junction == 0) {
         e->easyLightIntensity0_0x0d8 = var_sceneParams_8c18ad24->rec0_0x0c[2][0];
         e->easyLightIntensity1_0x0dc = var_sceneParams_8c18ad24->rec0_0x0c[2][1];
         e->easyLightColorR_0x0e0 = var_sceneParams_8c18ad24->rec0_0x0c[2][2];
@@ -197,16 +189,21 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, int *scriptIp)
         e->simpleLightColorR_0x0cc = var_sceneParams_8c18ad24->rec0_0x0c[1][2];
         e->simpleLightColorG_0x0d0 = var_sceneParams_8c18ad24->rec0_0x0c[1][3];
         e->simpleLightColorB_0x0d4 = var_sceneParams_8c18ad24->rec0_0x0c[1][4];
+    } else {
+        e->simpleLightIntensity0_0x0c4 = var_nightLightIntensityOn_8c1bbdb0[0];
+        e->simpleLightIntensity1_0x0c8 = var_nightLightIntensityOn_8c1bbdb0[1];
+        e->simpleLightColorR_0x0cc = var_nightLightColorOn_8c1bbdd0[0];
+        e->simpleLightColorG_0x0d0 = var_nightLightColorOn_8c1bbdd0[1];
+        e->simpleLightColorB_0x0d4 = var_nightLightColorOn_8c1bbdd0[2];
     }
 
-    if (type != 10) {
+    if (*e->scriptBase_0x2f8 != 10) {
         e->posX_0xf4 = (dist - 2.0f) * seg->dirX_0x0c + seg->x_0x04 + e->originJitterX_0x2ec;
         e->posZ_0xfc = (dist - 2.0f) * seg->dirZ_0x10 + seg->z_0x08 + e->originJitterZ_0x2f0;
     }
 
-    GroundQueryFindPolygon_8c020914((GroundQueryResult *)groundBuf, e->posX_0xf4, 0.0f,
-                                    e->posZ_0xfc);
-    GroundProbeInterpolateHeight_8c020f7e((GroundQueryResult *)groundBuf, &e->posX_0xf4);
+    GroundQueryFindPolygon_8c020914(&ground, e->posX_0xf4, 0.0f, e->posZ_0xfc);
+    GroundProbeInterpolateHeight_8c020f7e(&ground, &e->posX_0xf4);
 
     dims = init_variantDims_8c0460c8[variantIdx];
     e->width_0x23c = dims[0];
@@ -219,12 +216,12 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, int *scriptIp)
     e->headingCos_0x270 = 1.0f;
     e->headingSin_0x26c = 0;
 
-    if (type == 10) {
-        e->headingDirZ_0x278 = njCos(e->heading_0x250);
-        e->headingDirX_0x274 = njSin(e->heading_0x250);
-    } else {
+    if (*e->scriptBase_0x2f8 != 10) {
         e->headingDirZ_0x278 = seg->dirZ_0x10;
         e->headingDirX_0x274 = seg->dirX_0x0c;
+    } else {
+        e->headingDirZ_0x278 = njCos(e->heading_0x250);
+        e->headingDirX_0x274 = njSin(e->heading_0x250);
     }
 
     e->frontPointX_0x100 = e->posX_0xf4 - e->width_0x23c * e->headingDirX_0x274;
@@ -249,20 +246,17 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, int *scriptIp)
     e->lightFadeState_0x2d8 = 0;
     e->lightFadeTrigger_0x2dc = 0;
 
-    if (type == 10) {
-        e->speed_0x27c = 0;
-    } else {
-        e->cruiseSpeed_0x414 = (float)*(Uint16 *)(scriptCursor + 4) / 65536.0f;
+    if (*e->scriptBase_0x2f8 != 10) {
+        e->cruiseSpeed_0x414 = (float)ip[2] / 65536.0f;
         e->speed_0x27c = e->cruiseSpeed_0x414 / 2.0f;
         for (i = 1; i < 4; i++) {
-            e->accelHistory_0x280[i] = 0;
+            e->accelHistory_0x280[i] = 0.0f;
         }
         e->accelRate_0x290 = init_variantAccel_8c0461c8[variantIdx];
         e->followSpeedCap_0x418 = 9999.0f;
         e->obstacleLimitActive_0x424 = 0;
         e->stopLimitActive_0x428 = 0;
-        speedRandom = AsqGetRandomA_8c012166();
-        e->lookaheadMargin_0x41c = (float)speedRandom / 65536.0f + 1.0f;
+        e->lookaheadMargin_0x41c = RAND_UNIT() + 1.0f;
         e->turnState_0x42c = 0;
         e->signalWaitState_0x448 = 0;
         e->signalWaitId_0x450 = 0xffffffff;
@@ -270,13 +264,16 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, int *scriptIp)
         e->heldCrossingId_0x498 = 0;
         e->mergeWaitState_0x468 = 0;
         e->laneChangeState_0x474 = 0;
-        *scriptIp = scriptCursor + 6;
+        ip += init_scriptOpWords_8c0460bc[1];
+        *scriptIp = ip;
         e->busDistance_0x490 = 9999.0f;
         e->lookaheadCacheLen_0x4ec = 0.0f;
         e->lookaheadCursor_0x4f4 = seg;
         e->lookaheadCursorBlock_0x4f8 = e->blockIndex_0x300;
         e->lookaheadCursorDist_0x4fc = dist + 2.5f;
-        TrafficLookaheadInit_8c02df3c(entry);
+        TrafficLookaheadInit_8c02df3c(e);
+    } else {
+        e->speed_0x27c = 0.0f;
     }
 }
 
@@ -522,7 +519,7 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
     while (running) {
         switch (*ip) {
         case 0:
-            initEntryState_8c026748(e, (int *)&ip);
+            initEntryState_8c026748(e, &ip);
             e->spawnProgress_0x2e8 = 0.0f;
             spawned = TRUE;
             break;
@@ -595,7 +592,7 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
             e->posZ_0xfc = (float)*ip++ / 10.0f;
             e->heading_0x250 = *ip;
             e->headingAlt_0x254 = e->heading_0x250 + 0x8000;
-            initEntryState_8c026748(e, (int *)&ip);
+            initEntryState_8c026748(e, &ip);
             running = FALSE;
             break;
         }

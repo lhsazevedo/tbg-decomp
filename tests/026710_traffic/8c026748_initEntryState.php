@@ -124,8 +124,8 @@ return new class extends TestCase {
         $this->shouldWriteFloat($this->entry + 0xf4, 105.0);
         $this->shouldWriteFloat($this->entry + 0xfc, 207.0);
 
-        /* both objects now place groundBuf at the same stack slot */
-        $groundBuf = 0xffffbc;
+        /* the C object saves one callee-saved register fewer */
+        $groundBuf = $this->isAsmObject() ? 0xffffbc : 0xffffc0;
         $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($groundBuf, 105.0, 0.0, 207.0);
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($groundBuf, $this->entry + 0xf4);
 
@@ -279,8 +279,8 @@ return new class extends TestCase {
         $this->shouldWriteFloat($this->entry + 0xf4, 54.9);
         $this->shouldWriteFloat($this->entry + 0xfc, 66.8);
 
-        /* both objects now place groundBuf at the same stack slot */
-        $groundBuf = 0xffffbc;
+        /* the C object saves one callee-saved register fewer */
+        $groundBuf = $this->isAsmObject() ? 0xffffbc : 0xffffc0;
         $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($groundBuf, 54.9, 0.0, 66.8);
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($groundBuf, $this->entry + 0xf4);
 
@@ -396,8 +396,8 @@ return new class extends TestCase {
         $this->shouldWriteFloat($this->entry + 0xd4, 5.5);
 
         // entry+0xf4/0xfc are left as the caller set them.
-        /* both objects now place groundBuf at the same stack slot */
-        $groundBuf = 0xffffbc;
+        /* the C object saves one callee-saved register fewer */
+        $groundBuf = $this->isAsmObject() ? 0xffffbc : 0xffffc0;
         $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($groundBuf, 10.0, 0.0, 20.0);
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($groundBuf, $this->entry + 0xf4);
 
@@ -486,8 +486,8 @@ return new class extends TestCase {
         $this->shouldWriteFloat($this->entry + 0xd0, 0.4);
         $this->shouldWriteFloat($this->entry + 0xd4, 0.5);
 
-        /* both objects now place groundBuf at the same stack slot */
-        $groundBuf = 0xffffbc;
+        /* the C object saves one callee-saved register fewer */
+        $groundBuf = $this->isAsmObject() ? 0xffffbc : 0xffffc0;
         $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($groundBuf, 10.0, 0.0, 20.0);
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($groundBuf, $this->entry + 0xf4);
 
@@ -576,8 +576,8 @@ return new class extends TestCase {
         $this->shouldWriteFloat($this->entry + 0xd0, 4.4);
         $this->shouldWriteFloat($this->entry + 0xd4, 5.5);
 
-        /* both objects now place groundBuf at the same stack slot */
-        $groundBuf = 0xffffbc;
+        /* the C object saves one callee-saved register fewer */
+        $groundBuf = $this->isAsmObject() ? 0xffffbc : 0xffffc0;
         $this->shouldCall('_GroundQueryFindPolygon_8c020914')->with($groundBuf, 10.0, 0.0, 20.0);
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($groundBuf, $this->entry + 0xf4);
 
