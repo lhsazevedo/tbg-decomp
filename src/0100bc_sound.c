@@ -642,7 +642,7 @@ void SndStartAdxFadeOut_8c010bae(int handle) {
 
 NM_STATIC void unusedStartAdxCh1FadeIn_8c010c2c(Bool handle) {
     if ((var_adxFade_8c157a34.fadeFlags_0x00 & 0xf) == 0
-        && handle == 1
+        && (handle & 1)
         && (var_adxFade_8c157a34.fadeFlags_0x00 & 0xf0) != 0x20)
     {
         var_adxFade_8c157a34.fadeFlags_0x00 |= 0x20;
