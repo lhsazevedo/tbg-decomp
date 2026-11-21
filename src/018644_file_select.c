@@ -240,8 +240,7 @@ void FileSelectResetSoundDefaults_8c0188dc(void)
 {
     LOG_DEBUG(("[FILE_SELECT] FileSelectResetSoundDefaults_8c0188dc\n"));
 
-    var_soundMode_8c226070 = SndGetSoundMode_8c010924();
-    if (var_soundMode_8c226070 < 0) {
+    if ((var_soundMode_8c226070 = SndGetSoundMode_8c010924()) < 0) {
         var_soundMode_8c226070 = 0;
     }
     var_progress_8c1ba1cc.musicVolume_0xd4 = 9;
