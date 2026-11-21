@@ -291,43 +291,42 @@ void VmSelectUpdateStatus_8c01967c(Sint32 drive, char* saveName, Uint16 blocks)
 {
     const BACKUPINFO *bupInfo = BupGetInfo_8c014bba(drive);
 
-    if (!bupInfo->Connect) {
-        var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_CONNECTED;
-        return;
-    }
+    if (bupInfo->Connect) {
+        if (!bupInfo->Work) {
+            BupMount_8c014c00(drive);
+        }
 
-    if (!bupInfo->Work) {
-        BupMount_8c014c00(drive);
-    }
+        if (bupInfo->Ready) {
+            switch (buIsExistFile(drive, saveName)) {
+                case BUD_ERR_OK:
+                    if (bupInfo->DiskInfo.free_user_blocks >= blocks) {
+                        var_vmuStatus_8c226048[drive] = VMU_STATUS_SAVE_EXISTS;
+                    } else {
+                        var_vmuStatus_8c226048[drive] = VMU_STATUS_SAVE_EXISTS_NO_SPACE;
+                    }
+                    break;
 
-    if (!bupInfo->Ready) {
-        var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_CONNECTED;
-        return;
-    }
+                case BUD_ERR_UNFORMAT:
+                    var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_AVAILABLE;
+                    // Missing break statement in original code
 
-    switch (buIsExistFile(drive, saveName)) {
-        case BUD_ERR_OK:
-            var_vmuStatus_8c226048[drive] = (bupInfo->DiskInfo.free_user_blocks < blocks)
-                ? VMU_STATUS_SAVE_EXISTS_NO_SPACE
-                : VMU_STATUS_SAVE_EXISTS;
-            break;
+                case BUD_ERR_BUSY:
+                    var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_AVAILABLE;
+                    break;
 
-        case BUD_ERR_UNFORMAT:
-            var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_AVAILABLE;
-            // Missing break statement in original code
-
-        case BUD_ERR_BUSY:
-            var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_AVAILABLE;
-            break;
-
-        default:
-            if (bupInfo->DiskInfo.free_user_blocks < blocks) {
-                var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_ENOUGH_SPACE;
-            } else {
-                var_vmuStatus_8c226048[drive] = VMU_STATUS_SAVING_POSSIBLE;
+                default:
+                    if (bupInfo->DiskInfo.free_user_blocks >= blocks) {
+                        var_vmuStatus_8c226048[drive] = VMU_STATUS_SAVING_POSSIBLE;
+                    } else {
+                        var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_ENOUGH_SPACE;
+                    }
+                    break;
             }
-            break;
+            return;
+        }
     }
+
+    var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_CONNECTED;
 }
 
 /* Unused */
