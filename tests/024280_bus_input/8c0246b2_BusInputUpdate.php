@@ -68,7 +68,7 @@ return new class extends TestCase {
         $this->initFloat($bus + 0x27c, 0.5); // speed, nonzero so the mode-2
                                               // tail doesn't call debugGearOverride
         $this->initFloat($bus + 0x2e8, 0.0);
-        $this->initUint32($bus + 0x258, 0); // ang_0x258, centered
+        $this->initUint32($bus + 0x258, 0); // steering_0x258, centered
         $this->initUint32($this->addressOf('_var_runState_8c2285c4') + 0x80, 0); // var_runState_8c2285c4.field_0x80
 
         return ['bus' => $bus, 'pad' => $pad];
@@ -388,7 +388,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_applyBrakingSfx_8c024606');
         // No debugGearOverride, no gear/needle handler calls -- straight to
-        // the steering ramp (centered stick, no press bits): ang_0x258 goes
+        // the steering ramp (centered stick, no press bits): steering_0x258 goes
         // from its random initial value toward 0.
 
         $this->forceStop();
@@ -570,7 +570,7 @@ return new class extends TestCase {
     public function test_steering_left_increasesFromPositiveBelowTarget(): void {
         ['bus' => $bus, 'pad' => $pad] = $this->setup(3, brakeTrigger: 0, throttleTrigger: 0);
         $this->initUint16($pad + 0x1c, -50 & 0xffff); // x1
-        $this->initUint32($bus + 0x258, 1000); // ang_0x258
+        $this->initUint32($bus + 0x258, 1000); // steering_0x258
 
         $this->call('_BusInputUpdate_8c0246b2');
 
@@ -607,7 +607,7 @@ return new class extends TestCase {
 
     // x1=200 (steering right) lands past the -127 clamp bound, so the
     // target comes from the 0x2aaa clamp constant rather than a real
-    // division; ang_0x258 starts at 0 (>= target trivially, since target is
+    // division; steering_0x258 starts at 0 (>= target trivially, since target is
     // very negative), landing back in the same product-sign-safe case as
     // the centered-deadzone test below (product == 0 whenever cur == 0).
     public function test_steering_right_clampedTarget_fromRest(): void {

@@ -365,10 +365,10 @@ STATIC void knockBackPlayer_8c02b5d0(void) {
     BusDriveEnterKnockback_8c023bce();
 
     var_playerBus_8c1bbd9c->speed_0x27c = var_bumpSpeed_8c228670 + 0.3f;
-    var_playerBus_8c1bbd9c->dir_x_0x29c = -var_hitVehicle_8c228668->base.dirX_0x29c;
-    var_playerBus_8c1bbd9c->dir_z_0x2a0 = -var_hitVehicle_8c228668->base.dirZ_0x2a0;
-    var_playerBus_8c1bbd9c->dir_x2_0x2ac = -var_hitVehicle_8c228668->base.dirX_0x29c;
-    var_playerBus_8c1bbd9c->dir_z2_0x2b0 = -var_hitVehicle_8c228668->base.dirZ_0x2a0;
+    var_playerBus_8c1bbd9c->dirX_0x29c = -var_hitVehicle_8c228668->base.dirX_0x29c;
+    var_playerBus_8c1bbd9c->dirZ_0x2a0 = -var_hitVehicle_8c228668->base.dirZ_0x2a0;
+    var_playerBus_8c1bbd9c->dirX2_0x2ac = -var_hitVehicle_8c228668->base.dirX_0x29c;
+    var_playerBus_8c1bbd9c->dirZ2_0x2b0 = -var_hitVehicle_8c228668->base.dirZ_0x2a0;
 
     if (var_frameSpeed_8c22866c < 0.1388889f) {
         VibStart_8c010f7a(4);
@@ -743,7 +743,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
 
     if (var_driveMode_8c1bb8c8 == 0) {
         if (var_busState_8c1bb9d0.driveState_0x2b4 == 1) {
-            float t = var_busState_8c1bb9d0.speed_0x27c * (float)var_busState_8c1bb9d0.ang_0x258;
+            float t = var_busState_8c1bb9d0.speed_0x27c * (float)var_busState_8c1bb9d0.steering_0x258;
             if (t < -2000.0f || t > 2000.0f) {
                 if (--var_runState_8c2285c4.swerveCountdown_0x98 < 0) {
                     adjustPoints_8c02b464(0x19, -5); /* -> INSTR_SWERVING */
@@ -825,8 +825,8 @@ STATIC void runPhaseTask_8c02c072() {
 
         if ((var_busState_8c1bb9d0.junctionBAttr1_0x36c & 0x80) == 0) {
             int roadAng = (var_busState_8c1bb9d0.junctionBAttr1_0x36c & 0xf) * 0x1000;
-            int ang = var_busState_8c1bb9d0.ang_0x250 - roadAng;
-            if (var_busState_8c1bb9d0.ang_0x250 < 0) {
+            int ang = var_busState_8c1bb9d0.heading_0x250 - roadAng;
+            if (var_busState_8c1bb9d0.heading_0x250 < 0) {
                 ang += 0x10000;
             }
             if ((ang > 0x4000 && ang < 0xc000) || (ang < -0x4000 && ang > -0xc000)) {
@@ -906,7 +906,7 @@ STATIC void runPhaseTask_8c02c072() {
         switch (var_runState_8c2285c4.stopArrivalGrade_0x24) {
         case 0:
             if (var_driveMode_8c1bb8c8 == 0) {
-                int diff = var_nextStopHeading_8c228714 - var_busState_8c1bb9d0.ang_0x250;
+                int diff = var_nextStopHeading_8c228714 - var_busState_8c1bb9d0.heading_0x250;
                 if ((diff < -0x71c && diff > -0xf8e3) || (diff > 0x71c && diff < 0xf8e3)) {
                     adjustPoints_8c02b464(0x1b, -3); /* -> INSTR_BAD_STOP_POSITION_1 */
                 }

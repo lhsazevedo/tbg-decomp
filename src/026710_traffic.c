@@ -214,8 +214,8 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     v->height_0x244 = dims[1];
     v->halfHeight_0x248 = dims[1] / 2.0f;
     v->groundOffset_0x24c = dims[2];
-    v->headingDelta_0x258 = 0;
-    v->mirrorVisible_0x268 = 0;
+    v->steering_0x258 = 0;
+    v->mirror_0x268 = 0;
     v->pitchCos_0x270 = 1.0f;
     v->pitchSin_0x26c = 0.0f;
 
@@ -242,9 +242,9 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     v->groundProbe3_0x1c0.count_0x0c = 0;
     v->driveState_0x2b4 = 0;
     v->pathRecord_0x2b8 = seg;
-    v->pathDistanceCopy_0x2c0 = dist;
-    v->pathDistance_0x2bc = dist;
-    v->projectDistance_0x2c4 = 2.0f;
+    v->blockDistance_0x2c0 = dist;
+    v->recordDistance_0x2bc = dist;
+    v->pathOffset_0x2c4 = 2.0f;
     v->busAheadFlag_0x2d4 = 0;
     v->lightFadeState_0x2d8 = 0;
     v->lightFadeTrigger_0x2dc = 0;
@@ -319,7 +319,7 @@ Sint32 TrafficAdvanceOnPath_8c026ca2(TrafficEntry *entry)
 {
     TrafficEntry *e = entry;
     PathRecord *seg = e->base.pathRecord_0x2b8;
-    float dist = e->base.pathDistance_0x2bc;
+    float dist = e->base.recordDistance_0x2bc;
     float segX, segY;
     float dx, dy, len;
     Sint32 angle;
@@ -332,14 +332,14 @@ Sint32 TrafficAdvanceOnPath_8c026ca2(TrafficEntry *entry)
         seg++;
         if (seg->length_0x00 == 0.0f) {
             e->base.pathRecord_0x2b8 = seg;
-            e->base.pathDistance_0x2bc = dist;
-            e->base.pathDistanceCopy_0x2c0 = dist;
+            e->base.recordDistance_0x2bc = dist;
+            e->base.blockDistance_0x2c0 = dist;
             return 0;
         }
     }
 
     e->base.pathRecord_0x2b8 = seg;
-    e->base.pathDistance_0x2bc = dist;
+    e->base.recordDistance_0x2bc = dist;
 
     segX = e->base.pathPointX_0x0ec = dist * seg->dirX_0x0c + seg->x_0x04 + e->originJitterX_0x2ec;
     segY = e->base.pathPointZ_0x0f0 = dist * seg->dirZ_0x10 + seg->z_0x08 + e->originJitterZ_0x2f0;
@@ -350,14 +350,14 @@ Sint32 TrafficAdvanceOnPath_8c026ca2(TrafficEntry *entry)
     dx /= len;
     dy /= len;
 
-    e->base.posX_0x0f4 = e->base.projectDistance_0x2c4 * dx + segX;
-    e->base.posZ_0x0fc = e->base.projectDistance_0x2c4 * dy + segY;
+    e->base.posX_0x0f4 = e->base.pathOffset_0x2c4 * dx + segX;
+    e->base.posZ_0x0fc = e->base.pathOffset_0x2c4 * dy + segY;
 
     angle = (Sint32)((acosf(dy) * 65536.0) / 6.283184);
     if (dx <= 0.0f) {
         angle = -angle;
     }
-    e->base.headingAlt_0x254 = angle;
+    e->base.targetHeading_0x254 = angle;
 
     return 1;
 }
@@ -427,7 +427,7 @@ float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *oth
     for (; other != NULL; other = (TrafficEntry *)TrafficPathScanNext_8c02f212()) {
         o = &other->base;
         if (other != (TrafficEntry *)var_playerBus_8c1bbd9c) {
-            if (e->base.pathDistanceCopy_0x2c0 < o->pathDistanceCopy_0x2c0) {
+            if (e->base.blockDistance_0x2c0 < o->blockDistance_0x2c0) {
                 result = o->speed_0x27c + margin;
                 if (result < 0.0f) {
                     result = 0.0f;
@@ -473,7 +473,7 @@ void TrafficBlinkTurnSignal_8c026f7e(TrafficEntry *entry)
 float TrafficRemainingPathDistance_8c026fb0(TrafficEntry *entry)
 {
     PathRecord *seg = entry->base.pathRecord_0x2b8;
-    float remaining = -entry->base.pathDistance_0x2bc;
+    float remaining = -entry->base.recordDistance_0x2bc;
 
     do {
         remaining += seg->length_0x00;
@@ -487,7 +487,7 @@ void TrafficSeekPathRecord_8c026fcc(TrafficEntry *entry, PathRecord *seg)
 {
     TrafficEntry *e = entry;
     Vehicle *v = &entry->base;
-    float dist = v->pathDistanceCopy_0x2c0;
+    float dist = v->blockDistance_0x2c0;
 
     while (1) {
         if (seg->length_0x00 > dist) {
@@ -502,7 +502,7 @@ void TrafficSeekPathRecord_8c026fcc(TrafficEntry *entry, PathRecord *seg)
 
     e->pathBlocks_0x304[e->blockIndex_0x300] = seg;
     v->pathRecord_0x2b8 = seg;
-    v->pathDistance_0x2bc = dist;
+    v->recordDistance_0x2bc = dist;
 }
 
 
@@ -592,7 +592,7 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
             v->posX_0x0f4 = (float)*ip++ / 10.0f;
             v->posZ_0x0fc = (float)*ip++ / 10.0f;
             v->heading_0x250 = *ip;
-            v->headingAlt_0x254 = v->heading_0x250 + 0x8000;
+            v->targetHeading_0x254 = v->heading_0x250 + 0x8000;
             initEntryState_8c026748(e, &ip);
             running = FALSE;
             break;
@@ -634,11 +634,11 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     e->animKind_0x48c = (typeCode & 0x8000) ? 4 : 3;
 
     if (typeCode & 0x4000) {
-        v->probeFn_0x2c8 = GroundProbeTrackPolygonAtHeight_8c021290;
-        v->junctionQueryFn_0x2cc = AttrQueryFindConvexPolygonAtHeight_8c02eab4;
+        v->groundProbeFn_0x2c8 = GroundProbeTrackPolygonAtHeight_8c021290;
+        v->convexQueryFn_0x2cc = AttrQueryFindConvexPolygonAtHeight_8c02eab4;
     } else {
-        v->probeFn_0x2c8 = GroundProbeTrackPolygon_8c020b6c;
-        v->junctionQueryFn_0x2cc = AttrQueryFindConvexPolygon_8c02e51c;
+        v->groundProbeFn_0x2c8 = GroundProbeTrackPolygon_8c020b6c;
+        v->convexQueryFn_0x2cc = AttrQueryFindConvexPolygon_8c02e51c;
     }
 
     typeCode &= 0xfff;

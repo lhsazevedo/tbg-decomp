@@ -120,7 +120,7 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_nextStopHeading_8c228714'), 0x1000);
 
         $busState = $this->addressOf('_var_busState_8c1bb9d0');
-        $this->initUint32($busState + 0x250, 0); // ang_0x250
+        $this->initUint32($busState + 0x250, 0); // heading_0x250
         $this->initUint32($busState + 0x25c, 1); // skip the -8 stop-precision adjust
         $this->initUint32($base + 0x58, 0x3c); // var_runState_8c2285c4.signalHeldFrames_0x58
 
@@ -129,7 +129,7 @@ return new class extends TestCase {
 
         $this->call('_runPhaseTask_8c02c072');
 
-        // diff = var_nextStopHeading_8c228714(0x1000) - ang_0x250(0) = 0x1000, inside
+        // diff = var_nextStopHeading_8c228714(0x1000) - heading_0x250(0) = 0x1000, inside
         // (0x71c, 0xf8e3) -> heading-mismatch penalty fires.
         $this->shouldCall('_adjustPoints_8c02b464')->with(0x1b, 0xfffffffd); // -3
 

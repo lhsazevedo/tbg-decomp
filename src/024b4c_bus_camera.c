@@ -374,7 +374,7 @@ void BusCameraUpdate_8c025078(void)
         var_busState_8c1bb9d0.posY_0x300 =
             var_busState_8c1bb9d0.posY_0x0f8 + pitchOffset + 2.0f;
 
-        target = var_busState_8c1bb9d0.ang_0x258 / 3;
+        target = var_busState_8c1bb9d0.steering_0x258 / 3;
         if (var_busState_8c1bb9d0.cameraYawEase_0x3c8 != 0 || target < -728 || target > 728) {
             if (var_busState_8c1bb9d0.cameraYawEase_0x3c8 < target) {
                 var_busState_8c1bb9d0.cameraYawEase_0x3c8 += 60;

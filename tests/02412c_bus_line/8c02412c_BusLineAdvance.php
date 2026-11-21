@@ -6,13 +6,13 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
  * _BusLineAdvance_8c02412c(void): advances the bus along its mapped route line by the
- * distance accumulated in busState.lineSegmentRemaining_0x2bc/lineSegmentProgress_0x2c0, switching route
+ * distance accumulated in busState.recordDistance_0x2bc/blockDistance_0x2c0, switching route
  * segments via the var_lineNodes_8c227d88 node table (indexed by currentLineNodeIdx_0x33c) when the
  * current segment's point list (var_lineSegments_8c227d84[idx].points_0x00, LinePoint[])
  * is exhausted. Writes the resulting waypoint to pathPointX_0x0ec/pathPointZ_0x0f0,
  * offsets the bus's actual position from it along the normalized direction
- * by the lane offset laneOffset_0x2c4, and recomputes the secondary heading
- * angle targetHeadingAngle_0x254 (acosf-based, same shape as
+ * by the lane offset pathOffset_0x2c4, and recomputes the secondary heading
+ * angle targetHeading_0x254 (acosf-based, same shape as
  * TrafficAdvanceOnPath_8c026ca2/TrafficUpdateHeading_8c026bc4 in
  * 026710_traffic). Always returns 1.
  *
@@ -85,17 +85,17 @@ return new class extends TestCase {
         $base = $this->busState();
 
         $point = $this->allocPoint(100.0, 5.0, 7.0, 0.5, 0.5);
-        $this->initUint32($base + 0x2b8, $point); // currentLinePointPtr_0x2b8: current point*
-        $this->initUint32($base + 0x2bc, $this->fdec(20.0)); // lineSegmentRemaining_0x2bc: remaining
+        $this->initUint32($base + 0x2b8, $point); // pathRecord_0x2b8: current point*
+        $this->initUint32($base + 0x2bc, $this->fdec(20.0)); // recordDistance_0x2bc: remaining
 
         $this->initUint32($base + 0x0f4, $this->fdec(20.0)); // posX_0x0f4
         $this->initUint32($base + 0x0fc, $this->fdec(27.0)); // posZ_0x0fc
-        $this->initUint32($base + 0x2c4, $this->fdec(4.0)); // laneOffset_0x2c4: lane offset
+        $this->initUint32($base + 0x2c4, $this->fdec(4.0)); // pathOffset_0x2c4: lane offset
 
         $this->call('_BusLineAdvance_8c02412c')->with();
 
         // point->len_0x00 (100) > remaining (20): found immediately, no
-        // segment switch -- currentLinePointPtr_0x2b8 keeps pointing at the same record.
+        // segment switch -- pathRecord_0x2b8 keeps pointing at the same record.
         $this->shouldWriteLong($base + 0x2b8, $point);
         $this->shouldWriteFloat($base + 0x2bc, 20.0);
 
@@ -187,7 +187,7 @@ return new class extends TestCase {
         $this->call('_BusLineAdvance_8c02412c')->with();
 
         // remaining after consuming p0: 20.0 - 5.0 = 15.0, carried as
-        // lineSegmentProgress_0x2c0 at the moment of the switch.
+        // blockDistance_0x2c0 at the moment of the switch.
         $this->shouldWriteLong($base + 0x33c, 3);
         $this->shouldWriteFloat($base + 0x2c0, 15.0);
 

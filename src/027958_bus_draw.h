@@ -10,7 +10,7 @@
 void BusDrawUpdateModels_8c027958(BusState *bus);
 
 /* Run each frame at night. Forces the two running-light bits on and
- * crossfades the simple light over 20 frames; lightFadeGate_0x2dc, an
+ * crossfades the simple light over 20 frames; lightFadeTrigger_0x2dc, an
  * attribute of the CPU-grid polygon under the vehicle, picks the direction. */
 void BusDrawFadeLights_8c028022(BusState *bus);
 

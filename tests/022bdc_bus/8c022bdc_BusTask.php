@@ -76,7 +76,7 @@ return new class extends TestCase {
         }
 
         // driveState_0x2b4/doorState_0x3c0/doorRequest_0x3c4/speed_0x27c/
-        // gear_0x2f4/signalSide_0x25c/ang_0x258/posX_0x0f4/frontPoint_0x100.x
+        // gear_0x2f4/signalSide_0x25c/steering_0x258/posX_0x0f4/frontPoint_0x100.x
         // are all already 0 from the zero-fill above.
 
         $acosArg = 0.6;
@@ -119,7 +119,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($base + 0x070, 0);
         $this->shouldWriteLong($base + 0x074, 0);
 
-        // acc_hist_0x280 shift: all zero in, all zero out; pitchAngle_0x078 = 0.
+        // accelHistory_0x280 shift: all zero in, all zero out; pitchAngle_0x078 = 0.
         $this->shouldWriteFloat($base + 0x280, 0.0);
         $this->shouldWriteFloat($base + 0x284, 0.0);
         $this->shouldWriteFloat($base + 0x288, 0.0);
@@ -131,7 +131,7 @@ return new class extends TestCase {
         // var_timeOfDay_8c18ad20 == 0: neither the DAY blinker bit nor
         // BusDrawFadeLights_8c028022 runs.
 
-        // gear_0x2f4 != 5, signalSide_0x25c == 0: turnSignalBlinkCounter_0x260 = 0, sdMidiStop.
+        // gear_0x2f4 != 5, signalSide_0x25c == 0: blinkCounter_0x260 = 0, sdMidiStop.
         $this->shouldWriteLong($base + 0x260, 0);
         $this->shouldCall('_sdMidiStop')->with($midiHandle1);
 

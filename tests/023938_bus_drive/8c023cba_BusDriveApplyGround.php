@@ -7,8 +7,8 @@ use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 
 /*
  * _BusDriveApplyGround_8c023cba(void): rebuilds the bus's steering-correction direction
- * (dir_x_0x29c/dir_z_0x2a0 and their scaled mirrors dir_x2_0x2ac/
- * dir_z2_0x2b0) from the 10 corner ground-probe results BusDriveSampleGround_8c023938 fills
+ * (dirX_0x29c/dirZ_0x2a0 and their scaled mirrors dirX2_0x2ac/
+ * dirZ2_0x2b0) from the 10 corner ground-probe results BusDriveSampleGround_8c023938 fills
  * into the ground samples at 0x190, then always averages two pairs of those probes'
  * interpolated heights into posY_0x0f8/frontPoint_0x100.y and fans those
  * out to the remaining probe points. Called by BusInitStart_8c023610
@@ -99,10 +99,10 @@ return new class extends TestCase {
         $this->call('_BusDriveApplyGround_8c023cba')->with();
 
         $this->shouldCall('_hitWall_8c023bea');
-        $this->shouldWriteFloat($base + 0x2ac, 0.6); // dir_x2_0x2ac
-        $this->shouldWriteFloat($base + 0x29c, 0.6); // dir_x_0x29c
-        $this->shouldWriteFloat($base + 0x2b0, 0.8); // dir_z2_0x2b0
-        $this->shouldWriteFloat($base + 0x2a0, 0.8); // dir_z_0x2a0
+        $this->shouldWriteFloat($base + 0x2ac, 0.6); // dirX2_0x2ac
+        $this->shouldWriteFloat($base + 0x29c, 0.6); // dirX_0x29c
+        $this->shouldWriteFloat($base + 0x2b0, 0.8); // dirZ2_0x2b0
+        $this->shouldWriteFloat($base + 0x2a0, 0.8); // dirZ_0x2a0
 
         $this->assertTail($base);
     }
@@ -116,7 +116,7 @@ return new class extends TestCase {
 
         $this->seedAllHits($base);
         $this->initUint32($this->groundSampleAttr($base, 4), 0); // groundNoseCornerA_0x1d0 miss
-        $this->initUint32($base + 0x250, 0x1234); // ang_0x250
+        $this->initUint32($base + 0x250, 0x1234); // heading_0x250
 
         $this->call('_BusDriveApplyGround_8c023cba')->with();
 
@@ -150,7 +150,7 @@ return new class extends TestCase {
 
         $this->seedAllHits($base);
         $this->initUint32($this->groundSampleAttr($base, 5), 0); // groundNoseCornerB_0x1e0 miss
-        $this->initUint32($base + 0x250, 0x4321); // ang_0x250
+        $this->initUint32($base + 0x250, 0x4321); // heading_0x250
 
         $this->call('_BusDriveApplyGround_8c023cba')->with();
 
@@ -182,7 +182,7 @@ return new class extends TestCase {
 
         $this->seedAllHits($base);
         $this->initUint32($this->groundSampleAttr($base, 2), 0); // groundRearA_0x1b0 miss
-        $this->initUint32($base + 0x250, 0x2222); // ang_0x250
+        $this->initUint32($base + 0x250, 0x2222); // heading_0x250
 
         $this->call('_BusDriveApplyGround_8c023cba')->with();
 

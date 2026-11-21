@@ -11,6 +11,7 @@
 #include "020914_ground_query.h" /* GroundQueryResult */
 #include "02e51c_attr_query.h" /* AttrQueryResult */
 #include "022464_render.h" /* MirrorSelect */
+#include "026710_traffic.h" /* PathRecord, AttrQueryFn */
 
 /* =================
  * Type Declarations
@@ -109,28 +110,29 @@ typedef struct {
 
     /* Unit vector (x,z). */
     float headingX_0x230;
-    int field_0x234;  /* never used; the pair has no y */
+    Sint32 field_0x234;  /* never used; the pair has no y */
     float headingZ_0x238;
-    /* Constants set by placeBus_8c023310; field_0x240 is not among them. */
+    /* Constants set by placeBus_8c023310; length_0x240 is not among them. */
     float width_0x23c;
-    int field_0x240;
+    float length_0x240;
     float height_0x244;
     /* Never read. */
     float halfHeight_0x248;
     float groundOffset_0x24c;
 
-    int ang_0x250;
+    Sint32 heading_0x250;
+    Sint32 targetHeading_0x254;
+    /* Steering angle, BAMS; drives steerAngle_0x074. */
+    Sint32 steering_0x258;
 
-    int targetHeadingAngle_0x254;
-
-    int ang_0x258;
-
+    /* Turn signal: 0 = off, 1 = left, 2 = right. */
     int signalSide_0x25c;
-    int turnSignalBlinkCounter_0x260;
+    Uint32 blinkCounter_0x260;
     /* Never used. */
-    int field_0x264;
+    Uint32 field_0x264;
 
-    MirrorSelect mirror_0x268;
+    /* A MirrorSelect. */
+    Sint32 mirror_0x268;
 
     float pitchSin_0x26c;
     float pitchCos_0x270;
@@ -139,40 +141,40 @@ typedef struct {
 
     float headingDirZ_0x278;
     float speed_0x27c;
-    float acc_hist_0x280[4];
+    float accelHistory_0x280[4];
 
-    /* Never used by the bus; TrafficEntry's 0x290 is a float. */
-    int field_0x290;
-    int field_0x294;
-    int field_0x298;
+    /* Never used by the bus. */
+    float accelRate_0x290;
+    Sint32 field_0x294;
+    Sint32 field_0x298;
 
-    /* Collision knockback direction (unit vector). dir_x2/dir_z2 hold a
+    /* Collision knockback direction (unit vector). dirX2/dirZ2 hold a
      * copy; role unclear. */
-    float dir_x_0x29c;
-    float dir_z_0x2a0;
+    float dirX_0x29c;
+    float dirZ_0x2a0;
 
-    int field_0x2a4;  /* never used */
-    int field_0x2a8;  /* never used */
-    float dir_x2_0x2ac;
-    float dir_z2_0x2b0;
+    Sint32 field_0x2a4;  /* never used */
+    Sint32 field_0x2a8;  /* never used */
+    float dirX2_0x2ac;
+    float dirZ2_0x2b0;
 
     /* 0 = stopped at a bus stop (doorState_0x3c0 runs here), 1 = driving,
      * 2 = knockback after a collision, 3 = halted for good, 4 = braking
      * down to 3. */
-    int driveState_0x2b4;
+    Sint32 driveState_0x2b4;
 
     /* A LinePoint *; placeBus_8c023310 seeds it with the spawn
      * StopAreaRecord *. */
-    int currentLinePointPtr_0x2b8;
-    float lineSegmentRemaining_0x2bc;
-    float lineSegmentProgress_0x2c0;
-    float laneOffset_0x2c4;
+    PathRecord *pathRecord_0x2b8;
+    float recordDistance_0x2bc;
+    float blockDistance_0x2c0;
+    float pathOffset_0x2c4;
     GroundProbeFn groundProbeFn_0x2c8;
-    int junctionQueryFnCpu_0x2cc;
-    int junctionQueryFnRoute_0x2d0;
-    int busAheadFlag_0x2d4;
-    int lightFadeState_0x2d8;
-    int lightFadeGate_0x2dc;
+    AttrQueryFn convexQueryFn_0x2cc;
+    AttrQueryFn polygonQueryFn_0x2d0;
+    Uint32 busAheadFlag_0x2d4;
+    Uint32 lightFadeState_0x2d8;
+    Uint32 lightFadeTrigger_0x2dc;
     /* 0 = off, 1 = starting (30-frame crank, idles at 500 rpm), 2 = running. */
     int engineState_0x2e0;
     /* Throttle ramp phase in BAM; njSin of it times 6000 gives
@@ -206,7 +208,7 @@ typedef struct {
     float mirrorDist_0x330;
     /* Lane change. Side: 0/1 = look for a target on the left/right lane of
      * currentLineNodeIdx_0x33c, 2 = idle; armed by the turn-signal buttons.
-     * Done: a target was found, until laneOffset_0x2c4 reaches 2.0. */
+     * Done: a target was found, until pathOffset_0x2c4 reaches 2.0. */
     int laneTargetSearchDone_0x334;
     int laneTargetSearchSide_0x338;
     int currentLineNodeIdx_0x33c;
@@ -387,7 +389,7 @@ extern BusState *var_playerBus_8c1bbd9c;
  * CourseSceneParams.rec0_0x0c rows 1 and 2. Only refreshed at
  * TIME_OF_DAY_NIGHT, so by day these hold the last night run's. A row is
  * {intensity0, intensity1, r, g, b}, split 2+3. "Off" and "On" are the
- * states of lightFadeGate_0x2dc. */
+ * states of lightFadeTrigger_0x2dc. */
 extern float var_nightLightIntensityStep_8c1bbda0[2];
 extern float var_nightLightIntensityOff_8c1bbda8[2];
 extern float var_nightLightIntensityOn_8c1bbdb0[2];

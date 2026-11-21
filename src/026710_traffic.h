@@ -7,7 +7,7 @@
 #include "020914_ground_query.h" /* GroundQueryResult */
 #include "02e51c_attr_query.h" /* AttrQueryResult */
 
-typedef void *(*JunctionQueryFn)(AttrQueryResult *out, float x, float y, float z);
+typedef void *(*AttrQueryFn)(AttrQueryResult *out, float x, float y, float z);
 
 /* One straight piece of a path block; a block is a run of these ended by
  * length == 0. */
@@ -87,42 +87,52 @@ typedef struct {
     GroundQueryResult groundSideB_0x1a0;
     GroundQueryResult groundFront_0x1b0;
     GroundQueryResult groundProbe3_0x1c0;
-    Uint8 padding_0x1d0[0x6c];
+    Uint8 padding_0x1d0[0x60];
+    float headingX_0x230; /* bus only, like the rest up to headingZ_0x238 */
+    Sint32 field_0x234;
+    float headingZ_0x238;
     float width_0x23c;
     float length_0x240;
     float height_0x244;
     float halfHeight_0x248;
     float groundOffset_0x24c;
     Sint32 heading_0x250;
-    Sint32 headingAlt_0x254;
-    Uint32 headingDelta_0x258;
-    Uint32 field_0x25c; /* unused here; BusState's lane-change arrow state */
+    Sint32 targetHeading_0x254;
+    Sint32 steering_0x258; /* drives steerAngle_0x074 */
+    int signalSide_0x25c; /* bus only: 0 = off, 1 = left, 2 = right */
     Uint32 blinkCounter_0x260;
     Uint32 field_0x264;
-    Uint32 mirrorVisible_0x268;
+    /* Bus: a MirrorSelect. Traffic: set while drawn in the mirror view. */
+    Sint32 mirror_0x268;
     float pitchSin_0x26c;
     float pitchCos_0x270;
     float headingDirX_0x274;
     float headingDirZ_0x278;
     float speed_0x27c;
     float accelHistory_0x280[4]; /* recent speed deltas, oldest first */
-    float accelRate_0x290;
-    Uint8 padding_0x294[0x8];
+    float accelRate_0x290; /* not used by the bus */
+    Sint32 field_0x294;
+    Sint32 field_0x298;
     /* Knockback direction. */
     float dirX_0x29c;
     float dirZ_0x2a0;
-    Uint8 padding_0x2a4[0x10];
-    /* 0 = driving, 1 = knockback, 2 = driving while easing back onto the
-     * path after a knockback, 3 = waiting for the spawn box to clear after a
-     * script reload. */
-    Uint32 driveState_0x2b4;
+    Sint32 field_0x2a4;
+    Sint32 field_0x2a8;
+    float dirX2_0x2ac; /* bus only, a copy of dirX/dirZ */
+    float dirZ2_0x2b0;
+    /* Traffic: 0 = driving, 1 = knockback, 2 = driving while easing back
+     * onto the path after a knockback, 3 = waiting for the spawn box to
+     * clear after a script reload. Bus: see BusState. */
+    Sint32 driveState_0x2b4;
+    /* The bus walks LinePoints here, same layout. */
     PathRecord *pathRecord_0x2b8;
-    float pathDistance_0x2bc;
-    float pathDistanceCopy_0x2c0;
-    float projectDistance_0x2c4; /* body distance from its path point */
-    GroundProbeFn probeFn_0x2c8;
-    JunctionQueryFn junctionQueryFn_0x2cc;
-    Uint32 field_0x2d0;
+    float recordDistance_0x2bc; /* along pathRecord_0x2b8 */
+    float blockDistance_0x2c0; /* from the start of the path block */
+    /* Body distance from its path point; 2.0 once settled. */
+    float pathOffset_0x2c4;
+    GroundProbeFn groundProbeFn_0x2c8;
+    AttrQueryFn convexQueryFn_0x2cc;
+    AttrQueryFn polygonQueryFn_0x2d0; /* bus only */
     Uint32 busAheadFlag_0x2d4;
     Uint32 lightFadeState_0x2d8;
     Uint32 lightFadeTrigger_0x2dc;

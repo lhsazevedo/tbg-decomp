@@ -15,8 +15,8 @@
 
 int BusLineAdvance_8c02412c(void)
 {
-    LinePoint *point = (LinePoint *)var_busState_8c1bb9d0.currentLinePointPtr_0x2b8;
-    float remaining = var_busState_8c1bb9d0.lineSegmentRemaining_0x2bc;
+    LinePoint *point = (LinePoint *)var_busState_8c1bb9d0.pathRecord_0x2b8;
+    float remaining = var_busState_8c1bb9d0.recordDistance_0x2bc;
     float targetX, targetZ;
     float dx, dz, dist;
     int angleUnitsInt;
@@ -46,13 +46,13 @@ int BusLineAdvance_8c02412c(void)
             }
 
             var_busState_8c1bb9d0.currentLineNodeIdx_0x33c = nextIdx;
-            var_busState_8c1bb9d0.lineSegmentProgress_0x2c0 = remaining;
+            var_busState_8c1bb9d0.blockDistance_0x2c0 = remaining;
             point = var_lineSegments_8c227d84[nextIdx].points_0x00;
         }
     }
 
-    var_busState_8c1bb9d0.currentLinePointPtr_0x2b8 = (int)point;
-    var_busState_8c1bb9d0.lineSegmentRemaining_0x2bc = remaining;
+    var_busState_8c1bb9d0.pathRecord_0x2b8 = (PathRecord *)point;
+    var_busState_8c1bb9d0.recordDistance_0x2bc = remaining;
 
     targetX = var_busState_8c1bb9d0.pathPointX_0x0ec = point->x_0x04 + remaining * point->dx_0x0c;
     targetZ = var_busState_8c1bb9d0.pathPointZ_0x0f0 = point->z_0x08 + remaining * point->dz_0x10;
@@ -63,15 +63,15 @@ int BusLineAdvance_8c02412c(void)
     dx /= dist;
     dz /= dist;
 
-    var_busState_8c1bb9d0.posX_0x0f4 = targetX + var_busState_8c1bb9d0.laneOffset_0x2c4 * dx;
-    var_busState_8c1bb9d0.posZ_0x0fc = targetZ + var_busState_8c1bb9d0.laneOffset_0x2c4 * dz;
+    var_busState_8c1bb9d0.posX_0x0f4 = targetX + var_busState_8c1bb9d0.pathOffset_0x2c4 * dx;
+    var_busState_8c1bb9d0.posZ_0x0fc = targetZ + var_busState_8c1bb9d0.pathOffset_0x2c4 * dz;
 
     angleUnitsInt = acosf(dz) * 65536.0f / TWO_PI;
     if (dx <= 0.0f) {
         angleUnitsInt = -angleUnitsInt;
     }
 
-    var_busState_8c1bb9d0.targetHeadingAngle_0x254 = angleUnitsInt;
+    var_busState_8c1bb9d0.targetHeading_0x254 = angleUnitsInt;
 
     return 1;
 }

@@ -138,8 +138,8 @@ void BusDriveApplyGround_8c023cba(void)
 {
     if (var_busState_8c1bb9d0.groundNoseA_0x1f0.attr_0x00 == 0 || var_busState_8c1bb9d0.groundNoseB_0x200.attr_0x00 == 0) {
         hitWall_8c023bea();
-        var_busState_8c1bb9d0.dir_x_0x29c = var_busState_8c1bb9d0.dir_x2_0x2ac = var_busState_8c1bb9d0.headingX_0x230;
-        var_busState_8c1bb9d0.dir_z_0x2a0 = var_busState_8c1bb9d0.dir_z2_0x2b0 = var_busState_8c1bb9d0.headingZ_0x238;
+        var_busState_8c1bb9d0.dirX_0x29c = var_busState_8c1bb9d0.dirX2_0x2ac = var_busState_8c1bb9d0.headingX_0x230;
+        var_busState_8c1bb9d0.dirZ_0x2a0 = var_busState_8c1bb9d0.dirZ2_0x2b0 = var_busState_8c1bb9d0.headingZ_0x238;
     } else {
         float sign = 1.0f;
 
@@ -148,23 +148,23 @@ void BusDriveApplyGround_8c023cba(void)
             var_groundQueryPoint_8c1bc460.x = sign;
             var_groundQueryPoint_8c1bc460.z = 0.0f;
             njUnitMatrix(&var_scratchMatrix_8c1bc46c);
-            njRotateY(&var_scratchMatrix_8c1bc46c, var_busState_8c1bb9d0.ang_0x250);
+            njRotateY(&var_scratchMatrix_8c1bc46c, var_busState_8c1bb9d0.heading_0x250);
             njCalcPoint(&var_scratchMatrix_8c1bc46c, &var_groundQueryPoint_8c1bc460, &var_groundQueryPoint_8c1bc460);
-            var_busState_8c1bb9d0.dir_x_0x29c = var_groundQueryPoint_8c1bc460.x;
-            var_busState_8c1bb9d0.dir_z_0x2a0 = var_groundQueryPoint_8c1bc460.z;
-            var_busState_8c1bb9d0.dir_x2_0x2ac = var_busState_8c1bb9d0.dir_x_0x29c / 2.0f;
-            var_busState_8c1bb9d0.dir_z2_0x2b0 = var_busState_8c1bb9d0.dir_z_0x2a0 / 2.0f;
+            var_busState_8c1bb9d0.dirX_0x29c = var_groundQueryPoint_8c1bc460.x;
+            var_busState_8c1bb9d0.dirZ_0x2a0 = var_groundQueryPoint_8c1bc460.z;
+            var_busState_8c1bb9d0.dirX2_0x2ac = var_busState_8c1bb9d0.dirX_0x29c / 2.0f;
+            var_busState_8c1bb9d0.dirZ2_0x2b0 = var_busState_8c1bb9d0.dirZ_0x2a0 / 2.0f;
         } else if (var_busState_8c1bb9d0.groundRearA_0x1b0.attr_0x00 == 0 || var_busState_8c1bb9d0.groundRearCornerA_0x210.attr_0x00 == 0) {
             hitWall_8c023bea();
             var_groundQueryPoint_8c1bc460.x = sign;
             var_groundQueryPoint_8c1bc460.z = 0.0f;
             njUnitMatrix(&var_scratchMatrix_8c1bc46c);
-            njRotateY(&var_scratchMatrix_8c1bc46c, var_busState_8c1bb9d0.ang_0x250);
+            njRotateY(&var_scratchMatrix_8c1bc46c, var_busState_8c1bb9d0.heading_0x250);
             njCalcPoint(&var_scratchMatrix_8c1bc46c, &var_groundQueryPoint_8c1bc460, &var_groundQueryPoint_8c1bc460);
-            var_busState_8c1bb9d0.dir_x_0x29c = var_groundQueryPoint_8c1bc460.x;
-            var_busState_8c1bb9d0.dir_z_0x2a0 = var_groundQueryPoint_8c1bc460.z;
-            var_busState_8c1bb9d0.dir_x2_0x2ac = var_busState_8c1bb9d0.dir_x_0x29c * 2.0f;
-            var_busState_8c1bb9d0.dir_z2_0x2b0 = var_busState_8c1bb9d0.dir_z_0x2a0 * 2.0f;
+            var_busState_8c1bb9d0.dirX_0x29c = var_groundQueryPoint_8c1bc460.x;
+            var_busState_8c1bb9d0.dirZ_0x2a0 = var_groundQueryPoint_8c1bc460.z;
+            var_busState_8c1bb9d0.dirX2_0x2ac = var_busState_8c1bb9d0.dirX_0x29c * 2.0f;
+            var_busState_8c1bb9d0.dirZ2_0x2b0 = var_busState_8c1bb9d0.dirZ_0x2a0 * 2.0f;
         } else {
             sign = -1.0f;
             if (var_busState_8c1bb9d0.groundNoseCornerB_0x1e0.attr_0x00 == 0 || var_busState_8c1bb9d0.groundSideB_0x1a0.attr_0x00 == 0) {
@@ -172,23 +172,23 @@ void BusDriveApplyGround_8c023cba(void)
                 var_groundQueryPoint_8c1bc460.x = sign;
                 var_groundQueryPoint_8c1bc460.z = 0.0f;
                 njUnitMatrix(&var_scratchMatrix_8c1bc46c);
-                njRotateY(&var_scratchMatrix_8c1bc46c, var_busState_8c1bb9d0.ang_0x250);
+                njRotateY(&var_scratchMatrix_8c1bc46c, var_busState_8c1bb9d0.heading_0x250);
                 njCalcPoint(&var_scratchMatrix_8c1bc46c, &var_groundQueryPoint_8c1bc460, &var_groundQueryPoint_8c1bc460);
-                var_busState_8c1bb9d0.dir_x_0x29c = var_groundQueryPoint_8c1bc460.x;
-                var_busState_8c1bb9d0.dir_z_0x2a0 = var_groundQueryPoint_8c1bc460.z;
-                var_busState_8c1bb9d0.dir_x2_0x2ac = var_busState_8c1bb9d0.dir_x_0x29c / 2.0f;
-                var_busState_8c1bb9d0.dir_z2_0x2b0 = var_busState_8c1bb9d0.dir_z_0x2a0 / 2.0f;
+                var_busState_8c1bb9d0.dirX_0x29c = var_groundQueryPoint_8c1bc460.x;
+                var_busState_8c1bb9d0.dirZ_0x2a0 = var_groundQueryPoint_8c1bc460.z;
+                var_busState_8c1bb9d0.dirX2_0x2ac = var_busState_8c1bb9d0.dirX_0x29c / 2.0f;
+                var_busState_8c1bb9d0.dirZ2_0x2b0 = var_busState_8c1bb9d0.dirZ_0x2a0 / 2.0f;
             } else if (var_busState_8c1bb9d0.groundRearB_0x1c0.attr_0x00 == 0 || var_busState_8c1bb9d0.groundRearCornerB_0x220.attr_0x00 == 0) {
                 hitWall_8c023bea();
                 var_groundQueryPoint_8c1bc460.x = sign;
                 var_groundQueryPoint_8c1bc460.z = 0.0f;
                 njUnitMatrix(&var_scratchMatrix_8c1bc46c);
-                njRotateY(&var_scratchMatrix_8c1bc46c, var_busState_8c1bb9d0.ang_0x250);
+                njRotateY(&var_scratchMatrix_8c1bc46c, var_busState_8c1bb9d0.heading_0x250);
                 njCalcPoint(&var_scratchMatrix_8c1bc46c, &var_groundQueryPoint_8c1bc460, &var_groundQueryPoint_8c1bc460);
-                var_busState_8c1bb9d0.dir_x_0x29c = var_groundQueryPoint_8c1bc460.x;
-                var_busState_8c1bb9d0.dir_z_0x2a0 = var_groundQueryPoint_8c1bc460.z;
-                var_busState_8c1bb9d0.dir_x2_0x2ac = var_busState_8c1bb9d0.dir_x_0x29c * 2.0f;
-                var_busState_8c1bb9d0.dir_z2_0x2b0 = var_busState_8c1bb9d0.dir_z_0x2a0 * 2.0f;
+                var_busState_8c1bb9d0.dirX_0x29c = var_groundQueryPoint_8c1bc460.x;
+                var_busState_8c1bb9d0.dirZ_0x2a0 = var_groundQueryPoint_8c1bc460.z;
+                var_busState_8c1bb9d0.dirX2_0x2ac = var_busState_8c1bb9d0.dirX_0x29c * 2.0f;
+                var_busState_8c1bb9d0.dirZ2_0x2b0 = var_busState_8c1bb9d0.dirZ_0x2a0 * 2.0f;
             }
         }
     }
@@ -235,7 +235,7 @@ void BusDriveFindLaneTarget_8c023e7e(void)
         if (idx != LINE_NODE_NONE) {
             crossIdx = idx;
             seg = var_lineSegments_8c227d84[idx].points_0x00;
-            remaining = var_lineSegments_8c227d84[idx].length_0x04 * var_busState_8c1bb9d0.lineSegmentProgress_0x2c0
+            remaining = var_lineSegments_8c227d84[idx].length_0x04 * var_busState_8c1bb9d0.blockDistance_0x2c0
                       / var_lineSegments_8c227d84[var_busState_8c1bb9d0.currentLineNodeIdx_0x33c].length_0x04
                       + var_busState_8c1bb9d0.speed_0x27c * 128.0f;
             segEnd = seg;
@@ -301,18 +301,18 @@ void BusDriveFindLaneTarget_8c023e7e(void)
 
             var_busState_8c1bb9d0.pathPointX_0x0ec = cand.x;
             var_busState_8c1bb9d0.pathPointZ_0x0f0 = cand.z;
-            var_busState_8c1bb9d0.laneOffset_0x2c4 =
+            var_busState_8c1bb9d0.pathOffset_0x2c4 =
                 GeomDistanceXZ_8c02081c((NJS_POINT3 *)&var_busState_8c1bb9d0.posX_0x0f4, &cand);
             var_busState_8c1bb9d0.laneTargetSearchDone_0x334 = 1;
             var_busState_8c1bb9d0.currentLineNodeIdx_0x33c = idx;
-            var_busState_8c1bb9d0.lineSegmentRemaining_0x2bc = remaining;
-            var_busState_8c1bb9d0.lineSegmentProgress_0x2c0 = traveled;
-            var_busState_8c1bb9d0.currentLinePointPtr_0x2b8 = (int)segEnd;
+            var_busState_8c1bb9d0.recordDistance_0x2bc = remaining;
+            var_busState_8c1bb9d0.blockDistance_0x2c0 = traveled;
+            var_busState_8c1bb9d0.pathRecord_0x2b8 = (PathRecord *)segEnd;
             return;
         }
 
         var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
-    } else if (var_busState_8c1bb9d0.laneOffset_0x2c4 == 2.0f) {
+    } else if (var_busState_8c1bb9d0.pathOffset_0x2c4 == 2.0f) {
         var_busState_8c1bb9d0.signalSide_0x25c = 0;
         var_busState_8c1bb9d0.mirror_0x268 = 0;
         var_busState_8c1bb9d0.laneTargetSearchDone_0x334 = 0;

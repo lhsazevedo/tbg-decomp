@@ -36,7 +36,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         brakeDist = 9999.0f;
 
         if (speed != 0.0f) {
-            void *hit = v->junctionQueryFn_0x2cc(
+            void *hit = v->convexQueryFn_0x2cc(
                 &e->junction_0x404, v->posX_0x0f4, v->posY_0x0f8, v->posZ_0x0fc);
             if (hit != NULL) {
                 signalId = *(Sint32 *)hit;
@@ -191,41 +191,41 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                         float halfWindow = v->width_0x23c + 8.0f;
                         void *hitBox = TrafficPathScanFirst_8c02f0c8(task, e, e->laneChangePath_0x484,
                                                      e->blockIndex_0x300,
-                                                     v->pathDistanceCopy_0x2c0 - halfWindow,
+                                                     v->blockDistance_0x2c0 - halfWindow,
                                                      halfWindow + waitAdvance);
                         if (hitBox == NULL) {
                             e->laneChangeState_0x474 = 4;
                             TrafficSeekPathRecord_8c026fcc(e, e->laneChangePath_0x484);
-                            v->pathDistance_0x2bc += waitAdvance;
-                            v->pathDistanceCopy_0x2c0 += waitAdvance;
+                            v->recordDistance_0x2bc += waitAdvance;
+                            v->blockDistance_0x2c0 += waitAdvance;
                             var_groundQueryPoint_8c1bc460.x =
-                                v->pathRecord_0x2b8->dirX_0x0c * v->pathDistance_0x2bc +
+                                v->pathRecord_0x2b8->dirX_0x0c * v->recordDistance_0x2bc +
                                 v->pathRecord_0x2b8->x_0x04;
                             var_groundQueryPoint_8c1bc460.z =
-                                v->pathRecord_0x2b8->dirZ_0x10 * v->pathDistance_0x2bc +
+                                v->pathRecord_0x2b8->dirZ_0x10 * v->recordDistance_0x2bc +
                                 v->pathRecord_0x2b8->z_0x08;
-                            v->projectDistance_0x2c4 = GeomDistanceXZ_8c02081c(
+                            v->pathOffset_0x2c4 = GeomDistanceXZ_8c02081c(
                                 &var_groundQueryPoint_8c1bc460, (PointXZ *)&v->pathPointX_0x0ec);
                         } else {
                             brakeDist = TrafficComputeBlockedSpeed_8c026eaa(e, (TrafficEntry *)hitBox);
                         }
                     } else {
                         var_groundQueryPoint_8c1bc460.x =
-                            v->pathRecord_0x2b8->dirX_0x0c * v->pathDistance_0x2bc +
+                            v->pathRecord_0x2b8->dirX_0x0c * v->recordDistance_0x2bc +
                             v->pathRecord_0x2b8->x_0x04;
                         var_groundQueryPoint_8c1bc460.z =
-                            v->pathRecord_0x2b8->dirZ_0x10 * v->pathDistance_0x2bc +
+                            v->pathRecord_0x2b8->dirZ_0x10 * v->recordDistance_0x2bc +
                             v->pathRecord_0x2b8->z_0x08;
-                        v->projectDistance_0x2c4 = GeomDistanceXZ_8c02081c(
+                        v->pathOffset_0x2c4 = GeomDistanceXZ_8c02081c(
                             &var_groundQueryPoint_8c1bc460, (PointXZ *)&v->pathPointX_0x0ec);
                     }
                     TrafficBlinkTurnSignal_8c026f7e(e);
                 } else if (waitState == 4) {
-                    if (v->projectDistance_0x2c4 != 2.0f) {
+                    if (v->pathOffset_0x2c4 != 2.0f) {
                         float halfWindow = v->width_0x23c + 8.0f;
                         void *hitBox = TrafficPathScanFirst_8c02f0c8(task, e, e->laneChangePath_0x484,
                                                      e->blockIndex_0x300,
-                                                     v->pathDistanceCopy_0x2c0 - halfWindow,
+                                                     v->blockDistance_0x2c0 - halfWindow,
                                                      halfWindow + waitAdvance);
                         if (hitBox != NULL) {
                             brakeDist = TrafficComputeBlockedSpeed_8c026eaa(e, (TrafficEntry *)hitBox);
@@ -328,8 +328,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         e->followSpeedCap_0x418 = 9999.0f;
 
         if (speed != 0.0f) {
-            v->pathDistance_0x2bc += speed;
-            v->pathDistanceCopy_0x2c0 += speed;
+            v->recordDistance_0x2bc += speed;
+            v->blockDistance_0x2c0 += speed;
             e->lookaheadCacheLen_0x4ec -= speed;
 
             if (v->driveState_0x2b4 == 2) {
@@ -337,17 +337,17 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                                                  &v->frontPoint_0x100,
                                                  (PointXZ *)&v->pathPointX_0x0ec);
                 if (pathDot < 0.0f) {
-                    if (v->projectDistance_0x2c4 <= 2.0f) {
-                        v->projectDistance_0x2c4 = GeomDistanceXZ_8c02081c(
+                    if (v->pathOffset_0x2c4 <= 2.0f) {
+                        v->pathOffset_0x2c4 = GeomDistanceXZ_8c02081c(
                             (NJS_POINT3 *)&v->posX_0x0f4, (PointXZ *)&v->pathPointX_0x0ec);
-                        if (v->projectDistance_0x2c4 >= 2.0f) {
-                            v->projectDistance_0x2c4 = 2.0f;
+                        if (v->pathOffset_0x2c4 >= 2.0f) {
+                            v->pathOffset_0x2c4 = 2.0f;
                             v->driveState_0x2b4 = 0;
                         }
                     } else {
-                        v->projectDistance_0x2c4 -= speed;
-                        if (v->projectDistance_0x2c4 <= 2.0f) {
-                            v->projectDistance_0x2c4 = 2.0f;
+                        v->pathOffset_0x2c4 -= speed;
+                        if (v->pathOffset_0x2c4 <= 2.0f) {
+                            v->pathOffset_0x2c4 = 2.0f;
                             v->driveState_0x2b4 = 0;
                         }
                     }
@@ -393,7 +393,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 
         if (speed <= 0.0f) {
             v->driveState_0x2b4 = 2;
-            v->projectDistance_0x2c4 = GeomDistanceXZ_8c02081c(
+            v->pathOffset_0x2c4 = GeomDistanceXZ_8c02081c(
                 (NJS_POINT3 *)&v->posX_0x0f4, (PointXZ *)&v->pathPointX_0x0ec);
             speed = 0.0f;
             v->groundSideA_0x190.count_0x0c = 0;
@@ -449,7 +449,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         }
 
         if (e->busDistance_0x490 <= 200.0f || e->spawnPresetId_0x2f4 == var_activeTrafficPreset_8c227e14) {
-            v->mirrorVisible_0x268 = 0;
+            v->mirror_0x268 = 0;
             BusDrawPlaceEntity_8c027c3c(e, accel);
             return;
         }

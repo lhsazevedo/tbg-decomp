@@ -102,8 +102,8 @@ void BusInputCapMirrorTraffic_8c024280(void)
     for (task = var_tasks_8c1bac28; task->action != NULL; task++) {
         if (task->action != (TaskAction)-1) {
             TrafficEntry *entry = (TrafficEntry *)task->state;
-            if (entry->base.mirrorVisible_0x268 != 0) {
-                int diff = var_busState_8c1bb9d0.ang_0x250 - entry->base.heading_0x250;
+            if (entry->base.mirror_0x268 != 0) {
+                int diff = var_busState_8c1bb9d0.heading_0x250 - entry->base.heading_0x250;
                 if (diff < 0) {
                     diff = -diff;
                 }
@@ -488,36 +488,36 @@ void BusInputUpdate_8c0246b2(void)
             }
         }
 
-        if (var_busState_8c1bb9d0.ang_0x258 > 0) {
-            if (var_busState_8c1bb9d0.ang_0x258 < targetAngle) {
-                var_busState_8c1bb9d0.ang_0x258 += 80.888885f;
-                if (var_busState_8c1bb9d0.ang_0x258 > targetAngle) {
-                    var_busState_8c1bb9d0.ang_0x258 = targetAngle;
+        if (var_busState_8c1bb9d0.steering_0x258 > 0) {
+            if (var_busState_8c1bb9d0.steering_0x258 < targetAngle) {
+                var_busState_8c1bb9d0.steering_0x258 += 80.888885f;
+                if (var_busState_8c1bb9d0.steering_0x258 > targetAngle) {
+                    var_busState_8c1bb9d0.steering_0x258 = targetAngle;
                 }
             } else {
-                if (var_busState_8c1bb9d0.ang_0x258 * targetAngle > 0) {
-                    var_busState_8c1bb9d0.ang_0x258 -= 182;
+                if (var_busState_8c1bb9d0.steering_0x258 * targetAngle > 0) {
+                    var_busState_8c1bb9d0.steering_0x258 -= 182;
                 } else {
-                    var_busState_8c1bb9d0.ang_0x258 -= 364;
+                    var_busState_8c1bb9d0.steering_0x258 -= 364;
                 }
-                if (var_busState_8c1bb9d0.ang_0x258 < targetAngle) {
-                    var_busState_8c1bb9d0.ang_0x258 = targetAngle;
+                if (var_busState_8c1bb9d0.steering_0x258 < targetAngle) {
+                    var_busState_8c1bb9d0.steering_0x258 = targetAngle;
                 }
             }
         } else {
-            if (var_busState_8c1bb9d0.ang_0x258 > targetAngle) {
-                var_busState_8c1bb9d0.ang_0x258 -= 80;
-                if (var_busState_8c1bb9d0.ang_0x258 < targetAngle) {
-                    var_busState_8c1bb9d0.ang_0x258 = targetAngle;
+            if (var_busState_8c1bb9d0.steering_0x258 > targetAngle) {
+                var_busState_8c1bb9d0.steering_0x258 -= 80;
+                if (var_busState_8c1bb9d0.steering_0x258 < targetAngle) {
+                    var_busState_8c1bb9d0.steering_0x258 = targetAngle;
                 }
             } else {
-                if (var_busState_8c1bb9d0.ang_0x258 * targetAngle > 0) {
-                    var_busState_8c1bb9d0.ang_0x258 += 182;
+                if (var_busState_8c1bb9d0.steering_0x258 * targetAngle > 0) {
+                    var_busState_8c1bb9d0.steering_0x258 += 182;
                 } else {
-                    var_busState_8c1bb9d0.ang_0x258 += 364;
+                    var_busState_8c1bb9d0.steering_0x258 += 364;
                 }
-                if (var_busState_8c1bb9d0.ang_0x258 > targetAngle) {
-                    var_busState_8c1bb9d0.ang_0x258 = targetAngle;
+                if (var_busState_8c1bb9d0.steering_0x258 > targetAngle) {
+                    var_busState_8c1bb9d0.steering_0x258 = targetAngle;
                 }
             }
         }

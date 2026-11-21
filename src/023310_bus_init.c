@@ -68,7 +68,7 @@ STATIC void placeBus_8c023310(void)
     var_busState_8c1bb9d0.height_0x244 = 2.5f;
     var_busState_8c1bb9d0.halfHeight_0x248 = 1.25f;
     var_busState_8c1bb9d0.groundOffset_0x24c = 2.6f;
-    var_busState_8c1bb9d0.ang_0x258 = 0;
+    var_busState_8c1bb9d0.steering_0x258 = 0;
 
     if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 8) == 8) {
         var_busState_8c1bb9d0.signalSide_0x25c = 0;
@@ -131,14 +131,14 @@ STATIC void placeBus_8c023310(void)
 
     var_busState_8c1bb9d0.speed_0x27c = 0.0f;
     for (i = 1; i < 4; i++) {
-        var_busState_8c1bb9d0.acc_hist_0x280[i] = 0.0f;
+        var_busState_8c1bb9d0.accelHistory_0x280[i] = 0.0f;
     }
 
     var_busState_8c1bb9d0.driveState_0x2b4 = 0;
-    var_busState_8c1bb9d0.currentLinePointPtr_0x2b8 = (int)stopArea;
-    var_busState_8c1bb9d0.lineSegmentProgress_0x2c0 = 2.0f;
-    var_busState_8c1bb9d0.lineSegmentRemaining_0x2bc = 2.0f;
-    var_busState_8c1bb9d0.laneOffset_0x2c4 = 2.0f;
+    var_busState_8c1bb9d0.pathRecord_0x2b8 = (PathRecord *)stopArea;
+    var_busState_8c1bb9d0.blockDistance_0x2c0 = 2.0f;
+    var_busState_8c1bb9d0.recordDistance_0x2bc = 2.0f;
+    var_busState_8c1bb9d0.pathOffset_0x2c4 = 2.0f;
     var_busState_8c1bb9d0.busAheadFlag_0x2d4 = 1;
 
     BusDriveSampleGround_8c023938();
@@ -147,8 +147,8 @@ STATIC void placeBus_8c023310(void)
     if (var_busState_8c1bb9d0.posX_0x0f4 > var_busState_8c1bb9d0.frontPoint_0x100.x) {
         ang = -ang;
     }
-    var_busState_8c1bb9d0.ang_0x250 = ang;
-    var_busState_8c1bb9d0.targetHeadingAngle_0x254 = ang;
+    var_busState_8c1bb9d0.heading_0x250 = ang;
+    var_busState_8c1bb9d0.targetHeading_0x254 = ang;
 
     if (var_playMode_8c1bb8d0 != PLAY_MODE_DEMO) {
         var_cameraMode_8c227d9c = 0;
@@ -206,12 +206,12 @@ void BusInitStart_8c023610(void)
     /* Wangan segment 10 overlaps an elevated road. */
     if (var_route_8c18ad1c == ROUTE_WANGAN && var_currentSegment_8c228708 == 10) {
         var_busState_8c1bb9d0.groundProbeFn_0x2c8 = GroundProbeFindPolygonAtHeight_8c020fe4;
-        var_busState_8c1bb9d0.junctionQueryFnCpu_0x2cc = (int)AttrQueryFindConvexPolygonAtHeight_8c02eab4;
-        var_busState_8c1bb9d0.junctionQueryFnRoute_0x2d0 = (int)AttrQueryFindPolygonAtHeight_8c02ec50;
+        var_busState_8c1bb9d0.convexQueryFn_0x2cc = AttrQueryFindConvexPolygonAtHeight_8c02eab4;
+        var_busState_8c1bb9d0.polygonQueryFn_0x2d0 = AttrQueryFindPolygonAtHeight_8c02ec50;
     } else {
         var_busState_8c1bb9d0.groundProbeFn_0x2c8 = GroundQueryFindPolygon_8c020914;
-        var_busState_8c1bb9d0.junctionQueryFnCpu_0x2cc = (int)AttrQueryFindConvexPolygon_8c02e51c;
-        var_busState_8c1bb9d0.junctionQueryFnRoute_0x2d0 = (int)AttrQueryFindPolygon_8c02e69c;
+        var_busState_8c1bb9d0.convexQueryFn_0x2cc = AttrQueryFindConvexPolygon_8c02e51c;
+        var_busState_8c1bb9d0.polygonQueryFn_0x2d0 = AttrQueryFindPolygon_8c02e69c;
     }
 
     placeBus_8c023310();

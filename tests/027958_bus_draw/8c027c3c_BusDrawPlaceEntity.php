@@ -198,7 +198,7 @@ return new class extends TestCase {
         $this->initUint32($entity + 0x27c, fdec(0.0));   // stationary -> inner condition false
         $this->initUint32($entity + 0x070, 0);
         $this->initUint32($entity + 0x250, 0); // heading_0x250
-        $this->initUint32($entity + 0x254, 0); // headingAlt_0x254
+        $this->initUint32($entity + 0x254, 0); // targetHeading_0x254
         $this->initUint32($entity + 0x07c, 0);
         $this->initUint32($entity + 0x078, 0);
 
@@ -230,7 +230,7 @@ return new class extends TestCase {
         $this->initUint32($entity + 0x27c, fdec(0.5));   // speed
         $this->initUint32($entity + 0x070, 1000);
         $this->initUint32($entity + 0x250, 100); // heading_0x250
-        $this->initUint32($entity + 0x254, 150); // headingAlt_0x254
+        $this->initUint32($entity + 0x254, 150); // targetHeading_0x254
         $this->initUint32($entity + 0x07c, 0);
         $this->initUint32($entity + 0x078, 0);
 

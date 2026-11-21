@@ -229,7 +229,7 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
         0.966f < (dz * bus->mirrorDirZ_0x32c + dx * bus->mirrorDirX_0x324) / (bus->mirrorDist_0x330 * dist)) {
         if (dist < 28.0f) {
             if (dist > 15.0f) {
-                v->mirrorVisible_0x268 = 1;
+                v->mirror_0x268 = 1;
             }
             RenderQueueDraw2_8c022420(RENDER_LAYER_MIRROR, drawMirror_8c027bac, (int)v, 0);
         } else {
@@ -239,7 +239,7 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
     }
 
     /* An entity on the polygon tracker re-aligns every frame. */
-    if (v->probeFn_0x2c8 == GroundProbeTrackPolygonAtHeight_8c021290) {
+    if (v->groundProbeFn_0x2c8 == GroundProbeTrackPolygonAtHeight_8c021290) {
         registered = 1;
         e->groundAligned_0x494 = 0;
     }
@@ -249,8 +249,8 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
         speed = v->speed_0x27c;
         v->distanceTraveled_0x070 -= (int)(speed * WHEEL_TURNS_PER_UNIT);
 
-        steerAngle = v->headingAlt_0x254 - v->heading_0x250;
-        v->headingDelta_0x258 = steerAngle;
+        steerAngle = v->targetHeading_0x254 - v->heading_0x250;
+        v->steering_0x258 = steerAngle;
         v->steerAngle_0x074 = steerAngle;
 
         delta = (int)-((float)steerAngle * speed * ROLL_PER_STEER);
@@ -301,11 +301,11 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
             /* An entity being pushed out of a collision is probed against the
              * bus grid instead of its own. */
             if (v->driveState_0x2b4 != 1) {
-                v->probeFn_0x2c8(&v->groundSideA_0x190, v->probeSideA_0x118.x,
+                v->groundProbeFn_0x2c8(&v->groundSideA_0x190, v->probeSideA_0x118.x,
                                  v->probeSideA_0x118.y, v->probeSideA_0x118.z);
-                v->probeFn_0x2c8(&v->groundSideB_0x1a0, v->probeSideB_0x124.x,
+                v->groundProbeFn_0x2c8(&v->groundSideB_0x1a0, v->probeSideB_0x124.x,
                                  v->probeSideB_0x124.y, v->probeSideB_0x124.z);
-                v->probeFn_0x2c8(&v->groundFront_0x1b0, v->frontPoint_0x100.x,
+                v->groundProbeFn_0x2c8(&v->groundFront_0x1b0, v->frontPoint_0x100.x,
                                  v->frontPoint_0x100.y, v->frontPoint_0x100.z);
                 GroundProbeInterpolateHeight_8c020f7e(&v->groundSideA_0x190, (float *)&v->probeSideA_0x118);
                 GroundProbeInterpolateHeight_8c020f7e(&v->groundSideB_0x1a0, (float *)&v->probeSideB_0x124);
@@ -313,11 +313,11 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
                 GroundProbeInterpolateHeight_8c020f7e(&v->groundFront_0x1b0, (float *)&v->frontPoint_0x100);
             } else {
                 var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariBus_0x04;
-                v->probeFn_0x2c8(&v->groundSideA_0x190, v->probeSideA_0x118.x,
+                v->groundProbeFn_0x2c8(&v->groundSideA_0x190, v->probeSideA_0x118.x,
                                  v->probeSideA_0x118.y, v->probeSideA_0x118.z);
-                v->probeFn_0x2c8(&v->groundSideB_0x1a0, v->probeSideB_0x124.x,
+                v->groundProbeFn_0x2c8(&v->groundSideB_0x1a0, v->probeSideB_0x124.x,
                                  v->probeSideB_0x124.y, v->probeSideB_0x124.z);
-                v->probeFn_0x2c8(&v->groundFront_0x1b0, v->frontPoint_0x100.x,
+                v->groundProbeFn_0x2c8(&v->groundFront_0x1b0, v->frontPoint_0x100.x,
                                  v->frontPoint_0x100.y, v->frontPoint_0x100.z);
                 GroundProbeInterpolateHeight_8c020f7e(&v->groundSideA_0x190, (float *)&v->probeSideA_0x118);
                 GroundProbeInterpolateHeight_8c020f7e(&v->groundSideB_0x1a0, (float *)&v->probeSideB_0x124);
@@ -342,7 +342,7 @@ void BusDrawFadeLights_8c028022(BusState *bus)
 
     switch (bus->lightFadeState_0x2d8) {
     case 0: /* dark, waiting for the gate */
-        if (bus->lightFadeGate_0x2dc != 0) {
+        if (bus->lightFadeTrigger_0x2dc != 0) {
             bus->lightFadeState_0x2d8 = 1;
         }
         break;
@@ -365,7 +365,7 @@ void BusDrawFadeLights_8c028022(BusState *bus)
         break;
 
     case 2: /* lit, waiting for the gate to drop */
-        if (bus->lightFadeGate_0x2dc == 0) {
+        if (bus->lightFadeTrigger_0x2dc == 0) {
             bus->lightFadeState_0x2d8 = 3;
         }
         break;
