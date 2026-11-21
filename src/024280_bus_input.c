@@ -364,8 +364,6 @@ void BusInputUpdate_8c0246b2(void)
         }
         break;
 
-    default:
-        break;
     }
 
     /* X/B signal left/right (signalSide_0x25c 1/2) and show that side's
