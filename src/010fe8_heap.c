@@ -40,58 +40,51 @@ void HeapInit_8c010fe8(void *start, void *end)
     var_heapTail_8c157a5c->next_0x04 = NULL;
 }
 
-void *HeapAlloc_8c01102a(int size)
+void *HeapAlloc_8c01102a(Uint32 size)
 {
-    int neededUnits;
     HeapChunk *chunk;
     HeapChunk *oldNext;
     HeapChunk *remainder;
+    HeapChunk *next;
+    HeapChunk *result;
 
-    neededUnits = ((unsigned int)(size + 0x1f) >> 5) + 1;
+    size = ((size + 0x1f) >> 5) + 1;
 
-    chunk = var_heapHead_8c157a58;
-    while (1) {
-        if (chunk == var_heapTail_8c157a5c) {
-#ifdef UNIT_TESTING
-            heapAllocOutOfMemoryHook_8c01102a();
-#endif
-            while (1) {
+    for (chunk = var_heapHead_8c157a58; chunk != var_heapTail_8c157a5c; chunk = chunk->next_0x04) {
+        if ((chunk->flags_0x0c & HEAP_FLAG_USED) != 0) {
+            continue;
+        }
+        if (chunk->units_0x08 < size) {
+            continue;
+        }
+        oldNext = chunk->next_0x04;
+        chunk->units_0x08 = size;
+        chunk->next_0x04 = (HeapChunk *)((char *)chunk + size * sizeof(HeapChunk));
+        chunk->flags_0x0c = HEAP_FLAG_USED;
+        result = chunk;
+        remainder = chunk->next_0x04;
+        if (oldNext != remainder) {
+            remainder->prev_0x00 = result;
+            remainder->next_0x04 = oldNext;
+            remainder->units_0x08 = ((int)oldNext - (int)remainder) / (int)sizeof(HeapChunk);
+            remainder->flags_0x0c = 0;
+            next = remainder->next_0x04;
+            next->prev_0x00 = remainder;
+            if (next != var_heapTail_8c157a5c && (next->flags_0x0c & HEAP_FLAG_USED) == 0) {
+                remainder->next_0x04 = next->next_0x04;
+                remainder->units_0x08 += next->units_0x08;
+                next = remainder->next_0x04;
+                next->prev_0x00 = remainder;
             }
         }
-
-        if (((chunk->flags_0x0c & HEAP_FLAG_USED) == 0) &&
-            (neededUnits <= chunk->units_0x08)) {
-            break;
-        }
-
-        chunk = chunk->next_0x04;
+        return (void *)(result + 1);
     }
 
-    oldNext = chunk->next_0x04;
-
-    chunk->units_0x08 = neededUnits;
-    chunk->next_0x04 = (HeapChunk *)((char *)chunk + neededUnits * sizeof(HeapChunk));
-    chunk->flags_0x0c = HEAP_FLAG_USED;
-
-    remainder = chunk->next_0x04;
-
-    if (remainder != oldNext) {
-        remainder->prev_0x00 = chunk;
-        remainder->next_0x04 = oldNext;
-        remainder->units_0x08 = ((int)oldNext - (int)remainder) / sizeof(HeapChunk);
-        remainder->flags_0x0c = 0;
-
-        oldNext->prev_0x00 = remainder;
-
-        if ((oldNext != var_heapTail_8c157a5c) &&
-            ((oldNext->flags_0x0c & HEAP_FLAG_USED) == 0)) {
-            remainder->next_0x04 = oldNext->next_0x04;
-            remainder->units_0x08 += oldNext->units_0x08;
-            remainder->next_0x04->prev_0x00 = remainder;
-        }
+#ifdef UNIT_TESTING
+    heapAllocOutOfMemoryHook_8c01102a();
+#endif
+    while (1) {
     }
-
-    return (void *)((char *)chunk + sizeof(HeapChunk));
 }
 
 int HeapFree_8c0110c4(void *ptr)
