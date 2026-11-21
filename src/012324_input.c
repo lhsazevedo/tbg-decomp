@@ -233,7 +233,7 @@ STATIC void inputManualTask_8c012504(Task *task, void *state)
                half, Y becomes the dpad press updateGearSelector_8c0242ce reads --
                Up to leave reverse, Down to enter it. */
             if ((var_peripherals_8c1ba35c.press & PDD_DGT_TY) &&
-                var_busState_8c1bb9d0.speed_0x27c == 0.0f &&
+                var_busState_8c1bb9d0.base.speed_0x27c == 0.0f &&
                 var_peripherals_8c1ba35c.l > 0x80) {
                 LOG_DEBUG(("[INPUT] inputManualTask_8c012504: gear selector (gear %d)\n", var_busState_8c1bb9d0.gear_0x2f4));
                 if (var_busState_8c1bb9d0.gear_0x2f4 == 5) {

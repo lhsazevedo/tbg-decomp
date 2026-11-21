@@ -350,10 +350,10 @@ void StopUpdateArrival_8c02ce48(void)
         break;
     case 2:
         distance = njSqrt(
-            (var_nextStopPoint_8c228900.x - var_busState_8c1bb9d0.posX_0x0f4) *
-                (var_nextStopPoint_8c228900.x - var_busState_8c1bb9d0.posX_0x0f4) +
-            (var_nextStopPoint_8c228900.z - var_busState_8c1bb9d0.posZ_0x0fc) *
-                (var_nextStopPoint_8c228900.z - var_busState_8c1bb9d0.posZ_0x0fc));
+            (var_nextStopPoint_8c228900.x - var_busState_8c1bb9d0.base.posX_0x0f4) *
+                (var_nextStopPoint_8c228900.x - var_busState_8c1bb9d0.base.posX_0x0f4) +
+            (var_nextStopPoint_8c228900.z - var_busState_8c1bb9d0.base.posZ_0x0fc) *
+                (var_nextStopPoint_8c228900.z - var_busState_8c1bb9d0.base.posZ_0x0fc));
         var_fuuFrame_8c1bc44c += 1.0f;
         if (var_fuuFrame_8c1bc44c >= var_fuuLastFrame_8c1bc450) {
             var_fuuFrame_8c1bc44c = 0.0f;
@@ -362,14 +362,14 @@ void StopUpdateArrival_8c02ce48(void)
         if (distance < var_runState_8c2285c4.stopMinDistance_0x28) {
             var_runState_8c2285c4.stopMinDistance_0x28 = distance;
         }
-        if ((distance < 3.0f && var_busState_8c1bb9d0.speed_0x27c == 0.0f) ||
-            (var_runState_8c2285c4.stopMinDistance_0x28 < 3.0f && var_busState_8c1bb9d0.speed_0x27c == 0.0f)) {
-            var_busState_8c1bb9d0.driveState_0x2b4 = 3;
+        if ((distance < 3.0f && var_busState_8c1bb9d0.base.speed_0x27c == 0.0f) ||
+            (var_runState_8c2285c4.stopMinDistance_0x28 < 3.0f && var_busState_8c1bb9d0.base.speed_0x27c == 0.0f)) {
+            var_busState_8c1bb9d0.base.driveState_0x2b4 = 3;
             var_runState_8c2285c4.stopPhase_0x20 = 3;
             var_runState_8c2285c4.runPhase_0x00 = 3;
             var_runState_8c2285c4.stopArrivalGrade_0x24 = 0;
         } else if ((var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff) == var_nextStopSegment_8c228710) {
-            var_busState_8c1bb9d0.driveState_0x2b4 = 4;
+            var_busState_8c1bb9d0.base.driveState_0x2b4 = 4;
             var_runState_8c2285c4.stopPhase_0x20 = 3;
             var_runState_8c2285c4.runPhase_0x00 = 3;
             var_runState_8c2285c4.stopArrivalGrade_0x24 = 2;
@@ -379,7 +379,7 @@ void StopUpdateArrival_8c02ce48(void)
         break;
     case 4:
         if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 0xff000000) != 0) {
-            var_busState_8c1bb9d0.driveState_0x2b4 = 4;
+            var_busState_8c1bb9d0.base.driveState_0x2b4 = 4;
             var_runState_8c2285c4.stopPhase_0x20 = 3;
             var_runState_8c2285c4.stopArrivalGrade_0x24 = 0;
             var_runState_8c2285c4.runPhase_0x00 = 4;

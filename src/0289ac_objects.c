@@ -1256,11 +1256,11 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
     CollisionQueueReset_8c02e486();
     SignalClearPedCrossing_8c02890c();
 
-    njCalcPoint(&var_busState_8c1bb9d0.worldMatrix_0x084, &init_busAxisLocalA_8c04650c, &var_groundQueryPoint_8c1bc460);
+    njCalcPoint(&var_busState_8c1bb9d0.base.worldMatrix_0x084, &init_busAxisLocalA_8c04650c, &var_groundQueryPoint_8c1bc460);
     var_busAxisA_8c228268.x = var_groundQueryPoint_8c1bc460.x;
     var_busAxisA_8c228268.y = var_groundQueryPoint_8c1bc460.z;
 
-    njCalcPoint(&var_busState_8c1bb9d0.worldMatrix_0x084, &init_busAxisLocalB_8c046518, &var_groundQueryPoint_8c1bc460);
+    njCalcPoint(&var_busState_8c1bb9d0.base.worldMatrix_0x084, &init_busAxisLocalB_8c046518, &var_groundQueryPoint_8c1bc460);
     var_busAxisB_8c228270.x = var_groundQueryPoint_8c1bc460.x;
     var_busAxisB_8c228270.y = var_groundQueryPoint_8c1bc460.z;
 
@@ -1464,7 +1464,7 @@ void ObjectsInstallRouteArrows_8c029920(void)
             if (result.count_0x0c != 0) {
                 GroundProbeInterpolateHeight_8c020f7e(&result, (float *)&var_groundQueryPoint_8c1bc460);
             } else {
-                var_groundQueryPoint_8c1bc460.y = var_busState_8c1bb9d0.posY_0x0f8;
+                var_groundQueryPoint_8c1bc460.y = var_busState_8c1bb9d0.base.posY_0x0f8;
             }
         }
 
@@ -1787,8 +1787,8 @@ STATIC void rowMaterialModelTask_8c02a27c(void *task, RowTaskState *state)
     float dist;
 
     if (var_cameraMode_8c227d9c >= 2) {
-        x = (var_busState_8c1bb9d0.posX_0x2fc + var_busState_8c1bb9d0.posX_0x0f4) / 2.0f;
-        z = (var_busState_8c1bb9d0.posZ_0x304 + var_busState_8c1bb9d0.posZ_0x0fc) / 2.0f;
+        x = (var_busState_8c1bb9d0.posX_0x2fc + var_busState_8c1bb9d0.base.posX_0x0f4) / 2.0f;
+        z = (var_busState_8c1bb9d0.posZ_0x304 + var_busState_8c1bb9d0.base.posZ_0x0fc) / 2.0f;
         dist = njSqrt((x - state->pos_0x4c.posX_0x00) * (x - state->pos_0x4c.posX_0x00)
                       + (z - state->pos_0x4c.posZ_0x04) * (z - state->pos_0x4c.posZ_0x04));
         if (dist > 20.0f) {

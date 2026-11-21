@@ -51,41 +51,41 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod);
 
 void BusDrawUpdateModels_8c027958(BusState *bus)
 {
-    bus->bodyNode_0x018->ang[0] = bus->pitchAngle_0x078;
-    bus->bodyNode_0x018->ang[2] = bus->rollAngle_0x07c;
-    bus->frontWheelA_0x01c->ang[0] = bus->distanceTraveled_0x070;
-    bus->frontWheelA_0x01c->ang[1] = bus->steerAngle_0x074;
-    bus->frontWheelB_0x020->ang[0] = bus->distanceTraveled_0x070;
-    bus->frontWheelB_0x020->ang[1] = bus->steerAngle_0x074;
-    bus->rearWheelA_0x024->ang[0] = bus->distanceTraveled_0x070;
+    bus->base.bodyNode_0x018->ang[0] = bus->base.pitchAngle_0x078;
+    bus->base.bodyNode_0x018->ang[2] = bus->base.rollAngle_0x07c;
+    bus->base.frontWheelA_0x01c->ang[0] = bus->base.distanceTraveled_0x070;
+    bus->base.frontWheelA_0x01c->ang[1] = bus->base.steerAngle_0x074;
+    bus->base.frontWheelB_0x020->ang[0] = bus->base.distanceTraveled_0x070;
+    bus->base.frontWheelB_0x020->ang[1] = bus->base.steerAngle_0x074;
+    bus->base.rearWheelA_0x024->ang[0] = bus->base.distanceTraveled_0x070;
 
-    if (bus->blinker_0x080 & 1) {
-        bus->blinkerLights_0x02c[0]->evalflags = EVAL_SHOWN;
+    if (bus->base.blinker_0x080 & 1) {
+        bus->base.blinkerLights_0x02c[0]->evalflags = EVAL_SHOWN;
     } else {
-        bus->blinkerLights_0x02c[0]->evalflags = EVAL_HIDDEN;
+        bus->base.blinkerLights_0x02c[0]->evalflags = EVAL_HIDDEN;
     }
-    if (bus->blinker_0x080 & 2) {
-        bus->blinkerLights_0x02c[1]->evalflags = EVAL_SHOWN;
+    if (bus->base.blinker_0x080 & 2) {
+        bus->base.blinkerLights_0x02c[1]->evalflags = EVAL_SHOWN;
     } else {
-        bus->blinkerLights_0x02c[1]->evalflags = EVAL_HIDDEN;
+        bus->base.blinkerLights_0x02c[1]->evalflags = EVAL_HIDDEN;
     }
-    if (bus->blinker_0x080 & 4) {
-        bus->blinkerLights_0x02c[2]->evalflags = EVAL_SHOWN;
+    if (bus->base.blinker_0x080 & 4) {
+        bus->base.blinkerLights_0x02c[2]->evalflags = EVAL_SHOWN;
     } else {
-        bus->blinkerLights_0x02c[2]->evalflags = EVAL_HIDDEN;
+        bus->base.blinkerLights_0x02c[2]->evalflags = EVAL_HIDDEN;
     }
-    if (bus->blinker_0x080 & 8) {
-        bus->blinkerLights_0x02c[3]->evalflags = EVAL_SHOWN;
+    if (bus->base.blinker_0x080 & 8) {
+        bus->base.blinkerLights_0x02c[3]->evalflags = EVAL_SHOWN;
     } else {
-        bus->blinkerLights_0x02c[3]->evalflags = EVAL_HIDDEN;
+        bus->base.blinkerLights_0x02c[3]->evalflags = EVAL_HIDDEN;
     }
-    if (bus->blinker_0x080 & 16) {
-        bus->blinkerLights_0x02c[4]->evalflags = EVAL_SHOWN;
+    if (bus->base.blinker_0x080 & 16) {
+        bus->base.blinkerLights_0x02c[4]->evalflags = EVAL_SHOWN;
     } else {
-        bus->blinkerLights_0x02c[4]->evalflags = EVAL_HIDDEN;
+        bus->base.blinkerLights_0x02c[4]->evalflags = EVAL_HIDDEN;
     }
 
-    switch (bus->typeCode_0x000) {
+    switch (bus->base.typeCode_0x000) {
     /* Vehicle types with no extra nodes bound. */
     case 0x0:
     case 0x2:
@@ -97,33 +97,33 @@ void BusDrawUpdateModels_8c027958(BusState *bus)
 
     case 0x14:
     case 0x16:
-        bus->rearWheelB_0x028->ang[0] = bus->distanceTraveled_0x070;
-        if (bus->blinker_0x080 & 0x40) {
-            bus->turnLampB_0x044->evalflags = EVAL_SHOWN;
+        bus->base.rearWheelB_0x028->ang[0] = bus->base.distanceTraveled_0x070;
+        if (bus->base.blinker_0x080 & 0x40) {
+            bus->base.turnLampB_0x044->evalflags = EVAL_SHOWN;
         } else {
-            bus->turnLampB_0x044->evalflags = EVAL_HIDDEN;
+            bus->base.turnLampB_0x044->evalflags = EVAL_HIDDEN;
         }
         break;
 
     case 0xe:
     case 0x10:
-        bus->rearWheelB_0x028->ang[0] = bus->distanceTraveled_0x070;
+        bus->base.rearWheelB_0x028->ang[0] = bus->base.distanceTraveled_0x070;
         break;
 
     case 0x1c:
     case 0x1e:
-        if (bus->blinker_0x080 & 0x20) {
-            bus->turnLampA_0x040->evalflags = EVAL_SHOWN;
+        if (bus->base.blinker_0x080 & 0x20) {
+            bus->base.turnLampA_0x040->evalflags = EVAL_SHOWN;
         } else {
-            bus->turnLampA_0x040->evalflags = EVAL_HIDDEN;
+            bus->base.turnLampA_0x040->evalflags = EVAL_HIDDEN;
         }
         break;
 
     case 0x1a:
-        if (bus->blinker_0x080 & 0x40) {
-            bus->turnLampC_0x048->evalflags = EVAL_SHOWN;
+        if (bus->base.blinker_0x080 & 0x40) {
+            bus->base.turnLampC_0x048->evalflags = EVAL_SHOWN;
         } else {
-            bus->turnLampC_0x048->evalflags = EVAL_HIDDEN;
+            bus->base.turnLampC_0x048->evalflags = EVAL_HIDDEN;
         }
         break;
 
@@ -338,52 +338,52 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
 
 void BusDrawFadeLights_8c028022(BusState *bus)
 {
-    bus->blinker_0x080 |= 0x18;
+    bus->base.blinker_0x080 |= 0x18;
 
-    switch (bus->lightFadeState_0x2d8) {
+    switch (bus->base.lightFadeState_0x2d8) {
     case 0: /* dark, waiting for the gate */
-        if (bus->lightFadeTrigger_0x2dc != 0) {
-            bus->lightFadeState_0x2d8 = 1;
+        if (bus->base.lightFadeTrigger_0x2dc != 0) {
+            bus->base.lightFadeState_0x2d8 = 1;
         }
         break;
 
     case 1: /* fading up */
-        bus->simpleLightIntensity_0x0c4[0] += var_nightLightIntensityStep_8c1bbda0[0];
-        if (bus->simpleLightIntensity_0x0c4[0] < var_nightLightIntensityOn_8c1bbdb0[0]) {
-            bus->simpleLightIntensity_0x0c4[1] += var_nightLightIntensityStep_8c1bbda0[1];
-            bus->simpleLightColor_0x0cc[0] += var_nightLightColorStep_8c1bbdb8[0];
-            bus->simpleLightColor_0x0cc[1] += var_nightLightColorStep_8c1bbdb8[1];
-            bus->simpleLightColor_0x0cc[2] += var_nightLightColorStep_8c1bbdb8[2];
+        bus->base.simpleLightIntensity_0x0c4[0] += var_nightLightIntensityStep_8c1bbda0[0];
+        if (bus->base.simpleLightIntensity_0x0c4[0] < var_nightLightIntensityOn_8c1bbdb0[0]) {
+            bus->base.simpleLightIntensity_0x0c4[1] += var_nightLightIntensityStep_8c1bbda0[1];
+            bus->base.simpleLightColor_0x0cc[0] += var_nightLightColorStep_8c1bbdb8[0];
+            bus->base.simpleLightColor_0x0cc[1] += var_nightLightColorStep_8c1bbdb8[1];
+            bus->base.simpleLightColor_0x0cc[2] += var_nightLightColorStep_8c1bbdb8[2];
         } else {
-            bus->simpleLightIntensity_0x0c4[0] = var_nightLightIntensityOn_8c1bbdb0[0];
-            bus->simpleLightIntensity_0x0c4[1] = var_nightLightIntensityOn_8c1bbdb0[1];
-            bus->simpleLightColor_0x0cc[0] = var_nightLightColorOn_8c1bbdd0[0];
-            bus->simpleLightColor_0x0cc[1] = var_nightLightColorOn_8c1bbdd0[1];
-            bus->simpleLightColor_0x0cc[2] = var_nightLightColorOn_8c1bbdd0[2];
-            bus->lightFadeState_0x2d8 = 2;
+            bus->base.simpleLightIntensity_0x0c4[0] = var_nightLightIntensityOn_8c1bbdb0[0];
+            bus->base.simpleLightIntensity_0x0c4[1] = var_nightLightIntensityOn_8c1bbdb0[1];
+            bus->base.simpleLightColor_0x0cc[0] = var_nightLightColorOn_8c1bbdd0[0];
+            bus->base.simpleLightColor_0x0cc[1] = var_nightLightColorOn_8c1bbdd0[1];
+            bus->base.simpleLightColor_0x0cc[2] = var_nightLightColorOn_8c1bbdd0[2];
+            bus->base.lightFadeState_0x2d8 = 2;
         }
         break;
 
     case 2: /* lit, waiting for the gate to drop */
-        if (bus->lightFadeTrigger_0x2dc == 0) {
-            bus->lightFadeState_0x2d8 = 3;
+        if (bus->base.lightFadeTrigger_0x2dc == 0) {
+            bus->base.lightFadeState_0x2d8 = 3;
         }
         break;
 
     case 3: /* fading down */
-        bus->simpleLightIntensity_0x0c4[0] -= var_nightLightIntensityStep_8c1bbda0[0];
-        if (bus->simpleLightIntensity_0x0c4[0] > var_nightLightIntensityOff_8c1bbda8[0]) {
-            bus->simpleLightIntensity_0x0c4[1] -= var_nightLightIntensityStep_8c1bbda0[1];
-            bus->simpleLightColor_0x0cc[0] -= var_nightLightColorStep_8c1bbdb8[0];
-            bus->simpleLightColor_0x0cc[1] -= var_nightLightColorStep_8c1bbdb8[1];
-            bus->simpleLightColor_0x0cc[2] -= var_nightLightColorStep_8c1bbdb8[2];
+        bus->base.simpleLightIntensity_0x0c4[0] -= var_nightLightIntensityStep_8c1bbda0[0];
+        if (bus->base.simpleLightIntensity_0x0c4[0] > var_nightLightIntensityOff_8c1bbda8[0]) {
+            bus->base.simpleLightIntensity_0x0c4[1] -= var_nightLightIntensityStep_8c1bbda0[1];
+            bus->base.simpleLightColor_0x0cc[0] -= var_nightLightColorStep_8c1bbdb8[0];
+            bus->base.simpleLightColor_0x0cc[1] -= var_nightLightColorStep_8c1bbdb8[1];
+            bus->base.simpleLightColor_0x0cc[2] -= var_nightLightColorStep_8c1bbdb8[2];
         } else {
-            bus->simpleLightIntensity_0x0c4[0] = var_nightLightIntensityOff_8c1bbda8[0];
-            bus->simpleLightIntensity_0x0c4[1] = var_nightLightIntensityOff_8c1bbda8[1];
-            bus->simpleLightColor_0x0cc[0] = var_nightLightColorOff_8c1bbdc4[0];
-            bus->simpleLightColor_0x0cc[1] = var_nightLightColorOff_8c1bbdc4[1];
-            bus->simpleLightColor_0x0cc[2] = var_nightLightColorOff_8c1bbdc4[2];
-            bus->lightFadeState_0x2d8 = 0;
+            bus->base.simpleLightIntensity_0x0c4[0] = var_nightLightIntensityOff_8c1bbda8[0];
+            bus->base.simpleLightIntensity_0x0c4[1] = var_nightLightIntensityOff_8c1bbda8[1];
+            bus->base.simpleLightColor_0x0cc[0] = var_nightLightColorOff_8c1bbdc4[0];
+            bus->base.simpleLightColor_0x0cc[1] = var_nightLightColorOff_8c1bbdc4[1];
+            bus->base.simpleLightColor_0x0cc[2] = var_nightLightColorOff_8c1bbdc4[2];
+            bus->base.lightFadeState_0x2d8 = 0;
         }
         break;
     }

@@ -267,14 +267,14 @@ void RenderDrawFrame_8c022560(void)
     switch (var_viewLayout_8c22655c) {
     case 0:
       njControl3D(NJD_CONTROL_3D_MODEL_CLIP);
-      if (var_busState_8c1bb9d0.mirror_0x268 != MIRROR_NONE) {
+      if (var_busState_8c1bb9d0.base.mirror_0x268 != MIRROR_NONE) {
         njUserClipping(NJD_CLIP_INSIDE, init_clipMirrorView_8c045578);
         njSetScreen(&init_screenMirror_8c0455fc);
         var_drawCamera_8c226558 = &var_mirrorCamera_8c1bb944;
         drawLayer_8c022464(RENDER_LAYER_MIRROR);
         njSetTexture(&init_renderTexlist_8c03bf44);
         njRenderTextureNumG(999);
-        switch (var_busState_8c1bb9d0.mirror_0x268) {
+        switch (var_busState_8c1bb9d0.base.mirror_0x268) {
           case MIRROR_LEFT:
             njUserClipping(NJD_CLIP_INSIDE, init_clipMirrorLeft_8c045558);
             njDrawTexture(init_mirrorQuadLeft_8c045438, 4, 999, 0);

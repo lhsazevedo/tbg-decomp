@@ -139,7 +139,7 @@ void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float looka
             return NULL;
         }
 
-        if (BUS_BLOCKS(&var_busState_8c1bb9d0, px, pz)) {
+        if (BUS_BLOCKS(&var_busState_8c1bb9d0.base, px, pz)) {
             return var_playerBus_8c1bbd9c;
         }
 
@@ -166,7 +166,7 @@ void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float looka
      * against traffic. */
     px = *out++;
     pz = *out++;
-    if (px != CACHE_END && BUS_BLOCKS(&var_busState_8c1bb9d0, px, pz)) {
+    if (px != CACHE_END && BUS_BLOCKS(&var_busState_8c1bb9d0.base, px, pz)) {
         return var_playerBus_8c1bbd9c;
     }
     return NULL;

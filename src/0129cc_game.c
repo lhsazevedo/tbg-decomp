@@ -448,20 +448,20 @@ STATIC void runStartViewTask_8c012f9c(Task *task, void* state) {
         omeStart = FALSE;
     }
 
-    if (var_busState_8c1bb9d0.speed_0x27c == 0) {
+    if (var_busState_8c1bb9d0.base.speed_0x27c == 0) {
         switch (task->field_0x08) {
             case 0:
                 if (var_busState_8c1bb9d0.doorState_0x3c0 == 0) {
                     var_viewLayout_8c22655c = 0;
                     if (omeStart == FALSE) {
-                        var_busState_8c1bb9d0.mirror_0x268 = MIRROR_RIGHT;
+                        var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_RIGHT;
                     } else {
-                        var_busState_8c1bb9d0.mirror_0x268 = MIRROR_NONE;
+                        var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_NONE;
                     }
 
                     task->field_0x08 = 1;
                 } else {
-                    if (var_busState_8c1bb9d0.mirror_0x268 != MIRROR_DOOR) {
+                    if (var_busState_8c1bb9d0.base.mirror_0x268 != MIRROR_DOOR) {
                         var_viewLayout_8c22655c = 0;
                         TaskUninstall_8c014b66(task);
                     }
@@ -475,10 +475,10 @@ STATIC void runStartViewTask_8c012f9c(Task *task, void* state) {
     } else {
         var_viewLayout_8c22655c = 0;
         if (omeStart == FALSE) {
-            var_busState_8c1bb9d0.signalSide_0x25c = 0;
+            var_busState_8c1bb9d0.base.signalSide_0x25c = 0;
         }
 
-        var_busState_8c1bb9d0.mirror_0x268 = MIRROR_NONE;
+        var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_NONE;
 
         TaskUninstall_8c014b66(task);
     }

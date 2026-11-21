@@ -29,22 +29,26 @@ typedef struct {
     float progress_0x08; /* start distance along the path */
 } TrafficPlacement;
 
-/* State common to every vehicle. BusState (1ba1c8_globals.h) has the same
- * layout up to 0x2e0 and is passed to code that only reads this part. */
+/* State common to every vehicle: the first member of TrafficEntry and of
+ * BusState (1ba1c8_globals.h). Where a slot means different things on the
+ * bus and on CPU traffic, its comment says what it is on each. */
 typedef struct {
     Uint32 typeCode_0x000;
     NJS_TEXLIST *texlistLarge_0x004;
+    /* Far LOD; the bus has none and leaves them unset. */
     NJS_TEXLIST *texlistSmall_0x008;
     NJS_OBJECT *modelLarge_0x00c;
     void *modelSmall_0x010;
     void *shadowModel_0x014;
+    /* Nodes of modelLarge_0x00c. Whether rearWheelB_0x028 and the turn lamps
+     * exist depends on typeCode_0x000; the bus is type 0x1a. */
     NJS_OBJECT *bodyNode_0x018;
     NJS_OBJECT *frontWheelA_0x01c;
     NJS_OBJECT *frontWheelB_0x020;
     NJS_OBJECT *rearWheelA_0x024;
     NJS_OBJECT *rearWheelB_0x028;
     /* Shown from bits 0-4 of blinker_0x080: 0 brake, 1/2 turn signals,
-     * 3/4 running lights. */
+     * 3/4 running lights (forced on at night/evening on the bus). */
     NJS_OBJECT *blinkerLights_0x02c[5];
     NJS_OBJECT *turnLampA_0x040;
     NJS_OBJECT *turnLampB_0x044;
@@ -61,27 +65,51 @@ typedef struct {
     Uint32 field_0x064;
     Uint32 field_0x068;
     Uint32 field_0x06c;
+
+    /* Animation angles, BAMS. distanceTraveled spins the wheels (one world
+     * unit per revolution). On the bus, pitch comes off a 4-frame
+     * acceleration sum, roll off yaw rate times speed; both stay within a
+     * few degrees. */
     Sint32 distanceTraveled_0x070;
     Sint32 steerAngle_0x074;
     Sint32 pitchAngle_0x078;
     Sint32 rollAngle_0x07c;
     Uint32 blinker_0x080;
+
     NJS_MATRIX worldMatrix_0x084;
+
+    /* On the bus, a copy of the course's primary directional light row,
+     * var_sceneParams_8c18ad24->rec0_0x0c[0]. */
     float simpleLightIntensity_0x0c4[2];
     float simpleLightColor_0x0cc[3];
     float easyLightIntensity_0x0d8[2];
     float easyLightColor_0x0e0[3];
     float pathPointX_0x0ec;
     float pathPointZ_0x0f0;
+
+    /* Passed whole as one float[3]. */
     float posX_0x0f4;
     float posY_0x0f8;
     float posZ_0x0fc;
-    /* Probe points, from posX_0x0f4 along n, the unit vector towards
-     * probe0 (TrafficUpdateHeading_8c026bc4): probe0 = pos + width_0x23c n,
-     * probe1 = pos + length_0x240 n, probe2/3 = pos -/+ halfHeight_0x248 to
-     * either side. ground0/1 are sampled under probe2/3 and ground2 under
-     * probe0 (on the bus: under probe4); ground3 is only cleared. The rest
-     * are the bus's (see BusState). Clearing count_0x0c forces a re-probe. */
+
+    /* Probe points, from posX_0x0f4 along n, the unit vector towards probe0,
+     * and sideways by A = -s / B = +s.
+     * Bus (BusDriveSampleGround_8c023938, s = 1.25):
+     *   probe0 = pos + 4.9n, probe1 = pos + 8n, probe2/3 = pos + A/B,
+     *   probe4 = probe1 + A, probe5 = pos + B (repeats probe3; probe1 + B
+     *   was meant, see probe11), probe6/7 = pos - 2.6n + A/B,
+     *   probe8/9 = pos - 2.6n + A/2 / B/2, probe10/11 = probe1 + A/B
+     *   (probe10 repeats probe4).
+     *   pos moves away from probe0 while driving: probe0 is the rear axle,
+     *   probe1 the tail, pos - 2.6n the nose. placeBus_8c023310 seeds only
+     *   probe0's and probe1's x/z; probe4/5's heights average into
+     *   probe0.y. ground<k> is sampled under probe<k+2>.
+     * Traffic (TrafficUpdateHeading_8c026bc4, s = halfHeight_0x248):
+     *   probe0 = pos + width_0x23c n, probe1 = pos + length_0x240 n,
+     *   probe2/3 = pos + A/B. ground0/1 are sampled under probe2/3 and
+     *   ground2 under probe0 (unlike the bus); ground3 is only cleared.
+     *   probe4-11 and ground4-9 are unused.
+     * Clearing a ground sample's count_0x0c forces a re-probe. */
     NJS_POINT3 probe0_0x100;
     NJS_POINT3 probe1_0x10c;
     NJS_POINT3 probe2_0x118;
@@ -94,6 +122,7 @@ typedef struct {
     NJS_POINT3 probe9_0x16c;
     NJS_POINT3 probe10_0x178;
     NJS_POINT3 probe11_0x184;
+
     GroundQueryResult ground0_0x190;
     GroundQueryResult ground1_0x1a0;
     GroundQueryResult ground2_0x1b0;
@@ -104,43 +133,66 @@ typedef struct {
     GroundQueryResult ground7_0x200;
     GroundQueryResult ground8_0x210;
     GroundQueryResult ground9_0x220;
-    float headingX_0x230; /* bus only, like the rest up to headingZ_0x238 */
-    Sint32 field_0x234;
+
+    /* Bus only: probe0 - pos (x,z). */
+    float headingX_0x230;
+    Sint32 field_0x234;  /* never used; the pair has no y */
     float headingZ_0x238;
+    /* Probe distances (see probe0_0x100). Constants on the bus, set by
+     * placeBus_8c023310 except length_0x240; the bus reads none of them. */
     float width_0x23c;
     float length_0x240;
     float height_0x244;
     float halfHeight_0x248;
     float groundOffset_0x24c;
+
     Sint32 heading_0x250;
     Sint32 targetHeading_0x254;
-    Sint32 steering_0x258; /* drives steerAngle_0x074 */
-    int signalSide_0x25c; /* bus only: 0 = off, 1 = left, 2 = right */
+    /* Steering angle, BAMS; drives steerAngle_0x074. */
+    Sint32 steering_0x258;
+
+    /* Bus only: turn signal, 0 = off, 1 = left, 2 = right. */
+    int signalSide_0x25c;
     Uint32 blinkCounter_0x260;
+    /* Never used. */
     Uint32 field_0x264;
+
     /* Bus: a MirrorSelect. Traffic: set while drawn in the mirror view. */
     Sint32 mirror_0x268;
+
     float pitchSin_0x26c;
     float pitchCos_0x270;
+    /* Unit vector (x,z); on the bus seeded from the spawn stop area's
+     * direction. */
     float headingDirX_0x274;
     float headingDirZ_0x278;
     float speed_0x27c;
     float accelHistory_0x280[4]; /* recent speed deltas, oldest first */
+
     float accelRate_0x290; /* not used by the bus */
     Sint32 field_0x294;
     Sint32 field_0x298;
-    /* Knockback direction. */
+
+    /* Collision knockback direction (unit vector). On the bus,
+     * dirX2/dirZ2 hold a copy; role unclear. */
     float dirX_0x29c;
     float dirZ_0x2a0;
-    Sint32 field_0x2a4;
-    Sint32 field_0x2a8;
-    float dirX2_0x2ac; /* bus only, a copy of dirX/dirZ */
+
+    Sint32 field_0x2a4;  /* never used */
+    Sint32 field_0x2a8;  /* never used */
+    float dirX2_0x2ac;
     float dirZ2_0x2b0;
-    /* Traffic: 0 = driving, 1 = knockback, 2 = driving while easing back
+
+    /* Bus: 0 = stopped at a bus stop (doorState_0x3c0 runs here),
+     * 1 = driving, 2 = knockback after a collision, 3 = halted for good,
+     * 4 = braking down to 3.
+     * Traffic: 0 = driving, 1 = knockback, 2 = driving while easing back
      * onto the path after a knockback, 3 = waiting for the spawn box to
-     * clear after a script reload. Bus: see BusState. */
+     * clear after a script reload. */
     Sint32 driveState_0x2b4;
-    /* The bus walks LinePoints here, same layout. */
+
+    /* On the bus a LinePoint * (same layout); placeBus_8c023310 seeds it
+     * with the spawn StopAreaRecord *. */
     PathRecord *pathRecord_0x2b8;
     float recordDistance_0x2bc; /* along pathRecord_0x2b8 */
     float blockDistance_0x2c0; /* from the start of the path block */

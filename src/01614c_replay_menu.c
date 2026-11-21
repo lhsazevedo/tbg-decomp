@@ -394,7 +394,7 @@ void ReplayMenuResetDemoCursor_8c016770(void)
  * restores as the button mask. */
 void ReplayMenuDemoRecordTask_8c01677e(Task *task, void *state)
 {
-    if (var_busState_8c1bb9d0.driveState_0x2b4 >= 1) {
+    if (var_busState_8c1bb9d0.base.driveState_0x2b4 >= 1) {
         if (var_demoCursor_8c225fa8 >= &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY]) {
             return;
         }
@@ -592,7 +592,7 @@ void ReplayMenuDemoPlayTask_8c016bf4()
 {
     Uint32 on;
 
-    if ((var_busState_8c1bb9d0.driveState_0x2b4 >= 1) && (var_demoCursor_8c225fa8 < &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY])) {
+    if ((var_busState_8c1bb9d0.base.driveState_0x2b4 >= 1) && (var_demoCursor_8c225fa8 < &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY])) {
         on = var_demoCursor_8c225fa8->on;
         var_peripherals_8c1ba35c.on = on;
         var_peripherals_8c1ba35c.press = on & (var_demoPrevOn_8c225fac ^ on);

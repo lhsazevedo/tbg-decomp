@@ -48,7 +48,7 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
             sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, AsqGetRandomInRangeB_8c0121be(6) + 9, 0);
             var_driveCueState_8c2264b8.ambientChimeTimer_0x04 = (AsqGetRandomInRangeB_8c0121be(3) + 2) * 30;
             var_driveCueState_8c2264b8.ambientChimeState_0x00 = 1;
-        } else if (var_busState_8c1bb9d0.speed_0x27c > 0.09259258955717087f) {
+        } else if (var_busState_8c1bb9d0.base.speed_0x27c > 0.09259258955717087f) {
             if (--var_driveCueState_8c2264b8.ambientChimeTimer_0x04 < 0) {
                 if (AsqGetRandomB_8c0121a8() & 1) {
                     sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x3b, 0);

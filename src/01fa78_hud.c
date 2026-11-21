@@ -157,10 +157,10 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
     njDrawPolygon(init_pointsMeterTrack_8c045374, 4, 0);
     njDrawPolygon(init_hudPanel_8c0453b4, 6, 1);
 
-    if (var_busState_8c1bb9d0.blinker_0x080 & 2) {
+    if (var_busState_8c1bb9d0.base.blinker_0x080 & 2) {
         SpriteDraw_8c014f54(0.0f, 0.0f, -1.21f, &var_busStopTexlist_8c1bc424, 0x25);
     }
-    if (var_busState_8c1bb9d0.blinker_0x080 & 4) {
+    if (var_busState_8c1bb9d0.base.blinker_0x080 & 4) {
         SpriteDraw_8c014f54(0.0f, 0.0f, -1.21f, &var_busStopTexlist_8c1bc424, 0x26);
     }
 
@@ -218,7 +218,7 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
     njCalcPoint(&var_scratchMatrix_8c1bc46c, &init_tachoNeedle_8c045414[2], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[2]);
     njDrawPolygon(var_tachoNeedleVerts_8c226478, 3, 0);
 
-    speed = (Sint32)((var_busState_8c1bb9d0.speed_0x27c * 108000.0f) / 1000.0f);
+    speed = (Sint32)((var_busState_8c1bb9d0.base.speed_0x27c * 108000.0f) / 1000.0f);
     if (speed < 0) {
         speed = -speed;
     }

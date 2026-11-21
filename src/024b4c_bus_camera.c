@@ -80,24 +80,24 @@ void BusCameraDrawBusModel_8c024bb8(void *altLight)
     }
 
     njCnkSetSimpleLight(dir->x, dir->y, dir->z);
-    njCnkSetSimpleLightIntensity(var_busState_8c1bb9d0.simpleLightIntensity_0x0c4[0],
-                                  var_busState_8c1bb9d0.simpleLightIntensity_0x0c4[1]);
-    njCnkSetSimpleLightColor(var_busState_8c1bb9d0.simpleLightColor_0x0cc[0],
-                              var_busState_8c1bb9d0.simpleLightColor_0x0cc[1],
-                              var_busState_8c1bb9d0.simpleLightColor_0x0cc[2]);
+    njCnkSetSimpleLightIntensity(var_busState_8c1bb9d0.base.simpleLightIntensity_0x0c4[0],
+                                  var_busState_8c1bb9d0.base.simpleLightIntensity_0x0c4[1]);
+    njCnkSetSimpleLightColor(var_busState_8c1bb9d0.base.simpleLightColor_0x0cc[0],
+                              var_busState_8c1bb9d0.base.simpleLightColor_0x0cc[1],
+                              var_busState_8c1bb9d0.base.simpleLightColor_0x0cc[2]);
     BusDrawUpdateModels_8c027958(&var_busState_8c1bb9d0);
-    njMultiMatrix(NULL, &var_busState_8c1bb9d0.worldMatrix_0x084);
-    njSetTexture(var_busState_8c1bb9d0.texlistLarge_0x004);
+    njMultiMatrix(NULL, &var_busState_8c1bb9d0.base.worldMatrix_0x084);
+    njSetTexture(var_busState_8c1bb9d0.base.texlistLarge_0x004);
     if (var_busState_8c1bb9d0.doorState_0x3c0 == 0) {
-        njCnkSimpleDrawShapeMotion((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.modelLarge_0x00c,
+        njCnkSimpleDrawShapeMotion((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.base.modelLarge_0x00c,
                                     var_busDoorMotion_8c1bc410, var_busDoorShape_8c1bc414, 0.0f);
     } else {
-        njCnkSimpleDrawShapeMotion((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.modelLarge_0x00c,
+        njCnkSimpleDrawShapeMotion((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.base.modelLarge_0x00c,
                                     var_busDoorMotion_8c1bc410, var_busDoorShape_8c1bc414, var_busDoorFrame_8c227db0);
     }
 
     njControl3D(NJD_CONTROL_3D_MODEL_CLIP | NJD_CONTROL_3D_SHADOW | NJD_CONTROL_3D_TRANS_MODIFIER);
-    njCnkModDrawObject((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.shadowModel_0x014);
+    njCnkModDrawObject((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.base.shadowModel_0x014);
     njControl3D(NJD_CONTROL_3D_MODEL_CLIP);
 }
 
@@ -106,12 +106,12 @@ STATIC void drawFrontBusModel_8c024cc8(void)
     njCnkSetSimpleLight(var_busSimpleLightDir_8c227db8.x,
                          var_busSimpleLightDir_8c227db8.y,
                          var_busSimpleLightDir_8c227db8.z);
-    njCnkSetSimpleLightIntensity(var_busState_8c1bb9d0.simpleLightIntensity_0x0c4[0],
-                                  var_busState_8c1bb9d0.simpleLightIntensity_0x0c4[1]);
-    njCnkSetSimpleLightColor(var_busState_8c1bb9d0.simpleLightColor_0x0cc[0],
-                              var_busState_8c1bb9d0.simpleLightColor_0x0cc[1],
-                              var_busState_8c1bb9d0.simpleLightColor_0x0cc[2]);
-    njMultiMatrix(NULL, &var_busState_8c1bb9d0.worldMatrix_0x084);
+    njCnkSetSimpleLightIntensity(var_busState_8c1bb9d0.base.simpleLightIntensity_0x0c4[0],
+                                  var_busState_8c1bb9d0.base.simpleLightIntensity_0x0c4[1]);
+    njCnkSetSimpleLightColor(var_busState_8c1bb9d0.base.simpleLightColor_0x0cc[0],
+                              var_busState_8c1bb9d0.base.simpleLightColor_0x0cc[1],
+                              var_busState_8c1bb9d0.base.simpleLightColor_0x0cc[2]);
+    njMultiMatrix(NULL, &var_busState_8c1bb9d0.base.worldMatrix_0x084);
     njSetTexture(var_frontTexlist_8c1bc430);
     njCnkSimpleDrawObject((NJS_CNK_OBJECT *)var_frontNj_8c1bc434);
 }
@@ -120,8 +120,8 @@ STATIC void drawFrontBusModel_8c024cc8(void)
  * off the bus heading it swings round at a limited rate. */
 STATIC void positionCamera_8c024d6c(float dist, float dyOffset, float interestDyOffset)
 {
-    float posX0 = var_busState_8c1bb9d0.posX_0x0f4;
-    float posZ0 = var_busState_8c1bb9d0.posZ_0x0fc;
+    float posX0 = var_busState_8c1bb9d0.base.posX_0x0f4;
+    float posZ0 = var_busState_8c1bb9d0.base.posZ_0x0fc;
     float dx, dz, dirX, dirZ, travel, moveX, moveZ, headingX, headingZ, dot;
     Sint32 angle;
 
@@ -134,13 +134,13 @@ STATIC void positionCamera_8c024d6c(float dist, float dyOffset, float interestDy
     dirX = dx / travel;
     dirZ = dz / travel;
     var_busState_8c1bb9d0.posX_0x2fc = posX0 + dist * dirX;
-    var_busState_8c1bb9d0.posY_0x300 = var_busState_8c1bb9d0.posY_0x0f8 + dyOffset;
+    var_busState_8c1bb9d0.posY_0x300 = var_busState_8c1bb9d0.base.posY_0x0f8 + dyOffset;
     var_busState_8c1bb9d0.posZ_0x304 = posZ0 + dist * dirZ;
 
     moveX = var_busState_8c1bb9d0.posX_0x2fc - posX0;
     moveZ = var_busState_8c1bb9d0.posZ_0x304 - posZ0;
-    headingX = var_busState_8c1bb9d0.headingX_0x230;
-    headingZ = var_busState_8c1bb9d0.headingZ_0x238;
+    headingX = var_busState_8c1bb9d0.base.headingX_0x230;
+    headingZ = var_busState_8c1bb9d0.base.headingZ_0x238;
     dot = moveX * headingX + moveZ * headingZ;
 
     angle = (Sint32)(acosf(dot / (dist * 4.9f)) * 65536.0f / TWO_PI);
@@ -185,7 +185,7 @@ STATIC void positionCamera_8c024d6c(float dist, float dyOffset, float interestDy
                                var_busState_8c1bb9d0.posY_0x300,
                                var_busState_8c1bb9d0.posZ_0x304);
     njPointCameraInterest(&var_camera_8c1bb904, posX0,
-                           var_busState_8c1bb9d0.posY_0x0f8 + interestDyOffset,
+                           var_busState_8c1bb9d0.base.posY_0x0f8 + interestDyOffset,
                            posZ0);
 }
 
@@ -202,8 +202,8 @@ void BusCameraApplyMode_8c024f32(void)
     case BUS_CAMERA_FIRST_PERSON:
         return;
     case BUS_CAMERA_THIRD_PERSON_NEAR:
-        dx = var_busState_8c1bb9d0.headingDirX_0x274 * 18.0f;
-        dz = var_busState_8c1bb9d0.headingDirZ_0x278 * 18.0f;
+        dx = var_busState_8c1bb9d0.base.headingDirX_0x274 * 18.0f;
+        dz = var_busState_8c1bb9d0.base.headingDirZ_0x278 * 18.0f;
         if (var_cameraCueState_8c227da4 == 0) {
             var_cameraHeight_8c227df0 = 5.0f;
         } else {
@@ -211,8 +211,8 @@ void BusCameraApplyMode_8c024f32(void)
         }
         break;
     case BUS_CAMERA_THIRD_PERSON_FAR:
-        dx = var_busState_8c1bb9d0.headingDirX_0x274 * 30.0f;
-        dz = var_busState_8c1bb9d0.headingDirZ_0x278 * 30.0f;
+        dx = var_busState_8c1bb9d0.base.headingDirX_0x274 * 30.0f;
+        dz = var_busState_8c1bb9d0.base.headingDirZ_0x278 * 30.0f;
         if (var_cameraCueState_8c227da4 == 0) {
             var_cameraHeight_8c227df0 = 18.0f;
         } else {
@@ -223,7 +223,7 @@ void BusCameraApplyMode_8c024f32(void)
         return;
     }
 
-    var_busState_8c1bb9d0.posX_0x2fc = var_busState_8c1bb9d0.posX_0x0f4 + dx;
+    var_busState_8c1bb9d0.posX_0x2fc = var_busState_8c1bb9d0.base.posX_0x0f4 + dx;
 
     /* The original repeats the switch. */
     switch (var_cameraMode_8c227d9c) {
@@ -233,8 +233,8 @@ void BusCameraApplyMode_8c024f32(void)
     case BUS_CAMERA_FIRST_PERSON:
         return;
     case BUS_CAMERA_THIRD_PERSON_NEAR:
-        dx = var_busState_8c1bb9d0.headingDirX_0x274 * 18.0f;
-        dz = var_busState_8c1bb9d0.headingDirZ_0x278 * 18.0f;
+        dx = var_busState_8c1bb9d0.base.headingDirX_0x274 * 18.0f;
+        dz = var_busState_8c1bb9d0.base.headingDirZ_0x278 * 18.0f;
         if (var_cameraCueState_8c227da4 == 0) {
             var_cameraHeight_8c227df0 = 5.0f;
         } else {
@@ -242,8 +242,8 @@ void BusCameraApplyMode_8c024f32(void)
         }
         break;
     case BUS_CAMERA_THIRD_PERSON_FAR:
-        dx = var_busState_8c1bb9d0.headingDirX_0x274 * 30.0f;
-        dz = var_busState_8c1bb9d0.headingDirZ_0x278 * 30.0f;
+        dx = var_busState_8c1bb9d0.base.headingDirX_0x274 * 30.0f;
+        dz = var_busState_8c1bb9d0.base.headingDirZ_0x278 * 30.0f;
         if (var_cameraCueState_8c227da4 == 0) {
             var_cameraHeight_8c227df0 = 18.0f;
         } else {
@@ -254,8 +254,8 @@ void BusCameraApplyMode_8c024f32(void)
         return;
     }
 
-    var_busState_8c1bb9d0.posX_0x2fc = var_busState_8c1bb9d0.posX_0x0f4 + dx;
-    var_busState_8c1bb9d0.posZ_0x304 = var_busState_8c1bb9d0.posZ_0x0fc + dz;
+    var_busState_8c1bb9d0.posX_0x2fc = var_busState_8c1bb9d0.base.posX_0x0f4 + dx;
+    var_busState_8c1bb9d0.posZ_0x304 = var_busState_8c1bb9d0.base.posZ_0x0fc + dz;
 }
 
 void BusCameraUpdate_8c025078(void)
@@ -345,7 +345,7 @@ void BusCameraUpdate_8c025078(void)
     }
 
     if ((var_peripherals_8c1ba35c.press & PDD_DGT_TY)
-        && var_busState_8c1bb9d0.driveState_0x2b4 == 1
+        && var_busState_8c1bb9d0.base.driveState_0x2b4 == 1
         && (var_cameraCueBusy_8c227dac == 0 || var_cameraMode_8c227d9c < BUS_CAMERA_THIRD_PERSON_NEAR)) {
         var_cameraMode_8c227d9c++;
         if (var_cameraMode_8c227d9c > BUS_CAMERA_THIRD_PERSON_FAR) {
@@ -358,23 +358,23 @@ void BusCameraUpdate_8c025078(void)
     njSetCameraAngle(&var_camera_8c1bb904, 10194);
     njSetCameraDepth(&var_camera_8c1bb904, -1.0f, var_farClipDepth_8c227dd0);
 
-    pitchOffset = (float)var_busState_8c1bb9d0.pitchAngle_0x078 * 360.0f / 65536.0f / -8.0f;
+    pitchOffset = (float)var_busState_8c1bb9d0.base.pitchAngle_0x078 * 360.0f / 65536.0f / -8.0f;
 
     switch (var_cameraMode_8c227d9c) {
     case BUS_CAMERA_COCKPIT:
         if (var_progress_8c1ba1cc.screenRoll_0xc8 == 0) {
-            ang = var_busState_8c1bb9d0.rollAngle_0x07c;
+            ang = var_busState_8c1bb9d0.base.rollAngle_0x07c;
         } else {
             ang = 0;
             pitchOffset = 0.0f;
         }
 
-        var_busState_8c1bb9d0.posX_0x2fc = var_busState_8c1bb9d0.posX_0x0f4;
-        var_busState_8c1bb9d0.posZ_0x304 = var_busState_8c1bb9d0.posZ_0x0fc;
+        var_busState_8c1bb9d0.posX_0x2fc = var_busState_8c1bb9d0.base.posX_0x0f4;
+        var_busState_8c1bb9d0.posZ_0x304 = var_busState_8c1bb9d0.base.posZ_0x0fc;
         var_busState_8c1bb9d0.posY_0x300 =
-            var_busState_8c1bb9d0.posY_0x0f8 + pitchOffset + 2.0f;
+            var_busState_8c1bb9d0.base.posY_0x0f8 + pitchOffset + 2.0f;
 
-        target = var_busState_8c1bb9d0.steering_0x258 / 3;
+        target = var_busState_8c1bb9d0.base.steering_0x258 / 3;
         if (var_busState_8c1bb9d0.cameraYawEase_0x3c8 != 0 || target < -728 || target > 728) {
             if (var_busState_8c1bb9d0.cameraYawEase_0x3c8 < target) {
                 var_busState_8c1bb9d0.cameraYawEase_0x3c8 += 60;
@@ -389,7 +389,7 @@ void BusCameraUpdate_8c025078(void)
             }
         }
 
-        njSetMatrix(&var_scratchMatrix_8c1bc46c, &var_busState_8c1bb9d0.worldMatrix_0x084);
+        njSetMatrix(&var_scratchMatrix_8c1bc46c, &var_busState_8c1bb9d0.base.worldMatrix_0x084);
         njRotateY(&var_scratchMatrix_8c1bc46c, var_busState_8c1bb9d0.cameraYawEase_0x3c8);
 
         var_groundQueryPoint_8c1bc460.x = 0.0f;
@@ -398,11 +398,11 @@ void BusCameraUpdate_8c025078(void)
         njCalcPoint(&var_scratchMatrix_8c1bc46c, &var_groundQueryPoint_8c1bc460, &var_groundQueryPoint_8c1bc460);
 
         var_busState_8c1bb9d0.moveDeltaX_0x308 =
-            var_busState_8c1bb9d0.posX_0x0f4 - var_groundQueryPoint_8c1bc460.x;
+            var_busState_8c1bb9d0.base.posX_0x0f4 - var_groundQueryPoint_8c1bc460.x;
         var_busState_8c1bb9d0.moveDeltaY_0x30c =
-            var_busState_8c1bb9d0.posY_0x0f8 - var_groundQueryPoint_8c1bc460.y;
+            var_busState_8c1bb9d0.base.posY_0x0f8 - var_groundQueryPoint_8c1bc460.y;
         var_busState_8c1bb9d0.moveDeltaZ_0x310 =
-            var_busState_8c1bb9d0.posZ_0x0fc - var_groundQueryPoint_8c1bc460.z;
+            var_busState_8c1bb9d0.base.posZ_0x0fc - var_groundQueryPoint_8c1bc460.z;
         var_busState_8c1bb9d0.moveDeltaMagnitude_0x314 = 1.0f;
 
         njTranslateCameraPosition(&var_camera_8c1bb904,
@@ -417,28 +417,28 @@ void BusCameraUpdate_8c025078(void)
 
         /* Roll by the road's pitch. */
         njRollCameraInterest(&var_camera_8c1bb904,
-                             (Sint32)(atan2f(var_busState_8c1bb9d0.probe2_0x118.y
-                                             - var_busState_8c1bb9d0.probe3_0x124.y,
+                             (Sint32)(atan2f(var_busState_8c1bb9d0.base.probe2_0x118.y
+                                             - var_busState_8c1bb9d0.base.probe3_0x124.y,
                                              2.33f) * 65536.0f / TWO_PI) + ang);
         break;
     case BUS_CAMERA_FIRST_PERSON:
         if (var_progress_8c1ba1cc.screenRoll_0xc8 == 0) {
-            ang = var_busState_8c1bb9d0.rollAngle_0x07c;
+            ang = var_busState_8c1bb9d0.base.rollAngle_0x07c;
         } else {
             ang = 0;
             pitchOffset = 0.0f;
         }
 
-        var_busState_8c1bb9d0.moveDeltaX_0x308 = var_busState_8c1bb9d0.headingDirX_0x274 * 1.0f;
-        var_busState_8c1bb9d0.moveDeltaZ_0x310 = var_busState_8c1bb9d0.headingDirZ_0x278 * 1.0f;
+        var_busState_8c1bb9d0.moveDeltaX_0x308 = var_busState_8c1bb9d0.base.headingDirX_0x274 * 1.0f;
+        var_busState_8c1bb9d0.moveDeltaZ_0x310 = var_busState_8c1bb9d0.base.headingDirZ_0x278 * 1.0f;
         var_busState_8c1bb9d0.moveDeltaMagnitude_0x314 = 2.0f;
         var_busState_8c1bb9d0.posX_0x2fc =
-            var_busState_8c1bb9d0.posX_0x0f4 + var_busState_8c1bb9d0.moveDeltaX_0x308;
+            var_busState_8c1bb9d0.base.posX_0x0f4 + var_busState_8c1bb9d0.moveDeltaX_0x308;
         var_busState_8c1bb9d0.posZ_0x304 =
-            var_busState_8c1bb9d0.posZ_0x0fc + var_busState_8c1bb9d0.moveDeltaZ_0x310;
+            var_busState_8c1bb9d0.base.posZ_0x0fc + var_busState_8c1bb9d0.moveDeltaZ_0x310;
         var_busState_8c1bb9d0.posY_0x300 =
-            2.0f * (var_busState_8c1bb9d0.pitchSin_0x26c / var_busState_8c1bb9d0.pitchCos_0x270)
-            + var_busState_8c1bb9d0.posY_0x0f8 + pitchOffset + 2.0f;
+            2.0f * (var_busState_8c1bb9d0.base.pitchSin_0x26c / var_busState_8c1bb9d0.base.pitchCos_0x270)
+            + var_busState_8c1bb9d0.base.posY_0x0f8 + pitchOffset + 2.0f;
 
         njTranslateCameraPosition(&var_camera_8c1bb904,
                                    var_busState_8c1bb9d0.posX_0x2fc,
@@ -446,14 +446,14 @@ void BusCameraUpdate_8c025078(void)
                                    var_busState_8c1bb9d0.posZ_0x304);
 
         njPointCameraInterest(&var_camera_8c1bb904,
-                               var_busState_8c1bb9d0.posX_0x0f4,
-                               var_busState_8c1bb9d0.posY_0x0f8 + 2.0f,
-                               var_busState_8c1bb9d0.posZ_0x0fc);
+                               var_busState_8c1bb9d0.base.posX_0x0f4,
+                               var_busState_8c1bb9d0.base.posY_0x0f8 + 2.0f,
+                               var_busState_8c1bb9d0.base.posZ_0x0fc);
 
         /* Roll by the road's pitch. */
         njRollCameraInterest(&var_camera_8c1bb904,
-                             (Sint32)(atan2f(var_busState_8c1bb9d0.probe2_0x118.y
-                                             - var_busState_8c1bb9d0.probe3_0x124.y,
+                             (Sint32)(atan2f(var_busState_8c1bb9d0.base.probe2_0x118.y
+                                             - var_busState_8c1bb9d0.base.probe3_0x124.y,
                                              2.33f) * 65536.0f / TWO_PI) + ang);
         break;
     case BUS_CAMERA_THIRD_PERSON_NEAR:
@@ -496,7 +496,7 @@ void BusCameraUpdateMirror_8c025604(void)
     NJS_POINT3 interest;
     float dx, dz;
 
-    if (var_busState_8c1bb9d0.mirror_0x268 == MIRROR_NONE) {
+    if (var_busState_8c1bb9d0.base.mirror_0x268 == MIRROR_NONE) {
         return;
     }
 
@@ -505,7 +505,7 @@ void BusCameraUpdateMirror_8c025604(void)
 
     /* An out-of-range mirror_0x268 leaves interest uninitialized, as in the
      * original. */
-    switch (var_busState_8c1bb9d0.mirror_0x268) {
+    switch (var_busState_8c1bb9d0.base.mirror_0x268) {
     case MIRROR_LEFT:
         var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318 = -1.5f;
         var_busState_8c1bb9d0.mirrorWorldOffsetY_0x31c = 4.2f;
@@ -534,10 +534,10 @@ void BusCameraUpdateMirror_8c025604(void)
 
     njSetCameraDepth(&var_mirrorCamera_8c1bb944, -1.0f, -50.0f);
 
-    njCalcPoint(&var_busState_8c1bb9d0.worldMatrix_0x084,
+    njCalcPoint(&var_busState_8c1bb9d0.base.worldMatrix_0x084,
                 (NJS_POINT3 *)&var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318,
                 (NJS_POINT3 *)&var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318);
-    njCalcPoint(&var_busState_8c1bb9d0.worldMatrix_0x084, &interest, &interest);
+    njCalcPoint(&var_busState_8c1bb9d0.base.worldMatrix_0x084, &interest, &interest);
 
     njTranslateCameraPosition(&var_mirrorCamera_8c1bb944,
                                var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318,
@@ -546,8 +546,8 @@ void BusCameraUpdateMirror_8c025604(void)
     njPointCameraInterest(&var_mirrorCamera_8c1bb944, interest.x, interest.y, interest.z);
 
     njRollCameraInterest(&var_mirrorCamera_8c1bb944,
-                         (Sint32)(atan2f(var_busState_8c1bb9d0.probe3_0x124.y
-                                             - var_busState_8c1bb9d0.probe2_0x118.y,
+                         (Sint32)(atan2f(var_busState_8c1bb9d0.base.probe3_0x124.y
+                                             - var_busState_8c1bb9d0.base.probe2_0x118.y,
                                          2.33f)
                                   * 65536.0f / TWO_PI));
 

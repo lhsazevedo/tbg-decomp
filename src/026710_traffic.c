@@ -441,10 +441,10 @@ float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *oth
         } else {
             dx = o->probe0_0x100.x - o->posX_0x0f4;
             dz = o->probe0_0x100.z - o->posZ_0x0fc;
-            dot = dx * (o->probe0_0x100.x - var_busState_8c1bb9d0.posX_0x0f4) +
-                  dz * (o->probe0_0x100.z - var_busState_8c1bb9d0.posZ_0x0fc);
+            dot = dx * (o->probe0_0x100.x - var_busState_8c1bb9d0.base.posX_0x0f4) +
+                  dz * (o->probe0_0x100.z - var_busState_8c1bb9d0.base.posZ_0x0fc);
             if (dot < 0.0f) {
-                result = var_busState_8c1bb9d0.speed_0x27c + margin;
+                result = var_busState_8c1bb9d0.base.speed_0x27c + margin;
                 if (result < 0.0f) {
                     result = 0.0f;
                 }

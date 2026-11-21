@@ -443,8 +443,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         v->speed_0x27c = speed;
 
         {
-            float dz = var_busState_8c1bb9d0.posZ_0x0fc - v->posZ_0x0fc;
-            float dx = var_busState_8c1bb9d0.posX_0x0f4 - v->posX_0x0f4;
+            float dz = var_busState_8c1bb9d0.base.posZ_0x0fc - v->posZ_0x0fc;
+            float dx = var_busState_8c1bb9d0.base.posX_0x0f4 - v->posX_0x0f4;
             e->busDistance_0x490 = njSqrt(dx * dx + dz * dz);
         }
 
@@ -501,8 +501,8 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
         TrafficUpdateHeading_8c026bc4(e);
     }
 
-    dz = var_busState_8c1bb9d0.posZ_0x0fc - v->posZ_0x0fc;
-    dx = var_busState_8c1bb9d0.posX_0x0f4 - v->posX_0x0f4;
+    dz = var_busState_8c1bb9d0.base.posZ_0x0fc - v->posZ_0x0fc;
+    dx = var_busState_8c1bb9d0.base.posX_0x0f4 - v->posX_0x0f4;
     dist = njSqrt(dx * dx + dz * dz);
     e->busDistance_0x490 = dist;
 
