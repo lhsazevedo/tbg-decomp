@@ -24,9 +24,6 @@
                      NJD_EVAL_BREAK | NJD_EVAL_ZXY_ANG)
 #define EVAL_HIDDEN (EVAL_SHOWN | NJD_EVAL_HIDE)
 
-#define LAMP_COUNT ((int)(sizeof(var_busState_8c1bb9d0.blinkerLights_0x02c) / \
-                          sizeof(var_busState_8c1bb9d0.blinkerLights_0x02c[0])))
-
 /* One world unit of travel is one full wheel revolution. */
 #define WHEEL_TURNS_PER_UNIT 65536.0f
 
@@ -54,8 +51,6 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod);
 
 void BusDrawUpdateModels_8c027958(BusState *bus)
 {
-    int i;
-
     bus->bodyNode_0x018->ang[0] = bus->pitchAngle_0x078;
     bus->bodyNode_0x018->ang[2] = bus->rollAngle_0x07c;
     bus->frontWheelA_0x01c->ang[0] = bus->distanceTraveled_0x070;
@@ -64,9 +59,30 @@ void BusDrawUpdateModels_8c027958(BusState *bus)
     bus->frontWheelB_0x020->ang[1] = bus->steerAngle_0x074;
     bus->rearWheelA_0x024->ang[0] = bus->distanceTraveled_0x070;
 
-    for (i = 0; i < LAMP_COUNT; i++) {
-        bus->blinkerLights_0x02c[i]->evalflags =
-            (bus->blinker_0x080 & (1 << i)) ? EVAL_SHOWN : EVAL_HIDDEN;
+    if (bus->blinker_0x080 & 1) {
+        bus->blinkerLights_0x02c[0]->evalflags = EVAL_SHOWN;
+    } else {
+        bus->blinkerLights_0x02c[0]->evalflags = EVAL_HIDDEN;
+    }
+    if (bus->blinker_0x080 & 2) {
+        bus->blinkerLights_0x02c[1]->evalflags = EVAL_SHOWN;
+    } else {
+        bus->blinkerLights_0x02c[1]->evalflags = EVAL_HIDDEN;
+    }
+    if (bus->blinker_0x080 & 4) {
+        bus->blinkerLights_0x02c[2]->evalflags = EVAL_SHOWN;
+    } else {
+        bus->blinkerLights_0x02c[2]->evalflags = EVAL_HIDDEN;
+    }
+    if (bus->blinker_0x080 & 8) {
+        bus->blinkerLights_0x02c[3]->evalflags = EVAL_SHOWN;
+    } else {
+        bus->blinkerLights_0x02c[3]->evalflags = EVAL_HIDDEN;
+    }
+    if (bus->blinker_0x080 & 16) {
+        bus->blinkerLights_0x02c[4]->evalflags = EVAL_SHOWN;
+    } else {
+        bus->blinkerLights_0x02c[4]->evalflags = EVAL_HIDDEN;
     }
 
     switch (bus->typeCode_0x000) {
@@ -82,8 +98,11 @@ void BusDrawUpdateModels_8c027958(BusState *bus)
     case 0x14:
     case 0x16:
         bus->rearWheelB_0x028->ang[0] = bus->distanceTraveled_0x070;
-        bus->turnLampB_0x044->evalflags =
-            (bus->blinker_0x080 & 0x40) ? EVAL_SHOWN : EVAL_HIDDEN;
+        if (bus->blinker_0x080 & 0x40) {
+            bus->turnLampB_0x044->evalflags = EVAL_SHOWN;
+        } else {
+            bus->turnLampB_0x044->evalflags = EVAL_HIDDEN;
+        }
         break;
 
     case 0xe:
@@ -93,19 +112,26 @@ void BusDrawUpdateModels_8c027958(BusState *bus)
 
     case 0x1c:
     case 0x1e:
-        bus->turnLampA_0x040->evalflags =
-            (bus->blinker_0x080 & 0x20) ? EVAL_SHOWN : EVAL_HIDDEN;
+        if (bus->blinker_0x080 & 0x20) {
+            bus->turnLampA_0x040->evalflags = EVAL_SHOWN;
+        } else {
+            bus->turnLampA_0x040->evalflags = EVAL_HIDDEN;
+        }
         break;
 
     case 0x1a:
-        bus->turnLampC_0x048->evalflags =
-            (bus->blinker_0x080 & 0x40) ? EVAL_SHOWN : EVAL_HIDDEN;
+        if (bus->blinker_0x080 & 0x40) {
+            bus->turnLampC_0x048->evalflags = EVAL_SHOWN;
+        } else {
+            bus->turnLampC_0x048->evalflags = EVAL_HIDDEN;
+        }
         break;
 
     default:
         break;
     }
 }
+
 
 STATIC void drawAhead_8c027a88(int entityArg, int lod)
 {
