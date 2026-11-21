@@ -112,8 +112,8 @@ typedef struct {
     Uint32 blinkCounter_0x260;
     Uint32 field_0x264;
     Uint32 mirrorVisible_0x268;
-    Sint32 headingSin_0x26c;
-    float headingCos_0x270;
+    float pitchSin_0x26c;
+    float pitchCos_0x270;
     float headingDirX_0x274;
     float headingDirZ_0x278;
     float speed_0x27c;

@@ -216,8 +216,8 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     v->groundOffset_0x24c = dims[2];
     v->headingDelta_0x258 = 0;
     v->mirrorVisible_0x268 = 0;
-    v->headingCos_0x270 = 1.0f;
-    v->headingSin_0x26c = 0;
+    v->pitchCos_0x270 = 1.0f;
+    v->pitchSin_0x26c = 0.0f;
 
     if (*e->scriptBase_0x2f8 != 10) {
         v->headingDirZ_0x278 = seg->dirZ_0x10;
