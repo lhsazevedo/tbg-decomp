@@ -135,7 +135,7 @@ STATIC void placeBus_8c023310(void)
     }
 
     var_busState_8c1bb9d0.base.driveState_0x2b4 = 0;
-    var_busState_8c1bb9d0.base.pathRecord_0x2b8 = (PathRecord *)stopArea;
+    var_busState_8c1bb9d0.base.pathRecord_0x2b8 = stopArea;
     var_busState_8c1bb9d0.base.blockDistance_0x2c0 = 2.0f;
     var_busState_8c1bb9d0.base.recordDistance_0x2bc = 2.0f;
     var_busState_8c1bb9d0.base.pathOffset_0x2c4 = 2.0f;
