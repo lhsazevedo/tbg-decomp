@@ -32,20 +32,14 @@ return new class extends TestCase {
     const ST_78 = 0x78;
     const ST_79 = 0x79;
 
-    protected function isAsmObject(): bool
-    {
-        return str_contains($this->objectFile, '/asm/');
-    }
-
     /**
      * ObjectsInstall_8c02a6ac's stack slots for TaskInstall's installed_task /
      * installed_state out-params (a single pair of locals reused across every
-     * row and the closing TaskInstall call). The two objects lay the frame out
-     * differently.
+     * row and the closing TaskInstall call).
      */
     private function outParams(): array
     {
-        return $this->isAsmObject() ? [0xffffd0, 0xffffcc] : [0xffffcc, 0xffffc8];
+        return [0xffffd0, 0xffffcc];
     }
 
     /** Allocates a fake asset handle with a frame count at offset +4. */

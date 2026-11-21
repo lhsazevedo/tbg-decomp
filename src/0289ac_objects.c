@@ -1978,7 +1978,6 @@ STATIC void execRowTaskGroupTask_8c02a60e(void)
 }
 void ObjectsInstall_8c02a6ac(void)
 {
-    AssetRequestSlot *slots;
     int *entry;
     int rowIndex;
     Task *task;
@@ -1988,77 +1987,73 @@ void ObjectsInstall_8c02a6ac(void)
         return;
     }
 
-    slots = (AssetRequestSlot *)var_assetRequestSlots_8c228288;
-
-    rowIndex = 0;
-    for (entry = var_assetRequestTable_8c228408; *entry != -1; entry += 2) {
-        int type = entry[0];
-        AssetRequestSlot *row = &slots[rowIndex];
-        NJS_TEXLIST *pvm = row->pvm_0x00;
-        NJS_CNK_OBJECT *nj = row->nj_0x04;
-        void *dat = row->dat_0x08;
-
-        if (type == 0) {
+    for (entry = var_assetRequestTable_8c228408, rowIndex = 0; *entry != -1; entry += 2, rowIndex++) {
+        switch (*entry) {
+        case 0:
             TaskInstall_8c014ae8(var_tasks_8c1bb448, &rowFlyByTask_8c029e94, &task, (void **)&state, sizeof(RowTaskState));
-            state->dat_0x48 = dat;
-            state->frameLimit_0x5c = (float)*(Uint32 *)((Uint8 *)dat + 4) - 1.0f;
+            state->dat_0x48 = var_assetRequestSlots_8c228288[rowIndex].dat_0x08;
+            state->frameLimit_0x5c = (float)((NJS_MOTION *)var_assetRequestSlots_8c228288[rowIndex].dat_0x08)->nbFrame - 1.0f;
             task->field_0x08 = 0;
-        } else if (type == 1) {
+            break;
+        case 1:
             TaskInstall_8c014ae8(var_tasks_8c1bb448, &rowDatTask_8c029fcc, &task, (void **)&state, sizeof(RowTaskState));
-            initDatBlob_8c029f42((DatBlob *)dat, pvm, nj);
-            state->dat_0x48 = dat;
-        } else if (type == 2) {
+            initDatBlob_8c029f42((DatBlob *)var_assetRequestSlots_8c228288[rowIndex].dat_0x08, var_assetRequestSlots_8c228288[rowIndex].pvm_0x00, var_assetRequestSlots_8c228288[rowIndex].nj_0x04);
+            state->dat_0x48 = var_assetRequestSlots_8c228288[rowIndex].dat_0x08;
+            break;
+        case 2:
             TaskInstall_8c014ae8(var_tasks_8c1bb448, &rowModelTask_8c02a08a, &task, (void **)&state, sizeof(RowTaskState));
             state->phase_0x54 = 0;
-            state->texlist_0x40 = pvm;
-            state->model_0x44 = nj;
-            task->field_0x08 = (int)row->sceneGate_0x14 << 0x18;
-            task->field_0x0c = (void *)(int)row->taskFlag_0x15;
-            state->fogEnable_0x78 = row->fogEnable_0x16;
-            state->control3DEnable_0x79 = row->control3DEnable_0x17;
-        } else if (type == 3) {
+            state->texlist_0x40 = var_assetRequestSlots_8c228288[rowIndex].pvm_0x00;
+            state->model_0x44 = var_assetRequestSlots_8c228288[rowIndex].nj_0x04;
+            task->field_0x08 = (int)var_assetRequestSlots_8c228288[rowIndex].sceneGate_0x14 << 0x18;
+            task->field_0x0c = (void *)(int)var_assetRequestSlots_8c228288[rowIndex].taskFlag_0x15;
+            state->fogEnable_0x78 = var_assetRequestSlots_8c228288[rowIndex].fogEnable_0x16;
+            state->control3DEnable_0x79 = var_assetRequestSlots_8c228288[rowIndex].control3DEnable_0x17;
+            break;
+        case 3:
             TaskInstall_8c014ae8(var_tasks_8c1bb448, &rowMotionModelTask_8c02a120, &task, (void **)&state, sizeof(RowTaskState));
             state->phase_0x54 = 0;
-            state->texlist_0x40 = pvm;
-            state->model_0x44 = nj;
-            state->dat_0x48 = dat;
+            state->texlist_0x40 = var_assetRequestSlots_8c228288[rowIndex].pvm_0x00;
+            state->model_0x44 = var_assetRequestSlots_8c228288[rowIndex].nj_0x04;
+            state->dat_0x48 = var_assetRequestSlots_8c228288[rowIndex].dat_0x08;
             state->frame_0x58 = 0.0f;
-            state->frameLimit_0x5c = (float)*(Uint32 *)((Uint8 *)dat + 4) - 1.0f;
-            task->field_0x08 = (int)row->sceneGate_0x14 << 0x18;
-            task->field_0x0c = (void *)(int)row->taskFlag_0x15;
-            state->fogEnable_0x78 = row->fogEnable_0x16;
-            state->control3DEnable_0x79 = row->control3DEnable_0x17;
-        } else if (type == 4) {
+            state->frameLimit_0x5c = (float)((NJS_MOTION *)var_assetRequestSlots_8c228288[rowIndex].dat_0x08)->nbFrame - 1.0f;
+            task->field_0x08 = (int)var_assetRequestSlots_8c228288[rowIndex].sceneGate_0x14 << 0x18;
+            task->field_0x0c = (void *)(int)var_assetRequestSlots_8c228288[rowIndex].taskFlag_0x15;
+            state->fogEnable_0x78 = var_assetRequestSlots_8c228288[rowIndex].fogEnable_0x16;
+            state->control3DEnable_0x79 = var_assetRequestSlots_8c228288[rowIndex].control3DEnable_0x17;
+            break;
+        case 4:
             TaskInstall_8c014ae8(var_tasks_8c1bb448, &rowSimpleModelTask_8c02a1f0, &task, (void **)&state, sizeof(RowTaskState));
-            state->texlist_0x40 = pvm;
-            state->model_0x44 = nj;
-            task->field_0x08 = (int)row->taskFlag_0x15;
-        } else if (type == 5) {
+            state->texlist_0x40 = var_assetRequestSlots_8c228288[rowIndex].pvm_0x00;
+            state->model_0x44 = var_assetRequestSlots_8c228288[rowIndex].nj_0x04;
+            task->field_0x08 = (int)var_assetRequestSlots_8c228288[rowIndex].taskFlag_0x15;
+            break;
+        case 5:
             TaskInstall_8c014ae8(var_tasks_8c1bb448, &rowMaterialModelTask_8c02a27c, &task, (void **)&state, sizeof(RowTaskState));
-            state->texlist_0x40 = pvm;
-            state->model_0x44 = nj;
-            state->pos_0x4c = row->pos_0x0c;
-            state->material_0x68.b = 0.0f;
-            state->material_0x68.g = 0.0f;
-            state->material_0x68.r = 0.0f;
-        } else if (type == 6) {
-            void *chosen;
-
+            state->texlist_0x40 = var_assetRequestSlots_8c228288[rowIndex].pvm_0x00;
+            state->model_0x44 = var_assetRequestSlots_8c228288[rowIndex].nj_0x04;
+            state->pos_0x4c = var_assetRequestSlots_8c228288[rowIndex].pos_0x0c;
+            state->material_0x68.r = state->material_0x68.g = state->material_0x68.b = 0.0f;
+            break;
+        case 6:
             /* Original bug: passes state (stale from the previous row), not
              * &state, as the out-param. */
             TaskInstall_8c014ae8(var_tasks_8c1bb448, &fumiCrossingTask_8c02a4f8, &task, (void **)state, sizeof(RowTaskState));
             state->phase_0x54 = 0;
             state->frame_0x58 = 0.0f;
-            state->frameLimit_0x5c = (float)*(Uint32 *)((Uint8 *)var_fumiCloseMotion_8c228414 + 4) - 1.0f;
+            state->frameLimit_0x5c = (float)((NJS_MOTION *)var_fumiCloseMotion_8c228414)->nbFrame - 1.0f;
             state->trainFrame_0x60 = 0.0f;
-            chosen = (AsqGetRandomInRangeA_8c012178(2) == 0) ? var_fumiTrainMotionB_8c228430 : var_fumiTrainMotionA_8c22842c;
-            state->dat_0x48 = chosen;
-            state->trainFrameLimit_0x64 = (float)*(Uint32 *)((Uint8 *)chosen + 4) - 1.0f;
+            if (AsqGetRandomInRangeA_8c012178(2)) {
+                state->dat_0x48 = var_fumiTrainMotionA_8c22842c;
+            } else {
+                state->dat_0x48 = var_fumiTrainMotionB_8c228430;
+            }
+            state->trainFrameLimit_0x64 = (float)((NJS_MOTION *)state->dat_0x48)->nbFrame - 1.0f;
             var_fumiLampNodes_8c228434.root = (NJS_OBJECT *)var_fumiLampModel_8c22841c;
             resolveObjectGrandchildren_8c02a322(&var_fumiLampNodes_8c228434);
+            break;
         }
-
-        rowIndex++;
     }
 
     TaskInstall_8c014ae8(var_tasks_8c1ba5e8, &execRowTaskGroupTask_8c02a60e, &task, (void **)&state, 0);
