@@ -238,7 +238,7 @@ STATIC void updateTask_8c01ff48() {
     unsigned int driveMark = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 7;
     unsigned int wiper;
     unsigned int gear;
-    unsigned int lane;
+    int lane;
     unsigned int cue;
     int signalMarkId;
 
@@ -294,7 +294,7 @@ STATIC void updateTask_8c01ff48() {
     lane = var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0xff0000;
     if (var_hudState_8c22643c.laneLatch_0x38 == 0) {
         if (lane != 0) {
-            showMark_8c01fa78((short)(lane >> 0x10) + 0x1e, 0x78);
+            showMark_8c01fa78((lane >> 0x10) + 0x1e, 0x78);
             var_hudState_8c22643c.laneLatch_0x38 = 1;
             var_hudMark_8c2264a8.blinkCounter_0x0c = 0;
         }
