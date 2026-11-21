@@ -159,55 +159,37 @@ void *AttrQueryFindPolygon_8c02e69c(void *outParam, float x, float y, float z)
 {
     AttrQueryResult *out = (AttrQueryResult *)outParam;
     AttrGrid *grid = (AttrGrid *)var_activeAttrGrid_8c228b3c;
+    AttrPoly *polys = grid->polys_0x14;
+    AttrVertex *verts = grid->verts_0x18;
     AttrCell *cell;
+    int *slot;
+    int *ids;
     int cx, cz;
-    int i;
+    int i, j, n, count;
+    int acc;
+    float dx, dz, pdx, pdz;
+    float dot, cross, cosT;
 
-    if (out->count != 0) {
-        int *ids = out->vertexIds;
-        int *slot = out->slot;
-        AttrPoly *poly = &grid->polys_0x14[*slot];
-        AttrVertex *v;
-        float pdx, pdz;
-        int n = out->count;
-        int hit;
-        int j;
+    /* A re-test hit leaves *out as is, unlike the convex-only variants. */
+    n = out->count;
+    if (n != 0) {
+        slot = out->slot;
+        ids = out->vertexIds;
 
-        v = &grid->verts_0x18[ids[n - 1]];
-        pdx = v->x - x;
-        pdz = v->z - z;
+        dx = verts[ids[n - 1]].x - x;
+        dz = verts[ids[n - 1]].z - z;
 
-        if (poly->shapeFlag_0x10 == 0) {
-            for (j = 0; j < n; j++) {
-                float dx, dz;
-
-                v = &grid->verts_0x18[ids[j]];
-                dx = v->x - x;
-                dz = v->z - z;
-
-                if (0.0f > pdx * dz - pdz * dx) {
-                    break;
-                }
-
+        if (polys[*slot].shapeFlag_0x10 != 0) {
+            acc = 0;
+            for (j = 0; j < n; j++, ids++) {
                 pdx = dx;
                 pdz = dz;
-            }
+                dx = verts[*ids].x - x;
+                dz = verts[*ids].z - z;
 
-            hit = (j == n);
-        } else {
-            int acc = 0;
-
-            for (j = 0; j < n; j++) {
-                float dx, dz, cross, cosT;
-                int angle;
-
-                v = &grid->verts_0x18[ids[j]];
-                dx = v->x - x;
-                dz = v->z - z;
-
+                dot = pdx * dx + pdz * dz;
                 cross = pdx * dz - pdz * dx;
-                cosT = (pdx * dx + pdz * dz)
-                     / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
+                cosT = dot / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
 
                 if (cosT > 1.0f) {
                     cosT = 1.0f;
@@ -215,23 +197,31 @@ void *AttrQueryFindPolygon_8c02e69c(void *outParam, float x, float y, float z)
                     cosT = -1.0f;
                 }
 
-                angle = (int)(acosf(cosT) * 65536.0f / TWO_PI);
                 if (0.0f > cross) {
-                    acc -= angle;
+                    acc -= (int)(acosf(cosT) * 65536.0f / TWO_PI);
                 } else {
-                    acc += angle;
+                    acc += (int)(acosf(cosT) * 65536.0f / TWO_PI);
                 }
-
-                pdx = dx;
-                pdz = dz;
             }
 
-            hit = acc > 0x8000;
-        }
+            if (acc > 0x8000) {
+                return &polys[*slot].attr_0x08;
+            }
+        } else {
+            for (j = 0; j < n; j++, ids++) {
+                pdx = dx;
+                pdz = dz;
+                dx = verts[*ids].x - x;
+                dz = verts[*ids].z - z;
 
-        /* Unlike the convex-only variants, *out is left as is. */
-        if (hit) {
-            return &poly->attr_0x08;
+                if (0.0f > pdx * dz - pdz * dx) {
+                    break;
+                }
+            }
+
+            if (j == n) {
+                return &polys[*slot].attr_0x08;
+            }
         }
     }
 
@@ -247,57 +237,30 @@ void *AttrQueryFindPolygon_8c02e69c(void *outParam, float x, float y, float z)
 
     cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
 
-    for (i = 0; i < cell->count_0x00; i++) {
-        int *slot = &cell->polyIds_0x04[i];
-        AttrPoly *poly = &grid->polys_0x14[*slot];
-        int *ids = poly->vertexIds_0x04;
-        int n;
-        AttrVertex *v;
-        float pdx, pdz;
-        int hit;
-        int j;
-
+    count = cell->count_0x00;
+    slot = cell->polyIds_0x04;
+    for (i = 0; i < count; i++, slot++) {
+        ids = polys[*slot].vertexIds_0x04;
         if (ids == out->vertexIds) {
             continue;
         }
 
-        n = poly->vertexCount_0x00;
+        n = polys[*slot].vertexCount_0x00;
 
-        v = &grid->verts_0x18[ids[n - 1]];
-        pdx = v->x - x;
-        pdz = v->z - z;
+        dx = verts[ids[n - 1]].x - x;
+        dz = verts[ids[n - 1]].z - z;
 
-        if (poly->shapeFlag_0x10 == 0) {
-            for (j = 0; j < n; j++) {
-                float dx, dz;
-
-                v = &grid->verts_0x18[ids[j]];
-                dx = v->x - x;
-                dz = v->z - z;
-
-                if (0.0f > pdx * dz - pdz * dx) {
-                    break;
-                }
-
+        if (polys[*slot].shapeFlag_0x10 != 0) {
+            acc = 0;
+            for (j = 0; j < n; j++, ids++) {
                 pdx = dx;
                 pdz = dz;
-            }
+                dx = verts[*ids].x - x;
+                dz = verts[*ids].z - z;
 
-            hit = (j == n);
-        } else {
-            int acc = 0;
-
-            for (j = 0; j < n; j++) {
-                float dx, dz, cross, cosT;
-                int angle;
-
-                v = &grid->verts_0x18[ids[j]];
-                dx = v->x - x;
-                dz = v->z - z;
-
+                dot = pdx * dx + pdz * dz;
                 cross = pdx * dz - pdz * dx;
-                cosT = (pdx * dx + pdz * dz)
-                     / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
+                cosT = dot / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
 
                 if (cosT > 1.0f) {
                     cosT = 1.0f;
@@ -305,31 +268,43 @@ void *AttrQueryFindPolygon_8c02e69c(void *outParam, float x, float y, float z)
                     cosT = -1.0f;
                 }
 
-                angle = (int)(acosf(cosT) * 65536.0f / TWO_PI);
                 if (0.0f > cross) {
-                    acc -= angle;
+                    acc -= (int)(acosf(cosT) * 65536.0f / TWO_PI);
                 } else {
-                    acc += angle;
+                    acc += (int)(acosf(cosT) * 65536.0f / TWO_PI);
                 }
-
-                pdx = dx;
-                pdz = dz;
             }
 
-            hit = acc > 0x8000;
-        }
+            if (acc > 0x8000) {
+                goto found;
+            }
+        } else {
+            for (j = 0; j < n; j++, ids++) {
+                pdx = dx;
+                pdz = dz;
+                dx = verts[*ids].x - x;
+                dz = verts[*ids].z - z;
 
-        if (hit) {
-            out->slot = slot;
-            out->vertexIds = poly->vertexIds_0x04;
-            out->count = n;
-            return &poly->attr_0x08;
+                if (0.0f > pdx * dz - pdz * dx) {
+                    break;
+                }
+            }
+
+            if (j == n) {
+                goto found;
+            }
         }
     }
 
     out->vertexIds = 0;
     out->count = 0;
     return NULL;
+
+found:
+    out->slot = slot;
+    out->vertexIds = polys[*slot].vertexIds_0x04;
+    out->count = n;
+    return &polys[*slot].attr_0x08;
 }
 
 /* The re-test of the previous hit skips the height check. */
