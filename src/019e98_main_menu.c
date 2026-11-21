@@ -84,11 +84,9 @@ STATIC void mainMenuTask_8c019e98(Task *task) {
         }
 
         case MAIN_MENU_STATE_FADE_IN: {
-            if (var_isFading_8c226568) {
-                break;
+            if (!var_isFading_8c226568) {
+                CHANGE_STATE(MAIN_MENU_STATE_IDLE);
             }
-
-            CHANGE_STATE(MAIN_MENU_STATE_IDLE);
             break;
         }
 
@@ -119,7 +117,7 @@ STATIC void mainMenuTask_8c019e98(Task *task) {
         }
 
         case MAIN_MENU_STATE_ANIMATING_RIGHT: {
-            if (var_menuState_8c1bc7a8.timer_0x68 % 4 == 0) {
+            if ((var_menuState_8c1bc7a8.timer_0x68 & 3) == 0) {
                 var_menuState_8c1bc7a8.field_0x5c++;
                 var_menuState_8c1bc7a8.counter_0x64++;
             }
@@ -131,7 +129,7 @@ STATIC void mainMenuTask_8c019e98(Task *task) {
         }
 
         case MAIN_MENU_STATE_ANIMATING_LEFT: {
-            if (var_menuState_8c1bc7a8.timer_0x68 % 4 == 0) {
+            if ((var_menuState_8c1bc7a8.timer_0x68 & 3) == 0) {
                 var_menuState_8c1bc7a8.field_0x5c--;
                 var_menuState_8c1bc7a8.counter_0x64++;
             }
