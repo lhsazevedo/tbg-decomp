@@ -182,13 +182,15 @@ STATIC void applyThrottle_8c024320(void)
             var_busState_8c1bb9d0.speed_0x27c = 0.0f;
         }
 
-        if (var_busState_8c1bb9d0.gear_0x2f4 != 0 && init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4 - 1].upshiftSpeed_0x08 > var_busState_8c1bb9d0.speed_0x27c) {
-            if (var_cameraMode_8c227d9c < BUS_CAMERA_THIRD_PERSON_NEAR) {
-                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x26, 0);
-            } else {
-                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x25, 0);
+        if (var_busState_8c1bb9d0.gear_0x2f4 != 0) {
+            if (var_busState_8c1bb9d0.speed_0x27c < init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4 - 1].upshiftSpeed_0x08) {
+                if (var_cameraMode_8c227d9c < BUS_CAMERA_THIRD_PERSON_NEAR) {
+                    sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x26, 0);
+                } else {
+                    sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x25, 0);
+                }
+                var_busState_8c1bb9d0.gear_0x2f4--;
             }
-            var_busState_8c1bb9d0.gear_0x2f4--;
         }
     }
 
