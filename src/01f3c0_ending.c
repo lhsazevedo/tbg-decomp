@@ -151,18 +151,21 @@ STATIC void updateDialogScene_8c01f42c(void)
 {
     const float step = 0.1f;
 
-    if (var_menuState_8c1bc7a8.subState_0x1c == 0) {
+    switch (var_menuState_8c1bc7a8.subState_0x1c) {
+    case 0:
         var_menuState_8c1bc7a8.cursorVelocity_0x30.y += step;
         var_menuState_8c1bc7a8.pos.title.flagY_0x24 += var_menuState_8c1bc7a8.cursorVelocity_0x30.y;
         if (var_menuState_8c1bc7a8.pos.title.flagY_0x24 > 300.0f) {
             var_menuState_8c1bc7a8.subState_0x1c = 1;
         }
-    } else if (var_menuState_8c1bc7a8.subState_0x1c == 1) {
+        break;
+    case 1:
         var_menuState_8c1bc7a8.pos.title.flagY_0x24 -= var_menuState_8c1bc7a8.cursorVelocity_0x30.y;
         var_menuState_8c1bc7a8.cursorVelocity_0x30.y -= step;
-        if (0.0f > var_menuState_8c1bc7a8.cursorVelocity_0x30.y) {
+        if (var_menuState_8c1bc7a8.cursorVelocity_0x30.y < 0.0f) {
             var_menuState_8c1bc7a8.subState_0x1c = 0;
         }
+        break;
     }
 
     var_menuState_8c1bc7a8.pos.title.busX_0x20 += var_menuState_8c1bc7a8.cursorVelocity_0x30.x;
