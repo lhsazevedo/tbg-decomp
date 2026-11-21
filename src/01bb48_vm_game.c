@@ -365,10 +365,11 @@ STATIC void drawSelectScreen_8c01be90(void)
     }
 
     for (i = 0; i < 8; i++) {
-        if (var_vmuStatus_8c226048[i] == VMU_STATUS_NOT_CONNECTED)
-            continue;
-
-        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_resourceGroup_8c2263a8, i + 1);
+        if (var_vmuStatus_8c226048[i] != VMU_STATUS_NOT_CONNECTED) {
+            SpriteDraw_8c014f54(
+                0.0f, 0.0f, -5.0f, &var_resourceGroup_8c2263a8, i + 1
+            );
+        }
     }
 
     SpriteDraw_8c014f54(0.0f, 0.0f, -6.0f, &var_resourceGroup_8c2263a8, 0);
