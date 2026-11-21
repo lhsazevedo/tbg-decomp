@@ -408,8 +408,6 @@ void BusDrawSignal_8c0281ac(int objArg, int matrixArg)
         obj->lamps_0x10[1]->evalflags = EVAL_HIDDEN;
         obj->lamps_0x10[2]->evalflags = EVAL_SHOWN;
         break;
-    default:
-        break;
     }
 
     njMultiMatrix(0, matrix);
