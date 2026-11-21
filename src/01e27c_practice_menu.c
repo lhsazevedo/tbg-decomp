@@ -223,7 +223,7 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
                 SpriteDraw_8c014f54(
                     0.0f,
                     0.0f,
-                    -5.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1
+                   -4.5f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1
                 );
 
             SpriteDraw_8c014f54(

@@ -317,6 +317,36 @@ return new class extends TestCase {
         );
     }
 
+    public function test_state_4_text_reveal_draws_extra_sprite_at_4_5(): void
+    {
+        $this->resolveSymbols();
+
+        $this->initMenuStateUint32(0x18, 4);
+        $this->initMenuStateUint32(0x38, 0);
+        $this->initUint32($this->addressOf('_var_isFading_8c226568'), 1);
+
+        $task = $this->alloc(0x20);
+        $this->call('_lessonDescriptionTask_8c01e27c')->with($task);
+
+        $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(
+            224.0,
+            300.0,
+            -4.0, $menuStateBase, 2
+        );
+        $this->shouldCall('_MessageBoxDrawText_8c02af1c')->with(0xff)->andReturn(1);
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(
+            0.0,
+            0.0,
+            -4.5, $menuStateBase, 1
+        );
+        $this->shouldCall('_SpriteDraw_8c014f54')->with(
+            0.0,
+            0.0,
+            -8.0, $menuStateBase, 0
+        );
+    }
+
     public function test_state_5_waits_for_fade(): void
     {
         $this->resolveSymbols();
