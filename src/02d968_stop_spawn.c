@@ -70,7 +70,7 @@ void StopSpawnInit_8c02d968(void)
         rawState->phase_0x00 = 0;
         rawState->subPhase_0x04 = 0;
     } else {
-        TaskInstall_8c014ae8(var_tasks_8c1ba5e8, &PassengerSkipStopTask_8c02d8f0, &task, (void **)&state, 0);
+        TaskInstall_8c014ae8(var_tasks_8c1ba5e8, &PassengerSkipStopTask_8c02d8f0, &task, (void **)&rawState, 0);
         var_runState_8c2285c4.runPhase_0x00 = 2;
         return;
     }
