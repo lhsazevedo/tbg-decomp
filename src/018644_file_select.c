@@ -427,17 +427,16 @@ STATIC void drawFileSelect_8c018d46(void)
 {
     int i;
     float x;
-    void *dst;
 
     if (var_fileCards_8c226018[0] == FILE_CARD_NEW) {
-        dst = var_saveBuf_8c1ba2e0;
         if (var_menuState_8c1bc7a8.cursorCol_0x3c != 0) {
-            dst = (char *)var_saveBuf_8c1ba2e0 + (var_menuState_8c1bc7a8.cursorCol_0x3c - 1) * 0x600;
+            var_saveBufCursor_8c225fe0 = (char *)var_saveBuf_8c1ba2e0 + (var_menuState_8c1bc7a8.cursorCol_0x3c - 1) * 0x600;
+        } else {
+            var_saveBufCursor_8c225fe0 = var_saveBuf_8c1ba2e0;
         }
     } else {
-        dst = (char *)var_saveBuf_8c1ba2e0 + var_menuState_8c1bc7a8.cursorCol_0x3c * 0x600;
+        var_saveBufCursor_8c225fe0 = (char *)var_saveBuf_8c1ba2e0 + var_menuState_8c1bc7a8.cursorCol_0x3c * 0x600;
     }
-    var_saveBufCursor_8c225fe0 = dst;
 
     x = 55.0;
     for (i = var_menuState_8c1bc7a8.cursorCol_0x3c;
@@ -454,7 +453,7 @@ STATIC void drawFileSelect_8c018d46(void)
     SpriteDraw_8c014f54(
         0.0,
         0.0,
-        -3.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_menuState_8c1bc7a8.cursorCol_0x3c != 0 ? 0x16 : 0x15);
+        -3.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_menuState_8c1bc7a8.cursorCol_0x3c == 0 ? 0x15 : 0x16);
 
     SpriteDraw_8c014f54(
         0.0,
