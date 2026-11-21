@@ -451,14 +451,13 @@ STATIC void replaySaveTask_8c0167ca(ReplaySaveTask *task, void *state)
             info = BupGetInfo_8c014bba(var_selectedVm_8c1ba34c);
             njPrint(NJM_LOCATION(4, 8), "NOW SAVING...(%03d%%)",
                     (info->ProgressCount * 100) / info->ProgressMax);
-            if (buStat(var_selectedVm_8c1ba34c) != 0) {
-                break;
+            if (buStat(var_selectedVm_8c1ba34c) == 0) {
+                syFree(var_demoBuf_8c1ba3c4);
+                var_demoBuf_8c1ba3c4 = (int *)-1;
+                BupUnmount_8c014c46(var_selectedVm_8c1ba34c);
+                TaskUninstall_8c014b66((Task *)task);
+                CourseMenuReturn_8c017ef2();
             }
-            syFree(var_demoBuf_8c1ba3c4);
-            var_demoBuf_8c1ba3c4 = (int *)-1;
-            BupUnmount_8c014c46(var_selectedVm_8c1ba34c);
-            TaskUninstall_8c014b66((Task *)task);
-            CourseMenuReturn_8c017ef2();
             break;
         default:
             break;
