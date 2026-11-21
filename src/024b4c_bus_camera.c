@@ -463,7 +463,6 @@ void BusCameraUpdate_8c025078(void)
 
 void BusCameraUpdateMirror_8c025604(void)
 {
-    float offsetX, offsetY, offsetZ;
     NJS_POINT3 interest;
     float dx, dz;
     float roll;
@@ -475,37 +474,34 @@ void BusCameraUpdateMirror_8c025604(void)
     njInitCamera(&var_mirrorCamera_8c1bb944);
     njSetCameraAngle(&var_mirrorCamera_8c1bb944, 9102);
 
-    /* An out-of-range mirror_0x268 leaves offsetX and interest uninitialized,
-     * as in the original. */
-    offsetY = 4.2f;
-    offsetZ = -14.2f;
-
+    /* An out-of-range mirror_0x268 leaves interest uninitialized, as in the
+     * original. */
     switch (var_busState_8c1bb9d0.mirror_0x268) {
     case MIRROR_LEFT:
-        offsetX = -1.5f;
+        var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318 = -1.5f;
+        var_busState_8c1bb9d0.mirrorWorldOffsetY_0x31c = 4.2f;
+        var_busState_8c1bb9d0.mirrorWorldOffsetZ_0x320 = -14.2f;
         interest.x = -2.55f;
         interest.y = 0.2f;
         interest.z = 4.0f;
         break;
     case MIRROR_RIGHT:
-        offsetX = 1.5f;
+        var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318 = 1.5f;
+        var_busState_8c1bb9d0.mirrorWorldOffsetY_0x31c = 4.2f;
+        var_busState_8c1bb9d0.mirrorWorldOffsetZ_0x320 = -14.2f;
         interest.x = 2.55f;
         interest.y = 0.2f;
         interest.z = 4.0f;
         break;
     case MIRROR_DOOR:
-        offsetX = -2.0f;
-        offsetY = 2.2f;
-        offsetZ = -5.2f;
+        var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318 = -2.0f;
+        var_busState_8c1bb9d0.mirrorWorldOffsetY_0x31c = 2.2f;
+        var_busState_8c1bb9d0.mirrorWorldOffsetZ_0x320 = -5.2f;
         interest.x = -0.75f;
         interest.y = 2.0f;
         interest.z = 7.6f;
         break;
     }
-
-    var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318 = offsetX;
-    var_busState_8c1bb9d0.mirrorWorldOffsetY_0x31c = offsetY;
-    var_busState_8c1bb9d0.mirrorWorldOffsetZ_0x320 = offsetZ;
 
     njSetCameraDepth(&var_mirrorCamera_8c1bb944, -1.0f, -50.0f);
 
@@ -525,10 +521,10 @@ void BusCameraUpdateMirror_8c025604(void)
                    2.33f);
     njRollCameraInterest(&var_mirrorCamera_8c1bb944, (Sint32)(roll * 65536.0f / TWO_PI));
 
-    dx = interest.x - var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318;
-    dz = interest.z - var_busState_8c1bb9d0.mirrorWorldOffsetZ_0x320;
-    var_busState_8c1bb9d0.mirrorDirX_0x324 = dx;
-    var_busState_8c1bb9d0.mirrorDirZ_0x32c = dz;
+    var_busState_8c1bb9d0.mirrorDirX_0x324 = interest.x - var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318;
+    var_busState_8c1bb9d0.mirrorDirZ_0x32c = interest.z - var_busState_8c1bb9d0.mirrorWorldOffsetZ_0x320;
+    dx = var_busState_8c1bb9d0.mirrorDirX_0x324;
+    dz = var_busState_8c1bb9d0.mirrorDirZ_0x32c;
     var_busState_8c1bb9d0.mirrorDist_0x330 = njSqrt(dx * dx + dz * dz);
 
     njSetCamera(&var_mirrorCamera_8c1bb944);
