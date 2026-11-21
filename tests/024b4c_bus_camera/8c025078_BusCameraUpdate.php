@@ -167,6 +167,42 @@ return new class extends TestCase {
         $this->expectTail('_BusCameraDrawBusModel_8c024bb8');
     }
 
+    /* Demo modes (5-7) take no height cue: only the target is stored. */
+    public function test_transition_da4_0_cue_in_demo_mode_only_stores_target(): void
+    {
+        $this->resolveSymbols();
+        $base = $this->addressOf('_var_busState_8c1bb9d0');
+        $this->seedCommon($base);
+        $this->initUint32($this->addressOf('_var_cameraCueState_8c227da4'), 0);
+        $this->setCue($base, 0x05000000);
+        $this->initUint32($this->addressOf('_var_cameraMode_8c227d9c'), 5);
+        $this->initFloat($this->addressOf('_var_cameraHeight_8c227df0'), 12.0);
+
+        $this->call('_BusCameraUpdate_8c025078')->with();
+
+        $this->shouldWriteFloat($this->addressOf('_var_cameraHeightTo_8c227de0'), 5.0);
+
+        $this->expectAlwaysAndTail();
+        $this->expectTail(null);
+    }
+
+    /* Demo modes (5-7) ignore the release cue. */
+    public function test_transition_da4_2_release_in_demo_mode_is_ignored(): void
+    {
+        $this->resolveSymbols();
+        $base = $this->addressOf('_var_busState_8c1bb9d0');
+        $this->seedCommon($base);
+        $this->initUint32($this->addressOf('_var_cameraCueState_8c227da4'), 2);
+        $this->setCue($base, 0x09000000);
+        $this->initUint32($this->addressOf('_var_cameraMode_8c227d9c'), 5);
+        $this->initFloat($this->addressOf('_var_cameraHeight_8c227df0'), 12.0);
+
+        $this->call('_BusCameraUpdate_8c025078')->with();
+
+        $this->expectAlwaysAndTail();
+        $this->expectTail(null);
+    }
+
     public function test_transition_da4_1_continues_ramp(): void
     {
         $this->resolveSymbols();

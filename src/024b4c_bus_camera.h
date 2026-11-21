@@ -21,7 +21,7 @@ enum {
  * =======================
  */
 
-extern float var_fixedCameraTarget_8c227d90[3];
+extern NJS_POINT3 var_fixedCameraTarget_8c227d90;
 extern int var_cameraMode_8c227d9c;
 extern Uint32 var_savedCameraMode_8c227da0;
 extern int var_cameraCueState_8c227da4;
