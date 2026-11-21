@@ -22,23 +22,27 @@ return [
             ],
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             'tests' => [
                 "tests/010fe8_heap/8c010fe8_heapInit.php",
                 "tests/010fe8_heap/8c01102a_heapAlloc.php",
                 "tests/010fe8_heap/8c0110c4_heapFree.php",
             ],
             'objects' => [
-                "build/output_test/src/asm/decompiled/010fe8_heap.obj",
                 "build/output_test/src/010fe8_heap.obj",
             ],
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             'tests' => [
                 "tests/014f54_sprite/8c014f54_SpriteDraw.php",
                 "tests/014f54_sprite/8c014ff6_drawSpriteLerp.php",
             ],
             'objects' => [
-                "build/output_test/src/asm/decompiled/014f54_sprite.obj",
                 "build/output_test/src/014f54_sprite.obj",
             ],
         ],
@@ -104,12 +108,14 @@ return [
             ],
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             'tests' => [
                 "tests/0207d4_vec_xz/8c0207d4_VecXZDot.php",
                 "tests/0207d4_vec_xz/8c0207fa_VecXZCross.php",
             ],
             'objects' => [
-                "build/output_test/src/asm/decompiled/0207d4_vec_xz.obj",
                 "build/output_test/src/0207d4_vec_xz.obj",
             ],
         ],
@@ -134,11 +140,13 @@ return [
             ],
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             'tests' => [
                 "tests/016c58.php"
             ],
             'objects' => [
-                "build/output_test/src/asm/decompiled/016c58_prompt.obj",
                 "build/output_test/src/016c58_prompt.obj",
             ],
         ],
@@ -556,6 +564,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/028258_signal/8c028258_headTask.php",
                 "tests/028258_signal/8c02840c_snapPointToGround.php",
@@ -574,7 +585,6 @@ return [
                 "tests/028258_signal/8c02845a_SignalInit.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/028258_signal.obj",
                 "build/output_test/src/028258_signal.obj",
             ]
         ],
@@ -627,6 +637,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02a9fc_message_box/8c02a9fc_relocateMessageText.php",
                 "tests/02a9fc_message_box/8c02aa28_MessageBoxClearAssets.php",
@@ -640,7 +653,6 @@ return [
                 "tests/02a9fc_message_box/8c02af32_MessageBoxFreeTextboxes.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02a9fc_message_box.obj",
                 "build/output_test/src/02a9fc_message_box.obj",
             ]
         ],
@@ -707,6 +719,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02e400_collision/8c02e400_CollisionFindTaskHit.php",
                 "tests/02e400_collision/8c02e486_CollisionQueueReset.php",
@@ -714,7 +729,6 @@ return [
                 "tests/02e400_collision/8c02e4ac_CollisionQueueTest.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02e400_collision.obj",
                 "build/output_test/src/02e400_collision.obj",
             ]
         ],
@@ -933,13 +947,15 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02d06c_stop_draw/8c02d06c_StopDrawWaitingPassengers.php",
                 "tests/02d06c_stop_draw/8c02d0fc_StopDrawLightBegin.php",
                 "tests/02d06c_stop_draw/8c02d146_StopDrawLightEnd.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02d06c_stop_draw.obj",
                 "build/output_test/src/02d06c_stop_draw.obj",
             ]
         ],

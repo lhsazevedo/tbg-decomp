@@ -153,9 +153,4 @@ return new class extends TestCase {
         // Functions
         $this->setSize('_njDrawSprite2D', 4);
     }
-
-    protected function isAsmObject(): bool
-    {
-        return str_contains($this->objectFile, '/asm/');
-    }
 };
