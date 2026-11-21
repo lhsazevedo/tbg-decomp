@@ -383,11 +383,11 @@ void InputPollDrive_8c012970(void)
  * a return to the title leaves standing. */
 int InputCheckColdBoot_8c012984(void)
 {
-    if (strcmp(var_bootSentinel_8c157aec, init_fortyFive_8c03bf40) == 0) {
-        LOG_DEBUG(("[INPUT] InputCheckColdBoot_8c012984: name already \"%s\"\n", var_bootSentinel_8c157aec));
-        return 0;
+    if (strcmp(var_bootSentinel_8c157aec, init_fortyFive_8c03bf40) != 0) {
+        LOG_DEBUG(("[INPUT] InputCheckColdBoot_8c012984: setting name to \"%s\"\n", init_fortyFive_8c03bf40));
+        strcpy(var_bootSentinel_8c157aec, init_fortyFive_8c03bf40);
+        return 1;
     }
-    LOG_DEBUG(("[INPUT] InputCheckColdBoot_8c012984: setting name to \"%s\"\n", init_fortyFive_8c03bf40));
-    strcpy(var_bootSentinel_8c157aec, init_fortyFive_8c03bf40);
-    return 1;
+    LOG_DEBUG(("[INPUT] InputCheckColdBoot_8c012984: name already \"%s\"\n", var_bootSentinel_8c157aec));
+    return 0;
 }
