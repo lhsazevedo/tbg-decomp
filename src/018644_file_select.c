@@ -325,15 +325,13 @@ STATIC void buildFileList_8c018a22(void)
         (var_vmuStatus_8c226048[var_selectedVm_8c1ba34c] == VMU_STATUS_SAVE_EXISTS &&
          var_loadedSaveCount_8c22600c < 10)) {
         var_fileCards_8c226018[0] = FILE_CARD_NEW;
-        var_fileCardCount_8c226014 = 1;
+        var_fileCardCount_8c226014++;
     }
-    dst = var_fileCardCount_8c226014;
-    for (i = 0; i < var_loadedSaveCount_8c22600c; i++) {
+    for (dst = var_fileCardCount_8c226014, i = 0; i < var_loadedSaveCount_8c22600c; dst++, i++) {
         var_fileCards_8c226018[dst] = var_loadedSaveSlots_8c225fe4[i];
-        dst++;
     }
-    for (i = dst; i < 12; i++) {
-        var_fileCards_8c226018[i] = FILE_CARD_EMPTY;
+    for (; dst < 12; dst++) {
+        var_fileCards_8c226018[dst] = FILE_CARD_EMPTY;
     }
     var_fileCardCount_8c226014 += var_loadedSaveCount_8c22600c;
 
