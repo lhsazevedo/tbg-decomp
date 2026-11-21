@@ -62,14 +62,22 @@ typedef struct {
     void *nj_0x0c;
 } ModelSlot;
 
+typedef struct {
+    float dif_0x00;
+    float amb_0x04;
+    float r_0x08;
+    float g_0x0c;
+    float b_0x10;
+} SceneLightRec;
+
 /* Probably directional lights, each followed by color/coefficient records. */
 typedef struct {
     float dir0_0x00[3];
     float rec0_0x0c[3][5];
-    float dir1_0x48[3];
-    float rec1_0x54[5];
-    float dir2_0x68[3];
-    float rec2_0x74[5];
+    NJS_VECTOR dir1_0x48;
+    SceneLightRec rec1_0x54;
+    NJS_VECTOR dir2_0x68;
+    SceneLightRec rec2_0x74;
 } CourseSceneParams;
 
 /* Asset handles for the loaded course, one per CourseConfig filename field of

@@ -204,21 +204,21 @@ STATIC void enqueueTask_8c0221d0(Task *task, void *state)
 {
     njSetCamera(&var_camera_8c1bb904);
 
-    var_easyLightDir_8c226538[0] = var_sceneParams_8c18ad24->dir1_0x48[0];
-    var_easyLightDir_8c226538[1] = var_sceneParams_8c18ad24->dir1_0x48[0];
-    var_easyLightDir_8c226538[2] = var_sceneParams_8c18ad24->dir1_0x48[0];
+    var_easyLightDir_8c226538[0] = var_sceneParams_8c18ad24->dir1_0x48.x;
+    var_easyLightDir_8c226538[1] = var_sceneParams_8c18ad24->dir1_0x48.x;
+    var_easyLightDir_8c226538[2] = var_sceneParams_8c18ad24->dir1_0x48.x;
     njCalcVector(NULL, (NJS_VECTOR *)var_easyLightDir_8c226538, (NJS_VECTOR *)var_easyLightDir_8c226538);
 
-    var_simpleLightDir_8c2264d8[0] = var_sceneParams_8c18ad24->dir2_0x68[0];
-    var_simpleLightDir_8c2264d8[1] = var_sceneParams_8c18ad24->dir2_0x68[0];
-    var_simpleLightDir_8c2264d8[2] = var_sceneParams_8c18ad24->dir2_0x68[0];
+    var_simpleLightDir_8c2264d8[0] = var_sceneParams_8c18ad24->dir2_0x68.x;
+    var_simpleLightDir_8c2264d8[1] = var_sceneParams_8c18ad24->dir2_0x68.x;
+    var_simpleLightDir_8c2264d8[2] = var_sceneParams_8c18ad24->dir2_0x68.x;
     njCalcVector(NULL, (NJS_VECTOR *)var_simpleLightDir_8c2264d8, (NJS_VECTOR *)var_simpleLightDir_8c2264d8);
 
     njSetCamera(&var_mirrorCamera_8c1bb944);
 
-    var_mirrorSimpleLightDir_8c2264e4[0] = var_sceneParams_8c18ad24->dir2_0x68[0];
-    var_mirrorSimpleLightDir_8c2264e4[1] = var_sceneParams_8c18ad24->dir2_0x68[0];
-    var_mirrorSimpleLightDir_8c2264e4[2] = var_sceneParams_8c18ad24->dir2_0x68[0];
+    var_mirrorSimpleLightDir_8c2264e4[0] = var_sceneParams_8c18ad24->dir2_0x68.x;
+    var_mirrorSimpleLightDir_8c2264e4[1] = var_sceneParams_8c18ad24->dir2_0x68.x;
+    var_mirrorSimpleLightDir_8c2264e4[2] = var_sceneParams_8c18ad24->dir2_0x68.x;
     njCalcVector(NULL, (NJS_VECTOR *)var_mirrorSimpleLightDir_8c2264e4, (NJS_VECTOR *)var_mirrorSimpleLightDir_8c2264e4);
 
     RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, drawTileGrid_8c021b9c, var_tileLayerIndexes_8c22650c[0]->width, var_tileLayerIndexes_8c22650c[0]->height);
@@ -236,15 +236,15 @@ void TileDrawInstall_8c0222dc(void)
     state->texlist = var_segmentModels_8c1bc3f0->texlist;
     state->njDest = var_segmentModels_8c1bc3f0->njDest;
 
-    var_easyLightIntensity_8c226544[0] = var_sceneParams_8c18ad24->rec1_0x54[0];
-    var_easyLightIntensity_8c226544[1] = var_sceneParams_8c18ad24->rec1_0x54[1];
-    var_easyLightColor_8c22654c[0] = var_sceneParams_8c18ad24->rec1_0x54[2];
-    var_easyLightColor_8c22654c[1] = var_sceneParams_8c18ad24->rec1_0x54[3];
-    var_easyLightColor_8c22654c[2] = var_sceneParams_8c18ad24->rec1_0x54[4];
+    var_easyLightIntensity_8c226544[0] = var_sceneParams_8c18ad24->rec1_0x54.dif_0x00;
+    var_easyLightIntensity_8c226544[1] = var_sceneParams_8c18ad24->rec1_0x54.amb_0x04;
+    var_easyLightColor_8c22654c[0] = var_sceneParams_8c18ad24->rec1_0x54.r_0x08;
+    var_easyLightColor_8c22654c[1] = var_sceneParams_8c18ad24->rec1_0x54.g_0x0c;
+    var_easyLightColor_8c22654c[2] = var_sceneParams_8c18ad24->rec1_0x54.b_0x10;
 
-    var_simpleLightIntensity_8c2264f0[0] = var_sceneParams_8c18ad24->rec2_0x74[0];
-    var_simpleLightIntensity_8c2264f0[1] = var_sceneParams_8c18ad24->rec2_0x74[1];
-    var_simpleLightColor_8c2264f8[0] = var_sceneParams_8c18ad24->rec2_0x74[2];
-    var_simpleLightColor_8c2264f8[1] = var_sceneParams_8c18ad24->rec2_0x74[3];
-    var_simpleLightColor_8c2264f8[2] = var_sceneParams_8c18ad24->rec2_0x74[4];
+    var_simpleLightIntensity_8c2264f0[0] = var_sceneParams_8c18ad24->rec2_0x74.dif_0x00;
+    var_simpleLightIntensity_8c2264f0[1] = var_sceneParams_8c18ad24->rec2_0x74.amb_0x04;
+    var_simpleLightColor_8c2264f8[0] = var_sceneParams_8c18ad24->rec2_0x74.r_0x08;
+    var_simpleLightColor_8c2264f8[1] = var_sceneParams_8c18ad24->rec2_0x74.g_0x0c;
+    var_simpleLightColor_8c2264f8[2] = var_sceneParams_8c18ad24->rec2_0x74.b_0x10;
 }
