@@ -485,12 +485,12 @@ STATIC void gradeSignals_8c02b8b8(void) {
     }
 
     if ((signalId = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xfff) != 0) {
-        var_runState_8c2285c4.signalId_0x38 = (Sint16)signalId;
-        var_runState_8c2285c4.lastSignalId_0x3c = (Sint16)signalId;
-        if (var_runState_8c2285c4.stopLineGraded_0x34 == 0 && var_frameSpeed_8c22866c == 0.0f
-            && SignalGetFrame_8c028900(var_runState_8c2285c4.signalId_0x38) == 0) {
-            adjustPoints_8c02b464(0x11, -5); /* -> INSTR_BAD_STOP_LINE */
-            var_runState_8c2285c4.stopLineGraded_0x34 = 1;
+        var_runState_8c2285c4.lastSignalId_0x3c = var_runState_8c2285c4.signalId_0x38 = (Sint16)signalId;
+        if (var_runState_8c2285c4.stopLineGraded_0x34 == 0) {
+            if (var_frameSpeed_8c22866c == 0.0f && SignalGetFrame_8c028900(var_runState_8c2285c4.signalId_0x38) == 0) {
+                adjustPoints_8c02b464(0x11, -5); /* -> INSTR_BAD_STOP_LINE */
+                var_runState_8c2285c4.stopLineGraded_0x34 = 1;
+            }
         }
     } else {
         if (var_runState_8c2285c4.signalId_0x38 != 0) {
