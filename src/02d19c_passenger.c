@@ -144,7 +144,7 @@ void PassengerBoardTask_8c02d21c(Task *task, PassengerState *state)
             state->spriteNo_0x14 = (var_route_8c18ad1c == ROUTE_OME) ? 0x18 : 8;
             state->state_0x04 = 3;
             if (var_route_8c18ad1c != ROUTE_OME) {
-                sdMidiPlay(var_midiHandles_8c0fcd28[5], 1, AsqGetRandomInRangeA_8c012178(3) + 0x1f, 0);
+                sdMidiPlay(var_midiHandles_8c0fcd28[5], 1, AsqGetRandomInRangeB_8c0121be(3) + 0x1f, 0);
             }
         }
         layer = 1;

@@ -10,6 +10,8 @@ return new class extends TestCase {
         $this->setSize('_RenderQueueDraw_8c0223ea', 4);
         $this->setSize('_sdMidiPlay', 4);
         $this->setSize('_AsqGetRandomInRangeA_8c012178', 4);
+        $this->setSize('_AsqGetRandomInRangeB_8c0121be', 4);
+        $this->setSize('__quick_odd_mvn', 4);
         $this->setSize('_var_route_8c18ad1c', 4);
         $this->setSize('_var_midiHandles_8c0fcd28', 8 * 4);
         $this->setSize('_var_seats_8c228718', 31 * 4);
@@ -107,6 +109,35 @@ return new class extends TestCase {
 
         $this->call('_PassengerBoardTask_8c02d21c')->with(0, $state);
 
+        $this->shouldCall('_RenderQueueDraw_8c0223ea')->with(1, $this->addressOf('_drawPassengerSprite_8c02d19c'), $state);
+        $this->shouldWriteLongTo('_var_passengerActed_8c228958', 1);
+    }
+
+    public function test_case2_moves_to_spot2_and_plays_random_b_chime_non_ome(): void
+    {
+        $this->resolveSymbols();
+
+        $this->initUint32($this->addressOf('_var_passengersFadedOut_8c22895c'), 1);
+        $this->initUint32($this->addressOf('_var_route_8c18ad1c'), 0); // SHINJUKU
+
+        $spot = $this->addressOf('_var_boardSpot2_8c228910');
+        $midi = $this->addressOf('_var_midiHandles_8c0fcd28');
+        $this->initUint32($midi + 5 * 4, 0x5555);
+
+        $state = $this->makeState(2);
+
+        $this->call('_PassengerBoardTask_8c02d21c')->with(0, $state);
+
+        // NJS_POINT3 struct copy (dest R1, src R2).
+        $this->shouldCall('__quick_odd_mvn')->do(function () use ($state, $spot) {
+            if ($this->getRegister(1)->value !== $state + 0x08 || $this->getRegister(2)->value !== $spot) {
+                throw new \RuntimeException('__quick_odd_mvn: unexpected operands');
+            }
+        });
+        $this->shouldWriteLong($state + 0x14, 8);
+        $this->shouldWriteLong($state + 0x04, 3);
+        $this->shouldCall('_AsqGetRandomInRangeB_8c0121be')->with(3)->andReturn(2);
+        $this->shouldCall('_sdMidiPlay')->with(0x5555, 1, 0x1f + 2, 0);
         $this->shouldCall('_RenderQueueDraw_8c0223ea')->with(1, $this->addressOf('_drawPassengerSprite_8c02d19c'), $state);
         $this->shouldWriteLongTo('_var_passengerActed_8c228958', 1);
     }
