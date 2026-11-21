@@ -25,50 +25,52 @@
  * (original behavior). */
 void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
 {
+    Vehicle *v = &e->base;
     float dx, dz;
+    float dist;
 
-    if (e->base.driveState_0x2b4 == 1) {
-        float speed = e->base.speed_0x27c;
-        float newSpeed;
+    if (v->driveState_0x2b4 == 1) {
+        float speed = v->speed_0x27c;
 
-        if (e->base.groundProbe_0x190[0].attr_0x00 != 0 &&
-            e->base.groundProbe_0x190[1].attr_0x00 != 0 &&
-            e->base.groundProbe_0x190[2].attr_0x00 != 0 &&
-            CollisionFindTaskHit_8c02e400(task, e) == 0) {
-            dx = e->base.dirX_0x29c * speed;
-            dz = e->base.dirZ_0x2a0 * speed;
-            e->base.posX_0xf4 += dx;
-            e->base.posZ_0xfc += dz;
-            e->base.frontPointX_0x100 += dx;
-            e->base.frontPointZ_0x108 += dz;
-            newSpeed = speed - 0.1f;
-        } else {
+        if (v->groundProbe_0x190[0].attr_0x00 == 0 ||
+            v->groundProbe_0x190[1].attr_0x00 == 0 ||
+            v->groundProbe_0x190[2].attr_0x00 == 0 ||
+            CollisionFindTaskHit_8c02e400(task, e) != 0) {
             speed += 0.1f;
-            dx = e->base.dirX_0x29c * speed;
-            dz = e->base.dirZ_0x2a0 * speed;
-            e->base.posX_0xf4 -= dx;
-            e->base.posZ_0xfc -= dz;
-            e->base.frontPointX_0x100 -= dx;
-            e->base.frontPointZ_0x108 -= dz;
-            newSpeed = 0.0f;
+            dx = speed * v->dirX_0x29c;
+            dz = speed * v->dirZ_0x2a0;
+            v->posX_0xf4 -= dx;
+            v->posZ_0xfc -= dz;
+            v->frontPointX_0x100 -= dx;
+            v->frontPointZ_0x108 -= dz;
+            speed = 0.0f;
+        } else {
+            dx = speed * v->dirX_0x29c;
+            dz = speed * v->dirZ_0x2a0;
+            v->posX_0xf4 += dx;
+            v->posZ_0xfc += dz;
+            v->frontPointX_0x100 += dx;
+            v->frontPointZ_0x108 += dz;
+            speed -= 0.1f;
         }
 
-        if (newSpeed <= 0.0f) {
-            e->base.driveState_0x2b4 = 0;
-            e->base.groundProbe_0x190[0].count_0x0c = 0;
-            e->base.groundProbe_0x190[1].count_0x0c = 0;
-            e->base.groundProbe_0x190[2].count_0x0c = 0;
-            newSpeed = 0.0f;
+        if (speed <= 0.0f) {
+            v->driveState_0x2b4 = 0;
+            v->groundProbe_0x190[0].count_0x0c = 0;
+            v->groundProbe_0x190[1].count_0x0c = 0;
+            v->groundProbe_0x190[2].count_0x0c = 0;
+            speed = 0.0f;
         }
-        e->base.speed_0x27c = newSpeed;
+        v->speed_0x27c = speed;
         TrafficUpdateHeading_8c026bc4(e);
     }
 
-    dx = var_busState_8c1bb9d0.posX_0x0f4 - e->base.posX_0xf4;
-    dz = var_busState_8c1bb9d0.posZ_0x0fc - e->base.posZ_0xfc;
-    e->busDistance_0x490 = njSqrt(dx * dx + dz * dz);
+    dz = var_busState_8c1bb9d0.posZ_0x0fc - v->posZ_0xfc;
+    dx = var_busState_8c1bb9d0.posX_0x0f4 - v->posX_0xf4;
+    dist = njSqrt(dx * dx + dz * dz);
+    e->busDistance_0x490 = dist;
 
-    if (e->busDistance_0x490 > 200.0f && e->spawnPresetId_0x2f4 != var_activeTrafficPreset_8c227e14) {
+    if (dist > 200.0f && e->spawnPresetId_0x2f4 != var_activeTrafficPreset_8c227e14) {
         TaskUninstall_8c014b66(task);
         return;
     }
