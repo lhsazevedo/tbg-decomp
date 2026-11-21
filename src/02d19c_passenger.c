@@ -119,18 +119,14 @@ void PassengerBoardTask_8c02d21c(Task *task, PassengerState *state)
 {
     switch (state->state_0x04) {
     case 1:
-        if (var_passengersFadedOut_8c22895c != 0) {
-            Sint32 n = state->delay_0x20 - 1;
-            state->delay_0x20 = n;
-            if (n < 0) {
-                state->pos_0x08.x = var_boardSpot1_8c228928.x + state->jitterX_0x18;
-                state->pos_0x08.y = var_boardSpot1_8c228928.y;
-                state->pos_0x08.z = var_boardSpot1_8c228928.z + state->jitterZ_0x1c;
-                state->spriteNo_0x14 = 0x10;
-                state->state_0x04 = 2;
-                if (var_route_8c18ad1c != ROUTE_OME) {
-                    sdMidiPlay(var_midiHandles_8c0fcd28[state->voice_0x2c], 1, state->soundIdA_0x30, 0);
-                }
+        if (var_passengersFadedOut_8c22895c != 0 && --state->delay_0x20 < 0) {
+            state->pos_0x08.x = var_boardSpot1_8c228928.x + state->jitterX_0x18;
+            state->pos_0x08.y = var_boardSpot1_8c228928.y;
+            state->pos_0x08.z = var_boardSpot1_8c228928.z + state->jitterZ_0x1c;
+            state->spriteNo_0x14 = 0x10;
+            state->state_0x04 = 2;
+            if (var_route_8c18ad1c != ROUTE_OME) {
+                sdMidiPlay(var_midiHandles_8c0fcd28[state->voice_0x2c], 1, state->soundIdA_0x30, 0);
             }
         }
         break;
@@ -192,7 +188,7 @@ void PassengerBoardTask_8c02d21c(Task *task, PassengerState *state)
         break;
 
     case 5:
-        if (!(1.0f > var_passengerFadeColor_8c228960[0])) {
+        if (var_passengerFadeColor_8c228960[0] >= 1.0f) {
             state->state_0x04 = 0;
             state->isSeated_0x28 = 1;
         }
