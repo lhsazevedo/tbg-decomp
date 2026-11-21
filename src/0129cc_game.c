@@ -674,8 +674,7 @@ void GameInit_8c0134ec() {
     njInitPrint(NULL, 0, 0);
 #endif
 
-    var_soundMode_8c226070 = SndGetSoundMode_8c010924();
-    if (var_soundMode_8c226070 >= 0) {
+    if ((var_soundMode_8c226070 = SndGetSoundMode_8c010924()) >= 0) {
         SndSetSoundMode_8c0108c0(var_soundMode_8c226070);
     } else {
         SndSetSoundMode_8c0108c0(SYD_CFG_STEREO);
