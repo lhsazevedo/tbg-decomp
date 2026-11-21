@@ -227,7 +227,7 @@ STATIC void applyShotPosition_8c0258ba(void)
     case BUS_CAMERA_DEMO_WORLD_POINT:
         var_busState_8c1bb9d0.posX_0x2fc = var_demoShotPos_8c227e00.x;
         var_busState_8c1bb9d0.posY_0x300 =
-            var_busState_8c1bb9d0.posY_0x0f8 + var_demoShotPos_8c227e00.y;
+            var_demoShotPos_8c227e00.y + var_busState_8c1bb9d0.posY_0x0f8;
         var_busState_8c1bb9d0.posZ_0x304 = var_demoShotPos_8c227e00.z;
         break;
     case BUS_CAMERA_DEMO_LOCAL_POINT:
@@ -235,7 +235,7 @@ STATIC void applyShotPosition_8c0258ba(void)
                     &var_demoShotPos_8c227e00,
                     (NJS_POINT3 *)&var_busState_8c1bb9d0.posX_0x2fc);
         break;
-    default:
+    case BUS_CAMERA_DEMO_CHASE:
         break;
     }
 }
@@ -246,15 +246,14 @@ void CinematicUpdateCamera_8c025906(void)
     njSetCameraAngle(&var_camera_8c1bb904, 10194);
     njSetCameraDepth(&var_camera_8c1bb904, -1.0f, -300.0f);
 
-    if (var_cameraMode_8c227d9c == BUS_CAMERA_DEMO_CHASE) {
+    switch (var_cameraMode_8c227d9c) {
+    case BUS_CAMERA_DEMO_CHASE:
         njCalcPoint(&var_busState_8c1bb9d0.worldMatrix_0x084,
                     &var_demoShotPos_8c227e00,
                     (NJS_POINT3 *)&var_busState_8c1bb9d0.posX_0x2fc);
-    }
-
-    if (var_cameraMode_8c227d9c == BUS_CAMERA_DEMO_WORLD_POINT ||
-        var_cameraMode_8c227d9c == BUS_CAMERA_DEMO_LOCAL_POINT ||
-        var_cameraMode_8c227d9c == BUS_CAMERA_DEMO_CHASE) {
+        /* fall through */
+    case BUS_CAMERA_DEMO_WORLD_POINT:
+    case BUS_CAMERA_DEMO_LOCAL_POINT:
         njTranslateCameraPosition(&var_camera_8c1bb904,
                                    var_busState_8c1bb9d0.posX_0x2fc,
                                    var_busState_8c1bb9d0.posY_0x300,
@@ -267,6 +266,7 @@ void CinematicUpdateCamera_8c025906(void)
             var_busState_8c1bb9d0.posX_0x2fc - var_busState_8c1bb9d0.posX_0x0f4;
         var_busState_8c1bb9d0.moveDeltaZ_0x310 =
             var_busState_8c1bb9d0.posZ_0x304 - var_busState_8c1bb9d0.posZ_0x0fc;
+        break;
     }
 }
 
