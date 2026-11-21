@@ -1115,7 +1115,7 @@ STATIC void enterDriveEnd_8c02c738(void) {
 
 /* Fade-complete callback for a non-practice run that ran out of points. */
 STATIC void onFadeRunFailed_8c02c76a(void) {
-    var_progress_8c1ba1cc.days_0x00 = var_progress_8c1ba1cc.days_0x00 + 1;
+    var_progress_8c1ba1cc.days_0x00++;
     var_runSucceeded_8c1bb8dc = 0;
     var_runReportPending_8c1bb8b8 = 1;
     var_runWasPractice_8c1bb8bc = 0;
@@ -1132,20 +1132,18 @@ void GradeOnFadePracticeEnd_8c02c784(void) {
         TaskUninstallGroup_8c014ab4(var_tasks_8c1ba3c8);
         StopAdvance_8c02ccc6();
         RouteInstallSegmentReload_8c01468e();
-        return;
+    } else {
+        var_menuState_8c1bc7a8.selected_0x38 = var_practiceLesson_8c22640c;
+        var_runReportPending_8c1bb8b8 = 1;
+        var_runWasPractice_8c1bb8bc = 1;
+
+        if (var_runState_8c2285c4.driverPoints_0x0c <= 0) {
+            var_runSucceeded_8c1bb8dc = 0;
+            enterDriveEnd_8c02c738();
+        } else {
+            var_runSucceeded_8c1bb8dc = 1;
+            ReplayMenuFreeSessionAssets_8c016182();
+            PracticeMenuReturn_8c01f21c();
+        }
     }
-
-    var_menuState_8c1bc7a8.selected_0x38 = var_practiceLesson_8c22640c;
-    var_runReportPending_8c1bb8b8 = 1;
-    var_runWasPractice_8c1bb8bc = 1;
-
-    if (var_runState_8c2285c4.driverPoints_0x0c < 1) {
-        var_runSucceeded_8c1bb8dc = 0;
-        enterDriveEnd_8c02c738();
-        return;
-    }
-
-    var_runSucceeded_8c1bb8dc = 1;
-    ReplayMenuFreeSessionAssets_8c016182();
-    PracticeMenuReturn_8c01f21c();
 }
