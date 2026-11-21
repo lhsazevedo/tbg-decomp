@@ -469,9 +469,19 @@ STATIC void drawPage_8c01cac8(void)
 /* Skips the load when the row's page resgrp is already resident. */
 STATIC void enterPage_8c01cbec(void)
 {
-    ResourceGroupInfo *pageResgrpInfo = init_rowResgrps_8c045148[var_menuState_8c1bc7a8.cursorRow_0x40];
-
-    if (var_currentSysResGroupInfo_8c225fb0 == pageResgrpInfo) {
+    if (var_currentSysResGroupInfo_8c225fb0 != init_rowResgrps_8c045148[var_menuState_8c1bc7a8.cursorRow_0x40]) {
+        CourseMenuFreeResourceGroup_8c0185c4(&var_resourceGroup_8c2263a8);
+        njGarbageTexture(var_tex_8c157af8, 0xc00);
+        AsqInitQueues_8c011f36(8, 0, 0, 8);
+        AsqResetQueues_8c011f6c();
+        CourseMenuRequestSysResgrp_8c018568(
+            &var_resourceGroup_8c2263a8,
+            init_rowResgrps_8c045148[var_menuState_8c1bc7a8.cursorRow_0x40]
+        );
+        RouteSetLatch_8c014330();
+        AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
+        var_menuState_8c1bc7a8.state_0x18 = STATE_PAGE_LOAD;
+    } else {
         switch (var_menuState_8c1bc7a8.selected_0x38) {
             case PAGE_OPTION_JUMP_PREV:
             case PAGE_OPTION_JUMP_NEXT:
@@ -486,17 +496,7 @@ STATIC void enterPage_8c01cbec(void)
 
         var_menuState_8c1bc7a8.state_0x18 = STATE_PAGE_FADE_IN;
         RenderStartFadeIn_8c022a9c(10);
-        return;
     }
-
-    CourseMenuFreeResourceGroup_8c0185c4(&var_resourceGroup_8c2263a8);
-    njGarbageTexture(var_tex_8c157af8, 0xc00);
-    AsqInitQueues_8c011f36(8, 0, 0, 8);
-    AsqResetQueues_8c011f6c();
-    CourseMenuRequestSysResgrp_8c018568(&var_resourceGroup_8c2263a8, pageResgrpInfo);
-    RouteSetLatch_8c014330();
-    AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
-    var_menuState_8c1bc7a8.state_0x18 = STATE_PAGE_LOAD;
 }
 
 STATIC void menuTask_8c01ccec(Task *task, void *state)
