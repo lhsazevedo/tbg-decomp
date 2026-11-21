@@ -67,6 +67,7 @@
           .EXPORT     _initNjQueue_8c011430
           .EXPORT     _initTexlistQueue_8c0117b8
           .EXPORT     _initPvmQueue_8c011a5c
+          .EXPORT     _resetPvmQueue_8c011aa8
           .EXPORT     _taskLoadQueuedTexlists_8c01183e
           .EXPORT     _resetDatQueue_8c01116a
           .EXPORT     _taskLoadQueuedDats_8c0111b4
@@ -1394,7 +1395,7 @@ L95:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-L96:
+_resetPvmQueue_8c011aa8:
           MOV.L       L101+36,R2
           MOV.L       L101+48,R1
           MOV.L       @R2,R3
@@ -2029,7 +2030,7 @@ _AsqResetQueues_8c011f6c:
           NOP
           BSR         _resetTexlistQueue_8c0117fe
           NOP
-          BRA         L96
+          BRA         _resetPvmQueue_8c011aa8
           LDS.L       @R15+,PR
 _AsqFreeQueues_8c011f7e:
           STS.L       PR,@-R15

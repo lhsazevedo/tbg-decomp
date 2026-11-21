@@ -181,6 +181,7 @@ return [
                 "tests/011120_asset_queues/8c011a42_texlistQueueIsIdle.php",
                 "tests/011120_asset_queues/8c011a48_freeTexlistQueue.php",
                 "tests/011120_asset_queues/8c011a5c_initPvmQueue.php",
+                "tests/011120_asset_queues/8c011aa8_resetPvmQueue.php",
                 "tests/011120_asset_queues/8c011ac0_AsqRequestPvm.php",
                 "tests/011120_asset_queues/8c011b00_taskLoadQueuedPvms.php",
                 "tests/011120_asset_queues/8c011d24_sortAndLoadPvmQueue.php",

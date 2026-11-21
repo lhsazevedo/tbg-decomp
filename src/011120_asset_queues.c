@@ -797,6 +797,12 @@ STATIC int initPvmQueue_8c011a5c(int count) {
     return 1;
 }
 
+STATIC void resetPvmQueue_8c011aa8() {
+    var_pvmQueueRear_8c157ac0 = var_pvmQueue_8c157abc;
+    var_queueBaseDir_8c157a80 = init_dataEmpty_8c03be7c;
+    var_pvmQueueIsIdle_8c157ac8 = 1;
+}
+
 int AsqRequestPvm_8c011ac0(char *basedir, char *filename, void *texlist, int count, int attr) {
     if (*filename == 0) {
         return 0;
@@ -1113,9 +1119,7 @@ void AsqResetQueues_8c011f6c() {
     resetDatQueue_8c01116a();
     resetNjQueue_8c01147a();
     resetTexlistQueue_8c0117fe();
-    var_pvmQueueRear_8c157ac0 = var_pvmQueue_8c157abc;
-    var_queueBaseDir_8c157a80 = init_dataEmpty_8c03be7c;
-    var_pvmQueueIsIdle_8c157ac8 = 1;
+    resetPvmQueue_8c011aa8();
 }
 
 void AsqFreeQueues_8c011f7e() {
