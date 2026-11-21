@@ -211,36 +211,28 @@ void *TrafficPathScanFirst_8c02f0c8(
 void *TrafficPathScanNext_8c02f212(void)
 {
     float *p;
+    float *end;
     Task *t;
     TrafficEntry *candidateEntry;
-    int advance;
 
     p = var_sampleCursor_8c228b9c;
-    for (;;) {
-        if (p >= var_sampleEnd_8c228ba0) {
-            return NULL;
-        }
-
+    end = var_sampleEnd_8c228ba0;
+    while (p < end) {
         /* Original quirk: p advances per task tested, by 1 or 2 floats,
          * not per sample pair. */
         for (t = var_tasks_8c1bac28; t->action != NULL; t++) {
-            advance = 0;
-
             if (t->action != (TaskAction) -1 && (void *) t != var_excludedTask_8c228b98) {
                 candidateEntry = t->state;
-                advance = 1;
-                if (fabsf(candidateEntry->posX_0xf4 - p[0]) < 2.5f) {
-                    advance = 2;
-                    if (fabsf(candidateEntry->posZ_0xfc - p[1]) < 2.5f) {
-                        var_sampleCursor_8c228b9c = p + 2;
-                        return candidateEntry;
-                    }
+                if (fabsf(candidateEntry->posX_0xf4 - *p++) < 2.5f &&
+                    fabsf(candidateEntry->posZ_0xfc - *p++) < 2.5f) {
+                    var_sampleCursor_8c228b9c = p;
+                    return candidateEntry;
                 }
             }
-
-            p += advance;
         }
     }
+
+    return NULL;
 }
 
 Sint32 TrafficPathScanJunctionOccupied_8c02f28a(Sint32 signalId)
