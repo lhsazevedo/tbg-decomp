@@ -232,34 +232,25 @@ STATIC unsigned int getWeekDayIndex_8c016ed2()
 
 void CourseMenuDrawDateAndExp_8c016ee6()
 {
-    float x;
-    int days, sprite_id;
-
-    days = var_progress_8c1ba1cc.days_0x00;
-    if (days < 10) {
-        x = 84.0;
+    if (var_progress_8c1ba1cc.days_0x00 < 10) {
+        drawInteger_8c016e6c(var_progress_8c1ba1cc.days_0x00, 84.0, 82.0);
     } else {
-        x = 95.0;
+        drawInteger_8c016e6c(var_progress_8c1ba1cc.days_0x00, 95.0, 82.0);
     }
-    drawInteger_8c016e6c(days, x, 82.0);
 
     /* The story runs through September; sprites 13 and 14 mark the two public
        holidays in it, in place of the weekday glyph. */
-    if (days == 15) {
-        sprite_id = 13;
-    } else if (days == 23) {
-        sprite_id = 14;
-    } else {
-        sprite_id = 6 + getWeekDayIndex_8c016ed2();
+    switch (var_progress_8c1ba1cc.days_0x00) {
+        case 15:
+            SpriteDraw_8c014f54(112.0, 82.0, -4.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 13);
+            break;
+        case 23:
+            SpriteDraw_8c014f54(112.0, 82.0, -4.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 14);
+            break;
+        default:
+            SpriteDraw_8c014f54(112.0, 82.0, -4.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 6 + getWeekDayIndex_8c016ed2());
+            break;
     }
-
-    SpriteDraw_8c014f54(
-        112.0,
-        82.0,
-        -4.0,
-        &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-        sprite_id
-    );
 
     drawInteger_8c016e6c(var_progress_8c1ba1cc.exp_0x90, 534.0, 82.0);
 }
