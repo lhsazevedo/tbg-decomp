@@ -774,7 +774,6 @@ void GameInit_8c0134ec() {
 }
 
 int GameMain_8c01392e(void) {
-    GDFS gdfs;
     Sint32 stat;
 
     if (init_adxPlaying_8c03bd80 != 0) {
@@ -796,16 +795,13 @@ int GameMain_8c01392e(void) {
                 init_drvStatPending_8c03bfa8 = 1;
             }
         } else {
-            gdfs = gdFsGetSysHn();
-            stat = gdFsGetStat(gdfs);
-            if (stat != GDD_STAT_BUSY) {
+            if (gdFsGetStat(gdFsGetSysHn()) != GDD_STAT_BUSY) {
                 init_drvStatPending_8c03bfa8 = 0;
             }
         }
     }
 
-    stat = gdFsGetDrvStat();
-    if (stat == GDD_DRVSTAT_OPEN) {
+    if (gdFsGetDrvStat() == GDD_DRVSTAT_OPEN) {
         if (var_vibport_8c1ba354 != -1) {
             pdVibMxStop(var_vibport_8c1ba354);
         }
