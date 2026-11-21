@@ -33,6 +33,13 @@ typedef struct {
     NJS_OBJECT *lamps[16];
 } FumiLampNodes;
 
+typedef struct {
+    NJS_OBJECT *root;
+    NJS_OBJECT *chevron0;
+    NJS_OBJECT *chevron1;
+    NJS_OBJECT *chevron2;
+} RouteArrowNodes;
+
 /* Tables end with an all-zero entry. */
 typedef struct {
     float x_0x00;
@@ -194,7 +201,7 @@ STATIC int var_blockedCrosswalks_8c228248[8];
 STATIC NJS_POINT2 var_busAxisA_8c228268; /* world X/Z */
 STATIC NJS_POINT2 var_busAxisB_8c228270; /* world X/Z */
 /* The arrow model (yaji.njd) and its three chevron children. */
-STATIC NJS_OBJECT *var_routeArrowNodes_8c228278[4];
+STATIC RouteArrowNodes var_routeArrowNodes_8c228278;
 STATIC AssetRequestSlot var_assetRequestSlots_8c228288[16];
 /* {type, data} pairs terminated by type -1; -1 when no table is loaded. */
 STATIC int *var_assetRequestTable_8c228408;
@@ -1356,47 +1363,44 @@ typedef struct {
     int field_0x1c;
 } RouteArrowTask;
 
-STATIC void resolveObjectChildren_8c029868(NJS_OBJECT **nodes)
+STATIC void resolveObjectChildren_8c029868(RouteArrowNodes *nodes)
 {
-    NJS_OBJECT *child = nodes[0]->child;
-    nodes[1] = child;
+    NJS_OBJECT *child = nodes->root->child;
+    nodes->chevron0 = child;
     child = child->sibling;
-    nodes[2] = child;
+    nodes->chevron1 = child;
     child = child->sibling;
-    nodes[3] = child;
+    nodes->chevron2 = child;
 }
 
 /* The three chevrons light in turn, 4 frames each. */
-STATIC void drawRouteArrows_8c029878(int taskArg, int matricesArg)
+STATIC void drawRouteArrows_8c029878(RouteArrowTask *task, NJS_MATRIX *matrix)
 {
-    RouteArrowTask *task = (RouteArrowTask *)taskArg;
-    NJS_MATRIX *matrix = (NJS_MATRIX *)matricesArg;
     int count = task->count_0x08;
     int i;
-    NJS_OBJECT **nodes = var_routeArrowNodes_8c228278;
 
     switch ((task->frameCounter_0x0c >> 2) % 3) {
     case 0:
-        var_routeArrowNodes_8c228278[1]->evalflags = 0x3f;
-        var_routeArrowNodes_8c228278[2]->evalflags = 0x3f;
-        var_routeArrowNodes_8c228278[3]->evalflags = 0x37;
+        var_routeArrowNodes_8c228278.chevron0->evalflags = 0x3f;
+        var_routeArrowNodes_8c228278.chevron1->evalflags = 0x3f;
+        var_routeArrowNodes_8c228278.chevron2->evalflags = 0x37;
         break;
     case 1:
-        var_routeArrowNodes_8c228278[1]->evalflags = 0x3f;
-        var_routeArrowNodes_8c228278[2]->evalflags = 0x37;
-        var_routeArrowNodes_8c228278[3]->evalflags = 0x3f;
+        var_routeArrowNodes_8c228278.chevron0->evalflags = 0x3f;
+        var_routeArrowNodes_8c228278.chevron1->evalflags = 0x37;
+        var_routeArrowNodes_8c228278.chevron2->evalflags = 0x3f;
         break;
     case 2:
-        var_routeArrowNodes_8c228278[1]->evalflags = 0x37;
-        var_routeArrowNodes_8c228278[2]->evalflags = 0x3f;
-        var_routeArrowNodes_8c228278[3]->evalflags = 0x3f;
+        var_routeArrowNodes_8c228278.chevron0->evalflags = 0x37;
+        var_routeArrowNodes_8c228278.chevron1->evalflags = 0x3f;
+        var_routeArrowNodes_8c228278.chevron2->evalflags = 0x3f;
         break;
     }
 
     for (i = 0; i < count; i++) {
         njSetCamera(var_drawCamera_8c226558);
         njMultiMatrix(0, matrix);
-        njCnkSimpleDrawObject((NJS_CNK_OBJECT *)nodes[0]);
+        njCnkSimpleDrawObject((NJS_CNK_OBJECT *)var_routeArrowNodes_8c228278.root);
         matrix++;
     }
 }
@@ -1404,7 +1408,7 @@ STATIC void drawRouteArrows_8c029878(int taskArg, int matricesArg)
 STATIC void routeArrowTask_8c029904(RouteArrowTask *task, NJS_MATRIX *state)
 {
     task->frameCounter_0x0c++;
-    RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, drawRouteArrows_8c029878, (int)task, (int)state);
+    RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, (DrawFn2)drawRouteArrows_8c029878, (int)task, (int)state);
 }
 
 /* Original quirk: a hit on the pedestrian ground grid leaves the point's height
@@ -1417,8 +1421,8 @@ void ObjectsInstallRouteArrows_8c029920(void)
     RouteArrowTask *task;
     NJS_MATRIX *matrices;
 
-    var_routeArrowNodes_8c228278[0] = (NJS_OBJECT *)var_routeModels_8c1bc3ec[4].njDest;
-    resolveObjectChildren_8c029868(var_routeArrowNodes_8c228278);
+    var_routeArrowNodes_8c228278.root = (NJS_OBJECT *)var_routeModels_8c1bc3ec[4].njDest;
+    resolveObjectChildren_8c029868(&var_routeArrowNodes_8c228278);
 
     switch (var_route_8c18ad1c) {
     case ROUTE_WANGAN:
