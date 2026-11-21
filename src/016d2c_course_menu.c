@@ -135,7 +135,7 @@ void* var_currentSysResGroupInfo_8c225fb0;
 int var_instructorDialogActive_8c225fb4;
 int var_menuTextboxCharLimit_8c225fb8;
 int var_dialogQueue_8c225fbc[6];
-STATIC Sint8 var_coursesToUnlock_8c225fd4[12];
+STATIC Uint8 var_coursesToUnlock_8c225fd4[12];
 
 /* ====================
  * Forward Declarations
@@ -550,8 +550,8 @@ int CourseMenuBuildCourseUnlockList_8c0172dc()
 void CourseMenuApplyUnlocks_8c0173e6(void)
 {
     int i;
-    for (i = 0; var_coursesToUnlock_8c225fd4[i] != -1; i++) {
-        int j = var_coursesToUnlock_8c225fd4[i];
+    int j;
+    for (i = 0; (j = var_coursesToUnlock_8c225fd4[i]) != 0xff; i++) {
         var_progress_8c1ba1cc.courses_0x44[j].unlocked_0x00 = 1;
         var_progress_8c1ba1cc.courses_0x44[j].new_0x01 = 1;
     }
