@@ -126,15 +126,15 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
 {
     switch (var_menuState_8c1bc7a8.state_0x18) {
         case STATE_INIT:
-            if (RouteGetLatch_8c01432a()) break;
-
-            AsqFreeQueues_8c011f7e();
-            var_menuState_8c1bc7a8.state_0x18 = STATE_DESCRIPTION_FADE_IN;
-            var_menuState_8c1bc7a8.field_0x54 = init_lessonPageStarts_8c0451b4[var_practiceLesson_8c22640c];
-            var_menuState_8c1bc7a8.field_0x5c = var_menuState_8c1bc7a8.field_0x54;
-            var_menuState_8c1bc7a8.field_0x58 = init_lessonPageStarts_8c0451b4[var_practiceLesson_8c22640c + 1] - 1;
-            SndPlayAdx_8c010cd6(0, 0xd);
-            RenderStartFadeIn_8c022a9c(10);
+            if (!RouteGetLatch_8c01432a()) {
+                AsqFreeQueues_8c011f7e();
+                var_menuState_8c1bc7a8.state_0x18 = STATE_DESCRIPTION_FADE_IN;
+                var_menuState_8c1bc7a8.field_0x54 = init_lessonPageStarts_8c0451b4[var_practiceLesson_8c22640c];
+                var_menuState_8c1bc7a8.field_0x5c = var_menuState_8c1bc7a8.field_0x54;
+                var_menuState_8c1bc7a8.field_0x58 = init_lessonPageStarts_8c0451b4[var_practiceLesson_8c22640c + 1] - 1;
+                SndPlayAdx_8c010cd6(0, 0xd);
+                RenderStartFadeIn_8c022a9c(10);
+            }
             break;
 
         case STATE_DESCRIPTION_FADE_IN:
@@ -211,7 +211,7 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
                 var_menuState_8c1bc7a8.timer_0x68 = 0;
                 njSetBackColor(0, 0, 0);
                 RenderStartFadeIn_8c022a9c(0x14);
-                return;
+                break;
             }
 
             SpriteDraw_8c014f54(
