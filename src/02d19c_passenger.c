@@ -115,22 +115,6 @@ STATIC void drawInterior_8c02d1f4(int arg0)
     njCnkSimpleDrawObject(var_interiorNj_8c1bc43c);
 }
 
-void PassengerSeatedTask_8c02d5ca(Task *task, void *state)
-{
-    RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);
-}
-
-STATIC void setCountUpStep_8c02d5d8(void)
-{
-    int remaining = var_runState_8c2285c4.scheduleTime_0x14 - var_runState_8c2285c4.runClock_0x18;
-
-    if (remaining < 0x32) {
-        var_runState_8c2285c4.clockCatchUpStep_0x1c = 0xa;
-    } else {
-        var_runState_8c2285c4.clockCatchUpStep_0x1c = remaining / 5;
-    }
-}
-
 void PassengerBoardTask_8c02d21c(Task *task, PassengerState *state)
 {
     int mode = state->state_0x04;
@@ -302,6 +286,22 @@ void PassengerExitTask_8c02d46c(Task *task, PassengerState *state)
         RenderQueueDraw_8c0223ea(layer, drawPassengerSprite_8c02d19c, (int)state);
     }
     var_passengerActed_8c228958 = 1;
+}
+
+void PassengerSeatedTask_8c02d5ca(Task *task, void *state)
+{
+    RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);
+}
+
+STATIC void setCountUpStep_8c02d5d8(void)
+{
+    int remaining = var_runState_8c2285c4.scheduleTime_0x14 - var_runState_8c2285c4.runClock_0x18;
+
+    if (remaining < 0x32) {
+        var_runState_8c2285c4.clockCatchUpStep_0x1c = 0xa;
+    } else {
+        var_runState_8c2285c4.clockCatchUpStep_0x1c = remaining / 5;
+    }
 }
 
 void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
