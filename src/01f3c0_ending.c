@@ -346,10 +346,8 @@ STATIC void creditsTask_8c01f658(void)
 /* Reached once the 30-day career is over. */
 void EndingStart_8c01f954(void)
 {
-    Task *gameTask;
-    void *gameTaskState;
-    Task *creditsTaskHandle;
-    void *creditsTaskState;
+    Task *task;
+    void *state;
 
     selectEndingDialog_8c01f3c0();
 
@@ -358,8 +356,8 @@ void EndingStart_8c01f954(void)
 
     InputInstall_8c0128cc(0);
 
-    TaskInstall_8c014ae8(var_tasks_8c1ba3c8, GameSoftResetTask_8c012f44, &gameTask, &gameTaskState, 0);
-    TaskInstall_8c014ae8(var_tasks_8c1ba3c8, (void *) creditsTask_8c01f658, &creditsTaskHandle, &creditsTaskState, 0);
+    TaskInstall_8c014ae8(var_tasks_8c1ba3c8, GameSoftResetTask_8c012f44, &task, &state, 0);
+    TaskInstall_8c014ae8(var_tasks_8c1ba3c8, (void *) creditsTask_8c01f658, &task, &state, 0);
 
     var_menuState_8c1bc7a8.state_0x18 = 0;
     njGarbageTexture(var_tex_8c157af8, 3072);
