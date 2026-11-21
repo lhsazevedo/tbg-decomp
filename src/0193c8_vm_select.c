@@ -414,8 +414,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
     switch (var_menuState_8c1bc7a8.state_0x18)
     {
         case VM_SELECT_STATE_INIT: {
-            var_menuState_8c1bc7a8.timer_0x68++;
-            if (var_menuState_8c1bc7a8.timer_0x68 < 5) {
+            if (++var_menuState_8c1bc7a8.timer_0x68 <= 4) {
                 return;
             }
 
@@ -484,18 +483,15 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                     }
                     else if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
                         int i;
-                        for (i = 0; !var_vmuStatus_8c226048[i]; i++);
+
+                        for (i = 0; i < 4; i++) {
+                            if (var_vmuStatus_8c226048[i]) break;
+                        }
 
                         if (i < 4) {
-                            if (slot == 8) slot = 3;
+                            if (slot == 8) slot -= 5;
                             else slot -= 4;
 
-                            for (; !var_vmuStatus_8c226048[slot]; ) {
-                                slot--;
-                                if (slot < 0) slot = 3;
-                            }
-
-                            // The original emits the search twice; this pass never runs.
                             while (!var_vmuStatus_8c226048[slot]) {
                                 if (--slot < 0) slot = 3;
                             }
@@ -506,28 +502,29 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                 if (slot == var_menuState_8c1bc7a8.selected_0x38
                     && (var_peripherals_8c1ba35c.press & PDD_DGT_TA))
                 {
-                    int status = var_vmuStatus_8c226048[slot];
-                    if (
-                        status == VMU_STATUS_SAVING_POSSIBLE
-                        || status == VMU_STATUS_SAVE_EXISTS_NO_SPACE
-                        || status == VMU_STATUS_SAVE_EXISTS)
-                    {
-                        sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-                        MessageBoxSetText_8c02aefc(MSG_CONFIRM);
-                        var_menuState_8c1bc7a8.selectedVmuSlot_0x6c = slot;
-                        var_menuState_8c1bc7a8.bupInfo_0x78 = BupGetInfo_8c014bba(slot);
-                        CHANGE_STATE(VM_SELECT_STATE_CONFIRM);
-                    }
-                    else if (status == VMU_STATUS_PROCEED_WITHOUT_SAVING) {
-                        sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-                        MessageBoxSetText_8c02aefc(
-                            MSG_SAVE_NO_FILE
-                            MSG_CONFIRM_START_NO_FILE
-                        );
-                        CHANGE_STATE(VM_SELECT_STATE_PROCEED_WITHOUT_SAVING);
-                    }
-                    else {
-                        sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
+                    switch (var_vmuStatus_8c226048[slot]) {
+                        case VMU_STATUS_SAVING_POSSIBLE:
+                        case VMU_STATUS_SAVE_EXISTS_NO_SPACE:
+                        case VMU_STATUS_SAVE_EXISTS:
+                            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
+                            MessageBoxSetText_8c02aefc(MSG_CONFIRM);
+                            var_menuState_8c1bc7a8.selectedVmuSlot_0x6c = slot;
+                            var_menuState_8c1bc7a8.bupInfo_0x78 = BupGetInfo_8c014bba(slot);
+                            CHANGE_STATE(VM_SELECT_STATE_CONFIRM);
+                            break;
+
+                        case VMU_STATUS_PROCEED_WITHOUT_SAVING:
+                            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
+                            MessageBoxSetText_8c02aefc(
+                                MSG_SAVE_NO_FILE
+                                MSG_CONFIRM_START_NO_FILE
+                            );
+                            CHANGE_STATE(VM_SELECT_STATE_PROCEED_WITHOUT_SAVING);
+                            break;
+
+                        default:
+                            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
+                            break;
                     }
 
                     var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
@@ -558,14 +555,17 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
         }
 
         case VM_SELECT_STATE_CONFIRM: {
-            int promptResult = PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.cursorCol_0x3c);
-            if (promptResult == 1) {
+            switch (PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.cursorCol_0x3c)) {
+            case 1:
                 var_selectedVm_8c1ba34c = var_menuState_8c1bc7a8.selectedVmuSlot_0x6c;
                 CHANGE_STATE(VM_SELECT_STATE_FADE_OUT_TO_FILE_SELECT);
                 RenderStartFadeOut_8c022b60(10);
-            } else if (promptResult == 2) {
+                break;
+
+            case 2:
                 MessageBoxSetText_8c02aefc(init_vmuStatusMessages_8c044dc4[var_vmuStatus_8c226048[slot]]);
                 CHANGE_STATE(VM_SELECT_STATE_IDLE);
+                break;
             }
 
             SpriteDraw_8c014f54(
@@ -581,18 +581,21 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
         }
 
         case VM_SELECT_STATE_PROCEED_WITHOUT_SAVING: {
-            int promptResult = PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.cursorCol_0x3c);
-            if (promptResult == 1) {
+            switch (PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.cursorCol_0x3c)) {
+            case 1:
                 var_selectedVm_8c1ba34c = -1;
                 FileSelectResetNewGame_8c01895e();
                 CHANGE_STATE(VM_SELECT_STATE_FADE_OUT_TO_MAIN_MENU);
                 SndStartAdxFadeOut_8c010bae(0);
                 SndStartAdxFadeOut_8c010bae(1);
                 RenderStartFadeOut_8c022b60(10);
-            } else if (promptResult == 2) {
+                break;
+
+            case 2:
                 MessageBoxSetText_8c02aefc(init_vmuStatusMessages_8c044dc4[var_vmuStatus_8c226048[slot]]);
                 slot = 8;
                 CHANGE_STATE(VM_SELECT_STATE_IDLE);
+                break;
             }
 
             SpriteDraw_8c014f54(
@@ -620,25 +623,27 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
             switch (task->field_0x08) {
                 // Prompt
                 case 0: {
-                    if (!VmSelectUpdateAllStatus_8c019550(init_saveNames_8c044d50, 3)) {
-                        int promptResult = PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.cursorCol_0x3c);
-                        if (promptResult == 1) {
+                    if (VmSelectUpdateAllStatus_8c019550(init_saveNames_8c044d50, 3)) {
+                        task->field_0x08 = 1;
+                        RenderStartFadeOut_8c022b60(10);
+                    } else {
+                        switch (PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.cursorCol_0x3c)) {
+                        case 1:
                             var_selectedVm_8c1ba34c = -1;
                             FileSelectResetNewGame_8c01895e();
                             task->field_0x08 = 2;
                             RenderStartFadeOut_8c022b60(10);
-                        } else if (promptResult == 2) {
+                            break;
+
+                        case 2:
                             for (slot = 0; !var_vmuStatus_8c226048[slot]; slot++);
                             initCursorLerp_8c019788(slot);
                             var_menuState_8c1bc7a8.pos.vmSelect.cursor_0x20 = var_menuState_8c1bc7a8.pos.vmSelect.cursorTarget_0x28;
                             MessageBoxSetText_8c02aefc(init_vmuStatusMessages_8c044dc4[var_vmuStatus_8c226048[slot]]);
                             task->field_0x08 = 3;
                             RenderStartFadeOut_8c022b60(10);
+                            break;
                         }
-                    }
-                    else {
-                        task->field_0x08 = 1;
-                        RenderStartFadeOut_8c022b60(10);
                     }
 
                     break;
