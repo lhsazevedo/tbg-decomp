@@ -1545,32 +1545,33 @@ void ObjectsStartAssetRequests_8c029ad4(int *table)
 }
 void ObjectsFreeAssetRequests_8c029cfe(void)
 {
-    AssetRequestSlot *slots;
     AssetRequestSlot *slot;
     int *entry;
     int rowIndex;
-    int type;
 
     if (var_assetRequestTable_8c228408 == (int *)-1) {
         return;
     }
 
-    slots = (AssetRequestSlot *)var_assetRequestSlots_8c228288;
-    rowIndex = 0;
-    for (entry = var_assetRequestTable_8c228408; *entry != -1; entry += 2) {
-        type = *entry;
-        slot = &slots[rowIndex];
-
-        if (type == 0) {
+    for (entry = var_assetRequestTable_8c228408, rowIndex = 0; *entry != -1; entry += 2, rowIndex++) {
+        slot = &var_assetRequestSlots_8c228288[rowIndex];
+        switch (*entry) {
+        case 0:
             syFree(slot->dat_0x08);
-        } else if (type == 1 || type == 3) {
+            break;
+        case 1:
+        case 3:
             syFree(slot->nj_0x04);
             AsqReleaseAndFreeTexlist_8c011e3c(slot->pvm_0x00);
             syFree(slot->dat_0x08);
-        } else if (type == 2 || type == 4 || type == 5) {
+            break;
+        case 2:
+        case 4:
+        case 5:
             syFree(slot->nj_0x04);
             AsqReleaseAndFreeTexlist_8c011e3c(slot->pvm_0x00);
-        } else if (type == 6) {
+            break;
+        case 6:
             syFree(var_fumiGateModel_8c22840c);
             AsqReleaseAndFreeTexlist_8c011e3c(var_fumiTexlist_8c228410);
             syFree(var_fumiCloseMotion_8c228414);
@@ -1581,11 +1582,9 @@ void ObjectsFreeAssetRequests_8c029cfe(void)
             AsqReleaseAndFreeTexlist_8c011e3c(var_fumiTrainTexlist_8c228428);
             syFree(var_fumiTrainMotionA_8c22842c);
             syFree(var_fumiTrainMotionB_8c228430);
+            break;
         }
-
-        rowIndex = rowIndex + 1;
     }
-
     var_assetRequestTable_8c228408 = (int *)-1;
 }
 STATIC void drawFlyByModel_8c029e46(int state)
