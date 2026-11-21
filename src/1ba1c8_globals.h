@@ -71,7 +71,7 @@ typedef struct {
     float posZ_0x0fc;
 
     /* Ground probe points, laid out by BusDriveSampleGround_8c023938 from
-     * pos_0x0f4 along the body: frontPoint 4.9m and rearPoint 8.0m one way,
+     * posX_0x0f4 along the body: frontPoint 4.9m and rearPoint 8.0m one way,
      * the nose 2.6m the other; A and B are the two sides. placeBus_8c023310
      * seeds only frontPoint's and rearPoint's x/z. */
     NJS_POINT3 frontPoint_0x100;
