@@ -631,15 +631,22 @@ void SndStartAdxFadeOut_8c010bae(int handle) {
     }
 }
 
+/* `handle & 0` is never true, so only stream 1 fades in; the original has
+ * the same test (its dead stream 0 arm still shapes the code). */
 NM_STATIC void unusedStartAdxCh1FadeIn_8c010c2c(Bool handle) {
-    if ((var_adxFade_8c157a34.fadeFlags_0x00 & 0xf) == 0
-        && (handle & 1)
-        && (var_adxFade_8c157a34.fadeFlags_0x00 & 0xf0) != 0x20)
-    {
-        var_adxFade_8c157a34.fadeFlags_0x00 |= 0x20;
-        var_adxFade_8c157a34.step1_0x08 = init_adxVoiceVol_8c03bd8c / 90;
-        var_adxFade_8c157a34.curVol1_0x10 = -990;
-        init_adxPlaying_8c03bd80 &= ~SND_ADX_VOICE;
+    if ((var_adxFade_8c157a34.fadeFlags_0x00 & 0xf) == 0) {
+        if ((handle & 0) && (var_adxFade_8c157a34.fadeFlags_0x00 & 0xf0) != 0x10) {
+            var_adxFade_8c157a34.fadeFlags_0x00 |= 0x10;
+            var_adxFade_8c157a34.step0_0x04 = init_adxMusicVol_8c03bd88 / 90;
+            var_adxFade_8c157a34.curVol0_0x0c = -990;
+            init_adxPlaying_8c03bd80 &= ~SND_ADX_BGM;
+        }
+        if ((handle & 1) && (var_adxFade_8c157a34.fadeFlags_0x00 & 0xf0) != 0x20) {
+            var_adxFade_8c157a34.fadeFlags_0x00 |= 0x20;
+            var_adxFade_8c157a34.step1_0x08 = init_adxVoiceVol_8c03bd8c / 90;
+            var_adxFade_8c157a34.curVol1_0x10 = -990;
+            init_adxPlaying_8c03bd80 &= ~SND_ADX_VOICE;
+        }
     }
 }
 
