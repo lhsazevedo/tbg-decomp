@@ -132,17 +132,13 @@ STATIC void updateGearSelector_8c0242ce(void)
 
 STATIC void applyThrottle_8c024320(void)
 {
-    Uint16 trigger;
-    Uint8 deadzone;
-    float delta;
     int step;
 
-    trigger = var_peripherals_8c1ba35c.r;
-    deadzone = var_progress_8c1ba1cc.accelSensitivity_0xd0;
-    delta = (float)((int)trigger - (int)deadzone);
-    step = (int)((delta / (255.0f - deadzone)) * 16384.0f);
+    step = (int)((float)(var_peripherals_8c1ba35c.r - var_progress_8c1ba1cc.accelSensitivity_0xd0) /
+        (255.0f - var_progress_8c1ba1cc.accelSensitivity_0xd0) * 16384.0f);
 
-    if (trigger > deadzone && step >= var_busState_8c1bb9d0.rpmRampAngle_0x2e4) {
+    if (var_peripherals_8c1ba35c.r > var_progress_8c1ba1cc.accelSensitivity_0xd0 &&
+        step >= var_busState_8c1bb9d0.rpmRampAngle_0x2e4) {
         var_busState_8c1bb9d0.rpmRampAngle_0x2e4 += init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4].accelRate_0x00;
         if (var_busState_8c1bb9d0.rpmRampAngle_0x2e4 > step) {
             var_busState_8c1bb9d0.rpmRampAngle_0x2e4 = step;
