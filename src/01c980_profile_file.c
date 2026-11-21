@@ -71,7 +71,7 @@ enum PAGE_OPTION {
 
 int var_profileUnlockedCount_8c2263a4;
 ResourceGroup var_resourceGroup_8c2263a8;
-STATIC char var_profileUnlocked_8c2263b4[56]; // 55 used + 1 pad byte
+STATIC Uint8 var_profileUnlocked_8c2263b4[56]; // 55 used + 1 pad byte
 
 /* ====================
  * Initialized Globals
