@@ -1778,26 +1778,26 @@ STATIC void drawRowMaterialModel_8c02a206(int state)
 /* Material alpha runs from -0.5 within 10 of the bus to 0 at 20 and beyond. */
 STATIC void rowMaterialModelTask_8c02a27c(void *task, RowTaskState *state)
 {
-    ObjectAssetType5Extra *pos = &state->pos_0x4c;
+    float x;
+    float z;
+    float dist;
 
-    if (var_cameraMode_8c227d9c < 2) {
-        state->material_0x68.a = 0.0f;
-    } else {
-        float dx = (var_busState_8c1bb9d0.posX_0x0f4 + var_busState_8c1bb9d0.posX_0x2fc) / 2.0f
-                   - pos->posX_0x00;
-        float dz = (var_busState_8c1bb9d0.posZ_0x0fc + var_busState_8c1bb9d0.posZ_0x304) / 2.0f
-                   - pos->posZ_0x04;
-        float dist = njSqrt(dx * dx + dz * dz);
-
+    if (var_cameraMode_8c227d9c >= 2) {
+        x = (var_busState_8c1bb9d0.posX_0x2fc + var_busState_8c1bb9d0.posX_0x0f4) / 2.0f;
+        z = (var_busState_8c1bb9d0.posZ_0x304 + var_busState_8c1bb9d0.posZ_0x0fc) / 2.0f;
+        dist = njSqrt((x - state->pos_0x4c.posX_0x00) * (x - state->pos_0x4c.posX_0x00)
+                      + (z - state->pos_0x4c.posZ_0x04) * (z - state->pos_0x4c.posZ_0x04));
         if (dist > 20.0f) {
             state->material_0x68.a = 0.0f;
         } else {
-            dist = dist - 10.0f;
+            dist -= 10.0f;
             if (dist < 0.0f) {
                 dist = 0.0f;
             }
             state->material_0x68.a = dist * 0.05f - 0.5f;
         }
+    } else {
+        state->material_0x68.a = 0.0f;
     }
     RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawRowMaterialModel_8c02a206, (int)state);
     RenderQueueDraw_8c0223ea(RENDER_LAYER_MIRROR, drawRowMaterialModel_8c02a206, (int)state);
