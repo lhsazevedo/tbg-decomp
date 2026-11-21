@@ -480,43 +480,65 @@ STATIC void enterGuide_8c01e920(Task *task)
 STATIC void buildDialogQueue_8c01e992(void)
 {
     int i = 0;
+    int done = 0;
+    int step;
 
     /* Only a finished practice drive outside free run reports a result.
      * Arriving from the course menu gets the tips, or from day 30 the
      * final-day preamble. */
-    if (var_gameMode_8c1bb8fc == 1 || var_runReportPending_8c1bb8b8 == 0 || var_runWasPractice_8c1bb8bc == 0) {
-        if (var_gameMode_8c1bb8fc != 1 && var_runReportPending_8c1bb8b8 == 0 && var_runWasPractice_8c1bb8bc != 0) {
-            if (var_progress_8c1ba1cc.days_0x00 < 0x1e) {
-                var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_TIPS;
-                if (var_gameMode_8c1bb8fc == 0) var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_WARNING;
-            } else {
-                var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_FINAL_DAY;
-            }
+    for (step = 0; step < 4 && !done; step++) {
+        switch (step) {
+            case 0:
+                if (var_gameMode_8c1bb8fc == 1) {
+                    var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_CHOOSE;
+                    done = 1;
+                } else if (var_runReportPending_8c1bb8b8 == 0 && var_runWasPractice_8c1bb8bc != 0) {
+                    if (var_progress_8c1ba1cc.days_0x00 < 30) {
+                        var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_TIPS;
+                        if (var_gameMode_8c1bb8fc == 0) var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_WARNING;
+                    } else {
+                        var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_FINAL_DAY;
+                    }
 
-            var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_CHOOSE;
-            var_runReportPending_8c1bb8b8 = 1;
-        } else {
-            var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_CHOOSE;
+                    var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_CHOOSE;
+                    var_runReportPending_8c1bb8b8 = 1;
+                    done = 1;
+                } else if (var_runWasPractice_8c1bb8bc == 0) {
+                    var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_CHOOSE;
+                    done = 1;
+                }
+                break;
+
+            case 1:
+                if (var_penaltyCount_8c1bb8f4 != 0) {
+                    var_lessonDialogQueue_8c226414[i++] = (unsigned char)init_penaltyMsgSetInstr_8c045208[var_worstPenaltyMsgSet_8c1bb8ec];
+
+                    if (var_runSucceeded_8c1bb8dc != 0) {
+                        if (var_penaltyCount_8c1bb8f4 == 1)
+                            var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_GOOD;
+                        else
+                            var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_PASS;
+                    } else {
+                        if (var_penaltyCount_8c1bb8f4 == 1)
+                            var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_FAIL_MINOR;
+                        else
+                            var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_FAIL_MAJOR;
+                    }
+                } else {
+                    var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_PERFECT;
+                }
+                break;
+
+            case 2:
+                if (var_award_8c1bb8f8 != 0) var_lessonDialogQueue_8c226414[i++] = INSTR_SCORE_RECORD;
+                break;
+
+            case 3:
+                var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_CHOOSE;
+                break;
         }
-
-        var_lessonDialogQueue_8c226414[i] = -1;
-        return;
     }
 
-    if (var_penaltyCount_8c1bb8f4 == 0) {
-        var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_PERFECT;
-    } else {
-        var_lessonDialogQueue_8c226414[i++] = (unsigned char)init_penaltyMsgSetInstr_8c045208[var_worstPenaltyMsgSet_8c1bb8ec];
-
-        if (var_runSucceeded_8c1bb8dc == 0)
-            var_lessonDialogQueue_8c226414[i++] = (var_penaltyCount_8c1bb8f4 == 1) ? INSTR_LESSON_FAIL_MINOR : INSTR_LESSON_FAIL_MAJOR;
-        else
-            var_lessonDialogQueue_8c226414[i++] = (var_penaltyCount_8c1bb8f4 == 1) ? INSTR_LESSON_GOOD : INSTR_LESSON_PASS;
-    }
-
-    if (var_award_8c1bb8f8 != 0) var_lessonDialogQueue_8c226414[i++] = INSTR_SCORE_RECORD;
-
-    var_lessonDialogQueue_8c226414[i++] = INSTR_LESSON_CHOOSE;
     var_lessonDialogQueue_8c226414[i] = -1;
 }
 
