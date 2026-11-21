@@ -717,7 +717,6 @@ STATIC void updateTask_8c0275d4(TrafficUpdateTask *task, void *state)
     TrafficPlacement *rec;
     Uint32 presetMask;
     Sint32 presetId;
-    Sint32 counter;
 
     (void)state;
 
@@ -731,27 +730,25 @@ STATIC void updateTask_8c0275d4(TrafficUpdateTask *task, void *state)
     var_occupiedGroup_8c228b44 = (Sint32 *)-1;
 
     presetMask = var_busState_8c1bb9d0.scenePresetIds_0x3bc & 0xff00;
-    if (task->presetState_0x0c == 0) {
-        if (presetMask == 0) {
-            task->presetState_0x0c = 2;
+    if (task->presetState_0x0c != 0) {
+        if (presetMask != 0) {
+            presetId = (Sint32)presetMask >> 8;
+            if (var_activeTrafficPreset_8c227e14 != presetId) {
+                var_activeTrafficPreset_8c227e14 = presetId;
+                task->queuedItem_0x18 = (TrafficPlacement *)var_trafficPresetTable_8c227e18[var_activeTrafficPreset_8c227e14];
+                task->presetState_0x0c = 0;
+            }
         }
-    } else if (presetMask != 0) {
-        presetId = (Sint32)presetMask >> 8;
-        if (var_activeTrafficPreset_8c227e14 != presetId) {
-            var_activeTrafficPreset_8c227e14 = presetId;
-            task->queuedItem_0x18 = (TrafficPlacement *)var_trafficPresetTable_8c227e18[presetId];
-            task->presetState_0x0c = 0;
-        }
+    } else if (presetMask == 0) {
+        task->presetState_0x0c = 2;
     }
 
     rec = task->queuedItem_0x18;
     if (rec->script_0x04 != NULL) {
-        counter = task->counter_0x08;
-        task->counter_0x08 = counter + 1;
-        if ((Sint32)rec->threshold_0x02 < counter) {
+        if (task->counter_0x08++ > (Sint32)rec->threshold_0x02) {
             if ((task->presetState_0x0c != 1 && rec->progress_0x08 != 0.0f) ||
                 spawnEntry_8c0272b8(rec->typeCode_0x00, rec->progress_0x08,
-                                    rec->script_0x04) != 0) {
+                                    rec->script_0x04)) {
                 task->queuedItem_0x18 = rec + 1;
                 task->counter_0x08 = 0;
             }
