@@ -65,21 +65,23 @@ void StopSpawnInit_8c02d968(void)
     ExitingSeat *matched;
     ExitingSeat tmp;
 
-    if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE && (var_practiceRules_8c226410 & 8) != 8) {
+    if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 8) == 8) {
+        TaskInstall_8c014ae8(var_tasks_8c1ba5e8, &PassengerStopSceneTask_8c02d644, &task, (void **)&rawState, 8);
+        rawState->phase_0x00 = 0;
+        rawState->subPhase_0x04 = 0;
+    } else {
         TaskInstall_8c014ae8(var_tasks_8c1ba5e8, &PassengerSkipStopTask_8c02d8f0, &task, (void **)&state, 0);
         var_runState_8c2285c4.runPhase_0x00 = 2;
         return;
     }
 
-    TaskInstall_8c014ae8(var_tasks_8c1ba5e8, &PassengerStopSceneTask_8c02d644, &task, (void **)&rawState, 8);
-    rawState->phase_0x00 = 0;
-    rawState->subPhase_0x04 = 0;
-
     njSetTexture(var_interiorTexlist_8c1bc438);
     njLoadCacheTexture(var_interiorTexlist_8c1bc438);
     CinematicBoardingCamera_8c025870();
 
-    if (var_route_8c18ad1c == ROUTE_SHINJUKU || var_route_8c18ad1c == ROUTE_WANGAN) {
+    switch (var_route_8c18ad1c) {
+    case ROUTE_WANGAN:
+    case ROUTE_SHINJUKU:
         var_boardSpot1_8c228928.x = -1.6f;
         var_boardSpot1_8c228928.y = 0.0f;
         var_boardSpot1_8c228928.z = 0.9f;
@@ -105,7 +107,8 @@ void StopSpawnInit_8c02d968(void)
         var_exitSpot3_8c22894c.y = 0.0f;
         var_exitSpot3_8c22894c.z = 2.63f;
         njCalcPoint(&var_busState_8c1bb9d0.worldMatrix_0x084, &var_exitSpot3_8c22894c, &var_exitSpot3_8c22894c);
-    } else if (var_route_8c18ad1c == ROUTE_OME) {
+        break;
+    case ROUTE_OME:
         var_boardSpot1_8c228928.x = -1.39f;
         var_boardSpot1_8c228928.y = 0.0f;
         var_boardSpot1_8c228928.z = 2.63f;
@@ -131,6 +134,7 @@ void StopSpawnInit_8c02d968(void)
         var_exitSpot3_8c22894c.y = 0.0f;
         var_exitSpot3_8c22894c.z = 0.9f;
         njCalcPoint(&var_busState_8c1bb9d0.worldMatrix_0x084, &var_exitSpot3_8c22894c, &var_exitSpot3_8c22894c);
+        break;
     }
 
     var_passengersFadedOut_8c22895c = 0;
