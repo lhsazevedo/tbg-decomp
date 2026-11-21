@@ -1123,15 +1123,17 @@ STATIC void courseConfirmMenuTask_8c0181b6(Task * task, void *state)
         }
 
         case COURSE_CONFIRM_STATE_PROMPT: {
-            int r = PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.selected_0x38);
-            if (r == 1) {
-                CHANGE_CONFIRM_STATE(COURSE_CONFIRM_STATE_FADE_OUT);
-                RenderStartFadeOut_8c022b60(10);
-            } else if (r == 2) {
-                CHANGE_CONFIRM_STATE(COURSE_CONFIRM_STATE_FADE_OUT_TO_COURSE_MENU);
-                SndStartAdxFadeOut_8c010bae(0);
-                SndStartAdxFadeOut_8c010bae(1);
-                RenderStartFadeOut_8c022b60(10);
+            switch (PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.selected_0x38)) {
+                case 1:
+                    CHANGE_CONFIRM_STATE(COURSE_CONFIRM_STATE_FADE_OUT);
+                    RenderStartFadeOut_8c022b60(10);
+                    break;
+                case 2:
+                    CHANGE_CONFIRM_STATE(COURSE_CONFIRM_STATE_FADE_OUT_TO_COURSE_MENU);
+                    SndStartAdxFadeOut_8c010bae(0);
+                    SndStartAdxFadeOut_8c010bae(1);
+                    RenderStartFadeOut_8c022b60(10);
+                    break;
             }
             break;
         }
@@ -1154,8 +1156,7 @@ STATIC void courseConfirmMenuTask_8c0181b6(Task * task, void *state)
         }
 
         case COURSE_CONFIRM_STATE_ROUTE_INFO_DISPLAY: {
-            var_menuState_8c1bc7a8.timer_0x68++;
-            if (var_menuState_8c1bc7a8.timer_0x68 > 30) {
+            if (++var_menuState_8c1bc7a8.timer_0x68 > 30) {
                 CHANGE_CONFIRM_STATE(COURSE_CONFIRM_STATE_START_LOADING);
                 SndStartAdxFadeOut_8c010bae(0);
                 SndStartAdxFadeOut_8c010bae(1);
@@ -1168,7 +1169,6 @@ STATIC void courseConfirmMenuTask_8c0181b6(Task * task, void *state)
         case COURSE_CONFIRM_STATE_START_LOADING: {
             if (var_isFading_8c226568 == 0) {
                 int i = 0;
-                int courseIndex = var_menuState_8c1bc7a8.courseId_0x50 / 3;
 
                 /* Hold until both ADX streams have finished fading out. */
                 if (init_adxPlaying_8c03bd80 != 0) {
@@ -1176,11 +1176,11 @@ STATIC void courseConfirmMenuTask_8c0181b6(Task * task, void *state)
                 }
                 ReplayMenuFreeSessionAssets_8c016182();
 
-                if (var_progress_8c1ba1cc.courses_0x44[courseIndex].everPlayed_0x02 == 0) {
-                    var_firstRunOfCourse_8c1bb8e0 = 1;
-                    var_progress_8c1ba1cc.courses_0x44[courseIndex].everPlayed_0x02 = 1;
-                } else {
+                if (var_progress_8c1ba1cc.courses_0x44[var_menuState_8c1bc7a8.courseId_0x50 / 3].everPlayed_0x02) {
                     var_firstRunOfCourse_8c1bb8e0 = 0;
+                } else {
+                    var_firstRunOfCourse_8c1bb8e0 = 1;
+                    var_progress_8c1ba1cc.courses_0x44[var_menuState_8c1bc7a8.courseId_0x50 / 3].everPlayed_0x02 = 1;
                 }
 
                 var_eventCount_8c1bb8e8 = 0;
@@ -1192,8 +1192,8 @@ STATIC void courseConfirmMenuTask_8c0181b6(Task * task, void *state)
                 /* Snapshot the progress flag words; retiring from the pause
                    menu restores them. */
                 for (i = 0; i < 5; i++) {
-                    var_eventFlagsSnapshot_8c1ba2b8[i] = ((int*)(&var_progress_8c1ba1cc.eventProgressFlags_0x04))[i];
-                    var_profileFlagsSnapshot_8c1ba2cc[i] = ((int*)(&var_progress_8c1ba1cc.eventProgressFlags_0x04))[i + 5];
+                    var_eventFlagsSnapshot_8c1ba2b8[i] = var_progress_8c1ba1cc.eventProgressFlags_0x04[i];
+                    var_profileFlagsSnapshot_8c1ba2cc[i] = var_progress_8c1ba1cc.profileProgressFlags_0x18[i];
                 }
 
                 var_menuState_8c1bc7a8.courseId_0x50 += 
