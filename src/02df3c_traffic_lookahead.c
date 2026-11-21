@@ -81,14 +81,17 @@ void TrafficLookaheadInit_8c02df3c(TrafficEntry *entry)
 void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float lookahead)
 {
     float cacheDist = entry->lookaheadCacheLen_0x4ec;
-    float *out = (float *)entry->lookaheadPoints_0x49c;
+    float *out;
     float remain;
     float px, pz;
 
     if (cacheDist < REFILL_RANGE) {
-        float *src = (float *)entry->lookaheadPoints_0x49c + 2;
+        float *src;
         PathRecord *cursor;
         float dist;
+
+        out = (float *)entry->lookaheadPoints_0x49c;
+        src = out + 2;
 
         for (remain = cacheDist; remain > 0.0f; remain -= SAMPLE_STEP) {
             *out++ = *src++;
