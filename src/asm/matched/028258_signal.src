@@ -1,0 +1,1033 @@
+; 8c028258
+          .IMPORT     _var_busState_8c1bb9d0
+          .IMPORT     _njSqrt
+          .IMPORT     _RenderQueueDraw2_8c022420
+          .IMPORT     _var_busSimpleLightDir_8c227db8
+          .IMPORT     _njCnkSetSimpleLight
+          .IMPORT     _var_runState_8c2285c4
+          .IMPORT     _RenderQueueDraw_8c0223ea
+          .IMPORT     _TaskRunGroup_8c014b42
+          .IMPORT     _var_activeGroundGrid_8c2264d4
+          .IMPORT     _var_groundQueryPoint_8c1bc460
+          .IMPORT     _GroundQueryFindPolygon_8c020914
+          .IMPORT     _GroundProbeInterpolateHeight_8c020f7e
+          .IMPORT     _syMalloc
+          .IMPORT     _TrafficMarkSignalIdsInUse_8c026dcc
+          .IMPORT     _TaskInitGroup_8c014a9c
+          .IMPORT     _var_routeModels_8c1bc3ec
+          .IMPORT     _TaskInstall_8c014ae8
+          .IMPORT     __quick_odd_mvn
+          .IMPORT     _njUnitMatrix
+          .IMPORT     _njTranslate
+          .IMPORT     _njRotateY
+          .IMPORT     _var_tasks_8c1ba5e8
+          .IMPORT     _syFree
+          .IMPORT     _TaskUninstallGroup_8c014ab4
+          .IMPORT     _var_currentCourse_8c1bb868
+          .IMPORT     _BusDrawSignal_8c0281ac
+          .IMPORT     _BusDrawSignalAttachment_8c028206
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _headTask_8c028258
+          .AENDI
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _attachmentTask_8c02833c
+          .AENDI
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _setLightCallback_8c0283d4
+          .AENDI
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _execGroupTask_8c0283e8
+          .AENDI
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _snapPointToGround_8c02840c
+          .AENDI
+          .EXPORT     _SignalInit_8c02845a
+          .EXPORT     _SignalGet_8c0288b2
+          .EXPORT     _SignalFree_8c0288be
+          .EXPORT     _SignalGetFrame_8c028900
+          .EXPORT     _SignalClearPedCrossing_8c02890c
+          .EXPORT     _SignalClearCrossingOccupied_8c028958
+          .EXPORT     _SignalMarkPedCrossing_8c02897a
+          .EXPORT     _SignalMarkCrossingOccupied_8c028984
+          .EXPORT     _SignalIsCrossingOccupied_8c02898e
+          .EXPORT     _SignalIsPedCrossing_8c028998
+          .EXPORT     _var_trafficSignalTasks_8c227e20 ; 0129cc_game
+          .EXPORT     _var_trafficSignalFrames_8c227e24 ; 0129cc_game
+                                                        ; 026710_traffic
+                                                        ; 0289ac_objects
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _var_trafficSignalStates_8c227e28
+          .EXPORT     _var_crossingFlags_8c227e2c
+          .AENDI
+          .SECTION     P, CODE, ALIGN=4
+_headTask_8c028258:
+          MOV.L       R14,@-R15
+          MOV         R5,R14
+          FMOV.S      FR15,@-R15
+          FMOV.S      FR14,@-R15
+          FMOV.S      FR13,@-R15
+          FMOV.S      FR12,@-R15
+          STS.L       PR,@-R15
+          MOV.L       @(H'4,R14),R3
+          ADD         #H'1,R3
+          MOV.L       R3,@(H'4,R14)
+          MOV.L       @(H'c,R14),R2
+          MOV.L       @(H'8,R14),R0
+          SHLL2       R2
+          MOV.L       @(R0,R2),R1
+          CMP/GE      R1,R3
+          BF/S        LAB_8c028298
+          MOV         #H'0,R4
+          MOV         #H'2,R3
+          MOV.L       R4,@(H'4,R14)
+          MOV.L       @(H'c,R14),R2
+          ADD         #H'1,R2
+          MOV         R2,R1
+          CMP/GT      R3,R1
+          MOV.L       R2,@(H'c,R14)
+          BF          LAB_8c02828c
+          MOV.L       R4,@(H'c,R14)
+LAB_8c02828c:
+          MOV.L       LP_GEN_42300+10,R2
+          MOV.L       @R14,R3
+          MOV.L       @(H'c,R14),R1
+          MOV.L       @R2,R0
+          SHLL2       R3
+          MOV.L       R1,@(R0,R3)
+LAB_8c028298:
+          MOV.W       LP_GEN_42300,R0
+          FLDI0       FR3
+          MOV.L       R4,@(R0,R14)
+          ADD         #-H'4,R0
+          MOV.L       R4,@(R0,R14)
+          MOV.W       LP_GEN_42300+2,R0
+          MOV.L       LP_GEN_42300+14,R4
+          FMOV.S      @(R0,R4),FR15
+          ADD         #H'8,R0
+          FMOV.S      @(R0,R4),FR14
+          MOV         #H'1c,R0
+          FMOV.S      @(R0,R14),FR2
+          FCMP/EQ     FR3,FR2
+          BT          LAB_8c0282ee
+          FMOV.S      @(R0,R14),FR2
+          MOV         #H'24,R0
+          FMOV        FR15,FR13
+          FSUB        FR2,FR13
+          FMOV.S      @(R0,R14),FR2
+          FMOV        FR14,FR12
+          FSUB        FR2,FR12
+          MOV.L       LP_GEN_42300+18,R3
+          FMOV        FR13,FR0
+          FMOV        FR12,FR2
+          FMUL        FR12,FR2
+          FMAC        FR0,FR13,FR2
+          JSR         @R3
+          FMOV        FR2,FR4
+          MOVA        LP_GEN_42300+22,R0
+          FMOV        FR0,FR4
+          FMOV.S      @R0,FR3
+          FCMP/GT     FR4,FR3
+          BF          LAB_8c0282ee
+          MOV.L       LP_GEN_42300+26,R5
+          MOV         R14,R7
+          MOV.L       LP_GEN_42300+30,R2
+          ADD         #H'34,R7
+          MOV         R14,R6
+          JSR         @R2
+          MOV         #H'0,R4
+          MOV.W       LP_GEN_42300+4,R0
+          MOV         #H'1,R3
+          MOV.L       R3,@(R0,R14)
+LAB_8c0282ee:
+          MOV         #H'28,R0
+          FLDI0       FR3
+          FMOV.S      @(R0,R14),FR2
+          FCMP/EQ     FR3,FR2
+          BT          LAB_8c02832e
+          FMOV.S      @(R0,R14),FR2
+          MOV         #H'30,R0
+          MOV.L       LP_GEN_42300+18,R3
+          FSUB        FR2,FR15
+          FMOV.S      @(R0,R14),FR2
+          FSUB        FR2,FR14
+          FMOV        FR15,FR0
+          FMOV        FR14,FR2
+          FMUL        FR14,FR2
+          FMAC        FR0,FR15,FR2
+          JSR         @R3
+          FMOV        FR2,FR4
+          MOVA        LP_GEN_42300+22,R0
+          FMOV        FR0,FR4
+          FMOV.S      @R0,FR3
+          FCMP/GT     FR4,FR3
+          BF          LAB_8c02832e
+          MOV.L       LP_GEN_42300+26,R5
+          MOV         R14,R7
+          MOV.L       LP_GEN_42300+30,R2
+          ADD         #H'74,R7
+          MOV         R14,R6
+          JSR         @R2
+          MOV         #H'0,R4
+          MOV.W       LP_GEN_42300,R0
+          MOV         #H'1,R3
+          MOV.L       R3,@(R0,R14)
+LAB_8c02832e:
+          LDS.L       @R15+,PR
+          FMOV.S      @R15+,FR12
+          FMOV.S      @R15+,FR13
+          FMOV.S      @R15+,FR14
+          FMOV.S      @R15+,FR15
+          RTS
+          MOV.L       @R15+,R14
+_attachmentTask_8c02833c:
+          MOV.W       LP_GEN_42300+6,R0
+          MOV.L       R14,@-R15
+          MOV         R5,R14
+          MOV.L       R13,@-R15
+          MOV         #H'0,R5
+          STS.L       PR,@-R15
+          MOV.L       @(R0,R14),R13
+          MOV.L       @(H'c,R13),R3
+          TST         R3,R3
+          BF/S        LAB_8c028388
+          MOV         #H'1,R4
+          MOV.L       @(H'4,R14),R2
+          MOV.L       @(H'4,R13),R3
+          CMP/GE      R3,R2
+          BT          LAB_8c02835e
+          BRA         LAB_8c02838a
+          MOV.L       R5,@(H'c,R14)
+LAB_8c02835e:
+          MOV.W       LP_GEN_42300+4,R0
+          MOV.L       R4,@(H'c,R14)
+          BRA         LAB_8c02838e
+          MOV.L       R4,@(R0,R14)
+LP_GEN_42300:
+          .DATA.W H'00CC ; H'8C028366
+          .DATA.W H'02FC ; H'8C028368
+          .DATA.W H'00C8 ; H'8C02836A
+          .DATA.W H'00D0 ; H'8C02836C
+          .RES.W 1 ; H'8C02836E
+          .DATA.L _var_trafficSignalFrames_8c227e24 ; H'8C028370
+          .DATA.L _var_busState_8c1bb9d0 ; H'8C028374
+          .DATA.L _njSqrt ; H'8C028378
+          .DATA.L H'43480000 ; H'8C02837C
+          .DATA.L _BusDrawSignal_8c0281ac ; H'8C028380
+          .DATA.L _RenderQueueDraw2_8c022420 ; H'8C028384
+LAB_8c028388:
+          MOV.L       R4,@(H'c,R14)
+LAB_8c02838a:
+          MOV.W       LP_GEN_65253,R0
+          MOV.L       R5,@(R0,R14)
+LAB_8c02838e:
+          MOV.L       LP_GEN_65253+6,R2
+          MOV.L       @R14,R3
+          MOV.L       @(H'c,R14),R1
+          MOV.L       @R2,R0
+          SHLL2       R3
+          MOV.L       R1,@(R0,R3)
+          MOV.W       LP_GEN_65253,R0
+          MOV.L       @(R0,R13),R3
+          TST         R3,R3
+          BT          LAB_8c0283b0
+          MOV.L       LP_GEN_65253+10,R5
+          MOV         R13,R7
+          MOV.L       LP_GEN_65253+14,R3
+          ADD         #H'34,R7
+          MOV         R14,R6
+          JSR         @R3
+          MOV         #H'0,R4
+LAB_8c0283b0:
+          MOV.W       LP_GEN_65253+2,R0
+          MOV.L       @(R0,R13),R2
+          TST         R2,R2
+          BT          LAB_8c0283cc
+          LDS.L       @R15+,PR
+          MOV         R13,R7
+          MOV.L       LP_GEN_65253+14,R3
+          MOV.L       LP_GEN_65253+10,R5
+          ADD         #H'74,R7
+          MOV.L       @R15+,R13
+          MOV         R14,R6
+          MOV         #H'0,R4
+          JMP         @R3
+          MOV.L       @R15+,R14
+LAB_8c0283cc:
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_setLightCallback_8c0283d4:
+          MOV.L       R14,@-R15
+          MOV         #H'8,R0
+          MOV.L       LP_GEN_65253+18,R14
+          MOV.L       LP_GEN_65253+22,R3
+          FMOV.S      @(R0,R14),FR6
+          MOV         #H'4,R0
+          FMOV.S      @R14,FR4
+          FMOV.S      @(R0,R14),FR5
+          JMP         @R3
+          MOV.L       @R15+,R14
+_execGroupTask_8c0283e8:
+          MOV.L       LP_GEN_65253+26,R2
+          STS.L       PR,@-R15
+          MOV.L       @R2,R3
+          TST         R3,R3
+          BT          LAB_8c028406
+          MOV.L       LP_GEN_65253+34,R3
+          MOV         #H'0,R6
+          MOV.L       LP_GEN_65253+30,R5
+          JSR         @R3
+          MOV         R6,R4
+          MOV.L       LP_GEN_65253+38,R2
+          MOV.L       LP_GEN_65253+42,R3
+          MOV.L       @R2,R4
+          JMP         @R3
+          LDS.L       @R15+,PR
+LAB_8c028406:
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_snapPointToGround_8c02840c:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-H'10,R15
+          MOV.L       LP_GEN_65253+46,R1
+          MOV.L       LP_GEN_65253+50,R0
+          MOV.L       @R1,R3
+          MOV.L       LP_GEN_65253+54,R14
+          MOV.L       R3,@R0
+          MOV         #H'8,R0
+          FMOV.S      @(R0,R14),FR6
+          MOV         #H'4,R0
+          MOV.L       LP_GEN_65253+58,R3
+          FMOV.S      @R14,FR4
+          FMOV.S      @(R0,R14),FR5
+          JSR         @R3
+          MOV         R15,R4
+          MOV.L       @(H'c,R15),R2
+          TST         R2,R2
+          BF          LAB_8c02844a
+          MOV.L       LP_GEN_65253+62,R2
+          MOV         #H'8,R0
+          MOV.L       LP_GEN_65253+50,R1
+          MOV.L       @R2,R3
+          MOV.L       R3,@R1
+          FMOV.S      @(R0,R14),FR6
+          MOV         #H'4,R0
+          MOV.L       LP_GEN_65253+58,R3
+          FMOV.S      @R14,FR4
+          FMOV.S      @(R0,R14),FR5
+          JSR         @R3
+          MOV         R15,R4
+LAB_8c02844a:
+          MOV.L       LP_GEN_65253+66,R2
+          MOV.L       LP_GEN_65253+54,R5
+          JSR         @R2
+          MOV         R15,R4
+          ADD         #H'10,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_SignalInit_8c02845a:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          MOV.L       R9,@-R15
+          MOV.L       R8,@-R15
+          FMOV.S      FR15,@-R15
+          FMOV.S      FR14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-H'c,R15
+          MOV.L       LP_GEN_65253+70,R3
+          MOV         #H'0,R11
+          MOV.L       @R3,R4
+          BRA         LAB_8c0284ce
+          MOV         R11,R14
+LP_GEN_65253:
+          .DATA.W H'00C8 ; H'8C02847A
+          .DATA.W H'00CC ; H'8C02847C
+          .RES.W 1 ; H'8C02847E
+          .DATA.L _var_trafficSignalFrames_8c227e24 ; H'8C028480
+          .DATA.L _BusDrawSignalAttachment_8c028206 ; H'8C028484
+          .DATA.L _RenderQueueDraw2_8c022420 ; H'8C028488
+          .DATA.L _var_busSimpleLightDir_8c227db8 ; H'8C02848C
+          .DATA.L _njCnkSetSimpleLight ; H'8C028490
+          .DATA.L _var_runState_8c2285c4 ; H'8C028494
+          .DATA.L _setLightCallback_8c0283d4 ; H'8C028498
+          .DATA.L _RenderQueueDraw_8c0223ea ; H'8C02849C
+          .DATA.L _var_trafficSignalTasks_8c227e20 ; H'8C0284A0
+          .DATA.L _TaskRunGroup_8c014b42 ; H'8C0284A4
+          .DATA.L _var_currentCourse_8c1bb868+H'28 ; H'8C0284A8 (atariHum_0x28)
+          .DATA.L _var_activeGroundGrid_8c2264d4 ; H'8C0284AC
+          .DATA.L _var_groundQueryPoint_8c1bc460 ; H'8C0284B0
+          .DATA.L _GroundQueryFindPolygon_8c020914 ; H'8C0284B4
+          .DATA.L _var_currentCourse_8c1bb868+H'4 ; H'8C0284B8 (atariBus_0x04)
+          .DATA.L _GroundProbeInterpolateHeight_8c020f7e ; H'8C0284BC
+          .DATA.L _var_currentCourse_8c1bb868+H'38 ; H'8C0284C0 (macSignal_0x38)
+LAB_8c0284c4:
+          MOV.L       @(H'4,R4),R3
+          CMP/GE      R3,R14
+          BT          LAB_8c0284cc
+          MOV.L       @(H'4,R4),R14
+LAB_8c0284cc:
+          ADD         #H'38,R4
+LAB_8c0284ce:
+          MOV.L       @R4,R3
+          TST         R3,R3
+          BF          LAB_8c0284c4
+          MOV         R14,R4
+          ADD         #H'1,R4
+          MOV.L       LP_GEN_52240+2,R10
+          SHLL2       R4
+          MOV.L       LP_GEN_52240+6,R12
+          JSR         @R10
+          MOV.L       R4,@(H'8,R15)
+          MOV.L       R0,@R12
+          JSR         @R10
+          MOV.L       @(H'8,R15),R4
+          MOV.L       LP_GEN_52240+10,R3
+          MOV.L       LP_GEN_52240+14,R2
+          MOV.L       R0,@R3
+          JSR         @R2
+          MOV         R14,R4
+          MOV.L       LP_GEN_52240+18,R3
+          MOV         #H'1,R8
+          BRA         LAB_8c02850a
+          MOV.L       @R3,R4
+LAB_8c0284fa:
+          MOV.L       @R4,R0
+          CMP/EQ      #H'1,R0
+          BT          LAB_8c028508
+          MOV.L       @(H'8,R4),R2
+          MOV.L       @R12,R0
+          SHLL2       R2
+          MOV.L       R8,@(R0,R2)
+LAB_8c028508:
+          ADD         #H'38,R4
+LAB_8c02850a:
+          MOV.L       @R4,R3
+          TST         R3,R3
+          BF          LAB_8c0284fa
+          CMP/PL      R14
+          MOV         R11,R5
+          MOV         R11,R13
+          BF/S        LAB_8c02852c
+          MOV         R11,R4
+LAB_8c02851a:
+          MOV.L       @R12,R0
+          MOV.L       @(R0,R4),R2
+          TST         R2,R2
+          BT/S        LAB_8c028526
+          ADD         #H'1,R5
+          ADD         #H'1,R13
+LAB_8c028526:
+          CMP/GE      R14,R5
+          BF/S        LAB_8c02851a
+          ADD         #H'4,R4
+LAB_8c02852c:
+          TST         R13,R13
+          BF          LAB_8c028534
+          BRA         LAB_8c02889a
+          NOP
+LAB_8c028534:
+          MOV         R13,R4
+          ADD         #H'1,R4
+          SHLL2       R4
+          MOV.L       LP_GEN_52240+22,R9
+          SHLL2       R4
+          JSR         @R10
+          SHLL        R4
+          MOV.L       LP_GEN_52240+26,R3
+          MOV         R13,R5
+          MOV.L       R0,@R9
+          JSR         @R3
+          MOV         R0,R4
+          MOVA        LP_GEN_52240+30,R0
+          MOV.L       LP_GEN_52240+42,R13
+          FMOV.S      @R0,FR14
+          MOVA        LP_GEN_52240+34,R0
+          MOV.L       LP_GEN_52240+18,R3
+          FMOV.S      @R0,FR15
+          MOV.L       LP_GEN_52240+38,R10
+          BRA         LAB_8c02874a
+          MOV.L       @R3,R14
+LP_GEN_52240:
+          .RES.W 1 ; H'8C02855E
+          .DATA.L _syMalloc ; H'8C028560
+          .DATA.L _var_trafficSignalFrames_8c227e24 ; H'8C028564
+          .DATA.L _var_trafficSignalStates_8c227e28 ; H'8C028568
+          .DATA.L _TrafficMarkSignalIdsInUse_8c026dcc ; H'8C02856C
+          .DATA.L _var_currentCourse_8c1bb868+H'38 ; H'8C028570 (macSignal_0x38)
+          .DATA.L _var_trafficSignalTasks_8c227e20 ; H'8C028574
+          .DATA.L _TaskInitGroup_8c014a9c ; H'8C028578
+          .DATA.L H'43B40000 ; H'8C02857C
+          .DATA.L H'47800000 ; H'8C028580
+          .DATA.L _var_routeModels_8c1bc3ec ; H'8C028584
+          .DATA.L _var_groundQueryPoint_8c1bc460 ; H'8C028588
+LAB_8c02858c:
+          MOV.L       @(H'4,R14),R1
+          MOV.L       @R12,R0
+          SHLL2       R1
+          MOV.L       @(R0,R1),R3
+          TST         R3,R3
+          BF          LAB_8c02859c
+          BRA         LAB_8c028748
+          NOP
+LAB_8c02859c:
+          MOV.L       @R14,R0
+          CMP/EQ      #H'1,R0
+          BT          LAB_8c0285a6
+          BRA         LAB_8c028748
+          NOP
+LAB_8c0285a6:
+          MOV.W       LP_GEN_92174,R2
+          MOV.L       LP_GEN_92174+8,R5
+          MOV.L       R2,@-R15
+          MOV         R15,R6
+          MOV         R15,R7
+          MOV.L       LP_GEN_92174+12,R3
+          ADD         #H'4,R7
+          ADD         #H'8,R6
+          JSR         @R3
+          MOV.L       @R9,R4
+          ADD         #H'4,R15
+          MOV.L       @(H'4,R14),R3
+          MOV.L       @R15,R2
+          MOV.L       R3,@R2
+          MOV.L       @(H'8,R14),R3
+          MOV.L       @R15,R2
+          MOV.L       R3,@(H'4,R2)
+          MOV         R14,R3
+          MOV.L       @R15,R2
+          ADD         #H'2c,R3
+          MOV.L       R3,@(H'8,R2)
+          MOV         R14,R2
+          MOV.L       @R15,R1
+          ADD         #H'10,R2
+          MOV.L       LP_GEN_92174+16,R3
+          ADD         #H'1c,R1
+          JSR         @R3
+          MOV         #H'c,R0
+          MOV.L       @R15,R1
+          MOV         R14,R2
+          MOV.L       LP_GEN_92174+16,R3
+          ADD         #H'20,R2
+          ADD         #H'28,R1
+          JSR         @R3
+          MOV         #H'c,R0
+          MOV.L       @R10,R3
+          MOV.W       LP_GEN_92174+2,R0
+          MOV.L       @R3,R1
+          MOV.L       @R15,R2
+          FLDI0       FR3
+          MOV.L       R1,@(R0,R2)
+          MOV.L       @R10,R2
+          MOV.W       LP_GEN_92174+4,R0
+          MOV.L       @(H'4,R2),R1
+          MOV.L       @R15,R3
+          MOV.L       R1,@(R0,R3)
+          MOV.L       @R15,R3
+          MOV.W       LP_GEN_92174+4,R0
+          MOV         R3,R2
+          MOV.L       @(R0,R2),R1
+          MOV.W       LP_GEN_92174+4,R0
+          MOV.L       @(H'2c,R1),R2
+          MOV.L       R2,@(H'10,R3)
+          MOV.L       @R15,R3
+          MOV         R3,R2
+          MOV.L       @(R0,R2),R1
+          MOV.W       LP_GEN_92174+4,R0
+          MOV.L       @(H'2c,R1),R2
+          MOV.L       @(H'30,R2),R2
+          MOV.L       R2,@(H'14,R3)
+          MOV.L       @R15,R3
+          MOV         R3,R2
+          MOV.L       @(R0,R2),R1
+          MOV.L       @(H'2c,R1),R2
+          MOV.L       @(H'30,R2),R2
+          MOV.L       @(H'30,R2),R1
+          MOV.L       R1,@(H'18,R3)
+          MOV         #H'10,R0
+          FMOV.S      @(R0,R14),FR2
+          FCMP/EQ     FR3,FR2
+          BT          LAB_8c028676
+          MOV.L       LP_GEN_92174+16,R3
+          MOV         R14,R2
+          MOV         R13,R1
+          ADD         #H'10,R2
+          JSR         @R3
+          MOV         #H'c,R0
+          BSR         _snapPointToGround_8c02840c
+          NOP
+          MOV.L       LP_GEN_92174+20,R3
+          MOV.L       @R15,R4
+          JSR         @R3
+          ADD         #H'34,R4
+          MOV         #H'8,R0
+          MOV.L       @R15,R4
+          FMOV.S      @(R0,R13),FR6
+          MOV         #H'4,R0
+          MOV.L       LP_GEN_92174+24,R3
+          FMOV.S      @(R0,R13),FR5
+          FMOV.S      @R13,FR4
+          JSR         @R3
+          ADD         #H'34,R4
+          MOV.L       @(H'c,R14),R2
+          MOV.L       LP_GEN_92174+28,R3
+          LDS         R2,FPUL
+          MOV.L       @R15,R4
+          FLOAT       FPUL,FR3
+          FMOV        FR3,FR2
+          FMUL        FR15,FR2
+          FDIV        FR14,FR2
+          FTRC        FR2,FPUL
+          STS         FPUL,R5
+          JSR         @R3
+          ADD         #H'34,R4
+LAB_8c028676:
+          MOV         #H'20,R0
+          FLDI0       FR3
+          FMOV.S      @(R0,R14),FR2
+          FCMP/EQ     FR3,FR2
+          BT          LAB_8c0286c2
+          MOV.L       LP_GEN_92174+16,R3
+          MOV         R14,R2
+          MOV         R13,R1
+          ADD         #H'20,R2
+          JSR         @R3
+          MOV         #H'c,R0
+          BSR         _snapPointToGround_8c02840c
+          NOP
+          MOV.L       LP_GEN_92174+20,R3
+          MOV.L       @R15,R4
+          JSR         @R3
+          ADD         #H'74,R4
+          MOV         #H'8,R0
+          MOV.L       @R15,R4
+          FMOV.S      @(R0,R13),FR6
+          MOV         #H'4,R0
+          MOV.L       LP_GEN_92174+24,R3
+          FMOV.S      @(R0,R13),FR5
+          FMOV.S      @R13,FR4
+          JSR         @R3
+          ADD         #H'74,R4
+          MOV.L       @(H'1c,R14),R2
+          MOV.L       LP_GEN_92174+28,R3
+          LDS         R2,FPUL
+          MOV.L       @R15,R4
+          FLOAT       FPUL,FR3
+          FMOV        FR3,FR2
+          FMUL        FR15,FR2
+          FDIV        FR14,FR2
+          FTRC        FR2,FPUL
+          STS         FPUL,R5
+          JSR         @R3
+          ADD         #H'74,R4
+LAB_8c0286c2:
+          MOV.L       @R15,R2
+          BRA         LAB_8c028706
+          MOV.L       R11,@(H'c,R2)
+LP_GEN_92174:
+          .DATA.W H'00D4 ; H'8C0286C8
+          .DATA.W H'00B4 ; H'8C0286CA
+          .DATA.W H'00B8 ; H'8C0286CC
+          .RES.W 1 ; H'8C0286CE
+          .DATA.L _headTask_8c028258 ; H'8C0286D0
+          .DATA.L _TaskInstall_8c014ae8 ; H'8C0286D4
+          .DATA.L __quick_odd_mvn ; H'8C0286D8
+          .DATA.L _njUnitMatrix ; H'8C0286DC
+          .DATA.L _njTranslate ; H'8C0286E0
+          .DATA.L _njRotateY ; H'8C0286E4
+LAB_8c0286e8:
+          MOV.L       @R15,R2
+          MOV         R2,R3
+          MOV.L       @(H'c,R3),R1
+          MOV         R14,R3
+          ADD         #H'2c,R3
+          SHLL2       R1
+          MOV.L       @(H'4,R2),R0
+          ADD         R3,R1
+          MOV.L       @R1,R3
+          SUB         R3,R0
+          MOV.L       R0,@(H'4,R2)
+          MOV.L       @R15,R2
+          MOV.L       @(H'c,R2),R3
+          ADD         #H'1,R3
+          MOV.L       R3,@(H'c,R2)
+LAB_8c028706:
+          MOV.L       @R15,R2
+          MOV         R2,R3
+          MOV.L       @(H'c,R3),R1
+          MOV         R14,R3
+          ADD         #H'2c,R3
+          SHLL2       R1
+          MOV.L       @(H'4,R2),R2
+          ADD         R3,R1
+          MOV.L       @R1,R0
+          CMP/GE      R0,R2
+          BT          LAB_8c0286e8
+          MOV.L       @R15,R1
+          MOV.W       LP_GEN_58642,R0
+          MOV         R1,R2
+          MOV         R1,R3
+          MOV.L       R11,@(R0,R2)
+          ADD         #-H'4,R0
+          MOV.L       R11,@(R0,R3)
+          ADD         #-H'4,R0
+          MOV.L       R11,@(R0,R1)
+          MOV.L       @R15,R3
+          MOV.L       @R12,R0
+          MOV.L       @R3,R2
+          MOV.L       @(H'c,R3),R3
+          SHLL2       R2
+          MOV.L       R3,@(R0,R2)
+          MOV.L       @R15,R2
+          MOV.L       @R15,R1
+          MOV.L       @R2,R3
+          MOV.L       LP_GEN_58642+14,R2
+          SHLL2       R3
+          MOV.L       @R2,R0
+          MOV.L       R1,@(R0,R3)
+LAB_8c028748:
+          ADD         #H'38,R14
+LAB_8c02874a:
+          MOV.L       @R14,R3
+          TST         R3,R3
+          BT          LAB_8c028754
+          BRA         LAB_8c02858c
+          NOP
+LAB_8c028754:
+          MOV.L       LP_GEN_58642+18,R3
+          BRA         LAB_8c02887a
+          MOV.L       @R3,R14
+LAB_8c02875a:
+          MOV.L       @(H'4,R14),R1
+          MOV.L       @R12,R0
+          SHLL2       R1
+          MOV.L       @(R0,R1),R3
+          TST         R3,R3
+          BF          LAB_8c02876a
+          BRA         LAB_8c028878
+          NOP
+LAB_8c02876a:
+          MOV.L       @R14,R0
+          CMP/EQ      #H'1,R0
+          BF          LAB_8c028774
+          BRA         LAB_8c028878
+          NOP
+LAB_8c028774:
+          MOV.W       LP_GEN_58642+2,R2
+          MOV.L       LP_GEN_58642+22,R5
+          MOV.L       R2,@-R15
+          MOV         R15,R6
+          MOV         R15,R7
+          MOV.L       LP_GEN_58642+26,R3
+          ADD         #H'4,R7
+          ADD         #H'8,R6
+          JSR         @R3
+          MOV.L       @R9,R4
+          ADD         #H'4,R15
+          BRA         LAB_8c0287b0
+          MOV.L       @R9,R4
+LAB_8c02878e:
+          MOV.L       @R4,R0
+          CMP/EQ      #-H'1,R0
+          BT          LAB_8c0287ae
+          MOV.L       @(H'4,R15),R2
+          CMP/EQ      R2,R4
+          BT          LAB_8c0287ae
+          MOV.L       @(H'4,R4),R13
+          MOV.L       @(H'8,R14),R2
+          MOV.L       @R13,R3
+          CMP/EQ      R2,R3
+          BF          LAB_8c0287ae
+          MOV.W       LP_GEN_58642+4,R3
+          MOV.L       @R15,R0
+          ADD         R0,R3
+          BRA         LAB_8c0287b6
+          MOV.L       R13,@R3
+LAB_8c0287ae:
+          ADD         #H'20,R4
+LAB_8c0287b0:
+          MOV.L       @R4,R3
+          TST         R3,R3
+          BF          LAB_8c02878e
+LAB_8c0287b6:
+          MOV.L       @(H'4,R14),R2
+          MOV.L       @R15,R3
+          MOV.L       R2,@R3
+          MOV.L       @(H'2c,R14),R2
+          MOV.L       @R15,R3
+          MOV.L       R2,@(H'4,R3)
+          MOV.L       @R14,R0
+          CMP/EQ      #H'2,R0
+          BT/S        LAB_8c0287d6
+          MOV.L       @R10,R4
+          CMP/EQ      #H'3,R0
+          BT          LAB_8c028810
+          CMP/EQ      #H'4,R0
+          BT          LAB_8c02882c
+          BRA         LAB_8c028846
+          NOP
+LAB_8c0287d6:
+          MOV.W       LP_GEN_58642+6,R0
+          MOV.L       @(H'8,R4),R2
+          MOV.L       @R15,R3
+          MOV.L       R2,@(R0,R3)
+          MOV.L       @R10,R2
+          MOV.W       LP_GEN_58642+8,R0
+          ADD         #H'8,R2
+          MOV.L       @R15,R3
+          MOV.L       @(H'4,R2),R1
+          MOV.L       R1,@(R0,R3)
+          MOV.W       LP_GEN_58642+10,R0
+          MOV.L       @R15,R3
+          BRA         LAB_8c028844
+          NOP
+LP_GEN_58642:
+          .DATA.W H'00C4 ; H'8C0287F2
+          .DATA.W H'00D4 ; H'8C0287F4
+          .DATA.W H'00D0 ; H'8C0287F6
+          .DATA.W H'00B4 ; H'8C0287F8
+          .DATA.W H'00B8 ; H'8C0287FA
+          .DATA.W H'00BC ; H'8C0287FC
+          .RES.W 1 ; H'8C0287FE
+          .DATA.L _var_trafficSignalStates_8c227e28 ; H'8C028800
+          .DATA.L _var_currentCourse_8c1bb868+H'38 ; H'8C028804 (macSignal_0x38)
+          .DATA.L _attachmentTask_8c02833c ; H'8C028808
+          .DATA.L _TaskInstall_8c014ae8 ; H'8C02880C
+LAB_8c028810:
+          MOV.W       LP_GEN_38963,R0
+          MOV.L       @(H'10,R4),R3
+          MOV.L       @R15,R1
+          MOV.L       R3,@(R0,R1)
+          MOV.L       @R10,R3
+          MOV.W       LP_GEN_38963+2,R0
+          ADD         #H'10,R3
+          MOV.L       @R15,R2
+          MOV.L       @(H'4,R3),R1
+          MOV.L       R1,@(R0,R2)
+          MOV.W       LP_GEN_38963+4,R0
+          MOV.L       @R15,R3
+          BRA         LAB_8c028844
+          NOP
+LAB_8c02882c:
+          MOV.W       LP_GEN_38963,R0
+          MOV.L       @(H'18,R4),R3
+          MOV.L       @R15,R1
+          MOV.L       R3,@(R0,R1)
+          MOV.L       @R10,R3
+          MOV.W       LP_GEN_38963+2,R0
+          ADD         #H'18,R3
+          MOV.L       @R15,R2
+          MOV.L       @(H'4,R3),R1
+          MOV.L       R1,@(R0,R2)
+          MOV.W       LP_GEN_38963+6,R0
+          MOV.L       @R15,R3
+LAB_8c028844:
+          MOV.L       R3,@(R0,R13)
+LAB_8c028846:
+          MOV.L       @R15,R1
+          MOV.W       LP_GEN_38963+2,R0
+          MOV         R1,R3
+          MOV.L       @(R0,R3),R2
+          MOV.L       @(H'2c,R2),R3
+          MOV.L       R3,@(H'10,R1)
+          MOV.L       @(H'c,R13),R2
+          TST         R2,R2
+          BF          LAB_8c028868
+          MOV.L       @R15,R2
+          MOV.L       @(H'4,R13),R3
+          MOV.L       @(H'4,R2),R1
+          CMP/GE      R3,R1
+          BT          LAB_8c028868
+          MOV.L       @R15,R0
+          BRA         LAB_8c02886c
+          MOV.L       R11,@(H'c,R0)
+LAB_8c028868:
+          MOV.L       @R15,R2
+          MOV.L       R8,@(H'c,R2)
+LAB_8c02886c:
+          MOV.L       @R15,R3
+          MOV.L       @R12,R0
+          MOV.L       @R3,R2
+          MOV.L       @(H'c,R3),R3
+          SHLL2       R2
+          MOV.L       R3,@(R0,R2)
+LAB_8c028878:
+          ADD         #H'38,R14
+LAB_8c02887a:
+          MOV.L       @R14,R2
+          TST         R2,R2
+          BT          LAB_8c028884
+          BRA         LAB_8c02875a
+          NOP
+LAB_8c028884:
+          MOV         #H'0,R3
+          MOV.L       LP_GEN_38963+14,R4
+          MOV.L       R3,@-R15
+          MOV.L       LP_GEN_38963+10,R5
+          MOV         R15,R7
+          MOV.L       LP_GEN_38963+18,R2
+          ADD         #H'4,R7
+          MOV         R15,R6
+          JSR         @R2
+          ADD         #H'8,R6
+          ADD         #H'4,R15
+LAB_8c02889a:
+          ADD         #H'c,R15
+          LDS.L       @R15+,PR
+          FMOV.S      @R15+,FR14
+          FMOV.S      @R15+,FR15
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_SignalGet_8c0288b2:
+          MOV.L       LP_GEN_38963+22,R2
+          MOV         R4,R0
+          SHLL2       R0
+          MOV.L       @R2,R3
+          RTS
+          MOV.L       @(R0,R3),R0
+_SignalFree_8c0288be:
+          MOV.L       R14,@-R15
+          MOV.L       LP_GEN_38963+30,R14
+          MOV.L       R13,@-R15
+          STS.L       PR,@-R15
+          MOV.L       @R14,R0
+          MOV.L       LP_GEN_38963+26,R13
+          CMP/EQ      #-H'1,R0
+          BT/S        LAB_8c0288de
+          MOV         R0,R4
+          MOV.L       LP_GEN_38963+34,R2
+          JSR         @R2
+          NOP
+          JSR         @R13
+          MOV.L       @R14,R4
+          MOV         #-H'1,R3
+          MOV.L       R3,@R14
+LAB_8c0288de:
+          MOV.L       LP_GEN_38963+38,R2
+          MOV.L       @R2,R0
+          CMP/EQ      #-H'1,R0
+          BT/S        LAB_8c0288f8
+          MOV         R0,R4
+          JSR         @R13
+          NOP
+          MOV.L       LP_GEN_38963+22,R2
+          JSR         @R13
+          MOV.L       @R2,R4
+          MOV.L       LP_GEN_38963+38,R1
+          MOV         #-H'1,R3
+          MOV.L       R3,@R1
+LAB_8c0288f8:
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_SignalGetFrame_8c028900:
+          MOV.L       LP_GEN_38963+38,R2
+          MOV         R4,R0
+          SHLL2       R0
+          MOV.L       @R2,R3
+          RTS
+          MOV.L       @(R0,R3),R0
+_SignalClearPedCrossing_8c02890c:
+          MOV.W       LP_GEN_38963+8,R6
+          MOV.L       LP_GEN_38963+42,R5
+          ADD         R5,R6
+          MOV         R5,R4
+          CMP/HS      R6,R4
+          BT/S        LAB_8c028926
+          MOV         #H'0,R5
+LAB_8c02891a:
+          MOV.L       R5,@R4
+          ADD         #H'4,R4
+          MOV.L       R5,@R4
+          ADD         #H'4,R4
+          CMP/HS      R6,R4
+          BF          LAB_8c02891a
+LAB_8c028926:
+          RTS
+          NOP
+LP_GEN_38963:
+          .DATA.W H'00B4 ; H'8C02892A
+          .DATA.W H'00B8 ; H'8C02892C
+          .DATA.W H'00C0 ; H'8C02892E
+          .DATA.W H'00C4 ; H'8C028930
+          .DATA.W H'0200 ; H'8C028932
+          .DATA.L _execGroupTask_8c0283e8 ; H'8C028934
+          .DATA.L _var_tasks_8c1ba5e8 ; H'8C028938
+          .DATA.L _TaskInstall_8c014ae8 ; H'8C02893C
+          .DATA.L _var_trafficSignalStates_8c227e28 ; H'8C028940
+          .DATA.L _syFree ; H'8C028944
+          .DATA.L _var_trafficSignalTasks_8c227e20 ; H'8C028948
+          .DATA.L _TaskUninstallGroup_8c014ab4 ; H'8C02894C
+          .DATA.L _var_trafficSignalFrames_8c227e24 ; H'8C028950
+          .DATA.L _var_crossingFlags_8c227e2c ; H'8C028954
+_SignalClearCrossingOccupied_8c028958:
+          MOV.L       LP_GEN_59214+2,R5
+          MOV.W       LP_GEN_59214,R7
+          ADD         R7,R5
+          MOV         R5,R6
+          ADD         R7,R6
+          MOV         R5,R4
+          CMP/HS      R6,R4
+          BT/S        LAB_8c028976
+          MOV         #H'0,R5
+LAB_8c02896a:
+          MOV.L       R5,@R4
+          ADD         #H'4,R4
+          MOV.L       R5,@R4
+          ADD         #H'4,R4
+          CMP/HS      R6,R4
+          BF          LAB_8c02896a
+LAB_8c028976:
+          RTS
+          NOP
+_SignalMarkPedCrossing_8c02897a:
+          MOV.L       LP_GEN_59214+2,R0
+          MOV         #H'1,R3
+          SHLL2       R4
+          RTS
+          MOV.L       R3,@(R0,R4)
+_SignalMarkCrossingOccupied_8c028984:
+          MOV.L       LP_GEN_59214+6,R0
+          MOV         #H'1,R3
+          SHLL2       R4
+          RTS
+          MOV.L       R3,@(R0,R4)
+_SignalIsCrossingOccupied_8c02898e:
+          MOV.L       LP_GEN_59214+6,R1
+          MOV         R4,R0
+          SHLL2       R0
+          RTS
+          MOV.L       @(R0,R1),R0
+_SignalIsPedCrossing_8c028998:
+          MOV.L       LP_GEN_59214+2,R1
+          MOV         R4,R0
+          SHLL2       R0
+          RTS
+          MOV.L       @(R0,R1),R0
+LP_GEN_59214:
+          .DATA.W H'0200 ; H'8C0289A2
+          .DATA.L _var_crossingFlags_8c227e2c ; H'8C0289A4
+          .DATA.L _var_crossingFlags_8c227e2c+H'200 ; H'8C0289A8
+
+          .SECTION    B,DATA,ALIGN=4
+_var_trafficSignalTasks_8c227e20:
+          .RES.B      4
+_var_trafficSignalFrames_8c227e24:
+          .RES.B      4
+_var_trafficSignalStates_8c227e28:
+          .RES.B      4
+_var_crossingFlags_8c227e2c:
+          .RES.B      1024

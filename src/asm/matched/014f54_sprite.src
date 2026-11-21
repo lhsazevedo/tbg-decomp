@@ -1,0 +1,127 @@
+; 8c014f54
+          .IMPORT     _njDrawSprite2D
+
+          .EXPORT     _SpriteDraw_8c014f54
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _drawSpriteLerp_8c014ff6
+          .AENDI
+
+          .SECTION    P,CODE,ALIGN=4
+_SpriteDraw_8c014f54:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          FMOV.S      FR15,@-R15
+          FMOV.S      FR14,@-R15
+          FMOV.S      FR13,@-R15
+          FMOV.S      FR12,@-R15
+          STS.L       PR,@-R15
+          ADD         #-H'20,R15
+          MOV.W       LP_GEN_55719+0,R3
+          FMOV        FR4,FR12
+          CMP/EQ      R3,R5
+          FMOV        FR5,FR13
+          BF/S        reads_title_dat_LAB_8c014f78
+          FMOV        FR6,FR15
+          BRA         LAB_8c014f86
+          MOV.L       @(8,R4),R13
+reads_title_dat_LAB_8c014f78:
+          MOV         R5,R13
+          MOV.L       @(8,R4),R6
+          SHLL2       R13
+          ADD         R6,R13
+          MOV.L       @R13,R13
+          SHLL2       R13
+          ADD         R6,R13
+LAB_8c014f86:
+          FLDI1       FR4
+          MOV         #H'c,R0
+          MOV.L       @R4,R3
+          MOV         #0,R14
+          MOV.L       LP_GEN_55719+4,R11
+          MOV.L       R3,@(H'18,R15)
+          MOV.L       @(4,R4),R2
+          MOV         #0,R4
+          MOV         R4,R12
+          MOV.L       R2,@(H'1c,R15)
+          MOV.L       R4,@(20,R15)
+          FMOV        FR4,@(R0,R15)
+          MOV         #H'10,R0
+          FMOV        FR4,@(R0,R15)
+          MOVA        LP_GEN_55719+8,R0
+          FMOV.S      @R0,FR14
+          BRA         LAB_8c014fd0
+          ADD         R13,R14
+LAB_8c014faa:
+          MOV         #4,R0
+          FMOV        FR12,FR2
+          FMOV.S      @(R0,R14),FR3
+          MOV         #H'8,R0
+          FMOV        FR15,FR4
+          MOV         #H'20,R6
+          FADD        FR3,FR2
+          FMOV.S      FR2,@R15
+          FMOV.S      @(R0,R14),FR3
+          MOV         #4,R0
+          FMOV        FR13,FR2
+          FADD        FR3,FR2
+          FMOV        FR2,@(R0,R15)
+          MOV.L       @R14,R5
+          JSR         @R11
+          MOV         R15,R4
+          FADD        FR14,FR15
+          ADD         #H'c,R14
+          ADD         #H'1,R12
+LAB_8c014fd0:
+          MOV         R12,R0
+          SHLL        R0
+          MOV         R12,R3
+          ADD         R3,R0
+          SHLL2       R0
+          MOV.L       @(R0,R13),R0
+          CMP/EQ      #-H'1,R0
+          BF          LAB_8c014faa
+          ADD         #H'20,R15
+          LDS.L       @R15+,PR
+          FMOV.S      @R15+,FR12
+          FMOV.S      @R15+,FR13
+          FMOV.S      @R15+,FR14
+          FMOV.S      @R15+,FR15
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_drawSpriteLerp_8c014ff6:
+          FMOV.S      FR15,@-R15
+          FMOV.S      FR14,@-R15
+          ADD         #-H'8,R15
+          LDS         R4,FPUL
+          FSUB        FR4,FR7
+          FSUB        FR5,FR8
+          MOV.L       R6,@R15
+          MOV.L       R7,@(4,R15)
+          FLOAT       FPUL,FR3
+          LDS         R5,FPUL
+          FMOV        FR7,FR10
+          MOV         R7,R5
+          MOV.L       @R15,R4
+          FLOAT       FPUL,FR2
+          FMOV        FR3,FR9
+          FDIV        FR3,FR10
+          FDIV        FR9,FR8
+          FMOV        FR2,FR0
+          FMOV        FR2,FR7
+          FMAC        FR0,FR10,FR4
+          FMAC        FR0,FR8,FR5
+          ADD         #H'8,R15
+          FMOV.S      @R15+,FR14
+          BRA         _SpriteDraw_8c014f54
+          FMOV.S      @R15+,FR15
+
+LP_GEN_55719:
+          .DATA.W H'07D0 ; LP_GEN_55719+0
+          .RES.W 1
+          .DATA.L _njDrawSprite2D
+          .DATA.L H'38D1B717
