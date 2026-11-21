@@ -131,7 +131,7 @@ void TrafficResolvePathBlocks_8c026710(TrafficEntry *entry, Uint16 *script)
 STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
 {
     TrafficEntry *e = entry;
-    Vehicle *v = &entry->base;
+    Vehicle *v;
     /* Left unset for opcode 10, which still stores them below, as in the
      * original. */
     PathRecord *seg;
@@ -145,7 +145,8 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
 
     if (*e->scriptBase_0x2f8 != 10) {
         seg = e->pathBlocks_0x304[0];
-        ip = *scriptIp + init_scriptOpWords_8c0460bc[0];
+        ip = *scriptIp;
+        ip += init_scriptOpWords_8c0460bc[0];
         e->blockIndex_0x300 = 0;
         dist = e->spawnProgress_0x2e8 + 2.0f;
         while (1) {
@@ -161,6 +162,7 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
         }
     }
 
+    v = &e->base;
     e->junctionVertexIds_0x408 = 0;
     e->junctionHitCount_0x40c = 0;
     e->junctionVertexIds2_0x504 = 0;
