@@ -488,7 +488,8 @@ float TrafficRemainingPathDistance_8c026fb0(TrafficEntry *entry)
 void TrafficSeekPathRecord_8c026fcc(TrafficEntry *entry, PathRecord *seg)
 {
     TrafficEntry *e = entry;
-    float dist = e->base.pathDistanceCopy_0x2c0;
+    Vehicle *v = &entry->base;
+    float dist = v->pathDistanceCopy_0x2c0;
 
     while (1) {
         if (seg->length_0x00 > dist) {
@@ -502,8 +503,8 @@ void TrafficSeekPathRecord_8c026fcc(TrafficEntry *entry, PathRecord *seg)
     }
 
     e->pathBlocks_0x304[e->blockIndex_0x300] = seg;
-    e->base.pathRecord_0x2b8 = seg;
-    e->base.pathDistance_0x2bc = dist;
+    v->pathRecord_0x2b8 = seg;
+    v->pathDistance_0x2bc = dist;
 }
 
 
