@@ -413,10 +413,10 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(void *outParam, float x, float y, fl
                     cosT = -1.0f;
                 }
 
-                if (0.0f > cross) {
-                    acc -= (int)(acosf(cosT) * 65536.0f / TWO_PI);
-                } else {
+                if (cross >= 0.0f) {
                     acc += (int)(acosf(cosT) * 65536.0f / TWO_PI);
+                } else {
+                    acc -= (int)(acosf(cosT) * 65536.0f / TWO_PI);
                 }
             }
 
@@ -485,10 +485,10 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(void *outParam, float x, float y, fl
                         cosT = -1.0f;
                     }
 
-                    if (0.0f > cross) {
-                        acc -= (int)(acosf(cosT) * 65536.0f / TWO_PI);
-                    } else {
+                    if (cross >= 0.0f) {
                         acc += (int)(acosf(cosT) * 65536.0f / TWO_PI);
+                    } else {
+                        acc -= (int)(acosf(cosT) * 65536.0f / TWO_PI);
                     }
                 }
 
