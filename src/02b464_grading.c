@@ -558,6 +558,7 @@ STATIC void gradeLaneUse_8c02b986(void) {
  * junctionARoadFlags_0x34c's 0xf00000 nibble, in tens of km/h. */
 STATIC void gradeIntersection_8c02bb1c(void) {
     int laneDelta;
+    int prevSignal;
     float speedLimit;
 
     if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0
@@ -568,63 +569,60 @@ STATIC void gradeIntersection_8c02bb1c(void) {
         armCooldowns_8c02b578(5);
     }
 
-    speedLimit = (float)(((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xf00000) >> 0x14) * 10) * 1000.0f
-                 / 108000.0f;
-    if (var_frameSpeed_8c22866c <= speedLimit + 0.055555556f) {
-        var_runState_8c2285c4.speedingCountdown_0x30 = 0;
-    } else {
-        var_runState_8c2285c4.speedingCountdown_0x30 = var_runState_8c2285c4.speedingCountdown_0x30 - 1;
-        if (var_runState_8c2285c4.speedingCountdown_0x30 < 0) {
+    speedLimit = (float)(((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xf00000) >> 20) * 10) * 1000.0f / 108000.0f;
+    if (var_frameSpeed_8c22866c > speedLimit + 0.055555556f) {
+        if (--var_runState_8c2285c4.speedingCountdown_0x30 < 0) {
             var_runState_8c2285c4.speedingCountdown_0x30 = 0x78;
-            if (speedLimit + 0.18518518f <= var_frameSpeed_8c22866c) {
-                adjustPoints_8c02b464(10, -30); /* -> INSTR_SPEEDING_MAJOR */
-            } else {
+            if (var_frameSpeed_8c22866c < speedLimit + 0.18518518f) {
                 adjustPoints_8c02b464(9, -10); /* -> INSTR_SPEEDING_MINOR */
+            } else {
+                adjustPoints_8c02b464(10, -30); /* -> INSTR_SPEEDING_MAJOR */
             }
         }
+    } else {
+        var_runState_8c2285c4.speedingCountdown_0x30 = 0;
     }
 
     if (var_driveMode_8c1bb8c8 == 0) {
         laneDelta = (var_runState_8c2285c4.lane_0x6c & ~1) - (var_prevLane_8c228684 & ~1);
-        if ((laneDelta < 0 && var_playerBus_8c1bbd9c->signalSide_0x25c != 1)
-            || (laneDelta >= 1 && var_playerBus_8c1bbd9c->signalSide_0x25c != 2)) {
-            if ((var_prevLaneFlags_8c228688 & 0xf000000) != 0 && (var_runState_8c2285c4.field_0x70[0] & 0xf000000) != 0) {
+        prevSignal = var_prevLaneFlags_8c228688 & 0xf000000;
+        if (laneDelta < 0) {
+            if (var_playerBus_8c1bbd9c->signalSide_0x25c != 1 && prevSignal != 0
+                && (var_runState_8c2285c4.field_0x70[0] & 0xf000000) != 0) {
+                adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
+            }
+        } else if (laneDelta > 0) {
+            if (var_playerBus_8c1bbd9c->signalSide_0x25c != 2 && prevSignal != 0
+                && (var_runState_8c2285c4.field_0x70[0] & 0xf000000) != 0) {
                 adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
             }
         }
     }
 
-    if (var_runState_8c2285c4.junctionLatch_0x50 == 0) {
+    switch (var_runState_8c2285c4.junctionLatch_0x50) {
+    case 0:
         if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) != 0) {
             var_runState_8c2285c4.junctionLatch_0x50 = 1;
         }
-        return;
-    }
-    if (var_runState_8c2285c4.junctionLatch_0x50 != 1) {
-        return;
-    }
-    if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) != 0) {
-        return;
-    }
-
-    if ((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) == 0x40000000) {
-        if (var_busState_8c1bb9d0.signalSide_0x25c == 1) {
+        break;
+    case 1:
+        if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0) {
+            switch (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) {
+            case 0x40000000:
+                if (var_busState_8c1bb9d0.signalSide_0x25c != 1) {
+                    adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
+                }
+                break;
+            case 0x80000000:
+                if (var_busState_8c1bb9d0.signalSide_0x25c != 2) {
+                    adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
+                }
+                break;
+            }
             var_runState_8c2285c4.junctionLatch_0x50 = 0;
-            return;
         }
-    } else {
-        if ((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) != 0x80000000) {
-            var_runState_8c2285c4.junctionLatch_0x50 = 0;
-            return;
-        }
-        if (var_busState_8c1bb9d0.signalSide_0x25c == 2) {
-            var_runState_8c2285c4.junctionLatch_0x50 = 0;
-            return;
-        }
+        break;
     }
-
-    adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
-    var_runState_8c2285c4.junctionLatch_0x50 = 0;
 }
 
 /* The checks outside the cooldown chain. Also cancels the turn signal once
