@@ -500,7 +500,6 @@ void BusCameraUpdateMirror_8c025604(void)
 {
     NJS_POINT3 interest;
     float dx, dz;
-    float roll;
 
     if (var_busState_8c1bb9d0.mirror_0x268 == MIRROR_NONE) {
         return;
@@ -551,10 +550,11 @@ void BusCameraUpdateMirror_8c025604(void)
                                var_busState_8c1bb9d0.mirrorWorldOffsetZ_0x320);
     njPointCameraInterest(&var_mirrorCamera_8c1bb944, interest.x, interest.y, interest.z);
 
-    roll = atan2f(var_busState_8c1bb9d0.probeSideB_0x124.y
-                   - var_busState_8c1bb9d0.probeSideA_0x118.y,
-                   2.33f);
-    njRollCameraInterest(&var_mirrorCamera_8c1bb944, (Sint32)(roll * 65536.0f / TWO_PI));
+    njRollCameraInterest(&var_mirrorCamera_8c1bb944,
+                         (Sint32)(atan2f(var_busState_8c1bb9d0.probeSideB_0x124.y
+                                             - var_busState_8c1bb9d0.probeSideA_0x118.y,
+                                         2.33f)
+                                  * 65536.0f / TWO_PI));
 
     var_busState_8c1bb9d0.mirrorDirX_0x324 = interest.x - var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318;
     var_busState_8c1bb9d0.mirrorDirZ_0x32c = interest.z - var_busState_8c1bb9d0.mirrorWorldOffsetZ_0x320;
