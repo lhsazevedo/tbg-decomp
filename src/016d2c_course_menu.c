@@ -64,7 +64,8 @@ char *DEBUG_courseConfirmStateNames[] = {
 #endif
 
 /* 3 rows x 5 columns; columns 0-1 are the side buttons, 2-4 the course grid. */
-#define COURSE_BUTTON_COUNT 15
+#define COURSE_BUTTON_ROWS 3
+#define COURSE_BUTTON_COLS 5
 #define COURSE_COUNT 9
 
 /* ====================
@@ -144,7 +145,7 @@ STATIC Uint8 var_coursesToUnlock_8c225fd4[12];
 
 /* Defined after the functions so the shared "" literal is first seen in code
    and lands at the head of the constant pool. */
-STATIC CourseMenuButton init_courseMenuButtons_8c04442c[COURSE_BUTTON_COUNT];
+STATIC CourseMenuButton init_courseMenuButtons_8c04442c[COURSE_BUTTON_ROWS][COURSE_BUTTON_COLS];
 STATIC ResourceGroupInfo init_courseResourceGroup_8c044d40;
 
 int CourseMenuRequestSysResgrp_8c018568(ResourceGroup* dds, ResourceGroupInfo* rg);
@@ -192,13 +193,11 @@ int CourseMenuInterpolateCursor_8c016d2c()
 
 STATIC int startCursorMove_8c016dc6()
 {
-    int selected;
     float y;
     float x;
 
-    selected = var_menuState_8c1bc7a8.cursorCol_0x3c + var_menuState_8c1bc7a8.cursorRow_0x40 * 5;
-    x = init_courseMenuButtons_8c04442c[selected].x_0x08;
-    y = init_courseMenuButtons_8c04442c[selected].y_0x0c;
+    x = init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].x_0x08;
+    y = init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].y_0x0c;
     if (
         (var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x == x)
         && (var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.y == y)
@@ -379,10 +378,7 @@ STATIC void handleCourseMenuInput_8c017126()
 {
     if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
         if (
-            init_courseMenuButtons_8c04442c[
-                var_menuState_8c1bc7a8.cursorCol_0x3c
-                + var_menuState_8c1bc7a8.cursorRow_0x40 * 5
-            ]
+            init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c]
             .unlocked_0x04 == 0
         ) {
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
@@ -402,9 +398,7 @@ STATIC void handleCourseMenuInput_8c017126()
                 var_menuState_8c1bc7a8.cursorRow_0x40 = 2;
             }
         } while (
-            init_courseMenuButtons_8c04442c[
-                var_menuState_8c1bc7a8.cursorRow_0x40 * 5 + var_menuState_8c1bc7a8.cursorCol_0x3c
-            ].enabled_0x00 == 0
+            init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].enabled_0x00 == 0
         );
 
         if (startCursorMove_8c016dc6()) {
@@ -416,9 +410,7 @@ STATIC void handleCourseMenuInput_8c017126()
                 var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
             }
         } while (
-            init_courseMenuButtons_8c04442c[
-                var_menuState_8c1bc7a8.cursorRow_0x40 * 5 + var_menuState_8c1bc7a8.cursorCol_0x3c
-            ].enabled_0x00 == 0
+            init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].enabled_0x00 == 0
         );
 
         if (startCursorMove_8c016dc6()) {
@@ -430,9 +422,7 @@ STATIC void handleCourseMenuInput_8c017126()
                 var_menuState_8c1bc7a8.cursorCol_0x3c = 4;
             }
         } while (
-            init_courseMenuButtons_8c04442c[
-                var_menuState_8c1bc7a8.cursorRow_0x40 * 5 + var_menuState_8c1bc7a8.cursorCol_0x3c
-            ].enabled_0x00 == 0
+            init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].enabled_0x00 == 0
         );
 
         if (startCursorMove_8c016dc6()) {
@@ -444,9 +434,7 @@ STATIC void handleCourseMenuInput_8c017126()
                 var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
             }
         } while (
-            init_courseMenuButtons_8c04442c[
-                var_menuState_8c1bc7a8.cursorRow_0x40 * 5 + var_menuState_8c1bc7a8.cursorCol_0x3c
-            ].enabled_0x00 == 0
+            init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].enabled_0x00 == 0
         );
 
         if (startCursorMove_8c016dc6()) {
@@ -601,6 +589,8 @@ STATIC void buildStoryDialogQueue_8c017420(void)
 STATIC void drawCourseButtons_8c017590()
 {
     int i;
+    int row;
+    int col;
 
     if (var_menuState_8c1bc7a8.cursorVisible_0x48) {
         SpriteDraw_8c014f54(
@@ -612,19 +602,19 @@ STATIC void drawCourseButtons_8c017590()
         );
     }
 
-    for (i = 0; i < COURSE_BUTTON_COUNT; i++) {
-        CourseMenuButton *btn = &init_courseMenuButtons_8c04442c[i];
-
-        if (btn->unlocked_0x04 == 0 || btn->spriteNo_0x10 == 0)
-            continue;
-
-        SpriteDraw_8c014f54(
-            0.0,
-            0.0,
-            -4.0,
-            &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
-            btn->spriteNo_0x10
-        );
+    for (row = 0; row < COURSE_BUTTON_ROWS; row++) {
+        for (col = 0; col < COURSE_BUTTON_COLS; col++) {
+            if (init_courseMenuButtons_8c04442c[row][col].unlocked_0x04 != 0
+                && init_courseMenuButtons_8c04442c[row][col].spriteNo_0x10 != 0) {
+                SpriteDraw_8c014f54(
+                    0.0,
+                    0.0,
+                    -4.0,
+                    &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
+                    init_courseMenuButtons_8c04442c[row][col].spriteNo_0x10
+                );
+            }
+        }
     }
 
     for (i = 0; i < COURSE_COUNT; i++) {
@@ -677,7 +667,7 @@ STATIC void storyMenuTask_8c017718(Task * task, void *state)
                 for (row = 0; row < 3; row++) {
                     int col;
                     for (col = 0; col < 3; col++) {
-                        init_courseMenuButtons_8c04442c[2 + row * 5 + col].unlocked_0x04 =
+                        init_courseMenuButtons_8c04442c[row][2 + col].unlocked_0x04 =
                             var_progress_8c1ba1cc.courses_0x44[row * 3 + col].unlocked_0x00;
                     }
                 }
@@ -723,8 +713,6 @@ STATIC void storyMenuTask_8c017718(Task * task, void *state)
         }
 
         case COURSE_MENU_STATE_FADE_OUT: {
-            int buttonIndex;
-
             if (var_isFading_8c226568) {
                 var_menuState_8c1bc7a8.cursorVisible_0x48 = ++var_menuState_8c1bc7a8.timer_0x68 & 1;
                 break;
@@ -739,15 +727,14 @@ STATIC void storyMenuTask_8c017718(Task * task, void *state)
             }
 
             var_menuState_8c1bc7a8.selected_0x38 = 0;
-            buttonIndex = var_menuState_8c1bc7a8.cursorRow_0x40 * 5 + var_menuState_8c1bc7a8.cursorCol_0x3c;
             var_menuState_8c1bc7a8.courseId_0x50 =
-                init_courseMenuButtons_8c04442c[buttonIndex].courseId_0x18;
+                init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].courseId_0x18;
 
             var_runSucceeded_8c1bb8dc = 1;
             var_runReportPending_8c1bb8b8 = 0;
             var_runWasPractice_8c1bb8bc = 1;
 
-            init_courseMenuButtons_8c04442c[buttonIndex].onSelect_0x14(task);
+            init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].onSelect_0x14(task);
             return;
         }
 
@@ -844,7 +831,7 @@ STATIC void freeRunMenuTask_8c017ada(Task * task, void *state)
                 for (row = 0; row < 3; row++) {
                     int col;
                     for (col = 0; col < 3; col++) {
-                        init_courseMenuButtons_8c04442c[2 + row * 5 + col].unlocked_0x04 =
+                        init_courseMenuButtons_8c04442c[row][2 + col].unlocked_0x04 =
                             var_progress_8c1ba1cc.courses_0x44[row * 3 + col].unlocked_0x00;
                     }
                 }
@@ -890,8 +877,6 @@ STATIC void freeRunMenuTask_8c017ada(Task * task, void *state)
         }
 
         case COURSE_MENU_STATE_FADE_OUT: {
-            int buttonIndex;
-
             if (var_isFading_8c226568) {
                 var_menuState_8c1bc7a8.cursorVisible_0x48 = ++var_menuState_8c1bc7a8.timer_0x68 & 1;
                 break;
@@ -906,11 +891,10 @@ STATIC void freeRunMenuTask_8c017ada(Task * task, void *state)
             }
 
             var_menuState_8c1bc7a8.selected_0x38 = 0;
-            buttonIndex = var_menuState_8c1bc7a8.cursorRow_0x40 * 5 + var_menuState_8c1bc7a8.cursorCol_0x3c;
             var_menuState_8c1bc7a8.courseId_0x50 =
-                init_courseMenuButtons_8c04442c[buttonIndex].courseId_0x18;
+                init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].courseId_0x18;
 
-            init_courseMenuButtons_8c04442c[buttonIndex].onSelect_0x14(task);
+            init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].onSelect_0x14(task);
             return;
         }
 
@@ -965,16 +949,15 @@ STATIC void refreshCourseGrid_8c017d54(void)
 
     // PROFILE FILE and ALBUM are story-mode only
     enabled = game_mode == 0 ? 1 : 0;
-    init_courseMenuButtons_8c04442c[5].enabled_0x00 = enabled;
-    init_courseMenuButtons_8c04442c[6].enabled_0x00 = enabled;
+    init_courseMenuButtons_8c04442c[1][0].enabled_0x00 = enabled;
+    init_courseMenuButtons_8c04442c[1][1].enabled_0x00 = enabled;
 
     /* Free run lights a course by new_0x01 rather than unlocked_0x00. */
     for (row = 0; row < 3; row++) {
         int col;
         for (col = 0; col < 3; col++) {
             int courseIdx = row * 3 + col;
-            int buttonIdx = 2 + row * 5 + col;
-            init_courseMenuButtons_8c04442c[buttonIdx].unlocked_0x04 =
+            init_courseMenuButtons_8c04442c[row][2 + col].unlocked_0x04 =
                 game_mode == 0
                     ? var_progress_8c1ba1cc.courses_0x44[courseIdx].unlocked_0x00
                     : var_progress_8c1ba1cc.courses_0x44[courseIdx].new_0x01;
@@ -1364,7 +1347,7 @@ void CourseMenuFreeResourceGroup_8c0185c4(ResourceGroup *res_group)
  */
 
  /*
-  * Cursor index is cursorCol_0x3c + cursorRow_0x40 * 5.
+  * Indexed [cursorRow_0x40][cursorCol_0x3c].
   * Columns 2-4 are the course grid, one row per route, one column per departure;
   * courseId is 3 * the courses_0x44 index.
   *
@@ -1372,126 +1355,132 @@ void CourseMenuFreeResourceGroup_8c0185c4(ResourceGroup *res_group)
   *   5 PROFILE  6 ALBUM     7  8  9
   *  10 --      11 --       12 13 14
   */
-STATIC CourseMenuButton init_courseMenuButtons_8c04442c[COURSE_BUTTON_COUNT] = {
-    {   /* [0] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 45.0f, 109.0f,
-        /* spriteNo */ 0,
-        /* onSelect */ PracticeMenuEnter_8c01f114,
-        /* courseId */ 0,
+STATIC CourseMenuButton init_courseMenuButtons_8c04442c[COURSE_BUTTON_ROWS][COURSE_BUTTON_COLS] = {
+    {
+        {   /* [0][0] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 45.0f, 109.0f,
+            /* spriteNo */ 0,
+            /* onSelect */ PracticeMenuEnter_8c01f114,
+            /* courseId */ 0,
+        },
+        {   /* [0][1] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 110.0f, 109.0f,
+            /* spriteNo */ 0,
+            /* onSelect */ SystemMenuEnter_8c01ba64,
+            /* courseId */ 0,
+        },
+        {   /* [0][2] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 190.0f, 109.0f,
+            /* spriteNo */ 11,
+            /* onSelect */ courseMenuConfirmInit_8c0184cc,
+            /* courseId */ 0,
+        },
+        {   /* [0][3] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 284.0f, 109.0f,
+            /* spriteNo */ 12,
+            /* onSelect */ courseMenuConfirmInit_8c0184cc,
+            /* courseId */ 3,
+        },
+        {   /* [0][4] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 377.0f, 109.0f,
+            /* spriteNo */ 13,
+            /* onSelect */ courseMenuConfirmInit_8c0184cc,
+            /* courseId */ 6,
+        },
     },
-    {   /* [1] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 110.0f, 109.0f,
-        /* spriteNo */ 0,
-        /* onSelect */ SystemMenuEnter_8c01ba64,
-        /* courseId */ 0,
+    {
+        {   /* [1][0] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 45.0f, 182.0f,
+            /* spriteNo */ 0,
+            /* onSelect */ ProfileFileEnter_8c01d1c4,
+            /* courseId */ 0,
+        },
+        {   /* [1][1] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 109.0f, 182.0f,
+            /* spriteNo */ 0,
+            /* onSelect */ AlbumEnter_8c01d6e2,
+            /* courseId */ 0,
+        },
+        {   /* [1][2] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 190.0f, 182.0f,
+            /* spriteNo */ 14,
+            /* onSelect */ courseMenuConfirmInit_8c0184cc,
+            /* courseId */ 9,
+        },
+        {   /* [1][3] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 285.0f, 182.0f,
+            /* spriteNo */ 15,
+            /* onSelect */ courseMenuConfirmInit_8c0184cc,
+            /* courseId */ 12,
+        },
+        {   /* [1][4] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 378.0f, 182.0f,
+            /* spriteNo */ 16,
+            /* onSelect */ courseMenuConfirmInit_8c0184cc,
+            /* courseId */ 15,
+        },
     },
-    {   /* [2] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 190.0f, 109.0f,
-        /* spriteNo */ 11,
-        /* onSelect */ courseMenuConfirmInit_8c0184cc,
-        /* courseId */ 0,
-    },
-    {   /* [3] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 284.0f, 109.0f,
-        /* spriteNo */ 12,
-        /* onSelect */ courseMenuConfirmInit_8c0184cc,
-        /* courseId */ 3,
-    },
-    {   /* [4] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 377.0f, 109.0f,
-        /* spriteNo */ 13,
-        /* onSelect */ courseMenuConfirmInit_8c0184cc,
-        /* courseId */ 6,
-    },
-    {   /* [5] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 45.0f, 182.0f,
-        /* spriteNo */ 0,
-        /* onSelect */ ProfileFileEnter_8c01d1c4,
-        /* courseId */ 0,
-    },
-    {   /* [6] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 109.0f, 182.0f,
-        /* spriteNo */ 0,
-        /* onSelect */ AlbumEnter_8c01d6e2,
-        /* courseId */ 0,
-    },
-    {   /* [7] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 190.0f, 182.0f,
-        /* spriteNo */ 14,
-        /* onSelect */ courseMenuConfirmInit_8c0184cc,
-        /* courseId */ 9,
-    },
-    {   /* [8] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 285.0f, 182.0f,
-        /* spriteNo */ 15,
-        /* onSelect */ courseMenuConfirmInit_8c0184cc,
-        /* courseId */ 12,
-    },
-    {   /* [9] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 378.0f, 182.0f,
-        /* spriteNo */ 16,
-        /* onSelect */ courseMenuConfirmInit_8c0184cc,
-        /* courseId */ 15,
-    },
-    {   /* [10] */
-        /* enabled  */ 0,
-        /* unlocked */ 0,
-        /* x, y     */ 44.0f, 256.0f,
-        /* spriteNo */ 0,
-        /* onSelect */ NULL,
-        /* courseId */ 0,
-    },
-    {   /* [11] */
-        /* enabled  */ 0,
-        /* unlocked */ 0,
-        /* x, y     */ 108.0f, 256.0f,
-        /* spriteNo */ 0,
-        /* onSelect */ NULL,
-        /* courseId */ 0,
-    },
-    {   /* [12] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 191.0f, 256.0f,
-        /* spriteNo */ 17,
-        /* onSelect */ courseMenuConfirmInit_8c0184cc,
-        /* courseId */ 18,
-    },
-    {   /* [13] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 285.0f, 256.0f,
-        /* spriteNo */ 18,
-        /* onSelect */ courseMenuConfirmInit_8c0184cc,
-        /* courseId */ 21,
-    },
-    {   /* [14] */
-        /* enabled  */ 1,
-        /* unlocked */ 1,
-        /* x, y     */ 378.0f, 256.0f,
-        /* spriteNo */ 19,
-        /* onSelect */ courseMenuConfirmInit_8c0184cc,
-        /* courseId */ 24,
+    {
+        {   /* [2][0] */
+            /* enabled  */ 0,
+            /* unlocked */ 0,
+            /* x, y     */ 44.0f, 256.0f,
+            /* spriteNo */ 0,
+            /* onSelect */ NULL,
+            /* courseId */ 0,
+        },
+        {   /* [2][1] */
+            /* enabled  */ 0,
+            /* unlocked */ 0,
+            /* x, y     */ 108.0f, 256.0f,
+            /* spriteNo */ 0,
+            /* onSelect */ NULL,
+            /* courseId */ 0,
+        },
+        {   /* [2][2] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 191.0f, 256.0f,
+            /* spriteNo */ 17,
+            /* onSelect */ courseMenuConfirmInit_8c0184cc,
+            /* courseId */ 18,
+        },
+        {   /* [2][3] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 285.0f, 256.0f,
+            /* spriteNo */ 18,
+            /* onSelect */ courseMenuConfirmInit_8c0184cc,
+            /* courseId */ 21,
+        },
+        {   /* [2][4] */
+            /* enabled  */ 1,
+            /* unlocked */ 1,
+            /* x, y     */ 378.0f, 256.0f,
+            /* spriteNo */ 19,
+            /* onSelect */ courseMenuConfirmInit_8c0184cc,
+            /* courseId */ 24,
+        },
     },
 };
 
