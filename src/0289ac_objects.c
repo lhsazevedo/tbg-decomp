@@ -1182,22 +1182,15 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
 
 STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
 {
-    PedGroupEntry *groups;
-    PedGroupEntry *group;
-    PedGroupDef *groupDef;
-    PedPathInfo *paths;
     PedGroupTask *subTask;
     void *state;
     Task *subtasks;
     int *list;
     PedPathNode *node;
-    int *cursor;
+    PedPathNode *next;
     int presetField;
     int pageListIndex;
     int i;
-    Bool isDemo;
-    int layer;
-    DrawFn fn;
 
     if (var_runState_8c2285c4.runPhase_0x00 == 0) {
         return;
@@ -1206,56 +1199,50 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
     var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariHum_0x28;
 
     presetField = var_busState_8c1bb9d0.scenePresetIds_0x3bc & 0xff0000;
-    if (task->armed_0x0c == 0) {
-        if (presetField == 0) {
-            task->armed_0x0c = 1;
+    if (task->armed_0x0c != 0) {
+        if (presetField != 0) {
+            var_activePedPreset_8c22822c = (short)(presetField >> 16);
+            task->armed_0x0c = 0;
         }
-    } else if (presetField != 0) {
-        var_activePedPreset_8c22822c = (int)(short)(presetField >> 16);
-        task->armed_0x0c = 0;
+    } else if (presetField == 0) {
+        task->armed_0x0c = 1;
     }
-
-    groups = var_pedGroups_8c228230;
 
     if (task->lastPreset_0x08 != var_activePedPreset_8c22822c) {
         task->lastPreset_0x08 = var_activePedPreset_8c22822c;
 
         for (i = 0; i < var_pedGroupCount_8c228234; i++) {
-            groups[i].wanted_0x04 = 0;
+            var_pedGroups_8c228230[i].wanted_0x04 = 0;
         }
 
-        list = var_pedGroupLists_8c228240[var_activePedPreset_8c22822c];
-        for (; *list != -1; list++) {
+        for (list = var_pedGroupLists_8c228240[var_activePedPreset_8c22822c]; *list != -1; list++) {
             pageListIndex = *list;
-            group = &groups[pageListIndex];
 
-            if (group->active_0x00 == 0) {
+            if (var_pedGroups_8c228230[pageListIndex].active_0x00 == 0) {
                 /* +1 for TaskInitGroup_8c014a9c's terminator */
-                subtasks = syMalloc((PED_GROUP_SLOTS + 1) * sizeof(Task));
-                if (subtasks == NULL) {
+                if ((subtasks = syMalloc((PED_GROUP_SLOTS + 1) * sizeof(Task))) == NULL) {
                     break;
                 }
-                group->list_0x08 = subtasks;
+                var_pedGroups_8c228230[pageListIndex].list_0x08 = subtasks;
                 TaskInitGroup_8c014a9c(subtasks, PED_GROUP_SLOTS);
 
-                if (!TaskInstall_8c014ae8(var_tasks_8c1ba808, pedGroupTask_8c029078,
+                if (TaskInstall_8c014ae8(var_tasks_8c1ba808, pedGroupTask_8c029078,
                         (Task **)&subTask, &state, 0)) {
+                    for (i = 0; var_pedGroupDefs_8c22823c[i].id_0x00 != pageListIndex; i++) {
+                    }
+
+                    subTask->subTasks_0x18 = subtasks;
+                    subTask->spec_0x1c = var_pedGroupDefs_8c22823c[i].specs_0x08;
+                    subTask->pageListIndex_0x08 = pageListIndex;
+                    subTask->radius_0x10 = var_pedGroupDefs_8c22823c[i].radius_0x04;
+                    var_pedGroups_8c228230[pageListIndex].active_0x00 = 1;
+                } else {
                     syFree(subtasks);
                     break;
                 }
-
-                for (groupDef = var_pedGroupDefs_8c22823c;
-                        groupDef->id_0x00 != pageListIndex; groupDef++) {
-                }
-
-                subTask->subTasks_0x18 = subtasks;
-                subTask->spec_0x1c = groupDef->specs_0x08;
-                subTask->pageListIndex_0x08 = pageListIndex;
-                subTask->radius_0x10 = groupDef->radius_0x04;
-                group->active_0x00 = 1;
             }
 
-            group->wanted_0x04 = 1;
+            var_pedGroups_8c228230[pageListIndex].wanted_0x04 = 1;
         }
     }
 
@@ -1271,22 +1258,17 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
     var_busAxisB_8c228270[1] = var_groundQueryPoint_8c1bc460.z;
 
     var_blockedCrosswalksEnd_8c228244 = var_blockedCrosswalks_8c228248;
-    paths = var_pedPaths_8c228238;
 
     for (pageListIndex = 0; pageListIndex < var_pedGroupCount_8c228234; pageListIndex++) {
-        if (groups[pageListIndex].active_0x00 != 0) {
-            for (node = paths[pageListIndex].pFirst_0x00; node->flLength_0x00 != 0.0f; node++) {
+        if (var_pedGroups_8c228230[pageListIndex].active_0x00 != 0) {
+            for (node = var_pedPaths_8c228238[pageListIndex].pFirst_0x00; node->flLength_0x00 != 0.0f; node++) {
+                next = node + 1;
                 if ((node->nFlags_0x14 & 0xfff) != 0 &&
                         IntersectSegments_8c0206f0(var_busAxisA_8c228268, var_busAxisB_8c228270,
-                                &node->flBaseX_0x04, &node[1].flBaseX_0x04,
-                                &var_crossingIntersectPoint_8c1bc458)) {
-                    cursor = var_blockedCrosswalksEnd_8c228244;
-                    var_blockedCrosswalksEnd_8c228244 = cursor + 1;
-                    *cursor = (int)node;
-
-                    cursor = var_blockedCrosswalksEnd_8c228244;
-                    var_blockedCrosswalksEnd_8c228244 = cursor + 1;
-                    *cursor = (int)(node + 1);
+                            &node->flBaseX_0x04, &next->flBaseX_0x04,
+                            &var_crossingIntersectPoint_8c1bc458)) {
+                    *var_blockedCrosswalksEnd_8c228244++ = (int)node;
+                    *var_blockedCrosswalksEnd_8c228244++ = (int)next;
                 }
             }
         }
@@ -1294,15 +1276,12 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
 
     TaskRunGroup_8c014b42(var_tasks_8c1ba808);
 
-    isDemo = var_playMode_8c1bb8d0 == PLAY_MODE_DEMO;
-    if (isDemo) {
-        fn = drawPedestrians_8c028b74;
+    if (var_playMode_8c1bb8d0 != PLAY_MODE_DEMO) {
+        RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawPedestrians_8c028b74, 0);
+        RenderQueueDraw_8c0223ea(RENDER_LAYER_MIRROR, drawPedestriansMirror_8c028a38, 1);
     } else {
         RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawPedestrians_8c028b74, 0);
-        fn = drawPedestriansMirror_8c028a38;
     }
-    layer = !isDemo;
-    RenderQueueDraw_8c0223ea(layer, fn, layer);
 
     if (var_runState_8c2285c4.stopPhase_0x20 == 2) {
         RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, StopDrawWaitingPassengers_8c02d06c, 0);
