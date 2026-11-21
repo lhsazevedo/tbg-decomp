@@ -284,7 +284,8 @@ STATIC void updateTask_8c01ff48() {
     unsigned int wiper;
     unsigned int gear;
     unsigned int lane;
-    int signalMarkId = 0;
+    unsigned int cue;
+    int signalMarkId;
 
     if (var_hudState_8c22643c.driveMarkLatched_0x10 == 0) {
         if (driveMark != 0) {
@@ -298,80 +299,80 @@ STATIC void updateTask_8c01ff48() {
 
     wiper = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 0x30000;
     if (wiper != 0) {
-        if (wiper == 0x20000) {
+        switch (wiper) {
+        case 0x20000:
             showMark_8c01fa78(0x18, 300);
-        } else if (wiper == 0x30000) {
+            break;
+        case 0x30000:
             showMark_8c01fa78(0x19, 300);
-        } else if (wiper == 0x10000) {
+            break;
+        case 0x10000:
             showMark_8c01fa78(0x17, 300);
+            break;
         }
     }
 
     gear = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 0xc0000;
-    if (var_hudState_8c22643c.gearLatch_0x34 == 0 && gear != 0) {
-        /* A fresh gear change skips the headlight and lane-change checks
-         * for this frame. */
-        if (gear == 0x40000) {
-            showMark_8c01fa78(0x1c, 0xb4);
-        } else if (gear == 0x80000) {
-            showMark_8c01fa78(0x1d, 0xb4);
-        }
-        var_hudState_8c22643c.gearLatch_0x34 = 1;
-    } else {
-        if (var_hudState_8c22643c.gearLatch_0x34 != 0 && gear == 0) {
-            var_hudState_8c22643c.gearLatch_0x34 = 0;
-        }
-
-        if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 0x100) != 0) {
-            showMark_8c01fa78(0x1b, 0xb4);
-        }
-
-        lane = var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0xff0000;
-        if (var_hudState_8c22643c.laneLatch_0x38 == 0) {
-            if (lane != 0) {
-                showMark_8c01fa78((short)(lane >> 0x10) + 0x1e, 0x78);
-                var_hudState_8c22643c.laneLatch_0x38 = 1;
-                var_hudMark_8c2264a8.blinkCounter_0x0c = 0;
+    if (var_hudState_8c22643c.gearLatch_0x34 == 0) {
+        if (gear != 0) {
+            /* A fresh gear change skips the headlight and lane-change checks
+             * for this frame. */
+            switch (gear) {
+            case 0x40000:
+                showMark_8c01fa78(0x1c, 0xb4);
+                break;
+            case 0x80000:
+                showMark_8c01fa78(0x1d, 0xb4);
+                break;
             }
-        } else if (lane == 0) {
-            var_hudState_8c22643c.laneLatch_0x38 = 0;
+            var_hudState_8c22643c.gearLatch_0x34 = 1;
+            goto blink;
         }
+    } else if (gear == 0) {
+        var_hudState_8c22643c.gearLatch_0x34 = 0;
     }
 
-    if (var_hudMark_8c2264a8.markSpriteId_0x00 < 0x1e || 0x50 < var_hudMark_8c2264a8.markSpriteId_0x00 || var_hudMark_8c2264a8.displayTimer_0x08 == 0) {
-        var_hudMark_8c2264a8.blinkIconId_0x04 = 0;
+    if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 0x100) != 0) {
+        showMark_8c01fa78(0x1b, 0xb4);
+    }
+
+    lane = var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0xff0000;
+    if (var_hudState_8c22643c.laneLatch_0x38 == 0) {
+        if (lane != 0) {
+            showMark_8c01fa78((short)(lane >> 0x10) + 0x1e, 0x78);
+            var_hudState_8c22643c.laneLatch_0x38 = 1;
+            var_hudMark_8c2264a8.blinkCounter_0x0c = 0;
+        }
+    } else if (lane == 0) {
+        var_hudState_8c22643c.laneLatch_0x38 = 0;
+    }
+
+blink:
+    if (var_hudMark_8c2264a8.markSpriteId_0x00 >= 0x1e && var_hudMark_8c2264a8.markSpriteId_0x00 <= 0x50
+        && var_hudMark_8c2264a8.displayTimer_0x08 != 0
+        && (++var_hudMark_8c2264a8.blinkCounter_0x0c & 4) != 0) {
+        var_hudMark_8c2264a8.blinkIconId_0x04 = (Uint8)var_busState_8c1bb9d0.scenePresetIds_0x3bc + 0x51;
     } else {
-        var_hudMark_8c2264a8.blinkCounter_0x0c += 1;
-        if ((var_hudMark_8c2264a8.blinkCounter_0x0c & 4) == 0) {
-            var_hudMark_8c2264a8.blinkIconId_0x04 = 0;
-        } else {
-            var_hudMark_8c2264a8.blinkIconId_0x04 = (Uint8)var_busState_8c1bb9d0.scenePresetIds_0x3bc + 0x51;
-        }
+        var_hudMark_8c2264a8.blinkIconId_0x04 = 0;
     }
 
-    if ((var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000U) != 0) {
-        int index = (Sint8)((unsigned int)var_busState_8c1bb9d0.markCueByte_0x3b4 >> 0x18);
+    cue = var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000U;
+    signalMarkId = 0;
+    if (cue != 0) {
+        int index = (Sint8)(cue >> 0x18);
         TrafficSignal *sig = SignalGet_8c0288b2(index);
         int frame = SignalGetFrame_8c028900(index);
         signalMarkId = frame + 1;
 
-        if (sig->attachedType2_0xbc == 0) {
-            if (sig->attachedType4_0xc4 != 0) {
-                signalMarkId = frame + 4;
-                if (frame == 0) {
-                    frame = sig->attachedType4_0xc4->frame_0x0c;
-                    if (frame == 1) {
-                        signalMarkId = 4 + 3;
-                    }
-                }
+        if (sig->attachedType2_0xbc != 0) {
+            signalMarkId += 7;
+            if (frame == 0 && sig->attachedType2_0xbc->frame_0x0c == 1) {
+                signalMarkId += 3;
             }
-        } else {
-            signalMarkId = frame + 8;
-            if (frame == 0) {
-                frame = sig->attachedType2_0xbc->frame_0x0c;
-                if (frame == 1) {
-                    signalMarkId = 8 + 3;
-                }
+        } else if (sig->attachedType4_0xc4 != 0) {
+            signalMarkId += 3;
+            if (frame == 0 && sig->attachedType4_0xc4->frame_0x0c == 1) {
+                signalMarkId += 3;
             }
         }
     }
