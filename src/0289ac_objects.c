@@ -1906,15 +1906,20 @@ NM_STATIC void setGrandchildEvalFlags_8c02a370(FumiLampNodes *nodes, Uint8 selec
 STATIC void drawFumiCrossing_8c02a47c(int state)
 {
     RowTaskState *st = (RowTaskState *)state;
-    int phase = st->phase_0x54;
 
     njSetTexture((NJS_TEXLIST *)var_fumiTexlist_8c228410);
-    if (phase == 0 || phase == 1) {
+    switch (st->phase_0x54) {
+    case 0:
+    case 1:
         njCnkSimpleDrawMotion((NJS_CNK_OBJECT *)var_fumiGateModel_8c22840c, (NJS_MOTION *)var_fumiCloseMotion_8c228414,
                               st->frame_0x58);
-    } else if (phase == 2 || phase == 3 || phase == 4) {
+        break;
+    case 2:
+    case 3:
+    case 4:
         njCnkSimpleDrawMotion((NJS_CNK_OBJECT *)var_fumiGateModel_8c22840c, (NJS_MOTION *)var_fumiOpenMotion_8c228418,
                               st->frame_0x58);
+        break;
     }
 
     njSetTexture((NJS_TEXLIST *)var_fumiLampTexlist_8c228420);
