@@ -37,6 +37,7 @@
 #define PITCH_STEP_MAX  0x089
 #define PITCH_MAX       0x222
 #define PITCH_PER_ACCEL 45000.0f
+#define ROLL_PER_STEER  1.0f
 
 /* ====================
  * Forward Declarations
@@ -172,62 +173,62 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod)
 
 void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
 {
+    TrafficEntry *e = entity;
+    Vehicle *v = &entity->base;
+    BusState *bus = &var_busState_8c1bb9d0;
     int registered = 0;
     float dx, dz, dist;
+    float speed;
+    int prev, delta;
+    int steerAngle;
 
     /* 0.174 and 0.966 are cos 80 and cos 15 degrees. */
-    dx = var_busState_8c1bb9d0.posX_0x2fc - entity->base.posX_0xf4;
-    dz = var_busState_8c1bb9d0.posZ_0x304 - entity->base.posZ_0xfc;
+    dx = bus->posX_0x2fc - v->posX_0xf4;
+    dz = bus->posZ_0x304 - v->posZ_0xfc;
     dist = njSqrt(dx * dx + dz * dz);
     if (dist < 200.0f &&
-        0.174f <= (var_busState_8c1bb9d0.moveDeltaX_0x308 * dx +
-                   dz * var_busState_8c1bb9d0.moveDeltaZ_0x310) /
-                  (var_busState_8c1bb9d0.moveDeltaMagnitude_0x314 * dist)) {
-        RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, drawAhead_8c027a88, (int)entity, 55.0f <= dist);
+        0.174f <= (dz * bus->moveDeltaZ_0x310 + dx * bus->moveDeltaX_0x308) / (bus->moveDeltaMagnitude_0x314 * dist)) {
+        if (dist < 55.0f) {
+            RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, drawAhead_8c027a88, (int)v, 0);
+        } else {
+            RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, drawAhead_8c027a88, (int)v, 1);
+        }
         registered = 1;
     }
 
-    dx = entity->base.posX_0xf4 - var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318;
-    dz = entity->base.posZ_0xfc - var_busState_8c1bb9d0.mirrorWorldOffsetZ_0x320;
+    dx = v->posX_0xf4 - bus->mirrorWorldOffsetX_0x318;
+    dz = v->posZ_0xfc - bus->mirrorWorldOffsetZ_0x320;
     dist = njSqrt(dx * dx + dz * dz);
     if (dist < 50.0f &&
-        0.966f < (var_busState_8c1bb9d0.mirrorDirX_0x324 * dx +
-                  dz * var_busState_8c1bb9d0.mirrorDirZ_0x32c) /
-                 (var_busState_8c1bb9d0.mirrorDist_0x330 * dist)) {
-        int farLod;
-
-        if (28.0f <= dist) {
-            farLod = 1;
-        } else {
-            farLod = 0;
-            if (15.0f < dist) {
-                entity->base.mirrorVisible_0x268 = 1;
+        0.966f < (dz * bus->mirrorDirZ_0x32c + dx * bus->mirrorDirX_0x324) / (bus->mirrorDist_0x330 * dist)) {
+        if (dist < 28.0f) {
+            if (dist > 15.0f) {
+                v->mirrorVisible_0x268 = 1;
             }
+            RenderQueueDraw2_8c022420(RENDER_LAYER_MIRROR, drawMirror_8c027bac, (int)v, 0);
+        } else {
+            RenderQueueDraw2_8c022420(RENDER_LAYER_MIRROR, drawMirror_8c027bac, (int)v, 1);
         }
-        RenderQueueDraw2_8c022420(RENDER_LAYER_MIRROR, drawMirror_8c027bac, (int)entity, farLod);
         registered = 1;
     }
 
     /* An entity on the polygon tracker re-aligns every frame. */
-    if (entity->base.probeFn_0x2c8 == GroundProbeTrackPolygonAtHeight_8c021290) {
+    if (v->probeFn_0x2c8 == GroundProbeTrackPolygonAtHeight_8c021290) {
         registered = 1;
-        entity->groundAligned_0x494 = 0;
+        e->groundAligned_0x494 = 0;
     }
 
     /* An undrawn entity near the bus keeps its physics. */
-    if (registered || entity->busDistance_0x490 < 85.333336f) {
-        int prev, delta;
-        int steerAngle;
+    if (registered || e->busDistance_0x490 < 85.333336f) {
+        speed = v->speed_0x27c;
+        v->distanceTraveled_0x070 -= (int)(speed * WHEEL_TURNS_PER_UNIT);
 
-        entity->base.distanceTraveled_0x070 -=
-            (int)(entity->base.speed_0x27c * WHEEL_TURNS_PER_UNIT);
+        steerAngle = v->headingAlt_0x254 - v->heading_0x250;
+        v->headingDelta_0x258 = steerAngle;
+        v->steerAngle_0x074 = steerAngle;
 
-        steerAngle = entity->base.headingAlt_0x254 - entity->base.heading_0x250;
-        entity->base.headingDelta_0x258 = steerAngle;
-        entity->base.steerAngle_0x074 = steerAngle;
-
-        prev = entity->base.rollAngle_0x07c;
-        delta = (int)-((float)steerAngle * entity->base.speed_0x27c) - prev;
+        prev = v->rollAngle_0x07c;
+        delta = (int)-((float)steerAngle * speed * ROLL_PER_STEER) - prev;
         if (delta < 0) {
             if (delta < -ROLL_STEP_MAX) {
                 delta = -ROLL_STEP_MAX;
@@ -245,9 +246,9 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
                 delta = ROLL_MAX;
             }
         }
-        entity->base.rollAngle_0x07c = delta;
+        v->rollAngle_0x07c = delta;
 
-        prev = entity->base.pitchAngle_0x078;
+        prev = v->pitchAngle_0x078;
         delta = (int)(accel * PITCH_PER_ACCEL) - prev;
         if (delta < 0) {
             if (delta < -PITCH_STEP_MAX) {
@@ -266,45 +267,46 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
                 delta = PITCH_MAX;
             }
         }
-        entity->base.pitchAngle_0x078 = delta;
+        v->pitchAngle_0x078 = delta;
 
-        if (entity->groundAligned_0x494 == 0 || entity->base.speed_0x27c != 0.0f) {
-            GroundProbeFn probe = entity->base.probeFn_0x2c8;
-            GroundQueryResult *probeA = &entity->base.groundProbe_0x190[0];
-            GroundQueryResult *probeB = &entity->base.groundProbe_0x190[1];
-            GroundQueryResult *probeC = &entity->base.groundProbe_0x190[2];
-
+        if (e->groundAligned_0x494 == 0 || v->speed_0x27c != 0.0f) {
             /* An entity being pushed out of a collision is probed against the
              * bus grid instead of its own. */
-            if (entity->base.driveState_0x2b4 == 1) {
+            if (v->driveState_0x2b4 != 1) {
+                v->probeFn_0x2c8(&v->groundProbe_0x190[0], v->probeSideAX_0x118,
+                                 v->probeSideAY_0x11c, v->probeSideAZ_0x120);
+                v->probeFn_0x2c8(&v->groundProbe_0x190[1], v->probeSideBX_0x124,
+                                 v->probeSideBY_0x128, v->probeSideBZ_0x12c);
+                v->probeFn_0x2c8(&v->groundProbe_0x190[2], v->frontPointX_0x100,
+                                 v->frontPointY_0x104, v->frontPointZ_0x108);
+                GroundProbeInterpolateHeight_8c020f7e(&v->groundProbe_0x190[0], &v->probeSideAX_0x118);
+                GroundProbeInterpolateHeight_8c020f7e(&v->groundProbe_0x190[1], &v->probeSideBX_0x124);
+                v->posY_0xf8 = (v->probeSideAY_0x11c + v->probeSideBY_0x128) / 2.0f;
+                GroundProbeInterpolateHeight_8c020f7e(&v->groundProbe_0x190[2], &v->frontPointX_0x100);
+            } else {
                 var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariBus_0x04;
-            }
-
-            probe(probeA, entity->base.probeSideAX_0x118, entity->base.probeSideAY_0x11c,
-                  entity->base.probeSideAZ_0x120);
-            probe(probeB, entity->base.probeSideBX_0x124, entity->base.probeSideBY_0x128,
-                  entity->base.probeSideBZ_0x12c);
-            probe(probeC, entity->base.frontPointX_0x100, entity->base.frontPointY_0x104,
-                  entity->base.frontPointZ_0x108);
-
-            GroundProbeInterpolateHeight_8c020f7e(probeA, &entity->base.probeSideAX_0x118);
-            GroundProbeInterpolateHeight_8c020f7e(probeB, &entity->base.probeSideBX_0x124);
-            entity->base.posY_0xf8 =
-                (entity->base.probeSideAY_0x11c + entity->base.probeSideBY_0x128) / 2.0f;
-            GroundProbeInterpolateHeight_8c020f7e(probeC, &entity->base.frontPointX_0x100);
-
-            if (entity->base.driveState_0x2b4 == 1) {
+                v->probeFn_0x2c8(&v->groundProbe_0x190[0], v->probeSideAX_0x118,
+                                 v->probeSideAY_0x11c, v->probeSideAZ_0x120);
+                v->probeFn_0x2c8(&v->groundProbe_0x190[1], v->probeSideBX_0x124,
+                                 v->probeSideBY_0x128, v->probeSideBZ_0x12c);
+                v->probeFn_0x2c8(&v->groundProbe_0x190[2], v->frontPointX_0x100,
+                                 v->frontPointY_0x104, v->frontPointZ_0x108);
+                GroundProbeInterpolateHeight_8c020f7e(&v->groundProbe_0x190[0], &v->probeSideAX_0x118);
+                GroundProbeInterpolateHeight_8c020f7e(&v->groundProbe_0x190[1], &v->probeSideBX_0x124);
+                v->posY_0xf8 = (v->probeSideAY_0x11c + v->probeSideBY_0x128) / 2.0f;
+                GroundProbeInterpolateHeight_8c020f7e(&v->groundProbe_0x190[2], &v->frontPointX_0x100);
                 var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariCpu_0x18;
             }
 
-            VehicleModelPlace_8c020594(&entity->base.worldMatrix_0x84, (BusState *)entity);
-            entity->groundAligned_0x494 = 1;
+            VehicleModelPlace_8c020594(&v->worldMatrix_0x84, (BusState *)v);
+            e->groundAligned_0x494 = 1;
             return;
         }
     }
 
-    entity->groundAligned_0x494 = 0;
+    e->groundAligned_0x494 = 0;
 }
+
 
 void BusDrawFadeLights_8c028022(BusState *bus)
 {
