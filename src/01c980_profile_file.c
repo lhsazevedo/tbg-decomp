@@ -372,12 +372,9 @@ STATIC void drawUnlockGrid_8c01c9f2(void)
 
     for (i = 0; i < PROFILE_COUNT; i++) {
         if (!var_profileUnlocked_8c2263b4[i]) {
-            int row = i / ROW_LENGTH;
-            int col = i % ROW_LENGTH;
-
             SpriteDraw_8c014f54(
-                col * COL_WIDTH + GRID_X,
-                row * ROW_HEIGHT + GRID_Y,
+                i % ROW_LENGTH * COL_WIDTH + GRID_X,
+                i / ROW_LENGTH * ROW_HEIGHT + GRID_Y,
                 -3.0f,
                 &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
                 2
