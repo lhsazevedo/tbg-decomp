@@ -56,38 +56,35 @@ void ReplayCodecInit_8c02f320(void)
 /* MSB-first; bumps **countPtr per byte consumed. */
 STATIC Uint32 getBit_8c02f3a0(Uint8 **src, Uint32 **countPtr)
 {
-    Sint16 n;
-    Uint32 *count;
+    Uint8 *p;
+    Uint32 *c;
 
-    n = --var_readBitsLeft_8c228ba8;
-    if (n < 0) {
-        var_readBitsLeft_8c228ba8 = 7;
-        n = 7;
-        count = *countPtr;
-        var_bitBuf_8c228bac = **src;
-        (*count)++;
-        (*src)++;
-        *countPtr = count;
+    p = *src;
+    c = *countPtr;
+    if (--var_readBitsLeft_8c228ba8 >= 0) {
+        return (var_bitBuf_8c228bac >> var_readBitsLeft_8c228ba8) & 1;
     }
-
-    return (Uint32)(var_bitBuf_8c228bac >> n) & 1;
+    var_readBitsLeft_8c228ba8 = 7;
+    var_bitBuf_8c228bac = *p++;
+    (*c)++;
+    *src = p;
+    *countPtr = c;
+    return (var_bitBuf_8c228bac >> 7) & 1;
 }
 
 /* MSB-first */
 STATIC Uint32 getBits_8c02f3e0(Sint16 count, Uint8 **src, Uint32 **countPtr)
 {
     Uint32 result;
-    Sint16 n;
     Uint8 *srcPtr;
     Uint32 *count32;
 
     result = 0;
-    srcPtr = *src;
     count32 = *countPtr;
+    srcPtr = *src;
     while (count > var_readBitsLeft_8c228ba8) {
-        n = var_readBitsLeft_8c228ba8;
-        count -= n;
-        result |= (Uint32)((Uint16)((1 << n) - 1) & var_bitBuf_8c228bac) << count;
+        count -= var_readBitsLeft_8c228ba8;
+        result |= (((1U << var_readBitsLeft_8c228ba8) - 1) & var_bitBuf_8c228bac) << count;
         var_bitBuf_8c228bac = *srcPtr++;
         (*count32)++;
         var_readBitsLeft_8c228ba8 = 8;
@@ -96,9 +93,7 @@ STATIC Uint32 getBits_8c02f3e0(Sint16 count, Uint8 **src, Uint32 **countPtr)
     var_readBitsLeft_8c228ba8 -= count;
     *src = srcPtr;
     *countPtr = count32;
-    return result |
-        ((Uint32)(var_bitBuf_8c228bac >> var_readBitsLeft_8c228ba8) &
-         (Uint32)((1 << count) - 1));
+    return result | ((var_bitBuf_8c228bac >> var_readBitsLeft_8c228ba8) & ((1U << count) - 1));
 }
 
 /* MSB-first */
@@ -240,10 +235,7 @@ STATIC void initTables_8c02f704(void)
 
     for (i = 0; i < 0x100; i++) {
         var_dictByte_8c228bae[i] = (Uint8)i;
-        var_dictNext_8c22dbae[i] = 0x1000;
-        var_dictPrev_8c22fbae[i] = 0x1000;
-        var_dictChild_8c22bbae[i] = 0x1000;
-        var_dictParent_8c229bae[i] = 0x1000;
+        var_dictParent_8c229bae[i] = var_dictChild_8c22bbae[i] = var_dictPrev_8c22fbae[i] = var_dictNext_8c22dbae[i] = 0x1000;
     }
 }
 
