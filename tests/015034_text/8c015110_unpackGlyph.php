@@ -19,7 +19,7 @@ return new class extends TestCase {
             0xcaf3,
         ]);
 
-        $srcLocal = $this->isAsmObject() ? 0xfff4dc : 0xfff4e0;
+        $srcLocal = 0xfff4dc;
 
         // ƒZ
         $this->shouldCall('_getGlyphIndex_8c015034')
@@ -31,9 +31,7 @@ return new class extends TestCase {
             $this->shouldWriteWord($srcLocal + $i * 2, 0);
         }
 
-        if ($this->isAsmObject()) {
-            $this->shouldCall('__divls');
-        }
+        $this->shouldCall('__divls');
 
         $writes = [
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -102,7 +100,7 @@ return new class extends TestCase {
             0xcaf3,
         ]);
 
-        $srcLocal = $this->isAsmObject() ? 0xfff4dc : 0xfff4e0;
+        $srcLocal = 0xfff4dc;
 
         // ˆŸ
         $this->shouldCall('_getGlyphIndex_8c015034')
@@ -115,9 +113,7 @@ return new class extends TestCase {
             $this->shouldWriteWord($srcLocal + $i * 2, 0);
         }
 
-        if ($this->isAsmObject()) {
-            $this->shouldCall('__divls');
-        }
+        $this->shouldCall('__divls');
 
         $writes = [
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

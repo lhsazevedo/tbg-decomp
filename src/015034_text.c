@@ -345,10 +345,11 @@ STATIC unpackGlyph_8c015110(
     /* No `= {0}`: SHC emits it as a section C template the original lacks. */
     Uint8 unpacked[UNPACKED_GLYPH_SIZE];
     Sint16 mapped[GLYPH_TEXTURE_SIZE];
-
-    size_t offset = getGlyphIndex_8c015034(char_code) * PACKED_GLYPH_SIZE;
-    size_t i;
-    size_t j;
+    Uint16 index = getGlyphIndex_8c015034(char_code);
+    Uint16 i;
+    Uint16 j;
+    int shift;
+    Uint16 pixel;
 
     /* Clearing dest is dead work, but the original does it. */
     for (i = 0; i < GLYPH_TEXTURE_SIZE; i++) {
@@ -356,25 +357,29 @@ STATIC unpackGlyph_8c015110(
         mapped[i] = 0;
     }
 
+    /* 2bpp: four pixels per byte */
+    font += index * GLYPH_WIDTH * GLYPH_HEIGHT / 4;
+
     for (i = 0; i < PACKED_GLYPH_SIZE; i++) {
-        Uint8 byte = font[offset + i];
+        shift = 6;
+        for (j = 0; j < 4; j++) {
+            unpacked[i * 4 + j] = (*font & (3 << shift)) >> shift;
+            shift -= 2;
+        }
+        font++;
+    }
 
-        unpacked[(i * 4)]     = (byte >> 6) & 0x3;
-        unpacked[(i * 4) + 1] = (byte >> 4) & 0x3;
-        unpacked[(i * 4) + 2] = (byte >> 2) & 0x3;
-        unpacked[(i * 4) + 3] = byte & 0x3;
-    };
-
-    for (i = j = 0; i < GLYPH_TEXTURE_SIZE; i++) {
-        Uint8 color_index;
-
-        // Texture is square, but glyphs are 24 pixels wide
-        if ((i % GLYPH_TEXTURE_WIDTH) >= GLYPH_WIDTH)
-            continue;
-
-        color_index = unpacked[j++];
-        if (color_index < GLYPH_PALETTE_SIZE) {
-            mapped[i] = palette[color_index];
+    pixel = 0;
+    for (i = 0; i < GLYPH_TEXTURE_SIZE; i++) {
+        /* Texture is square, but glyphs are 24 pixels wide */
+        if ((i + GLYPH_TEXTURE_WIDTH) % GLYPH_TEXTURE_WIDTH < GLYPH_WIDTH) {
+            switch (unpacked[pixel]) {
+                case 0: mapped[i] = palette[0]; break;
+                case 1: mapped[i] = palette[1]; break;
+                case 2: mapped[i] = palette[2]; break;
+                case 3: mapped[i] = palette[3]; break;
+            }
+            pixel++;
         }
     }
 
