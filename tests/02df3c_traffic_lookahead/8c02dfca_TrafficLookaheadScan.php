@@ -10,7 +10,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 // but first shifting the still-valid tail of the old cache down to slot 0),
 // then scans the cache for a candidate within lookahead+5.0 units: the
 // player bus's own recent-history/current position (var_busState_8c1bb9d0),
-// or another live traffic entry's front-reference (rearPointX_0x10c/rearPointZ_0x114) or
+// or another live traffic entry's front-reference (rearPoint_0x10c.x/rearPoint_0x10c.z) or
 // current (posX_0xf4/posZ_0xfc) position, via the shared
 // var_collisionScanCursor_8c228974/var_tasks_8c1bac28 scan (self excluded).
 // Returns var_playerBus_8c1bbd9c (player), the matched entry, or NULL.

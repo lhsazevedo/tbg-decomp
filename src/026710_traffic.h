@@ -75,21 +75,13 @@ typedef struct {
     float posX_0xf4;
     float posY_0xf8;
     float posZ_0xfc;
-    float frontPointX_0x100;
-    float frontPointY_0x104;
-    float frontPointZ_0x108;
-    float rearPointX_0x10c;
-    Uint32 field_0x110;
-    float rearPointZ_0x114;
-    float probeSideAX_0x118;
-    float probeSideAY_0x11c;
-    float probeSideAZ_0x120;
-    float probeSideBX_0x124;
-    float probeSideBY_0x128;
-    float probeSideBZ_0x12c;
+    NJS_POINT3 frontPoint_0x100;
+    NJS_POINT3 rearPoint_0x10c;
+    NJS_POINT3 probeSideA_0x118;
+    NJS_POINT3 probeSideB_0x124;
     Uint8 padding_0x130[0x60];
-    /* Height samples under posY_0xf8, probeSideAY_0x11c and
-     * probeSideBY_0x128; the 4th has no known reader. Clearing count_0x0c
+    /* Height samples under probeSideA_0x118, probeSideB_0x124 and
+     * frontPoint_0x100; the 4th has no known reader. Clearing count_0x0c
      * forces a re-probe. */
     GroundQueryResult groundProbe_0x190[4];
     Uint8 padding_0x1d0[0x6c];

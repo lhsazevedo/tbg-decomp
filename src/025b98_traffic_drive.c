@@ -41,16 +41,16 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
             dz = speed * v->dirZ_0x2a0;
             v->posX_0xf4 -= dx;
             v->posZ_0xfc -= dz;
-            v->frontPointX_0x100 -= dx;
-            v->frontPointZ_0x108 -= dz;
+            v->frontPoint_0x100.x -= dx;
+            v->frontPoint_0x100.z -= dz;
             speed = 0.0f;
         } else {
             dx = speed * v->dirX_0x29c;
             dz = speed * v->dirZ_0x2a0;
             v->posX_0xf4 += dx;
             v->posZ_0xfc += dz;
-            v->frontPointX_0x100 += dx;
-            v->frontPointZ_0x108 += dz;
+            v->frontPoint_0x100.x += dx;
+            v->frontPoint_0x100.z += dz;
             speed -= 0.1f;
         }
 
@@ -121,7 +121,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 v->busAheadFlag_0x2d4 = 0;
             } else {
                 brakeDist = GeomDistanceXZ_8c02081c(
-                    (NJS_POINT3 *)&ahead->base.rearPointX_0x10c, (PointXZ *)&v->pathPointX_0x0ec);
+                    &ahead->base.rearPoint_0x10c, (PointXZ *)&v->pathPointX_0x0ec);
                 if (ahead == (TrafficEntry *)var_playerBus_8c1bbd9c) {
                     float busDist = GeomDistanceXZ_8c02081c(
                         (NJS_POINT3 *)&ahead->base.posX_0xf4, (PointXZ *)&v->pathPointX_0x0ec);
@@ -381,7 +381,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 
             if (v->driveState_0x2b4 == 2) {
                 float pathDot = VecXZDot_8c0207d4((NJS_POINT3 *)&v->posX_0xf4,
-                                                 (NJS_POINT3 *)&v->frontPointX_0x100,
+                                                 &v->frontPoint_0x100,
                                                  (PointXZ *)&v->pathPointX_0x0ec);
                 if (pathDot < 0.0f) {
                     if (v->projectDistance_0x2c4 <= 2.0f) {
@@ -433,8 +433,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
             float dz = speed * v->dirZ_0x2a0;
             v->posX_0xf4 += dx;
             v->posZ_0xfc += dz;
-            v->frontPointX_0x100 += dx;
-            v->frontPointZ_0x108 += dz;
+            v->frontPoint_0x100.x += dx;
+            v->frontPoint_0x100.z += dz;
             speed -= 0.1f;
         }
 
