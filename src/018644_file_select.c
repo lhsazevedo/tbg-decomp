@@ -103,34 +103,30 @@ STATIC void loadFileTask_8c018644(LoadFileTask *task)
             char **name;
 
             for (name = task->names_0x18; **name != '\0'; name++) {
-                int err = buIsExistFile(var_selectedVm_8c1ba34c, *name);
+                int err;
 
-                if (err != BUD_ERR_OK) {
-                    if (err == BUD_ERR_FILE_NOT_FOUND) {
-                        task->fileIndex_0x0c++;
-                        continue;
-                    }
-
+                if ((err = buIsExistFile(var_selectedVm_8c1ba34c, *name)) == BUD_ERR_OK) {
+                    LOG_DEBUG(("[FILE_SELECT] requesting load for \"%s\"\n", *name));
+                    BupLoad_8c014bc6(var_selectedVm_8c1ba34c, *name++, var_saveBufCursor_8c225fe0);
+                    var_loadedSaveSlots_8c225fe4[var_loadedSaveCount_8c22600c] = task->fileIndex_0x0c;
+                    var_loadedSaveCount_8c22600c++;
+                    task->names_0x18 = name;
+                    task->phase_0x08 = 1;
+                    task->fileIndex_0x0c++;
+                    return;
+                }
+                if (err != BUD_ERR_FILE_NOT_FOUND) {
                     LOG_WARN(("[FILE_SELECT] enumeration failed for \"%s\" (err=%d)\n", *name, err));
                     TaskUninstall_8c014b66((Task *)task);
                     var_saveLoadResult_8c226010 = SAVE_LOAD_FAILED;
                     return;
                 }
-
-                LOG_DEBUG(("[FILE_SELECT] requesting load for \"%s\"\n", *name));
-                BupLoad_8c014bc6(var_selectedVm_8c1ba34c, *name, var_saveBufCursor_8c225fe0);
-                var_loadedSaveSlots_8c225fe4[var_loadedSaveCount_8c22600c] = task->fileIndex_0x0c;
-                var_loadedSaveCount_8c22600c++;
-                task->names_0x18 = ++name;
-                task->phase_0x08 = 1;
                 task->fileIndex_0x0c++;
-                return;
             }
 
             LOG_DEBUG(("[FILE_SELECT] all files loaded (%d)\n", var_loadedSaveCount_8c22600c));
             TaskUninstall_8c014b66((Task *)task);
             var_saveLoadResult_8c226010 = SAVE_LOAD_DONE;
-
             return;
         }
 
@@ -139,25 +135,23 @@ STATIC void loadFileTask_8c018644(LoadFileTask *task)
                 return;
             }
 
-            if (buGetLastError(var_selectedVm_8c1ba34c) != BUD_ERR_OK) {
+            if (buGetLastError(var_selectedVm_8c1ba34c) == BUD_ERR_OK) {
+                // Shrink the raw backup image down to its payload; the bounce
+                // buffer is needed because source and destination overlap.
+                var_backupFileImageBuf_8c1ba348 = syMalloc(sizeof(PlayerProgress));
+                buAnalyzeBackupFileImage(&var_backupFileHeader_8c1ba2e4, var_saveBufCursor_8c225fe0);
+                njMemCopy(var_backupFileImageBuf_8c1ba348, var_backupFileHeader_8c1ba2e4.save_data, sizeof(PlayerProgress));
+                njMemCopy(var_saveBufCursor_8c225fe0, var_backupFileImageBuf_8c1ba348, sizeof(PlayerProgress));
+                syFree(var_backupFileImageBuf_8c1ba348);
+                var_backupFileImageBuf_8c1ba348 = (void *) -1;
+
+                var_saveBufCursor_8c225fe0 = (char *)var_saveBufCursor_8c225fe0 + 0x600;
+                task->phase_0x08 = 0;
+            } else {
                 LOG_WARN(("[FILE_SELECT] load failed\n"));
                 TaskUninstall_8c014b66((Task *)task);
                 var_saveLoadResult_8c226010 = SAVE_LOAD_FAILED;
-                return;
             }
-
-            // Shrink the raw backup image down to its payload; the bounce
-            // buffer is needed because source and destination overlap.
-            var_backupFileImageBuf_8c1ba348 = syMalloc(sizeof(PlayerProgress));
-            buAnalyzeBackupFileImage(&var_backupFileHeader_8c1ba2e4, var_saveBufCursor_8c225fe0);
-            njMemCopy(var_backupFileImageBuf_8c1ba348, var_backupFileHeader_8c1ba2e4.save_data, sizeof(PlayerProgress));
-            njMemCopy(var_saveBufCursor_8c225fe0, var_backupFileImageBuf_8c1ba348, sizeof(PlayerProgress));
-            syFree(var_backupFileImageBuf_8c1ba348);
-            var_backupFileImageBuf_8c1ba348 = (void *) -1;
-
-            var_saveBufCursor_8c225fe0 = (char *)var_saveBufCursor_8c225fe0 + 0x600;
-            task->phase_0x08 = 0;
-
             return;
         }
     }
