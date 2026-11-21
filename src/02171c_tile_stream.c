@@ -66,7 +66,6 @@ void TileStreamLoad_8c021810(void)
     TileRect *rect;
     int row, col;
     int idx;
-    LoadedModel *slot;
     void *tileData;
     Uint32 fpos;
     Uint32 rtype;
@@ -83,10 +82,9 @@ void TileStreamLoad_8c021810(void)
                     idx = row * var_tileLayerIndexes_8c22650c[0]->width + col;
                     fpos = 0;
                     if (lookupTile_8c0217de(col, row, &tileData, var_datFiles_8c18adb4[layer])) {
-                        slot = &var_tileLayerSlots_8c226520[layer][idx];
-                        if (slot->texlist == NULL) {
-                            slot->texlist = njReadBinary(tileData, &fpos, &rtype);
-                            slot->njDest = njReadBinary(tileData, &fpos, &rtype);
+                        if (var_tileLayerSlots_8c226520[layer][idx].texlist == NULL) {
+                            var_tileLayerSlots_8c226520[layer][idx].texlist = njReadBinary(tileData, &fpos, &rtype);
+                            var_tileLayerSlots_8c226520[layer][idx].njDest = njReadBinary(tileData, &fpos, &rtype);
                         }
                     }
                 }

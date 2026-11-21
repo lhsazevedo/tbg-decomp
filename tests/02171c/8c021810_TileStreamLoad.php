@@ -9,21 +9,16 @@ return new class extends TestCase {
     // TileStreamLoad_8c021810's own stack locals: &tileData (out-param of
     // lookupTile_8c0217de) and &fpos/&rtype (out-params of njReadBinary), the
     // same slots reused across every layer/col/row iteration of one call.
-    // The two objects order the three slots differently.
-    private function isAsm(): bool {
-        return str_contains($this->objectFile, '/asm/');
-    }
-
     private function tileDataLocal(): int {
-        return $this->isAsm() ? 0xffffbc : 0xffffc4;
+        return 0xffffbc;
     }
 
     private function fposLocal(): int {
-        return $this->isAsm() ? 0xffffc0 : 0xffffc8;
+        return 0xffffc0;
     }
 
     private function rtypeLocal(): int {
-        return $this->isAsm() ? 0xffffc4 : 0xffffcc;
+        return 0xffffc4;
     }
 
     /** Builds the region-rect list (each rect: [startCol, startRow, endCol,
