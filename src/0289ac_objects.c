@@ -1934,37 +1934,39 @@ STATIC void drawFumiCrossing_8c02a47c(int state)
  * 2 train passing, 3 gate opening, 4 done. */
 STATIC void fumiCrossingTask_8c02a4f8(void *task, RowTaskState *state)
 {
-    int phase = state->phase_0x54;
-
-    if (phase != 0) {
-        if (phase == 1) {
-            state->frame_0x58 = state->frame_0x58 + 1.0f;
-            if (state->frameLimit_0x5c <= state->frame_0x58) {
-                state->phase_0x54 = state->phase_0x54 + 1;
-                state->frame_0x58 = 0.0f;
-                state->frameLimit_0x5c = (float)*(Uint32 *)((Uint8 *)var_fumiOpenMotion_8c228418 + 4) - 1.0f;
-            }
-        } else if (phase == 2) {
-            state->trainFrame_0x60 = state->trainFrame_0x60 + 1.0f;
-            if (state->trainFrameLimit_0x64 <= state->trainFrame_0x60) {
-                state->phase_0x54 = state->phase_0x54 + 1;
-                state->trainFrameLimit_0x64 = 0.0f;
-            }
-        } else if (phase == 3) {
-            state->frame_0x58 = state->frame_0x58 + 1.0f;
-            if (state->frameLimit_0x5c <= state->frame_0x58) {
-                state->phase_0x54 = state->phase_0x54 + 1;
-                state->frame_0x58 = state->frameLimit_0x5c;
-            }
+    switch (state->phase_0x54) {
+    case 0:
+        if (var_busState_8c1bb9d0.scenePresetIds_0x3bc & 0xff000000) {
+            state->phase_0x54++;
+            *var_trafficSignalFrames_8c227e24 = 0;
         }
-        RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawFumiCrossing_8c02a47c, (int)state);
         return;
+    case 1:
+        state->frame_0x58 += 1.0f;
+        if (state->frame_0x58 >= state->frameLimit_0x5c) {
+            state->phase_0x54 = state->phase_0x54 + 1;
+            state->frame_0x58 = 0.0f;
+            state->frameLimit_0x5c = (float)((NJS_MOTION *)var_fumiOpenMotion_8c228418)->nbFrame - 1.0f;
+        }
+        break;
+    case 2:
+        state->trainFrame_0x60 += 1.0f;
+        if (state->trainFrame_0x60 >= state->trainFrameLimit_0x64) {
+            state->phase_0x54 = state->phase_0x54 + 1;
+            state->trainFrameLimit_0x64 = 0.0f;
+        }
+        break;
+    case 3:
+        state->frame_0x58 += 1.0f;
+        if (state->frame_0x58 >= state->frameLimit_0x5c) {
+            state->phase_0x54 = state->phase_0x54 + 1;
+            state->frame_0x58 = state->frameLimit_0x5c;
+        }
+        break;
+    case 4:
+        break;
     }
-
-    if ((var_busState_8c1bb9d0.scenePresetIds_0x3bc & 0xff000000) != 0) {
-        state->phase_0x54 = state->phase_0x54 + 1;
-        var_trafficSignalFrames_8c227e24[0] = 0;
-    }
+    RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawFumiCrossing_8c02a47c, (int)state);
 }
 /* arg0 is the draw layer. */
 STATIC void setSimpleLightCallback_8c02a5d0(int arg0)
