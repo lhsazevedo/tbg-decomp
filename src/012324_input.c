@@ -343,26 +343,29 @@ STATIC void inputAutoTask_8c012718(Task *task, void *state)
 /* mode: 0 menus, 1 drive; anything else installs nothing. */
 void InputInstall_8c0128cc(int mode)
 {
-    void (*action)(void);
     void *installed_state;
 
-    if (mode == 0) {
-        LOG_DEBUG(("[INPUT] InputInstall_8c0128cc: queueing inputMenuTask_8c012324\n"));
-        TaskInstall_8c014ae8(var_tasks_8c1ba3c8, inputMenuTask_8c012324,
-                          &var_pushedTask_8c157a74, &installed_state, 0);
-        var_stickLatchX_8c157ae4 = 0;
-        var_stickLatchY_8c157ae8 = 0;
-        var_keyRepeat_8c157ad4.active_0x00 = 0;
-    } else if (mode == 1) {
-        if (var_driveMode_8c1bb8c8 == 0) {
-            action = inputManualTask_8c012504;
-        } else {
-            action = inputAutoTask_8c012718;
-        }
-        LOG_DEBUG(("[INPUT] InputInstall_8c0128cc: queueing input handler (%s)\n",
-                   var_driveMode_8c1bb8c8 == 0 ? "inputManualTask_8c012504" : "inputAutoTask_8c012718"));
-        TaskInstall_8c014ae8(var_tasks_8c1ba3c8, action,
-                          &var_pushedTask_8c157a74, &installed_state, 0);
+    switch (mode) {
+        case 0:
+            LOG_DEBUG(("[INPUT] InputInstall_8c0128cc: queueing inputMenuTask_8c012324\n"));
+            TaskInstall_8c014ae8(var_tasks_8c1ba3c8, inputMenuTask_8c012324,
+                              &var_pushedTask_8c157a74, &installed_state, 0);
+            var_stickLatchX_8c157ae4 = 0;
+            var_stickLatchY_8c157ae8 = 0;
+            var_keyRepeat_8c157ad4.active_0x00 = 0;
+            break;
+
+        case 1:
+            if (var_driveMode_8c1bb8c8 == 0) {
+                LOG_DEBUG(("[INPUT] InputInstall_8c0128cc: queueing inputManualTask_8c012504\n"));
+                TaskInstall_8c014ae8(var_tasks_8c1ba3c8, inputManualTask_8c012504,
+                                  &var_pushedTask_8c157a74, &installed_state, 0);
+            } else {
+                LOG_DEBUG(("[INPUT] InputInstall_8c0128cc: queueing inputAutoTask_8c012718\n"));
+                TaskInstall_8c014ae8(var_tasks_8c1ba3c8, inputAutoTask_8c012718,
+                                  &var_pushedTask_8c157a74, &installed_state, 0);
+            }
+            break;
     }
 }
 
