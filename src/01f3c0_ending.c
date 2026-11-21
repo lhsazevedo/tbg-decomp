@@ -302,8 +302,7 @@ STATIC void creditsTask_8c01f658(void)
         break;
 
     case ENDING_TASK_STATE_CREDITS_SCROLL:
-        var_menuState_8c1bc7a8.timer_0x68--;
-        if (var_menuState_8c1bc7a8.timer_0x68 < 0) {
+        if (--var_menuState_8c1bc7a8.timer_0x68 < 0) {
             SndPlayAdx_8c010cd6(0, 11);
             var_menuState_8c1bc7a8.timer_0x68 = 2700;
         }
@@ -315,8 +314,7 @@ STATIC void creditsTask_8c01f658(void)
         break;
 
     case ENDING_TASK_STATE_CREDITS_HOLD:
-        var_menuState_8c1bc7a8.timer_0x68++;
-        if (var_menuState_8c1bc7a8.timer_0x68 > 150) {
+        if (++var_menuState_8c1bc7a8.timer_0x68 > 150) {
             var_menuState_8c1bc7a8.state_0x18 = ENDING_TASK_STATE_EXIT;
             SndStartAdxFadeOut_8c010bae(0);
             SndStartAdxFadeOut_8c010bae(1);
