@@ -82,13 +82,14 @@ STATIC NJS_POINT2 init_slotCursorPos_8c045170[6] = {
 STATIC void drawGrid_8c01d290(void)
 {
     int i;
-    int spriteNo = 1;
+    int spriteNo;
 
     if (var_menuState_8c1bc7a8.state_0x18 == ALBUM_STATE_VIEWING) {
         return;
     }
 
-    for (i = 0; i < 6; i++, spriteNo++) {
+    spriteNo = 1;
+    for (i = 0; i < 6; i++) {
         if (var_progress_8c1ba1cc.letters_0x2c[i]) {
             SpriteDraw_8c014f54(
                 0.0,
@@ -96,6 +97,7 @@ STATIC void drawGrid_8c01d290(void)
                 -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, spriteNo
             );
         }
+        spriteNo++;
     }
 
     SpriteDraw_8c014f54(
