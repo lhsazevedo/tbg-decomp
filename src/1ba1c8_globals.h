@@ -20,12 +20,12 @@
 /* The player bus, var_busState_8c1bb9d0. */
 typedef struct {
     int typeCode_0x000;
-    int texlistLarge_0x004;
+    NJS_TEXLIST *texlistLarge_0x004;
     /* TrafficEntry's texlistSmall/modelSmall slots; the bus has no far LOD. */
     int field_0x008;
-    int modelLarge_0x00c;
+    NJS_OBJECT *modelLarge_0x00c;
     int field_0x010;
-    int shadowModel_0x014;
+    void *shadowModel_0x014;
     /* Nodes of modelLarge_0x00c. Whether rearWheelB_0x028 and the turn lamps
      * exist depends on typeCode_0x000; the bus is type 0x1a. */
     NJS_OBJECT *bodyNode_0x018;
