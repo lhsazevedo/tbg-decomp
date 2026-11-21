@@ -62,7 +62,10 @@ STATIC int var_currentStopHeading_8c2288fc;
 
 STATIC NJS_POINT3 var_nextStopPoint_8c228900;
 
-STATIC StopAreaRecord *var_nextStopArea_8c22890c;
+/* First node of the strip waiting passengers line up along (lineHum_0x2c).
+ * Its nodes are 0x18 bytes, a PathRecord and a flags word; only this first
+ * one is read. */
+STATIC PathRecord *var_nextStopArea_8c22890c;
 
 /* ====================
  * Forward Declarations
@@ -128,7 +131,7 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
         }
 
         if (candidateCount != 0) {
-            var_nextStopArea_8c22890c = *(StopAreaRecord **)((char *)var_currentCourse_8c1bb868.lineHum_0x2c + seg->ukn_0x06 * 0xc);
+            var_nextStopArea_8c22890c = *(PathRecord **)((char *)var_currentCourse_8c1bb868.lineHum_0x2c + seg->ukn_0x06 * 0xc);
 
             var_waitingPassengerCount_8c228794 = AsqGetRandomInRangeA_8c012178(candidateCount) + 1;
             if (var_waitingPassengerCount_8c228794 > MAX_WAITING) {
@@ -147,12 +150,12 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
 
                 if (var_route_8c18ad1c != ROUTE_OME) {
                     var_waitingPassengers_8c228798[i].pos_0x04.x =
-                        counter * var_nextStopArea_8c22890c->dx_0x0c + var_nextStopArea_8c22890c->x_0x04 + (float)rand() / 32768.0f - 0.5f;
+                        counter * var_nextStopArea_8c22890c->dirX_0x0c + var_nextStopArea_8c22890c->x_0x04 + (float)rand() / 32768.0f - 0.5f;
                     var_waitingPassengers_8c228798[i].pos_0x04.z =
-                        counter * var_nextStopArea_8c22890c->dz_0x10 + var_nextStopArea_8c22890c->z_0x08 + (float)rand() / 32768.0f - 0.5f;
+                        counter * var_nextStopArea_8c22890c->dirZ_0x10 + var_nextStopArea_8c22890c->z_0x08 + (float)rand() / 32768.0f - 0.5f;
                 } else {
-                    var_waitingPassengers_8c228798[i].pos_0x04.x = counter * var_nextStopArea_8c22890c->dx_0x0c + var_nextStopArea_8c22890c->x_0x04;
-                    var_waitingPassengers_8c228798[i].pos_0x04.z = counter * var_nextStopArea_8c22890c->dz_0x10 + var_nextStopArea_8c22890c->z_0x08;
+                    var_waitingPassengers_8c228798[i].pos_0x04.x = counter * var_nextStopArea_8c22890c->dirX_0x0c + var_nextStopArea_8c22890c->x_0x04;
+                    var_waitingPassengers_8c228798[i].pos_0x04.z = counter * var_nextStopArea_8c22890c->dirZ_0x10 + var_nextStopArea_8c22890c->z_0x08;
                 }
 
                 ground.count_0x0c = 0;
@@ -272,12 +275,12 @@ STATIC void advanceStopSegment_8c02ccae(void)
 
 void StopAdvance_8c02ccc6(void)
 {
-    StopAreaRecord *rec;
+    PathRecord *rec;
     int angle;
 
     var_currentSegment_8c228708 = var_nextStopSegment_8c228710;
     rec = StopGetArea_8c02cd7a(var_currentSegment_8c228708);
-    var_currentStopHeading_8c2288fc = (Uint16)(njArcTan2(rec->dx_0x0c, rec->dz_0x10) + 0x8000);
+    var_currentStopHeading_8c2288fc = (Uint16)(njArcTan2(rec->dirX_0x0c, rec->dirZ_0x10) + 0x8000);
 
     var_nextStopSegment_8c228710 = var_currentSegment_8c228708 + 1;
     while (var_segmentHasStop_8c2286a4[var_nextStopSegment_8c228710] == 0) {
@@ -287,7 +290,7 @@ void StopAdvance_8c02ccc6(void)
     rec = StopGetArea_8c02cd7a(var_nextStopSegment_8c228710);
     var_nextStopPoint_8c228900.x = rec->x_0x04;
     var_nextStopPoint_8c228900.z = rec->z_0x08;
-    angle = njArcTan2(rec->dx_0x0c, rec->dz_0x10) + 0x8000;
+    angle = njArcTan2(rec->dirX_0x0c, rec->dirZ_0x10) + 0x8000;
     var_nextStopHeading_8c228714 = angle;
     if ((angle & 0x8000) != 0) {
         var_nextStopHeading_8c228714 |= 0xffff0000;
@@ -299,10 +302,10 @@ CourseSegment *StopGetSegment_8c02cd6a(int segmentIndex)
     return &var_currentCourseConfig_8c18ad18->segments_0x08[segmentIndex];
 }
 
-StopAreaRecord *StopGetArea_8c02cd7a(int segmentIndex)
+PathRecord *StopGetArea_8c02cd7a(int segmentIndex)
 {
     CourseSegment *seg = StopGetSegment_8c02cd6a(segmentIndex);
-    return *(StopAreaRecord **)((char *)var_currentCourse_8c1bb868.lineBus_0x08 + seg->stopAreaId_0x02 * 8);
+    return *(PathRecord **)((char *)var_currentCourse_8c1bb868.lineBus_0x08 + seg->stopAreaId_0x02 * 8);
 }
 
 STATIC void drawStopMarker_8c02cd92(int arg0)

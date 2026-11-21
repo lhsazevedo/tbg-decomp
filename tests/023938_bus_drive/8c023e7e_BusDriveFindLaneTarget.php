@@ -32,7 +32,7 @@ return new class extends TestCase {
         $this->setSize('_var_midiHandles_8c0fcd28', 0x20);
     }
 
-    // segs[idx]: {LinePoint *points_0x00; float length_0x04;}
+    // segs[idx]: {PathRecord *points_0x00; float length_0x04;}
     private function allocSegs(int $count): int
     {
         return $this->alloc($count * 8);
@@ -88,7 +88,7 @@ return new class extends TestCase {
         });
     }
 
-    // A LinePoint: {float len; float x; float z; float dx; float dz;}
+    // A PathRecord: {float len; float x; float z; float dx; float dz;}
     private function allocPoint(float $len, float $x, float $z, float $dx, float $dz): int
     {
         $p = $this->alloc(0x14);

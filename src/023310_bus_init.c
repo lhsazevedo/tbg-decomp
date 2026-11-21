@@ -9,7 +9,7 @@
 #include "1ba1c8_globals.h"
 #include "01e27c_practice_menu.h" /* var_practiceRules_8c226410 */
 #include "013ae8_route.h" /* CourseSceneParams, CourseSegment */
-#include "02c884_stop.h"   /* StopAreaRecord, StopGetArea_8c02cd7a */
+#include "02c884_stop.h"   /* StopGetArea_8c02cd7a */
 #include "020914_ground_query.h"
 #include "020b6c_ground_probe.h"
 #include "023938_bus_drive.h"
@@ -35,7 +35,7 @@ LineBusNode *var_lineNodes_8c227d88;
 
 STATIC void placeBus_8c023310(void)
 {
-    StopAreaRecord *stopArea = StopGetArea_8c02cd7a(var_currentSegment_8c228708);
+    PathRecord *stopArea = StopGetArea_8c02cd7a(var_currentSegment_8c228708);
     GroundQueryResult groundResult;
     int ang;
     int i;
@@ -81,8 +81,8 @@ STATIC void placeBus_8c023310(void)
     var_busState_8c1bb9d0.base.pitchCos_0x270 = 1.0f;
     var_busState_8c1bb9d0.base.pitchSin_0x26c = 0;
 
-    var_busState_8c1bb9d0.base.headingDirZ_0x278 = stopArea->dz_0x10;
-    var_busState_8c1bb9d0.base.headingDirX_0x274 = stopArea->dx_0x0c;
+    var_busState_8c1bb9d0.base.headingDirZ_0x278 = stopArea->dirZ_0x10;
+    var_busState_8c1bb9d0.base.headingDirX_0x274 = stopArea->dirX_0x0c;
 
     var_busState_8c1bb9d0.base.probe0_0x100.x =
         var_busState_8c1bb9d0.base.posX_0x0f4 - var_busState_8c1bb9d0.base.headingDirX_0x274 * 4.9f;

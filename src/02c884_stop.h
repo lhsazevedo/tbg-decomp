@@ -4,16 +4,7 @@
 #define _02C884_STOP_H
 
 #include "013ae8_route.h" /* CourseSegment */
-
-/* A point and direction on the course: where the bus pulls up (lineBus_0x08)
- * or the strip waiting passengers line up along (lineHum_0x2c). */
-typedef struct {
-    void *ukn_0x00;
-    float x_0x04;
-    float z_0x08;
-    float dx_0x0c;
-    float dz_0x10;
-} StopAreaRecord;
+#include "026710_traffic.h" /* PathRecord */
 
 void StopUninstallGroup_8c02ca96(void);
 
@@ -26,7 +17,9 @@ void StopAdvance_8c02ccc6(void);
 
 CourseSegment *StopGetSegment_8c02cd6a(int segmentIndex);
 
-StopAreaRecord *StopGetArea_8c02cd7a(int segmentIndex);
+/* The first record of the segment's stop line in lineBus_0x08: where the bus
+ * pulls up. */
+PathRecord *StopGetArea_8c02cd7a(int segmentIndex);
 
 /* Steps RunState.stopPhase_0x20 once per frame. */
 void StopUpdateArrival_8c02ce48(void);

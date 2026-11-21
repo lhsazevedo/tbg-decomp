@@ -8,7 +8,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
  * _BusLineAdvance_8c02412c(void): advances the bus along its mapped route line by the
  * distance accumulated in busState.recordDistance_0x2bc/blockDistance_0x2c0, switching route
  * segments via the var_lineNodes_8c227d88 node table (indexed by currentLineNodeIdx_0x33c) when the
- * current segment's point list (var_lineSegments_8c227d84[idx].points_0x00, LinePoint[])
+ * current segment's point list (var_lineSegments_8c227d84[idx].points_0x00, PathRecord[])
  * is exhausted. Writes the resulting waypoint to pathPointX_0x0ec/pathPointZ_0x0f0,
  * offsets the bus's actual position from it along the normalized direction
  * by the lane offset pathOffset_0x2c4, and recomputes the secondary heading
@@ -38,7 +38,7 @@ return new class extends TestCase {
         $this->setSize('_acosf', 4);
     }
 
-    // A LinePoint: {float len; float x; float z; float dx; float dz;}
+    // A PathRecord: {float len; float x; float z; float dx; float dz;}
     private function allocPoint(float $len, float $x, float $z, float $dx, float $dz): int
     {
         $p = $this->alloc(0x14);
@@ -50,7 +50,7 @@ return new class extends TestCase {
         return $p;
     }
 
-    // segs[idx]: {LinePoint *points_0x00; float length_0x04;}
+    // segs[idx]: {PathRecord *points_0x00; float length_0x04;}
     private function allocSegs(int $count): int
     {
         return $this->alloc($count * 8);
@@ -94,7 +94,7 @@ return new class extends TestCase {
 
         $this->call('_BusLineAdvance_8c02412c')->with();
 
-        // point->len_0x00 (100) > remaining (20): found immediately, no
+        // point->length_0x00 (100) > remaining (20): found immediately, no
         // segment switch -- pathRecord_0x2b8 keeps pointing at the same record.
         $this->shouldWriteLong($base + 0x2b8, $point);
         $this->shouldWriteFloat($base + 0x2bc, 20.0);

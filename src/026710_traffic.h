@@ -9,8 +9,9 @@
 
 typedef void *(*AttrQueryFn)(AttrQueryResult *out, float x, float y, float z);
 
-/* One straight piece of a path block; a block is a run of these ended by
- * length == 0. */
+/* One straight piece of a course line (lineCpu_0x1c for traffic, lineBus_0x08
+ * for the bus): it starts at (x, z) and runs length along the unit direction
+ * (dirX, dirZ). A block is a run of these ended by length == 0. */
 typedef struct {
     float length_0x00;
     float x_0x04;
@@ -197,8 +198,8 @@ typedef struct {
      * clear after a script reload. */
     Sint32 driveState_0x2b4;
 
-    /* On the bus a LinePoint * (same layout); placeBus_8c023310 seeds it
-     * with the spawn StopAreaRecord *. */
+    /* placeBus_8c023310 seeds the bus's with its spawn stop's
+     * (StopGetArea_8c02cd7a). */
     PathRecord *pathRecord_0x2b8;
     float recordDistance_0x2bc; /* along pathRecord_0x2b8 */
     float blockDistance_0x2c0; /* from the start of the path block */

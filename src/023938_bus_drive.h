@@ -1,16 +1,10 @@
 #ifndef _023938_BUS_DRIVE_H
 #define _023938_BUS_DRIVE_H
 
-typedef struct {
-    float len_0x00;  /* remaining distance to the next point */
-    float x_0x04;    /* next point's world x/z */
-    float z_0x08;
-    float dx_0x0c;   /* unit direction of the segment leading to it */
-    float dz_0x10;
-} LinePoint;
+#include "026710_traffic.h" /* PathRecord */
 
 typedef struct {
-    LinePoint *points_0x00;
+    PathRecord *points_0x00;
     float length_0x04;
 } LineBusSegment;
 

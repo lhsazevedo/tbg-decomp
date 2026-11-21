@@ -210,8 +210,8 @@ void BusDriveFindLaneTarget_8c023e7e(void)
 {
     Uint16 idx;
     Uint16 crossIdx;
-    LinePoint *seg;
-    LinePoint *segEnd;
+    PathRecord *seg;
+    PathRecord *segEnd;
     float remaining;
     float traveled;
     PointXZ cand;
@@ -241,12 +241,12 @@ void BusDriveFindLaneTarget_8c023e7e(void)
             segEnd = seg;
             traveled = remaining;
             while (1) {
-                if (segEnd->len_0x00 > remaining) {
+                if (segEnd->length_0x00 > remaining) {
                     break;
                 }
-                remaining -= segEnd->len_0x00;
+                remaining -= segEnd->length_0x00;
                 segEnd++;
-                if (segEnd->len_0x00 == 0.0f) {
+                if (segEnd->length_0x00 == 0.0f) {
                     idx = var_lineNodes_8c227d88[idx].fallbackNext_0x0a;
                     if (idx == LINE_NODE_NONE) {
                         var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
@@ -257,8 +257,8 @@ void BusDriveFindLaneTarget_8c023e7e(void)
                 }
             }
 
-            cand.x = remaining * segEnd->dx_0x0c + segEnd->x_0x04;
-            cand.z = remaining * segEnd->dz_0x10 + segEnd->z_0x08;
+            cand.x = remaining * segEnd->dirX_0x0c + segEnd->x_0x04;
+            cand.z = remaining * segEnd->dirZ_0x10 + segEnd->z_0x08;
 
             side = VecXZCross_8c0207fa((NJS_POINT3 *)&var_busState_8c1bb9d0.base.posX_0x0f4,
                                        (PointXZ *)&var_busState_8c1bb9d0.base.pathPointX_0x0ec,
@@ -280,10 +280,10 @@ void BusDriveFindLaneTarget_8c023e7e(void)
             }
 
             while (seg != segEnd) {
-                LinePoint *prev = seg;
+                PathRecord *prev = seg;
 
                 seg++;
-                if (seg->len_0x00 == 0.0f) {
+                if (seg->length_0x00 == 0.0f) {
                     crossIdx = var_lineNodes_8c227d88[crossIdx].fallbackNext_0x0a;
                     seg = var_lineSegments_8c227d84[crossIdx].points_0x00;
                 }

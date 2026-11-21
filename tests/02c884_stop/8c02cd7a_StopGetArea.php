@@ -6,7 +6,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
  * _StopGetArea_8c02cd7a(int segmentIndex): looks up the segment
- * record (StopGetSegment_8c02cd6a), then returns the StopAreaRecord*
+ * record (StopGetSegment_8c02cd6a), then returns the PathRecord*
  * stored at the course's lineBus_0x08 table[stopAreaId_0x02] (8-byte stride).
  */
 return new class extends TestCase {
@@ -26,7 +26,7 @@ return new class extends TestCase {
         $seg = $this->alloc(0x2c);
         $this->initUint16($seg + 2, 3);
 
-        // Table of 8-byte slots {StopAreaRecord *, unknown}; slot 3 points
+        // Table of 8-byte slots {PathRecord *, unknown}; slot 3 points
         // at a stop-area record. Slots 0-2 are initialized so a wrong index
         // would read a defined-but-different pointer, not garbage.
         $table = $this->alloc(4 * 8);

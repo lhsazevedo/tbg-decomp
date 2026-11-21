@@ -4,7 +4,7 @@
 
 #include "includes.h" /* TWO_PI */
 #include "1ba1c8_globals.h"
-#include "023938_bus_drive.h" /* LinePoint, LineBusSegment, LineBusNode */
+#include "023938_bus_drive.h" /* LineBusSegment, LineBusNode */
 #include "02412c_bus_line.h"
 #include "023310_bus_init.h"
 
@@ -15,21 +15,21 @@
 
 int BusLineAdvance_8c02412c(void)
 {
-    LinePoint *point = (LinePoint *)var_busState_8c1bb9d0.base.pathRecord_0x2b8;
+    PathRecord *point = (PathRecord *)var_busState_8c1bb9d0.base.pathRecord_0x2b8;
     float remaining = var_busState_8c1bb9d0.base.recordDistance_0x2bc;
     float targetX, targetZ;
     float dx, dz, dist;
     int angleUnitsInt;
 
     for (;;) {
-        if (point->len_0x00 > remaining) {
+        if (point->length_0x00 > remaining) {
             break;
         }
 
-        remaining -= point->len_0x00;
+        remaining -= point->length_0x00;
         point++;
 
-        if (point->len_0x00 == 0.0f) {
+        if (point->length_0x00 == 0.0f) {
             LineBusNode *node;
             Uint16 nextIdx;
 
@@ -54,8 +54,8 @@ int BusLineAdvance_8c02412c(void)
     var_busState_8c1bb9d0.base.pathRecord_0x2b8 = (PathRecord *)point;
     var_busState_8c1bb9d0.base.recordDistance_0x2bc = remaining;
 
-    targetX = var_busState_8c1bb9d0.base.pathPointX_0x0ec = point->x_0x04 + remaining * point->dx_0x0c;
-    targetZ = var_busState_8c1bb9d0.base.pathPointZ_0x0f0 = point->z_0x08 + remaining * point->dz_0x10;
+    targetX = var_busState_8c1bb9d0.base.pathPointX_0x0ec = point->x_0x04 + remaining * point->dirX_0x0c;
+    targetZ = var_busState_8c1bb9d0.base.pathPointZ_0x0f0 = point->z_0x08 + remaining * point->dirZ_0x10;
 
     dx = var_busState_8c1bb9d0.base.posX_0x0f4 - targetX;
     dz = var_busState_8c1bb9d0.base.posZ_0x0fc - targetZ;

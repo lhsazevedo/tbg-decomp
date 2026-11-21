@@ -88,7 +88,7 @@ typedef struct {
     int courseId_0x00;
     void *atariBus_0x04;
     /* also an 8-byte-stride stop-area table, indexed by a segment record's
-     * stopAreaId_0x02; each slot holds a StopAreaRecord* at +0, the trailing
+     * stopAreaId_0x02; each slot holds a PathRecord* at +0, the trailing
      * 4 bytes unknown. */
     void *lineBus_0x08;
     /* the route's LineBusNode table, borrowed from the config */
