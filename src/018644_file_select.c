@@ -434,8 +434,7 @@ STATIC void drawFileSelect_8c018d46(void)
         var_saveBufCursor_8c225fe0 = (char *)var_saveBuf_8c1ba2e0 + var_menuState_8c1bc7a8.cursorCol_0x3c * 0x600;
     }
 
-    x = 55.0;
-    for (i = var_menuState_8c1bc7a8.cursorCol_0x3c;
+    for (x = 55.0, i = var_menuState_8c1bc7a8.cursorCol_0x3c;
          x <= 419.0 && var_fileCards_8c226018[i] != FILE_CARD_EMPTY;
          i++) {
         drawFileCard_8c018b4c(x, var_fileCards_8c226018[i]);
