@@ -128,21 +128,17 @@ STATIC void putBits_8c02f4da(Sint16 count, Uint16 value, Uint8 **dest)
     Uint8 *destPtr;
 
     destPtr = *dest;
-    while (var_writeBitsLeft_8c228baa <= count) {
-        Sint16 n;
-
-        n = var_writeBitsLeft_8c228baa;
-        count -= n;
-        var_bitBuf_8c228bac |= (Uint8)(((1 << n) - 1) & (value >> count));
-        *destPtr++ = (Uint8)var_bitBuf_8c228bac;
+    while (count >= var_writeBitsLeft_8c228baa) {
+        count -= var_writeBitsLeft_8c228baa;
+        var_bitBuf_8c228bac |= ((1U << var_writeBitsLeft_8c228baa) - 1) & (value >> count);
+        *destPtr++ = var_bitBuf_8c228bac;
         var_bitBuf_8c228bac = 0;
         var_writeBitsLeft_8c228baa = 8;
         var_replayPackedSize_8c228ba4++;
     }
 
     var_writeBitsLeft_8c228baa -= count;
-    var_bitBuf_8c228bac |=
-        (Uint16)(((1 << count) - 1) & value) << var_writeBitsLeft_8c228baa;
+    var_bitBuf_8c228bac |= (((1U << count) - 1) & value) << var_writeBitsLeft_8c228baa;
     *dest = destPtr;
 }
 
@@ -193,14 +189,12 @@ STATIC void lruInsert_8c02f58a(Sint16 code, Sint16 before)
 /* Returns 0x1000 (NIL) if absent. */
 STATIC Sint16 lzwFindChild_8c02f636(Sint16 parent, Sint16 value)
 {
-    Sint16 node;
-
-    node = var_dictChild_8c22bbae[parent];
-    while (node != 0x1000 && value != var_dictByte_8c228bae[node]) {
-        node = var_dictNext_8c22dbae[node];
+    parent = var_dictChild_8c22bbae[parent];
+    while (parent != 0x1000 && value != var_dictByte_8c228bae[parent]) {
+        parent = var_dictNext_8c22dbae[parent];
     }
 
-    return node;
+    return parent;
 }
 
 /* Inserts at the head of parentCode's child chain. */
@@ -210,8 +204,7 @@ STATIC void lzwInsertChild_8c02f668(Sint16 parentCode, Sint16 code, Uint8 value)
 
     var_dictByte_8c228bae[code] = value;
     var_dictParent_8c229bae[code] = parentCode;
-    var_dictPrev_8c22fbae[code] = 0x1000;
-    var_dictChild_8c22bbae[code] = 0x1000;
+    var_dictChild_8c22bbae[code] = var_dictPrev_8c22fbae[code] = 0x1000;
 
     oldHead = var_dictChild_8c22bbae[parentCode];
     var_dictNext_8c22dbae[code] = oldHead;
@@ -229,10 +222,10 @@ STATIC void lzwRemoveChild_8c02f6ac(Sint16 code)
     prevNode = var_dictPrev_8c22fbae[code];
     nextNode = var_dictNext_8c22dbae[code];
 
-    if (prevNode == 0x1000) {
-        var_dictChild_8c22bbae[var_dictParent_8c229bae[code]] = nextNode;
-    } else {
+    if (prevNode != 0x1000) {
         var_dictNext_8c22dbae[prevNode] = nextNode;
+    } else {
+        var_dictChild_8c22bbae[var_dictParent_8c229bae[code]] = nextNode;
     }
 
     if (nextNode != 0x1000) {
@@ -262,9 +255,8 @@ STATIC void extendDict_8c02f740(Sint16 *symbols, Sint16 count, Sint16 parentCode
     Sint16 i;
     Sint16 newCode;
     Sint16 value;
-    Sint16 beforeCode;
 
-    if (parentCode == (Sint16)0x1000 || count <= 0) {
+    if (parentCode == 0x1000) {
         return;
     }
 
@@ -274,29 +266,21 @@ STATIC void extendDict_8c02f740(Sint16 *symbols, Sint16 count, Sint16 parentCode
             return;
         }
 
-        value = symbols[i];
-        newCode = lzwFindChild_8c02f636(parentCode, value);
-
-        if (newCode == (Sint16)0x1000) {
+        value = *symbols++;
+        if ((newCode = lzwFindChild_8c02f636(parentCode, value)) == 0x1000) {
             if (var_nextCode_8c231bae < 0x1000) {
-                newCode = var_nextCode_8c231bae;
-                var_nextCode_8c231bae++;
+                newCode = var_nextCode_8c231bae++;
             } else {
                 newCode = var_lruTail_8c235bb2;
-                if (parentCode == var_lruTail_8c235bb2) {
+                if (newCode == parentCode) {
                     return;
                 }
                 lruUnlink_8c02f556(newCode);
                 lzwRemoveChild_8c02f6ac(newCode);
             }
 
-            lzwInsertChild_8c02f668(parentCode, newCode, (Uint8)value);
-
-            beforeCode = var_lruHead_8c235bb0;
-            if (parentCode > 0xff) {
-                beforeCode = var_lruNext_8c233bb0[parentCode];
-            }
-            lruInsert_8c02f58a(newCode, beforeCode);
+            lzwInsertChild_8c02f668(parentCode, newCode, value);
+            lruInsert_8c02f58a(newCode, parentCode < 0x100 ? var_lruHead_8c235bb0 : var_lruNext_8c233bb0[parentCode]);
         }
 
         parentCode = newCode;
