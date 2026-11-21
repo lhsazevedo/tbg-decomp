@@ -51,41 +51,43 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod);
 
 void BusDrawUpdateModels_8c027958(Vehicle *v)
 {
-    v->parts.bodyNode_0x018->ang[0] = v->pitchAngle_0x078;
-    v->parts.bodyNode_0x018->ang[2] = v->rollAngle_0x07c;
-    v->parts.frontWheelA_0x01c->ang[0] = v->distanceTraveled_0x070;
-    v->parts.frontWheelA_0x01c->ang[1] = v->steerAngle_0x074;
-    v->parts.frontWheelB_0x020->ang[0] = v->distanceTraveled_0x070;
-    v->parts.frontWheelB_0x020->ang[1] = v->steerAngle_0x074;
-    v->parts.rearWheelA_0x024->ang[0] = v->distanceTraveled_0x070;
+    VehicleParts *parts = &v->parts;
+
+    parts->bodyNode_0x018->ang[0] = v->pitchAngle_0x078;
+    parts->bodyNode_0x018->ang[2] = v->rollAngle_0x07c;
+    parts->frontWheelA_0x01c->ang[0] = v->distanceTraveled_0x070;
+    parts->frontWheelA_0x01c->ang[1] = v->steerAngle_0x074;
+    parts->frontWheelB_0x020->ang[0] = v->distanceTraveled_0x070;
+    parts->frontWheelB_0x020->ang[1] = v->steerAngle_0x074;
+    parts->rearWheelA_0x024->ang[0] = v->distanceTraveled_0x070;
 
     if (v->blinker_0x080 & 1) {
-        v->parts.blinkerLights_0x02c[0]->evalflags = EVAL_SHOWN;
+        parts->blinkerLights_0x02c[0]->evalflags = EVAL_SHOWN;
     } else {
-        v->parts.blinkerLights_0x02c[0]->evalflags = EVAL_HIDDEN;
+        parts->blinkerLights_0x02c[0]->evalflags = EVAL_HIDDEN;
     }
     if (v->blinker_0x080 & 2) {
-        v->parts.blinkerLights_0x02c[1]->evalflags = EVAL_SHOWN;
+        parts->blinkerLights_0x02c[1]->evalflags = EVAL_SHOWN;
     } else {
-        v->parts.blinkerLights_0x02c[1]->evalflags = EVAL_HIDDEN;
+        parts->blinkerLights_0x02c[1]->evalflags = EVAL_HIDDEN;
     }
     if (v->blinker_0x080 & 4) {
-        v->parts.blinkerLights_0x02c[2]->evalflags = EVAL_SHOWN;
+        parts->blinkerLights_0x02c[2]->evalflags = EVAL_SHOWN;
     } else {
-        v->parts.blinkerLights_0x02c[2]->evalflags = EVAL_HIDDEN;
+        parts->blinkerLights_0x02c[2]->evalflags = EVAL_HIDDEN;
     }
     if (v->blinker_0x080 & 8) {
-        v->parts.blinkerLights_0x02c[3]->evalflags = EVAL_SHOWN;
+        parts->blinkerLights_0x02c[3]->evalflags = EVAL_SHOWN;
     } else {
-        v->parts.blinkerLights_0x02c[3]->evalflags = EVAL_HIDDEN;
+        parts->blinkerLights_0x02c[3]->evalflags = EVAL_HIDDEN;
     }
     if (v->blinker_0x080 & 16) {
-        v->parts.blinkerLights_0x02c[4]->evalflags = EVAL_SHOWN;
+        parts->blinkerLights_0x02c[4]->evalflags = EVAL_SHOWN;
     } else {
-        v->parts.blinkerLights_0x02c[4]->evalflags = EVAL_HIDDEN;
+        parts->blinkerLights_0x02c[4]->evalflags = EVAL_HIDDEN;
     }
 
-    switch (v->parts.typeCode_0x000) {
+    switch (parts->typeCode_0x000) {
     /* Vehicle types with no extra nodes bound. */
     case 0x0:
     case 0x2:
@@ -97,33 +99,33 @@ void BusDrawUpdateModels_8c027958(Vehicle *v)
 
     case 0x14:
     case 0x16:
-        v->parts.rearWheelB_0x028->ang[0] = v->distanceTraveled_0x070;
+        parts->rearWheelB_0x028->ang[0] = v->distanceTraveled_0x070;
         if (v->blinker_0x080 & 0x40) {
-            v->parts.turnLampB_0x044->evalflags = EVAL_SHOWN;
+            parts->turnLampB_0x044->evalflags = EVAL_SHOWN;
         } else {
-            v->parts.turnLampB_0x044->evalflags = EVAL_HIDDEN;
+            parts->turnLampB_0x044->evalflags = EVAL_HIDDEN;
         }
         break;
 
     case 0xe:
     case 0x10:
-        v->parts.rearWheelB_0x028->ang[0] = v->distanceTraveled_0x070;
+        parts->rearWheelB_0x028->ang[0] = v->distanceTraveled_0x070;
         break;
 
     case 0x1c:
     case 0x1e:
         if (v->blinker_0x080 & 0x20) {
-            v->parts.turnLampA_0x040->evalflags = EVAL_SHOWN;
+            parts->turnLampA_0x040->evalflags = EVAL_SHOWN;
         } else {
-            v->parts.turnLampA_0x040->evalflags = EVAL_HIDDEN;
+            parts->turnLampA_0x040->evalflags = EVAL_HIDDEN;
         }
         break;
 
     case 0x1a:
         if (v->blinker_0x080 & 0x40) {
-            v->parts.turnLampC_0x048->evalflags = EVAL_SHOWN;
+            parts->turnLampC_0x048->evalflags = EVAL_SHOWN;
         } else {
-            v->parts.turnLampC_0x048->evalflags = EVAL_HIDDEN;
+            parts->turnLampC_0x048->evalflags = EVAL_HIDDEN;
         }
         break;
 
