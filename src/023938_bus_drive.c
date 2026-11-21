@@ -294,8 +294,9 @@ void BusDriveFindLaneTarget_8c023e7e(void)
                 }
                 var_crossingIntersectPointZ_8c1bc45c = var_busState_8c1bb9d0.posZ_0x0fc;
                 var_crossingIntersectPoint_8c1bc458 = var_busState_8c1bb9d0.posX_0x0f4;
-                found = IntersectSegments_8c0206f0(&var_crossingIntersectPoint_8c1bc458, cand,
-                                                    &seg->x_0x04, &next->x_0x04,
+                found = IntersectSegments_8c0206f0((NJS_POINT2 *)&var_crossingIntersectPoint_8c1bc458,
+                                                    (NJS_POINT2 *)cand,
+                                                    (NJS_POINT2 *)&seg->x_0x04, (NJS_POINT2 *)&next->x_0x04,
                                                     &var_crossingIntersectPoint_8c1bc458);
                 idx = nextIdx;
                 seg = next;

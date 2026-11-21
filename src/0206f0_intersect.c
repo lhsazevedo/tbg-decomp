@@ -9,22 +9,22 @@
  * ====================
  */
 
-int IntersectSegments_8c0206f0(float *a0, float *a1, float *b0, float *b1, float *out)
+int IntersectSegments_8c0206f0(NJS_POINT2 *a0, NJS_POINT2 *a1, NJS_POINT2 *b0, NJS_POINT2 *b1, float *out)
 {
     float dxa, dxb;
     float ma, ba, mb, bb;
     float denom;
     float x, y;
 
-    dxa = a1[0] - a0[0];
+    dxa = a1->x - a0->x;
     if (dxa != 0.0f) {
-        ma = (a1[1] - a0[1]) / dxa;
-        ba = a0[1] - ma * a0[0];
-        dxb = b1[0] - b0[0];
+        ma = (a1->y - a0->y) / dxa;
+        ba = a0->y - ma * a0->x;
+        dxb = b1->x - b0->x;
         if (dxb != 0.0f) {
-            mb = (b1[1] - b0[1]) / dxb;
+            mb = (b1->y - b0->y) / dxb;
             denom = mb - ma;
-            bb = b0[1] - mb * b0[0];
+            bb = b0->y - mb * b0->x;
             if (denom == 0.0f) {
                 return 0; /* parallel, neither segment vertical */
             }
@@ -34,35 +34,35 @@ int IntersectSegments_8c0206f0(float *a0, float *a1, float *b0, float *b1, float
             y = out[0] * ma + ba;
         } else {
             /* segment b is vertical */
-            x = b0[0];
+            x = b0->x;
             y = x * ma + ba;
         }
     } else {
         /* segment a is vertical */
-        dxb = b1[0] - b0[0];
+        dxb = b1->x - b0->x;
         if (dxb == 0.0f) {
             return 0; /* both vertical */
         }
-        mb = (b1[1] - b0[1]) / dxb;
-        bb = b0[1] - mb * b0[0];
-        x = a0[0];
+        mb = (b1->y - b0->y) / dxb;
+        bb = b0->y - mb * b0->x;
+        x = a0->x;
         y = x * mb + bb;
     }
 
-    if (a0[0] <= a1[0]) {
-        if (a0[0] > x) return 0;
-        if (x > a1[0]) return 0;
+    if (a0->x <= a1->x) {
+        if (a0->x > x) return 0;
+        if (x > a1->x) return 0;
     } else {
-        if (x > a0[0]) return 0;
-        if (a1[0] > x) return 0;
+        if (x > a0->x) return 0;
+        if (a1->x > x) return 0;
     }
 
-    if (b0[0] <= b1[0]) {
-        if (b0[0] > x) return 0;
-        if (x > b1[0]) return 0;
+    if (b0->x <= b1->x) {
+        if (b0->x > x) return 0;
+        if (x > b1->x) return 0;
     } else {
-        if (x > b0[0]) return 0;
-        if (b1[0] > x) return 0;
+        if (x > b0->x) return 0;
+        if (b1->x > x) return 0;
     }
 
     out[0] = x;

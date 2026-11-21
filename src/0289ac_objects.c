@@ -191,8 +191,8 @@ STATIC int **var_pedGroupLists_8c228240;
 /* Node pairs bounding the crosswalk segments the bus straddles this frame. */
 STATIC int* var_blockedCrosswalksEnd_8c228244;
 STATIC int var_blockedCrosswalks_8c228248[8];
-STATIC float var_busAxisA_8c228268[2]; /* world X/Z */
-STATIC float var_busAxisB_8c228270[2]; /* world X/Z */
+STATIC NJS_POINT2 var_busAxisA_8c228268; /* world X/Z */
+STATIC NJS_POINT2 var_busAxisB_8c228270; /* world X/Z */
 /* The arrow model (yaji.njd) and its three chevron children. */
 STATIC NJS_OBJECT *var_routeArrowNodes_8c228278[4];
 STATIC AssetRequestSlot var_assetRequestSlots_8c228288[16];
@@ -986,13 +986,13 @@ STATIC void pedestrianTask_8c028e00(Task *task, PedestrianState *ped)
                 pos.x = ped->sprite_0x00.p.x;
                 pos.y = ped->sprite_0x00.p.z;
                 if (ped->nReverse_0x40 == 0) {
-                    if (IntersectSegments_8c0206f0(var_busAxisA_8c228268, var_busAxisB_8c228270, (float *)&pos,
-                            (float *)(entry[1] + 4), &var_crossingIntersectPoint_8c1bc458)) {
+                    if (IntersectSegments_8c0206f0(&var_busAxisA_8c228268, &var_busAxisB_8c228270, &pos,
+                            (NJS_POINT2 *)(entry[1] + 4), &var_crossingIntersectPoint_8c1bc458)) {
                         shouldMove = FALSE;
                     }
                 } else {
-                    if (IntersectSegments_8c0206f0(var_busAxisA_8c228268, var_busAxisB_8c228270, (float *)&pos,
-                            (float *)(*entry + 4), &var_crossingIntersectPoint_8c1bc458)) {
+                    if (IntersectSegments_8c0206f0(&var_busAxisA_8c228268, &var_busAxisB_8c228270, &pos,
+                            (NJS_POINT2 *)(*entry + 4), &var_crossingIntersectPoint_8c1bc458)) {
                         shouldMove = FALSE;
                     }
                 }
@@ -1250,12 +1250,12 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
     SignalClearPedCrossing_8c02890c();
 
     njCalcPoint(&var_busState_8c1bb9d0.worldMatrix_0x084, &init_busAxisLocalA_8c04650c, &var_groundQueryPoint_8c1bc460);
-    var_busAxisA_8c228268[0] = var_groundQueryPoint_8c1bc460.x;
-    var_busAxisA_8c228268[1] = var_groundQueryPoint_8c1bc460.z;
+    var_busAxisA_8c228268.x = var_groundQueryPoint_8c1bc460.x;
+    var_busAxisA_8c228268.y = var_groundQueryPoint_8c1bc460.z;
 
     njCalcPoint(&var_busState_8c1bb9d0.worldMatrix_0x084, &init_busAxisLocalB_8c046518, &var_groundQueryPoint_8c1bc460);
-    var_busAxisB_8c228270[0] = var_groundQueryPoint_8c1bc460.x;
-    var_busAxisB_8c228270[1] = var_groundQueryPoint_8c1bc460.z;
+    var_busAxisB_8c228270.x = var_groundQueryPoint_8c1bc460.x;
+    var_busAxisB_8c228270.y = var_groundQueryPoint_8c1bc460.z;
 
     var_blockedCrosswalksEnd_8c228244 = var_blockedCrosswalks_8c228248;
 
@@ -1264,8 +1264,8 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
             for (node = var_pedPaths_8c228238[pageListIndex].pFirst_0x00; node->flLength_0x00 != 0.0f; node++) {
                 next = node + 1;
                 if ((node->nFlags_0x14 & 0xfff) != 0 &&
-                        IntersectSegments_8c0206f0(var_busAxisA_8c228268, var_busAxisB_8c228270,
-                            &node->flBaseX_0x04, &next->flBaseX_0x04,
+                        IntersectSegments_8c0206f0(&var_busAxisA_8c228268, &var_busAxisB_8c228270,
+                            (NJS_POINT2 *)&node->flBaseX_0x04, (NJS_POINT2 *)&next->flBaseX_0x04,
                             &var_crossingIntersectPoint_8c1bc458)) {
                     *var_blockedCrosswalksEnd_8c228244++ = (int)node;
                     *var_blockedCrosswalksEnd_8c228244++ = (int)next;
