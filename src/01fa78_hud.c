@@ -411,8 +411,9 @@ void HudInstall_8c02018c(void) {
     var_hudState_8c22643c.driveMarkIcon_0x14 = -1;
     var_hudState_8c22643c.blinkTimer_0x18 = 0;
 
-    var_hudState_8c22643c.pointsMeter_0x1c.lastSample_0x04 = (float)var_runState_8c2285c4.driverPoints_0x0c;
-    var_hudState_8c22643c.pointsMeter_0x1c.displayedValue_0x00 = (float)var_runState_8c2285c4.driverPoints_0x0c;
+    var_hudState_8c22643c.pointsMeter_0x1c.displayedValue_0x00 =
+        var_hudState_8c22643c.pointsMeter_0x1c.lastSample_0x04 =
+            (float)var_runState_8c2285c4.driverPoints_0x0c;
     var_hudState_8c22643c.pointsMeter_0x1c.field_0x0c = 1.0f;
 
     var_hudState_8c22643c.engineRpm_0x2c = 0.0f;
