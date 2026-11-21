@@ -823,9 +823,8 @@ STATIC void drawPedestriansMirror_8c028a38(int arg0)
  * and its path node's, cached per node for the frame. */
 STATIC void drawPedestrians_8c028b74(int arg0)
 {
-    PedGroupEntry *groups = var_pedGroups_8c228230;
     DirCacheEntry *cache = (DirCacheEntry *)syMalloc(DIR_CACHE_CAPACITY * sizeof(DirCacheEntry));
-    DirCacheEntry *cacheEnd = cache;
+    DirCacheEntry *cacheEnd;
     DirCacheEntry *found;
     Angle selfAngle;
     Angle targetAngle;
@@ -833,67 +832,55 @@ STATIC void drawPedestrians_8c028b74(int arg0)
     int pageListIndex;
     Task *slot;
     PedestrianState *ped;
-    int facing;
     PedPathNode *key;
     int bucket;
     int spriteIndex;
 
     selfAngle = njArcTan2(-var_busState_8c1bb9d0.moveDeltaX_0x308, -var_busState_8c1bb9d0.moveDeltaZ_0x310);
+    cacheEnd = cache;
 
     for (pageListIndex = 0; pageListIndex < var_pedGroupCount_8c228234; pageListIndex++) {
-        if (groups[pageListIndex].active_0x00 == 0) {
+        if (var_pedGroups_8c228230[pageListIndex].active_0x00 == 0) {
             continue;
         }
 
-        for (slot = groups[pageListIndex].list_0x08; slot->action != NULL; slot++) {
+        for (slot = var_pedGroups_8c228230[pageListIndex].list_0x08; slot->action != NULL; slot++) {
             if (slot->action == (TaskAction)-1) {
                 continue;
             }
 
             ped = (PedestrianState *)slot->state;
-            facing = ped->nReverse_0x40;
 
-            if (ped->nKind_0x3c == 2) {
-                switch (facing) {
-                    case 0: spriteIndex = 0x20; break;
-                    case 1: spriteIndex = 0x21; break;
-                    case 2: spriteIndex = 0x22; break;
-                    case 3: spriteIndex = 0x23; break;
-                }
-            } else {
+            if (ped->nKind_0x3c != 2) {
                 key = ped->pPathNode_0x4c;
 
-                for (found = cache; found < cacheEnd && found->key != key; found++) {
+                for (found = cache; found < cacheEnd; found++) {
+                    if (key == found->key) {
+                        break;
+                    }
                 }
 
-                if (cacheEnd <= found) {
-                    if (cache + DIR_CACHE_CAPACITY <= cacheEnd) {
+                if (found >= cacheEnd) {
+                    if (cacheEnd >= cache + DIR_CACHE_CAPACITY) {
                         continue; /* cache full: not drawn */
                     }
-                    found->key = key;
+                    cacheEnd->key = key;
                     targetAngle = njArcTan2(-key->flStepX_0x0c, -key->flStepZ_0x10);
                     diff = selfAngle - targetAngle;
-                    if ((diff < -0x2000 || 0x1fff < diff) &&
-                        diff < 0xe000 && -0xe001 < diff) {
-                        if ((diff < 0x2000 || 0x5fff < diff) &&
-                            (diff < -0xe000 || -0xa001 < diff)) {
-                            if ((diff < -0x6000 || -0x2001 < diff) &&
-                                (diff < 0xa000 || 0xdfff < diff)) {
-                                found->bucket = 0x10000000;
-                            } else {
-                                found->bucket = 0x30000000;
-                            }
-                        } else {
-                            found->bucket = 0x20000000;
-                        }
+                    if ((diff >= -0x2000 && diff < 0x2000) || diff >= 0xe000 || diff < -0xe000) {
+                        cacheEnd->bucket = 0;
+                    } else if ((diff >= 0x2000 && diff < 0x6000) || (diff >= -0xe000 && diff < -0xa000)) {
+                        cacheEnd->bucket = 0x20000000;
+                    } else if ((diff >= -0x6000 && diff < -0x2000) || (diff >= 0xa000 && diff < 0xe000)) {
+                        cacheEnd->bucket = 0x30000000;
                     } else {
-                        found->bucket = 0;
+                        cacheEnd->bucket = 0x10000000;
                     }
                     cacheEnd++;
                 }
 
                 bucket = found->bucket;
-                if (facing == 0) {
+                if (ped->nReverse_0x40 == 0) {
                     switch (bucket) {
                         case 0: spriteIndex = 0; break;
                         case 0x10000000: spriteIndex = 8; break;
@@ -909,6 +896,13 @@ STATIC void drawPedestrians_8c028b74(int arg0)
                     }
                 }
                 spriteIndex += (ped->nAnimPhase_0x5c >> 2) & 7;
+            } else {
+                switch (ped->nReverse_0x40) {
+                    case 0: spriteIndex = 0x20; break;
+                    case 1: spriteIndex = 0x21; break;
+                    case 2: spriteIndex = 0x22; break;
+                    case 3: spriteIndex = 0x23; break;
+                }
             }
 
             njDrawSprite3D(&ped->sprite_0x00, spriteIndex, 0x30);
