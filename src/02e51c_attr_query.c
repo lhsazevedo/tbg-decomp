@@ -89,12 +89,12 @@ void *AttrQueryFindConvexPolygon_8c02e51c(void *outParam, float x, float y, floa
     slot = cell->polyIds_0x04;
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
-            if (polys[*slot].vertexIds_0x04 == out->vertexIds) {
+            ids = polys[*slot].vertexIds_0x04;
+            if (ids == out->vertexIds) {
                 continue;
             }
 
             n = polys[*slot].vertexCount_0x00;
-            ids = polys[*slot].vertexIds_0x04;
 
             dx = verts[ids[n - 1]].x - x;
             dz = verts[ids[n - 1]].z - z;
