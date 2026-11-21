@@ -968,10 +968,13 @@ void CourseMenuEnter_8c017e18(Task *task)
     AsqInitQueues_8c011f36(8, 0, 0, 8);
     AsqResetQueues_8c011f6c();
 
-    if (!CourseMenuRequestSysResgrp_8c018568(
+    if (CourseMenuRequestSysResgrp_8c018568(
         &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
         &init_mainMenuResourceGroup_8c044264
     )) {
+        RouteSetLatch_8c014330();
+        AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
+    } else {
         AsqFreeQueues_8c011f7e();
         CHANGE_STATE(COURSE_MENU_STATE_FADE_IN);
         RenderStartFadeIn_8c022a9c(10);
@@ -979,8 +982,6 @@ void CourseMenuEnter_8c017e18(Task *task)
         return;
     }
 
-    RouteSetLatch_8c014330();
-    AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
     CHANGE_STATE(COURSE_MENU_STATE_INIT);
 }
 
