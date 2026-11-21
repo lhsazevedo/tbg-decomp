@@ -841,14 +841,11 @@ STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
 
     switch (task->phase_0x08) {
         case 0:
-            while (1) {
-                if (pvm >= var_pvmQueueRear_8c157ac0) {
-                    break;
-                }
-
+        next:
+            if (pvm < var_pvmQueueRear_8c157ac0) {
                 if (pvm->loaded_0x14 != 0) {
                     pvm++;
-                    continue;
+                    goto next;
                 }
 
                 if (*pvm->basedir != 0) {
@@ -860,14 +857,16 @@ STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
 
                 if ((task->gdfs_0x0c = gdFsOpen(pvm->filename, 0)) == NULL) {
                     var_loadRetryNeeded_8c157a88 = 1;
-                    task->queuedPvm_0x18 = ++pvm;
+                    pvm++;
+                    task->queuedPvm_0x18 = pvm;
                     task->phase_0x08 = 0;
                     return;
                 }
 
                 if (!gdFsGetFileSctSize(task->gdfs_0x0c, &size)) {
                     var_loadRetryNeeded_8c157a88 = 1;
-                    task->queuedPvm_0x18 = ++pvm;
+                    pvm++;
+                    task->queuedPvm_0x18 = pvm;
                     task->phase_0x08 = 0;
                     return;
                 }
@@ -898,13 +897,15 @@ STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
                         syFree(var_queueBuffer_8c157a84);
                     }
 
-                    task->queuedPvm_0x18 = ++pvm;
+                    pvm++;
+                    task->queuedPvm_0x18 = pvm;
                     task->phase_0x08 = 0;
                     return;
                 }
 
                 var_loadRetryNeeded_8c157a88 = 1;
-                task->queuedPvm_0x18 = ++pvm;
+                pvm++;
+                task->queuedPvm_0x18 = pvm;
                 task->phase_0x08 = 0;
                 return;
             }
@@ -913,6 +914,7 @@ STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
                 task->queuedPvm_0x18 = var_pvmQueue_8c157abc;
                 var_loadRetryNeeded_8c157a88 = 0;
                 var_queueBaseDir_8c157a80 = init_dataEmpty_8c03be7c;
+                return;
             } else {
                 var_pvmQueueIsIdle_8c157ac8 = 1;
                 TaskUninstall_8c014b66((Task *) task);
@@ -941,7 +943,8 @@ STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
                         syFree(var_queueBuffer_8c157a84);
                     }
 
-                    task->queuedPvm_0x18 = ++pvm;
+                    pvm++;
+                    task->queuedPvm_0x18 = pvm;
                     task->phase_0x08 = 0;
                     return;
 
@@ -957,7 +960,8 @@ STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
                         syFree(var_queueBuffer_8c157a84);
                     }
                     var_loadRetryNeeded_8c157a88 = 1;
-                    task->queuedPvm_0x18 = ++pvm;
+                    pvm++;
+                    task->queuedPvm_0x18 = pvm;
                     task->phase_0x08 = 0;
                     break;
             }
