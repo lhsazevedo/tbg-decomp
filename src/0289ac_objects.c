@@ -1312,9 +1312,8 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
 
 void ObjectsInstallPedestrianGroups_8c0296d6(void)
 {
-    PedGroupEntry *groups;
-    int **lists;
-    int i, j;
+    int *ids;
+    int i;
     PedestriansTask *task;
     void *state;
 
@@ -1322,12 +1321,11 @@ void ObjectsInstallPedestrianGroups_8c0296d6(void)
     var_pedGroupLists_8c228240 = var_currentCourse_8c1bb868.macHumM0_0x34;
     var_pedGroupDefs_8c22823c = var_currentCourse_8c1bb868.macHumG0_0x30;
 
-    lists = var_pedGroupLists_8c228240;
     var_pedGroupCount_8c228234 = -1;
-    for (i = 0; lists[i] != NULL; i++) {
-        for (j = 0; lists[i][j] != -1; j++) {
-            if (var_pedGroupCount_8c228234 < lists[i][j]) {
-                var_pedGroupCount_8c228234 = lists[i][j];
+    for (i = 0; var_pedGroupLists_8c228240[i] != NULL; i++) {
+        for (ids = var_pedGroupLists_8c228240[i]; *ids != -1; ids++) {
+            if (var_pedGroupCount_8c228234 < *ids) {
+                var_pedGroupCount_8c228234 = *ids;
             }
         }
     }
@@ -1338,10 +1336,9 @@ void ObjectsInstallPedestrianGroups_8c0296d6(void)
     }
 
     var_pedGroupCount_8c228234++;
-    groups = (PedGroupEntry *)syMalloc(var_pedGroupCount_8c228234 * sizeof(PedGroupEntry));
-    var_pedGroups_8c228230 = groups;
+    var_pedGroups_8c228230 = syMalloc(var_pedGroupCount_8c228234 * sizeof(PedGroupEntry));
     for (i = 0; i < var_pedGroupCount_8c228234; i++) {
-        groups[i].active_0x00 = 0;
+        var_pedGroups_8c228230[i].active_0x00 = 0;
     }
 
     TaskInstall_8c014ae8(var_tasks_8c1ba5e8, pedestriansTask_8c0293f6, (Task **)&task, &state, 0);
