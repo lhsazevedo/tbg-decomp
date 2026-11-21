@@ -92,18 +92,20 @@ SeatPos init_seatPositions_8c04c3e4[31] = {
 STATIC void drawPassengerSprite_8c02d19c(int arg0)
 {
     PassengerState *state = (PassengerState *)arg0;
-    Sint8 pedType = *(Sint8 *)state->spot_0x00;
+    int pedType = *(Sint8 *)state->spot_0x00;
 
-    if (pedType >= 0x41) {
-        return;
-    }
-    if (var_pedestrianAssets_8c1bbfdc[pedType].texlist_0x08 == (NJS_TEXLIST *)-1) {
+    if (pedType >= 0x41
+        || var_pedestrianAssets_8c1bbfdc[pedType].texlist_0x08 == (NJS_TEXLIST *)-1) {
         return;
     }
 
-    var_passengerSprite_8c2288d8.tlist = var_pedestrianAssets_8c1bbfdc[pedType].texlist_0x08;
+    var_passengerSprite_8c2288d8.tlist = var_pedestrianAssets_8c1bbfdc[*(Sint8 *)state->spot_0x00].texlist_0x08;
     var_passengerSprite_8c2288d8.p = state->pos_0x08;
-    njDrawSprite3D(&var_passengerSprite_8c2288d8, state->spriteNo_0x14, state->isSeated_0x28 == 0 ? 0x32 : 0x30);
+    if (state->isSeated_0x28) {
+        njDrawSprite3D(&var_passengerSprite_8c2288d8, state->spriteNo_0x14, 0x30);
+    } else {
+        njDrawSprite3D(&var_passengerSprite_8c2288d8, state->spriteNo_0x14, 0x32);
+    }
 }
 
 STATIC void drawInterior_8c02d1f4(int arg0)
@@ -122,10 +124,10 @@ STATIC void setCountUpStep_8c02d5d8(void)
 {
     int remaining = var_runState_8c2285c4.scheduleTime_0x14 - var_runState_8c2285c4.runClock_0x18;
 
-    if (remaining >= 0x32) {
-        var_runState_8c2285c4.clockCatchUpStep_0x1c = remaining / 5;
-    } else {
+    if (remaining < 0x32) {
         var_runState_8c2285c4.clockCatchUpStep_0x1c = 0xa;
+    } else {
+        var_runState_8c2285c4.clockCatchUpStep_0x1c = remaining / 5;
     }
 }
 
