@@ -246,7 +246,7 @@ STATIC void creditsTask_8c01f658(void)
         var_menuState_8c1bc7a8.cursorVelocity_0x30.y = 0.0f;
         SndPlayAdx_8c010cd6(0, 1);
         RenderStartFadeIn_8c022a9c(10);
-        return;
+        break;
 
     case ENDING_TASK_STATE_FADE_IN:
         if (var_isFading_8c226568 == 0) {
@@ -254,7 +254,7 @@ STATIC void creditsTask_8c01f658(void)
             var_menuState_8c1bc7a8.state_0x18 = ENDING_TASK_STATE_INSTRUCTOR_DIALOG;
         }
         updateDialogScene_8c01f42c();
-        return;
+        break;
 
     case ENDING_TASK_STATE_INSTRUCTOR_DIALOG:
         if (var_instructorDialogActive_8c225fb4 == 0) {
@@ -264,34 +264,34 @@ STATIC void creditsTask_8c01f658(void)
             RenderStartFadeOut_8c022b60(30);
         }
         updateDialogScene_8c01f42c();
-        return;
+        break;
 
     case ENDING_TASK_STATE_FADE_OUT_TO_CREDITS:
-        if (var_isFading_8c226568 != 0) {
-            updateDialogScene_8c01f42c();
-            return;
-        }
-        if (init_adxPlaying_8c03bd80 != 0) {
-            return;
-        }
+        if (var_isFading_8c226568 == 0) {
+            if (init_adxPlaying_8c03bd80 != 0) {
+                return;
+            }
 
-        var_menuState_8c1bc7a8.state_0x18 = ENDING_TASK_STATE_CREDITS_INTRO;
-        var_menuState_8c1bc7a8.timer_0x68 = 0;
-        MessageBoxFreeTextboxes_8c02af32();
-        TxtInit_8c01524c();
-        var_messageTextBoxes_8c1bc404[0] = TxtCreateTextBox_8c0152fc(0, 480, -5.0f, 640, 480, 0, 0, -1);
-        var_messageTextBoxes_8c1bc404[1] = TxtCreateTextBox_8c0152fc(0, 960, -5.0f, 640, 480, 0, 0, -1);
-        TxtPrepareTextBoxLayout_8c01543a(var_messageTextBoxes_8c1bc404[0], init_endingCreditsHead_8c04528c[0]);
-        TxtPrepareTextBoxLayout_8c01543a(var_messageTextBoxes_8c1bc404[1], init_endingCreditsTail_8c045290[0]);
-        var_menuState_8c1bc7a8.subState_0x1c = 0;
-        var_menuState_8c1bc7a8.field_0x5c = 0;
-        var_menuState_8c1bc7a8.counter_0x64 = 2;
-        var_menuState_8c1bc7a8.field_0x54 = 0;
-        var_menuState_8c1bc7a8.field_0x58 = 0;
-        var_menuState_8c1bc7a8.timer_0x68 = 3240;
-        SndPlayAdx_8c010cd6(0, 12);
-        RenderStartFadeIn_8c022a9c(30);
-        return;
+            var_menuState_8c1bc7a8.state_0x18 = ENDING_TASK_STATE_CREDITS_INTRO;
+            var_menuState_8c1bc7a8.timer_0x68 = 0;
+            MessageBoxFreeTextboxes_8c02af32();
+            TxtInit_8c01524c();
+            var_messageTextBoxes_8c1bc404[0] = TxtCreateTextBox_8c0152fc(0, 480, -5.0f, 640, 480, 0, 0, -1);
+            var_messageTextBoxes_8c1bc404[1] = TxtCreateTextBox_8c0152fc(0, 960, -5.0f, 640, 480, 0, 0, -1);
+            TxtPrepareTextBoxLayout_8c01543a(var_messageTextBoxes_8c1bc404[0], init_endingCreditsHead_8c04528c[0]);
+            TxtPrepareTextBoxLayout_8c01543a(var_messageTextBoxes_8c1bc404[1], init_endingCreditsTail_8c045290[0]);
+            var_menuState_8c1bc7a8.subState_0x1c = 0;
+            var_menuState_8c1bc7a8.field_0x5c = 0;
+            var_menuState_8c1bc7a8.counter_0x64 = 2;
+            var_menuState_8c1bc7a8.field_0x54 = 0;
+            var_menuState_8c1bc7a8.field_0x58 = 0;
+            var_menuState_8c1bc7a8.timer_0x68 = 3240;
+            SndPlayAdx_8c010cd6(0, 12);
+            RenderStartFadeIn_8c022a9c(30);
+        } else {
+            updateDialogScene_8c01f42c();
+        }
+        break;
 
     case ENDING_TASK_STATE_CREDITS_INTRO:
         if (var_isFading_8c226568 == 0) {
@@ -299,7 +299,7 @@ STATIC void creditsTask_8c01f658(void)
         }
         scrollCreditsText_8c01f50e();
         var_menuState_8c1bc7a8.timer_0x68--;
-        return;
+        break;
 
     case ENDING_TASK_STATE_CREDITS_SCROLL:
         var_menuState_8c1bc7a8.timer_0x68--;
@@ -312,7 +312,7 @@ STATIC void creditsTask_8c01f658(void)
             var_menuState_8c1bc7a8.timer_0x68 = 0;
         }
         scrollCreditsText_8c01f50e();
-        return;
+        break;
 
     case ENDING_TASK_STATE_CREDITS_HOLD:
         var_menuState_8c1bc7a8.timer_0x68++;
@@ -323,23 +323,23 @@ STATIC void creditsTask_8c01f658(void)
             RenderStartFadeOut_8c022b60(60);
         }
         scrollCreditsText_8c01f50e();
-        return;
+        break;
 
     case ENDING_TASK_STATE_EXIT:
-        if (var_isFading_8c226568 != 0) {
-            scrollCreditsText_8c01f50e();
-            return;
-        }
-        if (init_adxPlaying_8c03bd80 != 0) {
-            return;
-        }
-        ReplayMenuFreeSessionAssets_8c016182();
-        if (var_selectedVm_8c1ba34c == -1) {
-            TitleStart_8c015fd6(0);
+        if (var_isFading_8c226568 == 0) {
+            if (init_adxPlaying_8c03bd80 != 0) {
+                return;
+            }
+            ReplayMenuFreeSessionAssets_8c016182();
+            if (var_selectedVm_8c1ba34c != -1) {
+                ResultsShowFailedRun_8c01e24e();
+            } else {
+                TitleStart_8c015fd6(0);
+            }
         } else {
-            ResultsShowFailedRun_8c01e24e();
+            scrollCreditsText_8c01f50e();
         }
-        return;
+        break;
     }
 }
 
