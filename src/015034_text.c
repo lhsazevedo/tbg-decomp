@@ -476,13 +476,11 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
     int current_line;
     int character_count;
     int line_count;
-    const int characters_per_line = box->width_0x0c / GLYPH_ADVANCE_MIN;
+    int characters_per_line;
+    char *p;
 
     // Check if the box already contains characters
     if (*box->tokens_0x2c != (Uint16) -1) {
-        int i;
-        int available_characters;
-
         for (i = 0; i < box->character_count_0x20 + box->tag_count_0x22; i++) {
             if (box->tokens_0x2c[i] < 0xffed) {
                 njReleaseTexture(
@@ -492,9 +490,7 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
             }
         }
 
-        available_characters =
-            0x28 + characters_per_line * (box->height_0x10 / GLYPH_HEIGHT);
-        for (i = 0; i < available_characters; i++) {
+        for (i = 0; i < box->width_0x0c / GLYPH_ADVANCE_MIN * box->height_0x10 / GLYPH_HEIGHT + 0x28; i++) {
             box->tokens_0x2c[i] = 0xffff;
         }
     }
@@ -505,8 +501,8 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
     }
 
     box->tag_count_0x22 = 0;
-    for (i = 0; text[i] != '\0'; i++) {
-        if (text[i] == '<') {
+    for (p = text; *p != '\0'; p++) {
+        if (*p == '<') {
             box->tag_count_0x22++;
         }
     }
@@ -515,46 +511,47 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
     // This assumes 2 bytes per character (1 for GAME_LANG_EN's ASCII).
     character_count =
         (strlen(text) - box->tag_count_0x22 * TEXT_TAG_BYTES) / TEXT_CHAR_BYTES;
+    characters_per_line = box->width_0x0c / GLYPH_ADVANCE_MIN;
+    line_count = box->height_0x10 / GLYPH_HEIGHT;
 
     box->text_0x38 = text;
     box->processed_char_count_0x1c = 0;
     box->processed_tag_count_0x1e = 0;
     box->character_count_0x20 = character_count;
 
-    line_count = box->height_0x10 / GLYPH_HEIGHT;
     for (i = 0; i < line_count; i++) {
         box->line_offsets_0x34[i] = 0.0f;
     }
 
     current_line = 0;
-    while (*text) {
-        if (*text == '<') {
+    p = text;
+    while (*p) {
+        if (*p == '<') {
             // Line break tag
-            if (*++text == 'E') {
+            if (*++p == 'E') {
                 if (current_line >= line_count)
                     break;
                 current_line++;
             }
-            text += 2;
-            continue;
-        }
+            p++;
+        } else {
 
 #ifdef GAME_LANG_EN
         // line_offsets_0x34 accumulates pixels, not columns
-        if (box->line_offsets_0x34[current_line] + TEXT_GLYPH_ADVANCE(*text)
+        if (box->line_offsets_0x34[current_line] + TEXT_GLYPH_ADVANCE(*p)
                 > TEXT_WRAP_WIDTH(box)) {
             if (current_line >= line_count)
                 break;
             current_line++;
         }
 
-        box->line_offsets_0x34[current_line] += TEXT_GLYPH_ADVANCE(*text);
+        box->line_offsets_0x34[current_line] += TEXT_GLYPH_ADVANCE(*p);
 #else
         if (box->line_offsets_0x34[current_line] / 2 >= characters_per_line) {
             if (current_line >= line_count)
                 break;
             current_line++;
-        };
+        }
 
         // BUG (kept, see tests/015034_text/8c01543a_TxtPrepareTextBoxLayout.php
         // test_processExceedingLineBreaks): current_line can still equal
@@ -562,8 +559,8 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
         // in GAME_LANG_EN too.
         box->line_offsets_0x34[current_line] += 1;
 #endif
-
-        text++;
+        }
+        p++;
     }
 
     // Center-align text on each line

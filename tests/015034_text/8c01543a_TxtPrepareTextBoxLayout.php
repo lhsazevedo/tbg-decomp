@@ -10,13 +10,6 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
 
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH is a local
-        // const in the C source, so the recompile computes it eagerly at
-        // function entry via __divls, before any other work.
-        if (!$this->isAsmObject()) {
-            $this->shouldCall('__divls');
-        }
-
         $MAX_CHARS = 0x28 + (0x240 / 0x18) * (0x40 / 0x20);
 
         $glyphIndexes = $this->alloc($MAX_CHARS * 2);
@@ -48,22 +41,51 @@ return new class extends TestCase {
         $this->shouldCall('_njReleaseTexture')->with($var_glyphTexlists_8c1bc790 + 69 * 8);
         $this->shouldWriteWord($var_glyphSlotUsed_8c1bc7a0 + 69 * 2, -1);
 
-        // available_characters = 0x28 + characters_per_line * (height / GLYPH_HEIGHT)
-        // is computed as (width / GLYPH_WIDTH * height) / GLYPH_HEIGHT -- two
-        // __divls calls (width / 24 isn't a power of two). In the asm object the
-        // bound isn't hoisted: it's recomputed on every loop check, including the
-        // final failing one. The C recompile hoists it (see the single call above).
+        // The bound, width / 24 * height / 32 + 0x28, is two __divls calls,
+        // recomputed on every loop check, including the final failing one.
         for ($i = 0; $i < $MAX_CHARS; $i++) {
-            if ($this->isAsmObject()) {
-                $this->shouldCall('__divls');
-                $this->shouldCall('__divls');
-            }
+            $this->shouldCall('__divls');
+            $this->shouldCall('__divls');
             $this->shouldWriteWord($glyphIndexes + $i * 2, 0xffff);
         }
-        if ($this->isAsmObject()) {
+        $this->shouldCall('__divls');
+        $this->shouldCall('__divls');
+
+        $this->shouldWriteLong($box + 0x38, $text);
+
+        $this->singleCall('_TxtPrepareTextBoxLayout_8c01543a')
+            ->with($box, $text)
+            ->singleShouldReturn(0)
+            ->run();
+    }
+
+    public function test_clearsTokensMultiplyingBeforeDividing()
+    {
+        $this->resolveSymbols();
+
+        // Height not a multiple of GLYPH_HEIGHT: the original clears
+        // 0x30 / 24 * 0x30 / 32 + 0x28 = 43 tokens, not 2 * 1 + 0x28 = 42.
+        $MAX_CHARS = 43;
+
+        $glyphIndexes = $this->alloc($MAX_CHARS * 2);
+        $box = $this->alloc(0x3c);
+        $this->initUint32($box + 0x0c, 0x30); // Width
+        $this->initUint32($box + 0x10, 0x30); // Height
+        $this->initUint16($box + 0x20, 0);
+        $this->initUint16($box + 0x22, 1);
+
+        $this->initUint32($box + 0x2c, $glyphIndexes);
+        $this->initUint16($glyphIndexes + 0x00, 0xffed);
+
+        $text = $this->allocString('');
+
+        for ($i = 0; $i < $MAX_CHARS; $i++) {
             $this->shouldCall('__divls');
             $this->shouldCall('__divls');
+            $this->shouldWriteWord($glyphIndexes + $i * 2, 0xffff);
         }
+        $this->shouldCall('__divls');
+        $this->shouldCall('__divls');
 
         $this->shouldWriteLong($box + 0x38, $text);
 
@@ -76,13 +98,6 @@ return new class extends TestCase {
     public function test_handlesEmptyString()
     {
         $this->resolveSymbols();
-
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH is a local
-        // const in the C source, so the recompile computes it eagerly at
-        // function entry via __divls, before any other work.
-        if (!$this->isAsmObject()) {
-            $this->shouldCall('__divls');
-        }
 
         $glyphIndexes = $this->alloc(4);
         $box = $this->alloc(0x3c);
@@ -102,13 +117,6 @@ return new class extends TestCase {
     public function test_processBasic()
     {
         $this->resolveSymbols();
-
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH is a local
-        // const in the C source, so the recompile computes it eagerly at
-        // function entry via __divls, before any other work.
-        if (!$this->isAsmObject()) {
-            $this->shouldCall('__divls');
-        }
 
         $WIDTH = 0x240;
         $HEIGHT = 0x40;
@@ -135,15 +143,10 @@ return new class extends TestCase {
             $this->registers[0] = U32::of(strlen($this->memory->readString($text)));
         });
 
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH (24, not a power
-        // of two). In the asm object, line_count = box->height_0x10 /
-        // GLYPH_HEIGHT (32) is also computed via __divls right after; the C
-        // recompile already computed characters_per_line eagerly at entry (see
-        // below) and folds line_count into a shift.
-        if ($this->isAsmObject()) {
-            $this->shouldCall('__divls');
-            $this->shouldCall('__divls');
-        }
+        // characters_per_line = width / 24 and line_count = height / 32, both
+        // via __divls.
+        $this->shouldCall('__divls');
+        $this->shouldCall('__divls');
 
         $this->shouldWriteLong($box + 0x38, $text);
         $this->shouldWriteWord($box + 0x1c, 0);
@@ -169,13 +172,6 @@ return new class extends TestCase {
     public function test_processLineBreak()
     {
         $this->resolveSymbols();
-
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH is a local
-        // const in the C source, so the recompile computes it eagerly at
-        // function entry via __divls, before any other work.
-        if (!$this->isAsmObject()) {
-            $this->shouldCall('__divls');
-        }
 
         $WIDTH = 0x240;
         $HEIGHT = 0x40;
@@ -203,15 +199,10 @@ return new class extends TestCase {
             $this->registers[0] = U32::of(strlen($this->memory->readString($text)));
         });
 
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH (24, not a power
-        // of two). In the asm object, line_count = box->height_0x10 /
-        // GLYPH_HEIGHT (32) is also computed via __divls right after; the C
-        // recompile already computed characters_per_line eagerly at entry (see
-        // below) and folds line_count into a shift.
-        if ($this->isAsmObject()) {
-            $this->shouldCall('__divls');
-            $this->shouldCall('__divls');
-        }
+        // characters_per_line = width / 24 and line_count = height / 32, both
+        // via __divls.
+        $this->shouldCall('__divls');
+        $this->shouldCall('__divls');
 
         $this->shouldWriteLong($box + 0x38, $text);
         $this->shouldWriteWord($box + 0x1c, 0);
@@ -242,13 +233,6 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
 
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH is a local
-        // const in the C source, so the recompile computes it eagerly at
-        // function entry via __divls, before any other work.
-        if (!$this->isAsmObject()) {
-            $this->shouldCall('__divls');
-        }
-
         $WIDTH = 0x240;
         $HEIGHT = 0x40;
 
@@ -276,15 +260,10 @@ return new class extends TestCase {
             $this->registers[0] = U32::of(strlen($this->memory->readString($text)));
         });
 
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH (24, not a power
-        // of two). In the asm object, line_count = box->height_0x10 /
-        // GLYPH_HEIGHT (32) is also computed via __divls right after; the C
-        // recompile already computed characters_per_line eagerly at entry (see
-        // below) and folds line_count into a shift.
-        if ($this->isAsmObject()) {
-            $this->shouldCall('__divls');
-            $this->shouldCall('__divls');
-        }
+        // characters_per_line = width / 24 and line_count = height / 32, both
+        // via __divls.
+        $this->shouldCall('__divls');
+        $this->shouldCall('__divls');
 
         $this->shouldWriteLong($box + 0x38, $text);
         $this->shouldWriteWord($box + 0x1c, 0);
@@ -319,13 +298,6 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
 
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH is a local
-        // const in the C source, so the recompile computes it eagerly at
-        // function entry via __divls, before any other work.
-        if (!$this->isAsmObject()) {
-            $this->shouldCall('__divls');
-        }
-
         $WIDTH = 0x240;
         $HEIGHT = 0x40;
 
@@ -354,15 +326,10 @@ return new class extends TestCase {
             $this->registers[0] = U32::of(strlen($this->memory->readString($text)));
         });
 
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH (24, not a power
-        // of two). In the asm object, line_count = box->height_0x10 /
-        // GLYPH_HEIGHT (32) is also computed via __divls right after; the C
-        // recompile already computed characters_per_line eagerly at entry (see
-        // below) and folds line_count into a shift.
-        if ($this->isAsmObject()) {
-            $this->shouldCall('__divls');
-            $this->shouldCall('__divls');
-        }
+        // characters_per_line = width / 24 and line_count = height / 32, both
+        // via __divls.
+        $this->shouldCall('__divls');
+        $this->shouldCall('__divls');
 
         $this->shouldWriteLong($box + 0x38, $text);
         $this->shouldWriteWord($box + 0x1c, 0);
@@ -397,13 +364,6 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
 
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH is a local
-        // const in the C source, so the recompile computes it eagerly at
-        // function entry via __divls, before any other work.
-        if (!$this->isAsmObject()) {
-            $this->shouldCall('__divls');
-        }
-
         $WIDTH = 0x240;
         $HEIGHT = 0x40;
 
@@ -429,15 +389,10 @@ return new class extends TestCase {
             $this->registers[0] = U32::of(strlen($this->memory->readString($text)));
         });
 
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH (24, not a power
-        // of two). In the asm object, line_count = box->height_0x10 /
-        // GLYPH_HEIGHT (32) is also computed via __divls right after; the C
-        // recompile already computed characters_per_line eagerly at entry (see
-        // below) and folds line_count into a shift.
-        if ($this->isAsmObject()) {
-            $this->shouldCall('__divls');
-            $this->shouldCall('__divls');
-        }
+        // characters_per_line = width / 24 and line_count = height / 32, both
+        // via __divls.
+        $this->shouldCall('__divls');
+        $this->shouldCall('__divls');
 
         $this->shouldWriteLong($box + 0x38, $text);
         $this->shouldWriteWord($box + 0x1c, 0);
@@ -468,13 +423,6 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
 
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH is a local
-        // const in the C source, so the recompile computes it eagerly at
-        // function entry via __divls, before any other work.
-        if (!$this->isAsmObject()) {
-            $this->shouldCall('__divls');
-        }
-
         $WIDTH = 0x240;
         $HEIGHT = 0x40;
 
@@ -500,15 +448,10 @@ return new class extends TestCase {
             $this->registers[0] = U32::of(strlen($this->memory->readString($text)));
         });
 
-        // characters_per_line = box->width_0x0c / GLYPH_WIDTH (24, not a power
-        // of two). In the asm object, line_count = box->height_0x10 /
-        // GLYPH_HEIGHT (32) is also computed via __divls right after; the C
-        // recompile already computed characters_per_line eagerly at entry (see
-        // below) and folds line_count into a shift.
-        if ($this->isAsmObject()) {
-            $this->shouldCall('__divls');
-            $this->shouldCall('__divls');
-        }
+        // characters_per_line = width / 24 and line_count = height / 32, both
+        // via __divls.
+        $this->shouldCall('__divls');
+        $this->shouldCall('__divls');
 
         $this->shouldWriteLong($box + 0x38, $text);
         $this->shouldWriteWord($box + 0x1c, 0);
