@@ -45,7 +45,7 @@ typedef struct {
     ReplaySaveMenuStateId state_0x00;
     int selectedVmu_0x04;           /* cursor over slots 0-7 plus the NO SAVING row (8) */
     int port_0x08;                  /* drive chosen with A */
-    int frameCounter_0x0c;
+    Uint32 frameCounter_0x0c;
     const BACKUPINFO *bupInfo_0x10;
 } SaveMenuState;
 

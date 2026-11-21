@@ -191,15 +191,15 @@ void ReplayMenuFreeSessionAssets_8c016182(void)
 STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
 {
     int selectedVmu;
-    int counter;
     int i;
+    const BACKUPINFO *info;
+    const BUS_DISKINFO *disk;
 
     selectedVmu = state->selectedVmu_0x04;
+    info = state->bupInfo_0x10;
     switch (state->state_0x00) {
     case REPLAY_SAVE_MENU_INIT:
-        counter = state->frameCounter_0x0c;
-        state->frameCounter_0x0c = counter + 1;
-        if ((unsigned int)(counter + 1) >= 0xb) {
+        if (++state->frameCounter_0x0c > 10) {
             if (VmSelectUpdateAllStatus_8c019550(init_replaySaveNames_8c044294, 0x1e) == 0) {
                 state->state_0x00 = REPLAY_SAVE_MENU_NO_VMU;
             } else {
@@ -223,8 +223,7 @@ STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
         } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
             do {                                 /* prev present slot, wrapping */
                 selectedVmu--;
-                if (var_vmuStatus_8c226048[selectedVmu] != VMU_STATUS_NOT_CONNECTED) break;
-            } while (selectedVmu > -1);
+            } while (var_vmuStatus_8c226048[selectedVmu] == VMU_STATUS_NOT_CONNECTED && selectedVmu >= 0);
             if (selectedVmu < 0) {
                 for (selectedVmu = 8; var_vmuStatus_8c226048[selectedVmu] == VMU_STATUS_NOT_CONNECTED; selectedVmu--) {
                 }
@@ -232,36 +231,40 @@ STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
         } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
             do {                                 /* next present slot, wrapping */
                 selectedVmu++;
-                if (var_vmuStatus_8c226048[selectedVmu] != VMU_STATUS_NOT_CONNECTED) break;
-            } while (selectedVmu < 9);
-            if (selectedVmu > 8) {
+            } while (var_vmuStatus_8c226048[selectedVmu] == VMU_STATUS_NOT_CONNECTED && selectedVmu < 9);
+            if (selectedVmu >= 9) {
                 for (selectedVmu = 0; var_vmuStatus_8c226048[selectedVmu] == VMU_STATUS_NOT_CONNECTED; selectedVmu++) {
                 }
             }
         } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
-            if (selectedVmu == 8) {
-                state->state_0x00 = REPLAY_SAVE_MENU_NO_SAVING; /* the "NO SAVING" slot */
-            } else {
+            if (selectedVmu != 8) {
                 state->port_0x08 = selectedVmu;
-                state->bupInfo_0x10 = BupGetInfo_8c014bba(selectedVmu);
-                if (state->bupInfo_0x10->Work == NULL) {
+                info = state->bupInfo_0x10 = BupGetInfo_8c014bba(selectedVmu);
+                if (info->Work == NULL) {
                     BupMount_8c014c00(selectedVmu);
                 }
                 state->state_0x00 = REPLAY_SAVE_MENU_CHECK;
+            } else {
+                state->state_0x00 = REPLAY_SAVE_MENU_NO_SAVING; /* the "NO SAVING" slot */
             }
         }
         njPrintC(NJM_LOCATION(10, selectedVmu * 2 + 8), "-");
         break;
     case REPLAY_SAVE_MENU_CHECK:
-        if (state->bupInfo_0x10->Ready == 0) {
-            njPrint(NJM_LOCATION(10, 10), "CHECKING...");
-        } else if (state->bupInfo_0x10->IsFormat == 0) {
-            state->state_0x00 = REPLAY_SAVE_MENU_UNFORMATTED;
-        } else if (buIsExistFile(state->port_0x08, "BUS_REPLAY") != BUD_ERR_FILE_NOT_FOUND
-                   || state->bupInfo_0x10->DiskInfo.free_user_blocks > 0x1d) {
-            state->state_0x00 = REPLAY_SAVE_MENU_CONFIRM; /* file exists (overwrite) or room for a new one */
+        if (info->Ready != 0) {
+            if (info->IsFormat != 0) {
+                disk = &info->DiskInfo;
+                if (buIsExistFile(state->port_0x08, "BUS_REPLAY") == BUD_ERR_FILE_NOT_FOUND
+                    && disk->free_user_blocks < 30) {
+                    state->state_0x00 = REPLAY_SAVE_MENU_NO_SPACE;
+                } else {
+                    state->state_0x00 = REPLAY_SAVE_MENU_CONFIRM; /* file exists (overwrite) or room for a new one */
+                }
+            } else {
+                state->state_0x00 = REPLAY_SAVE_MENU_UNFORMATTED;
+            }
         } else {
-            state->state_0x00 = REPLAY_SAVE_MENU_NO_SPACE;
+            njPrint(NJM_LOCATION(10, 10), "CHECKING...");
         }
         break;
     case REPLAY_SAVE_MENU_CONFIRM:
@@ -271,13 +274,13 @@ STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
         } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
             state->state_0x00 = REPLAY_SAVE_MENU_SELECT;
             state->selectedVmu_0x04 = 0;
-            if (state->bupInfo_0x10->Work != NULL) {
+            if (info->Work != NULL) {
                 BupUnmount_8c014c46(state->port_0x08);
             }
         } else {
+            disk = &info->DiskInfo;
             njPrint(NJM_LOCATION(10, 10), "%04d/%04d BLOCKS",
-                    state->bupInfo_0x10->DiskInfo.free_user_blocks,
-                    state->bupInfo_0x10->DiskInfo.total_user_blocks);
+                    disk->free_user_blocks, disk->total_user_blocks);
         }
         break;
     case REPLAY_SAVE_MENU_NO_SAVING:
@@ -305,11 +308,11 @@ STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
         njPrintC(NJM_LOCATION(2, 10), "MEMORY_CARD IS NOT ENOUGH FREE AREA");
         break;
     case REPLAY_SAVE_MENU_NO_VMU:
-        if (VmSelectUpdateAllStatus_8c019550(init_replaySaveNames_8c044294, 0x1e) == 0) {
-            njPrintC(NJM_LOCATION(10, 10), "NO_MEMORY_CARD");
-        } else {
+        if (VmSelectUpdateAllStatus_8c019550(init_replaySaveNames_8c044294, 0x1e) != 0) {
             state->state_0x00 = REPLAY_SAVE_MENU_SELECT;
             state->selectedVmu_0x04 = 0;
+        } else {
+            njPrintC(NJM_LOCATION(10, 10), "NO_MEMORY_CARD");
         }
         break;
     case REPLAY_SAVE_MENU_EXIT:
