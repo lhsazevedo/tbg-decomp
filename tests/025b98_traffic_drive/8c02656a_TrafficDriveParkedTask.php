@@ -102,7 +102,7 @@ return new class extends TestCase {
 
     // knockbackActive == 1, all 3 ground probes open and no collision:
     // applies the push using the pre-decrement speed, ramps speed down by
-    // 0.1, then re-derives heading with the leftover dirX*speed value.
+    // 0.1, then re-derives heading.
     public function test_activeClearPathAppliesPush(): void {
         $this->resolveSymbols();
         $task = $this->alloc(4);
@@ -121,8 +121,7 @@ return new class extends TestCase {
         $this->shouldWriteFloat($entry + 0x108, 1.0);   // frontPointZ_0x108 += dz
         $this->shouldWriteFloat($entry + 0x27c, f32(1.9)); // speed -= 0.1
 
-        // leftover = dx = 2.0
-        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with(2.0, $entry);
+        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with($entry);
 
         $this->shouldCall('_njSqrt')->with(f32(12.0 * 12.0 + 1.0 * 1.0))->andReturn(12.04);
         $this->shouldWriteFloat($entry + 0x490, f32(12.04));
@@ -158,8 +157,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($entry + 0x1bc, 0);
         $this->shouldWriteFloat($entry + 0x27c, 0.0);
 
-        // leftover = dz
-        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with($dz, $entry);
+        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with($entry);
 
         $newPosX = f32(10.0 - $dx);
         $newPosZ = f32(0.0 - $dz);
@@ -195,7 +193,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($entry + 0x1bc, 0);
         $this->shouldWriteFloat($entry + 0x27c, 0.0);
 
-        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with($dz, $entry);
+        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with($entry);
 
         $newPosX = f32(10.0 - $dx);
         $newPosZ = f32(0.0 - $dz);
@@ -230,7 +228,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($entry + 0x1bc, 0);
         $this->shouldWriteFloat($entry + 0x27c, 0.0);
 
-        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with($dx, $entry);
+        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with($entry);
 
         $newPosX = f32(10.0 + $dx);
         $newPosZ = f32(0.0 + $dz);

@@ -69,7 +69,7 @@ return new class extends TestCase {
         $seg = $this->allocSeg(10.0, 50.0, 60.0, 0.6, 0.8);
         $entry = $this->allocEntry($seg, 3.0, 54.8, 66.4);
 
-        $this->call('_TrafficAdvanceOnPath_8c026ca2')->with(25.0, $entry);
+        $this->call('_TrafficAdvanceOnPath_8c026ca2')->with($entry);
 
         // Record point: 3*0.6+50=51.8, 3*0.8+60=62.4.
         $this->shouldWriteLong($entry + 0x2b8, $seg);
@@ -77,8 +77,8 @@ return new class extends TestCase {
         $this->shouldWriteFloat($entry + 0xec, 51.8);
         $this->shouldWriteFloat($entry + 0xf0, 62.4);
 
-        // dx=54.8-51.8=3, dy=66.4-62.4=4 (3-4-5 triangle). The incoming
-        // float argument (25.0) is never read; njSqrt gets dx*dx+dy*dy.
+        // dx=54.8-51.8=3, dy=66.4-62.4=4 (3-4-5 triangle); njSqrt gets
+        // dx*dx+dy*dy.
         $this->shouldCall('_njSqrt')->with(25.000006914142)->andReturn(5.0);
 
         // Normalized (0.6, 0.8), projected 2.0 ahead of the record point.
@@ -98,7 +98,7 @@ return new class extends TestCase {
         $seg = $this->allocSeg(10.0, 50.0, 60.0, 0.6, 0.8);
         $entry = $this->allocEntry($seg, 3.0, 48.8, 66.4);
 
-        $this->call('_TrafficAdvanceOnPath_8c026ca2')->with(25.0, $entry);
+        $this->call('_TrafficAdvanceOnPath_8c026ca2')->with($entry);
 
         $this->shouldWriteLong($entry + 0x2b8, $seg);
         $this->shouldWriteFloat($entry + 0x2bc, 3.0);
@@ -130,7 +130,7 @@ return new class extends TestCase {
         $seg1 = $seg0 + 0x14;
         $entry = $this->allocEntry($seg0, 7.0, 51.2, 64.0);
 
-        $this->call('_TrafficAdvanceOnPath_8c026ca2')->with(25.0, $entry);
+        $this->call('_TrafficAdvanceOnPath_8c026ca2')->with($entry);
 
         // After consuming record 0 (length 5): remaining distance = 2.0,
         // now measured into record 1. Record point: 2*0.6+50=51.2, 2*0.8+60=61.6.
@@ -164,7 +164,7 @@ return new class extends TestCase {
         $sentinel = $seg0 + 0x14;
         $entry = $this->allocEntry($seg0, 7.0, 0.0, 0.0);
 
-        $this->call('_TrafficAdvanceOnPath_8c026ca2')->with(25.0, $entry);
+        $this->call('_TrafficAdvanceOnPath_8c026ca2')->with($entry);
 
         $this->shouldWriteLong($entry + 0x2b8, $sentinel);
         $this->shouldWriteFloat($entry + 0x2bc, 2.0);

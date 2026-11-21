@@ -57,8 +57,8 @@ return new class extends TestCase {
             ->with(
                 $this->addressOf('_var_tasks_8c1bac28'),
                 $action,
-                $this->isAsmObject() ? 0xffffcc : 0xffffd0,
-                $this->isAsmObject() ? 0xffffc8 : 0xffffcc,
+                $this->isAsmObject() ? 0xffffcc : 0xffffd4,
+                $this->isAsmObject() ? 0xffffc8 : 0xffffd0,
                 0x514,
             )
             ->do(function () use ($task, $entry) {
@@ -134,7 +134,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_VehiclePartsBind_8c02786c')->with($entry, 0x1c);
         $this->shouldCall('_TrafficRunEntryScript_8c027012')->with($entry)->andReturn(1);
-        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with(1.5, $entry);
+        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with($entry);
 
         $this->shouldReturn(1);
     }
@@ -192,8 +192,8 @@ return new class extends TestCase {
 
         $this->shouldCall('_VehiclePartsBind_8c02786c')->with($entry, 0x14);
         $this->shouldCall('_TrafficRunEntryScript_8c027012')->with($entry)->andReturn(1);
-        $this->shouldCall('_TrafficAdvanceOnPath_8c026ca2')->with(2.5, $entry)->andReturn(1);
-        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with(2.5, $entry);
+        $this->shouldCall('_TrafficAdvanceOnPath_8c026ca2')->with($entry)->andReturn(1);
+        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with($entry);
 
         $this->shouldReturn(1);
     }
@@ -212,8 +212,8 @@ return new class extends TestCase {
             ->with(
                 $this->addressOf('_var_tasks_8c1bac28'),
                 $this->addressOf('_TrafficDriveVehicleTask_8c025b98'),
-                $this->isAsmObject() ? 0xffffcc : 0xffffd0,
-                $this->isAsmObject() ? 0xffffc8 : 0xffffcc,
+                $this->isAsmObject() ? 0xffffcc : 0xffffd4,
+                $this->isAsmObject() ? 0xffffc8 : 0xffffd0,
                 0x514,
             )
             ->andReturn(0);

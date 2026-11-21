@@ -59,8 +59,7 @@ return new class extends TestCase {
 
     // Clear probes, no collision: applies the push and keeps knockback
     // running (speed stays > 0), so the driveState==2 finalize block does
-    // not run. heading = dx (dirX * old speed), matching
-    // TrafficDriveParkedTask_8c02656a's leftover convention.
+    // not run.
     public function test_knockbackClearPathKeepsPushing(): void {
         $this->resolveSymbols();
         $task = $this->alloc(4);
@@ -90,7 +89,7 @@ return new class extends TestCase {
         $this->shouldWriteFloat($entry + 0x108, 1.0);
         // speed -= 0.1 => 1.9, still > 0: no driveState/projectDistance/probe reset here.
 
-        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with(2.0, $entry);
+        $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with($entry);
 
         // shared tail: ring buffer (all zero) + speed diff (1.9 - 2.0)
         $this->shouldWriteFloat($entry + 0x280, 0.0);
@@ -131,9 +130,6 @@ return new class extends TestCase {
         $this->shouldWriteLong($entry + 0x1bc, 0);
 
         // speed forced to 0.0 this frame -> TrafficUpdateHeading is skipped
-        // (heading's uninitialized-register value is functionally unused
-        // by the callee, and untestable, so this path avoids triggering
-        // the call entirely).
         $this->shouldWriteFloat($entry + 0x280, 0.0);
         $this->shouldWriteFloat($entry + 0x284, 0.0);
         $this->shouldWriteFloat($entry + 0x288, 0.0);
@@ -303,9 +299,8 @@ return new class extends TestCase {
 
     // Falls straight to the shared tail without running any driveState
     // logic at all: speed_0x27c is read once at entry and passed through
-    // unchanged. Kept at 0 here so the (functionally unused, and in this
-    // path genuinely uninitialized in the original) heading argument to
-    // TrafficUpdateHeading_8c026bc4 never has to be asserted.
+    // unchanged. Kept at 0 here so TrafficUpdateHeading_8c026bc4 is
+    // skipped.
     public function test_unknownDriveStateSkipsToTail(): void {
         $this->resolveSymbols();
         $task = $this->alloc(4);

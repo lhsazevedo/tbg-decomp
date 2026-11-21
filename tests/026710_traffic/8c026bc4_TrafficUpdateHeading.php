@@ -46,8 +46,7 @@ return new class extends TestCase {
         $this->resolveSymbols();
         $entry = $this->allocEntry(100.0, 200.0, 103.0, 204.0);
 
-        // The incoming float argument (25.0) is never read by the real asm.
-        $this->call('_TrafficUpdateHeading_8c026bc4')->with(25.0, $entry);
+        $this->call('_TrafficUpdateHeading_8c026bc4')->with($entry);
 
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(5.0);
 
@@ -79,7 +78,7 @@ return new class extends TestCase {
         $this->resolveSymbols();
         $entry = $this->allocEntry(100.0, 200.0, 97.0, 204.0);
 
-        $this->call('_TrafficUpdateHeading_8c026bc4')->with(25.0, $entry);
+        $this->call('_TrafficUpdateHeading_8c026bc4')->with($entry);
 
         $this->shouldCall('_njSqrt')->with(25.0)->andReturn(5.0);
 

@@ -30,7 +30,6 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
     if (e->base.driveState_0x2b4 == 1) {
         float speed = e->base.speed_0x27c;
         float newSpeed;
-        float leftover;
 
         if (e->base.groundProbe_0x190[0].attr_0x00 != 0 &&
             e->base.groundProbe_0x190[1].attr_0x00 != 0 &&
@@ -38,7 +37,6 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
             CollisionFindTaskHit_8c02e400(task, e) == 0) {
             dx = e->base.dirX_0x29c * speed;
             dz = e->base.dirZ_0x2a0 * speed;
-            leftover = dx;
             e->base.posX_0xf4 += dx;
             e->base.posZ_0xfc += dz;
             e->base.frontPointX_0x100 += dx;
@@ -48,7 +46,6 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
             speed += 0.1f;
             dx = e->base.dirX_0x29c * speed;
             dz = e->base.dirZ_0x2a0 * speed;
-            leftover = dz;
             e->base.posX_0xf4 -= dx;
             e->base.posZ_0xfc -= dz;
             e->base.frontPointX_0x100 -= dx;
@@ -64,7 +61,7 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
             newSpeed = 0.0f;
         }
         e->base.speed_0x27c = newSpeed;
-        TrafficUpdateHeading_8c026bc4(leftover, e);
+        TrafficUpdateHeading_8c026bc4(e);
     }
 
     dx = var_busState_8c1bb9d0.posX_0x0f4 - e->base.posX_0xf4;
@@ -83,8 +80,6 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 {
     float speed = e->base.speed_0x27c;
     Sint32 signalId;
-    /* For TrafficUpdateHeading_8c026bc4's unused parameter. */
-    float heading = 0.0f;
 
     e->base.blinker_0x080 = 0;
 
@@ -400,7 +395,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 }
             }
 
-            if (TrafficAdvanceOnPath_8c026ca2(0.0f, e) == 0) {
+            if (TrafficAdvanceOnPath_8c026ca2(e) == 0) {
                 if (e->crossingWaitState_0x458 == 2) {
                     e->heldCrossingId_0x498 = e->crossingId_0x45c;
                 }
@@ -416,7 +411,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                     TaskUninstall_8c014b66(task);
                     return;
                 }
-                TrafficAdvanceOnPath_8c026ca2(0.0f, e);
+                TrafficAdvanceOnPath_8c026ca2(e);
             }
         }
     } else if (e->base.driveState_0x2b4 == 1) {
@@ -429,7 +424,6 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         } else {
             float dx = speed * e->base.dirX_0x29c;
             float dz = speed * e->base.dirZ_0x2a0;
-            heading = dx;
             e->base.posX_0xf4 += dx;
             e->base.posZ_0xfc += dz;
             e->base.frontPointX_0x100 += dx;
@@ -456,7 +450,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
     }
 
     if (speed != 0.0f) {
-        TrafficUpdateHeading_8c026bc4(heading, e);
+        TrafficUpdateHeading_8c026bc4(e);
     }
 
     {

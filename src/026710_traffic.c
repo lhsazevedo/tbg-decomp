@@ -278,8 +278,8 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     }
 }
 
-/* Re-aims the body at its front point. The float parameter is unused. */
-void TrafficUpdateHeading_8c026bc4(float unused, TrafficEntry *entry)
+/* Re-aims the body at its front point. */
+void TrafficUpdateHeading_8c026bc4(TrafficEntry *entry)
 {
     TrafficEntry *e = entry;
     float dx = e->base.frontPointX_0x100 - e->base.posX_0xf4;
@@ -312,9 +312,8 @@ void TrafficUpdateHeading_8c026bc4(float unused, TrafficEntry *entry)
 }
 
 
-/* The float parameter is unused. Returns 0 once the path block runs out,
- * leaving the position alone. */
-Sint32 TrafficAdvanceOnPath_8c026ca2(float unused, TrafficEntry *entry)
+/* Returns 0 once the path block runs out, leaving the position alone. */
+Sint32 TrafficAdvanceOnPath_8c026ca2(TrafficEntry *entry)
 {
     TrafficEntry *e = entry;
     PathRecord *seg = e->base.pathRecord_0x2b8;
@@ -322,8 +321,6 @@ Sint32 TrafficAdvanceOnPath_8c026ca2(float unused, TrafficEntry *entry)
     float segX, segY;
     float dx, dy, len;
     Sint32 angle;
-
-    (void)unused;
 
     while (1) {
         if (seg->length_0x00 > dist) {
@@ -685,9 +682,9 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     TrafficRunEntryScript_8c027012(e);
 
     if (*script != 10) {
-        TrafficAdvanceOnPath_8c026ca2(progress, e);
+        TrafficAdvanceOnPath_8c026ca2(e);
     }
-    TrafficUpdateHeading_8c026bc4(progress, e);
+    TrafficUpdateHeading_8c026bc4(e);
 
     return 1;
 }
