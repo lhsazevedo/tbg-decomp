@@ -816,31 +816,14 @@ STATIC void freeRunMenuTask_8c017ada(Task * task, void *state)
         case COURSE_MENU_STATE_DIALOG: {
             if (var_instructorDialogActive_8c225fb4) break;
 
-            if (var_dialogQueue_8c225fbc[task->field_0x08] == INSTR_COURSE_UNLOCKED) {
-                int row;
-                CourseMenuApplyUnlocks_8c0173e6();
-                for (row = 0; row < 3; row++) {
-                    int col;
-                    for (col = 0; col < 3; col++) {
-                        init_courseMenuButtons_8c04442c[row][2 + col].unlocked_0x04 =
-                            var_progress_8c1ba1cc.courses_0x44[row * 3 + col].unlocked_0x00;
-                    }
-                }
-                sdMidiPlay(var_midiHandles_8c0fcd28[5], 1, 0x16, 0);
-            }
-
             /* field_0x08 is this task's cursor into var_dialogQueue_8c225fbc. */
             task->field_0x08++;
 
-            if (var_dialogQueue_8c225fbc[task->field_0x08] == -1) {
+            if (var_dialogQueue_8c225fbc[task->field_0x08] != -1) {
+                CourseMenuInstallDialog_8c0170c6(var_dialogQueue_8c225fbc[task->field_0x08], 0);
+            } else {
                 CHANGE_STATE(COURSE_MENU_STATE_IDLE);
                 MessageBoxSetText_8c02aefc("");
-            }
-            else {
-                CourseMenuInstallDialog_8c0170c6(var_dialogQueue_8c225fbc[task->field_0x08], 0);
-                if (var_dialogQueue_8c225fbc[task->field_0x08] == INSTR_COURSE_UNLOCKED) {
-                    SndMidiResetFxAndPlay_8c010846(0, 0);
-                }
             }
             break;
         }
@@ -868,32 +851,33 @@ STATIC void freeRunMenuTask_8c017ada(Task * task, void *state)
         }
 
         case COURSE_MENU_STATE_FADE_OUT: {
-            if (var_isFading_8c226568) {
-                var_menuState_8c1bc7a8.cursorVisible_0x48 = ++var_menuState_8c1bc7a8.timer_0x68 & 1;
-                break;
-            }
+            if (var_isFading_8c226568 == 0) {
+                if (init_adxPlaying_8c03bd80 != 0)
+                    return;
 
-            if (init_adxPlaying_8c03bd80)
+                if (var_menuState_8c1bc7a8.cursorCol_0x3c != 1 || var_menuState_8c1bc7a8.cursorRow_0x40 != 0) {
+                    CourseMenuFreeResourceGroup_8c0185c4(&var_menuState_8c1bc7a8.resourceGroupB_0x0c);
+                    var_currentSysResGroupInfo_8c225fb0 = (void *) -1;
+                }
+
+                var_menuState_8c1bc7a8.selected_0x38 = 0;
+                var_menuState_8c1bc7a8.courseId_0x50 =
+                    init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].courseId_0x18;
+
+                init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].onSelect_0x14(task);
                 return;
-
-            if (var_menuState_8c1bc7a8.cursorCol_0x3c != 1 || var_menuState_8c1bc7a8.cursorRow_0x40 != 0) {
-                CourseMenuFreeResourceGroup_8c0185c4(&var_menuState_8c1bc7a8.resourceGroupB_0x0c);
-                var_currentSysResGroupInfo_8c225fb0 = (void *) -1;
             }
 
-            var_menuState_8c1bc7a8.selected_0x38 = 0;
-            var_menuState_8c1bc7a8.courseId_0x50 =
-                init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].courseId_0x18;
-
-            init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].onSelect_0x14(task);
-            return;
+            var_menuState_8c1bc7a8.timer_0x68++;
+            var_menuState_8c1bc7a8.cursorVisible_0x48 = var_menuState_8c1bc7a8.timer_0x68 & 1;
+            break;
         }
 
         case COURSE_MENU_STATE_FADE_OUT_TO_MAIN_MENU: {
-            if (var_isFading_8c226568)
+            if (var_isFading_8c226568 != 0)
                 break;
 
-            if (init_adxPlaying_8c03bd80)
+            if (init_adxPlaying_8c03bd80 != 0)
                 return;
 
             MainMenuEnter_8c01a09a(task, 1);
