@@ -239,59 +239,61 @@ void *AttrQueryFindPolygon_8c02e69c(void *outParam, float x, float y, float z)
 
     count = cell->count_0x00;
     slot = cell->polyIds_0x04;
-    for (i = 0; i < count; i++, slot++) {
-        ids = polys[*slot].vertexIds_0x04;
-        if (ids == out->vertexIds) {
-            continue;
-        }
-
-        n = polys[*slot].vertexCount_0x00;
-
-        dx = verts[ids[n - 1]].x - x;
-        dz = verts[ids[n - 1]].z - z;
-
-        if (polys[*slot].shapeFlag_0x10 != 0) {
-            acc = 0;
-            for (j = 0; j < n; j++, ids++) {
-                pdx = dx;
-                pdz = dz;
-                dx = verts[*ids].x - x;
-                dz = verts[*ids].z - z;
-
-                dot = pdx * dx + pdz * dz;
-                cross = pdx * dz - pdz * dx;
-                cosT = dot / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
-
-                if (cosT > 1.0f) {
-                    cosT = 1.0f;
-                } else if (-1.0f > cosT) {
-                    cosT = -1.0f;
-                }
-
-                if (0.0f > cross) {
-                    acc -= (int)(acosf(cosT) * 65536.0f / TWO_PI);
-                } else {
-                    acc += (int)(acosf(cosT) * 65536.0f / TWO_PI);
-                }
+    if (count != 0) {
+        for (i = 0; i < count; i++, slot++) {
+            ids = polys[*slot].vertexIds_0x04;
+            if (ids == out->vertexIds) {
+                continue;
             }
 
-            if (acc > 0x8000) {
-                goto found;
-            }
-        } else {
-            for (j = 0; j < n; j++, ids++) {
-                pdx = dx;
-                pdz = dz;
-                dx = verts[*ids].x - x;
-                dz = verts[*ids].z - z;
+            n = polys[*slot].vertexCount_0x00;
 
-                if (0.0f > pdx * dz - pdz * dx) {
-                    break;
+            dx = verts[ids[n - 1]].x - x;
+            dz = verts[ids[n - 1]].z - z;
+
+            if (polys[*slot].shapeFlag_0x10 != 0) {
+                acc = 0;
+                for (j = 0; j < n; j++, ids++) {
+                    pdx = dx;
+                    pdz = dz;
+                    dx = verts[*ids].x - x;
+                    dz = verts[*ids].z - z;
+
+                    dot = pdx * dx + pdz * dz;
+                    cross = pdx * dz - pdz * dx;
+                    cosT = dot / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
+
+                    if (cosT > 1.0f) {
+                        cosT = 1.0f;
+                    } else if (-1.0f > cosT) {
+                        cosT = -1.0f;
+                    }
+
+                    if (0.0f > cross) {
+                        acc -= (int)(acosf(cosT) * 65536.0f / TWO_PI);
+                    } else {
+                        acc += (int)(acosf(cosT) * 65536.0f / TWO_PI);
+                    }
                 }
-            }
 
-            if (j == n) {
-                goto found;
+                if (acc > 0x8000) {
+                    goto found;
+                }
+            } else {
+                for (j = 0; j < n; j++, ids++) {
+                    pdx = dx;
+                    pdz = dz;
+                    dx = verts[*ids].x - x;
+                    dz = verts[*ids].z - z;
+
+                    if (0.0f > pdx * dz - pdz * dx) {
+                        break;
+                    }
+                }
+
+                if (j == n) {
+                    goto found;
+                }
             }
         }
     }
