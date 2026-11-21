@@ -49,12 +49,6 @@ char *DEBUG_segmentReloadStateNames[] = {
         LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[x])); \
     } while (0)
 
-#define ADVANCE_LOAD_STATE(task) \
-    do { \
-        (task)->stage_0x08++; \
-        LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[(task)->stage_0x08])); \
-    } while (0)
-
 #define CHANGE_SEGMENT_RELOAD_STATE(task, x) \
     do { \
         (task)->stage_0x08 = x; \
@@ -648,18 +642,18 @@ void RouteInstallSegmentReload_8c01468e(void)
 void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
 {
     switch (task->stage_0x08) {
-        case ROUTE_LOAD_STATE_INIT: {
+        case ROUTE_LOAD_STATE_INIT:
             AsqResetQueues_8c011f6c();
             njSetTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
             njLoadCacheTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
             requestCourseAssets_8c014088();
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteSetLatch_8c014330);
-            ADVANCE_LOAD_STATE(task);
+            task->stage_0x08++;
+            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]));
             break;
-        }
 
-        case ROUTE_LOAD_STATE_POST_LOAD: {
+        case ROUTE_LOAD_STATE_POST_LOAD:
             if (RouteGetLatch_8c01432a() != 0) {
                 TileStreamInit_8c02175a();
                 TrafficRelocatePlacementTable_8c026da4(var_currentCourse_8c1bb868.macCpu1_0x24);
@@ -672,25 +666,25 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
                 syncSegmentAssets_8c013f78();
                 RouteClearLatch_8c014322();
                 AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, TileStreamRequestUpload_8c02190a, 0, RouteSetLatch_8c014330);
-                ADVANCE_LOAD_STATE(task);
+                task->stage_0x08++;
+                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]));
             }
             break;
-        }
 
-        case ROUTE_LOAD_STATE_WAIT: {
+        case ROUTE_LOAD_STATE_WAIT:
             if (RouteGetLatch_8c01432a() != 0) {
-                ADVANCE_LOAD_STATE(task);
+                task->stage_0x08++;
+                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]));
                 return;
             }
             break;
-        }
 
-        case ROUTE_LOAD_STATE_IDLE: {
-            ADVANCE_LOAD_STATE(task);
+        case ROUTE_LOAD_STATE_IDLE:
+            task->stage_0x08++;
+            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]));
             return;
-        }
 
-        case ROUTE_LOAD_STATE_DONE: {
+        case ROUTE_LOAD_STATE_DONE:
             TaskUninstall_8c014b66((Task *) task);
             AsqFreeQueues_8c011f7e();
             var_loadScreenActive_8c157a6c = 0;
@@ -700,7 +694,6 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
             GameEnterDrive_8c01306e();
             InputPollDrive_8c012970();
             return;
-        }
     }
 
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
