@@ -811,17 +811,21 @@ void PracticeMenuReturn_8c01f21c(void)
     scrollTowardSelection_8c01ebc8();
     var_award_8c1bb8f8 = 0;
 
-    if (var_runWasPractice_8c1bb8bc == 0) {
-        var_lessonDialogQueue_8c226414[0] = INSTR_LESSON_CHOOSE;
-        var_lessonDialogQueue_8c226414[1] = -1;
-    } else {
-        if (var_runSucceeded_8c1bb8dc != 0 && var_progress_8c1ba1cc.practiceLessonBestScores_0x98[var_practiceLesson_8c22640c] < var_runState_8c2285c4.driverPoints_0x0c) {
-            var_progress_8c1ba1cc.practiceLessonBestScores_0x98[var_practiceLesson_8c22640c] = var_runState_8c2285c4.driverPoints_0x0c;
-            var_award_8c1bb8f8 = 1;
+    if (var_runWasPractice_8c1bb8bc != 0) {
+        if (var_runSucceeded_8c1bb8dc != 0) {
+            int *best = &var_progress_8c1ba1cc.practiceLessonBestScores_0x98[var_practiceLesson_8c22640c];
+
+            if (*best < var_runState_8c2285c4.driverPoints_0x0c) {
+                *best = var_runState_8c2285c4.driverPoints_0x0c;
+                var_award_8c1bb8f8 = 1;
+            }
         }
 
         var_lessonAttempts_8c22642c++;
         buildDialogQueue_8c01e992();
+    } else {
+        var_lessonDialogQueue_8c226414[0] = INSTR_LESSON_CHOOSE;
+        var_lessonDialogQueue_8c226414[1] = -1;
     }
 
     var_playMode_8c1bb8d0 = PLAY_MODE_PRACTICE;
