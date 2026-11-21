@@ -30,8 +30,8 @@ extern int var_cameraCueBusy_8c227dac; /* blocks the outside views' Y cycle */
 /* Door animation frame: opens at 0.5/frame, closes back to 0. */
 extern float var_busDoorFrame_8c227db0;
 extern float var_busDoorLastFrame_8c227db4;
-extern float var_busSimpleLightDir_8c227db8[3];
-extern float var_mirrorLightDir_8c227dc4[3];
+extern NJS_VECTOR var_busSimpleLightDir_8c227db8;
+extern NJS_VECTOR var_mirrorLightDir_8c227dc4;
 extern float var_farClipDepth_8c227dd0;
 extern int var_demoShotId_8c227dd4;
 

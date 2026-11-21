@@ -23,8 +23,8 @@ int var_savedCameraCueState_8c227da8;
 int var_cameraCueBusy_8c227dac;
 float var_busDoorFrame_8c227db0;
 float var_busDoorLastFrame_8c227db4;
-float var_busSimpleLightDir_8c227db8[3];
-float var_mirrorLightDir_8c227dc4[3];
+NJS_VECTOR var_busSimpleLightDir_8c227db8;
+NJS_VECTOR var_mirrorLightDir_8c227dc4;
 float var_farClipDepth_8c227dd0;
 int var_demoShotId_8c227dd4;
 
@@ -71,15 +71,15 @@ void BusCameraRestoreState_8c024b86(void)
 
 void BusCameraDrawBusModel_8c024bb8(void *altLight)
 {
-    float *dir;
+    NJS_VECTOR *dir;
 
     if (altLight == NULL) {
-        dir = var_busSimpleLightDir_8c227db8;
+        dir = &var_busSimpleLightDir_8c227db8;
     } else {
-        dir = var_mirrorLightDir_8c227dc4;
+        dir = &var_mirrorLightDir_8c227dc4;
     }
 
-    njCnkSetSimpleLight(dir[0], dir[1], dir[2]);
+    njCnkSetSimpleLight(dir->x, dir->y, dir->z);
     njCnkSetSimpleLightIntensity(var_busState_8c1bb9d0.lightCoeffRow_0x0c4[0],
                                   var_busState_8c1bb9d0.lightCoeffRow_0x0c4[1]);
     njCnkSetSimpleLightColor(var_busState_8c1bb9d0.lightCoeffRow_0x0c4[2],
@@ -103,9 +103,9 @@ void BusCameraDrawBusModel_8c024bb8(void *altLight)
 
 STATIC void drawFrontBusModel_8c024cc8(void)
 {
-    njCnkSetSimpleLight(var_busSimpleLightDir_8c227db8[0],
-                         var_busSimpleLightDir_8c227db8[1],
-                         var_busSimpleLightDir_8c227db8[2]);
+    njCnkSetSimpleLight(var_busSimpleLightDir_8c227db8.x,
+                         var_busSimpleLightDir_8c227db8.y,
+                         var_busSimpleLightDir_8c227db8.z);
     njCnkSetSimpleLightIntensity(var_busState_8c1bb9d0.lightCoeffRow_0x0c4[0],
                                   var_busState_8c1bb9d0.lightCoeffRow_0x0c4[1]);
     njCnkSetSimpleLightColor(var_busState_8c1bb9d0.lightCoeffRow_0x0c4[2],
@@ -483,11 +483,11 @@ void BusCameraUpdate_8c025078(void)
 
     njSetCamera(&var_camera_8c1bb904);
 
-    var_busSimpleLightDir_8c227db8[0] = var_sceneParams_8c18ad24->dir0_0x00[0];
-    var_busSimpleLightDir_8c227db8[1] = var_sceneParams_8c18ad24->dir0_0x00[1];
-    var_busSimpleLightDir_8c227db8[2] = var_sceneParams_8c18ad24->dir0_0x00[2];
-    njCalcVector(NULL, (NJS_VECTOR *)var_busSimpleLightDir_8c227db8,
-                 (NJS_VECTOR *)var_busSimpleLightDir_8c227db8);
+    var_busSimpleLightDir_8c227db8.x = var_sceneParams_8c18ad24->dir0_0x00[0];
+    var_busSimpleLightDir_8c227db8.y = var_sceneParams_8c18ad24->dir0_0x00[1];
+    var_busSimpleLightDir_8c227db8.z = var_sceneParams_8c18ad24->dir0_0x00[2];
+    njCalcVector(NULL, &var_busSimpleLightDir_8c227db8,
+                 &var_busSimpleLightDir_8c227db8);
 
     if (var_cameraMode_8c227d9c == BUS_CAMERA_COCKPIT) {
         RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, (DrawFn)drawFrontBusModel_8c024cc8, 0);
@@ -564,10 +564,10 @@ void BusCameraUpdateMirror_8c025604(void)
 
     njSetCamera(&var_mirrorCamera_8c1bb944);
 
-    var_mirrorLightDir_8c227dc4[0] = var_sceneParams_8c18ad24->dir0_0x00[0];
-    var_mirrorLightDir_8c227dc4[1] = var_sceneParams_8c18ad24->dir0_0x00[1];
-    var_mirrorLightDir_8c227dc4[2] = var_sceneParams_8c18ad24->dir0_0x00[2];
-    njCalcVector(NULL, (NJS_VECTOR *)var_mirrorLightDir_8c227dc4, (NJS_VECTOR *)var_mirrorLightDir_8c227dc4);
+    var_mirrorLightDir_8c227dc4.x = var_sceneParams_8c18ad24->dir0_0x00[0];
+    var_mirrorLightDir_8c227dc4.y = var_sceneParams_8c18ad24->dir0_0x00[1];
+    var_mirrorLightDir_8c227dc4.z = var_sceneParams_8c18ad24->dir0_0x00[2];
+    njCalcVector(NULL, &var_mirrorLightDir_8c227dc4, &var_mirrorLightDir_8c227dc4);
 
     RenderQueueDraw_8c0223ea(RENDER_LAYER_MIRROR, (DrawFn)BusCameraDrawBusModel_8c024bb8, 1);
 }

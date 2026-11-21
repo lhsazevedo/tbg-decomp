@@ -110,7 +110,7 @@ STATIC void drawPassengerSprite_8c02d19c(int arg0)
 
 STATIC void drawInterior_8c02d1f4(int arg0)
 {
-    njCnkSetSimpleLight(var_busSimpleLightDir_8c227db8[0], var_busSimpleLightDir_8c227db8[1], var_busSimpleLightDir_8c227db8[2]);
+    njCnkSetSimpleLight(var_busSimpleLightDir_8c227db8.x, var_busSimpleLightDir_8c227db8.y, var_busSimpleLightDir_8c227db8.z);
     njSetTexture(var_interiorTexlist_8c1bc438);
     njCnkSimpleDrawObject(var_interiorNj_8c1bc43c);
 }

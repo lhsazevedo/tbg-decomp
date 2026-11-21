@@ -693,9 +693,9 @@ STATIC void applyLighting_8c02756a(int flag)
     NJS_VECTOR *dir;
 
     if (flag == 0) {
-        dir = (NJS_VECTOR *)var_busSimpleLightDir_8c227db8;
+        dir = &var_busSimpleLightDir_8c227db8;
     } else {
-        dir = (NJS_VECTOR *)var_mirrorLightDir_8c227dc4;
+        dir = &var_mirrorLightDir_8c227dc4;
     }
 
     njCnkSetSimpleLight(dir->x, dir->y, dir->z);

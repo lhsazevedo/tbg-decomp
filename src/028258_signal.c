@@ -101,7 +101,7 @@ STATIC void attachmentTask_8c02833c(Task *task, TrafficSignal *obj)
 
 STATIC void setLightCallback_8c0283d4(int arg0)
 {
-    njCnkSetSimpleLight(var_busSimpleLightDir_8c227db8[0], var_busSimpleLightDir_8c227db8[1], var_busSimpleLightDir_8c227db8[2]);
+    njCnkSetSimpleLight(var_busSimpleLightDir_8c227db8.x, var_busSimpleLightDir_8c227db8.y, var_busSimpleLightDir_8c227db8.z);
 }
 
 STATIC void execGroupTask_8c0283e8(Task *task, void *state)
