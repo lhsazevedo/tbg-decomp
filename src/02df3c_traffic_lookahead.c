@@ -91,35 +91,37 @@ void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float looka
         float dist;
 
         for (remain = cacheDist; remain > 0.0f; remain -= SAMPLE_STEP) {
-            out[0] = src[0];
-            out[1] = src[1];
-            src += 2;
-            out += 2;
+            *out++ = *src++;
+            *out++ = *src++;
+            prefetch(src);
         }
 
         cursor = entry->lookaheadCursor_0x4f4;
         dist = entry->lookaheadCursorDist_0x4fc;
 
-        for (; cacheDist < REFILL_RANGE; cacheDist += SAMPLE_STEP) {
-            while (cursor != (PathRecord *)-1 && dist >= cursor->length_0x00) {
+        while (cacheDist < REFILL_RANGE) {
+            for (;;) {
+                if (cursor == (PathRecord *)-1) {
+                    cacheDist += SAMPLE_STEP;
+                    goto refilled;
+                }
+                if (dist < cursor->length_0x00) {
+                    break;
+                }
                 dist -= cursor->length_0x00;
                 cursor++;
                 if (cursor->length_0x00 == 0.0f) {
-                    entry->lookaheadCursorBlock_0x4f8++;
-                    cursor = entry->pathBlocks_0x304[entry->lookaheadCursorBlock_0x4f8];
+                    cursor = entry->pathBlocks_0x304[++entry->lookaheadCursorBlock_0x4f8];
                 }
             }
-            if (cursor == (PathRecord *)-1) {
-                cacheDist += SAMPLE_STEP;
-                break;
-            }
 
-            out[0] = dist * cursor->dirX_0x0c + cursor->x_0x04;
-            out[1] = dist * cursor->dirZ_0x10 + cursor->z_0x08;
-            out += 2;
+            *out++ = dist * cursor->dirX_0x0c + cursor->x_0x04;
+            *out++ = dist * cursor->dirZ_0x10 + cursor->z_0x08;
+            cacheDist += SAMPLE_STEP;
             dist += SAMPLE_STEP;
         }
 
+    refilled:
         if (out == (float *)entry->lookaheadPoints_0x49c) {
             return NULL;
         }
@@ -130,10 +132,10 @@ void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float looka
     }
 
     out = (float *)entry->lookaheadPoints_0x49c;
-    for (remain = lookahead + SAMPLE_STEP; remain > 0.0f; remain -= SAMPLE_STEP) {
-        px = out[0];
-        pz = out[1];
-        out += 2;
+    for (lookahead += SAMPLE_STEP; lookahead > 0.0f; lookahead -= SAMPLE_STEP) {
+        px = *out++;
+        pz = *out++;
+        prefetch(out);
         if (px == CACHE_END) {
             return NULL;
         }
@@ -163,8 +165,8 @@ void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float looka
 
     /* One point past the lookahead is still tested against the bus, but not
      * against traffic. */
-    px = out[0];
-    pz = out[1];
+    px = *out++;
+    pz = *out++;
     if (px != CACHE_END && BUS_BLOCKS(&var_busState_8c1bb9d0, px, pz)) {
         return var_playerBus_8c1bbd9c;
     }
