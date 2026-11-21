@@ -377,6 +377,12 @@ STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
             RenderStartFadeOut_8c022b60(0x1e);
         } else if (++task->counter_0x0c > DEMO_END_TIMEOUT) {
             task->phase_0x08 = DEMO_END_TIMED_OUT;
+            /* The original has dead code here that calls SndStartAdxFadeOut
+             * (it still shapes the code); this statement is a guess. */
+            if (0) {
+                SndStartAdxFadeOut_8c010bae(0);
+                SndStartAdxFadeOut_8c010bae(1);
+            }
             LOG_DEBUG(("[PAUSE] attractDemoTask_8c012d5a: demo timed out, fading out\n"));
             SndStartAdxFadeOut_8c010bae(0);
             SndStartAdxFadeOut_8c010bae(1);
