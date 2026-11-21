@@ -628,7 +628,7 @@ void RouteInstallSegmentReload_8c01468e(void)
      * points. */
     if (var_progress_8c1ba1cc.difficulty_0xc4 < 2 || var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE) {
         var_runState_8c2285c4.driverPoints_0x0c += 0x1e;
-        if (var_runState_8c2285c4.driverPointsMax_0x10 < var_runState_8c2285c4.driverPoints_0x0c) {
+        if (var_runState_8c2285c4.driverPoints_0x0c > var_runState_8c2285c4.driverPointsMax_0x10) {
             var_runState_8c2285c4.driverPoints_0x0c = var_runState_8c2285c4.driverPointsMax_0x10;
         }
     }
