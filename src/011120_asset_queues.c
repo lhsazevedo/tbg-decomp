@@ -250,14 +250,11 @@ STATIC void taskLoadQueuedDats_8c0111b4(TaskLoadQueuedDats* task, void* state) {
 
     switch (task->phase_0x08) {
         case 0: {
-            while (1) {
-                if (item >= var_datQueueRear_8c157a90) {
-                    break;
-                }
-
+        next:
+            if (item < var_datQueueRear_8c157a90) {
                 if (item->loaded_0x0c != 0) {
                     item++;
-                    continue;
+                    goto next;
                 }
 
                 if (*item->basedir != 0) {
@@ -269,14 +266,16 @@ STATIC void taskLoadQueuedDats_8c0111b4(TaskLoadQueuedDats* task, void* state) {
 
                 if ((task->gdfs_0x0c = gdFsOpen(item->filename, 0)) == NULL) {
                     var_loadRetryNeeded_8c157a88 = 1;
-                    task->queuedDat_0x18 = item + 1;
+                    item++;
+                    task->queuedDat_0x18 = item;
                     task->phase_0x08 = 0;
                     return;
                 }
 
                 if (!gdFsGetFileSctSize(task->gdfs_0x0c, &size)) {
                     var_loadRetryNeeded_8c157a88 = 1;
-                    task->queuedDat_0x18 = item + 1;
+                    item++;
+                    task->queuedDat_0x18 = item;
                     task->phase_0x08 = 0;
                     return;
                 }
@@ -286,13 +285,15 @@ STATIC void taskLoadQueuedDats_8c0111b4(TaskLoadQueuedDats* task, void* state) {
                 if (gdFsRead(task->gdfs_0x0c, size, *item->dest) == GDD_ERR_OK) {
                     gdFsClose(task->gdfs_0x0c);
                     item->loaded_0x0c = 1;
-                    task->queuedDat_0x18 = item + 1;
+                    item++;
+                    task->queuedDat_0x18 = item;
                     task->phase_0x08 = 0;
                     return;
                 }
 
                 var_loadRetryNeeded_8c157a88 = 1;
-                task->queuedDat_0x18 = item + 1;
+                item++;
+                task->queuedDat_0x18 = item;
                 task->phase_0x08 = 0;
                 return;
             }
@@ -301,11 +302,10 @@ STATIC void taskLoadQueuedDats_8c0111b4(TaskLoadQueuedDats* task, void* state) {
                 task->queuedDat_0x18 = var_datQueue_8c157a8c;
                 var_loadRetryNeeded_8c157a88 = 0;
                 var_queueBaseDir_8c157a80 = init_dataEmpty_8c03be7c;
-                /* return */;
+                return;
             } else {
                 var_datQueueIsIdle_8c157a98 = 1;
                 TaskUninstall_8c014b66((Task*) task);
-                /* return; */
             }
             break;
         }
@@ -315,9 +315,10 @@ STATIC void taskLoadQueuedDats_8c0111b4(TaskLoadQueuedDats* task, void* state) {
                 case GDD_STAT_COMPLETE: {
                     gdFsClose(task->gdfs_0x0c);
                     item->loaded_0x0c = 1;
-                    task->queuedDat_0x18 = item + 1;
+                    item++;
+                    task->queuedDat_0x18 = item;
                     task->phase_0x08 = 0;
-                    return;
+                    break;
                 } 
                 case GDD_STAT_READ: {
                     if (gdFsGetTransStat(task->gdfs_0x0c) == GDD_FS_TRANS_READY) {
@@ -329,7 +330,8 @@ STATIC void taskLoadQueuedDats_8c0111b4(TaskLoadQueuedDats* task, void* state) {
                     gdFsClose(task->gdfs_0x0c);
                     syFree(*item->dest);
                     var_loadRetryNeeded_8c157a88 = 1;
-                    task->queuedDat_0x18 = item + 1;
+                    item++;
+                    task->queuedDat_0x18 = item;
                     task->phase_0x08 = 0;
                     break;
                 }

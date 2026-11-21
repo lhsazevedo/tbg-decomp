@@ -50,7 +50,7 @@ return new class extends TestCase {
         // task->queuedDat_0x18 points to the first item in the queue
         $this->initUint32($taskPtr + 0x18, $datQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffdc : 0xffffd8;
+        $sizeLocal = 0xffffdc;
 
         /// First iteration
 
@@ -145,7 +145,7 @@ return new class extends TestCase {
         // task->queuedDat_0x18 points to the first item in the queue
         $this->initUint32($taskPtr + 0x18, $datQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffdc : 0xffffd8;
+        $sizeLocal = 0xffffdc;
 
         /// First iteration
 
@@ -239,7 +239,7 @@ return new class extends TestCase {
         // task->queuedDat_0x18 points to the first item in the queue
         $this->initUint32($taskPtr + 0x18, $datQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffdc : 0xffffd8;
+        $sizeLocal = 0xffffdc;
 
         $this->shouldReadFrom('_var_loadRetryNeeded_8c157a88', 1);
         $this->shouldWrite($taskPtr + 0x18, $datQueue);
@@ -299,7 +299,7 @@ return new class extends TestCase {
         // task->queuedDat_0x18 points to the first item in the queue
         $this->initUint32($taskPtr + 0x18, $datQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffdc : 0xffffd8;
+        $sizeLocal = 0xffffdc;
 
         $this->shouldReadFrom('_var_loadRetryNeeded_8c157a88', 0);
         $this->shouldWriteTo('_var_datQueueIsIdle_8c157a98', 1);
@@ -374,7 +374,7 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x08, 0);
         $this->initUint32($taskPtr + 0x18, $datQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffdc : 0xffffd8;
+        $sizeLocal = 0xffffdc;
 
         $this->call('_taskLoadQueuedDats_8c0111b4')->with($taskPtr, 0);
 
@@ -418,7 +418,7 @@ return new class extends TestCase {
         $this->initUint32($taskPtr + 0x08, 0);
         $this->initUint32($taskPtr + 0x18, $datQueue);
 
-        $sizeLocal = $this->isAsmObject() ? 0xffffdc : 0xffffd8;
+        $sizeLocal = 0xffffdc;
 
         $this->call('_taskLoadQueuedDats_8c0111b4')->with($taskPtr, 0);
 
