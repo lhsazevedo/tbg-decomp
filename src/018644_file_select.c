@@ -476,7 +476,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             var_vmBusy_8c157a7c = 0;
             VmGameSetLcdAnim_8c01c8fc(0);
             var_saveBufCursor_8c225fe0 = var_saveBuf_8c1ba2e0;
-            for (i = 0; i < var_loadedSaveCount_8c22600c; i++) {
+            for (i = 0; i < var_loadedSaveCount_8c22600c; i++, var_saveBufCursor_8c225fe0++) {
                 if (!FileSelectIsSaveValid_8c018804(&var_saveBufCursor_8c225fe0->progress)) {
                     LOG_WARN(("[FILE_SELECT] fileSelectTask_8c018e7e: save %d failed validation\n", i));
                     FileSelectFreeBuffers_8c0187d0();
@@ -484,7 +484,6 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
                     CHANGE_STATE(FILE_SELECT_STATE_LOAD_ERROR);
                     break;
                 }
-                var_saveBufCursor_8c225fe0++;
             }
             if (i >= var_loadedSaveCount_8c22600c) {
                 buildFileList_8c018a22();
