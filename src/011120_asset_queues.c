@@ -1294,20 +1294,21 @@ void AsqApplyButtonConfig_8c0121e8() {
             init_btnRemapWheelAuto_8c03bf18[1].physical_0x00 = PDD_DGT_KU;
             init_btnRemapWheelAuto_8c03bf18[2].physical_0x00 = PDD_DGT_TB;
             init_btnRemapWheelAuto_8c03bf18[3].physical_0x00 = PDD_DGT_TA;
+            init_btnRemapWheelAuto_8c03bf18[4].physical_0x00 = PDD_DGT_ST;
             break;
         case 1:
             init_btnRemapWheelAuto_8c03bf18[0].physical_0x00 = PDD_DGT_TB;
             init_btnRemapWheelAuto_8c03bf18[1].physical_0x00 = PDD_DGT_TA;
             init_btnRemapWheelAuto_8c03bf18[2].physical_0x00 = PDD_DGT_KD;
             init_btnRemapWheelAuto_8c03bf18[3].physical_0x00 = PDD_DGT_KU;
+            init_btnRemapWheelAuto_8c03bf18[4].physical_0x00 = PDD_DGT_ST;
             break;
         case 2:
             init_btnRemapWheelAuto_8c03bf18[0].physical_0x00 = PDD_DGT_KL;
             init_btnRemapWheelAuto_8c03bf18[1].physical_0x00 = PDD_DGT_KR;
             init_btnRemapWheelAuto_8c03bf18[2].physical_0x00 = PDD_DGT_KD;
             init_btnRemapWheelAuto_8c03bf18[3].physical_0x00 = PDD_DGT_KU;
+            init_btnRemapWheelAuto_8c03bf18[4].physical_0x00 = PDD_DGT_ST;
             break;
     }
-
-    init_btnRemapWheelAuto_8c03bf18[4].physical_0x00 = PDD_DGT_ST;
 }
