@@ -397,7 +397,8 @@ void TrafficMarkSignalIdsInUse_8c026dcc(int maxId)
         }
 
         for (; *typeIds != 0xff; typeIds++) {
-            for (rec = ((TrafficPlacement **)var_currentCourse_8c1bb868.macCpu1_0x24)[*typeIds]; rec->script_0x04 != NULL; rec++) {
+            for (rec = ((TrafficPlacement **)var_currentCourse_8c1bb868.macCpu1_0x24)[*typeIds];
+                 rec->script_0x04 != NULL; rec++) {
                 for (ip = rec->script_0x04; *ip != 9; ip += init_scriptOpWords_8c0460bc[*ip]) {
                     if (*ip == 5) {
                         var_trafficSignalFrames_8c227e24[ip[1]] = 1;
