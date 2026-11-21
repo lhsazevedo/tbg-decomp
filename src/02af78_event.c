@@ -2454,15 +2454,12 @@ void EventApplyFlags_8c02b292(void)
          actions != 0; actions >>= EVENT_CODE_BITS) {
         int code = actions & EVENT_CODE_MASK;
 
-        if (code == EVENT_CODE_EMPTY) {
-            continue;
+        if (code != EVENT_CODE_EMPTY) {
+            if ((code & EVENT_ACTION_MODE) == 0) {
+                setProgressFlag_8c02af78(code & EVENT_CODE_FLAG);
+            } else {
+                setRunEventFlag_8c02b022(code & EVENT_CODE_FLAG);
+            }
         }
-
-        if ((code & EVENT_ACTION_MODE) == 0) {
-            setProgressFlag_8c02af78(code & EVENT_CODE_FLAG);
-            continue;
-        }
-
-        setRunEventFlag_8c02b022(code & EVENT_CODE_FLAG);
     }
 }
