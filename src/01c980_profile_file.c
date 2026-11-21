@@ -405,14 +405,16 @@ STATIC void drawUnlockGrid_8c01c9f2(void)
 STATIC void drawPage_8c01cac8(void)
 {
     Uint8 *flags;
-    float x = GRID_X;
-    float y = CHECKLIST_Y;
+    float x;
+    float y;
     Bool anyChecked = FALSE;
 
     flags = init_profileUnlockFlags_8c044ffc[
         var_menuState_8c1bc7a8.cursorRow_0x40 * ROW_LENGTH
         + var_menuState_8c1bc7a8.cursorCol_0x3c
     ];
+    x = GRID_X;
+    y = CHECKLIST_Y;
 
     while (*flags != 0xff) {
         if (EventHasProfileProgressFlag_8c02aff0(*flags)) {
