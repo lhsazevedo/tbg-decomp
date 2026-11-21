@@ -193,31 +193,30 @@ STATIC void updateDialogScene_8c01f42c(void)
  * B's character-reveal caps. */
 STATIC int scrollCreditsText_8c01f50e(void)
 {
-    TextBox *box;
+    switch (var_menuState_8c1bc7a8.subState_0x1c) {
+    case 0:
+        var_messageTextBoxes_8c1bc404[var_menuState_8c1bc7a8.field_0x5c]->y_0x04 -= 2;
+        var_messageTextBoxes_8c1bc404[var_menuState_8c1bc7a8.field_0x5c ^ 1]->y_0x04 -= 2;
 
-    if (var_menuState_8c1bc7a8.subState_0x1c == 0) {
-        int idx = var_menuState_8c1bc7a8.field_0x5c;
-        int other = idx ^ 1;
+        if (var_messageTextBoxes_8c1bc404[var_menuState_8c1bc7a8.field_0x5c]->y_0x04 < -480.0f) {
+            var_messageTextBoxes_8c1bc404[var_menuState_8c1bc7a8.field_0x5c]->y_0x04 += 960.0f;
 
-        var_messageTextBoxes_8c1bc404[idx]->y_0x04 -= 2;
-        var_messageTextBoxes_8c1bc404[other]->y_0x04 -= 2;
-
-        box = var_messageTextBoxes_8c1bc404[idx];
-        if ((float) box->y_0x04 < -480.0f) {
-            box->y_0x04 += 960;
-
-            if (TxtPrepareTextBoxLayout_8c01543a(box, (&init_endingCreditsHead_8c04528c[0])[var_menuState_8c1bc7a8.counter_0x64]) != 0) {
-                if (idx != 0) {
-                    var_menuState_8c1bc7a8.field_0x58 = 0;
-                } else {
+            if (TxtPrepareTextBoxLayout_8c01543a(var_messageTextBoxes_8c1bc404[var_menuState_8c1bc7a8.field_0x5c],
+                    (&init_endingCreditsHead_8c04528c[0])[var_menuState_8c1bc7a8.counter_0x64]) != 0) {
+                if (var_menuState_8c1bc7a8.field_0x5c == 0) {
                     var_menuState_8c1bc7a8.field_0x54 = 0;
+                } else {
+                    var_menuState_8c1bc7a8.field_0x58 = 0;
                 }
-                var_menuState_8c1bc7a8.field_0x5c = idx ^ 1;
+                var_menuState_8c1bc7a8.field_0x5c ^= 1;
                 var_menuState_8c1bc7a8.counter_0x64++;
             } else {
                 var_menuState_8c1bc7a8.subState_0x1c = 1;
             }
         }
+        break;
+    case 1:
+        break;
     }
 
     if (++var_menuState_8c1bc7a8.field_0x54 > 0xFF) {
