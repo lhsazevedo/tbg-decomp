@@ -477,7 +477,7 @@ STATIC void gradeOffCourse_8c02b886(void) {
 /* Wrong way, running a red, and stopping past the line. The signal id is
  * junctionARoadFlags_0x34c's low 12 bits. */
 STATIC void gradeSignals_8c02b8b8(void) {
-    Sint16 signalId;
+    int signalId;
 
     if (var_driveMode_8c1bb8c8 == 0 && var_offCourseBits_8c228680 == 0 && var_headingVsRoad_8c22868c == 2) {
         adjustPoints_8c02b464(0x16, -50); /* -> INSTR_WRONG_WAY */
@@ -485,19 +485,21 @@ STATIC void gradeSignals_8c02b8b8(void) {
     }
 
     if ((signalId = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xfff) != 0) {
-        var_runState_8c2285c4.signalId_0x38 = signalId;
-        var_runState_8c2285c4.lastSignalId_0x3c = signalId;
+        var_runState_8c2285c4.signalId_0x38 = (Sint16)signalId;
+        var_runState_8c2285c4.lastSignalId_0x3c = (Sint16)signalId;
         if (var_runState_8c2285c4.stopLineGraded_0x34 == 0 && var_frameSpeed_8c22866c == 0.0f
             && SignalGetFrame_8c028900(var_runState_8c2285c4.signalId_0x38) == 0) {
             adjustPoints_8c02b464(0x11, -5); /* -> INSTR_BAD_STOP_LINE */
             var_runState_8c2285c4.stopLineGraded_0x34 = 1;
         }
     } else {
-        if (var_runState_8c2285c4.signalId_0x38 != 0 && (var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0) {
-            if (SignalGetFrame_8c028900(var_runState_8c2285c4.signalId_0x38 & 0xffff) == 0) {
-                adjustPoints_8c02b464(0x10, -70); /* -> INSTR_SIGNAL_VIOLATION */
+        if (var_runState_8c2285c4.signalId_0x38 != 0) {
+            if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0) {
+                if (SignalGetFrame_8c028900(var_runState_8c2285c4.signalId_0x38 & 0xffff) == 0) {
+                    adjustPoints_8c02b464(0x10, -70); /* -> INSTR_SIGNAL_VIOLATION */
+                }
+                armCooldowns_8c02b578(3);
             }
-            armCooldowns_8c02b578(3);
         }
         var_runState_8c2285c4.stopLineGraded_0x34 = 0;
         var_runState_8c2285c4.signalId_0x38 = 0;
