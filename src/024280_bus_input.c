@@ -371,48 +371,46 @@ void BusInputUpdate_8c0246b2(void)
      * drive mode, pressing the latched side again starts a lane change. */
     if (var_driveMode_8c1bb8c8 != 0) {
         var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
-        if (var_busState_8c1bb9d0.laneTargetSearchDone_0x334 != 0) {
-            return;
-        }
-
-        if ((var_peripherals_8c1ba35c.press & PDD_DGT_TX) != 0) {
-            switch (var_busState_8c1bb9d0.signalSide_0x25c) {
-            case 0:
-                var_busState_8c1bb9d0.signalSide_0x25c = 1;
-                if (var_runState_8c2285c4.lane_0x6c != 0x10000000) {
-                    var_busState_8c1bb9d0.mirror_0x268 = MIRROR_LEFT;
+        if (var_busState_8c1bb9d0.laneTargetSearchDone_0x334 == 0) {
+            if ((var_peripherals_8c1ba35c.press & PDD_DGT_TX) != 0) {
+                switch (var_busState_8c1bb9d0.signalSide_0x25c) {
+                case 0:
+                    var_busState_8c1bb9d0.signalSide_0x25c = 1;
+                    if (var_runState_8c2285c4.lane_0x6c != 0x10000000) {
+                        var_busState_8c1bb9d0.mirror_0x268 = MIRROR_LEFT;
+                    }
+                    break;
+                case 1:
+                    var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 0;
+                    break;
+                case 2:
+                    var_busState_8c1bb9d0.signalSide_0x25c = 0;
+                    var_busState_8c1bb9d0.mirror_0x268 = MIRROR_NONE;
+                    break;
+                default:
+                    break;
                 }
-                break;
-            case 1:
-                var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 0;
-                break;
-            case 2:
-                var_busState_8c1bb9d0.signalSide_0x25c = 0;
-                var_busState_8c1bb9d0.mirror_0x268 = MIRROR_NONE;
-                break;
-            default:
-                break;
+                return;
             }
-            return;
-        }
 
-        if ((var_peripherals_8c1ba35c.press & PDD_DGT_TB) != 0) {
-            switch (var_busState_8c1bb9d0.signalSide_0x25c) {
-            case 0:
-                var_busState_8c1bb9d0.signalSide_0x25c = 2;
-                if ((var_runState_8c2285c4.lane_0x6c & ~1) != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
-                    var_busState_8c1bb9d0.mirror_0x268 = MIRROR_RIGHT;
+            if ((var_peripherals_8c1ba35c.press & PDD_DGT_TB) != 0) {
+                switch (var_busState_8c1bb9d0.signalSide_0x25c) {
+                case 0:
+                    var_busState_8c1bb9d0.signalSide_0x25c = 2;
+                    if ((var_runState_8c2285c4.lane_0x6c & ~1) != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
+                        var_busState_8c1bb9d0.mirror_0x268 = MIRROR_RIGHT;
+                    }
+                    break;
+                case 1:
+                    var_busState_8c1bb9d0.signalSide_0x25c = 0;
+                    var_busState_8c1bb9d0.mirror_0x268 = MIRROR_NONE;
+                    break;
+                case 2:
+                    var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 1;
+                    break;
+                default:
+                    break;
                 }
-                break;
-            case 1:
-                var_busState_8c1bb9d0.signalSide_0x25c = 0;
-                var_busState_8c1bb9d0.mirror_0x268 = MIRROR_NONE;
-                break;
-            case 2:
-                var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 1;
-                break;
-            default:
-                break;
             }
         }
         return;
