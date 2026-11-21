@@ -1644,39 +1644,30 @@ STATIC void initDatBlob_8c029f42(DatBlob *dat, NJS_TEXLIST *texlist, NJS_CNK_OBJ
  * children. */
 STATIC int advanceDatBlob_8c029f54(DatBlob *dat)
 {
-    int stepIndex;
-    int tick;
-
     if (dat->tick_0x10 == 0) {
         NJS_CNK_OBJECT *node;
         int nodeIndex;
 
         node = dat->model_0x1c->child;
         for (nodeIndex = 1; nodeIndex < dat->nNodes_0x00; nodeIndex++) {
-            if ((dat->masks_0x14[dat->step_0x0c] & (1 << nodeIndex)) == 0) {
+            if (dat->masks_0x14[dat->step_0x0c] & (1 << nodeIndex)) {
+                node->evalflags = 0x36;
+            } else {
                 node->evalflags = 0x3e;
             }
-            else {
-                node->evalflags = 0x36;
-            }
-            if (node->sibling == NULL) {
-                if (nodeIndex != dat->nNodes_0x00 - 1) {
-                    return 0;
-                }
-            }
-            else {
+            if (node->sibling != NULL) {
                 node = node->sibling;
+            } else if (nodeIndex != dat->nNodes_0x00 - 1) {
+                return 0;
             }
         }
-        stepIndex = dat->step_0x0c;
-        dat->step_0x0c = stepIndex + 1;
-        if (dat->stepCount_0x08 <= stepIndex + 1) {
+        dat->step_0x0c++;
+        if (dat->step_0x0c >= dat->stepCount_0x08) {
             dat->step_0x0c = 0;
         }
     }
-    tick = dat->tick_0x10;
-    dat->tick_0x10 = tick + 1;
-    if (dat->framesPerStep_0x04 <= tick + 1) {
+    dat->tick_0x10++;
+    if (dat->tick_0x10 >= dat->framesPerStep_0x04) {
         dat->tick_0x10 = 0;
     }
     return 1;
