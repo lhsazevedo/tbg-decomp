@@ -685,80 +685,78 @@ int AsqRequestTexlist_8c01181c(char *basedir, NJS_TEXLIST *texlist) {
 STATIC void taskLoadQueuedTexlists_8c01183e(Task *task, void *state) {
     QueuedTexlist *item = task->queuedItem_0x18;
     Bool alreadyLoaded;
+    NJS_TEXNAME *textures;
+    Uint32 nbTexture;
+    Uint32 i;
 
-    do {
-        NJS_TEXNAME *textures;
-        Uint32 nbTexture;
-        Uint32 i;
+next:
+    alreadyLoaded = TRUE;
+    textures = item->texlist_0x04->textures;
+    nbTexture = item->texlist_0x04->nbTexture;
 
-        alreadyLoaded = TRUE;
-        textures = item->texlist_0x04->textures;
-        nbTexture = item->texlist_0x04->nbTexture;
+    for (i = 0; i < nbTexture; i++) {
+        Uint32 queueIdx;
 
-        for (i = 0; i < nbTexture; i++) {
-            Uint32 queueIdx;
+        for (queueIdx = 0; queueIdx < var_texlistQueueDoneCount_8c157a68; queueIdx++) {
+            NJS_TEXNAME *comparedTextures;
+            Uint32 comparedTextureCount;
+            Uint32 comparedIndex;
 
-            for (queueIdx = 0; queueIdx < var_texlistQueueDoneCount_8c157a68; queueIdx++) {
-                QueuedTexlist *comparedItem = &var_texlistQueue_8c157aac[queueIdx];
-                NJS_TEXLIST *comparedTexlist;
-                NJS_TEXNAME *comparedTextures;
-                Uint32 comparedTextureCount;
-                Uint32 comparedIndex;
+            if (var_texlistQueue_8c157aac[queueIdx].texlist_0x04 == NULL) {
+                continue;
+            }
 
-                if (comparedItem->texlist_0x04 == NULL) {
-                    continue;
-                }
+            comparedTextureCount = var_texlistQueue_8c157aac[queueIdx].texlist_0x04->nbTexture;
+            comparedTextures = var_texlistQueue_8c157aac[queueIdx].texlist_0x04->textures;
 
-                comparedTexlist = comparedItem->texlist_0x04;
-                comparedTextureCount = comparedTexlist->nbTexture;
-                comparedTextures = comparedTexlist->textures;
-
-                for (comparedIndex = 0; comparedIndex < comparedTextureCount; comparedIndex++) {
-                    if (strcmp(textures[i].filename, comparedTextures[comparedIndex].filename) == 0) {
-                        textures[i].texaddr = comparedTextures[comparedIndex].texaddr;
-                        break;
-                    }
-                }
-
-                if (comparedIndex != comparedTextureCount) {
+            for (comparedIndex = 0; comparedIndex < comparedTextureCount; comparedIndex++) {
+                if (strcmp(textures[i].filename, comparedTextures[comparedIndex].filename) == 0) {
+                    textures[i].texaddr = comparedTextures[comparedIndex].texaddr;
                     break;
                 }
             }
 
-            if (queueIdx == var_texlistQueueDoneCount_8c157a68) {
-                alreadyLoaded = FALSE;
+            if (comparedIndex != comparedTextureCount) {
+                break;
             }
         }
 
+        if (queueIdx == var_texlistQueueDoneCount_8c157a68) {
+            alreadyLoaded = FALSE;
+        }
+    }
+
+    if (!alreadyLoaded) {
+        if (*item->basedir_0x00 != 0) {
+            if (strcmp(var_queueBaseDir_8c157a80, item->basedir_0x00) != 0) {
+                var_queueBaseDir_8c157a80 = item->basedir_0x00;
+                gdFsChangeDir(var_queueBaseDir_8c157a80);
+            }
+        }
+
+        njSetTexture(item->texlist_0x04);
+
+        for (i = 0; i < nbTexture; i++) {
+            if (textures[i].texaddr == 0) {
+                njLoadTextureNum(i);
+            }
+        }
+    } else {
+        item->texlist_0x04 = NULL;
+    }
+
+    item++;
+    var_texlistQueueDoneCount_8c157a68++;
+    if (item < var_texlistQueueRear_8c157ab0) {
         if (!alreadyLoaded) {
-            if (*item->basedir_0x00 != 0) {
-                if (strcmp(var_queueBaseDir_8c157a80, item->basedir_0x00) != 0) {
-                    var_queueBaseDir_8c157a80 = item->basedir_0x00;
-                    gdFsChangeDir(var_queueBaseDir_8c157a80);
-                }
-            }
-
-            njSetTexture(item->texlist_0x04);
-
-            for (i = 0; i < nbTexture; i++) {
-                if (textures[i].texaddr == 0) {
-                    njLoadTextureNum(i);
-                }
-            }
+            task->queuedItem_0x18 = item;
         } else {
-            item->texlist_0x04 = NULL;
+            goto next;
         }
-
-        item++;
-        var_texlistQueueDoneCount_8c157a68++;
-        if (item >= var_texlistQueueRear_8c157ab0) {
-            var_texlistQueueIsIdle_8c157ab8 = 1;
-            TaskUninstall_8c014b66(task);
-            return;
-        }
-    } while (alreadyLoaded);
-
-    task->queuedItem_0x18 = item;
+    } else {
+        var_texlistQueueIsIdle_8c157ab8 = 1;
+        TaskUninstall_8c014b66(task);
+    }
 }
 
 STATIC int loadTexlistQueue_8c0119f8() {
