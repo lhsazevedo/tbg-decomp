@@ -193,23 +193,29 @@ found:
 
 void GroundProbeInterpolateHeight_8c020f7e(GroundQueryResult *result, float *point)
 {
-    GroundGrid *grid = var_activeGroundGrid_8c2264d4;
+    GroundGrid *grid;
     GroundPoly *poly;
     GroundVertex *v0;
+    float nx, ny, nz, vx, vy, vz;
 
     if (result->count_0x0c == 0) {
         return;
     }
 
+    grid = var_activeGroundGrid_8c2264d4;
     poly = &grid->polys_0x14[*result->polyIdSlot_0x04];
     v0 = &grid->verts_0x18[*result->vertexIds_0x08];
+    vx = v0->x;
+    vy = v0->y;
+    vz = v0->z;
+    nx = poly->normalX_0x08;
+    ny = poly->normalY_0x0c;
+    nz = poly->normalZ_0x10;
 
-    if (poly->normalY_0x0c == 0.0f) {
-        point[1] = v0->y;
+    if (ny != 0.0f) {
+        point[1] = (-(nx * (point[0] - vx)) - nz * (point[2] - vz)) / ny + vy;
     } else {
-        point[1] = (-(poly->normalX_0x08 * (point[0] - v0->x)) -
-                    poly->normalZ_0x10 * (point[2] - v0->z)) / poly->normalY_0x0c +
-                   v0->y;
+        point[1] = vy;
     }
 }
 
