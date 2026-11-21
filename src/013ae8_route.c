@@ -373,8 +373,7 @@ STATIC void syncSegmentAssets_8c013f78(void)
 
     if (entry->tileRegionList_0x0c != 0) {
         var_currentTileRegionList_8c226534 = entry->tileRegionList_0x0c;
-        names = entry->datFilenames_0x20;
-        for (i = 0; i < 4; i++, names++) {
+        for (i = 0, names = entry->datFilenames_0x20; i < 4; i++, names++) {
             AsqRequestDat_8c011182(var_datDir_8c18ad2c, *names, &var_datFiles_8c18adb4[i]);
         }
     } else {
