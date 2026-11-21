@@ -21,63 +21,6 @@
  * ====================
  */
 
-/* A blocked frame ends the knockback outright instead of ramping it down
- * (original behavior). */
-void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
-{
-    Vehicle *v = &e->base;
-    float dx, dz;
-    float dist;
-
-    if (v->driveState_0x2b4 == 1) {
-        float speed = v->speed_0x27c;
-
-        if (v->groundSideA_0x190.attr_0x00 == 0 ||
-            v->groundSideB_0x1a0.attr_0x00 == 0 ||
-            v->groundFront_0x1b0.attr_0x00 == 0 ||
-            CollisionFindTaskHit_8c02e400(task, e) != 0) {
-            speed += 0.1f;
-            dx = speed * v->dirX_0x29c;
-            dz = speed * v->dirZ_0x2a0;
-            v->posX_0xf4 -= dx;
-            v->posZ_0xfc -= dz;
-            v->frontPoint_0x100.x -= dx;
-            v->frontPoint_0x100.z -= dz;
-            speed = 0.0f;
-        } else {
-            dx = speed * v->dirX_0x29c;
-            dz = speed * v->dirZ_0x2a0;
-            v->posX_0xf4 += dx;
-            v->posZ_0xfc += dz;
-            v->frontPoint_0x100.x += dx;
-            v->frontPoint_0x100.z += dz;
-            speed -= 0.1f;
-        }
-
-        if (speed <= 0.0f) {
-            v->driveState_0x2b4 = 0;
-            v->groundSideA_0x190.count_0x0c = 0;
-            v->groundSideB_0x1a0.count_0x0c = 0;
-            v->groundFront_0x1b0.count_0x0c = 0;
-            speed = 0.0f;
-        }
-        v->speed_0x27c = speed;
-        TrafficUpdateHeading_8c026bc4(e);
-    }
-
-    dz = var_busState_8c1bb9d0.posZ_0x0fc - v->posZ_0xfc;
-    dx = var_busState_8c1bb9d0.posX_0x0f4 - v->posX_0xf4;
-    dist = njSqrt(dx * dx + dz * dz);
-    e->busDistance_0x490 = dist;
-
-    if (dist > 200.0f && e->spawnPresetId_0x2f4 != var_activeTrafficPreset_8c227e14) {
-        TaskUninstall_8c014b66(task);
-        return;
-    }
-
-    BusDrawPlaceEntity_8c027c3c(e, 0.0f);
-}
-
 void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 {
     Vehicle *v = &e->base;
@@ -502,4 +445,61 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         }
         TaskUninstall_8c014b66(task);
     }
+}
+
+/* A blocked frame ends the knockback outright instead of ramping it down
+ * (original behavior). */
+void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
+{
+    Vehicle *v = &e->base;
+    float dx, dz;
+    float dist;
+
+    if (v->driveState_0x2b4 == 1) {
+        float speed = v->speed_0x27c;
+
+        if (v->groundSideA_0x190.attr_0x00 == 0 ||
+            v->groundSideB_0x1a0.attr_0x00 == 0 ||
+            v->groundFront_0x1b0.attr_0x00 == 0 ||
+            CollisionFindTaskHit_8c02e400(task, e) != 0) {
+            speed += 0.1f;
+            dx = speed * v->dirX_0x29c;
+            dz = speed * v->dirZ_0x2a0;
+            v->posX_0xf4 -= dx;
+            v->posZ_0xfc -= dz;
+            v->frontPoint_0x100.x -= dx;
+            v->frontPoint_0x100.z -= dz;
+            speed = 0.0f;
+        } else {
+            dx = speed * v->dirX_0x29c;
+            dz = speed * v->dirZ_0x2a0;
+            v->posX_0xf4 += dx;
+            v->posZ_0xfc += dz;
+            v->frontPoint_0x100.x += dx;
+            v->frontPoint_0x100.z += dz;
+            speed -= 0.1f;
+        }
+
+        if (speed <= 0.0f) {
+            v->driveState_0x2b4 = 0;
+            v->groundSideA_0x190.count_0x0c = 0;
+            v->groundSideB_0x1a0.count_0x0c = 0;
+            v->groundFront_0x1b0.count_0x0c = 0;
+            speed = 0.0f;
+        }
+        v->speed_0x27c = speed;
+        TrafficUpdateHeading_8c026bc4(e);
+    }
+
+    dz = var_busState_8c1bb9d0.posZ_0x0fc - v->posZ_0xfc;
+    dx = var_busState_8c1bb9d0.posX_0x0f4 - v->posX_0xf4;
+    dist = njSqrt(dx * dx + dz * dz);
+    e->busDistance_0x490 = dist;
+
+    if (dist > 200.0f && e->spawnPresetId_0x2f4 != var_activeTrafficPreset_8c227e14) {
+        TaskUninstall_8c014b66(task);
+        return;
+    }
+
+    BusDrawPlaceEntity_8c027c3c(e, 0.0f);
 }
