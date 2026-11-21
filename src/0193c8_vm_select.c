@@ -140,7 +140,7 @@ char* init_vmuStatusMessages_8c044dc4[7] = {
 
 STATIC void mountWaitTask_8c0193c8(Task *task)
 {
-    int drive;
+    Uint32 drive;
 
     for (drive = 0; drive < 8; drive++) {
         const BACKUPINFO* bupInfo = BupGetInfo_8c014bba(drive);
@@ -155,7 +155,7 @@ STATIC void mountWaitTask_8c0193c8(Task *task)
 
 void VmSelectMountAll_8c01940e()
 {
-    int drive;
+    Uint32 drive;
     Task *installedTask;
     void *installedState;
     for (drive = 0; drive < 8; drive++) {
@@ -348,12 +348,13 @@ NM_STATIC int saveFileExists_8c019730(Sint32 drive, char* saveName)
 
 STATIC void initCursorLerp_8c019788(int drive)
 {
-    var_menuState_8c1bc7a8.pos.vmSelect.cursorTarget_0x28.x = init_cursorPositions_8c044d7c[drive].x;
-    var_menuState_8c1bc7a8.pos.vmSelect.cursorTarget_0x28.y = init_cursorPositions_8c044d7c[drive].y;
-    var_menuState_8c1bc7a8.cursorVelocity_0x30.x =
-        (init_cursorPositions_8c044d7c[drive].x - var_menuState_8c1bc7a8.pos.vmSelect.cursor_0x20.x) / 6;
-    var_menuState_8c1bc7a8.cursorVelocity_0x30.y =
-        (init_cursorPositions_8c044d7c[drive].y - var_menuState_8c1bc7a8.pos.vmSelect.cursor_0x20.y) / 6;
+    float x = init_cursorPositions_8c044d7c[drive].x;
+    float y = init_cursorPositions_8c044d7c[drive].y;
+
+    var_menuState_8c1bc7a8.pos.vmSelect.cursorTarget_0x28.x = x;
+    var_menuState_8c1bc7a8.pos.vmSelect.cursorTarget_0x28.y = y;
+    var_menuState_8c1bc7a8.cursorVelocity_0x30.x = (x - var_menuState_8c1bc7a8.pos.vmSelect.cursor_0x20.x) / 6;
+    var_menuState_8c1bc7a8.cursorVelocity_0x30.y = (y - var_menuState_8c1bc7a8.pos.vmSelect.cursor_0x20.y) / 6;
 }
 
 STATIC void drawVmMenu_8c0197c0()
