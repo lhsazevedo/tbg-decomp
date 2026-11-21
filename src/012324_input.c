@@ -143,27 +143,31 @@ STATIC void inputMenuTask_8c012324(Task *task, void *state)
         var_activeCtrlType_8c157a70 = -1;
     }
 
-    if (var_keyRepeat_8c157ad4.active_0x00 == 0) {
-        if (var_peripherals_8c1ba35c.on & DGT_UDLR) {
-            var_keyRepeat_8c157ad4.active_0x00 = 1;
-            var_keyRepeat_8c157ad4.counter_0x04 = 0;
-            var_keyRepeat_8c157ad4.period_0x08 = REPEAT_DELAY;
-            var_keyRepeat_8c157ad4.totalFrames_0x0c = 0;
-        }
-    } else if (var_keyRepeat_8c157ad4.active_0x00 == 1) {
-        if (!(var_peripherals_8c1ba35c.on & DGT_UDLR)) {
-            var_keyRepeat_8c157ad4.active_0x00 = 0;
-        } else {
-            if (var_keyRepeat_8c157ad4.period_0x08 <= ++var_keyRepeat_8c157ad4.counter_0x04) {
+    switch (var_keyRepeat_8c157ad4.active_0x00) {
+        case 0:
+            if (var_peripherals_8c1ba35c.on & DGT_UDLR) {
+                var_keyRepeat_8c157ad4.active_0x00 = 1;
                 var_keyRepeat_8c157ad4.counter_0x04 = 0;
-                var_keyRepeat_8c157ad4.period_0x08 = REPEAT_PERIOD;
-                var_peripherals_8c1ba35c.press |=
-                    var_peripherals_8c1ba35c.on & DGT_UDLR;
+                var_keyRepeat_8c157ad4.period_0x08 = REPEAT_DELAY;
+                var_keyRepeat_8c157ad4.totalFrames_0x0c = 0;
             }
-            if (++var_keyRepeat_8c157ad4.totalFrames_0x0c > REPEAT_RAMP) {
-                var_keyRepeat_8c157ad4.period_0x08 = 1;
+            break;
+
+        case 1:
+            if (var_peripherals_8c1ba35c.on & DGT_UDLR) {
+                if (++var_keyRepeat_8c157ad4.counter_0x04 >= var_keyRepeat_8c157ad4.period_0x08) {
+                    var_keyRepeat_8c157ad4.counter_0x04 = 0;
+                    var_keyRepeat_8c157ad4.period_0x08 = REPEAT_PERIOD;
+                    var_peripherals_8c1ba35c.press |=
+                        var_peripherals_8c1ba35c.on & DGT_UDLR;
+                }
+                if (++var_keyRepeat_8c157ad4.totalFrames_0x0c > REPEAT_RAMP) {
+                    var_keyRepeat_8c157ad4.period_0x08 = 1;
+                }
+            } else {
+                var_keyRepeat_8c157ad4.active_0x00 = 0;
             }
-        }
+            break;
     }
 
     VmGameUpdateLcd_8c01c910();
