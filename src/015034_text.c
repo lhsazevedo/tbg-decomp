@@ -649,6 +649,7 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
                     if (var_glyphSlotUsed_8c1bc7a0[glyphIndex] == 0xffff) {
                         NJS_TEXINFO texInfo;
                         char code[2];
+                        char pad[16]; /* unused; the original reserves its frame */
 
 #ifdef GAME_LANG_EN
                         unpackGlyph_8c015110(
