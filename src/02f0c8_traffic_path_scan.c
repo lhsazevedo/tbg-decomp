@@ -240,32 +240,37 @@ Sint32 TrafficPathScanJunctionOccupied_8c02f28a(Sint32 signalId)
     Sint32 *group;
     Sint32 *scan;
     Task *t;
+    TrafficEntry *entry;
+    Uint32 waitId;
 
-    group = var_occupiedGroup_8c228b44;
     if (var_occupiedGroup_8c228b44 == (Sint32 *)-1) {
-        for (t = var_tasks_8c1bac28; ; t++) {
-            if (t->action == NULL) {
-                return 0;
+        for (t = var_tasks_8c1bac28; t->action != NULL; t++) {
+            if (t->action == (TaskAction)-1) {
+                continue;
             }
-            if (t->action != (TaskAction)-1 &&
-                ((TrafficEntry *)t->state)->atGroundJunction_0x50c != 0) {
-                break;
-            }
-        }
-
-        scan = var_signalGroups_8c228b40;
-        group = var_signalGroups_8c228b40;
-        while (((TrafficEntry *)t->state)->signalWaitId_0x450 != (Uint32)*scan) {
-            if (*scan == -1) {
-                scan++;
+            entry = t->state;
+            if (entry->atGroundJunction_0x50c != 0) {
+                scan = var_signalGroups_8c228b40;
+                prefetch(scan);
                 group = scan;
-            } else {
-                scan++;
+                waitId = entry->signalWaitId_0x450;
+                while (waitId != (Uint32)*scan) {
+                    if (*scan == -1) {
+                        scan++;
+                        group = scan;
+                    } else {
+                        scan++;
+                    }
+                }
+                var_occupiedGroup_8c228b44 = group;
+                goto found;
             }
         }
-        var_occupiedGroup_8c228b44 = group;
+        return 0;
     }
 
+found:
+    group = var_occupiedGroup_8c228b44;
     while (*group != -1) {
         if (signalId == *group) {
             return 1;
