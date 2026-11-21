@@ -64,7 +64,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 v->busAheadFlag_0x2d4 = 0;
             } else {
                 brakeDist = GeomDistanceXZ_8c02081c(
-                    &ahead->base.rearPoint_0x10c, (PointXZ *)&v->pathPointX_0x0ec);
+                    &ahead->base.probe1_0x10c, (PointXZ *)&v->pathPointX_0x0ec);
                 if (ahead == (TrafficEntry *)var_playerBus_8c1bbd9c) {
                     float busDist = GeomDistanceXZ_8c02081c(
                         (NJS_POINT3 *)&ahead->base.posX_0x0f4, (PointXZ *)&v->pathPointX_0x0ec);
@@ -334,7 +334,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 
             if (v->driveState_0x2b4 == 2) {
                 float pathDot = VecXZDot_8c0207d4((NJS_POINT3 *)&v->posX_0x0f4,
-                                                 &v->frontPoint_0x100,
+                                                 &v->probe0_0x100,
                                                  (PointXZ *)&v->pathPointX_0x0ec);
                 if (pathDot < 0.0f) {
                     if (v->pathOffset_0x2c4 <= 2.0f) {
@@ -376,9 +376,9 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         break;
     case 1:
         /* ---- knockback ---- */
-        if (v->groundSideA_0x190.attr_0x00 == 0 ||
-            v->groundSideB_0x1a0.attr_0x00 == 0 ||
-            v->groundFront_0x1b0.attr_0x00 == 0 ||
+        if (v->ground0_0x190.attr_0x00 == 0 ||
+            v->ground1_0x1a0.attr_0x00 == 0 ||
+            v->ground2_0x1b0.attr_0x00 == 0 ||
             CollisionFindTaskHit_8c02e400(task, e) != 0) {
             speed = 0.0f;
         } else {
@@ -386,8 +386,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
             float dz = speed * v->dirZ_0x2a0;
             v->posX_0x0f4 += dx;
             v->posZ_0x0fc += dz;
-            v->frontPoint_0x100.x += dx;
-            v->frontPoint_0x100.z += dz;
+            v->probe0_0x100.x += dx;
+            v->probe0_0x100.z += dz;
             speed -= 0.1f;
         }
 
@@ -396,9 +396,9 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
             v->pathOffset_0x2c4 = GeomDistanceXZ_8c02081c(
                 (NJS_POINT3 *)&v->posX_0x0f4, (PointXZ *)&v->pathPointX_0x0ec);
             speed = 0.0f;
-            v->groundSideA_0x190.count_0x0c = 0;
-            v->groundSideB_0x1a0.count_0x0c = 0;
-            v->groundFront_0x1b0.count_0x0c = 0;
+            v->ground0_0x190.count_0x0c = 0;
+            v->ground1_0x1a0.count_0x0c = 0;
+            v->ground2_0x1b0.count_0x0c = 0;
         }
         break;
     case 3:
@@ -468,33 +468,33 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
     if (v->driveState_0x2b4 == 1) {
         float speed = v->speed_0x27c;
 
-        if (v->groundSideA_0x190.attr_0x00 == 0 ||
-            v->groundSideB_0x1a0.attr_0x00 == 0 ||
-            v->groundFront_0x1b0.attr_0x00 == 0 ||
+        if (v->ground0_0x190.attr_0x00 == 0 ||
+            v->ground1_0x1a0.attr_0x00 == 0 ||
+            v->ground2_0x1b0.attr_0x00 == 0 ||
             CollisionFindTaskHit_8c02e400(task, e) != 0) {
             speed += 0.1f;
             dx = speed * v->dirX_0x29c;
             dz = speed * v->dirZ_0x2a0;
             v->posX_0x0f4 -= dx;
             v->posZ_0x0fc -= dz;
-            v->frontPoint_0x100.x -= dx;
-            v->frontPoint_0x100.z -= dz;
+            v->probe0_0x100.x -= dx;
+            v->probe0_0x100.z -= dz;
             speed = 0.0f;
         } else {
             dx = speed * v->dirX_0x29c;
             dz = speed * v->dirZ_0x2a0;
             v->posX_0x0f4 += dx;
             v->posZ_0x0fc += dz;
-            v->frontPoint_0x100.x += dx;
-            v->frontPoint_0x100.z += dz;
+            v->probe0_0x100.x += dx;
+            v->probe0_0x100.z += dz;
             speed -= 0.1f;
         }
 
         if (speed <= 0.0f) {
             v->driveState_0x2b4 = 0;
-            v->groundSideA_0x190.count_0x0c = 0;
-            v->groundSideB_0x1a0.count_0x0c = 0;
-            v->groundFront_0x1b0.count_0x0c = 0;
+            v->ground0_0x190.count_0x0c = 0;
+            v->ground1_0x1a0.count_0x0c = 0;
+            v->ground2_0x1b0.count_0x0c = 0;
             speed = 0.0f;
         }
         v->speed_0x27c = speed;

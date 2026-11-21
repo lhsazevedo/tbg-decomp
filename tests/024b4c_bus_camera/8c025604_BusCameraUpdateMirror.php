@@ -83,8 +83,8 @@ return new class extends TestCase {
         $camera = $this->addressOf('_var_mirrorCamera_8c1bb944');
 
         $this->initUint32($base + 0x268, $mode);
-        $this->initFloat($base + 0x11c, 1.5); // probeSideA_0x118.y
-        $this->initFloat($base + 0x128, 4.5); // probeSideB_0x124.y
+        $this->initFloat($base + 0x11c, 1.5); // probe2_0x118.y
+        $this->initFloat($base + 0x128, 4.5); // probe3_0x124.y
 
         $scene = $this->allocSceneParams(0.4, 0.5, 0.6);
         $this->initUint32($this->addressOf('_var_sceneParams_8c18ad24'), $scene);

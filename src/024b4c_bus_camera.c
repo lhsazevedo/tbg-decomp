@@ -417,8 +417,8 @@ void BusCameraUpdate_8c025078(void)
 
         /* Roll by the road's pitch. */
         njRollCameraInterest(&var_camera_8c1bb904,
-                             (Sint32)(atan2f(var_busState_8c1bb9d0.probeSideA_0x118.y
-                                             - var_busState_8c1bb9d0.probeSideB_0x124.y,
+                             (Sint32)(atan2f(var_busState_8c1bb9d0.probe2_0x118.y
+                                             - var_busState_8c1bb9d0.probe3_0x124.y,
                                              2.33f) * 65536.0f / TWO_PI) + ang);
         break;
     case BUS_CAMERA_FIRST_PERSON:
@@ -452,8 +452,8 @@ void BusCameraUpdate_8c025078(void)
 
         /* Roll by the road's pitch. */
         njRollCameraInterest(&var_camera_8c1bb904,
-                             (Sint32)(atan2f(var_busState_8c1bb9d0.probeSideA_0x118.y
-                                             - var_busState_8c1bb9d0.probeSideB_0x124.y,
+                             (Sint32)(atan2f(var_busState_8c1bb9d0.probe2_0x118.y
+                                             - var_busState_8c1bb9d0.probe3_0x124.y,
                                              2.33f) * 65536.0f / TWO_PI) + ang);
         break;
     case BUS_CAMERA_THIRD_PERSON_NEAR:
@@ -546,8 +546,8 @@ void BusCameraUpdateMirror_8c025604(void)
     njPointCameraInterest(&var_mirrorCamera_8c1bb944, interest.x, interest.y, interest.z);
 
     njRollCameraInterest(&var_mirrorCamera_8c1bb944,
-                         (Sint32)(atan2f(var_busState_8c1bb9d0.probeSideB_0x124.y
-                                             - var_busState_8c1bb9d0.probeSideA_0x118.y,
+                         (Sint32)(atan2f(var_busState_8c1bb9d0.probe3_0x124.y
+                                             - var_busState_8c1bb9d0.probe2_0x118.y,
                                          2.33f)
                                   * 65536.0f / TWO_PI));
 

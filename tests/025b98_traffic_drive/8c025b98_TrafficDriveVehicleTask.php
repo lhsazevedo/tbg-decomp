@@ -73,8 +73,8 @@ return new class extends TestCase {
         $this->initUint32($entry + 0x2a0, fdec(0.5)); // dirZ
         $this->initUint32($entry + 0xf4, fdec(10.0)); // posX
         $this->initUint32($entry + 0xfc, fdec(0.0));  // posZ
-        $this->initUint32($entry + 0x100, fdec(12.0)); // frontPoint_0x100.x
-        $this->initUint32($entry + 0x108, fdec(0.0));  // frontPoint_0x100.z
+        $this->initUint32($entry + 0x100, fdec(12.0)); // probe0_0x100.x
+        $this->initUint32($entry + 0x108, fdec(0.0));  // probe0_0x100.z
 
         $this->call('_TrafficDriveVehicleTask_8c025b98')->with($task, $entry);
 

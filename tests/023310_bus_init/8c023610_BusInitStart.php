@@ -19,7 +19,7 @@ if (!function_exists('f32')) {
  * and a ground-query dispatch table (normal vs. the Wangan-route/segment-10
  * *AtHeight variants), calls placeBus_8c023310 to place the bus, then
  * runs three AttrQueryFindPolygon_8c02e69c region lookups (seeded from the just-computed
- * probeSideA_0x118/probeSideB_0x124 points) into junctionA/B/C (0x340/0x35c/0x378),
+ * probe2_0x118/probe3_0x124 points) into junctionA/B/C (0x340/0x35c/0x378),
  * copying each 4-word hit into junctionARoadFlags_0x34c/0x368/0x384 or zeroing on a miss.
  * placeBus_8c023310 is mocked here; its own test covers its body.
  */
@@ -58,8 +58,8 @@ return new class extends TestCase {
     }
 
     /**
-     * @param float[] $point2 probeSideA_0x118 as [x, y, z]
-     * @param float[] $point3 probeSideB_0x124 as [x, y, z]
+     * @param float[] $point2 probe2_0x118 as [x, y, z]
+     * @param float[] $point3 probe3_0x124 as [x, y, z]
      */
     private function runAndAssert(
         int $route, int $timeOfDay, int $segmentId,

@@ -76,18 +76,34 @@ typedef struct {
     float posX_0x0f4;
     float posY_0x0f8;
     float posZ_0x0fc;
-    NJS_POINT3 frontPoint_0x100;
-    NJS_POINT3 rearPoint_0x10c;
-    NJS_POINT3 probeSideA_0x118;
-    NJS_POINT3 probeSideB_0x124;
-    Uint8 padding_0x130[0x60];
-    /* Height samples under the point of the same name; groundProbe3_0x1c0
-     * has no known reader. Clearing count_0x0c forces a re-probe. */
-    GroundQueryResult groundSideA_0x190;
-    GroundQueryResult groundSideB_0x1a0;
-    GroundQueryResult groundFront_0x1b0;
-    GroundQueryResult groundProbe3_0x1c0;
-    Uint8 padding_0x1d0[0x60];
+    /* Probe points, from posX_0x0f4 along n, the unit vector towards
+     * probe0 (TrafficUpdateHeading_8c026bc4): probe0 = pos + width_0x23c n,
+     * probe1 = pos + length_0x240 n, probe2/3 = pos -/+ halfHeight_0x248 to
+     * either side. ground0/1 are sampled under probe2/3 and ground2 under
+     * probe0 (on the bus: under probe4); ground3 is only cleared. The rest
+     * are the bus's (see BusState). Clearing count_0x0c forces a re-probe. */
+    NJS_POINT3 probe0_0x100;
+    NJS_POINT3 probe1_0x10c;
+    NJS_POINT3 probe2_0x118;
+    NJS_POINT3 probe3_0x124;
+    NJS_POINT3 probe4_0x130;
+    NJS_POINT3 probe5_0x13c;
+    NJS_POINT3 probe6_0x148;
+    NJS_POINT3 probe7_0x154;
+    NJS_POINT3 probe8_0x160;
+    NJS_POINT3 probe9_0x16c;
+    NJS_POINT3 probe10_0x178;
+    NJS_POINT3 probe11_0x184;
+    GroundQueryResult ground0_0x190;
+    GroundQueryResult ground1_0x1a0;
+    GroundQueryResult ground2_0x1b0;
+    GroundQueryResult ground3_0x1c0;
+    GroundQueryResult ground4_0x1d0;
+    GroundQueryResult ground5_0x1e0;
+    GroundQueryResult ground6_0x1f0;
+    GroundQueryResult ground7_0x200;
+    GroundQueryResult ground8_0x210;
+    GroundQueryResult ground9_0x220;
     float headingX_0x230; /* bus only, like the rest up to headingZ_0x238 */
     Sint32 field_0x234;
     float headingZ_0x238;

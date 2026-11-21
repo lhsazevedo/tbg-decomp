@@ -10,7 +10,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 // but first shifting the still-valid tail of the old cache down to slot 0),
 // then scans the cache for a candidate within lookahead+5.0 units: the
 // player bus's own recent-history/current position (var_busState_8c1bb9d0),
-// or another live traffic entry's front-reference (rearPoint_0x10c.x/rearPoint_0x10c.z) or
+// or another live traffic entry's front-reference (probe1_0x10c.x/probe1_0x10c.z) or
 // current (posX_0x0f4/posZ_0x0fc) position, via the shared
 // var_collisionScanCursor_8c228974/var_tasks_8c1bac28 scan (self excluded).
 // Returns var_playerBus_8c1bbd9c (player), the matched entry, or NULL.
@@ -79,7 +79,7 @@ return new class extends TestCase {
     }
 
     // First cache point lands within 2.0 of the player bus's
-    // rearCornerA_0x178 (a recent-history sample, not the live position):
+    // probe10_0x178 (a recent-history sample, not the live position):
     // returns var_playerBus_8c1bbd9c straight away.
     public function test_refillSkipped_matchesBusHistoryPoint_returnsBusSentinel(): void {
         $this->resolveSymbols();
@@ -243,7 +243,7 @@ return new class extends TestCase {
 
     // lookahead is negative enough that lookahead + 5.0 <= 0.0 from the very
     // first check: the terminal branch reads slot 0 in place (no advance,
-    // no task-list scan) and matches the player's frontPoint_0x100
+    // no task-list scan) and matches the player's probe0_0x100
     // (its "index 0" history point).
     public function test_terminalCheck_matchesBusHistoryIndexZero_returnsBusSentinel(): void {
         $this->resolveSymbols();

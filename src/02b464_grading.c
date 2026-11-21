@@ -421,9 +421,9 @@ STATIC void handleBump_8c02b6d4(void) {
         var_hitVehicle_8c228668->base.speed_0x27c = var_frameSpeed_8c22866c + 0.3f;
         var_hitVehicle_8c228668->base.dirX_0x29c = dx / dist;
         var_hitVehicle_8c228668->base.dirZ_0x2a0 = dz / dist;
-        var_hitVehicle_8c228668->base.groundSideA_0x190.count_0x0c = 0;
-        var_hitVehicle_8c228668->base.groundSideB_0x1a0.count_0x0c = 0;
-        var_hitVehicle_8c228668->base.groundFront_0x1b0.count_0x0c = 0;
+        var_hitVehicle_8c228668->base.ground0_0x190.count_0x0c = 0;
+        var_hitVehicle_8c228668->base.ground1_0x1a0.count_0x0c = 0;
+        var_hitVehicle_8c228668->base.ground2_0x1b0.count_0x0c = 0;
     } else {
         var_hitVehicle_8c228668->base.driveState_0x2b4 = 1;
         var_hitVehicle_8c228668->base.speed_0x27c = var_frameSpeed_8c22866c + 0.3f;

@@ -227,19 +227,19 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
         v->headingDirX_0x274 = njSin(v->heading_0x250);
     }
 
-    v->frontPoint_0x100.x = v->posX_0x0f4 - v->width_0x23c * v->headingDirX_0x274;
-    v->frontPoint_0x100.z = v->posZ_0x0fc - v->width_0x23c * v->headingDirZ_0x278;
-    v->frontPoint_0x100.y = v->posY_0x0f8;
-    v->probeSideA_0x118.y = v->posY_0x0f8;
-    v->probeSideB_0x124.y = v->posY_0x0f8;
-    v->groundSideA_0x190.vertexIds_0x08 = 0;
-    v->groundSideA_0x190.count_0x0c = 0;
-    v->groundSideB_0x1a0.vertexIds_0x08 = 0;
-    v->groundSideB_0x1a0.count_0x0c = 0;
-    v->groundFront_0x1b0.vertexIds_0x08 = 0;
-    v->groundFront_0x1b0.count_0x0c = 0;
-    v->groundProbe3_0x1c0.vertexIds_0x08 = 0;
-    v->groundProbe3_0x1c0.count_0x0c = 0;
+    v->probe0_0x100.x = v->posX_0x0f4 - v->width_0x23c * v->headingDirX_0x274;
+    v->probe0_0x100.z = v->posZ_0x0fc - v->width_0x23c * v->headingDirZ_0x278;
+    v->probe0_0x100.y = v->posY_0x0f8;
+    v->probe2_0x118.y = v->posY_0x0f8;
+    v->probe3_0x124.y = v->posY_0x0f8;
+    v->ground0_0x190.vertexIds_0x08 = 0;
+    v->ground0_0x190.count_0x0c = 0;
+    v->ground1_0x1a0.vertexIds_0x08 = 0;
+    v->ground1_0x1a0.count_0x0c = 0;
+    v->ground2_0x1b0.vertexIds_0x08 = 0;
+    v->ground2_0x1b0.count_0x0c = 0;
+    v->ground3_0x1c0.vertexIds_0x08 = 0;
+    v->ground3_0x1c0.count_0x0c = 0;
     v->driveState_0x2b4 = 0;
     v->pathRecord_0x2b8 = seg;
     v->blockDistance_0x2c0 = dist;
@@ -284,8 +284,8 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
 void TrafficUpdateHeading_8c026bc4(TrafficEntry *entry)
 {
     TrafficEntry *e = entry;
-    float dx = e->base.frontPoint_0x100.x - e->base.posX_0x0f4;
-    float dz = e->base.frontPoint_0x100.z - e->base.posZ_0x0fc;
+    float dx = e->base.probe0_0x100.x - e->base.posX_0x0f4;
+    float dz = e->base.probe0_0x100.z - e->base.posZ_0x0fc;
     float dist = njSqrt(dx * dx + dz * dz);
     float dirX, dirZ;
     float halfDx, halfDz;
@@ -294,17 +294,17 @@ void TrafficUpdateHeading_8c026bc4(TrafficEntry *entry)
     e->base.headingDirX_0x274 = dirX = dx / dist;
     e->base.headingDirZ_0x278 = dirZ = dz / dist;
 
-    e->base.frontPoint_0x100.x = dirX * e->base.width_0x23c + e->base.posX_0x0f4;
-    e->base.frontPoint_0x100.z = dirZ * e->base.width_0x23c + e->base.posZ_0x0fc;
-    e->base.rearPoint_0x10c.x = dirX * e->base.length_0x240 + e->base.posX_0x0f4;
-    e->base.rearPoint_0x10c.z = dirZ * e->base.length_0x240 + e->base.posZ_0x0fc;
+    e->base.probe0_0x100.x = dirX * e->base.width_0x23c + e->base.posX_0x0f4;
+    e->base.probe0_0x100.z = dirZ * e->base.width_0x23c + e->base.posZ_0x0fc;
+    e->base.probe1_0x10c.x = dirX * e->base.length_0x240 + e->base.posX_0x0f4;
+    e->base.probe1_0x10c.z = dirZ * e->base.length_0x240 + e->base.posZ_0x0fc;
 
     halfDz = e->base.halfHeight_0x248 * dirZ;
     halfDx = e->base.halfHeight_0x248 * dirX;
-    e->base.probeSideA_0x118.x = e->base.posX_0x0f4 - halfDz;
-    e->base.probeSideA_0x118.z = e->base.posZ_0x0fc + halfDx;
-    e->base.probeSideB_0x124.x = e->base.posX_0x0f4 + halfDz;
-    e->base.probeSideB_0x124.z = e->base.posZ_0x0fc - halfDx;
+    e->base.probe2_0x118.x = e->base.posX_0x0f4 - halfDz;
+    e->base.probe2_0x118.z = e->base.posZ_0x0fc + halfDx;
+    e->base.probe3_0x124.x = e->base.posX_0x0f4 + halfDz;
+    e->base.probe3_0x124.z = e->base.posZ_0x0fc - halfDx;
 
     angle = (int)((acosf(dirZ) * 65536.0) / 6.283184);
     if (dirX < 0.0f) {
@@ -439,10 +439,10 @@ float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *oth
                 }
             }
         } else {
-            dx = o->frontPoint_0x100.x - o->posX_0x0f4;
-            dz = o->frontPoint_0x100.z - o->posZ_0x0fc;
-            dot = dx * (o->frontPoint_0x100.x - var_busState_8c1bb9d0.posX_0x0f4) +
-                  dz * (o->frontPoint_0x100.z - var_busState_8c1bb9d0.posZ_0x0fc);
+            dx = o->probe0_0x100.x - o->posX_0x0f4;
+            dz = o->probe0_0x100.z - o->posZ_0x0fc;
+            dot = dx * (o->probe0_0x100.x - var_busState_8c1bb9d0.posX_0x0f4) +
+                  dz * (o->probe0_0x100.z - var_busState_8c1bb9d0.posZ_0x0fc);
             if (dot < 0.0f) {
                 result = var_busState_8c1bb9d0.speed_0x27c + margin;
                 if (result < 0.0f) {

@@ -43,7 +43,7 @@ void BusTask_8c022bdc(Task *task, void *state)
     /* acos only gives the magnitude; the sign comes from which way X is
      * moving. */
     ang = (int)((acosf(var_busState_8c1bb9d0.headingDirZ_0x278) * 65536.0f) / TWO_PI);
-    if (var_busState_8c1bb9d0.posX_0x0f4 > var_busState_8c1bb9d0.frontPoint_0x100.x) {
+    if (var_busState_8c1bb9d0.posX_0x0f4 > var_busState_8c1bb9d0.probe0_0x100.x) {
         ang = -ang;
     }
     var_busState_8c1bb9d0.heading_0x250 = ang;
@@ -141,8 +141,8 @@ void BusTask_8c022bdc(Task *task, void *state)
         /* Knockback from a collision. */
         var_busState_8c1bb9d0.posX_0x0f4 += prevSpeed * var_busState_8c1bb9d0.dirX_0x29c;
         var_busState_8c1bb9d0.posZ_0x0fc += prevSpeed * var_busState_8c1bb9d0.dirZ_0x2a0;
-        var_busState_8c1bb9d0.frontPoint_0x100.x += prevSpeed * var_busState_8c1bb9d0.dirX2_0x2ac;
-        var_busState_8c1bb9d0.frontPoint_0x100.z += prevSpeed * var_busState_8c1bb9d0.dirZ2_0x2b0;
+        var_busState_8c1bb9d0.probe0_0x100.x += prevSpeed * var_busState_8c1bb9d0.dirX2_0x2ac;
+        var_busState_8c1bb9d0.probe0_0x100.z += prevSpeed * var_busState_8c1bb9d0.dirZ2_0x2b0;
         var_busState_8c1bb9d0.speed_0x27c -= 0.1f;
         if (var_busState_8c1bb9d0.speed_0x27c <= 0.0f) {
             if (var_driveMode_8c1bb8c8 != 0) {
@@ -191,8 +191,8 @@ void BusTask_8c022bdc(Task *task, void *state)
 
         var_activeAttrGrid_8c228b3c = var_currentCourse_8c1bb868.attrBus_0x10;
         result = var_busState_8c1bb9d0.polygonQueryFn_0x2d0(
-            &var_busState_8c1bb9d0.junctionA_0x340, var_busState_8c1bb9d0.probeSideA_0x118.x,
-            var_busState_8c1bb9d0.probeSideA_0x118.y, var_busState_8c1bb9d0.probeSideA_0x118.z);
+            &var_busState_8c1bb9d0.junctionA_0x340, var_busState_8c1bb9d0.probe2_0x118.x,
+            var_busState_8c1bb9d0.probe2_0x118.y, var_busState_8c1bb9d0.probe2_0x118.z);
         if (result != NULL) {
             var_busState_8c1bb9d0.junctionARoadFlags_0x34c = *result++;
             var_busState_8c1bb9d0.field_0x350 = *result++;
@@ -201,8 +201,8 @@ void BusTask_8c022bdc(Task *task, void *state)
         }
 
         result = var_busState_8c1bb9d0.polygonQueryFn_0x2d0(
-            &var_busState_8c1bb9d0.junctionB_0x35c, var_busState_8c1bb9d0.probeSideB_0x124.x,
-            var_busState_8c1bb9d0.probeSideB_0x124.y, var_busState_8c1bb9d0.probeSideB_0x124.z);
+            &var_busState_8c1bb9d0.junctionB_0x35c, var_busState_8c1bb9d0.probe3_0x124.x,
+            var_busState_8c1bb9d0.probe3_0x124.y, var_busState_8c1bb9d0.probe3_0x124.z);
         if (result != NULL) {
             var_busState_8c1bb9d0.junctionBRoadFlags_0x368 = *result++;
             var_busState_8c1bb9d0.junctionBAttr1_0x36c = *result++;
@@ -211,8 +211,8 @@ void BusTask_8c022bdc(Task *task, void *state)
         }
 
         result = var_busState_8c1bb9d0.polygonQueryFn_0x2d0(
-            &var_busState_8c1bb9d0.junctionC_0x378, var_busState_8c1bb9d0.frontPoint_0x100.x,
-            var_busState_8c1bb9d0.frontPoint_0x100.y, var_busState_8c1bb9d0.frontPoint_0x100.z);
+            &var_busState_8c1bb9d0.junctionC_0x378, var_busState_8c1bb9d0.probe0_0x100.x,
+            var_busState_8c1bb9d0.probe0_0x100.y, var_busState_8c1bb9d0.probe0_0x100.z);
         if (result != NULL) {
             var_busState_8c1bb9d0.junctionCRoadFlags_0x384 = *result++;
             var_busState_8c1bb9d0.field_0x388 = *result++;

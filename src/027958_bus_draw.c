@@ -301,28 +301,28 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
             /* An entity being pushed out of a collision is probed against the
              * bus grid instead of its own. */
             if (v->driveState_0x2b4 != 1) {
-                v->groundProbeFn_0x2c8(&v->groundSideA_0x190, v->probeSideA_0x118.x,
-                                 v->probeSideA_0x118.y, v->probeSideA_0x118.z);
-                v->groundProbeFn_0x2c8(&v->groundSideB_0x1a0, v->probeSideB_0x124.x,
-                                 v->probeSideB_0x124.y, v->probeSideB_0x124.z);
-                v->groundProbeFn_0x2c8(&v->groundFront_0x1b0, v->frontPoint_0x100.x,
-                                 v->frontPoint_0x100.y, v->frontPoint_0x100.z);
-                GroundProbeInterpolateHeight_8c020f7e(&v->groundSideA_0x190, (float *)&v->probeSideA_0x118);
-                GroundProbeInterpolateHeight_8c020f7e(&v->groundSideB_0x1a0, (float *)&v->probeSideB_0x124);
-                v->posY_0x0f8 = (v->probeSideA_0x118.y + v->probeSideB_0x124.y) / 2.0f;
-                GroundProbeInterpolateHeight_8c020f7e(&v->groundFront_0x1b0, (float *)&v->frontPoint_0x100);
+                v->groundProbeFn_0x2c8(&v->ground0_0x190, v->probe2_0x118.x,
+                                 v->probe2_0x118.y, v->probe2_0x118.z);
+                v->groundProbeFn_0x2c8(&v->ground1_0x1a0, v->probe3_0x124.x,
+                                 v->probe3_0x124.y, v->probe3_0x124.z);
+                v->groundProbeFn_0x2c8(&v->ground2_0x1b0, v->probe0_0x100.x,
+                                 v->probe0_0x100.y, v->probe0_0x100.z);
+                GroundProbeInterpolateHeight_8c020f7e(&v->ground0_0x190, (float *)&v->probe2_0x118);
+                GroundProbeInterpolateHeight_8c020f7e(&v->ground1_0x1a0, (float *)&v->probe3_0x124);
+                v->posY_0x0f8 = (v->probe2_0x118.y + v->probe3_0x124.y) / 2.0f;
+                GroundProbeInterpolateHeight_8c020f7e(&v->ground2_0x1b0, (float *)&v->probe0_0x100);
             } else {
                 var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariBus_0x04;
-                v->groundProbeFn_0x2c8(&v->groundSideA_0x190, v->probeSideA_0x118.x,
-                                 v->probeSideA_0x118.y, v->probeSideA_0x118.z);
-                v->groundProbeFn_0x2c8(&v->groundSideB_0x1a0, v->probeSideB_0x124.x,
-                                 v->probeSideB_0x124.y, v->probeSideB_0x124.z);
-                v->groundProbeFn_0x2c8(&v->groundFront_0x1b0, v->frontPoint_0x100.x,
-                                 v->frontPoint_0x100.y, v->frontPoint_0x100.z);
-                GroundProbeInterpolateHeight_8c020f7e(&v->groundSideA_0x190, (float *)&v->probeSideA_0x118);
-                GroundProbeInterpolateHeight_8c020f7e(&v->groundSideB_0x1a0, (float *)&v->probeSideB_0x124);
-                v->posY_0x0f8 = (v->probeSideA_0x118.y + v->probeSideB_0x124.y) / 2.0f;
-                GroundProbeInterpolateHeight_8c020f7e(&v->groundFront_0x1b0, (float *)&v->frontPoint_0x100);
+                v->groundProbeFn_0x2c8(&v->ground0_0x190, v->probe2_0x118.x,
+                                 v->probe2_0x118.y, v->probe2_0x118.z);
+                v->groundProbeFn_0x2c8(&v->ground1_0x1a0, v->probe3_0x124.x,
+                                 v->probe3_0x124.y, v->probe3_0x124.z);
+                v->groundProbeFn_0x2c8(&v->ground2_0x1b0, v->probe0_0x100.x,
+                                 v->probe0_0x100.y, v->probe0_0x100.z);
+                GroundProbeInterpolateHeight_8c020f7e(&v->ground0_0x190, (float *)&v->probe2_0x118);
+                GroundProbeInterpolateHeight_8c020f7e(&v->ground1_0x1a0, (float *)&v->probe3_0x124);
+                v->posY_0x0f8 = (v->probe2_0x118.y + v->probe3_0x124.y) / 2.0f;
+                GroundProbeInterpolateHeight_8c020f7e(&v->ground2_0x1b0, (float *)&v->probe0_0x100);
                 var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariCpu_0x18;
             }
 

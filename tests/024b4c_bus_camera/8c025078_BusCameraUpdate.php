@@ -368,8 +368,8 @@ return new class extends TestCase {
         $this->initFloat($base + 0x0fc, 7.0);
         $this->initUint32($base + 0x258, 0); // target = 0
         $this->initUint32($base + 0x3c8, 0); // cameraYawEase_0x3c8 = 0, in-range target: no clamp step
-        $this->initFloat($base + 0x11c, 0.0); // probeSideA_0x118.y
-        $this->initFloat($base + 0x128, 0.0); // probeSideB_0x124.y
+        $this->initFloat($base + 0x11c, 0.0); // probe2_0x118.y
+        $this->initFloat($base + 0x128, 0.0); // probe3_0x124.y
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
@@ -450,8 +450,8 @@ return new class extends TestCase {
         $this->initFloat($base + 0x0fc, 3.0);
         $this->initUint32($base + 0x258, 300); // target = 100
         $this->initUint32($base + 0x3c8, 10); // below target: += 60 branch
-        $this->initFloat($base + 0x11c, 0.0); // probeSideA_0x118.y
-        $this->initFloat($base + 0x128, 0.0); // probeSideB_0x124.y
+        $this->initFloat($base + 0x11c, 0.0); // probe2_0x118.y
+        $this->initFloat($base + 0x128, 0.0); // probe3_0x124.y
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
@@ -509,8 +509,8 @@ return new class extends TestCase {
         $this->initFloat($base + 0x0fc, 3.0);
         $this->initUint32($base + 0x258, 600); // target = 200
         $this->initUint32($base + 0x3c8, 400); // above target: -= 60 branch
-        $this->initFloat($base + 0x11c, 0.0); // probeSideA_0x118.y
-        $this->initFloat($base + 0x128, 0.0); // probeSideB_0x124.y
+        $this->initFloat($base + 0x11c, 0.0); // probe2_0x118.y
+        $this->initFloat($base + 0x128, 0.0); // probe3_0x124.y
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
@@ -572,8 +572,8 @@ return new class extends TestCase {
         $this->initFloat($base + 0x278, -3.0);
         $this->initFloat($base + 0x26c, 4.0);
         $this->initFloat($base + 0x270, 8.0);
-        $this->initFloat($base + 0x11c, 0.0); // probeSideA_0x118.y
-        $this->initFloat($base + 0x128, 0.0); // probeSideB_0x124.y
+        $this->initFloat($base + 0x11c, 0.0); // probe2_0x118.y
+        $this->initFloat($base + 0x128, 0.0); // probe3_0x124.y
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 

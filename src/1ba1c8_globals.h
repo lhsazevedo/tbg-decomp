@@ -78,35 +78,41 @@ typedef struct {
     float posY_0x0f8;
     float posZ_0x0fc;
 
-    /* Ground probe points, laid out by BusDriveSampleGround_8c023938 from
-     * posX_0x0f4 along the body: frontPoint 4.9m and rearPoint 8.0m one way,
-     * the nose 2.6m the other; A and B are the two sides. placeBus_8c023310
-     * seeds only frontPoint's and rearPoint's x/z. */
-    NJS_POINT3 frontPoint_0x100;
-    NJS_POINT3 rearPoint_0x10c;
-    NJS_POINT3 probeSideA_0x118;
-    NJS_POINT3 probeSideB_0x124;
-    /* Their heights average into frontPoint_0x100.y. */
-    NJS_POINT3 probeRearA_0x130;
-    NJS_POINT3 probeRearB_0x13c;
-    NJS_POINT3 noseCornerA_0x148;
-    NJS_POINT3 noseCornerB_0x154;
-    NJS_POINT3 noseA_0x160;
-    NJS_POINT3 noseB_0x16c;
-    NJS_POINT3 rearCornerA_0x178;
-    NJS_POINT3 rearCornerB_0x184;
+    /* Probe points, laid out by BusDriveSampleGround_8c023938 from
+     * posX_0x0f4 along n, the unit vector towards probe0, with s the 1.25m
+     * lateral offset (sides A = -s, B = +s):
+     *   probe0 = pos + 4.9n, probe1 = pos + 8n, probe2/3 = pos + A/B,
+     *   probe4 = probe1 + A, probe5 = pos + B (repeats probe3; probe1 + B
+     *   was meant, see probe11), probe6/7 = pos - 2.6n + A/B,
+     *   probe8/9 = pos - 2.6n + A/2 / B/2, probe10/11 = probe1 + A/B
+     *   (probe10 repeats probe4).
+     * pos moves away from probe0 while driving: probe0 is the rear axle,
+     * probe1 the tail, pos - 2.6n the nose. placeBus_8c023310 seeds only
+     * probe0's and probe1's x/z; probe4/5's heights average into probe0.y.
+     * ground<k> is sampled under probe<k+2>. */
+    NJS_POINT3 probe0_0x100;
+    NJS_POINT3 probe1_0x10c;
+    NJS_POINT3 probe2_0x118;
+    NJS_POINT3 probe3_0x124;
+    NJS_POINT3 probe4_0x130;
+    NJS_POINT3 probe5_0x13c;
+    NJS_POINT3 probe6_0x148;
+    NJS_POINT3 probe7_0x154;
+    NJS_POINT3 probe8_0x160;
+    NJS_POINT3 probe9_0x16c;
+    NJS_POINT3 probe10_0x178;
+    NJS_POINT3 probe11_0x184;
 
-    /* One per probe point from probeSideA_0x118 on, in the same order. */
-    GroundQueryResult groundSideA_0x190;
-    GroundQueryResult groundSideB_0x1a0;
-    GroundQueryResult groundRearA_0x1b0;
-    GroundQueryResult groundRearB_0x1c0;
-    GroundQueryResult groundNoseCornerA_0x1d0;
-    GroundQueryResult groundNoseCornerB_0x1e0;
-    GroundQueryResult groundNoseA_0x1f0;
-    GroundQueryResult groundNoseB_0x200;
-    GroundQueryResult groundRearCornerA_0x210;
-    GroundQueryResult groundRearCornerB_0x220;
+    GroundQueryResult ground0_0x190;
+    GroundQueryResult ground1_0x1a0;
+    GroundQueryResult ground2_0x1b0;
+    GroundQueryResult ground3_0x1c0;
+    GroundQueryResult ground4_0x1d0;
+    GroundQueryResult ground5_0x1e0;
+    GroundQueryResult ground6_0x1f0;
+    GroundQueryResult ground7_0x200;
+    GroundQueryResult ground8_0x210;
+    GroundQueryResult ground9_0x220;
 
     /* Unit vector (x,z). */
     float headingX_0x230;

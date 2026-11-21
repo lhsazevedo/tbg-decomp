@@ -193,8 +193,8 @@ scanned:
 
             if ((fabsf(var_busState_8c1bb9d0.posX_0x0f4 - x) < 2.5f &&
                  fabsf(var_busState_8c1bb9d0.posZ_0x0fc - z) < 2.5f) ||
-                (fabsf(var_busState_8c1bb9d0.frontPoint_0x100.x - x) < 2.5f &&
-                 fabsf(var_busState_8c1bb9d0.frontPoint_0x100.z - z) < 2.5f)) {
+                (fabsf(var_busState_8c1bb9d0.probe0_0x100.x - x) < 2.5f &&
+                 fabsf(var_busState_8c1bb9d0.probe0_0x100.z - z) < 2.5f)) {
                 var_sampleCursor_8c228b9c = p;
                 return var_playerBus_8c1bbd9c;
             }

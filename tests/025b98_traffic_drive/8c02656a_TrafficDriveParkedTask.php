@@ -36,19 +36,19 @@ return new class extends TestCase {
 
     private function allocEntry(): int {
         $entry = $this->alloc(0x514);
-        $this->initUint32($entry + 0x190, 1); // groundSideA_0x190.attr_0x00
-        $this->initUint32($entry + 0x1a0, 1); // groundSideB_0x1a0.attr_0x00
-        $this->initUint32($entry + 0x1b0, 1); // groundFront_0x1b0.attr_0x00
-        $this->initUint32($entry + 0x19c, 0); // groundSideA_0x190.count_0x0c
-        $this->initUint32($entry + 0x1ac, 0); // groundSideB_0x1a0.count_0x0c
-        $this->initUint32($entry + 0x1bc, 0); // groundFront_0x1b0.count_0x0c
+        $this->initUint32($entry + 0x190, 1); // ground0_0x190.attr_0x00
+        $this->initUint32($entry + 0x1a0, 1); // ground1_0x1a0.attr_0x00
+        $this->initUint32($entry + 0x1b0, 1); // ground2_0x1b0.attr_0x00
+        $this->initUint32($entry + 0x19c, 0); // ground0_0x190.count_0x0c
+        $this->initUint32($entry + 0x1ac, 0); // ground1_0x1a0.count_0x0c
+        $this->initUint32($entry + 0x1bc, 0); // ground2_0x1b0.count_0x0c
         $this->initUint32($entry + 0x29c, fdec(1.0)); // dirX
         $this->initUint32($entry + 0x2a0, fdec(0.5)); // dirZ
         $this->initUint32($entry + 0x2b4, 0); // knockbackActive
         $this->initUint32($entry + 0xf4, fdec(10.0));  // posX
         $this->initUint32($entry + 0xfc, fdec(0.0));   // posZ
-        $this->initUint32($entry + 0x100, fdec(12.0)); // frontPoint_0x100.x
-        $this->initUint32($entry + 0x108, fdec(0.0));  // frontPoint_0x100.z
+        $this->initUint32($entry + 0x100, fdec(12.0)); // probe0_0x100.x
+        $this->initUint32($entry + 0x108, fdec(0.0));  // probe0_0x100.z
         $this->initUint32($entry + 0x27c, fdec(0.0));  // speed
         $this->initUint32($entry + 0x2f4, 5);          // preset id
         return $entry;
@@ -117,8 +117,8 @@ return new class extends TestCase {
         // dx = 1.0*2.0 = 2.0, dz = 0.5*2.0 = 1.0
         $this->shouldWriteFloat($entry + 0xf4, 12.0);   // posX += dx
         $this->shouldWriteFloat($entry + 0xfc, 1.0);    // posZ += dz
-        $this->shouldWriteFloat($entry + 0x100, 14.0);  // frontPoint_0x100.x += dx
-        $this->shouldWriteFloat($entry + 0x108, 1.0);   // frontPoint_0x100.z += dz
+        $this->shouldWriteFloat($entry + 0x100, 14.0);  // probe0_0x100.x += dx
+        $this->shouldWriteFloat($entry + 0x108, 1.0);   // probe0_0x100.z += dz
         $this->shouldWriteFloat($entry + 0x27c, f32(1.9)); // speed -= 0.1
 
         $this->shouldCall('_TrafficUpdateHeading_8c026bc4')->with($entry);
@@ -139,7 +139,7 @@ return new class extends TestCase {
         $entry = $this->allocEntry();
         $this->initUint32($entry + 0x2b4, 1);
         $this->initUint32($entry + 0x27c, fdec(2.0)); // speed
-        $this->initUint32($entry + 0x1a0, 0); // groundSideB_0x1a0.attr_0x00 closed
+        $this->initUint32($entry + 0x1a0, 0); // ground1_0x1a0.attr_0x00 closed
 
         $this->call('_TrafficDriveParkedTask_8c02656a')->with($task, $entry);
 
@@ -148,8 +148,8 @@ return new class extends TestCase {
         $dz = f32(0.5 * f32(2.1));
         $this->shouldWriteFloat($entry + 0xf4, f32(10.0 - $dx));  // posX -= dx
         $this->shouldWriteFloat($entry + 0xfc, f32(0.0 - $dz));   // posZ -= dz
-        $this->shouldWriteFloat($entry + 0x100, f32(12.0 - $dx)); // frontPoint_0x100.x -= dx
-        $this->shouldWriteFloat($entry + 0x108, f32(0.0 - $dz));  // frontPoint_0x100.z -= dz
+        $this->shouldWriteFloat($entry + 0x100, f32(12.0 - $dx)); // probe0_0x100.x -= dx
+        $this->shouldWriteFloat($entry + 0x108, f32(0.0 - $dz));  // probe0_0x100.z -= dz
 
         $this->shouldWriteLong($entry + 0x2b4, 0);
         $this->shouldWriteLong($entry + 0x19c, 0);

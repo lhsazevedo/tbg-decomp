@@ -76,7 +76,7 @@ return new class extends TestCase {
         }
 
         // driveState_0x2b4/doorState_0x3c0/doorRequest_0x3c4/speed_0x27c/
-        // gear_0x2f4/signalSide_0x25c/steering_0x258/posX_0x0f4/frontPoint_0x100.x
+        // gear_0x2f4/signalSide_0x25c/steering_0x258/posX_0x0f4/probe0_0x100.x
         // are all already 0 from the zero-fill above.
 
         $acosArg = 0.6;
