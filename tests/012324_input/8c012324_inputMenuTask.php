@@ -512,8 +512,6 @@ return new class extends TestCase {
             ->run();
     }
 
-    // Drives the branch, though a real racing controller reports no X/Y bits,
-    // so the combo cannot be held on one.
     public function test_wheel_reset_combo()
     {
         $this->setSize('_var_peripherals_8c1ba35c', 0x34 * 2);
@@ -525,6 +523,59 @@ return new class extends TestCase {
         $this->initUint32($info, 1); // PDD_DEVTYPE_CONTROLLER
         $this->initUint32($per + 0x04, 0x700fe);
         $this->initUint32($per + 0x08, 0x606); // on: A|B|X|Y held
+        $this->initUint32($per + 0x10, 8); // press, Start
+        $this->initUint16($per + 0x1c, 0); // x1
+        $this->initUint16($per + 0x1e, 0); // y1
+        $this->initUint32($per + 0x30, $info);
+
+        $this->initUint32($this->addressOf('_var_stickLatchX_8c157ae4'), 0);
+        $this->initUint32($this->addressOf('_var_stickLatchY_8c157ae8'), 0);
+
+        // Keep the key-repeat block from running.
+        $this->initUint32($this->addressOf('_var_keyRepeat_8c157ad4'), 2);
+
+        $this->shouldWriteLongTo('_var_resetRequested_8c157a78', 0);
+        $this->shouldCall('_pdGetPeripheral')
+            ->with(0)
+            ->andReturn($per);
+        $this->shouldWriteLongTo('_var_peripheral_8c1ba358', $per);
+
+        // TODO: Move implementation to Simulator
+        $oddMvn = function () {
+            $src = $this->registers[2];
+            $dst = $this->registers[1];
+            $len = $this->registers[0];
+
+            for ($i = 0; $i < $len->value; $i++) {
+                $this->memory->writeUInt8(
+                    $dst->value + $i, $this->readUInt8($src->value + $i)
+                );
+            }
+        };
+
+        $this->shouldCall('__quick_odd_mvn')->do($oddMvn);
+
+        $this->shouldWriteLongTo('_var_activeCtrlType_8c157a70', 0x700fe);
+        $this->shouldWriteLongTo('_var_resetRequested_8c157a78', 1);
+
+        $this->shouldCall('_VmGameUpdateLcd_8c01c910');
+        $this->shouldCall('_SndUpdateAdxVolFade_8c010a40');
+
+        $this->singleCall('_inputMenuTask_8c012324')->run();
+    }
+
+    // The wheel's combo is Start + A + B, as in the drive tasks.
+    public function test_wheel_reset_combo_start_a_b()
+    {
+        $this->setSize('_var_peripherals_8c1ba35c', 0x34 * 2);
+        $this->setSize('_var_activeCtrlType_8c157a70', 4);
+
+        $per = $this->alloc(0x34);
+        $info = $this->alloc(0x4);
+
+        $this->initUint32($info, 1); // PDD_DEVTYPE_CONTROLLER
+        $this->initUint32($per + 0x04, 0x700fe);
+        $this->initUint32($per + 0x08, 0x6); // on: A|B held
         $this->initUint32($per + 0x10, 8); // press, Start
         $this->initUint16($per + 0x1c, 0); // x1
         $this->initUint16($per + 0x1e, 0); // y1

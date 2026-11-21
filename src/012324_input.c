@@ -76,8 +76,9 @@ STATIC void inputMenuTask_8c012324(Task *task, void *state)
         (support == BT_CONTROLLER || support == BT_RACING)
     ) {
         var_peripherals_8c1ba35c = *var_peripheral_8c1ba358;
-        if (support == BT_CONTROLLER) {
-            var_activeCtrlType_8c157a70 = BT_CONTROLLER;
+        var_activeCtrlType_8c157a70 = support;
+        switch (support) {
+        case BT_CONTROLLER:
             /* The racing controller has no stick to fold in. */
             if (var_peripherals_8c1ba35c.x1 < -STICK_THRESHOLD) {
                 var_peripherals_8c1ba35c.on |= PDD_DGT_KL;
@@ -122,15 +123,18 @@ STATIC void inputMenuTask_8c012324(Task *task, void *state)
             ) {
                 var_resetRequested_8c157a78 = 1;
             }
-        } else if (support == BT_RACING) {
-            var_activeCtrlType_8c157a70 = BT_RACING;
-            /* The standard combo, unreachable on a wheel: it has no X/Y. */
+            break;
+
+        case BT_RACING:
+            /* The wheel has no X/Y, so the combo is Start + A + B. */
             if (
                 (var_peripheral_8c1ba358->press & PDD_DGT_ST) &&
-                ((var_peripheral_8c1ba358->on & DGT_ABXY) == DGT_ABXY)
+                ((var_peripheral_8c1ba358->on & (PDD_DGT_TA | PDD_DGT_TB)) ==
+                    (PDD_DGT_TA | PDD_DGT_TB))
             ) {
                 var_resetRequested_8c157a78 = 1;
             }
+            break;
         }
     }
     else {
