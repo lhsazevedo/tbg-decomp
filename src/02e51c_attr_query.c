@@ -12,36 +12,6 @@
  * ====================
  */
 
-typedef struct {
-    float x, y, z;
-} AttrVertex;
-
-/* The polygons whose footprint touches this cell. */
-typedef struct {
-    int count_0x00;
-    int *polyIds_0x04;
-} AttrCell;
-
-/* No plane normal: only used for flat (x, z) containment tests. */
-typedef struct {
-    int vertexCount_0x00;
-    int *vertexIds_0x04;
-    int attr_0x08;
-    int field_0x0c;
-    int shapeFlag_0x10;     /* 0 = convex (cross-product test), else concave (angle-sum test) */
-    int field_0x14;
-} AttrPoly;
-
-typedef struct {
-    int cellsX_0x00;
-    int cellsZ_0x04;
-    int field_0x08;
-    int field_0x0c;
-    AttrCell *cells_0x10;
-    AttrPoly *polys_0x14;
-    AttrVertex *verts_0x18;
-} AttrGrid;
-
 /* count == 0 is a miss. */
 typedef struct {
     int *slot;
@@ -59,7 +29,7 @@ typedef struct {
  * =======================
  */
 
-void *var_activeAttrGrid_8c228b3c;
+AttrGrid *var_activeAttrGrid_8c228b3c;
 
 
 /* ====================
@@ -70,9 +40,8 @@ void *var_activeAttrGrid_8c228b3c;
 void *AttrQueryFindConvexPolygon_8c02e51c(void *outParam, float x, float y, float z)
 {
     AttrQueryResult *out = (AttrQueryResult *)outParam;
-    AttrGrid *grid = (AttrGrid *)var_activeAttrGrid_8c228b3c;
-    AttrPoly *polys = grid->polys_0x14;
-    AttrVertex *verts = grid->verts_0x18;
+    AttrPoly *polys = var_activeAttrGrid_8c228b3c->polys_0x14;
+    AttrVertex *verts = var_activeAttrGrid_8c228b3c->verts_0x18;
     AttrCell *cell;
     int *slot;
     int *ids;
@@ -105,16 +74,16 @@ void *AttrQueryFindConvexPolygon_8c02e51c(void *outParam, float x, float y, floa
     }
 
     cx = (int)(x / CELL_SIZE);
-    if (cx >= grid->cellsX_0x00) {
-        cx = grid->cellsX_0x00 - 1;
+    if (cx >= var_activeAttrGrid_8c228b3c->cellsX_0x00) {
+        cx = var_activeAttrGrid_8c228b3c->cellsX_0x00 - 1;
     }
 
     cz = (int)(z / CELL_SIZE);
-    if (cz >= grid->cellsZ_0x04) {
-        cz = grid->cellsZ_0x04 - 1;
+    if (cz >= var_activeAttrGrid_8c228b3c->cellsZ_0x04) {
+        cz = var_activeAttrGrid_8c228b3c->cellsZ_0x04 - 1;
     }
 
-    cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
+    cell = &var_activeAttrGrid_8c228b3c->cells_0x10[cz * var_activeAttrGrid_8c228b3c->cellsX_0x00 + cx];
 
     count = cell->count_0x00;
     slot = cell->polyIds_0x04;
@@ -161,9 +130,8 @@ found:
 void *AttrQueryFindPolygon_8c02e69c(void *outParam, float x, float y, float z)
 {
     AttrQueryResult *out = (AttrQueryResult *)outParam;
-    AttrGrid *grid = (AttrGrid *)var_activeAttrGrid_8c228b3c;
-    AttrPoly *polys = grid->polys_0x14;
-    AttrVertex *verts = grid->verts_0x18;
+    AttrPoly *polys = var_activeAttrGrid_8c228b3c->polys_0x14;
+    AttrVertex *verts = var_activeAttrGrid_8c228b3c->verts_0x18;
     AttrCell *cell;
     int *slot;
     int *ids;
@@ -229,16 +197,16 @@ void *AttrQueryFindPolygon_8c02e69c(void *outParam, float x, float y, float z)
     }
 
     cx = (int)(x / CELL_SIZE);
-    if (cx >= grid->cellsX_0x00) {
-        cx = grid->cellsX_0x00 - 1;
+    if (cx >= var_activeAttrGrid_8c228b3c->cellsX_0x00) {
+        cx = var_activeAttrGrid_8c228b3c->cellsX_0x00 - 1;
     }
 
     cz = (int)(z / CELL_SIZE);
-    if (cz >= grid->cellsZ_0x04) {
-        cz = grid->cellsZ_0x04 - 1;
+    if (cz >= var_activeAttrGrid_8c228b3c->cellsZ_0x04) {
+        cz = var_activeAttrGrid_8c228b3c->cellsZ_0x04 - 1;
     }
 
-    cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
+    cell = &var_activeAttrGrid_8c228b3c->cells_0x10[cz * var_activeAttrGrid_8c228b3c->cellsX_0x00 + cx];
 
     count = cell->count_0x00;
     slot = cell->polyIds_0x04;
@@ -316,9 +284,8 @@ found:
 void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(void *outParam, float x, float y, float z)
 {
     AttrQueryResult *out = (AttrQueryResult *)outParam;
-    AttrGrid *grid = (AttrGrid *)var_activeAttrGrid_8c228b3c;
-    AttrPoly *polys = grid->polys_0x14;
-    AttrVertex *verts = grid->verts_0x18;
+    AttrPoly *polys = var_activeAttrGrid_8c228b3c->polys_0x14;
+    AttrVertex *verts = var_activeAttrGrid_8c228b3c->verts_0x18;
     AttrCell *cell;
     int *slot;
     int *ids;
@@ -351,16 +318,16 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(void *outParam, float x, float
     }
 
     cx = (int)(x / CELL_SIZE);
-    if (cx >= grid->cellsX_0x00) {
-        cx = grid->cellsX_0x00 - 1;
+    if (cx >= var_activeAttrGrid_8c228b3c->cellsX_0x00) {
+        cx = var_activeAttrGrid_8c228b3c->cellsX_0x00 - 1;
     }
 
     cz = (int)(z / CELL_SIZE);
-    if (cz >= grid->cellsZ_0x04) {
-        cz = grid->cellsZ_0x04 - 1;
+    if (cz >= var_activeAttrGrid_8c228b3c->cellsZ_0x04) {
+        cz = var_activeAttrGrid_8c228b3c->cellsZ_0x04 - 1;
     }
 
-    cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
+    cell = &var_activeAttrGrid_8c228b3c->cells_0x10[cz * var_activeAttrGrid_8c228b3c->cellsX_0x00 + cx];
 
     count = cell->count_0x00;
     slot = cell->polyIds_0x04;
@@ -408,9 +375,8 @@ found:
 void *AttrQueryFindPolygonAtHeight_8c02ec50(void *outParam, float x, float y, float z)
 {
     AttrQueryResult *out = (AttrQueryResult *)outParam;
-    AttrGrid *grid = (AttrGrid *)var_activeAttrGrid_8c228b3c;
-    AttrPoly *polys = grid->polys_0x14;
-    AttrVertex *verts = grid->verts_0x18;
+    AttrPoly *polys = var_activeAttrGrid_8c228b3c->polys_0x14;
+    AttrVertex *verts = var_activeAttrGrid_8c228b3c->verts_0x18;
     AttrCell *cell;
     int *slot;
     int *ids;
@@ -476,16 +442,16 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(void *outParam, float x, float y, fl
     }
 
     cx = (int)(x / CELL_SIZE);
-    if (cx >= grid->cellsX_0x00) {
-        cx = grid->cellsX_0x00 - 1;
+    if (cx >= var_activeAttrGrid_8c228b3c->cellsX_0x00) {
+        cx = var_activeAttrGrid_8c228b3c->cellsX_0x00 - 1;
     }
 
     cz = (int)(z / CELL_SIZE);
-    if (cz >= grid->cellsZ_0x04) {
-        cz = grid->cellsZ_0x04 - 1;
+    if (cz >= var_activeAttrGrid_8c228b3c->cellsZ_0x04) {
+        cz = var_activeAttrGrid_8c228b3c->cellsZ_0x04 - 1;
     }
 
-    cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
+    cell = &var_activeAttrGrid_8c228b3c->cells_0x10[cz * var_activeAttrGrid_8c228b3c->cellsX_0x00 + cx];
 
     count = cell->count_0x00;
     slot = cell->polyIds_0x04;

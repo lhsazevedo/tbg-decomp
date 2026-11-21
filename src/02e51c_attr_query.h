@@ -3,6 +3,36 @@
 
 #include "014a9c_tasks.h"
 
+typedef struct {
+    float x, y, z;
+} AttrVertex;
+
+/* The polygons whose footprint touches this cell. */
+typedef struct {
+    int count_0x00;
+    int *polyIds_0x04;
+} AttrCell;
+
+/* No plane normal: only used for flat (x, z) containment tests. */
+typedef struct {
+    int vertexCount_0x00;
+    int *vertexIds_0x04;
+    int attr_0x08;
+    int field_0x0c;
+    int shapeFlag_0x10;     /* 0 = convex (cross-product test), else concave (angle-sum test) */
+    int field_0x14;
+} AttrPoly;
+
+typedef struct {
+    int cellsX_0x00;
+    int cellsZ_0x04;
+    int field_0x08;
+    int field_0x0c;
+    AttrCell *cells_0x10;
+    AttrPoly *polys_0x14;
+    AttrVertex *verts_0x18;
+} AttrGrid;
+
 /* =======================
  * Non-initialized Globals
  * =======================
@@ -10,7 +40,7 @@
 
 /* Set alongside var_activeGroundGrid_8c2264d4 from the course's pair:
  * atari* -> ground, attr* -> here. */
-extern void *var_activeAttrGrid_8c228b3c;
+extern AttrGrid *var_activeAttrGrid_8c228b3c;
 
 /* The four lookups share one callback shape: find the polygon containing
  * (x, z) and return &polys[*slot].attr_0x08, or NULL on a miss.
