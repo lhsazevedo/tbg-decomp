@@ -92,7 +92,6 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
                 break;
             case ROUTE_WANGAN:
             case ROUTE_OME:
-            default:
                 soundId = 0x23;
                 break;
             }
@@ -110,7 +109,9 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
             break;
         }
 
-        if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE) {
+        if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE) {
+            local0 = 0;
+        } else {
             switch (var_practiceLesson_8c22640c) {
             case 8:
                 local0 = 6;
@@ -122,8 +123,6 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
                 local0 = 0;
                 break;
             }
-        } else {
-            local0 = 0;
         }
 
         switch (var_route_8c18ad1c) {
@@ -188,9 +187,6 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
             if (var_prevStopSegment_8c22870c == 10 || var_prevStopSegment_8c22870c == 11 || var_prevStopSegment_8c22870c == 16) {
                 atCueSegment = 1;
             }
-            break;
-        case ROUTE_OME:
-        default:
             break;
         }
     }
