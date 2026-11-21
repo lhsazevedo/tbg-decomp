@@ -549,6 +549,148 @@ return new class extends TestCase {
             ->run();
     }
 
+    public function test_it_scales_cells_when_offsets_are_disabled()
+    {
+        $this->resolveSymbols();
+
+        $var_glyphSlotUsed_8c1bc7a0 = $this->alloc(0x200 * 2);
+        $this->initUint16Array($var_glyphSlotUsed_8c1bc7a0, array_fill(0, 0x200, 0xffff));
+        $this->initUint32($this->addressOf('_var_glyphSlotUsed_8c1bc7a0'), $var_glyphSlotUsed_8c1bc7a0);
+
+        $var_glyphTexnames_8c1bc78c = $this->alloc(0x200 * 0x0c);
+        $this->initUint32($this->addressOf('_var_glyphTexnames_8c1bc78c'), $var_glyphTexnames_8c1bc78c);
+
+        $var_glyphTexlists_8c1bc790 = $this->alloc(0x200 * 0x8);
+        $this->initUint32($this->addressOf('_var_glyphTexlists_8c1bc790'), $var_glyphTexlists_8c1bc790);
+
+        $this->initUint32($this->addressOf('_var_busFont_8c1ba1c8'), 0xcafe0001);
+        $this->initUint32($this->addressOf('_var_glyphBuffer_8c1bc7a4'), 0xcafe0002);
+
+        [$box, $glyphIndexes] = $this->createTextbox(
+            "\x82\x81\x82\x82",
+            characterCount: 2,
+            tagCount: 0,
+            x: 10,
+            y: 500,
+            x2: 3,
+            y2: 4,
+        );
+        $this->initUint32($box + 0x30, 0); // Offsets disabled
+
+        $shouldLoadGlyphContext = [
+            "box" => $box,
+            "var_glyphTexnames_8c1bc78c" => $var_glyphTexnames_8c1bc78c,
+            "var_glyphTexlists_8c1bc790" => $var_glyphTexlists_8c1bc790,
+            "var_glyphSlotUsed_8c1bc7a0" => $var_glyphSlotUsed_8c1bc7a0,
+            "glyphIndexes" => $glyphIndexes,
+        ];
+
+        $shouldDrawCharacterContext = [
+            "box" => $box,
+            "var_glyphTexlists_8c1bc790" => $var_glyphTexlists_8c1bc790,
+        ];
+
+        $this->shouldLoadGlyph(
+            ...$shouldLoadGlyphContext,
+            charCode:              0x8281,
+            glyphIndex:            0,
+            tokenIndex:            0,
+            newProcessedCharCount: 1
+        );
+        $this->shouldDrawCharacter(
+            ...$shouldDrawCharacterContext,
+            glyphIndex: 0,
+            x:          13.0,
+            y:          504.0,
+            priority:   42.0
+        );
+
+        // Columns still step by the glyph width without line offsets.
+        $this->shouldLoadGlyph(
+            ...$shouldLoadGlyphContext,
+            charCode:              0x8282,
+            glyphIndex:            1,
+            tokenIndex:            1,
+            newProcessedCharCount: 2
+        );
+        $this->shouldDrawCharacter(
+            ...$shouldDrawCharacterContext,
+            glyphIndex: 1,
+            x:          37.0,
+            y:          504.0,
+            priority:   42.0
+        );
+
+        $this->singleCall('_TxtDrawTextBox_8c0155e0')
+            ->with($box, 2)
+            ->singleShouldReturn(1)
+            ->run();
+    }
+
+    public function test_a_limit_of_all_characters_also_takes_unprocessed_tags()
+    {
+        $this->resolveSymbols();
+
+        $var_glyphSlotUsed_8c1bc7a0 = $this->alloc(0x200 * 2);
+        $this->initUint16Array($var_glyphSlotUsed_8c1bc7a0, array_fill(0, 0x200, 0xffff));
+        $this->initUint32($this->addressOf('_var_glyphSlotUsed_8c1bc7a0'), $var_glyphSlotUsed_8c1bc7a0);
+
+        $var_glyphTexnames_8c1bc78c = $this->alloc(0x200 * 0x0c);
+        $this->initUint32($this->addressOf('_var_glyphTexnames_8c1bc78c'), $var_glyphTexnames_8c1bc78c);
+
+        $var_glyphTexlists_8c1bc790 = $this->alloc(0x200 * 0x8);
+        $this->initUint32($this->addressOf('_var_glyphTexlists_8c1bc790'), $var_glyphTexlists_8c1bc790);
+
+        $this->initUint32($this->addressOf('_var_busFont_8c1ba1c8'), 0xcafe0001);
+        $this->initUint32($this->addressOf('_var_glyphBuffer_8c1bc7a4'), 0xcafe0002);
+
+        [$box, $glyphIndexes] = $this->createTextbox(
+            "\x82\x81<E>",
+            characterCount: 1,
+            tagCount: 1,
+            x: 0,
+            y: 500,
+        );
+
+        $shouldLoadGlyphContext = [
+            "box" => $box,
+            "var_glyphTexnames_8c1bc78c" => $var_glyphTexnames_8c1bc78c,
+            "var_glyphTexlists_8c1bc790" => $var_glyphTexlists_8c1bc790,
+            "var_glyphSlotUsed_8c1bc7a0" => $var_glyphSlotUsed_8c1bc7a0,
+            "glyphIndexes" => $glyphIndexes,
+        ];
+
+        $shouldDrawCharacterContext = [
+            "box" => $box,
+            "var_glyphTexlists_8c1bc790" => $var_glyphTexlists_8c1bc790,
+        ];
+
+        $this->shouldLoadGlyph(
+            ...$shouldLoadGlyphContext,
+            charCode:              0x8281,
+            glyphIndex:            0,
+            tokenIndex:            0,
+            newProcessedCharCount: 1
+        );
+        $this->shouldDrawCharacter(
+            ...$shouldDrawCharacterContext,
+            glyphIndex: 0,
+            x:          0.0,
+            y:          500.0,
+            priority:   42.0
+        );
+
+        // limit == character count: the bound is all characters plus all
+        // tags, not the processed tags plus the limit.
+        $this->shouldWriteWord($glyphIndexes + 1 * 2, 0xfffe);
+        $this->shouldWriteWord($box + 0x1e, 1);
+
+        $this->singleCall('_TxtDrawTextBox_8c0155e0')
+            ->with($box, 1)
+            ->singleShouldReturn(1)
+            ->run();
+    }
+
     protected function shouldLoadGlyph (
         int $charCode,
         int $glyphIndex,
@@ -561,7 +703,7 @@ return new class extends TestCase {
         $var_glyphSlotUsed_8c1bc7a0,
         $glyphIndexes,
     ) {
-        $texInfoLocal = $this->isAsmObject() ? 0xffffa8 : 0xffffac;
+        $texInfoLocal = 0xffffa8;
 
         $this->shouldCall('_unpackGlyph_8c015110')
             ->with(

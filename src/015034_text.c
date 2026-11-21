@@ -579,10 +579,10 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
 
 int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
 {
-    int token_idx = 0;
-    int token_limit = 0;
-    int row = 0;
-    int col = 0;
+    Uint16 token_idx;
+    Uint16 token_limit;
+    Uint16 row = 0;
+    Uint16 col = 0;
 #ifdef GAME_LANG_EN
     /* col is a pixel pen in English, advanced by walking the source text
      * one character at a time. */
@@ -593,28 +593,25 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
         return 0;
     }
 
-    if (box->character_count_0x20 >= limit) {
-        token_limit = box->processed_tag_count_0x1e + limit;
-    } else {
+    if (limit >= box->character_count_0x20) {
         token_limit = box->character_count_0x20 + box->tag_count_0x22;
+    } else {
+        token_limit = box->processed_tag_count_0x1e + limit;
     }
 
     for (token_idx = 0; token_idx < token_limit; token_idx++) {
         // Load glyph if not already loaded
         if (
-            box->processed_char_count_0x1c + box->processed_tag_count_0x1e <=
-            token_idx
+            token_idx >=
+            box->processed_char_count_0x1c + box->processed_tag_count_0x1e
         ) {
-            char *currentChar;
-            unsigned nextChar;
-
-            currentChar = box->text_0x38
-                + box->processed_tag_count_0x1e * TEXT_TAG_BYTES
-                + box->processed_char_count_0x1c * TEXT_CHAR_BYTES;
+            char *currentChar = box->text_0x38
+                + box->processed_char_count_0x1c * TEXT_CHAR_BYTES
+                + box->processed_tag_count_0x1e * TEXT_TAG_BYTES;
 
             if (*currentChar == '<') {
-                nextChar = currentChar[1];
-                switch (nextChar) {
+                currentChar++;
+                switch (*currentChar) {
                     case 'E':
                         box->tokens_0x2c[token_idx] = 0xFFFE;
                         break;
@@ -635,27 +632,38 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
                         box->palette_0x24[2] = ARGB1555(1, 25, 15, 15);
                         box->palette_0x24[3] = ARGB1555(1, 31, 16, 16);
                         break;
+                    case 'G':
+                        break;
+                    case 'B':
+                        break;
                 }
 
                 box->processed_tag_count_0x1e++;
             } else {
-                int glyphIndex = 0;
+                Uint16 glyphIndex;
 
-                while (glyphIndex < GLYPH_COUNT) {
+                for (glyphIndex = 0; glyphIndex < GLYPH_COUNT; glyphIndex++) {
                     if (var_glyphSlotUsed_8c1bc7a0[glyphIndex] == 0xffff) {
                         NJS_TEXINFO texInfo;
+                        char code[2];
 
-                        unpackGlyph_8c015110(
 #ifdef GAME_LANG_EN
+                        unpackGlyph_8c015110(
                             TEXT_GLYPH_CODE(*currentChar),
-#else
-                            ((*currentChar & 0xFF) << 8)
-                                | (currentChar[1] & 0xFF),
-#endif
                             box->palette_0x24,
                             var_busFont_8c1ba1c8,
                             var_glyphBuffer_8c1bc7a4
                         );
+#else
+                        code[0] = *currentChar++;
+                        code[1] = *currentChar;
+                        unpackGlyph_8c015110(
+                            ((Uint8) code[0] << 8) | (Uint8) code[1],
+                            box->palette_0x24,
+                            var_busFont_8c1ba1c8,
+                            var_glyphBuffer_8c1bc7a4
+                        );
+#endif
 
                         njSetTextureInfo(
                             &texInfo,
@@ -681,8 +689,6 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
                         box->processed_char_count_0x1c++;
                         break;
                     }
-
-                    glyphIndex++;
                 }
 
                 /* No free slot. */
@@ -701,13 +707,13 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
                 row++;
             }
 #else
-            if ((col + 1) * GLYPH_WIDTH > box->width_0x0c) {
+            if (box->width_0x0c < (col + 1) * GLYPH_WIDTH) {
                 col = 0;
                 row++;
             }
 #endif
 
-            if ((row + 1) * GLYPH_HEIGHT <= box->height_0x10) {
+            if (box->height_0x10 >= (row + 1) * GLYPH_HEIGHT) {
                 if (box->enable_offset_0x30 == -1) {
 #ifdef GAME_LANG_EN
                     /* col is a pixel pen; subtract the glyph's bearing so its
@@ -717,32 +723,42 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
                     int y = row * GLYPH_HEIGHT + box->y_0x04 + box->y2_0x18;
 
                     x += box->line_offsets_0x34[row];
+                    SpriteDraw_8c014f54(
+                        x,
+                        y,
+                        box->priority_0x08,
+                        &var_fontResourceGroup_8c1bc794,
+                        2000
+                    );
 #else
-                    int x = col * GLYPH_WIDTH + box->x_0x00 + box->x2_0x14;
-                    int y = row * GLYPH_HEIGHT + box->y_0x04 + box->y2_0x18;
-
-                    x += box->line_offsets_0x34[row] * GLYPH_WIDTH;
+                    SpriteDraw_8c014f54(
+                        box->x_0x00 + box->line_offsets_0x34[row] * GLYPH_WIDTH
+                            + col * GLYPH_WIDTH + box->x2_0x14,
+                        row * GLYPH_HEIGHT + box->y_0x04 + box->y2_0x18,
+                        box->priority_0x08,
+                        &var_fontResourceGroup_8c1bc794,
+                        2000
+                    );
 #endif
-
-                    SpriteDraw_8c014f54(
-                        x,
-                        y,
-                        box->priority_0x08,
-                        &var_fontResourceGroup_8c1bc794,
-                        2000
-                    );
                 } else {
-                    int x = col + box->x_0x00 + box->x2_0x14;
-                    int y = row + box->y_0x04 + box->y2_0x18;
+#ifdef GAME_LANG_EN
                     SpriteDraw_8c014f54(
-                        x,
-                        y,
+                        col + box->x_0x00 + box->x2_0x14,
+                        row + box->y_0x04 + box->y2_0x18,
                         box->priority_0x08,
                         &var_fontResourceGroup_8c1bc794,
                         2000
                     );
+#else
+                    SpriteDraw_8c014f54(
+                        col * GLYPH_WIDTH + box->x_0x00 + box->x2_0x14,
+                        row * GLYPH_HEIGHT + box->y_0x04 + box->y2_0x18,
+                        box->priority_0x08,
+                        &var_fontResourceGroup_8c1bc794,
+                        2000
+                    );
+#endif
                 }
-
             }
 
 #ifdef GAME_LANG_EN
@@ -754,7 +770,7 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
         // Line break
         else if (box->tokens_0x2c[token_idx] == 0xfffe) {
             col = 0;
-            row += 1;
+            row++;
         }
 
 #ifdef GAME_LANG_EN
