@@ -429,78 +429,53 @@ STATIC void handleCourseMenuInput_8c017126()
 
 int CourseMenuBuildCourseUnlockList_8c0172dc()
 {
-    int i = 0;
+    int i;
     int j = 0;
-    for (; i < 9; i++) {
+
+    for (i = 0; i < 9; i++) {
         if (var_progress_8c1ba1cc.courses_0x44[i].unlocked_0x00)
             continue;
 
         switch (i) {
             case 0:
-                continue;
-
-            case 1:
-                if (
-                    var_progress_8c1ba1cc.days_0x00 < 8 ||
-                    var_progress_8c1ba1cc.exp_0x90 < 4000
-                )
-                    continue;
-                break;
-
-            case 2:
-                if (
-                    var_progress_8c1ba1cc.days_0x00 < 9 ||
-                    var_progress_8c1ba1cc.exp_0x90 < 5500
-                )
-                    continue;
-                break;
-
-            case 3:
-                if (
-                    var_progress_8c1ba1cc.days_0x00 < 5 ||
-                    var_progress_8c1ba1cc.exp_0x90 < 2000
-                )
-                    continue;
-                break;
-
-            case 4:
-                if (
-                    var_progress_8c1ba1cc.days_0x00 < 11 ||
-                    var_progress_8c1ba1cc.exp_0x90 < 8000
-                )
-                    continue;
-                break;
-
-            case 5:
-                if (
-                    var_progress_8c1ba1cc.days_0x00 < 13 ||
-                    var_progress_8c1ba1cc.exp_0x90 < 12000
-                )
-                    continue;
-                break;
-
             case 6:
-                continue;
-
-            case 7:
-                if (
-                    var_progress_8c1ba1cc.days_0x00 < 3 ||
-                    var_progress_8c1ba1cc.exp_0x90 < 500
-                )
-                    continue;
                 break;
-
+            case 1:
+                if (var_progress_8c1ba1cc.days_0x00 >= 8 && var_progress_8c1ba1cc.exp_0x90 >= 4000) {
+                    var_coursesToUnlock_8c225fd4[j++] = i;
+                }
+                break;
+            case 2:
+                if (var_progress_8c1ba1cc.days_0x00 >= 9 && var_progress_8c1ba1cc.exp_0x90 >= 5500) {
+                    var_coursesToUnlock_8c225fd4[j++] = i;
+                }
+                break;
+            case 3:
+                if (var_progress_8c1ba1cc.days_0x00 >= 5 && var_progress_8c1ba1cc.exp_0x90 >= 2000) {
+                    var_coursesToUnlock_8c225fd4[j++] = i;
+                }
+                break;
+            case 4:
+                if (var_progress_8c1ba1cc.days_0x00 >= 11 && var_progress_8c1ba1cc.exp_0x90 >= 8000) {
+                    var_coursesToUnlock_8c225fd4[j++] = i;
+                }
+                break;
+            case 5:
+                if (var_progress_8c1ba1cc.days_0x00 >= 13 && var_progress_8c1ba1cc.exp_0x90 >= 12000) {
+                    var_coursesToUnlock_8c225fd4[j++] = i;
+                }
+                break;
+            case 7:
+                if (var_progress_8c1ba1cc.days_0x00 >= 3 && var_progress_8c1ba1cc.exp_0x90 >= 500) {
+                    var_coursesToUnlock_8c225fd4[j++] = i;
+                }
+                break;
             case 8:
-                if (
-                    var_progress_8c1ba1cc.days_0x00 < 6 ||
-                    var_progress_8c1ba1cc.exp_0x90 < 3000
-                )
-                    continue;
+                if (var_progress_8c1ba1cc.days_0x00 >= 6 && var_progress_8c1ba1cc.exp_0x90 >= 3000) {
+                    var_coursesToUnlock_8c225fd4[j++] = i;
+                }
                 break;
         }
-
-        var_coursesToUnlock_8c225fd4[j] = i;
-        j++;
     }
 
     var_coursesToUnlock_8c225fd4[j] = -1;
