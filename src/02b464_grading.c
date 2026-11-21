@@ -328,24 +328,23 @@ STATIC void armCooldowns_8c02b578(int type) {
     switch (type) {
     case 1:
         var_cooldownCollision_8c228690 = 0x96;
+        var_runState_8c2285c4.field_0x38[0] = 0;
         break;
     case 2:
         var_cooldownOffCourse_8c228694 = 0xd2;
+        var_runState_8c2285c4.field_0x38[0] = 0;
         break;
     case 3:
         var_cooldownSignal_8c228698 = 0x96;
+        var_runState_8c2285c4.field_0x38[0] = 0;
         break;
     case 4:
         var_cooldownLane_8c22869c = 0xd2;
-        return;
+        break;
     case 5:
         var_cooldownIntersection_8c2286a0 = 0xd2;
-        return;
-    default:
-        return;
+        break;
     }
-
-    var_runState_8c2285c4.field_0x38[0] = 0;
 }
 
 STATIC void handleBump_8c02b6d4(void) {
