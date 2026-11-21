@@ -87,19 +87,16 @@ STATIC void writeDecimalDigits_8c01b1c0(char *dst, int value)
     char *p;
     int count;
 
-    p = &buf[7];
     count = 0;
+    p = &buf[7];
     do {
-        *p = (char)(value % 10) + '0';
-        p--;
+        *p-- = (char)(value % 10) + '0';
         count++;
         value /= 10;
     } while (value != 0);
 
     for (; count > 0; count--) {
-        p++;
-        *dst = *p;
-        dst++;
+        *dst++ = *++p;
     }
 }
 
@@ -129,8 +126,8 @@ void SystemMenuWriteToVmu_8c01b26c(void)
     updateVmsComment_8c01b206();
 
     memset(&var_backupFileHeader_8c1ba2e4, 0, 0x60);
-    /* lands in vms_comment[18]; its last two bytes stay zeroed */
-    njMemCopy(&var_backupFileHeader_8c1ba2e4, var_vmsComment_8c226098, 0x10);
+    /* vms_comment is 18 bytes; its last two stay zeroed */
+    njMemCopy(var_backupFileHeader_8c1ba2e4.vms_comment, var_vmsComment_8c226098, 0x10);
     /* "Tokyo Bus Guide data" */
     strcpy(var_backupFileHeader_8c1ba2e4.btr_comment, STR_TITLE_DATA);
     njMemCopy(var_backupFileHeader_8c1ba2e4.game_name, init_bupGameName_8c04410c, 0x10);
