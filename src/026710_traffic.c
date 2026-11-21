@@ -454,14 +454,12 @@ float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *oth
 void TrafficBlinkTurnSignal_8c026f7e(TrafficEntry *entry)
 {
     TrafficEntry *e = entry;
-    Uint32 counter = e->blinkCounter_0x260;
 
-    e->blinkCounter_0x260 = counter + 1;
-    if ((counter & 0x10) == 0) {
+    if ((e->blinkCounter_0x260++ & 0x10) == 0) {
         if (e->laneChangeDir_0x47c == 0) {
-            e->blinker_0x080 = e->blinker_0x080 | 2;
+            e->blinker_0x080 |= 2;
         } else {
-            e->blinker_0x080 = e->blinker_0x080 | 4;
+            e->blinker_0x080 |= 4;
         }
     }
 }
@@ -469,9 +467,8 @@ void TrafficBlinkTurnSignal_8c026f7e(TrafficEntry *entry)
 /* Distance to the end of the current path block. */
 float TrafficRemainingPathDistance_8c026fb0(TrafficEntry *entry)
 {
-    TrafficEntry *e = entry;
-    PathRecord *seg = e->pathRecord_0x2b8;
-    float remaining = -e->pathDistance_0x2bc;
+    PathRecord *seg = entry->pathRecord_0x2b8;
+    float remaining = -entry->pathDistance_0x2bc;
 
     do {
         remaining += seg->length_0x00;
