@@ -138,7 +138,7 @@ typedef struct {
     float lineSegmentRemaining_0x2bc;
     float lineSegmentProgress_0x2c0;
     float laneOffset_0x2c4;
-    int groundProbeFn_0x2c8;
+    GroundProbeFn groundProbeFn_0x2c8;
     int junctionQueryFnCpu_0x2cc;
     int junctionQueryFnRoute_0x2d0;
     int busAheadFlag_0x2d4;

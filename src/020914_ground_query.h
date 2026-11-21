@@ -40,6 +40,8 @@ typedef struct {
     int count_0x0c;         /* vertex count; 0 = no polygon under the point */
 } GroundQueryResult;
 
+typedef void (*GroundProbeFn)(GroundQueryResult *out, float x, float y, float z);
+
 /* Searches var_activeGroundGrid_8c2264d4; y is unused. */
 void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, float z);
 

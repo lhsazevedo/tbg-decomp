@@ -15,21 +15,13 @@
 #include "02b464_grading.h"
 
 /* ====================
- * Type Declarations
- * ====================
- */
-
-/* groundProbeFn_0x2c8's real signature. */
-typedef void (*GroundQueryFn)(GroundQueryResult *out, float x, float y, float z);
-
-/* ====================
  * Functions
  * ====================
  */
 
 void BusDriveSampleGround_8c023938(void)
 {
-    GroundQueryFn query = (GroundQueryFn)var_busState_8c1bb9d0.groundProbeFn_0x2c8;
+    GroundProbeFn query = var_busState_8c1bb9d0.groundProbeFn_0x2c8;
     NJS_POINT3 *hist = var_busState_8c1bb9d0.posHistory_0x100;
     GroundQueryResult *gs = var_busState_8c1bb9d0.groundSamples_0x190;
     float origX = var_busState_8c1bb9d0.posX_0x0f4;

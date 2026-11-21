@@ -6,8 +6,6 @@
 
 #include "020914_ground_query.h" /* GroundQueryResult */
 
-typedef void (*GroundProbeFn)(GroundQueryResult *out, float x, float y, float z);
-
 typedef void *(*JunctionQueryFn)(void *out, float x, float y, float z);
 
 /* One straight piece of a path block; a block is a run of these ended by

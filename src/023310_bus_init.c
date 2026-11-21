@@ -204,11 +204,11 @@ void BusInitStart_8c023610(void)
 
     /* Wangan segment 10 overlaps an elevated road. */
     if (var_route_8c18ad1c == ROUTE_WANGAN && var_currentSegment_8c228708 == 10) {
-        var_busState_8c1bb9d0.groundProbeFn_0x2c8 = (int)GroundProbeFindPolygonAtHeight_8c020fe4;
+        var_busState_8c1bb9d0.groundProbeFn_0x2c8 = GroundProbeFindPolygonAtHeight_8c020fe4;
         var_busState_8c1bb9d0.junctionQueryFnCpu_0x2cc = (int)AttrQueryFindConvexPolygonAtHeight_8c02eab4;
         var_busState_8c1bb9d0.junctionQueryFnRoute_0x2d0 = (int)AttrQueryFindPolygonAtHeight_8c02ec50;
     } else {
-        var_busState_8c1bb9d0.groundProbeFn_0x2c8 = (int)GroundQueryFindPolygon_8c020914;
+        var_busState_8c1bb9d0.groundProbeFn_0x2c8 = GroundQueryFindPolygon_8c020914;
         var_busState_8c1bb9d0.junctionQueryFnCpu_0x2cc = (int)AttrQueryFindConvexPolygon_8c02e51c;
         var_busState_8c1bb9d0.junctionQueryFnRoute_0x2d0 = (int)AttrQueryFindPolygon_8c02e69c;
     }
