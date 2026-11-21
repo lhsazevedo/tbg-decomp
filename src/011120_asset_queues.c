@@ -3,7 +3,7 @@
 #include <shinobi.h>
 #include "011120_asset_queues.h"
 #include "01bb48_vm_game.h"
-#include "includes.h" /* STATIC */
+#include "includes.h" /* STATIC, NM_STATIC */
 #include "serial_debug.h"
 #include "014a9c_tasks.h"
 #include "235ca0_nj_buffers.h"
@@ -1034,7 +1034,7 @@ void AsqReleaseAndFreeTexlist_8c011e3c(NJS_TEXLIST *texlist) {
 }
 
 /* Unused. */
-STATIC void asqFreeTexlist_8c011e60(NJS_TEXLIST *texlist) {
+NM_STATIC void asqFreeTexlist_8c011e60(NJS_TEXLIST *texlist) {
     syFree(texlist->textures[0].filename);
     syFree(texlist->textures);
     syFree(texlist);
