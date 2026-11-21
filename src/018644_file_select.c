@@ -634,13 +634,13 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
         return;
 
     case FILE_SELECT_STATE_CANCEL_FADE_OUT:
-        if (var_isFading_8c226568 != 0) {
-            drawFileSelect_8c018d46();
-            break;
+        if (var_isFading_8c226568 == 0) {
+            FileSelectFreeBuffers_8c0187d0();
+            VmSelectEnter_8c019e44(task);
+            return;
         }
-        FileSelectFreeBuffers_8c0187d0();
-        VmSelectEnter_8c019e44(task);
-        return;
+        drawFileSelect_8c018d46();
+        break;
 
     case FILE_SELECT_STATE_UNMOUNT_TO_VM:
         if (var_vmMountBusy_8c22606c != 0) {
