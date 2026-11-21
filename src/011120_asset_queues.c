@@ -449,15 +449,11 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
     switch (task->phase_0x08)
     {
         case 0:
-            while (1)
-            {
-                if (qnj >= var_njQueueRear_8c157aa0) {
-                    break;
-                }
-
+        next:
+            if (qnj < var_njQueueRear_8c157aa0) {
                 if (qnj->loaded_0x10 != 0) {
                     qnj++;
-                    continue;
+                    goto next;
                 }
 
                 if (*qnj->basedir != 0) {
@@ -472,7 +468,8 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                         syFree(var_queueBuffer_8c157a84);
                     }
                     var_loadRetryNeeded_8c157a88 = 1;
-                    task->queuedNj_0x18 = ++qnj;
+                    qnj++;
+                    task->queuedNj_0x18 = qnj;
                     task->phase_0x08 = 0;
                     return;
                 }
@@ -482,7 +479,8 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                         syFree(var_queueBuffer_8c157a84);
                     }
                     var_loadRetryNeeded_8c157a88 = 1;
-                    task->queuedNj_0x18 = ++qnj;
+                    qnj++;
+                    task->queuedNj_0x18 = qnj;
                     task->phase_0x08 = 0;
                     return;
                 }
@@ -508,7 +506,8 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                     if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
                         syFree(var_queueBuffer_8c157a84);
                     }
-                    task->queuedNj_0x18 = ++qnj;
+                    qnj++;
+                    task->queuedNj_0x18 = qnj;
                     task->phase_0x08 = 0;
                     return;
                 }
@@ -517,7 +516,8 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                     syFree(var_queueBuffer_8c157a84);
                 }
                 var_loadRetryNeeded_8c157a88 = 1;
-                task->queuedNj_0x18 = ++qnj;
+                qnj++;
+                task->queuedNj_0x18 = qnj;
                 task->phase_0x08 = 0;
                 return;
             }
@@ -526,6 +526,7 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                 task->queuedNj_0x18 = var_njQueue_8c157a9c;
                 var_loadRetryNeeded_8c157a88 = 0;
                 var_queueBaseDir_8c157a80 = init_dataEmpty_8c03be7c;
+                return;
             } else {
                 var_njQueueIsIdle_8c157aa8 = 1;
                 TaskUninstall_8c014b66((Task*) task);
@@ -539,11 +540,11 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                     gdFsClose(task->gdfs_0x0c);
                     qnj->loaded_0x10 = 1;
 
-                    if (qnj->dest_0x08) {
+                    if (qnj->dest_0x08 != 0) {
                         *qnj->dest_0x08 = njReadBinary(var_queueBuffer_8c157a84, &fpos, &rtype);
                     }
 
-                    if (qnj->dest_0x0c) {
+                    if (qnj->dest_0x0c != 0) {
                         *qnj->dest_0x0c = njReadBinary(var_queueBuffer_8c157a84, &fpos, &rtype);
                     }
 
@@ -551,7 +552,8 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                         syFree(var_queueBuffer_8c157a84);
                     }
 
-                    task->queuedNj_0x18 = ++qnj;
+                    qnj++;
+                    task->queuedNj_0x18 = qnj;
                     task->phase_0x08 = 0;
 
                     break;
@@ -577,7 +579,8 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                     }
 
                     var_loadRetryNeeded_8c157a88 = 1;
-                    task->queuedNj_0x18 = ++qnj;
+                    qnj++;
+                    task->queuedNj_0x18 = qnj;
                     task->phase_0x08 = 0;
                     break;
                 }
