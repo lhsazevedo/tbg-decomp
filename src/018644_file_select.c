@@ -398,10 +398,8 @@ STATIC void drawFileCard_8c018b4c(float x, int kind)
     drawNumber_8c018aa2(x + 77.0, 244.0, var_saveBufCursor_8c225fe0->progress.profileUnlockedCount_0x8c);
     drawNumber_8c018aa2(x + 77.0, 264.0, var_saveBufCursor_8c225fe0->progress.exp_0x90);
 
-    y = 279.0;
-    while (y <= 303.0) {
-        xoff = 13.0;
-        do {
+    for (y = 279.0; y <= 303.0; y += 24.0) {
+        for (xoff = 13.0; xoff <= 109.0; xoff += 24.0) {
             if (cnt3-- != 0) {
                 SpriteDraw_8c014f54(x + xoff, y, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x23);
             } else if (cnt2-- != 0) {
@@ -412,9 +410,7 @@ STATIC void drawFileCard_8c018b4c(float x, int kind)
                 y = 65536.0;
                 break;
             }
-            xoff += 24.0;
-        } while (xoff <= 109.0);
-        y += 24.0;
+        }
     }
 
     SpriteDraw_8c014f54(x, 0.0, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x12);
