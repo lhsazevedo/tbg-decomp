@@ -371,6 +371,44 @@ void TrafficRelocatePlacementTable_8c026da4(void *handle)
     }
 }
 
+/* Sets var_trafficSignalFrames_8c227e24[id] to 1 for every signal id an
+ * opcode-5 wait in the current segment's placement scripts names, 0 for the
+ * rest; all ids up to maxId when the segment lists no scene object types. */
+void TrafficMarkSignalIdsInUse_8c026dcc(int maxId)
+{
+    CourseSegment *seg;
+    Uint8 *typeIds;
+    void **table;
+    TrafficPlacement *rec;
+    Uint16 *ip;
+    int i;
+
+    seg = StopGetSegment_8c02cd6a(var_currentSegment_8c228708);
+    typeIds = seg->sceneObjectTypeIds_0x14;
+
+    if (typeIds == NULL) {
+        for (i = 0; i <= maxId; i++) {
+            var_trafficSignalFrames_8c227e24[i] = 1;
+        }
+        return;
+    }
+
+    for (i = 0; i < maxId; i++) {
+        var_trafficSignalFrames_8c227e24[i] = 0;
+    }
+
+    table = (void **)var_currentCourse_8c1bb868.macCpu1_0x24;
+    for (; *typeIds != 0xff; typeIds++) {
+        for (rec = (TrafficPlacement *)table[*typeIds]; rec->script_0x04 != NULL; rec++) {
+            for (ip = rec->script_0x04; *ip != 9; ip += init_scriptOpWords_8c0460bc[*ip]) {
+                if (*ip == 5) {
+                    var_trafficSignalFrames_8c227e24[ip[1]] = 1;
+                }
+            }
+        }
+    }
+}
+
 /* Walks the TrafficPathScanNext_8c02f212 hits from `other` and returns the
  * speed `entry` may drive at without hitting one ahead of it (9999.0f = no
  * limit). Hits behind `entry` get their followSpeedCap_0x418 set instead.
@@ -415,44 +453,6 @@ float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *oth
     }
 
     return result;
-}
-
-/* Sets var_trafficSignalFrames_8c227e24[id] to 1 for every signal id an
- * opcode-5 wait in the current segment's placement scripts names, 0 for the
- * rest; all ids up to maxId when the segment lists no scene object types. */
-void TrafficMarkSignalIdsInUse_8c026dcc(int maxId)
-{
-    CourseSegment *seg;
-    Uint8 *typeIds;
-    void **table;
-    TrafficPlacement *rec;
-    Uint16 *ip;
-    int i;
-
-    seg = StopGetSegment_8c02cd6a(var_currentSegment_8c228708);
-    typeIds = seg->sceneObjectTypeIds_0x14;
-
-    if (typeIds == NULL) {
-        for (i = 0; i <= maxId; i++) {
-            var_trafficSignalFrames_8c227e24[i] = 1;
-        }
-        return;
-    }
-
-    for (i = 0; i < maxId; i++) {
-        var_trafficSignalFrames_8c227e24[i] = 0;
-    }
-
-    table = (void **)var_currentCourse_8c1bb868.macCpu1_0x24;
-    for (; *typeIds != 0xff; typeIds++) {
-        for (rec = (TrafficPlacement *)table[*typeIds]; rec->script_0x04 != NULL; rec++) {
-            for (ip = rec->script_0x04; *ip != 9; ip += init_scriptOpWords_8c0460bc[*ip]) {
-                if (*ip == 5) {
-                    var_trafficSignalFrames_8c227e24[ip[1]] = 1;
-                }
-            }
-        }
-    }
 }
 
 void TrafficBlinkTurnSignal_8c026f7e(TrafficEntry *entry)
