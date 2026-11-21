@@ -1270,18 +1270,11 @@ STATIC void courseMenuConfirmInit_8c0184cc(Task *task)
 
 void CourseMenuRequestCommonResources_8c01852c(void)
 {
-    AsqRequestDat_8c011182(
-        "\\SYSTEM",
-        "common_parts.dat",
-        &var_menuState_8c1bc7a8.resourceGroupA_0x00.tanim_0x04
-    );
-    AsqRequestDat_8c011182(
-        "\\SYSTEM",
-        "common.dat",
-        &var_menuState_8c1bc7a8.resourceGroupA_0x00.contents_0x08
-    );
-    AsqRequestPvm_8c011ac0("\\SYSTEM", "common.pvm", &var_menuState_8c1bc7a8, 1, 0);
-    return;
+    ResourceGroup *res_group = &var_menuState_8c1bc7a8.resourceGroupA_0x00;
+
+    AsqRequestDat_8c011182("\\SYSTEM", "common_parts.dat", &res_group->tanim_0x04);
+    AsqRequestDat_8c011182("\\SYSTEM", "common.dat", &res_group->contents_0x08);
+    AsqRequestPvm_8c011ac0("\\SYSTEM", "common.pvm", res_group, 1, 0);
 }
 
 int CourseMenuRequestSysResgrp_8c018568(ResourceGroup *res_group, ResourceGroupInfo *res_group_info)
