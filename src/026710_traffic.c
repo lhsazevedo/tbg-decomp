@@ -179,8 +179,8 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     v->blinker_0x080 = 0;
 
     if (var_timeOfDay_8c18ad20 != TIME_OF_DAY_NIGHT || *e->scriptBase_0x2f8 != 10 ||
-        (junction = AttrQueryFindConvexPolygon_8c02e51c(&e->junctionSlot_0x404, v->posX_0xf4,
-                                                        v->posY_0xf8, v->posZ_0xfc)) == NULL ||
+        !(junction = AttrQueryFindConvexPolygon_8c02e51c(&e->junctionSlot_0x404, v->posX_0xf4,
+                                                         v->posY_0xf8, v->posZ_0xfc)) ||
         *++junction == 0) {
         v->easyLightIntensity0_0x0d8 = var_sceneParams_8c18ad24->rec0_0x0c[2][0];
         v->easyLightIntensity1_0x0dc = var_sceneParams_8c18ad24->rec0_0x0c[2][1];
