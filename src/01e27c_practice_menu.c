@@ -467,14 +467,11 @@ STATIC void enterGuide_8c01e920(Task *task)
         RouteSetLatch_8c014330();
         AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
         var_menuState_8c1bc7a8.state_0x18 = GUIDE_STATE_INIT;
-        return;
+    } else {
+        AsqFreeQueues_8c011f7e();
+        var_menuState_8c1bc7a8.state_0x18 = GUIDE_STATE_FADE_IN;
+        RenderStartFadeIn_8c022a9c(10);
     }
-
-    AsqFreeQueues_8c011f7e();
-    var_menuState_8c1bc7a8.state_0x18 = GUIDE_STATE_FADE_IN;
-    RenderStartFadeIn_8c022a9c(10);
-    // Unreachable: compiled as a tail call, never returns here.
-    // coverage:ignore-next-line
 }
 
 STATIC void buildDialogQueue_8c01e992(void)
@@ -794,13 +791,14 @@ void PracticeMenuEnter_8c01f114(Task *task)
     if (CourseMenuRequestSysResgrp_8c018568(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, &init_practice01ResourceGroup_8c044274)) {
         RouteSetLatch_8c014330();
         AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
-        var_menuState_8c1bc7a8.state_0x18 = LESSON_STATE_INIT;
+    } else {
+        AsqFreeQueues_8c011f7e();
+        var_menuState_8c1bc7a8.state_0x18 = LESSON_STATE_DIALOG_FADE_IN;
+        RenderStartFadeIn_8c022a9c(10);
         return;
     }
 
-    AsqFreeQueues_8c011f7e();
-    var_menuState_8c1bc7a8.state_0x18 = LESSON_STATE_DIALOG_FADE_IN;
-    RenderStartFadeIn_8c022a9c(10);
+    var_menuState_8c1bc7a8.state_0x18 = LESSON_STATE_INIT;
 }
 
 /* Re-entry after a practice drive: records a new best score and installs the
