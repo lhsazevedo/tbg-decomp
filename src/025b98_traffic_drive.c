@@ -243,7 +243,6 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 float limit;
                 float obstacleLimit = 9999.0f;
                 float stopLimit = 9999.0f;
-                Sint32 coastDown = 0;
 
                 if (stopFlag == 0) {
                     e->stopLimitActive_0x428 = 0;
@@ -278,24 +277,35 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 }
 
                 if (obstacleLimit == 9999.0f && stopLimit == 9999.0f) {
-                    coastDown = 1;
-                } else if (stopLimit <= obstacleLimit) {
+                    if (limit < speed) {
+                        limit = speed - 0.003f;
+                        if (limit < 0.0f) {
+                            limit = 0.0f;
+                        }
+                    }
+                } else if (obstacleLimit < stopLimit) {
+                    if (obstacleLimit < limit) {
+                        limit = obstacleLimit;
+                        e->obstacleLimitActive_0x424 = 1;
+                    } else {
+                        if (limit < speed) {
+                            limit = speed - 0.003f;
+                            if (limit < 0.0f) {
+                                limit = 0.0f;
+                            }
+                        }
+                    }
+                } else {
                     if (stopLimit < limit) {
                         limit = stopLimit;
                         e->stopLimitActive_0x428 = 1;
                     } else {
-                        coastDown = 1;
-                    }
-                } else if (limit <= obstacleLimit) {
-                    coastDown = 1;
-                } else {
-                    limit = obstacleLimit;
-                    e->obstacleLimitActive_0x424 = 1;
-                }
-                if (coastDown != 0 && limit < speed) {
-                    limit = speed - 0.003f;
-                    if (limit < 0.0f) {
-                        limit = 0.0f;
+                        if (limit < speed) {
+                            limit = speed - 0.003f;
+                            if (limit < 0.0f) {
+                                limit = 0.0f;
+                            }
+                        }
                     }
                 }
 
