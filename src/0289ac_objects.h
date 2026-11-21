@@ -4,8 +4,16 @@
 
 #include <shinobi.h>
 
+#include "014a9c_tasks.h"
+
+typedef struct {
+    int active_0x00;
+    int wanted_0x04;   /* in the active preset; a group no longer wanted tears itself down */
+    Task *list_0x08;
+} PedGroupEntry;
+
 extern int var_activePedPreset_8c22822c;
-extern void* var_pedGroups_8c228230;
+extern PedGroupEntry *var_pedGroups_8c228230;
 extern int var_pedGroupCount_8c228234; /* -1 when not loaded */
 
 void ObjectsInstallPedestrianGroups_8c0296d6(void);

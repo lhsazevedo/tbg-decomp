@@ -78,12 +78,6 @@ typedef struct {
 } DirCacheEntry;
 
 typedef struct {
-    int active_0x00;
-    int wanted_0x04;   /* in the active preset; a group no longer wanted tears itself down */
-    Task *list_0x08;
-} PedGroupEntry;
-
-typedef struct {
     Uint16 nKindId_0x00; /* list terminator: 0xffff */
     Uint8 nKind_0x02;
     Uint8 nReverse_0x03;
@@ -182,12 +176,12 @@ typedef struct RowTaskState {
  */
 
 int var_activePedPreset_8c22822c;
-void* var_pedGroups_8c228230;
+PedGroupEntry *var_pedGroups_8c228230;
 int var_pedGroupCount_8c228234;
-STATIC void* var_pedPaths_8c228238;     /* PedPathInfo[], one per group */
-STATIC void* var_pedGroupDefs_8c22823c; /* PedGroupDef[] */
+STATIC PedPathInfo *var_pedPaths_8c228238; /* one per group */
+STATIC PedGroupDef *var_pedGroupDefs_8c22823c;
 /* Indexed by var_activePedPreset_8c22822c: -1 terminated lists of group ids. */
-STATIC void* var_pedGroupLists_8c228240;
+STATIC int **var_pedGroupLists_8c228240;
 /* Node pairs bounding the crosswalk segments the bus straddles this frame. */
 STATIC int* var_blockedCrosswalksEnd_8c228244;
 STATIC int var_blockedCrosswalks_8c228248[8];
@@ -777,7 +771,7 @@ STATIC Bool advancePedPathPos_8c0289ac(PedestrianState *ped)
  * direction of travel. */
 STATIC void drawPedestriansMirror_8c028a38(int arg0)
 {
-    PedGroupEntry *groups = (PedGroupEntry *)var_pedGroups_8c228230;
+    PedGroupEntry *groups = var_pedGroups_8c228230;
     int pageListIndex;
     Task *slot;
     PedestrianState *ped;
@@ -834,7 +828,7 @@ STATIC void drawPedestriansMirror_8c028a38(int arg0)
  * and its path node's, cached per node for the frame. */
 STATIC void drawPedestrians_8c028b74(int arg0)
 {
-    PedGroupEntry *groups = (PedGroupEntry *)var_pedGroups_8c228230;
+    PedGroupEntry *groups = var_pedGroups_8c228230;
     DirCacheEntry *cache = (DirCacheEntry *)syMalloc(DIR_CACHE_CAPACITY * sizeof(DirCacheEntry));
     DirCacheEntry *cacheEnd = cache;
     DirCacheEntry *found;
@@ -932,19 +926,23 @@ STATIC void drawPedestrians_8c028b74(int arg0)
 /* macHumM0: 0-terminated offsets, made absolute in place. */
 void ObjectsRelocatePedGroupLists_8c028dd0(void *handle)
 {
+    int base = (int)handle;
     int *entry = handle;
+
     while (*entry != 0) {
-        *entry += (int)handle;
+        *entry += base;
         entry++;
     }
 }
 /* macHumG0: makes each PedGroupDef's specs_0x08 offset absolute. */
 void ObjectsRelocatePedGroupDefs_8c028de8(void *handle)
 {
-    int *entry = handle;
-    while (entry[0] != -1) {
-        entry[2] += (int)handle;
-        entry += 3;
+    int base = (int)handle;
+    PedGroupDef *def = handle;
+
+    while (def->id_0x00 != -1) {
+        def->specs_0x08 = (PedGroupSpawnSpec *)((int)def->specs_0x08 + base);
+        def++;
     }
 }
 STATIC void pedestrianTask_8c028e00(Task *task, PedestrianState *ped)
@@ -1059,7 +1057,7 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
     int pushFailed;
 
     pageListIndex = task->pageListIndex_0x08;
-    group = &((PedGroupEntry *)var_pedGroups_8c228230)[pageListIndex];
+    group = &var_pedGroups_8c228230[pageListIndex];
 
     if (group->wanted_0x04 == 0) {
         group->active_0x00 = 0;
@@ -1071,7 +1069,7 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
 
     spec = task->spec_0x1c;
     if (spec->nKindId_0x00 != 0xffff) {
-        path = &((PedPathInfo *)var_pedPaths_8c228238)[pageListIndex];
+        path = &var_pedPaths_8c228238[pageListIndex];
 
         if (spec->flX_0x04 == 0.0f || spec->flX_0x04 <= path->flLength_0x08) {
             /* Faithful to the original: an unrecognised nKind falls into the
@@ -1217,7 +1215,7 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
         task->armed_0x0c = 0;
     }
 
-    groups = (PedGroupEntry *)var_pedGroups_8c228230;
+    groups = var_pedGroups_8c228230;
 
     if (task->lastPreset_0x08 != var_activePedPreset_8c22822c) {
         task->lastPreset_0x08 = var_activePedPreset_8c22822c;
@@ -1226,7 +1224,7 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
             groups[i].wanted_0x04 = 0;
         }
 
-        list = ((int **)var_pedGroupLists_8c228240)[var_activePedPreset_8c22822c];
+        list = var_pedGroupLists_8c228240[var_activePedPreset_8c22822c];
         for (; *list != -1; list++) {
             pageListIndex = *list;
             group = &groups[pageListIndex];
@@ -1246,7 +1244,7 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
                     break;
                 }
 
-                for (groupDef = (PedGroupDef *)var_pedGroupDefs_8c22823c;
+                for (groupDef = var_pedGroupDefs_8c22823c;
                         groupDef->id_0x00 != pageListIndex; groupDef++) {
                 }
 
@@ -1273,7 +1271,7 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
     var_busAxisB_8c228270[1] = var_groundQueryPoint_8c1bc460.z;
 
     var_blockedCrosswalksEnd_8c228244 = var_blockedCrosswalks_8c228248;
-    paths = (PedPathInfo *)var_pedPaths_8c228238;
+    paths = var_pedPaths_8c228238;
 
     for (pageListIndex = 0; pageListIndex < var_pedGroupCount_8c228234; pageListIndex++) {
         if (groups[pageListIndex].active_0x00 != 0) {
@@ -1324,7 +1322,7 @@ void ObjectsInstallPedestrianGroups_8c0296d6(void)
     var_pedGroupLists_8c228240 = var_currentCourse_8c1bb868.macHumM0_0x34;
     var_pedGroupDefs_8c22823c = var_currentCourse_8c1bb868.macHumG0_0x30;
 
-    lists = (int **)var_pedGroupLists_8c228240;
+    lists = var_pedGroupLists_8c228240;
     var_pedGroupCount_8c228234 = -1;
     for (i = 0; lists[i] != NULL; i++) {
         for (j = 0; lists[i][j] != -1; j++) {
@@ -1353,23 +1351,21 @@ void ObjectsInstallPedestrianGroups_8c0296d6(void)
 
 void ObjectsUninstallPedestrianGroups_8c0297da(void)
 {
-    PedGroupEntry *groups;
     int i;
 
     if (var_pedGroupCount_8c228234 < 0) {
         return;
     }
 
-    groups = (PedGroupEntry *)var_pedGroups_8c228230;
     for (i = 0; i < var_pedGroupCount_8c228234; i++) {
-        if (groups[i].active_0x00 != 0) {
-            TaskUninstallGroup_8c014ab4(groups[i].list_0x08);
-            syFree(groups[i].list_0x08);
+        if (var_pedGroups_8c228230[i].active_0x00 != 0) {
+            TaskUninstallGroup_8c014ab4(var_pedGroups_8c228230[i].list_0x08);
+            syFree(var_pedGroups_8c228230[i].list_0x08);
         }
     }
 
     syFree(var_pedGroups_8c228230);
-    var_pedGroups_8c228230 = (void *)-1;
+    var_pedGroups_8c228230 = (PedGroupEntry *)-1;
     var_pedGroupCount_8c228234 = -1;
 }
 
