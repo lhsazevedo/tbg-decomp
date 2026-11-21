@@ -1,6 +1,6 @@
 /* @unit Render */
 #include <shinobi.h>
-#include "includes.h" /* STATIC */
+#include "includes.h" /* STATIC, NM_STATIC */
 #include <njdef.h>
 #include "014f54_sprite.h"
 #include "014a9c_tasks.h"
@@ -162,6 +162,22 @@ void RenderResetQueues_8c02239c(void)
 
     for (i = 0; i < RENDER_LAYER_COUNT; i++) {
         var_drawCommandCount_8c226570[i] = 0;
+    }
+}
+
+/* Queues a draw-object command (types 0-4). Nothing calls it. */
+NM_STATIC void queueObjectDraw_8c0223b2(RenderLayer layer, DrawCommandType type, NJS_MATRIX *matrix, NJS_TEXLIST *texlist, NJS_OBJECT *object)
+{
+    DrawCommand *cmd;
+
+    if (var_drawCommandCount_8c226570[layer] < 0x80) {
+        cmd = var_drawCommands_8c22657c[layer]
+            + var_drawCommandCount_8c226570[layer];
+        cmd->type = type;
+        cmd->u.draw.matrix = matrix;
+        cmd->u.draw.texlist = texlist;
+        cmd->u.draw.obj.object = object;
+        var_drawCommandCount_8c226570[layer]++;
     }
 }
 
