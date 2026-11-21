@@ -681,69 +681,69 @@ int AsqRequestTexlist_8c01181c(char *basedir, NJS_TEXLIST *texlist) {
 
 STATIC void taskLoadQueuedTexlists_8c01183e(Task *task, void *state) {
     QueuedTexlist *item = task->queuedItem_0x18;
-    NJS_TEXLIST *texlist;
+    Bool alreadyLoaded;
 
-    while (TRUE) {
-        int i;
-        Bool alreadyLoaded = TRUE;
+    do {
+        NJS_TEXNAME *textures;
+        Uint32 nbTexture;
+        Uint32 i;
 
-        texlist = item->texlist_0x04;
+        alreadyLoaded = TRUE;
+        textures = item->texlist_0x04->textures;
+        nbTexture = item->texlist_0x04->nbTexture;
 
-        for (i = 0; i < texlist->nbTexture; i++)
-        {
-            int queueIdx;
-            NJS_TEXNAME *currentTexture = &texlist->textures[i];
+        for (i = 0; i < nbTexture; i++) {
+            Uint32 queueIdx;
 
-            for (queueIdx = 0; queueIdx < var_texlistQueueDoneCount_8c157a68; queueIdx++)
-            {
+            for (queueIdx = 0; queueIdx < var_texlistQueueDoneCount_8c157a68; queueIdx++) {
                 QueuedTexlist *comparedItem = &var_texlistQueue_8c157aac[queueIdx];
-                int comparedIndex;
-                int comparedTextureCount;
+                NJS_TEXLIST *comparedTexlist;
                 NJS_TEXNAME *comparedTextures;
+                Uint32 comparedTextureCount;
+                Uint32 comparedIndex;
 
-                if (!comparedItem->texlist_0x04) {
+                if (comparedItem->texlist_0x04 == NULL) {
                     continue;
                 }
 
-                comparedTextureCount = comparedItem->texlist_0x04->nbTexture;
-                comparedTextures = comparedItem->texlist_0x04->textures;
+                comparedTexlist = comparedItem->texlist_0x04;
+                comparedTextureCount = comparedTexlist->nbTexture;
+                comparedTextures = comparedTexlist->textures;
 
-                for (comparedIndex = 0; comparedIndex < comparedTextureCount; comparedIndex++)
-                {
-                    if (!strcmp(currentTexture->filename, comparedTextures[comparedIndex].filename)) {
-                        currentTexture->texaddr = comparedTextures[comparedIndex].texaddr;
+                for (comparedIndex = 0; comparedIndex < comparedTextureCount; comparedIndex++) {
+                    if (strcmp(textures[i].filename, comparedTextures[comparedIndex].filename) == 0) {
+                        textures[i].texaddr = comparedTextures[comparedIndex].texaddr;
                         break;
                     }
                 }
 
-                if (comparedIndex != comparedTextureCount) break;
-
+                if (comparedIndex != comparedTextureCount) {
+                    break;
+                }
             }
 
             if (queueIdx == var_texlistQueueDoneCount_8c157a68) {
                 alreadyLoaded = FALSE;
             }
-
         }
 
-        if (alreadyLoaded) {
-            item->texlist_0x04 = NULL;
-        } else {
-            if (*item->basedir_0x00 && strcmp(var_queueBaseDir_8c157a80, item->basedir_0x00)) {
-                var_queueBaseDir_8c157a80 = item->basedir_0x00;
-                gdFsChangeDir(item->basedir_0x00);
+        if (!alreadyLoaded) {
+            if (*item->basedir_0x00 != 0) {
+                if (strcmp(var_queueBaseDir_8c157a80, item->basedir_0x00) != 0) {
+                    var_queueBaseDir_8c157a80 = item->basedir_0x00;
+                    gdFsChangeDir(var_queueBaseDir_8c157a80);
+                }
             }
 
             njSetTexture(item->texlist_0x04);
 
-            if (texlist->nbTexture) {
-                int i;
-                for (i = 0; i < texlist->nbTexture; i++) {
-                    if (!texlist->textures[i].texaddr) {
-                        njLoadTextureNum(i);
-                    }
+            for (i = 0; i < nbTexture; i++) {
+                if (textures[i].texaddr == 0) {
+                    njLoadTextureNum(i);
                 }
             }
+        } else {
+            item->texlist_0x04 = NULL;
         }
 
         item++;
@@ -753,12 +753,9 @@ STATIC void taskLoadQueuedTexlists_8c01183e(Task *task, void *state) {
             TaskUninstall_8c014b66(task);
             return;
         }
+    } while (alreadyLoaded);
 
-        if (!alreadyLoaded) {
-            task->queuedItem_0x18 = item;
-            return;
-        }
-    }
+    task->queuedItem_0x18 = item;
 }
 
 STATIC int loadTexlistQueue_8c0119f8() {
