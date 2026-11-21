@@ -187,17 +187,17 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
         v->easyLightColorR_0x0e0 = var_sceneParams_8c18ad24->rec0_0x0c[2][2];
         v->easyLightColorG_0x0e4 = var_sceneParams_8c18ad24->rec0_0x0c[2][3];
         v->easyLightColorB_0x0e8 = var_sceneParams_8c18ad24->rec0_0x0c[2][4];
-        v->simpleLightIntensity0_0x0c4 = var_sceneParams_8c18ad24->rec0_0x0c[1][0];
-        v->simpleLightIntensity1_0x0c8 = var_sceneParams_8c18ad24->rec0_0x0c[1][1];
-        v->simpleLightColorR_0x0cc = var_sceneParams_8c18ad24->rec0_0x0c[1][2];
-        v->simpleLightColorG_0x0d0 = var_sceneParams_8c18ad24->rec0_0x0c[1][3];
-        v->simpleLightColorB_0x0d4 = var_sceneParams_8c18ad24->rec0_0x0c[1][4];
+        v->simpleLightIntensity_0x0c4[0] = var_sceneParams_8c18ad24->rec0_0x0c[1][0];
+        v->simpleLightIntensity_0x0c4[1] = var_sceneParams_8c18ad24->rec0_0x0c[1][1];
+        v->simpleLightColor_0x0cc[0] = var_sceneParams_8c18ad24->rec0_0x0c[1][2];
+        v->simpleLightColor_0x0cc[1] = var_sceneParams_8c18ad24->rec0_0x0c[1][3];
+        v->simpleLightColor_0x0cc[2] = var_sceneParams_8c18ad24->rec0_0x0c[1][4];
     } else {
-        v->simpleLightIntensity0_0x0c4 = var_nightLightIntensityOn_8c1bbdb0[0];
-        v->simpleLightIntensity1_0x0c8 = var_nightLightIntensityOn_8c1bbdb0[1];
-        v->simpleLightColorR_0x0cc = var_nightLightColorOn_8c1bbdd0[0];
-        v->simpleLightColorG_0x0d0 = var_nightLightColorOn_8c1bbdd0[1];
-        v->simpleLightColorB_0x0d4 = var_nightLightColorOn_8c1bbdd0[2];
+        v->simpleLightIntensity_0x0c4[0] = var_nightLightIntensityOn_8c1bbdb0[0];
+        v->simpleLightIntensity_0x0c4[1] = var_nightLightIntensityOn_8c1bbdb0[1];
+        v->simpleLightColor_0x0cc[0] = var_nightLightColorOn_8c1bbdd0[0];
+        v->simpleLightColor_0x0cc[1] = var_nightLightColorOn_8c1bbdd0[1];
+        v->simpleLightColor_0x0cc[2] = var_nightLightColorOn_8c1bbdd0[2];
     }
 
     if (*e->scriptBase_0x2f8 != 10) {

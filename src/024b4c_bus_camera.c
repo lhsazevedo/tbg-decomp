@@ -80,11 +80,11 @@ void BusCameraDrawBusModel_8c024bb8(void *altLight)
     }
 
     njCnkSetSimpleLight(dir->x, dir->y, dir->z);
-    njCnkSetSimpleLightIntensity(var_busState_8c1bb9d0.lightCoeffRow_0x0c4[0],
-                                  var_busState_8c1bb9d0.lightCoeffRow_0x0c4[1]);
-    njCnkSetSimpleLightColor(var_busState_8c1bb9d0.lightCoeffRow_0x0c4[2],
-                              var_busState_8c1bb9d0.lightCoeffRow_0x0c4[3],
-                              var_busState_8c1bb9d0.lightCoeffRow_0x0c4[4]);
+    njCnkSetSimpleLightIntensity(var_busState_8c1bb9d0.simpleLightIntensity_0x0c4[0],
+                                  var_busState_8c1bb9d0.simpleLightIntensity_0x0c4[1]);
+    njCnkSetSimpleLightColor(var_busState_8c1bb9d0.simpleLightColor_0x0cc[0],
+                              var_busState_8c1bb9d0.simpleLightColor_0x0cc[1],
+                              var_busState_8c1bb9d0.simpleLightColor_0x0cc[2]);
     BusDrawUpdateModels_8c027958(&var_busState_8c1bb9d0);
     njMultiMatrix(NULL, &var_busState_8c1bb9d0.worldMatrix_0x084);
     njSetTexture((NJS_TEXLIST *)var_busState_8c1bb9d0.texlistLarge_0x004);
@@ -106,11 +106,11 @@ STATIC void drawFrontBusModel_8c024cc8(void)
     njCnkSetSimpleLight(var_busSimpleLightDir_8c227db8.x,
                          var_busSimpleLightDir_8c227db8.y,
                          var_busSimpleLightDir_8c227db8.z);
-    njCnkSetSimpleLightIntensity(var_busState_8c1bb9d0.lightCoeffRow_0x0c4[0],
-                                  var_busState_8c1bb9d0.lightCoeffRow_0x0c4[1]);
-    njCnkSetSimpleLightColor(var_busState_8c1bb9d0.lightCoeffRow_0x0c4[2],
-                              var_busState_8c1bb9d0.lightCoeffRow_0x0c4[3],
-                              var_busState_8c1bb9d0.lightCoeffRow_0x0c4[4]);
+    njCnkSetSimpleLightIntensity(var_busState_8c1bb9d0.simpleLightIntensity_0x0c4[0],
+                                  var_busState_8c1bb9d0.simpleLightIntensity_0x0c4[1]);
+    njCnkSetSimpleLightColor(var_busState_8c1bb9d0.simpleLightColor_0x0cc[0],
+                              var_busState_8c1bb9d0.simpleLightColor_0x0cc[1],
+                              var_busState_8c1bb9d0.simpleLightColor_0x0cc[2]);
     njMultiMatrix(NULL, &var_busState_8c1bb9d0.worldMatrix_0x084);
     njSetTexture(var_frontTexlist_8c1bc430);
     njCnkSimpleDrawObject((NJS_CNK_OBJECT *)var_frontNj_8c1bc434);

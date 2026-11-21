@@ -67,11 +67,8 @@ typedef struct {
     Uint32 rollAngle_0x07c;
     Uint32 blinker_0x080;
     NJS_MATRIX worldMatrix_0x84;
-    float simpleLightIntensity0_0x0c4;
-    float simpleLightIntensity1_0x0c8;
-    float simpleLightColorR_0x0cc;
-    float simpleLightColorG_0x0d0;
-    float simpleLightColorB_0x0d4;
+    float simpleLightIntensity_0x0c4[2];
+    float simpleLightColor_0x0cc[3];
     float easyLightIntensity0_0x0d8;
     float easyLightIntensity1_0x0dc;
     float easyLightColorR_0x0e0;

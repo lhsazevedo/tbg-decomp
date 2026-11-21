@@ -50,9 +50,11 @@ STATIC void placeBus_8c023310(void)
     var_busState_8c1bb9d0.rollAngle_0x07c = 0;
     var_busState_8c1bb9d0.blinker_0x080 = 0;
 
-    for (i = 0; i < 5; i++) {
-        var_busState_8c1bb9d0.lightCoeffRow_0x0c4[i] = var_sceneParams_8c18ad24->rec0_0x0c[0][i];
-    }
+    var_busState_8c1bb9d0.simpleLightIntensity_0x0c4[0] = var_sceneParams_8c18ad24->rec0_0x0c[0][0];
+    var_busState_8c1bb9d0.simpleLightIntensity_0x0c4[1] = var_sceneParams_8c18ad24->rec0_0x0c[0][1];
+    var_busState_8c1bb9d0.simpleLightColor_0x0cc[0] = var_sceneParams_8c18ad24->rec0_0x0c[0][2];
+    var_busState_8c1bb9d0.simpleLightColor_0x0cc[1] = var_sceneParams_8c18ad24->rec0_0x0c[0][3];
+    var_busState_8c1bb9d0.simpleLightColor_0x0cc[2] = var_sceneParams_8c18ad24->rec0_0x0c[0][4];
 
     var_busState_8c1bb9d0.posX_0x0f4 = stopArea->x_0x04;
     var_busState_8c1bb9d0.posZ_0x0fc = stopArea->z_0x08;

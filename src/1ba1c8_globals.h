@@ -57,7 +57,8 @@ typedef struct {
 
     /* Copy of the course's primary directional light row,
      * var_sceneParams_8c18ad24->rec0_0x0c[0]. */
-    float lightCoeffRow_0x0c4[5];
+    float simpleLightIntensity_0x0c4[2];
+    float simpleLightColor_0x0cc[3];
     int easyLightIntensityA_0x0d8;
     int easyLightIntensityB_0x0dc;
     int easyLightColorR_0x0e0;
