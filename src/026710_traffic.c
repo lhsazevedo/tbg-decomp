@@ -182,11 +182,11 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
         !(junction = AttrQueryFindConvexPolygon_8c02e51c(&e->junction_0x404, v->posX_0xf4,
                                                          v->posY_0xf8, v->posZ_0xfc)) ||
         *++junction == 0) {
-        v->easyLightIntensity0_0x0d8 = var_sceneParams_8c18ad24->rec0_0x0c[2][0];
-        v->easyLightIntensity1_0x0dc = var_sceneParams_8c18ad24->rec0_0x0c[2][1];
-        v->easyLightColorR_0x0e0 = var_sceneParams_8c18ad24->rec0_0x0c[2][2];
-        v->easyLightColorG_0x0e4 = var_sceneParams_8c18ad24->rec0_0x0c[2][3];
-        v->easyLightColorB_0x0e8 = var_sceneParams_8c18ad24->rec0_0x0c[2][4];
+        v->easyLightIntensity_0x0d8[0] = var_sceneParams_8c18ad24->rec0_0x0c[2][0];
+        v->easyLightIntensity_0x0d8[1] = var_sceneParams_8c18ad24->rec0_0x0c[2][1];
+        v->easyLightColor_0x0e0[0] = var_sceneParams_8c18ad24->rec0_0x0c[2][2];
+        v->easyLightColor_0x0e0[1] = var_sceneParams_8c18ad24->rec0_0x0c[2][3];
+        v->easyLightColor_0x0e0[2] = var_sceneParams_8c18ad24->rec0_0x0c[2][4];
         v->simpleLightIntensity_0x0c4[0] = var_sceneParams_8c18ad24->rec0_0x0c[1][0];
         v->simpleLightIntensity_0x0c4[1] = var_sceneParams_8c18ad24->rec0_0x0c[1][1];
         v->simpleLightColor_0x0cc[0] = var_sceneParams_8c18ad24->rec0_0x0c[1][2];

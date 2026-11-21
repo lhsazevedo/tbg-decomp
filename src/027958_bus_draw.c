@@ -161,11 +161,11 @@ STATIC void drawAhead_8c027a88(int entityArg, int lod)
         njSetTexture(entity->base.texlistSmall_0x08);
         njCnkSimpleDrawObject((NJS_CNK_OBJECT *)entity->base.modelSmall_0x10);
     } else {
-        njCnkSetEasyLightIntensity(entity->base.easyLightIntensity0_0x0d8,
-                                   entity->base.easyLightIntensity1_0x0dc);
-        njCnkSetEasyLightColor(entity->base.easyLightColorR_0x0e0,
-                               entity->base.easyLightColorG_0x0e4,
-                               entity->base.easyLightColorB_0x0e8);
+        njCnkSetEasyLightIntensity(entity->base.easyLightIntensity_0x0d8[0],
+                                   entity->base.easyLightIntensity_0x0d8[1]);
+        njCnkSetEasyLightColor(entity->base.easyLightColor_0x0e0[0],
+                               entity->base.easyLightColor_0x0e0[1],
+                               entity->base.easyLightColor_0x0e0[2]);
         njSetTexture(entity->base.texlistSmall_0x08);
         njCnkEasyDrawObject((NJS_CNK_OBJECT *)entity->base.modelSmall_0x10);
     }
@@ -187,11 +187,11 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod)
         njSetTexture(entity->base.texlistLarge_0x04);
         njCnkSimpleDrawObject((NJS_CNK_OBJECT *)entity->base.modelLarge_0x0c);
     } else {
-        njCnkSetEasyLightIntensity(entity->base.easyLightIntensity0_0x0d8,
-                                   entity->base.easyLightIntensity1_0x0dc);
-        njCnkSetEasyLightColor(entity->base.easyLightColorR_0x0e0,
-                               entity->base.easyLightColorG_0x0e4,
-                               entity->base.easyLightColorB_0x0e8);
+        njCnkSetEasyLightIntensity(entity->base.easyLightIntensity_0x0d8[0],
+                                   entity->base.easyLightIntensity_0x0d8[1]);
+        njCnkSetEasyLightColor(entity->base.easyLightColor_0x0e0[0],
+                               entity->base.easyLightColor_0x0e0[1],
+                               entity->base.easyLightColor_0x0e0[2]);
         njSetTexture(entity->base.texlistSmall_0x08);
         njCnkEasyDrawObject((NJS_CNK_OBJECT *)entity->base.modelSmall_0x10);
     }

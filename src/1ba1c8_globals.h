@@ -60,11 +60,8 @@ typedef struct {
      * var_sceneParams_8c18ad24->rec0_0x0c[0]. */
     float simpleLightIntensity_0x0c4[2];
     float simpleLightColor_0x0cc[3];
-    int easyLightIntensityA_0x0d8;
-    int easyLightIntensityB_0x0dc;
-    int easyLightColorR_0x0e0;
-    int easyLightColorG_0x0e4;
-    int easyLightColorB_0x0e8;
+    float easyLightIntensity_0x0d8[2];
+    float easyLightColor_0x0e0[3];
     float laneTargetX_0x0ec;
     float laneTargetZ_0x0f0;
 

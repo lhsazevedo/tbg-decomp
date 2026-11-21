@@ -68,11 +68,8 @@ typedef struct {
     NJS_MATRIX worldMatrix_0x84;
     float simpleLightIntensity_0x0c4[2];
     float simpleLightColor_0x0cc[3];
-    float easyLightIntensity0_0x0d8;
-    float easyLightIntensity1_0x0dc;
-    float easyLightColorR_0x0e0;
-    float easyLightColorG_0x0e4;
-    float easyLightColorB_0x0e8;
+    float easyLightIntensity_0x0d8[2];
+    float easyLightColor_0x0e0[3];
     float pathPointX_0x0ec;
     float pathPointZ_0x0f0;
     float posX_0xf4;
