@@ -269,9 +269,14 @@ STATIC void onFadeRunFailed_8c02c76a(void);
  */
 
 STATIC void adjustPoints_8c02b464(int msgSet, int delta) {
+    int i;
+    int *ids;
+
     if (var_playMode_8c1bb8d0 == PLAY_MODE_DEMO) {
         return;
     }
+
+    prefetch(&var_driveMsgQueue_8c228564[1]);
 
     if (delta < 0) {
         var_penaltyCount_8c1bb8f4 = var_penaltyCount_8c1bb8f4 + 1;
@@ -281,36 +286,35 @@ STATIC void adjustPoints_8c02b464(int msgSet, int delta) {
 
     var_runState_8c2285c4.driverPoints_0x0c = var_runState_8c2285c4.driverPoints_0x0c + delta;
 
-    if (delta < var_worstPenaltyDelta_8c1bb8f0) {
+    if (var_worstPenaltyDelta_8c1bb8f0 > delta) {
         var_worstPenaltyDelta_8c1bb8f0 = delta;
         var_worstPenaltyMsgSet_8c1bb8ec = msgSet;
     }
 
     if (var_runState_8c2285c4.driverPoints_0x0c < 0) {
         var_runState_8c2285c4.driverPoints_0x0c = 0;
-    } else if (var_runState_8c2285c4.driverPointsMax_0x10 < var_runState_8c2285c4.driverPoints_0x0c) {
+    } else if (var_runState_8c2285c4.driverPoints_0x0c > var_runState_8c2285c4.driverPointsMax_0x10) {
         var_runState_8c2285c4.driverPoints_0x0c = var_runState_8c2285c4.driverPointsMax_0x10;
     }
 
     if (msgSet != -1) {
-        int soundId = (delta < 1) ? 5 : 4;
-        sdMidiPlay(var_midiHandles_8c0fcd28[5], 1, soundId, 0);
-
-        var_driveMsgQueue_8c228564[3] = var_driveMsgQueue_8c228564[2];
-        var_driveMsgQueue_8c228564[2] = var_driveMsgQueue_8c228564[1];
-        var_driveMsgQueue_8c228564[1] = var_driveMsgQueue_8c228564[0];
-
-        {
-            int count = init_penaltyMsgGlyphs_8c04c35c[msgSet][0];
-            int t = count * -0x20 + 0x280;
-
-            var_driveMsgQueue_8c228564[0].count = count;
-            var_driveMsgQueue_8c228564[0].ids = &init_penaltyMsgGlyphs_8c04c35c[msgSet][1];
-            var_driveMsgQueue_8c228564[0].x = (float)((t + (t < 0)) >> 1);
-            var_driveMsgQueue_8c228564[0].revealed = 0;
-            var_driveMsgQueue_8c228564[0].revealCounter = 0;
-            var_driveMsgQueue_8c228564[0].holdFrames = 0x3c;
+        if (delta > 0) {
+            sdMidiPlay(var_midiHandles_8c0fcd28[5], 1, 4, 0);
+        } else {
+            sdMidiPlay(var_midiHandles_8c0fcd28[5], 1, 5, 0);
         }
+
+        for (i = 3; i > 0; i--) {
+            var_driveMsgQueue_8c228564[i] = var_driveMsgQueue_8c228564[i - 1];
+        }
+
+        ids = init_penaltyMsgGlyphs_8c04c35c[msgSet];
+        var_driveMsgQueue_8c228564[0].count = *ids++;
+        var_driveMsgQueue_8c228564[0].ids = ids;
+        var_driveMsgQueue_8c228564[0].x = (640 - var_driveMsgQueue_8c228564[0].count * 32) / 2;
+        var_driveMsgQueue_8c228564[0].revealed = 0;
+        var_driveMsgQueue_8c228564[0].revealCounter = 0;
+        var_driveMsgQueue_8c228564[0].holdFrames = 60;
     }
 }
 
