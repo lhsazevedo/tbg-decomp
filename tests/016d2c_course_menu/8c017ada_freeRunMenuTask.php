@@ -163,6 +163,38 @@ return new Class extends TestCase {
         );
     }
 
+    /* Unlike storyMenuTask, a COURSE_UNLOCKED entry gets no unlock handling here. */
+    public function test_dialog_state_ignores_course_unlocked_entry()
+    {
+        $this->resolveSymbols();
+
+        $this->initMenuStateUint32(0x18, 2);
+        $this->initMenuStateUint32(0x60, 42);
+
+        $this->initUint32($this->addressOf('_var_instructorDialogActive_8c225fb4'), 0);
+        $this->initUint32($this->addressOf('_var_menuTextboxCharLimit_8c225fb8'), 21);
+
+        $seqBase = $this->addressOf('_var_dialogQueue_8c225fbc');
+        $this->initUint32($seqBase + 0, 13); // INSTR_COURSE_UNLOCKED
+        $this->initUint32($seqBase + 4, -1);
+
+        $task = $this->alloc(0x10);
+        $this->initUint32($task + 0x08, 0);
+
+        $this->call('_freeRunMenuTask_8c017ada')->with($task, 0);
+
+        $this->shouldWriteLong($task + 0x08, 1);
+        $this->shouldWriteLong($this->addressOf('_var_menuState_8c1bc7a8') + 0x18, 3);
+        $this->shouldCall('_MessageBoxSetText_8c02aefc')
+            ->with("");
+
+        $this->shouldRenderFrame(
+            spriteNo: 42,
+            textboxIndex: 21,
+            menuTextboxReturns: 1
+        );
+    }
+
     public function test_idle_state_handles_cursor_and_renders_frame()
     {
         $this->resolveSymbols();
