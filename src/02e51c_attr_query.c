@@ -552,13 +552,20 @@ found:
 int AttrQueryRegionOccupied_8c02f08a(Task *self, int id)
 {
     Task *t;
+    TrafficEntry *e;
 
     for (t = var_tasks_8c1bac28; t->action != NULL; t++) {
-        if ((void *)t->action != (void *)-1 && t != self &&
-            ((TrafficEntry *)t->state)->signalId_0x410 == id) {
-            return 1;
+        if ((void *)t->action != (void *)-1 && t != self) {
+            e = (TrafficEntry *)t->state;
+            if (e->signalId_0x410 == id) {
+                return 1;
+            }
         }
     }
 
-    return var_busState_8c1bb9d0.fallbackTaskMatchId_0x3a0 == id;
+    if (var_busState_8c1bb9d0.fallbackTaskMatchId_0x3a0 == id) {
+        return 1;
+    }
+
+    return 0;
 }
