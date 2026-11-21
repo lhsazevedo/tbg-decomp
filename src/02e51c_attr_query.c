@@ -12,13 +12,6 @@
  * ====================
  */
 
-/* count == 0 is a miss. */
-typedef struct {
-    int *slot;
-    int *vertexIds;
-    int count;
-} AttrQueryResult;
-
 #define CELL_SIZE 150.0f
 
 /* Max gap between a candidate's first-vertex y and the query y. */
@@ -37,9 +30,8 @@ AttrGrid *var_activeAttrGrid_8c228b3c;
  * ====================
  */
 
-void *AttrQueryFindConvexPolygon_8c02e51c(void *outParam, float x, float y, float z)
+void *AttrQueryFindConvexPolygon_8c02e51c(AttrQueryResult *out, float x, float y, float z)
 {
-    AttrQueryResult *out = (AttrQueryResult *)outParam;
     AttrPoly *polys = var_activeAttrGrid_8c228b3c->polys_0x14;
     AttrVertex *verts = var_activeAttrGrid_8c228b3c->verts_0x18;
     AttrCell *cell;
@@ -127,9 +119,8 @@ found:
     return &polys[*slot].attr_0x08;
 }
 
-void *AttrQueryFindPolygon_8c02e69c(void *outParam, float x, float y, float z)
+void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, float z)
 {
-    AttrQueryResult *out = (AttrQueryResult *)outParam;
     AttrPoly *polys = var_activeAttrGrid_8c228b3c->polys_0x14;
     AttrVertex *verts = var_activeAttrGrid_8c228b3c->verts_0x18;
     AttrCell *cell;
@@ -281,9 +272,8 @@ found:
 }
 
 /* The re-test of the previous hit skips the height check. */
-void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(void *outParam, float x, float y, float z)
+void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(AttrQueryResult *out, float x, float y, float z)
 {
-    AttrQueryResult *out = (AttrQueryResult *)outParam;
     AttrPoly *polys = var_activeAttrGrid_8c228b3c->polys_0x14;
     AttrVertex *verts = var_activeAttrGrid_8c228b3c->verts_0x18;
     AttrCell *cell;
@@ -372,9 +362,8 @@ found:
 }
 
 /* The re-test of the previous hit skips the height check. */
-void *AttrQueryFindPolygonAtHeight_8c02ec50(void *outParam, float x, float y, float z)
+void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float y, float z)
 {
-    AttrQueryResult *out = (AttrQueryResult *)outParam;
     AttrPoly *polys = var_activeAttrGrid_8c228b3c->polys_0x14;
     AttrVertex *verts = var_activeAttrGrid_8c228b3c->verts_0x18;
     AttrCell *cell;

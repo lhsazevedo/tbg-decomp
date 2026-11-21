@@ -94,7 +94,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 
         if (speed != 0.0f) {
             void *hit = v->junctionQueryFn_0x2cc(
-                &e->junctionSlot_0x404, v->posX_0xf4, v->posY_0xf8, v->posZ_0xfc);
+                &e->junction_0x404, v->posX_0xf4, v->posY_0xf8, v->posZ_0xfc);
             if (hit == NULL) {
                 signalId = -1;
                 v->lightFadeTrigger_0x2dc = 0;
@@ -139,7 +139,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                     var_activeAttrGrid_8c228b3c = var_currentCourse_8c1bb868.attrBus_0x10;
                     {
                         void *junction = AttrQueryFindConvexPolygon_8c02e51c(
-                            &e->junctionSlot2_0x500,
+                            &e->junction2_0x500,
                             ahead->base.posX_0xf4,
                             ahead->base.posY_0xf8,
                             ahead->base.posZ_0xfc);

@@ -163,10 +163,10 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     }
 
     v = &e->base;
-    e->junctionVertexIds_0x408 = 0;
-    e->junctionHitCount_0x40c = 0;
-    e->junctionVertexIds2_0x504 = 0;
-    e->junctionHitCount2_0x508 = 0;
+    e->junction_0x404.vertexIds = 0;
+    e->junction_0x404.count = 0;
+    e->junction2_0x500.vertexIds = 0;
+    e->junction2_0x500.count = 0;
     e->atGroundJunction_0x50c = 0;
     variantIdx = e->variantIndex_0x2e0;
     v->field_0x064 = 0;
@@ -179,7 +179,7 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     v->blinker_0x080 = 0;
 
     if (var_timeOfDay_8c18ad20 != TIME_OF_DAY_NIGHT || *e->scriptBase_0x2f8 != 10 ||
-        !(junction = AttrQueryFindConvexPolygon_8c02e51c(&e->junctionSlot_0x404, v->posX_0xf4,
+        !(junction = AttrQueryFindConvexPolygon_8c02e51c(&e->junction_0x404, v->posX_0xf4,
                                                          v->posY_0xf8, v->posZ_0xfc)) ||
         *++junction == 0) {
         v->easyLightIntensity0_0x0d8 = var_sceneParams_8c18ad24->rec0_0x0c[2][0];

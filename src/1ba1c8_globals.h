@@ -9,6 +9,7 @@
 #include "015034_text.h" /* enum PLAY_MODE */
 #include "015ab8_title.h" /* ResourceGroup */
 #include "020914_ground_query.h" /* GroundQueryResult */
+#include "02e51c_attr_query.h" /* AttrQueryResult */
 #include "022464_render.h" /* MirrorSelect */
 
 /* =================
@@ -181,35 +182,25 @@ typedef struct {
     int laneTargetSearchDone_0x334;
     int laneTargetSearchSide_0x338;
     int currentLineNodeIdx_0x33c;
-    int junctionASlot_0x340;
-    int field_0x344;
-    int field_0x348;
+    AttrQueryResult junctionA_0x340;
     int junctionARoadFlags_0x34c;
     int field_0x350;
     int field_0x354;
     int junctionARoadFlags2_0x358;
-    int junctionBSlot_0x35c;
-    int field_0x360;
-    int field_0x364;
+    AttrQueryResult junctionB_0x35c;
     int junctionBRoadFlags_0x368;
     int junctionBAttr1_0x36c;
     int field_0x370;
     int junctionBRoadFlags2_0x374;
-    int junctionCSlot_0x378;
-    int field_0x37c;
-    int field_0x380;
+    AttrQueryResult junctionC_0x378;
     int junctionCRoadFlags_0x384;
-    /* Attribute words [1] and [2] of junctionCSlot_0x378's query; never read. */
+    /* Attribute words [1] and [2] of junctionC_0x378's query; never read. */
     int field_0x388;
     int field_0x38c;
     int junctionCRoadFlags2_0x390;
-    int cpuAttrOutSlot_0x394;
-    int field_0x398;
-    int field_0x39c;
+    AttrQueryResult cpuAttr_0x394;
     int fallbackTaskMatchId_0x3a0;
-    int markAttrOutSlot_0x3a4;
-    int field_0x3a8;
-    int field_0x3ac;
+    AttrQueryResult markAttr_0x3a4;
     int markDriveFlags_0x3b0;
     int markCueByte_0x3b4;
     int markAudioCue_0x3b8;

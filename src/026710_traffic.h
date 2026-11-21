@@ -5,8 +5,9 @@
 #include <shinobi.h>
 
 #include "020914_ground_query.h" /* GroundQueryResult */
+#include "02e51c_attr_query.h" /* AttrQueryResult */
 
-typedef void *(*JunctionQueryFn)(void *out, float x, float y, float z);
+typedef void *(*JunctionQueryFn)(AttrQueryResult *out, float x, float y, float z);
 
 /* One straight piece of a path block; a block is a run of these ended by
  * length == 0. */
@@ -148,9 +149,7 @@ typedef struct {
     Uint16 *scriptCursor_0x2fc;
     Sint32 blockIndex_0x300;
     PathRecord *pathBlocks_0x304[64]; /* ended by -1 */
-    Uint32 junctionSlot_0x404;
-    Uint32 junctionVertexIds_0x408;
-    Uint32 junctionHitCount_0x40c;
+    AttrQueryResult junction_0x404;
     Uint32 signalId_0x410;
     float cruiseSpeed_0x414;
     /* Speed of the vehicle ahead less a margin; 9999.0f = no cap. */
@@ -192,9 +191,7 @@ typedef struct {
     PathRecord *lookaheadCursor_0x4f4;
     Uint32 lookaheadCursorBlock_0x4f8;
     float lookaheadCursorDist_0x4fc;
-    Uint32 junctionSlot2_0x500;
-    Uint32 junctionVertexIds2_0x504;
-    Uint32 junctionHitCount2_0x508;
+    AttrQueryResult junction2_0x500;
     Uint32 atGroundJunction_0x50c;
     Uint32 extraLightFlags_0x510;
 } TrafficEntry;

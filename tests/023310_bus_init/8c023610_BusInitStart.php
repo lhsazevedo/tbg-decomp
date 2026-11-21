@@ -19,7 +19,7 @@ if (!function_exists('f32')) {
  * and a ground-query dispatch table (normal vs. the Wangan-route/segment-10
  * *AtHeight variants), calls placeBus_8c023310 to place the bus, then
  * runs three AttrQueryFindPolygon_8c02e69c region lookups (seeded from the just-computed
- * posHistory_0x100[2]/[3] breadcrumbs) into junctionASlot_0x340/0x35c/0x378,
+ * posHistory_0x100[2]/[3] breadcrumbs) into junctionA/B/C (0x340/0x35c/0x378),
  * copying each 4-word hit into junctionARoadFlags_0x34c/0x368/0x384 or zeroing on a miss.
  * placeBus_8c023310 is mocked here; its own test covers its body.
  */

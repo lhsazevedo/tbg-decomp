@@ -33,6 +33,13 @@ typedef struct {
     AttrVertex *verts_0x18;
 } AttrGrid;
 
+/* The previous hit, re-tested first; zero it to reset. count == 0 is a miss. */
+typedef struct {
+    int *slot;
+    int *vertexIds;
+    int count;
+} AttrQueryResult;
+
 /* =======================
  * Non-initialized Globals
  * =======================
@@ -43,23 +50,20 @@ typedef struct {
 extern AttrGrid *var_activeAttrGrid_8c228b3c;
 
 /* The four lookups share one callback shape: find the polygon containing
- * (x, z) and return &polys[*slot].attr_0x08, or NULL on a miss.
- *
- * out is an AttrQueryResult {int *slot; int *vertexIds; int count;}. It
- * carries the previous hit, which is re-tested first; zero it to reset. */
+ * (x, z) and return &polys[*slot].attr_0x08, or NULL on a miss. */
 
 /* Convex polygons only; y unused. */
-void *AttrQueryFindConvexPolygon_8c02e51c(void *out, float x, float y, float z);
+void *AttrQueryFindConvexPolygon_8c02e51c(AttrQueryResult *out, float x, float y, float z);
 
 /* Convex polygons only, and the polygon's height must be near y, to tell an
  * elevated road from the street beneath it. */
-void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(void *out, float x, float y, float z);
+void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(AttrQueryResult *out, float x, float y, float z);
 
 /* Convex and concave polygons; y unused. */
-void *AttrQueryFindPolygon_8c02e69c(void *out, float x, float y, float z);
+void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, float z);
 
 /* Convex and concave polygons, height-filtered as in 8c02eab4. */
-void *AttrQueryFindPolygonAtHeight_8c02ec50(void *out, float x, float y, float z);
+void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float y, float z);
 
 /* Reports whether anyone other than self stands on attr id `id`: another
  * traffic entry (signalId_0x410), or the player bus

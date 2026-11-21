@@ -223,23 +223,23 @@ void BusInitStart_8c023610(void)
     segment = StopGetSegment_8c02cd6a(var_currentSegment_8c228708);
     var_busState_8c1bb9d0.currentLineNodeIdx_0x33c = segment->stopAreaId_0x02;
 
-    var_busState_8c1bb9d0.field_0x344 = 0;
-    var_busState_8c1bb9d0.field_0x348 = 0;
-    var_busState_8c1bb9d0.field_0x360 = 0;
-    var_busState_8c1bb9d0.field_0x364 = 0;
-    var_busState_8c1bb9d0.field_0x37c = 0;
-    var_busState_8c1bb9d0.field_0x380 = 0;
-    var_busState_8c1bb9d0.field_0x398 = 0;
-    var_busState_8c1bb9d0.field_0x39c = 0;
-    var_busState_8c1bb9d0.field_0x3a8 = 0;
-    var_busState_8c1bb9d0.field_0x3ac = 0;
+    var_busState_8c1bb9d0.junctionA_0x340.vertexIds = 0;
+    var_busState_8c1bb9d0.junctionA_0x340.count = 0;
+    var_busState_8c1bb9d0.junctionB_0x35c.vertexIds = 0;
+    var_busState_8c1bb9d0.junctionB_0x35c.count = 0;
+    var_busState_8c1bb9d0.junctionC_0x378.vertexIds = 0;
+    var_busState_8c1bb9d0.junctionC_0x378.count = 0;
+    var_busState_8c1bb9d0.cpuAttr_0x394.vertexIds = 0;
+    var_busState_8c1bb9d0.cpuAttr_0x394.count = 0;
+    var_busState_8c1bb9d0.markAttr_0x3a4.vertexIds = 0;
+    var_busState_8c1bb9d0.markAttr_0x3a4.count = 0;
 
     BusDriveSampleGround_8c023938();
     BusDriveApplyGround_8c023cba();
 
     VehicleModelPlace_8c020594(&var_busState_8c1bb9d0.worldMatrix_0x084, var_playerBus_8c1bbd9c);
 
-    result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionASlot_0x340,
+    result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionA_0x340,
                            var_busState_8c1bb9d0.posHistory_0x100[2].x,
                            var_busState_8c1bb9d0.posHistory_0x100[2].y,
                            var_busState_8c1bb9d0.posHistory_0x100[2].z);
@@ -255,7 +255,7 @@ void BusInitStart_8c023610(void)
         var_busState_8c1bb9d0.junctionARoadFlags2_0x358 = 0;
     }
 
-    result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionBSlot_0x35c,
+    result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionB_0x35c,
                            var_busState_8c1bb9d0.posHistory_0x100[3].x,
                            var_busState_8c1bb9d0.posHistory_0x100[3].y,
                            var_busState_8c1bb9d0.posHistory_0x100[3].z);
@@ -272,7 +272,7 @@ void BusInitStart_8c023610(void)
     }
 
     /* posHistory_0x100[3] again, where BusTask_8c022bdc queries [0]. */
-    result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionCSlot_0x378,
+    result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionC_0x378,
                            var_busState_8c1bb9d0.posHistory_0x100[3].x,
                            var_busState_8c1bb9d0.posHistory_0x100[3].y,
                            var_busState_8c1bb9d0.posHistory_0x100[3].z);
