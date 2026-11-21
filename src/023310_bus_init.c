@@ -166,7 +166,7 @@ void BusInitStart_8c023610(void)
     NJS_OBJECT **body;
     NJS_OBJECT **last;
     CourseSegment *segment;
-    void *result;
+    int *result;
 
     var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariBus_0x04;
     var_activeAttrGrid_8c228b3c = var_currentCourse_8c1bb868.attrBus_0x10;
@@ -244,10 +244,10 @@ void BusInitStart_8c023610(void)
                            var_busState_8c1bb9d0.posHistory_0x100[2].y,
                            var_busState_8c1bb9d0.posHistory_0x100[2].z);
     if (result != NULL) {
-        var_busState_8c1bb9d0.junctionARoadFlags_0x34c = ((int *)result)[0];
-        var_busState_8c1bb9d0.field_0x350 = ((int *)result)[1];
-        var_busState_8c1bb9d0.field_0x354 = ((int *)result)[2];
-        var_busState_8c1bb9d0.junctionARoadFlags2_0x358 = ((int *)result)[3];
+        var_busState_8c1bb9d0.junctionARoadFlags_0x34c = *result++;
+        var_busState_8c1bb9d0.field_0x350 = *result++;
+        var_busState_8c1bb9d0.field_0x354 = *result++;
+        var_busState_8c1bb9d0.junctionARoadFlags2_0x358 = *result;
     } else {
         var_busState_8c1bb9d0.junctionARoadFlags_0x34c = 0;
         var_busState_8c1bb9d0.field_0x350 = 0;
@@ -260,10 +260,10 @@ void BusInitStart_8c023610(void)
                            var_busState_8c1bb9d0.posHistory_0x100[3].y,
                            var_busState_8c1bb9d0.posHistory_0x100[3].z);
     if (result != NULL) {
-        var_busState_8c1bb9d0.junctionBRoadFlags_0x368 = ((int *)result)[0];
-        var_busState_8c1bb9d0.junctionBAttr1_0x36c = ((int *)result)[1];
-        var_busState_8c1bb9d0.field_0x370 = ((int *)result)[2];
-        var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 = ((int *)result)[3];
+        var_busState_8c1bb9d0.junctionBRoadFlags_0x368 = *result++;
+        var_busState_8c1bb9d0.junctionBAttr1_0x36c = *result++;
+        var_busState_8c1bb9d0.field_0x370 = *result++;
+        var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 = *result;
     } else {
         var_busState_8c1bb9d0.junctionBRoadFlags_0x368 = 0;
         var_busState_8c1bb9d0.junctionBAttr1_0x36c = 0;
@@ -277,10 +277,10 @@ void BusInitStart_8c023610(void)
                            var_busState_8c1bb9d0.posHistory_0x100[3].y,
                            var_busState_8c1bb9d0.posHistory_0x100[3].z);
     if (result != NULL) {
-        var_busState_8c1bb9d0.junctionCRoadFlags_0x384 = ((int *)result)[0];
-        var_busState_8c1bb9d0.field_0x388 = ((int *)result)[1];
-        var_busState_8c1bb9d0.field_0x38c = ((int *)result)[2];
-        var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 = ((int *)result)[3];
+        var_busState_8c1bb9d0.junctionCRoadFlags_0x384 = *result++;
+        var_busState_8c1bb9d0.field_0x388 = *result++;
+        var_busState_8c1bb9d0.field_0x38c = *result++;
+        var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 = *result;
     } else {
         var_busState_8c1bb9d0.junctionCRoadFlags_0x384 = 0;
         var_busState_8c1bb9d0.field_0x388 = 0;
