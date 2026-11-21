@@ -305,22 +305,22 @@ STATIC void extendDict_8c02f740(Sint16 *symbols, Sint16 count, Sint16 parentCode
 
 /* Literal: bit 0 + 8 bits. Otherwise bit 1 + (code - 0x100) in
  * var_codeBits_8c235c7c bits. */
-STATIC void writeCode_8c02f824(Sint32 code, Uint8 **dest)
+STATIC void writeCode_8c02f824(Sint16 code, Uint8 **dest)
 {
     Uint8 *destPtr;
 
     destPtr = *dest;
 
-    if ((Sint16)code < 0x100) {
+    if (code < 0x100) {
         putBit_8c02f49c(0, &destPtr);
-        putBits_8c02f4da(8, (Uint32)code, &destPtr);
+        putBits_8c02f4da(8, code, &destPtr);
     } else {
-        while (var_codeLimit_8c235c7e <= var_nextCode_8c231bae - 0x100) {
+        while (var_nextCode_8c231bae - 0x100 >= var_codeLimit_8c235c7e) {
             var_codeBits_8c235c7c++;
             var_codeLimit_8c235c7e <<= 1;
         }
         putBit_8c02f49c(1, &destPtr);
-        putBits_8c02f4da((Sint16)var_codeBits_8c235c7c, (Uint32)code - 0x100, &destPtr);
+        putBits_8c02f4da(var_codeBits_8c235c7c, code - 0x100, &destPtr);
     }
 
     *dest = destPtr;
@@ -375,8 +375,8 @@ void ReplayCodecPack_8c02f934(void *src, void **dest, Uint32 size)
     Sint16 prevCount;
     Sint16 recency;
 
-    count = 0;
     consumed = 0;
+    srcPtr = (Uint8 *)src;
 
     ReplayCodecInit_8c02f320();
 
@@ -386,29 +386,29 @@ void ReplayCodecPack_8c02f934(void *src, void **dest, Uint32 size)
 
     initTables_8c02f704();
 
-    srcPtr = (Uint8 *)src;
     nextByte = *srcPtr++;
+    count = 0;
     matchCode = 0x1000;
     consumed++;
 
     while (consumed <= size) {
         prevParent = matchCode;
         prevCount = count;
+        currentCode = nextByte;
         recency = var_lruHead_8c235bb0;
         count = 0;
-        currentCode = nextByte;
 
         do {
-            matchCode = currentCode;
-            if (matchCode > 0xff) {
-                if (matchCode == recency) {
-                    recency = var_lruNext_8c233bb0[matchCode];
+            if (currentCode >= 0x100) {
+                if (currentCode == recency) {
+                    recency = var_lruNext_8c233bb0[currentCode];
                 } else {
-                    lruUnlink_8c02f556(matchCode);
-                    lruInsert_8c02f58a(matchCode, recency);
+                    lruUnlink_8c02f556(currentCode);
+                    lruInsert_8c02f58a(currentCode, recency);
                 }
             }
 
+            matchCode = currentCode;
             var_runBuf_8c235bb4[count] = nextByte;
             count++;
             nextByte = *srcPtr++;
@@ -416,7 +416,7 @@ void ReplayCodecPack_8c02f934(void *src, void **dest, Uint32 size)
             currentCode = lzwFindChild_8c02f636(matchCode, nextByte);
         } while (currentCode != 0x1000);
 
-        writeCode_8c02f824((Sint32)matchCode, &destPtr);
+        writeCode_8c02f824(matchCode, &destPtr);
         extendDict_8c02f740(var_runBuf_8c235bb4, count, prevParent, prevCount);
     }
 
