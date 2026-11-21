@@ -190,72 +190,72 @@ STATIC void advanceLcdAnim_8c01bb48(LcdAnim *anim, int slot)
 /* anim is not used. */
 STATIC int pollBupOp_8c01bc44(LcdAnim *anim, int drive)
 {
-    int stat;
+    const BACKUPINFO *info;
 
-    while (1) {
-        int op;
-        const BACKUPINFO *info = BupGetInfo_8c014bba(drive);
-        stat = buStat(drive);
+retry:
+    info = BupGetInfo_8c014bba(drive);
 
-        if (stat != BUD_STAT_BUSY)
+    switch (buStat(drive)) {
+        case BUD_STAT_BUSY:
+            switch (info->Operation) {
+                case BUD_OP_NOP:
+                    goto retry;
+                case BUD_OP_SAVEEXECFILE:
+                    var_bupPhase_8c2260d0 = VMGAME_BUP_SAVE_BUSY;
+                    break;
+                case BUD_OP_DEFRAGDISK:
+                    var_bupPhase_8c2260d0 = VMGAME_BUP_DEFRAG_BUSY;
+                    break;
+                case BUD_OP_LOADFILEEX:
+                    var_bupPhase_8c2260d0 = VMGAME_BUP_LOAD_BUSY;
+                    break;
+                case BUD_OP_REWRITEEXECFILE:
+                    var_bupPhase_8c2260d0 = VMGAME_BUP_REWRITE_BUSY;
+                    break;
+            }
             break;
 
-        op = info->Operation;
+        case BUD_STAT_READY:
+            switch (var_bupPhase_8c2260d0) {
+                case VMGAME_BUP_ERROR:
+                    var_bupPhase_8c2260d0 = VMGAME_BUP_IDLE;
+                    break;
+                case VMGAME_BUP_SAVE_BUSY:
+                    if (buGetLastError(drive) != BUD_ERR_OK)
+                        var_bupPhase_8c2260d0 = VMGAME_BUP_ERROR;
+                    else
+                        var_bupPhase_8c2260d0 = VMGAME_BUP_SAVE_DONE;
+                    break;
+                case VMGAME_BUP_DEFRAG_BUSY:
+                    if (buGetLastError(drive) != BUD_ERR_OK)
+                        var_bupPhase_8c2260d0 = VMGAME_BUP_ERROR;
+                    else
+                        var_bupPhase_8c2260d0 = VMGAME_BUP_DEFRAG_DONE;
+                    break;
+                case VMGAME_BUP_LOAD_BUSY:
+                    if (buGetLastError(drive) != BUD_ERR_OK)
+                        var_bupPhase_8c2260d0 = VMGAME_BUP_ERROR;
+                    else
+                        var_bupPhase_8c2260d0 = VMGAME_BUP_LOAD_DONE;
+                    break;
+                case VMGAME_BUP_REWRITE_BUSY:
+                    if (buGetLastError(drive) != BUD_ERR_OK)
+                        var_bupPhase_8c2260d0 = VMGAME_BUP_ERROR;
+                    else
+                        var_bupPhase_8c2260d0 = VMGAME_BUP_REWRITE_DONE;
+                    break;
+                case VMGAME_BUP_SAVE_DONE:
+                case VMGAME_BUP_DEFRAG_DONE:
+                case VMGAME_BUP_LOAD_DONE:
+                case VMGAME_BUP_REWRITE_DONE:
+                    var_bupPhase_8c2260d0 = VMGAME_BUP_IDLE;
+                    break;
+            }
+            break;
 
-        if (op == BUD_OP_NOP)
-            continue;
-
-        switch (op) {
-            case BUD_OP_SAVEEXECFILE:
-                var_bupPhase_8c2260d0 = VMGAME_BUP_SAVE_BUSY;
-                break;
-            case BUD_OP_DEFRAGDISK:
-                var_bupPhase_8c2260d0 = VMGAME_BUP_DEFRAG_BUSY;
-                break;
-            case BUD_OP_LOADFILEEX:
-                var_bupPhase_8c2260d0 = VMGAME_BUP_LOAD_BUSY;
-                break;
-            case BUD_OP_REWRITEEXECFILE:
-                var_bupPhase_8c2260d0 = VMGAME_BUP_REWRITE_BUSY;
-                break;
-        }
-        return var_bupPhase_8c2260d0;
-    }
-
-    if (stat != BUD_STAT_READY || var_bupPhase_8c2260d0 == VMGAME_BUP_ERROR) {
-        return var_bupPhase_8c2260d0 = VMGAME_BUP_IDLE;
-    }
-
-    switch (var_bupPhase_8c2260d0) {
-        case VMGAME_BUP_SAVE_BUSY:
-            if (buGetLastError(drive) != BUD_ERR_OK)
-                return var_bupPhase_8c2260d0 = VMGAME_BUP_ERROR;
-
-            return var_bupPhase_8c2260d0 = VMGAME_BUP_SAVE_DONE;
-
-        case VMGAME_BUP_DEFRAG_BUSY:
-            if (buGetLastError(drive) != BUD_ERR_OK)
-                return var_bupPhase_8c2260d0 = VMGAME_BUP_ERROR;
-
-            return var_bupPhase_8c2260d0 = VMGAME_BUP_DEFRAG_DONE;
-
-        case VMGAME_BUP_LOAD_BUSY:
-            if (buGetLastError(drive) != BUD_ERR_OK)
-                return var_bupPhase_8c2260d0 = VMGAME_BUP_ERROR;
-
-            return var_bupPhase_8c2260d0 = VMGAME_BUP_LOAD_DONE;
-
-        case VMGAME_BUP_REWRITE_BUSY:
-            if (buGetLastError(drive) != BUD_ERR_OK)
-                return var_bupPhase_8c2260d0 = VMGAME_BUP_ERROR;
-
-            return var_bupPhase_8c2260d0 = VMGAME_BUP_REWRITE_DONE;
-
-        case VMGAME_BUP_SAVE_DONE:
-        case VMGAME_BUP_DEFRAG_DONE:
-        case VMGAME_BUP_LOAD_DONE:
-        case VMGAME_BUP_REWRITE_DONE:
-            return var_bupPhase_8c2260d0 = VMGAME_BUP_IDLE;
+        default:
+            var_bupPhase_8c2260d0 = VMGAME_BUP_IDLE;
+            break;
     }
 
     return var_bupPhase_8c2260d0;
