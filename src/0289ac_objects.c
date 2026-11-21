@@ -1751,14 +1751,12 @@ STATIC void rowMotionModelTask_8c02a120(Task *task, RowTaskState *state)
 }
 STATIC void drawRowSimpleModel_8c02a1b2(int state, int fogEnable)
 {
-    RowTaskState *st = (RowTaskState *)state;
-
     njControl3D(0);
     if (fogEnable == 0) {
         njFogDisable();
     }
-    njSetTexture(st->texlist_0x40);
-    njCnkSimpleDrawObject(st->model_0x44);
+    njSetTexture(((RowTaskState *)state)->texlist_0x40);
+    njCnkSimpleDrawObject(((RowTaskState *)state)->model_0x44);
     njFogEnable();
     njControl3D(0x100);
 }
