@@ -576,7 +576,7 @@ void RouteInstallLoad_8c0144fc(void)
 STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
 {
     switch (task->stage_0x08) {
-        case SEGMENT_RELOAD_STATE_POST_LOAD: {
+        case SEGMENT_RELOAD_STATE_POST_LOAD:
             // Arm this segment's cutscene first: syncSegmentAssets reads cutsceneActive.
             EventPickForSegment_8c02b170();
             AsqResetQueues_8c011f6c();
@@ -585,22 +585,19 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, TileStreamLoad_8c021810, TileStreamRequestUpload_8c02190a, 0, RouteSetLatch_8c014330);
             ADVANCE_SEGMENT_RELOAD_STATE(task);
             break;
-        }
 
-        case SEGMENT_RELOAD_STATE_WAIT: {
+        case SEGMENT_RELOAD_STATE_WAIT:
             if (RouteGetLatch_8c01432a() != 0) {
                 ADVANCE_SEGMENT_RELOAD_STATE(task);
                 return;
             }
             break;
-        }
 
-        case SEGMENT_RELOAD_STATE_IDLE: {
+        case SEGMENT_RELOAD_STATE_IDLE:
             ADVANCE_SEGMENT_RELOAD_STATE(task);
             return;
-        }
 
-        case SEGMENT_RELOAD_STATE_DONE: {
+        case SEGMENT_RELOAD_STATE_DONE:
             TaskUninstall_8c014b66((Task *) task);
             AsqFreeQueues_8c011f7e();
             var_loadScreenActive_8c157a6c = 0;
@@ -610,7 +607,6 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
             GameEnterDrive_8c01306e();
             InputPollDrive_8c012970();
             return;
-        }
     }
 
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
