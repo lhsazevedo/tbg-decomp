@@ -332,9 +332,9 @@ void BusInputUpdate_8c0246b2(void)
                     }
                 }
             } else {
-                float ratio = (float)(var_peripherals_8c1ba35c.l - var_progress_8c1ba1cc.brakeSensitivity_0xd1) /
-                    (255.0f - var_progress_8c1ba1cc.brakeSensitivity_0xd1);
-                var_busState_8c1bb9d0.speed_0x27c = var_busState_8c1bb9d0.speed_0x27c + 0.01f * ratio;
+                float step = (float)(var_peripherals_8c1ba35c.l - var_progress_8c1ba1cc.brakeSensitivity_0xd1) /
+                    (255.0f - var_progress_8c1ba1cc.brakeSensitivity_0xd1) * 0.01f;
+                var_busState_8c1bb9d0.speed_0x27c += step;
                 if (var_busState_8c1bb9d0.speed_0x27c > 0.0f) {
                     var_busState_8c1bb9d0.speed_0x27c = 0.0f;
                 }
@@ -390,7 +390,10 @@ void BusInputUpdate_8c0246b2(void)
             default:
                 break;
             }
-        } else if ((var_peripherals_8c1ba35c.press & PDD_DGT_TB) != 0) {
+            return;
+        }
+
+        if ((var_peripherals_8c1ba35c.press & PDD_DGT_TB) != 0) {
             switch (var_busState_8c1bb9d0.signalSide_0x25c) {
             case 0:
                 var_busState_8c1bb9d0.signalSide_0x25c = 2;
@@ -491,7 +494,7 @@ void BusInputUpdate_8c0246b2(void)
                     var_busState_8c1bb9d0.ang_0x258 = targetAngle;
                 }
             } else {
-                if (targetAngle * var_busState_8c1bb9d0.ang_0x258 > 0) {
+                if (var_busState_8c1bb9d0.ang_0x258 * targetAngle > 0) {
                     var_busState_8c1bb9d0.ang_0x258 -= 182;
                 } else {
                     var_busState_8c1bb9d0.ang_0x258 -= 364;
@@ -507,7 +510,7 @@ void BusInputUpdate_8c0246b2(void)
                     var_busState_8c1bb9d0.ang_0x258 = targetAngle;
                 }
             } else {
-                if (targetAngle * var_busState_8c1bb9d0.ang_0x258 > 0) {
+                if (var_busState_8c1bb9d0.ang_0x258 * targetAngle > 0) {
                     var_busState_8c1bb9d0.ang_0x258 += 182;
                 } else {
                     var_busState_8c1bb9d0.ang_0x258 += 364;
