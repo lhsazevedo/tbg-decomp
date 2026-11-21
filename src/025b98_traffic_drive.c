@@ -83,11 +83,14 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
     Vehicle *v = &e->base;
     float speed = v->speed_0x27c;
     Sint32 signalId;
+    float brakeDist;
 
     v->blinker_0x080 = 0;
 
-    if (v->driveState_0x2b4 == 0 || v->driveState_0x2b4 == 2) {
-        float brakeDist = 9999.0f;
+    switch (v->driveState_0x2b4) {
+    case 0:
+    case 2:
+        brakeDist = 9999.0f;
 
         if (speed != 0.0f) {
             void *hit = v->junctionQueryFn_0x2cc(
@@ -417,7 +420,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 TrafficAdvanceOnPath_8c026ca2(e);
             }
         }
-    } else if (v->driveState_0x2b4 == 1) {
+        break;
+    case 1:
         /* ---- knockback ---- */
         if (v->groundProbe_0x190[0].attr_0x00 == 0 ||
             v->groundProbe_0x190[1].attr_0x00 == 0 ||
@@ -443,7 +447,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
             v->groundProbe_0x190[1].count_0x0c = 0;
             v->groundProbe_0x190[2].count_0x0c = 0;
         }
-    } else if (v->driveState_0x2b4 == 3) {
+        break;
+    case 3:
         /* ---- wait for the spawn box to clear after a script reload ---- */
         if (TrafficPathScanFirst_8c02f0c8(task, e, e->pathBlocks_0x304[0], 0, 0.0f, 8.0f) != 0) {
             return;
