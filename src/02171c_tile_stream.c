@@ -122,9 +122,10 @@ void TileStreamRequestUpload_8c02190a(void)
                 idx = row * var_tileLayerIndexes_8c22650c[0]->width + col;
                 if (requested[idx] == 0) {
                     for (layer = 0; layer < 4; layer++) {
-                        if (var_tileLayerSlots_8c226520[layer][idx].texlist != NULL) {
-                            AsqRequestTexlist_8c01181c(var_pvrDir_8c18ad4c, var_tileLayerSlots_8c226520[layer][idx].texlist);
+                        if (var_tileLayerSlots_8c226520[layer][idx].texlist == NULL) {
+                            continue;
                         }
+                        AsqRequestTexlist_8c01181c(var_pvrDir_8c18ad4c, var_tileLayerSlots_8c226520[layer][idx].texlist);
                     }
                     requested[idx] = 1;
                 }
