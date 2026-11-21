@@ -340,7 +340,6 @@ STATIC Sint16 readCode_8c02f892(Uint8 **src, Uint32 limit, Uint32 *countPtr)
 /* LZW: a 4-byte size header, the codes, then a 7-bit pad flush. */
 void ReplayCodecPack_8c02f934(void *src, void **dest, Uint32 size)
 {
-    Uint8 *srcPtr;
     Uint8 *destPtr;
     Uint32 consumed;
     Sint16 count;
@@ -352,7 +351,6 @@ void ReplayCodecPack_8c02f934(void *src, void **dest, Uint32 size)
     Sint16 recency;
 
     consumed = 0;
-    srcPtr = (Uint8 *)src;
 
     ReplayCodecInit_8c02f320();
 
@@ -362,7 +360,8 @@ void ReplayCodecPack_8c02f934(void *src, void **dest, Uint32 size)
 
     initTables_8c02f704();
 
-    nextByte = *srcPtr++;
+    nextByte = *(Uint8 *)src;
+    src = (Uint8 *)src + 1;
     count = 0;
     matchCode = 0x1000;
     consumed++;
@@ -387,7 +386,8 @@ void ReplayCodecPack_8c02f934(void *src, void **dest, Uint32 size)
             matchCode = currentCode;
             var_runBuf_8c235bb4[count] = nextByte;
             count++;
-            nextByte = *srcPtr++;
+            nextByte = *(Uint8 *)src;
+            src = (Uint8 *)src + 1;
             consumed++;
             currentCode = lzwFindChild_8c02f636(matchCode, nextByte);
         } while (currentCode != 0x1000);
