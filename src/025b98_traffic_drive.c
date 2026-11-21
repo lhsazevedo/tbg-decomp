@@ -38,12 +38,12 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         if (speed != 0.0f) {
             void *hit = v->junctionQueryFn_0x2cc(
                 &e->junction_0x404, v->posX_0xf4, v->posY_0xf8, v->posZ_0xfc);
-            if (hit == NULL) {
-                signalId = -1;
-                v->lightFadeTrigger_0x2dc = 0;
-            } else {
+            if (hit != NULL) {
                 signalId = *(Sint32 *)hit;
                 v->lightFadeTrigger_0x2dc = *((Sint32 *)hit + 1);
+            } else {
+                signalId = -1;
+                v->lightFadeTrigger_0x2dc = 0;
             }
         }
         /* Uninitialized when stopped, as in the original. */
