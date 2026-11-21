@@ -1971,9 +1971,9 @@ STATIC void fumiCrossingTask_8c02a4f8(void *task, RowTaskState *state)
 /* arg0 is the draw layer. */
 STATIC void setSimpleLightCallback_8c02a5d0(int arg0)
 {
-    float *dir = (arg0 == 0) ? var_simpleLightDir_8c2264d8 : var_mirrorSimpleLightDir_8c2264e4;
+    NJS_VECTOR *dir = (arg0 == 0) ? &var_simpleLightDir_8c2264d8 : &var_mirrorSimpleLightDir_8c2264e4;
 
-    njCnkSetSimpleLight(dir[0], dir[1], dir[2]);
+    njCnkSetSimpleLight(dir->x, dir->y, dir->z);
     njCnkSetSimpleLightIntensity(var_simpleLightIntensity_8c2264f0[0], var_simpleLightIntensity_8c2264f0[1]);
     njCnkSetSimpleLightColor(var_simpleLightColor_8c2264f8[0], var_simpleLightColor_8c2264f8[1], var_simpleLightColor_8c2264f8[2]);
 }

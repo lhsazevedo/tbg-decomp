@@ -16,8 +16,8 @@
  * ====================
  */
 
-float var_simpleLightDir_8c2264d8[3];
-float var_mirrorSimpleLightDir_8c2264e4[3];
+NJS_VECTOR var_simpleLightDir_8c2264d8;
+NJS_VECTOR var_mirrorSimpleLightDir_8c2264e4;
 float var_simpleLightIntensity_8c2264f0[2];
 float var_simpleLightColor_8c2264f8[3];
 int var_tileDrawSpan_8c226504;
@@ -25,7 +25,7 @@ int var_tileDrawRadius_8c226508;
 TileIndex *var_tileLayerIndexes_8c22650c[5];
 LoadedModel *var_tileLayerSlots_8c226520[5];
 TileRect *var_currentTileRegionList_8c226534;
-STATIC float var_easyLightDir_8c226538[3];
+STATIC NJS_VECTOR var_easyLightDir_8c226538;
 STATIC float var_easyLightIntensity_8c226544[2];
 STATIC float var_easyLightColor_8c22654c[3];
 
@@ -76,7 +76,7 @@ STATIC void drawTileGrid_8c021b9c(int width, int height)
             slot = &var_tileLayerSlots_8c226520[0][flatIndex];
             if (slot->texlist != NULL) {
                 njSetCamera(var_drawCamera_8c226558);
-                njCnkSetEasyLight(var_easyLightDir_8c226538[0], var_easyLightDir_8c226538[1], var_easyLightDir_8c226538[2]);
+                njCnkSetEasyLight(var_easyLightDir_8c226538.x, var_easyLightDir_8c226538.y, var_easyLightDir_8c226538.z);
                 njCnkSetEasyLightIntensity(var_easyLightIntensity_8c226544[0], var_easyLightIntensity_8c226544[1]);
                 njCnkSetEasyLightColor(var_easyLightColor_8c22654c[0], var_easyLightColor_8c22654c[1], var_easyLightColor_8c22654c[2]);
                 njSetTexture(slot->texlist);
@@ -86,7 +86,7 @@ STATIC void drawTileGrid_8c021b9c(int width, int height)
             slot = &var_tileLayerSlots_8c226520[1][flatIndex];
             if (slot->texlist != NULL) {
                 njSetCamera(var_drawCamera_8c226558);
-                njCnkSetSimpleLight(var_simpleLightDir_8c2264d8[0], var_simpleLightDir_8c2264d8[1], var_simpleLightDir_8c2264d8[2]);
+                njCnkSetSimpleLight(var_simpleLightDir_8c2264d8.x, var_simpleLightDir_8c2264d8.y, var_simpleLightDir_8c2264d8.z);
                 njCnkSetSimpleLightIntensity(var_simpleLightIntensity_8c2264f0[0], var_simpleLightIntensity_8c2264f0[1]);
                 njCnkSetSimpleLightColor(var_simpleLightColor_8c2264f8[0], var_simpleLightColor_8c2264f8[1], var_simpleLightColor_8c2264f8[2]);
                 njSetTexture(slot->texlist);
@@ -96,7 +96,7 @@ STATIC void drawTileGrid_8c021b9c(int width, int height)
             slot = &var_tileLayerSlots_8c226520[2][flatIndex];
             if (slot->texlist != NULL) {
                 njSetCamera(var_drawCamera_8c226558);
-                njCnkSetEasyLight(var_easyLightDir_8c226538[0], var_easyLightDir_8c226538[1], var_easyLightDir_8c226538[2]);
+                njCnkSetEasyLight(var_easyLightDir_8c226538.x, var_easyLightDir_8c226538.y, var_easyLightDir_8c226538.z);
                 njCnkSetEasyLightIntensity(var_easyLightIntensity_8c226544[0], var_easyLightIntensity_8c226544[1]);
                 njCnkSetEasyLightColor(var_easyLightColor_8c22654c[0], var_easyLightColor_8c22654c[1], var_easyLightColor_8c22654c[2]);
                 njSetTexture(slot->texlist);
@@ -106,7 +106,7 @@ STATIC void drawTileGrid_8c021b9c(int width, int height)
             slot = &var_tileLayerSlots_8c226520[3][flatIndex];
             if (slot->texlist != NULL) {
                 njSetCamera(var_drawCamera_8c226558);
-                njCnkSetEasyLight(var_easyLightDir_8c226538[0], var_easyLightDir_8c226538[1], var_easyLightDir_8c226538[2]);
+                njCnkSetEasyLight(var_easyLightDir_8c226538.x, var_easyLightDir_8c226538.y, var_easyLightDir_8c226538.z);
                 njCnkSetEasyLightIntensity(var_easyLightIntensity_8c226544[0], var_easyLightIntensity_8c226544[1]);
                 njCnkSetEasyLightColor(var_easyLightColor_8c22654c[0], var_easyLightColor_8c22654c[1], var_easyLightColor_8c22654c[2]);
                 njSetTexture(slot->texlist);
@@ -155,7 +155,7 @@ STATIC void drawTileGridMirror_8c021ec4(int width, int height)
             slot = &var_tileLayerSlots_8c226520[0][flatIndex];
             if (slot->texlist != NULL) {
                 njSetCamera(var_drawCamera_8c226558);
-                njCnkSetEasyLight(var_easyLightDir_8c226538[0], var_easyLightDir_8c226538[1], var_easyLightDir_8c226538[2]);
+                njCnkSetEasyLight(var_easyLightDir_8c226538.x, var_easyLightDir_8c226538.y, var_easyLightDir_8c226538.z);
                 njCnkSetEasyLightIntensity(var_easyLightIntensity_8c226544[0], var_easyLightIntensity_8c226544[1]);
                 njCnkSetEasyLightColor(var_easyLightColor_8c22654c[0], var_easyLightColor_8c22654c[1], var_easyLightColor_8c22654c[2]);
                 njSetTexture(slot->texlist);
@@ -165,7 +165,7 @@ STATIC void drawTileGridMirror_8c021ec4(int width, int height)
             slot = &var_tileLayerSlots_8c226520[1][flatIndex];
             if (slot->texlist != NULL) {
                 njSetCamera(var_drawCamera_8c226558);
-                njCnkSetSimpleLight(var_mirrorSimpleLightDir_8c2264e4[0], var_mirrorSimpleLightDir_8c2264e4[1], var_mirrorSimpleLightDir_8c2264e4[2]);
+                njCnkSetSimpleLight(var_mirrorSimpleLightDir_8c2264e4.x, var_mirrorSimpleLightDir_8c2264e4.y, var_mirrorSimpleLightDir_8c2264e4.z);
                 njCnkSetSimpleLightIntensity(var_simpleLightIntensity_8c2264f0[0], var_simpleLightIntensity_8c2264f0[1]);
                 njCnkSetSimpleLightColor(var_simpleLightColor_8c2264f8[0], var_simpleLightColor_8c2264f8[1], var_simpleLightColor_8c2264f8[2]);
                 njSetTexture(slot->texlist);
@@ -175,7 +175,7 @@ STATIC void drawTileGridMirror_8c021ec4(int width, int height)
             slot = &var_tileLayerSlots_8c226520[2][flatIndex];
             if (slot->texlist != NULL) {
                 njSetCamera(var_drawCamera_8c226558);
-                njCnkSetEasyLight(var_easyLightDir_8c226538[0], var_easyLightDir_8c226538[1], var_easyLightDir_8c226538[2]);
+                njCnkSetEasyLight(var_easyLightDir_8c226538.x, var_easyLightDir_8c226538.y, var_easyLightDir_8c226538.z);
                 njCnkSetEasyLightIntensity(var_easyLightIntensity_8c226544[0], var_easyLightIntensity_8c226544[1]);
                 njCnkSetEasyLightColor(var_easyLightColor_8c22654c[0], var_easyLightColor_8c22654c[1], var_easyLightColor_8c22654c[2]);
                 njSetTexture(slot->texlist);
@@ -185,7 +185,7 @@ STATIC void drawTileGridMirror_8c021ec4(int width, int height)
             slot = &var_tileLayerSlots_8c226520[3][flatIndex];
             if (slot->texlist != NULL) {
                 njSetCamera(var_drawCamera_8c226558);
-                njCnkSetEasyLight(var_easyLightDir_8c226538[0], var_easyLightDir_8c226538[1], var_easyLightDir_8c226538[2]);
+                njCnkSetEasyLight(var_easyLightDir_8c226538.x, var_easyLightDir_8c226538.y, var_easyLightDir_8c226538.z);
                 njCnkSetEasyLightIntensity(var_easyLightIntensity_8c226544[0], var_easyLightIntensity_8c226544[1]);
                 njCnkSetEasyLightColor(var_easyLightColor_8c22654c[0], var_easyLightColor_8c22654c[1], var_easyLightColor_8c22654c[2]);
                 njSetTexture(slot->texlist);
@@ -204,22 +204,22 @@ STATIC void enqueueTask_8c0221d0(Task *task, void *state)
 {
     njSetCamera(&var_camera_8c1bb904);
 
-    var_easyLightDir_8c226538[0] = var_sceneParams_8c18ad24->dir1_0x48.x;
-    var_easyLightDir_8c226538[1] = var_sceneParams_8c18ad24->dir1_0x48.x;
-    var_easyLightDir_8c226538[2] = var_sceneParams_8c18ad24->dir1_0x48.x;
-    njCalcVector(NULL, (NJS_VECTOR *)var_easyLightDir_8c226538, (NJS_VECTOR *)var_easyLightDir_8c226538);
+    var_easyLightDir_8c226538.x = var_sceneParams_8c18ad24->dir1_0x48.x;
+    var_easyLightDir_8c226538.y = var_sceneParams_8c18ad24->dir1_0x48.x;
+    var_easyLightDir_8c226538.z = var_sceneParams_8c18ad24->dir1_0x48.x;
+    njCalcVector(NULL, &var_easyLightDir_8c226538, &var_easyLightDir_8c226538);
 
-    var_simpleLightDir_8c2264d8[0] = var_sceneParams_8c18ad24->dir2_0x68.x;
-    var_simpleLightDir_8c2264d8[1] = var_sceneParams_8c18ad24->dir2_0x68.x;
-    var_simpleLightDir_8c2264d8[2] = var_sceneParams_8c18ad24->dir2_0x68.x;
-    njCalcVector(NULL, (NJS_VECTOR *)var_simpleLightDir_8c2264d8, (NJS_VECTOR *)var_simpleLightDir_8c2264d8);
+    var_simpleLightDir_8c2264d8.x = var_sceneParams_8c18ad24->dir2_0x68.x;
+    var_simpleLightDir_8c2264d8.y = var_sceneParams_8c18ad24->dir2_0x68.x;
+    var_simpleLightDir_8c2264d8.z = var_sceneParams_8c18ad24->dir2_0x68.x;
+    njCalcVector(NULL, &var_simpleLightDir_8c2264d8, &var_simpleLightDir_8c2264d8);
 
     njSetCamera(&var_mirrorCamera_8c1bb944);
 
-    var_mirrorSimpleLightDir_8c2264e4[0] = var_sceneParams_8c18ad24->dir2_0x68.x;
-    var_mirrorSimpleLightDir_8c2264e4[1] = var_sceneParams_8c18ad24->dir2_0x68.x;
-    var_mirrorSimpleLightDir_8c2264e4[2] = var_sceneParams_8c18ad24->dir2_0x68.x;
-    njCalcVector(NULL, (NJS_VECTOR *)var_mirrorSimpleLightDir_8c2264e4, (NJS_VECTOR *)var_mirrorSimpleLightDir_8c2264e4);
+    var_mirrorSimpleLightDir_8c2264e4.x = var_sceneParams_8c18ad24->dir2_0x68.x;
+    var_mirrorSimpleLightDir_8c2264e4.y = var_sceneParams_8c18ad24->dir2_0x68.x;
+    var_mirrorSimpleLightDir_8c2264e4.z = var_sceneParams_8c18ad24->dir2_0x68.x;
+    njCalcVector(NULL, &var_mirrorSimpleLightDir_8c2264e4, &var_mirrorSimpleLightDir_8c2264e4);
 
     RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, drawTileGrid_8c021b9c, var_tileLayerIndexes_8c22650c[0]->width, var_tileLayerIndexes_8c22650c[0]->height);
     RenderQueueDraw2_8c022420(RENDER_LAYER_MIRROR, drawTileGridMirror_8c021ec4, var_tileLayerIndexes_8c22650c[0]->width, var_tileLayerIndexes_8c22650c[0]->height);

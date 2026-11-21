@@ -10,8 +10,8 @@
  * =======================
  */
 
-extern float var_simpleLightDir_8c2264d8[3];
-extern float var_mirrorSimpleLightDir_8c2264e4[3];
+extern NJS_VECTOR var_simpleLightDir_8c2264d8;
+extern NJS_VECTOR var_mirrorSimpleLightDir_8c2264e4;
 extern float var_simpleLightIntensity_8c2264f0[2];
 extern float var_simpleLightColor_8c2264f8[3];
 extern int var_tileDrawSpan_8c226504;

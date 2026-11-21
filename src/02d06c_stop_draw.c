@@ -35,8 +35,8 @@ void StopDrawWaitingPassengers_8c02d06c(int layer)
 
 void StopDrawLightBegin_8c02d0fc(int arg0)
 {
-    njCnkSetSimpleLight(var_simpleLightDir_8c2264d8[0], var_simpleLightDir_8c2264d8[1],
-                        var_simpleLightDir_8c2264d8[2]);
+    njCnkSetSimpleLight(var_simpleLightDir_8c2264d8.x, var_simpleLightDir_8c2264d8.y,
+                        var_simpleLightDir_8c2264d8.z);
     njCnkSetSimpleLightIntensity(var_simpleLightIntensity_8c2264f0[0],
                                  var_simpleLightIntensity_8c2264f0[1]);
     njCnkSetSimpleLightColor(var_simpleLightColor_8c2264f8[0], var_simpleLightColor_8c2264f8[1],
