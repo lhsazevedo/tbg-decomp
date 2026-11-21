@@ -312,45 +312,36 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(void *outParam, float x, float
 {
     AttrQueryResult *out = (AttrQueryResult *)outParam;
     AttrGrid *grid = (AttrGrid *)var_activeAttrGrid_8c228b3c;
+    AttrPoly *polys = grid->polys_0x14;
+    AttrVertex *verts = grid->verts_0x18;
     AttrCell *cell;
+    int *slot;
+    int *ids;
     int cx, cz;
-    int i;
+    int i, j, n;
+    float dx, dz, pdx, pdz;
 
-    if (out->count != 0) {
-        int *ids = out->vertexIds;
-        int *slot = out->slot;
-        AttrVertex *v;
-        float pdx, pdz;
-        int n = out->count;
-        int hit;
-        int j;
+    n = out->count;
+    if (n != 0) {
+        slot = out->slot;
+        ids = out->vertexIds;
 
-        v = &grid->verts_0x18[ids[n - 1]];
-        pdx = v->x - x;
-        pdz = v->z - z;
+        dx = verts[ids[n - 1]].x - x;
+        dz = verts[ids[n - 1]].z - z;
 
-        for (j = 0; j < n; j++) {
-            float dx, dz;
-
-            v = &grid->verts_0x18[ids[j]];
-            dx = v->x - x;
-            dz = v->z - z;
+        for (j = 0; j < n; j++, ids++) {
+            pdx = dx;
+            pdz = dz;
+            dx = verts[*ids].x - x;
+            dz = verts[*ids].z - z;
 
             if (0.0f > pdx * dz - pdz * dx) {
                 break;
             }
-
-            pdx = dx;
-            pdz = dz;
         }
 
-        hit = (j == n);
-
-        if (hit) {
-            out->slot = slot;
-            out->vertexIds = grid->polys_0x14[*slot].vertexIds_0x04;
-            out->count = n;
-            return &grid->polys_0x14[*slot].attr_0x08;
+        if (j == n) {
+            goto found;
         }
     }
 
@@ -366,54 +357,43 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(void *outParam, float x, float
 
     cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
 
-    for (i = 0; i < cell->count_0x00; i++) {
-        int *slot = &cell->polyIds_0x04[i];
-        int *ids = grid->polys_0x14[*slot].vertexIds_0x04;
-        int n;
-        AttrVertex *v;
-        float pdx, pdz;
-        int hit;
-        int j;
-
-        if (fabsf(grid->verts_0x18[ids[0]].y - y) > HEIGHT_TOLERANCE ||
-            ids == out->vertexIds) {
+    slot = cell->polyIds_0x04;
+    for (i = 0; i < cell->count_0x00; i++, slot++) {
+        ids = polys[*slot].vertexIds_0x04;
+        if (fabsf(verts[ids[0]].y - y) > HEIGHT_TOLERANCE || ids == out->vertexIds) {
             continue;
         }
 
-        n = grid->polys_0x14[*slot].vertexCount_0x00;
+        n = polys[*slot].vertexCount_0x00;
 
-        v = &grid->verts_0x18[ids[n - 1]];
-        pdx = v->x - x;
-        pdz = v->z - z;
+        dx = verts[ids[n - 1]].x - x;
+        dz = verts[ids[n - 1]].z - z;
 
-        for (j = 0; j < n; j++) {
-            float dx, dz;
-
-            v = &grid->verts_0x18[ids[j]];
-            dx = v->x - x;
-            dz = v->z - z;
+        for (j = 0; j < n; j++, ids++) {
+            pdx = dx;
+            pdz = dz;
+            dx = verts[*ids].x - x;
+            dz = verts[*ids].z - z;
 
             if (0.0f > pdx * dz - pdz * dx) {
                 break;
             }
-
-            pdx = dx;
-            pdz = dz;
         }
 
-        hit = (j == n);
-
-        if (hit) {
-            out->slot = slot;
-            out->vertexIds = ids;
-            out->count = n;
-            return &grid->polys_0x14[*slot].attr_0x08;
+        if (j == n) {
+            goto found;
         }
     }
 
     out->vertexIds = 0;
     out->count = 0;
     return NULL;
+
+found:
+    out->slot = slot;
+    out->vertexIds = polys[*slot].vertexIds_0x04;
+    out->count = n;
+    return &polys[*slot].attr_0x08;
 }
 
 /* The re-test of the previous hit skips the height check. */
