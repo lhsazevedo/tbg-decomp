@@ -980,10 +980,10 @@ void GradeInstall_8c02c46a(void) {
     var_runState_8c2285c4.runPhase_0x00 = 0;
     var_runState_8c2285c4.runPassed_0x04 = 0;
 
-    if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE && (var_practiceRules_8c226410 & 4) != 4) {
-        var_runState_8c2285c4.stopPhase_0x20 = 4;
-    } else {
+    if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 4) == 4) {
         var_runState_8c2285c4.stopPhase_0x20 = 1;
+    } else {
+        var_runState_8c2285c4.stopPhase_0x20 = 4;
     }
 
     var_runState_8c2285c4.wrongLaneCount_0x2c = 0;
