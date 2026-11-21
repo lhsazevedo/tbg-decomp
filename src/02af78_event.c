@@ -2285,7 +2285,8 @@ int EventHasProfileProgressFlag_8c02aff0(int index)
     return var_progress_8c1ba1cc.profileProgressFlags_0x18[word] & mask;
 }
 
-/* No `& 0x1f`: SH4 shifts by the low 5 bits of index anyway. */
+/* No `& 0x1f` here or in hasRunEventFlag, as in the original: SH4 shifts by
+ * the low 5 bits of index anyway. */
 STATIC void setRunEventFlag_8c02b022(int index)
 {
     Uint32 mask;
