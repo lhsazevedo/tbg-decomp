@@ -82,8 +82,6 @@ STATIC void drawPrompt_8c01d864(void)
 
 STATIC void resultsTask_8c01d8e0(void)
 {
-    Bool pressedA = var_peripherals_8c1ba35c.press & PDD_DGT_TA;
-
     switch (var_menuState_8c1bc7a8.state_0x18) {
     case 0:
         if (var_selectedVm_8c1ba34c != -1) {
@@ -95,78 +93,44 @@ STATIC void resultsTask_8c01d8e0(void)
         AsqFreeQueues_8c011f7e();
         if (var_runFailed_8c226408 == 0) {
             var_menuState_8c1bc7a8.state_0x18 = 1;
-            SndMidiResetFxAndPlay_8c010846(0, var_runSucceeded_8c1bb8dc == 0 ? 6 : 5);
+            SndMidiResetFxAndPlay_8c010846(0, var_runSucceeded_8c1bb8dc != 0 ? 5 : 6);
             RenderStartFadeIn_8c022a9c(10);
             return;
         }
+        /* A failed run has no score: straight into the save flow. */
         var_isFading_8c226568 = 0;
         var_menuState_8c1bc7a8.selected_0x38 = 0;
-        /* A failed run has no score: straight into the save flow. */
-        /* fallthrough */
-    case 4: {
-        int vmuStatus;
-        int soundId;
-
-        VmSelectUpdateStatus_8c01967c(var_selectedVm_8c1ba34c, init_saveNames_8c044d50[var_saveSlot_8c1ba350], 3);
-        vmuStatus = var_vmuStatus_8c226048[var_selectedVm_8c1ba34c];
-        if (var_isFading_8c226568 != 0) {
-            goto tail;
-        }
-        /* Cached status; state 5 falls back here when it changes. */
-        var_menuState_8c1bc7a8.selectedVmuSlot_0x6c = vmuStatus;
-        if (vmuStatus == VMU_STATUS_SAVING_POSSIBLE || vmuStatus == VMU_STATUS_SAVE_EXISTS_NO_SPACE ||
-            vmuStatus == VMU_STATUS_SAVE_EXISTS) {
-            MessageBoxSetText_8c02aefc(
-                vmuStatus == VMU_STATUS_SAVING_POSSIBLE ? MSG_CONFIRM_CREATE_FILE : MSG_CONFIRM_OVERWRITE);
-            var_menuState_8c1bc7a8.state_0x18 = 8;
-            soundId = 0;
-        } else {
-            if (vmuStatus == VMU_STATUS_NOT_ENOUGH_SPACE) {
-                MessageBoxSetText_8c02aefc(MSG_SAVE_NEED_3_BLOCKS);
-            } else if (vmuStatus == VMU_STATUS_NOT_AVAILABLE) {
-                MessageBoxSetText_8c02aefc(MSG_VM_CANT_SAVE);
-            } else if (vmuStatus != VMU_STATUS_NOT_CONNECTED) {
-                RenderStartFadeIn_8c022a9c(10);
-                return;
-            } else {
-                MessageBoxSetText_8c02aefc(MSG_VM_NOT_CONN_SAVE);
-            }
-            soundId = 2;
-            var_menuState_8c1bc7a8.state_0x18 = 5;
-        }
-        sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, soundId, 0);
-        RenderStartFadeIn_8c022a9c(10);
-        return;
-    }
+        goto saveFlow;
 
     case 1:
-        if (!var_isFading_8c226568) {
+        if (var_isFading_8c226568 == 0) {
             var_menuState_8c1bc7a8.state_0x18 = 2;
             var_menuState_8c1bc7a8.counter_0x64 = 0;
             var_menuState_8c1bc7a8.timer_0x68 = 0;
         }
         SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0x1b);
-        goto tail;
+        break;
 
     case 2:
-        var_menuState_8c1bc7a8.timer_0x68++;
-        if (var_menuState_8c1bc7a8.timer_0x68 > 10) {
+        if (++var_menuState_8c1bc7a8.timer_0x68 > 10) {
             var_menuState_8c1bc7a8.counter_0x64++;
             var_menuState_8c1bc7a8.timer_0x68 = 0;
             sdMidiPlay(var_midiHandles_8c0fcd28[4], 1, 6, 0);
         }
-        if (var_menuState_8c1bc7a8.counter_0x64 == 7) {
-            if (var_award_8c1bb8f8 == AWARD_TIER_GOLD) {
-                SndMidiResetFxAndPlay_8c010846(5, 2);
-            } else if (var_award_8c1bb8f8 == AWARD_TIER_SILVER) {
-                SndMidiResetFxAndPlay_8c010846(5, 3);
-            } else if (var_award_8c1bb8f8 == AWARD_TIER_BRONZE) {
-                SndMidiResetFxAndPlay_8c010846(5, 4);
-            }
-            var_menuState_8c1bc7a8.state_0x18 = 3;
-        }
         switch (var_menuState_8c1bc7a8.counter_0x64) {
         case 7:
+            switch (var_award_8c1bb8f8) {
+            case AWARD_TIER_GOLD:
+                SndMidiResetFxAndPlay_8c010846(5, 2);
+                break;
+            case AWARD_TIER_SILVER:
+                SndMidiResetFxAndPlay_8c010846(5, 3);
+                break;
+            case AWARD_TIER_BRONZE:
+                SndMidiResetFxAndPlay_8c010846(5, 4);
+                break;
+            }
+            var_menuState_8c1bc7a8.state_0x18 = 3;
             drawScoreDigits_8c01d7fc(312.0f, var_scoreTotal_8c226404);
             /* fallthrough */
         case 6:
@@ -187,12 +151,14 @@ STATIC void resultsTask_8c01d8e0(void)
         case 1:
             drawScoreDigits_8c01d7fc(96.0f, var_scoreFinishBonus_8c2263ec);
             break;
+        case 0:
+            break;
         }
         SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0x1b);
-        goto tail;
+        break;
 
     case 3:
-        if (pressedA) {
+        if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             /* Nothing to save: no VM picked, free run, or the last day done. */
             if (var_selectedVm_8c1ba34c == -1 || var_gameMode_8c1bb8fc != 0 ||
                 var_progress_8c1ba1cc.days_0x00 > 0x1e) {
@@ -213,65 +179,108 @@ STATIC void resultsTask_8c01d8e0(void)
             SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0x1f - var_award_8c1bb8f8);
         }
         SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0x1b);
-        goto tail;
+        break;
 
-    case 5: {
-        int textboxActive;
+    case 4: {
+        int vmuStatus;
 
+    saveFlow:
         VmSelectUpdateStatus_8c01967c(var_selectedVm_8c1ba34c, init_saveNames_8c044d50[var_saveSlot_8c1ba350], 3);
-        if (!var_isFading_8c226568) {
-            if (var_vmuStatus_8c226048[var_selectedVm_8c1ba34c] == var_menuState_8c1bc7a8.selectedVmuSlot_0x6c) {
-                if (pressedA) {
-                    MessageBoxSetText_8c02aefc(MSG_RESULT_CANCEL_SAVE);
-                    var_menuState_8c1bc7a8.state_0x18 = 6;
-                    var_menuState_8c1bc7a8.selected_0x38 = 1;
-                }
-            } else {
+        vmuStatus = var_vmuStatus_8c226048[var_selectedVm_8c1ba34c];
+        if (var_isFading_8c226568 != 0) {
+            break;
+        }
+        /* Cached status; state 5 falls back here when it changes. */
+        var_menuState_8c1bc7a8.selectedVmuSlot_0x6c = vmuStatus;
+        switch (vmuStatus) {
+        case VMU_STATUS_SAVING_POSSIBLE:
+            MessageBoxSetText_8c02aefc(MSG_CONFIRM_CREATE_FILE);
+            var_menuState_8c1bc7a8.state_0x18 = 8;
+            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
+            break;
+        case VMU_STATUS_SAVE_EXISTS_NO_SPACE:
+        case VMU_STATUS_SAVE_EXISTS:
+            MessageBoxSetText_8c02aefc(MSG_CONFIRM_OVERWRITE);
+            var_menuState_8c1bc7a8.state_0x18 = 8;
+            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
+            break;
+        case VMU_STATUS_NOT_ENOUGH_SPACE:
+            MessageBoxSetText_8c02aefc(MSG_SAVE_NEED_3_BLOCKS);
+            var_menuState_8c1bc7a8.state_0x18 = 5;
+            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
+            break;
+        case VMU_STATUS_NOT_AVAILABLE:
+            MessageBoxSetText_8c02aefc(MSG_VM_CANT_SAVE);
+            var_menuState_8c1bc7a8.state_0x18 = 5;
+            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
+            break;
+        case VMU_STATUS_NOT_CONNECTED:
+            MessageBoxSetText_8c02aefc(MSG_VM_NOT_CONN_SAVE);
+            var_menuState_8c1bc7a8.state_0x18 = 5;
+            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
+            break;
+        }
+        RenderStartFadeIn_8c022a9c(10);
+        return;
+    }
+
+    case 5:
+        VmSelectUpdateStatus_8c01967c(var_selectedVm_8c1ba34c, init_saveNames_8c044d50[var_saveSlot_8c1ba350], 3);
+        if (var_isFading_8c226568 == 0) {
+            if (var_vmuStatus_8c226048[var_selectedVm_8c1ba34c] != var_menuState_8c1bc7a8.selectedVmuSlot_0x6c) {
                 var_menuState_8c1bc7a8.state_0x18 = 4;
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
+                MessageBoxSetText_8c02aefc(MSG_RESULT_CANCEL_SAVE);
+                var_menuState_8c1bc7a8.state_0x18 = 6;
+                var_menuState_8c1bc7a8.selected_0x38 = 1;
             }
         }
-        textboxActive = MessageBoxDrawText_8c02af1c(0xff);
-        if (textboxActive != 0) {
+        if (MessageBoxDrawText_8c02af1c(0xff) != 0) {
             SpriteDraw_8c014f54(0.0f, 0.0f, -4.3f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
         }
-        goto tail;
-    }
-    case 6: {
-        int promptResult;
+        break;
 
+    case 6:
         VmSelectUpdateStatus_8c01967c(var_selectedVm_8c1ba34c, init_saveNames_8c044d50[var_saveSlot_8c1ba350], 3);
-        promptResult = PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.selected_0x38);
-        if (promptResult == 1) {
+        switch (PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.selected_0x38)) {
+        case 1:
             var_menuState_8c1bc7a8.state_0x18 = 0xd;
             RenderStartFadeOut_8c022b60(10);
-        } else if (promptResult == 2) {
+            break;
+        case 2:
             var_menuState_8c1bc7a8.state_0x18 = 7;
+            break;
         }
+        drawPrompt_8c01d864();
         break;
-    }
+
     case 7:
-        if (!var_isFading_8c226568) {
+        if (var_isFading_8c226568 == 0) {
             var_menuState_8c1bc7a8.state_0x18 = 4;
             RenderStartFadeIn_8c022a9c(10);
             return;
         }
+        drawPrompt_8c01d864();
         break;
+
     case 8:
-        if (!var_isFading_8c226568) {
+        if (var_isFading_8c226568 == 0) {
             var_menuState_8c1bc7a8.state_0x18 = 9;
             var_menuState_8c1bc7a8.subState_0x1c = 0;
             var_menuState_8c1bc7a8.selected_0x38 = 0;
         }
+        drawPrompt_8c01d864();
         break;
-    case 9: {
-        int promptResult;
-        int vmuStatus;
 
-        if (var_menuState_8c1bc7a8.subState_0x1c == 0) {
+    case 9:
+        switch (var_menuState_8c1bc7a8.subState_0x1c) {
+        case 0: {
+            int vmuStatus;
+
             VmSelectUpdateStatus_8c01967c(var_selectedVm_8c1ba34c, init_saveNames_8c044d50[var_saveSlot_8c1ba350], 3);
             vmuStatus = var_vmuStatus_8c226048[var_selectedVm_8c1ba34c];
-            promptResult = PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.selected_0x38);
-            if (promptResult == 1) {
+            switch (PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.selected_0x38)) {
+            case 1:
                 if (var_runFailed_8c226408 == 1) {
                     FileSelectResetProgress_8c01890a();
                 }
@@ -279,19 +288,26 @@ STATIC void resultsTask_8c01d8e0(void)
                 var_menuState_8c1bc7a8.subState_0x1c = 1;
                 MessageBoxSetText_8c02aefc(MSG_SAVING_NO_POWER_OFF);
                 VmGameSetLcdAnim_8c01c8fc(1);
-            } else if (promptResult == 2) {
+                break;
+            case 2:
                 var_menuState_8c1bc7a8.state_0x18 = 0xd;
                 RenderStartFadeOut_8c022b60(10);
-            } else if (vmuStatus != VMU_STATUS_SAVING_POSSIBLE && vmuStatus != VMU_STATUS_SAVE_EXISTS_NO_SPACE &&
-                       vmuStatus != VMU_STATUS_SAVE_EXISTS) {
-                var_menuState_8c1bc7a8.state_0x18 = 4;
-                var_isFading_8c226568 = 0;
-                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
+                break;
+            default:
+                if (vmuStatus != VMU_STATUS_SAVING_POSSIBLE && vmuStatus != VMU_STATUS_SAVE_EXISTS_NO_SPACE &&
+                    vmuStatus != VMU_STATUS_SAVE_EXISTS) {
+                    var_menuState_8c1bc7a8.state_0x18 = 4;
+                    var_isFading_8c226568 = 0;
+                    sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
+                }
+                break;
             }
-        } else if (var_menuState_8c1bc7a8.subState_0x1c == 1) {
+            break;
+        }
+        case 1:
             BupGetInfo_8c014bba(var_selectedVm_8c1ba34c);
-            if (buStat(var_selectedVm_8c1ba34c) == 0) {
-                if (buGetLastError(var_selectedVm_8c1ba34c) == 0) {
+            if (buStat(var_selectedVm_8c1ba34c) == BUD_STAT_READY) {
+                if (buGetLastError(var_selectedVm_8c1ba34c) == BUD_ERR_OK) {
                     MessageBoxSetText_8c02aefc(MSG_SAVE_DONE);
                     var_menuState_8c1bc7a8.state_0x18 = 0xd;
                 } else {
@@ -303,32 +319,38 @@ STATIC void resultsTask_8c01d8e0(void)
                 var_backupFileImageBuf_8c1ba348 = (void *) -1;
                 VmGameSetLcdAnim_8c01c8fc(0);
             }
+            break;
         }
+        drawPrompt_8c01d864();
         break;
-    }
+
     case 10:
-        if (pressedA) {
+        if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             MessageBoxSetText_8c02aefc(MSG_RESULT_CANCEL_SAVE);
             var_menuState_8c1bc7a8.state_0x18 = 6;
             var_menuState_8c1bc7a8.selected_0x38 = 1;
         }
+        drawPrompt_8c01d864();
         break;
+
     case 0xb:
         /* No path here sets 0xb, so neither it nor 0xc ever runs. */
-        if (!var_isFading_8c226568) {
+        if (var_isFading_8c226568 == 0) {
             var_menuState_8c1bc7a8.state_0x18 = 0xc;
         }
+        drawPrompt_8c01d864();
         break;
+
     case 0xc:
-        if (pressedA) {
+        if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             var_menuState_8c1bc7a8.state_0x18 = 0xd;
             RenderStartFadeOut_8c022b60(10);
         }
+        drawPrompt_8c01d864();
         break;
-    case 0xd: {
-        int textboxActive;
 
-        if (!var_isFading_8c226568) {
+    case 0xd:
+        if (var_isFading_8c226568 == 0) {
             ReplayMenuFreeSessionAssets_8c016182();
             if (var_runFailed_8c226408 != 0) {
                 TitleStart_8c015fd6(0);
@@ -343,18 +365,12 @@ STATIC void resultsTask_8c01d8e0(void)
             CourseMenuReturn_8c017ef2();
             return;
         }
-        textboxActive = MessageBoxDrawText_8c02af1c(0xff);
-        if (textboxActive != 0) {
+        if (MessageBoxDrawText_8c02af1c(0xff) != 0) {
             SpriteDraw_8c014f54(0.0f, 0.0f, -4.3f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
         }
-        goto tail;
-    }
-    default:
-        goto tail;
+        break;
     }
 
-    drawPrompt_8c01d864();
-tail:
     njSetBackColor(0xff418dff, 0xff418dff, 0xff418dff);
 }
 
