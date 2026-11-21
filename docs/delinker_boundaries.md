@@ -129,6 +129,16 @@ box's after objects' (C from `8c03a17c`, D from `8c046758`, the last six B
 vars from `8c228478`). `02a9fc` is 4-aligned and no PC-relative reference
 crosses it.
 
+`0289ac_objects` was split once more, at `029868` and `029acc`, into
+`0289ac_objects` (pedestrians), `029868_route_arrows` and
+`029acc_scene_objects`. No call or data reference crosses either boundary
+(every call inside a part is a BSR), and each part's data is a contiguous run:
+D before `8c046524` and B before `8c228278` are the pedestrians', the arrow
+point tables and `var_routeArrowNodes_8c228278` the route arrows', all of C and
+B from `8c228288` the scene objects'. The literal pools flushed before both
+boundaries sit far below SHC's pool distance limit, which only a file end
+explains: compiled as three files, the merged C's pool-only differences go away.
+
 ## `02d968_stop_spawn`: the case in detail
 
 - One function, 253 lines, **zero** private bss, one D blob.
