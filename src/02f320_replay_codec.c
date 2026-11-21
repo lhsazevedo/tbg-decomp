@@ -159,10 +159,8 @@ STATIC void lruUnlink_8c02f556(Sint16 code)
 STATIC void lruInsert_8c02f58a(Sint16 code, Sint16 before)
 {
     if (var_lruHead_8c235bb0 == 0x1000) {
-        var_lruPrev_8c231bb0[code] = 0x1000;
-        var_lruNext_8c233bb0[code] = 0x1000;
-        var_lruTail_8c235bb2 = code;
-        var_lruHead_8c235bb0 = code;
+        var_lruNext_8c233bb0[code] = var_lruPrev_8c231bb0[code] = 0x1000;
+        var_lruHead_8c235bb0 = var_lruTail_8c235bb2 = code;
     } else if (before == 0x1000) {
         var_lruNext_8c233bb0[code] = 0x1000;
         var_lruPrev_8c231bb0[code] = var_lruTail_8c235bb2;
