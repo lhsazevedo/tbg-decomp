@@ -61,9 +61,9 @@ return new class extends TestCase {
         $this->shouldWriteLong($base + 0x64, 1); // var_runState_8c2285c4.crossingState_0x64
         $this->shouldWriteLong($base + 0x68, 0); // var_runState_8c2285c4.crossingStopTimer_0x68
         $this->shouldWriteLong($base + 0x6c, 0); // var_runState_8c2285c4.lane_0x6c
-        $this->shouldWriteLong($base + 0x70, 0); // var_runState_8c2285c4.field_0x70[0]
-        $this->shouldWriteLong($base + 0x74, 0); // var_runState_8c2285c4.field_0x70[1]
-        $this->shouldWriteLong($base + 0x78, 0); // var_runState_8c2285c4.field_0x70[2]
+        $this->shouldWriteLong($base + 0x70, 0); // var_runState_8c2285c4.laneFlags_0x70
+        $this->shouldWriteLong($base + 0x74, 0); // var_runState_8c2285c4.prevJunctionARoadFlags_0x74
+        $this->shouldWriteLong($base + 0x78, 0); // var_runState_8c2285c4.prevJunctionBRoadFlags_0x78
 
         $this->shouldWriteLong($base + 0x7c, 0); // var_runState_8c2285c4.instructionBonusPending_0x7c
         $this->shouldWriteLong($base + 0x88, 0); // var_runState_8c2285c4.firstUpshift_0x88

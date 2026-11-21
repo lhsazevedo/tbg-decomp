@@ -90,10 +90,11 @@ typedef struct {
      * the A and B road probes agree. */
     int lane_0x6c;
 
-    /* [0] is junctionARoadFlags2_0x358 & 0xf000000, refreshed with lane_0x6c.
-     * [1]/[2] are last frame's junctionARoadFlags_0x34c /
-     * junctionBRoadFlags_0x368. */
-    int field_0x70[3];
+    /* junctionARoadFlags2_0x358 & 0xf000000, refreshed with lane_0x6c. */
+    int laneFlags_0x70;
+
+    int prevJunctionARoadFlags_0x74;
+    int prevJunctionBRoadFlags_0x78;
 
     /* Latched when the bus leaves a stop with a drive-mark instruction on
      * screen; spent on a +20 award. */

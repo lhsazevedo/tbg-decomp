@@ -424,7 +424,7 @@ void BusInputUpdate_8c0246b2(void)
             switch (var_busState_8c1bb9d0.signalSide_0x25c) {
             case 0:
                 var_busState_8c1bb9d0.signalSide_0x25c = 2;
-                if ((var_runState_8c2285c4.lane_0x6c & ~1) != (var_runState_8c2285c4.field_0x70[0] << 4)) {
+                if ((var_runState_8c2285c4.lane_0x6c & ~1) != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
                     var_busState_8c1bb9d0.mirror_0x268 = MIRROR_RIGHT;
                 }
                 break;
@@ -462,7 +462,7 @@ void BusInputUpdate_8c0246b2(void)
         switch (var_busState_8c1bb9d0.signalSide_0x25c) {
         case 0:
             var_busState_8c1bb9d0.signalSide_0x25c = 2;
-            if ((var_runState_8c2285c4.lane_0x6c & ~1) != (var_runState_8c2285c4.field_0x70[0] << 4)) {
+            if ((var_runState_8c2285c4.lane_0x6c & ~1) != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
                 var_busState_8c1bb9d0.mirror_0x268 = MIRROR_RIGHT;
             }
             break;

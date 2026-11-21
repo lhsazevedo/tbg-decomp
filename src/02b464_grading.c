@@ -524,8 +524,8 @@ STATIC void gradeLaneUse_8c02b986(void) {
     }
 
     if (var_runState_8c2285c4.lane_0x6c != var_prevLane_8c228684 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0x40000) != 0
-        && (var_busState_8c1bb9d0.junctionBRoadFlags_0x368 & 0x40000) != 0 && (var_runState_8c2285c4.field_0x70[1] & 0x40000) != 0
-        && (var_runState_8c2285c4.field_0x70[2] & 0x40000) != 0) {
+        && (var_busState_8c1bb9d0.junctionBRoadFlags_0x368 & 0x40000) != 0 && (var_runState_8c2285c4.prevJunctionARoadFlags_0x74 & 0x40000) != 0
+        && (var_runState_8c2285c4.prevJunctionBRoadFlags_0x78 & 0x40000) != 0) {
         adjustPoints_8c02b464(0x12, -10); /* -> INSTR_ILLEGAL_LANE_CHANGE */
         armCooldowns_8c02b578(4);
     } else if (var_driveMode_8c1bb8c8 == 0) {
@@ -603,12 +603,12 @@ STATIC void gradeIntersection_8c02bb1c(void) {
         prevSignal = var_prevLaneFlags_8c228688 & 0xf000000;
         if (laneDelta < 0) {
             if (var_playerBus_8c1bbd9c->signalSide_0x25c != 1 && prevSignal != 0
-                && (var_runState_8c2285c4.field_0x70[0] & 0xf000000) != 0) {
+                && (var_runState_8c2285c4.laneFlags_0x70 & 0xf000000) != 0) {
                 adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
             }
         } else if (laneDelta > 0) {
             if (var_playerBus_8c1bbd9c->signalSide_0x25c != 2 && prevSignal != 0
-                && (var_runState_8c2285c4.field_0x70[0] & 0xf000000) != 0) {
+                && (var_runState_8c2285c4.laneFlags_0x70 & 0xf000000) != 0) {
                 adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
             }
         }
@@ -839,13 +839,13 @@ STATIC void runPhaseTask_8c02c072() {
         }
 
         var_prevLane_8c228684 = var_runState_8c2285c4.lane_0x6c;
-        var_prevLaneFlags_8c228688 = var_runState_8c2285c4.field_0x70[0];
+        var_prevLaneFlags_8c228688 = var_runState_8c2285c4.laneFlags_0x70;
         var_laneA_8c228674 = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf0000001;
         var_laneB_8c228678 = var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 & 0xf0000001;
         var_laneC_8c22867c = var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & 0xf0000001;
         if (var_laneA_8c228674 == var_laneB_8c228678) {
             var_runState_8c2285c4.lane_0x6c = var_laneA_8c228674;
-            var_runState_8c2285c4.field_0x70[0] = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000;
+            var_runState_8c2285c4.laneFlags_0x70 = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000;
         }
 
         handleBump_8c02b6d4();
@@ -884,8 +884,8 @@ STATIC void runPhaseTask_8c02c072() {
         }
 
         gradeFrame_8c02bcd8();
-        var_runState_8c2285c4.field_0x70[1] = var_busState_8c1bb9d0.junctionARoadFlags_0x34c;
-        var_runState_8c2285c4.field_0x70[2] = var_busState_8c1bb9d0.junctionBRoadFlags_0x368;
+        var_runState_8c2285c4.prevJunctionARoadFlags_0x74 = var_busState_8c1bb9d0.junctionARoadFlags_0x34c;
+        var_runState_8c2285c4.prevJunctionBRoadFlags_0x78 = var_busState_8c1bb9d0.junctionBRoadFlags_0x368;
 
         if (var_runState_8c2285c4.driverPoints_0x0c == 0) {
             var_busState_8c1bb9d0.driveState_0x2b4 = 4;
@@ -1005,9 +1005,9 @@ void GradeInstall_8c02c46a(void) {
     var_runState_8c2285c4.crossingState_0x64 = CROSSING_IDLE;
     var_runState_8c2285c4.crossingStopTimer_0x68 = 0;
     var_runState_8c2285c4.lane_0x6c = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf0000000;
-    var_runState_8c2285c4.field_0x70[0] = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000;
-    var_runState_8c2285c4.field_0x70[1] = var_busState_8c1bb9d0.junctionARoadFlags_0x34c;
-    var_runState_8c2285c4.field_0x70[2] = var_busState_8c1bb9d0.junctionBRoadFlags_0x368;
+    var_runState_8c2285c4.laneFlags_0x70 = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000;
+    var_runState_8c2285c4.prevJunctionARoadFlags_0x74 = var_busState_8c1bb9d0.junctionARoadFlags_0x34c;
+    var_runState_8c2285c4.prevJunctionBRoadFlags_0x78 = var_busState_8c1bb9d0.junctionBRoadFlags_0x368;
     var_runState_8c2285c4.instructionBonusPending_0x7c = 0;
     var_runState_8c2285c4.firstUpshift_0x88 = 0;
     var_runState_8c2285c4.brakeAverage_0x90 = 0.0f;

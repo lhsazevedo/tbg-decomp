@@ -63,7 +63,7 @@ return new class extends TestCase {
         $this->initUint32($busState + 0x390, 0);
 
         $this->initUint32($base + 0x6c, 0); // var_runState_8c2285c4.lane_0x6c
-        $this->initUint32($base + 0x70, 0); // var_runState_8c2285c4.field_0x70[0]
+        $this->initUint32($base + 0x70, 0); // var_runState_8c2285c4.laneFlags_0x70
 
         $this->initUint32($this->addressOf('_var_wallHitBits_8c228660'), 0); // no bump flags -> no vibration
         $this->initUint32($this->addressOf('_var_cooldownCollision_8c228690'), 5); // cooldowns all still active -> no graders fire
@@ -80,7 +80,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_offCourseBits_8c228680'), 0);
         $this->shouldWriteLong($this->addressOf('_var_headingVsRoad_8c22868c'), 0); // junctionBAttr1_0x36c high bit set -> skip grading
         $this->shouldWriteLong($this->addressOf('_var_prevLane_8c228684'), 0); // var_runState_8c2285c4.lane_0x6c
-        $this->shouldWriteLong($this->addressOf('_var_prevLaneFlags_8c228688'), 0); // var_runState_8c2285c4.field_0x70[0]
+        $this->shouldWriteLong($this->addressOf('_var_prevLaneFlags_8c228688'), 0); // var_runState_8c2285c4.laneFlags_0x70
         $this->shouldWriteLong($this->addressOf('_var_laneA_8c228674'), 0);
         $this->shouldWriteLong($this->addressOf('_var_laneB_8c228678'), 1);
         $this->shouldWriteLong($this->addressOf('_var_laneC_8c22867c'), 0);
@@ -92,8 +92,8 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_cooldownCollision_8c228690'), 4);
         $this->shouldCall('_gradeFrame_8c02bcd8')->andReturn(0);
 
-        $this->shouldWriteLong($base + 0x74, 0); // var_runState_8c2285c4.field_0x70[1]
-        $this->shouldWriteLong($base + 0x78, 0); // var_runState_8c2285c4.field_0x70[2]
+        $this->shouldWriteLong($base + 0x74, 0); // var_runState_8c2285c4.prevJunctionARoadFlags_0x74
+        $this->shouldWriteLong($base + 0x78, 0); // var_runState_8c2285c4.prevJunctionBRoadFlags_0x78
 
         // var_runState_8c2285c4.driverPoints_0x0c stays > 0 here, so the phase-4 handoff
         // (and its SndStartAdxFadeOut pair) does NOT fire -- goes straight

@@ -93,8 +93,8 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_prevLane_8c228684'), 6);
         $this->initUint32(($this->addressOf('_var_busState_8c1bb9d0') + 0x34c), 0x40000);
         $this->initUint32(($this->addressOf('_var_busState_8c1bb9d0') + 0x368), 0x40000);
-        $this->initUint32($base + 0x74, 0x40000); // var_runState_8c2285c4.field_0x70[1]
-        $this->initUint32($base + 0x78, 0x40000); // var_runState_8c2285c4.field_0x70[2]
+        $this->initUint32($base + 0x74, 0x40000); // var_runState_8c2285c4.prevJunctionARoadFlags_0x74
+        $this->initUint32($base + 0x78, 0x40000); // var_runState_8c2285c4.prevJunctionBRoadFlags_0x78
         $this->initFloat($this->addressOf('_var_frameSpeed_8c22866c'), 0.0);
 
         $this->call('_gradeLaneUse_8c02b986');
