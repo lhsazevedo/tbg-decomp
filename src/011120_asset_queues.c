@@ -485,10 +485,10 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                     return;
                 }
 
-                if (size > BIG_FILE_SECTORS) {
-                    var_queueBuffer_8c157a84 = syMalloc(size * 2048);
-                } else {
+                if (size <= BIG_FILE_SECTORS) {
                     var_queueBuffer_8c157a84 = var_texbuf_8c277ca0;
+                } else {
+                    var_queueBuffer_8c157a84 = syMalloc(size * 2048);
                 }
 
                 if (gdFsRead(task->gdfs_0x0c, size, var_queueBuffer_8c157a84) == GDD_ERR_OK) {
