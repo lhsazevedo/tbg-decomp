@@ -319,18 +319,18 @@ void BusDrawFadeLights_8c028022(BusState *bus)
 
     case 1: /* fading up */
         bus->simpleLightIntensity_0x0c4[0] += var_nightLightIntensityStep_8c1bbda0[0];
-        if (bus->simpleLightIntensity_0x0c4[0] >= var_nightLightIntensityOn_8c1bbdb0[0]) {
+        if (bus->simpleLightIntensity_0x0c4[0] < var_nightLightIntensityOn_8c1bbdb0[0]) {
+            bus->simpleLightIntensity_0x0c4[1] += var_nightLightIntensityStep_8c1bbda0[1];
+            bus->simpleLightColor_0x0cc[0] += var_nightLightColorStep_8c1bbdb8[0];
+            bus->simpleLightColor_0x0cc[1] += var_nightLightColorStep_8c1bbdb8[1];
+            bus->simpleLightColor_0x0cc[2] += var_nightLightColorStep_8c1bbdb8[2];
+        } else {
             bus->simpleLightIntensity_0x0c4[0] = var_nightLightIntensityOn_8c1bbdb0[0];
             bus->simpleLightIntensity_0x0c4[1] = var_nightLightIntensityOn_8c1bbdb0[1];
             bus->simpleLightColor_0x0cc[0] = var_nightLightColorOn_8c1bbdd0[0];
             bus->simpleLightColor_0x0cc[1] = var_nightLightColorOn_8c1bbdd0[1];
             bus->simpleLightColor_0x0cc[2] = var_nightLightColorOn_8c1bbdd0[2];
             bus->lightFadeState_0x2d8 = 2;
-        } else {
-            bus->simpleLightIntensity_0x0c4[1] += var_nightLightIntensityStep_8c1bbda0[1];
-            bus->simpleLightColor_0x0cc[0] += var_nightLightColorStep_8c1bbdb8[0];
-            bus->simpleLightColor_0x0cc[1] += var_nightLightColorStep_8c1bbdb8[1];
-            bus->simpleLightColor_0x0cc[2] += var_nightLightColorStep_8c1bbdb8[2];
         }
         break;
 
@@ -342,18 +342,18 @@ void BusDrawFadeLights_8c028022(BusState *bus)
 
     case 3: /* fading down */
         bus->simpleLightIntensity_0x0c4[0] -= var_nightLightIntensityStep_8c1bbda0[0];
-        if (bus->simpleLightIntensity_0x0c4[0] <= var_nightLightIntensityOff_8c1bbda8[0]) {
+        if (bus->simpleLightIntensity_0x0c4[0] > var_nightLightIntensityOff_8c1bbda8[0]) {
+            bus->simpleLightIntensity_0x0c4[1] -= var_nightLightIntensityStep_8c1bbda0[1];
+            bus->simpleLightColor_0x0cc[0] -= var_nightLightColorStep_8c1bbdb8[0];
+            bus->simpleLightColor_0x0cc[1] -= var_nightLightColorStep_8c1bbdb8[1];
+            bus->simpleLightColor_0x0cc[2] -= var_nightLightColorStep_8c1bbdb8[2];
+        } else {
             bus->simpleLightIntensity_0x0c4[0] = var_nightLightIntensityOff_8c1bbda8[0];
             bus->simpleLightIntensity_0x0c4[1] = var_nightLightIntensityOff_8c1bbda8[1];
             bus->simpleLightColor_0x0cc[0] = var_nightLightColorOff_8c1bbdc4[0];
             bus->simpleLightColor_0x0cc[1] = var_nightLightColorOff_8c1bbdc4[1];
             bus->simpleLightColor_0x0cc[2] = var_nightLightColorOff_8c1bbdc4[2];
             bus->lightFadeState_0x2d8 = 0;
-        } else {
-            bus->simpleLightIntensity_0x0c4[1] -= var_nightLightIntensityStep_8c1bbda0[1];
-            bus->simpleLightColor_0x0cc[0] -= var_nightLightColorStep_8c1bbdb8[0];
-            bus->simpleLightColor_0x0cc[1] -= var_nightLightColorStep_8c1bbdb8[1];
-            bus->simpleLightColor_0x0cc[2] -= var_nightLightColorStep_8c1bbdb8[2];
         }
         break;
     }
