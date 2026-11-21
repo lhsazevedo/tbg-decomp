@@ -484,11 +484,13 @@ int CourseMenuBuildCourseUnlockList_8c0172dc()
 
 void CourseMenuApplyUnlocks_8c0173e6(void)
 {
-    int i;
+    int i = 0;
     int j;
-    for (i = 0; (j = var_coursesToUnlock_8c225fd4[i]) != 0xff; i++) {
+
+    while ((j = var_coursesToUnlock_8c225fd4[i]) != 0xff) {
         var_progress_8c1ba1cc.courses_0x44[j].unlocked_0x00 = 1;
         var_progress_8c1ba1cc.courses_0x44[j].new_0x01 = 1;
+        i++;
     }
 }
 
