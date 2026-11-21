@@ -481,16 +481,16 @@ float TrafficRemainingPathDistance_8c026fb0(TrafficEntry *entry)
 void TrafficSeekPathRecord_8c026fcc(TrafficEntry *entry, PathRecord *seg)
 {
     TrafficEntry *e = entry;
-    Sint32 segIdx;
     float dist = e->pathDistanceCopy_0x2c0;
 
-    while (seg->length_0x00 <= dist) {
+    while (1) {
+        if (seg->length_0x00 > dist) {
+            break;
+        }
         dist -= seg->length_0x00;
         seg++;
         if (seg->length_0x00 == 0.0f) {
-            segIdx = e->blockIndex_0x300 + 1;
-            e->blockIndex_0x300 = segIdx;
-            seg = e->pathBlocks_0x304[segIdx];
+            seg = e->pathBlocks_0x304[++e->blockIndex_0x300];
         }
     }
 
