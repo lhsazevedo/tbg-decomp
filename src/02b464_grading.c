@@ -568,6 +568,7 @@ STATIC void gradeLaneUse_8c02b986(void) {
 STATIC void gradeIntersection_8c02bb1c(void) {
     int laneDelta;
     int prevSignal;
+    BusState *player;
     float speedLimit;
 
     if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0
@@ -596,14 +597,15 @@ STATIC void gradeIntersection_8c02bb1c(void) {
 
     if (var_driveMode_8c1bb8c8 == 0) {
         laneDelta = (var_runState_8c2285c4.lane_0x6c & ~1) - (var_prevLane_8c228684 & ~1);
+        player = var_playerBus_8c1bbd9c;
         prevSignal = var_prevLaneFlags_8c228688 & 0xf000000;
         if (laneDelta < 0) {
-            if (var_playerBus_8c1bbd9c->signalSide_0x25c != 1 && prevSignal != 0
+            if (player->signalSide_0x25c != 1 && prevSignal != 0
                 && (var_runState_8c2285c4.laneFlags_0x70 & 0xf000000) != 0) {
                 adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
             }
         } else if (laneDelta > 0) {
-            if (var_playerBus_8c1bbd9c->signalSide_0x25c != 2 && prevSignal != 0
+            if (player->signalSide_0x25c != 2 && prevSignal != 0
                 && (var_runState_8c2285c4.laneFlags_0x70 & 0xf000000) != 0) {
                 adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
             }
