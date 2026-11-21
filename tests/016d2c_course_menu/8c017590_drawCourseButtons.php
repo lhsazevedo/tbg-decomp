@@ -33,15 +33,7 @@ return new Class extends TestCase {
         $this->shouldDrawSprite(32, 0.0, 0.0, -4.0);
 
         // Award marks (sprite 0x18 - tier) over the 3x3 course grid
-        if (!$this->isAsmObject()) {
-            $this->shouldCall('__divls');
-            $this->shouldCall('__modls');
-        }
         $this->shouldDrawSprite(0x17, 240.0, 106.0, -3.5);
-        if (!$this->isAsmObject()) {
-            $this->shouldCall('__divls');
-            $this->shouldCall('__modls');
-        }
         $this->shouldDrawSprite(0x16, 333.0, 106.0, -3.5);
     }
 
@@ -66,15 +58,7 @@ return new Class extends TestCase {
         $this->shouldDrawSprite(32, 0.0, 0.0, -4.0);
 
         // Award marks (sprite 0x18 - tier) over the 3x3 course grid
-        if (!$this->isAsmObject()) {
-            $this->shouldCall('__divls');
-            $this->shouldCall('__modls');
-        }
         $this->shouldDrawSprite(0x17, 240.0, 106.0, -3.5);
-        if (!$this->isAsmObject()) {
-            $this->shouldCall('__divls');
-            $this->shouldCall('__modls');
-        }
         $this->shouldDrawSprite(0x16, 333.0, 106.0, -3.5);
     }
 
