@@ -73,6 +73,7 @@
           .AIFDEF UNIT_TESTING
           .EXPORT     _adjustPoints_8c02b464
           .EXPORT     _armCooldowns_8c02b578
+          .EXPORT     _knockBackPlayer_8c02b5d0
           .EXPORT     _handleBump_8c02b6d4
           .EXPORT     _gradeWallHit_8c02b7ea
           .EXPORT     _gradeOffCourseSevere_8c02b864
@@ -280,7 +281,7 @@ LAB_8c02b5c8:
 LAB_8c02b5cc:
           RTS
           NOP
-LAB_8c02b5d0:
+_knockBackPlayer_8c02b5d0:
           MOV.L       R14,@-R15
           FMOV.S      FR15,@-R15
           FMOV.S      FR14,@-R15
@@ -538,7 +539,7 @@ LAB_8c02b7ce:
           FMOV.S      @R15+,FR15
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         LAB_8c02b5d0
+          BRA         _knockBackPlayer_8c02b5d0
           MOV.L       @R15+,R14
 LAB_8c02b7dc:
           LDS.L       @R15+,PR

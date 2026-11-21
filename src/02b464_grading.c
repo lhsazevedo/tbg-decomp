@@ -242,9 +242,8 @@ RunState var_runState_8c2285c4;
 
 int var_wallHitBits_8c228660;
 
-/* Written and never read. */
-STATIC BusState *var_hitCandidate_8c228664;
-STATIC BusState *var_hitVehicle_8c228668;
+STATIC TrafficEntry *var_hitCandidate_8c228664;
+STATIC TrafficEntry *var_hitVehicle_8c228668;
 
 /* Snapshotted before the graders run, so they all see one value. */
 STATIC float var_frameSpeed_8c22866c;
@@ -364,8 +363,36 @@ STATIC void armCooldowns_8c02b578(int type) {
     }
 }
 
+STATIC void knockBackPlayer_8c02b5d0(void) {
+    BusDriveEnterKnockback_8c023bce();
+
+    var_playerBus_8c1bbd9c->speed_0x27c = var_bumpSpeed_8c228670 + 0.3f;
+    var_playerBus_8c1bbd9c->dir_x_0x29c = -var_hitVehicle_8c228668->dirX_0x29c;
+    var_playerBus_8c1bbd9c->dir_z_0x2a0 = -var_hitVehicle_8c228668->dirZ_0x2a0;
+    var_playerBus_8c1bbd9c->dir_x2_0x2ac = -var_hitVehicle_8c228668->dirX_0x29c;
+    var_playerBus_8c1bbd9c->dir_z2_0x2b0 = -var_hitVehicle_8c228668->dirZ_0x2a0;
+
+    if (var_frameSpeed_8c22866c < 0.1388889f) {
+        VibStart_8c010f7a(4);
+    } else if (var_frameSpeed_8c22866c < 0.2777778f) {
+        VibStart_8c010f7a(5);
+    } else {
+        VibStart_8c010f7a(6);
+    }
+
+    if (var_cooldownCollision_8c228690 < 0) {
+        if (var_frameSpeed_8c22866c < 0.1388889f) {
+            adjustPoints_8c02b464(1, -30); /* -> INSTR_COLLISION_CAR_MEDIUM */
+        } else if (var_frameSpeed_8c22866c < 0.2777778f) {
+            adjustPoints_8c02b464(2, -60); /* -> INSTR_COLLISION_CAR_FATAL */
+        } else {
+            adjustPoints_8c02b464(0, -200); /* -> INSTR_COLLISION_CAR_MINOR */
+        }
+        armCooldowns_8c02b578(1);
+    }
+}
+
 STATIC void handleBump_8c02b6d4(void) {
-    TrafficEntry *other;
     float dx, dz, dist;
 
     if (CollisionQueueTest_8c02e4ac() != NULL) {
@@ -378,64 +405,35 @@ STATIC void handleBump_8c02b6d4(void) {
         return;
     }
 
-    other = BusCollisionFindHit_8c02e2dc();
-    var_hitCandidate_8c228664 = (BusState *)other;
-    if (other == NULL) {
+    var_hitCandidate_8c228664 = BusCollisionFindHit_8c02e2dc();
+    if (var_hitCandidate_8c228664 == NULL) {
         return;
     }
 
     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x13, 0);
 
-    var_hitVehicle_8c228668 = (BusState *)other;
-    var_bumpSpeed_8c228670 = other->speed_0x27c;
-    dx = other->posX_0xf4 - var_playerBus_8c1bbd9c->posX_0x0f4;
-    dz = other->posZ_0xfc - var_playerBus_8c1bbd9c->posZ_0x0fc;
+    var_hitVehicle_8c228668 = var_hitCandidate_8c228664;
+    var_bumpSpeed_8c228670 = var_hitVehicle_8c228668->speed_0x27c;
+    dx = var_hitVehicle_8c228668->posX_0xf4 - var_playerBus_8c1bbd9c->posX_0x0f4;
+    dz = var_hitVehicle_8c228668->posZ_0xfc - var_playerBus_8c1bbd9c->posZ_0x0fc;
     dist = njSqrt(dx * dx + dz * dz);
 
-    if (other->isParked_0x2e4 == 0) {
-        other->driveState_0x2b4 = 1;
-        other->speed_0x27c = var_frameSpeed_8c22866c + 0.3f;
-        other->dirX_0x29c = dx / dist;
-        other->dirZ_0x2a0 = dz / dist;
-        other->groundProbe_0x190[0].count_0x0c = 0;
-        other->groundProbe_0x190[1].count_0x0c = 0;
-        other->groundProbe_0x190[2].count_0x0c = 0;
+    if (var_hitCandidate_8c228664->isParked_0x2e4 == 0) {
+        var_hitVehicle_8c228668->driveState_0x2b4 = 1;
+        var_hitVehicle_8c228668->speed_0x27c = var_frameSpeed_8c22866c + 0.3f;
+        var_hitVehicle_8c228668->dirX_0x29c = dx / dist;
+        var_hitVehicle_8c228668->dirZ_0x2a0 = dz / dist;
+        var_hitVehicle_8c228668->groundProbe_0x190[0].count_0x0c = 0;
+        var_hitVehicle_8c228668->groundProbe_0x190[1].count_0x0c = 0;
+        var_hitVehicle_8c228668->groundProbe_0x190[2].count_0x0c = 0;
     } else {
-        other->driveState_0x2b4 = 1;
-        other->speed_0x27c = var_frameSpeed_8c22866c + 0.3f;
-        other->dirX_0x29c = dx / dist;
-        other->dirZ_0x2a0 = dz / dist;
+        var_hitVehicle_8c228668->driveState_0x2b4 = 1;
+        var_hitVehicle_8c228668->speed_0x27c = var_frameSpeed_8c22866c + 0.3f;
+        var_hitVehicle_8c228668->dirX_0x29c = dx / dist;
+        var_hitVehicle_8c228668->dirZ_0x2a0 = dz / dist;
     }
 
-    BusDriveEnterKnockback_8c023bce();
-
-    var_playerBus_8c1bbd9c->speed_0x27c = var_bumpSpeed_8c228670 + 0.3f;
-    var_playerBus_8c1bbd9c->dir_x_0x29c = -other->dirX_0x29c;
-    var_playerBus_8c1bbd9c->dir_z_0x2a0 = -other->dirZ_0x2a0;
-    var_playerBus_8c1bbd9c->dir_x2_0x2ac = -other->dirX_0x29c;
-    var_playerBus_8c1bbd9c->dir_z2_0x2b0 = -other->dirZ_0x2a0;
-
-    if (var_frameSpeed_8c22866c < 0.1388889f) {
-        VibStart_8c010f7a(4);
-    } else if (var_frameSpeed_8c22866c < 0.2777778f) {
-        VibStart_8c010f7a(5);
-    } else {
-        VibStart_8c010f7a(6);
-    }
-
-    if (var_cooldownCollision_8c228690 >= 0) {
-        return;
-    }
-
-    if (var_frameSpeed_8c22866c < 0.1388889f) {
-        adjustPoints_8c02b464(1, -30); /* -> INSTR_COLLISION_CAR_MEDIUM */
-    } else if (var_frameSpeed_8c22866c < 0.2777778f) {
-        adjustPoints_8c02b464(2, -60); /* -> INSTR_COLLISION_CAR_FATAL */
-    } else {
-        adjustPoints_8c02b464(0, -200); /* -> INSTR_COLLISION_CAR_MINOR */
-    }
-
-    armCooldowns_8c02b578(1);
+    knockBackPlayer_8c02b5d0();
 }
 
 STATIC void gradeWallHit_8c02b7ea(void) {

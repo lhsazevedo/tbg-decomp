@@ -763,6 +763,7 @@ return [
             "tests" => [
                 "tests/02b464_grading/8c02b464_adjustPoints.php",
                 "tests/02b464_grading/8c02b578_armCooldowns.php",
+                "tests/02b464_grading/8c02b5d0_knockBackPlayer.php",
                 "tests/02b464_grading/8c02b6d4_handleBump.php",
                 "tests/02b464_grading/8c02b7ea_gradeWallHit.php",
                 "tests/02b464_grading/8c02b864_gradeOffCourseSevere.php",
