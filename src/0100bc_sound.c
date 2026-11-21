@@ -48,12 +48,6 @@ typedef struct {
     int nfile_0x04;
 } AdxfPartitionInfo;
 
-/* Per-handle level, 0-990. */
-typedef struct {
-    int vol0_0x00;
-    int vol1_0x04;
-} AdxVolumes;
-
 typedef struct {
     /* bit0: ch0 fade-out
      * bit1: ch1 fade-out
@@ -95,10 +89,9 @@ AdxFadeState var_adxFade_8c157a34;
 int init_adxPlaying_8c03bd80 = 0;
 /* Cleared when the ADX layer gives up on the disc. */
 int init_soundOk_8c03bd84 = 1;
-AdxVolumes init_adxVolumes_8c03bd88 = {
-    990,
-    990
-};
+/* Per-handle levels, 0-990. */
+int init_adxMusicVol_8c03bd88 = 990;
+int init_adxVoiceVol_8c03bd8c = 990;
 int init_midiVol_8c03bd90 = 127;
 /* ADXF partition table, terminated by a zero nfile_0x04. bgm.afs holds 80
  * streams -- 0-16 music, 17-79 announcements -- and voice.afs the 1326
@@ -420,8 +413,8 @@ void SndSetPaused_8c0107d2(Bool paused)
         for (i = 0; i < 8; i++)
             sdMidiPause(var_midiHandles_8c0fcd28[i]);
     } else if (paused == FALSE) {
-        ADXT_SetOutVol(var_adxtHandles_8c0fcd20[0], -990 + init_adxVolumes_8c03bd88.vol0_0x00);
-        ADXT_SetOutVol(var_adxtHandles_8c0fcd20[1], -990 + init_adxVolumes_8c03bd88.vol1_0x04);
+        ADXT_SetOutVol(var_adxtHandles_8c0fcd20[0], -990 + init_adxMusicVol_8c03bd88);
+        ADXT_SetOutVol(var_adxtHandles_8c0fcd20[1], -990 + init_adxVoiceVol_8c03bd8c);
 
         for (i = 0; i < 8; i++)
             sdMidiContinue(var_midiHandles_8c0fcd28[i]);
@@ -513,16 +506,14 @@ void SndSetAdxVol_8c010972(int volNo, int handle) {
 
     switch (handle)
     {
-        case 0: {
-            init_adxVolumes_8c03bd88.vol0_0x00 = adxVols[volNo];
-            ADXT_SetOutVol(var_adxtHandles_8c0fcd20[handle], init_adxVolumes_8c03bd88.vol0_0x00 - 990);
+        case 0:
+            init_adxMusicVol_8c03bd88 = adxVols[volNo];
+            ADXT_SetOutVol(var_adxtHandles_8c0fcd20[0], init_adxMusicVol_8c03bd88 - 990);
             break;
-        }
-        case 1: {
-            init_adxVolumes_8c03bd88.vol1_0x04 = adxVols[volNo];
-            ADXT_SetOutVol(var_adxtHandles_8c0fcd20[handle], init_adxVolumes_8c03bd88.vol1_0x04 - 990);
+        case 1:
+            init_adxVoiceVol_8c03bd8c = adxVols[volNo];
+            ADXT_SetOutVol(var_adxtHandles_8c0fcd20[1], init_adxVoiceVol_8c03bd8c - 990);
             break;
-        }
     }
 }
 
@@ -572,7 +563,7 @@ void SndUpdateAdxVolFade_8c010a40() {
         )
         {
             ADXT_Stop(var_adxtHandles_8c0fcd20[0]);
-            ADXT_SetOutVol(var_adxtHandles_8c0fcd20[0], init_adxVolumes_8c03bd88.vol0_0x00 - 990);
+            ADXT_SetOutVol(var_adxtHandles_8c0fcd20[0], init_adxMusicVol_8c03bd88 - 990);
 
             var_adxFade_8c157a34.fadeFlags_0x00 &= ~1;
             init_adxPlaying_8c03bd80 &= ~SND_ADX_BGM;
@@ -584,7 +575,7 @@ void SndUpdateAdxVolFade_8c010a40() {
         )
         {
             ADXT_Stop(var_adxtHandles_8c0fcd20[1]);
-            ADXT_SetOutVol(var_adxtHandles_8c0fcd20[1], init_adxVolumes_8c03bd88.vol1_0x04 - 990);
+            ADXT_SetOutVol(var_adxtHandles_8c0fcd20[1], init_adxVoiceVol_8c03bd8c - 990);
             var_adxFade_8c157a34.fadeFlags_0x00 &= ~2;
             init_adxPlaying_8c03bd80 &= ~SND_ADX_VOICE;
         }
@@ -603,18 +594,18 @@ void SndUpdateAdxVolFade_8c010a40() {
             }
 
             if (
-                (var_adxFade_8c157a34.curVol0_0x0c > init_adxVolumes_8c03bd88.vol0_0x00)
+                (var_adxFade_8c157a34.curVol0_0x0c > init_adxMusicVol_8c03bd88)
                 && ((var_adxFade_8c157a34.fadeFlags_0x00 & 0x10) == 0x10)
             ) {
-                ADXT_SetOutVol(var_adxtHandles_8c0fcd20[0], init_adxVolumes_8c03bd88.vol0_0x00);
+                ADXT_SetOutVol(var_adxtHandles_8c0fcd20[0], init_adxMusicVol_8c03bd88);
                 var_adxFade_8c157a34.fadeFlags_0x00 &= ~0x10;
             }
 
             if (
-                (var_adxFade_8c157a34.curVol1_0x10 > init_adxVolumes_8c03bd88.vol1_0x04)
+                (var_adxFade_8c157a34.curVol1_0x10 > init_adxVoiceVol_8c03bd8c)
                 && ((var_adxFade_8c157a34.fadeFlags_0x00 & 0x20) == 0x20)
             ) {
-                ADXT_SetOutVol(var_adxtHandles_8c0fcd20[1], init_adxVolumes_8c03bd88.vol1_0x04);
+                ADXT_SetOutVol(var_adxtHandles_8c0fcd20[1], init_adxVoiceVol_8c03bd8c);
                 var_adxFade_8c157a34.fadeFlags_0x00 &= ~0x20;
             }
         }
@@ -629,13 +620,13 @@ void SndStartAdxFadeOut_8c010bae(int handle) {
     if ((var_adxFade_8c157a34.fadeFlags_0x00 & 0xf0) == 0) {
         if (handle == 0 && (var_adxFade_8c157a34.fadeFlags_0x00 & 0xf) != 1) {
             var_adxFade_8c157a34.fadeFlags_0x00 |= 1;
-            var_adxFade_8c157a34.step0_0x04 = (init_adxVolumes_8c03bd88.vol0_0x00 - 300) / 90;
-            var_adxFade_8c157a34.curVol0_0x0c = init_adxVolumes_8c03bd88.vol0_0x00 - 990;
+            var_adxFade_8c157a34.step0_0x04 = (init_adxMusicVol_8c03bd88 - 300) / 90;
+            var_adxFade_8c157a34.curVol0_0x0c = init_adxMusicVol_8c03bd88 - 990;
         }
         if (handle == 1 && (var_adxFade_8c157a34.fadeFlags_0x00 & 0xf) != 2) {
             var_adxFade_8c157a34.fadeFlags_0x00 |= 2;
-            var_adxFade_8c157a34.step1_0x08 = (init_adxVolumes_8c03bd88.vol1_0x04 - 300) / 90;
-            var_adxFade_8c157a34.curVol1_0x10 = init_adxVolumes_8c03bd88.vol1_0x04 - 990;
+            var_adxFade_8c157a34.step1_0x08 = (init_adxVoiceVol_8c03bd8c - 300) / 90;
+            var_adxFade_8c157a34.curVol1_0x10 = init_adxVoiceVol_8c03bd8c - 990;
         }
     }
 }
@@ -646,7 +637,7 @@ NM_STATIC void unusedStartAdxCh1FadeIn_8c010c2c(Bool handle) {
         && (var_adxFade_8c157a34.fadeFlags_0x00 & 0xf0) != 0x20)
     {
         var_adxFade_8c157a34.fadeFlags_0x00 |= 0x20;
-        var_adxFade_8c157a34.step1_0x08 = init_adxVolumes_8c03bd88.vol1_0x04 / 90;
+        var_adxFade_8c157a34.step1_0x08 = init_adxVoiceVol_8c03bd8c / 90;
         var_adxFade_8c157a34.curVol1_0x10 = -990;
         init_adxPlaying_8c03bd80 &= ~SND_ADX_VOICE;
     }
@@ -713,12 +704,12 @@ int SndPlayAdx_8c010cd6(int source, int fileNo) {
 /* The body is written out twice in the original; the second pass is a no-op. */
 void SndStopBgm_8c010d8a() {
     ADXT_Stop(var_adxtHandles_8c0fcd20[0]);
-    ADXT_SetOutVol(var_adxtHandles_8c0fcd20[0], init_adxVolumes_8c03bd88.vol0_0x00 - 990);
+    ADXT_SetOutVol(var_adxtHandles_8c0fcd20[0], init_adxMusicVol_8c03bd88 - 990);
     var_adxFade_8c157a34.fadeFlags_0x00 &= ~1;
     init_adxPlaying_8c03bd80 &= ~SND_ADX_BGM;
 
     ADXT_Stop(var_adxtHandles_8c0fcd20[0]);
-    ADXT_SetOutVol(var_adxtHandles_8c0fcd20[0], init_adxVolumes_8c03bd88.vol0_0x00 - 990);
+    ADXT_SetOutVol(var_adxtHandles_8c0fcd20[0], init_adxMusicVol_8c03bd88 - 990);
     var_adxFade_8c157a34.fadeFlags_0x00 &= ~1;
     init_adxPlaying_8c03bd80 &= ~SND_ADX_BGM;
 }
