@@ -21,17 +21,18 @@
 
 void BusDriveSampleGround_8c023938(void)
 {
-    float origX = var_busState_8c1bb9d0.posX_0x0f4;
-    float origZ = var_busState_8c1bb9d0.posZ_0x0fc;
-    float dx = var_busState_8c1bb9d0.frontPoint_0x100.x - origX;
-    float dz = var_busState_8c1bb9d0.frontPoint_0x100.z - origZ;
-    float dist = njSqrt(dx * dx + dz * dz);
-    float ndx = dx / dist;
-    float ndz = dz / dist;
+    float ndx, ndz;
     float lat, lon;
+    float origX, origZ, dx, dz, dist;
 
-    var_busState_8c1bb9d0.headingDirX_0x274 = ndx;
-    var_busState_8c1bb9d0.headingDirZ_0x278 = ndz;
+    origX = var_busState_8c1bb9d0.posX_0x0f4;
+    origZ = var_busState_8c1bb9d0.posZ_0x0fc;
+    dx = var_busState_8c1bb9d0.frontPoint_0x100.x - origX;
+    dz = var_busState_8c1bb9d0.frontPoint_0x100.z - origZ;
+    dist = njSqrt(dx * dx + dz * dz);
+
+    var_busState_8c1bb9d0.headingDirX_0x274 = ndx = dx / dist;
+    var_busState_8c1bb9d0.headingDirZ_0x278 = ndz = dz / dist;
     var_busState_8c1bb9d0.headingX_0x230 = ndx * 4.9f;
     var_busState_8c1bb9d0.headingZ_0x238 = ndz * 4.9f;
 
