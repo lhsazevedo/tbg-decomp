@@ -413,9 +413,11 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
 {
     MenuState *m = &var_menuState_8c1bc7a8;
     int slot;
+    int drive;
 
     VmSelectUpdateAllStatus_8c019550(init_vmuProbeNames_8c044e48, 45);
     slot = m->selected_0x38;
+    drive = m->selectedVmuSlot_0x6c;
 
     switch (m->state_0x18) {
     case STATE_INIT:
@@ -489,16 +491,16 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                 slot++;
             }
 
-            // Reached the no-save slot: no VM is connected.
-            if (var_vmuStatus_8c226048[slot] ==
+            // Reaching the no-save slot means no VM is connected.
+            if (var_vmuStatus_8c226048[slot] !=
                 VMU_STATUS_PROCEED_WITHOUT_SAVING
             ) {
-                m->state_0x18 = STATE_NO_VM;
-                MessageBoxSetText_8c02aefc(MSG_VM_SET_PLEASE);
-            } else {
                 selectSlot_8c01bf2a(slot);
                 m->pos.vmSelect.cursor_0x20 = m->pos.vmSelect.cursorTarget_0x28;
                 m->state_0x18 = STATE_SELECT;
+            } else {
+                m->state_0x18 = STATE_NO_VM;
+                MessageBoxSetText_8c02aefc(MSG_VM_SET_PLEASE);
             }
         }
         drawSelectScreen_8c01be90();
@@ -514,87 +516,88 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
             i++;
         }
 
-        if (var_vmuStatus_8c226048[i] == VMU_STATUS_PROCEED_WITHOUT_SAVING) {
-            m->state_0x18 = STATE_NO_VM;
-            MessageBoxSetText_8c02aefc(MSG_VM_SET_PLEASE);
-            drawSelectScreen_8c01be90();
-            break;
-        }
-
-        if (var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED) {
-            // Selected VM was unplugged.
-            slot = 0;
-            while (var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED) {
-                slot++;
-            }
-        } else {
-            // First row
-            if (slot < 4) {
-                if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
-                    do {
-                        if (--slot < 0) slot = 3;
-                    } while (
-                        var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
-                    );
-                } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
-                    do {
-                        if (++slot > 3) slot = 0;
-                    } while (
-                        var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
-                    );
-                } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
-                    for (i = 4; i < 8; i++) {
-                        if (var_vmuStatus_8c226048[i] == VMU_STATUS_NOT_CONNECTED)
-                            continue;
-
-                        slot += 4;
-                        while (
-                            var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
-                        ) {
-                            if (++slot > 7) slot = 4;
-                        }
-                        break;
-                    }
+        if (var_vmuStatus_8c226048[i] != VMU_STATUS_PROCEED_WITHOUT_SAVING) {
+            if (var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED) {
+                // Selected VM was unplugged.
+                slot = 0;
+                while (var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED) {
+                    slot++;
                 }
-            }
-            // Second row
-            else {
-                if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
-                    do {
-                        if (--slot < 4) slot = 7;
-                    } while (
-                        var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
-                    );
-                } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
-                    do {
-                        if (++slot > 7) slot = 4;
-                    } while (
-                        var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
-                    );
-                } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
-                    for (i = 0; i < 4; i++) {
-                        if (var_vmuStatus_8c226048[i] == VMU_STATUS_NOT_CONNECTED)
-                            continue;
 
-                        slot -= 4;
-                        while (
-                            var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
-                        ) {
+                selectSlot_8c01bf2a(slot);
+                m->state_0x18 = STATE_SELECT_CURSOR_MOVE;
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
+            } else {
+                // First row
+                if (slot < 4) {
+                    if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
+                        do {
                             if (--slot < 0) slot = 3;
+                        } while (
+                            var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
+                        );
+                    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
+                        do {
+                            if (++slot > 3) slot = 0;
+                        } while (
+                            var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
+                        );
+                    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
+                        for (i = 4; i < 8; i++) {
+                            if (var_vmuStatus_8c226048[i] == VMU_STATUS_NOT_CONNECTED)
+                                continue;
+
+                            slot += 4;
+                            while (
+                                var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
+                            ) {
+                                if (++slot > 7) slot = 4;
+                            }
+                            break;
                         }
-                        break;
                     }
                 }
-            }
+                // Second row
+                else {
+                    if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
+                        do {
+                            if (--slot < 4) slot = 7;
+                        } while (
+                            var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
+                        );
+                    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
+                        do {
+                            if (++slot > 7) slot = 4;
+                        } while (
+                            var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
+                        );
+                    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
+                        for (i = 0; i < 4; i++) {
+                            if (var_vmuStatus_8c226048[i] == VMU_STATUS_NOT_CONNECTED)
+                                continue;
 
-            while (var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED) {
-                // Unreachable
-                // coverage:ignore-next-line
-                if (++slot > 7) slot = 0;
-            }
+                            slot -= 4;
+                            while (
+                                var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
+                            ) {
+                                if (--slot < 0) slot = 3;
+                            }
+                            break;
+                        }
+                    }
+                }
 
-            if (slot == m->selected_0x38) {
-                if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
+                while (var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED) {
+                    // Unreachable
+                    // coverage:ignore-next-line
+                    if (++slot > 7) slot = 0;
+                }
+
+                if (slot != m->selected_0x38) {
+                    selectSlot_8c01bf2a(slot);
+                    m->state_0x18 = STATE_SELECT_CURSOR_MOVE;
+                    sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
+                } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                     if (m->subState_0x1c == MENU_DOWNLOAD) {
                         m->state_0x18 = STATE_DOWNLOAD;
                         MessageBoxSetText_8c02aefc(MSG_CONFIRM_DL_QUIZ);
@@ -618,14 +621,12 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
                     RenderStartFadeOut_8c022b60(10);
                 }
-                drawSelectScreen_8c01be90();
-                break;
             }
+        } else {
+            m->state_0x18 = STATE_NO_VM;
+            MessageBoxSetText_8c02aefc(MSG_VM_SET_PLEASE);
         }
 
-        selectSlot_8c01bf2a(slot);
-        m->state_0x18 = STATE_SELECT_CURSOR_MOVE;
-        sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
         drawSelectScreen_8c01be90();
         break;
     }
@@ -642,14 +643,12 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
             case DOWNLOAD_PHASE_PROMPT: {
                 switch (PromptHandleBinary_8c016caa(&m->cursorCol_0x3c)) {
                     case 1: {
-                        int save = saveExecFile_8c01bd30(
+                        switch (saveExecFile_8c01bd30(
                             var_vmGameBuf_8c1bc454,
                             "TOKYOBUS._VM",
                             45,
                             m->selectedVmuSlot_0x6c
-                        );
-
-                        switch (save) {
+                        )) {
                             case SAVE_STARTED: {
                                 VmGameSetLcdAnim_8c01c8fc(1);
                                 task->phase_0x08 = DOWNLOAD_PHASE_SAVING;
@@ -675,18 +674,17 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                             }
 
                             case SAVE_NEEDS_DEFRAG: {
-                                if (defragDisk_8c01bde4(m->selectedVmuSlot_0x6c) != 0) {
+                                if (defragDisk_8c01bde4(m->selectedVmuSlot_0x6c) == 0) {
+                                    task->phase_0x08 = DOWNLOAD_PHASE_DEFRAG_SAVING;
+                                    MessageBoxSetText_8c02aefc(
+                                        MSG_DOWNLOADING_NO_REMOVE
+                                    );
+                                    var_vmBusy_8c157a7c = 1;
+                                } else {
                                     m->state_0x18 = STATE_SELECT;
                                     MessageBoxSetText_8c02aefc(MSG_DL_FAIL);
                                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
-                                    break;
                                 }
-
-                                task->phase_0x08 = DOWNLOAD_PHASE_DEFRAG_SAVING;
-                                MessageBoxSetText_8c02aefc(
-                                    MSG_DOWNLOADING_NO_REMOVE
-                                );
-                                var_vmBusy_8c157a7c = 1;
                                 break;
                             }
 
@@ -721,10 +719,9 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
             }
 
             case DOWNLOAD_PHASE_SAVING: {
-                int poll = pollBupOp_8c01bc44(
-                    &var_lcdAnimDanger_8c2260b8, m->selectedVmuSlot_0x6c
-                );
-                switch (poll) {
+                switch (pollBupOp_8c01bc44(
+                    &var_lcdAnimDanger_8c2260b8, drive
+                )) {
                     case VMGAME_BUP_IDLE:
                     case VMGAME_BUP_SAVE_DONE:
                         m->state_0x18 = STATE_OP_COMPLETE;
@@ -741,8 +738,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
             }
 
             case DOWNLOAD_PHASE_DEFRAG_SAVING: {
-                int poll = pollBupOp_8c01bc44(&var_lcdAnimDanger_8c2260b8, m->selectedVmuSlot_0x6c);
-                switch (poll) {
+                switch (pollBupOp_8c01bc44(&var_lcdAnimDanger_8c2260b8, drive)) {
                     case VMGAME_BUP_IDLE:
                         saveExecFile_8c01bd30(
                             var_vmGameBuf_8c1bc454,
@@ -770,20 +766,20 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
             case EXP_PHASE_PROMPT: {
                 switch (PromptHandleBinary_8c016caa(&m->cursorCol_0x3c)) {
                     case 1: {
-                        int load = loadFileEx_8c01be30(
+                        switch (loadFileEx_8c01be30(
                             m->selectedVmuSlot_0x6c, "TOKYOBUS._VM", var_texbuf_8c277ca0, 0, 6
-                        );
-
-                        if (load == -1) {
-                            m->state_0x18 = STATE_SELECT;
-                            MessageBoxSetText_8c02aefc(MSG_DL_FAIL);
-                            break;
+                        )) {
+                            case 0:
+                                task->phase_0x08 = EXP_PHASE_LOADING;
+                                MessageBoxSetText_8c02aefc(MSG_VM_NO_REMOVE);
+                                VmGameSetLcdAnim_8c01c8fc(1);
+                                var_vmBusy_8c157a7c = 1;
+                                break;
+                            case -1:
+                                m->state_0x18 = STATE_SELECT;
+                                MessageBoxSetText_8c02aefc(MSG_DL_FAIL);
+                                break;
                         }
-
-                        task->phase_0x08 = EXP_PHASE_LOADING;
-                        MessageBoxSetText_8c02aefc(MSG_VM_NO_REMOVE);
-                        VmGameSetLcdAnim_8c01c8fc(1);
-                        var_vmBusy_8c157a7c = 1;
                         break;
                     }
 
@@ -798,14 +794,11 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
             }
 
             case EXP_PHASE_LOADING: {
-                int poll = pollBupOp_8c01bc44(
-                    &var_lcdAnimDanger_8c2260b8, m->selectedVmuSlot_0x6c
-                );
-                switch (poll) {
+                switch (pollBupOp_8c01bc44(
+                    &var_lcdAnimDanger_8c2260b8, drive
+                )) {
                     case VMGAME_BUP_IDLE:
                     case VMGAME_BUP_LOAD_DONE: {
-                        int rewrite;
-
                         var_progress_8c1ba1cc.exp_0x90 +=
                             (short)var_texbuf_8c277ca0[0x900] * 100
                             + var_texbuf_8c277ca0[0x901];
@@ -817,22 +810,24 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                         var_texbuf_8c277ca0[0x900] = 0;
                         var_texbuf_8c277ca0[0x901] = 0;
                         var_texbuf_8c277ca0[0x905] =
-                            var_texbuf_8c277ca0[0x902]
+                            var_texbuf_8c277ca0[0x900]
+                            ^ var_texbuf_8c277ca0[0x901]
+                            ^ var_texbuf_8c277ca0[0x902]
                             ^ var_texbuf_8c277ca0[0x903]
                             ^ var_texbuf_8c277ca0[0x904];
 
-                        rewrite = rewriteExecFile_8c01be60(
+                        switch (rewriteExecFile_8c01be60(
                             m->selectedVmuSlot_0x6c, "TOKYOBUS._VM", var_texbuf_8c277ca0, 0, 6
-                        );
-
-                        if (rewrite == -1) {
-                            m->state_0x18 = STATE_SELECT;
-                            MessageBoxSetText_8c02aefc(MSG_WRITE_FAIL);
-                            var_vmBusy_8c157a7c = 0;
-                            break;
+                        )) {
+                            case 0:
+                                task->phase_0x08 = EXP_PHASE_REWRITING;
+                                break;
+                            case -1:
+                                m->state_0x18 = STATE_SELECT;
+                                MessageBoxSetText_8c02aefc(MSG_WRITE_FAIL);
+                                var_vmBusy_8c157a7c = 0;
+                                break;
                         }
-
-                        task->phase_0x08 = EXP_PHASE_REWRITING;
                         break;
                     }
 
@@ -847,10 +842,9 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
             }
 
             case EXP_PHASE_REWRITING: {
-                int poll = pollBupOp_8c01bc44(
-                    &var_lcdAnimDanger_8c2260b8, m->selectedVmuSlot_0x6c
-                );
-                switch (poll) {
+                switch (pollBupOp_8c01bc44(
+                    &var_lcdAnimDanger_8c2260b8, drive
+                )) {
                     case VMGAME_BUP_IDLE:
                     case VMGAME_BUP_SAVE_DONE:
                         m->state_0x18 = STATE_OP_COMPLETE;
@@ -876,17 +870,15 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
             slot++;
         }
 
-        if (var_vmuStatus_8c226048[slot] == VMU_STATUS_PROCEED_WITHOUT_SAVING) {
-            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
-                m->state_0x18 = STATE_RETURN_FADE_OUT;
-                MessageBoxSetText_8c02aefc("");
-                RenderStartFadeOut_8c022b60(10);
-            }
-        } else {
+        if (var_vmuStatus_8c226048[slot] != VMU_STATUS_PROCEED_WITHOUT_SAVING) {
             selectSlot_8c01bf2a(slot);
             m->pos.vmSelect.cursor_0x20 = m->pos.vmSelect.cursorTarget_0x28;
             m->state_0x18 = STATE_SELECT;
             MessageBoxSetText_8c02aefc("");
+        } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
+            m->state_0x18 = STATE_RETURN_FADE_OUT;
+            MessageBoxSetText_8c02aefc("");
+            RenderStartFadeOut_8c022b60(10);
         }
 
         drawSelectScreen_8c01be90();

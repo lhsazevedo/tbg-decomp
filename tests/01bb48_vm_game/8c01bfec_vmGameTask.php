@@ -83,7 +83,7 @@ return new class extends TestCase {
     // size differs from the archived asm's.
     private function slotAddr(): int
     {
-        return $this->isAsmObject() ? 0xFFFFB8 : 0xFFFFEC;
+        return $this->isAsmObject() ? 0xFFFFB8 : 0xFFFFC4;
     }
 
     // Preamble runs on every entry; call it right after ->call().
