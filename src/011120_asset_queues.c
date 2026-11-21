@@ -803,7 +803,11 @@ STATIC int initPvmQueue_8c011a5c(int count) {
 }
 
 int AsqRequestPvm_8c011ac0(char *basedir, char *filename, void *texlist, int count, int attr) {
-    if (!*filename || var_pvmQueueRear_8c157ac0 >= var_pvmQueueTail_8c157ac4) {
+    if (*filename == 0) {
+        return 0;
+    }
+
+    if (var_pvmQueueRear_8c157ac0 >= var_pvmQueueTail_8c157ac4) {
         return 0;
     }
 
