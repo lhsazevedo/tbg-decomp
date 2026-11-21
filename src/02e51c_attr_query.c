@@ -77,7 +77,7 @@ void *AttrQueryFindConvexPolygon_8c02e51c(void *outParam, float x, float y, floa
     int *slot;
     int *ids;
     int cx, cz;
-    int i, j, n;
+    int i, j, n, count;
     float dx, dz, pdx, pdz;
 
     n = out->count;
@@ -116,31 +116,34 @@ void *AttrQueryFindConvexPolygon_8c02e51c(void *outParam, float x, float y, floa
 
     cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
 
+    count = cell->count_0x00;
     slot = cell->polyIds_0x04;
-    for (i = 0; i < cell->count_0x00; i++, slot++) {
-        if (polys[*slot].vertexIds_0x04 == out->vertexIds) {
-            continue;
-        }
-
-        n = polys[*slot].vertexCount_0x00;
-        ids = polys[*slot].vertexIds_0x04;
-
-        dx = verts[ids[n - 1]].x - x;
-        dz = verts[ids[n - 1]].z - z;
-
-        for (j = 0; j < n; j++, ids++) {
-            pdx = dx;
-            pdz = dz;
-            dx = verts[*ids].x - x;
-            dz = verts[*ids].z - z;
-
-            if (0.0f > pdx * dz - pdz * dx) {
-                break;
+    if (count != 0) {
+        for (i = 0; i < count; i++, slot++) {
+            if (polys[*slot].vertexIds_0x04 == out->vertexIds) {
+                continue;
             }
-        }
 
-        if (j == n) {
-            goto found;
+            n = polys[*slot].vertexCount_0x00;
+            ids = polys[*slot].vertexIds_0x04;
+
+            dx = verts[ids[n - 1]].x - x;
+            dz = verts[ids[n - 1]].z - z;
+
+            for (j = 0; j < n; j++, ids++) {
+                pdx = dx;
+                pdz = dz;
+                dx = verts[*ids].x - x;
+                dz = verts[*ids].z - z;
+
+                if (0.0f > pdx * dz - pdz * dx) {
+                    break;
+                }
+            }
+
+            if (j == n) {
+                goto found;
+            }
         }
     }
 
