@@ -389,9 +389,7 @@ void TrafficMarkSignalIdsInUse_8c026dcc(int maxId)
     int i;
 
     seg = StopGetSegment_8c02cd6a(var_currentSegment_8c228708);
-    typeIds = seg->sceneObjectTypeIds_0x14;
-
-    if (typeIds != NULL) {
+    if ((typeIds = seg->sceneObjectTypeIds_0x14) != NULL) {
         for (i = 0; i < maxId; i++) {
             var_trafficSignalFrames_8c227e24[i] = 0;
         }
