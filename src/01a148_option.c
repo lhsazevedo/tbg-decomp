@@ -523,6 +523,7 @@ STATIC void soundTestFieldDraw_8c01aaaa(int *digits, int count, float x, float y
 STATIC void audioTask_8c01ab08(Task *task)
 {
     int i;
+    float x;
 
     switch (var_menuState_8c1bc7a8.state_0x18) {
         case OPTION_STATE_FADE_IN: {
@@ -647,17 +648,17 @@ STATIC void audioTask_8c01ab08(Task *task)
         SpriteDraw_8c014f54((float)var_soundMode_8c226070 * 64.0f + 401.0f, 69.0f,
                                -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x29);
     }
+    x = (float)var_progress_8c1ba1cc.musicVolume_0xd4 * 20.0f + 400.0f;
     if (var_menuState_8c1bc7a8.state_0x18 != 3 || (var_menuState_8c1bc7a8.timer_0x68++ & 1)) {
-        SpriteDraw_8c014f54((float)var_progress_8c1ba1cc.musicVolume_0xd4 * 20.0f + 400.0f, 110.0f,
-                               -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x5e);
+        SpriteDraw_8c014f54(x, 110.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x5e);
     }
+    x = (float)var_progress_8c1ba1cc.sfxVolume_0xd5 * 20.0f + 400.0f;
     if (var_menuState_8c1bc7a8.state_0x18 != 4 || (var_menuState_8c1bc7a8.timer_0x68++ & 1)) {
-        SpriteDraw_8c014f54((float)var_progress_8c1ba1cc.sfxVolume_0xd5 * 20.0f + 400.0f, 146.0f,
-                               -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x5e);
+        SpriteDraw_8c014f54(x, 146.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x5e);
     }
+    x = (float)var_progress_8c1ba1cc.voiceVolume_0xd6 * 20.0f + 400.0f;
     if (var_menuState_8c1bc7a8.state_0x18 != 5 || (var_menuState_8c1bc7a8.timer_0x68++ & 1)) {
-        SpriteDraw_8c014f54((float)var_progress_8c1ba1cc.voiceVolume_0xd6 * 20.0f + 400.0f, 182.0f,
-                               -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x5e);
+        SpriteDraw_8c014f54(x, 182.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x5e);
     }
 
     soundTestFieldDraw_8c01aaaa(var_musicTestDigits_8c226078, 2, 441.0f, 225.0f);
