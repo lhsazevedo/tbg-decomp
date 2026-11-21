@@ -301,28 +301,29 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
             }
             break;
         case SAVE_PHASE_IN_PROGRESS:
-            if (buStat(var_selectedVm_8c1ba34c) != 0) {
+            switch (buStat(var_selectedVm_8c1ba34c)) {
+            case BUD_STAT_READY:
+                if (buGetLastError(var_selectedVm_8c1ba34c) == 0) {
+                    buAnalyzeBackupFileImage(&var_backupFileHeader_8c1ba2e4, var_saveBuf_8c1ba2e0);
+                    njMemCopy(&var_progress_8c1ba1cc, var_backupFileHeader_8c1ba2e4.save_data, 0xe8);
+                    if (FileSelectIsSaveValid_8c018804(&var_progress_8c1ba1cc) != 0) {
+                        SystemMenuApplyLoadedProgress_8c01b19c();
+                        FileSelectApplySoundSettings_8c0189fc();
+                        MessageBoxSetText_8c02aefc(MSG_LOAD_DONE);
+                    } else {
+                        MessageBoxSetText_8c02aefc(MSG_LOAD_FAIL_ABORT);
+                        var_menuState_8c1bc7a8.state_0x18 = SAVE_STATE_LOAD_FAILED;
+                        sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
+                        break;
+                    }
+                } else {
+                    MessageBoxSetText_8c02aefc(MSG_LOAD_FAILED);
+                }
+                var_menuState_8c1bc7a8.state_0x18 = SAVE_STATE_TOP_MENU;
+                var_vmBusy_8c157a7c = 0;
+                VmGameSetLcdAnim_8c01c8fc(0);
                 break;
             }
-            if (buGetLastError(var_selectedVm_8c1ba34c) == 0) {
-                buAnalyzeBackupFileImage(&var_backupFileHeader_8c1ba2e4, var_saveBuf_8c1ba2e0);
-                njMemCopy(&var_progress_8c1ba1cc, var_backupFileHeader_8c1ba2e4.save_data, 0xe8);
-                if (FileSelectIsSaveValid_8c018804(&var_progress_8c1ba1cc) != 0) {
-                    SystemMenuApplyLoadedProgress_8c01b19c();
-                    FileSelectApplySoundSettings_8c0189fc();
-                    MessageBoxSetText_8c02aefc(MSG_LOAD_DONE);
-                } else {
-                        MessageBoxSetText_8c02aefc(MSG_LOAD_FAIL_ABORT);
-                    var_menuState_8c1bc7a8.state_0x18 = SAVE_STATE_LOAD_FAILED;
-                    sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
-                    break;
-                }
-            } else {
-                MessageBoxSetText_8c02aefc(MSG_LOAD_FAILED);
-            }
-            var_menuState_8c1bc7a8.state_0x18 = SAVE_STATE_TOP_MENU;
-            var_vmBusy_8c157a7c = 0;
-            VmGameSetLcdAnim_8c01c8fc(0);
             break;
         default:
             break;
