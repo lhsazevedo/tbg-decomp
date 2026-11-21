@@ -500,10 +500,10 @@ STATIC void fadeInTask_8c022a54(FadeInTask *task, void *state)
     init_fadeQuad_8c0455a8[2].col = color;
     init_fadeQuad_8c0455a8[3].col = color;
     njDrawPolygon(init_fadeQuad_8c0455a8, 4, 1);
-    return;
+  } else {
+    var_isFading_8c226568 = 0;
+    TaskUninstall_8c014b66((Task *)task);
   }
-  var_isFading_8c226568 = 0;
-  TaskUninstall_8c014b66((Task *)task);
 }
 
 void RenderStartFadeIn_8c022a9c(int frames)
