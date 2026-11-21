@@ -27,6 +27,84 @@ typedef void (*GroundQueryFn)(GroundQueryResult *out, float x, float y, float z)
  * ====================
  */
 
+void BusDriveSampleGround_8c023938(void)
+{
+    GroundQueryFn query = (GroundQueryFn)var_busState_8c1bb9d0.groundProbeFn_0x2c8;
+    NJS_POINT3 *hist = var_busState_8c1bb9d0.posHistory_0x100;
+    GroundQueryResult *gs = var_busState_8c1bb9d0.groundSamples_0x190;
+    float origX = var_busState_8c1bb9d0.posX_0x0f4;
+    float origZ = var_busState_8c1bb9d0.posZ_0x0fc;
+    float dx = hist[0].x - origX;
+    float dz = hist[0].z - origZ;
+    float dist = njSqrt(dx * dx + dz * dz);
+    float ndx = dx / dist;
+    float ndz = dz / dist;
+    float lat, lon;
+    float baseX, baseZ;
+
+    var_busState_8c1bb9d0.headingDirX_0x274 = ndx;
+    var_busState_8c1bb9d0.headingDirZ_0x278 = ndz;
+    var_busState_8c1bb9d0.headingX_0x230 = ndx * 4.9f;
+    var_busState_8c1bb9d0.headingZ_0x238 = ndz * 4.9f;
+
+    hist[0].x = origX + var_busState_8c1bb9d0.headingX_0x230;
+    hist[0].z = origZ + var_busState_8c1bb9d0.headingZ_0x238;
+    hist[1].x = origX + ndx * 8.0f;
+    hist[1].z = origZ + ndz * 8.0f;
+
+    lat = ndz * 1.25f;
+    lon = ndx * 1.25f;
+
+    hist[2].x = origX - lat;
+    hist[2].z = origZ + lon;
+    query(&gs[0], hist[2].x, hist[2].y, hist[2].z);
+
+    hist[3].x = origX + lat;
+    hist[3].z = origZ - lon;
+    query(&gs[1], hist[3].x, hist[3].y, hist[3].z);
+
+    hist[4].x = hist[1].x - lat;
+    hist[4].z = hist[1].z + lon;
+    query(&gs[2], hist[4].x, hist[4].y, hist[4].z);
+
+    hist[5].x = origX + lat;
+    hist[5].z = origZ - lon;
+    query(&gs[3], hist[5].x, hist[5].y, hist[5].z);
+
+    /* Original quirks: hist[10] repeats hist[4]'s point, and hist[5], built
+     * from origX/origZ instead of hist[1], lands on hist[3]'s, so gs[3]
+     * duplicates gs[1]. hist[11] is what hist[5] should have been. */
+    hist[10].x = hist[1].x - lat;
+    hist[10].z = hist[1].z + lon;
+    query(&gs[8], hist[10].x, hist[10].y, hist[10].z);
+
+    hist[11].x = hist[1].x + lat;
+    hist[11].z = hist[1].z - lon;
+    query(&gs[9], hist[11].x, hist[11].y, hist[11].z);
+
+    baseX = origX - ndx * 2.6f;
+    baseZ = origZ - ndz * 2.6f;
+
+    hist[6].x = baseX - lat;
+    hist[6].z = baseZ + lon;
+    query(&gs[4], hist[6].x, var_busState_8c1bb9d0.posY_0x0f8, hist[6].z);
+
+    hist[7].x = baseX + lat;
+    hist[7].z = baseZ - lon;
+    query(&gs[5], hist[7].x, var_busState_8c1bb9d0.posY_0x0f8, hist[7].z);
+
+    lat /= 2.0f;
+    lon /= 2.0f;
+
+    hist[8].x = baseX - lat;
+    hist[8].z = baseZ + lon;
+    query(&gs[6], hist[8].x, hist[0].y, hist[8].z);
+
+    hist[9].x = baseX + lat;
+    hist[9].z = baseZ - lon;
+    query(&gs[7], hist[9].x, hist[0].y, hist[9].z);
+}
+
 void BusDriveEnterKnockback_8c023bce(void)
 {
     var_busState_8c1bb9d0.rpmRampAngle_0x2e4 = 0;
@@ -118,84 +196,6 @@ void BusDriveApplyGround_8c023cba(void)
     hist[8].y = var_busState_8c1bb9d0.posY_0x0f8;
     hist[11].y = hist[0].y;
     hist[10].y = hist[0].y;
-}
-
-void BusDriveSampleGround_8c023938(void)
-{
-    GroundQueryFn query = (GroundQueryFn)var_busState_8c1bb9d0.groundProbeFn_0x2c8;
-    NJS_POINT3 *hist = var_busState_8c1bb9d0.posHistory_0x100;
-    GroundQueryResult *gs = var_busState_8c1bb9d0.groundSamples_0x190;
-    float origX = var_busState_8c1bb9d0.posX_0x0f4;
-    float origZ = var_busState_8c1bb9d0.posZ_0x0fc;
-    float dx = hist[0].x - origX;
-    float dz = hist[0].z - origZ;
-    float dist = njSqrt(dx * dx + dz * dz);
-    float ndx = dx / dist;
-    float ndz = dz / dist;
-    float lat, lon;
-    float baseX, baseZ;
-
-    var_busState_8c1bb9d0.headingDirX_0x274 = ndx;
-    var_busState_8c1bb9d0.headingDirZ_0x278 = ndz;
-    var_busState_8c1bb9d0.headingX_0x230 = ndx * 4.9f;
-    var_busState_8c1bb9d0.headingZ_0x238 = ndz * 4.9f;
-
-    hist[0].x = origX + var_busState_8c1bb9d0.headingX_0x230;
-    hist[0].z = origZ + var_busState_8c1bb9d0.headingZ_0x238;
-    hist[1].x = origX + ndx * 8.0f;
-    hist[1].z = origZ + ndz * 8.0f;
-
-    lat = ndz * 1.25f;
-    lon = ndx * 1.25f;
-
-    hist[2].x = origX - lat;
-    hist[2].z = origZ + lon;
-    query(&gs[0], hist[2].x, hist[2].y, hist[2].z);
-
-    hist[3].x = origX + lat;
-    hist[3].z = origZ - lon;
-    query(&gs[1], hist[3].x, hist[3].y, hist[3].z);
-
-    hist[4].x = hist[1].x - lat;
-    hist[4].z = hist[1].z + lon;
-    query(&gs[2], hist[4].x, hist[4].y, hist[4].z);
-
-    hist[5].x = origX + lat;
-    hist[5].z = origZ - lon;
-    query(&gs[3], hist[5].x, hist[5].y, hist[5].z);
-
-    /* Original quirks: hist[10] repeats hist[4]'s point, and hist[5], built
-     * from origX/origZ instead of hist[1], lands on hist[3]'s, so gs[3]
-     * duplicates gs[1]. hist[11] is what hist[5] should have been. */
-    hist[10].x = hist[1].x - lat;
-    hist[10].z = hist[1].z + lon;
-    query(&gs[8], hist[10].x, hist[10].y, hist[10].z);
-
-    hist[11].x = hist[1].x + lat;
-    hist[11].z = hist[1].z - lon;
-    query(&gs[9], hist[11].x, hist[11].y, hist[11].z);
-
-    baseX = origX - ndx * 2.6f;
-    baseZ = origZ - ndz * 2.6f;
-
-    hist[6].x = baseX - lat;
-    hist[6].z = baseZ + lon;
-    query(&gs[4], hist[6].x, var_busState_8c1bb9d0.posY_0x0f8, hist[6].z);
-
-    hist[7].x = baseX + lat;
-    hist[7].z = baseZ - lon;
-    query(&gs[5], hist[7].x, var_busState_8c1bb9d0.posY_0x0f8, hist[7].z);
-
-    lat /= 2.0f;
-    lon /= 2.0f;
-
-    hist[8].x = baseX - lat;
-    hist[8].z = baseZ + lon;
-    query(&gs[6], hist[8].x, hist[0].y, hist[8].z);
-
-    hist[9].x = baseX + lat;
-    hist[9].z = baseZ - lon;
-    query(&gs[7], hist[9].x, hist[0].y, hist[9].z);
 }
 
 void BusDriveFindLaneTarget_8c023e7e(void)
