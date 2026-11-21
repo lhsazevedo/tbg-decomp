@@ -824,7 +824,8 @@ STATIC void runPhaseTask_8c02c072() {
         var_offCourseBits_8c228680 = (offCourseA > offCourseB) ? offCourseA : offCourseB;
 
         if ((var_busState_8c1bb9d0.junctionBAttr1_0x36c & 0x80) == 0) {
-            int ang = var_busState_8c1bb9d0.ang_0x250 - (var_busState_8c1bb9d0.junctionBAttr1_0x36c & 0xf) * 0x1000;
+            int roadAng = (var_busState_8c1bb9d0.junctionBAttr1_0x36c & 0xf) * 0x1000;
+            int ang = var_busState_8c1bb9d0.ang_0x250 - roadAng;
             if (var_busState_8c1bb9d0.ang_0x250 < 0) {
                 ang += 0x10000;
             }
