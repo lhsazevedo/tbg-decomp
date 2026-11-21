@@ -2,17 +2,16 @@
 #ifndef _027958_BUS_DRAW_H
 #define _027958_BUS_DRAW_H
 
-#include "1ba1c8_globals.h" /* BusState */
-#include "026710_traffic.h" /* TrafficEntry */
+#include "026710_traffic.h" /* Vehicle, TrafficEntry */
 
 /* Poses a vehicle's model nodes from its state: wheels, body lean and lamps.
  * Only drives the extra nodes VehiclePartsBind_8c02786c bound for its type. */
-void BusDrawUpdateModels_8c027958(BusState *bus);
+void BusDrawUpdateModels_8c027958(Vehicle *v);
 
 /* Run each frame at night. Forces the two running-light bits on and
  * crossfades the simple light over 20 frames; lightFadeTrigger_0x2dc, an
  * attribute of the CPU-grid polygon under the vehicle, picks the direction. */
-void BusDrawFadeLights_8c028022(BusState *bus);
+void BusDrawFadeLights_8c028022(Vehicle *v);
 
 /* DrawFn2: objArg is a type-1 TrafficSignal*, matrixArg an NJS_MATRIX*. */
 void BusDrawSignal_8c0281ac(int objArg, int matrixArg);

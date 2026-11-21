@@ -85,7 +85,7 @@ void BusCameraDrawBusModel_8c024bb8(void *altLight)
     njCnkSetSimpleLightColor(var_busState_8c1bb9d0.base.simpleLightColor_0x0cc[0],
                               var_busState_8c1bb9d0.base.simpleLightColor_0x0cc[1],
                               var_busState_8c1bb9d0.base.simpleLightColor_0x0cc[2]);
-    BusDrawUpdateModels_8c027958(&var_busState_8c1bb9d0);
+    BusDrawUpdateModels_8c027958(&var_busState_8c1bb9d0.base);
     njMultiMatrix(NULL, &var_busState_8c1bb9d0.base.worldMatrix_0x084);
     njSetTexture(var_busState_8c1bb9d0.base.texlistLarge_0x004);
     if (var_busState_8c1bb9d0.doorState_0x3c0 == 0) {

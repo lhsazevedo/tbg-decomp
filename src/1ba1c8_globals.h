@@ -228,9 +228,9 @@ extern NJS_CAMERA var_mirrorCamera_8c1bb944;
 extern NJS_CAMERA var_cabinCamera_8c1bb984;
 extern char var_8c1bb9c4[12]; /* unreferenced; declared here to hold its place in B */
 extern BusState var_busState_8c1bb9d0;
-/* Presumably &var_busState_8c1bb9d0. Traffic code only identity-compares
- * it, as the player's entry among the traffic entries. */
-extern BusState *var_playerBus_8c1bbd9c;
+/* &var_busState_8c1bb9d0.base, the player's bus as one of the vehicles:
+ * traffic code identity-compares it with the traffic entries. */
+extern Vehicle *var_playerBus_8c1bbd9c;
 /* The ends of the bus lights' crossfade and the per-frame step, from
  * CourseSceneParams.rec0_0x0c rows 1 and 2. Only refreshed at
  * TIME_OF_DAY_NIGHT, so by day these hold the last night run's. A row is

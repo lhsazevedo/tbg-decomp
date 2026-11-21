@@ -437,7 +437,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         if (var_timeOfDay_8c18ad20 == TIME_OF_DAY_EVENING) {
             v->blinker_0x080 |= 0x10;
         } else if (var_timeOfDay_8c18ad20 == TIME_OF_DAY_NIGHT) {
-            BusDrawFadeLights_8c028022((BusState *)e);
+            BusDrawFadeLights_8c028022(&e->base);
         }
 
         v->speed_0x27c = speed;

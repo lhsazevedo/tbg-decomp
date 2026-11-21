@@ -52,7 +52,7 @@ NJS_CAMERA var_mirrorCamera_8c1bb944;
 NJS_CAMERA var_cabinCamera_8c1bb984;
 char var_8c1bb9c4[12];
 BusState var_busState_8c1bb9d0;
-BusState *var_playerBus_8c1bbd9c;
+Vehicle *var_playerBus_8c1bbd9c;
 float var_nightLightIntensityStep_8c1bbda0[2];
 float var_nightLightIntensityOff_8c1bbda8[2];
 float var_nightLightIntensityOn_8c1bbdb0[2];

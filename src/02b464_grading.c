@@ -364,11 +364,11 @@ STATIC void armCooldowns_8c02b578(int type) {
 STATIC void knockBackPlayer_8c02b5d0(void) {
     BusDriveEnterKnockback_8c023bce();
 
-    var_playerBus_8c1bbd9c->base.speed_0x27c = var_bumpSpeed_8c228670 + 0.3f;
-    var_playerBus_8c1bbd9c->base.dirX_0x29c = -var_hitVehicle_8c228668->base.dirX_0x29c;
-    var_playerBus_8c1bbd9c->base.dirZ_0x2a0 = -var_hitVehicle_8c228668->base.dirZ_0x2a0;
-    var_playerBus_8c1bbd9c->base.dirX2_0x2ac = -var_hitVehicle_8c228668->base.dirX_0x29c;
-    var_playerBus_8c1bbd9c->base.dirZ2_0x2b0 = -var_hitVehicle_8c228668->base.dirZ_0x2a0;
+    var_playerBus_8c1bbd9c->speed_0x27c = var_bumpSpeed_8c228670 + 0.3f;
+    var_playerBus_8c1bbd9c->dirX_0x29c = -var_hitVehicle_8c228668->base.dirX_0x29c;
+    var_playerBus_8c1bbd9c->dirZ_0x2a0 = -var_hitVehicle_8c228668->base.dirZ_0x2a0;
+    var_playerBus_8c1bbd9c->dirX2_0x2ac = -var_hitVehicle_8c228668->base.dirX_0x29c;
+    var_playerBus_8c1bbd9c->dirZ2_0x2b0 = -var_hitVehicle_8c228668->base.dirZ_0x2a0;
 
     if (var_frameSpeed_8c22866c < 0.1388889f) {
         VibStart_8c010f7a(4);
@@ -399,7 +399,7 @@ STATIC void handleBump_8c02b6d4(void) {
         return;
     }
 
-    if (var_playerBus_8c1bbd9c->base.driveState_0x2b4 != 1) {
+    if (var_playerBus_8c1bbd9c->driveState_0x2b4 != 1) {
         return;
     }
 
@@ -412,8 +412,8 @@ STATIC void handleBump_8c02b6d4(void) {
 
     var_hitVehicle_8c228668 = var_hitCandidate_8c228664;
     var_bumpSpeed_8c228670 = var_hitVehicle_8c228668->base.speed_0x27c;
-    dx = var_hitVehicle_8c228668->base.posX_0x0f4 - var_playerBus_8c1bbd9c->base.posX_0x0f4;
-    dz = var_hitVehicle_8c228668->base.posZ_0x0fc - var_playerBus_8c1bbd9c->base.posZ_0x0fc;
+    dx = var_hitVehicle_8c228668->base.posX_0x0f4 - var_playerBus_8c1bbd9c->posX_0x0f4;
+    dz = var_hitVehicle_8c228668->base.posZ_0x0fc - var_playerBus_8c1bbd9c->posZ_0x0fc;
     dist = njSqrt(dx * dx + dz * dz);
 
     if (var_hitCandidate_8c228664->isParked_0x2e4 == 0) {
@@ -568,7 +568,7 @@ STATIC void gradeLaneUse_8c02b986(void) {
 STATIC void gradeIntersection_8c02bb1c(void) {
     int laneDelta;
     int prevSignal;
-    BusState *player;
+    Vehicle *player;
     float speedLimit;
 
     if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0
@@ -600,12 +600,12 @@ STATIC void gradeIntersection_8c02bb1c(void) {
         player = var_playerBus_8c1bbd9c;
         prevSignal = var_prevLaneFlags_8c228688 & 0xf000000;
         if (laneDelta < 0) {
-            if (player->base.signalSide_0x25c != 1 && prevSignal != 0
+            if (player->signalSide_0x25c != 1 && prevSignal != 0
                 && (var_runState_8c2285c4.laneFlags_0x70 & 0xf000000) != 0) {
                 adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
             }
         } else if (laneDelta > 0) {
-            if (player->base.signalSide_0x25c != 2 && prevSignal != 0
+            if (player->signalSide_0x25c != 2 && prevSignal != 0
                 && (var_runState_8c2285c4.laneFlags_0x70 & 0xf000000) != 0) {
                 adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
             }
@@ -647,14 +647,14 @@ STATIC void gradeFrame_8c02bcd8(void) {
 
     laneDelta = (var_runState_8c2285c4.lane_0x6c & ~1) - (var_prevLane_8c228684 & ~1);
     if (laneDelta < 0) {
-        if (var_playerBus_8c1bbd9c->base.signalSide_0x25c == 1) {
-            var_playerBus_8c1bbd9c->base.signalSide_0x25c = 0;
-            var_playerBus_8c1bbd9c->base.mirror_0x268 = 0;
+        if (var_playerBus_8c1bbd9c->signalSide_0x25c == 1) {
+            var_playerBus_8c1bbd9c->signalSide_0x25c = 0;
+            var_playerBus_8c1bbd9c->mirror_0x268 = 0;
         }
     } else if (laneDelta > 0) {
-        if (var_playerBus_8c1bbd9c->base.signalSide_0x25c == 2) {
-            var_playerBus_8c1bbd9c->base.signalSide_0x25c = 0;
-            var_playerBus_8c1bbd9c->base.mirror_0x268 = 0;
+        if (var_playerBus_8c1bbd9c->signalSide_0x25c == 2) {
+            var_playerBus_8c1bbd9c->signalSide_0x25c = 0;
+            var_playerBus_8c1bbd9c->mirror_0x268 = 0;
         }
     }
 
