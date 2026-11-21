@@ -59,13 +59,24 @@ typedef struct {
     int speedingCountdown_0x30;
     int stopLineGraded_0x34;
 
-    /* [0]/[1] take the current traffic-signal id; [0] is cleared when the
-     * signal goes out of range, [1] keeps the last one. [3] counts moving
-     * frames since the lane probes last agreed, [4] the lane-straddle
-     * penalties so far. [5] latches a turn lane (leaving it cancels the turn
-     * signal), [6] a junction (leaving it grades the turn signal). [7] is the
-     * signalSide_0x25c that signalHeldFrames_0x58 counts. [2] unclear. */
-    int field_0x38[8];
+    /* Both take the current traffic-signal id; signalId is cleared when the
+     * signal goes out of range, lastSignalId keeps the last one. */
+    int signalId_0x38;
+    int lastSignalId_0x3c;
+    int field_0x40;
+
+    /* Moving frames since the lane probes last agreed, and the lane-straddle
+     * penalties so far. */
+    int straddleFrames_0x44;
+    int straddleCount_0x48;
+
+    /* Latch a turn lane (leaving it cancels the turn signal) and a junction
+     * (leaving it grades the turn signal). */
+    int turnLaneLatch_0x4c;
+    int junctionLatch_0x50;
+
+    /* The signalSide_0x25c that signalHeldFrames_0x58 counts. */
+    int heldSignalSide_0x54;
 
     int signalHeldFrames_0x58;
     int hasMoved_0x5c;

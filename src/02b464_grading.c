@@ -328,15 +328,15 @@ STATIC void armCooldowns_8c02b578(int type) {
     switch (type) {
     case 1:
         var_cooldownCollision_8c228690 = 0x96;
-        var_runState_8c2285c4.field_0x38[0] = 0;
+        var_runState_8c2285c4.signalId_0x38 = 0;
         break;
     case 2:
         var_cooldownOffCourse_8c228694 = 0xd2;
-        var_runState_8c2285c4.field_0x38[0] = 0;
+        var_runState_8c2285c4.signalId_0x38 = 0;
         break;
     case 3:
         var_cooldownSignal_8c228698 = 0x96;
-        var_runState_8c2285c4.field_0x38[0] = 0;
+        var_runState_8c2285c4.signalId_0x38 = 0;
         break;
     case 4:
         var_cooldownLane_8c22869c = 0xd2;
@@ -470,20 +470,20 @@ STATIC void gradeSignals_8c02b8b8(void) {
     }
 
     if ((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xfff) == 0) {
-        if (var_runState_8c2285c4.field_0x38[0] != 0 && (var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0) {
-            if (SignalGetFrame_8c028900(var_runState_8c2285c4.field_0x38[0] & 0xffff) == 0) {
+        if (var_runState_8c2285c4.signalId_0x38 != 0 && (var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0) {
+            if (SignalGetFrame_8c028900(var_runState_8c2285c4.signalId_0x38 & 0xffff) == 0) {
                 adjustPoints_8c02b464(0x10, -70); /* -> INSTR_SIGNAL_VIOLATION */
             }
             armCooldowns_8c02b578(3);
         }
         var_runState_8c2285c4.stopLineGraded_0x34 = 0;
-        var_runState_8c2285c4.field_0x38[0] = 0;
+        var_runState_8c2285c4.signalId_0x38 = 0;
     } else {
         signalId = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xfff;
-        var_runState_8c2285c4.field_0x38[0] = signalId;
-        var_runState_8c2285c4.field_0x38[1] = signalId;
+        var_runState_8c2285c4.signalId_0x38 = signalId;
+        var_runState_8c2285c4.lastSignalId_0x3c = signalId;
         if (var_runState_8c2285c4.stopLineGraded_0x34 == 0 && var_frameSpeed_8c22866c == 0.0f
-            && SignalGetFrame_8c028900(var_runState_8c2285c4.field_0x38[0]) == 0) {
+            && SignalGetFrame_8c028900(var_runState_8c2285c4.signalId_0x38) == 0) {
             adjustPoints_8c02b464(0x11, -5); /* -> INSTR_BAD_STOP_LINE */
             var_runState_8c2285c4.stopLineGraded_0x34 = 1;
         }
@@ -522,10 +522,10 @@ STATIC void gradeLaneUse_8c02b986(void) {
             }
 
             if (cmpDir == 0) {
-                var_runState_8c2285c4.field_0x38[3] = 0;
-                var_runState_8c2285c4.field_0x38[4] = 0;
+                var_runState_8c2285c4.straddleFrames_0x44 = 0;
+                var_runState_8c2285c4.straddleCount_0x48 = 0;
             } else {
-                if (var_runState_8c2285c4.field_0x38[4] == 0) {
+                if (var_runState_8c2285c4.straddleCount_0x48 == 0) {
                     if ((cmpDir == 2 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) == 0x40000000)
                         || (cmpDir == 1 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) == 0x80000000)) {
                         threshold = 0xd2;
@@ -535,14 +535,14 @@ STATIC void gradeLaneUse_8c02b986(void) {
                 } else {
                     threshold = 0x78;
                 }
-                if (threshold < var_runState_8c2285c4.field_0x38[3]) {
-                    var_runState_8c2285c4.field_0x38[3] = 0;
-                    if (var_runState_8c2285c4.field_0x38[4] == 0) {
+                if (threshold < var_runState_8c2285c4.straddleFrames_0x44) {
+                    var_runState_8c2285c4.straddleFrames_0x44 = 0;
+                    if (var_runState_8c2285c4.straddleCount_0x48 == 0) {
                         adjustPoints_8c02b464(0xd, -10); /* -> INSTR_LANE_STRADDLE */
                     } else {
                         adjustPoints_8c02b464(0xe, -20); /* -> INSTR_LANE_STRADDLE */
                     }
-                    var_runState_8c2285c4.field_0x38[4] = var_runState_8c2285c4.field_0x38[4] + 1;
+                    var_runState_8c2285c4.straddleCount_0x48 = var_runState_8c2285c4.straddleCount_0x48 + 1;
                 }
             }
         }
@@ -552,7 +552,7 @@ STATIC void gradeLaneUse_8c02b986(void) {
     }
 
     if (var_frameSpeed_8c22866c != 0.0f) {
-        var_runState_8c2285c4.field_0x38[3] = var_runState_8c2285c4.field_0x38[3] + 1;
+        var_runState_8c2285c4.straddleFrames_0x44 = var_runState_8c2285c4.straddleFrames_0x44 + 1;
     }
 }
 
@@ -565,7 +565,7 @@ STATIC void gradeIntersection_8c02bb1c(void) {
 
     if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0
         && (var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000) != 0
-        && SignalGetFrame_8c028900(var_runState_8c2285c4.field_0x38[1] & 0xffff) == 0
+        && SignalGetFrame_8c028900(var_runState_8c2285c4.lastSignalId_0x3c & 0xffff) == 0
         && var_frameSpeed_8c22866c == 0.0f) {
         adjustPoints_8c02b464(0x13, -80); /* -> INSTR_BLOCK_INTERSECTION */
         armCooldowns_8c02b578(5);
@@ -597,13 +597,13 @@ STATIC void gradeIntersection_8c02bb1c(void) {
         }
     }
 
-    if (var_runState_8c2285c4.field_0x38[6] == 0) {
+    if (var_runState_8c2285c4.junctionLatch_0x50 == 0) {
         if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) != 0) {
-            var_runState_8c2285c4.field_0x38[6] = 1;
+            var_runState_8c2285c4.junctionLatch_0x50 = 1;
         }
         return;
     }
-    if (var_runState_8c2285c4.field_0x38[6] != 1) {
+    if (var_runState_8c2285c4.junctionLatch_0x50 != 1) {
         return;
     }
     if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) != 0) {
@@ -612,22 +612,22 @@ STATIC void gradeIntersection_8c02bb1c(void) {
 
     if ((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) == 0x40000000) {
         if (var_busState_8c1bb9d0.signalSide_0x25c == 1) {
-            var_runState_8c2285c4.field_0x38[6] = 0;
+            var_runState_8c2285c4.junctionLatch_0x50 = 0;
             return;
         }
     } else {
         if ((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) != 0x80000000) {
-            var_runState_8c2285c4.field_0x38[6] = 0;
+            var_runState_8c2285c4.junctionLatch_0x50 = 0;
             return;
         }
         if (var_busState_8c1bb9d0.signalSide_0x25c == 2) {
-            var_runState_8c2285c4.field_0x38[6] = 0;
+            var_runState_8c2285c4.junctionLatch_0x50 = 0;
             return;
         }
     }
 
     adjustPoints_8c02b464(0xf, -8); /* -> INSTR_NO_SIGNAL */
-    var_runState_8c2285c4.field_0x38[6] = 0;
+    var_runState_8c2285c4.junctionLatch_0x50 = 0;
 }
 
 /* The checks outside the cooldown chain. Also cancels the turn signal once
@@ -645,14 +645,14 @@ STATIC void gradeFrame_8c02bcd8(void) {
         var_playerBus_8c1bbd9c->mirror_0x268 = 0;
     }
 
-    if (var_runState_8c2285c4.field_0x38[5] == 0) {
+    if (var_runState_8c2285c4.turnLaneLatch_0x4c == 0) {
         if ((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) != 0) {
-            var_runState_8c2285c4.field_0x38[5] = 1;
+            var_runState_8c2285c4.turnLaneLatch_0x4c = 1;
         }
     } else if ((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) == 0) {
         var_busState_8c1bb9d0.signalSide_0x25c = 0;
         var_busState_8c1bb9d0.mirror_0x268 = 0;
-        var_runState_8c2285c4.field_0x38[5] = 0;
+        var_runState_8c2285c4.turnLaneLatch_0x4c = 0;
     }
 
     /* junctionA is sampled beside the bus's position (its front), junctionC
@@ -737,10 +737,10 @@ STATIC void gradeFrame_8c02bcd8(void) {
         }
     }
 
-    if (var_runState_8c2285c4.field_0x38[7] == var_busState_8c1bb9d0.signalSide_0x25c) {
+    if (var_runState_8c2285c4.heldSignalSide_0x54 == var_busState_8c1bb9d0.signalSide_0x25c) {
         var_runState_8c2285c4.signalHeldFrames_0x58 = var_runState_8c2285c4.signalHeldFrames_0x58 + 1;
     } else {
-        var_runState_8c2285c4.field_0x38[7] = var_busState_8c1bb9d0.signalSide_0x25c;
+        var_runState_8c2285c4.heldSignalSide_0x54 = var_busState_8c1bb9d0.signalSide_0x25c;
         var_runState_8c2285c4.signalHeldFrames_0x58 = 0;
     }
 
@@ -977,13 +977,13 @@ void GradeInstall_8c02c46a(void) {
     var_runState_8c2285c4.wrongLaneCount_0x2c = 0;
     var_runState_8c2285c4.speedingCountdown_0x30 = 0;
     var_runState_8c2285c4.stopLineGraded_0x34 = 0;
-    var_runState_8c2285c4.field_0x38[0] = 0;
-    var_runState_8c2285c4.field_0x38[2] = 0;
-    var_runState_8c2285c4.field_0x38[3] = 0;
-    var_runState_8c2285c4.field_0x38[4] = 0;
-    var_runState_8c2285c4.field_0x38[5] = 0;
-    var_runState_8c2285c4.field_0x38[6] = 0;
-    var_runState_8c2285c4.field_0x38[7] = -1;
+    var_runState_8c2285c4.signalId_0x38 = 0;
+    var_runState_8c2285c4.field_0x40 = 0;
+    var_runState_8c2285c4.straddleFrames_0x44 = 0;
+    var_runState_8c2285c4.straddleCount_0x48 = 0;
+    var_runState_8c2285c4.turnLaneLatch_0x4c = 0;
+    var_runState_8c2285c4.junctionLatch_0x50 = 0;
+    var_runState_8c2285c4.heldSignalSide_0x54 = -1;
     var_runState_8c2285c4.hasMoved_0x5c = 0;
     var_runState_8c2285c4.startIdleFrames_0x60 = 0;
     var_runState_8c2285c4.crossingState_0x64 = CROSSING_IDLE;

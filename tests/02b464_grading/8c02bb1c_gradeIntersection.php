@@ -32,7 +32,7 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_busState_8c1bb9d0') + 0x34c, 0); // speed limit code 0 -> limit 0
         $this->initFloat($this->addressOf('_var_frameSpeed_8c22866c'), 0.0);
         $this->initUint32($this->addressOf('_var_driveMode_8c1bb8c8'), 1); // skip lane check
-        $this->initUint32($base + 0x50, 0); // var_runState_8c2285c4.field_0x38[6], stopped-at-signal latch
+        $this->initUint32($base + 0x50, 0); // var_runState_8c2285c4.junctionLatch_0x50, stopped-at-signal latch
     }
 
     public function test_stale_signal_applies_penalty(): void
@@ -42,7 +42,7 @@ return new class extends TestCase {
 
         $this->initUint32($this->addressOf('_var_busState_8c1bb9d0') + 0x358, 0); // not driving through
         $this->initUint32($this->addressOf('_var_busState_8c1bb9d0') + 0x3b4, 0xff000000);
-        $this->initUint32($base + 0x3c, 7); // var_runState_8c2285c4.field_0x38[1], signal id
+        $this->initUint32($base + 0x3c, 7); // var_runState_8c2285c4.lastSignalId_0x3c, signal id
 
         $this->call('_gradeIntersection_8c02bb1c');
 
@@ -185,7 +185,7 @@ return new class extends TestCase {
     {
         $base = $this->resolveSymbols();
         $this->baseline($base);
-        $this->initUint32($base + 0x50, 0); // var_runState_8c2285c4.field_0x38[6] not armed
+        $this->initUint32($base + 0x50, 0); // var_runState_8c2285c4.junctionLatch_0x50 not armed
         $this->initUint32($this->addressOf('_var_busState_8c1bb9d0') + 0x358, 0xf000000); // driving through signal
 
         $this->call('_gradeIntersection_8c02bb1c');

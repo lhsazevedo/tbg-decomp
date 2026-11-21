@@ -122,8 +122,8 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($base + 0x2c, 0);
 
-        $this->shouldWriteLong($base + 0x44, 0); // var_runState_8c2285c4.field_0x38[3]
-        $this->shouldWriteLong($base + 0x48, 0); // var_runState_8c2285c4.field_0x38[4]
+        $this->shouldWriteLong($base + 0x44, 0); // var_runState_8c2285c4.straddleFrames_0x44
+        $this->shouldWriteLong($base + 0x48, 0); // var_runState_8c2285c4.straddleCount_0x48
     }
 
     public function test_signal_duration_over_threshold_applies_penalty(): void
@@ -138,8 +138,8 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_laneA_8c228674'), 3);
         $this->initUint32($this->addressOf('_var_laneC_8c22867c'), 7); // 674 < 67c -> cmpDir=2
         $this->initUint32(($this->addressOf('_var_busState_8c1bb9d0') + 0x34c), 0x40000000); // matches cmpDir==2 case
-        $this->initUint32($base + 0x48, 0); // var_runState_8c2285c4.field_0x38[4] == 0 -> threshold 0xd2
-        $this->initUint32($base + 0x44, 0xd3); // var_runState_8c2285c4.field_0x38[3] > threshold
+        $this->initUint32($base + 0x48, 0); // var_runState_8c2285c4.straddleCount_0x48 == 0 -> threshold 0xd2
+        $this->initUint32($base + 0x44, 0xd3); // var_runState_8c2285c4.straddleFrames_0x44 > threshold
         $this->initFloat($this->addressOf('_var_frameSpeed_8c22866c'), 0.0);
 
         $this->call('_gradeLaneUse_8c02b986');
@@ -181,7 +181,7 @@ return new class extends TestCase {
         $this->matchSignalState($base);
         $this->initUint32($this->addressOf('_var_driveMode_8c1bb8c8'), 1); // skip timing block
         $this->initFloat($this->addressOf('_var_frameSpeed_8c22866c'), 1.0); // moving
-        $this->initUint32($base + 0x44, 5); // var_runState_8c2285c4.field_0x38[3]
+        $this->initUint32($base + 0x44, 5); // var_runState_8c2285c4.straddleFrames_0x44
 
         $this->call('_gradeLaneUse_8c02b986');
 

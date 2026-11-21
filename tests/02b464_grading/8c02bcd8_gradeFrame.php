@@ -70,8 +70,8 @@ return new class extends TestCase {
 
         $this->initUint16($this->addressOf('_var_peripherals_8c1ba35c') + 0x18, 0);
 
-        $this->initUint32($base + 0x54, 0); // var_runState_8c2285c4.field_0x38[7]
-        $this->initUint32($base + 0x4c, 0); // var_runState_8c2285c4.field_0x38[5]
+        $this->initUint32($base + 0x54, 0); // var_runState_8c2285c4.heldSignalSide_0x54
+        $this->initUint32($base + 0x4c, 0); // var_runState_8c2285c4.turnLaneLatch_0x4c
 
         $this->initUint32($this->addressOf('_var_playMode_8c1bb8d0'), 0);
         $this->initUint32($this->addressOf('_var_practiceRules_8c226410'), 0);

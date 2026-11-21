@@ -48,13 +48,13 @@ return new class extends TestCase {
         $this->shouldWriteLong($base + 0x30, 0); // var_runState_8c2285c4.speedingCountdown_0x30
         $this->shouldWriteLong($base + 0x34, 0); // var_runState_8c2285c4.stopLineGraded_0x34
 
-        $this->shouldWriteLong($base + 0x38, 0); // var_runState_8c2285c4.field_0x38[0]
-        $this->shouldWriteLong($base + 0x40, 0); // var_runState_8c2285c4.field_0x38[2]
-        $this->shouldWriteLong($base + 0x44, 0); // var_runState_8c2285c4.field_0x38[3]
-        $this->shouldWriteLong($base + 0x48, 0); // var_runState_8c2285c4.field_0x38[4]
-        $this->shouldWriteLong($base + 0x4c, 0); // var_runState_8c2285c4.field_0x38[5]
-        $this->shouldWriteLong($base + 0x50, 0); // var_runState_8c2285c4.field_0x38[6]
-        $this->shouldWriteLong($base + 0x54, -1); // var_runState_8c2285c4.field_0x38[7]
+        $this->shouldWriteLong($base + 0x38, 0); // var_runState_8c2285c4.signalId_0x38
+        $this->shouldWriteLong($base + 0x40, 0); // var_runState_8c2285c4.field_0x40
+        $this->shouldWriteLong($base + 0x44, 0); // var_runState_8c2285c4.straddleFrames_0x44
+        $this->shouldWriteLong($base + 0x48, 0); // var_runState_8c2285c4.straddleCount_0x48
+        $this->shouldWriteLong($base + 0x4c, 0); // var_runState_8c2285c4.turnLaneLatch_0x4c
+        $this->shouldWriteLong($base + 0x50, 0); // var_runState_8c2285c4.junctionLatch_0x50
+        $this->shouldWriteLong($base + 0x54, -1); // var_runState_8c2285c4.heldSignalSide_0x54
 
         $this->shouldWriteLong($base + 0x5c, 0); // var_runState_8c2285c4.hasMoved_0x5c
         $this->shouldWriteLong($base + 0x60, 0); // var_runState_8c2285c4.startIdleFrames_0x60
