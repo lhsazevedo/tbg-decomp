@@ -318,7 +318,10 @@ Sint32 TrafficAdvanceOnPath_8c026ca2(float unused, TrafficEntry *entry)
 
     (void)unused;
 
-    while (dist >= seg->length_0x00) {
+    while (1) {
+        if (seg->length_0x00 > dist) {
+            break;
+        }
         dist -= seg->length_0x00;
         seg++;
         if (seg->length_0x00 == 0.0f) {
@@ -332,10 +335,8 @@ Sint32 TrafficAdvanceOnPath_8c026ca2(float unused, TrafficEntry *entry)
     e->pathRecord_0x2b8 = seg;
     e->pathDistance_0x2bc = dist;
 
-    segX = dist * seg->dirX_0x0c + seg->x_0x04 + e->originJitterX_0x2ec;
-    segY = dist * seg->dirZ_0x10 + seg->z_0x08 + e->originJitterZ_0x2f0;
-    e->pathPointX_0x0ec = segX;
-    e->pathPointZ_0x0f0 = segY;
+    segX = e->pathPointX_0x0ec = dist * seg->dirX_0x0c + seg->x_0x04 + e->originJitterX_0x2ec;
+    segY = e->pathPointZ_0x0f0 = dist * seg->dirZ_0x10 + seg->z_0x08 + e->originJitterZ_0x2f0;
 
     dx = e->posX_0xf4 - segX;
     dy = e->posZ_0xfc - segY;
@@ -343,8 +344,8 @@ Sint32 TrafficAdvanceOnPath_8c026ca2(float unused, TrafficEntry *entry)
     dx /= len;
     dy /= len;
 
-    e->posX_0xf4 = dx * e->projectDistance_0x2c4 + segX;
-    e->posZ_0xfc = dy * e->projectDistance_0x2c4 + segY;
+    e->posX_0xf4 = e->projectDistance_0x2c4 * dx + segX;
+    e->posZ_0xfc = e->projectDistance_0x2c4 * dy + segY;
 
     angle = (Sint32)((acosf(dy) * 65536.0) / 6.283184);
     if (dx <= 0.0f) {
