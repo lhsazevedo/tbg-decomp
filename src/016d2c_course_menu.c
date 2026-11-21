@@ -804,6 +804,20 @@ STATIC void storyMenuTask_8c017718(Task * task, void *state)
     AsqGetRandomA_8c012166();
 }
 
+STATIC void buildFreeRunDialogQueue_8c017a20(void)
+{
+    int idx = 0;
+
+    if (var_shouldShowFreeRunIntro_8c1bb8c0) {
+        var_dialogQueue_8c225fbc[idx++] = INSTR_FREE_RUN_INTRO_2;
+    }
+
+    var_dialogQueue_8c225fbc[idx++] = INSTR_FREE_RUN_CHOOSE_COURSE;
+    var_dialogQueue_8c225fbc[idx]   = -1;
+
+    var_shouldShowFreeRunIntro_8c1bb8c0 = 0;
+}
+
 /*
  * Free-run twin of storyMenuTask_8c017718. Differences: no run/dialog
  * flags are set on selection, the main-menu row is fixed at 1 rather than taken
@@ -946,20 +960,6 @@ STATIC void freeRunMenuTask_8c017ada(Task * task, void *state)
         0.0, 0.0, -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0
     );
     AsqGetRandomA_8c012166();
-}
-
-STATIC void buildFreeRunDialogQueue_8c017a20(void)
-{
-    int idx = 0;
-
-    if (var_shouldShowFreeRunIntro_8c1bb8c0) {
-        var_dialogQueue_8c225fbc[idx++] = INSTR_FREE_RUN_INTRO_2;
-    }
-
-    var_dialogQueue_8c225fbc[idx++] = INSTR_FREE_RUN_CHOOSE_COURSE;
-    var_dialogQueue_8c225fbc[idx]   = -1;
-
-    var_shouldShowFreeRunIntro_8c1bb8c0 = 0;
 }
 
 /* Also snaps the cursor onto the current button. */
