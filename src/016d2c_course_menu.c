@@ -759,15 +759,24 @@ STATIC void storyMenuTask_8c017718(Task * task, void *state)
 
 STATIC void buildFreeRunDialogQueue_8c017a20(void)
 {
-    int idx = 0;
+    int cur = 0;
+    int step;
 
-    if (var_shouldShowFreeRunIntro_8c1bb8c0) {
-        var_dialogQueue_8c225fbc[idx++] = INSTR_FREE_RUN_INTRO_2;
+    for (step = 0; step < 2; step++) {
+        switch (step) {
+            case 0:
+                if (var_shouldShowFreeRunIntro_8c1bb8c0) {
+                    var_dialogQueue_8c225fbc[cur++] = INSTR_FREE_RUN_INTRO_2;
+                }
+                break;
+
+            case 1:
+                var_dialogQueue_8c225fbc[cur++] = INSTR_FREE_RUN_CHOOSE_COURSE;
+                break;
+        }
     }
 
-    var_dialogQueue_8c225fbc[idx++] = INSTR_FREE_RUN_CHOOSE_COURSE;
-    var_dialogQueue_8c225fbc[idx]   = -1;
-
+    var_dialogQueue_8c225fbc[cur] = -1;
     var_shouldShowFreeRunIntro_8c1bb8c0 = 0;
 }
 
