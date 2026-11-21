@@ -320,56 +320,57 @@ void GroundProbeFindPolygonAtHeight_8c020fe4(GroundQueryResult *out, float x, fl
 void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, float y, float z)
 {
     GroundGrid *grid = var_activeGroundGrid_8c2264d4;
-    GroundPoly *poly;
+    GroundPoly *polys = grid->polys_0x14;
+    GroundVertex *verts = grid->verts_0x18;
+    int n = out->count_0x0c;
+    int *ids = out->vertexIds_0x08;
     int *slot;
-    int n;
+    GroundCell *cell;
+    int cx, cz;
+    int count;
+    int i, j;
 
-    if (out->count_0x0c != 0) {
-        int *ids = out->vertexIds_0x08;
-        GroundVertex *v;
-        float pdx, pdz;
-        int hit;
-        int j;
+    if (n != 0) {
+        float dx, dz, pdx, pdz;
 
         slot = out->polyIdSlot_0x04;
-        poly = &grid->polys_0x14[*slot];
-        n = out->count_0x0c;
+        dx = verts[ids[n - 1]].x - x;
+        dz = verts[ids[n - 1]].z - z;
 
-        v = &grid->verts_0x18[ids[n - 1]];
-        pdx = v->x - x;
-        pdz = v->z - z;
-
-        if (poly->attr_0x14 >= 0) {
-            for (j = 0; j < n; j++) {
-                float dx, dz;
-
-                v = &grid->verts_0x18[ids[j]];
-                dx = v->x - x;
-                dz = v->z - z;
-
-                if (0.0f > pdx * dz - pdz * dx) {
-                    break;
-                }
+        if (polys[*slot].attr_0x14 >= 0) {
+            for (j = 0; j < n; j++, ids++) {
+                float cross;
 
                 pdx = dx;
                 pdz = dz;
+                dx = verts[*ids].x - x;
+                dz = verts[*ids].z - z;
+
+                cross = pdx * dz - pdz * dx;
+                if (0.0f > cross) {
+                    break;
+                }
             }
 
-            hit = (j == n);
+            if (j == n) {
+                goto found;
+            }
         } else {
             int acc = 0;
 
-            for (j = 0; j < n; j++) {
-                float dx, dz, cross, cosT;
-                int angle;
+            for (j = 0; j < n; j++, ids++) {
+                float dot, cross, lenA, lenB, cosT;
 
-                v = &grid->verts_0x18[ids[j]];
-                dx = v->x - x;
-                dz = v->z - z;
+                pdx = dx;
+                pdz = dz;
+                dx = verts[*ids].x - x;
+                dz = verts[*ids].z - z;
 
+                dot = pdz * dz + pdx * dx;
                 cross = pdx * dz - pdz * dx;
-                cosT = (pdx * dx + pdz * dz)
-                     / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
+                lenA = njSqrt(pdx * pdx + pdz * pdz);
+                lenB = njSqrt(dz * dz + dx * dx);
+                cosT = dot / (lenA * lenB);
 
                 if (cosT > 1.0f) {
                     cosT = 1.0f;
@@ -377,59 +378,42 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
                     cosT = -1.0f;
                 }
 
-                angle = (int)(acosf(cosT) * 65536.0f / TWO_PI);
-                if (0.0f > cross) {
-                    acc -= angle;
+                if (cross >= 0.0f) {
+                    acc += (int)(acosf(cosT) * 65536.0f / TWO_PI);
                 } else {
-                    acc += angle;
+                    acc -= (int)(acosf(cosT) * 65536.0f / TWO_PI);
                 }
-
-                pdx = dx;
-                pdz = dz;
             }
 
-            hit = acc > 0x8000;
-        }
-
-        if (hit) {
-            out->attr_0x00 = poly->attr_0x14 & 0x7fffffff;
-            out->polyIdSlot_0x04 = slot;
-            out->vertexIds_0x08 = poly->vertexIds_0x04;
-            out->count_0x0c = n;
-            return;
+            if (acc > 0x8000) {
+                goto found;
+            }
         }
     }
 
     /* Skips the polygon just re-tested. */
-    {
-        GroundCell *cell;
-        int cx, cz;
-        int i;
+    grid = var_activeGroundGrid_8c2264d4;
 
-        cx = (int)(x / grid->cellSizeX_0x08);
-        if (cx >= grid->cellsX_0x00) {
-            cx = grid->cellsX_0x00 - 1;
-        }
+    cx = (int)(x / grid->cellSizeX_0x08);
+    if (cx >= grid->cellsX_0x00) {
+        cx = grid->cellsX_0x00 - 1;
+    }
 
-        cz = (int)(z / grid->cellSizeZ_0x0c);
-        if (cz >= grid->cellsZ_0x04) {
-            cz = grid->cellsZ_0x04 - 1;
-        }
+    cz = (int)(z / grid->cellSizeZ_0x0c);
+    if (cz >= grid->cellsZ_0x04) {
+        cz = grid->cellsZ_0x04 - 1;
+    }
 
-        cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
+    cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
+    count = cell->count_0x00;
+    slot = cell->polyIds_0x04;
 
-        for (i = 0; i < cell->count_0x00; i++) {
-            int *ids;
-            GroundVertex *v;
-            float pdx, pdz;
-            int hit;
-            int j;
+    if (count != 0) {
+        for (i = 0; i < count; i++, slot++) {
+            float dx, dz, pdx, pdz;
 
-            slot = &cell->polyIds_0x04[i];
-            poly = &grid->polys_0x14[*slot];
-            ids = poly->vertexIds_0x04;
-
-            if (fabsf(grid->verts_0x18[ids[0]].y - y) > HEIGHT_TOLERANCE) {
+            ids = polys[*slot].vertexIds_0x04;
+            if (fabsf(verts[ids[0]].y - y) > HEIGHT_TOLERANCE) {
                 continue;
             }
 
@@ -437,43 +421,44 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
                 continue;
             }
 
-            n = poly->vertexCount_0x00;
+            n = polys[*slot].vertexCount_0x00;
+            dx = verts[ids[n - 1]].x - x;
+            dz = verts[ids[n - 1]].z - z;
 
-            v = &grid->verts_0x18[ids[n - 1]];
-            pdx = v->x - x;
-            pdz = v->z - z;
-
-            if (poly->attr_0x14 >= 0) {
-                for (j = 0; j < n; j++) {
-                    float dx, dz;
-
-                    v = &grid->verts_0x18[ids[j]];
-                    dx = v->x - x;
-                    dz = v->z - z;
-
-                    if (0.0f > pdx * dz - pdz * dx) {
-                        break;
-                    }
+            if (polys[*slot].attr_0x14 >= 0) {
+                for (j = 0; j < n; j++, ids++) {
+                    float cross;
 
                     pdx = dx;
                     pdz = dz;
+                    dx = verts[*ids].x - x;
+                    dz = verts[*ids].z - z;
+
+                    cross = pdx * dz - pdz * dx;
+                    if (0.0f > cross) {
+                        break;
+                    }
                 }
 
-                hit = (j == n);
+                if (j == n) {
+                    goto found;
+                }
             } else {
                 int acc = 0;
 
-                for (j = 0; j < n; j++) {
-                    float dx, dz, cross, cosT;
-                    int angle;
+                for (j = 0; j < n; j++, ids++) {
+                    float dot, cross, lenA, lenB, cosT;
 
-                    v = &grid->verts_0x18[ids[j]];
-                    dx = v->x - x;
-                    dz = v->z - z;
+                    pdx = dx;
+                    pdz = dz;
+                    dx = verts[*ids].x - x;
+                    dz = verts[*ids].z - z;
 
+                    dot = pdz * dz + pdx * dx;
                     cross = pdx * dz - pdz * dx;
-                    cosT = (pdx * dx + pdz * dz)
-                         / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
+                    lenA = njSqrt(pdx * pdx + pdz * pdz);
+                    lenB = njSqrt(dz * dz + dx * dx);
+                    cosT = dot / (lenA * lenB);
 
                     if (cosT > 1.0f) {
                         cosT = 1.0f;
@@ -481,30 +466,27 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
                         cosT = -1.0f;
                     }
 
-                    angle = (int)(acosf(cosT) * 65536.0f / TWO_PI);
-                    if (0.0f > cross) {
-                        acc -= angle;
+                    if (cross >= 0.0f) {
+                        acc += (int)(acosf(cosT) * 65536.0f / TWO_PI);
                     } else {
-                        acc += angle;
+                        acc -= (int)(acosf(cosT) * 65536.0f / TWO_PI);
                     }
-
-                    pdx = dx;
-                    pdz = dz;
                 }
 
-                hit = acc > 0x8000;
-            }
-
-            if (hit) {
-                out->attr_0x00 = poly->attr_0x14 & 0x7fffffff;
-                out->polyIdSlot_0x04 = slot;
-                out->vertexIds_0x08 = poly->vertexIds_0x04;
-                out->count_0x0c = n;
-                return;
+                if (acc > 0x8000) {
+                    goto found;
+                }
             }
         }
-
-        out->vertexIds_0x08 = 0;
-        out->count_0x0c = 0;
     }
+
+    out->vertexIds_0x08 = 0;
+    out->count_0x0c = 0;
+    return;
+
+found:
+    out->attr_0x00 = polys[*slot].attr_0x14 & 0x7fffffff;
+    out->polyIdSlot_0x04 = slot;
+    out->vertexIds_0x08 = polys[*slot].vertexIds_0x04;
+    out->count_0x0c = n;
 }
