@@ -311,16 +311,22 @@ STATIC void keyConfigTask_8c01a50c(Task *task)
         case 2: {
             if (!keyConfigEditExit_8c01a4b4()) {
                 if (var_progress_8c1ba1cc.driveMode_0xc5 == 0) {
-                    if (var_activeCtrlType_8c157a70 == BT_CONTROLLER) {
-                        cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigManual_0xcc, 3);
-                    } else if (var_activeCtrlType_8c157a70 == BT_RACING) {
-                        cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigWheelManual_0xce, 2);
+                    switch (var_activeCtrlType_8c157a70) {
+                        case BT_CONTROLLER:
+                            cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigManual_0xcc, 3);
+                            break;
+                        case BT_RACING:
+                            cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigWheelManual_0xce, 2);
+                            break;
                     }
                 } else {
-                    if (var_activeCtrlType_8c157a70 == BT_CONTROLLER) {
-                        cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigAuto_0xcd, 3);
-                    } else if (var_activeCtrlType_8c157a70 == BT_RACING) {
-                        cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigWheelAuto_0xcf, 3);
+                    switch (var_activeCtrlType_8c157a70) {
+                        case BT_CONTROLLER:
+                            cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigAuto_0xcd, 3);
+                            break;
+                        case BT_RACING:
+                            cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigWheelAuto_0xcf, 3);
+                            break;
                     }
                 }
             }
@@ -362,34 +368,40 @@ STATIC void keyConfigTask_8c01a50c(Task *task)
     }
 
     if (var_menuState_8c1bc7a8.state_0x18 == 2) {
-        int idx = -1;
-
         if (var_progress_8c1ba1cc.driveMode_0xc5 == 0) {
-            if (var_activeCtrlType_8c157a70 == BT_CONTROLLER) {
-                idx = var_progress_8c1ba1cc.btnConfigManual_0xcc + 0x35;
-            } else if (var_activeCtrlType_8c157a70 == BT_RACING) {
-                idx = var_progress_8c1ba1cc.btnConfigWheelManual_0xce + 0x3b;
+            switch (var_activeCtrlType_8c157a70) {
+                case BT_CONTROLLER:
+                    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_progress_8c1ba1cc.btnConfigManual_0xcc + 0x35);
+                    break;
+                case BT_RACING:
+                    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_progress_8c1ba1cc.btnConfigWheelManual_0xce + 0x3b);
+                    break;
             }
         } else {
-            if (var_activeCtrlType_8c157a70 == BT_CONTROLLER) {
-                idx = var_progress_8c1ba1cc.btnConfigAuto_0xcd + 0x38;
-            } else if (var_activeCtrlType_8c157a70 == BT_RACING) {
-                idx = var_progress_8c1ba1cc.btnConfigWheelAuto_0xcf + 0x3d;
+            switch (var_activeCtrlType_8c157a70) {
+                case BT_CONTROLLER:
+                    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_progress_8c1ba1cc.btnConfigAuto_0xcd + 0x38);
+                    break;
+                case BT_RACING:
+                    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_progress_8c1ba1cc.btnConfigWheelAuto_0xcf + 0x3d);
+                    break;
             }
-        }
-
-        if (idx != -1) {
-            SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, idx);
         }
     } else {
         float x;
 
         x = drawSensitivityBar_8c01a42a(var_progress_8c1ba1cc.accelSensitivity_0xd0, 144.0f);
-        SpriteDraw_8c014f54(x - 10.0f, 124.0f,
-                               -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, (var_menuState_8c1bc7a8.state_0x18 == 3) ? 0x44 : 0x43);
+        if (var_menuState_8c1bc7a8.state_0x18 != 3) {
+            SpriteDraw_8c014f54(x - 10.0f, 124.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x43);
+        } else {
+            SpriteDraw_8c014f54(x - 10.0f, 124.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x44);
+        }
         x = drawSensitivityBar_8c01a42a(var_progress_8c1ba1cc.brakeSensitivity_0xd1, 224.0f);
-        SpriteDraw_8c014f54(x - 10.0f, 203.0f,
-                               -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, (var_menuState_8c1bc7a8.state_0x18 == 4) ? 0x44 : 0x43);
+        if (var_menuState_8c1bc7a8.state_0x18 != 4) {
+            SpriteDraw_8c014f54(x - 10.0f, 203.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x43);
+        } else {
+            SpriteDraw_8c014f54(x - 10.0f, 203.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x44);
+        }
         SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x40);
         SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x41);
     }
