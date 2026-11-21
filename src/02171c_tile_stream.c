@@ -71,29 +71,27 @@ void TileStreamLoad_8c021810(void)
     Uint32 fpos;
     Uint32 rtype;
 
-    if (var_currentTileRegionList_8c226534 == (void *)-1) {
-        return;
-    }
-
-    for (layer = 0; layer < 4; layer++) {
-        for (rect = var_currentTileRegionList_8c226534; rect->endCol != 0 || rect->endRow != 0; rect++) {
-            for (row = rect->startRow; row <= rect->endRow; row++) {
-                for (col = rect->startCol; col <= rect->endCol; col++) {
-                    /* Always layer 0's width. */
-                    idx = row * var_tileLayerIndexes_8c22650c[0]->width + col;
-                    fpos = 0;
-                    if (!lookupTile_8c0217de(col, row, &tileData, var_datFiles_8c18adb4[layer])) {
-                        continue;
+    if (var_currentTileRegionList_8c226534 != (void *)-1) {
+        for (layer = 0; layer < 4; layer++) {
+            for (rect = var_currentTileRegionList_8c226534; rect->endCol != 0 || rect->endRow != 0; rect++) {
+                for (row = rect->startRow; row <= rect->endRow; row++) {
+                    for (col = rect->startCol; col <= rect->endCol; col++) {
+                        /* Always layer 0's width. */
+                        idx = row * var_tileLayerIndexes_8c22650c[0]->width + col;
+                        fpos = 0;
+                        if (!lookupTile_8c0217de(col, row, &tileData, var_datFiles_8c18adb4[layer])) {
+                            continue;
+                        }
+                        if (var_tileLayerSlots_8c226520[layer][idx].texlist != NULL) {
+                            continue;
+                        }
+                        var_tileLayerSlots_8c226520[layer][idx].texlist = njReadBinary(tileData, &fpos, &rtype);
+                        var_tileLayerSlots_8c226520[layer][idx].njDest = njReadBinary(tileData, &fpos, &rtype);
                     }
-                    if (var_tileLayerSlots_8c226520[layer][idx].texlist != NULL) {
-                        continue;
-                    }
-                    var_tileLayerSlots_8c226520[layer][idx].texlist = njReadBinary(tileData, &fpos, &rtype);
-                    var_tileLayerSlots_8c226520[layer][idx].njDest = njReadBinary(tileData, &fpos, &rtype);
                 }
             }
+            syFree(var_datFiles_8c18adb4[layer]);
         }
-        syFree(var_datFiles_8c18adb4[layer]);
     }
 }
 
