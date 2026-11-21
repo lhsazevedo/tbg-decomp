@@ -232,6 +232,8 @@ STATIC unsigned int getWeekDayIndex_8c016ed2()
 
 void CourseMenuDrawDateAndExp_8c016ee6()
 {
+    int exp;
+
     if (var_progress_8c1ba1cc.days_0x00 < 10) {
         drawInteger_8c016e6c(var_progress_8c1ba1cc.days_0x00, 84.0, 82.0);
     } else {
@@ -252,7 +254,8 @@ void CourseMenuDrawDateAndExp_8c016ee6()
             break;
     }
 
-    drawInteger_8c016e6c(var_progress_8c1ba1cc.exp_0x90, 534.0, 82.0);
+    exp = var_progress_8c1ba1cc.exp_0x90;
+    drawInteger_8c016e6c(exp, 534.0, 82.0);
 }
 
 STATIC void instructorDialogTask_8c016f98(InstructorDialogTask *task, InstructorDialogState *state)
