@@ -160,11 +160,11 @@ STATIC void resultsTask_8c01d8e0(void)
     case 3:
         if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             /* Nothing to save: no VM picked, free run, or the last day done. */
-            if (var_selectedVm_8c1ba34c == -1 || var_gameMode_8c1bb8fc != 0 ||
-                var_progress_8c1ba1cc.days_0x00 > 0x1e) {
-                var_menuState_8c1bc7a8.state_0x18 = 0xd;
-            } else {
+            if (var_selectedVm_8c1ba34c != -1 && var_gameMode_8c1bb8fc == 0 &&
+                var_progress_8c1ba1cc.days_0x00 <= 0x1e) {
                 var_menuState_8c1bc7a8.state_0x18 = 4;
+            } else {
+                var_menuState_8c1bc7a8.state_0x18 = 0xd;
             }
             RenderStartFadeOut_8c022b60(10);
         }
