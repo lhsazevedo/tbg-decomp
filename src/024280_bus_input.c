@@ -251,45 +251,31 @@ STATIC void applyBrakingSfx_8c024606(void)
 
 void BusInputUpdate_8c0246b2(void)
 {
-    const PDS_PERIPHERAL *pad = &var_peripherals_8c1ba35c;
-    Uint16 brakeTrigger, throttleTrigger;
-    Uint8 brakeDeadzone, throttleDeadzone;
-    int mode;
-    Uint32 press;
-
     applyBrakingSfx_8c024606();
 
-    brakeTrigger = pad->l;
-    brakeDeadzone = var_progress_8c1ba1cc.brakeSensitivity_0xd1;
-    throttleTrigger = pad->r;
-    throttleDeadzone = var_progress_8c1ba1cc.accelSensitivity_0xd0;
-
-    mode = var_busState_8c1bb9d0.engineState_0x2e0;
-    switch (mode) {
+    switch (var_busState_8c1bb9d0.engineState_0x2e0) {
     case 0: /* engine off */
-        if (brakeTrigger > brakeDeadzone) {
+        if (var_peripherals_8c1ba35c.l <= var_progress_8c1ba1cc.brakeSensitivity_0xd1) {
+            if (var_peripherals_8c1ba35c.r > var_progress_8c1ba1cc.accelSensitivity_0xd0 / 2) {
+                var_busState_8c1bb9d0.idleFrameCounter_0x2ec = 0;
+                var_busState_8c1bb9d0.engineState_0x2e0 = 1;
+                VibStart_8c010f7a(0);
+            }
+        } else {
             var_busState_8c1bb9d0.blinker_0x080 |= 1;
-        } else if (throttleTrigger > (Uint16)(throttleDeadzone / 2)) {
-            var_busState_8c1bb9d0.idleFrameCounter_0x2ec = 0;
-            var_busState_8c1bb9d0.engineState_0x2e0 = 1;
-            VibStart_8c010f7a(0);
         }
         updateGearSelector_8c0242ce();
         break;
 
-    case 1: { /* starting: a 30-frame crank */
-        int counter;
-
-        if (brakeTrigger > brakeDeadzone) {
+    case 1: /* starting: a 30-frame crank */
+        if (var_peripherals_8c1ba35c.l > var_progress_8c1ba1cc.brakeSensitivity_0xd1) {
             var_busState_8c1bb9d0.blinker_0x080 |= 1;
         }
 
-        counter = var_busState_8c1bb9d0.idleFrameCounter_0x2ec;
-        var_busState_8c1bb9d0.idleFrameCounter_0x2ec = counter + 1;
-
-        if (counter > 30) {
+        if (var_busState_8c1bb9d0.idleFrameCounter_0x2ec++ > 30) {
             /* Stalls unless the throttle is still held without the brake. */
-            if (throttleTrigger > throttleDeadzone && !(brakeTrigger > brakeDeadzone)) {
+            if (var_peripherals_8c1ba35c.r > var_progress_8c1ba1cc.accelSensitivity_0xd0 &&
+                var_peripherals_8c1ba35c.l <= var_progress_8c1ba1cc.brakeSensitivity_0xd1) {
                 var_busState_8c1bb9d0.engineState_0x2e0 = 2;
                 var_busState_8c1bb9d0.idleFrameCounter_0x2ec = 0;
                 var_busState_8c1bb9d0.field_0x2f0 = 0;
@@ -303,70 +289,70 @@ void BusInputUpdate_8c0246b2(void)
         }
         updateGearSelector_8c0242ce();
         break;
-    }
 
     case 2: /* running */
-        if (var_busState_8c1bb9d0.gear_0x2f4 == 5) {
+        if (var_busState_8c1bb9d0.gear_0x2f4 != 5) {
+            if (var_busState_8c1bb9d0.speed_0x27c == 0.0f) {
+                var_runState_8c2285c4.field_0x80 = 0;
+            } else {
+                var_runState_8c2285c4.field_0x80++;
+            }
+
+            if (var_peripherals_8c1ba35c.l <= var_progress_8c1ba1cc.brakeSensitivity_0xd1) {
+                applyThrottle_8c024320();
+                /* Resets rather than halving. */
+                var_runState_8c2285c4.brakeAverage_0x90 = 0.0f;
+            } else {
+                applyBraking_8c024530();
+                var_busState_8c1bb9d0.blinker_0x080 |= 1;
+            }
+        } else {
             /* Reverse: speed runs negative; the brake pushes it back up
              * toward 0. */
-            if (brakeTrigger > brakeDeadzone) {
-                float ratio = (float)(brakeTrigger - brakeDeadzone) /
-                    (255.0f - brakeDeadzone);
-                var_busState_8c1bb9d0.speed_0x27c += ratio * 0.01f;
+            if (var_peripherals_8c1ba35c.l <= var_progress_8c1ba1cc.brakeSensitivity_0xd1) {
+                if (var_peripherals_8c1ba35c.r > var_progress_8c1ba1cc.accelSensitivity_0xd0) {
+                    float target = -((float)(var_peripherals_8c1ba35c.r - var_progress_8c1ba1cc.accelSensitivity_0xd0) /
+                        (255.0f - var_progress_8c1ba1cc.accelSensitivity_0xd0) * KMH_TO_SPEED(20.0f));
+
+                    if (var_busState_8c1bb9d0.speed_0x27c > target) {
+                        var_busState_8c1bb9d0.speed_0x27c += -0.0015432097716256976f;
+                        if (var_busState_8c1bb9d0.speed_0x27c < target) {
+                            var_busState_8c1bb9d0.speed_0x27c = target;
+                        }
+                    } else {
+                        var_busState_8c1bb9d0.speed_0x27c -= -0.0015432097716256976f;
+                        if (var_busState_8c1bb9d0.speed_0x27c > target) {
+                            var_busState_8c1bb9d0.speed_0x27c = target;
+                        }
+                    }
+                } else {
+                    var_busState_8c1bb9d0.speed_0x27c += 0.001f;
+                    if (var_busState_8c1bb9d0.speed_0x27c > 0.0f) {
+                        var_busState_8c1bb9d0.speed_0x27c = 0.0f;
+                    }
+                }
+            } else {
+                float ratio = (float)(var_peripherals_8c1ba35c.l - var_progress_8c1ba1cc.brakeSensitivity_0xd1) /
+                    (255.0f - var_progress_8c1ba1cc.brakeSensitivity_0xd1);
+                var_busState_8c1bb9d0.speed_0x27c = var_busState_8c1bb9d0.speed_0x27c + 0.01f * ratio;
                 if (var_busState_8c1bb9d0.speed_0x27c > 0.0f) {
                     var_busState_8c1bb9d0.speed_0x27c = 0.0f;
                 }
                 var_busState_8c1bb9d0.blinker_0x080 |= 1;
-            } else if (throttleTrigger > throttleDeadzone) {
-                float ratio = (float)(throttleTrigger - throttleDeadzone) /
-                    (255.0f - throttleDeadzone);
-                float target = -(ratio * KMH_TO_SPEED(20.0f));
-
-                if (var_busState_8c1bb9d0.speed_0x27c > target) {
-                    var_busState_8c1bb9d0.speed_0x27c += -0.0015432097716256976f;
-                    if (var_busState_8c1bb9d0.speed_0x27c < target) {
-                        var_busState_8c1bb9d0.speed_0x27c = target;
-                    }
-                } else {
-                    var_busState_8c1bb9d0.speed_0x27c -= -0.0015432097716256976f;
-                    if (var_busState_8c1bb9d0.speed_0x27c > target) {
-                        var_busState_8c1bb9d0.speed_0x27c = target;
-                    }
-                }
-            } else {
-                var_busState_8c1bb9d0.speed_0x27c += 0.001f;
-                if (var_busState_8c1bb9d0.speed_0x27c > 0.0f) {
-                    var_busState_8c1bb9d0.speed_0x27c = 0.0f;
-                }
             }
 
             var_busState_8c1bb9d0.targetRpm_0x2e8 =
                 -(var_busState_8c1bb9d0.speed_0x27c * 16384.0f);
-        } else {
-            if (var_busState_8c1bb9d0.speed_0x27c == 0.0f) {
-                var_runState_8c2285c4.field_0x80 = 0;
-            } else {
-                var_runState_8c2285c4.field_0x80 += 1;
-            }
-
-            if (brakeTrigger > brakeDeadzone) {
-                applyBraking_8c024530();
-                var_busState_8c1bb9d0.blinker_0x080 |= 1;
-            } else {
-                applyThrottle_8c024320();
-                /* Resets rather than halving. */
-                var_runState_8c2285c4.brakeAverage_0x90 = 0.0f;
-            }
         }
 
         if (var_busState_8c1bb9d0.speed_0x27c == 0.0f) {
             updateGearSelector_8c0242ce();
-            if (var_busState_8c1bb9d0.idleFrameCounter_0x2ec >= 30) {
+            if (var_busState_8c1bb9d0.idleFrameCounter_0x2ec < 30) {
+                var_busState_8c1bb9d0.idleFrameCounter_0x2ec++;
+            } else {
                 var_busState_8c1bb9d0.engineState_0x2e0 = 1;
                 var_busState_8c1bb9d0.idleFrameCounter_0x2ec = 0;
                 VibStart_8c010f7a(0);
-            } else {
-                var_busState_8c1bb9d0.idleFrameCounter_0x2ec += 1;
             }
         } else {
             var_busState_8c1bb9d0.idleFrameCounter_0x2ec = 0;
@@ -377,8 +363,6 @@ void BusInputUpdate_8c0246b2(void)
         break;
     }
 
-    press = pad->press;
-
     /* X/B signal left/right (signalSide_0x25c 1/2) and show that side's
      * mirror, unless already in the outermost lane on that side. In auto
      * drive mode, pressing the latched side again starts a lane change. */
@@ -388,7 +372,7 @@ void BusInputUpdate_8c0246b2(void)
             return;
         }
 
-        if ((press & PDD_DGT_TX) != 0) {
+        if ((var_peripherals_8c1ba35c.press & PDD_DGT_TX) != 0) {
             switch (var_busState_8c1bb9d0.signalSide_0x25c) {
             case 0:
                 var_busState_8c1bb9d0.signalSide_0x25c = 1;
@@ -406,7 +390,7 @@ void BusInputUpdate_8c0246b2(void)
             default:
                 break;
             }
-        } else if ((press & PDD_DGT_TB) != 0) {
+        } else if ((var_peripherals_8c1ba35c.press & PDD_DGT_TB) != 0) {
             switch (var_busState_8c1bb9d0.signalSide_0x25c) {
             case 0:
                 var_busState_8c1bb9d0.signalSide_0x25c = 2;
@@ -428,7 +412,7 @@ void BusInputUpdate_8c0246b2(void)
         return;
     }
 
-    if ((press & PDD_DGT_TX) != 0) {
+    if ((var_peripherals_8c1ba35c.press & PDD_DGT_TX) != 0) {
         switch (var_busState_8c1bb9d0.signalSide_0x25c) {
         case 0:
             var_busState_8c1bb9d0.signalSide_0x25c = 1;
@@ -437,6 +421,9 @@ void BusInputUpdate_8c0246b2(void)
             }
             break;
         case 1:
+            var_busState_8c1bb9d0.signalSide_0x25c = 0;
+            var_busState_8c1bb9d0.mirror_0x268 = MIRROR_NONE;
+            break;
         case 2:
             var_busState_8c1bb9d0.signalSide_0x25c = 0;
             var_busState_8c1bb9d0.mirror_0x268 = MIRROR_NONE;
@@ -444,7 +431,7 @@ void BusInputUpdate_8c0246b2(void)
         default:
             break;
         }
-    } else if ((press & PDD_DGT_TB) != 0) {
+    } else if ((var_peripherals_8c1ba35c.press & PDD_DGT_TB) != 0) {
         switch (var_busState_8c1bb9d0.signalSide_0x25c) {
         case 0:
             var_busState_8c1bb9d0.signalSide_0x25c = 2;
@@ -453,6 +440,9 @@ void BusInputUpdate_8c0246b2(void)
             }
             break;
         case 1:
+            var_busState_8c1bb9d0.signalSide_0x25c = 0;
+            var_busState_8c1bb9d0.mirror_0x268 = MIRROR_NONE;
+            break;
         case 2:
             var_busState_8c1bb9d0.signalSide_0x25c = 0;
             var_busState_8c1bb9d0.mirror_0x268 = MIRROR_NONE;
@@ -466,14 +456,13 @@ void BusInputUpdate_8c0246b2(void)
      * ~80.89 one way but 80 the other -- an original-code asymmetry. Steering
      * back steps by 182, or 364 when crossing or returning to center. */
     {
-        Sint16 x1 = pad->x1;
         int dev;
         int targetAngle;
-        int cur;
 
-        if (-x1 > 0) {
+        dev = -var_peripherals_8c1ba35c.x1;
+        if (dev > 0) {
             /* steering left */
-            dev = -x1 - 8;
+            dev -= 8;
             if (dev > 0) {
                 if (dev >= 127) {
                     targetAngle = 0x2aaa;
@@ -485,44 +474,45 @@ void BusInputUpdate_8c0246b2(void)
             }
         } else {
             /* steering right (or centered) */
-            dev = -x1 + 8;
-            if (dev < 0) {
-                if (dev > -127) {
-                    targetAngle = (int)((float)(dev * 60 / 127) * 65536.0f / 360.0f);
-                } else {
-                    targetAngle = -0x2aaa;
-                }
-            } else {
+            dev += 8;
+            if (dev >= 0) {
                 targetAngle = 0;
+            } else if (dev <= -127) {
+                targetAngle = -0x2aaa;
+            } else {
+                targetAngle = (int)((float)(dev * 60 / 127) * 65536.0f / 360.0f);
             }
         }
 
-        cur = var_busState_8c1bb9d0.ang_0x258;
-        if (cur > 0) {
-            if (cur >= targetAngle) {
-                cur += (targetAngle * cur > 0) ? -182 : -364;
-                var_busState_8c1bb9d0.ang_0x258 = cur;
-                if (cur < targetAngle) {
+        if (var_busState_8c1bb9d0.ang_0x258 > 0) {
+            if (var_busState_8c1bb9d0.ang_0x258 < targetAngle) {
+                var_busState_8c1bb9d0.ang_0x258 += 80.888885f;
+                if (var_busState_8c1bb9d0.ang_0x258 > targetAngle) {
                     var_busState_8c1bb9d0.ang_0x258 = targetAngle;
                 }
             } else {
-                cur = (int)((float)cur + 80.888885f);
-                var_busState_8c1bb9d0.ang_0x258 = cur;
-                if (cur > targetAngle) {
+                if (targetAngle * var_busState_8c1bb9d0.ang_0x258 > 0) {
+                    var_busState_8c1bb9d0.ang_0x258 -= 182;
+                } else {
+                    var_busState_8c1bb9d0.ang_0x258 -= 364;
+                }
+                if (var_busState_8c1bb9d0.ang_0x258 < targetAngle) {
                     var_busState_8c1bb9d0.ang_0x258 = targetAngle;
                 }
             }
         } else {
-            if (cur <= targetAngle) {
-                cur += (targetAngle * cur > 0) ? 182 : 364;
-                var_busState_8c1bb9d0.ang_0x258 = cur;
-                if (cur > targetAngle) {
+            if (var_busState_8c1bb9d0.ang_0x258 > targetAngle) {
+                var_busState_8c1bb9d0.ang_0x258 -= 80;
+                if (var_busState_8c1bb9d0.ang_0x258 < targetAngle) {
                     var_busState_8c1bb9d0.ang_0x258 = targetAngle;
                 }
             } else {
-                cur -= 80;
-                var_busState_8c1bb9d0.ang_0x258 = cur;
-                if (cur < targetAngle) {
+                if (targetAngle * var_busState_8c1bb9d0.ang_0x258 > 0) {
+                    var_busState_8c1bb9d0.ang_0x258 += 182;
+                } else {
+                    var_busState_8c1bb9d0.ang_0x258 += 364;
+                }
+                if (var_busState_8c1bb9d0.ang_0x258 > targetAngle) {
                     var_busState_8c1bb9d0.ang_0x258 = targetAngle;
                 }
             }
