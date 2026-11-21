@@ -23,6 +23,15 @@
 #include "serial_debug.h"
 
 /* ====================
+ * Compiler Definitions
+ * ====================
+ */
+
+/* A random float in [lo, hi). */
+#define RAND_RANGE(lo, hi) \
+    ((lo) + ((hi) - (lo)) * ((Uint32)(Uint16)AsqGetRandomA_8c012166() / 65536.0f))
+
+/* ====================
  * Type Declarations
  * ====================
  */
@@ -601,37 +610,25 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
 STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *script)
 {
     Task *task;
-    void *entryVoid;
     TrafficEntry *e;
-    Sint32 dayShift;
-    Uint32 dayMask;
-    Uint32 tableWord;
-    Sint32 variantIdx;
-    Uint8 bodyTypeIdx;
-    Uint16 rnd;
 
     if ((typeCode & 0xff) == 0x1c || (typeCode & 0xff) == 0x1e) {
-        dayShift = var_progress_8c1ba1cc.days_0x00 - 1;
-        dayMask = (dayShift < 0) ? (1u >> ((Uint32)(-dayShift) & 0x1f))
-                                  : (1u << ((Uint32)dayShift & 0x1f));
-        tableWord = init_dayMasks_8c046208[var_route_8c18ad1c][var_timeOfDay_8c18ad20];
-        if ((dayMask & tableWord) == 0) {
+        if (((1u << (var_progress_8c1ba1cc.days_0x00 - 1)) &
+             init_dayMasks_8c046208[var_route_8c18ad1c][var_timeOfDay_8c18ad20]) == 0) {
             return 1;
         }
     }
 
-    if (*script == 10) {
-        if (!TaskInstall_8c014ae8(var_tasks_8c1bac28, TrafficDriveParkedTask_8c02656a, &task, &entryVoid, 0x514)) {
+    if (*script != 10) {
+        if (!TaskInstall_8c014ae8(var_tasks_8c1bac28, TrafficDriveVehicleTask_8c025b98, &task, (void **)&e, 0x514)) {
             return 0;
         }
-        e = (TrafficEntry *)entryVoid;
-        e->isParked_0x2e4 = 1;
-    } else {
-        if (!TaskInstall_8c014ae8(var_tasks_8c1bac28, TrafficDriveVehicleTask_8c025b98, &task, &entryVoid, 0x514)) {
-            return 0;
-        }
-        e = (TrafficEntry *)entryVoid;
         e->isParked_0x2e4 = 0;
+    } else {
+        if (!TaskInstall_8c014ae8(var_tasks_8c1bac28, TrafficDriveParkedTask_8c02656a, &task, (void **)&e, 0x514)) {
+            return 0;
+        }
+        e->isParked_0x2e4 = 1;
     }
 
     e->animKind_0x48c = (typeCode & 0x8000) ? 4 : 3;
@@ -645,53 +642,49 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     }
 
     typeCode &= 0xfff;
-    variantIdx = (Sint32)typeCode >> 1;
-    e->variantIndex_0x2e0 = variantIdx;
+    e->variantIndex_0x2e0 = typeCode >> 1;
 
     if (var_routeModelSlots_8c1bbddc[typeCode].texlist_0x08 == (NJS_TEXLIST *)-1) {
         /* Reported as spawned, as in the original. */
         TaskUninstall_8c014b66(task);
-    } else {
-        e->extraLightFlags_0x510 = 0;
-        if ((typeCode == 0x14 || typeCode == 0x16) && (AsqGetRandomA_8c012166() & 1) != 0) {
-            e->extraLightFlags_0x510 |= 0x40;
-        }
-
-        if (*script != 10) {
-            TrafficResolvePathBlocks_8c026710(e, script);
-
-            if (TrafficPathScanFirst_8c02f0c8(task, e, e->pathBlocks_0x304[0], 0, progress, 8.0f) != 0) {
-                TaskUninstall_8c014b66(task);
-                return 0;
-            }
-
-            e->spawnProgress_0x2e8 = progress;
-            rnd = AsqGetRandomA_8c012166();
-            e->originJitterX_0x2ec = (float)rnd / 65536.0f - 0.5f;
-            rnd = AsqGetRandomA_8c012166();
-            e->originJitterZ_0x2f0 = (float)rnd / 65536.0f - 0.5f;
-        }
-
-        e->spawnPresetId_0x2f4 = var_activeTrafficPreset_8c227e14;
-        e->scriptBase_0x2f8 = script;
-        e->scriptCursor_0x2fc = script;
-
-        e->texlistLarge_0x04 = var_routeModelSlots_8c1bbddc[typeCode].texlist_0x08;
-        e->modelLarge_0x0c = var_routeModelSlots_8c1bbddc[typeCode].nj_0x0c;
-        e->texlistSmall_0x08 = var_routeModelSlots_8c1bbddc[typeCode + 1].texlist_0x08;
-        e->modelSmall_0x10 = var_routeModelSlots_8c1bbddc[typeCode + 1].nj_0x0c;
-
-        bodyTypeIdx = init_variantBodyType_8c04622c[variantIdx];
-        e->shadowModel_0x14 = var_trafficModels_8c1bc3f4[bodyTypeIdx].njDest;
-
-        VehiclePartsBind_8c02786c(e, typeCode);
-        TrafficRunEntryScript_8c027012(e);
-
-        if (*script != 10) {
-            TrafficAdvanceOnPath_8c026ca2(progress, e);
-        }
-        TrafficUpdateHeading_8c026bc4(progress, e);
+        return 1;
     }
+
+    e->extraLightFlags_0x510 = 0;
+    if ((typeCode == 0x14 || typeCode == 0x16) && (AsqGetRandomA_8c012166() & 1)) {
+        e->extraLightFlags_0x510 |= 0x40;
+    }
+
+    if (*script != 10) {
+        TrafficResolvePathBlocks_8c026710(e, script);
+
+        if (TrafficPathScanFirst_8c02f0c8(task, e, e->pathBlocks_0x304[0], 0, progress, 8.0f)) {
+            TaskUninstall_8c014b66(task);
+            return 0;
+        }
+
+        e->spawnProgress_0x2e8 = progress;
+        e->originJitterX_0x2ec = RAND_RANGE(-0.5f, 0.5f);
+        e->originJitterZ_0x2f0 = RAND_RANGE(-0.5f, 0.5f);
+    }
+
+    e->spawnPresetId_0x2f4 = var_activeTrafficPreset_8c227e14;
+    e->scriptBase_0x2f8 = script;
+    e->scriptCursor_0x2fc = script;
+
+    e->texlistLarge_0x04 = var_routeModelSlots_8c1bbddc[typeCode].texlist_0x08;
+    e->modelLarge_0x0c = var_routeModelSlots_8c1bbddc[typeCode].nj_0x0c;
+    e->texlistSmall_0x08 = var_routeModelSlots_8c1bbddc[typeCode + 1].texlist_0x08;
+    e->modelSmall_0x10 = var_routeModelSlots_8c1bbddc[typeCode + 1].nj_0x0c;
+    e->shadowModel_0x14 = var_trafficModels_8c1bc3f4[init_variantBodyType_8c04622c[e->variantIndex_0x2e0]].njDest;
+
+    VehiclePartsBind_8c02786c(e, typeCode);
+    TrafficRunEntryScript_8c027012(e);
+
+    if (*script != 10) {
+        TrafficAdvanceOnPath_8c026ca2(progress, e);
+    }
+    TrafficUpdateHeading_8c026bc4(progress, e);
 
     return 1;
 }
