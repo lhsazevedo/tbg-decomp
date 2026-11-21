@@ -9,17 +9,9 @@
  * =================
  */
 
+/* .lcd file: Uint8 frame count at 0, 0x600-byte frames from 4 */
 typedef struct {
-    Uint8 data[0x600];
-} LcdFrame;
-
-typedef struct {
-    Uint32 count;
-    LcdFrame data[1]; // count frames
-} LcdFrames;
-
-typedef struct {
-    LcdFrames *frames;
+    Uint8 *frames;
     int delay;
     int frameIdx;
 } LcdAnim;

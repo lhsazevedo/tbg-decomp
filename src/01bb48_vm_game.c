@@ -94,7 +94,7 @@ LcdAnim var_lcdAnimLoading_8c2260c4;
 STATIC enum VmGameBupPhase var_bupPhase_8c2260d0;
 STATIC char var_lcdClearBuf_8c2260d4[0xc4]; // 48x32 1bpp
 STATIC Uint32 var_lcdFrameCounter_8c226198;
-STATIC LcdFrame *var_lcdFramePtr_8c22619c;
+STATIC Uint8 *var_lcdFramePtr_8c22619c;
 STATIC char var_defragBuf_8c2261a0[512];
 STATIC int var_lcdAnimIdx_8c2263a0;
 
@@ -142,36 +142,37 @@ ResourceGroupInfo init_vmGameResgrp_8c044e90 = {
 
 STATIC void advanceLcdAnim_8c01bb48(LcdAnim *anim, int slot)
 {
-    unsigned char frameCount;
-    int idx;
+    Uint32 frameCount;
+    int port;
 
     switch (slot) {
-        case 0: slot = PDD_PORT_A1; break;
-        case 1: slot = PDD_PORT_A2; break;
-        case 2: slot = PDD_PORT_B1; break;
-        case 3: slot = PDD_PORT_B2; break;
-        case 4: slot = PDD_PORT_C1; break;
-        case 5: slot = PDD_PORT_C2; break;
-        case 6: slot = PDD_PORT_D1; break;
-        case 7: slot = PDD_PORT_D2; break;
+        case 0: port = PDD_PORT_A1; break;
+        case 1: port = PDD_PORT_A2; break;
+        case 2: port = PDD_PORT_B1; break;
+        case 3: port = PDD_PORT_B2; break;
+        case 4: port = PDD_PORT_C1; break;
+        case 5: port = PDD_PORT_C2; break;
+        case 6: port = PDD_PORT_D1; break;
+        case 7: port = PDD_PORT_D2; break;
+        default: port = slot; break;
     }
 
-    if (!pdVmsLcdIsReady(slot))
+    if (!pdVmsLcdIsReady(port))
         return;
 
     /* Pass NULL to clear the LCD. */
     if (anim == NULL) {
         memset(var_lcdClearBuf_8c2260d4, 0, 0xc0);
-        pdVmsLcdWrite1(slot, var_lcdClearBuf_8c2260d4);
+        pdVmsLcdWrite1(port, var_lcdClearBuf_8c2260d4);
         return;
     }
 
     if (!var_lcdAnimActive_8c2260a8)
         return;
 
-    frameCount = anim->frames->count;
-    var_lcdFramePtr_8c22619c = &anim->frames->data[anim->frameIdx];
-    pdVmsLcdWrite(slot, var_lcdFramePtr_8c22619c, 3);
+    frameCount = anim->frames[0];
+    var_lcdFramePtr_8c22619c = anim->frames + anim->frameIdx * 0x600 + 4;
+    pdVmsLcdWrite(port, var_lcdFramePtr_8c22619c, 3);
 
     if (var_lcdFrameCounter_8c226198 < anim->delay) {
         var_lcdFrameCounter_8c226198++;
@@ -180,7 +181,8 @@ STATIC void advanceLcdAnim_8c01bb48(LcdAnim *anim, int slot)
 
     var_lcdFrameCounter_8c226198 = 0;
 
-    if (++anim->frameIdx >= frameCount) {
+    anim->frameIdx++;
+    if (anim->frameIdx >= frameCount) {
         anim->frameIdx = 0;
     }
 }
