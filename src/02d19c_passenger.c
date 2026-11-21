@@ -212,51 +212,53 @@ void PassengerBoardTask_8c02d21c(Task *task, PassengerState *state)
 
 void PassengerExitTask_8c02d46c(Task *task, PassengerState *state)
 {
-    int mode = state->state_0x04;
-    int layer = 0;
-
-    switch (mode) {
+    switch (state->state_0x04) {
     case 0:
-        if (var_passengersFadedOut_8c22895c != 0) {
+        if (var_passengersFadedOut_8c22895c) {
             Sint32 n = state->delay_0x20 - 1;
             state->delay_0x20 = n;
             if (n < 0) {
                 state->state_0x04 = 6;
             }
         }
-        layer = 2;
+        RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);
         break;
 
     case 6:
         if (!(1.0f > var_passengerFadeColor_8c228960[0])) {
             state->isSeated_0x28 = 0;
         }
-        if (var_passengersFadedOut_8c22895c != 0) {
+        if (var_passengersFadedOut_8c22895c) {
             var_seats_8c228718[state->seat_0x24] = -1;
             state->pos_0x08.x = var_exitSpot1_8c228934.x + state->jitterX_0x18;
             state->pos_0x08.z = var_exitSpot1_8c228934.z + state->jitterZ_0x1c;
-            state->spriteNo_0x14 = (var_route_8c18ad1c == ROUTE_OME) ? 0x20 : 0x10;
+            if (var_route_8c18ad1c != ROUTE_OME) {
+                state->spriteNo_0x14 = 0x10;
+            } else {
+                state->spriteNo_0x14 = 0x20;
+            }
             state->state_0x04 = 7;
             if (var_route_8c18ad1c == ROUTE_OME) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[state->voice_0x2c], 1, state->soundIdA_0x30, 0);
             }
         }
-        layer = 2;
+        RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);
         break;
 
     case 7:
-        if (var_passengersFadedOut_8c22895c != 0) {
+        if (var_passengersFadedOut_8c22895c) {
             state->pos_0x08 = var_exitSpot2_8c228940;
             state->state_0x04 = 8;
             if (var_route_8c18ad1c == ROUTE_OME) {
-                sdMidiPlay(var_midiHandles_8c0fcd28[5], 1, AsqGetRandomInRangeB_8c0121be(3) + 0x1f, 0);
+                int note = AsqGetRandomInRangeB_8c0121be(3) + 0x1f;
+                sdMidiPlay(var_midiHandles_8c0fcd28[5], 1, note, 0);
             }
         }
-        layer = 2;
+        RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);
         break;
 
     case 8:
-        if (var_passengersFadedOut_8c22895c != 0) {
+        if (var_passengersFadedOut_8c22895c) {
             state->pos_0x08.x = var_exitSpot3_8c22894c.x + state->jitterX_0x18;
             state->pos_0x08.y = var_exitSpot3_8c22894c.y;
             state->pos_0x08.z = var_exitSpot3_8c22894c.z + state->jitterZ_0x1c;
@@ -266,24 +268,21 @@ void PassengerExitTask_8c02d46c(Task *task, PassengerState *state)
                 sdMidiPlay(var_midiHandles_8c0fcd28[state->voice_0x2c], 1, state->soundIdB_0x34, 0);
             }
         }
-        layer = 2;
+        RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);
         break;
 
     case 9:
-        if (var_passengersFadedOut_8c22895c != 0) {
+        if (var_passengersFadedOut_8c22895c) {
             TaskUninstall_8c014b66(task);
             return;
         }
-        layer = 1;
+        RenderQueueDraw_8c0223ea(1, drawPassengerSprite_8c02d19c, (int)state);
         break;
 
     default:
         break;
     }
 
-    if (layer != 0) {
-        RenderQueueDraw_8c0223ea(layer, drawPassengerSprite_8c02d19c, (int)state);
-    }
     var_passengerActed_8c228958 = 1;
 }
 
