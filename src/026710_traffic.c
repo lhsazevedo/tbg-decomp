@@ -770,12 +770,16 @@ void TrafficInit_8c02769e(void)
     var_cpuPathBlocks_8c227e1c = var_currentCourse_8c1bb868.lineCpu_0x1c;
     var_trafficPresetTable_8c227e18 = (Sint32 *)var_currentCourse_8c1bb868.macCpu1_0x24;
 
-    if (var_route_8c18ad1c == ROUTE_WANGAN) {
+    switch (var_route_8c18ad1c) {
+    case ROUTE_WANGAN:
         var_signalGroups_8c228b40 = init_signalGroupsWangan_8c04c980;
-    } else if (var_route_8c18ad1c == ROUTE_SHINJUKU) {
+        break;
+    case ROUTE_SHINJUKU:
         var_signalGroups_8c228b40 = init_signalGroupsShinjuku_8c04caec;
-    } else if (var_route_8c18ad1c == ROUTE_OME) {
+        break;
+    case ROUTE_OME:
         var_signalGroups_8c228b40 = init_signalGroupsOme_8c04cd38;
+        break;
     }
 
     if (var_timeOfDay_8c18ad20 == TIME_OF_DAY_NIGHT) {
