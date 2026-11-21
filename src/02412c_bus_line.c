@@ -15,7 +15,7 @@
 
 int BusLineAdvance_8c02412c(void)
 {
-    PathRecord *point = (PathRecord *)var_busState_8c1bb9d0.base.pathRecord_0x2b8;
+    PathRecord *point = var_busState_8c1bb9d0.base.pathRecord_0x2b8;
     float remaining = var_busState_8c1bb9d0.base.recordDistance_0x2bc;
     float targetX, targetZ;
     float dx, dz, dist;
@@ -51,7 +51,7 @@ int BusLineAdvance_8c02412c(void)
         }
     }
 
-    var_busState_8c1bb9d0.base.pathRecord_0x2b8 = (PathRecord *)point;
+    var_busState_8c1bb9d0.base.pathRecord_0x2b8 = point;
     var_busState_8c1bb9d0.base.recordDistance_0x2bc = remaining;
 
     targetX = var_busState_8c1bb9d0.base.pathPointX_0x0ec = point->x_0x04 + remaining * point->dirX_0x0c;
