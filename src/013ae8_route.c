@@ -377,11 +377,6 @@ STATIC void syncSegmentAssets_8c013f78(void)
 /* Also selects the course's config. */
 STATIC void requestCourseAssets_8c014088(void)
 {
-    CourseConfig *config;
-    CurrentCourse *course;
-    char *dir;
-    int i;
-
     LOG_DEBUG(("[ROUTE] requesting course %d models\n", var_currentCourse_8c1bb868.courseId_0x00));
 
     var_currentCourseConfig_8c18ad18 = init_courseTable_8c043ca4[var_currentCourse_8c1bb868.courseId_0x00];
@@ -443,27 +438,25 @@ STATIC void requestCourseAssets_8c014088(void)
     strcpy(var_commonDirCopy_8c18ad8c, var_commonDir_8c18ad6c);
     strcpy(var_datDir_8c18ad2c, var_commonDir_8c18ad6c);
 
-    config = var_currentCourseConfig_8c18ad18;
-    course = &var_currentCourse_8c1bb868;
-    dir = var_commonDir_8c18ad6c;
-
-    AsqRequestNj_8c011492(dir, config->atariBusFile_0x1c, &course->atariBus_0x04, 0);
-    AsqRequestNj_8c011492(dir, config->lineBusFile_0x20, &course->lineBus_0x08, 0);
-    course->lineNodes_0x0c = config->lineNodes_0x24;
-    AsqRequestNj_8c011492(dir, config->attrBusFile_0x28, &course->attrBus_0x10, 0);
-    AsqRequestNj_8c011492(dir, config->attrMarkFile_0x2c, &course->attrMark_0x14, 0);
-    AsqRequestNj_8c011492(dir, config->atariCpuFile_0x30, &course->atariCpu_0x18, 0);
-    AsqRequestNj_8c011492(dir, config->lineCpuFile_0x34, &course->lineCpu_0x1c, 0);
-    AsqRequestNj_8c011492(dir, config->attrCpuFile_0x38, &course->attrCpu_0x20, 0);
-    AsqRequestDat_8c011182(dir, config->macCpu1File_0x3c, &course->macCpu1_0x24);
-    AsqRequestNj_8c011492(dir, config->atariHumFile_0x40, &course->atariHum_0x28, 0);
-    AsqRequestNj_8c011492(dir, config->lineHumFile_0x44, 0, &course->lineHum_0x2c);
-    AsqRequestDat_8c011182(dir, config->macHumG0File_0x48, &course->macHumG0_0x30);
-    AsqRequestDat_8c011182(dir, config->macHumM0File_0x4c, &course->macHumM0_0x34);
-    AsqRequestDat_8c011182(dir, config->macSignalFile_0x50, &course->macSignal_0x38);
-    for (i = 0; i < 5; i++) {
-        AsqRequestNj_8c011492(dir, config->tileLayerFiles_0x54[i], &course->tileLayers_0x3c[i], 0);
-    }
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->atariBusFile_0x1c, &var_currentCourse_8c1bb868.atariBus_0x04, 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->lineBusFile_0x20, &var_currentCourse_8c1bb868.lineBus_0x08, 0);
+    var_currentCourse_8c1bb868.lineNodes_0x0c = var_currentCourseConfig_8c18ad18->lineNodes_0x24;
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->attrBusFile_0x28, &var_currentCourse_8c1bb868.attrBus_0x10, 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->attrMarkFile_0x2c, &var_currentCourse_8c1bb868.attrMark_0x14, 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->atariCpuFile_0x30, &var_currentCourse_8c1bb868.atariCpu_0x18, 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->lineCpuFile_0x34, &var_currentCourse_8c1bb868.lineCpu_0x1c, 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->attrCpuFile_0x38, &var_currentCourse_8c1bb868.attrCpu_0x20, 0);
+    AsqRequestDat_8c011182(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->macCpu1File_0x3c, &var_currentCourse_8c1bb868.macCpu1_0x24);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->atariHumFile_0x40, &var_currentCourse_8c1bb868.atariHum_0x28, 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->lineHumFile_0x44, 0, &var_currentCourse_8c1bb868.lineHum_0x2c);
+    AsqRequestDat_8c011182(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->macHumG0File_0x48, &var_currentCourse_8c1bb868.macHumG0_0x30);
+    AsqRequestDat_8c011182(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->macHumM0File_0x4c, &var_currentCourse_8c1bb868.macHumM0_0x34);
+    AsqRequestDat_8c011182(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->macSignalFile_0x50, &var_currentCourse_8c1bb868.macSignal_0x38);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayerFiles_0x54[0], &var_currentCourse_8c1bb868.tileLayers_0x3c[0], 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayerFiles_0x54[1], &var_currentCourse_8c1bb868.tileLayers_0x3c[1], 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayerFiles_0x54[2], &var_currentCourse_8c1bb868.tileLayers_0x3c[2], 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayerFiles_0x54[3], &var_currentCourse_8c1bb868.tileLayers_0x3c[3], 0);
+    AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->tileLayerFiles_0x54[4], &var_currentCourse_8c1bb868.tileLayers_0x3c[4], 0);
 
     requestVehicleAssets_8c013ae8();
     var_routeModels_8c1bc3ec = AsqRequestModels_8c012030(var_commonDir_8c18ad6c, init_signalModelFiles_8c0440dc, 0x10);
