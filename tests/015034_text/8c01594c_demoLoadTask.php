@@ -20,7 +20,7 @@ return new class extends TestCase {
         $this->shouldWriteTo('_var_driveMode_8c1bb8c8', 0xcafe0002);
         $this->shouldWriteTo('_var_seed_8c157a64', 0xcafe0003);
 
-        $local1 = $this->isAsmObject() ? 0xffffe4 : 0xffffec;
+        $local1 = 0xffffe4;
 
         $this->shouldWriteLong($local1, $this->addressOf('_var_demoBuffer_8c1bc828'));
 

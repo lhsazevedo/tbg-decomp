@@ -770,17 +770,24 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
 
 STATIC void demoLoadTask_8c01594c(Task *task)
 {
+    int *data;
+    int *header;
+    int size;
     void *local;
+
     if (!RouteGetLatch_8c01432a()) {
         return;
     }
 
-    var_currentCourse_8c1bb868.courseId_0x00 = var_demoBuf_8c1ba3c4[1];
-    var_driveMode_8c1bb8c8 = var_demoBuf_8c1ba3c4[2];
-    var_seed_8c157a64 = var_demoBuf_8c1ba3c4[3];
+    data = &var_demoBuf_8c1ba3c4[4];
+    header = var_demoBuf_8c1ba3c4;
+    size = header[0];
+    var_currentCourse_8c1bb868.courseId_0x00 = header[1];
+    var_driveMode_8c1bb8c8 = header[2];
+    var_seed_8c157a64 = header[3];
     local = var_demoBuffer_8c1bc828;
     ReplayCodecInit_8c02f320();
-    ReplayCodecUnpack_8c02fa14(&var_demoBuf_8c1ba3c4[4], &local, var_demoBuf_8c1ba3c4[0]);
+    ReplayCodecUnpack_8c02fa14(data, &local, size);
     syFree(var_demoBuf_8c1ba3c4);
     var_demoBuf_8c1ba3c4 = (int *) -1;
     TaskUninstall_8c014b66(task);
