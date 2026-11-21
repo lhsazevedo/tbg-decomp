@@ -564,7 +564,7 @@ STATIC void scrollTowardSelection_8c01ebc8(void)
         var_menuState_8c1bc7a8.scrollTopRow_0x44 = var_menuState_8c1bc7a8.selected_0x38 - 4;
         if (var_menuState_8c1bc7a8.scrollTopRow_0x44 > 6)
             var_menuState_8c1bc7a8.scrollTopRow_0x44 = 6;
-    } else if (var_menuState_8c1bc7a8.selected_0x38 < var_menuState_8c1bc7a8.scrollTopRow_0x44) {
+    } else if (var_menuState_8c1bc7a8.scrollTopRow_0x44 > var_menuState_8c1bc7a8.selected_0x38) {
         var_menuState_8c1bc7a8.scrollTopRow_0x44 = var_menuState_8c1bc7a8.selected_0x38;
     }
 }
