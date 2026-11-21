@@ -1053,21 +1053,19 @@ STATIC void onFadeStopEnded_8c02c624(void) {
         TaskUninstallGroup_8c014ab4(var_tasks_8c1ba3c8);
         StopAdvance_8c02ccc6();
         RouteInstallSegmentReload_8c01468e();
-        return;
+    } else {
+        var_runReportPending_8c1bb8b8 = 1;
+        var_runWasPractice_8c1bb8bc = 0;
+        ReplayMenuFreeSessionAssets_8c016182();
+
+        if (var_gameMode_8c1bb8fc == 0) {
+            var_progress_8c1ba1cc.days_0x00++;
+            var_runSucceeded_8c1bb8dc = 1;
+            ResultsShowPassedRun_8c01e0b4();
+        } else {
+            CourseMenuReturn_8c017ef2();
+        }
     }
-
-    var_runReportPending_8c1bb8b8 = 1;
-    var_runWasPractice_8c1bb8bc = 0;
-    ReplayMenuFreeSessionAssets_8c016182();
-
-    if (var_gameMode_8c1bb8fc == 0) {
-        var_progress_8c1ba1cc.days_0x00 = var_progress_8c1ba1cc.days_0x00 + 1;
-        var_runSucceeded_8c1bb8dc = 1;
-        ResultsShowPassedRun_8c01e0b4();
-        return;
-    }
-
-    CourseMenuReturn_8c017ef2();
 }
 
 STATIC void driveEndFadeTask_8c02c69a(Task *task, void *state) {
