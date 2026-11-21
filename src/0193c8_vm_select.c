@@ -144,13 +144,14 @@ STATIC void mountWaitTask_8c0193c8(Task *task)
 
     for (drive = 0; drive < 8; drive++) {
         const BACKUPINFO* bupInfo = BupGetInfo_8c014bba(drive);
-        if (bupInfo->Connect && !bupInfo->Ready)
+        if (!bupInfo->Connect)
+            continue;
+        if (!bupInfo->Ready)
             return;
     }
 
     TaskUninstall_8c014b66(task);
     var_vmMountBusy_8c22606c = 0;
-    return;
 }
 
 void VmSelectMountAll_8c01940e()
@@ -205,10 +206,10 @@ void VmSelectFreeAndClear_8c019504(void)
     int drive;
 
     for (drive = 0; drive < 8; drive++) {
-        if (var_gBupInfo_8c1bc4ac[drive].Work) {
-            syFree(var_gBupInfo_8c1bc4ac[drive].Work);
-            BupClearInfo_8c014c8a(drive);
-        }
+        if (!var_gBupInfo_8c1bc4ac[drive].Work)
+            continue;
+        syFree(var_gBupInfo_8c1bc4ac[drive].Work);
+        BupClearInfo_8c014c8a(drive);
     }
 }
 
