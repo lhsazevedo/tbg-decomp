@@ -513,6 +513,7 @@ void TrafficSeekPathRecord_8c026fcc(TrafficEntry *entry, PathRecord *seg)
 Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
 {
     TrafficEntry *e = entry;
+    Vehicle *v = &entry->base;
     Uint16 *ip = e->scriptCursor_0x2fc;
     Sint32 spawned = FALSE;
     Sint32 running = TRUE;
@@ -533,7 +534,7 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
             }
             spawned = TRUE;
             ip += 2;
-            e->base.pathRecord_0x2b8 = e->pathBlocks_0x304[++e->blockIndex_0x300];
+            v->pathRecord_0x2b8 = e->pathBlocks_0x304[++e->blockIndex_0x300];
             e->cruiseSpeed_0x414 = (float)*ip++ / 65536.0f;
             break;
         case 2:
@@ -590,10 +591,10 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
             break;
         case 10:
             ip++;
-            e->base.posX_0xf4 = (float)*ip++ / 10.0f;
-            e->base.posZ_0xfc = (float)*ip++ / 10.0f;
-            e->base.heading_0x250 = *ip;
-            e->base.headingAlt_0x254 = e->base.heading_0x250 + 0x8000;
+            v->posX_0xf4 = (float)*ip++ / 10.0f;
+            v->posZ_0xfc = (float)*ip++ / 10.0f;
+            v->heading_0x250 = *ip;
+            v->headingAlt_0x254 = v->heading_0x250 + 0x8000;
             initEntryState_8c026748(e, &ip);
             running = FALSE;
             break;

@@ -20,10 +20,6 @@ if (!function_exists('fdec')) {
 return new class extends TestCase {
     private int $entry;
 
-    private function isAsmObject(): bool {
-        return str_contains($this->objectFile, '/asm/');
-    }
-
     private function allocEntry(): void {
         $this->entry = $this->alloc(0x510);
     }
@@ -274,10 +270,9 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->entry + 0x250, 0x4000);
         $this->shouldWriteLong($this->entry + 0x254, 0x4000 + 0x8000);
         // initEntryState_8c026748 receives the address of the interpreter's
-        // own cursor local (by reference), not its value -- that's a stack
-        // slot, so it differs per object.
+        // own cursor local (by reference), not its value -- a stack slot.
         $this->shouldCall('_initEntryState_8c026748')
-            ->with($this->entry, $this->isAsmObject() ? 0xffffdc : 0xffffe0)
+            ->with($this->entry, 0xffffdc)
             ->do(function () use ($script) {
                 $ip = $this->memory->readUInt32($this->registers[5]->value)->value;
                 if ($ip !== $script + 6) {
