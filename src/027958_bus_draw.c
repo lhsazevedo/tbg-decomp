@@ -306,36 +306,6 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
     entity->groundAligned_0x494 = 0;
 }
 
-void BusDrawSignal_8c0281ac(int objArg, int matrixArg)
-{
-    TrafficSignal *obj = (TrafficSignal *)objArg;
-    NJS_MATRIX *matrix = (NJS_MATRIX *)matrixArg;
-
-    switch (obj->frame_0x0c) {
-    case 1:
-        obj->lamps_0x10[0]->evalflags = EVAL_SHOWN;
-        obj->lamps_0x10[1]->evalflags = EVAL_HIDDEN;
-        obj->lamps_0x10[2]->evalflags = EVAL_HIDDEN;
-        break;
-    case 2:
-        obj->lamps_0x10[0]->evalflags = EVAL_HIDDEN;
-        obj->lamps_0x10[1]->evalflags = EVAL_SHOWN;
-        obj->lamps_0x10[2]->evalflags = EVAL_HIDDEN;
-        break;
-    case 0:
-        obj->lamps_0x10[0]->evalflags = EVAL_HIDDEN;
-        obj->lamps_0x10[1]->evalflags = EVAL_HIDDEN;
-        obj->lamps_0x10[2]->evalflags = EVAL_SHOWN;
-        break;
-    default:
-        break;
-    }
-
-    njMultiMatrix(0, matrix);
-    njSetTexture(obj->tlist_0xb4);
-    njCnkSimpleDrawObject((NJS_CNK_OBJECT *)obj->model_0xb8);
-}
-
 void BusDrawFadeLights_8c028022(BusState *bus)
 {
     bus->blinker_0x080 |= 0x18;
@@ -387,6 +357,36 @@ void BusDrawFadeLights_8c028022(BusState *bus)
         }
         break;
     }
+}
+
+void BusDrawSignal_8c0281ac(int objArg, int matrixArg)
+{
+    TrafficSignal *obj = (TrafficSignal *)objArg;
+    NJS_MATRIX *matrix = (NJS_MATRIX *)matrixArg;
+
+    switch (obj->frame_0x0c) {
+    case 1:
+        obj->lamps_0x10[0]->evalflags = EVAL_SHOWN;
+        obj->lamps_0x10[1]->evalflags = EVAL_HIDDEN;
+        obj->lamps_0x10[2]->evalflags = EVAL_HIDDEN;
+        break;
+    case 2:
+        obj->lamps_0x10[0]->evalflags = EVAL_HIDDEN;
+        obj->lamps_0x10[1]->evalflags = EVAL_SHOWN;
+        obj->lamps_0x10[2]->evalflags = EVAL_HIDDEN;
+        break;
+    case 0:
+        obj->lamps_0x10[0]->evalflags = EVAL_HIDDEN;
+        obj->lamps_0x10[1]->evalflags = EVAL_HIDDEN;
+        obj->lamps_0x10[2]->evalflags = EVAL_SHOWN;
+        break;
+    default:
+        break;
+    }
+
+    njMultiMatrix(0, matrix);
+    njSetTexture(obj->tlist_0xb4);
+    njCnkSimpleDrawObject((NJS_CNK_OBJECT *)obj->model_0xb8);
 }
 
 void BusDrawSignalAttachment_8c028206(int objArg, int matrixArg)
