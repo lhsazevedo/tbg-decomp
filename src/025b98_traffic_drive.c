@@ -429,7 +429,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         v->accelHistory_0x280[3] = lastSlot;
         accel += speed - v->speed_0x27c;
 
-        if (speed == 0.0f || (Sint32)v->pitchAngle_0x078 < 0) {
+        if (speed == 0.0f || v->pitchAngle_0x078 < 0) {
             v->blinker_0x080 |= 1;
         }
         v->blinker_0x080 |= e->extraLightFlags_0x510;

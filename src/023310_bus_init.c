@@ -185,8 +185,8 @@ void BusInitStart_8c023610(void)
 
     /* Hide (NJD_EVAL_HIDE) every body variant but this route and time of
      * day's. */
-    last = &var_busState_8c1bb9d0.bodyModels_0x04c[5];
-    for (body = &var_busState_8c1bb9d0.bodyModels_0x04c[0]; body <= last; body++) {
+    last = &var_busState_8c1bb9d0.bodyNight2_0x060;
+    for (body = &var_busState_8c1bb9d0.bodyDay0_0x04c; body <= last; body++) {
         (*body)->evalflags = 0x3f;
     }
 
@@ -194,10 +194,10 @@ void BusInitStart_8c023610(void)
     switch (var_timeOfDay_8c18ad20) {
     case TIME_OF_DAY_DAY:
     case TIME_OF_DAY_EVENING:
-        selected = &var_busState_8c1bb9d0.bodyModels_0x04c[0];
+        selected = &var_busState_8c1bb9d0.bodyDay0_0x04c;
         break;
     case TIME_OF_DAY_NIGHT:
-        selected = &var_busState_8c1bb9d0.bodyModels_0x04c[3];
+        selected = &var_busState_8c1bb9d0.bodyNight0_0x058;
         break;
     }
     selected += var_route_8c18ad1c;

@@ -156,7 +156,7 @@ void BusTask_8c022bdc(Task *task, void *state)
             if (var_driveMode_8c1bb8c8 != 0) {
                 var_busState_8c1bb9d0.laneOffset_0x2c4 =
                     GeomDistanceXZ_8c02081c((NJS_POINT3 *)&var_busState_8c1bb9d0.posX_0x0f4,
-                                            (PointXZ *)&var_busState_8c1bb9d0.laneTargetX_0x0ec);
+                                            (PointXZ *)&var_busState_8c1bb9d0.pathPointX_0x0ec);
             }
             /* From run phase 3 on, the run is over. */
             if (var_runState_8c2285c4.runPhase_0x00 < 3) {

@@ -183,8 +183,8 @@ return new class extends TestCase {
         // remaining = 0*128 + segs[7].length(50) * lineSegmentProgress_0x2c0(25) / segs[5].length(25) = 50.0
         // cand = remaining*dx + x, remaining*dz + z = (60.0, 20.0)
         $this->shouldCallFun0207fa($base, 60.0, 20.0, -5.0); // side <= 0, not killed in forward mode
-        $this->shouldWriteFloat($base + 0xec, 60.0); // laneTargetX_0x0ec = cand.x
-        $this->shouldWriteFloat($base + 0xf0, 20.0); // laneTargetZ_0x0f0 = cand.z
+        $this->shouldWriteFloat($base + 0xec, 60.0); // pathPointX_0x0ec = cand.x
+        $this->shouldWriteFloat($base + 0xf0, 20.0); // pathPointZ_0x0f0 = cand.z
         $this->shouldCall('_GeomDistanceXZ_8c02081c')->do(function () use ($base) {
             if ($this->registers[4]->value !== $base + 0xf4) {
                 throw new RuntimeException('GeomDistanceXZ_8c02081c param1: unexpected address');

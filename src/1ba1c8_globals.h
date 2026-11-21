@@ -19,12 +19,12 @@
 
 /* The player bus, var_busState_8c1bb9d0. */
 typedef struct {
-    int typeCode_0x000;
+    Uint32 typeCode_0x000;
     NJS_TEXLIST *texlistLarge_0x004;
-    /* TrafficEntry's texlistSmall/modelSmall slots; the bus has no far LOD. */
-    int field_0x008;
+    /* Far LOD; the bus has none and leaves them unset. */
+    NJS_TEXLIST *texlistSmall_0x008;
     NJS_OBJECT *modelLarge_0x00c;
-    int field_0x010;
+    void *modelSmall_0x010;
     void *shadowModel_0x014;
     /* Nodes of modelLarge_0x00c. Whether rearWheelB_0x028 and the turn lamps
      * exist depends on typeCode_0x000; the bus is type 0x1a. */
@@ -39,20 +39,27 @@ typedef struct {
     NJS_OBJECT *turnLampA_0x040;
     NJS_OBJECT *turnLampB_0x044;
     NJS_OBJECT *turnLampC_0x048;
-    NJS_OBJECT *bodyModels_0x04c[6];
+    /* Body variants of typeCode 0x1a (the bus), one per route for day and
+     * evening and one per route for night; unset for any other type. */
+    NJS_OBJECT *bodyDay0_0x04c;
+    NJS_OBJECT *bodyDay1_0x050;
+    NJS_OBJECT *bodyDay2_0x054;
+    NJS_OBJECT *bodyNight0_0x058;
+    NJS_OBJECT *bodyNight1_0x05c;
+    NJS_OBJECT *bodyNight2_0x060;
     /* Never read. */
-    int field_0x064;
-    int field_0x068;
-    int field_0x06c;
+    Uint32 field_0x064;
+    Uint32 field_0x068;
+    Uint32 field_0x06c;
 
     /* Animation angles, BAMS. distanceTraveled spins the wheels (one world
      * unit per revolution). Pitch comes off a 4-frame acceleration sum, roll
      * off yaw rate times speed; both stay within a few degrees. */
-    int distanceTraveled_0x070;
-    int steerAngle_0x074;
-    int pitchAngle_0x078;
-    int rollAngle_0x07c;
-    int blinker_0x080;
+    Sint32 distanceTraveled_0x070;
+    Sint32 steerAngle_0x074;
+    Sint32 pitchAngle_0x078;
+    Sint32 rollAngle_0x07c;
+    Uint32 blinker_0x080;
 
     NJS_MATRIX worldMatrix_0x084;
 
@@ -62,8 +69,8 @@ typedef struct {
     float simpleLightColor_0x0cc[3];
     float easyLightIntensity_0x0d8[2];
     float easyLightColor_0x0e0[3];
-    float laneTargetX_0x0ec;
-    float laneTargetZ_0x0f0;
+    float pathPointX_0x0ec;
+    float pathPointZ_0x0f0;
 
     /* Passed whole as one float[3]. */
     float posX_0x0f4;

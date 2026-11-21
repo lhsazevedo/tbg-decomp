@@ -49,21 +49,22 @@ typedef struct {
     NJS_OBJECT *turnLampA_0x040;
     NJS_OBJECT *turnLampB_0x044;
     NJS_OBJECT *turnLampC_0x048;
-    /* Filled only for typeCode 0x1a, and never read. */
-    NJS_OBJECT *field_0x04c;
-    NJS_OBJECT *field_0x050;
-    NJS_OBJECT *field_0x054;
-    NJS_OBJECT *field_0x058;
-    NJS_OBJECT *field_0x05c;
-    NJS_OBJECT *field_0x060;
+    /* Body variants of typeCode 0x1a (the bus), one per route for day and
+     * evening and one per route for night; unset for any other type. */
+    NJS_OBJECT *bodyDay0_0x04c;
+    NJS_OBJECT *bodyDay1_0x050;
+    NJS_OBJECT *bodyDay2_0x054;
+    NJS_OBJECT *bodyNight0_0x058;
+    NJS_OBJECT *bodyNight1_0x05c;
+    NJS_OBJECT *bodyNight2_0x060;
     /* Zeroed, never read. */
     Uint32 field_0x064;
     Uint32 field_0x068;
     Uint32 field_0x06c;
-    Uint32 distanceTraveled_0x070;
-    Uint32 steerAngle_0x074;
-    Uint32 pitchAngle_0x078;
-    Uint32 rollAngle_0x07c;
+    Sint32 distanceTraveled_0x070;
+    Sint32 steerAngle_0x074;
+    Sint32 pitchAngle_0x078;
+    Sint32 rollAngle_0x07c;
     Uint32 blinker_0x080;
     NJS_MATRIX worldMatrix_0x084;
     float simpleLightIntensity_0x0c4[2];

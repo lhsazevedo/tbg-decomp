@@ -49,9 +49,9 @@ void VehiclePartsBind_8c02786c(TrafficEntry *entry, Uint32 typeCode)
     entry->base.blinkerLights_0x02c[4] = node;
 
     if (typeCode == 0x1a) {
-        entry->base.field_0x058 = node->child;
-        entry->base.field_0x05c = node->child->sibling;
-        entry->base.field_0x060 = node->child->sibling->sibling;
+        entry->base.bodyNight0_0x058 = node->child;
+        entry->base.bodyNight1_0x05c = node->child->sibling;
+        entry->base.bodyNight2_0x060 = node->child->sibling->sibling;
     }
 
     node = node->sibling;
@@ -72,13 +72,13 @@ void VehiclePartsBind_8c02786c(TrafficEntry *entry, Uint32 typeCode)
 
             if (typeCode == 0x1a) {
                 node = node->sibling->child;
-                entry->base.field_0x04c = node;
+                entry->base.bodyDay0_0x04c = node;
 
                 node = node->sibling;
-                entry->base.field_0x050 = node;
+                entry->base.bodyDay1_0x050 = node;
 
                 node = node->sibling;
-                entry->base.field_0x054 = node;
+                entry->base.bodyDay2_0x054 = node;
             }
         }
     }

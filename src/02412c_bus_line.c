@@ -54,8 +54,8 @@ int BusLineAdvance_8c02412c(void)
     var_busState_8c1bb9d0.currentLinePointPtr_0x2b8 = (int)point;
     var_busState_8c1bb9d0.lineSegmentRemaining_0x2bc = remaining;
 
-    targetX = var_busState_8c1bb9d0.laneTargetX_0x0ec = point->x_0x04 + remaining * point->dx_0x0c;
-    targetZ = var_busState_8c1bb9d0.laneTargetZ_0x0f0 = point->z_0x08 + remaining * point->dz_0x10;
+    targetX = var_busState_8c1bb9d0.pathPointX_0x0ec = point->x_0x04 + remaining * point->dx_0x0c;
+    targetZ = var_busState_8c1bb9d0.pathPointZ_0x0f0 = point->z_0x08 + remaining * point->dz_0x10;
 
     dx = var_busState_8c1bb9d0.posX_0x0f4 - targetX;
     dz = var_busState_8c1bb9d0.posZ_0x0fc - targetZ;

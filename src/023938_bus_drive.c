@@ -261,7 +261,7 @@ void BusDriveFindLaneTarget_8c023e7e(void)
             cand.z = remaining * segEnd->dz_0x10 + segEnd->z_0x08;
 
             side = VecXZCross_8c0207fa((NJS_POINT3 *)&var_busState_8c1bb9d0.posX_0x0f4,
-                                       (PointXZ *)&var_busState_8c1bb9d0.laneTargetX_0x0ec,
+                                       (PointXZ *)&var_busState_8c1bb9d0.pathPointX_0x0ec,
                                        &cand);
 
             switch (var_busState_8c1bb9d0.laneTargetSearchSide_0x338) {
@@ -299,8 +299,8 @@ void BusDriveFindLaneTarget_8c023e7e(void)
                 }
             }
 
-            var_busState_8c1bb9d0.laneTargetX_0x0ec = cand.x;
-            var_busState_8c1bb9d0.laneTargetZ_0x0f0 = cand.z;
+            var_busState_8c1bb9d0.pathPointX_0x0ec = cand.x;
+            var_busState_8c1bb9d0.pathPointZ_0x0f0 = cand.z;
             var_busState_8c1bb9d0.laneOffset_0x2c4 =
                 GeomDistanceXZ_8c02081c((NJS_POINT3 *)&var_busState_8c1bb9d0.posX_0x0f4, &cand);
             var_busState_8c1bb9d0.laneTargetSearchDone_0x334 = 1;

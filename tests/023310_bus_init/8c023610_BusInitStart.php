@@ -64,7 +64,7 @@ return new class extends TestCase {
     private function runAndAssert(
         int $route, int $timeOfDay, int $segmentId,
         int $rawTimeBits, float $expectVar8c227db4,
-        int $swapPtrIndex, // which of the 5 field_0x04c.. slots gets the 0x37 override
+        int $swapPtrIndex, // which of the 6 body variant slots (bodyDay0_0x04c..) gets the 0x37 override
         array $point2, array $point3,
         ?array $lookup1, ?array $lookup2, ?array $lookup3, // 4-int results, or null for a miss
         int $playMode, int $var8c226410, int $expectField3c4,
@@ -101,7 +101,7 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_trafficModels_8c1bc3f4'), $trafficModels);
         $this->initUint32($trafficModels + 0x44, 0xcafe0700);
 
-        // 5 scratch cells for the field_0x04c.. pointer array.
+        // 6 scratch cells for the body variants, bodyDay0_0x04c..bodyNight2_0x060.
         $slots = [];
         $slotOffsets = [0x04c, 0x050, 0x054, 0x058, 0x05c, 0x060];
         foreach ($slotOffsets as $i => $off) {
@@ -250,8 +250,8 @@ return new class extends TestCase {
     }
 
     // Shinjuku route, day, non-Wangan/seg10 -> normal ground-query dispatch;
-    // TOD day/evening -> field_0x04c array, route 0 -> slot 0 (field_0x04c
-    // itself) gets the 0x37 override. All 3 lookups hit.
+    // TOD day/evening -> bodyDay*, route 0 -> bodyDay0_0x04c
+    // gets the 0x37 override. All 3 lookups hit.
     public function test_normal_route_day_hits(): void
     {
         $this->runAndAssert(
@@ -270,7 +270,7 @@ return new class extends TestCase {
     }
 
     // Wangan route, segment 10, night -> *AtHeight dispatch; TOD night ->
-    // field_0x058 array, route 1 -> slot 4 (field_0x05c) gets the override.
+    // bodyNight*, route 1 -> bodyNight1_0x05c gets the override.
     // All 3 lookups miss. rawTimeBits negative to exercise the unsigned
     // conversion's +2^32 correction. Practice mode without the debug bit ->
     // doorRequest_0x3c4 = 0.

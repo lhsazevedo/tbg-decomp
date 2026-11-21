@@ -9,7 +9,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
  * distance accumulated in busState.lineSegmentRemaining_0x2bc/lineSegmentProgress_0x2c0, switching route
  * segments via the var_lineNodes_8c227d88 node table (indexed by currentLineNodeIdx_0x33c) when the
  * current segment's point list (var_lineSegments_8c227d84[idx].points_0x00, LinePoint[])
- * is exhausted. Writes the resulting waypoint to laneTargetX_0x0ec/laneTargetZ_0x0f0,
+ * is exhausted. Writes the resulting waypoint to pathPointX_0x0ec/pathPointZ_0x0f0,
  * offsets the bus's actual position from it along the normalized direction
  * by the lane offset laneOffset_0x2c4, and recomputes the secondary heading
  * angle targetHeadingAngle_0x254 (acosf-based, same shape as
