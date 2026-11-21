@@ -441,6 +441,8 @@ STATIC int soundTestFieldRead_8c01a904(int *digits, int count)
 STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
 {
     int i;
+    int value;
+    int *p;
 
     if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
         if (var_menuState_8c1bc7a8.cursorCol_0x3c < count - 1) {
@@ -454,21 +456,23 @@ STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
         }
     }
 
+    i = var_menuState_8c1bc7a8.cursorCol_0x3c;
     if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
-        for (i = var_menuState_8c1bc7a8.cursorCol_0x3c; i < count; i++) {
+        for (; i < count; i++) {
             digits[i] += 1;
             if (digits[i] <= 9) {
                 break;
             }
             digits[i] = 0;
         }
-        if (soundTestFieldRead_8c01a904(digits, count) > max) {
-            for (i = 0; i < count; i++) {
-                digits[i] = 0;
+        value = soundTestFieldRead_8c01a904(digits, count);
+        if (value > max) {
+            for (i = 0, p = digits; i < count; i++, p++) {
+                *p = 0;
             }
         }
     } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
-        for (i = var_menuState_8c1bc7a8.cursorCol_0x3c; i < count; i++) {
+        for (; i < count; i++) {
             digits[i] -= 1;
             if (digits[i] >= 0) {
                 break;
@@ -476,9 +480,10 @@ STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
             digits[i] = 9;
         }
         if (i >= count) {
-            for (i = 0; i < count; i++) {
-                digits[i] = max % 10;
-                max = max / 10;
+            value = max;
+            for (i = 0, p = digits; i < count; i++, p++) {
+                *p = value % 10;
+                value /= 10;
             }
         }
     }
