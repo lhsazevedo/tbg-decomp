@@ -259,7 +259,7 @@ STATIC void instructorDialogTask_8c016f98(InstructorDialogTask *task, Instructor
 {
     switch(state->state_0x00) {
         case 0: {
-            int r;
+            int *cue;
 
             if (!*(state->dialog_0x04->text_0x00)) {
                 var_instructorDialogActive_8c225fb4 = 0;
@@ -267,9 +267,10 @@ STATIC void instructorDialogTask_8c016f98(InstructorDialogTask *task, Instructor
                 return;
             }
 
-            if (task->voiceCuePtr_0x18 && *task->voiceCuePtr_0x18) {
-                SndPlayAdx_8c010cd6(2, *task->voiceCuePtr_0x18);
-                task->voiceCuePtr_0x18++;
+            cue = task->voiceCuePtr_0x18;
+            if (cue && *cue) {
+                SndPlayAdx_8c010cd6(2, *cue++);
+                task->voiceCuePtr_0x18 = cue;
             }
 
             state->charCount_0x08 = MessageBoxSetText_8c02aefc(state->dialog_0x04->text_0x00);
@@ -287,30 +288,24 @@ STATIC void instructorDialogTask_8c016f98(InstructorDialogTask *task, Instructor
                 SndStopAdx_8c010ca6(1);
             }
 
-            if (++state->charRevealTimer_0x10 < 3) {
-                break;
+            if (++state->charRevealTimer_0x10 > 2) {
+                if (++state->revealedCharCount_0x0c < state->charCount_0x08) {
+                    state->charRevealTimer_0x10 = 0;
+                } else {
+                    state->state_0x00 = 3;
+                }
             }
-
-            if (++state->revealedCharCount_0x0c < state->charCount_0x08) {
-                state->charRevealTimer_0x10 = 0;
-            } else {
-                state->state_0x00 = 3;
-            }
-
             break;
         }
 
         case 2: {
-            if (!(var_peripherals_8c1ba35c.on & PDD_DGT_TA)) {
+            if (var_peripherals_8c1ba35c.on & PDD_DGT_TA) {
+                if ((state->revealedCharCount_0x0c += 2) >= state->charCount_0x08) {
+                    state->state_0x00 = 3;
+                }
+            } else {
                 state->state_0x00 = 1;
-                break;
             }
-
-            if ((state->revealedCharCount_0x0c += 2) < state->charCount_0x08) {
-                break;
-            }
-
-            state->state_0x00 = 3;
             break;
         }
 
