@@ -232,15 +232,11 @@ STATIC float drawSensitivityBar_8c01a42a(unsigned char value, float y)
 {
     float x = (float)value * 320.0f / 256.0f + 256.0f;
 
-    /* The left-edge x is stored twice, mirroring the original's redundant stores. */
-    init_sensitivityBarQuad_8c044de8[1].x = x;
-    init_sensitivityBarQuad_8c044de8[0].x = x;
-    init_sensitivityBarQuad_8c044de8[2].y = y;
-    init_sensitivityBarQuad_8c044de8[0].y = y;
-    init_sensitivityBarQuad_8c044de8[1].x = x;
-    init_sensitivityBarQuad_8c044de8[0].x = x;
-    init_sensitivityBarQuad_8c044de8[3].y = y + 20.0f;
-    init_sensitivityBarQuad_8c044de8[1].y = y + 20.0f;
+    /* The left edge is stored twice, as in the original. */
+    init_sensitivityBarQuad_8c044de8[0].x = init_sensitivityBarQuad_8c044de8[1].x = x;
+    init_sensitivityBarQuad_8c044de8[0].y = init_sensitivityBarQuad_8c044de8[2].y = y;
+    init_sensitivityBarQuad_8c044de8[0].x = init_sensitivityBarQuad_8c044de8[1].x = x;
+    init_sensitivityBarQuad_8c044de8[1].y = init_sensitivityBarQuad_8c044de8[3].y = y + 20.0f;
     njDrawPolygon(init_sensitivityBarQuad_8c044de8, 4, 1);
     return x;
 }
@@ -254,13 +250,17 @@ STATIC int keyConfigEditExit_8c01a4b4(void)
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             return 1;
         }
-        if (!(var_peripherals_8c1ba35c.press & PDD_DGT_TB)) {
-            return 0;
+        if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
+            var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_NAVIGATE;
+            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
+            return 1;
         }
+    } else {
+        var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_NAVIGATE;
+        sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
+        return 1;
     }
-    var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_NAVIGATE;
-    sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
-    return 1;
+    return 0;
 }
 
 /* Rows 0-2 are edited in state row + 2, row 3 is DEFAULT, row 4 RETURN:
@@ -433,7 +433,8 @@ STATIC int soundTestFieldRead_8c01a904(int *digits, int count)
     int i;
 
     for (i = count - 1; i >= 0; i--) {
-        value = value * 10 + digits[i];
+        value *= 10;
+        value += digits[i];
     }
     return value;
 }
