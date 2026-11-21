@@ -312,19 +312,24 @@ retry:
 
 STATIC int defragDisk_8c01bde4(int drive)
 {
-    var_bupPhase_8c2260d0 = VMGAME_BUP_IDLE;
+    int result;
 
-    if (buDefragDisk(drive, &var_defragBuf_8c2261a0) != BUD_ERR_OK)
+    var_bupPhase_8c2260d0 = VMGAME_BUP_IDLE;
+    result = buDefragDisk(drive, &var_defragBuf_8c2261a0);
+    if (result != BUD_ERR_OK)
         return -1;
     return 0;
 }
 
 STATIC int loadFileEx_8c01be30(
-    int drive, const char *fname, void *buf, Uint32 start, Uint32 nblock
+    int drive, const char *fname, void *buf, int start, int nblock
 )
 {
+    int result;
+
     var_bupPhase_8c2260d0 = VMGAME_BUP_IDLE;
-    if (buLoadFileEx(drive, fname, buf, start, nblock) != BUD_ERR_OK)
+    result = buLoadFileEx(drive, fname, buf, start, nblock);
+    if (result != BUD_ERR_OK)
         return -1;
 
     return 0;
