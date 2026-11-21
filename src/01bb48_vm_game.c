@@ -265,52 +265,49 @@ STATIC enum VmGameSaveResult saveExecFile_8c01bd30(
     void *buf, const char *fname, int nblock, int drive
 )
 {
-    int result;
+    SYS_RTC_DATE rtc;
     char findbuf[16];
+    int result;
 
     var_bupPhase_8c2260d0 = VMGAME_BUP_IDLE;
     result = buFindExecFile(drive, findbuf);
 
-    while (1) {
-        SYS_RTC_DATE rtc;
-        Sint32 flag = BUD_FLAG_VERIFY | BUD_FLAG_COPYDISABLE;
-
-        if (result == BUD_ERR_OK)
-            return SAVE_ERR_EXISTS;
-        if (result != BUD_ERR_FILE_NOT_FOUND)
-            break;
-
-        result = buGetDiskFree(drive, 1);
-        if (result < 0)
-            continue;
-
-        if (result < nblock) {
-            if (buGetDiskFree(drive, 0) < nblock) {
-                return SAVE_ERR_FULL;
-            }
-            return SAVE_NEEDS_DEFRAG;
-        }
-
-        syRtcGetDate(&rtc);
-        result = buSaveExecFile(
-            drive, fname, buf, nblock, (BUS_TIME *)&rtc, flag
-        );
-        if (result != BUD_ERR_OK)
-            return SAVE_ERR_WRITE;
-
-        return SAVE_STARTED;
-    }
-
+retry:
     switch (result) {
+        case BUD_ERR_OK:
+            return SAVE_ERR_EXISTS;
+        case BUD_ERR_FILE_NOT_FOUND:
+            break;
         case BUD_ERR_UNFORMAT:
             return SAVE_ERR_UNFORMAT;
         case BUD_ERR_BUSY:
             return SAVE_ERR_BUSY;
         case BUD_ERR_NO_DISK:
             return SAVE_ERR_NO_CARD;
+        default:
+            return SAVE_ERR_OTHER;
     }
 
-    return SAVE_ERR_OTHER;
+    result = buGetDiskFree(drive, 1);
+    if (result < 0)
+        goto retry;
+
+    if (result >= nblock) {
+        syRtcGetDate(&rtc);
+        result = buSaveExecFile(
+            drive, fname, buf, nblock, (BUS_TIME *)&rtc,
+            BUD_FLAG_VERIFY | BUD_FLAG_COPYDISABLE
+        );
+        if (result != BUD_ERR_OK)
+            return SAVE_ERR_WRITE;
+    } else {
+        result = buGetDiskFree(drive, 0);
+        if (result >= nblock)
+            return SAVE_NEEDS_DEFRAG;
+        return SAVE_ERR_FULL;
+    }
+
+    return SAVE_STARTED;
 }
 
 STATIC int defragDisk_8c01bde4(int drive)

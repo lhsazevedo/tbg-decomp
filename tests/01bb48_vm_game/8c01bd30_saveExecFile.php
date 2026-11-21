@@ -6,25 +6,16 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 
 return new class extends TestCase {
     // saveExecFile_8c01bd30's own stack locals (findbuf[16], SYS_RTC_DATE
-    // rtc). This is the only frame on the simulator's stack (test entry is
-    // a single call()), so their addresses are the deterministic offsets
-    // from the simulator's fixed initial SP (0xFFFFFC), verified against
-    // each object's own prologue -- and they differ per object because the
-    // C compiler's register-save set/frame size differs from the archived
-    // asm's.
+    // rtc): fixed offsets from the simulator's initial SP (0xFFFFFC), as
+    // test entry is a single call().
     private function findBufAddr(): int
     {
-        return $this->isAsmObject() ? 0xFFFFD4 : 0xFFFFCC;
+        return 0xFFFFD4;
     }
 
     private function rtcAddr(): int
     {
-        return $this->isAsmObject() ? 0xFFFFE4 : 0xFFFFC0;
-    }
-
-    protected function isAsmObject(): bool
-    {
-        return str_contains($this->objectFile, '/asm/');
+        return 0xFFFFE4;
     }
 
     public function test_no_existing_file()
