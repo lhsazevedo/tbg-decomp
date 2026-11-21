@@ -64,6 +64,9 @@ return [
             ],
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             'tests' => [
                 "tests/0100bc_sound/8c0100bc_initEngineVol.php",
                 "tests/0100bc_sound/8c010128_updateEngineVol.php",
@@ -75,7 +78,6 @@ return [
                 "tests/0100bc_sound/8c010cd6_SndPlayAdx.php",
             ],
             'objects' => [
-                "build/output_test/src/asm/decompiled/0100bc_sound.obj",
                 "build/output_test/src/0100bc_sound.obj",
             ],
         ],
@@ -517,6 +519,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02171c/8c02171c_TileStreamClearSlots.php",
                 "tests/02171c/8c021724_TileStreamTeardown.php",
@@ -528,7 +533,6 @@ return [
                 "tests/02171c/8c021b34_TileStreamDrawTile.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02171c_tile_stream.obj",
                 "build/output_test/src/02171c_tile_stream.obj",
             ]
         ],
