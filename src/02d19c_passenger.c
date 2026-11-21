@@ -304,30 +304,27 @@ STATIC void setCountUpStep_8c02d5d8(void)
 
 void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
 {
-    int phase = state->phase_0x00;
-    Bool execGroup = FALSE;
 
     RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawInterior_8c02d1f4, 0);
     RenderQueueDraw_8c0223ea(RENDER_LAYER_MIRROR, StopDrawLightBegin_8c02d0fc, 0);
     RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, StopDrawLightBegin_8c02d0fc, 0);
 
-    switch (phase) {
+    switch (state->phase_0x00) {
     case 0:
         if (var_isFading_8c226568 == 0) {
             state->phase_0x00 = 1;
         }
         var_runState_8c2285c4.runClock_0x18++;
-        execGroup = TRUE;
+        TaskRunGroup_8c014b42((Task *)var_stopTaskGroup_8c2288f8);
         break;
 
     case 1: {
         /* The demo plays the whole passenger exchange within one frame. */
-        for (;;) {
+        do {
             switch (state->subPhase_0x04) {
-            case 0: {
-                float v = var_passengerFadeColor_8c228960[0] - 0.06666667014360428f;
-                var_passengerFadeColor_8c228960[0] = v;
-                if (!(v > 0.0f)) {
+            case 0:
+                var_passengerFadeColor_8c228960[0] -= 0.06666667014360428f;
+                if (var_passengerFadeColor_8c228960[0] <= 0.0f) {
                     var_passengerFadeColor_8c228960[0] = 0.0f;
                     var_passengersFadedOut_8c22895c = 1;
                     state->subPhase_0x04 = 1;
@@ -335,42 +332,34 @@ void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
                     var_passengersFadedOut_8c22895c = 0;
                 }
                 break;
-            }
-            case 1: {
-                float v = var_passengerFadeColor_8c228960[0] + 0.06666667014360428f;
-                var_passengerFadeColor_8c228960[0] = v;
-                if (!(1.0f > v)) {
+            case 1:
+                var_passengerFadeColor_8c228960[0] += 0.06666667014360428f;
+                if (var_passengerFadeColor_8c228960[0] >= 1.0f) {
                     var_passengerFadeColor_8c228960[0] = 1.0f;
                     state->subPhase_0x04 = 0;
                 }
                 var_passengersFadedOut_8c22895c = 0;
                 break;
-            }
             default:
                 break;
             }
 
             var_passengerActed_8c228958 = 0;
             TaskRunGroup_8c014b42((Task *)var_stopTaskGroup_8c2288f8);
-            if (var_passengerActed_8c228958 != 0) {
-                var_runState_8c2285c4.runClock_0x18++;
-                if (var_playMode_8c1bb8d0 == PLAY_MODE_DEMO) {
-                    continue;
+            if (var_passengerActed_8c228958 == 0) {
+                if (var_cutsceneActive_8c1bb900 == 0 || var_playMode_8c1bb8d0 != PLAY_MODE_NORMAL) {
+                    var_runState_8c2285c4.runPhase_0x00 = 2;
+                    state->phase_0x00 = 5;
+                    setCountUpStep_8c02d5d8();
+                } else {
+                    state->phase_0x00 = 2;
+                    var_fadeRequest_8c226564 = FADE_REQUEST_OUT;
                 }
+                var_runState_8c2285c4.runClock_0x18++;
                 break;
             }
-
-            if (var_cutsceneActive_8c1bb900 == 0 || var_playMode_8c1bb8d0 != PLAY_MODE_NORMAL) {
-                var_runState_8c2285c4.runPhase_0x00 = 2;
-                state->phase_0x00 = 5;
-                setCountUpStep_8c02d5d8();
-            } else {
-                state->phase_0x00 = 2;
-                var_fadeRequest_8c226564 = FADE_REQUEST_OUT;
-            }
             var_runState_8c2285c4.runClock_0x18++;
-            break;
-        }
+        } while (var_playMode_8c1bb8d0 == PLAY_MODE_DEMO);
         break;
     }
 
@@ -381,7 +370,7 @@ void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
             var_sceneVisible_8c226560 = 0;
             MessageBoxStart_8c02ad8c();
         }
-        execGroup = TRUE;
+        TaskRunGroup_8c014b42((Task *)var_stopTaskGroup_8c2288f8);
         break;
 
     case 3:
@@ -396,11 +385,20 @@ void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
             state->phase_0x00 = 5;
             setCountUpStep_8c02d5d8();
         }
-        execGroup = TRUE;
+        TaskRunGroup_8c014b42((Task *)var_stopTaskGroup_8c2288f8);
         break;
 
     case 5:
-        if (var_runState_8c2285c4.runClock_0x18 >= var_runState_8c2285c4.scheduleTime_0x14) {
+        if (var_runState_8c2285c4.runClock_0x18 < var_runState_8c2285c4.scheduleTime_0x14) {
+            var_runState_8c2285c4.runClock_0x18 += var_runState_8c2285c4.clockCatchUpStep_0x1c;
+            if (var_runState_8c2285c4.runClock_0x18 >= var_runState_8c2285c4.scheduleTime_0x14) {
+                var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.scheduleTime_0x14;
+            }
+            if (var_playMode_8c1bb8d0 == PLAY_MODE_NORMAL) {
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 6, 0);
+            }
+            TaskRunGroup_8c014b42((Task *)var_stopTaskGroup_8c2288f8);
+        } else {
             StopUninstallGroup_8c02ca96();
             njReleaseTexture(var_interiorTexlist_8c1bc438);
             if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE) {
@@ -444,24 +442,12 @@ void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
             TaskUninstall_8c014b66(task);
             return;
         }
-
-        var_runState_8c2285c4.runClock_0x18 += var_runState_8c2285c4.clockCatchUpStep_0x1c;
-        if (var_runState_8c2285c4.runClock_0x18 >= var_runState_8c2285c4.scheduleTime_0x14) {
-            var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.scheduleTime_0x14;
-        }
-        if (var_playMode_8c1bb8d0 == PLAY_MODE_NORMAL) {
-            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 6, 0);
-        }
-        execGroup = TRUE;
         break;
 
     default:
         break;
     }
 
-    if (execGroup) {
-        TaskRunGroup_8c014b42((Task *)var_stopTaskGroup_8c2288f8);
-    }
     RenderQueueDraw_8c0223ea(RENDER_LAYER_MIRROR, StopDrawLightEnd_8c02d146, 0);
     RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, StopDrawLightEnd_8c02d146, 0);
 }
