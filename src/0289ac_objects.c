@@ -963,12 +963,13 @@ STATIC void pedestrianTask_8c028e00(Task *task, PedestrianState *ped)
         shouldMove = FALSE;
         break;
     case 2:
-        if (SignalGetFrame_8c028900(ped->nSignalIdA_0x68) != 1 ||
-                SignalIsCrossingOccupied_8c02898e(ped->nSignalIdB_0x6c) != 0) {
+        if (SignalGetFrame_8c028900(ped->nSignalIdA_0x68) == 1 &&
+                SignalIsCrossingOccupied_8c02898e(ped->nSignalIdB_0x6c) == 0) {
+            ped->nState_0x64 = 4;
+        } else {
             shouldMove = FALSE;
             break;
         }
-        ped->nState_0x64 = 4;
         /* fall through */
     case 4:
         if ((ped->nNodeFlags_0x60 & 0xfff) == 0) {
