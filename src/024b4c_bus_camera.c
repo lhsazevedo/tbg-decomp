@@ -71,8 +71,13 @@ void BusCameraRestoreState_8c024b86(void)
 
 void BusCameraDrawBusModel_8c024bb8(void *altLight)
 {
-    float *dir = altLight ? var_mirrorLightDir_8c227dc4 : var_busSimpleLightDir_8c227db8;
-    float frame = (var_busState_8c1bb9d0.doorState_0x3c0 != 0) ? var_busDoorFrame_8c227db0 : 0.0f;
+    float *dir;
+
+    if (altLight == NULL) {
+        dir = var_busSimpleLightDir_8c227db8;
+    } else {
+        dir = var_mirrorLightDir_8c227dc4;
+    }
 
     njCnkSetSimpleLight(dir[0], dir[1], dir[2]);
     njCnkSetSimpleLightIntensity(var_busState_8c1bb9d0.lightCoeffRow_0x0c4[0],
@@ -83,8 +88,13 @@ void BusCameraDrawBusModel_8c024bb8(void *altLight)
     BusDrawUpdateModels_8c027958(&var_busState_8c1bb9d0);
     njMultiMatrix(NULL, &var_busState_8c1bb9d0.worldMatrix_0x084);
     njSetTexture((NJS_TEXLIST *)var_busState_8c1bb9d0.texlistLarge_0x004);
-    njCnkSimpleDrawShapeMotion((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.modelLarge_0x00c,
-                                var_busDoorMotion_8c1bc410, var_busDoorShape_8c1bc414, frame);
+    if (var_busState_8c1bb9d0.doorState_0x3c0 == 0) {
+        njCnkSimpleDrawShapeMotion((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.modelLarge_0x00c,
+                                    var_busDoorMotion_8c1bc410, var_busDoorShape_8c1bc414, 0.0f);
+    } else {
+        njCnkSimpleDrawShapeMotion((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.modelLarge_0x00c,
+                                    var_busDoorMotion_8c1bc410, var_busDoorShape_8c1bc414, var_busDoorFrame_8c227db0);
+    }
 
     njControl3D(NJD_CONTROL_3D_MODEL_CLIP | NJD_CONTROL_3D_SHADOW | NJD_CONTROL_3D_TRANS_MODIFIER);
     njCnkModDrawObject((NJS_CNK_OBJECT *)var_busState_8c1bb9d0.shadowModel_0x014);
