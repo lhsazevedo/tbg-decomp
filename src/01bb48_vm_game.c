@@ -380,18 +380,18 @@ STATIC void drawSelectScreen_8c01be90(void)
 /* In EXP load mode, also says whether the slot holds the quiz. */
 STATIC void selectSlot_8c01bf2a(int slot)
 {
-    MenuState *m = &var_menuState_8c1bc7a8;
-    NJS_POINT2 *cursorTarget = &m->pos.vmSelect.cursorTarget_0x28;
+    float x = init_slotCursorTargets_8c044e50[slot].x;
+    float y = init_slotCursorTargets_8c044e50[slot].y;
 
-    cursorTarget->x = init_slotCursorTargets_8c044e50[slot].x;
-    cursorTarget->y = init_slotCursorTargets_8c044e50[slot].y;
+    var_menuState_8c1bc7a8.pos.vmSelect.cursorTarget_0x28.x = x;
+    var_menuState_8c1bc7a8.pos.vmSelect.cursorTarget_0x28.y = y;
 
-    m->cursorVelocity_0x30.x =
-    (cursorTarget->x - m->pos.vmSelect.cursor_0x20.x) / 6.0f;
-    m->cursorVelocity_0x30.y =
-    (cursorTarget->y - m->pos.vmSelect.cursor_0x20.y) / 6.0f;
+    var_menuState_8c1bc7a8.cursorVelocity_0x30.x =
+        (x - var_menuState_8c1bc7a8.pos.vmSelect.cursor_0x20.x) / 6.0f;
+    var_menuState_8c1bc7a8.cursorVelocity_0x30.y =
+        (y - var_menuState_8c1bc7a8.pos.vmSelect.cursor_0x20.y) / 6.0f;
 
-    if (m->subState_0x1c != MENU_DOWNLOAD) {
+    if (var_menuState_8c1bc7a8.subState_0x1c != MENU_DOWNLOAD) {
         switch (var_vmuStatus_8c226048[slot]) {
             case VMU_STATUS_NOT_AVAILABLE:
             case VMU_STATUS_NOT_ENOUGH_SPACE:
