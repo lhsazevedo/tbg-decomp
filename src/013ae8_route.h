@@ -102,8 +102,8 @@ typedef struct {
      * indexed by a CourseSegment.sceneObjectTypeIds_0x14 entry */
     void *macCpu1_0x24;
     void *atariHum_0x28;
-    /* also a 12-byte-stride stop spawn-area table, indexed by a segment
-     * record's ukn_0x06, whose records start with a spawn-area pointer */
+    /* PedPathInfo table; a segment record's ukn_0x06 picks the path its
+     * stop's waiting passengers line up along */
     void *lineHum_0x2c;
     void *macHumG0_0x30;
     void *macHumM0_0x34;

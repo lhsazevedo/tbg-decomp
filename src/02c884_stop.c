@@ -62,10 +62,8 @@ STATIC int var_currentStopHeading_8c2288fc;
 
 STATIC NJS_POINT3 var_nextStopPoint_8c228900;
 
-/* First node of the strip waiting passengers line up along (lineHum_0x2c).
- * Its nodes are 0x18 bytes, a PathRecord and a flags word; only this first
- * one is read. */
-STATIC PathRecord *var_nextStopArea_8c22890c;
+/* First node of the pedestrian path waiting passengers line up along. */
+STATIC PedPathNode *var_nextStopArea_8c22890c;
 
 /* ====================
  * Forward Declarations
@@ -131,7 +129,7 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
         }
 
         if (candidateCount != 0) {
-            var_nextStopArea_8c22890c = *(PathRecord **)((char *)var_currentCourse_8c1bb868.lineHum_0x2c + seg->ukn_0x06 * 0xc);
+            var_nextStopArea_8c22890c = ((PedPathInfo *)var_currentCourse_8c1bb868.lineHum_0x2c)[seg->ukn_0x06].pFirst_0x00;
 
             var_waitingPassengerCount_8c228794 = AsqGetRandomInRangeA_8c012178(candidateCount) + 1;
             if (var_waitingPassengerCount_8c228794 > MAX_WAITING) {
@@ -150,12 +148,12 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
 
                 if (var_route_8c18ad1c != ROUTE_OME) {
                     var_waitingPassengers_8c228798[i].pos_0x04.x =
-                        counter * var_nextStopArea_8c22890c->dirX_0x0c + var_nextStopArea_8c22890c->x_0x04 + (float)rand() / 32768.0f - 0.5f;
+                        counter * var_nextStopArea_8c22890c->flStepX_0x0c + var_nextStopArea_8c22890c->flBaseX_0x04 + (float)rand() / 32768.0f - 0.5f;
                     var_waitingPassengers_8c228798[i].pos_0x04.z =
-                        counter * var_nextStopArea_8c22890c->dirZ_0x10 + var_nextStopArea_8c22890c->z_0x08 + (float)rand() / 32768.0f - 0.5f;
+                        counter * var_nextStopArea_8c22890c->flStepZ_0x10 + var_nextStopArea_8c22890c->flBaseZ_0x08 + (float)rand() / 32768.0f - 0.5f;
                 } else {
-                    var_waitingPassengers_8c228798[i].pos_0x04.x = counter * var_nextStopArea_8c22890c->dirX_0x0c + var_nextStopArea_8c22890c->x_0x04;
-                    var_waitingPassengers_8c228798[i].pos_0x04.z = counter * var_nextStopArea_8c22890c->dirZ_0x10 + var_nextStopArea_8c22890c->z_0x08;
+                    var_waitingPassengers_8c228798[i].pos_0x04.x = counter * var_nextStopArea_8c22890c->flStepX_0x0c + var_nextStopArea_8c22890c->flBaseX_0x04;
+                    var_waitingPassengers_8c228798[i].pos_0x04.z = counter * var_nextStopArea_8c22890c->flStepZ_0x10 + var_nextStopArea_8c22890c->flBaseZ_0x08;
                 }
 
                 ground.count_0x0c = 0;

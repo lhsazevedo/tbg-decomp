@@ -22,19 +22,6 @@
  * ====================
  */
 
-/* A path ends with a node whose flLength_0x00 is 0. A pedestrian flPathPos_0x54
- * along a node sits at flBase + flPathPos * flStep. */
-typedef struct {
-    float flLength_0x00;
-    float flBaseX_0x04;
-    float flBaseZ_0x08;
-    float flStepX_0x0c;
-    float flStepZ_0x10;
-    /* Bits 0-11: crossing id, bits 16-27: signal id, bits 28-29: mirror-view
-     * facing bucket. */
-    int nFlags_0x14;
-} PedPathNode;
-
 typedef struct {
     NJS_SPRITE sprite_0x00;
     float flBaseX_0x20;
@@ -79,12 +66,6 @@ typedef struct {
     float radius_0x04;
     PedGroupSpawnSpec *specs_0x08;
 } PedGroupDef;
-
-typedef struct {
-    PedPathNode *pFirst_0x00;
-    PedPathNode *pLast_0x04;
-    float flLength_0x08;
-} PedPathInfo;
 
 typedef struct {
     TaskAction action;

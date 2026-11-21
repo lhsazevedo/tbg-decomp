@@ -6,6 +6,26 @@
 
 #include "014a9c_tasks.h"
 
+/* A path ends with a node whose flLength_0x00 is 0. A pedestrian flPathPos_0x54
+ * along a node sits at flBase + flPathPos * flStep. */
+typedef struct {
+    float flLength_0x00;
+    float flBaseX_0x04;
+    float flBaseZ_0x08;
+    float flStepX_0x0c;
+    float flStepZ_0x10;
+    /* Bits 0-11: crossing id, bits 16-27: signal id, bits 28-29: mirror-view
+     * facing bucket. */
+    int nFlags_0x14;
+} PedPathNode;
+
+/* One entry of the course's lineHum_0x2c table. */
+typedef struct {
+    PedPathNode *pFirst_0x00;
+    PedPathNode *pLast_0x04;
+    float flLength_0x08;
+} PedPathInfo;
+
 typedef struct {
     int active_0x00;
     int wanted_0x04;   /* in the active preset; a group no longer wanted tears itself down */
