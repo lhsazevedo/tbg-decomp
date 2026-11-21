@@ -110,11 +110,10 @@ STATIC void drawFrontBusModel_8c024cc8(void)
  * off the bus heading it swings round at a limited rate. */
 STATIC void positionCamera_8c024d6c(float dist, float dyOffset, float interestDyOffset)
 {
-    NJS_POINT3 *groundPt = &var_groundQueryPoint_8c1bc460;
     float posX0 = var_busState_8c1bb9d0.posX_0x0f4;
     float posZ0 = var_busState_8c1bb9d0.posZ_0x0fc;
-    float dx, dz, travel, moveX, moveZ;
-    Sint32 angleInt;
+    float dx, dz, dirX, dirZ, travel, moveX, moveZ, headingX, headingZ, dot;
+    Sint32 angle;
 
     var_busState_8c1bb9d0.moveDeltaMagnitude_0x314 = dist;
 
@@ -122,48 +121,46 @@ STATIC void positionCamera_8c024d6c(float dist, float dyOffset, float interestDy
     dz = var_busState_8c1bb9d0.posZ_0x304 - posZ0;
     travel = njSqrt(dx * dx + dz * dz);
 
-    var_busState_8c1bb9d0.posX_0x2fc = posX0 + dist * (dx / travel);
+    dirX = dx / travel;
+    dirZ = dz / travel;
+    var_busState_8c1bb9d0.posX_0x2fc = posX0 + dist * dirX;
     var_busState_8c1bb9d0.posY_0x300 = var_busState_8c1bb9d0.posY_0x0f8 + dyOffset;
-    var_busState_8c1bb9d0.posZ_0x304 = posZ0 + dist * (dz / travel);
+    var_busState_8c1bb9d0.posZ_0x304 = posZ0 + dist * dirZ;
 
     moveX = var_busState_8c1bb9d0.posX_0x2fc - posX0;
     moveZ = var_busState_8c1bb9d0.posZ_0x304 - posZ0;
+    headingX = var_busState_8c1bb9d0.headingX_0x230;
+    headingZ = var_busState_8c1bb9d0.headingZ_0x238;
+    dot = moveX * headingX + moveZ * headingZ;
 
-    angleInt = (Sint32)(acosf((moveX * var_busState_8c1bb9d0.headingX_0x230
-                               + moveZ * var_busState_8c1bb9d0.headingZ_0x238)
-                              / (dist * 4.9f))
-                        * 65536.0f / TWO_PI);
+    angle = (Sint32)(acosf(dot / (dist * 4.9f)) * 65536.0f / TWO_PI);
 
-    if (angleInt > 910) {
-        Sint32 angleAfterTurn;
-        Sint32 turnStep;
-        float cross;
+    if (angle > 910) {
+        Sint32 offAngle = angle;
 
-        if (angleInt > 5461) {
-            angleAfterTurn = 5461;
+        if (angle > 5461) {
+            angle = 5461;
         } else {
-            Sint32 turnLimit = angleInt / 30 / 2;
+            Sint32 turnLimit = angle / 30 / 2;
             if (turnLimit < 45) {
                 turnLimit = 45;
             }
-            angleAfterTurn = angleInt - turnLimit;
-            if (angleAfterTurn < 0) {
-                angleAfterTurn = 0;
+            angle -= turnLimit;
+            if (angle < 0) {
+                angle = 0;
             }
         }
 
-        turnStep = angleInt - angleAfterTurn;
-        cross = moveZ * var_busState_8c1bb9d0.headingX_0x230
-              - moveX * var_busState_8c1bb9d0.headingZ_0x238;
-        if (cross < 0.0f) {
-            turnStep = -turnStep;
+        angle = offAngle - angle;
+        if (moveZ * headingX - moveX * headingZ < 0.0f) {
+            angle = -angle;
         }
 
-        groundPt->x = moveX;
-        groundPt->z = moveZ;
+        var_groundQueryPoint_8c1bc460.x = moveX;
+        var_groundQueryPoint_8c1bc460.z = moveZ;
         njUnitMatrix(&var_scratchMatrix_8c1bc46c);
-        njRotateY(&var_scratchMatrix_8c1bc46c, turnStep);
-        njCalcPoint(&var_scratchMatrix_8c1bc46c, groundPt,
+        njRotateY(&var_scratchMatrix_8c1bc46c, angle);
+        njCalcPoint(&var_scratchMatrix_8c1bc46c, &var_groundQueryPoint_8c1bc460,
                     (NJS_POINT3 *)&var_busState_8c1bb9d0.moveDeltaX_0x308);
 
         var_busState_8c1bb9d0.posX_0x2fc = posX0 + var_busState_8c1bb9d0.moveDeltaX_0x308;
