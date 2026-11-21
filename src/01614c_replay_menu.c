@@ -135,8 +135,6 @@ void ReplayMenuUninstallDrive_8c01614c(void)
 
 void ReplayMenuFreeSessionAssets_8c016182(void)
 {
-    int i;
-
     SndStopAllAdx_8c010c7c();
     sdMidiStopAll();
     if (var_vibport_8c1ba354 != -1) {
@@ -156,26 +154,26 @@ void ReplayMenuFreeSessionAssets_8c016182(void)
     RouteFreeVehicleAssets_8c013b5a();
 
     if (var_currentCourse_8c1bb868.atariBus_0x04 != (void *)-1) {
-        CurrentCourse *course = &var_currentCourse_8c1bb868;
-
-        syFree(course->atariBus_0x04);
-        syFree(course->lineBus_0x08);
+        syFree(var_currentCourse_8c1bb868.atariBus_0x04);
+        syFree(var_currentCourse_8c1bb868.lineBus_0x08);
         /* lineNodes_0x0c is borrowed from the course config, not owned */
-        syFree(course->attrBus_0x10);
-        syFree(course->attrMark_0x14);
-        syFree(course->atariCpu_0x18);
-        syFree(course->lineCpu_0x1c);
-        syFree(course->attrCpu_0x20);
-        syFree(course->macCpu1_0x24);
-        syFree(course->atariHum_0x28);
-        syFree(course->lineHum_0x2c);
-        syFree(course->macHumG0_0x30);
-        syFree(course->macHumM0_0x34);
-        syFree(course->macSignal_0x38);
-        for (i = 0; i < 5; i++) {
-            syFree(course->tileLayers_0x3c[i]);
-        }
-        course->atariBus_0x04 = (void *)-1;
+        syFree(var_currentCourse_8c1bb868.attrBus_0x10);
+        syFree(var_currentCourse_8c1bb868.attrMark_0x14);
+        syFree(var_currentCourse_8c1bb868.atariCpu_0x18);
+        syFree(var_currentCourse_8c1bb868.lineCpu_0x1c);
+        syFree(var_currentCourse_8c1bb868.attrCpu_0x20);
+        syFree(var_currentCourse_8c1bb868.macCpu1_0x24);
+        syFree(var_currentCourse_8c1bb868.atariHum_0x28);
+        syFree(var_currentCourse_8c1bb868.lineHum_0x2c);
+        syFree(var_currentCourse_8c1bb868.macHumG0_0x30);
+        syFree(var_currentCourse_8c1bb868.macHumM0_0x34);
+        syFree(var_currentCourse_8c1bb868.macSignal_0x38);
+        syFree(var_currentCourse_8c1bb868.tileLayers_0x3c[0]);
+        syFree(var_currentCourse_8c1bb868.tileLayers_0x3c[1]);
+        syFree(var_currentCourse_8c1bb868.tileLayers_0x3c[2]);
+        syFree(var_currentCourse_8c1bb868.tileLayers_0x3c[3]);
+        syFree(var_currentCourse_8c1bb868.tileLayers_0x3c[4]);
+        var_currentCourse_8c1bb868.atariBus_0x04 = (void *)-1;
     }
     if (var_demoBuf_8c1ba3c4 != (int *)-1) {
         syFree(var_demoBuf_8c1ba3c4);
@@ -337,6 +335,7 @@ STATIC void listMenuTask_8c01666a(Task *task)
 {
     int cursor;
     int count;
+    int y;
 
     cursor = task->field_0x08;
 
@@ -347,8 +346,8 @@ STATIC void listMenuTask_8c01666a(Task *task)
         return;
     }
 
-    for (count = 0; init_replayMenuEntries_8c04429c[count].name_0x00[0] != '\0'; count++) {
-        njPrintC(NJM_LOCATION(0xc, 8 + count), init_replayMenuEntries_8c04429c[count].name_0x00);
+    for (count = 0, y = 8; init_replayMenuEntries_8c04429c[count].name_0x00[0] != '\0'; count++, y++) {
+        njPrintC(NJM_LOCATION(0xc, y), init_replayMenuEntries_8c04429c[count].name_0x00);
     }
 
     if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
