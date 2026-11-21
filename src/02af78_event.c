@@ -2247,37 +2247,61 @@ STATIC EventEntry init_omeEvents_8c04b920[] = {
 
 STATIC void setProgressFlag_8c02af78(int index)
 {
-    int word = index >> 5;
-    int mask = 1 << (index & 0x1f);
+    Uint32 mask;
+    int word;
+    int bit;
 
+    mask = 1;
+    word = index / 32;
+    bit = index % 32;
+    mask <<= bit;
     var_progress_8c1ba1cc.eventProgressFlags_0x04[word] |= mask;
     var_progress_8c1ba1cc.profileProgressFlags_0x18[word] |= mask;
 }
 
 STATIC int hasEventProgressFlag_8c02afbe(int index)
 {
-    int word = index >> 5;
-    int mask = 1 << (index & 0x1f);
+    Uint32 mask;
+    int word;
+    int bit;
 
+    mask = 1;
+    word = index / 32;
+    bit = index % 32;
+    mask <<= bit;
     return var_progress_8c1ba1cc.eventProgressFlags_0x04[word] & mask;
 }
 
 int EventHasProfileProgressFlag_8c02aff0(int index)
 {
-    int word = index >> 5;
-    int mask = 1 << (index & 0x1f);
+    Uint32 mask;
+    int word;
+    int bit;
 
+    mask = 1;
+    word = index / 32;
+    bit = index % 32;
+    mask <<= bit;
     return var_progress_8c1ba1cc.profileProgressFlags_0x18[word] & mask;
 }
 
+/* No `& 0x1f`: SH4 shifts by the low 5 bits of index anyway. */
 STATIC void setRunEventFlag_8c02b022(int index)
 {
-    var_runEventFlags_8c1ba2b4 |= 1 << (index & 0x1f);
+    Uint32 mask;
+
+    mask = 1;
+    mask <<= index;
+    var_runEventFlags_8c1ba2b4 |= mask;
 }
 
 STATIC int hasRunEventFlag_8c02b030(int index)
 {
-    return var_runEventFlags_8c1ba2b4 & (1 << (index & 0x1f));
+    Uint32 mask;
+
+    mask = 1;
+    mask <<= index;
+    return var_runEventFlags_8c1ba2b4 & mask;
 }
 
 /* Checks only the progress conditions; run conditions wait for the pick. */
@@ -2313,16 +2337,15 @@ void EventScanCandidates_8c02b03c(void)
         }
     }
 
-    for (index = 0; var_routeEvents_8c22851c[index].timeOfDay_0x00 != EVENT_ENTRY_END; index++) {
-        entry = &var_routeEvents_8c22851c[index];
-
+    for (entry = var_routeEvents_8c22851c, index = 0; entry->timeOfDay_0x00 != EVENT_ENTRY_END; entry++, index++) {
         if (entry->timeOfDay_0x00 != var_timeOfDay_8c18ad20) {
             continue;
         }
 
-        for (dayMask = entry->dayMask_0x04;
-             dayMask != 0 && var_progress_8c1ba1cc.days_0x00 != (int)(dayMask & EVENT_DAY_MASK);
-             dayMask >>= EVENT_DAY_BITS) {
+        for (dayMask = entry->dayMask_0x04; dayMask != 0; dayMask >>= EVENT_DAY_BITS) {
+            if (var_progress_8c1ba1cc.days_0x00 == (dayMask & EVENT_DAY_MASK)) {
+                break;
+            }
         }
 
         if (dayMask == 0) {
@@ -2366,77 +2389,69 @@ void EventPickForSegment_8c02b170(void)
     EventEntry *entry;
     int i;
     int count;
-    int tableIndex;
     Uint32 conditions;
-    int candidates[5];
+    /* Only 4: a fifth eligible event would overrun it, as in the original. */
+    int candidates[4];
 
-    if (!(var_playMode_8c1bb8d0 == PLAY_MODE_NORMAL && var_gameMode_8c1bb8fc == 0 &&
-          var_runState_8c2285c4.runClock_0x18 <= var_runState_8c2285c4.scheduleTime_0x14)) {
-        var_cutsceneActive_8c1bb900 = 0;
-        LOG_DEBUG(("[EVENT] skipped picking for segment (guard not open)\n"));
-        return;
-    }
+    if (var_playMode_8c1bb8d0 == PLAY_MODE_NORMAL && var_gameMode_8c1bb8fc == 0 &&
+        var_runState_8c2285c4.scheduleTime_0x14 >= var_runState_8c2285c4.runClock_0x18) {
+        count = 0;
 
-    count = 0;
+        for (i = 0; i < var_eventCandidateCount_8c228560; i++) {
+            entry = &var_routeEvents_8c22851c[var_eventCandidates_8c228520[i]];
 
-    for (i = 0; i < var_eventCandidateCount_8c228560; i++) {
-        tableIndex = var_eventCandidates_8c228520[i];
-        entry = var_routeEvents_8c22851c + tableIndex;
-
-        if (var_currentSegment_8c228708 != entry->segmentId_0x02) {
-            continue;
-        }
-
-        for (conditions = entry->conditions_0x08; conditions != 0; conditions >>= EVENT_CODE_BITS) {
-            int code = conditions & EVENT_CODE_MASK;
-
-            if (code == EVENT_CODE_EMPTY) {
+            if (var_currentSegment_8c228708 != entry->segmentId_0x02) {
                 continue;
             }
 
-            if ((code & EVENT_CODE_MODE) == EVENT_MODE_FORBID_RUN) {
-                if (hasRunEventFlag_8c02b030(code & EVENT_CODE_FLAG) != 0) {
+            for (conditions = entry->conditions_0x08; conditions != 0; conditions >>= EVENT_CODE_BITS) {
+                int code = conditions & EVENT_CODE_MASK;
+
+                if (code == EVENT_CODE_EMPTY) {
+                    continue;
+                }
+
+                if ((code & EVENT_CODE_MODE) == EVENT_MODE_FORBID_RUN) {
+                    if (hasRunEventFlag_8c02b030(code & EVENT_CODE_FLAG) != 0) {
+                        break;
+                    }
+                    continue;
+                }
+
+                if ((code & EVENT_CODE_MODE) == EVENT_MODE_REQUIRE_RUN &&
+                    hasRunEventFlag_8c02b030(code & EVENT_CODE_FLAG) == 0) {
                     break;
                 }
-                continue;
             }
 
-            if ((code & EVENT_CODE_MODE) == EVENT_MODE_REQUIRE_RUN &&
-                hasRunEventFlag_8c02b030(code & EVENT_CODE_FLAG) == 0) {
-                break;
+            if (conditions == 0) {
+                candidates[count] = var_eventCandidates_8c228520[i];
+                count++;
             }
         }
 
-        if (conditions == 0) {
-            candidates[count] = tableIndex;
-            count++;
+        if (count != 0) {
+            var_cutsceneActive_8c1bb900 = 1;
+            var_selectedEventEntry_8c228478 = candidates[AsqGetRandomInRangeB_8c0121be(count)];
+            LOG_DEBUG(("[EVENT] selected entry %d from %d candidate(s)\n",
+                       var_selectedEventEntry_8c228478, count));
+            return;
         }
     }
 
-    if (count == 0) {
-        var_cutsceneActive_8c1bb900 = 0;
-        LOG_DEBUG(("[EVENT] no eligible candidates for segment=%d\n",
-                   var_currentSegment_8c228708));
-        return;
-    }
-
-    var_cutsceneActive_8c1bb900 = 1;
-    var_selectedEventEntry_8c228478 = candidates[AsqGetRandomInRangeB_8c0121be(count)];
-    LOG_DEBUG(("[EVENT] selected entry %d from %d candidate(s)\n",
-               var_selectedEventEntry_8c228478, count));
+    var_cutsceneActive_8c1bb900 = 0;
+    LOG_DEBUG(("[EVENT] nothing picked for segment=%d\n", var_currentSegment_8c228708));
 }
 
 void EventApplyFlags_8c02b292(void)
 {
-    EventEntry *entry;
     Uint32 actions;
-
-    entry = var_routeEvents_8c22851c + var_selectedEventEntry_8c228478;
 
     LOG_DEBUG(("[EVENT] applying entry %d\n",
                var_selectedEventEntry_8c228478));
 
-    for (actions = entry->actions_0x0c; actions != 0; actions >>= EVENT_CODE_BITS) {
+    for (actions = var_routeEvents_8c22851c[var_selectedEventEntry_8c228478].actions_0x0c;
+         actions != 0; actions >>= EVENT_CODE_BITS) {
         int code = actions & EVENT_CODE_MASK;
 
         if (code == EVENT_CODE_EMPTY) {
