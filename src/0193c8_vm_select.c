@@ -352,7 +352,7 @@ STATIC void initCursorLerp_8c019788(int drive)
 STATIC void drawVmMenu_8c0197c0()
 {
     int drive;
-    int textureId = 8;
+    int textureId;
 
     // Draw cursor
     SpriteDraw_8c014f54(
@@ -364,6 +364,7 @@ STATIC void drawVmMenu_8c0197c0()
     );
 
     // Draw connected VMUs
+    textureId = 8;
     for (drive = 0; drive < 8; drive++) {
         if (var_vmuStatus_8c226048[drive]) {
             SpriteDraw_8c014f54(
