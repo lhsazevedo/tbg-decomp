@@ -200,7 +200,8 @@ void BusInitStart_8c023610(void)
         selected = &var_busState_8c1bb9d0.bodyModels_0x04c[3];
         break;
     }
-    selected[var_route_8c18ad1c]->evalflags = 0x37;
+    selected += var_route_8c18ad1c;
+    (*selected)->evalflags = 0x37;
 
     /* Wangan segment 10 overlaps an elevated road. */
     if (var_route_8c18ad1c == ROUTE_WANGAN && var_currentSegment_8c228708 == 10) {
