@@ -159,16 +159,15 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
                     }
                     if (i < 6) {
                         int best = 9999;
+                        int nearest;
                         for (i = 3; i < 6; i++) {
-                            int dist;
                             if (!var_progress_8c1ba1cc.letters_0x2c[i]) continue;
-                            dist = i - target;
-                            if (dist < 0) dist = -dist;
-                            if (best > dist) {
-                                slot = i;
-                                best = dist;
+                            if (best > fabsf(i - target)) {
+                                nearest = i;
+                                best = fabsf(i - target);
                             }
                         }
+                        slot = nearest;
                     }
                 } else if (press & PDD_DGT_KL) {
                     do {
@@ -189,16 +188,15 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
                     }
                     if (i < 3) {
                         int best = 9999;
+                        int nearest;
                         for (i = 0; i < 3; i++) {
-                            int dist;
                             if (!var_progress_8c1ba1cc.letters_0x2c[i]) continue;
-                            dist = i - target;
-                            if (dist < 0) dist = -dist;
-                            if (best > dist) {
-                                slot = i;
-                                best = dist;
+                            if (best > fabsf(i - target)) {
+                                nearest = i;
+                                best = fabsf(i - target);
                             }
                         }
+                        slot = nearest;
                     }
                 } else if (press & PDD_DGT_KL) {
                     do {
