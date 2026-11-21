@@ -44,6 +44,9 @@ char *DEBUG_fileSelectStateNames[] = {
 #define FILE_CARD_NEW   0xa
 #define FILE_CARD_EMPTY 0xb
 
+/* The save drawFileCard_8c018b4c is drawing; re-read at every use. */
+#define CURSOR_SAVE ((PlayerProgress *)var_saveBufCursor_8c225fe0)
+
 /* ====================
  * Type Declarations
  * ====================
@@ -361,7 +364,6 @@ STATIC void drawNumber_8c018aa2(float x, float y, int value)
  */
 STATIC void drawFileCard_8c018b4c(float x, int kind)
 {
-    PlayerProgress *save;
     int cnt1;
     int cnt2;
     int cnt3;
@@ -374,52 +376,45 @@ STATIC void drawFileCard_8c018b4c(float x, int kind)
         return;
     }
 
-    save = var_saveBufCursor_8c225fe0;
-
-    drawNumber_8c018aa2(x + (save->days_0x00 >= 10 ? 63.0 : 52.0), 122.0, save->days_0x00);
+    drawNumber_8c018aa2(x + (CURSOR_SAVE->days_0x00 < 10 ? 52.0 : 63.0), 122.0, CURSOR_SAVE->days_0x00);
     SpriteDraw_8c014f54(
         x + 84.0,
         122.0,
-        -4.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 6 + (save->days_0x00 + 1) % 7);
+        -4.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 6 + (CURSOR_SAVE->days_0x00 + 1) % 7);
 
     cnt1 = 0;
     cnt2 = 0;
     cnt3 = 0;
     for (i = 0; i < 9; i++) {
-        if (save->courses_0x44[i].unlocked_0x00 != 0) {
+        if (CURSOR_SAVE->courses_0x44[i].unlocked_0x00 != 0) {
             SpriteDraw_8c014f54(x, 0.0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x26 + i);
         }
-        switch (save->courses_0x44[i].storyAward_0x03) {
+        switch (CURSOR_SAVE->courses_0x44[i].storyAward_0x03) {
         case AWARD_TIER_GOLD:   cnt3++; break;
         case AWARD_TIER_SILVER: cnt2++; break;
         case AWARD_TIER_BRONZE: cnt1++; break;
         }
     }
 
-    drawNumber_8c018aa2(x + 77.0, 244.0, save->profileUnlockedCount_0x8c);
-    drawNumber_8c018aa2(x + 77.0, 264.0, save->exp_0x90);
+    drawNumber_8c018aa2(x + 77.0, 244.0, CURSOR_SAVE->profileUnlockedCount_0x8c);
+    drawNumber_8c018aa2(x + 77.0, 264.0, CURSOR_SAVE->exp_0x90);
 
     y = 279.0;
     while (y <= 303.0) {
         xoff = 13.0;
-        while (1) {
-            int glyph;
+        do {
             if (cnt3-- != 0) {
-                glyph = 0x23;
+                SpriteDraw_8c014f54(x + xoff, y, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x23);
             } else if (cnt2-- != 0) {
-                glyph = 0x24;
+                SpriteDraw_8c014f54(x + xoff, y, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x24);
             } else if (cnt1-- != 0) {
-                glyph = 0x25;
+                SpriteDraw_8c014f54(x + xoff, y, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x25);
             } else {
                 y = 65536.0;
                 break;
             }
-            SpriteDraw_8c014f54(x + xoff, y, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, glyph);
             xoff += 24.0;
-            if (xoff > 109.0) {
-                break;
-            }
-        }
+        } while (xoff <= 109.0);
         y += 24.0;
     }
 
