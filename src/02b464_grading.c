@@ -579,11 +579,13 @@ STATIC void gradeIntersection_8c02bb1c(void) {
     float speedLimit;
 
     if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0
-        && (var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000) != 0
-        && SignalGetFrame_8c028900(var_runState_8c2285c4.lastSignalId_0x3c & 0xffff) == 0
-        && var_frameSpeed_8c22866c == 0.0f) {
-        adjustPoints_8c02b464(0x13, -80); /* -> INSTR_BLOCK_INTERSECTION */
-        armCooldowns_8c02b578(5);
+        && (var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000) != 0) {
+        if (SignalGetFrame_8c028900(var_runState_8c2285c4.lastSignalId_0x3c & 0xffff) == 0) {
+            if (var_frameSpeed_8c22866c == 0.0f) {
+                adjustPoints_8c02b464(0x13, -80); /* -> INSTR_BLOCK_INTERSECTION */
+                armCooldowns_8c02b578(5);
+            }
+        }
     }
 
     speedLimit = (float)(((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xf00000) >> 20) * 10) * 1000.0f / 108000.0f;
