@@ -137,7 +137,7 @@ STATIC void drawAhead_8c027a88(int entityArg, int lod)
 {
     TrafficEntry *entity = (TrafficEntry *)entityArg;
 
-    njMultiMatrix(0, &entity->base.worldMatrix_0x84);
+    njMultiMatrix(0, &entity->base.worldMatrix_0x084);
 
     if (lod == 0) {
         njCnkSetSimpleLightIntensity(entity->base.simpleLightIntensity_0x0c4[0],
@@ -146,11 +146,11 @@ STATIC void drawAhead_8c027a88(int entityArg, int lod)
                                  entity->base.simpleLightColor_0x0cc[1],
                                  entity->base.simpleLightColor_0x0cc[2]);
         BusDrawUpdateModels_8c027958((BusState *)entity);
-        njSetTexture(entity->base.texlistLarge_0x04);
-        njCnkSimpleDrawObject((NJS_CNK_OBJECT *)entity->base.modelLarge_0x0c);
+        njSetTexture(entity->base.texlistLarge_0x004);
+        njCnkSimpleDrawObject((NJS_CNK_OBJECT *)entity->base.modelLarge_0x00c);
         njControl3D(NJD_CONTROL_3D_MODEL_CLIP | NJD_CONTROL_3D_SHADOW |
                     NJD_CONTROL_3D_TRANS_MODIFIER);
-        njCnkModDrawObject((NJS_CNK_OBJECT *)entity->base.shadowModel_0x14);
+        njCnkModDrawObject((NJS_CNK_OBJECT *)entity->base.shadowModel_0x014);
         njControl3D(NJD_CONTROL_3D_MODEL_CLIP);
     } else if (var_timeOfDay_8c18ad20 == TIME_OF_DAY_NIGHT) {
         njCnkSetSimpleLightIntensity(entity->base.simpleLightIntensity_0x0c4[0],
@@ -158,16 +158,16 @@ STATIC void drawAhead_8c027a88(int entityArg, int lod)
         njCnkSetSimpleLightColor(entity->base.simpleLightColor_0x0cc[0],
                                  entity->base.simpleLightColor_0x0cc[1],
                                  entity->base.simpleLightColor_0x0cc[2]);
-        njSetTexture(entity->base.texlistSmall_0x08);
-        njCnkSimpleDrawObject((NJS_CNK_OBJECT *)entity->base.modelSmall_0x10);
+        njSetTexture(entity->base.texlistSmall_0x008);
+        njCnkSimpleDrawObject((NJS_CNK_OBJECT *)entity->base.modelSmall_0x010);
     } else {
         njCnkSetEasyLightIntensity(entity->base.easyLightIntensity_0x0d8[0],
                                    entity->base.easyLightIntensity_0x0d8[1]);
         njCnkSetEasyLightColor(entity->base.easyLightColor_0x0e0[0],
                                entity->base.easyLightColor_0x0e0[1],
                                entity->base.easyLightColor_0x0e0[2]);
-        njSetTexture(entity->base.texlistSmall_0x08);
-        njCnkEasyDrawObject((NJS_CNK_OBJECT *)entity->base.modelSmall_0x10);
+        njSetTexture(entity->base.texlistSmall_0x008);
+        njCnkEasyDrawObject((NJS_CNK_OBJECT *)entity->base.modelSmall_0x010);
     }
 }
 
@@ -175,7 +175,7 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod)
 {
     TrafficEntry *entity = (TrafficEntry *)entityArg;
 
-    njMultiMatrix(0, &entity->base.worldMatrix_0x84);
+    njMultiMatrix(0, &entity->base.worldMatrix_0x084);
 
     if (lod == 0) {
         njCnkSetSimpleLightIntensity(entity->base.simpleLightIntensity_0x0c4[0],
@@ -184,16 +184,16 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod)
                                  entity->base.simpleLightColor_0x0cc[1],
                                  entity->base.simpleLightColor_0x0cc[2]);
         BusDrawUpdateModels_8c027958((BusState *)entity);
-        njSetTexture(entity->base.texlistLarge_0x04);
-        njCnkSimpleDrawObject((NJS_CNK_OBJECT *)entity->base.modelLarge_0x0c);
+        njSetTexture(entity->base.texlistLarge_0x004);
+        njCnkSimpleDrawObject((NJS_CNK_OBJECT *)entity->base.modelLarge_0x00c);
     } else {
         njCnkSetEasyLightIntensity(entity->base.easyLightIntensity_0x0d8[0],
                                    entity->base.easyLightIntensity_0x0d8[1]);
         njCnkSetEasyLightColor(entity->base.easyLightColor_0x0e0[0],
                                entity->base.easyLightColor_0x0e0[1],
                                entity->base.easyLightColor_0x0e0[2]);
-        njSetTexture(entity->base.texlistSmall_0x08);
-        njCnkEasyDrawObject((NJS_CNK_OBJECT *)entity->base.modelSmall_0x10);
+        njSetTexture(entity->base.texlistSmall_0x008);
+        njCnkEasyDrawObject((NJS_CNK_OBJECT *)entity->base.modelSmall_0x010);
     }
 }
 
@@ -209,8 +209,8 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
     int steerAngle;
 
     /* 0.174 and 0.966 are cos 80 and cos 15 degrees. */
-    dx = bus->posX_0x2fc - v->posX_0xf4;
-    dz = bus->posZ_0x304 - v->posZ_0xfc;
+    dx = bus->posX_0x2fc - v->posX_0x0f4;
+    dz = bus->posZ_0x304 - v->posZ_0x0fc;
     dist = njSqrt(dx * dx + dz * dz);
     if (dist < 200.0f &&
         0.174f <= (dz * bus->moveDeltaZ_0x310 + dx * bus->moveDeltaX_0x308) / (bus->moveDeltaMagnitude_0x314 * dist)) {
@@ -222,8 +222,8 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
         registered = 1;
     }
 
-    dx = v->posX_0xf4 - bus->mirrorWorldOffsetX_0x318;
-    dz = v->posZ_0xfc - bus->mirrorWorldOffsetZ_0x320;
+    dx = v->posX_0x0f4 - bus->mirrorWorldOffsetX_0x318;
+    dz = v->posZ_0x0fc - bus->mirrorWorldOffsetZ_0x320;
     dist = njSqrt(dx * dx + dz * dz);
     if (dist < 50.0f &&
         0.966f < (dz * bus->mirrorDirZ_0x32c + dx * bus->mirrorDirX_0x324) / (bus->mirrorDist_0x330 * dist)) {
@@ -309,7 +309,7 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
                                  v->frontPoint_0x100.y, v->frontPoint_0x100.z);
                 GroundProbeInterpolateHeight_8c020f7e(&v->groundSideA_0x190, (float *)&v->probeSideA_0x118);
                 GroundProbeInterpolateHeight_8c020f7e(&v->groundSideB_0x1a0, (float *)&v->probeSideB_0x124);
-                v->posY_0xf8 = (v->probeSideA_0x118.y + v->probeSideB_0x124.y) / 2.0f;
+                v->posY_0x0f8 = (v->probeSideA_0x118.y + v->probeSideB_0x124.y) / 2.0f;
                 GroundProbeInterpolateHeight_8c020f7e(&v->groundFront_0x1b0, (float *)&v->frontPoint_0x100);
             } else {
                 var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariBus_0x04;
@@ -321,12 +321,12 @@ void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
                                  v->frontPoint_0x100.y, v->frontPoint_0x100.z);
                 GroundProbeInterpolateHeight_8c020f7e(&v->groundSideA_0x190, (float *)&v->probeSideA_0x118);
                 GroundProbeInterpolateHeight_8c020f7e(&v->groundSideB_0x1a0, (float *)&v->probeSideB_0x124);
-                v->posY_0xf8 = (v->probeSideA_0x118.y + v->probeSideB_0x124.y) / 2.0f;
+                v->posY_0x0f8 = (v->probeSideA_0x118.y + v->probeSideB_0x124.y) / 2.0f;
                 GroundProbeInterpolateHeight_8c020f7e(&v->groundFront_0x1b0, (float *)&v->frontPoint_0x100);
                 var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariCpu_0x18;
             }
 
-            VehicleModelPlace_8c020594(&v->worldMatrix_0x84, (BusState *)v);
+            VehicleModelPlace_8c020594(&v->worldMatrix_0x084, (BusState *)v);
             e->groundAligned_0x494 = 1;
             return;
         }

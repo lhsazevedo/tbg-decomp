@@ -173,7 +173,7 @@ TrafficEntry *BusCollisionFindHit_8c02e2dc(void)
             entry = (TrafficEntry *)cursor->state;
 
             if (entry->busDistance_0x490 < 12.0f) {
-                njCalcPoints(&entry->base.worldMatrix_0x84,
+                njCalcPoints(&entry->base.worldMatrix_0x084,
                              init_variantBoxes_8c04c940[entry->variantIndex_0x2e0],
                              (NJS_POINT3 *)&var_collisionCandidateBox_8c2289d8, 8);
 
@@ -206,7 +206,7 @@ NM_STATIC BusState *findNextHit_8c02e35a(void)
             entry = (TrafficEntry *)cursor->state;
 
             if (entry->busDistance_0x490 < 12.0f) {
-                njCalcPoints(&entry->base.worldMatrix_0x84,
+                njCalcPoints(&entry->base.worldMatrix_0x084,
                              init_variantBoxes_8c04c940[entry->variantIndex_0x2e0],
                              (NJS_POINT3 *)&var_collisionCandidateBox_8c2289d8, 8);
 

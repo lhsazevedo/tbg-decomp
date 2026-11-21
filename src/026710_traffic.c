@@ -179,8 +179,8 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     v->blinker_0x080 = 0;
 
     if (var_timeOfDay_8c18ad20 != TIME_OF_DAY_NIGHT || *e->scriptBase_0x2f8 != 10 ||
-        !(junction = AttrQueryFindConvexPolygon_8c02e51c(&e->junction_0x404, v->posX_0xf4,
-                                                         v->posY_0xf8, v->posZ_0xfc)) ||
+        !(junction = AttrQueryFindConvexPolygon_8c02e51c(&e->junction_0x404, v->posX_0x0f4,
+                                                         v->posY_0x0f8, v->posZ_0x0fc)) ||
         *++junction == 0) {
         v->easyLightIntensity_0x0d8[0] = var_sceneParams_8c18ad24->rec0_0x0c[2][0];
         v->easyLightIntensity_0x0d8[1] = var_sceneParams_8c18ad24->rec0_0x0c[2][1];
@@ -201,12 +201,12 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     }
 
     if (*e->scriptBase_0x2f8 != 10) {
-        v->posX_0xf4 = seg->x_0x04 + (dist - 2.0f) * seg->dirX_0x0c + e->originJitterX_0x2ec;
-        v->posZ_0xfc = seg->z_0x08 + (dist - 2.0f) * seg->dirZ_0x10 + e->originJitterZ_0x2f0;
+        v->posX_0x0f4 = seg->x_0x04 + (dist - 2.0f) * seg->dirX_0x0c + e->originJitterX_0x2ec;
+        v->posZ_0x0fc = seg->z_0x08 + (dist - 2.0f) * seg->dirZ_0x10 + e->originJitterZ_0x2f0;
     }
 
-    GroundQueryFindPolygon_8c020914(&ground, v->posX_0xf4, 0.0f, v->posZ_0xfc);
-    GroundProbeInterpolateHeight_8c020f7e(&ground, &v->posX_0xf4);
+    GroundQueryFindPolygon_8c020914(&ground, v->posX_0x0f4, 0.0f, v->posZ_0x0fc);
+    GroundProbeInterpolateHeight_8c020f7e(&ground, &v->posX_0x0f4);
 
     dims = init_variantDims_8c0460c8[variantIdx];
     v->width_0x23c = dims[0];
@@ -227,11 +227,11 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
         v->headingDirX_0x274 = njSin(v->heading_0x250);
     }
 
-    v->frontPoint_0x100.x = v->posX_0xf4 - v->width_0x23c * v->headingDirX_0x274;
-    v->frontPoint_0x100.z = v->posZ_0xfc - v->width_0x23c * v->headingDirZ_0x278;
-    v->frontPoint_0x100.y = v->posY_0xf8;
-    v->probeSideA_0x118.y = v->posY_0xf8;
-    v->probeSideB_0x124.y = v->posY_0xf8;
+    v->frontPoint_0x100.x = v->posX_0x0f4 - v->width_0x23c * v->headingDirX_0x274;
+    v->frontPoint_0x100.z = v->posZ_0x0fc - v->width_0x23c * v->headingDirZ_0x278;
+    v->frontPoint_0x100.y = v->posY_0x0f8;
+    v->probeSideA_0x118.y = v->posY_0x0f8;
+    v->probeSideB_0x124.y = v->posY_0x0f8;
     v->groundSideA_0x190.vertexIds_0x08 = 0;
     v->groundSideA_0x190.count_0x0c = 0;
     v->groundSideB_0x1a0.vertexIds_0x08 = 0;
@@ -284,8 +284,8 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
 void TrafficUpdateHeading_8c026bc4(TrafficEntry *entry)
 {
     TrafficEntry *e = entry;
-    float dx = e->base.frontPoint_0x100.x - e->base.posX_0xf4;
-    float dz = e->base.frontPoint_0x100.z - e->base.posZ_0xfc;
+    float dx = e->base.frontPoint_0x100.x - e->base.posX_0x0f4;
+    float dz = e->base.frontPoint_0x100.z - e->base.posZ_0x0fc;
     float dist = njSqrt(dx * dx + dz * dz);
     float dirX, dirZ;
     float halfDx, halfDz;
@@ -294,17 +294,17 @@ void TrafficUpdateHeading_8c026bc4(TrafficEntry *entry)
     e->base.headingDirX_0x274 = dirX = dx / dist;
     e->base.headingDirZ_0x278 = dirZ = dz / dist;
 
-    e->base.frontPoint_0x100.x = dirX * e->base.width_0x23c + e->base.posX_0xf4;
-    e->base.frontPoint_0x100.z = dirZ * e->base.width_0x23c + e->base.posZ_0xfc;
-    e->base.rearPoint_0x10c.x = dirX * e->base.length_0x240 + e->base.posX_0xf4;
-    e->base.rearPoint_0x10c.z = dirZ * e->base.length_0x240 + e->base.posZ_0xfc;
+    e->base.frontPoint_0x100.x = dirX * e->base.width_0x23c + e->base.posX_0x0f4;
+    e->base.frontPoint_0x100.z = dirZ * e->base.width_0x23c + e->base.posZ_0x0fc;
+    e->base.rearPoint_0x10c.x = dirX * e->base.length_0x240 + e->base.posX_0x0f4;
+    e->base.rearPoint_0x10c.z = dirZ * e->base.length_0x240 + e->base.posZ_0x0fc;
 
     halfDz = e->base.halfHeight_0x248 * dirZ;
     halfDx = e->base.halfHeight_0x248 * dirX;
-    e->base.probeSideA_0x118.x = e->base.posX_0xf4 - halfDz;
-    e->base.probeSideA_0x118.z = e->base.posZ_0xfc + halfDx;
-    e->base.probeSideB_0x124.x = e->base.posX_0xf4 + halfDz;
-    e->base.probeSideB_0x124.z = e->base.posZ_0xfc - halfDx;
+    e->base.probeSideA_0x118.x = e->base.posX_0x0f4 - halfDz;
+    e->base.probeSideA_0x118.z = e->base.posZ_0x0fc + halfDx;
+    e->base.probeSideB_0x124.x = e->base.posX_0x0f4 + halfDz;
+    e->base.probeSideB_0x124.z = e->base.posZ_0x0fc - halfDx;
 
     angle = (int)((acosf(dirZ) * 65536.0) / 6.283184);
     if (dirX < 0.0f) {
@@ -344,14 +344,14 @@ Sint32 TrafficAdvanceOnPath_8c026ca2(TrafficEntry *entry)
     segX = e->base.pathPointX_0x0ec = dist * seg->dirX_0x0c + seg->x_0x04 + e->originJitterX_0x2ec;
     segY = e->base.pathPointZ_0x0f0 = dist * seg->dirZ_0x10 + seg->z_0x08 + e->originJitterZ_0x2f0;
 
-    dx = e->base.posX_0xf4 - segX;
-    dy = e->base.posZ_0xfc - segY;
+    dx = e->base.posX_0x0f4 - segX;
+    dy = e->base.posZ_0x0fc - segY;
     len = njSqrt(dx * dx + dy * dy);
     dx /= len;
     dy /= len;
 
-    e->base.posX_0xf4 = e->base.projectDistance_0x2c4 * dx + segX;
-    e->base.posZ_0xfc = e->base.projectDistance_0x2c4 * dy + segY;
+    e->base.posX_0x0f4 = e->base.projectDistance_0x2c4 * dx + segX;
+    e->base.posZ_0x0fc = e->base.projectDistance_0x2c4 * dy + segY;
 
     angle = (Sint32)((acosf(dy) * 65536.0) / 6.283184);
     if (dx <= 0.0f) {
@@ -439,8 +439,8 @@ float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *oth
                 }
             }
         } else {
-            dx = o->frontPoint_0x100.x - o->posX_0xf4;
-            dz = o->frontPoint_0x100.z - o->posZ_0xfc;
+            dx = o->frontPoint_0x100.x - o->posX_0x0f4;
+            dz = o->frontPoint_0x100.z - o->posZ_0x0fc;
             dot = dx * (o->frontPoint_0x100.x - var_busState_8c1bb9d0.posX_0x0f4) +
                   dz * (o->frontPoint_0x100.z - var_busState_8c1bb9d0.posZ_0x0fc);
             if (dot < 0.0f) {
@@ -589,8 +589,8 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
             break;
         case 10:
             ip++;
-            v->posX_0xf4 = (float)*ip++ / 10.0f;
-            v->posZ_0xfc = (float)*ip++ / 10.0f;
+            v->posX_0x0f4 = (float)*ip++ / 10.0f;
+            v->posZ_0x0fc = (float)*ip++ / 10.0f;
             v->heading_0x250 = *ip;
             v->headingAlt_0x254 = v->heading_0x250 + 0x8000;
             initEntryState_8c026748(e, &ip);
@@ -674,11 +674,11 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     e->scriptBase_0x2f8 = script;
     e->scriptCursor_0x2fc = script;
 
-    e->base.texlistLarge_0x04 = var_routeModelSlots_8c1bbddc[typeCode].texlist_0x08;
-    e->base.modelLarge_0x0c = var_routeModelSlots_8c1bbddc[typeCode].nj_0x0c;
-    e->base.texlistSmall_0x08 = var_routeModelSlots_8c1bbddc[typeCode + 1].texlist_0x08;
-    e->base.modelSmall_0x10 = var_routeModelSlots_8c1bbddc[typeCode + 1].nj_0x0c;
-    e->base.shadowModel_0x14 = var_trafficModels_8c1bc3f4[init_variantBodyType_8c04622c[e->variantIndex_0x2e0]].njDest;
+    e->base.texlistLarge_0x004 = var_routeModelSlots_8c1bbddc[typeCode].texlist_0x08;
+    e->base.modelLarge_0x00c = var_routeModelSlots_8c1bbddc[typeCode].nj_0x0c;
+    e->base.texlistSmall_0x008 = var_routeModelSlots_8c1bbddc[typeCode + 1].texlist_0x08;
+    e->base.modelSmall_0x010 = var_routeModelSlots_8c1bbddc[typeCode + 1].nj_0x0c;
+    e->base.shadowModel_0x014 = var_trafficModels_8c1bc3f4[init_variantBodyType_8c04622c[e->variantIndex_0x2e0]].njDest;
 
     VehiclePartsBind_8c02786c(e, typeCode);
     TrafficRunEntryScript_8c027012(e);

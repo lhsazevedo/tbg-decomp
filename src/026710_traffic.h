@@ -33,11 +33,11 @@ typedef struct {
  * layout up to 0x2e0 and is passed to code that only reads this part. */
 typedef struct {
     Uint32 typeCode_0x000;
-    NJS_TEXLIST *texlistLarge_0x04;
-    NJS_TEXLIST *texlistSmall_0x08;
-    NJS_OBJECT *modelLarge_0x0c;
-    void *modelSmall_0x10;
-    void *shadowModel_0x14;
+    NJS_TEXLIST *texlistLarge_0x004;
+    NJS_TEXLIST *texlistSmall_0x008;
+    NJS_OBJECT *modelLarge_0x00c;
+    void *modelSmall_0x010;
+    void *shadowModel_0x014;
     NJS_OBJECT *bodyNode_0x018;
     NJS_OBJECT *frontWheelA_0x01c;
     NJS_OBJECT *frontWheelB_0x020;
@@ -65,16 +65,16 @@ typedef struct {
     Uint32 pitchAngle_0x078;
     Uint32 rollAngle_0x07c;
     Uint32 blinker_0x080;
-    NJS_MATRIX worldMatrix_0x84;
+    NJS_MATRIX worldMatrix_0x084;
     float simpleLightIntensity_0x0c4[2];
     float simpleLightColor_0x0cc[3];
     float easyLightIntensity_0x0d8[2];
     float easyLightColor_0x0e0[3];
     float pathPointX_0x0ec;
     float pathPointZ_0x0f0;
-    float posX_0xf4;
-    float posY_0xf8;
-    float posZ_0xfc;
+    float posX_0x0f4;
+    float posY_0x0f8;
+    float posZ_0x0fc;
     NJS_POINT3 frontPoint_0x100;
     NJS_POINT3 rearPoint_0x10c;
     NJS_POINT3 probeSideA_0x118;

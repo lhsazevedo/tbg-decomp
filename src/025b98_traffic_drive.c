@@ -37,7 +37,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 
         if (speed != 0.0f) {
             void *hit = v->junctionQueryFn_0x2cc(
-                &e->junction_0x404, v->posX_0xf4, v->posY_0xf8, v->posZ_0xfc);
+                &e->junction_0x404, v->posX_0x0f4, v->posY_0x0f8, v->posZ_0x0fc);
             if (hit != NULL) {
                 signalId = *(Sint32 *)hit;
                 v->lightFadeTrigger_0x2dc = *((Sint32 *)hit + 1);
@@ -67,7 +67,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                     &ahead->base.rearPoint_0x10c, (PointXZ *)&v->pathPointX_0x0ec);
                 if (ahead == (TrafficEntry *)var_playerBus_8c1bbd9c) {
                     float busDist = GeomDistanceXZ_8c02081c(
-                        (NJS_POINT3 *)&ahead->base.posX_0xf4, (PointXZ *)&v->pathPointX_0x0ec);
+                        (NJS_POINT3 *)&ahead->base.posX_0x0f4, (PointXZ *)&v->pathPointX_0x0ec);
                     if (busDist < brakeDist) {
                         brakeDist = busDist;
                     }
@@ -83,9 +83,9 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                     {
                         void *junction = AttrQueryFindConvexPolygon_8c02e51c(
                             &e->junction2_0x500,
-                            ahead->base.posX_0xf4,
-                            ahead->base.posY_0xf8,
-                            ahead->base.posZ_0xfc);
+                            ahead->base.posX_0x0f4,
+                            ahead->base.posY_0x0f8,
+                            ahead->base.posZ_0x0fc);
                         if (junction != NULL &&
                             (*(Uint32 *)((Uint8 *)junction + 0xc) & 0xf000000) == 0) {
                             e->atGroundJunction_0x50c = 1;
@@ -333,13 +333,13 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
             e->lookaheadCacheLen_0x4ec -= speed;
 
             if (v->driveState_0x2b4 == 2) {
-                float pathDot = VecXZDot_8c0207d4((NJS_POINT3 *)&v->posX_0xf4,
+                float pathDot = VecXZDot_8c0207d4((NJS_POINT3 *)&v->posX_0x0f4,
                                                  &v->frontPoint_0x100,
                                                  (PointXZ *)&v->pathPointX_0x0ec);
                 if (pathDot < 0.0f) {
                     if (v->projectDistance_0x2c4 <= 2.0f) {
                         v->projectDistance_0x2c4 = GeomDistanceXZ_8c02081c(
-                            (NJS_POINT3 *)&v->posX_0xf4, (PointXZ *)&v->pathPointX_0x0ec);
+                            (NJS_POINT3 *)&v->posX_0x0f4, (PointXZ *)&v->pathPointX_0x0ec);
                         if (v->projectDistance_0x2c4 >= 2.0f) {
                             v->projectDistance_0x2c4 = 2.0f;
                             v->driveState_0x2b4 = 0;
@@ -384,8 +384,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         } else {
             float dx = speed * v->dirX_0x29c;
             float dz = speed * v->dirZ_0x2a0;
-            v->posX_0xf4 += dx;
-            v->posZ_0xfc += dz;
+            v->posX_0x0f4 += dx;
+            v->posZ_0x0fc += dz;
             v->frontPoint_0x100.x += dx;
             v->frontPoint_0x100.z += dz;
             speed -= 0.1f;
@@ -394,7 +394,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         if (speed <= 0.0f) {
             v->driveState_0x2b4 = 2;
             v->projectDistance_0x2c4 = GeomDistanceXZ_8c02081c(
-                (NJS_POINT3 *)&v->posX_0xf4, (PointXZ *)&v->pathPointX_0x0ec);
+                (NJS_POINT3 *)&v->posX_0x0f4, (PointXZ *)&v->pathPointX_0x0ec);
             speed = 0.0f;
             v->groundSideA_0x190.count_0x0c = 0;
             v->groundSideB_0x1a0.count_0x0c = 0;
@@ -443,8 +443,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         v->speed_0x27c = speed;
 
         {
-            float dz = var_busState_8c1bb9d0.posZ_0x0fc - v->posZ_0xfc;
-            float dx = var_busState_8c1bb9d0.posX_0x0f4 - v->posX_0xf4;
+            float dz = var_busState_8c1bb9d0.posZ_0x0fc - v->posZ_0x0fc;
+            float dx = var_busState_8c1bb9d0.posX_0x0f4 - v->posX_0x0f4;
             e->busDistance_0x490 = njSqrt(dx * dx + dz * dz);
         }
 
@@ -475,16 +475,16 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
             speed += 0.1f;
             dx = speed * v->dirX_0x29c;
             dz = speed * v->dirZ_0x2a0;
-            v->posX_0xf4 -= dx;
-            v->posZ_0xfc -= dz;
+            v->posX_0x0f4 -= dx;
+            v->posZ_0x0fc -= dz;
             v->frontPoint_0x100.x -= dx;
             v->frontPoint_0x100.z -= dz;
             speed = 0.0f;
         } else {
             dx = speed * v->dirX_0x29c;
             dz = speed * v->dirZ_0x2a0;
-            v->posX_0xf4 += dx;
-            v->posZ_0xfc += dz;
+            v->posX_0x0f4 += dx;
+            v->posZ_0x0fc += dz;
             v->frontPoint_0x100.x += dx;
             v->frontPoint_0x100.z += dz;
             speed -= 0.1f;
@@ -501,8 +501,8 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
         TrafficUpdateHeading_8c026bc4(e);
     }
 
-    dz = var_busState_8c1bb9d0.posZ_0x0fc - v->posZ_0xfc;
-    dx = var_busState_8c1bb9d0.posX_0x0f4 - v->posX_0xf4;
+    dz = var_busState_8c1bb9d0.posZ_0x0fc - v->posZ_0x0fc;
+    dx = var_busState_8c1bb9d0.posX_0x0f4 - v->posX_0x0f4;
     dist = njSqrt(dx * dx + dz * dz);
     e->busDistance_0x490 = dist;
 

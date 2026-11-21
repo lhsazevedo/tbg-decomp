@@ -14,8 +14,8 @@ if (!function_exists('fdec')) {
 /*
  * drawAhead_8c027a88(TrafficEntry *entity, int lod): the forward-cone draw
  * callback BusDrawPlaceEntity_8c027c3c registers. lod == 0 draws the detailed
- * model, refreshes the entity's model nodes, and lays shadowModel_0x14 over it
- * as a modifier volume; lod != 0 draws modelSmall_0x10 only, with simple light
+ * model, refreshes the entity's model nodes, and lays shadowModel_0x014 over it
+ * as a modifier volume; lod != 0 draws modelSmall_0x010 only, with simple light
  * at night and easy light otherwise.
  */
 return new class extends TestCase {

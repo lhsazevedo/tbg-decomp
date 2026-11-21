@@ -16,7 +16,7 @@ void VehiclePartsBind_8c02786c(TrafficEntry *entry, Uint32 typeCode)
 
     entry->base.typeCode_0x000 = typeCode;
 
-    entry->base.bodyNode_0x018 = entry->base.modelLarge_0x0c->child;
+    entry->base.bodyNode_0x018 = entry->base.modelLarge_0x00c->child;
     entry->base.bodyNode_0x018->evalflags &= ~NJD_EVAL_UNIT_ANG;
 
     entry->base.frontWheelA_0x01c = entry->base.bodyNode_0x018->sibling;
@@ -33,7 +33,7 @@ void VehiclePartsBind_8c02786c(TrafficEntry *entry, Uint32 typeCode)
         entry->base.rearWheelB_0x028->evalflags &= ~NJD_EVAL_UNIT_ANG;
     }
 
-    node = entry->base.modelLarge_0x0c->child->child;
+    node = entry->base.modelLarge_0x00c->child->child;
     entry->base.blinkerLights_0x02c[0] = node;
 
     node = node->sibling;

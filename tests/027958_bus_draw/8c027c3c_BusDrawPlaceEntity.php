@@ -61,15 +61,15 @@ return new class extends TestCase {
     }
 
     /** Allocates an entity far from both the near and far cone references
-     * (posX_0xf4 = 1000), with the ground-realign block fully skipped
+     * (posX_0x0f4 = 1000), with the ground-realign block fully skipped
      * (field_0x2c8 unrelated, busDistance_0x490 already close). */
     private function makeIdleEntity(): int
     {
         $entity = $this->alloc(0x514);
         $this->doNotRandomizeMemory();
 
-        $this->initUint32($entity + 0xf4, fdec(1000.0)); // posX_0xf4
-        $this->initUint32($entity + 0xfc, fdec(0.0));    // posZ_0xfc
+        $this->initUint32($entity + 0xf4, fdec(1000.0)); // posX_0x0f4
+        $this->initUint32($entity + 0xfc, fdec(0.0));    // posZ_0x0fc
         $this->initUint32($entity + 0x2c8, 0);            // field_0x2c8 (probe fn)
         $this->initUint32($entity + 0x490, fdec(100.0));  // busDistance_0x490 (>= 85.333336)
 
@@ -274,7 +274,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($probeA, $entity + 0x118);
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($probeB, $entity + 0x124);
-        $this->shouldWriteLong($entity + 0xf8, fdec((2.0 + 5.0) / 2.0)); // posY_0xf8
+        $this->shouldWriteLong($entity + 0xf8, fdec((2.0 + 5.0) / 2.0)); // posY_0x0f8
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')->with($probeC, $entity + 0x100);
 
         $this->shouldCall('_VehicleModelPlace_8c020594')->with($entity + 0x84, $entity);

@@ -412,8 +412,8 @@ STATIC void handleBump_8c02b6d4(void) {
 
     var_hitVehicle_8c228668 = var_hitCandidate_8c228664;
     var_bumpSpeed_8c228670 = var_hitVehicle_8c228668->base.speed_0x27c;
-    dx = var_hitVehicle_8c228668->base.posX_0xf4 - var_playerBus_8c1bbd9c->posX_0x0f4;
-    dz = var_hitVehicle_8c228668->base.posZ_0xfc - var_playerBus_8c1bbd9c->posZ_0x0fc;
+    dx = var_hitVehicle_8c228668->base.posX_0x0f4 - var_playerBus_8c1bbd9c->posX_0x0f4;
+    dz = var_hitVehicle_8c228668->base.posZ_0x0fc - var_playerBus_8c1bbd9c->posZ_0x0fc;
     dist = njSqrt(dx * dx + dz * dz);
 
     if (var_hitCandidate_8c228664->isParked_0x2e4 == 0) {
