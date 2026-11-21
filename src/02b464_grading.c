@@ -743,15 +743,17 @@ STATIC void gradeFrame_8c02bcd8(void) {
         VibStart_8c010f7a(3);
     }
 
-    if (var_driveMode_8c1bb8c8 == 0 && var_busState_8c1bb9d0.driveState_0x2b4 == 1) {
-        float t = var_busState_8c1bb9d0.speed_0x27c * (float)var_busState_8c1bb9d0.ang_0x258;
-        if (t < -2000.0f || t > 2000.0f) {
-            if (--var_runState_8c2285c4.swerveCountdown_0x98 < 0) {
-                adjustPoints_8c02b464(0x19, -5); /* -> INSTR_SWERVING */
-                var_runState_8c2285c4.swerveCountdown_0x98 = 0x3c;
+    if (var_driveMode_8c1bb8c8 == 0) {
+        if (var_busState_8c1bb9d0.driveState_0x2b4 == 1) {
+            float t = var_busState_8c1bb9d0.speed_0x27c * (float)var_busState_8c1bb9d0.ang_0x258;
+            if (t < -2000.0f || t > 2000.0f) {
+                if (--var_runState_8c2285c4.swerveCountdown_0x98 < 0) {
+                    adjustPoints_8c02b464(0x19, -5); /* -> INSTR_SWERVING */
+                    var_runState_8c2285c4.swerveCountdown_0x98 = 0x3c;
+                }
+            } else {
+                var_runState_8c2285c4.swerveCountdown_0x98 = 0;
             }
-        } else {
-            var_runState_8c2285c4.swerveCountdown_0x98 = 0;
         }
     }
 
