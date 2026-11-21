@@ -6,7 +6,7 @@
 #include "026710_traffic.h" /* TrafficEntry */
 #include "02e2dc_bus_collision.h"
 #include "1ba1c8_globals.h"
-#include "includes.h" /* STATIC */
+#include "includes.h" /* STATIC, NM_STATIC */
 #include "serial_debug.h"
 #include "02e400_collision.h"
 
@@ -162,7 +162,7 @@ TrafficEntry *BusCollisionFindHit_8c02e2dc(void)
     TrafficEntry *entry;
 
     njCalcPoints(&var_busState_8c1bb9d0.worldMatrix_0x084, init_busBox_8c04c820,
-                 var_collisionSelfBox_8c228978.v, 8);
+                 (NJS_POINT3 *)&var_collisionSelfBox_8c228978, 8);
 
     var_collisionScanCursor_8c228974 = var_tasks_8c1bac28;
 
@@ -175,10 +175,10 @@ TrafficEntry *BusCollisionFindHit_8c02e2dc(void)
             if (entry->busDistance_0x490 < 12.0f) {
                 njCalcPoints(&entry->worldMatrix_0x84,
                              init_variantBoxes_8c04c940[entry->variantIndex_0x2e0],
-                             var_collisionCandidateBox_8c2289d8.v, 8);
+                             (NJS_POINT3 *)&var_collisionCandidateBox_8c2289d8, 8);
 
-                if (GeomQuadOverlap_8c020842(var_collisionSelfBox_8c228978.v,
-                                             var_collisionCandidateBox_8c2289d8.v)) {
+                if (GeomQuadOverlap_8c020842((NJS_POINT3 *)&var_collisionSelfBox_8c228978,
+                                             (NJS_POINT3 *)&var_collisionCandidateBox_8c2289d8)) {
                     return entry;
                 }
             }
@@ -192,7 +192,7 @@ TrafficEntry *BusCollisionFindHit_8c02e2dc(void)
 
 /* Unused. Resumes BusCollisionFindHit_8c02e2dc's scan past its last hit,
  * reusing the bus box it left behind. */
-STATIC BusState *findNextHit_8c02e35a(void)
+NM_STATIC BusState *findNextHit_8c02e35a(void)
 {
     Task *cursor;
     TrafficEntry *entry;
@@ -208,10 +208,10 @@ STATIC BusState *findNextHit_8c02e35a(void)
             if (entry->busDistance_0x490 < 12.0f) {
                 njCalcPoints(&entry->worldMatrix_0x84,
                              init_variantBoxes_8c04c940[entry->variantIndex_0x2e0],
-                             var_collisionCandidateBox_8c2289d8.v, 8);
+                             (NJS_POINT3 *)&var_collisionCandidateBox_8c2289d8, 8);
 
-                if (GeomQuadOverlap_8c020842(var_collisionSelfBox_8c228978.v,
-                                             var_collisionCandidateBox_8c2289d8.v)) {
+                if (GeomQuadOverlap_8c020842((NJS_POINT3 *)&var_collisionSelfBox_8c228978,
+                                             (NJS_POINT3 *)&var_collisionCandidateBox_8c2289d8)) {
                     return (BusState *)entry;
                 }
             }
