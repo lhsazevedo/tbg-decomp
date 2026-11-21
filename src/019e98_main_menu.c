@@ -119,20 +119,18 @@ STATIC void mainMenuTask_8c019e98(Task *task) {
         case MAIN_MENU_STATE_ANIMATING_RIGHT: {
             if ((var_menuState_8c1bc7a8.timer_0x68 & 3) == 0) {
                 var_menuState_8c1bc7a8.field_0x5c++;
-                var_menuState_8c1bc7a8.counter_0x64++;
+                goto step;
             }
-            var_menuState_8c1bc7a8.timer_0x68++;
-            if (var_menuState_8c1bc7a8.counter_0x64 >= 2) {
-                CHANGE_STATE(MAIN_MENU_STATE_IDLE);
-            }
-            break;
+            goto tick;
         }
 
         case MAIN_MENU_STATE_ANIMATING_LEFT: {
             if ((var_menuState_8c1bc7a8.timer_0x68 & 3) == 0) {
                 var_menuState_8c1bc7a8.field_0x5c--;
+            step:
                 var_menuState_8c1bc7a8.counter_0x64++;
             }
+        tick:
             var_menuState_8c1bc7a8.timer_0x68++;
             if (var_menuState_8c1bc7a8.counter_0x64 >= 2) {
                 CHANGE_STATE(MAIN_MENU_STATE_IDLE);
@@ -141,7 +139,7 @@ STATIC void mainMenuTask_8c019e98(Task *task) {
         }
 
         case MAIN_MENU_STATE_SELECTED: {
-            if (var_isFading_8c226568) {
+            if (var_isFading_8c226568 != 0) {
                 break;
             }
 
