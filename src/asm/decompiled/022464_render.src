@@ -28,6 +28,9 @@
           .IMPORT     _TaskInstall_8c014ae8
           .IMPORT     _njSetBackColor
           .EXPORT     _RenderResetQueues_8c02239c
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _queueObjectDraw_8c0223b2
+          .AENDI
           .EXPORT     _RenderQueueDraw_8c0223ea
           .EXPORT     _RenderQueueDraw2_8c022420
           .AIFDEF UNIT_TESTING
@@ -109,6 +112,7 @@ LAB_8c0223a6:
           BF          LAB_8c0223a6
           RTS
           NOP
+_queueObjectDraw_8c0223b2:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       LP_GEN_14297+4,R3

@@ -535,6 +535,7 @@ return [
         [
             "tests" => [
                 "tests/022464_render/8c02239c_RenderResetQueues.php",
+                "tests/022464_render/8c0223b2_queueObjectDraw.php",
                 "tests/022464_render/8c0223ea_RenderQueueDraw.php",
                 "tests/022464_render/8c022420_RenderQueueDraw2.php",
                 "tests/022464_render/8c022464_drawLayer_type0.php",
