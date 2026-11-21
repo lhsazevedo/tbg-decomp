@@ -201,8 +201,8 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     }
 
     if (*e->scriptBase_0x2f8 != 10) {
-        v->posX_0xf4 = (dist - 2.0f) * seg->dirX_0x0c + seg->x_0x04 + e->originJitterX_0x2ec;
-        v->posZ_0xfc = (dist - 2.0f) * seg->dirZ_0x10 + seg->z_0x08 + e->originJitterZ_0x2f0;
+        v->posX_0xf4 = seg->x_0x04 + (dist - 2.0f) * seg->dirX_0x0c + e->originJitterX_0x2ec;
+        v->posZ_0xfc = seg->z_0x08 + (dist - 2.0f) * seg->dirZ_0x10 + e->originJitterZ_0x2f0;
     }
 
     GroundQueryFindPolygon_8c020914(&ground, v->posX_0xf4, 0.0f, v->posZ_0xfc);
