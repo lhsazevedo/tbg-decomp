@@ -158,9 +158,9 @@ void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float looka
             }
 
             candidate = (TrafficEntry *)var_collisionScanCursor_8c228974->state;
-            if (NEAR_XZ(candidate->rearPointX_0x10c, candidate->rearPointZ_0x114,
+            if (NEAR_XZ(candidate->base.rearPointX_0x10c, candidate->base.rearPointZ_0x114,
                         px, pz, 2.5f) ||
-                NEAR_XZ(candidate->posX_0xf4, candidate->posZ_0xfc, px, pz, 2.5f)) {
+                NEAR_XZ(candidate->base.posX_0xf4, candidate->base.posZ_0xfc, px, pz, 2.5f)) {
                 return candidate;
             }
         }

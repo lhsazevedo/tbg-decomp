@@ -367,10 +367,10 @@ STATIC void knockBackPlayer_8c02b5d0(void) {
     BusDriveEnterKnockback_8c023bce();
 
     var_playerBus_8c1bbd9c->speed_0x27c = var_bumpSpeed_8c228670 + 0.3f;
-    var_playerBus_8c1bbd9c->dir_x_0x29c = -var_hitVehicle_8c228668->dirX_0x29c;
-    var_playerBus_8c1bbd9c->dir_z_0x2a0 = -var_hitVehicle_8c228668->dirZ_0x2a0;
-    var_playerBus_8c1bbd9c->dir_x2_0x2ac = -var_hitVehicle_8c228668->dirX_0x29c;
-    var_playerBus_8c1bbd9c->dir_z2_0x2b0 = -var_hitVehicle_8c228668->dirZ_0x2a0;
+    var_playerBus_8c1bbd9c->dir_x_0x29c = -var_hitVehicle_8c228668->base.dirX_0x29c;
+    var_playerBus_8c1bbd9c->dir_z_0x2a0 = -var_hitVehicle_8c228668->base.dirZ_0x2a0;
+    var_playerBus_8c1bbd9c->dir_x2_0x2ac = -var_hitVehicle_8c228668->base.dirX_0x29c;
+    var_playerBus_8c1bbd9c->dir_z2_0x2b0 = -var_hitVehicle_8c228668->base.dirZ_0x2a0;
 
     if (var_frameSpeed_8c22866c < 0.1388889f) {
         VibStart_8c010f7a(4);
@@ -413,24 +413,24 @@ STATIC void handleBump_8c02b6d4(void) {
     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x13, 0);
 
     var_hitVehicle_8c228668 = var_hitCandidate_8c228664;
-    var_bumpSpeed_8c228670 = var_hitVehicle_8c228668->speed_0x27c;
-    dx = var_hitVehicle_8c228668->posX_0xf4 - var_playerBus_8c1bbd9c->posX_0x0f4;
-    dz = var_hitVehicle_8c228668->posZ_0xfc - var_playerBus_8c1bbd9c->posZ_0x0fc;
+    var_bumpSpeed_8c228670 = var_hitVehicle_8c228668->base.speed_0x27c;
+    dx = var_hitVehicle_8c228668->base.posX_0xf4 - var_playerBus_8c1bbd9c->posX_0x0f4;
+    dz = var_hitVehicle_8c228668->base.posZ_0xfc - var_playerBus_8c1bbd9c->posZ_0x0fc;
     dist = njSqrt(dx * dx + dz * dz);
 
     if (var_hitCandidate_8c228664->isParked_0x2e4 == 0) {
-        var_hitVehicle_8c228668->driveState_0x2b4 = 1;
-        var_hitVehicle_8c228668->speed_0x27c = var_frameSpeed_8c22866c + 0.3f;
-        var_hitVehicle_8c228668->dirX_0x29c = dx / dist;
-        var_hitVehicle_8c228668->dirZ_0x2a0 = dz / dist;
-        var_hitVehicle_8c228668->groundProbe_0x190[0].count_0x0c = 0;
-        var_hitVehicle_8c228668->groundProbe_0x190[1].count_0x0c = 0;
-        var_hitVehicle_8c228668->groundProbe_0x190[2].count_0x0c = 0;
+        var_hitVehicle_8c228668->base.driveState_0x2b4 = 1;
+        var_hitVehicle_8c228668->base.speed_0x27c = var_frameSpeed_8c22866c + 0.3f;
+        var_hitVehicle_8c228668->base.dirX_0x29c = dx / dist;
+        var_hitVehicle_8c228668->base.dirZ_0x2a0 = dz / dist;
+        var_hitVehicle_8c228668->base.groundProbe_0x190[0].count_0x0c = 0;
+        var_hitVehicle_8c228668->base.groundProbe_0x190[1].count_0x0c = 0;
+        var_hitVehicle_8c228668->base.groundProbe_0x190[2].count_0x0c = 0;
     } else {
-        var_hitVehicle_8c228668->driveState_0x2b4 = 1;
-        var_hitVehicle_8c228668->speed_0x27c = var_frameSpeed_8c22866c + 0.3f;
-        var_hitVehicle_8c228668->dirX_0x29c = dx / dist;
-        var_hitVehicle_8c228668->dirZ_0x2a0 = dz / dist;
+        var_hitVehicle_8c228668->base.driveState_0x2b4 = 1;
+        var_hitVehicle_8c228668->base.speed_0x27c = var_frameSpeed_8c22866c + 0.3f;
+        var_hitVehicle_8c228668->base.dirX_0x29c = dx / dist;
+        var_hitVehicle_8c228668->base.dirZ_0x2a0 = dz / dist;
     }
 
     knockBackPlayer_8c02b5d0();

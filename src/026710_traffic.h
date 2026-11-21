@@ -30,8 +30,8 @@ typedef struct {
     float progress_0x08; /* start distance along the path */
 } TrafficPlacement;
 
-/* Task state of a CPU vehicle. Shares many offsets with BusState
- * (1ba1c8_globals.h). */
+/* State common to every vehicle. BusState (1ba1c8_globals.h) has the same
+ * layout up to 0x2e0 and is passed to code that only reads this part. */
 typedef struct {
     Uint32 typeCode_0x000;
     NJS_TEXLIST *texlistLarge_0x04;
@@ -138,6 +138,11 @@ typedef struct {
     Uint32 busAheadFlag_0x2d4;
     Uint32 lightFadeState_0x2d8;
     Uint32 lightFadeTrigger_0x2dc;
+} Vehicle;
+
+/* Task state of a CPU vehicle. */
+typedef struct {
+    Vehicle base;
     Sint32 variantIndex_0x2e0;
     Sint32 isParked_0x2e4;
     float spawnProgress_0x2e8;

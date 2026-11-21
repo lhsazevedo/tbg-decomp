@@ -202,8 +202,8 @@ scanned:
             for (t = var_tasks_8c1bac28; t->action != NULL; t++) {
                 if (t->action != (TaskAction)-1 && t != self) {
                     candidateEntry = t->state;
-                    if (fabsf(candidateEntry->posX_0xf4 - x) < 2.5f &&
-                        fabsf(candidateEntry->posZ_0xfc - z) < 2.5f) {
+                    if (fabsf(candidateEntry->base.posX_0xf4 - x) < 2.5f &&
+                        fabsf(candidateEntry->base.posZ_0xfc - z) < 2.5f) {
                         var_sampleCursor_8c228b9c = p;
                         return candidateEntry;
                     }
@@ -230,8 +230,8 @@ void *TrafficPathScanNext_8c02f212(void)
         for (t = var_tasks_8c1bac28; t->action != NULL; t++) {
             if (t->action != (TaskAction) -1 && (void *) t != var_excludedTask_8c228b98) {
                 candidateEntry = t->state;
-                if (fabsf(candidateEntry->posX_0xf4 - *p++) < 2.5f &&
-                    fabsf(candidateEntry->posZ_0xfc - *p++) < 2.5f) {
+                if (fabsf(candidateEntry->base.posX_0xf4 - *p++) < 2.5f &&
+                    fabsf(candidateEntry->base.posZ_0xfc - *p++) < 2.5f) {
                     var_sampleCursor_8c228b9c = p;
                     return candidateEntry;
                 }
