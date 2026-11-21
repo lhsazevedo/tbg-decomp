@@ -321,6 +321,7 @@ STATIC void freeSegmentAssets_8c013f22(void)
 STATIC void syncSegmentAssets_8c013f78(void)
 {
     CourseSegment *entry;
+    char **names;
     int i;
 
     LOG_DEBUG(("[ROUTE] syncing assets for segment (index=%d)\n", var_currentSegment_8c228708));
@@ -358,13 +359,14 @@ STATIC void syncSegmentAssets_8c013f78(void)
 
     ObjectsStartAssetRequests_8c029ad4(entry->sceneObjectList_0x1c);
 
-    if (entry->tileRegionList_0x0c == 0) {
-        var_currentTileRegionList_8c226534 = (void *)-1;
-    } else {
+    if (entry->tileRegionList_0x0c != 0) {
         var_currentTileRegionList_8c226534 = entry->tileRegionList_0x0c;
-        for (i = 0; i < 4; i++) {
-            AsqRequestDat_8c011182(var_datDir_8c18ad2c, entry->datFilenames_0x20[i], &var_datFiles_8c18adb4[i]);
+        names = entry->datFilenames_0x20;
+        for (i = 0; i < 4; i++, names++) {
+            AsqRequestDat_8c011182(var_datDir_8c18ad2c, *names, &var_datFiles_8c18adb4[i]);
         }
+    } else {
+        var_currentTileRegionList_8c226534 = (void *)-1;
     }
 
     if (var_cutsceneActive_8c1bb900 != 0 && var_playMode_8c1bb8d0 == PLAY_MODE_NORMAL) {
