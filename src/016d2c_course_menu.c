@@ -1279,31 +1279,20 @@ void CourseMenuRequestCommonResources_8c01852c(void)
 
 int CourseMenuRequestSysResgrp_8c018568(ResourceGroup *res_group, ResourceGroupInfo *res_group_info)
 {
-    if (var_currentSysResGroupInfo_8c225fb0 == res_group_info) {
-        return 0;
+    if (var_currentSysResGroupInfo_8c225fb0 != res_group_info) {
+        var_currentSysResGroupInfo_8c225fb0 = res_group_info;
+
+        if (res_group->tlist_0x00 != (void *) -1) {
+            CourseMenuFreeResourceGroup_8c0185c4(res_group);
+        }
+
+        AsqRequestDat_8c011182("\\SYSTEM", res_group_info->parts, &res_group->tanim_0x04);
+        AsqRequestDat_8c011182("\\SYSTEM", res_group_info->dat, &res_group->contents_0x08);
+        AsqRequestPvm_8c011ac0("\\SYSTEM", res_group_info->pvm, res_group, res_group_info->tex_count, 0);
+        return 1;
     }
 
-    var_currentSysResGroupInfo_8c225fb0 = res_group_info;
-
-    if (res_group->tlist_0x00 != (void *) -1) {
-        CourseMenuFreeResourceGroup_8c0185c4(res_group);
-    }
-
-    AsqRequestDat_8c011182(
-        "\\SYSTEM", res_group_info->parts, &res_group->tanim_0x04
-    );
-    AsqRequestDat_8c011182(
-        "\\SYSTEM", res_group_info->dat, &res_group->contents_0x08
-    );
-    AsqRequestPvm_8c011ac0(
-        "\\SYSTEM",
-        res_group_info->pvm, 
-        res_group,
-        res_group_info->tex_count,
-        0
-    );
-
-    return 1;
+    return 0;
 }
 
 void CourseMenuFreeResourceGroup_8c0185c4(ResourceGroup *res_group)
