@@ -1209,7 +1209,8 @@ void AsqSetSeedB_8c0121a2(int seed) {
 }
 
 int AsqGetRandomB_8c0121a8() {
-    var_seed_8c157ad0 = (var_seed_8c157ad0 >> 1) * 7 + 0xb;
+    var_seed_8c157ad0 >>= 1;
+    var_seed_8c157ad0 = var_seed_8c157ad0 * 7 + 0xb;
     return var_seed_8c157ad0;
 }
 
