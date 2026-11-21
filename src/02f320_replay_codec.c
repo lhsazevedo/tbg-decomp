@@ -327,38 +327,38 @@ STATIC void writeCode_8c02f824(Sint32 code, Uint8 **dest)
 }
 
 /* Returns -1 once *countPtr exceeds limit. */
-STATIC Sint32 readCode_8c02f892(Uint8 **src, Uint32 limit, Uint32 *countPtr)
+STATIC Sint16 readCode_8c02f892(Uint8 **src, Uint32 limit, Uint32 *countPtr)
 {
     Uint8 *srcPtr;
-    Uint32 *count;
     Sint16 bit;
     Sint32 result;
 
     srcPtr = *src;
-    if (var_codeLimit_8c235c7e <= var_nextCode_8c231bae - 0x100) {
+    if (var_nextCode_8c231bae - 0x100 >= var_codeLimit_8c235c7e) {
         var_codeLimit_8c235c7e <<= 1;
         var_codeBits_8c235c7c++;
     }
 
-    count = countPtr;
-    bit = (Sint16)getBit_8c02f3a0(&srcPtr, &count);
+    bit = (Sint16)getBit_8c02f3a0(&srcPtr, &countPtr);
+    if (*countPtr > limit) {
+        *src = srcPtr;
+        return -1;
+    }
 
-    if (*count <= limit) {
-        if (bit == 0) {
-            result = (Sint32)getBits_8c02f3e0(8, &srcPtr, &count);
-            *src = srcPtr;
-            return result;
-        }
+    if (bit == 0) {
+        result = (Sint32)getBits_8c02f3e0(8, &srcPtr, &countPtr);
+        *src = srcPtr;
+        return result;
+    }
 
-        result = (Sint32)getBits_8c02f3e0((Sint16)var_codeBits_8c235c7c, &srcPtr, &count);
-        if (*count <= limit) {
-            *src = srcPtr;
-            return result + 0x100;
-        }
+    result = (Sint32)getBits_8c02f3e0((Sint16)var_codeBits_8c235c7c, &srcPtr, &countPtr);
+    if (*countPtr > limit) {
+        *src = srcPtr;
+        return -1;
     }
 
     *src = srcPtr;
-    return -1;
+    return result + 0x100;
 }
 
 /* LZW: a 4-byte size header, the codes, then a 7-bit pad flush. */
@@ -427,84 +427,61 @@ void ReplayCodecPack_8c02f934(void *src, void **dest, Uint32 size)
 void ReplayCodecUnpack_8c02fa14(void *src, void **dest, Uint32 size)
 {
     Uint8 *destPtr;
-    Uint8 *srcPtr;
     Uint32 consumed;
     Uint32 headerSize;
     Uint32 outputCount;
     Sint16 prevCode;
+    Sint16 parentCode;
     Sint16 prevExpandCount;
     Sint16 expandCount;
-    Sint32 readResult;
     Sint16 code;
-    Sint16 leafCode;
-    Sint16 walkCode;
     Sint16 *run;
     Sint16 i;
 
     consumed = 0;
     destPtr = (Uint8 *)*dest;
-    srcPtr = (Uint8 *)src;
-
     memcpy(&headerSize, src, 4);
-    srcPtr = (Uint8 *)src + 4;
+    src = (Uint8 *)src + 4;
     consumed += 4;
 
     ReplayCodecInit_8c02f320();
     initTables_8c02f704();
 
-    expandCount = 0;
     prevCode = 0x1000;
+    expandCount = 0;
     outputCount = 0;
 
-    while (1) {
-        if (headerSize <= outputCount) {
-            *dest = destPtr;
+    while (outputCount < headerSize) {
+        if ((code = readCode_8c02f892((Uint8 **)&src, size, &consumed)) == -1) {
+            return;
+        }
+        if (code >= var_nextCode_8c231bae) {
             return;
         }
 
-        readResult = readCode_8c02f892(&srcPtr, size, &consumed);
-        code = (Sint16)readResult;
-        if (code == -1) {
-            break;
-        }
-        if (var_nextCode_8c231bae <= code) {
-            return;
-        }
-
+        parentCode = prevCode;
         prevExpandCount = expandCount;
+        prevCode = code;
         expandCount = 0;
-        leafCode = code;
-        walkCode = code;
 
-        while (walkCode != 0x1000) {
-            code = (Sint16)readResult;
-            if (code > 0xff && code != var_lruHead_8c235bb0) {
-                lruUnlink_8c02f556((Sint16)readResult);
-                lruInsert_8c02f58a((Sint16)readResult, var_lruHead_8c235bb0);
+        while (code != 0x1000) {
+            if (code >= 0x100 && code != var_lruHead_8c235bb0) {
+                lruUnlink_8c02f556(code);
+                lruInsert_8c02f58a(code, var_lruHead_8c235bb0);
             }
             expandCount++;
             var_runBuf_8c235bb4[100 - expandCount] = var_dictByte_8c228bae[code];
-            walkCode = var_dictParent_8c229bae[code];
-            readResult = walkCode;
+            code = var_dictParent_8c229bae[code];
         }
 
-        /* The walk filled the run backwards, ending at the top of
-         * var_runBuf_8c235bb4. extendDict must read it from here too. */
         run = &var_runBuf_8c235bb4[100 - expandCount];
-
-        {
-            /* Byte-typed view: a Sint16 copy loop compiles to
-             * MOV.W @Rm+,Rn, which sh4objtest doesn't implement. */
-            Uint8 *runBytes = (Uint8 *)run;
-
-            for (i = 0; i < expandCount; i++) {
-                destPtr[i] = runBytes[i * 2];
-            }
-            destPtr += expandCount;
+        for (i = 0; i < expandCount; i++, destPtr++) {
+            *destPtr = run[i];
         }
 
-        extendDict_8c02f740(run, expandCount, prevCode, prevExpandCount);
-        outputCount += (Uint32)(Uint16)expandCount;
-        prevCode = leafCode;
+        extendDict_8c02f740(run, expandCount, parentCode, prevExpandCount);
+        outputCount += expandCount;
     }
+
+    *dest = destPtr;
 }
