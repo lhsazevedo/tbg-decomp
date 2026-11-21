@@ -26,9 +26,16 @@ GroundGrid* var_activeGroundGrid_8c2264d4;
 void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, float z)
 {
     GroundGrid *grid = var_activeGroundGrid_8c2264d4;
+    GroundPoly *polys = grid->polys_0x14;
+    GroundVertex *verts = grid->verts_0x18;
     GroundCell *cell;
+    int *slot;
+    int *ids;
     int cx, cz;
-    int i;
+    int i, j, n;
+    int acc;
+    float dx, dz, pdx, pdz;
+    float dot, cross, cosT;
 
     cx = (int)(x / CELL_SIZE);
     if (cx >= grid->cellsX_0x00) {
@@ -43,51 +50,40 @@ void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, f
     /* Original: only the upper bound is clamped. */
     cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
 
-    for (i = 0; i < cell->count_0x00; i++) {
-        int *slot = &cell->polyIds_0x04[i];
-        GroundPoly *poly = &grid->polys_0x14[*slot];
-        int n = poly->vertexCount_0x00;
-        int *ids = poly->vertexIds_0x04;
-        GroundVertex *v;
-        float pdx, pdz;
-        int hit;
-        int j;
+    slot = cell->polyIds_0x04;
+    for (i = 0; i < cell->count_0x00; i++, slot++) {
+        n = polys[*slot].vertexCount_0x00;
+        ids = polys[*slot].vertexIds_0x04;
 
-        v = &grid->verts_0x18[ids[n - 1]];
-        pdx = v->x - x;
-        pdz = v->z - z;
+        dx = verts[ids[n - 1]].x - x;
+        dz = verts[ids[n - 1]].z - z;
 
-        if (poly->attr_0x14 >= 0) {
-            for (j = 0; j < n; j++) {
-                float dx, dz;
-
-                v = &grid->verts_0x18[ids[j]];
-                dx = v->x - x;
-                dz = v->z - z;
+        if (polys[*slot].attr_0x14 >= 0) {
+            for (j = 0; j < n; j++, ids++) {
+                pdx = dx;
+                pdz = dz;
+                dx = verts[*ids].x - x;
+                dz = verts[*ids].z - z;
 
                 if (0.0f > pdx * dz - pdz * dx) {
                     break;
                 }
-
-                pdx = dx;
-                pdz = dz;
             }
 
-            hit = (j == n);
+            if (j == n) {
+                goto found;
+            }
         } else {
-            int acc = 0;
+            acc = 0;
+            for (j = 0; j < n; j++, ids++) {
+                pdx = dx;
+                pdz = dz;
+                dx = verts[*ids].x - x;
+                dz = verts[*ids].z - z;
 
-            for (j = 0; j < n; j++) {
-                float dx, dz, cross, cosT;
-                int angle;
-
-                v = &grid->verts_0x18[ids[j]];
-                dx = v->x - x;
-                dz = v->z - z;
-
+                dot = pdx * dx + pdz * dz;
                 cross = pdx * dz - pdz * dx;
-                cosT = (pdx * dx + pdz * dz)
-                     / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
+                cosT = dot / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
 
                 if (cosT > 1.0f) {
                     cosT = 1.0f;
@@ -95,29 +91,26 @@ void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, f
                     cosT = -1.0f;
                 }
 
-                angle = (int)(acosf(cosT) * 65536.0f / TWO_PI);
                 if (0.0f > cross) {
-                    acc -= angle;
+                    acc -= (int)(acosf(cosT) * 65536.0f / TWO_PI);
                 } else {
-                    acc += angle;
+                    acc += (int)(acosf(cosT) * 65536.0f / TWO_PI);
                 }
-
-                pdx = dx;
-                pdz = dz;
             }
 
-            hit = acc > 0x8000;
-        }
-
-        if (hit) {
-            out->attr_0x00 = poly->attr_0x14 & 0x7fffffff;
-            out->polyIdSlot_0x04 = slot;
-            out->vertexIds_0x08 = poly->vertexIds_0x04;
-            out->count_0x0c = n;
-            return;
+            if (acc > 0x8000) {
+                goto found;
+            }
         }
     }
 
     out->vertexIds_0x08 = 0;
     out->count_0x0c = 0;
+    return;
+
+found:
+    out->attr_0x00 = polys[*slot].attr_0x14 & 0x7fffffff;
+    out->polyIdSlot_0x04 = slot;
+    out->vertexIds_0x08 = polys[*slot].vertexIds_0x04;
+    out->count_0x0c = n;
 }
