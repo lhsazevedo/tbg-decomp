@@ -265,7 +265,7 @@ void BusCameraUpdate_8c025078(void)
     Sint32 cue = var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0x0F000000;
     float pitchOffset;
     Sint32 ang;
-    float roll;
+    Sint32 target;
 
     switch (var_cameraCueState_8c227da4) {
     case 0:
@@ -361,9 +361,7 @@ void BusCameraUpdate_8c025078(void)
     pitchOffset = (float)var_busState_8c1bb9d0.pitchAngle_0x078 * 360.0f / 65536.0f / -8.0f;
 
     switch (var_cameraMode_8c227d9c) {
-    case BUS_CAMERA_COCKPIT: {
-        Sint32 target;
-
+    case BUS_CAMERA_COCKPIT:
         if (var_progress_8c1ba1cc.screenRoll_0xc8 == 0) {
             ang = var_busState_8c1bb9d0.rollAngle_0x07c;
         } else {
@@ -418,12 +416,11 @@ void BusCameraUpdate_8c025078(void)
                                var_groundQueryPoint_8c1bc460.z);
 
         /* Roll by the road's pitch. */
-        roll = atan2f(var_busState_8c1bb9d0.probeSideA_0x118.y
-                      - var_busState_8c1bb9d0.probeSideB_0x124.y,
-                      2.33f);
-        njRollCameraInterest(&var_camera_8c1bb904, (Sint32)(roll * 65536.0f / TWO_PI) + ang);
+        njRollCameraInterest(&var_camera_8c1bb904,
+                             (Sint32)(atan2f(var_busState_8c1bb9d0.probeSideA_0x118.y
+                                             - var_busState_8c1bb9d0.probeSideB_0x124.y,
+                                             2.33f) * 65536.0f / TWO_PI) + ang);
         break;
-    }
     case BUS_CAMERA_FIRST_PERSON:
         if (var_progress_8c1ba1cc.screenRoll_0xc8 == 0) {
             ang = var_busState_8c1bb9d0.rollAngle_0x07c;
@@ -454,10 +451,10 @@ void BusCameraUpdate_8c025078(void)
                                var_busState_8c1bb9d0.posZ_0x0fc);
 
         /* Roll by the road's pitch. */
-        roll = atan2f(var_busState_8c1bb9d0.probeSideA_0x118.y
-                      - var_busState_8c1bb9d0.probeSideB_0x124.y,
-                      2.33f);
-        njRollCameraInterest(&var_camera_8c1bb904, (Sint32)(roll * 65536.0f / TWO_PI) + ang);
+        njRollCameraInterest(&var_camera_8c1bb904,
+                             (Sint32)(atan2f(var_busState_8c1bb9d0.probeSideA_0x118.y
+                                             - var_busState_8c1bb9d0.probeSideB_0x124.y,
+                                             2.33f) * 65536.0f / TWO_PI) + ang);
         break;
     case BUS_CAMERA_THIRD_PERSON_NEAR:
         positionCamera_8c024d6c(18.0f, var_cameraHeight_8c227df0, 0.5f);
@@ -476,8 +473,6 @@ void BusCameraUpdate_8c025078(void)
                                    var_busState_8c1bb9d0.posY_0x300,
                                    var_busState_8c1bb9d0.posZ_0x304);
         njPointCameraInterest(&var_camera_8c1bb904, var_fixedCameraTarget_8c227d90.x, var_fixedCameraTarget_8c227d90.y, var_fixedCameraTarget_8c227d90.z);
-        break;
-    default:
         break;
     }
 
