@@ -1687,10 +1687,10 @@ STATIC void drawRowModel_8c02a048(int state)
 {
     RowTaskState *st = (RowTaskState *)state;
 
-    if (st->control3DEnable_0x79 == 0) {
+    if (!st->control3DEnable_0x79) {
         njControl3D(0);
     }
-    if (st->fogEnable_0x78 == 0) {
+    if (!st->fogEnable_0x78) {
         njFogDisable();
     }
     njSetTexture(st->texlist_0x40);
