@@ -132,7 +132,6 @@ STATIC void drawTimeDigits_8c01fa80(int frames, float y, int spriteBase) {
 }
 
 STATIC void drawHud_8c01fbac(int signalMarkId) {
-    float barWidth, barWidthInner;
     Angle angle;
     Sint32 speed;
 
@@ -153,36 +152,41 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
     /* One slot, by stopPhase_0x20: the drive instruction, a fixed
      * signal-reminder icon, or the next-stop icon. Hidden 2 frames in every 8
      * for its first 60 frames. */
-    if (var_runState_8c2285c4.stopPhase_0x20 == 0 || var_runState_8c2285c4.stopPhase_0x20 == 4) {
+    switch (var_runState_8c2285c4.stopPhase_0x20) {
+    case 0:
+    case 4:
         if (var_hudState_8c22643c.driveMarkIcon_0x14 != -1
-            && (60 < (Sint32)var_hudState_8c22643c.blinkTimer_0x18
+            && (60 < var_hudState_8c22643c.blinkTimer_0x18
                 || (var_hudState_8c22643c.blinkTimer_0x18 & 6) != 0)) {
             SpriteDraw_8c014f54(0.0f,
                 0.0f, -1.2f, &var_busStopTexlist_8c1bc424, var_hudState_8c22643c.driveMarkIcon_0x14);
         }
-    } else if (var_runState_8c2285c4.stopPhase_0x20 == 1) {
+        break;
+    case 1:
         if (var_hudState_8c22643c.driveMarkIcon_0x14 != -1
-            && (60 < (Sint32)var_hudState_8c22643c.blinkTimer_0x18
+            && (60 < var_hudState_8c22643c.blinkTimer_0x18
                 || (var_hudState_8c22643c.blinkTimer_0x18 & 6) != 0)) {
             SpriteDraw_8c014f54(0.0f, 0.0f, -1.2f, &var_busStopTexlist_8c1bc424, 0x1e);
         }
-    } else if (var_runState_8c2285c4.stopPhase_0x20 == 2) {
-        if (60 < (Sint32)var_hudState_8c22643c.blinkTimer_0x18
+        break;
+    case 2:
+        if (60 < var_hudState_8c22643c.blinkTimer_0x18
             || (var_hudState_8c22643c.blinkTimer_0x18 & 6) != 0) {
             SpriteDraw_8c014f54(0.0f, 0.0f, -1.2f, &var_busStopTexlist_8c1bc424, 0x1f);
         }
+        break;
     }
 
     /* The bottom corner sits 16px left of the top, for the track's slanted
      * end. */
-    barWidth = (var_hudState_8c22643c.pointsMeter_0x1c.displayedValue_0x00 * 202.0f)
+    *(float *)&init_pointsMeterFill_8c045334[0x20] =
+        (var_hudState_8c22643c.pointsMeter_0x1c.displayedValue_0x00 * 202.0f)
         / (float)var_runState_8c2285c4.driverPointsMax_0x10 + 38.0f;
-    barWidthInner = barWidth - 16.0f;
-    if (barWidthInner < 38.0f) {
-        barWidthInner = 38.0f;
+    *(float *)&init_pointsMeterFill_8c045334[0x30] =
+        *(float *)&init_pointsMeterFill_8c045334[0x20] - 16.0f;
+    if (*(float *)&init_pointsMeterFill_8c045334[0x30] < 38.0f) {
+        *(float *)&init_pointsMeterFill_8c045334[0x30] = 38.0f;
     }
-    *(float *)&init_pointsMeterFill_8c045334[0x20] = barWidth;
-    *(float *)&init_pointsMeterFill_8c045334[0x30] = barWidthInner;
     njDrawPolygon((NJS_POLYGON_VTX *)init_pointsMeterFill_8c045334, 4, 0);
     njDrawPolygon((NJS_POLYGON_VTX *)init_pointsMeterTrack_8c045374, 4, 0);
     njDrawPolygon((NJS_POLYGON_VTX *)init_hudPanel_8c0453b4, 6, 1);

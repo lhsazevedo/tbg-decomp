@@ -93,20 +93,14 @@ return new class extends TestCase {
 
     // Meter bar + both border quads. Assumes the baseline meter bar inputs
     // (ramped value 0, divisor 100) unless a test overrides them
-    // beforehand. In the .src object, barWidthInner is written
-    // unconditionally (barWidth - 16.0 = 22.0), then overwritten by the <
-    // 38.0 clamp -- two writes to the same address. The C compile keeps
-    // the pre-clamp value in a register/local instead, so it only performs
-    // the one, already-clamped store -- a legitimate HLL simplification,
-    // not a behavior change.
+    // beforehand. The inner width is written unconditionally
+    // (barWidth - 16.0 = 22.0), then overwritten by the < 38.0 clamp.
     private function assertMeterAndBorders(): void
     {
         $init045334 = $this->addressOf('_init_pointsMeterFill_8c045334');
 
         $this->shouldWriteFloat($init045334 + 0x20, 38.0);
-        if ($this->isAsmObject()) {
-            $this->shouldWriteFloat($init045334 + 0x30, 22.0);
-        }
+        $this->shouldWriteFloat($init045334 + 0x30, 22.0);
         $this->shouldWriteFloat($init045334 + 0x30, 38.0);
 
         $this->shouldCall('_njDrawPolygon')->with($init045334, 4, 0);
