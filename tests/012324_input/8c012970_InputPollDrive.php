@@ -12,8 +12,7 @@ return new class extends TestCase {
 
         $this->call('_InputPollDrive_8c012970');
 
-        // Args (R4/R5) not asserted; void call leaves them undefined.
-        $this->shouldCall('_inputManualTask_8c012504');
+        $this->shouldCall('_inputManualTask_8c012504')->with(0, 0);
     }
 
     public function test_dispatches_to_the_auto_task()
@@ -23,6 +22,6 @@ return new class extends TestCase {
 
         $this->call('_InputPollDrive_8c012970');
 
-        $this->shouldCall('_inputAutoTask_8c012718');
+        $this->shouldCall('_inputAutoTask_8c012718')->with(0, 0);
     }
 };

@@ -63,7 +63,7 @@ STATIC const char *init_fortyFive_8c03bf40 = "FortyFive";
  */
 
 /* Port 0 as is, plus dpad presses from the analog stick and dpad key repeat. */
-STATIC void inputMenuTask_8c012324()
+STATIC void inputMenuTask_8c012324(Task *task, void *state)
 {
     int support;
 
@@ -167,7 +167,7 @@ STATIC void inputMenuTask_8c012324()
 }
 
 /* Drive input for manual transmission, through the configurable remap tables. */
-STATIC void inputManualTask_8c012504(void)
+STATIC void inputManualTask_8c012504(Task *task, void *state)
 {
     int support;
     int i;
@@ -261,7 +261,7 @@ STATIC void inputManualTask_8c012504(void)
 }
 
 /* The same for automatic transmission, without the forward/reverse selector. */
-STATIC void inputAutoTask_8c012718(void)
+STATIC void inputAutoTask_8c012718(Task *task, void *state)
 {
     int support;
     int i;
@@ -372,10 +372,10 @@ void InputPollDrive_8c012970(void)
 {
     if (var_driveMode_8c1bb8c8 == 0) {
         LOG_TRACE(("[INPUT] InputPollDrive_8c012970: dispatch inputManualTask_8c012504\n"));
-        inputManualTask_8c012504();
+        inputManualTask_8c012504(NULL, NULL);
     } else {
         LOG_TRACE(("[INPUT] InputPollDrive_8c012970: dispatch inputAutoTask_8c012718\n"));
-        inputAutoTask_8c012718();
+        inputAutoTask_8c012718(NULL, NULL);
     }
 }
 
