@@ -270,8 +270,7 @@ void StopSetup_8c02caba(void)
 
 STATIC void advanceStopSegment_8c02ccae(void)
 {
-    var_prevStopSegment_8c22870c++;
-    var_runState_8c2285c4.scheduleTime_0x14 = ((int *)var_currentCourseConfig_8c18ad18->ukn_0x0c)[var_prevStopSegment_8c22870c];
+    var_runState_8c2285c4.scheduleTime_0x14 = ((int *)var_currentCourseConfig_8c18ad18->ukn_0x0c)[++var_prevStopSegment_8c22870c];
 }
 
 void StopAdvance_8c02ccc6(void)
