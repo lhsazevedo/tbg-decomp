@@ -401,31 +401,30 @@ void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
             }
 
             var_busState_8c1bb9d0.driveState_0x2b4 = 1;
-            var_busState_8c1bb9d0.signalSide_0x25c =
-                (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE && var_route_8c18ad1c == ROUTE_OME &&
-                 var_currentSegment_8c228708 == 0) ? 1 : 2;
+            if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE && var_route_8c18ad1c == ROUTE_OME &&
+                var_currentSegment_8c228708 == 0) {
+                var_busState_8c1bb9d0.signalSide_0x25c = 1;
+            } else {
+                var_busState_8c1bb9d0.signalSide_0x25c = 2;
+            }
 
             var_viewLayout_8c22655c = 2;
 
             if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE) {
-                int soundOffset;
+                int track;
 
                 switch (var_route_8c18ad1c) {
-                case ROUTE_SHINJUKU:
-                    soundOffset = 2;
-                    break;
                 case ROUTE_WANGAN:
-                    soundOffset = 8;
+                    track = var_timeOfDay_8c18ad20 + 8;
+                    break;
+                case ROUTE_SHINJUKU:
+                    track = var_timeOfDay_8c18ad20 + 2;
                     break;
                 case ROUTE_OME:
-                    soundOffset = 5;
-                    break;
-                default:
-                    /* Unreachable; the original leaves this uninitialized. */
-                    soundOffset = 0;
+                    track = var_timeOfDay_8c18ad20 + 5;
                     break;
                 }
-                SndPlayAdx_8c010cd6(0, var_timeOfDay_8c18ad20 + soundOffset);
+                SndPlayAdx_8c010cd6(0, track);
             }
 
             TaskUninstall_8c014b66(task);
