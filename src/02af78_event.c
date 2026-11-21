@@ -2453,8 +2453,8 @@ void EventApplyFlags_8c02b292(void)
     LOG_DEBUG(("[EVENT] applying entry %d\n",
                var_selectedEventEntry_8c228478));
 
-    for (actions = var_routeEvents_8c22851c[var_selectedEventEntry_8c228478].actions_0x0c;
-         actions != 0; actions >>= EVENT_CODE_BITS) {
+    actions = var_routeEvents_8c22851c[var_selectedEventEntry_8c228478].actions_0x0c;
+    while (actions != 0) {
         int code = actions & EVENT_CODE_MASK;
 
         if (code != EVENT_CODE_EMPTY) {
@@ -2464,5 +2464,6 @@ void EventApplyFlags_8c02b292(void)
                 setRunEventFlag_8c02b022(code & EVENT_CODE_FLAG);
             }
         }
+        actions >>= EVENT_CODE_BITS;
     }
 }
