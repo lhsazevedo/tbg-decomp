@@ -82,12 +82,14 @@ void TileStreamLoad_8c021810(void)
                     /* Always layer 0's width. */
                     idx = row * var_tileLayerIndexes_8c22650c[0]->width + col;
                     fpos = 0;
-                    if (lookupTile_8c0217de(col, row, &tileData, var_datFiles_8c18adb4[layer])) {
-                        if (var_tileLayerSlots_8c226520[layer][idx].texlist == NULL) {
-                            var_tileLayerSlots_8c226520[layer][idx].texlist = njReadBinary(tileData, &fpos, &rtype);
-                            var_tileLayerSlots_8c226520[layer][idx].njDest = njReadBinary(tileData, &fpos, &rtype);
-                        }
+                    if (!lookupTile_8c0217de(col, row, &tileData, var_datFiles_8c18adb4[layer])) {
+                        continue;
                     }
+                    if (var_tileLayerSlots_8c226520[layer][idx].texlist != NULL) {
+                        continue;
+                    }
+                    var_tileLayerSlots_8c226520[layer][idx].texlist = njReadBinary(tileData, &fpos, &rtype);
+                    var_tileLayerSlots_8c226520[layer][idx].njDest = njReadBinary(tileData, &fpos, &rtype);
                 }
             }
         }
