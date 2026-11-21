@@ -64,8 +64,8 @@ void BusTask_8c022bdc(Task *task, void *state)
         case 0:
             if (var_busState_8c1bb9d0.doorRequest_0x3c4 != 0) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x1d, 0);
-                var_busDoorFrame_8c227db0 = 0.0f;
                 var_busState_8c1bb9d0.doorState_0x3c0 = 1;
+                var_busDoorFrame_8c227db0 = 0.0f;
             }
             break;
         case 1:
