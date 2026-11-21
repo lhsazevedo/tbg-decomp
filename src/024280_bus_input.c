@@ -137,43 +137,6 @@ STATIC void updateGearSelector_8c0242ce(void)
     }
 }
 
-STATIC void applyBraking_8c024530(void)
-{
-    Uint8 prevDeadzone;
-    float delta;
-    float brakeAmount;
-    int gear;
-    float rpm;
-    int angle;
-
-    prevDeadzone = var_progress_8c1ba1cc.brakeSensitivity_0xd1;
-    delta = (float)((int)var_peripherals_8c1ba35c.l - (int)prevDeadzone);
-
-    brakeAmount = 0.002f + (var_busState_8c1bb9d0.speed_0x27c / 48.0f) *
-        (delta / (255.0f - prevDeadzone)) * (delta / (255.0f - prevDeadzone));
-
-    var_busState_8c1bb9d0.speed_0x27c -= brakeAmount;
-    if (var_busState_8c1bb9d0.speed_0x27c < 0.0f) {
-        var_busState_8c1bb9d0.speed_0x27c = 0.0f;
-    }
-
-    gear = var_busState_8c1bb9d0.gear_0x2f4;
-    if (gear != 0 && init_gears_8c045638[gear - 1].upshiftSpeed_0x08 > var_busState_8c1bb9d0.speed_0x27c) {
-        gear -= 1;
-        var_busState_8c1bb9d0.gear_0x2f4 = gear;
-    }
-
-    rpm = var_busState_8c1bb9d0.speed_0x27c / init_gears_8c045638[gear].speedRatio_0x04;
-    var_busState_8c1bb9d0.targetRpm_0x2e8 = rpm;
-
-    angle = (int)((asinf(rpm / MAX_RPM) * 65536.0f) / TWO_PI);
-    var_busState_8c1bb9d0.rpmRampAngle_0x2e4 = angle;
-
-    /* Graded as INSTR_HARD_BRAKE past 0.01. */
-    var_runState_8c2285c4.brakeAverage_0x90 += brakeAmount;
-    var_runState_8c2285c4.brakeAverage_0x90 /= 2.0f;
-}
-
 STATIC void applyThrottle_8c024320(void)
 {
     Uint16 trigger;
@@ -238,6 +201,43 @@ STATIC void applyThrottle_8c024320(void)
         var_busState_8c1bb9d0.speed_0x27c / init_gears_8c045638[gear].speedRatio_0x04;
     var_busState_8c1bb9d0.rpmRampAngle_0x2e4 =
         (int)((asinf(var_busState_8c1bb9d0.targetRpm_0x2e8 / MAX_RPM) * 65536.0f) / TWO_PI);
+}
+
+STATIC void applyBraking_8c024530(void)
+{
+    Uint8 prevDeadzone;
+    float delta;
+    float brakeAmount;
+    int gear;
+    float rpm;
+    int angle;
+
+    prevDeadzone = var_progress_8c1ba1cc.brakeSensitivity_0xd1;
+    delta = (float)((int)var_peripherals_8c1ba35c.l - (int)prevDeadzone);
+
+    brakeAmount = 0.002f + (var_busState_8c1bb9d0.speed_0x27c / 48.0f) *
+        (delta / (255.0f - prevDeadzone)) * (delta / (255.0f - prevDeadzone));
+
+    var_busState_8c1bb9d0.speed_0x27c -= brakeAmount;
+    if (var_busState_8c1bb9d0.speed_0x27c < 0.0f) {
+        var_busState_8c1bb9d0.speed_0x27c = 0.0f;
+    }
+
+    gear = var_busState_8c1bb9d0.gear_0x2f4;
+    if (gear != 0 && init_gears_8c045638[gear - 1].upshiftSpeed_0x08 > var_busState_8c1bb9d0.speed_0x27c) {
+        gear -= 1;
+        var_busState_8c1bb9d0.gear_0x2f4 = gear;
+    }
+
+    rpm = var_busState_8c1bb9d0.speed_0x27c / init_gears_8c045638[gear].speedRatio_0x04;
+    var_busState_8c1bb9d0.targetRpm_0x2e8 = rpm;
+
+    angle = (int)((asinf(rpm / MAX_RPM) * 65536.0f) / TWO_PI);
+    var_busState_8c1bb9d0.rpmRampAngle_0x2e4 = angle;
+
+    /* Graded as INSTR_HARD_BRAKE past 0.01. */
+    var_runState_8c2285c4.brakeAverage_0x90 += brakeAmount;
+    var_runState_8c2285c4.brakeAverage_0x90 /= 2.0f;
 }
 
 /* The brake sound plays on release, picked by how hard the press peaked. */
