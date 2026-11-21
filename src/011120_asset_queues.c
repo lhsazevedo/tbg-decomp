@@ -827,98 +827,53 @@ int AsqRequestPvm_8c011ac0(char *basedir, char *filename, void *texlist, int cou
 }
 
 STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
-    QueuedPvm *pvm = (QueuedPvm*) task->queuedPvm_0x18;
+    QueuedPvm *pvm = task->queuedPvm_0x18;
     Sint32 size;
+    Uint32 i;
+    NJS_TEXLIST *texlist;
+    NJS_TEXNAME *texname;
+    char *filename;
 
     switch (task->phase_0x08) {
-        case 0: {
-            for (; pvm < var_pvmQueueRear_8c157ac0; pvm++)
-            {
-                if (pvm->loaded_0x14 == 0) {
-                    int i;
-                    int *temp;
-                    char *filename;
-                    NJS_TEXLIST *texlist;
-                    NJS_TEXNAME *texname;
+        case 0:
+            while (1) {
+                if (pvm >= var_pvmQueueRear_8c157ac0) {
+                    break;
+                }
 
-                    if (*pvm->basedir && strcmp(var_queueBaseDir_8c157a80, pvm->basedir)) {
+                if (pvm->loaded_0x14 != 0) {
+                    pvm++;
+                    continue;
+                }
+
+                if (*pvm->basedir != 0) {
+                    if (strcmp(var_queueBaseDir_8c157a80, pvm->basedir) != 0) {
                         var_queueBaseDir_8c157a80 = pvm->basedir;
-                        gdFsChangeDir(pvm->basedir);
+                        gdFsChangeDir(var_queueBaseDir_8c157a80);
                     }
+                }
 
-                    task->gdfs_0x0c = gdFsOpen(pvm->filename, 0);
-                    if (!task->gdfs_0x0c) {
-                        var_loadRetryNeeded_8c157a88 = 1;
-                        task->queuedPvm_0x18 = ++pvm;
-                        task->phase_0x08 = 0;
-                        return;
-                    }
-
-                    if (!gdFsGetFileSctSize(task->gdfs_0x0c, &size)) {
-                        var_loadRetryNeeded_8c157a88 = 1;
-                        task->queuedPvm_0x18 = ++pvm;
-                        task->phase_0x08 = 0;
-                        return;
-                    }
-
-                    if (size > BIG_FILE_SECTORS) {
-                        var_queueBuffer_8c157a84 = syMalloc(size * 2048);
-                    } else {
-                        var_queueBuffer_8c157a84 = var_texbuf_8c277ca0;
-                    }
-
-                    if (gdFsRead(task->gdfs_0x0c, size, var_queueBuffer_8c157a84)) {
-                        var_loadRetryNeeded_8c157a88 = 1;
-                        task->queuedPvm_0x18 = ++pvm;
-                        task->phase_0x08 = 0;
-                        return;
-                    }
-
-                    gdFsClose(task->gdfs_0x0c);
-                    pvm->loaded_0x14 = 1;
-
-                    *pvm->texlist_0x08 = texlist = syMalloc(sizeof(NJS_TEXLIST));
-
-                    texname = syMalloc(pvm->count_0x0c * 0xc);
-                    for (i = 0; i < pvm->count_0x0c; i++) {
-                        texname[i].attr = pvm->attr_0x10;
-                    }
-
-                    filename = syMalloc(pvm->count_0x0c * PVM_NAME_LEN);
-
-                    njSetPvmTextureList(texlist, texname, filename, pvm->count_0x0c);
-                    njLoadTexturePvmMemory((Uint8*) var_queueBuffer_8c157a84, texlist);
-
-                    if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
-                        syFree(var_queueBuffer_8c157a84);
-                    }
-
+                if ((task->gdfs_0x0c = gdFsOpen(pvm->filename, 0)) == NULL) {
+                    var_loadRetryNeeded_8c157a88 = 1;
                     task->queuedPvm_0x18 = ++pvm;
                     task->phase_0x08 = 0;
                     return;
                 }
-            }
 
-            if (var_loadRetryNeeded_8c157a88) {
-                task->queuedPvm_0x18 = var_pvmQueue_8c157abc;
-                var_loadRetryNeeded_8c157a88 = 0;
-                var_queueBaseDir_8c157a80 = init_dataEmpty_8c03be7c;
-            } else {
-                var_pvmQueueIsIdle_8c157ac8 = 1;
-                TaskUninstall_8c014b66((Task*) task);
-            }
+                if (!gdFsGetFileSctSize(task->gdfs_0x0c, &size)) {
+                    var_loadRetryNeeded_8c157a88 = 1;
+                    task->queuedPvm_0x18 = ++pvm;
+                    task->phase_0x08 = 0;
+                    return;
+                }
 
-            break;
-        }
+                if (size <= BIG_FILE_SECTORS) {
+                    var_queueBuffer_8c157a84 = var_texbuf_8c277ca0;
+                } else {
+                    var_queueBuffer_8c157a84 = syMalloc(size * 2048);
+                }
 
-        case 1: {
-            switch (gdFsGetStat(task->gdfs_0x0c)) {
-                case GDD_STAT_COMPLETE: {
-                    int i;
-                    NJS_TEXLIST *texlist;
-                    NJS_TEXNAME *texname;
-                    char *filename;
-
+                if (gdFsRead(task->gdfs_0x0c, size, var_queueBuffer_8c157a84) == GDD_ERR_OK) {
                     gdFsClose(task->gdfs_0x0c);
                     pvm->loaded_0x14 = 1;
 
@@ -932,7 +887,7 @@ STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
                     filename = syMalloc(pvm->count_0x0c * PVM_NAME_LEN);
 
                     njSetPvmTextureList(texlist, texname, filename, pvm->count_0x0c);
-                    njLoadTexturePvmMemory((Uint8*) var_queueBuffer_8c157a84, texlist);
+                    njLoadTexturePvmMemory((Uint8 *) var_queueBuffer_8c157a84, texlist);
 
                     if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
                         syFree(var_queueBuffer_8c157a84);
@@ -943,28 +898,65 @@ STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
                     return;
                 }
 
-                case GDD_STAT_READ: {
-                    if (gdFsGetTransStat(task->gdfs_0x0c) != GDD_FS_TRANS_READY) {
-                        return;
-                    }
-                    
-                    gdFsTrans32(task->gdfs_0x0c, 2048, var_queueBuffer_8c157a84);
-                    return;
-                }
+                var_loadRetryNeeded_8c157a88 = 1;
+                task->queuedPvm_0x18 = ++pvm;
+                task->phase_0x08 = 0;
+                return;
+            }
 
-                default: {
+            if (var_loadRetryNeeded_8c157a88 != 0) {
+                task->queuedPvm_0x18 = var_pvmQueue_8c157abc;
+                var_loadRetryNeeded_8c157a88 = 0;
+                var_queueBaseDir_8c157a80 = init_dataEmpty_8c03be7c;
+            } else {
+                var_pvmQueueIsIdle_8c157ac8 = 1;
+                TaskUninstall_8c014b66((Task *) task);
+            }
+            break;
+
+        case 1:
+            switch (gdFsGetStat(task->gdfs_0x0c)) {
+                case GDD_STAT_COMPLETE:
+                    gdFsClose(task->gdfs_0x0c);
+                    pvm->loaded_0x14 = 1;
+
+                    *pvm->texlist_0x08 = texlist = syMalloc(sizeof(NJS_TEXLIST));
+
+                    texname = syMalloc(pvm->count_0x0c * sizeof(NJS_TEXNAME));
+                    for (i = 0; i < pvm->count_0x0c; i++) {
+                        texname[i].attr = pvm->attr_0x10;
+                    }
+
+                    filename = syMalloc(pvm->count_0x0c * PVM_NAME_LEN);
+
+                    njSetPvmTextureList(texlist, texname, filename, pvm->count_0x0c);
+                    njLoadTexturePvmMemory((Uint8 *) var_queueBuffer_8c157a84, texlist);
+
+                    if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
+                        syFree(var_queueBuffer_8c157a84);
+                    }
+
+                    task->queuedPvm_0x18 = ++pvm;
+                    task->phase_0x08 = 0;
+                    return;
+
+                case GDD_STAT_READ:
+                    if (gdFsGetTransStat(task->gdfs_0x0c) == GDD_FS_TRANS_READY) {
+                        gdFsTrans32(task->gdfs_0x0c, 2048, var_queueBuffer_8c157a84);
+                    }
+                    break;
+
+                default:
                     gdFsClose(task->gdfs_0x0c);
                     if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
                         syFree(var_queueBuffer_8c157a84);
                     }
-
                     var_loadRetryNeeded_8c157a88 = 1;
                     task->queuedPvm_0x18 = ++pvm;
                     task->phase_0x08 = 0;
-                    return;
-                }
+                    break;
             }
-        }
+            break;
     }
 }
 
