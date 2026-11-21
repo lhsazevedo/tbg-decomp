@@ -9,9 +9,9 @@ use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
  * _BusDriveApplyGround_8c023cba(void): rebuilds the bus's steering-correction direction
  * (dir_x_0x29c/dir_z_0x2a0 and their scaled mirrors dir_x2_0x2ac/
  * dir_z2_0x2b0) from the 10 corner ground-probe results BusDriveSampleGround_8c023938 fills
- * into groundSamples_0x190, then always averages two pairs of those probes'
- * interpolated heights into posY_0x0f8/posHistory_0x100[0].y and fans those
- * out to the lane-offset posHistory entries. Called by BusInitStart_8c023610
+ * into the ground samples at 0x190, then always averages two pairs of those probes'
+ * interpolated heights into posY_0x0f8/frontPoint_0x100.y and fans those
+ * out to the remaining probe points. Called by BusInitStart_8c023610
  * (023310_bus_init) and BusTask_8c022bdc (022bdc) once per frame while
  * driving.
  */
@@ -42,12 +42,12 @@ return new class extends TestCase {
         return $base + 0x190 + $i * 0x10;
     }
 
-    private function posHistory(int $base, int $i): int
+    private function probePoint(int $base, int $i): int
     {
         return $base + 0x100 + $i * 0xc;
     }
 
-    // Seeds groundSamples_0x190[0..9].attr_0x00 all non-zero (all probes
+    // Seeds the 10 ground samples' attr_0x00 all non-zero (all probes
     // hit), so only the caller's specific override(s) miss.
     private function seedAllHits(int $base): void
     {
@@ -57,33 +57,33 @@ return new class extends TestCase {
     }
 
     // The 4 tail GroundProbeInterpolateHeight calls + posY_0x0f8/
-    // posHistory[0].y average + fan-out -- unconditional, common to every
+    // frontPoint_0x100.y average + fan-out -- unconditional, common to every
     // path through the function.
     private function assertTail(int $base): void
     {
-        $this->initUint32($this->posHistory($base, 2) + 4, $this->fdec(10.0)); // hist[2].y
-        $this->initUint32($this->posHistory($base, 3) + 4, $this->fdec(20.0)); // hist[3].y
-        $this->initUint32($this->posHistory($base, 4) + 4, $this->fdec(30.0)); // hist[4].y
-        $this->initUint32($this->posHistory($base, 5) + 4, $this->fdec(40.0)); // hist[5].y
+        $this->initUint32($this->probePoint($base, 2) + 4, $this->fdec(10.0)); // probeSideA_0x118.y
+        $this->initUint32($this->probePoint($base, 3) + 4, $this->fdec(20.0)); // probeSideB_0x124.y
+        $this->initUint32($this->probePoint($base, 4) + 4, $this->fdec(30.0)); // probeRearA_0x130.y
+        $this->initUint32($this->probePoint($base, 5) + 4, $this->fdec(40.0)); // probeRearB_0x13c.y
 
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')
-            ->with($this->groundSampleAttr($base, 0), $this->posHistory($base, 2));
+            ->with($this->groundSampleAttr($base, 0), $this->probePoint($base, 2));
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')
-            ->with($this->groundSampleAttr($base, 1), $this->posHistory($base, 3));
+            ->with($this->groundSampleAttr($base, 1), $this->probePoint($base, 3));
         $this->shouldWriteFloat($base + 0xf8, 15.0); // posY_0x0f8 = (10+20)/2
 
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')
-            ->with($this->groundSampleAttr($base, 2), $this->posHistory($base, 4));
+            ->with($this->groundSampleAttr($base, 2), $this->probePoint($base, 4));
         $this->shouldCall('_GroundProbeInterpolateHeight_8c020f7e')
-            ->with($this->groundSampleAttr($base, 3), $this->posHistory($base, 5));
-        $this->shouldWriteFloat($this->posHistory($base, 0) + 4, 35.0); // hist[0].y = (30+40)/2
+            ->with($this->groundSampleAttr($base, 3), $this->probePoint($base, 5));
+        $this->shouldWriteFloat($this->probePoint($base, 0) + 4, 35.0); // frontPoint_0x100.y = (30+40)/2
 
-        $this->shouldWriteFloat($this->posHistory($base, 7) + 4, 15.0);
-        $this->shouldWriteFloat($this->posHistory($base, 6) + 4, 15.0);
-        $this->shouldWriteFloat($this->posHistory($base, 9) + 4, 15.0);
-        $this->shouldWriteFloat($this->posHistory($base, 8) + 4, 15.0);
-        $this->shouldWriteFloat($this->posHistory($base, 11) + 4, 35.0);
-        $this->shouldWriteFloat($this->posHistory($base, 10) + 4, 35.0);
+        $this->shouldWriteFloat($this->probePoint($base, 7) + 4, 15.0);
+        $this->shouldWriteFloat($this->probePoint($base, 6) + 4, 15.0);
+        $this->shouldWriteFloat($this->probePoint($base, 9) + 4, 15.0);
+        $this->shouldWriteFloat($this->probePoint($base, 8) + 4, 15.0);
+        $this->shouldWriteFloat($this->probePoint($base, 11) + 4, 35.0);
+        $this->shouldWriteFloat($this->probePoint($base, 10) + 4, 35.0);
     }
 
     public function test_forward_probes_miss_falls_back_to_last_heading(): void
@@ -92,7 +92,7 @@ return new class extends TestCase {
         $base = $this->addressOf('_var_busState_8c1bb9d0');
 
         $this->seedAllHits($base);
-        $this->initUint32($this->groundSampleAttr($base, 6), 0); // gs[6] miss
+        $this->initUint32($this->groundSampleAttr($base, 6), 0); // groundNoseA_0x1f0 miss
         $this->initUint32($base + 0x230, $this->fdec(0.6)); // headingX_0x230 (heading x)
         $this->initUint32($base + 0x238, $this->fdec(0.8)); // headingZ_0x238 (heading z)
 
@@ -115,7 +115,7 @@ return new class extends TestCase {
         $point = $this->addressOf('_var_groundQueryPoint_8c1bc460');
 
         $this->seedAllHits($base);
-        $this->initUint32($this->groundSampleAttr($base, 4), 0); // gs[4] miss
+        $this->initUint32($this->groundSampleAttr($base, 4), 0); // groundNoseCornerA_0x1d0 miss
         $this->initUint32($base + 0x250, 0x1234); // ang_0x250
 
         $this->call('_BusDriveApplyGround_8c023cba')->with();
@@ -149,7 +149,7 @@ return new class extends TestCase {
         $point = $this->addressOf('_var_groundQueryPoint_8c1bc460');
 
         $this->seedAllHits($base);
-        $this->initUint32($this->groundSampleAttr($base, 5), 0); // gs[5] miss
+        $this->initUint32($this->groundSampleAttr($base, 5), 0); // groundNoseCornerB_0x1e0 miss
         $this->initUint32($base + 0x250, 0x4321); // ang_0x250
 
         $this->call('_BusDriveApplyGround_8c023cba')->with();
@@ -181,7 +181,7 @@ return new class extends TestCase {
         $point = $this->addressOf('_var_groundQueryPoint_8c1bc460');
 
         $this->seedAllHits($base);
-        $this->initUint32($this->groundSampleAttr($base, 2), 0); // gs[2] miss
+        $this->initUint32($this->groundSampleAttr($base, 2), 0); // groundRearA_0x1b0 miss
         $this->initUint32($base + 0x250, 0x2222); // ang_0x250
 
         $this->call('_BusDriveApplyGround_8c023cba')->with();

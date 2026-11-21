@@ -80,10 +80,12 @@ typedef struct {
     NJS_POINT3 probeSideA_0x118;
     NJS_POINT3 probeSideB_0x124;
     Uint8 padding_0x130[0x60];
-    /* Height samples under probeSideA_0x118, probeSideB_0x124 and
-     * frontPoint_0x100; the 4th has no known reader. Clearing count_0x0c
-     * forces a re-probe. */
-    GroundQueryResult groundProbe_0x190[4];
+    /* Height samples under the point of the same name; groundProbe3_0x1c0
+     * has no known reader. Clearing count_0x0c forces a re-probe. */
+    GroundQueryResult groundSideA_0x190;
+    GroundQueryResult groundSideB_0x1a0;
+    GroundQueryResult groundFront_0x1b0;
+    GroundQueryResult groundProbe3_0x1c0;
     Uint8 padding_0x1d0[0x6c];
     float width_0x23c;
     float length_0x240;

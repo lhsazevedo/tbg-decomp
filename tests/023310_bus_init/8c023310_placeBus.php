@@ -198,7 +198,7 @@ return new class extends TestCase {
     }
 
     // Normal play mode (0): falls to the {signalSide_0x25c=0, mirror=3} arm.
-    // dx < 0 -> posHistory[0].x (stopX - dx*4.9) > stopX -> no negate.
+    // dx < 0 -> frontPoint_0x100.x (stopX - dx*4.9) > stopX -> no negate.
     public function test_normal_play_mode(): void
     {
         $this->runAndAssert(

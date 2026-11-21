@@ -79,7 +79,7 @@ return new class extends TestCase {
     }
 
     // First cache point lands within 2.0 of the player bus's
-    // posHistory_0x100[10] (a recent-history sample, not the live position):
+    // rearCornerA_0x178 (a recent-history sample, not the live position):
     // returns var_playerBus_8c1bbd9c straight away.
     public function test_refillSkipped_matchesBusHistoryPoint_returnsBusSentinel(): void {
         $this->resolveSymbols();
@@ -243,7 +243,7 @@ return new class extends TestCase {
 
     // lookahead is negative enough that lookahead + 5.0 <= 0.0 from the very
     // first check: the terminal branch reads slot 0 in place (no advance,
-    // no task-list scan) and matches the player's posHistory_0x100[0]
+    // no task-list scan) and matches the player's frontPoint_0x100
     // (its "index 0" history point).
     public function test_terminalCheck_matchesBusHistoryIndexZero_returnsBusSentinel(): void {
         $this->resolveSymbols();

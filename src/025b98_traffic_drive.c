@@ -32,9 +32,9 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
     if (v->driveState_0x2b4 == 1) {
         float speed = v->speed_0x27c;
 
-        if (v->groundProbe_0x190[0].attr_0x00 == 0 ||
-            v->groundProbe_0x190[1].attr_0x00 == 0 ||
-            v->groundProbe_0x190[2].attr_0x00 == 0 ||
+        if (v->groundSideA_0x190.attr_0x00 == 0 ||
+            v->groundSideB_0x1a0.attr_0x00 == 0 ||
+            v->groundFront_0x1b0.attr_0x00 == 0 ||
             CollisionFindTaskHit_8c02e400(task, e) != 0) {
             speed += 0.1f;
             dx = speed * v->dirX_0x29c;
@@ -56,9 +56,9 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
 
         if (speed <= 0.0f) {
             v->driveState_0x2b4 = 0;
-            v->groundProbe_0x190[0].count_0x0c = 0;
-            v->groundProbe_0x190[1].count_0x0c = 0;
-            v->groundProbe_0x190[2].count_0x0c = 0;
+            v->groundSideA_0x190.count_0x0c = 0;
+            v->groundSideB_0x1a0.count_0x0c = 0;
+            v->groundFront_0x1b0.count_0x0c = 0;
             speed = 0.0f;
         }
         v->speed_0x27c = speed;
@@ -423,9 +423,9 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         break;
     case 1:
         /* ---- knockback ---- */
-        if (v->groundProbe_0x190[0].attr_0x00 == 0 ||
-            v->groundProbe_0x190[1].attr_0x00 == 0 ||
-            v->groundProbe_0x190[2].attr_0x00 == 0 ||
+        if (v->groundSideA_0x190.attr_0x00 == 0 ||
+            v->groundSideB_0x1a0.attr_0x00 == 0 ||
+            v->groundFront_0x1b0.attr_0x00 == 0 ||
             CollisionFindTaskHit_8c02e400(task, e) != 0) {
             speed = 0.0f;
         } else {
@@ -443,9 +443,9 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
             v->projectDistance_0x2c4 = GeomDistanceXZ_8c02081c(
                 (NJS_POINT3 *)&v->posX_0xf4, (PointXZ *)&v->pathPointX_0x0ec);
             speed = 0.0f;
-            v->groundProbe_0x190[0].count_0x0c = 0;
-            v->groundProbe_0x190[1].count_0x0c = 0;
-            v->groundProbe_0x190[2].count_0x0c = 0;
+            v->groundSideA_0x190.count_0x0c = 0;
+            v->groundSideB_0x1a0.count_0x0c = 0;
+            v->groundFront_0x1b0.count_0x0c = 0;
         }
         break;
     case 3:

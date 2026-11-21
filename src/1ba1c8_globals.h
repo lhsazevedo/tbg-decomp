@@ -70,11 +70,35 @@ typedef struct {
     float posY_0x0f8;
     float posZ_0x0fc;
 
-    /* placeBus_8c023310 seeds only [0] and [1]'s x/z (4.9m and 8.0m behind
-     * the spawn stop); [2..11] keep stale x/z. */
-    NJS_POINT3 posHistory_0x100[12];
+    /* Ground probe points, laid out by BusDriveSampleGround_8c023938 from
+     * pos_0x0f4 along the body: frontPoint 4.9m and rearPoint 8.0m one way,
+     * the nose 2.6m the other; A and B are the two sides. placeBus_8c023310
+     * seeds only frontPoint's and rearPoint's x/z. */
+    NJS_POINT3 frontPoint_0x100;
+    NJS_POINT3 rearPoint_0x10c;
+    NJS_POINT3 probeSideA_0x118;
+    NJS_POINT3 probeSideB_0x124;
+    /* Their heights average into frontPoint_0x100.y. */
+    NJS_POINT3 probeRearA_0x130;
+    NJS_POINT3 probeRearB_0x13c;
+    NJS_POINT3 noseCornerA_0x148;
+    NJS_POINT3 noseCornerB_0x154;
+    NJS_POINT3 noseA_0x160;
+    NJS_POINT3 noseB_0x16c;
+    NJS_POINT3 rearCornerA_0x178;
+    NJS_POINT3 rearCornerB_0x184;
 
-    GroundQueryResult groundSamples_0x190[10];
+    /* One per probe point from probeSideA_0x118 on, in the same order. */
+    GroundQueryResult groundSideA_0x190;
+    GroundQueryResult groundSideB_0x1a0;
+    GroundQueryResult groundRearA_0x1b0;
+    GroundQueryResult groundRearB_0x1c0;
+    GroundQueryResult groundNoseCornerA_0x1d0;
+    GroundQueryResult groundNoseCornerB_0x1e0;
+    GroundQueryResult groundNoseA_0x1f0;
+    GroundQueryResult groundNoseB_0x200;
+    GroundQueryResult groundRearCornerA_0x210;
+    GroundQueryResult groundRearCornerB_0x220;
 
     /* Unit vector (x,z). */
     float headingX_0x230;

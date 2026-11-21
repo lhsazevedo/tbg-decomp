@@ -36,12 +36,12 @@ return new class extends TestCase {
 
     private function allocEntry(): int {
         $entry = $this->alloc(0x514);
-        $this->initUint32($entry + 0x190, 1); // groundProbe[0].attr_0x00
-        $this->initUint32($entry + 0x1a0, 1); // groundProbe[1].attr_0x00
-        $this->initUint32($entry + 0x1b0, 1); // groundProbe[2].attr_0x00
-        $this->initUint32($entry + 0x19c, 0); // groundProbe[0].count_0x0c
-        $this->initUint32($entry + 0x1ac, 0); // groundProbe[1].count_0x0c
-        $this->initUint32($entry + 0x1bc, 0); // groundProbe[2].count_0x0c
+        $this->initUint32($entry + 0x190, 1); // groundSideA_0x190.attr_0x00
+        $this->initUint32($entry + 0x1a0, 1); // groundSideB_0x1a0.attr_0x00
+        $this->initUint32($entry + 0x1b0, 1); // groundFront_0x1b0.attr_0x00
+        $this->initUint32($entry + 0x19c, 0); // groundSideA_0x190.count_0x0c
+        $this->initUint32($entry + 0x1ac, 0); // groundSideB_0x1a0.count_0x0c
+        $this->initUint32($entry + 0x1bc, 0); // groundFront_0x1b0.count_0x0c
         $this->initUint32($entry + 0x29c, fdec(1.0)); // dirX
         $this->initUint32($entry + 0x2a0, fdec(0.5)); // dirZ
         $this->initUint32($entry + 0x2b4, 0); // knockbackActive
@@ -139,7 +139,7 @@ return new class extends TestCase {
         $entry = $this->allocEntry();
         $this->initUint32($entry + 0x2b4, 1);
         $this->initUint32($entry + 0x27c, fdec(2.0)); // speed
-        $this->initUint32($entry + 0x1a0, 0); // groundProbe[1].attr_0x00 closed
+        $this->initUint32($entry + 0x1a0, 0); // groundSideB_0x1a0.attr_0x00 closed
 
         $this->call('_TrafficDriveParkedTask_8c02656a')->with($task, $entry);
 

@@ -84,50 +84,50 @@ STATIC void placeBus_8c023310(void)
     var_busState_8c1bb9d0.headingDirZ_0x278 = stopArea->dz_0x10;
     var_busState_8c1bb9d0.headingDirX_0x274 = stopArea->dx_0x0c;
 
-    var_busState_8c1bb9d0.posHistory_0x100[0].x =
+    var_busState_8c1bb9d0.frontPoint_0x100.x =
         var_busState_8c1bb9d0.posX_0x0f4 - var_busState_8c1bb9d0.headingDirX_0x274 * 4.9f;
-    var_busState_8c1bb9d0.posHistory_0x100[0].z =
+    var_busState_8c1bb9d0.frontPoint_0x100.z =
         var_busState_8c1bb9d0.posZ_0x0fc - var_busState_8c1bb9d0.headingDirZ_0x278 * 4.9f;
-    var_busState_8c1bb9d0.posHistory_0x100[0].y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.frontPoint_0x100.y = var_busState_8c1bb9d0.posY_0x0f8;
 
-    var_busState_8c1bb9d0.posHistory_0x100[1].x =
+    var_busState_8c1bb9d0.rearPoint_0x10c.x =
         var_busState_8c1bb9d0.posX_0x0f4 - var_busState_8c1bb9d0.headingDirX_0x274 * 8.0f;
-    var_busState_8c1bb9d0.posHistory_0x100[1].z =
+    var_busState_8c1bb9d0.rearPoint_0x10c.z =
         var_busState_8c1bb9d0.posZ_0x0fc - var_busState_8c1bb9d0.headingDirZ_0x278 * 8.0f;
-    var_busState_8c1bb9d0.posHistory_0x100[1].y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.rearPoint_0x10c.y = var_busState_8c1bb9d0.posY_0x0f8;
 
-    var_busState_8c1bb9d0.posHistory_0x100[2].y = var_busState_8c1bb9d0.posY_0x0f8;
-    var_busState_8c1bb9d0.posHistory_0x100[3].y = var_busState_8c1bb9d0.posY_0x0f8;
-    var_busState_8c1bb9d0.posHistory_0x100[4].y = var_busState_8c1bb9d0.posY_0x0f8;
-    var_busState_8c1bb9d0.posHistory_0x100[5].y = var_busState_8c1bb9d0.posY_0x0f8;
-    var_busState_8c1bb9d0.posHistory_0x100[6].y = var_busState_8c1bb9d0.posY_0x0f8;
-    var_busState_8c1bb9d0.posHistory_0x100[7].y = var_busState_8c1bb9d0.posY_0x0f8;
-    var_busState_8c1bb9d0.posHistory_0x100[8].y = var_busState_8c1bb9d0.posY_0x0f8;
-    var_busState_8c1bb9d0.posHistory_0x100[9].y = var_busState_8c1bb9d0.posY_0x0f8;
-    var_busState_8c1bb9d0.posHistory_0x100[10].y = var_busState_8c1bb9d0.posY_0x0f8;
-    var_busState_8c1bb9d0.posHistory_0x100[11].y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.probeSideA_0x118.y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.probeSideB_0x124.y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.probeRearA_0x130.y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.probeRearB_0x13c.y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.noseCornerA_0x148.y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.noseCornerB_0x154.y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.noseA_0x160.y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.noseB_0x16c.y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.rearCornerA_0x178.y = var_busState_8c1bb9d0.posY_0x0f8;
+    var_busState_8c1bb9d0.rearCornerB_0x184.y = var_busState_8c1bb9d0.posY_0x0f8;
 
     /* Seeded as misses; attr_0x00/polyIdSlot_0x04 are left stale. */
-    var_busState_8c1bb9d0.groundSamples_0x190[0].vertexIds_0x08 = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[0].count_0x0c = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[1].vertexIds_0x08 = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[1].count_0x0c = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[2].vertexIds_0x08 = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[2].count_0x0c = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[3].vertexIds_0x08 = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[3].count_0x0c = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[4].vertexIds_0x08 = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[4].count_0x0c = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[5].vertexIds_0x08 = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[5].count_0x0c = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[6].vertexIds_0x08 = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[6].count_0x0c = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[7].vertexIds_0x08 = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[7].count_0x0c = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[8].vertexIds_0x08 = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[8].count_0x0c = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[9].vertexIds_0x08 = 0;
-    var_busState_8c1bb9d0.groundSamples_0x190[9].count_0x0c = 0;
+    var_busState_8c1bb9d0.groundSideA_0x190.vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundSideA_0x190.count_0x0c = 0;
+    var_busState_8c1bb9d0.groundSideB_0x1a0.vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundSideB_0x1a0.count_0x0c = 0;
+    var_busState_8c1bb9d0.groundRearA_0x1b0.vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundRearA_0x1b0.count_0x0c = 0;
+    var_busState_8c1bb9d0.groundRearB_0x1c0.vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundRearB_0x1c0.count_0x0c = 0;
+    var_busState_8c1bb9d0.groundNoseCornerA_0x1d0.vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundNoseCornerA_0x1d0.count_0x0c = 0;
+    var_busState_8c1bb9d0.groundNoseCornerB_0x1e0.vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundNoseCornerB_0x1e0.count_0x0c = 0;
+    var_busState_8c1bb9d0.groundNoseA_0x1f0.vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundNoseA_0x1f0.count_0x0c = 0;
+    var_busState_8c1bb9d0.groundNoseB_0x200.vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundNoseB_0x200.count_0x0c = 0;
+    var_busState_8c1bb9d0.groundRearCornerA_0x210.vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundRearCornerA_0x210.count_0x0c = 0;
+    var_busState_8c1bb9d0.groundRearCornerB_0x220.vertexIds_0x08 = 0;
+    var_busState_8c1bb9d0.groundRearCornerB_0x220.count_0x0c = 0;
 
     var_busState_8c1bb9d0.speed_0x27c = 0.0f;
     for (i = 1; i < 4; i++) {
@@ -144,7 +144,7 @@ STATIC void placeBus_8c023310(void)
     BusDriveSampleGround_8c023938();
 
     ang = (int)(acosf(var_busState_8c1bb9d0.headingDirZ_0x278) * 65536.0f / TWO_PI);
-    if (var_busState_8c1bb9d0.posX_0x0f4 > var_busState_8c1bb9d0.posHistory_0x100[0].x) {
+    if (var_busState_8c1bb9d0.posX_0x0f4 > var_busState_8c1bb9d0.frontPoint_0x100.x) {
         ang = -ang;
     }
     var_busState_8c1bb9d0.ang_0x250 = ang;
@@ -240,9 +240,9 @@ void BusInitStart_8c023610(void)
     VehicleModelPlace_8c020594(&var_busState_8c1bb9d0.worldMatrix_0x084, var_playerBus_8c1bbd9c);
 
     result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionA_0x340,
-                           var_busState_8c1bb9d0.posHistory_0x100[2].x,
-                           var_busState_8c1bb9d0.posHistory_0x100[2].y,
-                           var_busState_8c1bb9d0.posHistory_0x100[2].z);
+                           var_busState_8c1bb9d0.probeSideA_0x118.x,
+                           var_busState_8c1bb9d0.probeSideA_0x118.y,
+                           var_busState_8c1bb9d0.probeSideA_0x118.z);
     if (result != NULL) {
         var_busState_8c1bb9d0.junctionARoadFlags_0x34c = *result++;
         var_busState_8c1bb9d0.field_0x350 = *result++;
@@ -256,9 +256,9 @@ void BusInitStart_8c023610(void)
     }
 
     result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionB_0x35c,
-                           var_busState_8c1bb9d0.posHistory_0x100[3].x,
-                           var_busState_8c1bb9d0.posHistory_0x100[3].y,
-                           var_busState_8c1bb9d0.posHistory_0x100[3].z);
+                           var_busState_8c1bb9d0.probeSideB_0x124.x,
+                           var_busState_8c1bb9d0.probeSideB_0x124.y,
+                           var_busState_8c1bb9d0.probeSideB_0x124.z);
     if (result != NULL) {
         var_busState_8c1bb9d0.junctionBRoadFlags_0x368 = *result++;
         var_busState_8c1bb9d0.junctionBAttr1_0x36c = *result++;
@@ -271,11 +271,11 @@ void BusInitStart_8c023610(void)
         var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 = 0;
     }
 
-    /* posHistory_0x100[3] again, where BusTask_8c022bdc queries [0]. */
+    /* probeSideB_0x124 again, where BusTask_8c022bdc queries [0]. */
     result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionC_0x378,
-                           var_busState_8c1bb9d0.posHistory_0x100[3].x,
-                           var_busState_8c1bb9d0.posHistory_0x100[3].y,
-                           var_busState_8c1bb9d0.posHistory_0x100[3].z);
+                           var_busState_8c1bb9d0.probeSideB_0x124.x,
+                           var_busState_8c1bb9d0.probeSideB_0x124.y,
+                           var_busState_8c1bb9d0.probeSideB_0x124.z);
     if (result != NULL) {
         var_busState_8c1bb9d0.junctionCRoadFlags_0x384 = *result++;
         var_busState_8c1bb9d0.field_0x388 = *result++;
