@@ -463,7 +463,6 @@ STATIC void drawFileSelect_8c018d46(void)
 
 STATIC void fileSelectTask_8c018e7e(Task *task)
 {
-    unsigned int press = var_peripherals_8c1ba35c.press;
     int i;
 
     switch (var_menuState_8c1bc7a8.state_0x18) {
@@ -507,7 +506,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
         break;
 
     case FILE_SELECT_STATE_LOAD_ERROR:
-        if (press & PDD_DGT_TA) {
+        if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             CHANGE_STATE(FILE_SELECT_STATE_ERROR_FADE_OUT);
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             RenderStartFadeOut_8c022b60(10);
@@ -529,7 +528,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
         break;
 
     case FILE_SELECT_STATE_READY:
-        if (press & PDD_DGT_KL) {
+        if (var_peripherals_8c1ba35c.press & PDD_DGT_KL) {
             if (var_menuState_8c1bc7a8.selected_0x38 == 0) {
                 if (var_menuState_8c1bc7a8.cursorCol_0x3c > 0) {
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
@@ -539,7 +538,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
                 var_menuState_8c1bc7a8.selected_0x38--;
             }
-        } else if (press & PDD_DGT_KR) {
+        } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KR) {
             if (var_menuState_8c1bc7a8.selected_0x38 >= 2) {
                 if (var_fileCards_8c226018[var_menuState_8c1bc7a8.cursorCol_0x3c + 3] != FILE_CARD_EMPTY) {
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
@@ -550,11 +549,11 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
                 var_menuState_8c1bc7a8.selected_0x38++;
             }
-        } else if (press & PDD_DGT_TB) {
+        } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
             CHANGE_STATE(FILE_SELECT_STATE_CANCEL_FADE_OUT);
             RenderStartFadeOut_8c022b60(10);
-        } else if (press & PDD_DGT_TA) {
+        } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             if (var_fileCards_8c226018[var_menuState_8c1bc7a8.cursorCol_0x3c +
                              var_menuState_8c1bc7a8.selected_0x38] == FILE_CARD_NEW) {
@@ -569,23 +568,24 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
         break;
 
     case FILE_SELECT_STATE_CONFIRM:
-        if (press & PDD_DGT_TA) {
+        if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             int cardValue;
 
             CHANGE_STATE(FILE_SELECT_STATE_CONFIRM_FADE_OUT);
             cardValue = var_fileCards_8c226018[var_menuState_8c1bc7a8.cursorCol_0x3c +
                                      var_menuState_8c1bc7a8.selected_0x38];
             if (cardValue == FILE_CARD_NEW) {
-                int slot = 0;
-                int idx = 1;
+                int slot;
+                int idx;
 
                 LOG_DEBUG(("[FILE_SELECT] fileSelectTask_8c018e7e: creating new file\n"));
                 FileSelectResetNewGame_8c01895e();
                 /* The cards after the NEW FILE one are the VMU file indices in
                  * order, so the first gap is the lowest free index. */
-                while (idx < var_fileCardCount_8c226014 && var_fileCards_8c226018[idx] == slot) {
-                    slot++;
-                    idx++;
+                for (idx = 1, slot = 0; idx < var_fileCardCount_8c226014; idx++, slot++) {
+                    if (var_fileCards_8c226018[idx] != slot) {
+                        break;
+                    }
                 }
                 var_saveSlot_8c1ba350 = slot;
             } else {
@@ -604,7 +604,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             SndStartAdxFadeOut_8c010bae(0);
             SndStartAdxFadeOut_8c010bae(1);
             RenderStartFadeOut_8c022b60(10);
-        } else if (press & PDD_DGT_TB) {
+        } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
             CHANGE_STATE(FILE_SELECT_STATE_READY);
             MessageBoxSetText_8c02aefc("");
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
