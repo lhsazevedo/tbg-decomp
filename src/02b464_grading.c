@@ -44,6 +44,23 @@
 #define CROSSING_STOPPED 5
 
 /* ====================
+ * Type Declarations
+ * ====================
+ */
+
+/* Task layout for driveEndFadeTask_8c02c69a. */
+typedef struct {
+    TaskAction action;
+    void *state;
+    int phase_0x08;
+    int frames_0x0c;
+    int field_0x10;
+    int field_0x14;
+    void *queuedItem_0x18;
+    int field_0x1c;
+} DriveEndFadeTask;
+
+/* ====================
  * Initialized Globals
  * ====================
  */
@@ -1068,39 +1085,40 @@ STATIC void onFadeStopEnded_8c02c624(void) {
     }
 }
 
-STATIC void driveEndFadeTask_8c02c69a(Task *task, void *state) {
-    int *phase = (int *)&task->field_0x08;
-    int *counter = (int *)&task->field_0x0c;
-    float priority = -3.0f;
-
-    if (*phase == 0) {
+STATIC void driveEndFadeTask_8c02c69a(DriveEndFadeTask *task, void *state) {
+    switch (task->phase_0x08) {
+    case 0:
         if (var_isFading_8c226568 == 0) {
-            *counter = 0;
-            *phase = 1;
+            task->frames_0x0c = 0;
+            task->phase_0x08 = 1;
         }
-    } else if (*phase == 1) {
-        *counter = *counter + 1;
-        if (*counter > 0x1e) {
-            *phase = 2;
+        break;
+    case 1:
+        if (++task->frames_0x0c > 0x1e) {
+            task->phase_0x08 = 2;
             RenderStartFadeOut_8c022b60(10);
         }
-    } else if (*phase == 2 && var_isFading_8c226568 == 0) {
-        ReplayMenuFreeSessionAssets_8c016182();
-        if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE) {
-            PracticeMenuReturn_8c01f21c();
+        break;
+    case 2:
+        if (var_isFading_8c226568 == 0) {
+            ReplayMenuFreeSessionAssets_8c016182();
+            if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE) {
+                if (var_gameMode_8c1bb8fc == 0) {
+                    ResultsShowPassedRun_8c01e0b4();
+                } else {
+                    var_shouldShowFreeRunIntro_8c1bb8c0 = 0;
+                    var_runWasPractice_8c1bb8bc = 0;
+                    CourseMenuReturn_8c017ef2();
+                }
+            } else {
+                PracticeMenuReturn_8c01f21c();
+            }
             return;
         }
-        if (var_gameMode_8c1bb8fc == 0) {
-            ResultsShowPassedRun_8c01e0b4();
-            return;
-        }
-        var_shouldShowFreeRunIntro_8c1bb8c0 = 0;
-        var_runWasPractice_8c1bb8bc = 0;
-        CourseMenuReturn_8c017ef2();
-        return;
+        break;
     }
 
-    SpriteDraw_8c014f54(0.0f, 0.0f, priority, (ResourceGroup *)&var_markTexlist_8c1bc418, 0x79);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -3.0f, (ResourceGroup *)&var_markTexlist_8c1bc418, 0x79);
 }
 
 STATIC void enterDriveEnd_8c02c738(void) {
