@@ -44,9 +44,6 @@ char *DEBUG_fileSelectStateNames[] = {
 #define FILE_CARD_NEW   0xa
 #define FILE_CARD_EMPTY 0xb
 
-/* The save drawFileCard_8c018b4c is drawing; re-read at every use. */
-#define CURSOR_SAVE ((PlayerProgress *)var_saveBufCursor_8c225fe0)
-
 /* ====================
  * Type Declarations
  * ====================
@@ -82,12 +79,18 @@ typedef struct {
     int field_0x1c;
 } LoadFileTask;
 
+/* One VMU save file (3 blocks), loaded raw, then shrunk in place to its payload. */
+typedef union {
+    Uint8 image[0x600];
+    PlayerProgress progress;
+} SaveSlot;
+
 /* ====================
  * Non-initialized Globals
  * ====================
  */
 
-STATIC void *var_saveBufCursor_8c225fe0; /* steps 0x600 per save image */
+STATIC SaveSlot *var_saveBufCursor_8c225fe0;
 STATIC int var_loadedSaveSlots_8c225fe4[10]; /* VMU file index of each loaded save, in load order */
 STATIC int var_loadedSaveCount_8c22600c;
 STATIC int var_saveLoadResult_8c226010; /* enum SAVE_LOAD_RESULT */
@@ -148,7 +151,7 @@ STATIC void loadFileTask_8c018644(LoadFileTask *task)
                 syFree(var_backupFileImageBuf_8c1ba348);
                 var_backupFileImageBuf_8c1ba348 = (void *) -1;
 
-                var_saveBufCursor_8c225fe0 = (char *)var_saveBufCursor_8c225fe0 + 0x600;
+                var_saveBufCursor_8c225fe0++;
                 task->phase_0x08 = 0;
             } else {
                 LOG_WARN(("[FILE_SELECT] load failed\n"));
@@ -372,28 +375,28 @@ STATIC void drawFileCard_8c018b4c(float x, int kind)
         return;
     }
 
-    drawNumber_8c018aa2(x + (CURSOR_SAVE->days_0x00 < 10 ? 52.0 : 63.0), 122.0, CURSOR_SAVE->days_0x00);
+    drawNumber_8c018aa2(x + (var_saveBufCursor_8c225fe0->progress.days_0x00 < 10 ? 52.0 : 63.0), 122.0, var_saveBufCursor_8c225fe0->progress.days_0x00);
     SpriteDraw_8c014f54(
         x + 84.0,
         122.0,
-        -4.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 6 + (CURSOR_SAVE->days_0x00 + 1) % 7);
+        -4.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 6 + (var_saveBufCursor_8c225fe0->progress.days_0x00 + 1) % 7);
 
     cnt1 = 0;
     cnt2 = 0;
     cnt3 = 0;
     for (i = 0; i < 9; i++) {
-        if (CURSOR_SAVE->courses_0x44[i].unlocked_0x00 != 0) {
+        if (var_saveBufCursor_8c225fe0->progress.courses_0x44[i].unlocked_0x00 != 0) {
             SpriteDraw_8c014f54(x, 0.0, -4.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x26 + i);
         }
-        switch (CURSOR_SAVE->courses_0x44[i].storyAward_0x03) {
+        switch (var_saveBufCursor_8c225fe0->progress.courses_0x44[i].storyAward_0x03) {
         case AWARD_TIER_GOLD:   cnt3++; break;
         case AWARD_TIER_SILVER: cnt2++; break;
         case AWARD_TIER_BRONZE: cnt1++; break;
         }
     }
 
-    drawNumber_8c018aa2(x + 77.0, 244.0, CURSOR_SAVE->profileUnlockedCount_0x8c);
-    drawNumber_8c018aa2(x + 77.0, 264.0, CURSOR_SAVE->exp_0x90);
+    drawNumber_8c018aa2(x + 77.0, 244.0, var_saveBufCursor_8c225fe0->progress.profileUnlockedCount_0x8c);
+    drawNumber_8c018aa2(x + 77.0, 264.0, var_saveBufCursor_8c225fe0->progress.exp_0x90);
 
     y = 279.0;
     while (y <= 303.0) {
@@ -415,7 +418,7 @@ STATIC void drawFileCard_8c018b4c(float x, int kind)
     }
 
     SpriteDraw_8c014f54(x, 0.0, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x12);
-    var_saveBufCursor_8c225fe0 = (char *)var_saveBufCursor_8c225fe0 + 0x600;
+    var_saveBufCursor_8c225fe0++;
 }
 
 /* A page shows three cards; cursorCol_0x3c is the index of the leftmost one. */
@@ -426,12 +429,12 @@ STATIC void drawFileSelect_8c018d46(void)
 
     if (var_fileCards_8c226018[0] == FILE_CARD_NEW) {
         if (var_menuState_8c1bc7a8.cursorCol_0x3c != 0) {
-            var_saveBufCursor_8c225fe0 = (char *)var_saveBuf_8c1ba2e0 + (var_menuState_8c1bc7a8.cursorCol_0x3c - 1) * 0x600;
+            var_saveBufCursor_8c225fe0 = (SaveSlot *)var_saveBuf_8c1ba2e0 + (var_menuState_8c1bc7a8.cursorCol_0x3c - 1);
         } else {
             var_saveBufCursor_8c225fe0 = var_saveBuf_8c1ba2e0;
         }
     } else {
-        var_saveBufCursor_8c225fe0 = (char *)var_saveBuf_8c1ba2e0 + var_menuState_8c1bc7a8.cursorCol_0x3c * 0x600;
+        var_saveBufCursor_8c225fe0 = (SaveSlot *)var_saveBuf_8c1ba2e0 + var_menuState_8c1bc7a8.cursorCol_0x3c;
     }
 
     for (x = 55.0, i = var_menuState_8c1bc7a8.cursorCol_0x3c;
@@ -476,14 +479,14 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             VmGameSetLcdAnim_8c01c8fc(0);
             var_saveBufCursor_8c225fe0 = var_saveBuf_8c1ba2e0;
             for (i = 0; i < var_loadedSaveCount_8c22600c; i++) {
-                if (!FileSelectIsSaveValid_8c018804(var_saveBufCursor_8c225fe0)) {
+                if (!FileSelectIsSaveValid_8c018804(&var_saveBufCursor_8c225fe0->progress)) {
                     LOG_WARN(("[FILE_SELECT] fileSelectTask_8c018e7e: save %d failed validation\n", i));
                     FileSelectFreeBuffers_8c0187d0();
                     MessageBoxSetText_8c02aefc(MSG_LOAD_FAIL);
                     CHANGE_STATE(FILE_SELECT_STATE_LOAD_ERROR);
                     break;
                 }
-                var_saveBufCursor_8c225fe0 = (char *)var_saveBufCursor_8c225fe0 + 0x600;
+                var_saveBufCursor_8c225fe0++;
             }
             if (i >= var_loadedSaveCount_8c22600c) {
                 buildFileList_8c018a22();
@@ -594,7 +597,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
                 while (var_loadedSaveSlots_8c225fe4[idx] != cardValue) {
                     idx++;
                 }
-                njMemCopy(&var_progress_8c1ba1cc, (char *)var_saveBuf_8c1ba2e0 + idx * 0x600, sizeof(PlayerProgress));
+                njMemCopy(&var_progress_8c1ba1cc, (SaveSlot *)var_saveBuf_8c1ba2e0 + idx, sizeof(PlayerProgress));
                 SystemMenuApplyLoadedProgress_8c01b19c();
                 var_saveSlot_8c1ba350 = cardValue;
                 FileSelectApplySoundSettings_8c0189fc();
