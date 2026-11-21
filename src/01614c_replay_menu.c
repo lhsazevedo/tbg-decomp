@@ -419,16 +419,16 @@ STATIC void replaySaveTask_8c0167ca(ReplaySaveTask *task, void *state)
     switch (task->phase_0x0c) {
     case 0:
         info = BupGetInfo_8c014bba(var_selectedVm_8c1ba34c);
-        if (info->Connect == 0) {
-            task->active_0x08 = 0;
+        if (info->Connect != 0) {
+            if (info->Work == 0) {
+                BupMount_8c014c00(var_selectedVm_8c1ba34c);
+                task->phase_0x0c = 1;
+                return;
+            }
+            task->phase_0x0c = 2;
             return;
         }
-        if (info->Work == 0) {
-            BupMount_8c014c00(var_selectedVm_8c1ba34c);
-            task->phase_0x0c = 1;
-            return;
-        }
-        task->phase_0x0c = 2;
+        task->active_0x08 = 0;
         return;
     case 1:
         info = BupGetInfo_8c014bba(var_selectedVm_8c1ba34c);
@@ -438,10 +438,9 @@ STATIC void replaySaveTask_8c0167ca(ReplaySaveTask *task, void *state)
         task->phase_0x0c = 2;
         return;
     case 2: {
-        Uint32 nblock;
-
-        nblock = ((var_replayPackedSize_8c228ba4 + 0x10) >> 9) + 1;   /* 512-byte blocks, header included */
-        BupSave_8c014bcc(var_selectedVm_8c1ba34c, "BUS_REPLAY", var_demoBuf_8c1ba3c4, nblock);
+        /* 512-byte blocks, header included */
+        BupSave_8c014bcc(var_selectedVm_8c1ba34c, "BUS_REPLAY", var_demoBuf_8c1ba3c4,
+                         ((var_replayPackedSize_8c228ba4 + 0x10) >> 9) + 1);
         task->phase_0x0c = 3;
         /* fallthrough */
     }
@@ -472,7 +471,6 @@ NM_STATIC void startReplaySave_8c016924(void)
 {
     ReplaySaveTask *task;
     void *state;
-    Uint32 recordedBytes;
     Uint32 size;
     int *buf;
     void *dest;
@@ -480,31 +478,28 @@ NM_STATIC void startReplaySave_8c016924(void)
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, replaySaveTask_8c0167ca, (Task **)&task, &state, 0);
 
     /* no drive picked, or the recording ran the buffer out */
-    if (var_selectedVm_8c1ba34c == -1 ||
-        var_demoCursor_8c225fa8 >= &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY]) {
+    if (var_selectedVm_8c1ba34c != -1 &&
+        var_demoCursor_8c225fa8 < &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY]) {
+        /* the header is counted into the source length too, so the pack
+         * reads 0x10 bytes past the recording */
+        size = (Uint32)((char *)var_demoCursor_8c225fa8 - (char *)var_demoBuffer_8c1bc828) + 0x10;
+
+        buf = var_demoBuf_8c1ba3c4 = syMalloc(size);
+        dest = (char *)buf + 0x10;
+
+        ReplayCodecInit_8c02f320();
+        ReplayCodecPack_8c02f934(var_demoBuffer_8c1bc828, &dest, size);
+
+        buf[0] = var_replayPackedSize_8c228ba4;
+        buf[1] = var_currentCourse_8c1bb868.courseId_0x00;
+        buf[2] = var_driveMode_8c1bb8c8;
+        buf[3] = var_seed_8c157a64;
+
+        task->active_0x08 = 1;
+        task->phase_0x0c = 0;
+    } else {
         task->active_0x08 = 0;
-        return;
     }
-
-    recordedBytes = (Uint32)((char *)var_demoCursor_8c225fa8 - (char *)var_demoBuffer_8c1bc828);
-    /* the header is counted into the source length too, so the pack reads 0x10
-     * bytes past the recording */
-    size = recordedBytes + 0x10;
-
-    buf = syMalloc(size);
-    var_demoBuf_8c1ba3c4 = buf;
-    dest = (char *)buf + 0x10;
-
-    ReplayCodecInit_8c02f320();
-    ReplayCodecPack_8c02f934(var_demoBuffer_8c1bc828, &dest, size);
-
-    buf[0] = var_replayPackedSize_8c228ba4;
-    buf[1] = var_currentCourse_8c1bb868.courseId_0x00;
-    buf[2] = var_driveMode_8c1bb8c8;
-    buf[3] = var_seed_8c157a64;
-
-    task->active_0x08 = 1;
-    task->phase_0x0c = 0;
 }
 
 STATIC void replayLoadTask_8c0169bc(ReplayLoadTask *task, void *state)
