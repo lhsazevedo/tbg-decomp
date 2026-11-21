@@ -421,31 +421,31 @@ void TrafficMarkSignalIdsInUse_8c026dcc(int maxId)
 float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *other)
 {
     TrafficEntry *e = entry;
-    TrafficEntry *o;
+    Vehicle *o;
     float result = 9999.0f;
     float margin = -0.18518518f;
     float dot;
     float dx, dz;
 
     for (; other != NULL; other = (TrafficEntry *)TrafficPathScanNext_8c02f212()) {
-        o = other;
+        o = &other->base;
         if (other != (TrafficEntry *)var_playerBus_8c1bbd9c) {
-            if (e->base.pathDistanceCopy_0x2c0 < o->base.pathDistanceCopy_0x2c0) {
-                result = o->base.speed_0x27c + margin;
+            if (e->base.pathDistanceCopy_0x2c0 < o->pathDistanceCopy_0x2c0) {
+                result = o->speed_0x27c + margin;
                 if (result < 0.0f) {
                     result = 0.0f;
                 }
             } else {
-                o->followSpeedCap_0x418 = e->base.speed_0x27c + margin;
-                if (o->followSpeedCap_0x418 < 0.0f) {
-                    o->followSpeedCap_0x418 = 0.0f;
+                other->followSpeedCap_0x418 = e->base.speed_0x27c + margin;
+                if (other->followSpeedCap_0x418 < 0.0f) {
+                    other->followSpeedCap_0x418 = 0.0f;
                 }
             }
         } else {
-            dx = o->base.frontPointX_0x100 - o->base.posX_0xf4;
-            dz = o->base.frontPointZ_0x108 - o->base.posZ_0xfc;
-            dot = dx * (o->base.frontPointX_0x100 - var_busState_8c1bb9d0.posX_0x0f4) +
-                  dz * (o->base.frontPointZ_0x108 - var_busState_8c1bb9d0.posZ_0x0fc);
+            dx = o->frontPointX_0x100 - o->posX_0xf4;
+            dz = o->frontPointZ_0x108 - o->posZ_0xfc;
+            dot = dx * (o->frontPointX_0x100 - var_busState_8c1bb9d0.posX_0x0f4) +
+                  dz * (o->frontPointZ_0x108 - var_busState_8c1bb9d0.posZ_0x0fc);
             if (dot < 0.0f) {
                 result = var_busState_8c1bb9d0.speed_0x27c + margin;
                 if (result < 0.0f) {
