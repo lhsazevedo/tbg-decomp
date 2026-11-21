@@ -116,8 +116,8 @@ STATIC void drawTileGrid_8c021b9c(int width, int height)
  * fixed 3x3 window. */
 STATIC void drawTileGridMirror_8c021ec4(int width, int height)
 {
-    int colStart, colEnd, rowStart, rowEnd;
-    int row, col, flatIndex;
+    int colStart, colEnd, row, rowEnd;
+    int col, flatIndex;
 
     colStart = (int)var_busState_8c1bb9d0.posX_0x2fc / 150 - 1;
     colEnd = colStart + 2;
@@ -128,10 +128,10 @@ STATIC void drawTileGridMirror_8c021ec4(int width, int height)
         colEnd = width - 1;
     }
 
-    rowStart = (int)var_busState_8c1bb9d0.posZ_0x304 / 150 - 1;
-    rowEnd = rowStart + 2;
-    if (rowStart < 0) {
-        rowStart = 0;
+    row = (int)var_busState_8c1bb9d0.posZ_0x304 / 150 - 1;
+    rowEnd = row + 2;
+    if (row < 0) {
+        row = 0;
     }
     if (rowEnd >= height) {
         rowEnd = height - 1;
@@ -139,7 +139,7 @@ STATIC void drawTileGridMirror_8c021ec4(int width, int height)
 
     njControl3D(NJD_CONTROL_3D_MODEL_CLIP | NJD_CONTROL_3D_SHADOW | NJD_CONTROL_3D_TRANS_MODIFIER);
 
-    for (row = rowStart; row <= rowEnd; row++) {
+    for (; row <= rowEnd; row++) {
         for (col = colStart; col <= colEnd; col++) {
             flatIndex = row * width + col;
 
