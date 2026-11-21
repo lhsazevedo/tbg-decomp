@@ -373,6 +373,18 @@ STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
         break;
 
     case DEMO_END_SKIPPED:
+        if (var_isFading_8c226568 != 0) {
+            task->counter_0x0c++;
+            break;
+        }
+        if (init_adxPlaying_8c03bd80 != 0) {
+            return;
+        }
+        ReplayMenuFreeSessionAssets_8c016182();
+        TitleStart_8c015fd6(1);
+        LOG_INFO(("[PAUSE] attractDemoTask_8c012d5a: demo skipped, returning to title\n"));
+        return;
+
     case DEMO_END_TIMED_OUT:
         if (var_isFading_8c226568 != 0) {
             task->counter_0x0c++;
@@ -382,8 +394,8 @@ STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
             return;
         }
         ReplayMenuFreeSessionAssets_8c016182();
-        TitleStart_8c015fd6(task->phase_0x08 == DEMO_END_SKIPPED ? 1 : 0);
-        LOG_INFO(("[PAUSE] attractDemoTask_8c012d5a: demo ended, returning to title\n"));
+        TitleStart_8c015fd6(0);
+        LOG_INFO(("[PAUSE] attractDemoTask_8c012d5a: demo timed out, returning to title\n"));
         return;
     }
 
