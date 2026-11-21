@@ -207,112 +207,113 @@ void BusDriveApplyGround_8c023cba(void)
 
 void BusDriveFindLaneTarget_8c023e7e(void)
 {
-    LineBusSegment *segs = var_lineSegments_8c227d84;
-    LineBusNode *nodes = var_lineNodes_8c227d88;
     Uint16 idx;
+    Uint16 crossIdx;
     LinePoint *seg;
     LinePoint *segEnd;
     float remaining;
     float traveled;
-    float cand[2];
+    PointXZ cand;
     float side;
-    int found;
 
-    if (var_busState_8c1bb9d0.laneTargetSearchDone_0x334 != 0) {
-        if (var_busState_8c1bb9d0.laneOffset_0x2c4 == 2.0f) {
-            var_busState_8c1bb9d0.signalSide_0x25c = 0;
-            var_busState_8c1bb9d0.mirror_0x268 = 0;
-            var_busState_8c1bb9d0.laneTargetSearchDone_0x334 = 0;
-        }
-        return;
-    }
-
-    if (var_busState_8c1bb9d0.laneTargetSearchSide_0x338 == 2) {
-        return;
-    }
-
-    if (var_busState_8c1bb9d0.laneTargetSearchSide_0x338 == 0) {
-        idx = nodes[var_busState_8c1bb9d0.currentLineNodeIdx_0x33c].leftLane_0x00;
-    } else {
-        /* 1; the original leaves idx unset for any other value. */
-        idx = nodes[var_busState_8c1bb9d0.currentLineNodeIdx_0x33c].rightLane_0x02;
-    }
-
-    if (idx != LINE_NODE_NONE) {
-        seg = segs[idx].points_0x00;
-        remaining = var_busState_8c1bb9d0.speed_0x27c * 128.0f
-                  + segs[idx].length_0x04 * var_busState_8c1bb9d0.lineSegmentProgress_0x2c0
-                  / segs[var_busState_8c1bb9d0.currentLineNodeIdx_0x33c].length_0x04;
-
-        segEnd = seg;
-        traveled = remaining;
-        while (segEnd->len_0x00 <= remaining) {
-            remaining -= segEnd->len_0x00;
-            segEnd += 1;
-            if (segEnd->len_0x00 == 0.0f) {
-                idx = nodes[idx].fallbackNext_0x0a;
-                if (idx == LINE_NODE_NONE) {
-                    var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
-                    return;
-                }
-                segEnd = segs[idx].points_0x00;
-                traveled = remaining;
-            }
-        }
-
-        cand[0] = remaining * segEnd->dx_0x0c + segEnd->x_0x04;
-        cand[1] = remaining * segEnd->dz_0x10 + segEnd->z_0x08;
-
-        side = VecXZCross_8c0207fa((NJS_POINT3 *)&var_busState_8c1bb9d0.posX_0x0f4,
-                                   (PointXZ *)&var_busState_8c1bb9d0.laneTargetX_0x0ec,
-                                   (PointXZ *)cand);
-
-        if (var_busState_8c1bb9d0.laneTargetSearchSide_0x338 == 0) {
-            if (side > 0.0f) {
-                var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
-                return;
-            }
-        } else if (var_busState_8c1bb9d0.laneTargetSearchSide_0x338 == 1 && side < 0.0f) {
-            var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
+    if (var_busState_8c1bb9d0.laneTargetSearchDone_0x334 == 0) {
+        if (var_busState_8c1bb9d0.laneTargetSearchSide_0x338 == 2) {
             return;
         }
 
-        found = 0;
-        while (!found) {
-            if (seg == segEnd) {
-                var_busState_8c1bb9d0.laneTargetX_0x0ec = cand[0];
-                var_busState_8c1bb9d0.laneTargetZ_0x0f0 = cand[1];
-                var_busState_8c1bb9d0.laneOffset_0x2c4 =
-                    GeomDistanceXZ_8c02081c((NJS_POINT3 *)&var_busState_8c1bb9d0.posX_0x0f4, (PointXZ *)cand);
-                var_busState_8c1bb9d0.laneTargetSearchDone_0x334 = 1;
-                var_busState_8c1bb9d0.currentLineNodeIdx_0x33c = idx;
-                var_busState_8c1bb9d0.lineSegmentRemaining_0x2bc = remaining;
-                var_busState_8c1bb9d0.lineSegmentProgress_0x2c0 = traveled;
-                var_busState_8c1bb9d0.currentLinePointPtr_0x2b8 = (int)segEnd;
-                return;
-            }
-
-            {
-                LinePoint *next = seg + 1;
-                Uint16 nextIdx = idx;
-                if (next->len_0x00 == 0.0f) {
-                    nextIdx = nodes[idx].fallbackNext_0x0a;
-                    next = segs[nextIdx].points_0x00;
-                }
-                var_crossingIntersectPointZ_8c1bc45c = var_busState_8c1bb9d0.posZ_0x0fc;
-                var_crossingIntersectPoint_8c1bc458 = var_busState_8c1bb9d0.posX_0x0f4;
-                found = IntersectSegments_8c0206f0((NJS_POINT2 *)&var_crossingIntersectPoint_8c1bc458,
-                                                    (NJS_POINT2 *)cand,
-                                                    (NJS_POINT2 *)&seg->x_0x04, (NJS_POINT2 *)&next->x_0x04,
-                                                    &var_crossingIntersectPoint_8c1bc458);
-                idx = nextIdx;
-                seg = next;
-            }
+        switch (var_busState_8c1bb9d0.laneTargetSearchSide_0x338) {
+        case 0:
+            idx = var_lineNodes_8c227d88[var_busState_8c1bb9d0.currentLineNodeIdx_0x33c].leftLane_0x00;
+            break;
+        case 1:
+            idx = var_lineNodes_8c227d88[var_busState_8c1bb9d0.currentLineNodeIdx_0x33c].rightLane_0x02;
+            break;
+        /* The original leaves idx unset for any other side. */
         }
 
-        /* Original bug: passes the handle array's address, not a handle. */
-        sdMidiPlay((SDMIDI)(int)&var_midiHandles_8c0fcd28[0], 1, 2, 0);
-    }
+        if (idx != LINE_NODE_NONE) {
+            crossIdx = idx;
+            seg = var_lineSegments_8c227d84[idx].points_0x00;
+            remaining = var_lineSegments_8c227d84[idx].length_0x04 * var_busState_8c1bb9d0.lineSegmentProgress_0x2c0
+                      / var_lineSegments_8c227d84[var_busState_8c1bb9d0.currentLineNodeIdx_0x33c].length_0x04
+                      + var_busState_8c1bb9d0.speed_0x27c * 128.0f;
+            segEnd = seg;
+            traveled = remaining;
+            while (1) {
+                if (segEnd->len_0x00 > remaining) {
+                    break;
+                }
+                remaining -= segEnd->len_0x00;
+                segEnd++;
+                if (segEnd->len_0x00 == 0.0f) {
+                    idx = var_lineNodes_8c227d88[idx].fallbackNext_0x0a;
+                    if (idx == LINE_NODE_NONE) {
+                        var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
+                        return;
+                    }
+                    segEnd = var_lineSegments_8c227d84[idx].points_0x00;
+                    traveled = remaining;
+                }
+            }
 
-    var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
+            cand.x = remaining * segEnd->dx_0x0c + segEnd->x_0x04;
+            cand.z = remaining * segEnd->dz_0x10 + segEnd->z_0x08;
+
+            side = VecXZCross_8c0207fa((NJS_POINT3 *)&var_busState_8c1bb9d0.posX_0x0f4,
+                                       (PointXZ *)&var_busState_8c1bb9d0.laneTargetX_0x0ec,
+                                       &cand);
+
+            switch (var_busState_8c1bb9d0.laneTargetSearchSide_0x338) {
+            case 0:
+                if (side > 0.0f) {
+                    var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
+                    return;
+                }
+                break;
+            case 1:
+                if (side < 0.0f) {
+                    var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
+                    return;
+                }
+                break;
+            }
+
+            while (seg != segEnd) {
+                LinePoint *prev = seg;
+
+                seg++;
+                if (seg->len_0x00 == 0.0f) {
+                    crossIdx = var_lineNodes_8c227d88[crossIdx].fallbackNext_0x0a;
+                    seg = var_lineSegments_8c227d84[crossIdx].points_0x00;
+                }
+                var_crossingIntersectPoint_8c1bc458 = var_busState_8c1bb9d0.posX_0x0f4;
+                var_crossingIntersectPointZ_8c1bc45c = var_busState_8c1bb9d0.posZ_0x0fc;
+                /* The hit lands in cand, which is then dropped. */
+                if (IntersectSegments_8c0206f0((NJS_POINT2 *)&var_crossingIntersectPoint_8c1bc458, (NJS_POINT2 *)&cand,
+                                               (NJS_POINT2 *)&prev->x_0x04, (NJS_POINT2 *)&seg->x_0x04,
+                                               (float *)&cand)) {
+                    sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
+                    var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
+                    return;
+                }
+            }
+
+            var_busState_8c1bb9d0.laneTargetX_0x0ec = cand.x;
+            var_busState_8c1bb9d0.laneTargetZ_0x0f0 = cand.z;
+            var_busState_8c1bb9d0.laneOffset_0x2c4 =
+                GeomDistanceXZ_8c02081c((NJS_POINT3 *)&var_busState_8c1bb9d0.posX_0x0f4, &cand);
+            var_busState_8c1bb9d0.laneTargetSearchDone_0x334 = 1;
+            var_busState_8c1bb9d0.currentLineNodeIdx_0x33c = idx;
+            var_busState_8c1bb9d0.lineSegmentRemaining_0x2bc = remaining;
+            var_busState_8c1bb9d0.lineSegmentProgress_0x2c0 = traveled;
+            var_busState_8c1bb9d0.currentLinePointPtr_0x2b8 = (int)segEnd;
+            return;
+        }
+
+        var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
+    } else if (var_busState_8c1bb9d0.laneOffset_0x2c4 == 2.0f) {
+        var_busState_8c1bb9d0.signalSide_0x25c = 0;
+        var_busState_8c1bb9d0.mirror_0x268 = 0;
+        var_busState_8c1bb9d0.laneTargetSearchDone_0x334 = 0;
+    }
 }

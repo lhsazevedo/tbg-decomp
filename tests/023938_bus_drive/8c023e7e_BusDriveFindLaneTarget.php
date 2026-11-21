@@ -231,4 +231,123 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($base + 0x338, 2);
     }
+
+    public function test_crossing_found_plays_the_handle_and_flags_off_route(): void
+    {
+        $this->resolveSymbols();
+        $base = $this->addressOf('_var_busState_8c1bb9d0');
+        $nodes = $this->allocNodes(8);
+        $segs = $this->allocSegs(8);
+
+        // point0.len (10.0) <= remaining (50.0): the walk ends on point1, so
+        // the crossing loop tests the point0 -> point1 segment.
+        $points = $this->alloc(0x28);
+        foreach ([[10.0, 10.0, 20.0, 1.0, 0.0], [100.0, 30.0, 40.0, 0.0, 1.0]] as $i => $v) {
+            foreach ($v as $j => $f) {
+                $this->initUint32($points + $i * 0x14 + $j * 4, $this->fdec($f));
+            }
+        }
+        $this->setSeg($segs, 7, $points, 50.0);
+        $this->setSeg($segs, 5, 0, 25.0);
+
+        $this->initUint32($base + 0x334, 0);
+        $this->initUint32($base + 0x338, 0); // forward mode
+        $this->initUint32($base + 0x33c, 5);
+        $this->initUint32($base + 0x27c, $this->fdec(0.0));
+        $this->initUint32($base + 0x2c0, $this->fdec(25.0));
+        $this->initUint32($base + 0xf4, $this->fdec(1.5)); // posX_0x0f4
+        $this->initUint32($base + 0xfc, $this->fdec(2.5)); // posZ_0x0fc
+        $this->initUint32($this->addressOf('_var_lineNodes_8c227d88'), $nodes);
+        $this->initUint32($this->addressOf('_var_lineSegments_8c227d84'), $segs);
+        $this->initUint32($this->addressOf('_var_midiHandles_8c0fcd28'), 0x1234);
+        $this->setNodeFwd($nodes, 5, 7);
+
+        $this->call('_BusDriveFindLaneTarget_8c023e7e')->with();
+
+        // remaining = 50 - point0.len = 40; cand = (40*0 + 30, 40*1 + 40)
+        $this->shouldCallFun0207fa($base, 30.0, 80.0, -5.0);
+        $crossing = $this->addressOf('_var_crossingIntersectPoint_8c1bc458');
+        $this->shouldWriteFloat($crossing, 1.5);
+        $this->shouldWriteFloat($this->addressOf('_var_crossingIntersectPointZ_8c1bc45c'), 2.5);
+        $this->shouldCall('_IntersectSegments_8c0206f0')->do(function () use ($crossing, $points) {
+            foreach ([4 => $crossing, 6 => $points + 4, 7 => $points + 0x14 + 4] as $r => $want) {
+                if ($this->registers[$r]->value !== $want) {
+                    throw new RuntimeException(sprintf(
+                        'IntersectSegments_8c0206f0 r%d: expected %08x, got %08x', $r, $want, $this->registers[$r]->value,
+                    ));
+                }
+            }
+            // out is the candidate point (a1), not the crossing point.
+            $out = $this->memory->readUInt32($this->registers[15]->value)->value;
+            if ($out !== $this->registers[5]->value) {
+                throw new RuntimeException(sprintf(
+                    'IntersectSegments_8c0206f0 out: expected %08x, got %08x', $this->registers[5]->value, $out,
+                ));
+            }
+        })->andReturn(1);
+        $this->shouldCall('_sdMidiPlay')->with(0x1234, 1, 2, 0);
+        $this->shouldWriteLong($base + 0x338, 2);
+    }
+
+    public function test_crossing_walk_follows_its_own_node_chain(): void
+    {
+        $this->resolveSymbols();
+        $base = $this->addressOf('_var_busState_8c1bb9d0');
+        $nodes = $this->allocNodes(8);
+        $segs = $this->allocSegs(8);
+
+        // Segment 7 is one point and its terminator; the walk falls back to
+        // segment 3 and stops on its first point. The crossing walk starts
+        // over from segment 7 and must fall back the same way, to 3.
+        $p = $this->alloc(0x28);
+        foreach ([[10.0, 10.0, 20.0, 1.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0]] as $i => $v) {
+            foreach ($v as $j => $f) {
+                $this->initUint32($p + $i * 0x14 + $j * 4, $this->fdec($f));
+            }
+        }
+        $q = $this->allocPoint(100.0, 30.0, 40.0, 0.0, 1.0);
+        $r = $this->allocPoint(100.0, 50.0, 60.0, 0.0, 1.0);
+        $this->setSeg($segs, 7, $p, 50.0);
+        $this->setSeg($segs, 3, $q, 50.0);
+        $this->setSeg($segs, 6, $r, 50.0);
+        $this->setSeg($segs, 5, 0, 25.0);
+        $this->setNodeFwd($nodes, 5, 7);
+        $this->setNodeFallback($nodes, 7, 3);
+        $this->setNodeFallback($nodes, 3, 6);
+
+        $this->initUint32($base + 0x334, 0);
+        $this->initUint32($base + 0x338, 0); // forward mode
+        $this->initUint32($base + 0x33c, 5);
+        $this->initUint32($base + 0x27c, $this->fdec(0.0));
+        $this->initUint32($base + 0x2c0, $this->fdec(25.0));
+        $this->initUint32($base + 0xf4, $this->fdec(1.5));
+        $this->initUint32($base + 0xfc, $this->fdec(2.5));
+        $this->initUint32($this->addressOf('_var_lineNodes_8c227d88'), $nodes);
+        $this->initUint32($this->addressOf('_var_lineSegments_8c227d84'), $segs);
+
+        $this->call('_BusDriveFindLaneTarget_8c023e7e')->with();
+
+        // remaining = 50 - 10 = 40 on q; cand = (30, 40 + 40)
+        $this->shouldCallFun0207fa($base, 30.0, 80.0, -5.0);
+        $this->shouldWriteFloat($this->addressOf('_var_crossingIntersectPoint_8c1bc458'), 1.5);
+        $this->shouldWriteFloat($this->addressOf('_var_crossingIntersectPointZ_8c1bc45c'), 2.5);
+        $this->shouldCall('_IntersectSegments_8c0206f0')->do(function () use ($p, $q) {
+            foreach ([6 => $p + 4, 7 => $q + 4] as $reg => $want) {
+                if ($this->registers[$reg]->value !== $want) {
+                    throw new RuntimeException(sprintf(
+                        'IntersectSegments_8c0206f0 r%d: expected %08x, got %08x', $reg, $want, $this->registers[$reg]->value,
+                    ));
+                }
+            }
+        })->andReturn(0);
+        $this->shouldWriteFloat($base + 0xec, 30.0);
+        $this->shouldWriteFloat($base + 0xf0, 80.0);
+        $this->shouldCall('_GeomDistanceXZ_8c02081c')->andReturn(7.0);
+        $this->shouldWriteFloat($base + 0x2c4, 7.0);
+        $this->shouldWriteLong($base + 0x334, 1);
+        $this->shouldWriteLong($base + 0x33c, 3);
+        $this->shouldWriteFloat($base + 0x2bc, 40.0);
+        $this->shouldWriteFloat($base + 0x2c0, 40.0);
+        $this->shouldWriteLong($base + 0x2b8, $q);
+    }
 };
