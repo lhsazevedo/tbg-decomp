@@ -215,16 +215,14 @@ STATIC int startCursorMove_8c016dc6()
 
 STATIC void drawInteger_8c016e6c(int value, float x, float y)
 {
+    int digit;
+
     do {
-        SpriteDraw_8c014f54(
-            x,
-            y,
-            -4.0,
-            &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-            15 + value % 10
-        );
+        digit = value % 10;
+        SpriteDraw_8c014f54(x, y, -4.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 15 + digit);
+        value /= 10;
         x -= 10.0;
-    } while (value /= 10);
+    } while (value != 0);
 }
 
 STATIC unsigned int getWeekDayIndex_8c016ed2()
