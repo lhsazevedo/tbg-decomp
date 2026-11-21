@@ -136,7 +136,6 @@ STATIC void applyThrottle_8c024320(void)
     Uint8 deadzone;
     float delta;
     int step;
-    int gear;
 
     trigger = var_peripherals_8c1ba35c.r;
     deadzone = var_progress_8c1ba1cc.accelSensitivity_0xd0;
@@ -144,9 +143,7 @@ STATIC void applyThrottle_8c024320(void)
     step = (int)((delta / (255.0f - deadzone)) * 16384.0f);
 
     if (trigger > deadzone && step >= var_busState_8c1bb9d0.rpmRampAngle_0x2e4) {
-        gear = var_busState_8c1bb9d0.gear_0x2f4;
-
-        var_busState_8c1bb9d0.rpmRampAngle_0x2e4 += init_gears_8c045638[gear].accelRate_0x00;
+        var_busState_8c1bb9d0.rpmRampAngle_0x2e4 += init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4].accelRate_0x00;
         if (var_busState_8c1bb9d0.rpmRampAngle_0x2e4 > step) {
             var_busState_8c1bb9d0.rpmRampAngle_0x2e4 = step;
         }
@@ -154,44 +151,49 @@ STATIC void applyThrottle_8c024320(void)
         var_busState_8c1bb9d0.targetRpm_0x2e8 =
             njSin(var_busState_8c1bb9d0.rpmRampAngle_0x2e4) * MAX_RPM;
         var_busState_8c1bb9d0.speed_0x27c =
-            var_busState_8c1bb9d0.targetRpm_0x2e8 * init_gears_8c045638[gear].speedRatio_0x04;
+            var_busState_8c1bb9d0.targetRpm_0x2e8 * init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4].speedRatio_0x04;
 
-        if (gear >= 4) {
+        if (var_busState_8c1bb9d0.gear_0x2f4 < 4) {
+            if (var_busState_8c1bb9d0.speed_0x27c <= init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4].upshiftSpeed_0x08) {
+                return;
+            }
+
+            /* Outside views play a different shift sound. */
+            if (var_cameraMode_8c227d9c < BUS_CAMERA_THIRD_PERSON_NEAR) {
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x26, 0);
+            } else {
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x25, 0);
+            }
+
+            if (var_busState_8c1bb9d0.gear_0x2f4 == 0) {
+                /* Arms the rapid-acceleration grading check. */
+                var_runState_8c2285c4.firstUpshift_0x88 = 1;
+            }
+            var_busState_8c1bb9d0.gear_0x2f4++;
+        } else {
             if (var_busState_8c1bb9d0.speed_0x27c > KMH_TO_SPEED(70.0f)) {
                 var_busState_8c1bb9d0.speed_0x27c = KMH_TO_SPEED(70.0f);
             }
             return;
         }
-
-        if (var_busState_8c1bb9d0.speed_0x27c <= init_gears_8c045638[gear].upshiftSpeed_0x08) {
-            return;
-        }
-
-        /* Outside views play a different shift sound. */
-        sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, (var_cameraMode_8c227d9c >= BUS_CAMERA_THIRD_PERSON_NEAR) ? 0x25 : 0x26, 0);
-
-        if (gear == 0) {
-            /* Arms the rapid-acceleration grading check. */
-            var_runState_8c2285c4.firstUpshift_0x88 = 1;
-        }
-        var_busState_8c1bb9d0.gear_0x2f4 = gear + 1;
     } else {
         var_busState_8c1bb9d0.speed_0x27c -= 0.00025f;
         if (var_busState_8c1bb9d0.speed_0x27c < 0.0f) {
             var_busState_8c1bb9d0.speed_0x27c = 0.0f;
         }
 
-        gear = var_busState_8c1bb9d0.gear_0x2f4;
-        if (gear != 0 && init_gears_8c045638[gear - 1].upshiftSpeed_0x08 > var_busState_8c1bb9d0.speed_0x27c) {
-            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, (var_cameraMode_8c227d9c >= BUS_CAMERA_THIRD_PERSON_NEAR) ? 0x25 : 0x26, 0);
-            gear -= 1;
-            var_busState_8c1bb9d0.gear_0x2f4 = gear;
+        if (var_busState_8c1bb9d0.gear_0x2f4 != 0 && init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4 - 1].upshiftSpeed_0x08 > var_busState_8c1bb9d0.speed_0x27c) {
+            if (var_cameraMode_8c227d9c < BUS_CAMERA_THIRD_PERSON_NEAR) {
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x26, 0);
+            } else {
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x25, 0);
+            }
+            var_busState_8c1bb9d0.gear_0x2f4--;
         }
     }
 
-    gear = var_busState_8c1bb9d0.gear_0x2f4;
     var_busState_8c1bb9d0.targetRpm_0x2e8 =
-        var_busState_8c1bb9d0.speed_0x27c / init_gears_8c045638[gear].speedRatio_0x04;
+        var_busState_8c1bb9d0.speed_0x27c / init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4].speedRatio_0x04;
     var_busState_8c1bb9d0.rpmRampAngle_0x2e4 =
         (int)((asinf(var_busState_8c1bb9d0.targetRpm_0x2e8 / MAX_RPM) * 65536.0f) / TWO_PI);
 }
