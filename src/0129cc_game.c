@@ -602,8 +602,7 @@ void GameStartCourse_8c013310(int courseId) {
 STATIC void bootTask_8c013388(Task *task, void *state) {
     switch (task->field_0x08) {
         case 0: {
-            Bool b = RouteGetLatch_8c01432a();
-            if (b) {
+            if (RouteGetLatch_8c01432a() != 0) {
                 task->field_0x08++;
                 var_fuuLastFrame_8c1bc450 = (Float) var_fuuNjm_8c1bc448->nbFrame - 1;
 
