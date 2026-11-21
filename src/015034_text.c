@@ -581,15 +581,18 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
 {
     Uint16 token_idx;
     Uint16 token_limit;
-    Uint16 row = 0;
     Uint16 col = 0;
+    Uint16 row = 0;
 #ifdef GAME_LANG_EN
     /* col is a pixel pen in English, advanced by walking the source text
      * one character at a time. */
     char *penChar = box->text_0x38;
 #endif
 
-    if (box->text_0x38 == NULL || !*box->text_0x38) {
+    if (box->text_0x38 == NULL) {
+        return 0;
+    }
+    if (*box->text_0x38 == '\0') {
         return 0;
     }
 
