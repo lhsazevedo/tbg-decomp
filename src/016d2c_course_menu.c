@@ -1069,8 +1069,6 @@ STATIC void drawFixedInteger_8c01803e(float x, int value, float y, int digits)
 
 STATIC void drawRouteInfo_8c018118(void)
 {
-    int index = var_menuState_8c1bc7a8.cursorRow_0x40 * 6 + (var_menuState_8c1bc7a8.cursorCol_0x3c - 2) * 2;
-
     drawFixedInteger_8c01803e(219.0, var_progress_8c1ba1cc.days_0x00, 108.0, 0);
 
     SpriteDraw_8c014f54(
@@ -1081,8 +1079,18 @@ STATIC void drawRouteInfo_8c018118(void)
         getWeekDayIndex_8c016ed2() + 0x16
     );
 
-    drawFixedInteger_8c01803e(421.0, init_routeInfoTime_8c044d2e[index], 108.0, 2);
-    drawFixedInteger_8c01803e(471.0, init_routeInfoTime_8c044d2e[index + 1], 108.0, 2);
+    drawFixedInteger_8c01803e(
+        421.0,
+        init_routeInfoTime_8c044d2e[var_menuState_8c1bc7a8.cursorRow_0x40 * 6 + (var_menuState_8c1bc7a8.cursorCol_0x3c - 2) * 2],
+        108.0,
+        2
+    );
+    drawFixedInteger_8c01803e(
+        471.0,
+        init_routeInfoTime_8c044d2e[var_menuState_8c1bc7a8.cursorRow_0x40 * 6 + (var_menuState_8c1bc7a8.cursorCol_0x3c - 2) * 2 + 1],
+        108.0,
+        2
+    );
 
     SpriteDraw_8c014f54(
         0.0,
