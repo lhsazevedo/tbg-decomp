@@ -389,12 +389,14 @@ void ReplayMenuResetDemoCursor_8c016770(void)
  * restores as the button mask. */
 void ReplayMenuDemoRecordTask_8c01677e(Task *task, void *state)
 {
-    if (var_busState_8c1bb9d0.driveState_0x2b4 > 0 && var_demoCursor_8c225fa8 < &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY]) {
-        var_demoCursor_8c225fa8->on = var_peripherals_8c1ba35c.on != 0;
-        var_demoCursor_8c225fa8->x1 = (Sint8)var_peripherals_8c1ba35c.x1;
-        var_demoCursor_8c225fa8->r = (Uint8)var_peripherals_8c1ba35c.r;
-        var_demoCursor_8c225fa8->l = (Uint8)var_peripherals_8c1ba35c.l;
-        var_demoCursor_8c225fa8++;
+    if (var_busState_8c1bb9d0.driveState_0x2b4 >= 1) {
+        if (var_demoCursor_8c225fa8 < &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY]) {
+            var_demoCursor_8c225fa8->on = var_peripherals_8c1ba35c.on ? 1 : 0;
+            var_demoCursor_8c225fa8->x1 = (Sint8)var_peripherals_8c1ba35c.x1;
+            var_demoCursor_8c225fa8->r = (Uint8)var_peripherals_8c1ba35c.r;
+            var_demoCursor_8c225fa8->l = (Uint8)var_peripherals_8c1ba35c.l;
+            var_demoCursor_8c225fa8++;
+        }
     }
 }
 
@@ -579,23 +581,23 @@ STATIC void startReplayLoad_8c016b4c(void)
     ReplayLoadTask *task;
     void *state;
 
-    if (var_selectedVm_8c1ba34c == -1) {
-        var_playMode_8c1bb8d0 = PLAY_MODE_NORMAL;
+    if (var_selectedVm_8c1ba34c != -1) {
+        var_playMode_8c1bb8d0 = PLAY_MODE_DEMO;
+        var_isAttractDemo_8c1bb8d4 = 0;
+
+        TaskInstall_8c014ae8(var_tasks_8c1ba3c8, replayLoadTask_8c0169bc, (Task **)&task, &state, 0);
+        task->phase_0x08 = 0;
         return;
     }
 
-    var_playMode_8c1bb8d0 = PLAY_MODE_DEMO;
-    var_isAttractDemo_8c1bb8d4 = 0;
-
-    TaskInstall_8c014ae8(var_tasks_8c1ba3c8, replayLoadTask_8c0169bc, (Task **)&task, &state, 0);
-    task->phase_0x08 = 0;
+    var_playMode_8c1bb8d0 = PLAY_MODE_NORMAL;
 }
 
 void ReplayMenuDemoPlayTask_8c016bf4()
 {
     Uint32 on;
 
-    if ((var_busState_8c1bb9d0.driveState_0x2b4 > 0) && (var_demoCursor_8c225fa8 < &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY])) {
+    if ((var_busState_8c1bb9d0.driveState_0x2b4 >= 1) && (var_demoCursor_8c225fa8 < &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY])) {
         on = var_demoCursor_8c225fa8->on;
         var_peripherals_8c1ba35c.on = on;
         var_peripherals_8c1ba35c.press = on & (var_demoPrevOn_8c225fac ^ on);
