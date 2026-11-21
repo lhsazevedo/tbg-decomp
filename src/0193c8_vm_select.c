@@ -215,61 +215,57 @@ void VmSelectFreeAndClear_8c019504(void)
 /* Returns how many drives can be saved to or loaded from. */
 int VmSelectUpdateAllStatus_8c019550(char **saveNames, Uint16 blocks)
 {
-    int drive;
+    Uint32 drive;
     int count = 0;
 #ifdef SERIAL_DEBUG
     int checksum = intArrayChecksum(var_vmuStatus_8c226048, 9);
 #endif
     for (drive = 0; drive < 8; drive++) {
-        int i;
+        char **name;
         const BACKUPINFO *bupInfo = BupGetInfo_8c014bba(drive);
 
-        if (!bupInfo->Connect) {
-            var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_CONNECTED;
-            continue;
-        }
-
-        if (!bupInfo->Work) {
-            BupMount_8c014c00(drive);
-            continue;
-        }
-
-        if (!bupInfo->Ready) {
-            continue;
-        }
-
-        for (i = 0; *saveNames[i]; i++) {
-            switch (buIsExistFile(drive, saveNames[i])) {
-                case BUD_ERR_OK:
-                    var_vmuStatus_8c226048[drive] = (bupInfo->DiskInfo.free_user_blocks < blocks)
-                        ? VMU_STATUS_SAVE_EXISTS_NO_SPACE
-                        : VMU_STATUS_SAVE_EXISTS;
-                    count++;
-                    break;
-
-                case BUD_ERR_UNFORMAT:
-                    var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_AVAILABLE;
-                    // Missing break statement in original code
-
-                case BUD_ERR_BUSY:
-                    var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_AVAILABLE;
-                    break;
-
-                default:
-                    continue;
+        if (bupInfo->Connect) {
+            if (!bupInfo->Work) {
+                BupMount_8c014c00(drive);
+                continue;
             }
 
-            break;
-        }
+            if (!bupInfo->Ready) {
+                continue;
+            }
 
-        if (!*saveNames[i]) {
-            if (bupInfo->DiskInfo.free_user_blocks < blocks) {
-                var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_ENOUGH_SPACE;
-            } else {
+            for (name = saveNames; **name; name++) {
+                switch (buIsExistFile(drive, *name)) {
+                    case BUD_ERR_OK:
+                        if (bupInfo->DiskInfo.free_user_blocks >= blocks) {
+                            var_vmuStatus_8c226048[drive] = VMU_STATUS_SAVE_EXISTS;
+                        } else {
+                            var_vmuStatus_8c226048[drive] = VMU_STATUS_SAVE_EXISTS_NO_SPACE;
+                        }
+                        count++;
+                        goto nextDrive;
+
+                    case BUD_ERR_UNFORMAT:
+                        var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_AVAILABLE;
+                        // Missing break statement in original code
+
+                    case BUD_ERR_BUSY:
+                        var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_AVAILABLE;
+                        goto nextDrive;
+                }
+            }
+
+            if (bupInfo->DiskInfo.free_user_blocks >= blocks) {
                 var_vmuStatus_8c226048[drive] = VMU_STATUS_SAVING_POSSIBLE;
                 count++;
+            } else {
+                var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_ENOUGH_SPACE;
             }
+        } else {
+            var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_CONNECTED;
         }
+    nextDrive:
+        ;
     }
 
     var_vmuStatus_8c226048[8] = VMU_STATUS_PROCEED_WITHOUT_SAVING;
