@@ -111,7 +111,7 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
 
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
-            float dx, dz, pdx, pdz;
+            float pdx, pdz, dx, dz;
 
             ids = polys[*slot].vertexIds_0x04;
             if (ids == out->vertexIds_0x08) {
