@@ -106,14 +106,13 @@ STATIC void settingTask_8c01a148(Task *task)
     int i;
 
     switch (var_menuState_8c1bc7a8.state_0x18) {
-        case OPTION_STATE_FADE_IN: {
+        case OPTION_STATE_FADE_IN:
             if (var_isFading_8c226568 == 0) {
                 CHANGE_STATE(OPTION_STATE_NAVIGATE);
             }
             break;
-        }
 
-        case OPTION_STATE_NAVIGATE: {
+        case OPTION_STATE_NAVIGATE:
             if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 if (var_menuState_8c1bc7a8.selected_0x38 < 5) {
                     CHANGE_STATE(OPTION_STATE_EDIT);
@@ -142,9 +141,8 @@ STATIC void settingTask_8c01a148(Task *task)
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             }
             break;
-        }
 
-        case OPTION_STATE_EDIT: {
+        case OPTION_STATE_EDIT:
             if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 CHANGE_STATE(OPTION_STATE_NAVIGATE);
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
@@ -162,15 +160,13 @@ STATIC void settingTask_8c01a148(Task *task)
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             }
             break;
-        }
 
-        case OPTION_STATE_FADE_OUT: {
+        case OPTION_STATE_FADE_OUT:
             if (var_isFading_8c226568 == 0) {
                 OptionEnter_8c01b122(task, 0);
                 return;
             }
             break;
-        }
     }
 
     for (i = 0; i < 5; i++) {
