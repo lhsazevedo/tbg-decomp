@@ -341,14 +341,16 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
     GroundCell *cell;
     int cx, cz;
     int count;
+    int *last;
     int i, j;
 
     if (n != 0) {
         float dx, dz, pdx, pdz;
 
         slot = out->polyIdSlot_0x04;
-        dx = verts[ids[n - 1]].x - x;
-        dz = verts[ids[n - 1]].z - z;
+        i = ids[n - 1];
+        dx = verts[i].x - x;
+        dz = verts[i].z - z;
 
         if (polys[*slot].attr_0x14 >= 0) {
             for (j = 0; j < n; j++, ids++) {
@@ -417,9 +419,10 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
         cz = grid->cellsZ_0x04 - 1;
     }
 
-    cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
-    count = cell->count_0x00;
+    cx += cz * grid->cellsX_0x00;
+    cell = &grid->cells_0x10[cx];
     slot = cell->polyIds_0x04;
+    count = cell->count_0x00;
 
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
@@ -435,10 +438,12 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
             }
 
             n = polys[*slot].vertexCount_0x00;
-            dx = verts[ids[n - 1]].x - x;
-            dz = verts[ids[n - 1]].z - z;
+            last = &ids[n - 1];
 
             if (polys[*slot].attr_0x14 >= 0) {
+                dx = verts[*last].x - x;
+                dz = verts[*last].z - z;
+
                 for (j = 0; j < n; j++, ids++) {
                     float cross;
 
@@ -458,6 +463,9 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
                 }
             } else {
                 int acc = 0;
+
+                dx = verts[*last].x - x;
+                dz = verts[*last].z - z;
 
                 for (j = 0; j < n; j++, ids++) {
                     float dot, cross, lenA, lenB, cosT;
