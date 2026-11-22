@@ -24,12 +24,13 @@
 void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 {
     Vehicle *v = &e->base;
-    float speed = v->speed_0x27c;
+    float speed;
     Sint32 signalId;
     float brakeDist;
     float limit;
 
     v->blinker_0x080 = 0;
+    speed = v->speed_0x27c;
 
     switch (v->driveState_0x2b4) {
     case 0:
@@ -423,7 +424,6 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 
     {
         float accel = 0.0f;
-        float dist;
         float slot;
         Sint32 i;
 
@@ -454,14 +454,12 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 
         v->speed_0x27c = speed;
 
-        {
-            float dz = var_busState_8c1bb9d0.base.posZ_0x0fc - v->posZ_0x0fc;
-            float dx = var_busState_8c1bb9d0.base.posX_0x0f4 - v->posX_0x0f4;
-            dist = njSqrt(dz * dz + dx * dx);
-            e->busDistance_0x490 = dist;
-        }
-
-        if (dist > 200.0f && e->spawnPresetId_0x2f4 != var_activeTrafficPreset_8c227e14) {
+        if ((e->busDistance_0x490 = njSqrt(
+                 (var_busState_8c1bb9d0.base.posX_0x0f4 - v->posX_0x0f4) *
+                     (var_busState_8c1bb9d0.base.posX_0x0f4 - v->posX_0x0f4) +
+                 (var_busState_8c1bb9d0.base.posZ_0x0fc - v->posZ_0x0fc) *
+                     (var_busState_8c1bb9d0.base.posZ_0x0fc - v->posZ_0x0fc))) > 200.0f &&
+            e->spawnPresetId_0x2f4 != var_activeTrafficPreset_8c227e14) {
             TaskUninstall_8c014b66(task);
             return;
         }
