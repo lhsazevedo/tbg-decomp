@@ -500,7 +500,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
         }
         SpriteDraw_8c014f54(0.0, 0.0, -4.3, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
         SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
-        break;
+        return;
 
     case FILE_SELECT_STATE_LOAD_ERROR:
         if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
@@ -622,7 +622,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
 
     case FILE_SELECT_STATE_UNMOUNT_TO_MAIN:
         if (var_vmMountBusy_8c22606c != 0 || init_adxPlaying_8c03bd80 != 0) {
-            break;
+            return;
         }
         var_currentSysResGroupInfo_8c225fb0 = (void *)-1;
         MainMenuEnter_8c01a09a(task, 0);
