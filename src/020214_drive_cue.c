@@ -178,17 +178,19 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
     atCueSegment = 0;
     if (var_cameraMode_8c227d9c >= 2) {
         switch (var_route_8c18ad1c) {
-        case ROUTE_SHINJUKU:
+        case ROUTE_SHINJUKU: {
             if (var_prevStopSegment_8c22870c == 4 || var_prevStopSegment_8c22870c == 5 || var_prevStopSegment_8c22870c == 10 ||
                 var_prevStopSegment_8c22870c == 21 || var_prevStopSegment_8c22870c == 22 || var_prevStopSegment_8c22870c == 23) {
                 atCueSegment = 1;
             }
             break;
-        case ROUTE_WANGAN:
+        }
+        case ROUTE_WANGAN: {
             if (var_prevStopSegment_8c22870c == 10 || var_prevStopSegment_8c22870c == 11 || var_prevStopSegment_8c22870c == 16) {
                 atCueSegment = 1;
             }
             break;
+        }
         }
     }
 
