@@ -16,27 +16,6 @@
 #include "1ba1c8_globals.h"
 #include "01d290_album.h"
 
-/* ====================
- * Compiler Definitions
- * ====================
- */
-
-#ifdef SERIAL_DEBUG
-char *DEBUG_albumStateNames[] = {
-    "INIT",
-    "FADE_IN",
-    "DIALOG",
-    "IDLE",
-    "ANIMATING",
-    "VIEWING",
-    "FADE_OUT",
-};
-#endif
-
-#define CHANGE_STATE(x)                                                        \
-    var_menuState_8c1bc7a8.state_0x18 = x;                                         \
-    LOG_DEBUG(("[ALBUM] State changed: %s\n", DEBUG_albumStateNames[x]))
-
 /* =================
  * Type Declarations
  * =================
@@ -118,7 +97,7 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
                 return;
             }
             AsqFreeQueues_8c011f7e();
-            CHANGE_STATE(ALBUM_STATE_FADE_IN);
+            var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_FADE_IN;
             SndPlayAdx_8c010cd6(0, 0x10);
             RenderStartFadeIn_8c022a9c(10);
             return;
@@ -127,9 +106,9 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
         case ALBUM_STATE_FADE_IN: {
             if (!var_isFading_8c226568) {
                 if (task->field_0x08) {
-                    CHANGE_STATE(ALBUM_STATE_IDLE);
+                    var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_IDLE;
                 } else {
-                    CHANGE_STATE(ALBUM_STATE_DIALOG);
+                    var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_DIALOG;
                 }
             }
             break;
@@ -139,7 +118,7 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
             if (per->press & PDD_DGT_TA) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
             } else if (per->press & PDD_DGT_TB) {
-                CHANGE_STATE(ALBUM_STATE_FADE_OUT);
+                var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_FADE_OUT;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
                 SndStartAdxFadeOut_8c010bae(0);
                 SndStartAdxFadeOut_8c010bae(1);
@@ -216,17 +195,17 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
                 float x = init_slotCursorPos_8c045170[slot].x;
                 float y = init_slotCursorPos_8c045170[slot].y;
 
-                CHANGE_STATE(ALBUM_STATE_ANIMATING);
+                var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_ANIMATING;
                 var_menuState_8c1bc7a8.pos.cursor.cursorTarget_0x28.x = x;
                 var_menuState_8c1bc7a8.pos.cursor.cursorTarget_0x28.y = y;
                 var_menuState_8c1bc7a8.cursorVelocity_0x30.x = (x - var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x) / 6.0;
                 var_menuState_8c1bc7a8.cursorVelocity_0x30.y = (y - var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.y) / 6.0;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             } else if (per->press & PDD_DGT_TA) {
-                CHANGE_STATE(ALBUM_STATE_VIEWING);
+                var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_VIEWING;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             } else if (per->press & PDD_DGT_TB) {
-                CHANGE_STATE(ALBUM_STATE_FADE_OUT);
+                var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_FADE_OUT;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
                 SndStartAdxFadeOut_8c010bae(0);
                 SndStartAdxFadeOut_8c010bae(1);
@@ -245,7 +224,7 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
 
         case ALBUM_STATE_ANIMATING: {
             if (CourseMenuInterpolateCursor_8c016d2c()) {
-                CHANGE_STATE(ALBUM_STATE_IDLE);
+                var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_IDLE;
             }
 
             SpriteDraw_8c014f54(
@@ -260,7 +239,7 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
 
         case ALBUM_STATE_VIEWING: {
             if (per->press & PDD_DGT_TA) {
-                CHANGE_STATE(ALBUM_STATE_IDLE);
+                var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_IDLE;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             }
 
@@ -301,7 +280,7 @@ void AlbumEnter_8c01d6e2(Task *task)
     LOG_DEBUG(("[ALBUM] AlbumEnter_8c01d6e2: install album task\n"));
 
     TaskReinstall_8c014b3e(task, albumMenuTask_8c01d300);
-    CHANGE_STATE(ALBUM_STATE_INIT);
+    var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_INIT;
 
     for (i = 0; i < 6; i++) {
         if (var_progress_8c1ba1cc.letters_0x2c[i]) {
