@@ -246,7 +246,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 float stopLimit;
 
                 if (stopFlag != 0) {
-                    stopDist = TrafficRemainingPathDistance_8c026fb0(e);
+                    stopDist = TrafficRemainingPathDistance_8c026fb0(v);
                     if (e->stopLimitActive_0x428 == 0) {
                         float slack = speed * 18.0f - stopDist + 2.409f;
                         if (slack > 0.5f || slack < 0.0f) {

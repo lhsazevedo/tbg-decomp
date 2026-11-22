@@ -282,7 +282,7 @@ void TrafficRelocatePlacementTable_8c026da4(void *handle);
 void TrafficMarkSignalIdsInUse_8c026dcc(int maxId);
 float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *other);
 void TrafficBlinkTurnSignal_8c026f7e(TrafficEntry *entry);
-float TrafficRemainingPathDistance_8c026fb0(TrafficEntry *entry);
+float TrafficRemainingPathDistance_8c026fb0(Vehicle *vehicle);
 void TrafficSeekPathRecord_8c026fcc(Vehicle *vehicle, PathRecord *seg);
 Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry);
 void TrafficInit_8c02769e(void);

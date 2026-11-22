@@ -470,10 +470,10 @@ void TrafficBlinkTurnSignal_8c026f7e(TrafficEntry *entry)
 }
 
 /* Distance to the end of the current path block. */
-float TrafficRemainingPathDistance_8c026fb0(TrafficEntry *entry)
+float TrafficRemainingPathDistance_8c026fb0(Vehicle *vehicle)
 {
-    PathRecord *seg = entry->base.pathRecord_0x2b8;
-    float remaining = -entry->base.recordDistance_0x2bc;
+    PathRecord *seg = vehicle->pathRecord_0x2b8;
+    float remaining = -vehicle->recordDistance_0x2bc;
 
     do {
         remaining += seg->length_0x00;
