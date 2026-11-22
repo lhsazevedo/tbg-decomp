@@ -97,8 +97,10 @@ void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float looka
         float *src;
         PathRecord *cursor;
         float dist;
+        float *base;
 
         out = (float *)entry->lookaheadPoints_0x49c;
+        base = (float *)entry->lookaheadPoints_0x49c;
         src = out + 2;
 
         for (remain = cacheDist; remain > 0.0f; remain -= SAMPLE_STEP) {
@@ -108,6 +110,11 @@ void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float looka
         }
 
         cursor = entry->lookaheadCursor_0x4f4;
+        /* The original has dead code here that uses the cache base (it still
+         * leaves a store of base in the frame); this statement is a guess. */
+        if (0) {
+            out = base;
+        }
         dist = entry->lookaheadCursorDist_0x4fc;
 
         while (cacheDist < REFILL_RANGE) {
