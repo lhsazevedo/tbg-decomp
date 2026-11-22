@@ -9,7 +9,7 @@ extern Uint32 var_replayPackedSize_8c228ba4;
 void ReplayCodecInit_8c02f320(void);
 
 /* Advances *dest past the output. */
-void ReplayCodecPack_8c02f934(void *src, void **dest, Uint32 size);
+void ReplayCodecPack_8c02f934(Uint8 *src, void **dest, Uint32 size);
 
 /* `size` is the packed byte count. `*dest` is advanced only when the size
  * header is satisfied; running out of packed bytes first, the normal way a
