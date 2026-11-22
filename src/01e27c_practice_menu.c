@@ -373,8 +373,9 @@ STATIC void lessonGuideTask_8c01e63c(Task *task)
 
         case GUIDE_STATE_FADE_OUT_TO_DESCRIPTION:
             if (var_isFading_8c226568 == 0) {
-                if (init_adxPlaying_8c03bd80 != 0) return;
-                enterDescription_8c01e576(task);
+                if (init_adxPlaying_8c03bd80 == 0) {
+                    enterDescription_8c01e576(task);
+                }
                 return;
             }
             break;
