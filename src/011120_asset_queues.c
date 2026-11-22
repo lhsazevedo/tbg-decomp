@@ -1158,15 +1158,13 @@ LoadedModel* AsqRequestModels_8c012030(char *basedir, ModelFiles *pairs, int tex
 
     dest = syMalloc((pairCount + 1) * sizeof(LoadedModel));
 
-    if (pairCount > 0) {
-        for (currentPair = 0; currentPair < pairCount; currentPair++) {
-            if (!AsqRequestNj_8c011492(basedir, pairs[currentPair].njFilename, 0, &dest[currentPair].njDest)) {
-                dest[currentPair].njDest = (void*) -1;
-            }
+    for (currentPair = 0; currentPair < pairCount; currentPair++) {
+        if (!AsqRequestNj_8c011492(basedir, pairs[currentPair].njFilename, 0, &dest[currentPair].njDest)) {
+            dest[currentPair].njDest = (void*) -1;
+        }
 
-            if (!AsqRequestPvm_8c011ac0(basedir, pairs[currentPair].pvmFilename, &dest[currentPair].texlist, texlistCount, 0)) {
-                dest[currentPair].texlist = (void*) -1;
-            }
+        if (!AsqRequestPvm_8c011ac0(basedir, pairs[currentPair].pvmFilename, &dest[currentPair].texlist, texlistCount, 0)) {
+            dest[currentPair].texlist = (void*) -1;
         }
     }
 
