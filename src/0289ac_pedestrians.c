@@ -681,13 +681,14 @@ STATIC void pedestrianTask_8c028e00(Task *task, PedestrianState *ped)
                             (NJS_POINT2 *)(entry[1] + 4), &var_crossingIntersectPoint_8c1bc458)) {
                         shouldMove = FALSE;
                     }
+                    break;
                 } else {
                     if (IntersectSegments_8c0206f0(&var_busAxisA_8c228268, &var_busAxisB_8c228270, &pos,
                             (NJS_POINT2 *)(*entry + 4), &var_crossingIntersectPoint_8c1bc458)) {
                         shouldMove = FALSE;
                     }
+                    break;
                 }
-                break;
             }
         }
         SignalMarkPedCrossing_8c02897a(ped->nSignalIdB_0x6c);
@@ -725,7 +726,7 @@ STATIC void pedestrianTask_8c028e00(Task *task, PedestrianState *ped)
             }
             break;
         }
-        ped->nAnimPhase_0x5c = ped->nAnimPhase_0x5c + 1;
+        ped->nAnimPhase_0x5c++;
 
         if (advancePedPathPos_8c0289ac(ped) || (ped->nKind_0x3c == 1 && !crossingStarted)) {
             GroundProbeTrackPolygon_8c020b6c(&ped->aGround_0x28, ped->sprite_0x00.p.x - ped->flBaseX_0x20,
