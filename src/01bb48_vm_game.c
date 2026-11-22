@@ -484,10 +484,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
 
     case STATE_SELECT_ENTER:
         if (!var_isFading_8c226568) {
-            slot = 0;
-            while (var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED) {
-                slot++;
-            }
+            for (slot = 0; var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED; slot++);
 
             // Reaching the no-save slot means no VM is connected.
             if (var_vmuStatus_8c226048[slot] !=
@@ -517,10 +514,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
         if (var_vmuStatus_8c226048[i] != VMU_STATUS_PROCEED_WITHOUT_SAVING) {
             if (var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED) {
                 // Selected VM was unplugged.
-                slot = 0;
-                while (var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED) {
-                    slot++;
-                }
+                for (slot = 0; var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED; slot++);
 
                 selectSlot_8c01bf2a(slot);
                 m->state_0x18 = STATE_SELECT_CURSOR_MOVE;
@@ -863,10 +857,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
     }
 
     case STATE_NO_VM: {
-        slot = 0;
-        while (var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED) {
-            slot++;
-        }
+        for (slot = 0; var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED; slot++);
 
         if (var_vmuStatus_8c226048[slot] != VMU_STATUS_PROCEED_WITHOUT_SAVING) {
             selectSlot_8c01bf2a(slot);
