@@ -103,6 +103,7 @@ STATIC void drawTimeDigits_8c01fa80(int frames, float y, int spriteBase) {
 STATIC void drawHud_8c01fbac(int signalMarkId) {
     Angle angle;
     Sint32 speed;
+    NJS_POINT3 *needle;
 
     if (var_playMode_8c1bb8d0 == PLAY_MODE_DEMO) {
         return;
@@ -213,9 +214,10 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
     njTranslate(&var_scratchMatrix_8c1bc46c, 320.0f, 436.0f, 0.0f);
     angle = ((Sint32)var_hudState_8c22643c.engineRpm_0x2c * 32768) / 6000;
     njRotateZ(&var_scratchMatrix_8c1bc46c, angle);
-    njCalcPoint(&var_scratchMatrix_8c1bc46c, &init_tachoNeedle_8c045414[0], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[0]);
-    njCalcPoint(&var_scratchMatrix_8c1bc46c, &init_tachoNeedle_8c045414[1], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[1]);
-    njCalcPoint(&var_scratchMatrix_8c1bc46c, &init_tachoNeedle_8c045414[2], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[2]);
+    needle = init_tachoNeedle_8c045414;
+    njCalcPoint(&var_scratchMatrix_8c1bc46c, &needle[0], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[0]);
+    njCalcPoint(&var_scratchMatrix_8c1bc46c, &needle[1], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[1]);
+    njCalcPoint(&var_scratchMatrix_8c1bc46c, &needle[2], (NJS_POINT3 *)&var_tachoNeedleVerts_8c226478[2]);
     njDrawPolygon(var_tachoNeedleVerts_8c226478, 3, 0);
 
     speed = (Sint32)((var_busState_8c1bb9d0.base.speed_0x27c * 108000.0f) / 1000.0f);
