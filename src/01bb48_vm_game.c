@@ -507,7 +507,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
         break;
 
     case STATE_SELECT: {
-        int i;
+        Uint32 i;
 
         VmGameSetLcdAnim_8c01c8fc(0);
 
