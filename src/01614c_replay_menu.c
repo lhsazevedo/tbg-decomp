@@ -591,16 +591,18 @@ STATIC void startReplayLoad_8c016b4c(void)
 
 void ReplayMenuDemoPlayTask_8c016bf4()
 {
-    Uint32 on;
+    Uint32 changed;
 
-    if ((var_busState_8c1bb9d0.base.driveState_0x2b4 >= 1) && (var_demoCursor_8c225fa8 < &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY])) {
-        on = var_demoCursor_8c225fa8->on;
-        var_peripherals_8c1ba35c.on = on;
-        var_peripherals_8c1ba35c.press = on & (var_demoPrevOn_8c225fac ^ on);
-        var_demoPrevOn_8c225fac = var_peripherals_8c1ba35c.on;
-        var_peripherals_8c1ba35c.x1 = var_demoCursor_8c225fa8->x1;
-        var_peripherals_8c1ba35c.r = var_demoCursor_8c225fa8->r;
-        var_peripherals_8c1ba35c.l = var_demoCursor_8c225fa8->l;
-        var_demoCursor_8c225fa8++;
+    if (var_busState_8c1bb9d0.base.driveState_0x2b4 >= 1) {
+        if (var_demoCursor_8c225fa8 < &var_demoBuffer_8c1bc828[REPLAY_BUFFER_CAPACITY]) {
+            var_peripherals_8c1ba35c.on = var_demoCursor_8c225fa8->on;
+            changed = var_demoPrevOn_8c225fac ^ var_peripherals_8c1ba35c.on;
+            var_peripherals_8c1ba35c.press = changed & var_peripherals_8c1ba35c.on;
+            var_demoPrevOn_8c225fac = var_peripherals_8c1ba35c.on;
+            var_peripherals_8c1ba35c.x1 = var_demoCursor_8c225fa8->x1;
+            var_peripherals_8c1ba35c.r = var_demoCursor_8c225fa8->r;
+            var_peripherals_8c1ba35c.l = var_demoCursor_8c225fa8->l;
+            var_demoCursor_8c225fa8++;
+        }
     }
 }
