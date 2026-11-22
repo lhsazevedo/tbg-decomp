@@ -199,9 +199,6 @@ void PassengerBoardTask_8c02d21c(Task *task, PassengerState *state)
     case 0:
         RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);
         return;
-
-    default:
-        break;
     }
 
     var_passengerActed_8c228958 = 1;
