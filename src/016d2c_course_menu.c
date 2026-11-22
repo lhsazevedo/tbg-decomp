@@ -976,16 +976,14 @@ void CourseMenuEnter_8c017e18(Task *task)
         &init_mainMenuResourceGroup_8c044264
     )) {
         RouteSetLatch_8c014330();
-        AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
+        AsqProcessQueues_8c011fe0(AsqNop_8c011120, NULL, NULL, NULL, RouteClearLatch_8c014322);
+        CHANGE_STATE(COURSE_MENU_STATE_INIT);
     } else {
         AsqFreeQueues_8c011f7e();
         CHANGE_STATE(COURSE_MENU_STATE_FADE_IN);
         RenderStartFadeIn_8c022a9c(10);
         SndPlayAdx_8c010cd6(0, 15);
-        return;
     }
-
-    CHANGE_STATE(COURSE_MENU_STATE_INIT);
 }
 
 /* Installs the menu's tasks from scratch, where CourseMenuEnter_8c017e18
