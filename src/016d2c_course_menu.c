@@ -816,16 +816,16 @@ STATIC void freeRunMenuTask_8c017ada(Task * task, void *state)
         }
 
         case COURSE_MENU_STATE_DIALOG: {
-            if (var_instructorDialogActive_8c225fb4) break;
+            if (!var_instructorDialogActive_8c225fb4) {
+                /* field_0x08 is this task's cursor into var_dialogQueue_8c225fbc. */
+                task->field_0x08++;
 
-            /* field_0x08 is this task's cursor into var_dialogQueue_8c225fbc. */
-            task->field_0x08++;
-
-            if (var_dialogQueue_8c225fbc[task->field_0x08] != -1) {
-                CourseMenuInstallDialog_8c0170c6(var_dialogQueue_8c225fbc[task->field_0x08], 0);
-            } else {
-                CHANGE_STATE(COURSE_MENU_STATE_IDLE);
-                MessageBoxSetText_8c02aefc("");
+                if (var_dialogQueue_8c225fbc[task->field_0x08] != -1) {
+                    CourseMenuInstallDialog_8c0170c6(var_dialogQueue_8c225fbc[task->field_0x08], 0);
+                } else {
+                    CHANGE_STATE(COURSE_MENU_STATE_IDLE);
+                    MessageBoxSetText_8c02aefc("");
+                }
             }
             break;
         }
@@ -836,10 +836,9 @@ STATIC void freeRunMenuTask_8c017ada(Task * task, void *state)
         }
 
         case COURSE_MENU_STATE_ANIMATING: {
-            if (!CourseMenuInterpolateCursor_8c016d2c())
-                break;
-
-            CHANGE_STATE(COURSE_MENU_STATE_IDLE);
+            if (CourseMenuInterpolateCursor_8c016d2c()) {
+                CHANGE_STATE(COURSE_MENU_STATE_IDLE);
+            }
             break;
         }
 
@@ -876,14 +875,14 @@ STATIC void freeRunMenuTask_8c017ada(Task * task, void *state)
         }
 
         case COURSE_MENU_STATE_FADE_OUT_TO_MAIN_MENU: {
-            if (var_isFading_8c226568 != 0)
-                break;
+            if (var_isFading_8c226568 == 0) {
+                if (init_adxPlaying_8c03bd80 != 0)
+                    return;
 
-            if (init_adxPlaying_8c03bd80 != 0)
+                MainMenuEnter_8c01a09a(task, 1);
                 return;
-
-            MainMenuEnter_8c01a09a(task, 1);
-            return;
+            }
+            break;
         }
     }
 
