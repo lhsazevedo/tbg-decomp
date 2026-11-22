@@ -484,10 +484,14 @@ void BusCameraUpdate_8c025078(void)
     njCalcVector(NULL, &var_busSimpleLightDir_8c227db8,
                  &var_busSimpleLightDir_8c227db8);
 
-    if (var_cameraMode_8c227d9c == BUS_CAMERA_COCKPIT) {
+    switch (var_cameraMode_8c227d9c) {
+    case BUS_CAMERA_COCKPIT:
         RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, (DrawFn)drawFrontBusModel_8c024cc8, 0);
-    } else if (var_cameraMode_8c227d9c == BUS_CAMERA_THIRD_PERSON_NEAR || var_cameraMode_8c227d9c == BUS_CAMERA_THIRD_PERSON_FAR) {
+        break;
+    case BUS_CAMERA_THIRD_PERSON_NEAR:
+    case BUS_CAMERA_THIRD_PERSON_FAR:
         RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, (DrawFn)BusCameraDrawBusModel_8c024bb8, 0);
+        break;
     }
 }
 
