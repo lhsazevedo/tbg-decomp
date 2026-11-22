@@ -953,13 +953,14 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
     for (pageListIndex = 0; pageListIndex < var_pedGroupCount_8c228234; pageListIndex++) {
         if (var_pedGroups_8c228230[pageListIndex].active_0x00 != 0) {
             for (node = var_pedPaths_8c228238[pageListIndex].pFirst_0x00; node->flLength_0x00 != 0.0f; node++) {
-                next = node + 1;
-                if ((node->nFlags_0x14 & 0xfff) != 0 &&
-                        IntersectSegments_8c0206f0(&var_busAxisA_8c228268, &var_busAxisB_8c228270,
+                if ((node->nFlags_0x14 & 0xfff) != 0) {
+                    next = node + 1;
+                    if (IntersectSegments_8c0206f0(&var_busAxisA_8c228268, &var_busAxisB_8c228270,
                             (NJS_POINT2 *)&node->flBaseX_0x04, (NJS_POINT2 *)&next->flBaseX_0x04,
                             &var_crossingIntersectPoint_8c1bc458)) {
-                    *var_blockedCrosswalksEnd_8c228244++ = (int)node;
-                    *var_blockedCrosswalksEnd_8c228244++ = (int)next;
+                        *var_blockedCrosswalksEnd_8c228244++ = (int)node;
+                        *var_blockedCrosswalksEnd_8c228244++ = (int)next;
+                    }
                 }
             }
         }
