@@ -82,9 +82,11 @@ return [
             ],
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             'tests' => ["tests/015ab8_title.php"],
             'objects' => [
-                "build/output_test/src/asm/decompiled/015ab8_title.obj",
                 "build/output_test/src/015ab8_title.obj",
             ],
         ],
