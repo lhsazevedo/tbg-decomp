@@ -913,24 +913,25 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
 
             if (var_pedGroups_8c228230[pageListIndex].active_0x00 == 0) {
                 /* +1 for TaskInitGroup_8c014a9c's terminator */
-                if ((subtasks = syMalloc((PED_GROUP_SLOTS + 1) * sizeof(Task))) == NULL) {
-                    break;
-                }
-                var_pedGroups_8c228230[pageListIndex].list_0x08 = subtasks;
-                TaskInitGroup_8c014a9c(subtasks, PED_GROUP_SLOTS);
+                if ((subtasks = syMalloc((PED_GROUP_SLOTS + 1) * sizeof(Task))) != NULL) {
+                    var_pedGroups_8c228230[pageListIndex].list_0x08 = subtasks;
+                    TaskInitGroup_8c014a9c(subtasks, PED_GROUP_SLOTS);
 
-                if (TaskInstall_8c014ae8(var_tasks_8c1ba808, pedGroupTask_8c029078,
-                        (Task **)&subTask, &state, 0)) {
-                    for (i = 0; var_pedGroupDefs_8c22823c[i].id_0x00 != pageListIndex; i++) {
+                    if (TaskInstall_8c014ae8(var_tasks_8c1ba808, pedGroupTask_8c029078,
+                            (Task **)&subTask, &state, 0)) {
+                        for (i = 0; var_pedGroupDefs_8c22823c[i].id_0x00 != pageListIndex; i++) {
+                        }
+
+                        subTask->subTasks_0x18 = subtasks;
+                        subTask->spec_0x1c = var_pedGroupDefs_8c22823c[i].specs_0x08;
+                        subTask->pageListIndex_0x08 = pageListIndex;
+                        subTask->radius_0x10 = var_pedGroupDefs_8c22823c[i].radius_0x04;
+                        var_pedGroups_8c228230[pageListIndex].active_0x00 = 1;
+                    } else {
+                        syFree(subtasks);
+                        break;
                     }
-
-                    subTask->subTasks_0x18 = subtasks;
-                    subTask->spec_0x1c = var_pedGroupDefs_8c22823c[i].specs_0x08;
-                    subTask->pageListIndex_0x08 = pageListIndex;
-                    subTask->radius_0x10 = var_pedGroupDefs_8c22823c[i].radius_0x04;
-                    var_pedGroups_8c228230[pageListIndex].active_0x00 = 1;
                 } else {
-                    syFree(subtasks);
                     break;
                 }
             }
