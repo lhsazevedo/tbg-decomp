@@ -600,7 +600,6 @@ STATIC void fumiCrossingTask_8c02a4f8(void *task, RowTaskState *state)
             state->phase_0x54 = state->phase_0x54 + 1;
             state->frame_0x58 = state->frameLimit_0x5c;
         }
-        break;
     case 4:
         break;
     }
