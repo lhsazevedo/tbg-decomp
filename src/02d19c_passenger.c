@@ -41,7 +41,8 @@ NJS_POINT3 var_exitSpot3_8c22894c;
 
 int var_passengersFadedOut_8c22895c;
 
-float var_passengerFadeColor_8c228960[5];
+NJS_ARGB var_passengerFadeColor_8c228960;
+STATIC float var_8c228970;
 
 int var_passengerActed_8c228958;
 
@@ -188,7 +189,7 @@ void PassengerBoardTask_8c02d21c(Task *task, PassengerState *state)
         break;
 
     case 5:
-        if (var_passengerFadeColor_8c228960[0] >= 1.0f) {
+        if (var_passengerFadeColor_8c228960.a >= 1.0f) {
             state->state_0x04 = 0;
             state->isSeated_0x28 = 1;
         }
@@ -217,7 +218,7 @@ void PassengerExitTask_8c02d46c(Task *task, PassengerState *state)
         break;
 
     case 6:
-        if (var_passengerFadeColor_8c228960[0] >= 1.0f) {
+        if (var_passengerFadeColor_8c228960.a >= 1.0f) {
             state->isSeated_0x28 = 0;
         }
         if (var_passengersFadedOut_8c22895c) {
@@ -312,9 +313,9 @@ void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
         do {
             switch (state->subPhase_0x04) {
             case 0:
-                var_passengerFadeColor_8c228960[0] -= 0.06666667014360428f;
-                if (var_passengerFadeColor_8c228960[0] <= 0.0f) {
-                    var_passengerFadeColor_8c228960[0] = 0.0f;
+                var_passengerFadeColor_8c228960.a -= 0.06666667014360428f;
+                if (var_passengerFadeColor_8c228960.a <= 0.0f) {
+                    var_passengerFadeColor_8c228960.a = 0.0f;
                     var_passengersFadedOut_8c22895c = 1;
                     state->subPhase_0x04 = 1;
                 } else {
@@ -322,9 +323,9 @@ void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
                 }
                 break;
             case 1:
-                var_passengerFadeColor_8c228960[0] += 0.06666667014360428f;
-                if (var_passengerFadeColor_8c228960[0] >= 1.0f) {
-                    var_passengerFadeColor_8c228960[0] = 1.0f;
+                var_passengerFadeColor_8c228960.a += 0.06666667014360428f;
+                if (var_passengerFadeColor_8c228960.a >= 1.0f) {
+                    var_passengerFadeColor_8c228960.a = 1.0f;
                     state->subPhase_0x04 = 0;
                 }
                 var_passengersFadedOut_8c22895c = 0;

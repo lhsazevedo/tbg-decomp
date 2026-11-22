@@ -43,7 +43,7 @@ void StopDrawLightBegin_8c02d0fc(int arg0)
                              var_simpleLightColor_8c2264f8[2]);
     njControl3D(0x120);
     njSetConstantAttr(0xffffffff, 0x100000);
-    njSetConstantMaterial((NJS_ARGB *)var_passengerFadeColor_8c228960);
+    njSetConstantMaterial(&var_passengerFadeColor_8c228960);
 }
 
 void StopDrawLightEnd_8c02d146(int arg0)

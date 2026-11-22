@@ -63,8 +63,7 @@ extern int var_passengerActed_8c228958;
 /* Set for the one frame the passenger fade is fully out. */
 extern int var_passengersFadedOut_8c22895c;
 
-/* NJS_ARGB for the in-bus passengers; the alpha fades at 1/15 per frame.
- * [4] is not part of the color. */
-extern float var_passengerFadeColor_8c228960[5];
+/* Color of the in-bus passengers; the alpha fades at 1/15 per frame. */
+extern NJS_ARGB var_passengerFadeColor_8c228960;
 
 #endif /* _02D19C_PASSENGER_H_ */

@@ -136,10 +136,10 @@ void StopSpawnInit_8c02d968(void)
     }
 
     var_passengersFadedOut_8c22895c = 0;
-    var_passengerFadeColor_8c228960[0] = 0.0f;
-    var_passengerFadeColor_8c228960[1] = 1.0f;
-    var_passengerFadeColor_8c228960[2] = 1.0f;
-    var_passengerFadeColor_8c228960[3] = 1.0f;
+    var_passengerFadeColor_8c228960.a = 0.0f;
+    var_passengerFadeColor_8c228960.r = 1.0f;
+    var_passengerFadeColor_8c228960.g = 1.0f;
+    var_passengerFadeColor_8c228960.b = 1.0f;
 
     n = 0;
     for (i = 0; i < SEAT_COUNT; i++) {
