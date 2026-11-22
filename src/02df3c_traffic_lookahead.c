@@ -24,13 +24,25 @@
 /* Where the player's bus blocks a sample point: its position and probe0
  * within 2.5 units, its tail corners (probe10/11) and nose points
  * (probe8/9) within 2.0. */
-#define BUS_BLOCKS(b, px, pz) (                                               \
-    NEAR_XZ((b)->probe10_0x178.x, (b)->probe10_0x178.z, px, pz, 2.0f) ||      \
-    NEAR_XZ((b)->probe11_0x184.x, (b)->probe11_0x184.z, px, pz, 2.0f) ||      \
-    NEAR_XZ((b)->probe8_0x160.x, (b)->probe8_0x160.z, px, pz, 2.0f) ||        \
-    NEAR_XZ((b)->probe9_0x16c.x, (b)->probe9_0x16c.z, px, pz, 2.0f) ||        \
-    NEAR_XZ((b)->posX_0x0f4, (b)->posZ_0x0fc, px, pz, 2.5f) ||                \
-    NEAR_XZ((b)->probe0_0x100.x, (b)->probe0_0x100.z, px, pz, 2.5f))
+#define RETURN_IF_BUS_BLOCKS(b, px, pz)                                      \
+    if (NEAR_XZ((b)->probe10_0x178.x, (b)->probe10_0x178.z, px, pz, 2.0f)) { \
+        return var_playerBus_8c1bbd9c;                                       \
+    }                                                                        \
+    if (NEAR_XZ((b)->probe11_0x184.x, (b)->probe11_0x184.z, px, pz, 2.0f)) { \
+        return var_playerBus_8c1bbd9c;                                       \
+    }                                                                        \
+    if (NEAR_XZ((b)->probe8_0x160.x, (b)->probe8_0x160.z, px, pz, 2.0f)) {   \
+        return var_playerBus_8c1bbd9c;                                       \
+    }                                                                        \
+    if (NEAR_XZ((b)->probe9_0x16c.x, (b)->probe9_0x16c.z, px, pz, 2.0f)) {   \
+        return var_playerBus_8c1bbd9c;                                       \
+    }                                                                        \
+    if (NEAR_XZ((b)->posX_0x0f4, (b)->posZ_0x0fc, px, pz, 2.5f)) {           \
+        return var_playerBus_8c1bbd9c;                                       \
+    }                                                                        \
+    if (NEAR_XZ((b)->probe0_0x100.x, (b)->probe0_0x100.z, px, pz, 2.5f)) {   \
+        return var_playerBus_8c1bbd9c;                                       \
+    }
 
 /* ====================
  * Functions
@@ -139,17 +151,15 @@ void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float looka
             return NULL;
         }
 
-        if (BUS_BLOCKS(&var_busState_8c1bb9d0.base, px, pz)) {
-            return var_playerBus_8c1bbd9c;
-        }
+        RETURN_IF_BUS_BLOCKS(&var_busState_8c1bb9d0.base, px, pz)
 
         var_collisionScanCursor_8c228974 = var_tasks_8c1bac28;
         for (; var_collisionScanCursor_8c228974->action != NULL;
              var_collisionScanCursor_8c228974++) {
             TrafficEntry *candidate;
 
-            if (var_collisionScanCursor_8c228974 == self
-                || var_collisionScanCursor_8c228974->action == (TaskAction)-1) {
+            if (var_collisionScanCursor_8c228974->action == (TaskAction)-1
+                || var_collisionScanCursor_8c228974 == self) {
                 continue;
             }
 
@@ -166,8 +176,8 @@ void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float looka
      * against traffic. */
     px = *out++;
     pz = *out++;
-    if (px != CACHE_END && BUS_BLOCKS(&var_busState_8c1bb9d0.base, px, pz)) {
-        return var_playerBus_8c1bbd9c;
+    if (px != CACHE_END) {
+        RETURN_IF_BUS_BLOCKS(&var_busState_8c1bb9d0.base, px, pz)
     }
     return NULL;
 }
