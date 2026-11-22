@@ -133,30 +133,28 @@ STATIC void loadFileTask_8c018644(LoadFileTask *task)
             LOG_DEBUG(("[FILE_SELECT] all files loaded (%d)\n", var_loadedSaveCount_8c22600c));
             TaskUninstall_8c014b66((Task *)task);
             var_saveLoadResult_8c226010 = SAVE_LOAD_DONE;
-            return;
+            break;
         }
 
         case 1: {
-            if (buStat(var_selectedVm_8c1ba34c) != BUD_STAT_READY) {
-                break;
-            }
+            if (buStat(var_selectedVm_8c1ba34c) == BUD_STAT_READY) {
+                if (buGetLastError(var_selectedVm_8c1ba34c) == BUD_ERR_OK) {
+                    // Shrink the raw backup image down to its payload; the bounce
+                    // buffer is needed because source and destination overlap.
+                    var_backupFileImageBuf_8c1ba348 = syMalloc(sizeof(PlayerProgress));
+                    buAnalyzeBackupFileImage(&var_backupFileHeader_8c1ba2e4, var_saveBufCursor_8c225fe0);
+                    njMemCopy(var_backupFileImageBuf_8c1ba348, var_backupFileHeader_8c1ba2e4.save_data, sizeof(PlayerProgress));
+                    njMemCopy(var_saveBufCursor_8c225fe0, var_backupFileImageBuf_8c1ba348, sizeof(PlayerProgress));
+                    syFree(var_backupFileImageBuf_8c1ba348);
+                    var_backupFileImageBuf_8c1ba348 = (void *) -1;
 
-            if (buGetLastError(var_selectedVm_8c1ba34c) == BUD_ERR_OK) {
-                // Shrink the raw backup image down to its payload; the bounce
-                // buffer is needed because source and destination overlap.
-                var_backupFileImageBuf_8c1ba348 = syMalloc(sizeof(PlayerProgress));
-                buAnalyzeBackupFileImage(&var_backupFileHeader_8c1ba2e4, var_saveBufCursor_8c225fe0);
-                njMemCopy(var_backupFileImageBuf_8c1ba348, var_backupFileHeader_8c1ba2e4.save_data, sizeof(PlayerProgress));
-                njMemCopy(var_saveBufCursor_8c225fe0, var_backupFileImageBuf_8c1ba348, sizeof(PlayerProgress));
-                syFree(var_backupFileImageBuf_8c1ba348);
-                var_backupFileImageBuf_8c1ba348 = (void *) -1;
-
-                var_saveBufCursor_8c225fe0++;
-                task->phase_0x08 = 0;
-            } else {
-                LOG_WARN(("[FILE_SELECT] load failed\n"));
-                TaskUninstall_8c014b66((Task *)task);
-                var_saveLoadResult_8c226010 = SAVE_LOAD_FAILED;
+                    var_saveBufCursor_8c225fe0++;
+                    task->phase_0x08 = 0;
+                } else {
+                    LOG_WARN(("[FILE_SELECT] load failed\n"));
+                    TaskUninstall_8c014b66((Task *)task);
+                    var_saveLoadResult_8c226010 = SAVE_LOAD_FAILED;
+                }
             }
             break;
         }
