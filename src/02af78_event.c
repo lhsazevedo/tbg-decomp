@@ -2324,18 +2324,15 @@ void EventScanCandidates_8c02b03c(void)
     var_runEventFlags_8c1ba2b4 = 0;
 
     switch (var_route_8c18ad1c) {
-        case ROUTE_SHINJUKU: {
+        case ROUTE_SHINJUKU:
             var_routeEvents_8c22851c = init_shinjukuEvents_8c04b1f0;
             break;
-        }
-        case ROUTE_WANGAN: {
+        case ROUTE_WANGAN:
             var_routeEvents_8c22851c = init_wanganEvents_8c04abb0;
             break;
-        }
-        case ROUTE_OME: {
+        case ROUTE_OME:
             var_routeEvents_8c22851c = init_omeEvents_8c04b920;
             break;
-        }
     }
 
     for (entry = var_routeEvents_8c22851c, index = 0; entry->timeOfDay_0x00 != EVENT_ENTRY_END; entry++, index++) {
