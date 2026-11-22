@@ -788,15 +788,13 @@ void PracticeMenuEnter_8c01f114(Task *task)
 
     if (CourseMenuRequestSysResgrp_8c018568(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, &init_practice01ResourceGroup_8c044274)) {
         RouteSetLatch_8c014330();
-        AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
+        AsqProcessQueues_8c011fe0(AsqNop_8c011120, NULL, NULL, NULL, RouteClearLatch_8c014322);
+        var_menuState_8c1bc7a8.state_0x18 = LESSON_STATE_INIT;
     } else {
         AsqFreeQueues_8c011f7e();
         var_menuState_8c1bc7a8.state_0x18 = LESSON_STATE_DIALOG_FADE_IN;
         RenderStartFadeIn_8c022a9c(10);
-        return;
     }
-
-    var_menuState_8c1bc7a8.state_0x18 = LESSON_STATE_INIT;
 }
 
 /* Re-entry after a practice drive: records a new best score and installs the
