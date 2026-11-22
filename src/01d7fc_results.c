@@ -224,10 +224,13 @@ STATIC void resultsTask_8c01d8e0(void)
         return;
     }
 
-    case 5:
+    case 5: {
+        int vmuStatus;
+
         VmSelectUpdateStatus_8c01967c(var_selectedVm_8c1ba34c, init_saveNames_8c044d50[var_saveSlot_8c1ba350], 3);
+        vmuStatus = var_vmuStatus_8c226048[var_selectedVm_8c1ba34c];
         if (var_isFading_8c226568 == 0) {
-            if (var_vmuStatus_8c226048[var_selectedVm_8c1ba34c] != var_menuState_8c1bc7a8.selectedVmuSlot_0x6c) {
+            if (vmuStatus != var_menuState_8c1bc7a8.selectedVmuSlot_0x6c) {
                 var_menuState_8c1bc7a8.state_0x18 = 4;
             } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 MessageBoxSetText_8c02aefc(MSG_RESULT_CANCEL_SAVE);
@@ -239,6 +242,7 @@ STATIC void resultsTask_8c01d8e0(void)
             SpriteDraw_8c014f54(0.0f, 0.0f, -4.3f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
         }
         break;
+    }
 
     case 6:
         VmSelectUpdateStatus_8c01967c(var_selectedVm_8c1ba34c, init_saveNames_8c044d50[var_saveSlot_8c1ba350], 3);
@@ -306,7 +310,8 @@ STATIC void resultsTask_8c01d8e0(void)
         }
         case 1:
             BupGetInfo_8c014bba(var_selectedVm_8c1ba34c);
-            if (buStat(var_selectedVm_8c1ba34c) == BUD_STAT_READY) {
+            switch (buStat(var_selectedVm_8c1ba34c)) {
+            case BUD_STAT_READY:
                 if (buGetLastError(var_selectedVm_8c1ba34c) == BUD_ERR_OK) {
                     MessageBoxSetText_8c02aefc(MSG_SAVE_DONE);
                     var_menuState_8c1bc7a8.state_0x18 = 0xd;
@@ -318,6 +323,7 @@ STATIC void resultsTask_8c01d8e0(void)
                 syFree(var_backupFileImageBuf_8c1ba348);
                 var_backupFileImageBuf_8c1ba348 = (void *) -1;
                 VmGameSetLcdAnim_8c01c8fc(0);
+                break;
             }
             break;
         }
@@ -352,17 +358,17 @@ STATIC void resultsTask_8c01d8e0(void)
     case 0xd:
         if (var_isFading_8c226568 == 0) {
             ReplayMenuFreeSessionAssets_8c016182();
-            if (var_runFailed_8c226408 != 0) {
+            if (var_runFailed_8c226408 == 0) {
+                if (var_progress_8c1ba1cc.days_0x00 <= 0x1e) {
+                    CourseMenuReturn_8c017ef2();
+                } else {
+                    CourseMenuBuildCourseUnlockList_8c0172dc();
+                    CourseMenuApplyUnlocks_8c0173e6();
+                    EndingStart_8c01f954();
+                }
+            } else {
                 TitleStart_8c015fd6(0);
-                return;
             }
-            if (var_progress_8c1ba1cc.days_0x00 > 0x1e) {
-                CourseMenuBuildCourseUnlockList_8c0172dc();
-                CourseMenuApplyUnlocks_8c0173e6();
-                EndingStart_8c01f954();
-                return;
-            }
-            CourseMenuReturn_8c017ef2();
             return;
         }
         if (MessageBoxDrawText_8c02af1c(0xff) != 0) {
