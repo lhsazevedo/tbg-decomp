@@ -225,9 +225,7 @@ void *TrafficPathScanNext_8c02f212(void)
     Task *t;
     TrafficEntry *candidateEntry;
 
-    p = var_sampleCursor_8c228b9c;
-    end = var_sampleEnd_8c228ba0;
-    while (p < end) {
+    for (p = var_sampleCursor_8c228b9c, end = var_sampleEnd_8c228ba0; p < end;) {
         /* Original quirk: p advances per task tested, by 1 or 2 floats,
          * not per sample pair. */
         for (t = var_tasks_8c1bac28; t->action != NULL; t++) {
