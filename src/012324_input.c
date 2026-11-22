@@ -177,7 +177,7 @@ STATIC void inputMenuTask_8c012324(Task *task, void *state)
 /* Drive input for manual transmission, through the configurable remap tables. */
 STATIC void inputManualTask_8c012504(Task *task, void *state)
 {
-    int support;
+    Uint32 support;
     PDS_PERIPHERAL *per;
     int i;
 
