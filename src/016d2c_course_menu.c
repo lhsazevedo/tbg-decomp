@@ -572,6 +572,8 @@ STATIC void drawCourseButtons_8c017590()
     int row;
     int col;
     int spriteNo;
+    float x;
+    float y;
 
     if (var_menuState_8c1bc7a8.cursorVisible_0x48) {
         SpriteDraw_8c014f54(
@@ -594,11 +596,13 @@ STATIC void drawCourseButtons_8c017590()
 
     for (row = 0; row < 3; row++) {
         for (col = 0; col < 3; col++) {
+            x = 240.0 + col * 93.0;
+            y = 106.0 + row * 74.0;
             if (var_gameMode_8c1bb8fc == 0) {
                 if (var_progress_8c1ba1cc.courses_0x44[row * 3 + col].storyAward_0x03 != 0) {
                     SpriteDraw_8c014f54(
-                        240.0 + col * 93.0,
-                        106.0 + row * 74.0,
+                        x,
+                        y,
                         -3.5,
                         &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
                         0x18 - var_progress_8c1ba1cc.courses_0x44[row * 3 + col].storyAward_0x03
@@ -607,8 +611,8 @@ STATIC void drawCourseButtons_8c017590()
             } else {
                 if (var_progress_8c1ba1cc.courses_0x44[row * 3 + col].freeRunAward_0x04 != 0) {
                     SpriteDraw_8c014f54(
-                        240.0 + col * 93.0,
-                        106.0 + row * 74.0,
+                        x,
+                        y,
                         -3.5,
                         &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
                         0x18 - var_progress_8c1ba1cc.courses_0x44[row * 3 + col].freeRunAward_0x04
