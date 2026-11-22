@@ -581,8 +581,8 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
 {
     Uint16 token_idx;
     Uint16 token_limit;
-    Uint16 col = 0;
     Uint16 row = 0;
+    Uint16 col = 0;
 #ifdef GAME_LANG_EN
     /* col is a pixel pen in English, advanced by walking the source text
      * one character at a time. */
@@ -649,6 +649,7 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
                     if (var_glyphSlotUsed_8c1bc7a0[glyphIndex] == 0xffff) {
                         NJS_TEXINFO texInfo;
                         char code[2];
+                        Uint16 charCode;
                         char pad[16]; /* unused; the original reserves its frame */
 
 #ifdef GAME_LANG_EN
@@ -661,8 +662,9 @@ int TxtDrawTextBox_8c0155e0(TextBox *box, int limit)
 #else
                         code[0] = *currentChar++;
                         code[1] = *currentChar;
+                        charCode = ((Uint8) code[0] << 8) | (Uint8) code[1];
                         unpackGlyph_8c015110(
-                            ((Uint8) code[0] << 8) | (Uint8) code[1],
+                            charCode,
                             box->palette_0x24,
                             var_busFont_8c1ba1c8,
                             var_glyphBuffer_8c1bc7a4
