@@ -266,17 +266,18 @@ void BusCameraApplyMode_8c024f32(void)
 
 void BusCameraUpdate_8c025078(void)
 {
-    /* Scripted height cue: 9 eases back to the mode's default height, any
-     * other nonzero value eases to that height. */
-    Sint32 cue = var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0x0F000000;
     float pitchOffset;
     Sint32 ang;
     Sint32 target;
 
+    /* Scripted height cue: 9 eases back to the mode's default height, any
+     * other nonzero value eases to that height. */
     switch (var_cameraCueState_8c227da4) {
     case 0:
-        if (cue != 0 && cue != 0x09000000) {
-            var_cameraHeightTo_8c227de0 = (float)(Sint8)(cue >> 24);
+        if ((var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0x0F000000) != 0 &&
+            (var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0x0F000000) != 0x09000000) {
+            var_cameraHeightTo_8c227de0 =
+                (float)(Sint8)((var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0x0F000000) >> 24);
             switch (var_cameraMode_8c227d9c) {
             case BUS_CAMERA_COCKPIT:
             case BUS_CAMERA_FIRST_PERSON:
@@ -309,7 +310,8 @@ void BusCameraUpdate_8c025078(void)
         }
         break;
     case 2:
-        if (cue != 0 && cue == 0x09000000) {
+        if ((var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0x0F000000) != 0 &&
+            (var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0x0F000000) == 0x09000000) {
             switch (var_cameraMode_8c227d9c) {
             case BUS_CAMERA_COCKPIT:
             case BUS_CAMERA_FIRST_PERSON:
