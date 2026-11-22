@@ -31,12 +31,12 @@ STATIC Sint32 var_collisionQueueCount_8c228b38;
 
 /* Original bug, preserved: self's box is built from the table slot's
  * address, i.e. the pointer table's own bytes read as floats. */
-TrafficEntry *CollisionFindTaskHit_8c02e400(Task *self, TrafficEntry *entry)
+TrafficEntry *CollisionFindTaskHit_8c02e400(Task *self, Vehicle *vehicle)
 {
     TrafficEntry *candidateEntry;
 
-    njCalcPoints(&entry->base.worldMatrix_0x084,
-                 (NJS_POINT3 *)&init_variantBoxes_8c04c940[entry->variantIndex_0x2e0],
+    njCalcPoints(&vehicle->worldMatrix_0x084,
+                 (NJS_POINT3 *)&init_variantBoxes_8c04c940[((TrafficEntry *)vehicle)->variantIndex_0x2e0],
                  (NJS_POINT3 *)&var_collisionSelfBox_8c228978, 8);
 
     var_collisionScanCursor_8c228974 = var_tasks_8c1bac28;

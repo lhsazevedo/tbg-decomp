@@ -18,11 +18,11 @@ extern NJS_BOX var_collisionCandidateBox_8c2289d8;
  * ====================
  */
 
-/* Leaves entry's world-space box in var_collisionSelfBox_8c228978. */
+/* Leaves vehicle's world-space box in var_collisionSelfBox_8c228978. */
 TrafficEntry *CollisionFindTaskHit_8c02e400(
     /* The caller's own task, excluded from the scan */
     Task *self,
-    TrafficEntry *entry
+    Vehicle *vehicle
 );
 
 void CollisionQueueReset_8c02e486(void);

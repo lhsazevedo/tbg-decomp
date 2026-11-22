@@ -387,7 +387,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         if (v->ground0_0x190.attr_0x00 == 0 ||
             v->ground1_0x1a0.attr_0x00 == 0 ||
             v->ground2_0x1b0.attr_0x00 == 0 ||
-            CollisionFindTaskHit_8c02e400(task, e) != 0) {
+            CollisionFindTaskHit_8c02e400(task, v) != 0) {
             speed = 0.0f;
         } else {
             float dx = speed * v->dirX_0x29c;
@@ -482,7 +482,7 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
         if (v->ground0_0x190.attr_0x00 == 0 ||
             v->ground1_0x1a0.attr_0x00 == 0 ||
             v->ground2_0x1b0.attr_0x00 == 0 ||
-            CollisionFindTaskHit_8c02e400(task, e) != 0) {
+            CollisionFindTaskHit_8c02e400(task, v) != 0) {
             speed += 0.1f;
             dx = speed * v->dirX_0x29c;
             dz = speed * v->dirZ_0x2a0;
