@@ -290,8 +290,7 @@ retry:
     result = buGetDiskFree(drive, 1);
     if (result < 0)
         goto retry;
-
-    if (result >= nblock) {
+    else if (result >= nblock) {
         syRtcGetDate(&rtc);
         result = buSaveExecFile(
             drive, fname, buf, nblock, (BUS_TIME *)&rtc,
