@@ -26,7 +26,9 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
     Vehicle *v = &e->base;
     float speed;
     Sint32 signalId;
-    float brakeDist;
+    /* The original reuses one float for the obstacle distance, the stop
+     * limit, the knockback dz and the accel-history slot. */
+    float tmp;
     float limit;
 
     v->blinker_0x080 = 0;
@@ -62,19 +64,19 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 ahead = TrafficLookaheadScan_8c02dfca(task, e, lookahead + 5.0f);
             }
             if (ahead != NULL) {
-                brakeDist = GeomDistanceXZ_8c02081c(
+                tmp = GeomDistanceXZ_8c02081c(
                     &ahead->base.probe1_0x10c, (PointXZ *)&v->pathPointX_0x0ec);
                 if (ahead == (TrafficEntry *)var_playerBus_8c1bbd9c) {
                     float busDist = GeomDistanceXZ_8c02081c(
                         (NJS_POINT3 *)&ahead->base.posX_0x0f4, (PointXZ *)&v->pathPointX_0x0ec);
-                    if (busDist < brakeDist) {
-                        brakeDist = busDist;
+                    if (busDist < tmp) {
+                        tmp = busDist;
                     }
-                    brakeDist -= 5.0f;
+                    tmp -= 5.0f;
                 }
-                brakeDist -= e->lookaheadMargin_0x41c;
-                if (brakeDist < 0.0f) {
-                    brakeDist = 0.0f;
+                tmp -= e->lookaheadMargin_0x41c;
+                if (tmp < 0.0f) {
+                    tmp = 0.0f;
                 }
                 if ((v->busAheadFlag_0x2d4 = ahead->base.busAheadFlag_0x2d4) != 0) {
                     void *junction;
@@ -91,7 +93,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 }
             } else {
                 e->obstacleLimitActive_0x424 = 0;
-                brakeDist = 9999.0f;
+                tmp = 9999.0f;
                 v->busAheadFlag_0x2d4 = 0;
             }
         }
@@ -243,7 +245,6 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 float stopDist;
                 float cap;
                 float obstacleLimit;
-                float stopLimit;
 
                 if (stopFlag != 0) {
                     stopDist = TrafficRemainingPathDistance_8c026fb0(v);
@@ -267,9 +268,9 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                     limit = cap;
                 }
 
-                if (brakeDist != 9999.0f) {
-                    brakeDist *= 3000.0f;
-                    obstacleLimit = brakeDist / 108000.0f;
+                if (tmp != 9999.0f) {
+                    tmp *= 3000.0f;
+                    obstacleLimit = tmp / 108000.0f;
                     if (obstacleLimit <= 0.003f) {
                         obstacleLimit = 0.0f;
                     }
@@ -279,19 +280,19 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 
                 if (stopDist != 9999.0f) {
                     if (speed > 0.09259259f) {
-                        stopLimit = speed / 18.0f * 17.0f;
+                        tmp = speed / 18.0f * 17.0f;
                     } else {
-                        stopLimit = speed - 0.003f;
-                        if (stopLimit < 0.0f) {
-                            stopLimit = 0.0f;
+                        tmp = speed - 0.003f;
+                        if (tmp < 0.0f) {
+                            tmp = 0.0f;
                         }
                     }
                 } else {
-                    stopLimit = 9999.0f;
+                    tmp = 9999.0f;
                 }
 
-                if (obstacleLimit != 9999.0f || stopLimit != 9999.0f) {
-                    if (obstacleLimit < stopLimit) {
+                if (obstacleLimit != 9999.0f || tmp != 9999.0f) {
+                    if (obstacleLimit < tmp) {
                         if (obstacleLimit < limit) {
                             limit = obstacleLimit;
                             e->obstacleLimitActive_0x424 = 1;
@@ -302,8 +303,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                             }
                         }
                     } else {
-                        if (stopLimit < limit) {
-                            limit = stopLimit;
+                        if (tmp < limit) {
+                            limit = tmp;
                             e->stopLimitActive_0x428 = 1;
                         } else if (limit < speed) {
                             limit = speed - 0.003f;
@@ -391,11 +392,11 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
             speed = 0.0f;
         } else {
             float dx = speed * v->dirX_0x29c;
-            float dz = speed * v->dirZ_0x2a0;
+            tmp = speed * v->dirZ_0x2a0;
             v->posX_0x0f4 += dx;
-            v->posZ_0x0fc += dz;
+            v->posZ_0x0fc += tmp;
             v->probe0_0x100.x += dx;
-            v->probe0_0x100.z += dz;
+            v->probe0_0x100.z += tmp;
             speed -= 0.1f;
         }
 
@@ -424,19 +425,18 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 
     {
         float accel = 0.0f;
-        float slot;
         Sint32 i;
 
         for (i = 0; i < 3; i++) {
-            slot = v->accelHistory_0x280[i + 1];
-            accel += slot;
-            v->accelHistory_0x280[i] = slot;
+            tmp = v->accelHistory_0x280[i + 1];
+            accel += tmp;
+            v->accelHistory_0x280[i] = tmp;
         }
         accel += speed - v->speed_0x27c;
         /* Original bug: slot 3 is stored back unchanged instead of getting
          * this frame's delta (BusTask_8c022bdc stores it), so the history
          * stays zero. */
-        v->accelHistory_0x280[3] = slot;
+        v->accelHistory_0x280[3] = tmp;
 
         if (speed == 0.0f || v->pitchAngle_0x078 < 0) {
             v->blinker_0x080 |= 1;
