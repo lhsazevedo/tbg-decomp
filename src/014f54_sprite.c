@@ -14,7 +14,7 @@ void SpriteDraw_8c014f54(
     float y,
     float priority,
     ResourceGroup *resource_group,
-    int texture_id
+    Sint32 texture_id
 ) {
     ResourceGroupSpriteEntry *sprite_entry;
     int *dat_section_base;

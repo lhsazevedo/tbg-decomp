@@ -16,7 +16,7 @@ void SpriteDraw_8c014f54(
     float y,
     float priority,
     ResourceGroup *resource_group,
-    int texture_id
+    Sint32 texture_id
 );
 
 #endif /* _014F54_SPRITE_H */
