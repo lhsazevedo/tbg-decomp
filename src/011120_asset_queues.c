@@ -728,15 +728,15 @@ STATIC int loadTexlistQueue_8c0119f8() {
 
     if (var_texlistQueue_8c157aac == var_texlistQueueRear_8c157ab0) {
         return 0;
-    }
+    } else {
+        var_texlistQueueIsIdle_8c157ab8 = 0;
+        if (!TaskInstall_8c014ae8(var_tasks_8c1ba3c8, taskLoadQueuedTexlists_8c01183e, &installed_task, &installed_state, 0)) {
+            return 0;
+        }
 
-    var_texlistQueueIsIdle_8c157ab8 = 0;
-    if (!TaskInstall_8c014ae8(var_tasks_8c1ba3c8, taskLoadQueuedTexlists_8c01183e, &installed_task, &installed_state, 0)) {
-        return 0;
+        installed_task->queuedItem_0x18 = var_texlistQueue_8c157aac;
+        return 1;
     }
-
-    installed_task->queuedItem_0x18 = var_texlistQueue_8c157aac;
-    return 1;
 }
 
 STATIC int texlistQueueIsIdle_8c011a42() {
