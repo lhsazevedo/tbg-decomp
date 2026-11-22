@@ -364,18 +364,18 @@ void ReplayCodecPack_8c02f934(void *src, void **dest, Uint32 size)
 
     initTables_8c02f704();
 
+    matchCode = 0x1000;
+    count = 0;
     nextByte = *(Uint8 *)src;
     src = (Uint8 *)src + 1;
-    count = 0;
-    matchCode = 0x1000;
     consumed++;
 
     while (consumed <= size) {
         prevParent = matchCode;
         prevCount = count;
+        count = 0;
         currentCode = nextByte;
         recency = var_lruHead_8c235bb0;
-        count = 0;
 
         do {
             if (currentCode >= 0x100) {
