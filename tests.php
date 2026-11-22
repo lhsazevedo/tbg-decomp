@@ -971,6 +971,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02d19c_passenger/8c02d19c_drawPassengerSprite.php",
                 "tests/02d19c_passenger/8c02d1f4_drawInterior.php",
@@ -982,7 +985,6 @@ return [
                 "tests/02d19c_passenger/8c02d8f0_PassengerSkipStopTask.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02d19c_passenger.obj",
                 "build/output_test/src/02d19c_passenger.obj",
             ]
         ],
