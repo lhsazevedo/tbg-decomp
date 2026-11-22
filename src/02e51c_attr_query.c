@@ -515,7 +515,7 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
 
     out->vertexIds = 0;
     out->count = 0;
-    return NULL;
+    return 0;
 
 found:
     out->slot = slot;
