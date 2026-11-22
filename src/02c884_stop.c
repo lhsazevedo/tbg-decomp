@@ -278,7 +278,8 @@ void StopAdvance_8c02ccc6(void)
 
     var_currentSegment_8c228708 = var_nextStopSegment_8c228710;
     rec = StopGetArea_8c02cd7a(var_currentSegment_8c228708);
-    var_currentStopHeading_8c2288fc = (Uint16)(njArcTan2(rec->dirX_0x0c, rec->dirZ_0x10) + 0x8000);
+    angle = njArcTan2(rec->dirX_0x0c, rec->dirZ_0x10);
+    var_currentStopHeading_8c2288fc = (Uint16)(angle + 0x8000);
 
     var_nextStopSegment_8c228710 = var_currentSegment_8c228708 + 1;
     while (var_segmentHasStop_8c2286a4[var_nextStopSegment_8c228710] == 0) {
@@ -289,8 +290,7 @@ void StopAdvance_8c02ccc6(void)
     var_nextStopPoint_8c228900.x = rec->x_0x04;
     var_nextStopPoint_8c228900.z = rec->z_0x08;
     angle = njArcTan2(rec->dirX_0x0c, rec->dirZ_0x10) + 0x8000;
-    var_nextStopHeading_8c228714 = angle;
-    if ((angle & 0x8000) != 0) {
+    if ((var_nextStopHeading_8c228714 = angle) & 0x8000) {
         var_nextStopHeading_8c228714 |= 0xffff0000;
     }
 }
