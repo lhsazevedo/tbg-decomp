@@ -302,15 +302,15 @@ void VmSelectUpdateStatus_8c01967c(Uint32 drive, char* saveName, Uint16 blocks)
                     } else {
                         var_vmuStatus_8c226048[drive] = VMU_STATUS_SAVE_EXISTS_NO_SPACE;
                     }
-                    break;
+                    return;
 
                 case BUD_ERR_UNFORMAT:
                     var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_AVAILABLE;
-                    // Missing break statement in original code
+                    // Missing return statement in original code
 
                 case BUD_ERR_BUSY:
                     var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_AVAILABLE;
-                    break;
+                    return;
 
                 default:
                     if (bupInfo->DiskInfo.free_user_blocks >= blocks) {
@@ -318,9 +318,8 @@ void VmSelectUpdateStatus_8c01967c(Uint32 drive, char* saveName, Uint16 blocks)
                     } else {
                         var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_ENOUGH_SPACE;
                     }
-                    break;
+                    return;
             }
-            return;
         }
     }
 
