@@ -855,12 +855,14 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/023310_bus_init/8c023310_placeBus.php",
                 "tests/023310_bus_init/8c023610_BusInitStart.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/023310_bus_init.obj",
                 "build/output_test/src/023310_bus_init.obj",
             ]
         ],
