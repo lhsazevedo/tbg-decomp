@@ -342,7 +342,7 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(AttrQueryResult *out, float x,
             dx = verts[ids[n - 1]].x - x;
             dz = verts[ids[n - 1]].z - z;
 
-            for (j = 0; j < n; j++, ids++) {
+            for (j = 0; j < n; j++, ids = ids + 1) {
                 pdx = dx;
                 pdz = dz;
                 dx = verts[*ids].x - x;
