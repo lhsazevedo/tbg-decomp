@@ -533,7 +533,7 @@ STATIC void fadeOutTask_8c022ad0(FadeOutTask *task, void *state)
       }
       break;
     case FADE_OUT_PHASE_HOLD:
-      if (task->frames_0x08++ > 1) {
+      if ((Sint32)task->frames_0x08++ > 1) {
         var_isFading_8c226568 = 0;
         TaskUninstall_8c014b66((Task *)task);
         njSetBackColor(0, 0, 0);
