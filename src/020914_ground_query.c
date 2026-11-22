@@ -35,8 +35,9 @@ void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, f
     int i, j, n;
     int last;
     int acc;
-    float dx, dz, pdx, pdz;
+    float pdx, pdz, dx, dz;
     float dot, cross, cosT;
+    float len1, len2;
 
     cx = (int)(x / CELL_SIZE);
     if (cx >= grid->cellsX_0x00) {
@@ -69,7 +70,10 @@ void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, f
                     dx = verts[*ids].x - x;
                     dz = verts[*ids].z - z;
 
-                    if (0.0f > pdx * dz - pdz * dx) {
+                    pdz *= dx;
+                    pdx *= dz;
+                    pdz = pdx - pdz;
+                    if (0.0f > pdz) {
                         break;
                     }
                 }
@@ -87,7 +91,9 @@ void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, f
 
                     dot = pdx * dx + pdz * dz;
                     cross = pdx * dz - pdz * dx;
-                    cosT = dot / (njSqrt(pdx * pdx + pdz * pdz) * njSqrt(dx * dx + dz * dz));
+                    len1 = njSqrt(pdx * pdx + pdz * pdz);
+                    len2 = njSqrt(dx * dx + dz * dz);
+                    cosT = dot / (len1 * len2);
 
                     if (cosT > 1.0f) {
                         cosT = 1.0f;
