@@ -203,10 +203,10 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
         cz = var_activeAttrGrid_8c228b3c->cellsZ_0x04 - 1;
     }
 
-    cell = &var_activeAttrGrid_8c228b3c->cells_0x10[cz * var_activeAttrGrid_8c228b3c->cellsX_0x00 + cx];
-
-    count = cell->count_0x00;
+    cx += cz * var_activeAttrGrid_8c228b3c->cellsX_0x00;
+    cell = &var_activeAttrGrid_8c228b3c->cells_0x10[cx];
     slot = cell->polyIds_0x04;
+    count = cell->count_0x00;
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
             ids = polys[*slot].vertexIds_0x04;
