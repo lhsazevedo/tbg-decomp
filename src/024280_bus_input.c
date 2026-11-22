@@ -119,14 +119,12 @@ void BusInputCapMirrorTraffic_8c024280(void)
  * this through inputManualTask_8c012504's Y-button remap. */
 STATIC void updateGearSelector_8c0242ce(void)
 {
-    if (var_driveMode_8c1bb8c8 != 0) {
-        return;
-    }
-
-    if ((var_peripherals_8c1ba35c.press & PDD_DGT_KU) != 0) {
-        var_busState_8c1bb9d0.gear_0x2f4 = 0;
-    } else if ((var_peripherals_8c1ba35c.press & PDD_DGT_KD) != 0) {
-        var_busState_8c1bb9d0.gear_0x2f4 = 5;
+    if (var_driveMode_8c1bb8c8 == 0) {
+        if ((var_peripherals_8c1ba35c.press & PDD_DGT_KU) != 0) {
+            var_busState_8c1bb9d0.gear_0x2f4 = 0;
+        } else if ((var_peripherals_8c1ba35c.press & PDD_DGT_KD) != 0) {
+            var_busState_8c1bb9d0.gear_0x2f4 = 5;
+        }
     }
 }
 
