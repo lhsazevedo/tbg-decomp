@@ -108,7 +108,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 }
             }
 
-            break;
+            return;
         }
 
         case TITLE_STATE_0X01_FORTYFIVE_FADE_IN: {
@@ -174,20 +174,21 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
 
         case TITLE_STATE_0X06_ADX_FADE_OUT: {
             if (var_isFading_8c226568 == FALSE) {
-                /* The no-save warning shows once per power-on. */
-                if (InputCheckColdBoot_8c012984() != FALSE && VmSelectUpdateAllStatus_8c019550(init_saveNames_8c044d50, 3) == FALSE) {
-                    var_menuState_8c1bc7a8.state_0x18 = TITLE_STATE_0X07_VMU_WARNING_FADE_IN;
-                    LOG_DEBUG(("[TITLE] State changed: 0X07_VMU_WARNING_FADE_IN\n"));
+                /* The no-save warning shows once per power-on. The logs sit
+                 * after the calls: an empty statement between the store and
+                 * the call changes the code. */
+                if (InputCheckColdBoot_8c012984() == FALSE || VmSelectUpdateAllStatus_8c019550(init_saveNames_8c044d50, 3) != FALSE) {
+                    var_menuState_8c1bc7a8.state_0x18 = TITLE_STATE_0X0A_TITLE_FADE_IN;
                     RenderStartFadeIn_8c022a9c(10);
+                    LOG_DEBUG(("[TITLE] State changed: 0X0A_TITLE_FADE_IN\n"));
+                    return;
+                } else {
+                    var_menuState_8c1bc7a8.state_0x18 = TITLE_STATE_0X07_VMU_WARNING_FADE_IN;
+                    RenderStartFadeIn_8c022a9c(10);
+                    LOG_DEBUG(("[TITLE] State changed: 0X07_VMU_WARNING_FADE_IN\n"));
                     return;
                 }
-
-                var_menuState_8c1bc7a8.state_0x18 = TITLE_STATE_0X0A_TITLE_FADE_IN;
-                LOG_DEBUG(("[TITLE] State changed: 0X0A_TITLE_FADE_IN\n"));
-
-                RenderStartFadeIn_8c022a9c(10);
-                return;
-            } 
+            }
 
             SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 3);
 
@@ -227,7 +228,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 var_menuState_8c1bc7a8.state_0x18 = TITLE_STATE_0X0A_TITLE_FADE_IN;
                 LOG_DEBUG(("[TITLE] State changed: 0X0A_TITLE_FADE_IN\n"));
                 RenderStartFadeIn_8c022a9c(10);
-                return;
+                break;
             }
 
             SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 17);
@@ -283,9 +284,8 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
             }
 
             /* The original has dead code here that returns early (it still
-             * shapes the code); this statement is a guess. */
+             * shapes the code); its content is unknown. */
             if (0) {
-                RenderStartFadeOut_8c022b60(10);
                 return;
             }
 
