@@ -187,7 +187,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                         e->laneChangeState_0x474 = 3;
                         e->laneChangeStep_0x420 = speed / 30.0f;
                     }
-                    TrafficBlinkTurnSignal_8c026f7e(e);
+                    TrafficBlinkTurnSignal_8c026f7e(v);
                     break;
                 case 3:
                     if (e->laneChangeArmedBlock_0x480 == e->blockIndex_0x300) {
@@ -210,7 +210,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                             v->pathOffset_0x2c4 = GeomDistanceXZ_8c02081c(
                                 &var_groundQueryPoint_8c1bc460, (PointXZ *)&v->pathPointX_0x0ec);
                         }
-                        TrafficBlinkTurnSignal_8c026f7e(e);
+                        TrafficBlinkTurnSignal_8c026f7e(v);
                     } else {
                         /* Original bug: rec is uninitialized here (SHC gives it
                          * r15, so this reads the stack frame). No blink. */
@@ -232,7 +232,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                                                      halfWindow + waitAdvance))) {
                             limit = TrafficComputeBlockedSpeed_8c026eaa(e, (TrafficEntry *)hitBox);
                         }
-                        TrafficBlinkTurnSignal_8c026f7e(e);
+                        TrafficBlinkTurnSignal_8c026f7e(v);
                     }
                     break;
                 }

@@ -456,9 +456,9 @@ float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *oth
     return result;
 }
 
-void TrafficBlinkTurnSignal_8c026f7e(TrafficEntry *entry)
+void TrafficBlinkTurnSignal_8c026f7e(Vehicle *vehicle)
 {
-    TrafficEntry *e = entry;
+    TrafficEntry *e = (TrafficEntry *)vehicle;
 
     if ((e->base.blinkCounter_0x260++ & 0x10) == 0) {
         if (e->laneChangeDir_0x47c == 0) {
