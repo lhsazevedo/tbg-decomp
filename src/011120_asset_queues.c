@@ -424,9 +424,9 @@ int AsqRequestNj_8c011492(char* basedir, char* filename, void* dest, void* dest2
 }
 
 STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
+    Uint32 fpos = 0, rtype;
     QueuedNj* qnj = task->queuedNj_0x18;
     Sint32 size;
-    Uint32 fpos = 0, rtype;
 
     switch (task->phase_0x08)
     {
@@ -463,18 +463,15 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                     goto failed;
                 }
                 goto complete;
-            }
-
-            if (var_loadRetryNeeded_8c157a88 != 0) {
+            } else if (var_loadRetryNeeded_8c157a88 != 0) {
                 task->queuedNj_0x18 = var_njQueue_8c157a9c;
                 var_loadRetryNeeded_8c157a88 = 0;
                 var_queueBaseDir_8c157a80 = init_dataEmpty_8c03be7c;
                 return;
-            } else {
-                var_njQueueIsIdle_8c157aa8 = 1;
-                TaskUninstall_8c014b66((Task*) task);
             }
 
+            var_njQueueIsIdle_8c157aa8 = 1;
+            TaskUninstall_8c014b66((Task*) task);
             break;
 
         case 1:
