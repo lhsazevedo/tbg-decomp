@@ -236,7 +236,7 @@ int VmSelectUpdateAllStatus_8c019550(char **saveNames, Uint16 blocks)
                 continue;
             }
 
-            for (name = saveNames; **name; name++) {
+            for (name = saveNames; **name != 0; name++) {
                 switch (buIsExistFile(drive, *name)) {
                     case BUD_ERR_OK:
                         if (bupInfo->DiskInfo.free_user_blocks >= blocks) {
