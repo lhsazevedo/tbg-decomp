@@ -245,7 +245,7 @@ STATIC void creditsTask_8c01f658(void)
             SndPlayAdx_8c010cd6(0, 1);
             RenderStartFadeIn_8c022a9c(10);
         }
-        break;
+        return;
 
     case ENDING_TASK_STATE_FADE_IN:
         if (var_isFading_8c226568 == 0) {
@@ -290,7 +290,7 @@ STATIC void creditsTask_8c01f658(void)
         } else {
             updateDialogScene_8c01f42c();
         }
-        break;
+        return;
 
     case ENDING_TASK_STATE_CREDITS_INTRO:
         if (var_isFading_8c226568 == 0) {
