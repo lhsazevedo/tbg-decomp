@@ -16,10 +16,9 @@ Prefix every message with an uppercase module tag: `[TITLE]`, `[INPUT]`,
 Two shapes:
 
 - **State machines** (per-frame task with a state field): `[TAG] State changed: NAME`.
-  Log the state by **name**, never a raw number. Use a `SERIAL_DEBUG`-guarded
-  `DEBUG_<module>StateNames[]` and a `CHANGE_STATE(x)` macro that assigns the
-  field and logs in one step (see `019e98_main_menu.c`). Log only the transition,
-  not every frame; the same target name repeating from different sources is fine.
+  Log the state by **name**, never a raw number, next to the plain assignment (no
+  wrapper macro). Log only the transition, not every frame; the same target name
+  repeating from different sources is fine.
 
 - **Everything else**: `[TAG] funcName_8caddr: what happened`. Name the function
   so the line is direct proof it ran. Include relevant values by name/string
