@@ -566,7 +566,6 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
             case 2:
                 MessageBoxSetText_8c02aefc(init_vmuStatusMessages_8c044dc4[var_vmuStatus_8c226048[slot]]);
                 CHANGE_STATE(VM_SELECT_STATE_IDLE);
-                break;
             }
 
             SpriteDraw_8c014f54(
@@ -596,7 +595,6 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                 MessageBoxSetText_8c02aefc(init_vmuStatusMessages_8c044dc4[var_vmuStatus_8c226048[slot]]);
                 slot = 8;
                 CHANGE_STATE(VM_SELECT_STATE_IDLE);
-                break;
             }
 
             SpriteDraw_8c014f54(
@@ -643,7 +641,6 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                             MessageBoxSetText_8c02aefc(init_vmuStatusMessages_8c044dc4[var_vmuStatus_8c226048[slot]]);
                             task->field_0x08 = 3;
                             RenderStartFadeOut_8c022b60(10);
-                            break;
                         }
                     }
 
