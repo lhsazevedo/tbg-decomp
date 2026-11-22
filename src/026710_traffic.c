@@ -483,10 +483,10 @@ float TrafficRemainingPathDistance_8c026fb0(TrafficEntry *entry)
     return remaining;
 }
 
-void TrafficSeekPathRecord_8c026fcc(TrafficEntry *entry, PathRecord *seg)
+void TrafficSeekPathRecord_8c026fcc(Vehicle *vehicle, PathRecord *seg)
 {
-    TrafficEntry *e = entry;
-    Vehicle *v = &entry->base;
+    TrafficEntry *e = (TrafficEntry *)vehicle;
+    Vehicle *v = vehicle;
     float dist = v->blockDistance_0x2c0;
 
     while (1) {

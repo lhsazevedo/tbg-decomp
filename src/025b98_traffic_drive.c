@@ -200,7 +200,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                             limit = TrafficComputeBlockedSpeed_8c026eaa(e, (TrafficEntry *)hitBox);
                         } else {
                             e->laneChangeState_0x474 = 4;
-                            TrafficSeekPathRecord_8c026fcc(e, e->laneChangePath_0x484);
+                            TrafficSeekPathRecord_8c026fcc(v, e->laneChangePath_0x484);
                             rec = v->pathRecord_0x2b8;
                             v->recordDistance_0x2bc += waitAdvance;
                             v->blockDistance_0x2c0 += waitAdvance;
