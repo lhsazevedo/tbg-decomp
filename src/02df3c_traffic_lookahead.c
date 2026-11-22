@@ -142,8 +142,8 @@ void *TrafficLookaheadScan_8c02dfca(Task *self, TrafficEntry *entry, float looka
         entry->lookaheadCacheLen_0x4ec = cacheDist;
     }
 
-    out = (float *)entry->lookaheadPoints_0x49c;
-    for (lookahead += SAMPLE_STEP; lookahead > 0.0f; lookahead -= SAMPLE_STEP) {
+    lookahead += SAMPLE_STEP;
+    for (out = (float *)entry->lookaheadPoints_0x49c; lookahead > 0.0f; lookahead -= SAMPLE_STEP) {
         px = *out++;
         pz = *out++;
         prefetch(out);
