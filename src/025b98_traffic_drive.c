@@ -448,7 +448,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
             v->blinker_0x080 |= 0x10;
             break;
         case TIME_OF_DAY_NIGHT:
-            BusDrawFadeLights_8c028022(&e->base);
+            BusDrawFadeLights_8c028022(v);
             break;
         }
 
