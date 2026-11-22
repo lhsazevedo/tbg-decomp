@@ -282,6 +282,13 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 LOG_DEBUG(("[TITLE] State changed: 0X0E_PRESS_START\n"));
             }
 
+            /* The original has dead code here that returns early (it still
+             * shapes the code); this statement is a guess. */
+            if (0) {
+                RenderStartFadeOut_8c022b60(10);
+                return;
+            }
+
             /* Draw flag */
             SpriteDraw_8c014f54(302, var_menuState_8c1bc7a8.pos.title.flagY_0x24, -4.5, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4);
 
