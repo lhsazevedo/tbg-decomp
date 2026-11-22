@@ -59,7 +59,7 @@ void StopSpawnInit_8c02d968(void)
     Task *task;
     PassengerState *state;
     PassengerStopSceneState *rawState;
-    int i, n, count, midiSlot, randIdx;
+    int i, n, count, randIdx;
     ExitingSeat *matched;
     ExitingSeat tmp;
 
@@ -161,8 +161,7 @@ void StopSpawnInit_8c02d968(void)
         state->jitterZ_0x1c = ((float)rand() / 32768.0f) * 0.2f;
         state->delay_0x20 = i;
         state->isSeated_0x28 = 0;
-        midiSlot = i % 4;
-        state->voice_0x2c = midiSlot;
+        state->voice_0x2c = i % 4;
         state->soundIdA_0x30 = init_passengerVoiceVariant_8c04c4dc[*(char *)state->spot_0x00] + 0x32;
         state->soundIdB_0x34 = state->soundIdA_0x30 + 4;
         var_passengerCount_8c1bb8e4++;
@@ -227,8 +226,7 @@ void StopSpawnInit_8c02d968(void)
         state->delay_0x20 = i;
         state->seat_0x24 = matched[i].seat_0x04;
         state->isSeated_0x28 = 1;
-        midiSlot = i % 4;
-        state->voice_0x2c = midiSlot;
+        state->voice_0x2c = i % 4;
         state->soundIdA_0x30 = init_passengerVoiceVariant_8c04c4dc[*(char *)state->spot_0x00] + 0x36;
         state->soundIdB_0x34 = state->soundIdA_0x30 - 8;
     }
