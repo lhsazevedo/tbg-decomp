@@ -232,7 +232,7 @@ typedef struct {
     /* Speed of the vehicle ahead less a margin; 9999.0f = no cap. */
     float followSpeedCap_0x418;
     float lookaheadMargin_0x41c;
-    Uint32 field_0x420;
+    float laneChangeStep_0x420; /* written, never read */
     Uint32 obstacleLimitActive_0x424;
     Uint32 stopLimitActive_0x428;
     Uint32 turnState_0x42c;
@@ -256,7 +256,7 @@ typedef struct {
     Sint32 laneChangeDir_0x47c;
     Uint32 laneChangeArmedBlock_0x480;
     PathRecord *laneChangePath_0x484;
-    Uint32 laneChangeTimer_0x488;
+    Sint32 laneChangeTimer_0x488;
     Sint32 animKind_0x48c;
     float busDistance_0x490;
     Uint32 groundAligned_0x494;
