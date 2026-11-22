@@ -497,6 +497,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/01f3c0_ending/8c01f3c0_selectEndingDialog.php",
                 "tests/01f3c0_ending/8c01f42c_updateDialogScene.php",
@@ -505,7 +508,6 @@ return [
                 "tests/01f3c0_ending/8c01f954_EndingStart.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/01f3c0_ending.obj",
                 "build/output_test/src/01f3c0_ending.obj",
             ]
         ],
@@ -775,6 +777,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02b464_grading/8c02b464_adjustPoints.php",
                 "tests/02b464_grading/8c02b578_armCooldowns.php",
@@ -797,7 +802,6 @@ return [
                 "tests/02b464_grading/8c02c784_GradeOnFadePracticeEnd.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02b464_grading.obj",
                 "build/output_test/src/02b464_grading.obj",
             ]
         ],
@@ -1001,11 +1005,13 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02412c_bus_line/8c02412c_BusLineAdvance.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02412c_bus_line.obj",
                 "build/output_test/src/02412c_bus_line.obj",
             ]
         ],
