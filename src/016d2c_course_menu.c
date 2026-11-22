@@ -643,33 +643,33 @@ STATIC void storyMenuTask_8c017718(Task * task, void *state)
         }
 
         case COURSE_MENU_STATE_DIALOG: {
-            if (var_instructorDialogActive_8c225fb4) break;
-
-            if (var_dialogQueue_8c225fbc[task->field_0x08] == INSTR_COURSE_UNLOCKED) {
-                int row;
-                int col;
-
-                CourseMenuApplyUnlocks_8c0173e6();
-                for (row = 0; row < 3; row++) {
-                    for (col = 0; col < 3; col++) {
-                        init_courseMenuButtons_8c04442c[row][2 + col].unlocked_0x04 =
-                            var_progress_8c1ba1cc.courses_0x44[row * 3 + col].unlocked_0x00;
-                    }
-                }
-                sdMidiPlay(var_midiHandles_8c0fcd28[5], 1, 0x16, 0);
-            }
-
-            /* field_0x08 is this task's cursor into var_dialogQueue_8c225fbc. */
-            task->field_0x08++;
-
-            if (var_dialogQueue_8c225fbc[task->field_0x08] != -1) {
-                CourseMenuInstallDialog_8c0170c6(var_dialogQueue_8c225fbc[task->field_0x08], 0);
+            if (!var_instructorDialogActive_8c225fb4) {
                 if (var_dialogQueue_8c225fbc[task->field_0x08] == INSTR_COURSE_UNLOCKED) {
-                    SndMidiResetFxAndPlay_8c010846(0, 0);
+                    int row;
+                    int col;
+
+                    CourseMenuApplyUnlocks_8c0173e6();
+                    for (row = 0; row < 3; row++) {
+                        for (col = 0; col < 3; col++) {
+                            init_courseMenuButtons_8c04442c[row][2 + col].unlocked_0x04 =
+                                var_progress_8c1ba1cc.courses_0x44[row * 3 + col].unlocked_0x00;
+                        }
+                    }
+                    sdMidiPlay(var_midiHandles_8c0fcd28[5], 1, 0x16, 0);
                 }
-            } else {
-                CHANGE_STATE(COURSE_MENU_STATE_IDLE);
-                MessageBoxSetText_8c02aefc("");
+
+                /* field_0x08 is this task's cursor into var_dialogQueue_8c225fbc. */
+                task->field_0x08++;
+
+                if (var_dialogQueue_8c225fbc[task->field_0x08] != -1) {
+                    CourseMenuInstallDialog_8c0170c6(var_dialogQueue_8c225fbc[task->field_0x08], 0);
+                    if (var_dialogQueue_8c225fbc[task->field_0x08] == INSTR_COURSE_UNLOCKED) {
+                        SndMidiResetFxAndPlay_8c010846(0, 0);
+                    }
+                } else {
+                    CHANGE_STATE(COURSE_MENU_STATE_IDLE);
+                    MessageBoxSetText_8c02aefc("");
+                }
             }
             break;
         }
@@ -680,10 +680,9 @@ STATIC void storyMenuTask_8c017718(Task * task, void *state)
         }
 
         case COURSE_MENU_STATE_ANIMATING: {
-            if (!CourseMenuInterpolateCursor_8c016d2c())
-                break;
-
-            CHANGE_STATE(COURSE_MENU_STATE_IDLE);
+            if (CourseMenuInterpolateCursor_8c016d2c()) {
+                CHANGE_STATE(COURSE_MENU_STATE_IDLE);
+            }
             break;
         }
 
@@ -724,15 +723,15 @@ STATIC void storyMenuTask_8c017718(Task * task, void *state)
         }
 
         case COURSE_MENU_STATE_FADE_OUT_TO_MAIN_MENU: {
-            if (var_isFading_8c226568 != 0)
-                break;
+            if (var_isFading_8c226568 == 0) {
+                if (init_adxPlaying_8c03bd80 != 0)
+                    return;
 
-            if (init_adxPlaying_8c03bd80 != 0)
+                var_runReportPending_8c1bb8b8 = 0;
+                MainMenuEnter_8c01a09a(task, var_menuState_8c1bc7a8.subState_0x1c);
                 return;
-
-            var_runReportPending_8c1bb8b8 = 0;
-            MainMenuEnter_8c01a09a(task, var_menuState_8c1bc7a8.subState_0x1c);
-            return;
+            }
+            break;
         }
     }
 
