@@ -464,25 +464,11 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                 }
 
                 if ((task->gdfs_0x0c = gdFsOpen(qnj->filename, 0)) == NULL) {
-                    if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
-                        syFree(var_queueBuffer_8c157a84);
-                    }
-                    var_loadRetryNeeded_8c157a88 = 1;
-                    qnj++;
-                    task->queuedNj_0x18 = qnj;
-                    task->phase_0x08 = 0;
-                    return;
+                    goto failed;
                 }
 
                 if (!gdFsGetFileSctSize(task->gdfs_0x0c, &size)) {
-                    if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
-                        syFree(var_queueBuffer_8c157a84);
-                    }
-                    var_loadRetryNeeded_8c157a88 = 1;
-                    qnj++;
-                    task->queuedNj_0x18 = qnj;
-                    task->phase_0x08 = 0;
-                    return;
+                    goto failed;
                 }
 
                 if (size <= BIG_FILE_SECTORS) {
@@ -491,35 +477,10 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                     var_queueBuffer_8c157a84 = syMalloc(size * 2048);
                 }
 
-                if (gdFsRead(task->gdfs_0x0c, size, var_queueBuffer_8c157a84) == GDD_ERR_OK) {
-                    gdFsClose(task->gdfs_0x0c);
-                    qnj->loaded_0x10 = 1;
-
-                    if (qnj->dest_0x08 != 0) {
-                        *qnj->dest_0x08 = njReadBinary(var_queueBuffer_8c157a84, &fpos, &rtype);
-                    }
-
-                    if (qnj->dest_0x0c != 0) {
-                        *qnj->dest_0x0c = njReadBinary(var_queueBuffer_8c157a84, &fpos, &rtype);
-                    }
-
-                    if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
-                        syFree(var_queueBuffer_8c157a84);
-                    }
-                    qnj++;
-                    task->queuedNj_0x18 = qnj;
-                    task->phase_0x08 = 0;
-                    return;
+                if (gdFsRead(task->gdfs_0x0c, size, var_queueBuffer_8c157a84) != GDD_ERR_OK) {
+                    goto failed;
                 }
-
-                if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
-                    syFree(var_queueBuffer_8c157a84);
-                }
-                var_loadRetryNeeded_8c157a88 = 1;
-                qnj++;
-                task->queuedNj_0x18 = qnj;
-                task->phase_0x08 = 0;
-                return;
+                goto complete;
             }
 
             if (var_loadRetryNeeded_8c157a88 != 0) {
@@ -537,6 +498,7 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
         case 1:
             switch (gdFsGetStat(task->gdfs_0x0c)) {
                 case GDD_STAT_COMPLETE: {
+                complete:
                     gdFsClose(task->gdfs_0x0c);
                     qnj->loaded_0x10 = 1;
 
@@ -569,11 +531,12 @@ STATIC void taskLoadQueuedNjs_8c0114cc(TaskLoadQueuedNjs* task, void* state) {
                 default: {
                     gdFsClose(task->gdfs_0x0c);
 
-                    /* Freed twice in the original. */
+                    /* Freed twice in the original: here and again at failed. */
                     if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
                         syFree(var_queueBuffer_8c157a84);
                     }
 
+                failed:
                     if (var_queueBuffer_8c157a84 != var_texbuf_8c277ca0) {
                         syFree(var_queueBuffer_8c157a84);
                     }
