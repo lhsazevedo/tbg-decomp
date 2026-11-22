@@ -676,8 +676,9 @@ STATIC void gradeFrame_8c02bcd8(void) {
     case CROSSING_IDLE:
         if (crossingZone != ROAD_CROSSING_APPROACH) {
             break;
+        } else {
+            var_runState_8c2285c4.crossingState_0x64 = CROSSING_ARMED;
         }
-        var_runState_8c2285c4.crossingState_0x64 = CROSSING_ARMED;
         /* fall through */
     case CROSSING_ARMED:
         if (crossingZone == ROAD_CROSSING_APPROACH) {
