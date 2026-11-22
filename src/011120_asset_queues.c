@@ -813,17 +813,15 @@ STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
                     goto failed;
                 }
                 goto complete;
-            }
-
-            if (var_loadRetryNeeded_8c157a88 != 0) {
+            } else if (var_loadRetryNeeded_8c157a88 != 0) {
                 task->queuedPvm_0x18 = var_pvmQueue_8c157abc;
                 var_loadRetryNeeded_8c157a88 = 0;
                 var_queueBaseDir_8c157a80 = init_dataEmpty_8c03be7c;
                 return;
-            } else {
-                var_pvmQueueIsIdle_8c157ac8 = 1;
-                TaskUninstall_8c014b66((Task *) task);
             }
+
+            var_pvmQueueIsIdle_8c157ac8 = 1;
+            TaskUninstall_8c014b66((Task *) task);
             break;
 
         case 1:
@@ -833,7 +831,7 @@ STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
                     gdFsClose(task->gdfs_0x0c);
                     pvm->loaded_0x14 = 1;
 
-                    *pvm->texlist_0x08 = texlist = syMalloc(sizeof(NJS_TEXLIST));
+                    texlist = *pvm->texlist_0x08 = syMalloc(sizeof(NJS_TEXLIST));
 
                     texname = syMalloc(pvm->count_0x0c * sizeof(NJS_TEXNAME));
                     for (i = 0; i < pvm->count_0x0c; i++) {
