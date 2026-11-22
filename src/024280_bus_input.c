@@ -148,22 +148,22 @@ STATIC void applyThrottle_8c024320(void)
             var_busState_8c1bb9d0.targetRpm_0x2e8 * init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4].speedRatio_0x04;
 
         if (var_busState_8c1bb9d0.gear_0x2f4 < 4) {
-            if (var_busState_8c1bb9d0.base.speed_0x27c <= init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4].upshiftSpeed_0x08) {
+            if (var_busState_8c1bb9d0.base.speed_0x27c > init_gears_8c045638[var_busState_8c1bb9d0.gear_0x2f4].upshiftSpeed_0x08) {
+                /* Outside views play a different shift sound. */
+                if (var_cameraMode_8c227d9c < BUS_CAMERA_THIRD_PERSON_NEAR) {
+                    sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x26, 0);
+                } else {
+                    sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x25, 0);
+                }
+
+                if (var_busState_8c1bb9d0.gear_0x2f4 == 0) {
+                    /* Arms the rapid-acceleration grading check. */
+                    var_runState_8c2285c4.firstUpshift_0x88 = 1;
+                }
+                var_busState_8c1bb9d0.gear_0x2f4++;
+            } else {
                 return;
             }
-
-            /* Outside views play a different shift sound. */
-            if (var_cameraMode_8c227d9c < BUS_CAMERA_THIRD_PERSON_NEAR) {
-                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x26, 0);
-            } else {
-                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x25, 0);
-            }
-
-            if (var_busState_8c1bb9d0.gear_0x2f4 == 0) {
-                /* Arms the rapid-acceleration grading check. */
-                var_runState_8c2285c4.firstUpshift_0x88 = 1;
-            }
-            var_busState_8c1bb9d0.gear_0x2f4++;
         } else {
             if (var_busState_8c1bb9d0.base.speed_0x27c > KMH_TO_SPEED(70.0f)) {
                 var_busState_8c1bb9d0.base.speed_0x27c = KMH_TO_SPEED(70.0f);
