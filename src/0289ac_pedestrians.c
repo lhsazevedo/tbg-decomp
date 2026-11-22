@@ -550,7 +550,7 @@ STATIC void drawPedestrians_8c028b74(int arg0)
             if (ped->nKind_0x3c != 2) {
                 key = ped->pPathNode_0x4c;
 
-                for (found = cache; found < cacheEnd; found++) {
+                for (found = cache; found < cacheEnd; found = found + 1) {
                     if (key == found->key) {
                         break;
                     }
@@ -572,7 +572,7 @@ STATIC void drawPedestrians_8c028b74(int arg0)
                     } else {
                         cacheEnd->bucket = 0x10000000;
                     }
-                    cacheEnd++;
+                    cacheEnd = cacheEnd + 1;
                 }
 
                 bucket = found->bucket;
@@ -591,7 +591,7 @@ STATIC void drawPedestrians_8c028b74(int arg0)
                         case 0x30000000: spriteIndex = 0x10; break;
                     }
                 }
-                spriteIndex += (ped->nAnimPhase_0x5c >> 2) & 7;
+                spriteIndex = spriteIndex + ((ped->nAnimPhase_0x5c >> 2) & 7);
             } else {
                 switch (ped->nReverse_0x40) {
                     case 0: spriteIndex = 0x20; break;
