@@ -162,7 +162,6 @@ void BusInitStart_8c023610(void)
 {
     Task *installed_task;
     void *installed_state;
-    NJS_OBJECT **selected;
     NJS_OBJECT **body;
     NJS_OBJECT **last;
     CourseSegment *segment;
@@ -190,18 +189,19 @@ void BusInitStart_8c023610(void)
         (*body)->evalflags = 0x3f;
     }
 
-    /* selected stays unset for any other time of day, as in the original. */
+    /* Any other time of day leaves body one past the last variant, as in
+     * the original. */
     switch (var_timeOfDay_8c18ad20) {
     case TIME_OF_DAY_DAY:
     case TIME_OF_DAY_EVENING:
-        selected = &var_busState_8c1bb9d0.base.parts.bodyDay0_0x04c;
+        body = &var_busState_8c1bb9d0.base.parts.bodyDay0_0x04c;
         break;
     case TIME_OF_DAY_NIGHT:
-        selected = &var_busState_8c1bb9d0.base.parts.bodyNight0_0x058;
+        body = &var_busState_8c1bb9d0.base.parts.bodyNight0_0x058;
         break;
     }
-    selected += var_route_8c18ad1c;
-    (*selected)->evalflags = 0x37;
+    body += var_route_8c18ad1c;
+    (*body)->evalflags = 0x37;
 
     /* Wangan segment 10 overlaps an elevated road. */
     if (var_route_8c18ad1c == ROUTE_WANGAN && var_currentSegment_8c228708 == 10) {
