@@ -357,7 +357,7 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(AttrQueryResult *out, float x,
 
     out->vertexIds = 0;
     out->count = 0;
-    return NULL;
+    return 0;
 
 found:
     out->slot = slot;
