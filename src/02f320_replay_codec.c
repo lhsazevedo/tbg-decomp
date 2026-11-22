@@ -109,7 +109,8 @@ STATIC void putBit_8c02f49c(Uint16 bit, Uint8 **dest)
     }
 
     if (var_writeBitsLeft_8c228baa == 0) {
-        *destPtr++ = (Uint8)var_bitBuf_8c228bac;
+        *destPtr = (Uint8)var_bitBuf_8c228bac;
+        destPtr++;
         var_bitBuf_8c228bac = 0;
         var_writeBitsLeft_8c228baa = 8;
         var_replayPackedSize_8c228ba4++;
