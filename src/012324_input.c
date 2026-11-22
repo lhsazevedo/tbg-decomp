@@ -45,8 +45,8 @@ typedef struct {
 STATIC KeyRepeat var_keyRepeat_8c157ad4;
 
 /* Last dpad direction the analog stick stood for, so a held stick presses once. */
-STATIC int var_stickLatchX_8c157ae4;
-STATIC int var_stickLatchY_8c157ae8;
+STATIC Uint32 var_stickLatchX_8c157ae4;
+STATIC Uint32 var_stickLatchY_8c157ae8;
 
 STATIC char var_bootSentinel_8c157aec[12];
 
