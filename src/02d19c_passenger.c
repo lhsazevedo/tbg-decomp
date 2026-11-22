@@ -310,8 +310,7 @@ void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
         do {
             switch (state->subPhase_0x04) {
             case 0:
-                var_passengerFadeColor_8c228960.a -= 0.06666667014360428f;
-                if (var_passengerFadeColor_8c228960.a <= 0.0f) {
+                if ((var_passengerFadeColor_8c228960.a -= 0.06666667014360428f) <= 0.0f) {
                     var_passengerFadeColor_8c228960.a = 0.0f;
                     var_passengersFadedOut_8c22895c = 1;
                     state->subPhase_0x04 = 1;
@@ -320,14 +319,11 @@ void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
                 }
                 break;
             case 1:
-                var_passengerFadeColor_8c228960.a += 0.06666667014360428f;
-                if (var_passengerFadeColor_8c228960.a >= 1.0f) {
+                if ((var_passengerFadeColor_8c228960.a += 0.06666667014360428f) >= 1.0f) {
                     var_passengerFadeColor_8c228960.a = 1.0f;
                     state->subPhase_0x04 = 0;
                 }
                 var_passengersFadedOut_8c22895c = 0;
-                break;
-            default:
                 break;
             }
 
