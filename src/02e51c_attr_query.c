@@ -382,6 +382,7 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
     int *ids;
     int cx, cz;
     int i, j, n, count;
+    int last;
     int acc;
     float dx, dz, pdx, pdz;
     float dot, cross, cosT;
@@ -433,7 +434,9 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                if (0.0f > pdx * dz - pdz * dx) {
+                pdz *= dx;
+                pdx *= dz;
+                if (0.0f > pdx - pdz) {
                     break;
                 }
             }
@@ -467,8 +470,9 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
 
             n = polys[*slot].vertexCount_0x00;
 
-            dx = verts[ids[n - 1]].x - x;
-            dz = verts[ids[n - 1]].z - z;
+            last = ids[n - 1];
+            dx = verts[last].x - x;
+            dz = verts[last].z - z;
 
             if (polys[*slot].shapeFlag_0x10 != 0) {
                 acc = 0;
