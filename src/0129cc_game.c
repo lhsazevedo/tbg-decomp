@@ -67,18 +67,6 @@
 #define CONFIRM_YES        0
 #define CONFIRM_NO         1
 
-#ifdef SERIAL_DEBUG
-char *DEBUG_retirePhaseNames[] = {
-    "IDLE",
-    "CONFIRM",
-    "FADING",
-};
-#endif
-
-#define CHANGE_RETIRE_PHASE(x)                                                 \
-    var_retirePhase_8c18ad08 = x;                                              \
-    LOG_DEBUG(("[PAUSE] Retire phase changed: %s\n", DEBUG_retirePhaseNames[x]))
-
 /* Attract demo marks and phases */
 #define MARK_DEMO          0x7b
 #define MARK_DEMO_BLINK    0x7c
@@ -212,7 +200,7 @@ STATIC int pauseUpdate_8c0129cc(void)
                 switch (var_retirePhase_8c18ad08) {
                 case RETIRE_PHASE_IDLE:
                     if ((p->press & PDD_DGT_TA) != 0) {
-                        CHANGE_RETIRE_PHASE(RETIRE_PHASE_CONFIRM);
+                        var_retirePhase_8c18ad08 = RETIRE_PHASE_CONFIRM;
                         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
                     } else if ((p->press & PDD_DGT_KU) != 0 || p->y1 < -STICK_THRESHOLD) {
                         var_onRetire_8c18ad10 = 0;
@@ -224,13 +212,13 @@ STATIC int pauseUpdate_8c0129cc(void)
 
                 case RETIRE_PHASE_CONFIRM:
                     if ((p->press & PDD_DGT_TB) != 0) {
-                        CHANGE_RETIRE_PHASE(RETIRE_PHASE_IDLE);
+                        var_retirePhase_8c18ad08 = RETIRE_PHASE_IDLE;
                         SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_ARROW, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_RETIRE);
                         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
                     } else if (var_confirmChoice_8c18ad0c == CONFIRM_YES) {
                         /* No mark this frame. */
                         if ((p->press & PDD_DGT_TA) != 0) {
-                            CHANGE_RETIRE_PHASE(RETIRE_PHASE_FADING);
+                            var_retirePhase_8c18ad08 = RETIRE_PHASE_FADING;
                             RenderStartFadeOut_8c022b60(10);
                             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
                             LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: retire committed, fading out\n"));
@@ -244,7 +232,7 @@ STATIC int pauseUpdate_8c0129cc(void)
                         SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_ARROW, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_CONFIRM_YES);
                     } else {
                         if ((p->press & PDD_DGT_TA) != 0) {
-                            CHANGE_RETIRE_PHASE(RETIRE_PHASE_IDLE);
+                            var_retirePhase_8c18ad08 = RETIRE_PHASE_IDLE;
                             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
                         } else if ((p->press & PDD_DGT_KL) != 0 || p->x1 < -STICK_THRESHOLD) {
                             var_confirmChoice_8c18ad0c = CONFIRM_YES;
