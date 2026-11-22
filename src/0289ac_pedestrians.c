@@ -893,7 +893,8 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
     presetField = var_busState_8c1bb9d0.scenePresetIds_0x3bc & 0xff0000;
     if (task->armed_0x0c != 0) {
         if (presetField != 0) {
-            var_activePedPreset_8c22822c = (short)(presetField >> 16);
+            presetField >>= 16;
+            var_activePedPreset_8c22822c = (short)presetField;
             task->armed_0x0c = 0;
         }
     } else if (presetField == 0) {
