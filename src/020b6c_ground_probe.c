@@ -244,7 +244,7 @@ void GroundProbeFindPolygonAtHeight_8c020fe4(GroundQueryResult *out, float x, fl
 
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
-            float dx, dz, pdx, pdz;
+            float pdx, pdz, dx, dz;
 
             ids = polys[*slot].vertexIds_0x04;
             if (fabsf(verts[ids[0]].y - y) > HEIGHT_TOLERANCE) {
