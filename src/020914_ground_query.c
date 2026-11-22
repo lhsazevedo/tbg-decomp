@@ -28,12 +28,12 @@ void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, f
     GroundGrid *grid = var_activeGroundGrid_8c2264d4;
     GroundPoly *polys = grid->polys_0x14;
     GroundVertex *verts = grid->verts_0x18;
-    GroundCell *cell;
     int *slot;
     int *ids;
     int cx, cz;
     int count;
     int i, j, n;
+    int last;
     int acc;
     float dx, dz, pdx, pdz;
     float dot, cross, cosT;
@@ -49,18 +49,18 @@ void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, f
     }
 
     /* Original: only the upper bound is clamped. */
-    cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
-
-    count = cell->count_0x00;
-    slot = cell->polyIds_0x04;
+    cx += cz * grid->cellsX_0x00;
+    slot = grid->cells_0x10[cx].polyIds_0x04;
+    count = grid->cells_0x10[cx].count_0x00;
 
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
             n = polys[*slot].vertexCount_0x00;
             ids = polys[*slot].vertexIds_0x04;
 
-            dx = verts[ids[n - 1]].x - x;
-            dz = verts[ids[n - 1]].z - z;
+            last = ids[n - 1];
+            dx = verts[last].x - x;
+            dz = verts[last].z - z;
 
             if (polys[*slot].attr_0x14 >= 0) {
                 for (j = 0; j < n; j++, ids++) {
