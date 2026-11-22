@@ -16,11 +16,13 @@ From `serial_debug.h`:
 - Levels (high to low frequency of importance): `LOG_FATAL`, `LOG_ERROR`,
   `LOG_WARN`, `LOG_INFO`, `LOG_DEBUG`, `LOG_TRACE`.
 - **Double-parenthesis syntax** (the macro takes a single token and expands to
-  `serialprintf x`):
+  `serialprintf x;`), with **no trailing `;`** at the call site:
   ```c
-  LOG_DEBUG(("[TAG] message\n"));
-  LOG_DEBUG(("[TAG] value=%d name=\"%s\"\n", n, str));
+  LOG_DEBUG(("[TAG] message\n"))
+  LOG_DEBUG(("[TAG] value=%d name=\"%s\"\n", n, str))
   ```
+  The enabled macro supplies its own `;`, so a disabled call leaves no statement:
+  SHC's output depends on empty statements.
 - `serialprintf` supports printf-style `%d`, `%x`, `%s`, etc.
 - A unit must `#include "serial_debug.h"` to use them (it also provides `STATIC`).
 

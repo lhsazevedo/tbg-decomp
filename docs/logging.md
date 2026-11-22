@@ -5,8 +5,15 @@ and make flow visible on the serial console. Active only in a plain build made
 with `./build.py --serial-debug`; compiled out under `UNIT_TESTING`, so they never
 touch test expectations. Include `serial_debug.h`.
 
-Double-paren syntax, ASCII only (`src/` is Shift-JIS), `\n`-terminated,
-side-effect-free arguments (they don't run under tests).
+Double-paren syntax, no trailing `;`, ASCII only (`src/` is Shift-JIS),
+`\n`-terminated, side-effect-free arguments (they don't run under tests):
+
+```c
+LOG_DEBUG(("[TITLE] State changed: 0X0A_TITLE_FADE_IN\n"))
+```
+
+The enabled macro supplies its own `;`, so a disabled call leaves no statement:
+SHC's output depends on empty statements.
 
 ## Message shape
 
