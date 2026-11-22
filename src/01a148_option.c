@@ -458,7 +458,7 @@ STATIC int soundTestFieldRead_8c01a904(int *digits, int count)
  * leaves the field and stops its playback. */
 STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
 {
-    int i;
+    Sint32 i;
     int value;
     int *p;
 
