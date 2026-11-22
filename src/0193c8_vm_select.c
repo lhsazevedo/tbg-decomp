@@ -265,6 +265,7 @@ int VmSelectUpdateAllStatus_8c019550(char **saveNames, Uint16 blocks)
             }
         } else {
             var_vmuStatus_8c226048[drive] = VMU_STATUS_NOT_CONNECTED;
+            continue; /* redundant, as in the original */
         }
     nextDrive:
         ;
