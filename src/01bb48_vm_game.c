@@ -176,14 +176,13 @@ STATIC void advanceLcdAnim_8c01bb48(LcdAnim *anim, int slot)
 
     if (var_lcdFrameCounter_8c226198 < anim->delay) {
         var_lcdFrameCounter_8c226198++;
-        return;
-    }
+    } else {
+        var_lcdFrameCounter_8c226198 = 0;
 
-    var_lcdFrameCounter_8c226198 = 0;
-
-    anim->frameIdx++;
-    if (anim->frameIdx >= frameCount) {
-        anim->frameIdx = 0;
+        anim->frameIdx++;
+        if (anim->frameIdx >= frameCount) {
+            anim->frameIdx = 0;
+        }
     }
 }
 
