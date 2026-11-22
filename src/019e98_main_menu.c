@@ -23,22 +23,6 @@
 
 #define TEX_NUM         3072
 
-#ifdef SERIAL_DEBUG
-char *DEBUG_mainMenuStateNames[] = {
-    "INIT",
-    "FADE_IN",
-    "IDLE",
-    "ANIMATING_RIGHT",
-    "ANIMATING_LEFT",
-    "SELECTED",
-};
-#endif
-
-#define CHANGE_STATE(x)                                                        \
-    var_menuState_8c1bc7a8.state_0x18 = x;                                         \
-    LOG_DEBUG(("[MAIN_MENU] State changed: %s\n", DEBUG_mainMenuStateNames[x]))
-
-
 /* =================
  * Type Declarations
  * =================
@@ -78,14 +62,14 @@ STATIC void mainMenuTask_8c019e98(Task *task) {
             }
 
             AsqFreeQueues_8c011f7e();
-            CHANGE_STATE(MAIN_MENU_STATE_FADE_IN);
+            var_menuState_8c1bc7a8.state_0x18 = MAIN_MENU_STATE_FADE_IN;
             RenderStartFadeIn_8c022a9c(10);
             return;
         }
 
         case MAIN_MENU_STATE_FADE_IN: {
             if (!var_isFading_8c226568) {
-                CHANGE_STATE(MAIN_MENU_STATE_IDLE);
+                var_menuState_8c1bc7a8.state_0x18 = MAIN_MENU_STATE_IDLE;
             }
             break;
         }
@@ -95,7 +79,7 @@ STATIC void mainMenuTask_8c019e98(Task *task) {
                 if (var_menuState_8c1bc7a8.selected_0x38 != 0) {
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
                     var_menuState_8c1bc7a8.selected_0x38--;
-                    CHANGE_STATE(MAIN_MENU_STATE_ANIMATING_LEFT);
+                    var_menuState_8c1bc7a8.state_0x18 = MAIN_MENU_STATE_ANIMATING_LEFT;
                     var_menuState_8c1bc7a8.counter_0x64 = 0;
                     var_menuState_8c1bc7a8.timer_0x68 = 0;
                 }
@@ -104,13 +88,13 @@ STATIC void mainMenuTask_8c019e98(Task *task) {
                 if (var_menuState_8c1bc7a8.selected_0x38 < 3) {
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
                     var_menuState_8c1bc7a8.selected_0x38++;
-                    CHANGE_STATE(MAIN_MENU_STATE_ANIMATING_RIGHT);
+                    var_menuState_8c1bc7a8.state_0x18 = MAIN_MENU_STATE_ANIMATING_RIGHT;
                     var_menuState_8c1bc7a8.counter_0x64 = 0;
                     var_menuState_8c1bc7a8.timer_0x68 = 0;
                 }
             } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-                CHANGE_STATE(MAIN_MENU_STATE_SELECTED);
+                var_menuState_8c1bc7a8.state_0x18 = MAIN_MENU_STATE_SELECTED;
                 RenderStartFadeOut_8c022b60(10);
                 /* The original has dead code here that uses the constant 2
                  * (it still shapes the code); this statement is a guess. */
@@ -138,7 +122,7 @@ STATIC void mainMenuTask_8c019e98(Task *task) {
         tick:
             var_menuState_8c1bc7a8.timer_0x68++;
             if (var_menuState_8c1bc7a8.counter_0x64 >= 2) {
-                CHANGE_STATE(MAIN_MENU_STATE_IDLE);
+                var_menuState_8c1bc7a8.state_0x18 = MAIN_MENU_STATE_IDLE;
             }
             break;
         }
@@ -206,7 +190,7 @@ STATIC void mainMenuTask_8c019e98(Task *task) {
 
 void MainMenuEnter_8c01a09a(Task* task, int selected) {
     TaskReinstall_8c014b3e(task, mainMenuTask_8c019e98);
-    CHANGE_STATE(MAIN_MENU_STATE_INIT);
+    var_menuState_8c1bc7a8.state_0x18 = MAIN_MENU_STATE_INIT;
     var_menuState_8c1bc7a8.selected_0x38 = selected;
     var_menuState_8c1bc7a8.field_0x5c = selected * 2;
     AsqInitQueues_8c011f36(8, 0, 0, 8);
