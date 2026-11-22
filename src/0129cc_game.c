@@ -793,19 +793,17 @@ int GameMain_8c01392e(void) {
     Sint32 stat;
 
     if (init_adxPlaying_8c03bd80 != 0) {
-        if (init_soundOk_8c03bd84 == 0) {
-            if (var_vibport_8c1ba354 != -1) {
-                pdVibMxStop(var_vibport_8c1ba354);
-            }
-
-            return -1;
+        if (init_soundOk_8c03bd84 != 0) {
+            TaskRunGroup_8c014b42(var_tasks_8c1ba3c8);
+            return 0;
         }
 
-        TaskRunGroup_8c014b42(var_tasks_8c1ba3c8);
-        return 0;
-    }
+        if (var_vibport_8c1ba354 != -1) {
+            pdVibMxStop(var_vibport_8c1ba354);
+        }
 
-    if (var_queuesAreInitialized_8c157a60 == 0) {
+        return -1;
+    } else if (var_queuesAreInitialized_8c157a60 == 0) {
         if (init_drvStatPending_8c03bfa8 == 0) {
             if (!gdFsReqDrvStat()) {
                 init_drvStatPending_8c03bfa8 = 1;
