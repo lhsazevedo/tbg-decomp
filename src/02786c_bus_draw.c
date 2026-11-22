@@ -272,10 +272,10 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod)
     }
 }
 
-void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel)
+void BusDrawPlaceEntity_8c027c3c(Vehicle *vehicle, float accel)
 {
-    TrafficEntry *e = entity;
-    Vehicle *v = &entity->base;
+    Vehicle *v = vehicle;
+    TrafficEntry *e = (TrafficEntry *)vehicle;
     BusState *bus = &var_busState_8c1bb9d0;
     int registered = 0;
     float dx, dz, dist;

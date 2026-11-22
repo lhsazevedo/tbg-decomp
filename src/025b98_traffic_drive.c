@@ -464,7 +464,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
             return;
         }
         v->mirror_0x268 = 0;
-        BusDrawPlaceEntity_8c027c3c(e, accel);
+        BusDrawPlaceEntity_8c027c3c(v, accel);
     }
 }
 
@@ -522,5 +522,5 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
         return;
     }
 
-    BusDrawPlaceEntity_8c027c3c(e, 0.0f);
+    BusDrawPlaceEntity_8c027c3c(v, 0.0f);
 }

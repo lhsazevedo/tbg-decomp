@@ -18,6 +18,6 @@ void BusDrawFadeLights_8c028022(Vehicle *v);
 /* accel is a moving vehicle's 4-frame speed-delta sum, 0 for a parked one.
  * Queues the vehicle's forward and mirror draws, then advances its wheels and
  * lean and re-aligns it to the ground. */
-void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel);
+void BusDrawPlaceEntity_8c027c3c(Vehicle *vehicle, float accel);
 
 #endif // _02786C_BUS_DRAW_H
