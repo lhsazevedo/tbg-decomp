@@ -2312,6 +2312,7 @@ void EventScanCandidates_8c02b03c(void)
     int index;
     Uint32 dayMask;
     Uint32 conditions;
+    int timeOfDay;
 
     var_eventCandidateCount_8c228560 = 0;
 
@@ -2335,45 +2336,43 @@ void EventScanCandidates_8c02b03c(void)
             break;
     }
 
-    for (entry = var_routeEvents_8c22851c, index = 0; entry->timeOfDay_0x00 != EVENT_ENTRY_END; entry++, index++) {
-        if (entry->timeOfDay_0x00 != var_timeOfDay_8c18ad20) {
-            continue;
-        }
-
-        for (dayMask = entry->dayMask_0x04; dayMask != 0; dayMask >>= EVENT_DAY_BITS) {
-            if (var_progress_8c1ba1cc.days_0x00 == (dayMask & EVENT_DAY_MASK)) {
-                break;
-            }
-        }
-
-        if (dayMask == 0) {
-            continue;
-        }
-
-        for (conditions = entry->conditions_0x08; conditions != 0; conditions >>= EVENT_CODE_BITS) {
-            int code = conditions & EVENT_CODE_MASK;
-
-            if (code == EVENT_CODE_EMPTY) {
-                continue;
-            }
-
-            if ((code & EVENT_CODE_MODE) == EVENT_MODE_FORBID_PROGRESS) {
-                if (hasEventProgressFlag_8c02afbe(code & EVENT_CODE_FLAG) != 0) {
+    entry = var_routeEvents_8c22851c;
+    index = 0;
+    while ((timeOfDay = entry->timeOfDay_0x00) != EVENT_ENTRY_END) {
+        if (timeOfDay == var_timeOfDay_8c18ad20) {
+            for (dayMask = entry->dayMask_0x04; dayMask != 0; dayMask >>= EVENT_DAY_BITS) {
+                if (var_progress_8c1ba1cc.days_0x00 == (dayMask & EVENT_DAY_MASK)) {
                     break;
                 }
-                continue;
             }
 
-            if ((code & EVENT_CODE_MODE) == EVENT_MODE_REQUIRE_PROGRESS &&
-                hasEventProgressFlag_8c02afbe(code & EVENT_CODE_FLAG) == 0) {
-                break;
+            if (dayMask != 0) {
+                conditions = entry->conditions_0x08;
+                while (conditions != 0) {
+                    int code = conditions & EVENT_CODE_MASK;
+
+                    if (code != EVENT_CODE_EMPTY) {
+                        if ((code & EVENT_CODE_MODE) == EVENT_MODE_FORBID_PROGRESS) {
+                            if (hasEventProgressFlag_8c02afbe(code & EVENT_CODE_FLAG) != 0) {
+                                break;
+                            }
+                        } else if ((code & EVENT_CODE_MODE) == EVENT_MODE_REQUIRE_PROGRESS) {
+                            if (hasEventProgressFlag_8c02afbe(code & EVENT_CODE_FLAG) == 0) {
+                                break;
+                            }
+                        }
+                    }
+                    conditions >>= EVENT_CODE_BITS;
+                }
+
+                if (conditions == 0) {
+                    var_eventCandidates_8c228520[var_eventCandidateCount_8c228560] = index;
+                    var_eventCandidateCount_8c228560++;
+                }
             }
         }
-
-        if (conditions == 0) {
-            var_eventCandidates_8c228520[var_eventCandidateCount_8c228560] = index;
-            var_eventCandidateCount_8c228560++;
-        }
+        entry++;
+        index++;
     }
 
     LOG_DEBUG(("[EVENT] found %d candidate(s) for timeOfDay=%d\n",
