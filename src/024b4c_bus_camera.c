@@ -321,7 +321,7 @@ void BusCameraUpdate_8c025078(void)
                 if (var_cameraHeight_8c227df0 < 5.0f) {
                     var_cameraHeightTo_8c227de0 = 5.0f;
                     var_cameraHeightFrom_8c227dd8 = var_cameraHeight_8c227df0;
-                    var_cameraHeightDelta_8c227de8 = var_cameraHeightTo_8c227de0 - var_cameraHeight_8c227df0;
+                    var_cameraHeightDelta_8c227de8 = var_cameraHeightTo_8c227de0 - var_cameraHeightFrom_8c227dd8;
                     var_cameraHeightPhase_8c227df8 = 0;
                     var_cameraCueBusy_8c227dac = 1;
                     var_cameraCueState_8c227da4 = 3;
@@ -332,7 +332,7 @@ void BusCameraUpdate_8c025078(void)
             case BUS_CAMERA_THIRD_PERSON_FAR:
                 var_cameraHeightTo_8c227de0 = 18.0f;
                 var_cameraHeightFrom_8c227dd8 = var_cameraHeight_8c227df0;
-                var_cameraHeightDelta_8c227de8 = var_cameraHeightTo_8c227de0 - var_cameraHeight_8c227df0;
+                var_cameraHeightDelta_8c227de8 = var_cameraHeightTo_8c227de0 - var_cameraHeightFrom_8c227dd8;
                 var_cameraHeightPhase_8c227df8 = 0;
                 var_cameraCueBusy_8c227dac = 1;
                 var_cameraCueState_8c227da4 = 3;
