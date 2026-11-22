@@ -348,15 +348,12 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
 
         if (polys[*slot].attr_0x14 >= 0) {
             for (j = 0; j < n; j++, ids++) {
-                float cross;
-
                 pdx = dx;
                 pdz = dz;
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                cross = pdx * dz - pdz * dx;
-                if (0.0f > cross) {
+                if (0.0f > pdx * dz - pdz * dx) {
                     break;
                 }
             }
