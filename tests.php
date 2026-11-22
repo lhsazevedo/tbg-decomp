@@ -258,6 +258,9 @@ return [
             ]
             ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/012324_input/8c012324_inputMenuTask.php",
                 "tests/012324_input/8c012504_inputManualTask.php",
@@ -267,7 +270,6 @@ return [
                 "tests/012324_input/8c012984_InputCheckColdBoot.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/012324_input.obj",
                 "build/output_test/src/012324_input.obj",
             ]
         ],
