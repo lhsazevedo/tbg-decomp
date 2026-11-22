@@ -277,7 +277,7 @@ STATIC void inputManualTask_8c012504(Task *task, void *state)
 /* The same for automatic transmission, without the forward/reverse selector. */
 STATIC void inputAutoTask_8c012718(Task *task, void *state)
 {
-    int support;
+    Uint32 support;
     PDS_PERIPHERAL *per;
     int i;
 
