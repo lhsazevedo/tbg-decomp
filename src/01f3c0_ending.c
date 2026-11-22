@@ -234,18 +234,17 @@ STATIC void creditsTask_8c01f658(void)
 {
     switch (var_menuState_8c1bc7a8.state_0x18) {
     case ENDING_TASK_STATE_WAIT_PVM:
-        if (RouteGetLatch_8c01432a() != 0) {
-            return;
+        if (RouteGetLatch_8c01432a() == 0) {
+            AsqFreeQueues_8c011f7e();
+            var_menuState_8c1bc7a8.state_0x18 = ENDING_TASK_STATE_FADE_IN;
+            var_menuState_8c1bc7a8.subState_0x1c = 0;
+            var_menuState_8c1bc7a8.pos.title.busX_0x20 = 45.0f;
+            var_menuState_8c1bc7a8.pos.title.flagY_0x24 = 100.0f;
+            var_menuState_8c1bc7a8.cursorVelocity_0x30.x = 1.0f;
+            var_menuState_8c1bc7a8.cursorVelocity_0x30.y = 0.0f;
+            SndPlayAdx_8c010cd6(0, 1);
+            RenderStartFadeIn_8c022a9c(10);
         }
-        AsqFreeQueues_8c011f7e();
-        var_menuState_8c1bc7a8.state_0x18 = ENDING_TASK_STATE_FADE_IN;
-        var_menuState_8c1bc7a8.subState_0x1c = 0;
-        var_menuState_8c1bc7a8.pos.title.busX_0x20 = 45.0f;
-        var_menuState_8c1bc7a8.pos.title.flagY_0x24 = 100.0f;
-        var_menuState_8c1bc7a8.cursorVelocity_0x30.x = 1.0f;
-        var_menuState_8c1bc7a8.cursorVelocity_0x30.y = 0.0f;
-        SndPlayAdx_8c010cd6(0, 1);
-        RenderStartFadeIn_8c022a9c(10);
         break;
 
     case ENDING_TASK_STATE_FADE_IN:
