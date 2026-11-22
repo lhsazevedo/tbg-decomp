@@ -65,7 +65,7 @@ STATIC const char *init_fortyFive_8c03bf40 = "FortyFive";
 /* Port 0 as is, plus dpad presses from the analog stick and dpad key repeat. */
 STATIC void inputMenuTask_8c012324(Task *task, void *state)
 {
-    int support;
+    Uint32 support;
 
     var_resetRequested_8c157a78 = 0;
     var_peripheral_8c1ba358 = pdGetPeripheral(0);
