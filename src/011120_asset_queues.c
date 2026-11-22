@@ -265,40 +265,20 @@ STATIC void taskLoadQueuedDats_8c0111b4(TaskLoadQueuedDats* task, void* state) {
                 }
 
                 if ((task->gdfs_0x0c = gdFsOpen(item->filename, 0)) == NULL) {
-                    var_loadRetryNeeded_8c157a88 = 1;
-                    item++;
-                    task->queuedDat_0x18 = item;
-                    task->phase_0x08 = 0;
-                    return;
+                    goto failed;
                 }
 
                 if (!gdFsGetFileSctSize(task->gdfs_0x0c, &size)) {
-                    var_loadRetryNeeded_8c157a88 = 1;
-                    item++;
-                    task->queuedDat_0x18 = item;
-                    task->phase_0x08 = 0;
-                    return;
+                    goto failed;
                 }
 
                 *item->dest = syMalloc(size * 2048);
 
-                if (gdFsRead(task->gdfs_0x0c, size, *item->dest) == GDD_ERR_OK) {
-                    gdFsClose(task->gdfs_0x0c);
-                    item->loaded_0x0c = 1;
-                    item++;
-                    task->queuedDat_0x18 = item;
-                    task->phase_0x08 = 0;
-                    return;
+                if (gdFsRead(task->gdfs_0x0c, size, *item->dest) != GDD_ERR_OK) {
+                    goto failed;
                 }
-
-                var_loadRetryNeeded_8c157a88 = 1;
-                item++;
-                task->queuedDat_0x18 = item;
-                task->phase_0x08 = 0;
-                return;
-            }
-
-            if (var_loadRetryNeeded_8c157a88 != 0) {
+                goto complete;
+            } else if (var_loadRetryNeeded_8c157a88 != 0) {
                 task->queuedDat_0x18 = var_datQueue_8c157a8c;
                 var_loadRetryNeeded_8c157a88 = 0;
                 var_queueBaseDir_8c157a80 = init_dataEmpty_8c03be7c;
@@ -313,6 +293,7 @@ STATIC void taskLoadQueuedDats_8c0111b4(TaskLoadQueuedDats* task, void* state) {
         case 1: {
             switch (gdFsGetStat(task->gdfs_0x0c)) {
                 case GDD_STAT_COMPLETE: {
+                complete:
                     gdFsClose(task->gdfs_0x0c);
                     item->loaded_0x0c = 1;
                     item++;
@@ -329,6 +310,7 @@ STATIC void taskLoadQueuedDats_8c0111b4(TaskLoadQueuedDats* task, void* state) {
                 default: {
                     gdFsClose(task->gdfs_0x0c);
                     syFree(*item->dest);
+                failed:
                     var_loadRetryNeeded_8c157a88 = 1;
                     item++;
                     task->queuedDat_0x18 = item;
