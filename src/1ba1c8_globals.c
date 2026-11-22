@@ -15,7 +15,7 @@ void* var_saveBuf_8c1ba2e0;
 BUS_BACKUPFILEHEADER var_backupFileHeader_8c1ba2e4;
 void* var_vmuIconFileBuf_8c1ba344;
 void* var_backupFileImageBuf_8c1ba348;
-int var_selectedVm_8c1ba34c;
+Uint32 var_selectedVm_8c1ba34c;
 int var_saveSlot_8c1ba350;
 Uint32 var_vibport_8c1ba354;
 PDS_PERIPHERAL *var_peripheral_8c1ba358;

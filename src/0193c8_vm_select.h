@@ -25,7 +25,7 @@ void VmSelectMountAll_8c01940e();
 void VmSelectUnmountAll_8c0194de();
 void VmSelectFreeAndClear_8c019504(void);
 int VmSelectUpdateAllStatus_8c019550(char **saveNames, Uint16 blocks);
-void VmSelectUpdateStatus_8c01967c(Sint32 drive, char *saveName, Uint16 blocks);
+void VmSelectUpdateStatus_8c01967c(Uint32 drive, char *saveName, Uint16 blocks);
 void VmSelectEnter_8c019e44(Task *task);
 
 #endif // _0193C8_VM_SELECT_H

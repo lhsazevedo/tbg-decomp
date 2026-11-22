@@ -285,7 +285,7 @@ int VmSelectUpdateAllStatus_8c019550(char **saveNames, Uint16 blocks)
     return count;
 }
 
-void VmSelectUpdateStatus_8c01967c(Sint32 drive, char* saveName, Uint16 blocks)
+void VmSelectUpdateStatus_8c01967c(Uint32 drive, char* saveName, Uint16 blocks)
 {
     const BACKUPINFO *bupInfo = BupGetInfo_8c014bba(drive);
 

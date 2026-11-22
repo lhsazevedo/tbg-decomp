@@ -175,7 +175,7 @@ extern void* var_saveBuf_8c1ba2e0;
 extern BUS_BACKUPFILEHEADER var_backupFileHeader_8c1ba2e4;
 extern void* var_vmuIconFileBuf_8c1ba344;
 extern void* var_backupFileImageBuf_8c1ba348;
-extern int var_selectedVm_8c1ba34c;
+extern Uint32 var_selectedVm_8c1ba34c;
 extern int var_saveSlot_8c1ba350;        // index into init_saveNames_8c044d50
 extern Uint32 var_vibport_8c1ba354;
 extern PDS_PERIPHERAL *var_peripheral_8c1ba358;
