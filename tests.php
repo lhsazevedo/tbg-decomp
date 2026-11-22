@@ -91,6 +91,9 @@ return [
             ],
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             'tests' => [
                 "tests/0193c8_vm_select/8c0198a0_vmMenuTask.php",
                 "tests/0193c8_vm_select/8c019852_drawVmWarning.php",
@@ -107,7 +110,6 @@ return [
                 "tests/0193c8_vm_select/8c0197c0_drawVmMenu.php",
             ],
             'objects' => [
-                "build/output_test/src/asm/decompiled/0193c8_vm_select.obj",
                 "build/output_test/src/0193c8_vm_select.obj",
             ],
         ],
