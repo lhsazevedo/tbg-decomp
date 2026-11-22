@@ -802,12 +802,14 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02df3c_traffic_lookahead/8c02df3c_TrafficLookaheadInit.php",
                 "tests/02df3c_traffic_lookahead/8c02dfca_TrafficLookaheadScan.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02df3c_traffic_lookahead.obj",
                 "build/output_test/src/02df3c_traffic_lookahead.obj",
             ]
         ],
