@@ -149,6 +149,9 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
         }
 
         case ALBUM_STATE_IDLE: {
+            int left = per->press & PDD_DGT_KL;
+            int right = per->press & PDD_DGT_KR;
+
             if (slot < 3) {
                 /* Top row (slots 0..2) */
                 if (per->press & PDD_DGT_KD) {
@@ -169,11 +172,11 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
                         }
                         slot = nearest;
                     }
-                } else if (per->press & PDD_DGT_KL) {
+                } else if (left) {
                     do {
                         if (--slot < 0) slot = 2;
                     } while (!var_progress_8c1ba1cc.letters_0x2c[slot]);
-                } else if (per->press & PDD_DGT_KR) {
+                } else if (right) {
                     do {
                         if (++slot > 2) slot = 0;
                     } while (!var_progress_8c1ba1cc.letters_0x2c[slot]);
@@ -198,11 +201,11 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
                         }
                         slot = nearest;
                     }
-                } else if (per->press & PDD_DGT_KL) {
+                } else if (left) {
                     do {
                         if (--slot < 3) slot = 5;
                     } while (!var_progress_8c1ba1cc.letters_0x2c[slot]);
-                } else if (per->press & PDD_DGT_KR) {
+                } else if (right) {
                     do {
                         if (++slot > 5) slot = 3;
                     } while (!var_progress_8c1ba1cc.letters_0x2c[slot]);
