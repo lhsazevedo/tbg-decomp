@@ -197,7 +197,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                                                      e->blockIndex_0x300,
                                                      v->blockDistance_0x2c0 - halfWindow,
                                                      halfWindow + waitAdvance))) {
-                            limit = TrafficComputeBlockedSpeed_8c026eaa(e, (TrafficEntry *)hitBox);
+                            limit = TrafficComputeBlockedSpeed_8c026eaa(v, (TrafficEntry *)hitBox);
                         } else {
                             e->laneChangeState_0x474 = 4;
                             TrafficSeekPathRecord_8c026fcc(v, e->laneChangePath_0x484);
@@ -230,7 +230,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                                                      e->blockIndex_0x300,
                                                      v->blockDistance_0x2c0 - halfWindow,
                                                      halfWindow + waitAdvance))) {
-                            limit = TrafficComputeBlockedSpeed_8c026eaa(e, (TrafficEntry *)hitBox);
+                            limit = TrafficComputeBlockedSpeed_8c026eaa(v, (TrafficEntry *)hitBox);
                         }
                         TrafficBlinkTurnSignal_8c026f7e(v);
                     }

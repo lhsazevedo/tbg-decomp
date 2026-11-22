@@ -412,12 +412,12 @@ void TrafficMarkSignalIdsInUse_8c026dcc(int maxId)
 }
 
 /* Walks the TrafficPathScanNext_8c02f212 hits from `other` and returns the
- * speed `entry` may drive at without hitting one ahead of it (9999.0f = no
- * limit). Hits behind `entry` get their followSpeedCap_0x418 set instead.
+ * speed `vehicle` may drive at without hitting one ahead of it (9999.0f = no
+ * limit). Hits behind `vehicle` get their followSpeedCap_0x418 set instead.
  * The scan stops at the player bus. */
-float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *other)
+float TrafficComputeBlockedSpeed_8c026eaa(Vehicle *vehicle, TrafficEntry *other)
 {
-    TrafficEntry *e = entry;
+    Vehicle *v = vehicle;
     Vehicle *o;
     float result = 9999.0f;
     float margin = -0.18518518f;
@@ -427,13 +427,13 @@ float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *oth
     for (; other != NULL; other = (TrafficEntry *)TrafficPathScanNext_8c02f212()) {
         o = &other->base;
         if (other != (TrafficEntry *)var_playerBus_8c1bbd9c) {
-            if (e->base.blockDistance_0x2c0 < o->blockDistance_0x2c0) {
+            if (v->blockDistance_0x2c0 < o->blockDistance_0x2c0) {
                 result = o->speed_0x27c + margin;
                 if (result < 0.0f) {
                     result = 0.0f;
                 }
             } else {
-                other->followSpeedCap_0x418 = e->base.speed_0x27c + margin;
+                other->followSpeedCap_0x418 = v->speed_0x27c + margin;
                 if (other->followSpeedCap_0x418 < 0.0f) {
                     other->followSpeedCap_0x418 = 0.0f;
                 }

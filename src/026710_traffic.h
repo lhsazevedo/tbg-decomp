@@ -280,7 +280,7 @@ void TrafficUpdateHeading_8c026bc4(Vehicle *vehicle);
 Sint32 TrafficAdvanceOnPath_8c026ca2(Vehicle *vehicle);
 void TrafficRelocatePlacementTable_8c026da4(void *handle);
 void TrafficMarkSignalIdsInUse_8c026dcc(int maxId);
-float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *other);
+float TrafficComputeBlockedSpeed_8c026eaa(Vehicle *vehicle, TrafficEntry *other);
 void TrafficBlinkTurnSignal_8c026f7e(Vehicle *vehicle);
 float TrafficRemainingPathDistance_8c026fb0(Vehicle *vehicle);
 void TrafficSeekPathRecord_8c026fcc(Vehicle *vehicle, PathRecord *seg);
