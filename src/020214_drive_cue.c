@@ -103,7 +103,8 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
         break;
 
     case 1: {
-        int local0, local1;
+        Uint32 local0;
+        int local1;
 
         if (++var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 <= 60) {
             break;
