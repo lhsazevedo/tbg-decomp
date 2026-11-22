@@ -301,7 +301,7 @@ void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
         if (var_isFading_8c226568 == 0) {
             state->phase_0x00 = 1;
         }
-        var_runState_8c2285c4.runClock_0x18++;
+        var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.runClock_0x18 + 1;
         TaskRunGroup_8c014b42((Task *)var_stopTaskGroup_8c2288f8);
         break;
 
@@ -338,10 +338,10 @@ void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
                     state->phase_0x00 = 2;
                     var_fadeRequest_8c226564 = FADE_REQUEST_OUT;
                 }
-                var_runState_8c2285c4.runClock_0x18++;
+                var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.runClock_0x18 + 1;
                 break;
             }
-            var_runState_8c2285c4.runClock_0x18++;
+            var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.runClock_0x18 + 1;
         } while (var_playMode_8c1bb8d0 == PLAY_MODE_DEMO);
         break;
     }
