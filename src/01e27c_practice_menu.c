@@ -66,7 +66,7 @@ enum LESSON_STATE {
  * ====================
  */
 
-int var_practiceLesson_8c22640c;
+Sint32 var_practiceLesson_8c22640c;
 int var_practiceRules_8c226410;
 STATIC int var_lessonDialogQueue_8c226414[6]; /* INSTR_* ids, -1 terminated */
 /* Practice drives finished since the lesson list was opened; still 0 means the

@@ -4,7 +4,7 @@
 #include "014a9c_tasks.h"
 
 /* 0-10 */
-extern int var_practiceLesson_8c22640c;
+extern Sint32 var_practiceLesson_8c22640c;
 /* Which parts of a normal run the practice lesson keeps; a clear bit takes
  * the drill shortcut, and readers also check var_playMode_8c1bb8d0 ==
  * PLAY_MODE_PRACTICE. 1 = stop announcements and stop-arrival grading,
