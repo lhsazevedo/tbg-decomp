@@ -2371,7 +2371,7 @@ void EventScanCandidates_8c02b03c(void)
                 }
             }
         }
-        entry++;
+        entry = entry + 1;
         index++;
     }
 
