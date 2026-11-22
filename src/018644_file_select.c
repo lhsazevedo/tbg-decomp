@@ -24,22 +24,6 @@
  * ====================
  */
 
-#ifdef SERIAL_DEBUG
-char *DEBUG_fileSelectStateNames[] = {
-    "LOADING",
-    "LOAD_ERROR",
-    "ERROR_FADE_OUT",
-    "READY",
-    "CONFIRM",
-    "CONFIRM_FADE_OUT",
-    "UNMOUNT_TO_MAIN",
-    "CANCEL_FADE_OUT",
-    "UNMOUNT_TO_VM",
-};
-#endif
-
-#define CHANGE_STATE(x) var_menuState_8c1bc7a8.state_0x18 = x; LOG_DEBUG(("[FILE_SELECT] State changed: %s\n", DEBUG_fileSelectStateNames[x]))
-
 /* Card slots hold a VMU file index 0-9, or one of these. */
 #define FILE_CARD_NEW   0xa
 #define FILE_CARD_EMPTY 0xb
@@ -479,13 +463,13 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
                     LOG_WARN(("[FILE_SELECT] fileSelectTask_8c018e7e: save %d failed validation\n", i));
                     FileSelectFreeBuffers_8c0187d0();
                     MessageBoxSetText_8c02aefc(MSG_LOAD_FAIL);
-                    CHANGE_STATE(FILE_SELECT_STATE_LOAD_ERROR);
+                    var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_LOAD_ERROR;
                     break;
                 }
             }
             if (i >= var_loadedSaveCount_8c22600c) {
                 buildFileList_8c018a22();
-                CHANGE_STATE(FILE_SELECT_STATE_READY);
+                var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_READY;
             }
             break;
 
@@ -494,7 +478,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             var_vmBusy_8c157a7c = 0;
             FileSelectFreeBuffers_8c0187d0();
             MessageBoxSetText_8c02aefc(MSG_LOAD_FAIL);
-            CHANGE_STATE(FILE_SELECT_STATE_LOAD_ERROR);
+            var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_LOAD_ERROR;
             VmGameSetLcdAnim_8c01c8fc(0);
             break;
         }
@@ -504,7 +488,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
 
     case FILE_SELECT_STATE_LOAD_ERROR:
         if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
-            CHANGE_STATE(FILE_SELECT_STATE_ERROR_FADE_OUT);
+            var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_ERROR_FADE_OUT;
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             RenderStartFadeOut_8c022b60(10);
             return;
@@ -548,7 +532,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             }
         } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
-            CHANGE_STATE(FILE_SELECT_STATE_CANCEL_FADE_OUT);
+            var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_CANCEL_FADE_OUT;
             RenderStartFadeOut_8c022b60(10);
         } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
@@ -559,7 +543,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
                 MessageBoxSetText_8c02aefc(MSG_CONFIRM_FILE);
             }
             var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
-            CHANGE_STATE(FILE_SELECT_STATE_CONFIRM);
+            var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_CONFIRM;
         }
         drawFileSelect_8c018d46();
         break;
@@ -568,7 +552,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
         if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             int cardValue;
 
-            CHANGE_STATE(FILE_SELECT_STATE_CONFIRM_FADE_OUT);
+            var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_CONFIRM_FADE_OUT;
             cardValue = var_fileCards_8c226018[var_menuState_8c1bc7a8.cursorCol_0x3c +
                                      var_menuState_8c1bc7a8.selected_0x38];
             if (cardValue == FILE_CARD_NEW) {
@@ -602,7 +586,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             SndStartAdxFadeOut_8c010bae(1);
             RenderStartFadeOut_8c022b60(10);
         } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
-            CHANGE_STATE(FILE_SELECT_STATE_READY);
+            var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_READY;
             MessageBoxSetText_8c02aefc("");
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
         }
@@ -617,7 +601,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
         }
         FileSelectFreeBuffers_8c0187d0();
         VmSelectUnmountAll_8c0194de();
-        CHANGE_STATE(FILE_SELECT_STATE_UNMOUNT_TO_MAIN);
+        var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_UNMOUNT_TO_MAIN;
         break;
 
     case FILE_SELECT_STATE_UNMOUNT_TO_MAIN:
@@ -652,14 +636,14 @@ void FileSelectEnter_8c019334(Task *task)
     var_loadedSaveCount_8c22600c = 0;
     if (var_vmuStatus_8c226048[var_selectedVm_8c1ba34c] == VMU_STATUS_SAVE_EXISTS_NO_SPACE ||
         var_vmuStatus_8c226048[var_selectedVm_8c1ba34c] == VMU_STATUS_SAVE_EXISTS) {
-        CHANGE_STATE(FILE_SELECT_STATE_LOADING);
+        var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_LOADING;
         MessageBoxSetText_8c02aefc(MSG_LOADING_NO_POWER_OFF);
         VmGameSetLcdAnim_8c01c8fc(1);
         startVmLoad_8c018784();
         var_vmBusy_8c157a7c = 1;
     } else {
         buildFileList_8c018a22();
-        CHANGE_STATE(FILE_SELECT_STATE_READY);
+        var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_READY;
     }
     var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
     var_menuState_8c1bc7a8.selected_0x38 = 0;
