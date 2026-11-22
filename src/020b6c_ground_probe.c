@@ -261,14 +261,12 @@ void GroundProbeFindPolygonAtHeight_8c020fe4(GroundQueryResult *out, float x, fl
                 dz = verts[last].z - z;
 
                 for (j = 0; j < n; j++, ids++) {
-                    pdx = dx;
                     pdz = dz;
+                    pdx = dx;
                     dx = verts[*ids].x - x;
                     dz = verts[*ids].z - z;
 
-                    pdz *= dx;
-                    pdx *= dz;
-                    if (0.0f > pdx - pdz) {
+                    if (0.0f > pdx * dz - pdz * dx) {
                         break;
                     }
                 }
