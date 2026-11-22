@@ -29,7 +29,6 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
     int n = out->count_0x0c;
     int *ids = out->vertexIds_0x08;
     int *slot;
-    GroundCell *cell;
     int cx, cz;
     int count;
     int i, j;
@@ -38,20 +37,18 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
         float dx, dz, pdx, pdz;
 
         slot = out->polyIdSlot_0x04;
-        dx = verts[ids[n - 1]].x - x;
-        dz = verts[ids[n - 1]].z - z;
+        i = ids[n - 1];
+        dx = verts[i].x - x;
+        dz = verts[i].z - z;
 
         if (polys[*slot].attr_0x14 >= 0) {
             for (j = 0; j < n; j++, ids++) {
-                float cross;
-
                 pdx = dx;
                 pdz = dz;
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                cross = pdx * dz - pdz * dx;
-                if (0.0f > cross) {
+                if (0.0f > pdx * dz - pdz * dx) {
                     break;
                 }
             }
@@ -108,9 +105,9 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
         cz = grid->cellsZ_0x04 - 1;
     }
 
-    cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
-    count = cell->count_0x00;
-    slot = cell->polyIds_0x04;
+    cx += cz * grid->cellsX_0x00;
+    slot = grid->cells_0x10[cx].polyIds_0x04;
+    count = grid->cells_0x10[cx].count_0x00;
 
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
@@ -127,15 +124,12 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
 
             if (polys[*slot].attr_0x14 >= 0) {
                 for (j = 0; j < n; j++, ids++) {
-                    float cross;
-
                     pdx = dx;
                     pdz = dz;
                     dx = verts[*ids].x - x;
                     dz = verts[*ids].z - z;
 
-                    cross = pdx * dz - pdz * dx;
-                    if (0.0f > cross) {
+                    if (0.0f > pdx * dz - pdz * dx) {
                         break;
                     }
                 }
