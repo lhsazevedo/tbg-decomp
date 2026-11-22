@@ -30,19 +30,17 @@ int BusLineAdvance_8c02412c(void)
         point++;
 
         if (point->length_0x00 == 0.0f) {
-            LineBusNode *node;
             Uint16 nextIdx;
 
             nextIdx = var_busState_8c1bb9d0.currentLineNodeIdx_0x33c;
-            node = &var_lineNodes_8c227d88[nextIdx];
 
             /* At a junction, the turn signal picks the branch. */
-            if (node->altNext_0x04[1] != LINE_NODE_NONE && var_busState_8c1bb9d0.base.signalSide_0x25c == 1) {
-                nextIdx = node->altNext_0x04[1];
-            } else if (node->altNext_0x04[2] != LINE_NODE_NONE && var_busState_8c1bb9d0.base.signalSide_0x25c == 2) {
-                nextIdx = node->altNext_0x04[2];
+            if (var_lineNodes_8c227d88[nextIdx].altNext_0x04[1] != LINE_NODE_NONE && var_busState_8c1bb9d0.base.signalSide_0x25c == 1) {
+                nextIdx = var_lineNodes_8c227d88[nextIdx].altNext_0x04[1];
+            } else if (var_lineNodes_8c227d88[nextIdx].altNext_0x04[2] != LINE_NODE_NONE && var_busState_8c1bb9d0.base.signalSide_0x25c == 2) {
+                nextIdx = var_lineNodes_8c227d88[nextIdx].altNext_0x04[2];
             } else {
-                nextIdx = node->altNext_0x04[0];
+                nextIdx = var_lineNodes_8c227d88[nextIdx].altNext_0x04[0];
             }
 
             var_busState_8c1bb9d0.currentLineNodeIdx_0x33c = nextIdx;
