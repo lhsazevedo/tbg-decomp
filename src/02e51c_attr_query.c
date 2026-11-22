@@ -267,7 +267,7 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
 
     out->vertexIds = 0;
     out->count = 0;
-    return NULL;
+    return 0;
 
 found:
     out->slot = slot;
