@@ -23,20 +23,6 @@
  */
 
 #ifdef SERIAL_DEBUG
-char *DEBUG_vmSelectStateNames[] = {
-    "INIT",
-    "FADE_IN",
-    "IDLE",
-    "CURSOR_ANIMATING",
-    "CONFIRM",
-    "PROCEED_WITHOUT_SAVING",
-    "VM_WARNING_FADE_IN",
-    "VM_WARNING",
-    "FADE_OUT_TO_FILE_SELECT",
-    "FADE_OUT_TO_MAIN_MENU",
-    "FADE_IN_FROM_VM_WARNING"
-};
-
 char *DEBUG_vmuStatusNames[] = {
     "NOT_CONNECTED",
     "NOT_AVAILABLE",
@@ -56,9 +42,6 @@ int intArrayChecksum(int *arr, int size) {
     return checksum;
 }
 #endif
-
-#define CHANGE_STATE(x) var_menuState_8c1bc7a8.state_0x18 = x; LOG_DEBUG(("[VM_SELECT] State changed: %s\n", DEBUG_vmSelectStateNames[x]))
-
 
 /* =================
  * Type Declarations
@@ -423,7 +406,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
             LOG_INFO(("[VM_SELECT] Initializing VM Select menu\n"));
 
             if (VmSelectUpdateAllStatus_8c019550(init_saveNames_8c044d50, 3)) {
-                CHANGE_STATE(VM_SELECT_STATE_FADE_IN);
+                var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_FADE_IN;
 
                 for (slot = 0; var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED; slot++);
                 initCursorLerp_8c019788(slot);
@@ -433,7 +416,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                 SndStopBgm_8c010d8a();
                 SndPlayAdx_8c010cd6(0,0xe);
             } else {
-                CHANGE_STATE(VM_SELECT_STATE_VM_WARNING_FADE_IN);
+                var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_VM_WARNING_FADE_IN;
                 task->field_0x08 = 0;
                 var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
             }
@@ -444,7 +427,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
 
         case VM_SELECT_STATE_FADE_IN: {
             if (!var_isFading_8c226568) {
-                CHANGE_STATE(VM_SELECT_STATE_IDLE);
+                var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_IDLE;
             }
 
             drawVmMenu_8c0197c0();
@@ -512,7 +495,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                             MessageBoxSetText_8c02aefc(MSG_CONFIRM);
                             var_menuState_8c1bc7a8.selectedVmuSlot_0x6c = slot;
                             var_menuState_8c1bc7a8.bupInfo_0x78 = BupGetInfo_8c014bba(slot);
-                            CHANGE_STATE(VM_SELECT_STATE_CONFIRM);
+                            var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_CONFIRM;
                             break;
 
                         case VMU_STATUS_PROCEED_WITHOUT_SAVING:
@@ -521,7 +504,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                                 MSG_SAVE_NO_FILE
                                 MSG_CONFIRM_START_NO_FILE
                             );
-                            CHANGE_STATE(VM_SELECT_STATE_PROCEED_WITHOUT_SAVING);
+                            var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_PROCEED_WITHOUT_SAVING;
                             break;
 
                         default:
@@ -536,7 +519,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
             if (slot != var_menuState_8c1bc7a8.selected_0x38) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
                 initCursorLerp_8c019788(slot);
-                CHANGE_STATE(VM_SELECT_STATE_CURSOR_ANIMATING);
+                var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_CURSOR_ANIMATING;
                 MessageBoxSetText_8c02aefc(init_vmuStatusMessages_8c044dc4[var_vmuStatus_8c226048[slot]]);
             }
 
@@ -547,7 +530,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
 
         case VM_SELECT_STATE_CURSOR_ANIMATING: {
             if (CourseMenuInterpolateCursor_8c016d2c()) {
-                CHANGE_STATE(VM_SELECT_STATE_IDLE);
+                var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_IDLE;
                 MessageBoxSetText_8c02aefc(init_vmuStatusMessages_8c044dc4[var_vmuStatus_8c226048[slot]]);
             }
 
@@ -560,13 +543,13 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
             switch (PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.cursorCol_0x3c)) {
             case 1:
                 var_selectedVm_8c1ba34c = var_menuState_8c1bc7a8.selectedVmuSlot_0x6c;
-                CHANGE_STATE(VM_SELECT_STATE_FADE_OUT_TO_FILE_SELECT);
+                var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_FADE_OUT_TO_FILE_SELECT;
                 RenderStartFadeOut_8c022b60(10);
                 break;
 
             case 2:
                 MessageBoxSetText_8c02aefc(init_vmuStatusMessages_8c044dc4[var_vmuStatus_8c226048[slot]]);
-                CHANGE_STATE(VM_SELECT_STATE_IDLE);
+                var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_IDLE;
             }
 
             SpriteDraw_8c014f54(
@@ -586,7 +569,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
             case 1:
                 var_selectedVm_8c1ba34c = -1;
                 FileSelectResetNewGame_8c01895e();
-                CHANGE_STATE(VM_SELECT_STATE_FADE_OUT_TO_MAIN_MENU);
+                var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_FADE_OUT_TO_MAIN_MENU;
                 SndStartAdxFadeOut_8c010bae(0);
                 SndStartAdxFadeOut_8c010bae(1);
                 RenderStartFadeOut_8c022b60(10);
@@ -595,7 +578,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
             case 2:
                 MessageBoxSetText_8c02aefc(init_vmuStatusMessages_8c044dc4[var_vmuStatus_8c226048[slot]]);
                 slot = 8;
-                CHANGE_STATE(VM_SELECT_STATE_IDLE);
+                var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_IDLE;
             }
 
             SpriteDraw_8c014f54(
@@ -612,7 +595,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
 
         case VM_SELECT_STATE_VM_WARNING_FADE_IN: {
             if (!var_isFading_8c226568) {
-                CHANGE_STATE(VM_SELECT_STATE_VM_WARNING);
+                var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_VM_WARNING;
             }
             drawVmWarning_8c019852();
             break;
@@ -652,7 +635,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                 case 1: {
                     if (!var_isFading_8c226568) {
                         var_menuState_8c1bc7a8.timer_0x68 = 10;
-                        CHANGE_STATE(VM_SELECT_STATE_INIT);
+                        var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_INIT;
                         return;
                     }
                     break;
@@ -670,7 +653,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                 // Fade out to the slot grid
                 case 3: {
                     if (!var_isFading_8c226568) {
-                        CHANGE_STATE(VM_SELECT_STATE_FADE_IN_FROM_VM_WARNING);
+                        var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_FADE_IN_FROM_VM_WARNING;
                         return;
                     }
                     break;
@@ -711,7 +694,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
 
         case VM_SELECT_STATE_FADE_IN_FROM_VM_WARNING: {
             if (!var_isFading_8c226568) {
-                CHANGE_STATE(VM_SELECT_STATE_IDLE);
+                var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_IDLE;
             }
             drawVmMenu_8c0197c0();
         }
