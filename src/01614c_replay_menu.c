@@ -255,7 +255,7 @@ STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
         break;
     case REPLAY_SAVE_MENU_CHECK:
         if (info->Ready != 0) {
-            if (info->IsFormat != 0) {
+            if (info->IsFormat) {
                 disk = &info->DiskInfo;
                 if (buIsExistFile(state->port_0x08, "BUS_REPLAY") == BUD_ERR_FILE_NOT_FOUND
                     && disk->free_user_blocks < 30) {
