@@ -125,10 +125,11 @@ STATIC void putBits_8c02f4da(Sint16 count, Uint16 value, Uint8 **dest)
     Uint8 *destPtr;
 
     destPtr = *dest;
-    while (var_writeBitsLeft_8c228baa <= count) {
+    while (count >= var_writeBitsLeft_8c228baa) {
         count -= var_writeBitsLeft_8c228baa;
         var_bitBuf_8c228bac |= ((1U << var_writeBitsLeft_8c228baa) - 1) & (value >> count);
-        *destPtr++ = var_bitBuf_8c228bac;
+        *destPtr = var_bitBuf_8c228bac;
+        destPtr++;
         var_bitBuf_8c228bac = 0;
         var_writeBitsLeft_8c228baa = 8;
         var_replayPackedSize_8c228ba4++;
