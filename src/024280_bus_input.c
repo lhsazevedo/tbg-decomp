@@ -464,8 +464,7 @@ void BusInputUpdate_8c0246b2(void)
         dev = -var_peripherals_8c1ba35c.x1;
         if (dev > 0) {
             /* steering left */
-            dev -= 8;
-            if (dev > 0) {
+            if ((dev -= 8) > 0) {
                 if (dev >= 127) {
                     targetAngle = 0x2aaa;
                 } else {
@@ -476,8 +475,7 @@ void BusInputUpdate_8c0246b2(void)
             }
         } else {
             /* steering right (or centered) */
-            dev += 8;
-            if (dev >= 0) {
+            if ((dev += 8) >= 0) {
                 targetAngle = 0;
             } else if (dev <= -127) {
                 targetAngle = -0x2aaa;
