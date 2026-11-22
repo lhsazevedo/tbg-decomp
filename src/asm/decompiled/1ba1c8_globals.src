@@ -134,7 +134,7 @@
                                                   ; 023310
                                                   ; 025b98
                                                   ; 026710
-                                                  ; 027958_bus_draw
+                                                  ; 02786c_bus_draw
                                                   ; 028258
                                                   ; 02c884
           .EXPORT     _var_runReportPending_8c1bb8b8 ; 0129cc_game
@@ -243,7 +243,7 @@
                                              ; 024b4c
                                              ; 025870_cinematic
                                              ; 026710
-                                             ; 027958_bus_draw
+                                             ; 02786c_bus_draw
                                              ; 028258
                                              ; 02b464
                                              ; 02c884
@@ -268,17 +268,17 @@
                                     ; 02df3c
                                     ; 02f0c8_traffic_path_scan
           .EXPORT     _var_nightLightIntensityStep_8c1bbda0 ; 026710
-                                    ; 027958_bus_draw
+                                    ; 02786c_bus_draw
           .EXPORT     _var_nightLightIntensityOff_8c1bbda8 ; 026710
-                                    ; 027958_bus_draw
+                                    ; 02786c_bus_draw
           .EXPORT     _var_nightLightIntensityOn_8c1bbdb0 ; 026710
-                                    ; 027958_bus_draw
+                                    ; 02786c_bus_draw
           .EXPORT     _var_nightLightColorStep_8c1bbdb8 ; 026710
-                                    ; 027958_bus_draw
+                                    ; 02786c_bus_draw
           .EXPORT     _var_nightLightColorOff_8c1bbdc4 ; 026710
-                                    ; 027958_bus_draw
+                                    ; 02786c_bus_draw
           .EXPORT     _var_nightLightColorOn_8c1bbdd0 ; 026710
-                                    ; 027958_bus_draw
+                                    ; 02786c_bus_draw
           .EXPORT     _var_routeModelSlots_8c1bbddc ; 0129cc_game
                                                     ; 013ae8_route
                                                     ; 026710

@@ -8,7 +8,7 @@
 #include "020b6c_ground_probe.h"
 #include "022464_render.h" /* RenderQueueDraw_8c0223ea, RenderQueueDraw2_8c022420 */
 #include "026710_traffic.h" /* TrafficMarkSignalIdsInUse_8c026dcc */
-#include "027958_bus_draw.h" /* BusDrawSignal_8c0281ac */
+#include "0281ac_signal_draw.h" /* SignalDrawHead_8c0281ac */
 #include "02b464_grading.h" /* var_runState_8c2285c4 */
 #include "024b4c_bus_camera.h"
 #include "1ba1c8_globals.h"
@@ -56,7 +56,7 @@ STATIC void headTask_8c028258(Task *task, TrafficSignal *obj)
         dz = busZ - obj->posA_0x1c.z;
         dist = njSqrt(dx * dx + dz * dz);
         if (dist < 200.0f) {
-            RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, BusDrawSignal_8c0281ac, (int)obj, (int)&obj->mtxA_0x34);
+            RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, SignalDrawHead_8c0281ac, (int)obj, (int)&obj->mtxA_0x34);
             obj->drawA_0xc8 = 1;
         }
     }
@@ -66,7 +66,7 @@ STATIC void headTask_8c028258(Task *task, TrafficSignal *obj)
         dz = busZ - obj->posB_0x28.z;
         dist = njSqrt(dx * dx + dz * dz);
         if (dist < 200.0f) {
-            RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, BusDrawSignal_8c0281ac, (int)obj, (int)&obj->mtxB_0x74);
+            RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, SignalDrawHead_8c0281ac, (int)obj, (int)&obj->mtxB_0x74);
             obj->drawB_0xcc = 1;
         }
     }
@@ -92,10 +92,10 @@ STATIC void attachmentTask_8c02833c(Task *task, TrafficSignal *obj)
     var_trafficSignalFrames_8c227e24[obj->id_0x00] = obj->frame_0x0c;
 
     if (linked->drawA_0xc8 != 0) {
-        RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, BusDrawSignalAttachment_8c028206, (int)obj, (int)&linked->mtxA_0x34);
+        RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, SignalDrawAttachment_8c028206, (int)obj, (int)&linked->mtxA_0x34);
     }
     if (linked->drawB_0xcc != 0) {
-        RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, BusDrawSignalAttachment_8c028206, (int)obj, (int)&linked->mtxB_0x74);
+        RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, SignalDrawAttachment_8c028206, (int)obj, (int)&linked->mtxB_0x74);
     }
 }
 

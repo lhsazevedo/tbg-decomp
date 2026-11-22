@@ -6,7 +6,7 @@
                                     ; 022bdc
                                     ; 023310
                                     ; 026710
-                                    ; 027958_bus_draw
+                                    ; 02786c_bus_draw
                                     ; 028258
                                     ; 02c884
           .SECTION     P, CODE, ALIGN=4

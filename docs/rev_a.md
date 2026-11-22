@@ -35,7 +35,7 @@ course_menu below).
 - 59 of 69 game objects with code are identical modulo relocations.
 - Code changed in 10 units: `0129cc_game`, `013ae8_route`, `014934_unused_load`,
   `018644_file_select`, `01b19c_system_menu`, `01fa78_hud`, `024280_bus_input`,
-  `027958_bus_draw`, `02b464_grading`, `02c884_stop`.
+  `02786c_bus_draw`, `02b464_grading`, `02c884_stop`.
 
 ## Code changes
 

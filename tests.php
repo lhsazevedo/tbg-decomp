@@ -738,17 +738,6 @@ return [
             // archived original asm to run these against -- the C object is
             // the only one.
             "tests" => [
-                "tests/02786c_vehicle_parts/8c02786c_VehiclePartsBind.php",
-            ],
-            "objects" => [
-                "build/output_test/src/02786c_vehicle_parts.obj",
-            ]
-        ],
-        [
-            // The matching build compiles this unit from C, so there is no
-            // archived original asm to run these against -- the C object is
-            // the only one.
-            "tests" => [
                 "tests/02e400_collision/8c02e400_CollisionFindTaskHit.php",
                 "tests/02e400_collision/8c02e486_CollisionQueueReset.php",
                 "tests/02e400_collision/8c02e48e_CollisionQueueAdd.php",
@@ -933,17 +922,26 @@ return [
         ],
         [
             "tests" => [
-                "tests/027958_bus_draw/8c027958_BusDrawUpdateModels.php",
-                "tests/027958_bus_draw/8c0281ac_BusDrawSignal.php",
-                "tests/027958_bus_draw/8c028206_BusDrawSignalAttachment.php",
-                "tests/027958_bus_draw/8c028022_BusDrawFadeLights.php",
-                "tests/027958_bus_draw/8c027a88_drawAhead.php",
-                "tests/027958_bus_draw/8c027bac_drawMirror.php",
-                "tests/027958_bus_draw/8c027c3c_BusDrawPlaceEntity.php",
+                "tests/02786c_bus_draw/8c02786c_BusDrawBindVehicleParts.php",
+                "tests/02786c_bus_draw/8c027958_BusDrawUpdateModels.php",
+                "tests/02786c_bus_draw/8c028022_BusDrawFadeLights.php",
+                "tests/02786c_bus_draw/8c027a88_drawAhead.php",
+                "tests/02786c_bus_draw/8c027bac_drawMirror.php",
+                "tests/02786c_bus_draw/8c027c3c_BusDrawPlaceEntity.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/027958_bus_draw.obj",
-                "build/output_test/src/027958_bus_draw.obj",
+                "build/output_test/src/asm/decompiled/02786c_bus_draw.obj",
+                "build/output_test/src/02786c_bus_draw.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/0281ac_signal_draw/8c0281ac_SignalDrawHead.php",
+                "tests/0281ac_signal_draw/8c028206_SignalDrawAttachment.php",
+            ],
+            "objects" => [
+                "build/output_test/src/asm/decompiled/0281ac_signal_draw.obj",
+                "build/output_test/src/0281ac_signal_draw.obj",
             ]
         ],
         [

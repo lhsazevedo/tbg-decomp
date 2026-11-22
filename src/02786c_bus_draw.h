@@ -1,11 +1,13 @@
-/* 8c027958 */
-#ifndef _027958_BUS_DRAW_H
-#define _027958_BUS_DRAW_H
+/* 8c02786c */
+#ifndef _02786C_BUS_DRAW_H
+#define _02786C_BUS_DRAW_H
 
-#include "026710_traffic.h" /* Vehicle, TrafficEntry */
+#include "026710_traffic.h" /* VehicleParts, Vehicle, TrafficEntry */
+
+void BusDrawBindVehicleParts_8c02786c(VehicleParts *parts, Uint32 typeCode);
 
 /* Poses a vehicle's model nodes from its state: wheels, body lean and lamps.
- * Only drives the extra nodes VehiclePartsBind_8c02786c bound for its type. */
+ * Only drives the extra nodes BusDrawBindVehicleParts_8c02786c bound for its type. */
 void BusDrawUpdateModels_8c027958(Vehicle *v);
 
 /* Run each frame at night. Forces the two running-light bits on and
@@ -13,16 +15,9 @@ void BusDrawUpdateModels_8c027958(Vehicle *v);
  * attribute of the CPU-grid polygon under the vehicle, picks the direction. */
 void BusDrawFadeLights_8c028022(Vehicle *v);
 
-/* DrawFn2: objArg is a type-1 TrafficSignal*, matrixArg an NJS_MATRIX*. */
-void BusDrawSignal_8c0281ac(int objArg, int matrixArg);
-
-/* DrawFn2 for a type 2/3/4 TrafficSignal's attachment, whose only lamp
- * drawA_0xc8 shows. */
-void BusDrawSignalAttachment_8c028206(int objArg, int matrixArg);
-
 /* accel is a moving vehicle's 4-frame speed-delta sum, 0 for a parked one.
  * Queues the vehicle's forward and mirror draws, then advances its wheels and
  * lean and re-aligns it to the ground. */
 void BusDrawPlaceEntity_8c027c3c(TrafficEntry *entity, float accel);
 
-#endif // _027958_BUS_DRAW_H
+#endif // _02786C_BUS_DRAW_H

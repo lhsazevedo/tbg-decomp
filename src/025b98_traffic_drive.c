@@ -4,7 +4,7 @@
 #include "025b98_traffic_drive.h"
 #include "014a9c_tasks.h"
 #include "026710_traffic.h"
-#include "027958_bus_draw.h"
+#include "02786c_bus_draw.h"
 #include "02e400_collision.h"
 #include "02e51c_attr_query.h"
 #include "02df3c_traffic_lookahead.h"

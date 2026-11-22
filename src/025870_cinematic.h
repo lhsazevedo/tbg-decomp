@@ -8,7 +8,7 @@ extern char init_demoFirstShot_8c0460b0[];
 /* The passenger boarding view, down the aisle. */
 void CinematicBoardingCamera_8c025870(void);
 
-/* Also refreshes the camera-to-bus move delta that 027958_bus_draw's
+/* Also refreshes the camera-to-bus move delta that 02786c_bus_draw's
  * forward cone tests against. */
 void CinematicUpdateCamera_8c025906(void);
 

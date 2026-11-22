@@ -11,7 +11,7 @@
 #include "025b98_traffic_drive.h"
 #include "026710_traffic.h"
 #include "028258_signal.h"
-#include "02786c_vehicle_parts.h"
+#include "02786c_bus_draw.h"
 #include "02c884_stop.h"
 #include "02df3c_traffic_lookahead.h"
 #include "02e51c_attr_query.h"
@@ -680,7 +680,7 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     e->base.parts.modelSmall_0x010 = var_routeModelSlots_8c1bbddc[typeCode + 1].nj_0x0c;
     e->base.parts.shadowModel_0x014 = var_trafficModels_8c1bc3f4[init_variantBodyType_8c04622c[e->variantIndex_0x2e0]].njDest;
 
-    VehiclePartsBind_8c02786c(&e->base.parts, typeCode);
+    BusDrawBindVehicleParts_8c02786c(&e->base.parts, typeCode);
     TrafficRunEntryScript_8c027012(e);
 
     if (*script != 10) {

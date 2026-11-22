@@ -112,7 +112,7 @@ rows; their sum is added to `exp_0x90`.
 - Signalling the wrong way is also penalised: the lane-change check compares
   the signal against the direction actually taken.
 - The lamps are five models on the bus body, shown and hidden from the low
-  five bits of `blinker_0x080` (`blinkerLights_0x02c`, `027958_bus_draw.c`).
+  five bits of `blinker_0x080` (`blinkerLights_0x02c`, `02786c_bus_draw.c`).
   Not all five are blinkers: bit 0 is the brake lamp and bits 3/4 the night
   running lights, both forced on elsewhere. The tick SFX plays on the first
   frame of each signal.

@@ -10,8 +10,7 @@
 #include "020b6c_ground_probe.h" /* GroundProbeTrackPolygonAtHeight_8c021290, GroundProbeInterpolateHeight_8c020f7e */
 #include "020594_vehicle_model.h" /* VehicleModelPlace_8c020594 */
 #include "022464_render.h"         /* RenderQueueDraw2_8c022420 */
-#include "028258_signal.h" /* TrafficSignal */
-#include "027958_bus_draw.h"
+#include "02786c_bus_draw.h"
 
 /* ====================
  * Compiler Definitions
@@ -48,6 +47,80 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod);
  * Functions
  * ====================
  */
+
+void BusDrawBindVehicleParts_8c02786c(VehicleParts *parts, Uint32 typeCode)
+{
+    NJS_OBJECT *node;
+
+    parts->typeCode_0x000 = typeCode;
+
+    parts->bodyNode_0x018 = parts->modelLarge_0x00c->child;
+    parts->bodyNode_0x018->evalflags &= ~NJD_EVAL_UNIT_ANG;
+
+    parts->frontWheelA_0x01c = parts->bodyNode_0x018->sibling;
+    parts->frontWheelA_0x01c->evalflags &= ~NJD_EVAL_UNIT_ANG;
+
+    parts->frontWheelB_0x020 = parts->frontWheelA_0x01c->sibling;
+    parts->frontWheelB_0x020->evalflags &= ~NJD_EVAL_UNIT_ANG;
+
+    parts->rearWheelA_0x024 = parts->frontWheelB_0x020->sibling;
+    parts->rearWheelA_0x024->evalflags &= ~NJD_EVAL_UNIT_ANG;
+
+    if (typeCode == 0x14 || typeCode == 0x16 || typeCode == 0x0e || typeCode == 0x10) {
+        parts->rearWheelB_0x028 = parts->rearWheelA_0x024->sibling;
+        parts->rearWheelB_0x028->evalflags &= ~NJD_EVAL_UNIT_ANG;
+    }
+
+    node = parts->modelLarge_0x00c->child->child;
+    parts->blinkerLights_0x02c[0] = node;
+
+    node = node->sibling;
+    parts->blinkerLights_0x02c[1] = node;
+
+    node = node->sibling;
+    parts->blinkerLights_0x02c[2] = node;
+
+    node = node->sibling;
+    parts->blinkerLights_0x02c[3] = node;
+
+    node = node->sibling;
+    parts->blinkerLights_0x02c[4] = node;
+
+    if (typeCode == 0x1a) {
+        parts->bodyNight0_0x058 = node->child;
+        parts->bodyNight1_0x05c = node->child->sibling;
+        parts->bodyNight2_0x060 = node->child->sibling->sibling;
+    }
+
+    node = node->sibling;
+    if (node != NULL) {
+        if (typeCode == 0x1c || typeCode == 0x1e) {
+            parts->turnLampA_0x040 = node;
+        }
+
+        node = node->sibling;
+        if (node != NULL) {
+            if (typeCode == 0x1a) {
+                parts->turnLampC_0x048 = node;
+            }
+
+            if (typeCode == 0x14 || typeCode == 0x16) {
+                parts->turnLampB_0x044 = node;
+            }
+
+            if (typeCode == 0x1a) {
+                node = node->sibling->child;
+                parts->bodyDay0_0x04c = node;
+
+                node = node->sibling;
+                parts->bodyDay1_0x050 = node;
+
+                node = node->sibling;
+                parts->bodyDay2_0x054 = node;
+            }
+        }
+    }
+}
 
 void BusDrawUpdateModels_8c027958(Vehicle *v)
 {
@@ -389,48 +462,4 @@ void BusDrawFadeLights_8c028022(Vehicle *v)
         }
         break;
     }
-}
-
-void BusDrawSignal_8c0281ac(int objArg, int matrixArg)
-{
-    TrafficSignal *obj = (TrafficSignal *)objArg;
-    NJS_MATRIX *matrix = (NJS_MATRIX *)matrixArg;
-
-    switch (obj->frame_0x0c) {
-    case 1:
-        obj->lamps_0x10[0]->evalflags = EVAL_SHOWN;
-        obj->lamps_0x10[1]->evalflags = EVAL_HIDDEN;
-        obj->lamps_0x10[2]->evalflags = EVAL_HIDDEN;
-        break;
-    case 2:
-        obj->lamps_0x10[0]->evalflags = EVAL_HIDDEN;
-        obj->lamps_0x10[1]->evalflags = EVAL_SHOWN;
-        obj->lamps_0x10[2]->evalflags = EVAL_HIDDEN;
-        break;
-    case 0:
-        obj->lamps_0x10[0]->evalflags = EVAL_HIDDEN;
-        obj->lamps_0x10[1]->evalflags = EVAL_HIDDEN;
-        obj->lamps_0x10[2]->evalflags = EVAL_SHOWN;
-        break;
-    }
-
-    njMultiMatrix(0, matrix);
-    njSetTexture(obj->tlist_0xb4);
-    njCnkSimpleDrawObject((NJS_CNK_OBJECT *)obj->model_0xb8);
-}
-
-void BusDrawSignalAttachment_8c028206(int objArg, int matrixArg)
-{
-    TrafficSignal *obj = (TrafficSignal *)objArg;
-    NJS_MATRIX *matrix = (NJS_MATRIX *)matrixArg;
-
-    if (obj->drawA_0xc8 != 0) {
-        obj->lamps_0x10[0]->evalflags &= ~NJD_EVAL_HIDE;
-    } else {
-        obj->lamps_0x10[0]->evalflags |= NJD_EVAL_HIDE;
-    }
-
-    njMultiMatrix(0, matrix);
-    njSetTexture(obj->tlist_0xb4);
-    njCnkSimpleDrawObject((NJS_CNK_OBJECT *)obj->model_0xb8);
 }

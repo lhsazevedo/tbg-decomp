@@ -1,0 +1,101 @@
+; 8c0281ac
+          .IMPORT     _njMultiMatrix
+          .IMPORT     _njSetTexture
+          .IMPORT     _njCnkSimpleDrawObject
+          .EXPORT     _SignalDrawHead_8c0281ac
+          .EXPORT     _SignalDrawAttachment_8c028206
+          .SECTION     P, CODE, ALIGN=4
+_SignalDrawHead_8c0281ac:
+          MOV.L       R14,@-R15
+          MOV         R4,R14
+          STS.L       PR,@-R15
+          MOV.L       @(H'c,R14),R0
+          MOV         #H'37,R6
+          CMP/EQ      #H'1,R0
+          BT/S        LAB_8c0281c8
+          MOV         #H'3f,R4
+          CMP/EQ      #H'2,R0
+          BT          LAB_8c0281d2
+          CMP/EQ      #H'0,R0
+          BT          LAB_8c0281e0
+          BRA         LAB_8c0281ec
+          NOP
+LAB_8c0281c8:
+          MOV.L       @(H'10,R14),R3
+          MOV.L       R6,@R3
+          MOV.L       @(H'14,R14),R2
+          BRA         LAB_8c0281da
+          MOV.L       R4,@R2
+LAB_8c0281d2:
+          MOV.L       @(H'10,R14),R3
+          MOV.L       R4,@R3
+          MOV.L       @(H'14,R14),R2
+          MOV.L       R6,@R2
+LAB_8c0281da:
+          MOV.L       @(H'18,R14),R3
+          BRA         LAB_8c0281ec
+          MOV.L       R4,@R3
+LAB_8c0281e0:
+          MOV.L       @(H'10,R14),R3
+          MOV.L       R4,@R3
+          MOV.L       @(H'14,R14),R2
+          MOV.L       R4,@R2
+          MOV.L       @(H'18,R14),R3
+          MOV.L       R6,@R3
+LAB_8c0281ec:
+          MOV.L       LP_GEN_89825+6,R3
+          JSR         @R3
+          MOV         #H'0,R4
+          MOV.L       LP_GEN_89825+10,R3
+          MOV.W       LP_GEN_89825,R0
+          JSR         @R3
+          MOV.L       @(R0,R14),R4
+          MOV.W       LP_GEN_89825+2,R0
+          LDS.L       @R15+,PR
+          MOV.L       LP_GEN_89825+14,R3
+          MOV.L       @(R0,R14),R4
+          JMP         @R3
+          MOV.L       @R15+,R14
+_SignalDrawAttachment_8c028206:
+          MOV.W       LP_GEN_89825+4,R0
+          MOV.L       R14,@-R15
+          MOV         R4,R14
+          STS.L       PR,@-R15
+          MOV.L       @(R0,R14),R3
+          TST         R3,R3
+          BT/S        LAB_8c028224
+          MOV         #H'0,R4
+          MOV.L       @(H'10,R14),R3
+          MOV         #-H'9,R2
+          MOV.L       @R3,R1
+          AND         R2,R1
+          MOV.L       R1,@R3
+          BRA         LAB_8c02822c
+          NOP
+LAB_8c028224:
+          MOV.L       @(H'10,R14),R3
+          MOV.L       @R3,R0
+          OR          #H'8,R0
+          MOV.L       R0,@R3
+LAB_8c02822c:
+          MOV.L       LP_GEN_89825+6,R2
+          JSR         @R2
+          NOP
+          MOV.L       LP_GEN_89825+10,R3
+          MOV.W       LP_GEN_89825,R0
+          JSR         @R3
+          MOV.L       @(R0,R14),R4
+          MOV.W       LP_GEN_89825+2,R0
+          LDS.L       @R15+,PR
+          MOV.L       LP_GEN_89825+14,R3
+          MOV.L       @(R0,R14),R4
+          JMP         @R3
+          MOV.L       @R15+,R14
+LP_GEN_89825:
+          .DATA.W H'00B4 ; H'8C028246
+          .DATA.W H'00B8 ; H'8C028248
+          .DATA.W H'00C8 ; H'8C02824A
+          .DATA.L _njMultiMatrix ; H'8C02824C
+          .DATA.L _njSetTexture ; H'8C028250
+          .DATA.L _njCnkSimpleDrawObject ; H'8C028254
+          .END

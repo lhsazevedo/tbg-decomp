@@ -15,7 +15,7 @@
 #include "023938_bus_drive.h"
 #include "023310_bus_init.h"
 #include "024280_bus_input.h"
-#include "02786c_vehicle_parts.h" /* VehiclePartsBind_8c02786c */
+#include "02786c_bus_draw.h" /* BusDrawBindVehicleParts_8c02786c */
 #include "02e51c_attr_query.h"               /* AttrQueryFindConvexPolygon_8c02e51c, AttrQueryFindConvexPolygonAtHeight_8c02eab4, AttrQueryFindPolygon_8c02e69c, AttrQueryFindPolygonAtHeight_8c02ec50 */
 #include "020594_vehicle_model.h" /* VehicleModelPlace_8c020594 */
 #include "022bdc_bus.h"               /* BusTask_8c022bdc */
@@ -180,7 +180,7 @@ void BusInitStart_8c023610(void)
     var_busState_8c1bb9d0.base.parts.texlistLarge_0x004 = var_routeModelSlots_8c1bbddc[26].texlist_0x08;
     var_busState_8c1bb9d0.base.parts.modelLarge_0x00c = var_routeModelSlots_8c1bbddc[26].nj_0x0c;
     var_busState_8c1bb9d0.base.parts.shadowModel_0x014 = var_trafficModels_8c1bc3f4[8].njDest;
-    VehiclePartsBind_8c02786c(&var_busState_8c1bb9d0.base.parts, 0x1a);
+    BusDrawBindVehicleParts_8c02786c(&var_busState_8c1bb9d0.base.parts, 0x1a);
 
     /* Hide (NJD_EVAL_HIDE) every body variant but this route and time of
      * day's. */

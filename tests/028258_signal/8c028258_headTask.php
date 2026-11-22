@@ -96,7 +96,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($obj + 0xc8, 0);
         $this->shouldCall('_njSqrt')->with(0.0)->andReturn(0.0);
         $this->shouldCall('_RenderQueueDraw2_8c022420')
-            ->with(0, $this->addressOf('_BusDrawSignal_8c0281ac'), $obj, $obj + 0x34);
+            ->with(0, $this->addressOf('_SignalDrawHead_8c0281ac'), $obj, $obj + 0x34);
         $this->shouldWriteLong($obj + 0xc8, 1);
     }
 
@@ -141,7 +141,7 @@ return new class extends TestCase {
         // Just under the 200.0 boundary: still pinned as "in range".
         $this->shouldCall('_njSqrt')->with(0.0)->andReturn(199.0);
         $this->shouldCall('_RenderQueueDraw2_8c022420')
-            ->with(0, $this->addressOf('_BusDrawSignal_8c0281ac'), $obj, $obj + 0x34);
+            ->with(0, $this->addressOf('_SignalDrawHead_8c0281ac'), $obj, $obj + 0x34);
         $this->shouldWriteLong($obj + 0xc8, 1);
     }
 
@@ -165,7 +165,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($obj + 0xc8, 0);
         $this->shouldCall('_njSqrt')->with(0.0)->andReturn(0.0);
         $this->shouldCall('_RenderQueueDraw2_8c022420')
-            ->with(0, $this->addressOf('_BusDrawSignal_8c0281ac'), $obj, $obj + 0x74);
+            ->with(0, $this->addressOf('_SignalDrawHead_8c0281ac'), $obj, $obj + 0x74);
         $this->shouldWriteLong($obj + 0xcc, 1);
     }
 

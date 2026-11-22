@@ -30,7 +30,7 @@ typedef struct {
     float progress_0x08; /* start distance along the path */
 } TrafficPlacement;
 
-/* A vehicle's models and the nodes VehiclePartsBind_8c02786c picks out of
+/* A vehicle's models and the nodes BusDrawBindVehicleParts_8c02786c picks out of
  * them. */
 typedef struct {
     Uint32 typeCode_0x000;

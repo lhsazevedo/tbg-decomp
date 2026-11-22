@@ -1,4 +1,4 @@
-; 8c027958
+; 8c02786c
           .IMPORT     _njMultiMatrix
           .IMPORT     _njSetTexture
           .IMPORT     _njCnkSetSimpleLightIntensity
@@ -24,16 +24,143 @@
           .IMPORT     _var_nightLightIntensityOff_8c1bbda8
           .IMPORT     _var_nightLightColorOff_8c1bbdc4
           .IMPORT     _GroundProbeTrackPolygonAtHeight_8c021290
+          .EXPORT     _BusDrawBindVehicleParts_8c02786c
           .EXPORT     _BusDrawUpdateModels_8c027958
           .EXPORT     _BusDrawFadeLights_8c028022
           .EXPORT     _BusDrawPlaceEntity_8c027c3c
-          .EXPORT     _BusDrawSignal_8c0281ac
-          .EXPORT     _BusDrawSignalAttachment_8c028206
           .AIFDEF UNIT_TESTING
           .EXPORT     _drawAhead_8c027a88
           .EXPORT     _drawMirror_8c027bac
           .AENDI
           .SECTION     P, CODE, ALIGN=4
+_BusDrawBindVehicleParts_8c02786c:
+          MOV         #-H'3,R6
+          MOV         R5,R0
+          CMP/EQ      #H'14,R0
+          MOV.L       R5,@R4
+          MOV.L       @(H'c,R4),R3
+          MOV.L       @(H'2c,R3),R2
+          MOV         R2,R3
+          MOV.L       R2,@(H'18,R4)
+          MOV.L       @R3,R2
+          AND         R6,R2
+          MOV.L       R2,@R3
+          MOV.L       @(H'18,R4),R3
+          MOV.L       @(H'30,R3),R2
+          MOV         R2,R3
+          MOV.L       R2,@(H'1c,R4)
+          MOV.L       @R3,R2
+          AND         R6,R2
+          MOV.L       R2,@R3
+          MOV.L       @(H'1c,R4),R3
+          MOV.L       @(H'30,R3),R2
+          MOV         R2,R3
+          MOV.L       R2,@(H'20,R4)
+          MOV.L       @R3,R2
+          AND         R6,R2
+          MOV.L       R2,@R3
+          MOV.L       @(H'20,R4),R3
+          MOV.L       @(H'30,R3),R2
+          MOV         R2,R3
+          MOV.L       R2,@(H'24,R4)
+          MOV.L       @R3,R2
+          AND         R6,R2
+          MOV.L       R2,@R3
+          BT          LAB_8c0278c0
+          MOV         R5,R0
+          CMP/EQ      #H'16,R0
+          BT          LAB_8c0278c0
+          MOV         R5,R0
+          CMP/EQ      #H'e,R0
+          BT          LAB_8c0278c0
+          MOV         R5,R0
+          CMP/EQ      #H'10,R0
+          BF          LAB_8c0278ce
+LAB_8c0278c0:
+          MOV.L       @(H'24,R4),R3
+          MOV.L       @(H'30,R3),R2
+          MOV         R2,R3
+          MOV.L       R2,@(H'28,R4)
+          MOV.L       @R3,R2
+          AND         R6,R2
+          MOV.L       R2,@R3
+LAB_8c0278ce:
+          MOV.L       @(H'c,R4),R6
+          MOV         R5,R0
+          CMP/EQ      #H'1a,R0
+          MOV.L       @(H'2c,R6),R6
+          MOV.L       @(H'2c,R6),R6
+          MOV.L       R6,@(H'2c,R4)
+          MOV.L       @(H'30,R6),R6
+          MOV.L       R6,@(H'30,R4)
+          MOV.L       @(H'30,R6),R6
+          MOV.L       R6,@(H'34,R4)
+          MOV.L       @(H'30,R6),R6
+          MOV.L       R6,@(H'38,R4)
+          MOV.L       @(H'30,R6),R6
+          BF/S        LAB_8c027904
+          MOV.L       R6,@(H'3c,R4)
+          MOV.L       @(H'2c,R6),R2
+          MOV         #H'58,R0
+          MOV.L       R2,@(R0,R4)
+          MOV         #H'5c,R0
+          MOV.L       @(H'2c,R6),R3
+          MOV.L       @(H'30,R3),R2
+          MOV.L       R2,@(R0,R4)
+          MOV         #H'60,R0
+          MOV.L       @(H'2c,R6),R3
+          MOV.L       @(H'30,R3),R2
+          MOV.L       @(H'30,R2),R1
+          MOV.L       R1,@(R0,R4)
+LAB_8c027904:
+          MOV.L       @(H'30,R6),R6
+          TST         R6,R6
+          BT          LAB_8c027954
+          MOV         R5,R0
+          CMP/EQ      #H'1c,R0
+          BT          LAB_8c027916
+          MOV         R5,R0
+          CMP/EQ      #H'1e,R0
+          BF          LAB_8c02791a
+LAB_8c027916:
+          MOV         #H'40,R0
+          MOV.L       R6,@(R0,R4)
+LAB_8c02791a:
+          MOV.L       @(H'30,R6),R6
+          TST         R6,R6
+          BT          LAB_8c027954
+          MOV         R5,R0
+          CMP/EQ      #H'1a,R0
+          BF          LAB_8c02792a
+          MOV         #H'48,R0
+          MOV.L       R6,@(R0,R4)
+LAB_8c02792a:
+          MOV         R5,R0
+          CMP/EQ      #H'14,R0
+          BT          LAB_8c027936
+          MOV         R5,R0
+          CMP/EQ      #H'16,R0
+          BF          LAB_8c02793a
+LAB_8c027936:
+          MOV         #H'44,R0
+          MOV.L       R6,@(R0,R4)
+LAB_8c02793a:
+          MOV         R5,R0
+          CMP/EQ      #H'1a,R0
+          BF          LAB_8c027954
+          MOV.L       @(H'30,R6),R5
+          MOV         #H'4c,R0
+          MOV.L       @(H'2c,R5),R5
+          MOV.L       R5,@(R0,R4)
+          MOV         #H'50,R0
+          MOV.L       @(H'30,R5),R5
+          MOV.L       R5,@(R0,R4)
+          MOV         #H'54,R0
+          MOV.L       @(H'30,R5),R5
+          MOV.L       R5,@(R0,R4)
+LAB_8c027954:
+          RTS
+          NOP
 _BusDrawUpdateModels_8c027958:
           MOV         #H'78,R0
           MOV         R4,R5
@@ -1115,97 +1242,4 @@ LP_GEN_22864:
           .DATA.L _var_nightLightIntensityOff_8c1bbda8 ; H'8C0281A0
           .DATA.L _var_nightLightIntensityOff_8c1bbda8+H'04 ; H'8C0281A4 ([1])
           .DATA.L _var_nightLightColorOff_8c1bbdc4 ; H'8C0281A8
-_BusDrawSignal_8c0281ac:
-          MOV.L       R14,@-R15
-          MOV         R4,R14
-          STS.L       PR,@-R15
-          MOV.L       @(H'c,R14),R0
-          MOV         #H'37,R6
-          CMP/EQ      #H'1,R0
-          BT/S        LAB_8c0281c8
-          MOV         #H'3f,R4
-          CMP/EQ      #H'2,R0
-          BT          LAB_8c0281d2
-          CMP/EQ      #H'0,R0
-          BT          LAB_8c0281e0
-          BRA         LAB_8c0281ec
-          NOP
-LAB_8c0281c8:
-          MOV.L       @(H'10,R14),R3
-          MOV.L       R6,@R3
-          MOV.L       @(H'14,R14),R2
-          BRA         LAB_8c0281da
-          MOV.L       R4,@R2
-LAB_8c0281d2:
-          MOV.L       @(H'10,R14),R3
-          MOV.L       R4,@R3
-          MOV.L       @(H'14,R14),R2
-          MOV.L       R6,@R2
-LAB_8c0281da:
-          MOV.L       @(H'18,R14),R3
-          BRA         LAB_8c0281ec
-          MOV.L       R4,@R3
-LAB_8c0281e0:
-          MOV.L       @(H'10,R14),R3
-          MOV.L       R4,@R3
-          MOV.L       @(H'14,R14),R2
-          MOV.L       R4,@R2
-          MOV.L       @(H'18,R14),R3
-          MOV.L       R6,@R3
-LAB_8c0281ec:
-          MOV.L       LP_GEN_89825+6,R3
-          JSR         @R3
-          MOV         #H'0,R4
-          MOV.L       LP_GEN_89825+10,R3
-          MOV.W       LP_GEN_89825,R0
-          JSR         @R3
-          MOV.L       @(R0,R14),R4
-          MOV.W       LP_GEN_89825+2,R0
-          LDS.L       @R15+,PR
-          MOV.L       LP_GEN_89825+14,R3
-          MOV.L       @(R0,R14),R4
-          JMP         @R3
-          MOV.L       @R15+,R14
-_BusDrawSignalAttachment_8c028206:
-          MOV.W       LP_GEN_89825+4,R0
-          MOV.L       R14,@-R15
-          MOV         R4,R14
-          STS.L       PR,@-R15
-          MOV.L       @(R0,R14),R3
-          TST         R3,R3
-          BT/S        LAB_8c028224
-          MOV         #H'0,R4
-          MOV.L       @(H'10,R14),R3
-          MOV         #-H'9,R2
-          MOV.L       @R3,R1
-          AND         R2,R1
-          MOV.L       R1,@R3
-          BRA         LAB_8c02822c
-          NOP
-LAB_8c028224:
-          MOV.L       @(H'10,R14),R3
-          MOV.L       @R3,R0
-          OR          #H'8,R0
-          MOV.L       R0,@R3
-LAB_8c02822c:
-          MOV.L       LP_GEN_89825+6,R2
-          JSR         @R2
-          NOP
-          MOV.L       LP_GEN_89825+10,R3
-          MOV.W       LP_GEN_89825,R0
-          JSR         @R3
-          MOV.L       @(R0,R14),R4
-          MOV.W       LP_GEN_89825+2,R0
-          LDS.L       @R15+,PR
-          MOV.L       LP_GEN_89825+14,R3
-          MOV.L       @(R0,R14),R4
-          JMP         @R3
-          MOV.L       @R15+,R14
-LP_GEN_89825:
-          .DATA.W H'00B4 ; H'8C028246
-          .DATA.W H'00B8 ; H'8C028248
-          .DATA.W H'00C8 ; H'8C02824A
-          .DATA.L _njMultiMatrix ; H'8C02824C
-          .DATA.L _njSetTexture ; H'8C028250
-          .DATA.L _njCnkSimpleDrawObject ; H'8C028254
           .END
