@@ -277,7 +277,7 @@ extern int var_activeTrafficPreset_8c227e14;
 
 void TrafficResolvePathBlocks_8c026710(TrafficEntry *entry, Uint16 *script);
 void TrafficUpdateHeading_8c026bc4(Vehicle *vehicle);
-Sint32 TrafficAdvanceOnPath_8c026ca2(TrafficEntry *entry);
+Sint32 TrafficAdvanceOnPath_8c026ca2(Vehicle *vehicle);
 void TrafficRelocatePlacementTable_8c026da4(void *handle);
 void TrafficMarkSignalIdsInUse_8c026dcc(int maxId);
 float TrafficComputeBlockedSpeed_8c026eaa(TrafficEntry *entry, TrafficEntry *other);

@@ -361,12 +361,12 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 }
             }
 
-            if (TrafficAdvanceOnPath_8c026ca2(e) == 0) {
+            if (TrafficAdvanceOnPath_8c026ca2(v) == 0) {
                 if (e->crossingWaitState_0x458 == 2) {
                     e->heldCrossingId_0x498 = e->crossingId_0x45c;
                 }
                 if (TrafficRunEntryScript_8c027012(e) != 0) {
-                    TrafficAdvanceOnPath_8c026ca2(e);
+                    TrafficAdvanceOnPath_8c026ca2(v);
                 } else {
                     if (e->spawnPresetId_0x2f4 == var_activeTrafficPreset_8c227e14 &&
                         e->animKind_0x48c == 3) {

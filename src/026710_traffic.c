@@ -315,9 +315,9 @@ void TrafficUpdateHeading_8c026bc4(Vehicle *vehicle)
 
 
 /* Returns 0 once the path block runs out, leaving the position alone. */
-Sint32 TrafficAdvanceOnPath_8c026ca2(TrafficEntry *entry)
+Sint32 TrafficAdvanceOnPath_8c026ca2(Vehicle *vehicle)
 {
-    TrafficEntry *e = entry;
+    TrafficEntry *e = (TrafficEntry *)vehicle;
     PathRecord *seg = e->base.pathRecord_0x2b8;
     float dist = e->base.recordDistance_0x2bc;
     float segX, segY;
@@ -684,7 +684,7 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     TrafficRunEntryScript_8c027012(e);
 
     if (*script != 10) {
-        TrafficAdvanceOnPath_8c026ca2(e);
+        TrafficAdvanceOnPath_8c026ca2(&e->base);
     }
     TrafficUpdateHeading_8c026bc4(v);
 
