@@ -66,7 +66,7 @@ STATIC Uint32 getBit_8c02f3a0(Uint8 **src, Uint32 **countPtr)
     }
     var_readBitsLeft_8c228ba8 = 7;
     var_bitBuf_8c228bac = *p++;
-    (*c)++;
+    *c = *c + 1;
     *src = p;
     *countPtr = c;
     return (var_bitBuf_8c228bac >> 7) & 1;
