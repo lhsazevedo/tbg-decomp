@@ -229,11 +229,11 @@ int AsqRequestDat_8c011182(char* basedir, char* filename, void* dest) {
     }
 
     if (var_datQueueRear_8c157a90 >= var_datQueueTail_8c157a94) {
-        LOG_WARN(("[ASSET_QUEUES] DAT queue is full. Cannot enqueue \"%s\" (basedir \"%s\")\n", filename, basedir));
+        LOG_WARN(("[ASSET_QUEUES] DAT queue is full. Cannot enqueue \"%s\" (basedir \"%s\")\n", filename, basedir))
         return 0;
     }
 
-    LOG_TRACE(("[ASSET_QUEUES] DAT enqueued: \"%s\" (basedir \"%s\")\n", filename, basedir));
+    LOG_TRACE(("[ASSET_QUEUES] DAT enqueued: \"%s\" (basedir \"%s\")\n", filename, basedir))
 
     var_datQueueRear_8c157a90->basedir = basedir;
     var_datQueueRear_8c157a90->filename = filename;
@@ -411,7 +411,7 @@ int AsqRequestNj_8c011492(char* basedir, char* filename, void* dest, void* dest2
         return 0;
     }
 
-    LOG_TRACE(("[ASSET_QUEUES] NJ enqueued: \"%s\" (basedir \"%s\")\n", filename, basedir));
+    LOG_TRACE(("[ASSET_QUEUES] NJ enqueued: \"%s\" (basedir \"%s\")\n", filename, basedir))
 
     var_njQueueRear_8c157aa0->basedir = basedir;
     var_njQueueRear_8c157aa0->filename = filename;
@@ -616,7 +616,7 @@ int AsqRequestTexlist_8c01181c(char *basedir, NJS_TEXLIST *texlist) {
         return 0;
     }
 
-    LOG_TRACE(("[ASSET_QUEUES] Texlist enqueued: %p (basedir \"%s\")\n", texlist, basedir));
+    LOG_TRACE(("[ASSET_QUEUES] Texlist enqueued: %p (basedir \"%s\")\n", texlist, basedir))
 
     var_texlistQueueRear_8c157ab0->basedir_0x00 = basedir;
     var_texlistQueueRear_8c157ab0->texlist_0x04 = texlist;
@@ -757,7 +757,7 @@ int AsqRequestPvm_8c011ac0(char *basedir, char *filename, void *texlist, int cou
         return 0;
     }
 
-    LOG_TRACE(("[ASSET_QUEUES] PVM enqueued: %s (basedir %s)\n", filename, basedir));
+    LOG_TRACE(("[ASSET_QUEUES] PVM enqueued: %s (basedir %s)\n", filename, basedir))
 
     var_pvmQueueRear_8c157ac0->basedir = basedir;
     var_pvmQueueRear_8c157ac0->filename = filename;
@@ -1008,7 +1008,7 @@ STATIC void taskProcessQueues_8c011e80(Task *task, TaskProcessQueuesState *state
 
 void AsqInitQueues_8c011f36(int datCount,int njCount,int texlistCount,int pvmCount)
 {
-    LOG_INFO(("[ASSET_QUEUES] Initializing queues: DAT %d, NJ %d, TEXLIST %d, PVM %d\n", datCount, njCount, texlistCount, pvmCount));
+    LOG_INFO(("[ASSET_QUEUES] Initializing queues: DAT %d, NJ %d, TEXLIST %d, PVM %d\n", datCount, njCount, texlistCount, pvmCount))
 
     initDatQueue_8c011124(datCount);
     initNjQueue_8c011430(njCount);
@@ -1020,7 +1020,7 @@ void AsqInitQueues_8c011f36(int datCount,int njCount,int texlistCount,int pvmCou
 }
 
 void AsqResetQueues_8c011f6c() {
-    LOG_INFO(("[ASSET_QUEUES] Resetting queues\n"));
+    LOG_INFO(("[ASSET_QUEUES] Resetting queues\n"))
 
     resetDatQueue_8c01116a();
     resetNjQueue_8c01147a();
@@ -1029,7 +1029,7 @@ void AsqResetQueues_8c011f6c() {
 }
 
 void AsqFreeQueues_8c011f7e() {
-    LOG_INFO(("[ASSET_QUEUES] Freeing queues\n"));
+    LOG_INFO(("[ASSET_QUEUES] Freeing queues\n"))
 
     freeDatQueue_8c0113d8();
     freeNjQueue_8c0117a4();

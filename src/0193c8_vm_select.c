@@ -259,9 +259,9 @@ int VmSelectUpdateAllStatus_8c019550(char **saveNames, Uint16 blocks)
 #ifdef SERIAL_DEBUG
     if (checksum != intArrayChecksum(var_vmuStatus_8c226048, 9)) {
         int i;
-        LOG_INFO(("[VM_SELECT] VMU status changed:\n"));
+        LOG_INFO(("[VM_SELECT] VMU status changed:\n"))
         for (i = 0; i < 9; i++) {
-            LOG_INFO(("          Slot %d: %s\n", i, DEBUG_vmuStatusNames[var_vmuStatus_8c226048[i]]));
+            LOG_INFO(("          Slot %d: %s\n", i, DEBUG_vmuStatusNames[var_vmuStatus_8c226048[i]]))
         }
     }
 #endif
@@ -403,7 +403,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                 return;
             }
 
-            LOG_INFO(("[VM_SELECT] Initializing VM Select menu\n"));
+            LOG_INFO(("[VM_SELECT] Initializing VM Select menu\n"))
 
             if (VmSelectUpdateAllStatus_8c019550(init_saveNames_8c044d50, 3)) {
                 var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_FADE_IN;

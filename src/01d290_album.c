@@ -256,7 +256,7 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
                 if (init_adxPlaying_8c03bd80) {
                     return;
                 }
-                LOG_DEBUG(("[ALBUM] albumMenuTask_8c01d300: fade-out complete, switching screen\n"));
+                LOG_DEBUG(("[ALBUM] albumMenuTask_8c01d300: fade-out complete, switching screen\n"))
                 /* (1, 1) is the course menu's ALBUM button. */
                 var_menuState_8c1bc7a8.cursorCol_0x3c = 1;
                 var_menuState_8c1bc7a8.cursorRow_0x40 = 1;
@@ -277,7 +277,7 @@ void AlbumEnter_8c01d6e2(Task *task)
 {
     int i;
 
-    LOG_DEBUG(("[ALBUM] AlbumEnter_8c01d6e2: install album task\n"));
+    LOG_DEBUG(("[ALBUM] AlbumEnter_8c01d6e2: install album task\n"))
 
     TaskReinstall_8c014b3e(task, albumMenuTask_8c01d300);
     var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_INIT;

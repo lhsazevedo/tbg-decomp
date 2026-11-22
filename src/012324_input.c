@@ -198,7 +198,7 @@ STATIC void inputManualTask_8c012504(Task *task, void *state)
 
         switch (support) {
         case BT_CONTROLLER:
-            LOG_TRACE(("[INPUT] inputManualTask_8c012504: standard controller\n"));
+            LOG_TRACE(("[INPUT] inputManualTask_8c012504: standard controller\n"))
             for (i = 0; i < 7; i++) {
                 if (var_peripheral_8c1ba358->on & init_btnRemapManual_8c03be80[i].physical_0x00) {
                     var_peripherals_8c1ba35c.on |= init_btnRemapManual_8c03be80[i].logical_0x04;
@@ -212,13 +212,13 @@ STATIC void inputManualTask_8c012504(Task *task, void *state)
             /* Sega's mandatory soft-reset combo. */
             if ((var_peripheral_8c1ba358->press & PDD_DGT_ST) &&
                 (var_peripheral_8c1ba358->on & DGT_ABXY) == DGT_ABXY) {
-                LOG_DEBUG(("[INPUT] inputManualTask_8c012504: soft-reset combo held\n"));
+                LOG_DEBUG(("[INPUT] inputManualTask_8c012504: soft-reset combo held\n"))
                 var_resetRequested_8c157a78 = 1;
             }
             break;
 
         case BT_RACING:
-            LOG_TRACE(("[INPUT] inputManualTask_8c012504: racing wheel\n"));
+            LOG_TRACE(("[INPUT] inputManualTask_8c012504: racing wheel\n"))
             for (i = 0; i < 5; i++) {
                 if (var_peripheral_8c1ba358->on & init_btnRemapWheelManual_8c03bef0[i].physical_0x00) {
                     var_peripherals_8c1ba35c.on |= init_btnRemapWheelManual_8c03bef0[i].logical_0x04;
@@ -235,7 +235,7 @@ STATIC void inputManualTask_8c012504(Task *task, void *state)
             if ((var_peripherals_8c1ba35c.press & PDD_DGT_TY) &&
                 var_busState_8c1bb9d0.base.speed_0x27c == 0.0f &&
                 var_peripherals_8c1ba35c.l > 0x80) {
-                LOG_DEBUG(("[INPUT] inputManualTask_8c012504: gear selector (gear %d)\n", var_busState_8c1bb9d0.gear_0x2f4));
+                LOG_DEBUG(("[INPUT] inputManualTask_8c012504: gear selector (gear %d)\n", var_busState_8c1bb9d0.gear_0x2f4))
                 if (var_busState_8c1bb9d0.gear_0x2f4 == 5) {
                     var_peripherals_8c1ba35c.press ^= (PDD_DGT_TY | PDD_DGT_KU);
                 } else if (var_busState_8c1bb9d0.gear_0x2f4 == 0) {
@@ -246,7 +246,7 @@ STATIC void inputManualTask_8c012504(Task *task, void *state)
                 if ((var_peripheral_8c1ba358->press & PDD_DGT_ST) &&
                     (var_peripheral_8c1ba358->on & (PDD_DGT_TA | PDD_DGT_TB)) ==
                         (PDD_DGT_TA | PDD_DGT_TB)) {
-                    LOG_DEBUG(("[INPUT] inputManualTask_8c012504: soft-reset combo held (wheel)\n"));
+                    LOG_DEBUG(("[INPUT] inputManualTask_8c012504: soft-reset combo held (wheel)\n"))
                     var_resetRequested_8c157a78 = 1;
                 }
             }
@@ -265,7 +265,7 @@ STATIC void inputManualTask_8c012504(Task *task, void *state)
             }
         }
     } else {
-        LOG_TRACE(("[INPUT] inputManualTask_8c012504: no supported controller on port 0\n"));
+        LOG_TRACE(("[INPUT] inputManualTask_8c012504: no supported controller on port 0\n"))
         var_peripherals_8c1ba35c = const_peripheralZero_8c033318;
         var_vibport_8c1ba354 = -1;
         var_activeCtrlType_8c157a70 = -1;
@@ -298,7 +298,7 @@ STATIC void inputAutoTask_8c012718(Task *task, void *state)
 
         switch (support) {
         case BT_CONTROLLER:
-            LOG_TRACE(("[INPUT] inputAutoTask_8c012718: standard controller\n"));
+            LOG_TRACE(("[INPUT] inputAutoTask_8c012718: standard controller\n"))
             for (i = 0; i < 7; i++) {
                 if (var_peripheral_8c1ba358->on & init_btnRemapAuto_8c03beb8[i].physical_0x00) {
                     var_peripherals_8c1ba35c.on |= init_btnRemapAuto_8c03beb8[i].logical_0x04;
@@ -312,13 +312,13 @@ STATIC void inputAutoTask_8c012718(Task *task, void *state)
             /* Sega's mandatory soft-reset combo. */
             if ((var_peripheral_8c1ba358->press & PDD_DGT_ST) &&
                 (var_peripheral_8c1ba358->on & DGT_ABXY) == DGT_ABXY) {
-                LOG_DEBUG(("[INPUT] inputAutoTask_8c012718: soft-reset combo held\n"));
+                LOG_DEBUG(("[INPUT] inputAutoTask_8c012718: soft-reset combo held\n"))
                 var_resetRequested_8c157a78 = 1;
             }
             break;
 
         case BT_RACING:
-            LOG_TRACE(("[INPUT] inputAutoTask_8c012718: racing wheel\n"));
+            LOG_TRACE(("[INPUT] inputAutoTask_8c012718: racing wheel\n"))
             for (i = 0; i < 5; i++) {
                 if (var_peripheral_8c1ba358->on & init_btnRemapWheelAuto_8c03bf18[i].physical_0x00) {
                     var_peripherals_8c1ba35c.on |= init_btnRemapWheelAuto_8c03bf18[i].logical_0x04;
@@ -333,7 +333,7 @@ STATIC void inputAutoTask_8c012718(Task *task, void *state)
             if ((var_peripheral_8c1ba358->press & PDD_DGT_ST) &&
                 (var_peripheral_8c1ba358->on & (PDD_DGT_TA | PDD_DGT_TB)) ==
                     (PDD_DGT_TA | PDD_DGT_TB)) {
-                LOG_DEBUG(("[INPUT] inputAutoTask_8c012718: soft-reset combo held (wheel)\n"));
+                LOG_DEBUG(("[INPUT] inputAutoTask_8c012718: soft-reset combo held (wheel)\n"))
                 var_resetRequested_8c157a78 = 1;
             }
             break;
@@ -351,7 +351,7 @@ STATIC void inputAutoTask_8c012718(Task *task, void *state)
             }
         }
     } else {
-        LOG_TRACE(("[INPUT] inputAutoTask_8c012718: no supported controller on port 0\n"));
+        LOG_TRACE(("[INPUT] inputAutoTask_8c012718: no supported controller on port 0\n"))
         var_peripherals_8c1ba35c = const_peripheralZero_8c033318;
         var_vibport_8c1ba354 = -1;
         var_activeCtrlType_8c157a70 = -1;
@@ -367,7 +367,7 @@ void InputInstall_8c0128cc(int mode)
 
     switch (mode) {
         case 0:
-            LOG_DEBUG(("[INPUT] InputInstall_8c0128cc: queueing inputMenuTask_8c012324\n"));
+            LOG_DEBUG(("[INPUT] InputInstall_8c0128cc: queueing inputMenuTask_8c012324\n"))
             TaskInstall_8c014ae8(var_tasks_8c1ba3c8, inputMenuTask_8c012324,
                               &var_pushedTask_8c157a74, &installed_state, 0);
             var_stickLatchX_8c157ae4 = 0;
@@ -377,11 +377,11 @@ void InputInstall_8c0128cc(int mode)
 
         case 1:
             if (var_driveMode_8c1bb8c8 == 0) {
-                LOG_DEBUG(("[INPUT] InputInstall_8c0128cc: queueing inputManualTask_8c012504\n"));
+                LOG_DEBUG(("[INPUT] InputInstall_8c0128cc: queueing inputManualTask_8c012504\n"))
                 TaskInstall_8c014ae8(var_tasks_8c1ba3c8, inputManualTask_8c012504,
                                   &var_pushedTask_8c157a74, &installed_state, 0);
             } else {
-                LOG_DEBUG(("[INPUT] InputInstall_8c0128cc: queueing inputAutoTask_8c012718\n"));
+                LOG_DEBUG(("[INPUT] InputInstall_8c0128cc: queueing inputAutoTask_8c012718\n"))
                 TaskInstall_8c014ae8(var_tasks_8c1ba3c8, inputAutoTask_8c012718,
                                   &var_pushedTask_8c157a74, &installed_state, 0);
             }
@@ -394,10 +394,10 @@ void InputInstall_8c0128cc(int mode)
 void InputPollDrive_8c012970(void)
 {
     if (var_driveMode_8c1bb8c8 == 0) {
-        LOG_TRACE(("[INPUT] InputPollDrive_8c012970: dispatch inputManualTask_8c012504\n"));
+        LOG_TRACE(("[INPUT] InputPollDrive_8c012970: dispatch inputManualTask_8c012504\n"))
         inputManualTask_8c012504(NULL, NULL);
     } else {
-        LOG_TRACE(("[INPUT] InputPollDrive_8c012970: dispatch inputAutoTask_8c012718\n"));
+        LOG_TRACE(("[INPUT] InputPollDrive_8c012970: dispatch inputAutoTask_8c012718\n"))
         inputAutoTask_8c012718(NULL, NULL);
     }
 }
@@ -407,10 +407,10 @@ void InputPollDrive_8c012970(void)
 int InputCheckColdBoot_8c012984(void)
 {
     if (strcmp(var_bootSentinel_8c157aec, init_fortyFive_8c03bf40) != 0) {
-        LOG_DEBUG(("[INPUT] InputCheckColdBoot_8c012984: setting name to \"%s\"\n", init_fortyFive_8c03bf40));
+        LOG_DEBUG(("[INPUT] InputCheckColdBoot_8c012984: setting name to \"%s\"\n", init_fortyFive_8c03bf40))
         strcpy(var_bootSentinel_8c157aec, init_fortyFive_8c03bf40);
         return 1;
     }
-    LOG_DEBUG(("[INPUT] InputCheckColdBoot_8c012984: name already \"%s\"\n", var_bootSentinel_8c157aec));
+    LOG_DEBUG(("[INPUT] InputCheckColdBoot_8c012984: name already \"%s\"\n", var_bootSentinel_8c157aec))
     return 0;
 }

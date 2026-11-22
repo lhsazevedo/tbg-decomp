@@ -96,7 +96,7 @@ STATIC void loadFileTask_8c018644(LoadFileTask *task)
                 int err;
 
                 if ((err = buIsExistFile(var_selectedVm_8c1ba34c, *name)) == BUD_ERR_OK) {
-                    LOG_DEBUG(("[FILE_SELECT] requesting load for \"%s\"\n", *name));
+                    LOG_DEBUG(("[FILE_SELECT] requesting load for \"%s\"\n", *name))
                     BupLoad_8c014bc6(var_selectedVm_8c1ba34c, *name, var_saveBufCursor_8c225fe0);
                     name++;
                     var_loadedSaveSlots_8c225fe4[var_loadedSaveCount_8c22600c] = task->fileIndex_0x0c;
@@ -106,7 +106,7 @@ STATIC void loadFileTask_8c018644(LoadFileTask *task)
                     task->fileIndex_0x0c++;
                     return;
                 } else if (err != BUD_ERR_FILE_NOT_FOUND) {
-                    LOG_WARN(("[FILE_SELECT] enumeration failed for \"%s\" (err=%d)\n", *name, err));
+                    LOG_WARN(("[FILE_SELECT] enumeration failed for \"%s\" (err=%d)\n", *name, err))
                     TaskUninstall_8c014b66((Task *)task);
                     var_saveLoadResult_8c226010 = SAVE_LOAD_FAILED;
                     return;
@@ -114,7 +114,7 @@ STATIC void loadFileTask_8c018644(LoadFileTask *task)
                 task->fileIndex_0x0c++;
             }
 
-            LOG_DEBUG(("[FILE_SELECT] all files loaded (%d)\n", var_loadedSaveCount_8c22600c));
+            LOG_DEBUG(("[FILE_SELECT] all files loaded (%d)\n", var_loadedSaveCount_8c22600c))
             TaskUninstall_8c014b66((Task *)task);
             var_saveLoadResult_8c226010 = SAVE_LOAD_DONE;
             break;
@@ -135,7 +135,7 @@ STATIC void loadFileTask_8c018644(LoadFileTask *task)
                     var_saveBufCursor_8c225fe0++;
                     task->phase_0x08 = 0;
                 } else {
-                    LOG_WARN(("[FILE_SELECT] load failed\n"));
+                    LOG_WARN(("[FILE_SELECT] load failed\n"))
                     TaskUninstall_8c014b66((Task *)task);
                     var_saveLoadResult_8c226010 = SAVE_LOAD_FAILED;
                 }
@@ -150,7 +150,7 @@ STATIC void startVmLoad_8c018784(void)
     LoadFileTask *task;
     void *state;
 
-    LOG_DEBUG(("[FILE_SELECT] startVmLoad_8c018784: starting VMU load\n"));
+    LOG_DEBUG(("[FILE_SELECT] startVmLoad_8c018784: starting VMU load\n"))
 
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, (void *)loadFileTask_8c018644, (Task **)&task, &state, 0);
     var_vmBusy_8c157a7c = 1;
@@ -163,7 +163,7 @@ STATIC void startVmLoad_8c018784(void)
 
 void FileSelectFreeBuffers_8c0187d0(void)
 {
-    LOG_DEBUG(("[FILE_SELECT] FileSelectFreeBuffers_8c0187d0: freeing buffers\n"));
+    LOG_DEBUG(("[FILE_SELECT] FileSelectFreeBuffers_8c0187d0: freeing buffers\n"))
 
     // -1 marks a buffer as already freed.
     if (var_saveBuf_8c1ba2e0 != (void *)-1) {
@@ -199,7 +199,7 @@ int FileSelectIsSaveValid_8c018804(PlayerProgress *save)
 
 void FileSelectResetSettingDefaults_8c018862(void)
 {
-    LOG_DEBUG(("[FILE_SELECT] FileSelectResetSettingDefaults_8c018862\n"));
+    LOG_DEBUG(("[FILE_SELECT] FileSelectResetSettingDefaults_8c018862\n"))
 
     var_progress_8c1ba1cc.difficulty_0xc4 = 1;
     var_progress_8c1ba1cc.driveMode_0xc5 = 0;
@@ -210,7 +210,7 @@ void FileSelectResetSettingDefaults_8c018862(void)
 
 void FileSelectResetKeyConfigDefaults_8c0188bc(void)
 {
-    LOG_DEBUG(("[FILE_SELECT] FileSelectResetKeyConfigDefaults_8c0188bc\n"));
+    LOG_DEBUG(("[FILE_SELECT] FileSelectResetKeyConfigDefaults_8c0188bc\n"))
 
     var_progress_8c1ba1cc.btnConfigManual_0xcc = 0;
     var_progress_8c1ba1cc.btnConfigAuto_0xcd = 0;
@@ -222,7 +222,7 @@ void FileSelectResetKeyConfigDefaults_8c0188bc(void)
 
 void FileSelectResetSoundDefaults_8c0188dc(void)
 {
-    LOG_DEBUG(("[FILE_SELECT] FileSelectResetSoundDefaults_8c0188dc\n"));
+    LOG_DEBUG(("[FILE_SELECT] FileSelectResetSoundDefaults_8c0188dc\n"))
 
     if ((var_soundMode_8c226070 = SndGetSoundMode_8c010924()) < 0) {
         var_soundMode_8c226070 = 0;
@@ -236,7 +236,7 @@ void FileSelectResetProgress_8c01890a(void)
 {
     int i;
 
-    LOG_DEBUG(("[FILE_SELECT] FileSelectResetProgress_8c01890a\n"));
+    LOG_DEBUG(("[FILE_SELECT] FileSelectResetProgress_8c01890a\n"))
 
     var_progress_8c1ba1cc.days_0x00 = 1;
     for (i = 0; i < 5; i++) {
@@ -259,7 +259,7 @@ void FileSelectResetNewGame_8c01895e(void)
 {
     int i;
 
-    LOG_DEBUG(("[FILE_SELECT] FileSelectResetNewGame_8c01895e\n"));
+    LOG_DEBUG(("[FILE_SELECT] FileSelectResetNewGame_8c01895e\n"))
 
     FileSelectResetProgress_8c01890a();
     for (i = 0; i < 5; i++) {
@@ -283,7 +283,7 @@ void FileSelectResetNewGame_8c01895e(void)
 
 void FileSelectResetOptionDefaults_8c0189d2(void)
 {
-    LOG_DEBUG(("[FILE_SELECT] FileSelectResetOptionDefaults_8c0189d2\n"));
+    LOG_DEBUG(("[FILE_SELECT] FileSelectResetOptionDefaults_8c0189d2\n"))
 
     FileSelectResetSettingDefaults_8c018862();
     FileSelectResetKeyConfigDefaults_8c0188bc();
@@ -292,7 +292,7 @@ void FileSelectResetOptionDefaults_8c0189d2(void)
 
 void FileSelectApplySoundSettings_8c0189fc(void)
 {
-    LOG_DEBUG(("[FILE_SELECT] FileSelectApplySoundSettings_8c0189fc\n"));
+    LOG_DEBUG(("[FILE_SELECT] FileSelectApplySoundSettings_8c0189fc\n"))
 
     SndSetAdxVol_8c010972(var_progress_8c1ba1cc.musicVolume_0xd4, 0);
     SndSetMidiVol_8c0109f4(var_progress_8c1ba1cc.sfxVolume_0xd5);
@@ -319,7 +319,7 @@ STATIC void buildFileList_8c018a22(void)
     }
     var_fileCardCount_8c226014 += var_loadedSaveCount_8c22600c;
 
-    LOG_DEBUG(("[FILE_SELECT] buildFileList_8c018a22: built file list (%d cards)\n", var_fileCardCount_8c226014));
+    LOG_DEBUG(("[FILE_SELECT] buildFileList_8c018a22: built file list (%d cards)\n", var_fileCardCount_8c226014))
 }
 
 /* Draws value right to left from (x, y). */
@@ -460,7 +460,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             var_saveBufCursor_8c225fe0 = var_saveBuf_8c1ba2e0;
             for (i = 0; i < var_loadedSaveCount_8c22600c; i++, var_saveBufCursor_8c225fe0++) {
                 if (!FileSelectIsSaveValid_8c018804(&var_saveBufCursor_8c225fe0->progress)) {
-                    LOG_WARN(("[FILE_SELECT] fileSelectTask_8c018e7e: save %d failed validation\n", i));
+                    LOG_WARN(("[FILE_SELECT] fileSelectTask_8c018e7e: save %d failed validation\n", i))
                     FileSelectFreeBuffers_8c0187d0();
                     MessageBoxSetText_8c02aefc(MSG_LOAD_FAIL);
                     var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_LOAD_ERROR;
@@ -474,7 +474,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             break;
 
         case SAVE_LOAD_FAILED:
-            LOG_WARN(("[FILE_SELECT] fileSelectTask_8c018e7e: file load failed\n"));
+            LOG_WARN(("[FILE_SELECT] fileSelectTask_8c018e7e: file load failed\n"))
             var_vmBusy_8c157a7c = 0;
             FileSelectFreeBuffers_8c0187d0();
             MessageBoxSetText_8c02aefc(MSG_LOAD_FAIL);
@@ -559,7 +559,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
                 int slot;
                 int idx;
 
-                LOG_DEBUG(("[FILE_SELECT] fileSelectTask_8c018e7e: creating new file\n"));
+                LOG_DEBUG(("[FILE_SELECT] fileSelectTask_8c018e7e: creating new file\n"))
                 FileSelectResetNewGame_8c01895e();
                 /* The cards after the NEW FILE one are the VMU file indices in
                  * order, so the first gap is the lowest free index. */
@@ -572,7 +572,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             } else {
                 int idx = 0;
 
-                LOG_DEBUG(("[FILE_SELECT] fileSelectTask_8c018e7e: loading file (slot %d)\n", cardValue));
+                LOG_DEBUG(("[FILE_SELECT] fileSelectTask_8c018e7e: loading file (slot %d)\n", cardValue))
                 while (var_loadedSaveSlots_8c225fe4[idx] != cardValue) {
                     idx++;
                 }

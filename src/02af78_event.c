@@ -2317,7 +2317,7 @@ void EventScanCandidates_8c02b03c(void)
     var_eventCandidateCount_8c228560 = 0;
 
     if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE) {
-        LOG_DEBUG(("[EVENT] skipped scanning candidates (practice mode)\n"));
+        LOG_DEBUG(("[EVENT] skipped scanning candidates (practice mode)\n"))
         return;
     }
 
@@ -2376,7 +2376,7 @@ void EventScanCandidates_8c02b03c(void)
     }
 
     LOG_DEBUG(("[EVENT] found %d candidate(s) for timeOfDay=%d\n",
-               var_eventCandidateCount_8c228560, var_timeOfDay_8c18ad20));
+               var_eventCandidateCount_8c228560, var_timeOfDay_8c18ad20))
 }
 
 /* Checks the run conditions. Events only fire in normal play while on schedule;
@@ -2433,13 +2433,13 @@ void EventPickForSegment_8c02b170(void)
             var_cutsceneActive_8c1bb900 = 1;
             var_selectedEventEntry_8c228478 = candidates[AsqGetRandomInRangeB_8c0121be(count)];
             LOG_DEBUG(("[EVENT] selected entry %d from %d candidate(s)\n",
-                       var_selectedEventEntry_8c228478, count));
+                       var_selectedEventEntry_8c228478, count))
             return;
         }
     }
 
     var_cutsceneActive_8c1bb900 = 0;
-    LOG_DEBUG(("[EVENT] nothing picked for segment=%d\n", var_currentSegment_8c228708));
+    LOG_DEBUG(("[EVENT] nothing picked for segment=%d\n", var_currentSegment_8c228708))
 }
 
 void EventApplyFlags_8c02b292(void)
@@ -2447,7 +2447,7 @@ void EventApplyFlags_8c02b292(void)
     Uint32 actions;
 
     LOG_DEBUG(("[EVENT] applying entry %d\n",
-               var_selectedEventEntry_8c228478));
+               var_selectedEventEntry_8c228478))
 
     actions = var_routeEvents_8c22851c[var_selectedEventEntry_8c228478].actions_0x0c;
     while (actions != 0) {

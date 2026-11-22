@@ -125,7 +125,7 @@ void RouteClearLatch_8c014322(void);
 
 STATIC void requestVehicleAssets_8c013ae8(void)
 {
-    LOG_DEBUG(("[ROUTE] requesting vehicle assets\n"));
+    LOG_DEBUG(("[ROUTE] requesting vehicle assets\n"))
 
     AsqRequestNj_8c011492(var_commonDir_8c18ad6c, "front.njd", &var_frontNj_8c1bc434, 0);
     AsqRequestPvm_8c011ac0(var_commonDir_8c18ad6c, "front.pvm", &var_frontTexlist_8c1bc430, 0xf, 0);
@@ -144,7 +144,7 @@ void RouteFreeVehicleAssets_8c013b5a(void)
     Uint32 i;
 
     if (var_interiorTexlist_8c1bc438 != (NJS_TEXLIST *) -1) {
-        LOG_DEBUG(("[ROUTE] freeing vehicle assets\n"));
+        LOG_DEBUG(("[ROUTE] freeing vehicle assets\n"))
 
         njSetTexture(var_interiorTexlist_8c1bc438);
         for (i = 0; i < var_interiorTexlist_8c1bc438->nbTexture; i++) {
@@ -179,7 +179,7 @@ STATIC void syncRouteModelAssets_8c013c34(Sint8 *models)
     char **names;
     int i;
 
-    LOG_DEBUG(("[ROUTE] reconciling route-model assets (models=%p)\n", models));
+    LOG_DEBUG(("[ROUTE] reconciling route-model assets (models=%p)\n", models))
 
     for (slot = var_routeModelSlots_8c1bbddc; slot < &var_routeModelSlots_8c1bbddc[0x20]; slot++) {
         slot->requested_0x00 = 0;
@@ -214,7 +214,7 @@ STATIC void syncRouteModelAssets_8c013c34(Sint8 *models)
 
 STATIC void finishAssetLoad_8c013d42(void)
 {
-    LOG_DEBUG(("[ROUTE] asset load finished\n"));
+    LOG_DEBUG(("[ROUTE] asset load finished\n"))
 
     RouteSetLatch_8c014330();
     AsqFreeQueues_8c011f7e();
@@ -222,7 +222,7 @@ STATIC void finishAssetLoad_8c013d42(void)
 
 void RouteStartModelLoadPass_8c013d78(void)
 {
-    LOG_DEBUG(("[ROUTE] starting route-model load pass\n"));
+    LOG_DEBUG(("[ROUTE] starting route-model load pass\n"))
 
     AsqInitQueues_8c011f36(0, 0x40, 0, 0x40);
     AsqResetQueues_8c011f6c();
@@ -235,7 +235,7 @@ void RouteFreeAllModels_8c013dae(void)
 {
     int i;
 
-    LOG_DEBUG(("[ROUTE] releasing all route-model assets\n"));
+    LOG_DEBUG(("[ROUTE] releasing all route-model assets\n"))
 
     for (i = 0; i < 0x20; i++) {
         if (var_routeModelSlots_8c1bbddc[i].texlist_0x08 != (NJS_TEXLIST *) -1) {
@@ -251,7 +251,7 @@ STATIC void syncPedestrianAssets_8c013df6(Sint8 *models)
 {
     int i;
 
-    LOG_DEBUG(("[ROUTE] reconciling pedestrian textures (models=%p)\n", models));
+    LOG_DEBUG(("[ROUTE] reconciling pedestrian textures (models=%p)\n", models))
 
     for (i = 0; i < 0x41; i++) {
         var_pedestrianAssets_8c1bbfdc[i].requested_0x00 = 0;
@@ -282,7 +282,7 @@ void RouteFreePedestrianAssets_8c013ee4(void)
 {
     int i;
 
-    LOG_DEBUG(("[ROUTE] releasing pedestrian textures\n"));
+    LOG_DEBUG(("[ROUTE] releasing pedestrian textures\n"))
 
     for (i = 0; i < 0x41; i++) {
         if (var_pedestrianAssets_8c1bbfdc[i].texlist_0x08 != (NJS_TEXLIST *) -1) {
@@ -296,7 +296,7 @@ STATIC void freeSegmentAssets_8c013f22(void)
 {
     CourseSegment *entry;
 
-    LOG_DEBUG(("[ROUTE] freeing pairs for segment (index=%d)\n", var_currentSegment_8c228708));
+    LOG_DEBUG(("[ROUTE] freeing pairs for segment (index=%d)\n", var_currentSegment_8c228708))
 
     entry = &var_currentCourseConfig_8c18ad18->segments_0x08[var_currentSegment_8c228708];
     if (entry->modelFiles_0x28 != 0) {
@@ -313,7 +313,7 @@ STATIC void syncSegmentAssets_8c013f78(void)
     char **names;
     int i;
 
-    LOG_DEBUG(("[ROUTE] syncing assets for segment (index=%d)\n", var_currentSegment_8c228708));
+    LOG_DEBUG(("[ROUTE] syncing assets for segment (index=%d)\n", var_currentSegment_8c228708))
 
     entry = &var_currentCourseConfig_8c18ad18->segments_0x08[var_currentSegment_8c228708];
 
@@ -365,7 +365,7 @@ STATIC void syncSegmentAssets_8c013f78(void)
 /* Also selects the course's config. */
 STATIC void requestCourseAssets_8c014088(void)
 {
-    LOG_DEBUG(("[ROUTE] requesting course %d models\n", var_currentCourse_8c1bb868.courseId_0x00));
+    LOG_DEBUG(("[ROUTE] requesting course %d models\n", var_currentCourse_8c1bb868.courseId_0x00))
 
     var_currentCourseConfig_8c18ad18 = init_courseTable_8c043ca4[var_currentCourse_8c1bb868.courseId_0x00];
     var_route_8c18ad1c = var_currentCourseConfig_8c18ad18->route_0x00;
@@ -455,7 +455,7 @@ STATIC void requestCourseAssets_8c014088(void)
  * polls until it flips. The load tasks here wait for 1, most menus for 0. */
 void RouteClearLatch_8c014322(void)
 {
-    LOG_DEBUG(("[ROUTE] load latch cleared\n"));
+    LOG_DEBUG(("[ROUTE] load latch cleared\n"))
 
     var_loadLatch_8c18adac = 0;
 }
@@ -467,7 +467,7 @@ int RouteGetLatch_8c01432a(void)
 
 void RouteSetLatch_8c014330(void)
 {
-    LOG_DEBUG(("[ROUTE] load latch set\n"));
+    LOG_DEBUG(("[ROUTE] load latch set\n"))
 
     var_loadLatch_8c18adac = 1;
 }
@@ -483,7 +483,7 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteSetLatch_8c014330);
             task->stage_0x08++;
-            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]));
+            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]))
             return;
 
         case ROUTE_LOAD_STATE_POST_LOAD:
@@ -500,21 +500,21 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
                 RouteClearLatch_8c014322();
                 AsqProcessQueues_8c011fe0(AsqNop_8c011120, TileStreamLoad_8c021810, TileStreamRequestUpload_8c02190a, 0, RouteSetLatch_8c014330);
                 task->stage_0x08++;
-                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]));
+                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]))
             }
             break;
 
         case ROUTE_LOAD_STATE_WAIT:
             if (RouteGetLatch_8c01432a() != 0) {
                 task->stage_0x08++;
-                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]));
+                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]))
                 return;
             }
             break;
 
         case ROUTE_LOAD_STATE_IDLE:
             task->stage_0x08++;
-            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]));
+            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]))
             return;
 
         case ROUTE_LOAD_STATE_DONE:
@@ -536,7 +536,7 @@ void RouteInstallLoad_8c0144fc(void)
     RouteLoadTask *task;
     void *state;
 
-    LOG_DEBUG(("[ROUTE] installing routeLoadTask_8c014338\n"));
+    LOG_DEBUG(("[ROUTE] installing routeLoadTask_8c014338\n"))
 
     njSetBackColor(0xff418dff, 0xff418dff, 0xff418dff);
     var_loadScreenActive_8c157a6c = 1;
@@ -561,20 +561,20 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, TileStreamLoad_8c021810, TileStreamRequestUpload_8c02190a, 0, RouteSetLatch_8c014330);
             task->stage_0x08++;
-            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[task->stage_0x08]));
+            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[task->stage_0x08]))
             break;
 
         case SEGMENT_RELOAD_STATE_WAIT:
             if (RouteGetLatch_8c01432a() != 0) {
                 task->stage_0x08++;
-                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[task->stage_0x08]));
+                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[task->stage_0x08]))
                 return;
             }
             break;
 
         case SEGMENT_RELOAD_STATE_IDLE:
             task->stage_0x08++;
-            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[task->stage_0x08]));
+            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[task->stage_0x08]))
             return;
 
         case SEGMENT_RELOAD_STATE_DONE:
@@ -607,7 +607,7 @@ void RouteInstallSegmentReload_8c01468e(void)
         }
     }
 
-    LOG_DEBUG(("[ROUTE] installing segmentReloadTask_8c014550\n"));
+    LOG_DEBUG(("[ROUTE] installing segmentReloadTask_8c014550\n"))
 
     var_loadScreenActive_8c157a6c = 1;
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, (void *) segmentReloadTask_8c014550, (Task **) &task, &state, 0);
@@ -636,7 +636,7 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteSetLatch_8c014330);
             task->stage_0x08++;
-            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]));
+            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]))
             break;
 
         case ROUTE_LOAD_STATE_POST_LOAD:
@@ -653,21 +653,21 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
                 RouteClearLatch_8c014322();
                 AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, TileStreamRequestUpload_8c02190a, 0, RouteSetLatch_8c014330);
                 task->stage_0x08++;
-                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]));
+                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]))
             }
             break;
 
         case ROUTE_LOAD_STATE_WAIT:
             if (RouteGetLatch_8c01432a() != 0) {
                 task->stage_0x08++;
-                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]));
+                LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]))
                 return;
             }
             break;
 
         case ROUTE_LOAD_STATE_IDLE:
             task->stage_0x08++;
-            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]));
+            LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]))
             return;
 
         case ROUTE_LOAD_STATE_DONE:

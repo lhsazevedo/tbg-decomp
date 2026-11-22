@@ -375,7 +375,7 @@ void TxtInit_8c01524c()
 {
     int i;
 
-    LOG_INFO(("[TXT] Initializing text module\n"));
+    LOG_INFO(("[TXT] Initializing text module\n"))
 
     var_glyphSlotUsed_8c1bc7a0 = syMalloc(GLYPH_COUNT * sizeof(Uint16));
     for (i = 0; i < GLYPH_COUNT; i++) {
@@ -393,7 +393,7 @@ void TxtDestroy_8c01529c()
 {
     int i;
 
-    LOG_INFO(("[TXT] Destroying text module\n"));
+    LOG_INFO(("[TXT] Destroying text module\n"))
 
     for (i = 0; i < GLYPH_COUNT; i++) {
         /* Unsigned compare: signed, every slot looks free, the textures
@@ -423,12 +423,12 @@ TextBox* TxtCreateTextBox_8c0152fc(
     int i;
     TextBox *box = syMalloc(sizeof(TextBox));
 
-    LOG_INFO(("[TXT] Creating TextBox instance\n"));
+    LOG_INFO(("[TXT] Creating TextBox instance\n"))
     LOG_DEBUG((
         "      x=%d, y=%d, priority=%f, width=%d, height=%d, "
         "      x2=%d, y2=%d, enable_offset=%d\n",
         x, y, priority, width, height, x2, y2, enable_offset
-    ));
+    ))
 
     box->x_0x00 = x;
     box->y_0x04 = y;

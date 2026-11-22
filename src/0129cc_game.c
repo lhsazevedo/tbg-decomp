@@ -167,7 +167,7 @@ STATIC int pauseUpdate_8c0129cc(void)
             if (var_vibport_8c1ba354 != -1) {
                 pdVibMxStop(var_vibport_8c1ba354);
             }
-            LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: menu opened\n"));
+            LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: menu opened\n"))
         }
         return 1;
     }
@@ -179,7 +179,7 @@ STATIC int pauseUpdate_8c0129cc(void)
         if ((var_peripheral_8c1ba358->press & PDD_DGT_ST) != 0) {
             var_pauseActive_8c1bb8cc = 0;
             SndSetPaused_8c0107d2(0);
-            LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: menu closed (Start)\n"));
+            LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: menu closed (Start)\n"))
         } else {
             p = var_peripheral_8c1ba358;
             if (var_onRetire_8c18ad10 == 0) {
@@ -187,13 +187,13 @@ STATIC int pauseUpdate_8c0129cc(void)
                     var_pauseActive_8c1bb8cc = 0;
                     SndSetPaused_8c0107d2(0);
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-                    LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: resumed (A)\n"));
+                    LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: resumed (A)\n"))
                 } else if ((p->press & PDD_DGT_KD) != 0 || p->y1 > STICK_THRESHOLD) {
                     var_onRetire_8c18ad10 = 1;
                     var_retirePhase_8c18ad08 = RETIRE_PHASE_IDLE;
                     var_confirmChoice_8c18ad0c = CONFIRM_NO;
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-                    LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: cursor -> RETIRE\n"));
+                    LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: cursor -> RETIRE\n"))
                 }
                 SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_ARROW, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_CONTINUE);
             } else {
@@ -205,7 +205,7 @@ STATIC int pauseUpdate_8c0129cc(void)
                     } else if ((p->press & PDD_DGT_KU) != 0 || p->y1 < -STICK_THRESHOLD) {
                         var_onRetire_8c18ad10 = 0;
                         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-                        LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: cursor -> CONTINUE\n"));
+                        LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: cursor -> CONTINUE\n"))
                     }
                     SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_ARROW, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_RETIRE);
                     break;
@@ -221,13 +221,13 @@ STATIC int pauseUpdate_8c0129cc(void)
                             var_retirePhase_8c18ad08 = RETIRE_PHASE_FADING;
                             RenderStartFadeOut_8c022b60(10);
                             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-                            LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: retire committed, fading out\n"));
+                            LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: retire committed, fading out\n"))
                             break;
                         }
                         if ((p->press & PDD_DGT_KR) != 0 || p->x1 > STICK_THRESHOLD) {
                             var_confirmChoice_8c18ad0c = CONFIRM_NO;
                             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-                            LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: confirm choice -> NO\n"));
+                            LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: confirm choice -> NO\n"))
                         }
                         SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_ARROW, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_CONFIRM_YES);
                     } else {
@@ -237,7 +237,7 @@ STATIC int pauseUpdate_8c0129cc(void)
                         } else if ((p->press & PDD_DGT_KL) != 0 || p->x1 < -STICK_THRESHOLD) {
                             var_confirmChoice_8c18ad0c = CONFIRM_YES;
                             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-                            LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: confirm choice -> YES\n"));
+                            LOG_DEBUG(("[PAUSE] pauseUpdate_8c0129cc: confirm choice -> YES\n"))
                         }
                         SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_ARROW, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_CONFIRM_NO);
                     }
@@ -255,11 +255,11 @@ STATIC int pauseUpdate_8c0129cc(void)
                                 var_progress_8c1ba1cc.profileProgressFlags_0x18[i] = var_profileFlagsSnapshot_8c1ba2cc[i];
                             }
                             CourseMenuReturn_8c017ef2();
-                            LOG_INFO(("[PAUSE] pauseUpdate_8c0129cc: retire complete, leaving drive (course menu)\n"));
+                            LOG_INFO(("[PAUSE] pauseUpdate_8c0129cc: retire complete, leaving drive (course menu)\n"))
                         } else {
                             var_menuState_8c1bc7a8.selected_0x38 = var_practiceLesson_8c22640c;
                             PracticeMenuReturn_8c01f21c();
-                            LOG_INFO(("[PAUSE] pauseUpdate_8c0129cc: retire complete, leaving drive (practice)\n"));
+                            LOG_INFO(("[PAUSE] pauseUpdate_8c0129cc: retire complete, leaving drive (practice)\n"))
                         }
                         return 0;
                     }
@@ -295,13 +295,13 @@ STATIC int pauseUpdate_8c0129cc(void)
 /* Root task of a normal drive. */
 STATIC void pauseTask_8c012cbc()
 {
-    LOG_TRACE(("[PAUSE] pauseTask_8c012cbc\n"));
+    LOG_TRACE(("[PAUSE] pauseTask_8c012cbc\n"))
 
     if (var_resetRequested_8c157a78 != 0 && var_vmBusy_8c157a7c == 0
         && var_queuesAreInitialized_8c157a60 == 0) {
         ReplayMenuFreeSessionAssets_8c016182();
         TitleStart_8c015fd6(1);
-        LOG_DEBUG(("[PAUSE] pauseTask_8c012cbc: reset requested, returning to title\n"));
+        LOG_DEBUG(("[PAUSE] pauseTask_8c012cbc: reset requested, returning to title\n"))
         return;
     }
 
@@ -315,13 +315,13 @@ STATIC void pauseTask_8c012cbc()
 /* Root task of VMU replay playback: no menu, Start only freezes the replay. */
 STATIC void pauseToggleTask_8c012d06()
 {
-    LOG_TRACE(("[PAUSE] pauseToggleTask_8c012d06\n"));
+    LOG_TRACE(("[PAUSE] pauseToggleTask_8c012d06\n"))
 
     if (var_resetRequested_8c157a78 != 0 && var_vmBusy_8c157a7c == 0
         && var_queuesAreInitialized_8c157a60 == 0) {
         ReplayMenuFreeSessionAssets_8c016182();
         TitleStart_8c015fd6(1);
-        LOG_DEBUG(("[PAUSE] pauseToggleTask_8c012d06: reset requested, returning to title\n"));
+        LOG_DEBUG(("[PAUSE] pauseToggleTask_8c012d06: reset requested, returning to title\n"))
         return;
     }
 
@@ -341,14 +341,14 @@ STATIC void pauseToggleTask_8c012d06()
  * logo; a timeout replays it. */
 STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
 {
-    LOG_TRACE(("[PAUSE] attractDemoTask_8c012d5a\n"));
+    LOG_TRACE(("[PAUSE] attractDemoTask_8c012d5a\n"))
 
     if (var_resetRequested_8c157a78 != 0 && var_vmBusy_8c157a7c == 0
         && var_queuesAreInitialized_8c157a60 == 0) {
         ReplayMenuFreeSessionAssets_8c016182();
         init_adxPlaying_8c03bd80 = 1;
         init_soundOk_8c03bd84 = 0;
-        LOG_DEBUG(("[PAUSE] attractDemoTask_8c012d5a: reset requested\n"));
+        LOG_DEBUG(("[PAUSE] attractDemoTask_8c012d5a: reset requested\n"))
         return;
     }
 
@@ -359,7 +359,7 @@ STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
         if ((var_peripherals_8c1ba35c.press & PDD_DGT_ST) != 0) {
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             task->phase_0x08 = DEMO_END_SKIPPED;
-            LOG_DEBUG(("[PAUSE] attractDemoTask_8c012d5a: demo skipped (Start), fading out\n"));
+            LOG_DEBUG(("[PAUSE] attractDemoTask_8c012d5a: demo skipped (Start), fading out\n"))
         } else if (++task->counter_0x0c > DEMO_END_TIMEOUT) {
             task->phase_0x08 = DEMO_END_TIMED_OUT;
             /* The original has dead code here that calls SndStartAdxFadeOut
@@ -368,7 +368,7 @@ STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
                 SndStartAdxFadeOut_8c010bae(0);
                 SndStartAdxFadeOut_8c010bae(1);
             }
-            LOG_DEBUG(("[PAUSE] attractDemoTask_8c012d5a: demo timed out, fading out\n"));
+            LOG_DEBUG(("[PAUSE] attractDemoTask_8c012d5a: demo timed out, fading out\n"))
         } else {
             break;
         }
@@ -383,7 +383,7 @@ STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
             if (init_adxPlaying_8c03bd80 == 0) {
                 ReplayMenuFreeSessionAssets_8c016182();
                 TitleStart_8c015fd6(1);
-                LOG_INFO(("[PAUSE] attractDemoTask_8c012d5a: demo skipped, returning to title\n"));
+                LOG_INFO(("[PAUSE] attractDemoTask_8c012d5a: demo skipped, returning to title\n"))
             }
             return;
         }
@@ -395,7 +395,7 @@ STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
             if (init_adxPlaying_8c03bd80 == 0) {
                 ReplayMenuFreeSessionAssets_8c016182();
                 TitleStart_8c015fd6(0);
-                LOG_INFO(("[PAUSE] attractDemoTask_8c012d5a: demo timed out, returning to title\n"));
+                LOG_INFO(("[PAUSE] attractDemoTask_8c012d5a: demo timed out, returning to title\n"))
             }
             return;
         }

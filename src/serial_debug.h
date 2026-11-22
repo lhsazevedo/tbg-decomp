@@ -3,6 +3,9 @@
 
 /*
  * Logging
+ *
+ * Call sites take no ';' (LOG_INFO(("x=%d\n", x))): a disabled call must
+ * leave no statement, since SHC's output depends on empty statements.
  */
 
 #define LOG_LEVEL_FATAL 1
@@ -21,37 +24,37 @@ void serialprintf(const char *fmt, ...);
 #endif
 
 #if defined(SERIAL_DEBUG) && DEBUG_LEVEL >= LOG_LEVEL_FATAL
-#define LOG_FATAL(x) serialprintf("[FATAL]"),serialprintf x
+#define LOG_FATAL(x) serialprintf("[FATAL]"), serialprintf x;
 #else
 #define LOG_FATAL(x)
 #endif
 
 #if defined(SERIAL_DEBUG) && DEBUG_LEVEL >= LOG_LEVEL_ERROR
-#define LOG_ERROR(x) serialprintf("[ERROR]"),serialprintf x
+#define LOG_ERROR(x) serialprintf("[ERROR]"), serialprintf x;
 #else
 #define LOG_ERROR(x)
 #endif
 
 #if defined(SERIAL_DEBUG) && DEBUG_LEVEL >= LOG_LEVEL_WARN
-#define LOG_WARN(x) serialprintf("[WARN ]"),serialprintf x
+#define LOG_WARN(x) serialprintf("[WARN ]"), serialprintf x;
 #else
 #define LOG_WARN(x)
 #endif
 
 #if defined(SERIAL_DEBUG) && DEBUG_LEVEL >= LOG_LEVEL_INFO
-#define LOG_INFO(x) serialprintf("[INFO ]"),serialprintf x
+#define LOG_INFO(x) serialprintf("[INFO ]"), serialprintf x;
 #else
 #define LOG_INFO(x)
 #endif
 
 #if defined(SERIAL_DEBUG) && DEBUG_LEVEL >= LOG_LEVEL_DEBUG
-#define LOG_DEBUG(x) serialprintf("[DEBUG]"),serialprintf x
+#define LOG_DEBUG(x) serialprintf("[DEBUG]"), serialprintf x;
 #else
 #define LOG_DEBUG(x)
 #endif
 
 #if defined(SERIAL_DEBUG) && DEBUG_LEVEL >= LOG_LEVEL_TRACE
-#define LOG_TRACE(x) serialprintf("[TRACE]"),serialprintf x
+#define LOG_TRACE(x) serialprintf("[TRACE]"), serialprintf x;
 #else
 #define LOG_TRACE(x)
 #endif

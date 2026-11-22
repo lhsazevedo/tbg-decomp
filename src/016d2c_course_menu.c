@@ -919,7 +919,7 @@ STATIC void refreshCourseGrid_8c017d54(void)
 
 void CourseMenuEnter_8c017e18(Task *task)
 {
-    LOG_INFO(("[COURSE_MENU] Initializing course menu (mode=%d)\n", var_gameMode_8c1bb8fc));
+    LOG_INFO(("[COURSE_MENU] Initializing course menu (mode=%d)\n", var_gameMode_8c1bb8fc))
 
     if (var_gameMode_8c1bb8fc == 0) {
         TaskReinstall_8c014b3e(task, storyMenuTask_8c017718);
@@ -963,7 +963,7 @@ void CourseMenuReturn_8c017ef2(void)
     Task *installedTask;
     void *installedState;
 
-    LOG_INFO(("[COURSE_MENU] Setting up story course menu\n"));
+    LOG_INFO(("[COURSE_MENU] Setting up story course menu\n"))
 
     InputInstall_8c0128cc(0);
 
@@ -1222,7 +1222,7 @@ STATIC void courseConfirmMenuTask_8c0181b6(Task * task, void *state)
 
 STATIC void courseMenuConfirmInit_8c0184cc(Task *task)
 {
-    LOG_INFO(("[COURSE_MENU] Initializing course confirmation menu\n"));
+    LOG_INFO(("[COURSE_MENU] Initializing course confirmation menu\n"))
 
     njGarbageTexture(var_tex_8c157af8, 0xc00);
     TaskReinstall_8c014b3e(task, courseConfirmMenuTask_8c0181b6);
