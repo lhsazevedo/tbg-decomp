@@ -253,9 +253,8 @@ STATIC void extendDict_8c02f740(Sint16 *symbols, Sint16 count, Sint16 parentCode
         return;
     }
 
-    for (i = 0; i < count; i++) {
-        pos++;
-        if (pos > 100) {
+    for (i = 0; i < count; i = i + 1) {
+        if (++pos > 100) {
             return;
         }
 
@@ -264,7 +263,7 @@ STATIC void extendDict_8c02f740(Sint16 *symbols, Sint16 count, Sint16 parentCode
             if (var_nextCode_8c231bae < 0x1000) {
                 newCode = var_nextCode_8c231bae++;
             } else {
-                if (var_lruTail_8c235bb2 == parentCode) {
+                if (parentCode == var_lruTail_8c235bb2) {
                     return;
                 }
                 newCode = var_lruTail_8c235bb2;
@@ -273,7 +272,11 @@ STATIC void extendDict_8c02f740(Sint16 *symbols, Sint16 count, Sint16 parentCode
             }
 
             lzwInsertChild_8c02f668(parentCode, newCode, value);
-            lruInsert_8c02f58a(newCode, parentCode < 0x100 ? var_lruHead_8c235bb0 : var_lruNext_8c233bb0[parentCode]);
+            if (parentCode < 0x100) {
+                lruInsert_8c02f58a(newCode, var_lruHead_8c235bb0);
+            } else {
+                lruInsert_8c02f58a(newCode, var_lruNext_8c233bb0[parentCode]);
+            }
         }
 
         parentCode = newCode;
