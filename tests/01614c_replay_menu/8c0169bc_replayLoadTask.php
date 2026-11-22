@@ -219,7 +219,7 @@ return new class extends TestCase {
 
     private function destOffset(): int
     {
-        return str_contains($this->objectFile, '/asm/') ? 0xffffd8 : 0xffffe0;
+        return 0xffffd8;
     }
 
     private function setupExterns(): void
