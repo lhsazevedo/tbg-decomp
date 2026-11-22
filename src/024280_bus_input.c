@@ -103,8 +103,8 @@ void BusInputCapMirrorTraffic_8c024280(void)
         if (task->action != (TaskAction)-1) {
             TrafficEntry *entry = (TrafficEntry *)task->state;
             if (entry->base.mirror_0x268 != 0) {
-                int diff = var_busState_8c1bb9d0.base.heading_0x250 - entry->base.heading_0x250;
-                if (diff < 0) {
+                int diff;
+                if ((diff = var_busState_8c1bb9d0.base.heading_0x250 - entry->base.heading_0x250) < 0) {
                     diff = -diff;
                 }
                 if (diff < 0x4000) {
