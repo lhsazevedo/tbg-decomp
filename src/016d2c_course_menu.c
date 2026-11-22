@@ -485,6 +485,7 @@ STATIC void buildStoryDialogQueue_8c017420(void)
                     var_dialogQueue_8c225fbc[cur++] = INSTR_GOOD_PRACTICE;
                     var_dialogQueue_8c225fbc[cur++] = INSTR_STORY_CHOOSE_COURSE;
                     done = 1;
+                    break;
                 } else if (var_runSucceeded_8c1bb8dc) {
                     switch (var_award_8c1bb8f8) {
                         case AWARD_TIER_NONE:
