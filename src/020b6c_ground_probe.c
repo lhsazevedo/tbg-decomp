@@ -225,13 +225,12 @@ void GroundProbeFindPolygonAtHeight_8c020fe4(GroundQueryResult *out, float x, fl
     GroundGrid *grid = var_activeGroundGrid_8c2264d4;
     GroundPoly *polys = grid->polys_0x14;
     GroundVertex *verts = grid->verts_0x18;
-    GroundCell *cell;
-    GroundVertex *v;
     int *slot;
     int *ids;
     int cx, cz;
     int count;
     int n;
+    int last;
     int i, j;
 
     cx = (int)(x / grid->cellSizeX_0x08);
@@ -245,9 +244,9 @@ void GroundProbeFindPolygonAtHeight_8c020fe4(GroundQueryResult *out, float x, fl
     }
 
     /* Original: only the upper bound is clamped. */
-    cell = &grid->cells_0x10[cz * grid->cellsX_0x00 + cx];
-    count = cell->count_0x00;
-    slot = cell->polyIds_0x04;
+    cx += cz * grid->cellsX_0x00;
+    slot = grid->cells_0x10[cx].polyIds_0x04;
+    count = grid->cells_0x10[cx].count_0x00;
 
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
@@ -259,24 +258,23 @@ void GroundProbeFindPolygonAtHeight_8c020fe4(GroundQueryResult *out, float x, fl
             }
 
             n = polys[*slot].vertexCount_0x00;
-            v = &verts[ids[n - 1]];
-            dx = v->x - x;
-            dz = v->z - z;
+            last = ids[n - 1];
+            dx = verts[last].x - x;
+            dz = verts[last].z - z;
 
             if (polys[*slot].attr_0x14 >= 0) {
-                dx = v->x - x;
-                dz = v->z - z;
+                dx = verts[last].x - x;
+                dz = verts[last].z - z;
 
                 for (j = 0; j < n; j++, ids++) {
-                    float cross;
-
                     pdx = dx;
                     pdz = dz;
                     dx = verts[*ids].x - x;
                     dz = verts[*ids].z - z;
 
-                    cross = pdx * dz - pdz * dx;
-                    if (0.0f > cross) {
+                    pdz *= dx;
+                    pdx *= dz;
+                    if (0.0f > pdx - pdz) {
                         break;
                     }
                 }
