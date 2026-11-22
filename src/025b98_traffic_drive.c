@@ -477,7 +477,6 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
 {
     Vehicle *v = &e->base;
     float dx, dz;
-    float dist;
 
     if (v->driveState_0x2b4 == 1) {
         float speed = v->speed_0x27c;
@@ -515,12 +514,12 @@ void TrafficDriveParkedTask_8c02656a(Task *task, TrafficEntry *e)
         TrafficUpdateHeading_8c026bc4(v);
     }
 
-    dz = var_busState_8c1bb9d0.base.posZ_0x0fc - v->posZ_0x0fc;
-    dx = var_busState_8c1bb9d0.base.posX_0x0f4 - v->posX_0x0f4;
-    dist = njSqrt(dx * dx + dz * dz);
-    e->busDistance_0x490 = dist;
-
-    if (dist > 200.0f && e->spawnPresetId_0x2f4 != var_activeTrafficPreset_8c227e14) {
+    if ((e->busDistance_0x490 = njSqrt(
+             (var_busState_8c1bb9d0.base.posX_0x0f4 - v->posX_0x0f4) *
+                 (var_busState_8c1bb9d0.base.posX_0x0f4 - v->posX_0x0f4) +
+             (var_busState_8c1bb9d0.base.posZ_0x0fc - v->posZ_0x0fc) *
+                 (var_busState_8c1bb9d0.base.posZ_0x0fc - v->posZ_0x0fc))) > 200.0f &&
+        e->spawnPresetId_0x2f4 != var_activeTrafficPreset_8c227e14) {
         TaskUninstall_8c014b66(task);
         return;
     }
