@@ -372,9 +372,6 @@ STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             task->phase_0x08 = DEMO_END_SKIPPED;
             LOG_DEBUG(("[PAUSE] attractDemoTask_8c012d5a: demo skipped (Start), fading out\n"));
-            SndStartAdxFadeOut_8c010bae(0);
-            SndStartAdxFadeOut_8c010bae(1);
-            RenderStartFadeOut_8c022b60(0x1e);
         } else if (++task->counter_0x0c > DEMO_END_TIMEOUT) {
             task->phase_0x08 = DEMO_END_TIMED_OUT;
             /* The original has dead code here that calls SndStartAdxFadeOut
@@ -384,10 +381,13 @@ STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
                 SndStartAdxFadeOut_8c010bae(1);
             }
             LOG_DEBUG(("[PAUSE] attractDemoTask_8c012d5a: demo timed out, fading out\n"));
-            SndStartAdxFadeOut_8c010bae(0);
-            SndStartAdxFadeOut_8c010bae(1);
-            RenderStartFadeOut_8c022b60(0x1e);
+        } else {
+            break;
         }
+
+        SndStartAdxFadeOut_8c010bae(0);
+        SndStartAdxFadeOut_8c010bae(1);
+        RenderStartFadeOut_8c022b60(0x1e);
         break;
 
     case DEMO_END_SKIPPED:
