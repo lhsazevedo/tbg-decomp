@@ -544,14 +544,13 @@ STATIC void audioTask_8c01ab08(Task *task)
     float x;
 
     switch (var_menuState_8c1bc7a8.state_0x18) {
-        case OPTION_STATE_FADE_IN: {
+        case OPTION_STATE_FADE_IN:
             if (var_isFading_8c226568 == 0) {
                 CHANGE_STATE(OPTION_STATE_NAVIGATE);
             }
             break;
-        }
 
-        case OPTION_STATE_NAVIGATE: {
+        case OPTION_STATE_NAVIGATE:
             if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 if (var_menuState_8c1bc7a8.selected_0x38 < 7) {
                     CHANGE_STATE(var_menuState_8c1bc7a8.selected_0x38 + 2);
@@ -583,38 +582,33 @@ STATIC void audioTask_8c01ab08(Task *task)
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             }
             break;
-        }
 
-        case 2: {   /* SOUND mode */
+        case 2: /* SOUND mode */
             audioEditValue_8c01a8b6(&var_soundMode_8c226070, 2);
             break;
-        }
 
-        case 3: {   /* MUSIC volume */
+        case 3: /* MUSIC volume */
             audioEditValue_8c01a8b6(&var_progress_8c1ba1cc.musicVolume_0xd4, 10);
             if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 SndSetAdxVol_8c010972(var_progress_8c1ba1cc.musicVolume_0xd4, 0);
             }
             break;
-        }
 
-        case 4: {   /* SFX volume */
+        case 4: /* SFX volume */
             audioEditValue_8c01a8b6(&var_progress_8c1ba1cc.sfxVolume_0xd5, 10);
             if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 SndSetMidiVol_8c0109f4(var_progress_8c1ba1cc.sfxVolume_0xd5);
             }
             break;
-        }
 
-        case 5: {   /* VOICE volume */
+        case 5: /* VOICE volume */
             audioEditValue_8c01a8b6(&var_progress_8c1ba1cc.voiceVolume_0xd6, 10);
             if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 SndSetAdxVol_8c010972(var_progress_8c1ba1cc.voiceVolume_0xd6, 1);
             }
             break;
-        }
 
-        case 6: {   /* MUSIC test */
+        case 6: /* MUSIC test */
             if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 SndPlayBgm_8c0107ac(soundTestFieldRead_8c01a904(var_musicTestDigits_8c226078, 2));
             } else {
@@ -623,9 +617,8 @@ STATIC void audioTask_8c01ab08(Task *task)
             SpriteDraw_8c014f54(436.0f - (float)var_menuState_8c1bc7a8.cursorCol_0x3c * 26.0f, 220.0f,
                                    -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x70);
             break;
-        }
 
-        case 7: {   /* SFX test */
+        case 7: /* SFX test */
             if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 SndPlaySfx_8c0106d2(soundTestFieldRead_8c01a904(var_sfxTestDigits_8c226080, 2));
             } else {
@@ -634,9 +627,8 @@ STATIC void audioTask_8c01ab08(Task *task)
             SpriteDraw_8c014f54(436.0f - (float)var_menuState_8c1bc7a8.cursorCol_0x3c * 26.0f, 256.0f,
                                    -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x70);
             break;
-        }
 
-        case 8: {   /* VOICE test */
+        case 8: /* VOICE test */
             if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 SndPlayVoice_8c010720(soundTestFieldRead_8c01a904(var_voiceTestDigits_8c226088, 4));
             } else {
@@ -645,15 +637,13 @@ STATIC void audioTask_8c01ab08(Task *task)
             SpriteDraw_8c014f54(436.0f - (float)var_menuState_8c1bc7a8.cursorCol_0x3c * 26.0f, 292.0f,
                                    -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x70);
             break;
-        }
 
-        case AUDIO_FADE_OUT: {
+        case AUDIO_FADE_OUT:
             if (var_isFading_8c226568 == 0) {
                 OptionEnter_8c01b122(task, 2);
                 return;
             }
             break;
-        }
     }
 
     for (i = 0; i < 7; i++) {
