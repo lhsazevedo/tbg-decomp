@@ -920,7 +920,6 @@ STATIC void runPhaseTask_8c02c072() {
             break;
         case 2:
             adjustPoints_8c02b464(0x1a, -20); /* -> INSTR_MISSED_STOP */
-            break;
         }
 
         var_runState_8c2285c4.runPhase_0x00 = 4;
