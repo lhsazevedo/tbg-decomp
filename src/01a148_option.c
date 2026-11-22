@@ -308,47 +308,56 @@ STATIC void keyConfigTask_8c01a50c(Task *task)
         }
 
         case 2: {
-            if (!keyConfigEditExit_8c01a4b4()) {
-                if (var_progress_8c1ba1cc.driveMode_0xc5 == 0) {
-                    switch (var_activeCtrlType_8c157a70) {
-                        case BT_CONTROLLER:
-                            cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigManual_0xcc, 3);
-                            break;
-                        case BT_RACING:
-                            cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigWheelManual_0xce, 2);
-                            break;
-                    }
-                } else {
-                    switch (var_activeCtrlType_8c157a70) {
-                        case BT_CONTROLLER:
-                            cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigAuto_0xcd, 3);
-                            break;
-                        case BT_RACING:
-                            cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigWheelAuto_0xcf, 3);
-                            break;
-                    }
+            if (keyConfigEditExit_8c01a4b4()) {
+                break;
+            }
+
+            if (var_progress_8c1ba1cc.driveMode_0xc5 == 0) {
+                switch (var_activeCtrlType_8c157a70) {
+                    case BT_CONTROLLER:
+                        cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigManual_0xcc, 3);
+                        break;
+                    case BT_RACING:
+                        cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigWheelManual_0xce, 2);
+                        break;
+                }
+            } else {
+                switch (var_activeCtrlType_8c157a70) {
+                    case BT_CONTROLLER:
+                        cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigAuto_0xcd, 3);
+                        break;
+                    case BT_RACING:
+                        cycleValue_8c01a3da(&var_progress_8c1ba1cc.btnConfigWheelAuto_0xcf, 3);
+                        break;
                 }
             }
+
             break;
         }
 
         case 3: {
-            if (!keyConfigEditExit_8c01a4b4()) {
-                var_progress_8c1ba1cc.accelSensitivity_0xd0 = var_peripherals_8c1ba35c.r;
-                if (var_progress_8c1ba1cc.accelSensitivity_0xd0 > 0x80) {
-                    var_progress_8c1ba1cc.accelSensitivity_0xd0 = 0x80;
-                }
+            if (keyConfigEditExit_8c01a4b4()) {
+                break;
             }
+
+            var_progress_8c1ba1cc.accelSensitivity_0xd0 = var_peripherals_8c1ba35c.r;
+            if (var_progress_8c1ba1cc.accelSensitivity_0xd0 > 0x80) {
+                var_progress_8c1ba1cc.accelSensitivity_0xd0 = 0x80;
+            }
+
             break;
         }
 
         case 4: {
-            if (!keyConfigEditExit_8c01a4b4()) {
-                var_progress_8c1ba1cc.brakeSensitivity_0xd1 = var_peripherals_8c1ba35c.l;
-                if (var_progress_8c1ba1cc.brakeSensitivity_0xd1 > 0x80) {
-                    var_progress_8c1ba1cc.brakeSensitivity_0xd1 = 0x80;
-                }
+            if (keyConfigEditExit_8c01a4b4()) {
+                break;
             }
+
+            var_progress_8c1ba1cc.brakeSensitivity_0xd1 = var_peripherals_8c1ba35c.l;
+            if (var_progress_8c1ba1cc.brakeSensitivity_0xd1 > 0x80) {
+                var_progress_8c1ba1cc.brakeSensitivity_0xd1 = 0x80;
+            }
+
             break;
         }
 
