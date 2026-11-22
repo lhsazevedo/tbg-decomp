@@ -82,6 +82,8 @@ STATIC void drawPrompt_8c01d864(void)
 
 STATIC void resultsTask_8c01d8e0(void)
 {
+    int vmuStatus;
+
     switch (var_menuState_8c1bc7a8.state_0x18) {
     case 0:
         if (var_selectedVm_8c1ba34c != -1) {
@@ -96,10 +98,11 @@ STATIC void resultsTask_8c01d8e0(void)
             SndMidiResetFxAndPlay_8c010846(0, var_runSucceeded_8c1bb8dc != 0 ? 5 : 6);
             RenderStartFadeIn_8c022a9c(10);
             return;
+        } else {
+            /* A failed run has no score: straight into the save flow. */
+            var_isFading_8c226568 = 0;
+            var_menuState_8c1bc7a8.selected_0x38 = 0;
         }
-        /* A failed run has no score: straight into the save flow. */
-        var_isFading_8c226568 = 0;
-        var_menuState_8c1bc7a8.selected_0x38 = 0;
         goto saveFlow;
 
     case 1:
@@ -150,7 +153,7 @@ STATIC void resultsTask_8c01d8e0(void)
             /* fallthrough */
         case 1:
             drawScoreDigits_8c01d7fc(96.0f, var_scoreFinishBonus_8c2263ec);
-            break;
+            /* fallthrough */
         case 0:
             break;
         }
@@ -175,15 +178,13 @@ STATIC void resultsTask_8c01d8e0(void)
         drawScoreDigits_8c01d7fc(164.0f, var_scoreDriverPointsBonus_8c2263f4);
         drawScoreDigits_8c01d7fc(130.0f, var_scoreFirstRunBonus_8c2263f0);
         drawScoreDigits_8c01d7fc(96.0f, var_scoreFinishBonus_8c2263ec);
-        if (var_award_8c1bb8f8 != 0) {
+        if (var_award_8c1bb8f8) {
             SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0x1f - var_award_8c1bb8f8);
         }
         SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0x1b);
         break;
 
-    case 4: {
-        int vmuStatus;
-
+    case 4:
     saveFlow:
         VmSelectUpdateStatus_8c01967c(var_selectedVm_8c1ba34c, init_saveNames_8c044d50[var_saveSlot_8c1ba350], 3);
         vmuStatus = var_vmuStatus_8c226048[var_selectedVm_8c1ba34c];
@@ -222,11 +223,8 @@ STATIC void resultsTask_8c01d8e0(void)
         }
         RenderStartFadeIn_8c022a9c(10);
         return;
-    }
 
-    case 5: {
-        int vmuStatus;
-
+    case 5:
         VmSelectUpdateStatus_8c01967c(var_selectedVm_8c1ba34c, init_saveNames_8c044d50[var_saveSlot_8c1ba350], 3);
         vmuStatus = var_vmuStatus_8c226048[var_selectedVm_8c1ba34c];
         if (var_isFading_8c226568 == 0) {
@@ -242,7 +240,6 @@ STATIC void resultsTask_8c01d8e0(void)
             SpriteDraw_8c014f54(0.0f, 0.0f, -4.3f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
         }
         break;
-    }
 
     case 6:
         VmSelectUpdateStatus_8c01967c(var_selectedVm_8c1ba34c, init_saveNames_8c044d50[var_saveSlot_8c1ba350], 3);
