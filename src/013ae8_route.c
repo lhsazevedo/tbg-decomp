@@ -44,18 +44,6 @@ char *DEBUG_segmentReloadStateNames[] = {
 };
 #endif
 
-#define CHANGE_LOAD_STATE(task, x) \
-    do { \
-        (task)->stage_0x08 = x; \
-        LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[x])); \
-    } while (0)
-
-#define CHANGE_SEGMENT_RELOAD_STATE(task, x) \
-    do { \
-        (task)->stage_0x08 = x; \
-        LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[x])); \
-    } while (0)
-
 /* ====================
  * Type Declarations
  * ====================
@@ -554,7 +542,7 @@ void RouteInstallLoad_8c0144fc(void)
     var_loadScreenActive_8c157a6c = 1;
 
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, (void *) routeLoadTask_8c014338, (Task **) &task, &state, 0);
-    CHANGE_LOAD_STATE(task, ROUTE_LOAD_STATE_INIT);
+    task->stage_0x08 = ROUTE_LOAD_STATE_INIT;
     task->frame_0x0c = 0;
 
     njGarbageTexture(var_tex_8c157af8, 0xc00);
@@ -623,7 +611,7 @@ void RouteInstallSegmentReload_8c01468e(void)
 
     var_loadScreenActive_8c157a6c = 1;
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, (void *) segmentReloadTask_8c014550, (Task **) &task, &state, 0);
-    CHANGE_SEGMENT_RELOAD_STATE(task, SEGMENT_RELOAD_STATE_POST_LOAD);
+    task->stage_0x08 = SEGMENT_RELOAD_STATE_POST_LOAD;
     task->frame_0x0c = 0;
     freeSegmentAssets_8c013f22();
 
