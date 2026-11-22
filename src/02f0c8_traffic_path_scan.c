@@ -255,25 +255,24 @@ Sint32 TrafficPathScanJunctionOccupied_8c02f28a(Sint32 signalId)
 
     if (var_occupiedGroup_8c228b44 == (Sint32 *)-1) {
         for (t = var_tasks_8c1bac28; t->action != NULL; t++) {
-            if (t->action == (TaskAction)-1) {
-                continue;
-            }
-            entry = t->state;
-            if (entry->atGroundJunction_0x50c != 0) {
-                scan = var_signalGroups_8c228b40;
-                prefetch(scan);
-                group = scan;
-                waitId = entry->signalWaitId_0x450;
-                while (waitId != (Uint32)*scan) {
-                    if (*scan == -1) {
-                        scan++;
-                        group = scan;
-                    } else {
-                        scan++;
+            if (t->action != (TaskAction)-1) {
+                entry = t->state;
+                if (entry->atGroundJunction_0x50c != 0) {
+                    scan = var_signalGroups_8c228b40;
+                    prefetch(scan);
+                    group = scan;
+                    waitId = entry->signalWaitId_0x450;
+                    while (waitId != (Uint32)*scan) {
+                        if (*scan == -1) {
+                            scan++;
+                            group = scan;
+                        } else {
+                            scan++;
+                        }
                     }
+                    var_occupiedGroup_8c228b44 = group;
+                    goto found;
                 }
-                var_occupiedGroup_8c228b44 = group;
-                goto found;
             }
         }
         return 0;
