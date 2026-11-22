@@ -212,12 +212,14 @@ return [
             ],
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/019e98_main_menu/8c019e98_mainMenuTask.php",
                 "tests/019e98_main_menu/8c01a09a_MainMenuEnter.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/019e98_main_menu.obj",
                 "build/output_test/src/019e98_main_menu.obj",
             ]
         ],
@@ -935,12 +937,14 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/0281ac_signal_draw/8c0281ac_SignalDrawHead.php",
                 "tests/0281ac_signal_draw/8c028206_SignalDrawAttachment.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/0281ac_signal_draw.obj",
                 "build/output_test/src/0281ac_signal_draw.obj",
             ]
         ],
