@@ -107,17 +107,17 @@ return new class extends TestCase {
 
     private function installedTaskOffset(): int
     {
-        return str_contains($this->objectFile, '/asm/') ? 0xffffe0 : 0xffffe4;
+        return 0xffffe0;
     }
 
     private function installedStateOffset(): int
     {
-        return str_contains($this->objectFile, '/asm/') ? 0xffffe8 : 0xffffec;
+        return 0xffffe8;
     }
 
     private function destOffset(): int
     {
-        return str_contains($this->objectFile, '/asm/') ? 0xffffe4 : 0xffffe8;
+        return 0xffffe4;
     }
 
     private function resolveSymbols(): void

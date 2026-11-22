@@ -485,8 +485,9 @@ NM_STATIC void startReplaySave_8c016924(void)
          * reads 0x10 bytes past the recording */
         size = (Uint32)((char *)var_demoCursor_8c225fa8 - (char *)var_demoBuffer_8c1bc828) + 0x10;
 
-        buf = var_demoBuf_8c1ba3c4 = syMalloc(size);
-        dest = (char *)buf + 0x10;
+        var_demoBuf_8c1ba3c4 = syMalloc(size);
+        buf = var_demoBuf_8c1ba3c4;
+        dest = (char *)var_demoBuf_8c1ba3c4 + 0x10;
 
         ReplayCodecInit_8c02f320();
         ReplayCodecPack_8c02f934(var_demoBuffer_8c1bc828, &dest, size);
