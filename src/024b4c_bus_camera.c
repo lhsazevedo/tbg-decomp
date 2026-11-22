@@ -229,6 +229,12 @@ void BusCameraApplyMode_8c024f32(void)
     switch (var_cameraMode_8c227d9c) {
     case BUS_CAMERA_COCKPIT:
         var_busState_8c1bb9d0.cameraYawEase_0x3c8 = 0;
+        /* The original has dead code here (it still shapes the code); this
+         * statement is a guess. An int 0 would share the store's zero
+         * register and survive as a test. */
+        if ((char)0) {
+            return;
+        }
         return;
     case BUS_CAMERA_FIRST_PERSON:
         return;
