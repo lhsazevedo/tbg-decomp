@@ -34,7 +34,6 @@ void *AttrQueryFindConvexPolygon_8c02e51c(AttrQueryResult *out, float x, float y
 {
     AttrPoly *polys = var_activeAttrGrid_8c228b3c->polys_0x14;
     AttrVertex *verts = var_activeAttrGrid_8c228b3c->verts_0x18;
-    AttrCell *cell;
     int *slot;
     int *ids;
     int cx, cz;
@@ -46,8 +45,9 @@ void *AttrQueryFindConvexPolygon_8c02e51c(AttrQueryResult *out, float x, float y
         slot = out->slot;
         ids = out->vertexIds;
 
-        dx = verts[ids[n - 1]].x - x;
-        dz = verts[ids[n - 1]].z - z;
+        i = ids[n - 1];
+        dx = verts[i].x - x;
+        dz = verts[i].z - z;
 
         for (j = 0; j < n; j++, ids++) {
             pdx = dx;
@@ -55,7 +55,9 @@ void *AttrQueryFindConvexPolygon_8c02e51c(AttrQueryResult *out, float x, float y
             dx = verts[*ids].x - x;
             dz = verts[*ids].z - z;
 
-            if (0.0f > pdx * dz - pdz * dx) {
+            pdz *= dx;
+            pdx *= dz;
+            if (0.0f > pdx - pdz) {
                 break;
             }
         }
@@ -75,10 +77,9 @@ void *AttrQueryFindConvexPolygon_8c02e51c(AttrQueryResult *out, float x, float y
         cz = var_activeAttrGrid_8c228b3c->cellsZ_0x04 - 1;
     }
 
-    cell = &var_activeAttrGrid_8c228b3c->cells_0x10[cz * var_activeAttrGrid_8c228b3c->cellsX_0x00 + cx];
-
-    count = cell->count_0x00;
-    slot = cell->polyIds_0x04;
+    cx += cz * var_activeAttrGrid_8c228b3c->cellsX_0x00;
+    slot = var_activeAttrGrid_8c228b3c->cells_0x10[cx].polyIds_0x04;
+    count = var_activeAttrGrid_8c228b3c->cells_0x10[cx].count_0x00;
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
             ids = polys[*slot].vertexIds_0x04;
@@ -97,7 +98,9 @@ void *AttrQueryFindConvexPolygon_8c02e51c(AttrQueryResult *out, float x, float y
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                if (0.0f > pdx * dz - pdz * dx) {
+                pdz *= dx;
+                pdx *= dz;
+                if (0.0f > pdx - pdz) {
                     break;
                 }
             }
