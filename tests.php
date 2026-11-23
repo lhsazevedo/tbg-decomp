@@ -901,6 +901,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/024b4c_bus_camera/8c024b4c_BusCameraSaveState.php",
                 "tests/024b4c_bus_camera/8c024b86_BusCameraRestoreState.php",
@@ -911,7 +914,6 @@ return [
                 "tests/024b4c_bus_camera/8c025604_BusCameraUpdateMirror.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/024b4c_bus_camera.obj",
                 "build/output_test/src/024b4c_bus_camera.obj",
             ]
         ],
