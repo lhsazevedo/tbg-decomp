@@ -197,7 +197,11 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
     if (atCueSegment != 0) {
         switch (var_driveCueState_8c2264b8.segmentChimeLatch_0x14) {
         case 0:
-            sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, (AsqGetRandomB_8c0121a8() & 1) ? 0x11 : 0x12, 0);
+            if (AsqGetRandomB_8c0121a8() & 1) {
+                sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x11, 0);
+            } else {
+                sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x12, 0);
+            }
             var_driveCueState_8c2264b8.segmentChimeLatch_0x14 = 1;
             break;
         case 1:
