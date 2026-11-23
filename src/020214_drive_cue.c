@@ -105,8 +105,8 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
     }
 
     case 1: {
-        Uint32 local0;
         int local1;
+        Uint32 local0;
 
         if (++var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 > 60) {
             if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE) {
