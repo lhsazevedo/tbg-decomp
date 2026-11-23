@@ -678,13 +678,13 @@ STATIC void pedestrianTask_8c028e00(Task *task, PedestrianState *ped)
                 pos.y = ped->sprite_0x00.p.z;
                 if (ped->nReverse_0x40 == 0) {
                     if (IntersectSegments_8c0206f0(&var_busAxisA_8c228268, &var_busAxisB_8c228270, &pos,
-                            (NJS_POINT2 *)(entry[1] + 4), &var_crossingIntersectPoint_8c1bc458)) {
+                            (NJS_POINT2 *)(entry[1] + 4), (NJS_POINT2 *)&var_crossingIntersectPoint_8c1bc458)) {
                         shouldMove = FALSE;
                     }
                     break;
                 } else {
                     if (IntersectSegments_8c0206f0(&var_busAxisA_8c228268, &var_busAxisB_8c228270, &pos,
-                            (NJS_POINT2 *)(*entry + 4), &var_crossingIntersectPoint_8c1bc458)) {
+                            (NJS_POINT2 *)(*entry + 4), (NJS_POINT2 *)&var_crossingIntersectPoint_8c1bc458)) {
                         shouldMove = FALSE;
                     }
                     break;
@@ -968,7 +968,7 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
                     next = node + 1;
                     if (IntersectSegments_8c0206f0(&var_busAxisA_8c228268, &var_busAxisB_8c228270,
                             (NJS_POINT2 *)&node->flBaseX_0x04, (NJS_POINT2 *)&next->flBaseX_0x04,
-                            &var_crossingIntersectPoint_8c1bc458)) {
+                            (NJS_POINT2 *)&var_crossingIntersectPoint_8c1bc458)) {
                         *var_blockedCrosswalksEnd_8c228244++ = (int)node;
                         *var_blockedCrosswalksEnd_8c228244++ = (int)next;
                     }

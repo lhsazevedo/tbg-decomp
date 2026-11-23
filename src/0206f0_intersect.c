@@ -9,7 +9,7 @@
  * ====================
  */
 
-int IntersectSegments_8c0206f0(NJS_POINT2 *a0, NJS_POINT2 *a1, NJS_POINT2 *b0, NJS_POINT2 *b1, float *out)
+int IntersectSegments_8c0206f0(NJS_POINT2 *a0, NJS_POINT2 *a1, NJS_POINT2 *b0, NJS_POINT2 *b1, NJS_POINT2 *out)
 {
     float dxa, dxb;
     float ma, ba, mb, bb;
@@ -30,8 +30,8 @@ int IntersectSegments_8c0206f0(NJS_POINT2 *a0, NJS_POINT2 *a1, NJS_POINT2 *b0, N
             }
             x = (ba - bb) / denom;
 
-            /* Original bug: stale out[0], not x. */
-            y = out[0] * ma + ba;
+            /* Original bug: stale out->x, not x. */
+            y = out->x * ma + ba;
         } else {
             /* segment b is vertical */
             x = b0->x;
@@ -65,7 +65,7 @@ int IntersectSegments_8c0206f0(NJS_POINT2 *a0, NJS_POINT2 *a1, NJS_POINT2 *b0, N
         if (b1->x > x) return 0;
     }
 
-    out[0] = x;
-    out[1] = y;
+    out->x = x;
+    out->y = y;
     return 1;
 }

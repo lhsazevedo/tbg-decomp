@@ -289,7 +289,7 @@ void BusDriveFindLaneTarget_8c023e7e(void)
                 /* The hit lands in cand, which is then dropped. */
                 if (IntersectSegments_8c0206f0((NJS_POINT2 *)&var_crossingIntersectPoint_8c1bc458, (NJS_POINT2 *)&cand,
                                                (NJS_POINT2 *)&prev->x_0x04, (NJS_POINT2 *)&seg->x_0x04,
-                                               (float *)&cand)) {
+                                               (NJS_POINT2 *)&cand)) {
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
                     var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
                     return;
