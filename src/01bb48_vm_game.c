@@ -535,16 +535,15 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                         );
                     } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
                         for (i = 4; i < 8; i++) {
-                            if (var_vmuStatus_8c226048[i] == VMU_STATUS_NOT_CONNECTED)
-                                continue;
-
-                            slot += 4;
-                            while (
-                                var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
-                            ) {
-                                if (++slot > 7) slot = 4;
+                            if (var_vmuStatus_8c226048[i] != VMU_STATUS_NOT_CONNECTED) {
+                                slot += 4;
+                                while (
+                                    var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
+                                ) {
+                                    if (++slot > 7) slot = 4;
+                                }
+                                break;
                             }
-                            break;
                         }
                     }
                 }
@@ -564,16 +563,15 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                         );
                     } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
                         for (i = 0; i < 4; i++) {
-                            if (var_vmuStatus_8c226048[i] == VMU_STATUS_NOT_CONNECTED)
-                                continue;
-
-                            slot -= 4;
-                            while (
-                                var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
-                            ) {
-                                if (--slot < 0) slot = 3;
+                            if (var_vmuStatus_8c226048[i] != VMU_STATUS_NOT_CONNECTED) {
+                                slot -= 4;
+                                while (
+                                    var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED
+                                ) {
+                                    if (--slot < 0) slot = 3;
+                                }
+                                break;
                             }
-                            break;
                         }
                     }
                 }
