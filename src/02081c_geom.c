@@ -29,13 +29,13 @@ Bool GeomQuadOverlap_8c020842(NJS_POINT3 *a, NJS_POINT3 *b)
         return FALSE;
     }
 
-    for (i = 0, pa = a; i < 4; i++, pa++) {
+    for (pa = a, i = 0; i < 4; i++, pa++) {
         x = pa->x;
         z = pa->z;
         dx = b[3].x - x;
         dz = b[3].z - z;
 
-        for (j = 0, pb = b; j < 4; j++, pb++) {
+        for (pb = b, j = 0; j < 4; j++, pb++) {
             prevDx = dx;
             prevDz = dz;
             dx = pb->x - x;
@@ -54,13 +54,13 @@ Bool GeomQuadOverlap_8c020842(NJS_POINT3 *a, NJS_POINT3 *b)
         }
     }
 
-    for (i = 0, pa = b; i < 4; i++, pa++) {
+    for (pa = b, i = 0; i < 4; i++, pa++) {
         x = pa->x;
         z = pa->z;
         dx = a[3].x - x;
         dz = a[3].z - z;
 
-        for (j = 0, pb = a; j < 4; j++, pb++) {
+        for (pb = a, j = 0; j < 4; j++, pb++) {
             prevDx = dx;
             prevDz = dz;
             dx = pb->x - x;
