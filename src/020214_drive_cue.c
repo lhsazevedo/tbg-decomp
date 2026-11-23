@@ -108,49 +108,47 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
         Uint32 local0;
         int local1;
 
-        if (++var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 <= 60) {
-            break;
-        }
-
-        if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE) {
-            local0 = 0;
-        } else {
-            switch (var_practiceLesson_8c22640c) {
-            case 8:
-                local0 = 6;
-                break;
-            case 9:
-                local0 = 10;
-                break;
-            default:
+        if (++var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 > 60) {
+            if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE) {
                 local0 = 0;
+            } else {
+                switch (var_practiceLesson_8c22640c) {
+                case 8:
+                    local0 = 6;
+                    break;
+                case 9:
+                    local0 = 10;
+                    break;
+                default:
+                    local0 = 0;
+                    break;
+                }
+            }
+
+            switch (var_route_8c18ad1c) {
+            case ROUTE_WANGAN:
+                local1 = var_prevStopSegment_8c22870c + 0x3f;
+                break;
+            case ROUTE_SHINJUKU:
+                local1 = var_prevStopSegment_8c22870c + 0x28;
+                break;
+            case ROUTE_OME:
+                local1 = var_prevStopSegment_8c22870c + 0x11;
                 break;
             }
-        }
 
-        switch (var_route_8c18ad1c) {
-        case ROUTE_WANGAN:
-            local1 = var_prevStopSegment_8c22870c + 0x3f;
-            break;
-        case ROUTE_SHINJUKU:
-            local1 = var_prevStopSegment_8c22870c + 0x28;
-            break;
-        case ROUTE_OME:
-            local1 = var_prevStopSegment_8c22870c + 0x11;
-            break;
-        }
+            SndPlayAdx_8c010cd6(1, local0 + local1);
 
-        SndPlayAdx_8c010cd6(1, local0 + local1);
-
-        if (var_prevStopSegment_8c22870c == var_nextStopSegment_8c228710) {
-            var_driveCueState_8c2264b8.stopAnnounceState_0x08 = 2;
-            if (var_runState_8c2285c4.stopPhase_0x20 != 0) {
-                var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 = AsqGetRandomInRangeB_8c0121be(60) + 120;
+            if (var_prevStopSegment_8c22870c == var_nextStopSegment_8c228710) {
+                var_driveCueState_8c2264b8.stopAnnounceState_0x08 = 2;
+                if (var_runState_8c2285c4.stopPhase_0x20 != 0) {
+                    var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 = AsqGetRandomInRangeB_8c0121be(60) + 120;
+                } else {
+                    var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 = 30;
+                }
             } else {
-                var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 = 30;
+                var_driveCueState_8c2264b8.stopAnnounceState_0x08 = 3;
             }
-        } else {
-            var_driveCueState_8c2264b8.stopAnnounceState_0x08 = 3;
         }
         break;
     }
