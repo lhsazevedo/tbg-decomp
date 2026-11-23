@@ -175,15 +175,13 @@ void RouteClearModelSlots_8c013bbc(ModelSlot *slots, int count)
 /* models: -1-terminated slot indices. */
 STATIC void syncRouteModelAssets_8c013c34(Sint8 *models)
 {
-    ModelSlot *slot;
-    char **names;
-    int i;
+    Sint32 i;
 
     LOG_DEBUG(("[ROUTE] reconciling route-model assets (models=%p)\n", models))
 
-    for (slot = var_routeModelSlots_8c1bbddc; slot < &var_routeModelSlots_8c1bbddc[0x20]; slot++) {
-        slot->requested_0x00 = 0;
-        slot->needsLoad_0x04 = 0;
+    for (i = 0; i < 0x20; i++) {
+        var_routeModelSlots_8c1bbddc[i].requested_0x00 = 0;
+        var_routeModelSlots_8c1bbddc[i].needsLoad_0x04 = 0;
     }
 
     while ((i = *models) != -1) {
@@ -196,18 +194,19 @@ STATIC void syncRouteModelAssets_8c013c34(Sint8 *models)
 
     for (i = 0; i < 0x20; i++) {
         if (var_routeModelSlots_8c1bbddc[i].needsLoad_0x04 != 0) {
-            if (var_timeOfDay_8c18ad20 == TIME_OF_DAY_NIGHT) {
-                AsqRequestNj_8c011492(var_commonDir_8c18ad6c, init_routeModelFilesNight_8c043ecc[i * 2], 0, &var_routeModelSlots_8c1bbddc[i].nj_0x0c);
-                names = init_routeModelFilesNight_8c043ecc;
-            } else {
+            if (var_timeOfDay_8c18ad20 != TIME_OF_DAY_NIGHT) {
                 AsqRequestNj_8c011492(var_commonDir_8c18ad6c, init_routeModelFilesDay_8c043dc4[i * 2], 0, &var_routeModelSlots_8c1bbddc[i].nj_0x0c);
-                names = init_routeModelFilesDay_8c043dc4;
+                AsqRequestPvm_8c011ac0(var_commonDir_8c18ad6c, init_routeModelFilesDay_8c043dc4[i * 2 + 1], &var_routeModelSlots_8c1bbddc[i].texlist_0x08, 0x60, 0);
+            } else {
+                AsqRequestNj_8c011492(var_commonDir_8c18ad6c, init_routeModelFilesNight_8c043ecc[i * 2], 0, &var_routeModelSlots_8c1bbddc[i].nj_0x0c);
+                AsqRequestPvm_8c011ac0(var_commonDir_8c18ad6c, init_routeModelFilesNight_8c043ecc[i * 2 + 1], &var_routeModelSlots_8c1bbddc[i].texlist_0x08, 0x60, 0);
             }
-            AsqRequestPvm_8c011ac0(var_commonDir_8c18ad6c, names[i * 2 + 1], &var_routeModelSlots_8c1bbddc[i].texlist_0x08, 0x60, 0);
-        } else if (var_routeModelSlots_8c1bbddc[i].requested_0x00 == 0 && var_routeModelSlots_8c1bbddc[i].texlist_0x08 != (NJS_TEXLIST *) -1) {
-            AsqReleaseAndFreeTexlist_8c011e3c(var_routeModelSlots_8c1bbddc[i].texlist_0x08);
-            syFree(var_routeModelSlots_8c1bbddc[i].nj_0x0c);
-            var_routeModelSlots_8c1bbddc[i].texlist_0x08 = (NJS_TEXLIST *) -1;
+        } else if (var_routeModelSlots_8c1bbddc[i].requested_0x00 == 0) {
+            if (var_routeModelSlots_8c1bbddc[i].texlist_0x08 != (NJS_TEXLIST *) -1) {
+                AsqReleaseAndFreeTexlist_8c011e3c(var_routeModelSlots_8c1bbddc[i].texlist_0x08);
+                syFree(var_routeModelSlots_8c1bbddc[i].nj_0x0c);
+                var_routeModelSlots_8c1bbddc[i].texlist_0x08 = (NJS_TEXLIST *) -1;
+            }
         }
     }
 }
