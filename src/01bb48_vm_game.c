@@ -884,27 +884,28 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
     }
 
     case STATE_RETURN_FADE_OUT: {
-        if (var_isFading_8c226568 != 0)
-            break;
-
-        var_menuState_8c1bc7a8.state_0x18 = STATE_MENU_FADE_IN;
-        var_menuState_8c1bc7a8.selected_0x38 = var_menuState_8c1bc7a8.subState_0x1c;
-        MessageBoxSetText_8c02aefc("");
-        RenderStartFadeIn_8c022a9c(10);
-        return;
+        if (!var_isFading_8c226568) {
+            var_menuState_8c1bc7a8.state_0x18 = STATE_MENU_FADE_IN;
+            var_menuState_8c1bc7a8.selected_0x38 = var_menuState_8c1bc7a8.subState_0x1c;
+            MessageBoxSetText_8c02aefc("");
+            RenderStartFadeIn_8c022a9c(10);
+            return;
+        }
+        break;
     }
 
     case STATE_EXIT: {
-        if (var_isFading_8c226568 != 0)
-            break;
-        if (var_vmMountBusy_8c22606c != 0)
-            return;
+        if (!var_isFading_8c226568) {
+            if (var_vmMountBusy_8c22606c != 0)
+                return;
 
-        CourseMenuFreeResourceGroup_8c0185c4(&var_resourceGroup_8c2263a8);
-        syFree(var_vmGameBuf_8c1bc454);
-        var_vmGameBuf_8c1bc454 = (void *)0xffffffff;
-        MainMenuEnter_8c01a09a(task, 3);
-        return;
+            CourseMenuFreeResourceGroup_8c0185c4(&var_resourceGroup_8c2263a8);
+            syFree(var_vmGameBuf_8c1bc454);
+            var_vmGameBuf_8c1bc454 = (void *)0xffffffff;
+            MainMenuEnter_8c01a09a(task, 3);
+            return;
+        }
+        break;
     }
 
     }
