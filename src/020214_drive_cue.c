@@ -163,9 +163,11 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
 
     case 3:
         /* Re-arms once the next stop is targeted. */
-        if (var_driveCueState_8c2264b8.announceRequested_0x0c == 0) {
-            var_driveCueState_8c2264b8.stopAnnounceState_0x08 = 0;
+        if (var_driveCueState_8c2264b8.announceRequested_0x0c) {
+            break;
         }
+
+        var_driveCueState_8c2264b8.stopAnnounceState_0x08 = 0;
         break;
 
     default:
