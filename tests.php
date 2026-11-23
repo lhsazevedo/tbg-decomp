@@ -421,6 +421,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/01a148_option/8c01a148_settingTask.php",
                 "tests/01a148_option/8c01a3c0_enterSetting.php",
@@ -439,7 +442,6 @@ return [
                 "tests/01a148_option/8c01b122_OptionEnter.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/01a148_option.obj",
                 "build/output_test/src/01a148_option.obj",
             ]
         ],
