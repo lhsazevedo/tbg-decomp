@@ -730,15 +730,16 @@ STATIC void menuTask_8c01ccec(Task *task, void *state)
             break;
 
         case STATE_EXIT_TO_COURSE_MENU:
-            if (var_isFading_8c226568 != 0)
-                break;
-            /* (0, 1) is the course menu's PROFILE FILE button. */
-            var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
-            var_menuState_8c1bc7a8.cursorRow_0x40 = 1;
-            var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x = 0.0f;
-            ReplayMenuFreeSessionAssets_8c016182();
-            CourseMenuReturn_8c017ef2();
-            return;
+            if (!var_isFading_8c226568) {
+                /* (0, 1) is the course menu's PROFILE FILE button. */
+                var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
+                var_menuState_8c1bc7a8.cursorRow_0x40 = 1;
+                var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x = 0.0f;
+                ReplayMenuFreeSessionAssets_8c016182();
+                CourseMenuReturn_8c017ef2();
+                return;
+            }
+            break;
 
         default:
             break;
