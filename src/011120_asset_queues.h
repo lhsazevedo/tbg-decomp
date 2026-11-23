@@ -13,11 +13,6 @@
  * =================
  */
 
-typedef struct {
-    char *njFilename;
-    char *pvmFilename;
-} ModelFiles;
-
 // SHC doesn't like "Model"
 typedef struct {
     NJS_TEXLIST *texlist;
@@ -77,7 +72,7 @@ void AsqFreeQueues_8c011f7e();
 
 void AsqProcessQueues_8c011fe0(void *tickCallback, void *afterDatCallback, void *afterNjCallback, void *afterPvmCallback, void *afterTexlistCallback);
 
-LoadedModel* AsqRequestModels_8c012030(char *basedir, ModelFiles *pairs, int texlistCount);
+LoadedModel* AsqRequestModels_8c012030(char *basedir, char **pairs, int texlistCount);
 
 void AsqFreeModels_8c0120fe(LoadedModel **pairsPtr);
 

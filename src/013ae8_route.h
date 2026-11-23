@@ -3,7 +3,7 @@
 #define _013AE8_ROUTE_H
 
 #include <shinobi.h>
-#include "011120_asset_queues.h" /* ModelFiles */
+#include "011120_asset_queues.h"
 #include "014a9c_tasks.h"
 #include "02171c_tile_stream.h" /* TileIndex */
 
@@ -141,7 +141,7 @@ typedef struct {
     void *sceneObjectList_0x1c;
     char **datFilenames_0x20;
     ViewParams *viewParams_0x24;
-    ModelFiles *modelFiles_0x28;
+    char **modelFiles_0x28;
 } CourseSegment;
 
 typedef struct {

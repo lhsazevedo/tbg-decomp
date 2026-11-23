@@ -208,17 +208,17 @@ STATIC IntPtr init_8c03c54c[2] = {
     { /* count */ 4, /* ptr */ init_8c03c4b4 },
     { /* count */ -1, /* ptr */ 0 },
 };
-STATIC ModelFiles init_8c03c55c[2] = {
-    { "od_dome.njd", "od_dome.pvm" },
-    { "", "" },
+STATIC char *init_8c03c55c[4] = {
+    "od_dome.njd", "od_dome.pvm",
+    "", "",
 };
-STATIC ModelFiles init_8c03c56c[2] = {
-    { "oe_dome.njd", "oe_dome.pvm" },
-    { "", "" },
+STATIC char *init_8c03c56c[4] = {
+    "oe_dome.njd", "oe_dome.pvm",
+    "", "",
 };
-STATIC ModelFiles init_8c03c57c[2] = {
-    { "on_dome.njd", "on_dome.pvm" },
-    { "", "" },
+STATIC char *init_8c03c57c[4] = {
+    "on_dome.njd", "on_dome.pvm",
+    "", "",
 };
 
 STATIC CourseSegment init_courseOmeDaySegments[24] = {
@@ -1484,17 +1484,17 @@ STATIC CourseSceneParams init_8c03d958 = {
 STATIC ViewParams init_8c03d9e0 = { 5, -300.0f, 0x80, 0x50, 0x40, 0x00, -200.0f, -300.0f };
 STATIC ViewParams init_8c03d9f4 = { 5, -300.0f, 0x32, 0x50, 0x64, 0x00, -200.0f, -300.0f };
 STATIC ViewParams init_8c03da08 = { 5, -300.0f, 0x00, 0x00, 0x00, 0x00, -200.0f, -300.0f };
-STATIC ModelFiles init_8c03da1c[2] = {
-    { "sd_dome.njd", "sd_dome.pvm" },
-    { "", "" },
+STATIC char *init_8c03da1c[4] = {
+    "sd_dome.njd", "sd_dome.pvm",
+    "", "",
 };
-STATIC ModelFiles init_8c03da2c[2] = {
-    { "se_dome.njd", "se_dome.pvm" },
-    { "", "" },
+STATIC char *init_8c03da2c[4] = {
+    "se_dome.njd", "se_dome.pvm",
+    "", "",
 };
-STATIC ModelFiles init_8c03da3c[2] = {
-    { "sn_dome.njd", "sn_dome.pvm" },
-    { "", "" },
+STATIC char *init_8c03da3c[4] = {
+    "sn_dome.njd", "sn_dome.pvm",
+    "", "",
 };
 STATIC Rec_ssis init_8c03da4c = {
     /* a */ "",
@@ -4921,29 +4921,29 @@ STATIC CourseSceneParams init_8c040db0 = {
     /* dir2_0x68 */ { 0.0f, -1.44f, 0.0f },
     /* rec2_0x74 */ { 0.2f, 0.4f, 0.5f, 0.7f, 0.81f },
 };
-STATIC ModelFiles init_8c040e38[2] = {
-    { "wd_dome_A.njd", "wd_dome_A.pvm" },
-    { "", "" },
+STATIC char *init_8c040e38[4] = {
+    "wd_dome_A.njd", "wd_dome_A.pvm",
+    "", "",
 };
-STATIC ModelFiles init_8c040e48[2] = {
-    { "wd_dome_B.njd", "wd_dome_B.pvm" },
-    { "", "" },
+STATIC char *init_8c040e48[4] = {
+    "wd_dome_B.njd", "wd_dome_B.pvm",
+    "", "",
 };
-STATIC ModelFiles init_8c040e58[2] = {
-    { "we_dome_A.njd", "we_dome_A.pvm" },
-    { "", "" },
+STATIC char *init_8c040e58[4] = {
+    "we_dome_A.njd", "we_dome_A.pvm",
+    "", "",
 };
-STATIC ModelFiles init_8c040e68[2] = {
-    { "we_dome_B.njd", "we_dome_B.pvm" },
-    { "", "" },
+STATIC char *init_8c040e68[4] = {
+    "we_dome_B.njd", "we_dome_B.pvm",
+    "", "",
 };
-STATIC ModelFiles init_8c040e78[2] = {
-    { "wn_dome_A.njd", "wn_dome_A.pvm" },
-    { "", "" },
+STATIC char *init_8c040e78[4] = {
+    "wn_dome_A.njd", "wn_dome_A.pvm",
+    "", "",
 };
-STATIC ModelFiles init_8c040e88[2] = {
-    { "wn_dome_B.njd", "wn_dome_B.pvm" },
-    { "", "" },
+STATIC char *init_8c040e88[4] = {
+    "wn_dome_B.njd", "wn_dome_B.pvm",
+    "", "",
 };
 STATIC Rec_ssii init_8c040e98 = {
     /* a */ "wd_fix_00.njd",
@@ -8300,19 +8300,19 @@ STATIC CourseConfig *init_courseTable_8c043ca4[] = {
  * _l/_s = large/small LOD, _sn = night texture (see
  * init_routeModelFilesNight_8c043ecc). The pvm slot is the shared empty
  * string throughout. */
-STATIC ModelFiles init_trafficModelFiles_8c043d64[] = {
-    { "3s_2do_x.njd", "" },
-    { "3s_4wd_x.njd", "" },
-    { "3s_sed_x.njd", "" },
-    { "3s_tax_x.njd", "" },
-    { "3s_tor_x.njd", "" },
-    { "3s_kto_x.njd", "" },
-    { "3s_dan_x.njd", "" },
-    { "3s_wag_x.njd", "" },
-    { "3s_bus_x.njd", "" },
-    { "3s_pat_x.njd", "" },
-    { "3s_kyu_x.njd", "" },
-    { "", "" },
+STATIC char *init_trafficModelFiles_8c043d64[] = {
+    "3s_2do_x.njd", "",
+    "3s_4wd_x.njd", "",
+    "3s_sed_x.njd", "",
+    "3s_tax_x.njd", "",
+    "3s_tor_x.njd", "",
+    "3s_kto_x.njd", "",
+    "3s_dan_x.njd", "",
+    "3s_wag_x.njd", "",
+    "3s_bus_x.njd", "",
+    "3s_pat_x.njd", "",
+    "3s_kyu_x.njd", "",
+    "", "",
 };
 
 /* One njd/pvm pair per var_routeModelSlots_8c1bbddc slot, interleaved and
@@ -8464,13 +8464,13 @@ STATIC char *init_pedestrianPvmNames_8c043fd8[] = {
 };
 
 /* Traffic signal models. */
-STATIC ModelFiles init_signalModelFiles_8c0440dc[6] = {
-    { "signal00.njd", "signal00.pvm" },
-    { "signal03.njd", "signal03.pvm" },
-    { "signal02.njd", "signal02.pvm" },
-    { "signal01.njd", "signal01.pvm" },
-    { "yaji.njd", "" },
-    { "", "" },
+STATIC char *init_signalModelFiles_8c0440dc[12] = {
+    "signal00.njd", "signal00.pvm",
+    "signal03.njd", "signal03.pvm",
+    "signal02.njd", "signal02.pvm",
+    "signal01.njd", "signal01.pvm",
+    "yaji.njd", "",
+    "", "",
 };
 
 /* Lives in this TU's section D by address. */
