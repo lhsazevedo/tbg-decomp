@@ -165,6 +165,13 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
         SpriteDraw_8c014f54(0.0f, 0.0f, -1.21f, &var_busStopTexlist_8c1bc424, 0x26);
     }
 
+    /* The original has dead code around here calling one function twice
+     * (it still shapes the code); these statements are a guess. */
+    if (0) {
+        njPrintF(NJM_LOCATION(1, 1), var_hudState_8c22643c.engineRpm_0x2c, 4);
+        njPrintF(NJM_LOCATION(1, 2), var_busState_8c1bb9d0.targetRpm_0x2e8, 4);
+    }
+
     /* The needle eases 200 rpm/frame toward 0 when off, 500 when cranking,
      * and targetRpm_0x2e8 (floored at 500) when running. */
     switch (var_busState_8c1bb9d0.engineState_0x2e0) {
