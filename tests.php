@@ -518,6 +518,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/01fa78_hud/8c01fa78_showMark.php",
                 "tests/01fa78_hud/8c01fa80_drawTimeDigits.php",
@@ -526,7 +529,6 @@ return [
                 "tests/01fa78_hud/8c02018c_HudInstall.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/01fa78_hud.obj",
                 "build/output_test/src/01fa78_hud.obj",
             ]
         ],
