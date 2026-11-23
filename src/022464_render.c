@@ -418,6 +418,8 @@ void RenderStartRunFade_8c0228a2(void)
  * short. */
 void RenderDrawFrameMainOnly_8c022910(void)
 {
+  Uint32 color;
+
   if (var_sceneVisible_8c226560 != 0) {
     njControl3D(NJD_CONTROL_3D_MODEL_CLIP);
     njUserClipping(NJD_CLIP_DISABLE, init_clipMirrorView_8c045578);
@@ -446,7 +448,7 @@ void RenderDrawFrameMainOnly_8c022910(void)
     fadeIn:
       var_fadeProgress_8c227d80 -= 0x4400000;
       if (var_fadeProgress_8c227d80 > 0x1000000 && var_isFading_8c226568 != 0) {
-        Uint32 color = var_fadeProgress_8c227d80 & 0xff000000;
+        color = var_fadeProgress_8c227d80 & 0xff000000;
         init_fadeQuad_8c0455a8[0].col = color;
         init_fadeQuad_8c0455a8[1].col = color;
         init_fadeQuad_8c0455a8[2].col = color;
@@ -456,8 +458,7 @@ void RenderDrawFrameMainOnly_8c022910(void)
       }
       break;
     case FADE_PHASE_OUT:
-    fadeOut: {
-      Uint32 color;
+    fadeOut:
       var_fadeProgress_8c227d80 = var_fadeProgress_8c227d80 + 0x44000;
       if (var_fadeProgress_8c227d80 >= 0x1000000 || var_isFading_8c226568 == 0) {
         var_fadePhase_8c227d7c = FADE_PHASE_HELD;
@@ -471,7 +472,6 @@ void RenderDrawFrameMainOnly_8c022910(void)
       init_fadeQuad_8c0455a8[3].col = color;
       njDrawPolygon(init_fadeQuad_8c0455a8, 4, 1);
       return;
-    }
     case FADE_PHASE_HELD:
       break;
     default:
