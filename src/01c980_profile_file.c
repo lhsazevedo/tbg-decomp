@@ -635,11 +635,12 @@ STATIC void menuTask_8c01ccec(Task *task, void *state)
                 if (var_menuState_8c1bc7a8.selected_0x38 < PAGE_OPTION_EXIT) {
                     var_menuState_8c1bc7a8.state_0x18 =
                         STATE_PAGE_EXIT_FADE_OUT;
+                    RenderStartFadeOut_8c022b60(10);
                 } else {
                     var_menuState_8c1bc7a8.state_0x18 =
                         STATE_GRID_FADE_OUT;
+                    RenderStartFadeOut_8c022b60(10);
                 }
-                RenderStartFadeOut_8c022b60(10);
             } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
                 var_menuState_8c1bc7a8.state_0x18 =
                     STATE_GRID_FADE_OUT;
