@@ -180,6 +180,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 
             /* ---- lane change ---- */
             {
+                float halfWindow;
                 float waitAdvance = speed * 30.0f;
                 PathRecord *rec;
 
@@ -200,8 +201,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                     break;
                 case 3:
                     if (e->laneChangeArmedBlock_0x480 == e->blockIndex_0x300) {
-                        float halfWindow = v->width_0x23c + 8.0f;
                         void *hitBox;
+                        halfWindow = v->width_0x23c + 8.0f;
                         if ((hitBox = TrafficPathScanFirst_8c02f0c8(task, e, e->laneChangePath_0x484,
                                                      e->blockIndex_0x300,
                                                      v->blockDistance_0x2c0 - halfWindow,
@@ -233,8 +234,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                     if (v->pathOffset_0x2c4 == 2.0f) {
                         e->laneChangeState_0x474 = 0;
                     } else {
-                        float halfWindow = v->width_0x23c + 8.0f;
                         void *hitBox;
+                        halfWindow = v->width_0x23c + 8.0f;
                         if ((hitBox = TrafficPathScanFirst_8c02f0c8(task, e, e->laneChangePath_0x484,
                                                      e->blockIndex_0x300,
                                                      v->blockDistance_0x2c0 - halfWindow,
