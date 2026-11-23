@@ -263,6 +263,8 @@ STATIC void drawLayer_8c022464(RenderLayer layer)
 
 void RenderDrawFrame_8c022560(void)
 {
+  Uint32 color;
+
   if (var_sceneVisible_8c226560 != 0) {
     switch (var_viewLayout_8c22655c) {
     case 0:
@@ -357,7 +359,7 @@ void RenderDrawFrame_8c022560(void)
     fadeIn:
       var_fadeProgress_8c227d80 -= 0x4400000;
       if (var_fadeProgress_8c227d80 > 0x1000000) {
-        Uint32 color = var_fadeProgress_8c227d80 & 0xff000000;
+        color = var_fadeProgress_8c227d80 & 0xff000000;
         init_fadeQuad_8c0455a8[0].col = color;
         init_fadeQuad_8c0455a8[1].col = color;
         init_fadeQuad_8c0455a8[2].col = color;
@@ -367,8 +369,7 @@ void RenderDrawFrame_8c022560(void)
       }
       break;
     case FADE_PHASE_OUT:
-    fadeOut: {
-      Uint32 color;
+    fadeOut:
       var_fadeProgress_8c227d80 = var_fadeProgress_8c227d80 + 0x44000;
       if (var_fadeProgress_8c227d80 >= 0x1000000) {
         var_fadePhase_8c227d7c = FADE_PHASE_HELD;
@@ -382,7 +383,6 @@ void RenderDrawFrame_8c022560(void)
       init_fadeQuad_8c0455a8[3].col = color;
       njDrawPolygon(init_fadeQuad_8c0455a8, 4, 1);
       return;
-    }
     case FADE_PHASE_HELD:
       break;
     default:
