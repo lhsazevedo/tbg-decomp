@@ -205,9 +205,6 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
             }
         }
         break;
-
-    default:
-        break;
     }
 
     njUnitMatrix(&var_scratchMatrix_8c1bc46c);
