@@ -239,18 +239,16 @@ STATIC float drawSensitivityBar_8c01a42a(unsigned char value, float y)
 /* Returns 1 once the edit is left: A, B, or an unsupported controller. */
 STATIC int keyConfigEditExit_8c01a4b4(void)
 {
-    if (var_activeCtrlType_8c157a70 == BT_CONTROLLER || var_activeCtrlType_8c157a70 == BT_RACING) {
-        if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
-            var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_NAVIGATE;
-            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-            return 1;
-        }
-        if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
-            var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_NAVIGATE;
-            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
-            return 1;
-        }
-    } else {
+    if (var_activeCtrlType_8c157a70 != BT_CONTROLLER && var_activeCtrlType_8c157a70 != BT_RACING) {
+        var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_NAVIGATE;
+        sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
+        return 1;
+    }
+    if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
+        var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_NAVIGATE;
+        sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
+        return 1;
+    } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
         var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_NAVIGATE;
         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
         return 1;
