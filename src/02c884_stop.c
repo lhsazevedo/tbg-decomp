@@ -187,6 +187,7 @@ void StopUninstallGroup_8c02ca96(void)
 void StopSetup_8c02caba(void)
 {
     int i;
+    int *candidate;
     int activeStopCount;
     int extraStopCount;
     int totalSegments;
@@ -198,8 +199,9 @@ void StopSetup_8c02caba(void)
     }
 
     EventScanCandidates_8c02b03c();
-    for (i = 0; i < var_eventCandidateCount_8c228560; i++) {
-        var_segmentHasStop_8c2286a4[var_routeEvents_8c22851c[var_eventCandidates_8c228520[i]].segmentId_0x02] = 1;
+    candidate = var_eventCandidates_8c228520;
+    for (i = 0; i < var_eventCandidateCount_8c228560; i++, candidate++) {
+        var_segmentHasStop_8c2286a4[var_routeEvents_8c22851c[*candidate].segmentId_0x02] = 1;
     }
 
     segments = var_currentCourseConfig_8c18ad18->segments_0x08;
