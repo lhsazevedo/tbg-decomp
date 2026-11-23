@@ -77,29 +77,32 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
     var_driveCueState_8c2264b8.trafficChimeArmed_0x18 = 0;
 
     switch (var_driveCueState_8c2264b8.stopAnnounceState_0x08) {
-    case 0:
+    case 0: {
+        int soundId;
+
         if (var_driveCueState_8c2264b8.announceRequested_0x0c == 0) {
             break;
         }
 
-        if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 1) != 0) {
-            int soundId;
-
-            switch (var_route_8c18ad1c) {
-            case ROUTE_SHINJUKU:
-                soundId = 0x22;
-                break;
-            case ROUTE_WANGAN:
-            case ROUTE_OME:
-                soundId = 0x23;
-                break;
-            }
-
-            sdMidiPlay(var_midiHandles_8c0fcd28[2], 1, soundId, 0);
-            var_driveCueState_8c2264b8.stopAnnounceState_0x08 = 1;
-            var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 = 0;
+        if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE && (var_practiceRules_8c226410 & 1) == 0) {
+            break;
         }
+
+        switch (var_route_8c18ad1c) {
+        case ROUTE_SHINJUKU:
+            soundId = 0x22;
+            break;
+        case ROUTE_WANGAN:
+        case ROUTE_OME:
+            soundId = 0x23;
+            break;
+        }
+
+        sdMidiPlay(var_midiHandles_8c0fcd28[2], 1, soundId, 0);
+        var_driveCueState_8c2264b8.stopAnnounceState_0x08 = 1;
+        var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 = 0;
         break;
+    }
 
     case 1: {
         Uint32 local0;
