@@ -28,7 +28,6 @@ void VehicleModelPlace_8c020594(Float *m, Vehicle *v)
     Float dist = njSqrt(width * width + dy * dy);
     Float cosT = width / dist;
     Float sinT = dy / dist;
-    Float angle;
 
     v->pitchCos_0x270 = cosT;
     v->pitchSin_0x26c = sinT;
@@ -48,9 +47,9 @@ void VehicleModelPlace_8c020594(Float *m, Vehicle *v)
     m[10] = dirZ * cosT;
     m[11] = 0.0f;
 
-    angle = atan2f(v->probe3_0x124.y - v->probe2_0x118.y,
-                    v->height_0x244);
-    njRotateZ((NJS_MATRIX *)m, (Sint32)(angle * 65536.0f / TWO_PI));
+    njRotateZ((NJS_MATRIX *)m,
+              (Sint32)(atan2f(v->probe3_0x124.y - v->probe2_0x118.y, v->height_0x244)
+                       * 65536.0f / TWO_PI));
 
     m[12] = v->posX_0x0f4;
     m[13] = v->posY_0x0f8;
