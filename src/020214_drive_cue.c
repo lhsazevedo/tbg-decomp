@@ -154,12 +154,10 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
     }
 
     case 2:
-        if (--var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 >= 0) {
-            break;
+        if (--var_driveCueState_8c2264b8.stopAnnounceTimer_0x10 < 0) {
+            sdMidiPlay(var_midiHandles_8c0fcd28[4], 1, 0x1a, 0);
+            var_driveCueState_8c2264b8.stopAnnounceState_0x08 = 3;
         }
-
-        sdMidiPlay(var_midiHandles_8c0fcd28[4], 1, 0x1a, 0);
-        var_driveCueState_8c2264b8.stopAnnounceState_0x08 = 3;
         break;
 
     case 3:
