@@ -162,8 +162,8 @@ void StopSpawnInit_8c02d968(void)
         state->delay_0x20 = i;
         state->isSeated_0x28 = 0;
         state->voice_0x2c = i % 4;
-        state->soundIdA_0x30 = init_passengerVoiceVariant_8c04c4dc[*(char *)state->spot_0x00] + 0x32;
-        state->soundIdB_0x34 = state->soundIdA_0x30 + 4;
+        state->soundIds_0x30[0] = init_passengerVoiceVariant_8c04c4dc[*(char *)state->spot_0x00] + 0x32;
+        state->soundIds_0x30[1] = state->soundIds_0x30[0] + 4;
         var_passengerCount_8c1bb8e4++;
     }
 
@@ -226,8 +226,8 @@ void StopSpawnInit_8c02d968(void)
         state->seat_0x24 = matched[i].seat_0x04;
         state->isSeated_0x28 = 1;
         state->voice_0x2c = i % 4;
-        state->soundIdA_0x30 = init_passengerVoiceVariant_8c04c4dc[*(char *)state->spot_0x00] + 0x36;
-        state->soundIdB_0x34 = state->soundIdA_0x30 - 8;
+        state->soundIds_0x30[0] = init_passengerVoiceVariant_8c04c4dc[*(char *)state->spot_0x00] + 0x36;
+        state->soundIds_0x30[1] = state->soundIds_0x30[0] - 8;
     }
 
     syFree(matched);

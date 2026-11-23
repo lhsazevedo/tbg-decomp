@@ -127,7 +127,7 @@ void PassengerBoardTask_8c02d21c(Task *task, PassengerState *state)
             state->spriteNo_0x14 = 0x10;
             state->state_0x04 = 2;
             if (var_route_8c18ad1c != ROUTE_OME) {
-                sdMidiPlay(var_midiHandles_8c0fcd28[state->voice_0x2c], 1, state->soundIdA_0x30, 0);
+                sdMidiPlay(var_midiHandles_8c0fcd28[state->voice_0x2c], 1, state->soundIds_0x30[0], 0);
             }
         }
         break;
@@ -156,7 +156,7 @@ void PassengerBoardTask_8c02d21c(Task *task, PassengerState *state)
             state->pos_0x08.z = var_boardSpot3_8c22891c.z + state->jitterZ_0x1c;
             state->state_0x04 = 4;
             if (var_route_8c18ad1c != ROUTE_OME) {
-                sdMidiPlay(var_midiHandles_8c0fcd28[state->voice_0x2c], 1, state->soundIdB_0x34, 0);
+                sdMidiPlay(var_midiHandles_8c0fcd28[state->voice_0x2c], 1, state->soundIds_0x30[1], 0);
             }
         }
         RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);
@@ -229,7 +229,7 @@ void PassengerExitTask_8c02d46c(Task *task, PassengerState *state)
             }
             state->state_0x04 = 7;
             if (var_route_8c18ad1c == ROUTE_OME) {
-                sdMidiPlay(var_midiHandles_8c0fcd28[state->voice_0x2c], 1, state->soundIdA_0x30, 0);
+                sdMidiPlay(var_midiHandles_8c0fcd28[state->voice_0x2c], 1, state->soundIds_0x30[0], 0);
             }
         }
         RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);
@@ -255,7 +255,7 @@ void PassengerExitTask_8c02d46c(Task *task, PassengerState *state)
             state->spriteNo_0x14 = 0x18;
             state->state_0x04 = 9;
             if (var_route_8c18ad1c == ROUTE_OME) {
-                sdMidiPlay(var_midiHandles_8c0fcd28[state->voice_0x2c], 1, state->soundIdB_0x34, 0);
+                sdMidiPlay(var_midiHandles_8c0fcd28[state->voice_0x2c], 1, state->soundIds_0x30[1], 0);
             }
         }
         RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);

@@ -16,8 +16,7 @@ typedef struct {
     Sint32 seat_0x24;
     Uint32 isSeated_0x28;
     Uint32 voice_0x2c;
-    Uint32 soundIdA_0x30;
-    Uint32 soundIdB_0x34;
+    Uint32 soundIds_0x30[2];
 } PassengerState;
 
 /* Bus-local, indexed like var_seats_8c228718. */
