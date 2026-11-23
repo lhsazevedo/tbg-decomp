@@ -239,10 +239,11 @@ STATIC void saveMenuTask_8c01628c(Task *task, SaveMenuState *state)
             }
         } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             if (selectedVmu != 8) {
-                int port = selectedVmu;
+                int port;
 
-                state->port_0x08 = port;
-                info = state->bupInfo_0x10 = BupGetInfo_8c014bba(selectedVmu);
+                state->port_0x08 = selectedVmu;
+                port = state->port_0x08;
+                info = state->bupInfo_0x10 = BupGetInfo_8c014bba(port);
                 if (info->Work == NULL) {
                     BupMount_8c014c00(port);
                 }
