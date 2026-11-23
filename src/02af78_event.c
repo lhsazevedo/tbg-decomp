@@ -2385,27 +2385,24 @@ void EventScanCandidates_8c02b03c(void)
  * var_gameMode_8c1bb8fc's role is unknown. */
 void EventPickForSegment_8c02b170(void)
 {
-    EventEntry *entry;
     int i;
     int count;
     Uint32 conditions;
     /* Only 4: a fifth eligible event would overrun it, as in the original. */
     int candidates[4];
-    int *cand;
+    int id;
 
     if (var_playMode_8c1bb8d0 == PLAY_MODE_NORMAL && var_gameMode_8c1bb8fc == 0 &&
         var_runState_8c2285c4.scheduleTime_0x14 >= var_runState_8c2285c4.runClock_0x18) {
         count = 0;
-        cand = var_eventCandidates_8c228520;
 
         for (i = 0; i < var_eventCandidateCount_8c228560; i++) {
-            entry = &var_routeEvents_8c22851c[*cand++];
-
-            if (var_currentSegment_8c228708 != entry->segmentId_0x02) {
+            id = var_eventCandidates_8c228520[i];
+            if (var_currentSegment_8c228708 != var_routeEvents_8c22851c[id].segmentId_0x02) {
                 continue;
             }
 
-            for (conditions = entry->conditions_0x08; conditions != 0; conditions >>= EVENT_CODE_BITS) {
+            for (conditions = var_routeEvents_8c22851c[id].conditions_0x08; conditions != 0; conditions >>= EVENT_CODE_BITS) {
                 int code = conditions & EVENT_CODE_MASK;
 
                 if (code == EVENT_CODE_EMPTY) {
@@ -2416,12 +2413,10 @@ void EventPickForSegment_8c02b170(void)
                     if (hasRunEventFlag_8c02b030(code & EVENT_CODE_FLAG) != 0) {
                         break;
                     }
-                    continue;
-                }
-
-                if ((code & EVENT_CODE_MODE) == EVENT_MODE_REQUIRE_RUN &&
-                    hasRunEventFlag_8c02b030(code & EVENT_CODE_FLAG) == 0) {
-                    break;
+                } else if ((code & EVENT_CODE_MODE) == EVENT_MODE_REQUIRE_RUN) {
+                    if (hasRunEventFlag_8c02b030(code & EVENT_CODE_FLAG) == 0) {
+                        break;
+                    }
                 }
             }
 
@@ -2436,12 +2431,14 @@ void EventPickForSegment_8c02b170(void)
             var_selectedEventEntry_8c228478 = candidates[AsqGetRandomInRangeB_8c0121be(count)];
             LOG_DEBUG(("[EVENT] selected entry %d from %d candidate(s)\n",
                        var_selectedEventEntry_8c228478, count))
-            return;
+        } else {
+            var_cutsceneActive_8c1bb900 = 0;
+            LOG_DEBUG(("[EVENT] nothing picked for segment=%d\n", var_currentSegment_8c228708))
         }
+    } else {
+        var_cutsceneActive_8c1bb900 = 0;
+        LOG_DEBUG(("[EVENT] nothing picked for segment=%d\n", var_currentSegment_8c228708))
     }
-
-    var_cutsceneActive_8c1bb900 = 0;
-    LOG_DEBUG(("[EVENT] nothing picked for segment=%d\n", var_currentSegment_8c228708))
 }
 
 void EventApplyFlags_8c02b292(void)
