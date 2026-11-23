@@ -275,14 +275,18 @@ void BusTask_8c022bdc(Task *task, void *state)
 
     {
         float accel = 0.0f;
+        float delta;
         int pitch;
         int roll;
 
         for (i = 1; i < 4; i++) {
-            accel += var_busState_8c1bb9d0.base.accelHistory_0x280[i];
-            var_busState_8c1bb9d0.base.accelHistory_0x280[i - 1] = var_busState_8c1bb9d0.base.accelHistory_0x280[i];
+            delta = var_busState_8c1bb9d0.base.accelHistory_0x280[i];
+            accel += delta;
+            var_busState_8c1bb9d0.base.accelHistory_0x280[i - 1] = delta;
         }
-        accel += var_busState_8c1bb9d0.base.accelHistory_0x280[3] = var_busState_8c1bb9d0.base.speed_0x27c - prevSpeed;
+        delta = var_busState_8c1bb9d0.base.speed_0x27c - prevSpeed;
+        accel += delta;
+        var_busState_8c1bb9d0.base.accelHistory_0x280[3] = delta;
 
         pitch = (int)(accel * 1024.0f);
         if (pitch < -0x5b) {
