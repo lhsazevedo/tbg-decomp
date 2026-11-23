@@ -926,6 +926,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/023938_bus_drive/8c023bce_BusDriveEnterKnockback.php",
                 "tests/023938_bus_drive/8c023bea_hitWall.php",
@@ -934,7 +937,6 @@ return [
                 "tests/023938_bus_drive/8c023e7e_BusDriveFindLaneTarget.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/023938_bus_drive.obj",
                 "build/output_test/src/023938_bus_drive.obj",
             ]
         ],
