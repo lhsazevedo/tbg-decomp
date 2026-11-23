@@ -245,7 +245,7 @@ STATIC void updateTask_8c01ff48() {
     unsigned int wiper;
     unsigned int gear;
     int lane;
-    unsigned int cue;
+    int cue;
     int signalMarkId;
 
     if (var_hudState_8c22643c.driveMarkLatched_0x10 == 0) {
@@ -300,7 +300,8 @@ STATIC void updateTask_8c01ff48() {
     lane = var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0xff0000;
     if (var_hudState_8c22643c.laneLatch_0x38 == 0) {
         if (lane != 0) {
-            showMark_8c01fa78((lane >> 0x10) + 0x1e, 0x78);
+            lane >>= 0x10;
+            showMark_8c01fa78(lane + 0x1e, 0x78);
             var_hudState_8c22643c.laneLatch_0x38 = 1;
             var_hudMark_8c2264a8.blinkCounter_0x0c = 0;
         }
@@ -310,9 +311,12 @@ STATIC void updateTask_8c01ff48() {
 
 blink:
     if (var_hudMark_8c2264a8.markSpriteId_0x00 >= 0x1e && var_hudMark_8c2264a8.markSpriteId_0x00 <= 0x50
-        && var_hudMark_8c2264a8.displayTimer_0x08 != 0
-        && (++var_hudMark_8c2264a8.blinkCounter_0x0c & 4) != 0) {
-        var_hudMark_8c2264a8.blinkIconId_0x04 = (Uint8)var_busState_8c1bb9d0.scenePresetIds_0x3bc + 0x51;
+        && var_hudMark_8c2264a8.displayTimer_0x08 != 0) {
+        if ((++var_hudMark_8c2264a8.blinkCounter_0x0c & 4) != 0) {
+            var_hudMark_8c2264a8.blinkIconId_0x04 = (Uint8)var_busState_8c1bb9d0.scenePresetIds_0x3bc + 0x51;
+        } else {
+            var_hudMark_8c2264a8.blinkIconId_0x04 = 0;
+        }
     } else {
         var_hudMark_8c2264a8.blinkIconId_0x04 = 0;
     }
@@ -320,20 +324,28 @@ blink:
     cue = var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000U;
     signalMarkId = 0;
     if (cue != 0) {
-        int index = (Sint8)(cue >> 0x18);
-        TrafficSignal *sig = SignalGet_8c0288b2(index);
-        int frame = SignalGetFrame_8c028900(index);
+        TrafficSignal *sig;
+        int frame;
+        cue >>= 0x18;
+        sig = SignalGet_8c0288b2(cue);
+        frame = SignalGetFrame_8c028900(cue);
         signalMarkId = frame + 1;
 
         if (sig->attachedType2_0xbc != 0) {
             signalMarkId += 7;
-            if (frame == 0 && sig->attachedType2_0xbc->frame_0x0c == 1) {
-                signalMarkId += 3;
+            if (frame == 0) {
+                TrafficSignal *attached = sig->attachedType2_0xbc;
+                if (attached->frame_0x0c == 1) {
+                    signalMarkId += 3;
+                }
             }
         } else if (sig->attachedType4_0xc4 != 0) {
             signalMarkId += 3;
-            if (frame == 0 && sig->attachedType4_0xc4->frame_0x0c == 1) {
-                signalMarkId += 3;
+            if (frame == 0) {
+                TrafficSignal *attached = sig->attachedType4_0xc4;
+                if (attached->frame_0x0c == 1) {
+                    signalMarkId += 3;
+                }
             }
         }
     }
