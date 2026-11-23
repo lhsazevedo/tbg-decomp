@@ -157,6 +157,9 @@ return [
             ],
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             'tests' => [
                 "tests/0129cc_game/8c0129cc_pauseUpdate.php",
                 "tests/0129cc_game/8c012cbc_pauseTask.php",
@@ -165,7 +168,6 @@ return [
                 "tests/0129cc_game/game.php",
             ],
             'objects' => [
-                "build/output_test/src/asm/decompiled/0129cc_game.obj",
                 "build/output_test/src/0129cc_game.obj",
             ],
         ],
