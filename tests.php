@@ -321,6 +321,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02c884_stop/8c02c884_resetStopState.php",
                 "tests/02c884_stop/8c02c8ae_pickWaitingPassengers.php",
@@ -334,7 +337,6 @@ return [
                 "tests/02c884_stop/8c02ce48_StopUpdateArrival.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02c884_stop.obj",
                 "build/output_test/src/02c884_stop.obj",
             ]
         ],
