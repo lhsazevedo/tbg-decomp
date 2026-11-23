@@ -26,11 +26,11 @@ void VehicleModelPlace_8c020594(Float *m, Vehicle *v)
     Float dirZ = v->headingDirZ_0x278;
     Float dirX = v->headingDirX_0x274;
     Float dist = njSqrt(width * width + dy * dy);
-    Float cosT = width / dist;
-    Float sinT = dy / dist;
+    Float cosT;
+    Float sinT;
 
-    v->pitchCos_0x270 = cosT;
-    v->pitchSin_0x26c = sinT;
+    v->pitchCos_0x270 = cosT = width / dist;
+    v->pitchSin_0x26c = sinT = dy / dist;
 
     m[0] = dirZ;
     m[1] = 0.0f;
