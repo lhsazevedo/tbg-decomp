@@ -188,41 +188,41 @@ STATIC void resultsTask_8c01d8e0(void)
     saveFlow:
         VmSelectUpdateStatus_8c01967c(var_selectedVm_8c1ba34c, init_saveNames_8c044d50[var_saveSlot_8c1ba350], 3);
         vmuStatus = var_vmuStatus_8c226048[var_selectedVm_8c1ba34c];
-        if (var_isFading_8c226568 != 0) {
-            break;
+        if (var_isFading_8c226568 == 0) {
+            /* Cached status; state 5 falls back here when it changes. */
+            var_menuState_8c1bc7a8.selectedVmuSlot_0x6c = vmuStatus;
+            switch (vmuStatus) {
+            case VMU_STATUS_SAVING_POSSIBLE:
+                MessageBoxSetText_8c02aefc(MSG_CONFIRM_CREATE_FILE);
+                var_menuState_8c1bc7a8.state_0x18 = 8;
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
+                break;
+            case VMU_STATUS_SAVE_EXISTS_NO_SPACE:
+            case VMU_STATUS_SAVE_EXISTS:
+                MessageBoxSetText_8c02aefc(MSG_CONFIRM_OVERWRITE);
+                var_menuState_8c1bc7a8.state_0x18 = 8;
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
+                break;
+            case VMU_STATUS_NOT_ENOUGH_SPACE:
+                MessageBoxSetText_8c02aefc(MSG_SAVE_NEED_3_BLOCKS);
+                var_menuState_8c1bc7a8.state_0x18 = 5;
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
+                break;
+            case VMU_STATUS_NOT_AVAILABLE:
+                MessageBoxSetText_8c02aefc(MSG_VM_CANT_SAVE);
+                var_menuState_8c1bc7a8.state_0x18 = 5;
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
+                break;
+            case VMU_STATUS_NOT_CONNECTED:
+                MessageBoxSetText_8c02aefc(MSG_VM_NOT_CONN_SAVE);
+                var_menuState_8c1bc7a8.state_0x18 = 5;
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
+                break;
+            }
+            RenderStartFadeIn_8c022a9c(10);
+            return;
         }
-        /* Cached status; state 5 falls back here when it changes. */
-        var_menuState_8c1bc7a8.selectedVmuSlot_0x6c = vmuStatus;
-        switch (vmuStatus) {
-        case VMU_STATUS_SAVING_POSSIBLE:
-            MessageBoxSetText_8c02aefc(MSG_CONFIRM_CREATE_FILE);
-            var_menuState_8c1bc7a8.state_0x18 = 8;
-            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-            break;
-        case VMU_STATUS_SAVE_EXISTS_NO_SPACE:
-        case VMU_STATUS_SAVE_EXISTS:
-            MessageBoxSetText_8c02aefc(MSG_CONFIRM_OVERWRITE);
-            var_menuState_8c1bc7a8.state_0x18 = 8;
-            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-            break;
-        case VMU_STATUS_NOT_ENOUGH_SPACE:
-            MessageBoxSetText_8c02aefc(MSG_SAVE_NEED_3_BLOCKS);
-            var_menuState_8c1bc7a8.state_0x18 = 5;
-            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
-            break;
-        case VMU_STATUS_NOT_AVAILABLE:
-            MessageBoxSetText_8c02aefc(MSG_VM_CANT_SAVE);
-            var_menuState_8c1bc7a8.state_0x18 = 5;
-            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
-            break;
-        case VMU_STATUS_NOT_CONNECTED:
-            MessageBoxSetText_8c02aefc(MSG_VM_NOT_CONN_SAVE);
-            var_menuState_8c1bc7a8.state_0x18 = 5;
-            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
-            break;
-        }
-        RenderStartFadeIn_8c022a9c(10);
-        return;
+        break;
 
     case 5:
         VmSelectUpdateStatus_8c01967c(var_selectedVm_8c1ba34c, init_saveNames_8c044d50[var_saveSlot_8c1ba350], 3);
