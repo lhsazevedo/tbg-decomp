@@ -327,19 +327,22 @@ STATIC int sortAndLoadDatQueue_8c011310() {
     Task *installed_task;
     void *installed_state;
     QueuedDat *temp;
+    QueuedDat *a;
+    QueuedDat *b;
+    int swapped;
 
     if ((int) var_datQueue_8c157a8c == (int) var_datQueueRear_8c157a90) {
         return 0;
+    } else {
+        var_datQueueIsIdle_8c157a98 = 0;
     }
-
-    var_datQueueIsIdle_8c157a98 = 0;
 
     temp = syMalloc((int) var_datQueueRear_8c157a90 - (int) var_datQueue_8c157a8c);
 
-    while (1) {
-        int swapped = 0;
-        QueuedDat *a = var_datQueue_8c157a8c;
-        QueuedDat *b = var_datQueue_8c157a8c;
+    do {
+        swapped = 0;
+        a = var_datQueue_8c157a8c;
+        b = var_datQueue_8c157a8c;
 
         while (++b < var_datQueueRear_8c157a90) {
             if (strcmp(a->filename, b->filename) > 0) {
@@ -351,11 +354,7 @@ STATIC int sortAndLoadDatQueue_8c011310() {
 
             a++;
         }
-
-        if (!swapped) {
-            break;
-        }
-    }
+    } while (swapped);
 
     syFree(temp);
 
