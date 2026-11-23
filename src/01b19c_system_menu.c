@@ -210,8 +210,6 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
                     MessageBoxSetText_8c02aefc(MSG_LOAD_NO_FILE_SET);
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
                     break;
-                default:
-                    break;
                 }
                 break;
             case SAVE_MENU_SAVE:
@@ -243,8 +241,6 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
                     MessageBoxSetText_8c02aefc(MSG_SAVE_NO_FILE_SET);
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
                     break;
-                default:
-                    break;
                 }
                 break;
             case SAVE_MENU_BACK:
@@ -261,8 +257,6 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
                     MessageBoxSetText_8c02aefc(MSG_CONFIRM_QUIT_FREERUN);
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-                break;
-            default:
                 break;
             }
         } else if ((var_peripherals_8c1ba35c.press & PDD_DGT_TB) != 0) {
@@ -325,6 +319,8 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
                     var_vmBusy_8c157a7c = 0;
                     VmGameSetLcdAnim_8c01c8fc(0);
                 }
+                break;
+            default:
                 break;
             }
             break;
@@ -440,8 +436,6 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
         }
         break;
 
-    default:
-        break;
     }
 
     SpriteDraw_8c014f54(0.0f,
