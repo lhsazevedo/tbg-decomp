@@ -366,15 +366,14 @@ void BusCameraUpdate_8c025078(void)
     njSetCameraAngle(&var_camera_8c1bb904, 10194);
     njSetCameraDepth(&var_camera_8c1bb904, -1.0f, var_farClipDepth_8c227dd0);
 
-    pitchOffset = (float)var_busState_8c1bb9d0.base.pitchAngle_0x078 * 360.0f / 65536.0f / -8.0f;
-
     switch (var_cameraMode_8c227d9c) {
     case BUS_CAMERA_COCKPIT:
         if (var_progress_8c1ba1cc.screenRoll_0xc8 == 0) {
+            pitchOffset = (float)var_busState_8c1bb9d0.base.pitchAngle_0x078 * 360.0f / 65536.0f / -8.0f;
             ang = var_busState_8c1bb9d0.base.rollAngle_0x07c;
         } else {
-            ang = 0;
             pitchOffset = 0.0f;
+            ang = 0;
         }
 
         var_busState_8c1bb9d0.posX_0x2fc = var_busState_8c1bb9d0.base.posX_0x0f4;
@@ -431,10 +430,11 @@ void BusCameraUpdate_8c025078(void)
         break;
     case BUS_CAMERA_FIRST_PERSON:
         if (var_progress_8c1ba1cc.screenRoll_0xc8 == 0) {
+            pitchOffset = (float)var_busState_8c1bb9d0.base.pitchAngle_0x078 * 360.0f / 65536.0f / -8.0f;
             ang = var_busState_8c1bb9d0.base.rollAngle_0x07c;
         } else {
-            ang = 0;
             pitchOffset = 0.0f;
+            ang = 0;
         }
 
         var_busState_8c1bb9d0.moveDeltaX_0x308 = var_busState_8c1bb9d0.base.headingDirX_0x274 * 1.0f;
