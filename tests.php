@@ -483,6 +483,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/01c980_profile_file/8c01c980_ProfileFileUpdateUnlocks.php",
                 "tests/01c980_profile_file/8c01c9f2_drawUnlockGrid.php",
@@ -492,7 +495,6 @@ return [
                 "tests/01c980_profile_file/8c01d1c4_ProfileFileEnter.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/01c980_profile_file.obj",
                 "build/output_test/src/01c980_profile_file.obj",
             ]
         ],
