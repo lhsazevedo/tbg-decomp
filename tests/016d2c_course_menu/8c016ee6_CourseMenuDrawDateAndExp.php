@@ -22,7 +22,7 @@ return new class extends TestCase {
 
         $this->call('_CourseMenuDrawDateAndExp_8c016ee6');
 
-        $this->shouldCall('_drawInteger_8c016e6c')->with(9, 84.0, 82.0);
+        $this->shouldCall('_drawInteger_8c016e6c')->with(84.0, 9, 82.0);
         $this->shouldCall('_getWeekDayIndex_8c016ed2')->andReturn(2);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
             $this->addressOf('_var_menuState_8c1bc7a8'),
@@ -32,7 +32,7 @@ return new class extends TestCase {
             -4.0,
         );
         $this->shouldCall('_drawInteger_8c016e6c')->with(
-            0xcafe0001, 534.0, 82.0
+            534.0, 0xcafe0001, 82.0
         );
     }
 
@@ -46,7 +46,7 @@ return new class extends TestCase {
 
         $this->call('_CourseMenuDrawDateAndExp_8c016ee6');
 
-        $this->shouldCall('_drawInteger_8c016e6c')->with(10, 95.0, 82.0);
+        $this->shouldCall('_drawInteger_8c016e6c')->with(95.0, 10, 82.0);
         $this->shouldCall('_getWeekDayIndex_8c016ed2')->andReturn(4);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
             $this->addressOf('_var_menuState_8c1bc7a8'),
@@ -56,7 +56,7 @@ return new class extends TestCase {
             -4.0,
         );
         $this->shouldCall('_drawInteger_8c016e6c')->with(
-            0xcafe0001, 534.0, 82.0
+            534.0, 0xcafe0001, 82.0
         );
     }
 
@@ -70,7 +70,7 @@ return new class extends TestCase {
 
         $this->call('_CourseMenuDrawDateAndExp_8c016ee6');
 
-        $this->shouldCall('_drawInteger_8c016e6c')->with(15, 95.0, 82.0);
+        $this->shouldCall('_drawInteger_8c016e6c')->with(95.0, 15, 82.0);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
             $this->addressOf('_var_menuState_8c1bc7a8'),
             13,
@@ -79,7 +79,7 @@ return new class extends TestCase {
             -4.0,
         );
         $this->shouldCall('_drawInteger_8c016e6c')->with(
-            0xcafe0001, 534.0, 82.0
+            534.0, 0xcafe0001, 82.0
         );
     }
 
@@ -93,7 +93,7 @@ return new class extends TestCase {
 
         $this->call('_CourseMenuDrawDateAndExp_8c016ee6');
 
-        $this->shouldCall('_drawInteger_8c016e6c')->with(23, 95.0, 82.0);
+        $this->shouldCall('_drawInteger_8c016e6c')->with(95.0, 23, 82.0);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
             $this->addressOf('_var_menuState_8c1bc7a8'),
             14,
@@ -102,7 +102,7 @@ return new class extends TestCase {
             -4.0,
         );
         $this->shouldCall('_drawInteger_8c016e6c')->with(
-            0xcafe0001, 534.0, 82.0
+            534.0, 0xcafe0001, 82.0
         );
     }
 
@@ -116,7 +116,7 @@ return new class extends TestCase {
 
         $this->call('_CourseMenuDrawDateAndExp_8c016ee6');
 
-        $this->shouldCall('_drawInteger_8c016e6c')->with(24, 95.0, 82.0);
+        $this->shouldCall('_drawInteger_8c016e6c')->with(95.0, 24, 82.0);
         $this->shouldCall('_getWeekDayIndex_8c016ed2')->andReturn(3);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(
             $this->addressOf('_var_menuState_8c1bc7a8'),
@@ -125,7 +125,7 @@ return new class extends TestCase {
             82.0,
             -4.0,
         );
-        $this->shouldCall('_drawInteger_8c016e6c')->with(0xcafe0001, 534.0, 82.0);
+        $this->shouldCall('_drawInteger_8c016e6c')->with(534.0, 0xcafe0001, 82.0);
     }
 
     public function resolveSymbols()
