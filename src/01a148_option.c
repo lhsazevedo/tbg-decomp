@@ -480,30 +480,34 @@ STATIC void soundTestFieldAdjust_8c01a926(int *digits, int count, int max)
 
     i = var_menuState_8c1bc7a8.cursorCol_0x3c;
     if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
-        for (; i < count; i++) {
+        while (i < count) {
             digits[i] += 1;
-            if (digits[i] <= 9) {
+            if (digits[i] > 9) {
+                digits[i] = 0;
+                i++;
+            } else {
                 break;
             }
-            digits[i] = 0;
         }
         value = soundTestFieldRead_8c01a904(digits, count);
         if (value > max) {
-            for (i = 0, p = digits; i < count; i++, p++) {
+            for (i = 0, p = digits; i < count; i++, p = p + 1) {
                 *p = 0;
             }
         }
     } else if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
-        for (; i < count; i++) {
+        while (i < count) {
             digits[i] -= 1;
-            if (digits[i] >= 0) {
+            if (digits[i] < 0) {
+                digits[i] = 9;
+                i++;
+            } else {
                 break;
             }
-            digits[i] = 9;
         }
         if (i >= count) {
             value = max;
-            for (i = 0, p = digits; i < count; i++, p++) {
+            for (i = 0, p = digits; i < count; i++, p = p + 1) {
                 *p = value % 10;
                 value /= 10;
             }
