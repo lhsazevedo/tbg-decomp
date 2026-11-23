@@ -384,10 +384,11 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                         TrafficResolvePathBlocks_8c026710(e, e->scriptCursor_0x2fc);
                         v->driveState_0x2b4 = 3;
                         return;
+                    } else {
+                        /* Despawns at once, whatever the distance to the bus. */
+                        TaskUninstall_8c014b66(task);
+                        return;
                     }
-                    /* Despawns at once, whatever the distance to the bus. */
-                    TaskUninstall_8c014b66(task);
-                    return;
                 }
             }
         }
