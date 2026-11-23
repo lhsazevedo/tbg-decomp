@@ -762,90 +762,90 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
                 switch (spec->nKind_0x02) {
                 case 0:
                 case 1:
-                    if (!TaskInstall_8c014ae8(task->subTasks_0x18, pedestrianTask_8c028e00,
+                    if (TaskInstall_8c014ae8(task->subTasks_0x18, pedestrianTask_8c028e00,
                             &subTask, (void **)&state, sizeof(PedestrianState))) {
-                        goto next;
-                    }
+                        state->flBaseX_0x20 = ((float)rand() / 32768.0f) * task->radius_0x10 * 2.0f - task->radius_0x10;
+                        state->flBaseZ_0x24 = ((float)rand() / 32768.0f) * task->radius_0x10 * 2.0f - task->radius_0x10;
+                        /* 0.04 to 0.06 units per frame */
+                        state->flSpeed_0x58 =
+                                ((Uint32)(Uint16)AsqGetRandomA_8c012166() / 65536.0f) / 50.0f + 0.04f;
+                        state->nAnimPhase_0x5c = AsqGetRandomA_8c012166();
+                        state->nState_0x64 = 0;
+                        state->pPathFirst_0x44 = node = var_pedPaths_8c228238[pageListIndex].pFirst_0x00;
+                        state->pPathLast_0x48 = var_pedPaths_8c228238[pageListIndex].pLast_0x04;
+                        state->flPathLength_0x50 = var_pedPaths_8c228238[pageListIndex].flLength_0x08;
 
-                    state->flBaseX_0x20 = ((float)rand() / 32768.0f) * task->radius_0x10 * 2.0f - task->radius_0x10;
-                    state->flBaseZ_0x24 = ((float)rand() / 32768.0f) * task->radius_0x10 * 2.0f - task->radius_0x10;
-                    /* 0.04 to 0.06 units per frame */
-                    state->flSpeed_0x58 =
-                            ((Uint32)(Uint16)AsqGetRandomA_8c012166() / 65536.0f) / 50.0f + 0.04f;
-                    state->nAnimPhase_0x5c = AsqGetRandomA_8c012166();
-                    state->nState_0x64 = 0;
-                    state->pPathFirst_0x44 = node = var_pedPaths_8c228238[pageListIndex].pFirst_0x00;
-                    state->pPathLast_0x48 = var_pedPaths_8c228238[pageListIndex].pLast_0x04;
-                    state->flPathLength_0x50 = var_pedPaths_8c228238[pageListIndex].flLength_0x08;
-
-                    if (spec->flX_0x04 == 0.0f) {
-                        targetDist = ((float)rand() / 32768.0f) * state->flPathLength_0x50;
-                    } else if (spec->nReverse_0x03 == 0) {
-                        targetDist = spec->flX_0x04;
-                    } else {
-                        targetDist = state->flPathLength_0x50 - spec->flX_0x04;
-                    }
-
-                    while (1) {
-                        if (node->flLength_0x00 > targetDist) {
-                            break;
-                        }
-                        targetDist -= node->flLength_0x00;
-                        node++;
-                        if (node->flLength_0x00 == 0.0f) {
-                            node = state->pPathFirst_0x44;
-                        }
-                    }
-
-                    state->nNodeFlags_0x60 = node->nFlags_0x14;
-                    while ((state->nNodeFlags_0x60 & 0xfff) != 0) {
-                        if (spec->nReverse_0x03 == 0) {
-                            if (node != state->pPathFirst_0x44) {
-                                node--;
-                            } else {
-                                node = state->pPathLast_0x48;
-                            }
-                            targetDist = node->flLength_0x00;
+                        if (spec->flX_0x04 == 0.0f) {
+                            targetDist = ((float)rand() / 32768.0f) * state->flPathLength_0x50;
+                        } else if (spec->nReverse_0x03 == 0) {
+                            targetDist = spec->flX_0x04;
                         } else {
-                            targetDist = 0.0f;
-                            if (node != state->pPathLast_0x48) {
-                                node++;
-                            } else {
+                            targetDist = state->flPathLength_0x50 - spec->flX_0x04;
+                        }
+
+                        while (1) {
+                            if (node->flLength_0x00 > targetDist) {
+                                break;
+                            }
+                            targetDist -= node->flLength_0x00;
+                            node++;
+                            if (node->flLength_0x00 == 0.0f) {
                                 node = state->pPathFirst_0x44;
                             }
                         }
+
                         state->nNodeFlags_0x60 = node->nFlags_0x14;
+                        while ((state->nNodeFlags_0x60 & 0xfff) != 0) {
+                            if (spec->nReverse_0x03 == 0) {
+                                if (node != state->pPathFirst_0x44) {
+                                    node--;
+                                } else {
+                                    node = state->pPathLast_0x48;
+                                }
+                                targetDist = node->flLength_0x00;
+                            } else {
+                                targetDist = 0.0f;
+                                if (node != state->pPathLast_0x48) {
+                                    node++;
+                                } else {
+                                    node = state->pPathFirst_0x44;
+                                }
+                            }
+                            state->nNodeFlags_0x60 = node->nFlags_0x14;
+                        }
+
+                        state->flPathPos_0x54 = targetDist;
+                        state->pPathNode_0x4c = node;
+                        state->nKindId_0x38 = spec->nKindId_0x00;
+                        state->nKind_0x3c = spec->nKind_0x02;
+                        state->nReverse_0x40 = spec->nReverse_0x03;
+
+                        advancePedPathPos_8c0289ac(state);
+                        GroundQueryFindPolygon_8c020914(&state->aGround_0x28,
+                                state->sprite_0x00.p.x, state->sprite_0x00.p.y, state->sprite_0x00.p.z);
+                        GroundProbeInterpolateHeight_8c020f7e(&state->aGround_0x28, (float *)state);
+                    } else {
+                        goto next;
                     }
-
-                    state->flPathPos_0x54 = targetDist;
-                    state->pPathNode_0x4c = node;
-                    state->nKindId_0x38 = spec->nKindId_0x00;
-                    state->nKind_0x3c = spec->nKind_0x02;
-                    state->nReverse_0x40 = spec->nReverse_0x03;
-
-                    advancePedPathPos_8c0289ac(state);
-                    GroundQueryFindPolygon_8c020914(&state->aGround_0x28,
-                            state->sprite_0x00.p.x, state->sprite_0x00.p.y, state->sprite_0x00.p.z);
-                    GroundProbeInterpolateHeight_8c020f7e(&state->aGround_0x28, (float *)state);
                     break;
 
                 case 2:
-                    if (!TaskInstall_8c014ae8(task->subTasks_0x18, pedStaticObjectTask_8c02903e,
+                    if (TaskInstall_8c014ae8(task->subTasks_0x18, pedStaticObjectTask_8c02903e,
                             &subTask, (void **)&state, sizeof(PedestrianState))) {
+                        state->flBaseX_0x20 = 0.0f;
+                        state->flBaseZ_0x24 = 0.0f;
+                        state->sprite_0x00.p.x = spec->flX_0x04;
+                        state->sprite_0x00.p.z = spec->flZ_0x08;
+
+                        GroundQueryFindPolygon_8c020914(&state->aGround_0x28, spec->flX_0x04, 0.0f, spec->flZ_0x08);
+                        GroundProbeInterpolateHeight_8c020f7e(&state->aGround_0x28, (float *)state);
+
+                        state->nKindId_0x38 = spec->nKindId_0x00;
+                        state->nKind_0x3c = spec->nKind_0x02;
+                        state->nReverse_0x40 = spec->nReverse_0x03;
+                    } else {
                         goto next;
                     }
-
-                    state->flBaseX_0x20 = 0.0f;
-                    state->flBaseZ_0x24 = 0.0f;
-                    state->sprite_0x00.p.x = spec->flX_0x04;
-                    state->sprite_0x00.p.z = spec->flZ_0x08;
-
-                    GroundQueryFindPolygon_8c020914(&state->aGround_0x28, spec->flX_0x04, 0.0f, spec->flZ_0x08);
-                    GroundProbeInterpolateHeight_8c020f7e(&state->aGround_0x28, (float *)state);
-
-                    state->nKindId_0x38 = spec->nKindId_0x00;
-                    state->nKind_0x3c = spec->nKind_0x02;
-                    state->nReverse_0x40 = spec->nReverse_0x03;
                     break;
                 }
 
