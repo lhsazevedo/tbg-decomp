@@ -230,6 +230,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/016d2c_course_menu/8c016d2c_CourseMenuInterpolateCursor.php",
                 "tests/016d2c_course_menu/8c016dc6_startCursorMove.php",
@@ -259,7 +262,6 @@ return [
                 "tests/016d2c_course_menu/8c0185c4_CourseMenuFreeResourceGroup.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/016d2c_course_menu.obj",
                 "build/output_test/src/016d2c_course_menu.obj",
             ]
             ],
@@ -615,6 +617,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/0289ac_pedestrians/8c0289ac_advancePedPathPos.php",
                 "tests/0289ac_pedestrians/8c028a38_drawPedestriansMirror.php",
@@ -629,7 +634,6 @@ return [
                 "tests/0289ac_pedestrians/8c0297da_PedestriansUninstallGroups.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/0289ac_pedestrians.obj",
                 "build/output_test/src/0289ac_pedestrians.obj",
             ]
         ],
