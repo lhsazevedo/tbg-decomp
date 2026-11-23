@@ -188,10 +188,12 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
             }
 
             if (slot != var_menuState_8c1bc7a8.selected_0x38) {
-                float x = init_slotCursorPos_8c045170[slot].x;
-                float y = init_slotCursorPos_8c045170[slot].y;
+                float x;
+                float y;
 
                 var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_ANIMATING;
+                x = init_slotCursorPos_8c045170[slot].x;
+                y = init_slotCursorPos_8c045170[slot].y;
                 var_menuState_8c1bc7a8.pos.cursor.cursorTarget_0x28.x = x;
                 var_menuState_8c1bc7a8.pos.cursor.cursorTarget_0x28.y = y;
                 var_menuState_8c1bc7a8.cursorVelocity_0x30.x = (x - var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x) / 6.0;
