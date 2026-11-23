@@ -130,6 +130,7 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
         case ALBUM_STATE_IDLE: {
             int left = per->press & PDD_DGT_KL;
             int right = per->press & PDD_DGT_KR;
+            int nearest;
 
             if (slot < 3) {
                 /* Top row (slots 0..2) */
@@ -141,7 +142,6 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
                     }
                     if (i < 6) {
                         int best = 9999;
-                        int nearest;
                         for (i = 3; i < 6; i++) {
                             if (!var_progress_8c1ba1cc.letters_0x2c[i]) continue;
                             if (best > fabsf(i - target)) {
@@ -170,7 +170,6 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
                     }
                     if (i < 3) {
                         int best = 9999;
-                        int nearest;
                         for (i = 0; i < 3; i++) {
                             if (!var_progress_8c1ba1cc.letters_0x2c[i]) continue;
                             if (best > fabsf(i - target)) {
