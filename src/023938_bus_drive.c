@@ -214,6 +214,7 @@ void BusDriveFindLaneTarget_8c023e7e(void)
     float traveled;
     PointXZ cand;
     float side;
+    float curLen;
 
     if (var_busState_8c1bb9d0.laneTargetSearchDone_0x334 == 0) {
         if (var_busState_8c1bb9d0.laneTargetSearchSide_0x338 == 2) {
@@ -227,15 +228,17 @@ void BusDriveFindLaneTarget_8c023e7e(void)
         case 1:
             idx = var_lineNodes_8c227d88[var_busState_8c1bb9d0.currentLineNodeIdx_0x33c].rightLane_0x02;
             break;
-        /* The original leaves idx unset for any other side. */
+        default:
+            /* The original leaves idx unset for any other side. */
+            break;
         }
 
         if (idx != LINE_NODE_NONE) {
             crossIdx = idx;
+            curLen = var_lineSegments_8c227d84[var_busState_8c1bb9d0.currentLineNodeIdx_0x33c].length_0x04;
             seg = var_lineSegments_8c227d84[idx].points_0x00;
-            remaining = var_lineSegments_8c227d84[idx].length_0x04 * var_busState_8c1bb9d0.base.blockDistance_0x2c0
-                      / var_lineSegments_8c227d84[var_busState_8c1bb9d0.currentLineNodeIdx_0x33c].length_0x04
-                      + var_busState_8c1bb9d0.base.speed_0x27c * 128.0f;
+            remaining = var_lineSegments_8c227d84[idx].length_0x04 * var_busState_8c1bb9d0.base.blockDistance_0x2c0 / curLen;
+            remaining += var_busState_8c1bb9d0.base.speed_0x27c * 128.0f;
             segEnd = seg;
             traveled = remaining;
             while (1) {
@@ -247,8 +250,7 @@ void BusDriveFindLaneTarget_8c023e7e(void)
                 if (segEnd->length_0x00 == 0.0f) {
                     idx = var_lineNodes_8c227d88[idx].fallbackNext_0x0a;
                     if (idx == LINE_NODE_NONE) {
-                        var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
-                        return;
+                        goto fail;
                     }
                     segEnd = var_lineSegments_8c227d84[idx].points_0x00;
                     traveled = remaining;
@@ -265,14 +267,12 @@ void BusDriveFindLaneTarget_8c023e7e(void)
             switch (var_busState_8c1bb9d0.laneTargetSearchSide_0x338) {
             case 0:
                 if (side > 0.0f) {
-                    var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
-                    return;
+                    goto fail;
                 }
                 break;
             case 1:
                 if (side < 0.0f) {
-                    var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
-                    return;
+                    goto fail;
                 }
                 break;
             }
@@ -292,8 +292,7 @@ void BusDriveFindLaneTarget_8c023e7e(void)
                                                (NJS_POINT2 *)&prev->x_0x04, (NJS_POINT2 *)&seg->x_0x04,
                                                (NJS_POINT2 *)&cand)) {
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
-                    var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
-                    return;
+                    goto fail;
                 }
             }
 
@@ -306,10 +305,10 @@ void BusDriveFindLaneTarget_8c023e7e(void)
             var_busState_8c1bb9d0.base.recordDistance_0x2bc = remaining;
             var_busState_8c1bb9d0.base.blockDistance_0x2c0 = traveled;
             var_busState_8c1bb9d0.base.pathRecord_0x2b8 = segEnd;
-            return;
+        } else {
+fail:
+            var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
         }
-
-        var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 2;
     } else if (var_busState_8c1bb9d0.base.pathOffset_0x2c4 == 2.0f) {
         var_busState_8c1bb9d0.base.signalSide_0x25c = 0;
         var_busState_8c1bb9d0.base.mirror_0x268 = 0;
