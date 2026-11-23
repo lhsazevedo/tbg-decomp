@@ -31,6 +31,32 @@ typedef struct {
     float posZ_0x04;
 } ObjectAssetType5Extra;
 
+/* A type-2/3 row's flags, as AssetRequestSlot keeps them. */
+typedef struct {
+    Sint8 sceneGate;
+    Sint8 taskFlag;
+    Uint8 fogEnable;
+    Uint8 control3DEnable;
+} SceneObjectFlags;
+
+/* The data of a {type, data} table row. */
+typedef struct {
+    char *njFile_0x00;
+    char *pvmFile_0x04;
+    int pvmCount_0x08;
+    union {
+        char *motionFile;          /* type 0 */
+        char *datFile;             /* type 1 */
+        SceneObjectFlags flags;    /* type 2 */
+        struct {
+            char *file;
+            SceneObjectFlags flags;
+        } motion;                  /* type 3 */
+        int taskFlag;              /* type 4 */
+        ObjectAssetType5Extra pos; /* type 5 */
+    } ext_0x0c;
+} SceneObjectRow;
+
 /* Which members a row uses depends on its type. */
 typedef struct {
     NJS_TEXLIST *pvm_0x00;
@@ -117,7 +143,7 @@ void SceneObjectsStartAssetRequests_8c029ad4(int *table)
 {
     AssetRequestSlot *slot;
     int rowIndex;
-    int *data;
+    SceneObjectRow *row;
 
     if (table != NULL) {
         if (var_assetRequestTable_8c228408 != table) {
@@ -127,45 +153,45 @@ void SceneObjectsStartAssetRequests_8c029ad4(int *table)
                 slot = &var_assetRequestSlots_8c228288[rowIndex];
                 switch (*table) {
                 case 0:
-                    data = *(int **)(table + 1);
-                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[3], &slot->dat_0x08, 0);
+                    row = *(SceneObjectRow **)(table + 1);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, row->ext_0x0c.motionFile, &slot->dat_0x08, 0);
                     break;
                 case 1:
-                    data = *(int **)(table + 1);
-                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
-                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00, data[2], 0);
-                    AsqRequestDat_8c011182(var_commonDirCopy_8c18ad8c, (void *)data[3], &slot->dat_0x08);
+                    row = *(SceneObjectRow **)(table + 1);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, row->njFile_0x00, &slot->nj_0x04, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, row->pvmFile_0x04, &slot->pvm_0x00, row->pvmCount_0x08, 0);
+                    AsqRequestDat_8c011182(var_commonDirCopy_8c18ad8c, row->ext_0x0c.datFile, &slot->dat_0x08);
                     break;
                 case 2:
-                    data = *(int **)(table + 1);
-                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
-                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00, data[2], 0);
-                    slot->sceneGate_0x14 = ((Sint8 *)data)[0xc];
-                    slot->taskFlag_0x15 = ((Sint8 *)data)[0xd];
-                    slot->fogEnable_0x16 = ((Uint8 *)data)[0xe];
-                    slot->control3DEnable_0x17 = ((Uint8 *)data)[0xf];
+                    row = *(SceneObjectRow **)(table + 1);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, row->njFile_0x00, &slot->nj_0x04, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, row->pvmFile_0x04, &slot->pvm_0x00, row->pvmCount_0x08, 0);
+                    slot->sceneGate_0x14 = row->ext_0x0c.flags.sceneGate;
+                    slot->taskFlag_0x15 = row->ext_0x0c.flags.taskFlag;
+                    slot->fogEnable_0x16 = row->ext_0x0c.flags.fogEnable;
+                    slot->control3DEnable_0x17 = row->ext_0x0c.flags.control3DEnable;
                     break;
                 case 3:
-                    data = *(int **)(table + 1);
-                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
-                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00, data[2], 0);
-                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[3], &slot->dat_0x08, 0);
-                    slot->sceneGate_0x14 = ((Sint8 *)data)[0x10];
-                    slot->taskFlag_0x15 = ((Sint8 *)data)[0x11];
-                    slot->fogEnable_0x16 = ((Uint8 *)data)[0x12];
-                    slot->control3DEnable_0x17 = ((Uint8 *)data)[0x13];
+                    row = *(SceneObjectRow **)(table + 1);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, row->njFile_0x00, &slot->nj_0x04, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, row->pvmFile_0x04, &slot->pvm_0x00, row->pvmCount_0x08, 0);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, row->ext_0x0c.motion.file, &slot->dat_0x08, 0);
+                    slot->sceneGate_0x14 = row->ext_0x0c.motion.flags.sceneGate;
+                    slot->taskFlag_0x15 = row->ext_0x0c.motion.flags.taskFlag;
+                    slot->fogEnable_0x16 = row->ext_0x0c.motion.flags.fogEnable;
+                    slot->control3DEnable_0x17 = row->ext_0x0c.motion.flags.control3DEnable;
                     break;
                 case 4:
-                    data = *(int **)(table + 1);
-                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
-                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00, data[2], 0);
-                    slot->taskFlag_0x15 = (Sint8)data[3];
+                    row = *(SceneObjectRow **)(table + 1);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, row->njFile_0x00, &slot->nj_0x04, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, row->pvmFile_0x04, &slot->pvm_0x00, row->pvmCount_0x08, 0);
+                    slot->taskFlag_0x15 = row->ext_0x0c.taskFlag;
                     break;
                 case 5:
-                    data = *(int **)(table + 1);
-                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, (void *)data[0], &slot->nj_0x04, 0);
-                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, (void *)data[1], &slot->pvm_0x00, data[2], 0);
-                    slot->pos_0x0c = *(ObjectAssetType5Extra *)((Uint8 *)data + 0xc);
+                    row = *(SceneObjectRow **)(table + 1);
+                    AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, row->njFile_0x00, &slot->nj_0x04, 0);
+                    AsqRequestPvm_8c011ac0(var_commonDirCopy_8c18ad8c, row->pvmFile_0x04, &slot->pvm_0x00, row->pvmCount_0x08, 0);
+                    slot->pos_0x0c = row->ext_0x0c.pos;
                     break;
                 case 6:
                     AsqRequestNj_8c011492(var_commonDirCopy_8c18ad8c, "O_FUMI_00.njd", &var_fumiGateModel_8c22840c, 0);
