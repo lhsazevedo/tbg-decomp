@@ -722,6 +722,8 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                         MessageBoxSetText_8c02aefc(MSG_DL_FAIL);
                         var_vmBusy_8c157a7c = 0;
                         break;
+                    default:
+                        break;
                 }
                 break;
             }
@@ -741,6 +743,8 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                         var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                         MessageBoxSetText_8c02aefc(MSG_DL_FAIL);
                         var_vmBusy_8c157a7c = 0;
+                        break;
+                    default:
                         break;
                 }
                 break;
@@ -826,6 +830,8 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                         var_vmBusy_8c157a7c = 0;
                         break;
                     }
+                    default:
+                        break;
                 }
                 break;
             }
@@ -844,6 +850,8 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                         var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                         MessageBoxSetText_8c02aefc(MSG_WRITE_FAIL);
                         var_vmBusy_8c157a7c = 0;
+                        break;
+                    default:
                         break;
                 }
                 break;
