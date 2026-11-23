@@ -753,11 +753,13 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/0206f0_intersect/8c0206f0_IntersectSegments.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/0206f0_intersect.obj",
                 "build/output_test/src/0206f0_intersect.obj",
             ]
         ],
