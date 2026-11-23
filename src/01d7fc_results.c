@@ -462,7 +462,7 @@ void ResultsShowPassedRun_8c01e0b4(void)
     var_scoreEventBonus_8c226400 = var_eventCount_8c1bb8e8 * 0x32;
     var_scoreTotal_8c226404 = var_scoreFinishBonus_8c2263ec + var_scoreFirstRunBonus_8c2263f0 + var_scoreDriverPointsBonus_8c2263f4 + var_scoreBadgeBonus_8c2263f8 + var_scorePassengerBonus_8c2263fc +
                    var_scoreEventBonus_8c226400;
-    var_progress_8c1ba1cc.exp_0x90 = var_progress_8c1ba1cc.exp_0x90 + var_scoreTotal_8c226404;
+    var_progress_8c1ba1cc.exp_0x90 += var_scoreTotal_8c226404;
     if (99999 < var_progress_8c1ba1cc.exp_0x90) {
         var_progress_8c1ba1cc.exp_0x90 = 99999;
     }
