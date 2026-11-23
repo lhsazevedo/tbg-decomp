@@ -342,7 +342,7 @@ void RenderDrawFrame_8c022560(void)
     case FADE_PHASE_IDLE:
       switch (var_fadeRequest_8c226564) {
         case FADE_REQUEST_NONE:
-          return;
+          break;
         case FADE_REQUEST_IN:
           var_fadePhase_8c227d7c = FADE_PHASE_IN;
           var_fadeProgress_8c227d80 = 0xff000000;
