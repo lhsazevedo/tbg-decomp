@@ -143,8 +143,9 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                         stopFlag = 1;
                     }
                     break;
+                } else {
+                    e->crossingWaitState_0x458 = 3;
                 }
-                e->crossingWaitState_0x458 = 3;
                 /* fall through */
             case 3:
                 if (signalId != (Sint32)e->crossingExitSignalId_0x460) {
