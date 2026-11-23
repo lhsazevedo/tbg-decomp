@@ -425,6 +425,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
 
     {
         float accel = 0.0f;
+        float delta;
         Sint32 i;
 
         for (i = 0; i < 3; i++) {
@@ -432,11 +433,11 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
             accel += tmp;
             v->accelHistory_0x280[i] = tmp;
         }
-        accel += speed - v->speed_0x27c;
-        /* Original bug: slot 3 is stored back unchanged instead of getting
-         * this frame's delta (BusTask_8c022bdc stores it), so the history
-         * stays zero. */
+        delta = speed - v->speed_0x27c;
+        /* Original bug: slot 3 gets tmp, not delta (BusTask_8c022bdc stores
+         * delta), so the history stays zero. */
         v->accelHistory_0x280[3] = tmp;
+        accel += delta;
 
         if (speed == 0.0f || v->pitchAngle_0x078 < 0) {
             v->blinker_0x080 |= 1;
