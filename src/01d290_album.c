@@ -88,7 +88,6 @@ STATIC void drawGrid_8c01d290(void)
 
 STATIC void albumMenuTask_8c01d300(Task *task, void *state)
 {
-    PDS_PERIPHERAL *per = &var_peripherals_8c1ba35c;
     int slot = var_menuState_8c1bc7a8.selected_0x38;
 
     switch (var_menuState_8c1bc7a8.state_0x18) {
@@ -115,9 +114,9 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
         }
 
         case ALBUM_STATE_DIALOG: {
-            if (per->press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
-            } else if (per->press & PDD_DGT_TB) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
                 var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_FADE_OUT;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
                 SndStartAdxFadeOut_8c010bae(0);
@@ -128,13 +127,13 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
         }
 
         case ALBUM_STATE_IDLE: {
-            int left = per->press & PDD_DGT_KL;
-            int right = per->press & PDD_DGT_KR;
+            int left = var_peripherals_8c1ba35c.press & PDD_DGT_KL;
+            int right = var_peripherals_8c1ba35c.press & PDD_DGT_KR;
             int nearest;
 
             if (slot < 3) {
                 /* Top row (slots 0..2) */
-                if (per->press & PDD_DGT_KD) {
+                if (var_peripherals_8c1ba35c.press & PDD_DGT_KD) {
                     int target = slot + 3;
                     int i;
                     for (i = 3; i < 6; i++) {
@@ -162,7 +161,7 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
                 }
             } else {
                 /* Bottom row (slots 3..5) */
-                if (per->press & PDD_DGT_KU) {
+                if (var_peripherals_8c1ba35c.press & PDD_DGT_KU) {
                     int target = slot - 3;
                     int i;
                     for (i = 0; i < 3; i++) {
@@ -200,10 +199,10 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
                 var_menuState_8c1bc7a8.cursorVelocity_0x30.x = (x - var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x) / 6.0;
                 var_menuState_8c1bc7a8.cursorVelocity_0x30.y = (y - var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.y) / 6.0;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
-            } else if (per->press & PDD_DGT_TA) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_VIEWING;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-            } else if (per->press & PDD_DGT_TB) {
+            } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
                 var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_FADE_OUT;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
                 SndStartAdxFadeOut_8c010bae(0);
@@ -237,7 +236,7 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
         }
 
         case ALBUM_STATE_VIEWING: {
-            if (per->press & PDD_DGT_TA) {
+            if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_IDLE;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             }
