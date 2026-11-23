@@ -1082,6 +1082,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/024280_bus_input/8c024280_BusInputCapMirrorTraffic.php",
                 "tests/024280_bus_input/8c0242ce_updateGearSelector.php",
@@ -1091,7 +1094,6 @@ return [
                 "tests/024280_bus_input/8c0246b2_BusInputUpdate.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/024280_bus_input.obj",
                 "build/output_test/src/024280_bus_input.obj",
             ]
         ],
