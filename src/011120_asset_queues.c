@@ -534,19 +534,22 @@ STATIC int sortAndLoadNjQueue_8c0116b6() {
     Task *installed_task;
     void* installed_state;
     QueuedNj *temp;
+    QueuedNj *a;
+    QueuedNj *b;
+    int swapped;
 
     if ((int) var_njQueue_8c157a9c == (int) var_njQueueRear_8c157aa0) {
         return 0;
+    } else {
+        var_njQueueIsIdle_8c157aa8 = 0;
     }
-
-    var_njQueueIsIdle_8c157aa8 = 0;
 
     temp = syMalloc((int) var_njQueueRear_8c157aa0 - (int) var_njQueue_8c157a9c);
 
-    while (1) {
-        int swapped = 0;
-        QueuedNj *a = var_njQueue_8c157a9c;
-        QueuedNj *b = var_njQueue_8c157a9c;
+    do {
+        swapped = 0;
+        a = var_njQueue_8c157a9c;
+        b = var_njQueue_8c157a9c;
 
         while (++b < var_njQueueRear_8c157aa0) {
             if (strcmp(a->filename, b->filename) > 0) {
@@ -558,11 +561,7 @@ STATIC int sortAndLoadNjQueue_8c0116b6() {
 
             a++;
         }
-
-        if (!swapped) {
-            break;
-        }
-    }
+    } while (swapped);
 
     syFree(temp);
 
