@@ -1052,9 +1052,9 @@ void AsqProcessQueues_8c011fe0(void *tickCallback, void *afterDatCallback, void 
 }
 
 LoadedModel* AsqRequestModels_8c012030(char *basedir, char **pairs, int texlistCount) {
-    int pairCount = 0;
+    Sint32 pairCount = 0;
     LoadedModel *dest;
-    int currentPair;
+    Sint32 currentPair;
 
     while (*pairs[pairCount * 2] || *pairs[pairCount * 2 + 1]) {
         pairCount++;
