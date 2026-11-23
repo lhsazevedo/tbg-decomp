@@ -295,6 +295,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/01d7fc_results/8c01d7fc_drawScoreDigits.php",
                 "tests/01d7fc_results/8c01d864_drawPrompt.php",
@@ -304,7 +307,6 @@ return [
                 "tests/01d7fc_results/8c01d8e0_resultsTask.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/01d7fc_results.obj",
                 "build/output_test/src/01d7fc_results.obj",
             ]
         ],
