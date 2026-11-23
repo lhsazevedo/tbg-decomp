@@ -399,7 +399,6 @@ STATIC void installResults_8c01df8e(void)
 
 void ResultsShowPassedRun_8c01e0b4(void)
 {
-    int courseGroup;
     int courseIndex;
 
     if (var_runSucceeded_8c1bb8dc != 0) {
@@ -415,20 +414,21 @@ void ResultsShowPassedRun_8c01e0b4(void)
     }
     var_scoreDriverPointsBonus_8c2263f4 = var_runState_8c2285c4.driverPoints_0x0c * 10;
     /* courses_0x44 orders routes Wangan, Shinjuku, Ome; ROUTE_* and the
-     * score table are Shinjuku, Wangan, Ome. The original leaves courseGroup
+     * score table are Shinjuku, Wangan, Ome. The original leaves courseIndex
      * unset for any other route. */
     switch (var_route_8c18ad1c) {
     case ROUTE_SHINJUKU:
-        courseGroup = 1;
+        courseIndex = 1;
         break;
     case ROUTE_WANGAN:
-        courseGroup = 0;
+        courseIndex = 0;
         break;
     case ROUTE_OME:
-        courseGroup = 2;
+        courseIndex = 2;
         break;
     }
-    courseIndex = courseGroup * 3 + var_timeOfDay_8c18ad20;
+    courseIndex *= 3;
+    courseIndex += var_timeOfDay_8c18ad20;
     if (var_runState_8c2285c4.driverPoints_0x0c >= 90) {
         var_award_8c1bb8f8 = AWARD_TIER_GOLD;
     } else if (var_runState_8c2285c4.driverPoints_0x0c >= 80) {
