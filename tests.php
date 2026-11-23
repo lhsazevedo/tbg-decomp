@@ -654,6 +654,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/029acc_scene_objects/8c029acc_SceneObjectsClearAssetRequestTable.php",
                 "tests/029acc_scene_objects/8c029ad4_SceneObjectsStartAssetRequests.php",
@@ -682,7 +685,6 @@ return [
                 "tests/029acc_scene_objects/8c02a6ac_SceneObjectsInstall.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/029acc_scene_objects.obj",
                 "build/output_test/src/029acc_scene_objects.obj",
             ]
         ],
