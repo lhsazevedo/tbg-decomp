@@ -381,19 +381,18 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
             break;
         case SAVE_PHASE_IN_PROGRESS:
             BupGetInfo_8c014bba(var_selectedVm_8c1ba34c);
-            if (buStat(var_selectedVm_8c1ba34c) != 0) {
-                break;
+            if (buStat(var_selectedVm_8c1ba34c) == 0) {
+                if (buGetLastError(var_selectedVm_8c1ba34c) == 0) {
+                    MessageBoxSetText_8c02aefc(MSG_SAVE_DONE);
+                } else {
+                    MessageBoxSetText_8c02aefc(MSG_SAVE_FAILED);
+                }
+                var_vmBusy_8c157a7c = 0;
+                syFree(var_backupFileImageBuf_8c1ba348);
+                var_backupFileImageBuf_8c1ba348 = (void *)-1;
+                var_menuState_8c1bc7a8.state_0x18 = SAVE_STATE_TOP_MENU;
+                VmGameSetLcdAnim_8c01c8fc(0);
             }
-            if (buGetLastError(var_selectedVm_8c1ba34c) == 0) {
-                MessageBoxSetText_8c02aefc(MSG_SAVE_DONE);
-            } else {
-                MessageBoxSetText_8c02aefc(MSG_SAVE_FAILED);
-            }
-            var_vmBusy_8c157a7c = 0;
-            syFree(var_backupFileImageBuf_8c1ba348);
-            var_backupFileImageBuf_8c1ba348 = (void *)-1;
-            var_menuState_8c1bc7a8.state_0x18 = SAVE_STATE_TOP_MENU;
-            VmGameSetLcdAnim_8c01c8fc(0);
             break;
         default:
             break;
