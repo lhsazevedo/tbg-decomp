@@ -305,6 +305,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02af78_event/8c02af78_setProgressFlag.php",
                 "tests/02af78_event/8c02afbe_hasEventProgressFlag.php",
@@ -316,7 +319,6 @@ return [
                 "tests/02af78_event/8c02b292_EventApplyFlags.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02af78_event.obj",
                 "build/output_test/src/02af78_event.obj",
             ]
         ],
