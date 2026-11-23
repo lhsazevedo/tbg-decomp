@@ -12,30 +12,34 @@
 int IntersectSegments_8c0206f0(NJS_POINT2 *a0, NJS_POINT2 *a1, NJS_POINT2 *b0, NJS_POINT2 *b1, NJS_POINT2 *out)
 {
     float dxa, dxb;
+    float dya, dyb;
     float ma, ba, mb, bb;
     float denom;
     float x, y;
 
     dxa = a1->x - a0->x;
     if (dxa != 0.0f) {
-        ma = (a1->y - a0->y) / dxa;
+        dya = a1->y - a0->y;
+        ma = dya / dxa;
         ba = a0->y - ma * a0->x;
         dxb = b1->x - b0->x;
         if (dxb != 0.0f) {
-            mb = (b1->y - b0->y) / dxb;
-            denom = mb - ma;
+            dyb = b1->y - b0->y;
+            mb = dyb / dxb;
             bb = b0->y - mb * b0->x;
-            if (denom == 0.0f) {
+            denom = mb - ma;
+            if (denom != 0.0f) {
+                x = (ba - bb) / denom;
+
+                /* Original bug: stale out->x, not x. */
+                y = ma * out->x + ba;
+            } else {
                 return 0; /* parallel, neither segment vertical */
             }
-            x = (ba - bb) / denom;
-
-            /* Original bug: stale out->x, not x. */
-            y = out->x * ma + ba;
         } else {
             /* segment b is vertical */
             x = b0->x;
-            y = x * ma + ba;
+            y = ma * b0->x + ba;
         }
     } else {
         /* segment a is vertical */
@@ -43,10 +47,11 @@ int IntersectSegments_8c0206f0(NJS_POINT2 *a0, NJS_POINT2 *a1, NJS_POINT2 *b0, N
         if (dxb == 0.0f) {
             return 0; /* both vertical */
         }
-        mb = (b1->y - b0->y) / dxb;
+        dyb = b1->y - b0->y;
+        mb = dyb / dxb;
         bb = b0->y - mb * b0->x;
         x = a0->x;
-        y = x * mb + bb;
+        y = mb * a0->x + bb;
     }
 
     if (a0->x <= a1->x) {
