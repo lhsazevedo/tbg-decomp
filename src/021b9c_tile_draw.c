@@ -121,8 +121,10 @@ STATIC void drawTileGridMirror_8c021ec4(int width, int height)
 {
     int colStart, colEnd, row, rowEnd;
     int col, flatIndex;
+    int busCol, busRow;
 
-    colStart = (int)var_busState_8c1bb9d0.posX_0x2fc / 150 - 1;
+    busCol = (int)var_busState_8c1bb9d0.posX_0x2fc / 150;
+    colStart = busCol - 1;
     colEnd = colStart + 2;
     if (colStart < 0) {
         colStart = 0;
@@ -131,7 +133,8 @@ STATIC void drawTileGridMirror_8c021ec4(int width, int height)
         colEnd = width - 1;
     }
 
-    row = (int)var_busState_8c1bb9d0.posZ_0x304 / 150 - 1;
+    busRow = (int)var_busState_8c1bb9d0.posZ_0x304 / 150;
+    row = busRow - 1;
     rowEnd = row + 2;
     if (row < 0) {
         row = 0;
