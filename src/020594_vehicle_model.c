@@ -11,7 +11,7 @@
  * ====================
  */
 
-NM_STATIC Float unusedStepToward_8c020676(Float step, NJS_POINT3 *from, NJS_POINT3 *to,
+NM_STATIC Float unusedStepToward_8c020676(NJS_POINT3 *from, NJS_POINT3 *to, Float step,
                               NJS_POINT3 *out);
 
 /* ====================
@@ -58,7 +58,7 @@ void VehicleModelPlace_8c020594(Float *m, Vehicle *v)
 }
 
 /* Returns the from-to distance. */
-NM_STATIC Float unusedStepToward_8c020676(Float step, NJS_POINT3 *from, NJS_POINT3 *to,
+NM_STATIC Float unusedStepToward_8c020676(NJS_POINT3 *from, NJS_POINT3 *to, Float step,
                               NJS_POINT3 *out)
 {
     Float dist = njDistanceP2P(from, to);
