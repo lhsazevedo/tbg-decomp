@@ -661,60 +661,59 @@ STATIC void menuTask_8c01ccec(Task *task, void *state)
             return;
 
         case STATE_PAGE_ADVANCE_DELAY:
-            if (++var_menuState_8c1bc7a8.timer_0x68 <= 3)
-                return;
-
-            switch (var_menuState_8c1bc7a8.selected_0x38) {
-                case PAGE_OPTION_JUMP_PREV:
-                    if (var_profileUnlockedCount_8c2263a4 == 0)
+            if (++var_menuState_8c1bc7a8.timer_0x68 > 3) {
+                switch (var_menuState_8c1bc7a8.selected_0x38) {
+                    case PAGE_OPTION_JUMP_PREV:
+                        if (var_profileUnlockedCount_8c2263a4 == 0)
+                            break;
+                        slot = var_menuState_8c1bc7a8.cursorRow_0x40 * ROW_LENGTH
+                            + var_menuState_8c1bc7a8.cursorCol_0x3c;
+                        do {
+                            if (--slot < 0) slot = PROFILE_COUNT - 1;
+                        } while (!var_profileUnlocked_8c2263b4[slot]);
+                        var_menuState_8c1bc7a8.cursorCol_0x3c = slot % ROW_LENGTH;
+                        var_menuState_8c1bc7a8.cursorRow_0x40 = slot / ROW_LENGTH;
                         break;
-                    slot = var_menuState_8c1bc7a8.cursorRow_0x40 * ROW_LENGTH
-                        + var_menuState_8c1bc7a8.cursorCol_0x3c;
-                    do {
-                        if (--slot < 0) slot = PROFILE_COUNT - 1;
-                    } while (!var_profileUnlocked_8c2263b4[slot]);
-                    var_menuState_8c1bc7a8.cursorCol_0x3c = slot % ROW_LENGTH;
-                    var_menuState_8c1bc7a8.cursorRow_0x40 = slot / ROW_LENGTH;
-                    break;
 
-                case PAGE_OPTION_PREV:
-                    if (--var_menuState_8c1bc7a8.cursorCol_0x3c < 0) {
-                        var_menuState_8c1bc7a8.cursorCol_0x3c = 9;
-                        if (--var_menuState_8c1bc7a8.cursorRow_0x40 < 0) {
-                            var_menuState_8c1bc7a8.cursorCol_0x3c = 4;
-                            var_menuState_8c1bc7a8.cursorRow_0x40 = 5;
+                    case PAGE_OPTION_PREV:
+                        if (--var_menuState_8c1bc7a8.cursorCol_0x3c < 0) {
+                            var_menuState_8c1bc7a8.cursorCol_0x3c = 9;
+                            if (--var_menuState_8c1bc7a8.cursorRow_0x40 < 0) {
+                                var_menuState_8c1bc7a8.cursorCol_0x3c = 4;
+                                var_menuState_8c1bc7a8.cursorRow_0x40 = 5;
+                            }
                         }
-                    }
-                    break;
-
-                case PAGE_OPTION_NEXT:
-                    if (var_menuState_8c1bc7a8.cursorRow_0x40 < 5) {
-                        if (++var_menuState_8c1bc7a8.cursorCol_0x3c > 9) {
-                            var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
-                            ++var_menuState_8c1bc7a8.cursorRow_0x40;
-                        }
-                    } else {
-                        if (++var_menuState_8c1bc7a8.cursorCol_0x3c > 4) {
-                            var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
-                            var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
-                        }
-                    }
-                    break;
-
-                case PAGE_OPTION_JUMP_NEXT:
-                    if (var_profileUnlockedCount_8c2263a4 == 0)
                         break;
-                    slot = var_menuState_8c1bc7a8.cursorRow_0x40 * ROW_LENGTH
-                        + var_menuState_8c1bc7a8.cursorCol_0x3c;
-                    do {
-                        if (++slot >= PROFILE_COUNT) slot = 0;
-                    } while (!var_profileUnlocked_8c2263b4[slot]);
-                    var_menuState_8c1bc7a8.cursorCol_0x3c = slot % ROW_LENGTH;
-                    var_menuState_8c1bc7a8.cursorRow_0x40 = slot / ROW_LENGTH;
-                    break;
+
+                    case PAGE_OPTION_NEXT:
+                        if (var_menuState_8c1bc7a8.cursorRow_0x40 < 5) {
+                            if (++var_menuState_8c1bc7a8.cursorCol_0x3c > 9) {
+                                var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
+                                ++var_menuState_8c1bc7a8.cursorRow_0x40;
+                            }
+                        } else {
+                            if (++var_menuState_8c1bc7a8.cursorCol_0x3c > 4) {
+                                var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
+                                var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
+                            }
+                        }
+                        break;
+
+                    case PAGE_OPTION_JUMP_NEXT:
+                        if (var_profileUnlockedCount_8c2263a4 == 0)
+                            break;
+                        slot = var_menuState_8c1bc7a8.cursorRow_0x40 * ROW_LENGTH
+                            + var_menuState_8c1bc7a8.cursorCol_0x3c;
+                        do {
+                            if (++slot >= PROFILE_COUNT) slot = 0;
+                        } while (!var_profileUnlocked_8c2263b4[slot]);
+                        var_menuState_8c1bc7a8.cursorCol_0x3c = slot % ROW_LENGTH;
+                        var_menuState_8c1bc7a8.cursorRow_0x40 = slot / ROW_LENGTH;
+                        break;
+                }
+
+                enterPage_8c01cbec();
             }
-
-            enterPage_8c01cbec();
             return;
 
         case STATE_GRID_FADE_OUT:
