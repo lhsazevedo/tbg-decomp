@@ -772,13 +772,15 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02f0c8_traffic_path_scan/8c02f0c8_TrafficPathScanFirst.php",
                 "tests/02f0c8_traffic_path_scan/8c02f212_TrafficPathScanNext.php",
                 "tests/02f0c8_traffic_path_scan/8c02f28a_TrafficPathScanJunctionOccupied.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02f0c8_traffic_path_scan.obj",
                 "build/output_test/src/02f0c8_traffic_path_scan.obj",
             ]
         ],
