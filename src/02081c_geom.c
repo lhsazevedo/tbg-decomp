@@ -32,8 +32,9 @@ Bool GeomQuadOverlap_8c020842(NJS_POINT3 *a, NJS_POINT3 *b)
     for (pa = a, i = 0; i < 4; i++, pa++) {
         x = pa->x;
         z = pa->z;
-        dx = b[3].x - x;
-        dz = b[3].z - z;
+        pb = &b[3];
+        dx = pb->x - x;
+        dz = pb->z - z;
 
         for (pb = b, j = 0; j < 4; j++, pb++) {
             prevDx = dx;
@@ -57,8 +58,9 @@ Bool GeomQuadOverlap_8c020842(NJS_POINT3 *a, NJS_POINT3 *b)
     for (pa = b, i = 0; i < 4; i++, pa++) {
         x = pa->x;
         z = pa->z;
-        dx = a[3].x - x;
-        dz = a[3].z - z;
+        pb = &a[3];
+        dx = pb->x - x;
+        dz = pb->z - z;
 
         for (pb = a, j = 0; j < 4; j++, pb++) {
             prevDx = dx;
