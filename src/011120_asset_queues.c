@@ -876,21 +876,24 @@ STATIC int sortAndLoadPvmQueue_8c011d24() {
     Task *installed_task;
     void* installed_state;
     QueuedPvm *temp;
+    QueuedPvm *a;
+    QueuedPvm *b;
+    int swapped;
 
     if ((int) var_pvmQueue_8c157abc == (int) var_pvmQueueRear_8c157ac0) {
         return 0;
+    } else {
+        var_pvmQueueIsIdle_8c157ac8 = 0;
     }
-
-    var_pvmQueueIsIdle_8c157ac8 = 0;
 
     /* One element would do; the original allocates the whole queue's worth. */
     temp = syMalloc((int) var_pvmQueueRear_8c157ac0 - (int) var_pvmQueue_8c157abc);
 
     if (var_loadScreenActive_8c157a6c != 0) {
-        while (1) {
-            int swapped = 0;
-            QueuedPvm *a = var_pvmQueue_8c157abc;
-            QueuedPvm *b = var_pvmQueue_8c157abc;
+        do {
+            swapped = 0;
+            a = var_pvmQueue_8c157abc;
+            b = var_pvmQueue_8c157abc;
 
             while (++b < var_pvmQueueRear_8c157ac0) {
                 if (strcmp(a->filename, b->filename) > 0) {
@@ -902,11 +905,7 @@ STATIC int sortAndLoadPvmQueue_8c011d24() {
 
                 a++;
             }
-
-            if (!swapped) {
-                break;
-            }
-        }
+        } while (swapped);
     }
 
     syFree(temp);
