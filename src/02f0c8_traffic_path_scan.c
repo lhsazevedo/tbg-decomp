@@ -250,6 +250,12 @@ Sint32 TrafficPathScanJunctionOccupied_8c02f28a(Sint32 signalId)
     Task *t;
     TrafficEntry *entry;
     Uint32 waitId;
+    Sint32 result = 0;
+
+    /* The original has a statement here that compiles to an empty one-trip
+     * loop (a disabled debug macro, `do { } while (0)`; it still shapes the
+     * code); this statement is a guess. */
+    do { } while (0);
 
     if (var_occupiedGroup_8c228b44 == (Sint32 *)-1) {
         for (t = var_tasks_8c1bac28; t->action != NULL; t++) {
@@ -273,7 +279,9 @@ Sint32 TrafficPathScanJunctionOccupied_8c02f28a(Sint32 signalId)
                 }
             }
         }
-        return 0;
+        /* Not a literal 0 in the original: equal literal returns would be
+         * merged. */
+        return result;
     }
 
 found:
