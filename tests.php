@@ -345,6 +345,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/013ae8_route/8c013ae8_requestVehicleAssets.php",
                 "tests/013ae8_route/8c013b5a_RouteFreeVehicleAssets.php",
@@ -368,7 +371,6 @@ return [
                 "tests/013ae8_route/8c014784_RouteUnusedTask.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/013ae8_route.obj",
                 "build/output_test/src/013ae8_route.obj",
             ]
         ],
