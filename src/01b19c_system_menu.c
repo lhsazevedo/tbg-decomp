@@ -420,14 +420,14 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
         break;
 
     case SAVE_STATE_EXIT_TO_COURSE:
-        if (var_isFading_8c226568 != 0 || var_vmMountBusy_8c22606c != 0) {
-            break;
+        if (var_isFading_8c226568 == 0 && var_vmMountBusy_8c22606c == 0) {
+            var_menuState_8c1bc7a8.cursorCol_0x3c = 1;
+            var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
+            FileSelectFreeBuffers_8c0187d0();
+            CourseMenuEnter_8c017e18(task);
+            return;
         }
-        var_menuState_8c1bc7a8.cursorCol_0x3c = 1;
-        var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
-        FileSelectFreeBuffers_8c0187d0();
-        CourseMenuEnter_8c017e18(task);
-        return;
+        break;
 
     case SAVE_STATE_EXIT_TO_TITLE:
         if (var_isFading_8c226568 == 0 && var_vmMountBusy_8c22606c == 0) {
