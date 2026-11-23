@@ -1178,16 +1178,16 @@ void AsqApplyButtonConfig_8c0121e8() {
             init_btnRemapWheelManual_8c03bef0[1].physical_0x00 = PDD_DGT_KU;
             init_btnRemapWheelManual_8c03bef0[2].physical_0x00 = PDD_DGT_TB;
             init_btnRemapWheelManual_8c03bef0[3].physical_0x00 = PDD_DGT_TA;
+            init_btnRemapWheelManual_8c03bef0[4].physical_0x00 = PDD_DGT_ST;
             break;
         case 1:
             init_btnRemapWheelManual_8c03bef0[0].physical_0x00 = PDD_DGT_TB;
             init_btnRemapWheelManual_8c03bef0[1].physical_0x00 = PDD_DGT_TA;
             init_btnRemapWheelManual_8c03bef0[2].physical_0x00 = PDD_DGT_KD;
             init_btnRemapWheelManual_8c03bef0[3].physical_0x00 = PDD_DGT_KU;
+            init_btnRemapWheelManual_8c03bef0[4].physical_0x00 = PDD_DGT_ST;
             break;
     }
-
-    init_btnRemapWheelManual_8c03bef0[4].physical_0x00 = PDD_DGT_ST;
 
     switch (var_progress_8c1ba1cc.btnConfigWheelAuto_0xcf) {
         case 0:
