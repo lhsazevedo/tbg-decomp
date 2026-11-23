@@ -227,13 +227,7 @@ STATIC void applyBraking_8c024530(void)
 /* The brake sound plays on release, picked by how hard the press peaked. */
 STATIC void applyBrakingSfx_8c024606(void)
 {
-    int trigger;
-    Uint8 deadzone;
-
-    deadzone = var_progress_8c1ba1cc.brakeSensitivity_0xd1;
-    trigger = var_peripherals_8c1ba35c.l;
-
-    if (trigger <= deadzone) {
+    if (var_peripherals_8c1ba35c.l <= var_progress_8c1ba1cc.brakeSensitivity_0xd1) {
         if (var_brakePressPeak_8c227d8c != 0) {
             if (var_brakePressPeak_8c227d8c < 0x80) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x28, 0);
@@ -243,11 +237,14 @@ STATIC void applyBrakingSfx_8c024606(void)
             var_brakePressPeak_8c227d8c = 0;
         }
     } else {
-        int range = 255 - deadzone;
-        int target = ((trigger - deadzone) * 255) / range;
+        int press;
 
-        if (var_brakePressPeak_8c227d8c < target) {
-            var_brakePressPeak_8c227d8c = target;
+        /* The press past the deadzone, rescaled to 0..255. */
+        press = 255 - var_progress_8c1ba1cc.brakeSensitivity_0xd1;
+        press = ((var_peripherals_8c1ba35c.l - var_progress_8c1ba1cc.brakeSensitivity_0xd1) * 255) / press;
+
+        if (var_brakePressPeak_8c227d8c < press) {
+            var_brakePressPeak_8c227d8c = press;
         }
     }
 }
