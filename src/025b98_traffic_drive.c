@@ -154,6 +154,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                     e->crossingWaitState_0x458 = 0;
                 }
                 break;
+            default:
+                break;
             }
 
             if (e->heldCrossingId_0x498 != 0) {
@@ -241,6 +243,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                         }
                         TrafficBlinkTurnSignal_8c026f7e(v);
                     }
+                    break;
+                default:
                     break;
                 }
             }
