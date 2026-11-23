@@ -46,8 +46,10 @@ STATIC void drawTileGrid_8c021b9c(int width, int height)
 {
     int colStart, colEnd, row, rowEnd;
     int col, flatIndex;
+    int busCol, busRow;
 
-    colStart = (int)var_busState_8c1bb9d0.posX_0x2fc / 150 - var_tileDrawRadius_8c226508;
+    busCol = (int)var_busState_8c1bb9d0.posX_0x2fc / 150;
+    colStart = busCol - var_tileDrawRadius_8c226508;
     colEnd = colStart + var_tileDrawSpan_8c226504;
     if (colStart < 0) {
         colStart = 0;
@@ -56,7 +58,8 @@ STATIC void drawTileGrid_8c021b9c(int width, int height)
         colEnd = width - 1;
     }
 
-    row = (int)var_busState_8c1bb9d0.posZ_0x304 / 150 - var_tileDrawRadius_8c226508;
+    busRow = (int)var_busState_8c1bb9d0.posZ_0x304 / 150;
+    row = busRow - var_tileDrawRadius_8c226508;
     rowEnd = row + var_tileDrawSpan_8c226504;
     if (row < 0) {
         row = 0;
