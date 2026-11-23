@@ -238,7 +238,7 @@ void BusInitStart_8c023610(void)
     BusDriveSampleGround_8c023938();
     BusDriveApplyGround_8c023cba();
 
-    VehicleModelPlace_8c020594(&var_busState_8c1bb9d0.base.worldMatrix_0x084, var_playerBus_8c1bbd9c);
+    VehicleModelPlace_8c020594(var_busState_8c1bb9d0.base.worldMatrix_0x084, var_playerBus_8c1bbd9c);
 
     result = AttrQueryFindPolygon_8c02e69c(&var_busState_8c1bb9d0.junctionA_0x340,
                            var_busState_8c1bb9d0.base.probe2_0x118.x,

@@ -19,9 +19,8 @@ NM_STATIC Float unusedStepToward_8c020676(Float step, NJS_POINT3 *from, NJS_POIN
  * ====================
  */
 
-void VehicleModelPlace_8c020594(NJS_MATRIX *matrix, Vehicle *v)
+void VehicleModelPlace_8c020594(Float *m, Vehicle *v)
 {
-    Float *m = *matrix;
     Float dy = v->probe0_0x100.y - v->posY_0x0f8;
     Float width = v->width_0x23c;
     Float dirZ = v->headingDirZ_0x278;
@@ -51,7 +50,7 @@ void VehicleModelPlace_8c020594(NJS_MATRIX *matrix, Vehicle *v)
 
     angle = atan2f(v->probe3_0x124.y - v->probe2_0x118.y,
                     v->height_0x244);
-    njRotateZ(matrix, (Sint32)(angle * 65536.0f / TWO_PI));
+    njRotateZ((NJS_MATRIX *)m, (Sint32)(angle * 65536.0f / TWO_PI));
 
     m[12] = v->posX_0x0f4;
     m[13] = v->posY_0x0f8;

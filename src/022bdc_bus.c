@@ -335,7 +335,7 @@ void BusTask_8c022bdc(Task *task, void *state)
         }
     }
 
-    VehicleModelPlace_8c020594(&var_busState_8c1bb9d0.base.worldMatrix_0x084, var_playerBus_8c1bbd9c);
+    VehicleModelPlace_8c020594(var_busState_8c1bb9d0.base.worldMatrix_0x084, var_playerBus_8c1bbd9c);
 
     if (var_playMode_8c1bb8d0 != PLAY_MODE_DEMO) {
         BusCameraUpdate_8c025078();

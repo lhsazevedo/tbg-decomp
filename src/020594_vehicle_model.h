@@ -9,6 +9,6 @@
 /* Pitch from the forward ground probe, roll from the lateral pair;
  * width_0x23c and height_0x244 are their spacings. Also caches the pitch for
  * the camera. */
-void VehicleModelPlace_8c020594(NJS_MATRIX *matrix, Vehicle *v);
+void VehicleModelPlace_8c020594(Float *m, Vehicle *v);
 
 #endif // _020594_VEHICLE_MODEL_H

@@ -403,7 +403,7 @@ void BusDrawPlaceEntity_8c027c3c(Vehicle *vehicle, float accel)
                 var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariCpu_0x18;
             }
 
-            VehicleModelPlace_8c020594(&v->worldMatrix_0x084, v);
+            VehicleModelPlace_8c020594(v->worldMatrix_0x084, v);
             e->groundAligned_0x494 = 1;
             return;
         }
