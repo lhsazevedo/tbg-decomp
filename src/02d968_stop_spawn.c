@@ -171,29 +171,28 @@ void StopSpawnInit_8c02d968(void)
     matched = (ExitingSeat *)syMalloc(SEAT_COUNT * sizeof(ExitingSeat));
     count = 0;
     for (i = 0; i < SEAT_COUNT; i++) {
-        if (var_seats_8c228718[i] == -1) {
-            continue;
-        }
-        if (*((char *)var_seats_8c228718[i] + 1) == (char)var_currentSegment_8c228708) {
-            matched[count].spot_0x00 = (void *)var_seats_8c228718[i];
-            matched[count].seat_0x04 = i;
-            count++;
-        } else {
-            TaskInstall_8c014ae8((Task *)var_stopTaskGroup_8c2288f8, &PassengerSeatedTask_8c02d5ca, &task,
-                               (void **)&state, sizeof(PassengerState));
-            state->spot_0x00 = (void *)var_seats_8c228718[i];
-            state->pos_0x08.x = init_seatPositions_8c04c3e4[i].x;
-            state->pos_0x08.y = var_exitSpot1_8c228934.y;
-            state->pos_0x08.z = init_seatPositions_8c04c3e4[i].z;
-            if (i < 0x14) {
-                state->spriteNo_0x14 = 0x20;
-                state->pos_0x08.y -= 0.18f;
-            } else if (i < 0x1a) {
-                state->spriteNo_0x14 = 0x22;
+        if (var_seats_8c228718[i] != -1) {
+            if (*((char *)var_seats_8c228718[i] + 1) == (char)var_currentSegment_8c228708) {
+                matched[count].spot_0x00 = (void *)var_seats_8c228718[i];
+                matched[count].seat_0x04 = i;
+                count++;
             } else {
-                state->spriteNo_0x14 = 0x23;
+                TaskInstall_8c014ae8((Task *)var_stopTaskGroup_8c2288f8, &PassengerSeatedTask_8c02d5ca, &task,
+                                   (void **)&state, sizeof(PassengerState));
+                state->spot_0x00 = (void *)var_seats_8c228718[i];
+                state->pos_0x08.x = init_seatPositions_8c04c3e4[i].x;
+                state->pos_0x08.y = var_exitSpot1_8c228934.y;
+                state->pos_0x08.z = init_seatPositions_8c04c3e4[i].z;
+                if (i < 0x14) {
+                    state->spriteNo_0x14 = 0x20;
+                    state->pos_0x08.y -= 0.18f;
+                } else if (i < 0x1a) {
+                    state->spriteNo_0x14 = 0x22;
+                } else {
+                    state->spriteNo_0x14 = 0x23;
+                }
+                state->isSeated_0x28 = 1;
             }
-            state->isSeated_0x28 = 1;
         }
     }
 
