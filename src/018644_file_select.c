@@ -459,18 +459,20 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             VmGameSetLcdAnim_8c01c8fc(0);
             var_saveBufCursor_8c225fe0 = var_saveBuf_8c1ba2e0;
             for (i = 0; i < var_loadedSaveCount_8c22600c; i++, var_saveBufCursor_8c225fe0++) {
-                if (!FileSelectIsSaveValid_8c018804(&var_saveBufCursor_8c225fe0->progress)) {
-                    LOG_WARN(("[FILE_SELECT] fileSelectTask_8c018e7e: save %d failed validation\n", i))
-                    FileSelectFreeBuffers_8c0187d0();
-                    MessageBoxSetText_8c02aefc(MSG_LOAD_FAIL);
-                    var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_LOAD_ERROR;
-                    break;
+                if (FileSelectIsSaveValid_8c018804(&var_saveBufCursor_8c225fe0->progress)) {
+                    continue;
                 }
+                LOG_WARN(("[FILE_SELECT] fileSelectTask_8c018e7e: save %d failed validation\n", i))
+                FileSelectFreeBuffers_8c0187d0();
+                MessageBoxSetText_8c02aefc(MSG_LOAD_FAIL);
+                var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_LOAD_ERROR;
+                break;
             }
-            if (i >= var_loadedSaveCount_8c22600c) {
-                buildFileList_8c018a22();
-                var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_READY;
+            if (i < var_loadedSaveCount_8c22600c) {
+                break;
             }
+            buildFileList_8c018a22();
+            var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_READY;
             break;
 
         case SAVE_LOAD_FAILED:
@@ -564,7 +566,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
                 /* The cards after the NEW FILE one are the VMU file indices in
                  * order, so the first gap is the lowest free index. */
                 for (idx = 1, slot = 0; idx < var_fileCardCount_8c226014; idx++, slot++) {
-                    if (var_fileCards_8c226018[idx] != slot) {
+                    if (slot != var_fileCards_8c226018[idx]) {
                         break;
                     }
                 }
@@ -595,13 +597,13 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
         break;
 
     case FILE_SELECT_STATE_CONFIRM_FADE_OUT:
-        if (var_isFading_8c226568 != 0) {
-            drawFileSelect_8c018d46();
-            break;
+        if (var_isFading_8c226568 == 0) {
+            FileSelectFreeBuffers_8c0187d0();
+            VmSelectUnmountAll_8c0194de();
+            var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_UNMOUNT_TO_MAIN;
+            return;
         }
-        FileSelectFreeBuffers_8c0187d0();
-        VmSelectUnmountAll_8c0194de();
-        var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_UNMOUNT_TO_MAIN;
+        drawFileSelect_8c018d46();
         break;
 
     case FILE_SELECT_STATE_UNMOUNT_TO_MAIN:
