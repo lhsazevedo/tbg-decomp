@@ -382,13 +382,8 @@ void BusInputUpdate_8c0246b2(void)
                     var_busState_8c1bb9d0.base.signalSide_0x25c = 0;
                     var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_NONE;
                     break;
-                default:
-                    break;
                 }
-                return;
-            }
-
-            if ((var_peripherals_8c1ba35c.press & PDD_DGT_TB) != 0) {
+            } else if ((var_peripherals_8c1ba35c.press & PDD_DGT_TB) != 0) {
                 switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
                 case 0:
                     var_busState_8c1bb9d0.base.signalSide_0x25c = 2;
@@ -403,61 +398,52 @@ void BusInputUpdate_8c0246b2(void)
                 case 2:
                     var_busState_8c1bb9d0.laneTargetSearchSide_0x338 = 1;
                     break;
-                default:
-                    break;
                 }
             }
         }
-        return;
-    }
-
-    if ((var_peripherals_8c1ba35c.press & PDD_DGT_TX) != 0) {
-        switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
-        case 0:
-            var_busState_8c1bb9d0.base.signalSide_0x25c = 1;
-            if (var_runState_8c2285c4.lane_0x6c != 0x10000000) {
-                var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_LEFT;
-            }
-            break;
-        case 1:
-            var_busState_8c1bb9d0.base.signalSide_0x25c = 0;
-            var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_NONE;
-            break;
-        case 2:
-            var_busState_8c1bb9d0.base.signalSide_0x25c = 0;
-            var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_NONE;
-            break;
-        default:
-            break;
-        }
-    } else if ((var_peripherals_8c1ba35c.press & PDD_DGT_TB) != 0) {
-        switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
-        case 0:
-            var_busState_8c1bb9d0.base.signalSide_0x25c = 2;
-            if ((var_runState_8c2285c4.lane_0x6c & ~1) != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
-                var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_RIGHT;
-            }
-            break;
-        case 1:
-            var_busState_8c1bb9d0.base.signalSide_0x25c = 0;
-            var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_NONE;
-            break;
-        case 2:
-            var_busState_8c1bb9d0.base.signalSide_0x25c = 0;
-            var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_NONE;
-            break;
-        default:
-            break;
-        }
-    }
-
-    /* Eases the steering angle toward the stick (BAM). Steering out steps by
-     * ~80.89 one way but 80 the other -- an original-code asymmetry. Steering
-     * back steps by 182, or 364 when crossing or returning to center. */
-    {
+    } else {
         int dev;
         int targetAngle;
 
+        if ((var_peripherals_8c1ba35c.press & PDD_DGT_TX) != 0) {
+            switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
+            case 0:
+                var_busState_8c1bb9d0.base.signalSide_0x25c = 1;
+                if (var_runState_8c2285c4.lane_0x6c != 0x10000000) {
+                    var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_LEFT;
+                }
+                break;
+            case 1:
+                var_busState_8c1bb9d0.base.signalSide_0x25c = 0;
+                var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_NONE;
+                break;
+            case 2:
+                var_busState_8c1bb9d0.base.signalSide_0x25c = 0;
+                var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_NONE;
+                break;
+            }
+        } else if ((var_peripherals_8c1ba35c.press & PDD_DGT_TB) != 0) {
+            switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
+            case 0:
+                var_busState_8c1bb9d0.base.signalSide_0x25c = 2;
+                if ((var_runState_8c2285c4.lane_0x6c & ~1) != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
+                    var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_RIGHT;
+                }
+                break;
+            case 1:
+                var_busState_8c1bb9d0.base.signalSide_0x25c = 0;
+                var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_NONE;
+                break;
+            case 2:
+                var_busState_8c1bb9d0.base.signalSide_0x25c = 0;
+                var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_NONE;
+                break;
+            }
+        }
+
+        /* Eases the steering angle toward the stick (BAM). Steering out steps by
+         * ~80.89 one way but 80 the other -- an original-code asymmetry. Steering
+         * back steps by 182, or 364 when crossing or returning to center. */
         dev = -var_peripherals_8c1ba35c.x1;
         if (dev > 0) {
             /* steering left */
