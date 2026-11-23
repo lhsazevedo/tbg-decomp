@@ -251,16 +251,15 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
 
         case ALBUM_STATE_FADE_OUT: {
             if (!var_isFading_8c226568) {
-                if (init_adxPlaying_8c03bd80) {
-                    return;
+                if (!init_adxPlaying_8c03bd80) {
+                    LOG_DEBUG(("[ALBUM] albumMenuTask_8c01d300: fade-out complete, switching screen\n"))
+                    /* (1, 1) is the course menu's ALBUM button. */
+                    var_menuState_8c1bc7a8.cursorCol_0x3c = 1;
+                    var_menuState_8c1bc7a8.cursorRow_0x40 = 1;
+                    var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x = 0.0;
+                    ReplayMenuFreeSessionAssets_8c016182();
+                    CourseMenuReturn_8c017ef2();
                 }
-                LOG_DEBUG(("[ALBUM] albumMenuTask_8c01d300: fade-out complete, switching screen\n"))
-                /* (1, 1) is the course menu's ALBUM button. */
-                var_menuState_8c1bc7a8.cursorCol_0x3c = 1;
-                var_menuState_8c1bc7a8.cursorRow_0x40 = 1;
-                var_menuState_8c1bc7a8.pos.cursor.cursor_0x20.x = 0.0;
-                ReplayMenuFreeSessionAssets_8c016182();
-                CourseMenuReturn_8c017ef2();
                 return;
             }
             break;
