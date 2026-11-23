@@ -174,6 +174,9 @@ return [
             ],
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             'tests' => [
                 "tests/011120_asset_queues/8c011124_initDatQueue.php",
                 "tests/011120_asset_queues/8c011120_AsqNop.php",
@@ -215,7 +218,6 @@ return [
                 "tests/011120_asset_queues/8c0121e8_AsqApplyButtonConfig.php",
             ],
             'objects' => [
-                "build/output_test/src/asm/decompiled/011120_asset_queues.obj",
                 "build/output_test/src/011120_asset_queues.obj",
             ],
         ],
