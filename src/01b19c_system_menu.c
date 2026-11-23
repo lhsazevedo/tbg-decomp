@@ -310,6 +310,9 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
                         SystemMenuApplyLoadedProgress_8c01b19c();
                         FileSelectApplySoundSettings_8c0189fc();
                         MessageBoxSetText_8c02aefc(MSG_LOAD_DONE);
+                        var_menuState_8c1bc7a8.state_0x18 = SAVE_STATE_TOP_MENU;
+                        var_vmBusy_8c157a7c = 0;
+                        VmGameSetLcdAnim_8c01c8fc(0);
                     } else {
                         MessageBoxSetText_8c02aefc(MSG_LOAD_FAIL_ABORT);
                         var_menuState_8c1bc7a8.state_0x18 = SAVE_STATE_LOAD_FAILED;
@@ -318,10 +321,10 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
                     }
                 } else {
                     MessageBoxSetText_8c02aefc(MSG_LOAD_FAILED);
+                    var_menuState_8c1bc7a8.state_0x18 = SAVE_STATE_TOP_MENU;
+                    var_vmBusy_8c157a7c = 0;
+                    VmGameSetLcdAnim_8c01c8fc(0);
                 }
-                var_menuState_8c1bc7a8.state_0x18 = SAVE_STATE_TOP_MENU;
-                var_vmBusy_8c157a7c = 0;
-                VmGameSetLcdAnim_8c01c8fc(0);
                 break;
             }
             break;
