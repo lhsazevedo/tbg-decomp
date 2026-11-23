@@ -1066,6 +1066,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/021b9c_tile_draw/8c021b9c_drawTileGrid.php",
                 "tests/021b9c_tile_draw/8c021ec4_drawTileGridMirror.php",
@@ -1073,7 +1076,6 @@ return [
                 "tests/021b9c_tile_draw/8c0222dc_TileDrawInstall.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/021b9c_tile_draw.obj",
                 "build/output_test/src/021b9c_tile_draw.obj",
             ]
         ],
