@@ -255,7 +255,7 @@ STATIC void extendDict_8c02f740(Sint16 *symbols, Sint16 count, Sint16 parentCode
             return;
         }
 
-        value = *symbols++;
+        value = symbols[i];
         if ((newCode = lzwFindChild_8c02f636(parentCode, value)) == 0x1000) {
             if (var_nextCode_8c231bae < 0x1000) {
                 newCode = var_nextCode_8c231bae++;
