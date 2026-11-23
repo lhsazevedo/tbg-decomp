@@ -123,7 +123,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
         {
             Sint32 stopFlag = 0;
 
-            if (e->signalWaitState_0x448 == 2) {
+            switch (e->signalWaitState_0x448) {
+            case 2:
                 if (e->signalWaitArmedBlock_0x454 == e->blockIndex_0x300) {
                     if (SignalGetFrame_8c028900(e->signalWaitId_0x450) != 1 ||
                         TrafficPathScanJunctionOccupied_8c02f28a(e->signalWaitId_0x450) != 0) {
@@ -132,6 +133,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 } else {
                     e->signalWaitState_0x448 = 0;
                 }
+                break;
             }
 
             switch (e->crossingWaitState_0x458) {
@@ -161,7 +163,8 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 }
             }
 
-            if (e->mergeWaitState_0x468 == 2) {
+            switch (e->mergeWaitState_0x468) {
+            case 2:
                 if (e->mergeWaitArmedBlock_0x470 == e->blockIndex_0x300) {
                     if (AttrQueryRegionOccupied_8c02f08a(task, e->mergeWaitSignalId_0x46c) != 0) {
                         stopFlag = 1;
@@ -169,6 +172,7 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 } else {
                     e->mergeWaitState_0x468 = 0;
                 }
+                break;
             }
 
             /* ---- lane change ---- */
