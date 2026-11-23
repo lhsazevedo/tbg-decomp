@@ -456,7 +456,14 @@ void RenderDrawFrameMainOnly_8c022910(void)
         njDrawPolygon(init_fadeQuad_8c0455a8, 4, 1);
         return;
       }
-      break;
+      var_fadePhase_8c227d7c = FADE_PHASE_IDLE;
+      var_fadeRequest_8c226564 = FADE_REQUEST_NONE;
+      var_isFading_8c226568 = 0;
+      if (var_fadeCompleteCallback_8c22656c != FADE_NO_CALLBACK) {
+        (*var_fadeCompleteCallback_8c22656c)();
+        var_fadeCompleteCallback_8c22656c = FADE_NO_CALLBACK;
+      }
+      return;
     case FADE_PHASE_OUT:
     fadeOut:
       var_fadeProgress_8c227d80 = var_fadeProgress_8c227d80 + 0x44000;
@@ -478,7 +485,6 @@ void RenderDrawFrameMainOnly_8c022910(void)
       return;
   }
 
-  /* Fade-in done or cut short, or the held frame at black: finish. */
   var_fadePhase_8c227d7c = FADE_PHASE_IDLE;
   var_fadeRequest_8c226564 = FADE_REQUEST_NONE;
   var_isFading_8c226568 = 0;
