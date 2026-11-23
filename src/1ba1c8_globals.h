@@ -56,7 +56,7 @@ typedef struct {
      * currentLineNodeIdx_0x33c, 2 = idle; armed by the turn-signal buttons.
      * Done: a target was found, until pathOffset_0x2c4 reaches 2.0. */
     int laneTargetSearchDone_0x334;
-    int laneTargetSearchSide_0x338;
+    Sint32 laneTargetSearchSide_0x338;
     int currentLineNodeIdx_0x33c;
     AttrQueryResult junctionA_0x340;
     int junctionARoadFlags_0x34c;
