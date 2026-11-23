@@ -250,7 +250,7 @@ STATIC void extendDict_8c02f740(Sint16 *symbols, Sint16 count, Sint16 parentCode
         return;
     }
 
-    for (i = 0; i < count; i = i + 1) {
+    for (i = 0; i < count; i++) {
         if (++pos > 100) {
             return;
         }
