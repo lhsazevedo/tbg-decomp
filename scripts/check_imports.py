@@ -56,6 +56,8 @@ NOT_CHECKED = {
     # drawHud_8c01fbac's guessed dead code; a disassembly cannot show an import
     # nothing reaches.
     "01fa78_hud": {"njPrintF"},
+    # pedGroupTask_8c029078's guessed dead code, as above.
+    "0289ac_pedestrians": {"njPrintD"},
 }
 
 ALIASES = {"slow_strcpy": "strcpy", "slow_strcmp1": "strcmp",
