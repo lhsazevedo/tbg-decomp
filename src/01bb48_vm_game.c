@@ -409,32 +409,31 @@ STATIC void selectSlot_8c01bf2a(int slot)
 
 STATIC void vmGameTask_8c01bfec(VmGameTask *task)
 {
-    MenuState *m = &var_menuState_8c1bc7a8;
     int slot;
     int drive;
 
     VmSelectUpdateAllStatus_8c019550(init_vmuProbeNames_8c044e48, 45);
-    slot = m->selected_0x38;
-    drive = m->selectedVmuSlot_0x6c;
+    slot = var_menuState_8c1bc7a8.selected_0x38;
+    drive = var_menuState_8c1bc7a8.selectedVmuSlot_0x6c;
 
-    switch (m->state_0x18) {
+    switch (var_menuState_8c1bc7a8.state_0x18) {
     case STATE_INIT:
         if (RouteGetLatch_8c01432a())
             return;
 
-        m->state_0x18 = STATE_MENU_FADE_IN;
+        var_menuState_8c1bc7a8.state_0x18 = STATE_MENU_FADE_IN;
         AsqFreeQueues_8c011f7e();
         RenderStartFadeIn_8c022a9c(10);
         return;
 
     case STATE_MENU_FADE_IN:
         if (!var_isFading_8c226568) {
-            m->state_0x18 = STATE_MENU;
+            var_menuState_8c1bc7a8.state_0x18 = STATE_MENU;
         }
         SpriteDraw_8c014f54(
-            0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, 0x6c
+            0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x6c
         );
-        SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &m->resourceGroupA_0x00, 0);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
         break;
 
     case STATE_MENU:
@@ -442,44 +441,44 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
         if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
             switch (slot) {
                 case MENU_DOWNLOAD:
-                    m->state_0x18 = STATE_MENU_FADE_OUT;
-                    m->subState_0x1c = MENU_DOWNLOAD;
+                    var_menuState_8c1bc7a8.state_0x18 = STATE_MENU_FADE_OUT;
+                    var_menuState_8c1bc7a8.subState_0x1c = MENU_DOWNLOAD;
                     RenderStartFadeOut_8c022b60(10);
                     break;
                 case MENU_EXP_LOAD:
-                    m->state_0x18 = STATE_MENU_FADE_OUT;
-                    m->subState_0x1c = MENU_EXP_LOAD;
+                    var_menuState_8c1bc7a8.state_0x18 = STATE_MENU_FADE_OUT;
+                    var_menuState_8c1bc7a8.subState_0x1c = MENU_EXP_LOAD;
                     RenderStartFadeOut_8c022b60(10);
                     break;
                 case MENU_EXIT:
-                    m->state_0x18 = STATE_EXIT;
+                    var_menuState_8c1bc7a8.state_0x18 = STATE_EXIT;
                     VmSelectUnmountAll_8c0194de();
                     RenderStartFadeOut_8c022b60(10);
                     break;
             }
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
         } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
-            m->state_0x18 = STATE_EXIT;
+            var_menuState_8c1bc7a8.state_0x18 = STATE_EXIT;
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
             VmSelectUnmountAll_8c0194de();
             RenderStartFadeOut_8c022b60(10);
         }
         SpriteDraw_8c014f54(
-            0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, slot + 109
+            0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, slot + 109
         );
-        SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &m->resourceGroupA_0x00, 0);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
         break;
 
     case STATE_MENU_FADE_OUT:
         if (!var_isFading_8c226568) {
-            m->state_0x18 = STATE_SELECT_ENTER;
+            var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT_ENTER;
             RenderStartFadeIn_8c022a9c(10);
             return;
         }
         SpriteDraw_8c014f54(
-            0.0f, 0.0f, -5.0f, &m->resourceGroupB_0x0c, slot + 109
+            0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, slot + 109
         );
-        SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &m->resourceGroupA_0x00, 0);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -7.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
         break;
 
     case STATE_SELECT_ENTER:
@@ -491,10 +490,10 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                 VMU_STATUS_PROCEED_WITHOUT_SAVING
             ) {
                 selectSlot_8c01bf2a(slot);
-                m->pos.vmSelect.cursor_0x20 = m->pos.vmSelect.cursorTarget_0x28;
-                m->state_0x18 = STATE_SELECT;
+                var_menuState_8c1bc7a8.pos.vmSelect.cursor_0x20 = var_menuState_8c1bc7a8.pos.vmSelect.cursorTarget_0x28;
+                var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
             } else {
-                m->state_0x18 = STATE_NO_VM;
+                var_menuState_8c1bc7a8.state_0x18 = STATE_NO_VM;
                 MessageBoxSetText_8c02aefc(MSG_VM_SET_PLEASE);
             }
         }
@@ -517,7 +516,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                 for (slot = 0; var_vmuStatus_8c226048[slot] == VMU_STATUS_NOT_CONNECTED; slot++);
 
                 selectSlot_8c01bf2a(slot);
-                m->state_0x18 = STATE_SELECT_CURSOR_MOVE;
+                var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT_CURSOR_MOVE;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
             } else {
                 // First row
@@ -585,13 +584,13 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                     if (++slot > 7) slot = 0;
                 }
 
-                if (slot != m->selected_0x38) {
+                if (slot != var_menuState_8c1bc7a8.selected_0x38) {
                     selectSlot_8c01bf2a(slot);
-                    m->state_0x18 = STATE_SELECT_CURSOR_MOVE;
+                    var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT_CURSOR_MOVE;
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 3, 0);
                 } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
-                    if (m->subState_0x1c == MENU_DOWNLOAD) {
-                        m->state_0x18 = STATE_DOWNLOAD;
+                    if (var_menuState_8c1bc7a8.subState_0x1c == MENU_DOWNLOAD) {
+                        var_menuState_8c1bc7a8.state_0x18 = STATE_DOWNLOAD;
                         MessageBoxSetText_8c02aefc(MSG_CONFIRM_DL_QUIZ);
                         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
                     } else if (
@@ -599,23 +598,23 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                         || var_vmuStatus_8c226048[slot] ==
                             VMU_STATUS_SAVE_EXISTS
                     ) {
-                        m->state_0x18 = STATE_EXP_LOAD;
+                        var_menuState_8c1bc7a8.state_0x18 = STATE_EXP_LOAD;
                         MessageBoxSetText_8c02aefc(MSG_CONFIRM_ADD_POINTS);
                         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
                     } else {
                         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
                     }
-                    m->selectedVmuSlot_0x6c = m->selected_0x38;
-                    m->cursorCol_0x3c = 0;
+                    var_menuState_8c1bc7a8.selectedVmuSlot_0x6c = var_menuState_8c1bc7a8.selected_0x38;
+                    var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
                     task->phase_0x08 = 0;
                 } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
-                    m->state_0x18 = STATE_RETURN_FADE_OUT;
+                    var_menuState_8c1bc7a8.state_0x18 = STATE_RETURN_FADE_OUT;
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
                     RenderStartFadeOut_8c022b60(10);
                 }
             }
         } else {
-            m->state_0x18 = STATE_NO_VM;
+            var_menuState_8c1bc7a8.state_0x18 = STATE_NO_VM;
             MessageBoxSetText_8c02aefc(MSG_VM_SET_PLEASE);
         }
 
@@ -625,7 +624,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
 
     case STATE_SELECT_CURSOR_MOVE:
         if (CourseMenuInterpolateCursor_8c016d2c() != 0) {
-            m->state_0x18 = STATE_SELECT;
+            var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
         }
         drawSelectScreen_8c01be90();
         break;
@@ -633,13 +632,13 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
     case STATE_DOWNLOAD: {
         switch (task->phase_0x08) {
             case DOWNLOAD_PHASE_PROMPT: {
-                switch (PromptHandleBinary_8c016caa(&m->cursorCol_0x3c)) {
+                switch (PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.cursorCol_0x3c)) {
                     case 1: {
                         switch (saveExecFile_8c01bd30(
                             var_vmGameBuf_8c1bc454,
                             "TOKYOBUS._VM",
                             45,
-                            m->selectedVmuSlot_0x6c
+                            var_menuState_8c1bc7a8.selectedVmuSlot_0x6c
                         )) {
                             case SAVE_STARTED: {
                                 VmGameSetLcdAnim_8c01c8fc(1);
@@ -659,21 +658,21 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                             case SAVE_ERR_UNFORMAT:
                             case SAVE_ERR_BUSY:
                             case SAVE_ERR_NO_CARD: {
-                                m->state_0x18 = STATE_SELECT;
+                                var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                                 MessageBoxSetText_8c02aefc(MSG_DL_FAIL);
                                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
                                 break;
                             }
 
                             case SAVE_NEEDS_DEFRAG: {
-                                if (defragDisk_8c01bde4(m->selectedVmuSlot_0x6c) == 0) {
+                                if (defragDisk_8c01bde4(var_menuState_8c1bc7a8.selectedVmuSlot_0x6c) == 0) {
                                     task->phase_0x08 = DOWNLOAD_PHASE_DEFRAG_SAVING;
                                     MessageBoxSetText_8c02aefc(
                                         MSG_DOWNLOADING_NO_REMOVE
                                     );
                                     var_vmBusy_8c157a7c = 1;
                                 } else {
-                                    m->state_0x18 = STATE_SELECT;
+                                    var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                                     MessageBoxSetText_8c02aefc(MSG_DL_FAIL);
                                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
                                 }
@@ -681,7 +680,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                             }
 
                             case SAVE_ERR_FULL: {
-                                m->state_0x18 = STATE_SELECT;
+                                var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                                 MessageBoxSetText_8c02aefc(
                                     MSG_DL_NEED_45_BLOCKS
                                 );
@@ -690,7 +689,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                             }
 
                             case SAVE_ERR_EXISTS: {
-                                m->state_0x18 = STATE_SELECT;
+                                var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                                 MessageBoxSetText_8c02aefc(MSG_EXE_EXISTS);
                                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
                                 break;
@@ -702,11 +701,11 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
 
                     case 2: {
                         MessageBoxSetText_8c02aefc("");
-                        m->state_0x18 = STATE_SELECT;
+                        var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                         break;
                     }
                 }
-                SpriteDraw_8c014f54(228.0f, 300.0f, -5.0f, &m->resourceGroupA_0x00, m->cursorCol_0x3c + 2);
+                SpriteDraw_8c014f54(228.0f, 300.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, var_menuState_8c1bc7a8.cursorCol_0x3c + 2);
                 break;
             }
 
@@ -716,12 +715,12 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                 )) {
                     case VMGAME_BUP_IDLE:
                     case VMGAME_BUP_SAVE_DONE:
-                        m->state_0x18 = STATE_OP_COMPLETE;
+                        var_menuState_8c1bc7a8.state_0x18 = STATE_OP_COMPLETE;
                         MessageBoxSetText_8c02aefc(MSG_DL_DONE);
                         var_vmBusy_8c157a7c = 0;
                         break;
                     case VMGAME_BUP_ERROR:
-                        m->state_0x18 = STATE_SELECT;
+                        var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                         MessageBoxSetText_8c02aefc(MSG_DL_FAIL);
                         var_vmBusy_8c157a7c = 0;
                         break;
@@ -736,12 +735,12 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                             var_vmGameBuf_8c1bc454,
                             "TOKYOBUS._VM",
                             45,
-                            m->selectedVmuSlot_0x6c
+                            var_menuState_8c1bc7a8.selectedVmuSlot_0x6c
                         );
                         task->phase_0x08 = DOWNLOAD_PHASE_SAVING;
                         break;
                     case VMGAME_BUP_ERROR:
-                        m->state_0x18 = STATE_SELECT;
+                        var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                         MessageBoxSetText_8c02aefc(MSG_DL_FAIL);
                         var_vmBusy_8c157a7c = 0;
                         break;
@@ -756,10 +755,10 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
     case STATE_EXP_LOAD: {
         switch (task->phase_0x08) {
             case EXP_PHASE_PROMPT: {
-                switch (PromptHandleBinary_8c016caa(&m->cursorCol_0x3c)) {
+                switch (PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.cursorCol_0x3c)) {
                     case 1: {
                         switch (loadFileEx_8c01be30(
-                            m->selectedVmuSlot_0x6c, "TOKYOBUS._VM", var_texbuf_8c277ca0, 0, 6
+                            var_menuState_8c1bc7a8.selectedVmuSlot_0x6c, "TOKYOBUS._VM", var_texbuf_8c277ca0, 0, 6
                         )) {
                             case 0:
                                 task->phase_0x08 = EXP_PHASE_LOADING;
@@ -768,7 +767,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                                 var_vmBusy_8c157a7c = 1;
                                 break;
                             case -1:
-                                m->state_0x18 = STATE_SELECT;
+                                var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                                 MessageBoxSetText_8c02aefc(MSG_DL_FAIL);
                                 break;
                         }
@@ -777,11 +776,11 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
 
                     case 2: {
                         MessageBoxSetText_8c02aefc("");
-                        m->state_0x18 = STATE_SELECT;
+                        var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                         break;
                     }
                 }
-                SpriteDraw_8c014f54(228.0f, 300.0f, -5.0f, &m->resourceGroupA_0x00, m->cursorCol_0x3c + 2);
+                SpriteDraw_8c014f54(228.0f, 300.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, var_menuState_8c1bc7a8.cursorCol_0x3c + 2);
                 break;
             }
 
@@ -809,13 +808,13 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                             ^ var_texbuf_8c277ca0[0x904];
 
                         switch (rewriteExecFile_8c01be60(
-                            m->selectedVmuSlot_0x6c, "TOKYOBUS._VM", var_texbuf_8c277ca0, 0, 6
+                            var_menuState_8c1bc7a8.selectedVmuSlot_0x6c, "TOKYOBUS._VM", var_texbuf_8c277ca0, 0, 6
                         )) {
                             case 0:
                                 task->phase_0x08 = EXP_PHASE_REWRITING;
                                 break;
                             case -1:
-                                m->state_0x18 = STATE_SELECT;
+                                var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                                 MessageBoxSetText_8c02aefc(MSG_WRITE_FAIL);
                                 var_vmBusy_8c157a7c = 0;
                                 break;
@@ -824,7 +823,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                     }
 
                     case VMGAME_BUP_ERROR: {
-                        m->state_0x18 = STATE_SELECT;
+                        var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                         MessageBoxSetText_8c02aefc(MSG_READ_FAIL);
                         var_vmBusy_8c157a7c = 0;
                         break;
@@ -839,12 +838,12 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                 )) {
                     case VMGAME_BUP_IDLE:
                     case VMGAME_BUP_SAVE_DONE:
-                        m->state_0x18 = STATE_OP_COMPLETE;
+                        var_menuState_8c1bc7a8.state_0x18 = STATE_OP_COMPLETE;
                         MessageBoxSetText_8c02aefc(MSG_POINTS_ADDED);
                         var_vmBusy_8c157a7c = 0;
                         break;
                     case VMGAME_BUP_ERROR:
-                        m->state_0x18 = STATE_SELECT;
+                        var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                         MessageBoxSetText_8c02aefc(MSG_WRITE_FAIL);
                         var_vmBusy_8c157a7c = 0;
                         break;
@@ -861,11 +860,11 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
 
         if (var_vmuStatus_8c226048[slot] != VMU_STATUS_PROCEED_WITHOUT_SAVING) {
             selectSlot_8c01bf2a(slot);
-            m->pos.vmSelect.cursor_0x20 = m->pos.vmSelect.cursorTarget_0x28;
-            m->state_0x18 = STATE_SELECT;
+            var_menuState_8c1bc7a8.pos.vmSelect.cursor_0x20 = var_menuState_8c1bc7a8.pos.vmSelect.cursorTarget_0x28;
+            var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
             MessageBoxSetText_8c02aefc("");
         } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
-            m->state_0x18 = STATE_RETURN_FADE_OUT;
+            var_menuState_8c1bc7a8.state_0x18 = STATE_RETURN_FADE_OUT;
             MessageBoxSetText_8c02aefc("");
             RenderStartFadeOut_8c022b60(10);
         }
@@ -876,7 +875,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
 
     case STATE_OP_COMPLETE: {
         if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
-            m->state_0x18 = STATE_RETURN_FADE_OUT;
+            var_menuState_8c1bc7a8.state_0x18 = STATE_RETURN_FADE_OUT;
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             RenderStartFadeOut_8c022b60(10);
         }
@@ -890,8 +889,8 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
         if (var_isFading_8c226568 != 0)
             break;
 
-        m->state_0x18 = STATE_MENU_FADE_IN;
-        m->selected_0x38 = m->subState_0x1c;
+        var_menuState_8c1bc7a8.state_0x18 = STATE_MENU_FADE_IN;
+        var_menuState_8c1bc7a8.selected_0x38 = var_menuState_8c1bc7a8.subState_0x1c;
         MessageBoxSetText_8c02aefc("");
         RenderStartFadeIn_8c022a9c(10);
         return;
@@ -913,8 +912,8 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
     }
 
     MessageBoxDrawText_8c02af1c(0xff);
-    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &m->resourceGroupA_0x00, 1);
-    m->selected_0x38 = slot;
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1);
+    var_menuState_8c1bc7a8.selected_0x38 = slot;
 }
 
 void VmGameEnter_8c01c880(Task *task)
