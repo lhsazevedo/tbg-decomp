@@ -184,32 +184,32 @@ void *TrafficPathScanFirst_8c02f0c8(
     }
 
 scanned:
-    if (cursor != var_samples_8c228b48) {
-        var_sampleEnd_8c228ba0 = cursor;
-        p = var_samples_8c228b48;
-        while (p < cursor) {
-            x = *p++;
-            z = *p++;
+    if (cursor == var_samples_8c228b48) {
+        return NULL;
+    }
 
-            if (fabsf(var_busState_8c1bb9d0.base.posX_0x0f4 - x) < 2.5f &&
-                fabsf(var_busState_8c1bb9d0.base.posZ_0x0fc - z) < 2.5f) {
-                var_sampleCursor_8c228b9c = p;
-                return var_playerBus_8c1bbd9c;
-            }
-            if (fabsf(var_busState_8c1bb9d0.base.probe0_0x100.x - x) < 2.5f &&
-                fabsf(var_busState_8c1bb9d0.base.probe0_0x100.z - z) < 2.5f) {
-                var_sampleCursor_8c228b9c = p;
-                return var_playerBus_8c1bbd9c;
-            }
+    for (p = var_samples_8c228b48, var_sampleEnd_8c228ba0 = cursor; p < cursor;) {
+        x = *p++;
+        z = *p++;
 
-            for (t = var_tasks_8c1bac28; t->action != NULL; t++) {
-                if (t->action != (TaskAction)-1 && t != self) {
-                    candidateEntry = t->state;
-                    if (fabsf(candidateEntry->base.posX_0x0f4 - x) < 2.5f &&
-                        fabsf(candidateEntry->base.posZ_0x0fc - z) < 2.5f) {
-                        var_sampleCursor_8c228b9c = p;
-                        return candidateEntry;
-                    }
+        if (fabsf(var_busState_8c1bb9d0.base.posX_0x0f4 - x) < 2.5f &&
+            fabsf(var_busState_8c1bb9d0.base.posZ_0x0fc - z) < 2.5f) {
+            var_sampleCursor_8c228b9c = p;
+            return var_playerBus_8c1bbd9c;
+        }
+        if (fabsf(var_busState_8c1bb9d0.base.probe0_0x100.x - x) < 2.5f &&
+            fabsf(var_busState_8c1bb9d0.base.probe0_0x100.z - z) < 2.5f) {
+            var_sampleCursor_8c228b9c = p;
+            return var_playerBus_8c1bbd9c;
+        }
+
+        for (t = var_tasks_8c1bac28; t->action != NULL; t++) {
+            if (t->action != (TaskAction)-1 && t != self) {
+                candidateEntry = t->state;
+                if (fabsf(candidateEntry->base.posX_0x0f4 - x) < 2.5f &&
+                    fabsf(candidateEntry->base.posZ_0x0fc - z) < 2.5f) {
+                    var_sampleCursor_8c228b9c = p;
+                    return candidateEntry;
                 }
             }
         }
