@@ -2313,6 +2313,7 @@ void EventScanCandidates_8c02b03c(void)
     Uint32 dayMask;
     Uint32 conditions;
     int timeOfDay;
+    Uint32 day;
 
     var_eventCandidateCount_8c228560 = 0;
 
@@ -2341,7 +2342,8 @@ void EventScanCandidates_8c02b03c(void)
     while ((timeOfDay = entry->timeOfDay_0x00) != EVENT_ENTRY_END) {
         if (timeOfDay == var_timeOfDay_8c18ad20) {
             for (dayMask = entry->dayMask_0x04; dayMask != 0; dayMask >>= EVENT_DAY_BITS) {
-                if (var_progress_8c1ba1cc.days_0x00 == (dayMask & EVENT_DAY_MASK)) {
+                day = dayMask & EVENT_DAY_MASK;
+                if (var_progress_8c1ba1cc.days_0x00 == day) {
                     break;
                 }
             }
@@ -2371,7 +2373,7 @@ void EventScanCandidates_8c02b03c(void)
                 }
             }
         }
-        entry = entry + 1;
+        entry++;
         index++;
     }
 
