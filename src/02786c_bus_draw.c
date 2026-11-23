@@ -287,30 +287,32 @@ void BusDrawPlaceEntity_8c027c3c(Vehicle *vehicle, float accel)
     dx = bus->posX_0x2fc - v->posX_0x0f4;
     dz = bus->posZ_0x304 - v->posZ_0x0fc;
     dist = njSqrt(dx * dx + dz * dz);
-    if (dist < 200.0f &&
-        0.174f <= (dz * bus->moveDeltaZ_0x310 + dx * bus->moveDeltaX_0x308) / (bus->moveDeltaMagnitude_0x314 * dist)) {
-        if (dist < 55.0f) {
-            RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, drawAhead_8c027a88, (int)v, 0);
-        } else {
-            RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, drawAhead_8c027a88, (int)v, 1);
+    if (dist < 200.0f) {
+        if (0.174f <= (dx * bus->moveDeltaX_0x308 + dz * bus->moveDeltaZ_0x310) / (bus->moveDeltaMagnitude_0x314 * dist)) {
+            if (dist < 55.0f) {
+                RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, drawAhead_8c027a88, (int)v, 0);
+            } else {
+                RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, drawAhead_8c027a88, (int)v, 1);
+            }
+            registered = 1;
         }
-        registered = 1;
     }
 
     dx = v->posX_0x0f4 - bus->mirrorWorldOffsetX_0x318;
     dz = v->posZ_0x0fc - bus->mirrorWorldOffsetZ_0x320;
     dist = njSqrt(dx * dx + dz * dz);
-    if (dist < 50.0f &&
-        0.966f < (dz * bus->mirrorDirZ_0x32c + dx * bus->mirrorDirX_0x324) / (bus->mirrorDist_0x330 * dist)) {
-        if (dist < 28.0f) {
-            if (dist > 15.0f) {
-                v->mirror_0x268 = 1;
+    if (dist < 50.0f) {
+        if (0.966f < (dx * bus->mirrorDirX_0x324 + dz * bus->mirrorDirZ_0x32c) / (bus->mirrorDist_0x330 * dist)) {
+            if (dist < 28.0f) {
+                if (dist > 15.0f) {
+                    v->mirror_0x268 = 1;
+                }
+                RenderQueueDraw2_8c022420(RENDER_LAYER_MIRROR, drawMirror_8c027bac, (int)v, 0);
+            } else {
+                RenderQueueDraw2_8c022420(RENDER_LAYER_MIRROR, drawMirror_8c027bac, (int)v, 1);
             }
-            RenderQueueDraw2_8c022420(RENDER_LAYER_MIRROR, drawMirror_8c027bac, (int)v, 0);
-        } else {
-            RenderQueueDraw2_8c022420(RENDER_LAYER_MIRROR, drawMirror_8c027bac, (int)v, 1);
+            registered = 1;
         }
-        registered = 1;
     }
 
     /* An entity on the polygon tracker re-aligns every frame. */
