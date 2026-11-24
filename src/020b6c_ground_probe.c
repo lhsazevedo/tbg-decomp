@@ -24,9 +24,9 @@
 void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, float z)
 {
     GroundPoly *polys = var_activeGroundGrid_8c2264d4->polys_0x14;
-    GroundVertex *verts = var_activeGroundGrid_8c2264d4->verts_0x18;
     int n = out->count_0x0c;
     int *ids = out->vertexIds_0x08;
+    GroundVertex *verts = var_activeGroundGrid_8c2264d4->verts_0x18;
     int *slot;
     int cx, cz;
     int count;
