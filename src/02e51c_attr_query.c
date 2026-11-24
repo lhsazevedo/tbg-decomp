@@ -212,7 +212,7 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
         cz = var_activeAttrGrid_8c228b3c->cellsZ_0x04 - 1;
     }
 
-    cx += cz * var_activeAttrGrid_8c228b3c->cellsX_0x00;
+    cx = cx + cz * var_activeAttrGrid_8c228b3c->cellsX_0x00;
     slot = var_activeAttrGrid_8c228b3c->cells_0x10[cx].polyIds_0x04;
     count = var_activeAttrGrid_8c228b3c->cells_0x10[cx].count_0x00;
     if (count != 0) {
