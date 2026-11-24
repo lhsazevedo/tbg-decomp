@@ -442,10 +442,8 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                pdz *= dx;
-                pdx *= dz;
-                pdz = pdx - pdz;
-                if (0.0f > pdz) {
+                cross = pdx * dz - pdz * dx;
+                if (0.0f > cross) {
                     break;
                 }
             }
@@ -522,7 +520,8 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
                     dx = verts[*ids].x - x;
                     dz = verts[*ids].z - z;
 
-                    if (0.0f > pdx * dz - pdz * dx) {
+                    cross = pdx * dz - pdz * dx;
+                    if (0.0f > cross) {
                         break;
                     }
                 }
