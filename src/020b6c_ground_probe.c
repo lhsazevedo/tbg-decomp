@@ -48,7 +48,10 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                if (0.0f > pdx * dz - pdz * dx) {
+                pdz *= dx;
+                pdx *= dz;
+                pdz = pdx - pdz;
+                if (0.0f > pdz) {
                     break;
                 }
             }
@@ -129,7 +132,10 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
                     dx = verts[*ids].x - x;
                     dz = verts[*ids].z - z;
 
-                    if (0.0f > pdx * dz - pdz * dx) {
+                    pdz *= dx;
+                    pdx *= dz;
+                    pdz = pdx - pdz;
+                    if (0.0f > pdz) {
                         break;
                     }
                 }
