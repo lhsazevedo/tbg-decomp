@@ -25,9 +25,8 @@ GroundGrid* var_activeGroundGrid_8c2264d4;
 
 void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, float z)
 {
-    GroundGrid *grid = var_activeGroundGrid_8c2264d4;
-    GroundPoly *polys = grid->polys_0x14;
-    GroundVertex *verts = grid->verts_0x18;
+    GroundPoly *polys = var_activeGroundGrid_8c2264d4->polys_0x14;
+    GroundVertex *verts = var_activeGroundGrid_8c2264d4->verts_0x18;
     int *slot;
     int *ids;
     int cx, cz;
@@ -40,19 +39,19 @@ void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, f
     float len1, len2;
 
     cx = (int)(x / CELL_SIZE);
-    if (cx >= grid->cellsX_0x00) {
-        cx = grid->cellsX_0x00 - 1;
+    if (cx >= var_activeGroundGrid_8c2264d4->cellsX_0x00) {
+        cx = var_activeGroundGrid_8c2264d4->cellsX_0x00 - 1;
     }
 
     cz = (int)(z / CELL_SIZE);
-    if (cz >= grid->cellsZ_0x04) {
-        cz = grid->cellsZ_0x04 - 1;
+    if (cz >= var_activeGroundGrid_8c2264d4->cellsZ_0x04) {
+        cz = var_activeGroundGrid_8c2264d4->cellsZ_0x04 - 1;
     }
 
     /* Original: only the upper bound is clamped. */
-    cx += cz * grid->cellsX_0x00;
-    slot = grid->cells_0x10[cx].polyIds_0x04;
-    count = grid->cells_0x10[cx].count_0x00;
+    cx += cz * var_activeGroundGrid_8c2264d4->cellsX_0x00;
+    slot = var_activeGroundGrid_8c2264d4->cells_0x10[cx].polyIds_0x04;
+    count = var_activeGroundGrid_8c2264d4->cells_0x10[cx].count_0x00;
 
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
