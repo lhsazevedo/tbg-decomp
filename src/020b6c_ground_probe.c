@@ -43,8 +43,8 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
 
         if (polys[*slot].attr_0x14 >= 0) {
             for (j = 0; j < n; j++, ids++) {
-                pdx = dx;
                 pdz = dz;
+                pdx = dx;
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
