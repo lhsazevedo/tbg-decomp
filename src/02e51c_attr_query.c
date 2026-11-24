@@ -289,10 +289,12 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(AttrQueryResult *out, float x,
     int *ids;
     int cx, cz;
     int i, j, n, count;
-    float dx, dz, pdx, pdz;
+    int last;
 
     n = out->count;
     if (n != 0) {
+        float pdx, pdz, dx, dz;
+
         slot = out->slot;
         ids = out->vertexIds;
 
@@ -306,9 +308,7 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(AttrQueryResult *out, float x,
             dx = verts[*ids].x - x;
             dz = verts[*ids].z - z;
 
-            pdz *= dx;
-            pdx *= dz;
-            if (0.0f > pdx - pdz) {
+            if (0.0f > pdx * dz - pdz * dx) {
                 break;
             }
         }
@@ -333,6 +333,8 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(AttrQueryResult *out, float x,
     count = var_activeAttrGrid_8c228b3c->cells_0x10[cx].count_0x00;
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
+            float pdx, pdz, dx, dz;
+
             ids = polys[*slot].vertexIds_0x04;
             if (fabsf(verts[ids[0]].y - y) > HEIGHT_TOLERANCE) {
                 continue;
@@ -343,18 +345,17 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(AttrQueryResult *out, float x,
 
             n = polys[*slot].vertexCount_0x00;
 
-            dx = verts[ids[n - 1]].x - x;
-            dz = verts[ids[n - 1]].z - z;
+            last = ids[n - 1];
+            dx = verts[last].x - x;
+            dz = verts[last].z - z;
 
-            for (j = 0; j < n; j++, ids = ids + 1) {
+            for (j = 0; j < n; j++, ids++) {
                 pdx = dx;
                 pdz = dz;
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                pdz *= dx;
-                pdx *= dz;
-                if (0.0f > pdx - pdz) {
+                if (0.0f > pdx * dz - pdz * dx) {
                     break;
                 }
             }
