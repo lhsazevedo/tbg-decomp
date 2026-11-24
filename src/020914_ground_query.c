@@ -49,7 +49,7 @@ void GroundQueryFindPolygon_8c020914(GroundQueryResult *out, float x, float y, f
     }
 
     /* Original: only the upper bound is clamped. */
-    cx += cz * var_activeGroundGrid_8c2264d4->cellsX_0x00;
+    cx = cx + cz * var_activeGroundGrid_8c2264d4->cellsX_0x00;
     slot = var_activeGroundGrid_8c2264d4->cells_0x10[cx].polyIds_0x04;
     count = var_activeGroundGrid_8c2264d4->cells_0x10[cx].count_0x00;
 
