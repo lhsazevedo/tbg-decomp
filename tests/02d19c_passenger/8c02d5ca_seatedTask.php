@@ -17,7 +17,7 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->alloc(0x38);
 
-        $this->call('_PassengerSeatedTask_8c02d5ca')->with($task, $state);
+        $this->call('_seatedTask_8c02d5ca')->with($task, $state);
 
         $this->shouldCall('_RenderQueueDraw_8c0223ea')->with(2, $this->addressOf('_drawPassengerSprite_8c02d19c'), $state);
     }

@@ -7,10 +7,10 @@ use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 
 // PassengerStopSceneInit_8c02d968: course-start setup for the bus-stop passenger subsystem.
 // See src/02d19c_passenger.h for what it does. Covers the demo-mode early return, route
-// dispatch, waiting-passenger spawning (PassengerBoardTask_8c02d21c), the scripted
-// schedule's unmatched-segment spawn (PassengerSeatedTask_8c02d5ca), the Fisher-Yates
+// dispatch, waiting-passenger spawning (boardTask_8c02d21c), the scripted
+// schedule's unmatched-segment spawn (seatedTask_8c02d5ca), the Fisher-Yates
 // shuffle (_quick_evn_mvn), and the shuffled matched-segment spawn
-// (PassengerExitTask_8c02d46c).
+// (exitTask_8c02d46c).
 
 return new class extends TestCase {
     private function resolveSymbols(): void {
@@ -40,7 +40,7 @@ return new class extends TestCase {
         $this->shouldCall('_TaskInstall_8c014ae8')
             ->with(
                 $this->addressOf('_var_tasks_8c1ba5e8'),
-                $this->addressOf('_PassengerSkipStopTask_8c02d8f0'),
+                $this->addressOf('_skipStopTask_8c02d8f0'),
             )
             ->do(function () use ($task, $state) {
                 $this->memory->writeUInt32($this->getRegister(6)->value, U32::of($task));
@@ -114,7 +114,7 @@ return new class extends TestCase {
 
         $mainTask = $this->alloc(0x20);
         $this->shouldCall('_TaskInstall_8c014ae8')
-            ->with($this->addressOf('_var_tasks_8c1ba5e8'), $this->addressOf('_PassengerStopSceneTask_8c02d644'))
+            ->with($this->addressOf('_var_tasks_8c1ba5e8'), $this->addressOf('_stopSceneTask_8c02d644'))
             ->do(function () use ($mainTask, $mainState) {
                 $this->memory->writeUInt32($this->getRegister(6)->value, U32::of($mainTask));
                 $this->memory->writeUInt32($this->getRegister(7)->value, U32::of($mainState));
@@ -211,7 +211,7 @@ return new class extends TestCase {
     }
 
     // One already-picked waiting passenger (var_waitingPassengerCount_8c228794 == 1), no scripted
-    // schedule slots: exercises the PassengerBoardTask_8c02d21c spawn loop's per-iteration
+    // schedule slots: exercises the boardTask_8c02d21c spawn loop's per-iteration
     // field writes and rand()-derived random offsets.
     public function test_oneWaitingPassenger(): void {
         $this->setSize('_TaskInstall_8c014ae8', 4);
@@ -269,7 +269,7 @@ return new class extends TestCase {
         $this->call('_PassengerStopSceneInit_8c02d968');
 
         $this->shouldCall('_TaskInstall_8c014ae8')
-            ->with($this->addressOf('_var_tasks_8c1ba5e8'), $this->addressOf('_PassengerStopSceneTask_8c02d644'))
+            ->with($this->addressOf('_var_tasks_8c1ba5e8'), $this->addressOf('_stopSceneTask_8c02d644'))
             ->do(function () use ($mainTask, $mainState) {
                 $this->memory->writeUInt32($this->getRegister(6)->value, U32::of($mainTask));
                 $this->memory->writeUInt32($this->getRegister(7)->value, U32::of($mainState));
@@ -300,7 +300,7 @@ return new class extends TestCase {
         $expectRandZ = $this->f32(((float)$rand2 / 32768.0) * 0.2);
 
         $this->shouldCall('_TaskInstall_8c014ae8')
-            ->with($group, $this->addressOf('_PassengerBoardTask_8c02d21c'))
+            ->with($group, $this->addressOf('_boardTask_8c02d21c'))
             ->do(function () use ($task, $state) {
                 $this->memory->writeUInt32($this->getRegister(6)->value, U32::of($task));
                 $this->memory->writeUInt32($this->getRegister(7)->value, U32::of($state));
@@ -361,7 +361,7 @@ return new class extends TestCase {
     }
 
     // A scripted-schedule slot whose stop segment does NOT match the bus's
-    // current segment is spawned immediately via PassengerSeatedTask_8c02d5ca (never
+    // current segment is spawned immediately via seatedTask_8c02d5ca (never
     // collected into the shuffle buffer). Exercises the previously
     // UNVERIFIED "no match" branch: field write order is ref_0x00,
     // field_0x08, field_0x0c (= var_exitSpot1_8c228934.y), field_0x10, field_0x14
@@ -408,7 +408,7 @@ return new class extends TestCase {
         $this->call('_PassengerStopSceneInit_8c02d968');
 
         $this->shouldCall('_TaskInstall_8c014ae8')
-            ->with($this->addressOf('_var_tasks_8c1ba5e8'), $this->addressOf('_PassengerStopSceneTask_8c02d644'))
+            ->with($this->addressOf('_var_tasks_8c1ba5e8'), $this->addressOf('_stopSceneTask_8c02d644'))
             ->do(function () use ($mainTask, $mainState) {
                 $this->memory->writeUInt32($this->getRegister(6)->value, U32::of($mainTask));
                 $this->memory->writeUInt32($this->getRegister(7)->value, U32::of($mainState));
@@ -436,7 +436,7 @@ return new class extends TestCase {
         $this->shouldCall('_syMalloc')->with(0xf8)->andReturn($matchedBuf);
 
         $this->shouldCall('_TaskInstall_8c014ae8')
-            ->with($group, $this->addressOf('_PassengerSeatedTask_8c02d5ca'))
+            ->with($group, $this->addressOf('_seatedTask_8c02d5ca'))
             ->do(function () use ($task, $state) {
                 $this->memory->writeUInt32($this->getRegister(6)->value, U32::of($task));
                 $this->memory->writeUInt32($this->getRegister(7)->value, U32::of($state));
@@ -451,14 +451,14 @@ return new class extends TestCase {
         $this->shouldWriteLong($state + 0x28, 1);
 
         // Shuffle/spawn loops are both empty (count == 0): no
-        // AsqGetRandomInRangeA/_quick_evn_mvn/PassengerExitTask_8c02d46c calls.
+        // AsqGetRandomInRangeA/_quick_evn_mvn/exitTask_8c02d46c calls.
         $this->shouldCall('_syFree')->with($matchedBuf);
     }
 
     // Simulates the __quick_evn_mvn 3-word-struct-copy runtime helper
     // (dest R1, src R2, byte count R0 -- see docs/lessons_learned.md), so
     // the Fisher-Yates shuffle below actually reorders the matched buffer
-    // and the final PassengerExitTask_8c02d46c spawns can be asserted against the real
+    // and the final exitTask_8c02d46c spawns can be asserted against the real
     // post-shuffle contents.
     private function simulateQuickEvnMvn(): void {
         $this->shouldCall('__quick_evn_mvn')->do(function () {
@@ -476,7 +476,7 @@ return new class extends TestCase {
     // being spawned directly, Fisher-Yates shuffled (AsqGetRandomInRangeA
     // + three _quick_evn_mvn struct copies per iteration: tmp = matched[i];
     // matched[i] = matched[randIdx]; matched[randIdx] = tmp), then spawned
-    // via PassengerExitTask_8c02d46c in the shuffled order. randIdx is forced to 0 both
+    // via exitTask_8c02d46c in the shuffled order. randIdx is forced to 0 both
     // iterations, which reverses the two-element buffer -- so the spawn
     // loop's position-0 spawn must carry the ORIGINALLY-second slot and
     // vice versa, proving the shuffle (not just the field writes) is
@@ -538,7 +538,7 @@ return new class extends TestCase {
         $this->call('_PassengerStopSceneInit_8c02d968');
 
         $this->shouldCall('_TaskInstall_8c014ae8')
-            ->with($this->addressOf('_var_tasks_8c1ba5e8'), $this->addressOf('_PassengerStopSceneTask_8c02d644'))
+            ->with($this->addressOf('_var_tasks_8c1ba5e8'), $this->addressOf('_stopSceneTask_8c02d644'))
             ->do(function () use ($mainTask, $mainState) {
                 $this->memory->writeUInt32($this->getRegister(6)->value, U32::of($mainTask));
                 $this->memory->writeUInt32($this->getRegister(7)->value, U32::of($mainState));
@@ -591,7 +591,7 @@ return new class extends TestCase {
         $rand0x = 100;
         $rand0z = 200;
         $this->shouldCall('_TaskInstall_8c014ae8')
-            ->with($group, $this->addressOf('_PassengerExitTask_8c02d46c'))
+            ->with($group, $this->addressOf('_exitTask_8c02d46c'))
             ->do(function () use ($task0, $state0) {
                 $this->memory->writeUInt32($this->getRegister(6)->value, U32::of($task0));
                 $this->memory->writeUInt32($this->getRegister(7)->value, U32::of($state0));
@@ -618,7 +618,7 @@ return new class extends TestCase {
         $rand1x = 300;
         $rand1z = 400;
         $this->shouldCall('_TaskInstall_8c014ae8')
-            ->with($group, $this->addressOf('_PassengerExitTask_8c02d46c'))
+            ->with($group, $this->addressOf('_exitTask_8c02d46c'))
             ->do(function () use ($task1, $state1) {
                 $this->memory->writeUInt32($this->getRegister(6)->value, U32::of($task1));
                 $this->memory->writeUInt32($this->getRegister(7)->value, U32::of($state1));

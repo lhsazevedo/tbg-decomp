@@ -25,7 +25,7 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->alloc(4);
 
-        $this->call('_PassengerSkipStopTask_8c02d8f0')->with($task, $state);
+        $this->call('_skipStopTask_8c02d8f0')->with($task, $state);
 
         $this->shouldWriteLong($this->addressOf('_var_busState_8c1bb9d0') + 0x2b4, 1);
         $this->shouldWriteLongTo('_var_viewLayout_8c22655c', 0);
@@ -44,6 +44,6 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->alloc(4);
 
-        $this->call('_PassengerSkipStopTask_8c02d8f0')->with($task, $state);
+        $this->call('_skipStopTask_8c02d8f0')->with($task, $state);
     }
 };

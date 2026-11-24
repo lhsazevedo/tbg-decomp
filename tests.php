@@ -1023,12 +1023,12 @@ return [
             "tests" => [
                 "tests/02d19c_passenger/8c02d19c_drawPassengerSprite.php",
                 "tests/02d19c_passenger/8c02d1f4_drawInterior.php",
-                "tests/02d19c_passenger/8c02d5ca_PassengerSeatedTask.php",
+                "tests/02d19c_passenger/8c02d5ca_seatedTask.php",
                 "tests/02d19c_passenger/8c02d5d8_setCountUpStep.php",
-                "tests/02d19c_passenger/8c02d21c_PassengerBoardTask.php",
-                "tests/02d19c_passenger/8c02d46c_PassengerExitTask.php",
-                "tests/02d19c_passenger/8c02d644_PassengerStopSceneTask.php",
-                "tests/02d19c_passenger/8c02d8f0_PassengerSkipStopTask.php",
+                "tests/02d19c_passenger/8c02d21c_boardTask.php",
+                "tests/02d19c_passenger/8c02d46c_exitTask.php",
+                "tests/02d19c_passenger/8c02d644_stopSceneTask.php",
+                "tests/02d19c_passenger/8c02d8f0_skipStopTask.php",
                 "tests/02d19c_passenger/8c02d968_PassengerStopSceneInit.php",
             ],
             "objects" => [

@@ -81,7 +81,7 @@ return new class extends TestCase {
 
         $state = $this->makeState(0, 0);
 
-        $this->call('_PassengerStopSceneTask_8c02d644')->with(0, $state);
+        $this->call('_stopSceneTask_8c02d644')->with(0, $state);
 
         $this->expectFrameCallbacks();
         $this->shouldWriteLong($base + 6 * 4, 6);
@@ -101,7 +101,7 @@ return new class extends TestCase {
 
         $state = $this->makeState(0, 0);
 
-        $this->call('_PassengerStopSceneTask_8c02d644')->with(0, $state);
+        $this->call('_stopSceneTask_8c02d644')->with(0, $state);
 
         $this->expectFrameCallbacks();
         $this->shouldWriteLong($state + 0, 1);
@@ -126,7 +126,7 @@ return new class extends TestCase {
 
         $state = $this->makeState(1, 0);
 
-        $this->call('_PassengerStopSceneTask_8c02d644')->with(0, $state);
+        $this->call('_stopSceneTask_8c02d644')->with(0, $state);
 
         $this->expectFrameCallbacks();
         $this->shouldWriteFloat($mat, 1.0 - 0.06666667014360428);
@@ -156,7 +156,7 @@ return new class extends TestCase {
 
         $state = $this->makeState(1, 0);
 
-        $this->call('_PassengerStopSceneTask_8c02d644')->with(0, $state);
+        $this->call('_stopSceneTask_8c02d644')->with(0, $state);
 
         $this->expectFrameCallbacks();
         $this->shouldWriteFloat($mat, 0.05 - 0.06666667014360428); // unconditional store, before the clamp
@@ -182,7 +182,7 @@ return new class extends TestCase {
 
         $state = $this->makeState(2, 0);
 
-        $this->call('_PassengerStopSceneTask_8c02d644')->with(0, $state);
+        $this->call('_stopSceneTask_8c02d644')->with(0, $state);
 
         $this->expectFrameCallbacks();
         $this->shouldWriteLong($state + 0, 3);
@@ -201,7 +201,7 @@ return new class extends TestCase {
 
         $state = $this->makeState(3, 0);
 
-        $this->call('_PassengerStopSceneTask_8c02d644')->with(0, $state);
+        $this->call('_stopSceneTask_8c02d644')->with(0, $state);
 
         $this->expectFrameCallbacks();
         $this->shouldWriteLong($state + 0, 4);
@@ -217,7 +217,7 @@ return new class extends TestCase {
 
         $state = $this->makeState(4, 0);
 
-        $this->call('_PassengerStopSceneTask_8c02d644')->with(0, $state);
+        $this->call('_stopSceneTask_8c02d644')->with(0, $state);
 
         $this->expectFrameCallbacks();
         $this->shouldCall('_RouteGetLatch_8c01432a')->andReturn(0);
@@ -237,7 +237,7 @@ return new class extends TestCase {
 
         $state = $this->makeState(4, 0);
 
-        $this->call('_PassengerStopSceneTask_8c02d644')->with(0, $state);
+        $this->call('_stopSceneTask_8c02d644')->with(0, $state);
 
         $this->expectFrameCallbacks();
         $this->shouldCall('_RouteGetLatch_8c01432a')->andReturn(1);
@@ -266,7 +266,7 @@ return new class extends TestCase {
 
         $state = $this->makeState(5, 0);
 
-        $this->call('_PassengerStopSceneTask_8c02d644')->with(0, $state);
+        $this->call('_stopSceneTask_8c02d644')->with(0, $state);
 
         $this->expectFrameCallbacks();
         $this->shouldWriteLong($base + 6 * 4, 15);
@@ -291,7 +291,7 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->makeState(5, 0);
 
-        $this->call('_PassengerStopSceneTask_8c02d644')->with($task, $state);
+        $this->call('_stopSceneTask_8c02d644')->with($task, $state);
 
         $this->expectFrameCallbacks();
         $this->shouldCall('_StopUninstallGroup_8c02ca96');
@@ -325,7 +325,7 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->makeState(5, 0);
 
-        $this->call('_PassengerStopSceneTask_8c02d644')->with($task, $state);
+        $this->call('_stopSceneTask_8c02d644')->with($task, $state);
 
         $this->expectFrameCallbacks();
         $this->shouldCall('_StopUninstallGroup_8c02ca96');
@@ -345,7 +345,7 @@ return new class extends TestCase {
 
         $state = $this->makeState(42, 0);
 
-        $this->call('_PassengerStopSceneTask_8c02d644')->with(0, $state);
+        $this->call('_stopSceneTask_8c02d644')->with(0, $state);
 
         $this->expectFrameCallbacks();
         $this->expectRegisterFadeOverlay();

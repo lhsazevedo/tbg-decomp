@@ -31,18 +31,6 @@ typedef struct {
     int subPhase_0x04;
 } PassengerStopSceneState;
 
-/* A seated passenger who isn't getting off at this stop. */
-void PassengerSeatedTask_8c02d5ca(Task *task, void *state);
-
-void PassengerBoardTask_8c02d21c(Task *task, PassengerState *state);
-
-void PassengerExitTask_8c02d46c(Task *task, PassengerState *state);
-
-void PassengerStopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state);
-
-/* Replaces the stop scene in practice lessons without passengers. */
-void PassengerSkipStopTask_8c02d8f0(Task *task, void *state);
-
 /* Passenger waypoints, bus-local except boardSpot1 and exitSpot3 (outside
  * the bus, in world space). Passengers jump from one to the next on the frame
  * var_passengersFadedOut_8c22895c is set.

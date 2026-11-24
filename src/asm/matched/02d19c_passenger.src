@@ -42,11 +42,11 @@
           .IMPORT     _var_timeOfDay_8c18ad20
           .IMPORT     _SndPlayAdx_8c010cd6
           .IMPORT     _StopDrawLightEnd_8c02d146
-          .EXPORT     _PassengerBoardTask_8c02d21c
-          .EXPORT     _PassengerExitTask_8c02d46c
-          .EXPORT     _PassengerSeatedTask_8c02d5ca
-          .EXPORT     _PassengerStopSceneTask_8c02d644
-          .EXPORT     _PassengerSkipStopTask_8c02d8f0
+          .EXPORT     _boardTask_8c02d21c
+          .EXPORT     _exitTask_8c02d46c
+          .EXPORT     _seatedTask_8c02d5ca
+          .EXPORT     _stopSceneTask_8c02d644
+          .EXPORT     _skipStopTask_8c02d8f0
           .EXPORT     _init_seatPositions_8c04c3e4 ; 02d19c.src, 02d968.src
           .EXPORT     _var_boardSpot2_8c228910 ; 02d968.src
           .EXPORT     _var_boardSpot3_8c22891c ; 02d968.src
@@ -132,7 +132,7 @@ _drawInterior_8c02d1f4:
           MOV.L       @R1,R4
           JMP         @R3
           MOV.L       @R15+,R14
-_PassengerBoardTask_8c02d21c:
+_boardTask_8c02d21c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -432,7 +432,7 @@ LAB_8c02d45c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_PassengerExitTask_8c02d46c:
+_exitTask_8c02d46c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -621,7 +621,7 @@ LAB_8c02d5b8:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_PassengerSeatedTask_8c02d5ca:
+_seatedTask_8c02d5ca:
           MOV         R5,R6
           MOV.L       R5,@-R15
           MOV.L       LP_GEN_80933+58,R3
@@ -670,7 +670,7 @@ LP_GEN_80933:
           .DATA.L _RenderQueueDraw_8c0223ea ; H'8C02D638
           .DATA.L _var_runState_8c2285c4 ; H'8C02D63C
           .DATA.L __divls ; H'8C02D640
-_PassengerStopSceneTask_8c02d644:
+_stopSceneTask_8c02d644:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1017,7 +1017,7 @@ LAB_8c02d8cc:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_PassengerSkipStopTask_8c02d8f0:
+_skipStopTask_8c02d8f0:
           STS.L       PR,@-R15
           ADD         #-H'4,R15
           MOV.L       LP_GEN_72278+42,R2

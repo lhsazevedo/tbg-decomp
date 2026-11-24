@@ -37,7 +37,7 @@ return new class extends TestCase {
         $state = $this->makeState(0);
         $this->initUint32($state + 0x20, 3);
 
-        $this->call('_PassengerExitTask_8c02d46c')->with(0, $state);
+        $this->call('_exitTask_8c02d46c')->with(0, $state);
 
         $this->shouldWriteLong($state + 0x20, 2);
         $this->shouldCall('_RenderQueueDraw_8c0223ea')->with(2, $this->addressOf('_drawPassengerSprite_8c02d19c'), $state);
@@ -53,7 +53,7 @@ return new class extends TestCase {
         $state = $this->makeState(0);
         $this->initUint32($state + 0x20, 0);
 
-        $this->call('_PassengerExitTask_8c02d46c')->with(0, $state);
+        $this->call('_exitTask_8c02d46c')->with(0, $state);
 
         $this->shouldWriteLong($state + 0x20, 0xffffffff);
         $this->shouldWriteLong($state + 0x04, 6);
@@ -72,7 +72,7 @@ return new class extends TestCase {
 
         $state = $this->makeState(6);
 
-        $this->call('_PassengerExitTask_8c02d46c')->with(0, $state);
+        $this->call('_exitTask_8c02d46c')->with(0, $state);
 
         $this->shouldCall('_RenderQueueDraw_8c0223ea')->with(2, $this->addressOf('_drawPassengerSprite_8c02d19c'), $state);
         $this->shouldWriteLongTo('_var_passengerActed_8c228958', 1);
@@ -105,7 +105,7 @@ return new class extends TestCase {
         $this->initUint32($state + 0x2c, 1); // quadrant
         $this->initUint32($state + 0x30, 77); // sound id
 
-        $this->call('_PassengerExitTask_8c02d46c')->with(0, $state);
+        $this->call('_exitTask_8c02d46c')->with(0, $state);
 
         $this->shouldWriteLong($state + 0x28, 0);
         $this->shouldWriteLong($slots + 4 * 4, 0xffffffff);
@@ -127,7 +127,7 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->makeState(9);
 
-        $this->call('_PassengerExitTask_8c02d46c')->with($task, $state);
+        $this->call('_exitTask_8c02d46c')->with($task, $state);
 
         $this->shouldCall('_TaskUninstall_8c014b66')->with($task);
     }
@@ -141,7 +141,7 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->makeState(9);
 
-        $this->call('_PassengerExitTask_8c02d46c')->with($task, $state);
+        $this->call('_exitTask_8c02d46c')->with($task, $state);
 
         $this->shouldCall('_RenderQueueDraw_8c0223ea')->with(1, $this->addressOf('_drawPassengerSprite_8c02d19c'), $state);
         $this->shouldWriteLongTo('_var_passengerActed_8c228958', 1);
@@ -153,7 +153,7 @@ return new class extends TestCase {
 
         $state = $this->makeState(42);
 
-        $this->call('_PassengerExitTask_8c02d46c')->with(0, $state);
+        $this->call('_exitTask_8c02d46c')->with(0, $state);
 
         $this->shouldWriteLongTo('_var_passengerActed_8c228958', 1);
     }
