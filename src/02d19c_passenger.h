@@ -24,7 +24,6 @@ typedef struct {
     float x;
     float z;
 } SeatPos;
-extern SeatPos init_seatPositions_8c04c3e4[31];
 
 typedef struct {
     int phase_0x00;

@@ -70,7 +70,7 @@ int var_passengerActed_8c228958;
  * ====================
  */
 
-SeatPos init_seatPositions_8c04c3e4[31] = {
+STATIC SeatPos init_seatPositions_8c04c3e4[31] = {
     { 0.8399999737739563f, -0.33000001311302185f },
     { 0.8600000143051147f, 3.950000047683716f },
     { 0.8399999737739563f, 4.78000020980835f },

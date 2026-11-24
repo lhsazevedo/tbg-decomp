@@ -92,8 +92,12 @@ KEEP_PUBLIC = {
     "var_routeModelIndexes_8c18adb0",
     # SHC changes the data layout otherwise
     "var_segmentHasStop_8c2286a4",
-    # SHC changes the data layout otherwise
-    "var_passengerActed_8c228958",
+    # SHC changes the data layout otherwise: 02d19c_passenger's B ahead of
+    # its public var_passengerFadeColor_8c228960
+    "var_boardSpot2_8c228910", "var_boardSpot3_8c22891c",
+    "var_boardSpot1_8c228928", "var_exitSpot1_8c228934",
+    "var_exitSpot2_8c228940", "var_exitSpot3_8c22894c",
+    "var_passengerActed_8c228958", "var_passengersFadedOut_8c22895c",
     # unreferenced tail after var_peripherals_8c1ba35c; SHC changes the data
     # layout otherwise
     "var_8c1ba390",
