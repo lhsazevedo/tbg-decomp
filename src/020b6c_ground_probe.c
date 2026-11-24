@@ -31,6 +31,7 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
     int *slot;
     int cx, cz;
     int count;
+    int last;
     int i, j;
 
     if (n != 0) {
@@ -122,8 +123,9 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
             }
 
             n = polys[*slot].vertexCount_0x00;
-            dx = verts[ids[n - 1]].x - x;
-            dz = verts[ids[n - 1]].z - z;
+            last = ids[n - 1];
+            dx = verts[last].x - x;
+            dz = verts[last].z - z;
 
             if (polys[*slot].attr_0x14 >= 0) {
                 for (j = 0; j < n; j++, ids++) {
