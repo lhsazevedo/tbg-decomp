@@ -698,7 +698,7 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     TrafficRunEntryScript_8c027012(e);
 
     if (*script != 10) {
-        TrafficAdvanceOnPath_8c026ca2(&e->base);
+        TrafficAdvanceOnPath_8c026ca2(v);
     }
     TrafficUpdateHeading_8c026bc4(v);
 
