@@ -184,10 +184,8 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                pdz *= dx;
-                pdx *= dz;
-                pdz = pdx - pdz;
-                if (0.0f > pdz) {
+                cross = pdx * dz - pdz * dx;
+                if (0.0f > cross) {
                     break;
                 }
             }
@@ -261,10 +259,8 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
                     dx = verts[*ids].x - x;
                     dz = verts[*ids].z - z;
 
-                    pdz *= dx;
-                    pdx *= dz;
-                    pdz = pdx - pdz;
-                    if (0.0f > pdz) {
+                    cross = pdx * dz - pdz * dx;
+                    if (0.0f > cross) {
                         break;
                     }
                 }
