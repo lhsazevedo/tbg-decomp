@@ -333,7 +333,6 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
     int n = out->count_0x0c;
     int *ids = out->vertexIds_0x08;
     int *slot;
-    GroundCell *cell;
     int cx, cz;
     int count;
     int *last;
@@ -412,9 +411,8 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
     }
 
     cx += cz * grid->cellsX_0x00;
-    cell = &grid->cells_0x10[cx];
-    slot = cell->polyIds_0x04;
-    count = cell->count_0x00;
+    slot = grid->cells_0x10[cx].polyIds_0x04;
+    count = grid->cells_0x10[cx].count_0x00;
 
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
