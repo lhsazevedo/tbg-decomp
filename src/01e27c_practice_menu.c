@@ -726,8 +726,8 @@ STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
         CourseMenuDrawDateAndExp_8c016ee6();
     }
 
-    y = 108.0f;
     row = var_menuState_8c1bc7a8.scrollTopRow_0x44;
+    y = 108.0f;
     for (i = 0; i < 5; i++, row++) {
         if (row != var_menuState_8c1bc7a8.selected_0x38
             || var_menuState_8c1bc7a8.state_0x18 == LESSON_STATE_QUIT_ROW) {
