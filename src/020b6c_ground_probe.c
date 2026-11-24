@@ -70,10 +70,10 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                dot = pdz * dz + pdx * dx;
+                dot = pdx * dx + pdz * dz;
                 cross = pdx * dz - pdz * dx;
                 lenA = njSqrt(pdx * pdx + pdz * pdz);
-                lenB = njSqrt(dz * dz + dx * dx);
+                lenB = njSqrt(dx * dx + dz * dz);
                 cosT = dot / (lenA * lenB);
 
                 if (cosT > 1.0f) {
@@ -154,10 +154,10 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
                     dx = verts[*ids].x - x;
                     dz = verts[*ids].z - z;
 
-                    dot = pdz * dz + pdx * dx;
+                    dot = pdx * dx + pdz * dz;
                     cross = pdx * dz - pdz * dx;
                     lenA = njSqrt(pdx * pdx + pdz * pdz);
-                    lenB = njSqrt(dz * dz + dx * dx);
+                    lenB = njSqrt(dx * dx + dz * dz);
                     cosT = dot / (lenA * lenB);
 
                     if (cosT > 1.0f) {
