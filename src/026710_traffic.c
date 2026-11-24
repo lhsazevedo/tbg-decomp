@@ -428,6 +428,7 @@ float TrafficComputeBlockedSpeed_8c026eaa(Vehicle *vehicle, TrafficEntry *other)
     Vehicle *o;
     float result = 9999.0f;
     float dx, dz;
+    float bx, bz;
 
     for (; other != NULL; other = (TrafficEntry *)TrafficPathScanNext_8c02f212()) {
         o = &other->base;
@@ -446,8 +447,9 @@ float TrafficComputeBlockedSpeed_8c026eaa(Vehicle *vehicle, TrafficEntry *other)
         } else {
             dx = o->probe0_0x100.x - o->posX_0x0f4;
             dz = o->probe0_0x100.z - o->posZ_0x0fc;
-            if (dx * (o->probe0_0x100.x - var_busState_8c1bb9d0.base.posX_0x0f4) +
-                dz * (o->probe0_0x100.z - var_busState_8c1bb9d0.base.posZ_0x0fc) < 0.0f) {
+            bx = o->probe0_0x100.x - var_busState_8c1bb9d0.base.posX_0x0f4;
+            bz = o->probe0_0x100.z - var_busState_8c1bb9d0.base.posZ_0x0fc;
+            if (dx * bx + dz * bz < 0.0f) {
                 result = var_busState_8c1bb9d0.base.speed_0x27c - 0.18518518f;
                 if (result < 0.0f) {
                     result = 0.0f;
