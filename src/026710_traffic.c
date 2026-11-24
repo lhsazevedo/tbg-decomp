@@ -143,6 +143,7 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     PathRecord *seg;
     Uint16 *ip;
     float dist;
+    float speed;
     Sint32 variantIdx;
     Sint32 *junction;
     const VariantDims *dims;
@@ -256,7 +257,8 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     v->lightFadeTrigger_0x2dc = 0;
 
     if (*e->scriptBase_0x2f8 != 10) {
-        e->cruiseSpeed_0x414 = (float)ip[2] / 65536.0f;
+        speed = ip[2];
+        e->cruiseSpeed_0x414 = speed / 65536.0f;
         v->speed_0x27c = e->cruiseSpeed_0x414 / 2.0f;
         for (i = 1; i < 4; i++) {
             v->accelHistory_0x280[i] = 0.0f;
