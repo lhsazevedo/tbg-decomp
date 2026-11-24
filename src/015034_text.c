@@ -475,6 +475,7 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
     int i;
     int current_line;
     int character_count;
+    int length;
     int line_count;
     int characters_per_line;
     char *p;
@@ -509,15 +510,14 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
 
     // In Shift JIS, characters can be 1 or 2 bytes.
     // This assumes 2 bytes per character (1 for GAME_LANG_EN's ASCII).
-    character_count =
-        (strlen(text) - box->tag_count_0x22 * TEXT_TAG_BYTES) / TEXT_CHAR_BYTES;
+    length = strlen(text) - box->tag_count_0x22 * TEXT_TAG_BYTES;
     characters_per_line = box->width_0x0c / GLYPH_ADVANCE_MIN;
     line_count = box->height_0x10 / GLYPH_HEIGHT;
 
     box->text_0x38 = text;
     box->processed_char_count_0x1c = 0;
     box->processed_tag_count_0x1e = 0;
-    box->character_count_0x20 = character_count;
+    box->character_count_0x20 = character_count = length / TEXT_CHAR_BYTES;
 
     for (i = 0; i < line_count; i++) {
         box->line_offsets_0x34[i] = 0.0f;
