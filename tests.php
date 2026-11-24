@@ -754,11 +754,13 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/020914/8c020914_GroundQueryFindPolygon.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/020914_ground_query.obj",
                 "build/output_test/src/020914_ground_query.obj",
             ]
         ],
