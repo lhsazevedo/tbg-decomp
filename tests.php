@@ -511,6 +511,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/01e27c/8c01e27c_lessonDescriptionTask.php",
                 "tests/01e27c/8c01e576_enterDescription.php",
@@ -524,7 +527,6 @@ return [
                 "tests/01e27c/8c01f21c_PracticeMenuReturn.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/01e27c_practice_menu.obj",
                 "build/output_test/src/01e27c_practice_menu.obj",
             ]
         ],
