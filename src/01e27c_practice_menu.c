@@ -697,8 +697,7 @@ STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
                         var_runWasPractice_8c1bb8bc = 1;
                     }
 
-                    var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
-                    var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
+                    var_menuState_8c1bc7a8.cursorRow_0x40 = var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
                     /* Offset 0x24, not scrollTopRow_0x44: as in the original. */
                     var_menuState_8c1bc7a8.pos.title.flagY_0x24 = 0.0f;
                     ReplayMenuFreeSessionAssets_8c016182();
