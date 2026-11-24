@@ -24,15 +24,17 @@
 void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, float z)
 {
     GroundPoly *polys = var_activeGroundGrid_8c2264d4->polys_0x14;
-    int n = out->count_0x0c;
-    int *ids = out->vertexIds_0x08;
     GroundVertex *verts = var_activeGroundGrid_8c2264d4->verts_0x18;
     int *slot;
+    int *ids;
     int cx, cz;
     int count;
+    int n;
     int last;
     int i, j;
 
+    ids = out->vertexIds_0x08;
+    n = out->count_0x0c;
     if (n != 0) {
         float pdx, pdz, dx, dz;
 
@@ -43,15 +45,15 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
 
         if (polys[*slot].attr_0x14 >= 0) {
             for (j = 0; j < n; j++, ids++) {
-                pdz = dz;
+                float cross;
+
                 pdx = dx;
+                pdz = dz;
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                pdz *= dx;
-                pdx *= dz;
-                pdz = pdx - pdz;
-                if (0.0f > pdz) {
+                cross = pdx * dz - pdz * dx;
+                if (0.0f > cross) {
                     break;
                 }
             }
@@ -127,15 +129,15 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
 
             if (polys[*slot].attr_0x14 >= 0) {
                 for (j = 0; j < n; j++, ids++) {
+                    float cross;
+
                     pdx = dx;
                     pdz = dz;
                     dx = verts[*ids].x - x;
                     dz = verts[*ids].z - z;
 
-                    pdz *= dx;
-                    pdx *= dz;
-                    pdz = pdx - pdz;
-                    if (0.0f > pdz) {
+                    cross = pdx * dz - pdz * dx;
+                    if (0.0f > cross) {
                         break;
                     }
                 }
