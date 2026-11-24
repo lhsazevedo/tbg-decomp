@@ -288,13 +288,15 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/01d290_album/8c01d290_drawGrid.php",
                 "tests/01d290_album/8c01d300_albumMenuTask.php",
                 "tests/01d290_album/8c01d6e2_AlbumEnter.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/01d290_album.obj",
                 "build/output_test/src/01d290_album.obj",
             ]
         ],
