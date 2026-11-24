@@ -243,7 +243,7 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
                 0.0f,
                 -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_practiceLesson_8c22640c + 0x19
             );
-            break;
+            return;
 
         case STATE_LOADING_HOLD:
             if (++var_menuState_8c1bc7a8.timer_0x68 > 10) {
@@ -256,7 +256,7 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
                 0.0f,
                 -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_practiceLesson_8c22640c + 0x19
             );
-            break;
+            return;
 
         case STATE_LOADING_START:
             if (var_isFading_8c226568 == 0) {
@@ -276,7 +276,7 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
                 0.0f,
                 -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_practiceLesson_8c22640c + 0x19
             );
-            break;
+            return;
 
         case STATE_CANCEL_FADE_OUT:
             if (var_isFading_8c226568 == 0) {
