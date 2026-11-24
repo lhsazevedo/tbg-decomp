@@ -268,9 +268,12 @@ STATIC int getGlyphIndex_8c015034(Uint16 character_code)
         0x07A5, 0x0803, 0x0861, 0x08BF, 0x091D, 0x097B, 0x09D9, 0x0A37,
         0x0A95, 0x0AF3, 0x0B51, 0x0BAF, 0x0C0D, 0x0C6B, 0x0CC9, 0x0D27
     };
-    Uint8 high_byte = (character_code >> 8) + 0x7f;
-    Uint8 low_byte;
+    Uint8 low_byte = character_code;
+    Uint8 high_byte = (character_code >> 8) - 0x81;
+    Uint8 col;
+    Uint8 row;
     Uint8 offset_index;
+    int col_index;
 
     /* Codes outside the font fall back to 0x81A6 */
     if (high_byte >= 0x6f) {
@@ -283,42 +286,50 @@ STATIC int getGlyphIndex_8c015034(Uint16 character_code)
         high_byte -= 0x40;
     }
 
-    offset_index = (high_byte * 2) + 0x21;
-    character_code += 0xc0;
-    low_byte = (Uint8) character_code;
+    /* JIS row and column, 0x21-based */
+    row = (high_byte * 2) + 0x21;
+    col = low_byte - 0x40;
 
-    if (low_byte >= 0xbd || low_byte == 0x3f) {
+    if (col >= 0xbd) {
+        return getGlyphIndex_8c015034(0x81A6);
+    }
+    if (col == 0x3f) {
         return getGlyphIndex_8c015034(0x81A6);
     }
 
-    if (low_byte < 0x3f) low_byte++;
+    if (col < 0x3f) col++;
 
-    if (low_byte < 0x5f) {
-        low_byte += 0x20;
+    if (col < 0x5f) {
+        col += 0x20;
     } else {
-        low_byte -= 0x3e;
-        offset_index++;
+        row++;
+        col -= 0x3e;
     }
 
-    if (offset_index == 0x23) {
-        if (low_byte >= 0x61) low_byte -= 0x6;
-        if (low_byte >= 0x41) low_byte -= 0x7;
-        low_byte -= 0xf;
-    } else if (offset_index == 0x26) {
-        if (low_byte >= 0x41) low_byte -= 0x8;
-    } else if (offset_index == 0x27) {
-        if (low_byte >= 0x51) low_byte -= 0xf;
-    } else if (offset_index >= 0x28) {
-        if (offset_index < 0x30) {
+    if (row == 0x23) {
+        if (col >= 0x61) col -= 0x6;
+        if (col >= 0x41) col -= 0x7;
+        goto close_gap;
+    } else if (row == 0x26) {
+        if (col >= 0x41) col -= 0x8;
+    } else if (row == 0x27) {
+        if (col >= 0x51) {
+close_gap:
+            col -= 0xf;
+        }
+    } else if (row >= 0x28) {
+        if (row < 0x30) {
             return getGlyphIndex_8c015034(0x81A6);
         }
-        if (offset_index >= 0x50) {
+        if (row >= 0x50) {
             return getGlyphIndex_8c015034(0x81A6);
         }
-        offset_index -= 0x8;
+        row -= 0x8;
     }
 
-    return font_section_offsets[(Uint8)(offset_index - 0x21)] + (low_byte - 0x21);
+    offset_index = row - 0x21;
+    col_index = col - 0x21;
+    return font_section_offsets[offset_index] + col_index;
 }
 
 STATIC unpackGlyph_8c015110(
