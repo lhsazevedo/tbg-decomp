@@ -135,7 +135,7 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
                 SndPlayAdx_8c010cd6(0, 0xd);
                 RenderStartFadeIn_8c022a9c(10);
             }
-            break;
+            return;
 
         case STATE_DESCRIPTION_FADE_IN:
             if (var_isFading_8c226568 == 0)
