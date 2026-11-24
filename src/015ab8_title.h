@@ -48,9 +48,9 @@ typedef ResourceGroup;
 struct MenuState {
     ResourceGroup resourceGroupA_0x00;
     ResourceGroup resourceGroupB_0x0c;
-    /* Typed after the title's enum, but every screen puts its own state
-     * machine here. */
-    TITLE_STATE state_0x18;
+    /* Every screen puts its own state machine here (TITLE_STATE for the
+     * title). */
+    Sint32 state_0x18;
     Sint32 subState_0x1c;
     union {
         struct {
