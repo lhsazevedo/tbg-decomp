@@ -187,7 +187,6 @@ found:
 
 void GroundProbeInterpolateHeight_8c020f7e(GroundQueryResult *result, float *point)
 {
-    GroundGrid *grid;
     float *n, *v;
     float nx, ny, nz, vx, vy, vz;
 
@@ -195,12 +194,11 @@ void GroundProbeInterpolateHeight_8c020f7e(GroundQueryResult *result, float *poi
         return;
     }
 
-    grid = var_activeGroundGrid_8c2264d4;
-    n = &grid->polys_0x14[*result->polyIdSlot_0x04].normalX_0x08;
+    n = &var_activeGroundGrid_8c2264d4->polys_0x14[*result->polyIdSlot_0x04].normalX_0x08;
     nx = *n++;
     ny = *n++;
     nz = *n;
-    v = &grid->verts_0x18[*result->vertexIds_0x08].x;
+    v = &var_activeGroundGrid_8c2264d4->verts_0x18[*result->vertexIds_0x08].x;
     vx = *v++;
     vy = *v++;
     vz = *v;
