@@ -613,7 +613,7 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *e)
 
 /* Returns 0 only when the task can't be allocated or the spawn box is
  * occupied. Typecodes 0x1c/0x1e only run on the days in init_dayMasks_8c046208. */
-STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *script)
+STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, Uint16 *script, float progress)
 {
     Task *task;
     TrafficEntry *e;
@@ -756,8 +756,8 @@ STATIC void updateTask_8c0275d4(TrafficUpdateTask *task, void *state)
     if (rec->script_0x04 != NULL) {
         if (task->counter_0x08++ > (Sint32)rec->threshold_0x02) {
             if ((task->presetState_0x0c != 1 && rec->progress_0x08 != 0.0f) ||
-                spawnEntry_8c0272b8(rec->typeCode_0x00, rec->progress_0x08,
-                                    rec->script_0x04)) {
+                spawnEntry_8c0272b8(rec->typeCode_0x00, rec->script_0x04,
+                                    rec->progress_0x08)) {
                 task->queuedItem_0x18 = rec + 1;
                 task->counter_0x08 = 0;
             }

@@ -188,7 +188,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($task + 0x08, 4);
 
-        $this->shouldCall('_spawnEntry_8c0272b8')->with(0x14, 0.0, 0xdeadbeef)->andReturn(1);
+        $this->shouldCall('_spawnEntry_8c0272b8')->with(0x14, 0xdeadbeef, 0.0)->andReturn(1);
 
         $this->shouldWriteLong($task + 0x18, $rec + 0xc);
         $this->shouldWriteLong($task + 0x08, 0);

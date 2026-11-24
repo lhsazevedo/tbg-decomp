@@ -76,7 +76,7 @@ return new class extends TestCase {
         $script = $this->alloc(2);
         $this->initUint16($script, 10);
 
-        $this->call('_spawnEntry_8c0272b8')->with(0x1c, 1.5, $script);
+        $this->call('_spawnEntry_8c0272b8')->with(0x1c, $script, 1.5);
 
         $this->shouldReturn(1);
     }
@@ -105,7 +105,7 @@ return new class extends TestCase {
         $script = $this->alloc(2);
         $this->initUint16($script, 10);
 
-        $this->call('_spawnEntry_8c0272b8')->with(0x1c, 1.5, $script);
+        $this->call('_spawnEntry_8c0272b8')->with(0x1c, $script, 1.5);
 
         $this->mockTaskInstall($this->addressOf('_TrafficDriveParkedTask_8c02656a'), $task, $entry);
         $this->shouldWriteLong($entry + 0x2e4, 1);
@@ -152,7 +152,7 @@ return new class extends TestCase {
         $this->initUint16($script, 5); // anything other than 10
         $this->initUint32($entry + 0x304, 0x12345678); // first resolved script arg
 
-        $this->call('_spawnEntry_8c0272b8')->with(0x14, 2.5, $script);
+        $this->call('_spawnEntry_8c0272b8')->with(0x14, $script, 2.5);
 
         $this->mockTaskInstall($this->addressOf('_TrafficDriveVehicleTask_8c025b98'), $task, $entry);
         $this->shouldWriteLong($entry + 0x2e4, 0);
@@ -201,7 +201,7 @@ return new class extends TestCase {
         $script = $this->alloc(2);
         $this->initUint16($script, 5);
 
-        $this->call('_spawnEntry_8c0272b8')->with(0x02, 1.0, $script);
+        $this->call('_spawnEntry_8c0272b8')->with(0x02, $script, 1.0);
 
         $this->shouldCall('_TaskInstall_8c014ae8')
             ->with(
@@ -229,7 +229,7 @@ return new class extends TestCase {
         $script = $this->alloc(2);
         $this->initUint16($script, 5);
 
-        $this->call('_spawnEntry_8c0272b8')->with(0x02, 1.0, $script);
+        $this->call('_spawnEntry_8c0272b8')->with(0x02, $script, 1.0);
 
         $this->mockTaskInstall($this->addressOf('_TrafficDriveVehicleTask_8c025b98'), $task, $entry);
         $this->shouldWriteLong($entry + 0x2e4, 0);
@@ -258,7 +258,7 @@ return new class extends TestCase {
         $this->initUint16($script, 5);
         $this->initUint32($entry + 0x304, 0xdeadbeef);
 
-        $this->call('_spawnEntry_8c0272b8')->with(0x02, 1.0, $script);
+        $this->call('_spawnEntry_8c0272b8')->with(0x02, $script, 1.0);
 
         $this->mockTaskInstall($this->addressOf('_TrafficDriveVehicleTask_8c025b98'), $task, $entry);
         $this->shouldWriteLong($entry + 0x2e4, 0);
