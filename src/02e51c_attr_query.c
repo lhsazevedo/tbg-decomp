@@ -127,13 +127,13 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
 {
     AttrPoly *polys = var_activeAttrGrid_8c228b3c->polys_0x14;
     AttrVertex *verts = var_activeAttrGrid_8c228b3c->verts_0x18;
-    AttrCell *cell;
     int *slot;
     int *ids;
     int cx, cz;
     int i, j, n, count;
+    int last;
     int acc;
-    float dx, dz, pdx, pdz;
+    float pdx, pdz, dx, dz;
     float dot, cross, cosT;
     float len1, len2;
 
@@ -143,8 +143,9 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
         slot = out->slot;
         ids = out->vertexIds;
 
-        dx = verts[ids[n - 1]].x - x;
-        dz = verts[ids[n - 1]].z - z;
+        i = ids[n - 1];
+        dx = verts[i].x - x;
+        dz = verts[i].z - z;
 
         if (polys[*slot].shapeFlag_0x10 != 0) {
             acc = 0;
@@ -183,7 +184,10 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                if (0.0f > pdx * dz - pdz * dx) {
+                pdz *= dx;
+                pdx *= dz;
+                pdz = pdx - pdz;
+                if (0.0f > pdz) {
                     break;
                 }
             }
@@ -205,9 +209,8 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
     }
 
     cx += cz * var_activeAttrGrid_8c228b3c->cellsX_0x00;
-    cell = &var_activeAttrGrid_8c228b3c->cells_0x10[cx];
-    slot = cell->polyIds_0x04;
-    count = cell->count_0x00;
+    slot = var_activeAttrGrid_8c228b3c->cells_0x10[cx].polyIds_0x04;
+    count = var_activeAttrGrid_8c228b3c->cells_0x10[cx].count_0x00;
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
             ids = polys[*slot].vertexIds_0x04;
@@ -217,8 +220,9 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
 
             n = polys[*slot].vertexCount_0x00;
 
-            dx = verts[ids[n - 1]].x - x;
-            dz = verts[ids[n - 1]].z - z;
+            last = ids[n - 1];
+            dx = verts[last].x - x;
+            dz = verts[last].z - z;
 
             if (polys[*slot].shapeFlag_0x10 != 0) {
                 acc = 0;
@@ -257,7 +261,10 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
                     dx = verts[*ids].x - x;
                     dz = verts[*ids].z - z;
 
-                    if (0.0f > pdx * dz - pdz * dx) {
+                    pdz *= dx;
+                    pdx *= dz;
+                    pdz = pdx - pdz;
+                    if (0.0f > pdz) {
                         break;
                     }
                 }
