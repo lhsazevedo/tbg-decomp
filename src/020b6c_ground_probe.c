@@ -337,7 +337,7 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
     int *slot;
     int cx, cz;
     int count;
-    int *last;
+    int last;
     int i, j;
 
     if (n != 0) {
@@ -433,11 +433,11 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
             }
 
             n = polys[*slot].vertexCount_0x00;
-            last = &ids[n - 1];
 
             if (polys[*slot].attr_0x14 >= 0) {
-                dx = verts[*last].x - x;
-                dz = verts[*last].z - z;
+                last = ids[n - 1];
+                dx = verts[last].x - x;
+                dz = verts[last].z - z;
 
                 for (j = 0; j < n; j++, ids++) {
                     float cross;
@@ -459,8 +459,9 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
             } else {
                 int acc = 0;
 
-                dx = verts[*last].x - x;
-                dz = verts[*last].z - z;
+                last = ids[n - 1];
+                dx = verts[last].x - x;
+                dz = verts[last].z - z;
 
                 for (j = 0; j < n; j++, ids++) {
                     float dot, cross, lenA, lenB, cosT;
