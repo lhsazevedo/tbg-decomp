@@ -560,7 +560,7 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
         // test_processExceedingLineBreaks): current_line can still equal
         // line_count here, writing one float past line_offsets_0x34. Applies
         // in GAME_LANG_EN too.
-        box->line_offsets_0x34[current_line] += 1;
+        box->line_offsets_0x34[current_line]++;
 #endif
         }
 next:
