@@ -567,6 +567,10 @@ void RenderStartFadeOut_8c022b60(int frames)
   void *state;
 
   TaskInstall_8c014ae8(var_tasks_8c1ba3c8, fadeOutTask_8c022ad0, (Task **)&task, &state, 0);
+  /* The original has dead code here, probably a compiled-out check of the
+   * install (it still shapes the code); this statement is a guess. */
+  if (0) {
+  }
   task->frames_0x08 = frames;
   task->phase_0x0c = FADE_OUT_PHASE_RAMP;
   var_fadeProgress_8c227d80 = 0;
