@@ -683,34 +683,34 @@ STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
 
         case LESSON_STATE_QUIT_FADE_OUT:
             if (var_isFading_8c226568 == 0) {
-                if (init_adxPlaying_8c03bd80 != 0) return;
-
-                if (var_gameMode_8c1bb8fc == 0) {
-                    if (var_lessonAttempts_8c22642c != 0) {
-                        var_progress_8c1ba1cc.days_0x00++;
-                        var_progress_8c1ba1cc.exp_0x90 += 0x32;
-                        if (var_progress_8c1ba1cc.exp_0x90 > 99999) {
-                            var_progress_8c1ba1cc.exp_0x90 = 99999;
+                if (init_adxPlaying_8c03bd80 == 0) {
+                    if (var_gameMode_8c1bb8fc == 0) {
+                        if (var_lessonAttempts_8c22642c != 0) {
+                            var_progress_8c1ba1cc.days_0x00++;
+                            var_progress_8c1ba1cc.exp_0x90 += 0x32;
+                            if (var_progress_8c1ba1cc.exp_0x90 > 99999) {
+                                var_progress_8c1ba1cc.exp_0x90 = 99999;
+                            }
+                            var_runReportPending_8c1bb8b8 = 1;
+                        } else {
+                            var_runReportPending_8c1bb8b8 = 0;
                         }
-                        var_runReportPending_8c1bb8b8 = 1;
-                    } else {
-                        var_runReportPending_8c1bb8b8 = 0;
+                        var_runWasPractice_8c1bb8bc = 1;
                     }
-                    var_runWasPractice_8c1bb8bc = 1;
-                }
 
-                var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
-                var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
-                /* Offset 0x24, not scrollTopRow_0x44: as in the original. */
-                var_menuState_8c1bc7a8.pos.title.flagY_0x24 = 0.0f;
-                ReplayMenuFreeSessionAssets_8c016182();
+                    var_menuState_8c1bc7a8.cursorCol_0x3c = 0;
+                    var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
+                    /* Offset 0x24, not scrollTopRow_0x44: as in the original. */
+                    var_menuState_8c1bc7a8.pos.title.flagY_0x24 = 0.0f;
+                    ReplayMenuFreeSessionAssets_8c016182();
 
-                if (var_progress_8c1ba1cc.days_0x00 <= 30 || var_gameMode_8c1bb8fc == 1) {
-                    CourseMenuReturn_8c017ef2();
-                } else {
-                    CourseMenuBuildCourseUnlockList_8c0172dc();
-                    CourseMenuApplyUnlocks_8c0173e6();
-                    EndingStart_8c01f954();
+                    if (var_progress_8c1ba1cc.days_0x00 <= 30 || var_gameMode_8c1bb8fc == 1) {
+                        CourseMenuReturn_8c017ef2();
+                    } else {
+                        CourseMenuBuildCourseUnlockList_8c0172dc();
+                        CourseMenuApplyUnlocks_8c0173e6();
+                        EndingStart_8c01f954();
+                    }
                 }
                 return;
             }
