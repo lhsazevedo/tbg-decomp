@@ -662,7 +662,6 @@ STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
                     var_menuState_8c1bc7a8.state_0x18 = var_menuState_8c1bc7a8.subState_0x1c;
                     MessageBoxSetText_8c02aefc(const_emptyMsg_8c038984);
                     var_menuTextboxCharLimit_8c225fb8 = 0;
-                    break;
             }
 
             SpriteDraw_8c014f54(
