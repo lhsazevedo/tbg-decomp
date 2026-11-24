@@ -78,12 +78,10 @@ return new class extends TestCase {
     // m->selected_0x38 before the switch). This is the only frame on the
     // simulator's stack (test entry is a single call()), so its address is
     // the deterministic offset from the simulator's fixed initial SP
-    // (0xFFFFFC), verified against each object's own prologue -- and it
-    // differs per object because the C compiler's register-save set/frame
-    // size differs from the archived asm's.
+    // (0xFFFFFC), verified against each object's own prologue.
     private function slotAddr(): int
     {
-        return $this->isAsmObject() ? 0xFFFFB8 : 0xFFFFC4;
+        return 0xFFFFB8;
     }
 
     // Preamble runs on every entry; call it right after ->call().

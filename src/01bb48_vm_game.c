@@ -411,6 +411,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
 {
     int slot;
     int drive;
+    int pad[3]; /* Unused: the original's frame is 12 bytes larger. A guess. */
 
     VmSelectUpdateAllStatus_8c019550(init_vmuProbeNames_8c044e48, 45);
     slot = var_menuState_8c1bc7a8.selected_0x38;
@@ -892,6 +893,11 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
     }
 
     case STATE_RETURN_FADE_OUT: {
+        /* Compiled out in the original, which used STATE_SELECT here; this
+         * statement is a guess. */
+        if (0) {
+            var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
+        }
         if (!var_isFading_8c226568) {
             var_menuState_8c1bc7a8.state_0x18 = STATE_MENU_FADE_IN;
             var_menuState_8c1bc7a8.selected_0x38 = var_menuState_8c1bc7a8.subState_0x1c;
