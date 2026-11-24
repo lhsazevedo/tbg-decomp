@@ -325,7 +325,7 @@ STATIC void enterDescription_8c01e576(Task *task)
 
 /* Guide text in a 4-row window. A goes on to the description pages; B, or A
  * past the last row, goes back to the lesson list. */
-STATIC void lessonGuideTask_8c01e63c(Task *task)
+STATIC void lessonGuideTask_8c01e63c(Task *task, void *state)
 {
     switch (var_menuState_8c1bc7a8.state_0x18) {
         case GUIDE_STATE_INIT:
