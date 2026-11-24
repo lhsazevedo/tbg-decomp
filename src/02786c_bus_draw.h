@@ -4,7 +4,7 @@
 
 #include "026710_traffic.h" /* VehicleParts, Vehicle, TrafficEntry */
 
-void BusDrawBindVehicleParts_8c02786c(VehicleParts *parts, Uint32 typeCode);
+void BusDrawBindVehicleParts_8c02786c(VehicleParts *parts, Sint32 typeCode);
 
 /* Poses a vehicle's model nodes from its state: wheels, body lean and lamps.
  * Only drives the extra nodes BusDrawBindVehicleParts_8c02786c bound for its type. */

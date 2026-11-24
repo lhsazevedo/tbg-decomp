@@ -48,7 +48,7 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod);
  * ====================
  */
 
-void BusDrawBindVehicleParts_8c02786c(VehicleParts *parts, Uint32 typeCode)
+void BusDrawBindVehicleParts_8c02786c(VehicleParts *parts, Sint32 typeCode)
 {
     NJS_OBJECT *node;
 

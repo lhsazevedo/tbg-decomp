@@ -613,12 +613,13 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *e)
 
 /* Returns 0 only when the task can't be allocated or the spawn box is
  * occupied. Typecodes 0x1c/0x1e only run on the days in init_dayMasks_8c046208. */
-STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, Uint16 *script, float progress)
+STATIC Sint32 spawnEntry_8c0272b8(Uint16 typeCode, Uint16 *script, float progress)
 {
     Task *task;
     TrafficEntry *e;
     Vehicle *v;
     Uint32 mask;
+    Sint32 code;
 
     if ((typeCode & 0xff) == 0x1c || (typeCode & 0xff) == 0x1e) {
         mask = 1;
@@ -690,8 +691,9 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, Uint16 *script, float progres
 
     e->base.parts.texlistLarge_0x004 = var_routeModelSlots_8c1bbddc[typeCode].texlist_0x08;
     e->base.parts.modelLarge_0x00c = var_routeModelSlots_8c1bbddc[typeCode].nj_0x0c;
-    e->base.parts.texlistSmall_0x008 = var_routeModelSlots_8c1bbddc[typeCode + 1].texlist_0x08;
-    e->base.parts.modelSmall_0x010 = var_routeModelSlots_8c1bbddc[typeCode + 1].nj_0x0c;
+    code = typeCode;
+    e->base.parts.texlistSmall_0x008 = var_routeModelSlots_8c1bbddc[code + 1].texlist_0x08;
+    e->base.parts.modelSmall_0x010 = var_routeModelSlots_8c1bbddc[code + 1].nj_0x0c;
     e->base.parts.shadowModel_0x014 = var_trafficModels_8c1bc3f4[init_variantBodyType_8c04622c[e->variantIndex_0x2e0]].njDest;
 
     BusDrawBindVehicleParts_8c02786c(&e->base.parts, typeCode);
