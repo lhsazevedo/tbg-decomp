@@ -686,8 +686,7 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     }
 
     e->spawnPresetId_0x2f4 = var_activeTrafficPreset_8c227e14;
-    e->scriptBase_0x2f8 = script;
-    e->scriptCursor_0x2fc = script;
+    e->scriptCursor_0x2fc = e->scriptBase_0x2f8 = script;
 
     e->base.parts.texlistLarge_0x004 = var_routeModelSlots_8c1bbddc[typeCode].texlist_0x08;
     e->base.parts.modelLarge_0x00c = var_routeModelSlots_8c1bbddc[typeCode].nj_0x0c;
