@@ -49,6 +49,13 @@ typedef struct {
     int field_0x1c;
 } TrafficUpdateTask;
 
+typedef struct {
+    float width;
+    float height;
+    float groundOffset;
+    float length;
+} VariantDims;
+
 /* ====================
  * Non-initialized Globals
  * ====================
@@ -70,8 +77,7 @@ STATIC Uint8 init_scriptOpWords_8c0460bc[] = {
     0x01, 0x03, 0x03, 0x03, 0x03, 0x02, 0x03, 0x02, 0x04, 0x01, 0x04, 0x00,
 };
 
-/* {width, height, groundOffset, length} per variant. */
-STATIC float init_variantDims_8c0460c8[16][4] = {
+STATIC VariantDims init_variantDims_8c0460c8[16] = {
     { 2.42f, 1.67f, 0.65f, 3.0500002f }, /* 2do0 */
     { 2.42f, 1.67f, 0.65f, 3.0500002f }, /* 2do1 */
     { 2.2f,  1.73f, 0.76f, 3.04f      }, /* 4wd  */
@@ -139,7 +145,7 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     float dist;
     Sint32 variantIdx;
     Sint32 *junction;
-    const float *dims;
+    const VariantDims *dims;
     GroundQueryResult ground;
     Sint32 i;
 
@@ -208,12 +214,12 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     GroundQueryFindPolygon_8c020914(&ground, v->posX_0x0f4, 0.0f, v->posZ_0x0fc);
     GroundProbeInterpolateHeight_8c020f7e(&ground, &v->posX_0x0f4);
 
-    dims = init_variantDims_8c0460c8[variantIdx];
-    v->width_0x23c = dims[0];
-    v->length_0x240 = dims[3];
-    v->height_0x244 = dims[1];
-    v->halfHeight_0x248 = dims[1] / 2.0f;
-    v->groundOffset_0x24c = dims[2];
+    dims = &init_variantDims_8c0460c8[variantIdx];
+    v->width_0x23c = dims->width;
+    v->length_0x240 = dims->length;
+    v->height_0x244 = dims->height;
+    v->halfHeight_0x248 = dims->height / 2.0f;
+    v->groundOffset_0x24c = dims->groundOffset;
     v->steering_0x258 = 0;
     v->mirror_0x268 = 0;
     v->pitchCos_0x270 = 1.0f;
