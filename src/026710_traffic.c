@@ -590,10 +590,11 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
             e->laneChangeArmedBlock_0x480 = e->blockIndex_0x300;
             break;
         case 9:
-            if (!spawned) {
+            if (spawned) {
+                running = FALSE;
+            } else {
                 return 0;
             }
-            running = FALSE;
             break;
         case 10:
             ip++;
