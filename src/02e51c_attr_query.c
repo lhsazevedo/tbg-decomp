@@ -52,12 +52,15 @@ void *AttrQueryFindConvexPolygon_8c02e51c(AttrQueryResult *out, float x, float y
         dz = verts[i].z - z;
 
         for (j = 0; j < n; j++, ids++) {
+            float cross;
+
             pdx = dx;
             pdz = dz;
             dx = verts[*ids].x - x;
             dz = verts[*ids].z - z;
 
-            if (0.0f > pdx * dz - pdz * dx) {
+            cross = pdx * dz - pdz * dx;
+            if (0.0f > cross) {
                 break;
             }
         }
@@ -96,12 +99,15 @@ void *AttrQueryFindConvexPolygon_8c02e51c(AttrQueryResult *out, float x, float y
             dz = verts[last].z - z;
 
             for (j = 0; j < n; j++, ids++) {
+                float cross;
+
                 pdx = dx;
                 pdz = dz;
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                if (0.0f > pdx * dz - pdz * dx) {
+                cross = pdx * dz - pdz * dx;
+                if (0.0f > cross) {
                     break;
                 }
             }
