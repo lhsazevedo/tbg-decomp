@@ -551,9 +551,10 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
         box->line_offsets_0x34[current_line] += TEXT_GLYPH_ADVANCE(*p);
 #else
         if (box->line_offsets_0x34[current_line] / 2 >= characters_per_line) {
-            if (current_line >= line_count)
+            if (current_line < line_count)
+                current_line++;
+            else
                 break;
-            current_line++;
         }
 
         // BUG (kept, see tests/015034_text/8c01543a_TxtPrepareTextBoxLayout.php
