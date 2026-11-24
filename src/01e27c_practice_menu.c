@@ -183,6 +183,15 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
                     SndStartAdxFadeOut_8c010bae(1);
                     RenderStartFadeOut_8c022b60(10);
                     break;
+
+                default:
+                    /* Compiled out in the original, which called
+                     * SndStartAdxFadeOut twice here; the arguments are a guess. */
+                    if (0) {
+                        SndStartAdxFadeOut_8c010bae(0);
+                        SndStartAdxFadeOut_8c010bae(1);
+                    }
+                    break;
             }
 
             SpriteDraw_8c014f54(
