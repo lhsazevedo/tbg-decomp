@@ -37,6 +37,31 @@ typedef struct {
     int seat_0x04;
 } ExitingSeat;
 
+typedef struct {
+    void *spot_0x00;
+    Uint32 state_0x04;
+    NJS_POINT3 pos_0x08;
+    Uint32 spriteNo_0x14;
+    float jitterX_0x18;
+    float jitterZ_0x1c;
+    Sint32 delay_0x20;
+    Sint32 seat_0x24;
+    Uint32 isSeated_0x28;
+    Uint32 voice_0x2c;
+    Uint32 soundIds_0x30[2];
+} PassengerState;
+
+/* Bus-local, indexed like var_seats_8c228718. */
+typedef struct {
+    float x;
+    float z;
+} SeatPos;
+
+typedef struct {
+    int phase_0x00;
+    int subPhase_0x04;
+} PassengerStopSceneState;
+
 /* ====================
  * Forward Declarations
  * ====================
