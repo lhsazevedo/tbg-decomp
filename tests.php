@@ -723,6 +723,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/026710_traffic/8c026710_TrafficResolvePathBlocks.php",
                 "tests/026710_traffic/8c026748_initEntryState.php",
@@ -741,7 +744,6 @@ return [
                 "tests/026710_traffic/8c02769e_TrafficInit.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/026710_traffic.obj",
                 "build/output_test/src/026710_traffic.obj",
             ]
         ],
