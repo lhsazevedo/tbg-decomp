@@ -35,7 +35,7 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
     int i, j;
 
     if (n != 0) {
-        float dx, dz, pdx, pdz;
+        float pdx, pdz, dx, dz;
 
         slot = out->polyIdSlot_0x04;
         i = ids[n - 1];
