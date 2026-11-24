@@ -765,6 +765,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/020b6c/8c020b6c_GroundProbeTrackPolygon.php",
                 "tests/020b6c/8c020f7e_GroundProbeInterpolateHeight.php",
@@ -772,7 +775,6 @@ return [
                 "tests/020b6c/8c021290_GroundProbeTrackPolygonAtHeight.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/020b6c_ground_probe.obj",
                 "build/output_test/src/020b6c_ground_probe.obj",
             ]
         ],
