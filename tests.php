@@ -138,12 +138,14 @@ return [
             ],
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             'tests' => [
                 "tests/02081c_geom/8c02081c_GeomDistanceXZ.php",
                 "tests/02081c_geom/8c020842_GeomQuadOverlap.php",
             ],
             'objects' => [
-                "build/output_test/src/asm/decompiled/02081c_geom.obj",
                 "build/output_test/src/02081c_geom.obj",
             ],
         ],
