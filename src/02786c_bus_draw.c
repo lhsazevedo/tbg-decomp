@@ -384,10 +384,10 @@ void BusDrawPlaceEntity_8c027c3c(Vehicle *vehicle, float accel)
                                  v->probe3_0x124.y, v->probe3_0x124.z);
                 v->groundProbeFn_0x2c8(&v->ground2_0x1b0, v->probe0_0x100.x,
                                  v->probe0_0x100.y, v->probe0_0x100.z);
-                GroundProbeInterpolateHeight_8c020f7e(&v->ground0_0x190, (float *)&v->probe2_0x118);
-                GroundProbeInterpolateHeight_8c020f7e(&v->ground1_0x1a0, (float *)&v->probe3_0x124);
+                GroundProbeInterpolateHeight_8c020f7e(&v->ground0_0x190, &v->probe2_0x118);
+                GroundProbeInterpolateHeight_8c020f7e(&v->ground1_0x1a0, &v->probe3_0x124);
                 v->posY_0x0f8 = (v->probe2_0x118.y + v->probe3_0x124.y) / 2.0f;
-                GroundProbeInterpolateHeight_8c020f7e(&v->ground2_0x1b0, (float *)&v->probe0_0x100);
+                GroundProbeInterpolateHeight_8c020f7e(&v->ground2_0x1b0, &v->probe0_0x100);
             } else {
                 var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariBus_0x04;
                 v->groundProbeFn_0x2c8(&v->ground0_0x190, v->probe2_0x118.x,
@@ -396,10 +396,10 @@ void BusDrawPlaceEntity_8c027c3c(Vehicle *vehicle, float accel)
                                  v->probe3_0x124.y, v->probe3_0x124.z);
                 v->groundProbeFn_0x2c8(&v->ground2_0x1b0, v->probe0_0x100.x,
                                  v->probe0_0x100.y, v->probe0_0x100.z);
-                GroundProbeInterpolateHeight_8c020f7e(&v->ground0_0x190, (float *)&v->probe2_0x118);
-                GroundProbeInterpolateHeight_8c020f7e(&v->ground1_0x1a0, (float *)&v->probe3_0x124);
+                GroundProbeInterpolateHeight_8c020f7e(&v->ground0_0x190, &v->probe2_0x118);
+                GroundProbeInterpolateHeight_8c020f7e(&v->ground1_0x1a0, &v->probe3_0x124);
                 v->posY_0x0f8 = (v->probe2_0x118.y + v->probe3_0x124.y) / 2.0f;
-                GroundProbeInterpolateHeight_8c020f7e(&v->ground2_0x1b0, (float *)&v->probe0_0x100);
+                GroundProbeInterpolateHeight_8c020f7e(&v->ground2_0x1b0, &v->probe0_0x100);
                 var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariCpu_0x18;
             }
 

@@ -355,7 +355,7 @@ void RouteArrowsInstall_8c029920(void)
             var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariBus_0x04;
             GroundQueryFindPolygon_8c020914(&result, var_groundQueryPoint_8c1bc460.x, var_groundQueryPoint_8c1bc460.y, var_groundQueryPoint_8c1bc460.z);
             if (result.count_0x0c != 0) {
-                GroundProbeInterpolateHeight_8c020f7e(&result, (float *)&var_groundQueryPoint_8c1bc460);
+                GroundProbeInterpolateHeight_8c020f7e(&result, &var_groundQueryPoint_8c1bc460);
             } else {
                 var_groundQueryPoint_8c1bc460.y = var_busState_8c1bb9d0.base.posY_0x0f8;
             }

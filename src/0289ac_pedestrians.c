@@ -734,7 +734,7 @@ STATIC void pedestrianTask_8c028e00(Task *task, PedestrianState *ped)
             if (ped->aGround_0x28.count_0x0c == 0) {
                 /* Empty in the retail build; the original likely had code here. */
             } else {
-                GroundProbeInterpolateHeight_8c020f7e(&ped->aGround_0x28, (float *)ped);
+                GroundProbeInterpolateHeight_8c020f7e(&ped->aGround_0x28, &ped->sprite_0x00.p);
             }
         }
     }
@@ -829,7 +829,7 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
                         advancePedPathPos_8c0289ac(state);
                         GroundQueryFindPolygon_8c020914(&state->aGround_0x28,
                                 state->sprite_0x00.p.x, state->sprite_0x00.p.y, state->sprite_0x00.p.z);
-                        GroundProbeInterpolateHeight_8c020f7e(&state->aGround_0x28, (float *)state);
+                        GroundProbeInterpolateHeight_8c020f7e(&state->aGround_0x28, &state->sprite_0x00.p);
                     } else {
                         goto next;
                     }
@@ -844,7 +844,7 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
                         state->sprite_0x00.p.z = spec->flZ_0x08;
 
                         GroundQueryFindPolygon_8c020914(&state->aGround_0x28, spec->flX_0x04, 0.0f, spec->flZ_0x08);
-                        GroundProbeInterpolateHeight_8c020f7e(&state->aGround_0x28, (float *)state);
+                        GroundProbeInterpolateHeight_8c020f7e(&state->aGround_0x28, &state->sprite_0x00.p);
 
                         state->nKindId_0x38 = spec->nKindId_0x00;
                         state->nKind_0x3c = spec->nKind_0x02;

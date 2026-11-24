@@ -213,7 +213,7 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     }
 
     GroundQueryFindPolygon_8c020914(&ground, v->posX_0x0f4, 0.0f, v->posZ_0x0fc);
-    GroundProbeInterpolateHeight_8c020f7e(&ground, &v->posX_0x0f4);
+    GroundProbeInterpolateHeight_8c020f7e(&ground, (NJS_POINT3 *)&v->posX_0x0f4);
 
     dims = &init_variantDims_8c0460c8[variantIdx];
     v->width_0x23c = dims->width;

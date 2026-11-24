@@ -191,7 +191,7 @@ found:
     out->count_0x0c = n;
 }
 
-void GroundProbeInterpolateHeight_8c020f7e(GroundQueryResult *result, float *point)
+void GroundProbeInterpolateHeight_8c020f7e(GroundQueryResult *result, NJS_POINT3 *point)
 {
     float *n, *v;
     float nx, ny, nz, vx, vy, vz;
@@ -210,9 +210,9 @@ void GroundProbeInterpolateHeight_8c020f7e(GroundQueryResult *result, float *poi
     vz = *v;
 
     if (ny != 0.0f) {
-        point[1] = (-(nx * (point[0] - vx)) - nz * (point[2] - vz)) / ny + vy;
+        point->y = (-(nx * (point->x - vx)) - nz * (point->z - vz)) / ny + vy;
     } else {
-        point[1] = vy;
+        point->y = vy;
     }
 }
 

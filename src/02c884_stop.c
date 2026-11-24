@@ -112,7 +112,7 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
     ground.count_0x0c = 0;
     ground.vertexIds_0x08 = 0;
     GroundQueryFindPolygon_8c020914(&ground, var_nextStopPoint_8c228900.x, var_nextStopPoint_8c228900.y, var_nextStopPoint_8c228900.z);
-    GroundProbeInterpolateHeight_8c020f7e(&ground, (float *)&var_nextStopPoint_8c228900);
+    GroundProbeInterpolateHeight_8c020f7e(&ground, &var_nextStopPoint_8c228900);
 
     seg = StopGetSegment_8c02cd6a(var_nextStopSegment_8c228710);
     /* Original bug: the scan below isn't bounded by these 16 slots. */
@@ -160,7 +160,7 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
                 GroundQueryFindPolygon_8c020914(&ground, var_waitingPassengers_8c228798[i].pos_0x04.x, 0.0f,
                                                 var_waitingPassengers_8c228798[i].pos_0x04.z);
                 GroundProbeInterpolateHeight_8c020f7e(
-                    &ground, (float *)&var_waitingPassengers_8c228798[i].pos_0x04);
+                    &ground, &var_waitingPassengers_8c228798[i].pos_0x04);
 
                 var_waitingPassengers_8c228798[i].index_0x10 = counter;
 

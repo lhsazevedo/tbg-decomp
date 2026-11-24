@@ -60,7 +60,7 @@ STATIC void placeBus_8c023310(void)
 
     GroundQueryFindPolygon_8c020914(&groundResult, var_busState_8c1bb9d0.base.posX_0x0f4, 0.0f,
                                     var_busState_8c1bb9d0.base.posZ_0x0fc);
-    GroundProbeInterpolateHeight_8c020f7e(&groundResult, &var_busState_8c1bb9d0.base.posX_0x0f4);
+    GroundProbeInterpolateHeight_8c020f7e(&groundResult, (NJS_POINT3 *)&var_busState_8c1bb9d0.base.posX_0x0f4);
 
     /* BusDriveSampleGround_8c023938 hardcodes these rather than reading them
      * back. */

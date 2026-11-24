@@ -11,7 +11,7 @@ void GroundProbeTrackPolygon_8c020b6c(GroundQueryResult *out, float x, float y, 
 void GroundProbeFindPolygonAtHeight_8c020fe4(GroundQueryResult *out, float x, float y, float z);
 void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, float y, float z);
 
-/* Sets point[1] on the matched polygon's plane; a miss leaves it alone. */
-void GroundProbeInterpolateHeight_8c020f7e(GroundQueryResult *result, float *point);
+/* Sets point->y on the matched polygon's plane; a miss leaves it alone. */
+void GroundProbeInterpolateHeight_8c020f7e(GroundQueryResult *result, NJS_POINT3 *point);
 
 #endif // _020B6C_GROUND_PROBE_H
