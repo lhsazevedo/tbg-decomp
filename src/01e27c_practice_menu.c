@@ -260,15 +260,15 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
 
         case STATE_LOADING_START:
             if (var_isFading_8c226568 == 0) {
-                if (init_adxPlaying_8c03bd80 != 0) break;
-
-                ReplayMenuFreeSessionAssets_8c016182();
-                var_worstPenaltyDelta_8c1bb8f0 = 0;
-                var_worstPenaltyMsgSet_8c1bb8ec = 0x1d;
-                var_penaltyCount_8c1bb8f4 = 0;
-                var_practiceRules_8c226410 = init_practiceRules_8c0451c0[var_practiceLesson_8c22640c];
-                GameStartCourse_8c013310(var_practiceLesson_8c22640c + 0x1b);
-                break;
+                if (init_adxPlaying_8c03bd80 == 0) {
+                    ReplayMenuFreeSessionAssets_8c016182();
+                    var_worstPenaltyDelta_8c1bb8f0 = 0;
+                    var_worstPenaltyMsgSet_8c1bb8ec = 0x1d;
+                    var_penaltyCount_8c1bb8f4 = 0;
+                    var_practiceRules_8c226410 = init_practiceRules_8c0451c0[var_practiceLesson_8c22640c];
+                    GameStartCourse_8c013310(var_practiceLesson_8c22640c + 0x1b);
+                }
+                return;
             }
 
             SpriteDraw_8c014f54(
