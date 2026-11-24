@@ -253,6 +253,13 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                 default:
                     break;
                 }
+                /* Compiled out in the original, which read waitAdvance three
+                 * more times here; these prints are a guess. */
+                if (0) {
+                    njPrintF(NJM_LOCATION(1, 1), waitAdvance, 4);
+                    njPrintF(NJM_LOCATION(1, 2), waitAdvance, 4);
+                    njPrintF(NJM_LOCATION(1, 3), waitAdvance, 4);
+                }
             }
 
             /* ---- pick the frame's speed limit ---- */
