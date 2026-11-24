@@ -425,7 +425,6 @@ void TrafficMarkSignalIdsInUse_8c026dcc(int maxId)
  * The scan stops at the player bus. */
 float TrafficComputeBlockedSpeed_8c026eaa(Vehicle *vehicle, TrafficEntry *other)
 {
-    Vehicle *v = vehicle;
     Vehicle *o;
     float result = 9999.0f;
     float dot;
@@ -434,13 +433,13 @@ float TrafficComputeBlockedSpeed_8c026eaa(Vehicle *vehicle, TrafficEntry *other)
     for (; other != NULL; other = (TrafficEntry *)TrafficPathScanNext_8c02f212()) {
         o = &other->base;
         if (other != (TrafficEntry *)var_playerBus_8c1bbd9c) {
-            if (v->blockDistance_0x2c0 < o->blockDistance_0x2c0) {
+            if (vehicle->blockDistance_0x2c0 < o->blockDistance_0x2c0) {
                 result = o->speed_0x27c - 0.18518518f;
                 if (result < 0.0f) {
                     result = 0.0f;
                 }
             } else {
-                other->followSpeedCap_0x418 = v->speed_0x27c - 0.18518518f;
+                other->followSpeedCap_0x418 = vehicle->speed_0x27c - 0.18518518f;
                 if (other->followSpeedCap_0x418 < 0.0f) {
                     other->followSpeedCap_0x418 = 0.0f;
                 }
