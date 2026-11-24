@@ -86,7 +86,6 @@ UNITS = [
     "02c884_stop",
     "02d06c_stop_draw",
     "02d19c_passenger",
-    "02d968_stop_spawn",
     "02df3c_traffic_lookahead",
     "02e2dc_bus_collision",
     "02e400_collision",

@@ -65,4 +65,7 @@ extern int var_passengersFadedOut_8c22895c;
 /* Color of the in-bus passengers; the alpha fades at 1/15 per frame. */
 extern NJS_ARGB var_passengerFadeColor_8c228960;
 
+/* Starts the stop scene, with a task per boarding and seated passenger. */
+void PassengerStopSceneInit_8c02d968(void);
+
 #endif /* _02D19C_PASSENGER_H_ */

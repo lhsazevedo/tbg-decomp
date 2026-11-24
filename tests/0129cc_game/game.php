@@ -76,7 +76,7 @@ return new class extends TestCase {
         $this->shouldCall('_SceneObjectsInstall_8c02a6ac');
         $this->shouldCall('_GradeInstall_8c02c46a');
         $this->shouldCall('_HudInstall_8c02018c');
-        $this->shouldCall('_StopSpawnInit_8c02d968');
+        $this->shouldCall('_PassengerStopSceneInit_8c02d968');
         $this->shouldCall('_DriveCueInit_8c020528');
 
         $this->shouldCall('_TaskInstall_8c014ae8')->with(
@@ -151,7 +151,7 @@ return new class extends TestCase {
         $this->shouldCall('_SceneObjectsInstall_8c02a6ac');
         $this->shouldCall('_GradeInstall_8c02c46a');
         $this->shouldCall('_HudInstall_8c02018c');
-        $this->shouldCall('_StopSpawnInit_8c02d968');
+        $this->shouldCall('_PassengerStopSceneInit_8c02d968');
         $this->shouldCall('_DriveCueInit_8c020528');
 
         $this->shouldCall('_TaskInstall_8c014ae8')->with(
@@ -246,7 +246,7 @@ return new class extends TestCase {
         $this->shouldCall('_SceneObjectsInstall_8c02a6ac');
         $this->shouldCall('_GradeInstall_8c02c46a');
         $this->shouldCall('_HudInstall_8c02018c');
-        $this->shouldCall('_StopSpawnInit_8c02d968');
+        $this->shouldCall('_PassengerStopSceneInit_8c02d968');
         $this->shouldCall('_DriveCueInit_8c020528');
 
         $this->shouldCall('_TaskInstall_8c014ae8')

@@ -1029,18 +1029,10 @@ return [
                 "tests/02d19c_passenger/8c02d46c_PassengerExitTask.php",
                 "tests/02d19c_passenger/8c02d644_PassengerStopSceneTask.php",
                 "tests/02d19c_passenger/8c02d8f0_PassengerSkipStopTask.php",
+                "tests/02d19c_passenger/8c02d968_PassengerStopSceneInit.php",
             ],
             "objects" => [
                 "build/output_test/src/02d19c_passenger.obj",
-            ]
-        ],
-        [
-            "tests" => [
-                "tests/02d968_stop_spawn/8c02d968_StopSpawnInit.php",
-            ],
-            "objects" => [
-                "build/output_test/src/asm/decompiled/02d968_stop_spawn.obj",
-                "build/output_test/src/02d968_stop_spawn.obj",
             ]
         ],
         [

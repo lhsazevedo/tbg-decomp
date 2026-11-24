@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 
-// StopSpawnInit_8c02d968: course-start setup for the bus-stop passenger subsystem.
-// See src/02d968_stop_spawn.h for what it does. Covers the demo-mode early return, route
+// PassengerStopSceneInit_8c02d968: course-start setup for the bus-stop passenger subsystem.
+// See src/02d19c_passenger.h for what it does. Covers the demo-mode early return, route
 // dispatch, waiting-passenger spawning (PassengerBoardTask_8c02d21c), the scripted
 // schedule's unmatched-segment spawn (PassengerSeatedTask_8c02d5ca), the Fisher-Yates
 // shuffle (_quick_evn_mvn), and the shuffled matched-segment spawn
@@ -15,14 +15,12 @@ use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 return new class extends TestCase {
     private function resolveSymbols(): void {
         $this->setSize('_TaskInstall_8c014ae8', 4);
-        $this->setSize('_PassengerSkipStopTask_8c02d8f0', 4);
         $this->setSize('_var_tasks_8c1ba5e8', 4);
         $this->setSize('_var_playMode_8c1bb8d0', 4);
         $this->setSize('_var_practiceRules_8c226410', 4);
         $this->setSize('_var_runState_8c2285c4', 0x9c);
         // Loaded into R12 unconditionally at function entry by the asm
         // object even though this test's path never uses it.
-        $this->setSize('_var_exitSpot1_8c228934', 12);
     }
 
     // playMode == 1 (demo) and bit 3 of var_practiceRules_8c226410 clear: spawns the
@@ -37,7 +35,7 @@ return new class extends TestCase {
         $task = $this->alloc(0x20);
         $state = $this->alloc(0x20);
 
-        $this->call('_StopSpawnInit_8c02d968');
+        $this->call('_PassengerStopSceneInit_8c02d968');
 
         $this->shouldCall('_TaskInstall_8c014ae8')
             ->with(
@@ -73,7 +71,6 @@ return new class extends TestCase {
     // value with no dispatch arm) skips the whole anchor-point block.
     private function runEmptyScheduleRoute(int $route, ?array $pts): void {
         $this->setSize('_TaskInstall_8c014ae8', 4);
-        $this->setSize('_PassengerStopSceneTask_8c02d644', 4);
         $this->setSize('_var_tasks_8c1ba5e8', 4);
         $this->setSize('_var_playMode_8c1bb8d0', 4);
         $this->setSize('_var_practiceRules_8c226410', 4);
@@ -84,14 +81,6 @@ return new class extends TestCase {
         $this->setSize('_var_route_8c18ad1c', 4);
         $this->setSize('_var_busState_8c1bb9d0', 0x3cc);
         $this->setSize('_njCalcPoint', 4);
-        $this->setSize('_var_boardSpot1_8c228928', 12);
-        $this->setSize('_var_boardSpot2_8c228910', 12);
-        $this->setSize('_var_boardSpot3_8c22891c', 12);
-        $this->setSize('_var_exitSpot1_8c228934', 12);
-        $this->setSize('_var_exitSpot2_8c228940', 12);
-        $this->setSize('_var_exitSpot3_8c22894c', 12);
-        $this->setSize('_var_passengerFadeColor_8c228960', 20);
-        $this->setSize('_var_passengersFadedOut_8c22895c', 4);
         $this->setSize('_var_seats_8c228718', 31 * 4);
         $this->setSize('_var_waitingPassengerCount_8c228794', 4);
         $this->setSize('_syMalloc', 4);
@@ -102,11 +91,7 @@ return new class extends TestCase {
         $this->setSize('_AsqGetRandomInRangeA_8c012178', 4);
         $this->setSize('_var_waitingPassengers_8c228798', 20 * 16);
         $this->setSize('_var_passengerCount_8c1bb8e4', 4);
-        $this->setSize('_init_seatPositions_8c04c3e4', 8 * 31);
         $this->setSize('_var_currentSegment_8c228708', 4);
-        $this->setSize('_PassengerSeatedTask_8c02d5ca', 4);
-        $this->setSize('_PassengerBoardTask_8c02d21c', 4);
-        $this->setSize('_PassengerExitTask_8c02d46c', 4);
 
         $this->initUint32($this->addressOf('_var_playMode_8c1bb8d0'), 0); // not demo mode
         $this->initUint32($this->addressOf('_var_practiceRules_8c226410'), 0);
@@ -125,7 +110,7 @@ return new class extends TestCase {
         $matchedBuf = $this->alloc(0xf8);
         $group = $this->alloc(0x20);
 
-        $this->call('_StopSpawnInit_8c02d968');
+        $this->call('_PassengerStopSceneInit_8c02d968');
 
         $mainTask = $this->alloc(0x20);
         $this->shouldCall('_TaskInstall_8c014ae8')
@@ -230,8 +215,6 @@ return new class extends TestCase {
     // field writes and rand()-derived random offsets.
     public function test_oneWaitingPassenger(): void {
         $this->setSize('_TaskInstall_8c014ae8', 4);
-        $this->setSize('_PassengerStopSceneTask_8c02d644', 4);
-        $this->setSize('_PassengerBoardTask_8c02d21c', 4);
         $this->setSize('_var_tasks_8c1ba5e8', 4);
         $this->setSize('_var_playMode_8c1bb8d0', 4);
         $this->setSize('_var_practiceRules_8c226410', 4);
@@ -242,14 +225,6 @@ return new class extends TestCase {
         $this->setSize('_var_route_8c18ad1c', 4);
         $this->setSize('_var_busState_8c1bb9d0', 0x3cc);
         $this->setSize('_njCalcPoint', 4);
-        $this->setSize('_var_boardSpot1_8c228928', 12);
-        $this->setSize('_var_boardSpot2_8c228910', 12);
-        $this->setSize('_var_boardSpot3_8c22891c', 12);
-        $this->setSize('_var_exitSpot1_8c228934', 12);
-        $this->setSize('_var_exitSpot2_8c228940', 12);
-        $this->setSize('_var_exitSpot3_8c22894c', 12);
-        $this->setSize('_var_passengerFadeColor_8c228960', 20);
-        $this->setSize('_var_passengersFadedOut_8c22895c', 4);
         $this->setSize('_var_seats_8c228718', 31 * 4);
         $this->setSize('_var_waitingPassengerCount_8c228794', 4);
         $this->setSize('_var_waitingPassengers_8c228798', 20);
@@ -291,7 +266,7 @@ return new class extends TestCase {
         $state = $this->alloc(0x38);
         $task = $this->alloc(0x20);
 
-        $this->call('_StopSpawnInit_8c02d968');
+        $this->call('_PassengerStopSceneInit_8c02d968');
 
         $this->shouldCall('_TaskInstall_8c014ae8')
             ->with($this->addressOf('_var_tasks_8c1ba5e8'), $this->addressOf('_PassengerStopSceneTask_8c02d644'))
@@ -361,10 +336,6 @@ return new class extends TestCase {
 
     private function commonSpawnLoopSymbols(): void {
         $this->setSize('_TaskInstall_8c014ae8', 4);
-        $this->setSize('_PassengerStopSceneTask_8c02d644', 4);
-        $this->setSize('_PassengerSeatedTask_8c02d5ca', 4);
-        $this->setSize('_PassengerBoardTask_8c02d21c', 4);
-        $this->setSize('_PassengerExitTask_8c02d46c', 4);
         $this->setSize('_var_tasks_8c1ba5e8', 4);
         $this->setSize('_var_playMode_8c1bb8d0', 4);
         $this->setSize('_var_practiceRules_8c226410', 4);
@@ -375,14 +346,6 @@ return new class extends TestCase {
         $this->setSize('_var_route_8c18ad1c', 4);
         $this->setSize('_var_busState_8c1bb9d0', 0x3cc);
         $this->setSize('_njCalcPoint', 4);
-        $this->setSize('_var_boardSpot1_8c228928', 12);
-        $this->setSize('_var_boardSpot2_8c228910', 12);
-        $this->setSize('_var_boardSpot3_8c22891c', 12);
-        $this->setSize('_var_exitSpot1_8c228934', 12);
-        $this->setSize('_var_exitSpot2_8c228940', 12);
-        $this->setSize('_var_exitSpot3_8c22894c', 12);
-        $this->setSize('_var_passengerFadeColor_8c228960', 20);
-        $this->setSize('_var_passengersFadedOut_8c22895c', 4);
         $this->setSize('_var_seats_8c228718', 31 * 4);
         $this->setSize('_var_waitingPassengerCount_8c228794', 4);
         $this->setSize('_var_waitingPassengers_8c228798', 4);
@@ -394,7 +357,6 @@ return new class extends TestCase {
         $this->setSize('_rand', 4);
         $this->setSize('_AsqGetRandomInRangeA_8c012178', 4);
         $this->setSize('__quick_evn_mvn', 4);
-        $this->setSize('_init_seatPositions_8c04c3e4', 8 * 31);
         $this->setSize('_var_currentSegment_8c228708', 4);
     }
 
@@ -443,7 +405,7 @@ return new class extends TestCase {
         $state = $this->alloc(0x38);
         $task = $this->alloc(0x20);
 
-        $this->call('_StopSpawnInit_8c02d968');
+        $this->call('_PassengerStopSceneInit_8c02d968');
 
         $this->shouldCall('_TaskInstall_8c014ae8')
             ->with($this->addressOf('_var_tasks_8c1ba5e8'), $this->addressOf('_PassengerStopSceneTask_8c02d644'))
@@ -573,7 +535,7 @@ return new class extends TestCase {
         $state1 = $this->alloc(0x38);
         $task1 = $this->alloc(0x20);
 
-        $this->call('_StopSpawnInit_8c02d968');
+        $this->call('_PassengerStopSceneInit_8c02d968');
 
         $this->shouldCall('_TaskInstall_8c014ae8')
             ->with($this->addressOf('_var_tasks_8c1ba5e8'), $this->addressOf('_PassengerStopSceneTask_8c02d644'))

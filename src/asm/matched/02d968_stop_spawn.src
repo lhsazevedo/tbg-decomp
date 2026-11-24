@@ -38,12 +38,12 @@
           .IMPORT     __quick_evn_mvn
           .IMPORT     _PassengerExitTask_8c02d46c
           .IMPORT     _syFree
-          .EXPORT     _StopSpawnInit_8c02d968
+          .EXPORT     _PassengerStopSceneInit_8c02d968
           .AIFDEF UNIT_TESTING
           .EXPORT     _init_passengerVoiceVariant_8c04c4dc ; 02d968.src
           .AENDI
           .SECTION     P, CODE, ALIGN=4
-_StopSpawnInit_8c02d968:
+_PassengerStopSceneInit_8c02d968:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15

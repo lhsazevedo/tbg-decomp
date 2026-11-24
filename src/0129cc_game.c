@@ -32,7 +32,7 @@
 #include "02171c_tile_stream.h"
 #include "023310_bus_init.h"
 #include "025870_cinematic.h"
-#include "02d968_stop_spawn.h"
+#include "02d19c_passenger.h"
 #include "021b9c_tile_draw.h" /* TileDrawInstall_8c0222dc */
 #include "02c884_stop.h"
 #include "016d2c_course_menu.h"
@@ -542,7 +542,7 @@ void GameEnterDrive_8c01306e(void)
     SceneObjectsInstall_8c02a6ac();
     GradeInstall_8c02c46a();
     HudInstall_8c02018c();
-    StopSpawnInit_8c02d968();
+    PassengerStopSceneInit_8c02d968();
     DriveCueInit_8c020528();
     TaskInstall_8c014ae8(var_tasks_8c1ba5e8, &runStartViewTask_8c012f9c, &installed_task, &installed_state, 0);
     installed_task->field_0x08 = 0;
