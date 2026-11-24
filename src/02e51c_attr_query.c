@@ -333,7 +333,10 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(AttrQueryResult *out, float x,
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
             ids = polys[*slot].vertexIds_0x04;
-            if (fabsf(verts[ids[0]].y - y) > HEIGHT_TOLERANCE || ids == out->vertexIds) {
+            if (fabsf(verts[ids[0]].y - y) > HEIGHT_TOLERANCE) {
+                continue;
+            }
+            if (ids == out->vertexIds) {
                 continue;
             }
 
