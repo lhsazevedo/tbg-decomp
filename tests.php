@@ -974,6 +974,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/02e51c_attr_query/8c02e51c_AttrQueryFindConvexPolygon.php",
                 "tests/02e51c_attr_query/8c02eab4_AttrQueryFindConvexPolygonAtHeight.php",
@@ -982,7 +985,6 @@ return [
                 "tests/02e51c_attr_query/8c02f08a_AttrQueryRegionOccupied.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/02e51c_attr_query.obj",
                 "build/output_test/src/02e51c_attr_query.obj",
             ]
         ],
