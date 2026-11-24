@@ -448,6 +448,12 @@ STATIC void menuTask_8c01b3ac(Task *task, void *state)
     }
     SpriteDraw_8c014f54(0.0f,
                            0.0f, -7.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
+    /* The original has dead code here that stores 0 into a global it does
+     * not otherwise write (it still shapes the code); this statement is a
+     * guess. */
+    if (0) {
+        var_gameMode_8c1bb8fc = 0;
+    }
 }
 
 void SystemMenuEnter_8c01ba64(Task *task)
