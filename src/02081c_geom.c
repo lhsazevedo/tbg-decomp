@@ -22,8 +22,8 @@ Bool GeomQuadOverlap_8c020842(NJS_POINT3 *a, NJS_POINT3 *b)
     NJS_POINT3 *pa;
     NJS_POINT3 *pb;
     Float x, z;
-    Float dx, dz;
-    Float prevDx, prevDz;
+    Float prevDx, prevDz, dx, dz;
+    Float cross;
 
     if (a->y - b->y > 5.0f) {
         return FALSE;
@@ -42,10 +42,8 @@ Bool GeomQuadOverlap_8c020842(NJS_POINT3 *a, NJS_POINT3 *b)
             dx = pb->x - x;
             dz = pb->z - z;
 
-            prevDz *= dx;
-            prevDx *= dz;
-            prevDz = prevDx - prevDz;
-            if (0.0f > prevDz) {
+            cross = prevDx * dz - prevDz * dx;
+            if (0.0f > cross) {
                 break;
             }
         }
@@ -68,10 +66,8 @@ Bool GeomQuadOverlap_8c020842(NJS_POINT3 *a, NJS_POINT3 *b)
             dx = pb->x - x;
             dz = pb->z - z;
 
-            prevDz *= dx;
-            prevDx *= dz;
-            prevDz = prevDx - prevDz;
-            if (0.0f > prevDz) {
+            cross = prevDx * dz - prevDz * dx;
+            if (0.0f > cross) {
                 break;
             }
         }
