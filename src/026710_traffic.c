@@ -428,7 +428,6 @@ float TrafficComputeBlockedSpeed_8c026eaa(Vehicle *vehicle, TrafficEntry *other)
     Vehicle *v = vehicle;
     Vehicle *o;
     float result = 9999.0f;
-    float margin = -0.18518518f;
     float dot;
     float dx, dz;
 
@@ -436,12 +435,12 @@ float TrafficComputeBlockedSpeed_8c026eaa(Vehicle *vehicle, TrafficEntry *other)
         o = &other->base;
         if (other != (TrafficEntry *)var_playerBus_8c1bbd9c) {
             if (v->blockDistance_0x2c0 < o->blockDistance_0x2c0) {
-                result = o->speed_0x27c + margin;
+                result = o->speed_0x27c - 0.18518518f;
                 if (result < 0.0f) {
                     result = 0.0f;
                 }
             } else {
-                other->followSpeedCap_0x418 = v->speed_0x27c + margin;
+                other->followSpeedCap_0x418 = v->speed_0x27c - 0.18518518f;
                 if (other->followSpeedCap_0x418 < 0.0f) {
                     other->followSpeedCap_0x418 = 0.0f;
                 }
@@ -452,7 +451,7 @@ float TrafficComputeBlockedSpeed_8c026eaa(Vehicle *vehicle, TrafficEntry *other)
             dot = dx * (o->probe0_0x100.x - var_busState_8c1bb9d0.base.posX_0x0f4) +
                   dz * (o->probe0_0x100.z - var_busState_8c1bb9d0.base.posZ_0x0fc);
             if (dot < 0.0f) {
-                result = var_busState_8c1bb9d0.base.speed_0x27c + margin;
+                result = var_busState_8c1bb9d0.base.speed_0x27c - 0.18518518f;
                 if (result < 0.0f) {
                     result = 0.0f;
                 }
