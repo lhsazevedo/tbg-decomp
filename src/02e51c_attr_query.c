@@ -312,12 +312,15 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(AttrQueryResult *out, float x,
         dz = verts[i].z - z;
 
         for (j = 0; j < n; j++, ids++) {
+            float cross;
+
             pdx = dx;
             pdz = dz;
             dx = verts[*ids].x - x;
             dz = verts[*ids].z - z;
 
-            if (0.0f > pdx * dz - pdz * dx) {
+            cross = pdx * dz - pdz * dx;
+            if (0.0f > cross) {
                 break;
             }
         }
@@ -359,12 +362,15 @@ void *AttrQueryFindConvexPolygonAtHeight_8c02eab4(AttrQueryResult *out, float x,
             dz = verts[last].z - z;
 
             for (j = 0; j < n; j++, ids++) {
+                float cross;
+
                 pdx = dx;
                 pdz = dz;
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                if (0.0f > pdx * dz - pdz * dx) {
+                cross = pdx * dz - pdz * dx;
+                if (0.0f > cross) {
                     break;
                 }
             }
