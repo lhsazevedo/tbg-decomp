@@ -569,7 +569,7 @@ STATIC void scrollTowardSelection_8c01ebc8(void)
 /* Plays out var_lessonDialogQueue_8c226414, then the lesson list. */
 STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
 {
-    int row, i, spriteId, modeIcon;
+    int row, i, spriteId;
     float y;
 
     switch (var_menuState_8c1bc7a8.state_0x18) {
@@ -759,12 +759,10 @@ STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
         0.0f,
         0.0f, -6.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, var_menuState_8c1bc7a8.instructorSprite_0x60 + 0x32);
 
-    if (var_gameMode_8c1bb8fc == 0) {
-        modeIcon = 0;
-    } else {
-        modeIcon = 0x40;
-    }
-    SpriteDraw_8c014f54(0.0f, 0.0f, -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, modeIcon);
+    if (var_gameMode_8c1bb8fc == 0)
+        SpriteDraw_8c014f54(0.0f, 0.0f, -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0);
+    else
+        SpriteDraw_8c014f54(0.0f, 0.0f, -3.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x40);
 
     SpriteDraw_8c014f54(0.0f, 0.0f, -8.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
 }
