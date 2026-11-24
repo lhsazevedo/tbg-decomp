@@ -272,11 +272,9 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod)
     }
 }
 
-void BusDrawPlaceEntity_8c027c3c(Vehicle *vehicle, float accel)
+void BusDrawPlaceEntity_8c027c3c(Vehicle *v, float accel)
 {
-    Vehicle *v = vehicle;
-    TrafficEntry *e = (TrafficEntry *)vehicle;
-    BusState *bus = &var_busState_8c1bb9d0;
+    TrafficEntry *e = (TrafficEntry *)v;
     int registered = 0;
     float dx, dz, dist;
     float speed;
@@ -284,11 +282,13 @@ void BusDrawPlaceEntity_8c027c3c(Vehicle *vehicle, float accel)
     int steerAngle;
 
     /* 0.174 and 0.966 are cos 80 and cos 15 degrees. */
-    dx = bus->posX_0x2fc - v->posX_0x0f4;
-    dz = bus->posZ_0x304 - v->posZ_0x0fc;
+    dx = var_busState_8c1bb9d0.posX_0x2fc - v->posX_0x0f4;
+    dz = var_busState_8c1bb9d0.posZ_0x304 - v->posZ_0x0fc;
     dist = njSqrt(dx * dx + dz * dz);
     if (dist < 200.0f) {
-        if (0.174f <= (dx * bus->moveDeltaX_0x308 + dz * bus->moveDeltaZ_0x310) / (bus->moveDeltaMagnitude_0x314 * dist)) {
+        if (0.174f <= (dx * var_busState_8c1bb9d0.moveDeltaX_0x308 +
+                       dz * var_busState_8c1bb9d0.moveDeltaZ_0x310) /
+                          (var_busState_8c1bb9d0.moveDeltaMagnitude_0x314 * dist)) {
             if (dist < 55.0f) {
                 RenderQueueDraw2_8c022420(RENDER_LAYER_MAIN, drawAhead_8c027a88, (int)v, 0);
             } else {
@@ -298,11 +298,13 @@ void BusDrawPlaceEntity_8c027c3c(Vehicle *vehicle, float accel)
         }
     }
 
-    dx = v->posX_0x0f4 - bus->mirrorWorldOffsetX_0x318;
-    dz = v->posZ_0x0fc - bus->mirrorWorldOffsetZ_0x320;
+    dx = v->posX_0x0f4 - var_busState_8c1bb9d0.mirrorWorldOffsetX_0x318;
+    dz = v->posZ_0x0fc - var_busState_8c1bb9d0.mirrorWorldOffsetZ_0x320;
     dist = njSqrt(dx * dx + dz * dz);
     if (dist < 50.0f) {
-        if (0.966f < (dx * bus->mirrorDirX_0x324 + dz * bus->mirrorDirZ_0x32c) / (bus->mirrorDist_0x330 * dist)) {
+        if (0.966f < (dx * var_busState_8c1bb9d0.mirrorDirX_0x324 +
+                      dz * var_busState_8c1bb9d0.mirrorDirZ_0x32c) /
+                         (var_busState_8c1bb9d0.mirrorDist_0x330 * dist)) {
             if (dist < 28.0f) {
                 if (dist > 15.0f) {
                     v->mirror_0x268 = 1;
