@@ -85,10 +85,15 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                              &e->junction2_0x500, v->posX_0x0f4, v->posY_0x0f8, v->posZ_0x0fc)) &&
                         (*(Uint32 *)((Uint8 *)junction + 0xc) & 0xf000000) == 0) {
                         e->atGroundJunction_0x50c = 1;
-                        if (speed == 0.0f && e->mergeWaitState_0x468 != 2) {
-                            var_driveCueState_8c2264b8.trafficChimeArmed_0x18 = 1;
+                        if (speed != 0.0f) {
+                            goto restoreGrid;
                         }
+                        if (e->mergeWaitState_0x468 == 2) {
+                            goto restoreGrid;
+                        }
+                        var_driveCueState_8c2264b8.trafficChimeArmed_0x18 = 1;
                     }
+                restoreGrid:
                     var_activeAttrGrid_8c228b3c = var_currentCourse_8c1bb868.attrCpu_0x20;
                 }
             } else {
