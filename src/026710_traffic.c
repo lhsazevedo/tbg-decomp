@@ -514,10 +514,9 @@ void TrafficSeekPathRecord_8c026fcc(Vehicle *vehicle, PathRecord *seg)
 
 /* Runs the script up to the next halt. Returns 0 when it reaches opcode 9
  * before any opcode 0 or 1 on this call. */
-Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
+Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *e)
 {
-    TrafficEntry *e = entry;
-    Vehicle *v = &entry->base;
+    Vehicle *v = &e->base;
     Uint16 *ip = e->scriptCursor_0x2fc;
     Sint32 spawned = FALSE;
     Sint32 running = TRUE;
