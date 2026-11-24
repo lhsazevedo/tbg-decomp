@@ -412,7 +412,7 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
         cz = var_activeGroundGrid_8c2264d4->cellsZ_0x04 - 1;
     }
 
-    cx += cz * var_activeGroundGrid_8c2264d4->cellsX_0x00;
+    cx = cx + cz * var_activeGroundGrid_8c2264d4->cellsX_0x00;
     slot = var_activeGroundGrid_8c2264d4->cells_0x10[cx].polyIds_0x04;
     count = var_activeGroundGrid_8c2264d4->cells_0x10[cx].count_0x00;
 
