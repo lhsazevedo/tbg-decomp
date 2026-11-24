@@ -329,9 +329,8 @@ found:
 
 void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, float y, float z)
 {
-    GroundGrid *grid = var_activeGroundGrid_8c2264d4;
-    GroundPoly *polys = grid->polys_0x14;
-    GroundVertex *verts = grid->verts_0x18;
+    GroundPoly *polys = var_activeGroundGrid_8c2264d4->polys_0x14;
+    GroundVertex *verts = var_activeGroundGrid_8c2264d4->verts_0x18;
     int n = out->count_0x0c;
     int *ids = out->vertexIds_0x08;
     int *slot;
@@ -403,21 +402,19 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
     }
 
     /* Skips the polygon just re-tested. */
-    grid = var_activeGroundGrid_8c2264d4;
-
-    cx = (int)(x / grid->cellSizeX_0x08);
-    if (cx >= grid->cellsX_0x00) {
-        cx = grid->cellsX_0x00 - 1;
+    cx = (int)(x / var_activeGroundGrid_8c2264d4->cellSizeX_0x08);
+    if (cx >= var_activeGroundGrid_8c2264d4->cellsX_0x00) {
+        cx = var_activeGroundGrid_8c2264d4->cellsX_0x00 - 1;
     }
 
-    cz = (int)(z / grid->cellSizeZ_0x0c);
-    if (cz >= grid->cellsZ_0x04) {
-        cz = grid->cellsZ_0x04 - 1;
+    cz = (int)(z / var_activeGroundGrid_8c2264d4->cellSizeZ_0x0c);
+    if (cz >= var_activeGroundGrid_8c2264d4->cellsZ_0x04) {
+        cz = var_activeGroundGrid_8c2264d4->cellsZ_0x04 - 1;
     }
 
-    cx += cz * grid->cellsX_0x00;
-    slot = grid->cells_0x10[cx].polyIds_0x04;
-    count = grid->cells_0x10[cx].count_0x00;
+    cx += cz * var_activeGroundGrid_8c2264d4->cellsX_0x00;
+    slot = var_activeGroundGrid_8c2264d4->cells_0x10[cx].polyIds_0x04;
+    count = var_activeGroundGrid_8c2264d4->cells_0x10[cx].count_0x00;
 
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
