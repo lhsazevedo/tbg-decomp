@@ -169,8 +169,8 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
                         for (i = 0; i < 3; i++) {
                             if (!var_progress_8c1ba1cc.letters_0x2c[i]) continue;
                             if (best > fabsf(i - target)) {
-                                nearest = i;
                                 best = fabsf(i - target);
+                                nearest = i;
                             }
                         }
                         slot = nearest;
