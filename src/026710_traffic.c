@@ -618,9 +618,12 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     Task *task;
     TrafficEntry *e;
     Vehicle *v;
+    Uint32 mask;
 
     if ((typeCode & 0xff) == 0x1c || (typeCode & 0xff) == 0x1e) {
-        if (((1u << (var_progress_8c1ba1cc.days_0x00 - 1)) &
+        mask = 1;
+        mask <<= var_progress_8c1ba1cc.days_0x00 - 1;
+        if ((mask &
              init_dayMasks_8c046208[var_route_8c18ad1c][var_timeOfDay_8c18ad20]) == 0) {
             return 1;
         }
