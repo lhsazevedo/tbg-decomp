@@ -333,7 +333,7 @@ close_gap:
 }
 
 STATIC unpackGlyph_8c015110(
-    Uint16 char_code,
+    Uint16 glyph,
     Uint16 palette[GLYPH_PALETTE_SIZE],
     Uint8 *font,
     Sint16 *dest
@@ -341,11 +341,12 @@ STATIC unpackGlyph_8c015110(
     /* No `= {0}`: SHC emits it as a section C template the original lacks. */
     Uint8 unpacked[UNPACKED_GLYPH_SIZE];
     Sint16 mapped[GLYPH_TEXTURE_SIZE];
-    Uint16 index = getGlyphIndex_8c015034(char_code);
     Uint16 i;
     Uint16 j;
     int shift;
     Uint16 pixel;
+
+    glyph = getGlyphIndex_8c015034(glyph);
 
     /* Clearing dest is dead work, but the original does it. */
     for (i = 0; i < GLYPH_TEXTURE_SIZE; i++) {
@@ -354,13 +355,12 @@ STATIC unpackGlyph_8c015110(
     }
 
     /* 2bpp: four pixels per byte */
-    font += index * GLYPH_WIDTH * GLYPH_HEIGHT / 4;
+    font = font + glyph * GLYPH_WIDTH * GLYPH_HEIGHT / 4;
 
     for (i = 0; i < PACKED_GLYPH_SIZE; i++) {
-        shift = 6;
-        for (j = 0; j < 4; j++) {
-            unpacked[i * 4 + j] = (*font & (3 << shift)) >> shift;
-            shift -= 2;
+        for (j = 0, shift = 6; j < 4; j++) {
+            unpacked[i * 4 + j] = ((3 << shift) & *font) >> shift;
+            shift = shift - 2;
         }
         font++;
     }
@@ -379,7 +379,7 @@ STATIC unpackGlyph_8c015110(
         }
     }
 
-    njTwiddledTexture(dest, mapped, GLYPH_TEXTURE_WIDTH);
+    njTwiddledTexture(dest, &mapped[0], GLYPH_TEXTURE_WIDTH);
 }
 
 void TxtInit_8c01524c()
