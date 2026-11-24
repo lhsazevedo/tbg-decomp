@@ -1015,12 +1015,14 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/025b98_traffic_drive/8c02656a_TrafficDriveParkedTask.php",
                 "tests/025b98_traffic_drive/8c025b98_TrafficDriveVehicleTask.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/025b98_traffic_drive.obj",
                 "build/output_test/src/025b98_traffic_drive.obj",
             ]
         ],
