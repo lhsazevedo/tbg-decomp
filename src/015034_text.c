@@ -532,8 +532,11 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
                 if (current_line >= line_count)
                     break;
                 current_line++;
+                p++;
+                goto next;
             }
             p++;
+            goto next;
         } else {
 
 #ifdef GAME_LANG_EN
@@ -560,6 +563,7 @@ int TxtPrepareTextBoxLayout_8c01543a(TextBox *box, char *text)
         box->line_offsets_0x34[current_line] += 1;
 #endif
         }
+next:
         p++;
     }
 
