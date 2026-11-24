@@ -339,7 +339,7 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
     int i, j;
 
     if (n != 0) {
-        float dx, dz, pdx, pdz;
+        float pdx, pdz, dx, dz;
 
         slot = out->polyIdSlot_0x04;
         i = ids[n - 1];
@@ -348,12 +348,15 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
 
         if (polys[*slot].attr_0x14 >= 0) {
             for (j = 0; j < n; j++, ids++) {
+                float cross;
+
                 pdx = dx;
                 pdz = dz;
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                if (0.0f > pdx * dz - pdz * dx) {
+                cross = pdx * dz - pdz * dx;
+                if (0.0f > cross) {
                     break;
                 }
             }
@@ -372,10 +375,10 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
                 dx = verts[*ids].x - x;
                 dz = verts[*ids].z - z;
 
-                dot = pdz * dz + pdx * dx;
+                dot = pdx * dx + pdz * dz;
                 cross = pdx * dz - pdz * dx;
                 lenA = njSqrt(pdx * pdx + pdz * pdz);
-                lenB = njSqrt(dz * dz + dx * dx);
+                lenB = njSqrt(dx * dx + dz * dz);
                 cosT = dot / (lenA * lenB);
 
                 if (cosT > 1.0f) {
@@ -416,7 +419,7 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
 
     if (count != 0) {
         for (i = 0; i < count; i++, slot++) {
-            float dx, dz, pdx, pdz;
+            float pdx, pdz, dx, dz;
 
             ids = polys[*slot].vertexIds_0x04;
             if (fabsf(verts[ids[0]].y - y) > HEIGHT_TOLERANCE) {
@@ -465,10 +468,10 @@ void GroundProbeTrackPolygonAtHeight_8c021290(GroundQueryResult *out, float x, f
                     dx = verts[*ids].x - x;
                     dz = verts[*ids].z - z;
 
-                    dot = pdz * dz + pdx * dx;
+                    dot = pdx * dx + pdz * dz;
                     cross = pdx * dz - pdz * dx;
                     lenA = njSqrt(pdx * pdx + pdz * pdz);
-                    lenB = njSqrt(dz * dz + dx * dx);
+                    lenB = njSqrt(dx * dx + dz * dz);
                     cosT = dot / (lenA * lenB);
 
                     if (cosT > 1.0f) {
