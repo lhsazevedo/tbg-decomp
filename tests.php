@@ -454,6 +454,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/01b19c_system_menu/8c01b19c_SystemMenuApplyLoadedProgress.php",
                 "tests/01b19c_system_menu/8c01b1c0_writeDecimalDigits.php",
@@ -463,7 +466,6 @@ return [
                 "tests/01b19c_system_menu/8c01ba64_SystemMenuEnter.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/01b19c_system_menu.obj",
                 "build/output_test/src/01b19c_system_menu.obj",
             ]
         ],
