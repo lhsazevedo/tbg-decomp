@@ -639,7 +639,11 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint32 typeCode, float progress, Uint16 *scrip
     }
 
     v = &e->base;
-    e->animKind_0x48c = (typeCode & 0x8000) ? 4 : 3;
+    if (typeCode & 0x8000) {
+        e->animKind_0x48c = 4;
+    } else {
+        e->animKind_0x48c = 3;
+    }
 
     if (typeCode & 0x4000) {
         v->groundProbeFn_0x2c8 = GroundProbeTrackPolygonAtHeight_8c021290;
