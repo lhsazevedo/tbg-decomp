@@ -521,6 +521,7 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
     Uint16 *ip = e->scriptCursor_0x2fc;
     Sint32 spawned = FALSE;
     Sint32 running = TRUE;
+    float speed;
 
     /* An unknown opcode hangs, as in the original. */
     while (running) {
@@ -539,7 +540,8 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *entry)
             spawned = TRUE;
             ip += 2;
             v->pathRecord_0x2b8 = e->pathBlocks_0x304[++e->blockIndex_0x300];
-            e->cruiseSpeed_0x414 = (float)*ip++ / 65536.0f;
+            speed = *ip++;
+            e->cruiseSpeed_0x414 = speed / 65536.0f;
             break;
         case 2:
             ip++;
