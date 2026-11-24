@@ -714,16 +714,16 @@ _vmGameTask_8c01bfec:
           FMOV.S      FR13,@-R15
           FMOV.S      FR12,@-R15
           STS.L       PR,@-R15
-          ADD         #-H'14,R15
+          ADD         #-H'14,R15 ; M: frame 20: slot @0, task @4; @8..@19 never touched (ours 8)
           MOVA        LP_GEN_95139+2,R0
           MOV.L       LP_GEN_95139+22,R3
-          FMOV.S      @R0,FR12
+          FMOV.S      @R0,FR12 ; M: fr12 = 300.0 (prompt y); ours fr12 = -7.0, fr13 = 228.0
           MOVA        LP_GEN_95139+6,R0
-          FMOV.S      @R0,FR13
+          FMOV.S      @R0,FR13 ; M: fr13 = -7.0
           MOVA        LP_GEN_95139+10,R0
-          MOV.L       LP_GEN_95139+14,R14
-          MOV         #H'0,R11
-          FMOV.S      @R0,FR14
+          MOV.L       LP_GEN_95139+14,R14 ; M: r14 = &var_menuState
+          MOV         #H'0,R11 ; M: r11 = 0
+          FMOV.S      @R0,FR14 ; M: fr14 = -5.0 (fr15 = 0.0 next)
           MOV.L       R4,@(H'4,R15)
           MOV.L       LP_GEN_95139+18,R4
           FLDI0       FR15
@@ -731,12 +731,12 @@ _vmGameTask_8c01bfec:
           MOV         #H'2d,R5
           MOV         #H'6c,R0
           MOV.L       @(H'38,R14),R2
-          MOV.L       LP_GEN_95139+34,R13
-          MOV         #H'5,R8
-          MOV.L       LP_GEN_95139+30,R12
-          MOV         #H'4,R10
+          MOV.L       LP_GEN_95139+34,R13 ; M: r13 = &var_vmuStatus (r13 = &var_texbuf in EXP_LOADING)
+          MOV         #H'5,R8 ; M: r8 = 5 (STATE_SELECT): ranked above 3 and 4 (load order), yet in r8
+          MOV.L       LP_GEN_95139+30,R12 ; M: r12 = &MessageBoxSetText
+          MOV         #H'4,R10 ; M: r10 = 4 (STATE_SELECT_ENTER, PDD_DGT_TA, row size)
           MOV.L       LP_GEN_95139+26,R4
-          MOV         #H'3,R9
+          MOV         #H'3,R9 ; M: r9 = 3
           MOV.L       R2,@R15
           MOV.L       @(R0,R14),R5
           MOV.L       @(H'18,R14),R0
@@ -993,7 +993,7 @@ LAB_8c01c1fc:
           NOP
 LAB_8c01c20a:
           MOV.L       LP_GEN_76857+16,R3
-          MOV         R13,R8
+          MOV         R13,R8 ; M: r8 = &vmuStatus[4] (cse-6), shares r8 with 5 (5 dead in SELECT)
           MOV.L       @R15,R1
           MOV         #H'7,R4
           MOV.L       @R3,R0
@@ -1572,7 +1572,7 @@ LP_GEN_18425:
 LAB_8c01c64c:
           MOV.W       LP_GEN_69230+2,R0
           MOV         #H'64,R3
-          MOV.L       LP_GEN_69230+10,R5
+          MOV.L       LP_GEN_69230+10,R5 ; M: r5 = &var_progress; 2305 in r4 below: 2305 ranks above &var_progress
           MOV.W       LP_GEN_69230,R6
           ADD         R5,R0
           MOV.L       LP_GEN_69230+14,R7
@@ -1597,7 +1597,7 @@ LAB_8c01c64c:
           MOV.L       R7,@(R0,R5)
 LAB_8c01c67e:
           MOV.W       LP_GEN_69230+4,R0
-          MOV         R13,R7
+          MOV         R13,R7 ; M: r7 = &texbuf[0x900] (cse-2), r5 = &texbuf[0x901] (cse-3): cse-3 ranks above cse-2
           ADD         R6,R7
           MOV         R13,R5
           ADD         R13,R0
