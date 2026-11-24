@@ -571,6 +571,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/022464_render/8c02239c_RenderResetQueues.php",
                 "tests/022464_render/8c0223b2_queueObjectDraw.php",
@@ -599,7 +602,6 @@ return [
                 "tests/022464_render/8c022b60_RenderStartFadeOut.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/022464_render.obj",
                 "build/output_test/src/022464_render.obj",
             ]
         ],
