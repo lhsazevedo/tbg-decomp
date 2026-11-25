@@ -551,6 +551,7 @@ STATIC void replayLoadTask_8c0169bc(ReplayLoadTask *task, void *state)
             njPrint(NJM_LOCATION(4, 8), "NOW LOADING...(%03d%%)", (info->ProgressCount * 100) / info->ProgressMax);
             if (buStat(var_selectedVm_8c1ba34c) == 0) {
                 data = &var_demoBuf_8c1ba3c4[4];
+            reread:
                 header = var_demoBuf_8c1ba3c4;
                 size = header[0];
                 var_currentCourse_8c1bb868.courseId_0x00 = header[1];
@@ -558,6 +559,7 @@ STATIC void replayLoadTask_8c0169bc(ReplayLoadTask *task, void *state)
                 var_seed_8c157a64 = header[3];
                 dest = var_demoBuffer_8c1bc828;
                 ReplayCodecInit_8c02f320();
+                if (0) goto reread; /* Compiled out in the original; the retry is a guess. */
                 ReplayCodecUnpack_8c02fa14(data, &dest, size);
                 syFree(var_demoBuf_8c1ba3c4);
                 var_demoBuf_8c1ba3c4 = (int *)-1;
