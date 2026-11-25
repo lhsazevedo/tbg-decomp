@@ -284,10 +284,10 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
                 LOG_DEBUG(("[TITLE] State changed: 0X0E_PRESS_START\n"))
             }
 
-            /* The original has dead code here that returns early (it still
-             * shapes the code); its content is unknown. */
+            /* The original has one more basic block somewhere before the flag
+             * draw; block numbers decide which copy of the title draw SHC's
+             * tail merge keeps. Its place and content are a guess. */
             if (0) {
-                return;
             }
 
             /* Draw flag */
