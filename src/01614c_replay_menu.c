@@ -536,15 +536,11 @@ STATIC void replayLoadTask_8c0169bc(ReplayLoadTask *task, void *state)
                 task->phase_0x08 = 2;
             }
             break;
-        case 2: {
-            int *buf;
-
-            buf = syMalloc(0x4000);
-            var_demoBuf_8c1ba3c4 = buf;
-            BupLoad_8c014bc6(var_selectedVm_8c1ba34c, "BUS_REPLAY", buf);
+        case 2:
+            var_demoBuf_8c1ba3c4 = syMalloc(0x4000);
+            BupLoad_8c014bc6(var_selectedVm_8c1ba34c, "BUS_REPLAY", var_demoBuf_8c1ba3c4);
             task->phase_0x08 = 3;
             /* fallthrough */
-        }
         case 3: {
             int *data;
             int *header;
