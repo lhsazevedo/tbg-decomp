@@ -54,20 +54,14 @@ void TrafficLookaheadInit_8c02df3c(TrafficEntry *entry)
 {
     float *out = (float *)entry->lookaheadPoints_0x49c;
     PathRecord *cursor = entry->lookaheadCursor_0x4f4;
-    float dist;
+    float range = SEED_RANGE;
+    float step = SAMPLE_STEP;
+    float dist = entry->lookaheadCursorDist_0x4fc;
 
-    /* Optimised out; the original's content is unknown. Two field stores
-     * of these constants reproduce its trace: 0x4fc loaded on its own. */
-    if (0) {
-        entry->lookaheadCacheLen_0x4ec = SEED_RANGE;
-        entry->lookaheadCacheLen_0x4ec += SAMPLE_STEP;
-    }
-    dist = entry->lookaheadCursorDist_0x4fc;
-
-    while (entry->lookaheadCacheLen_0x4ec < SEED_RANGE) {
+    while (entry->lookaheadCacheLen_0x4ec < range) {
         for (;;) {
             if (cursor == (PathRecord *)-1) {
-                entry->lookaheadCacheLen_0x4ec += SAMPLE_STEP;
+                entry->lookaheadCacheLen_0x4ec += step;
                 *out = CACHE_END;
                 entry->lookaheadCursor_0x4f4 = cursor;
                 entry->lookaheadCursorDist_0x4fc = dist;
@@ -85,8 +79,8 @@ void TrafficLookaheadInit_8c02df3c(TrafficEntry *entry)
 
         *out++ = dist * cursor->dirX_0x0c + cursor->x_0x04;
         *out++ = dist * cursor->dirZ_0x10 + cursor->z_0x08;
-        entry->lookaheadCacheLen_0x4ec += SAMPLE_STEP;
-        dist += SAMPLE_STEP;
+        entry->lookaheadCacheLen_0x4ec += step;
+        dist += step;
     }
 
     *out = CACHE_END;
