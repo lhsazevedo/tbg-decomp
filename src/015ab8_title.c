@@ -273,21 +273,20 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
             SpriteDraw_8c014f54(0.0, 0.0, -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 46);
 
             break;
+
+            /* The label ends this case rather than starting the next: on an
+             * empty statement it is a basic block of its own, and SHC's
+             * block numbers decide which title draw its tail merge keeps. */
+            flagReveal:
+            ;
         }
 
         case TITLE_STATE_0X0C_FLAG_REVEAL: {
-            flagReveal:
             var_menuState_8c1bc7a8.pos.title.flagY_0x24 -= 2.3333333; /* ~ 7/3 */
 
             if (var_menuState_8c1bc7a8.pos.title.flagY_0x24 <= 97) {
                 var_menuState_8c1bc7a8.state_0x18 = TITLE_STATE_0X0E_PRESS_START;
                 LOG_DEBUG(("[TITLE] State changed: 0X0E_PRESS_START\n"))
-            }
-
-            /* The original has one more basic block somewhere before the flag
-             * draw; block numbers decide which copy of the title draw SHC's
-             * tail merge keeps. Its place and content are a guess. */
-            if (0) {
             }
 
             /* Draw flag */
