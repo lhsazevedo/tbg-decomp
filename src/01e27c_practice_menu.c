@@ -172,25 +172,14 @@ STATIC void lessonDescriptionTask_8c01e27c(Task *task)
             switch (PromptHandleBinary_8c016caa(&var_menuState_8c1bc7a8.selected_0x38)) {
                 case 1:
                     var_menuState_8c1bc7a8.state_0x18 = STATE_CONFIRM_FADE_OUT;
-                    SndStartAdxFadeOut_8c010bae(0);
-                    SndStartAdxFadeOut_8c010bae(1);
+                    SND_FADE_OUT_ADX();
                     RenderStartFadeOut_8c022b60(10);
                     break;
 
                 case 2:
                     var_menuState_8c1bc7a8.state_0x18 = STATE_CANCEL_FADE_OUT;
-                    SndStartAdxFadeOut_8c010bae(0);
-                    SndStartAdxFadeOut_8c010bae(1);
+                    SND_FADE_OUT_ADX();
                     RenderStartFadeOut_8c022b60(10);
-                    break;
-
-                default:
-                    /* Compiled out in the original, which called
-                     * SndStartAdxFadeOut twice here; the arguments are a guess. */
-                    if (0) {
-                        SndStartAdxFadeOut_8c010bae(0);
-                        SndStartAdxFadeOut_8c010bae(1);
-                    }
                     break;
             }
 
@@ -346,8 +335,7 @@ STATIC void lessonGuideTask_8c01e63c(Task *task, void *state)
         case GUIDE_STATE_VIEW:
             if (var_peripherals_8c1ba35c.press & 0x4) {
                 var_menuState_8c1bc7a8.state_0x18 = GUIDE_STATE_FADE_OUT_TO_DESCRIPTION;
-                SndStartAdxFadeOut_8c010bae(0);
-                SndStartAdxFadeOut_8c010bae(1);
+                SND_FADE_OUT_ADX();
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
                 RenderStartFadeOut_8c022b60(10);
             } else if (var_peripherals_8c1ba35c.press & 0x2) {
@@ -662,8 +650,7 @@ STATIC void lessonMenuTask_8c01ebf2(Task *task, void *state)
                 case 1:
                     var_menuState_8c1bc7a8.state_0x18 = LESSON_STATE_QUIT_FADE_OUT;
                     sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-                    SndStartAdxFadeOut_8c010bae(0);
-                    SndStartAdxFadeOut_8c010bae(1);
+                    SND_FADE_OUT_ADX();
                     RenderStartFadeOut_8c022b60(10);
                     break;
 

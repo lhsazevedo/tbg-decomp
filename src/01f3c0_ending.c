@@ -258,8 +258,7 @@ STATIC void creditsTask_8c01f658(void)
     case ENDING_TASK_STATE_INSTRUCTOR_DIALOG:
         if (var_instructorDialogActive_8c225fb4 == 0) {
             var_menuState_8c1bc7a8.state_0x18 = ENDING_TASK_STATE_FADE_OUT_TO_CREDITS;
-            SndStartAdxFadeOut_8c010bae(0);
-            SndStartAdxFadeOut_8c010bae(1);
+            SND_FADE_OUT_ADX();
             RenderStartFadeOut_8c022b60(30);
         }
         updateDialogScene_8c01f42c();
@@ -315,8 +314,7 @@ STATIC void creditsTask_8c01f658(void)
     case ENDING_TASK_STATE_CREDITS_HOLD:
         if (++var_menuState_8c1bc7a8.timer_0x68 > 150) {
             var_menuState_8c1bc7a8.state_0x18 = ENDING_TASK_STATE_EXIT;
-            SndStartAdxFadeOut_8c010bae(0);
-            SndStartAdxFadeOut_8c010bae(1);
+            SND_FADE_OUT_ADX();
             RenderStartFadeOut_8c022b60(60);
         }
         scrollCreditsText_8c01f50e();

@@ -119,8 +119,7 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
             } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
                 var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_FADE_OUT;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
-                SndStartAdxFadeOut_8c010bae(0);
-                SndStartAdxFadeOut_8c010bae(1);
+                SND_FADE_OUT_ADX();
                 RenderStartFadeOut_8c022b60(10);
             }
             break;
@@ -204,8 +203,7 @@ STATIC void albumMenuTask_8c01d300(Task *task, void *state)
             } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
                 var_menuState_8c1bc7a8.state_0x18 = ALBUM_STATE_FADE_OUT;
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
-                SndStartAdxFadeOut_8c010bae(0);
-                SndStartAdxFadeOut_8c010bae(1);
+                SND_FADE_OUT_ADX();
                 RenderStartFadeOut_8c022b60(10);
             }
 

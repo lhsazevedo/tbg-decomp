@@ -20,7 +20,7 @@
 #include "01614c_replay_menu.h" /* ReplayMenuResetDemoCursor_8c016770 */
 #include "02c884_stop.h" /* StopGetSegment_8c02cd6a */
 #include "022464_render.h" /* RenderQueueDraw_8c0223ea */
-#include "0100bc_sound.h" /* SndStartAdxFadeOut_8c010bae */
+#include "0100bc_sound.h" /* SND_FADE_OUT_ADX */
 #include "02b464_grading.h" /* GradeRunComplete_8c02c586, GradeOnFadePracticeEnd_8c02c784 */
 
 /* ====================
@@ -395,8 +395,7 @@ void StopUpdateArrival_8c02ce48(void)
             if (0 < var_runState_8c2285c4.driverPoints_0x0c && GradeRunComplete_8c02c586() != 0) {
                 var_runState_8c2285c4.runPassed_0x04 = 1;
             }
-            SndStartAdxFadeOut_8c010bae(0);
-            SndStartAdxFadeOut_8c010bae(1);
+            SND_FADE_OUT_ADX();
         }
         break;
     }

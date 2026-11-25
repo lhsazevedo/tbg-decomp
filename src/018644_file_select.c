@@ -584,8 +584,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
                 FileSelectApplySoundSettings_8c0189fc();
             }
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
-            SndStartAdxFadeOut_8c010bae(0);
-            SndStartAdxFadeOut_8c010bae(1);
+            SND_FADE_OUT_ADX();
             RenderStartFadeOut_8c022b60(10);
         } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
             var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_READY;

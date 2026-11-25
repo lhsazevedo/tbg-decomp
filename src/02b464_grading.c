@@ -899,8 +899,7 @@ STATIC void runPhaseTask_8c02c072() {
                 var_fadeCompleteCallback_8c22656c = GradeOnFadePracticeEnd_8c02c784;
             }
 
-            SndStartAdxFadeOut_8c010bae(0);
-            SndStartAdxFadeOut_8c010bae(1);
+            SND_FADE_OUT_ADX();
         }
         break;
     case 3:
@@ -940,8 +939,7 @@ STATIC void runPhaseTask_8c02c072() {
             var_runState_8c2285c4.runPassed_0x04 = 1;
         }
 
-        SndStartAdxFadeOut_8c010bae(0);
-        SndStartAdxFadeOut_8c010bae(1);
+        SND_FADE_OUT_ADX();
         break;
     case 4:
         if (--var_runState_8c2285c4.driveEndHold_0x08 < 0 && init_adxPlaying_8c03bd80 == 0) {

@@ -329,8 +329,7 @@ STATIC void handleCourseMenuInput_8c017126()
 {
     if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
         if (init_courseMenuButtons_8c04442c[var_menuState_8c1bc7a8.cursorRow_0x40][var_menuState_8c1bc7a8.cursorCol_0x3c].unlocked_0x04 != 0) {
-            SndStartAdxFadeOut_8c010bae(0);
-            SndStartAdxFadeOut_8c010bae(1);
+            SND_FADE_OUT_ADX();
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             var_menuState_8c1bc7a8.state_0x18 = COURSE_MENU_STATE_COURSE_SELECTED;
             var_menuState_8c1bc7a8.timer_0x68 = 0;
@@ -1100,8 +1099,7 @@ STATIC void courseConfirmMenuTask_8c0181b6(Task * task, void *state)
                     break;
                 case 2:
                     var_menuState_8c1bc7a8.state_0x18 = COURSE_CONFIRM_STATE_FADE_OUT_TO_COURSE_MENU;
-                    SndStartAdxFadeOut_8c010bae(0);
-                    SndStartAdxFadeOut_8c010bae(1);
+                    SND_FADE_OUT_ADX();
                     RenderStartFadeOut_8c022b60(10);
                     break;
             }
@@ -1128,8 +1126,7 @@ STATIC void courseConfirmMenuTask_8c0181b6(Task * task, void *state)
         case COURSE_CONFIRM_STATE_ROUTE_INFO_DISPLAY: {
             if (++var_menuState_8c1bc7a8.timer_0x68 > 30) {
                 var_menuState_8c1bc7a8.state_0x18 = COURSE_CONFIRM_STATE_START_LOADING;
-                SndStartAdxFadeOut_8c010bae(0);
-                SndStartAdxFadeOut_8c010bae(1);
+                SND_FADE_OUT_ADX();
                 RenderStartFadeOut_8c022b60(20);
             }
             drawRouteInfo_8c018118();

@@ -570,8 +570,7 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
                 var_selectedVm_8c1ba34c = -1;
                 FileSelectResetNewGame_8c01895e();
                 var_menuState_8c1bc7a8.state_0x18 = VM_SELECT_STATE_FADE_OUT_TO_MAIN_MENU;
-                SndStartAdxFadeOut_8c010bae(0);
-                SndStartAdxFadeOut_8c010bae(1);
+                SND_FADE_OUT_ADX();
                 RenderStartFadeOut_8c022b60(10);
                 break;
 

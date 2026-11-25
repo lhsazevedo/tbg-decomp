@@ -46,6 +46,9 @@ void SndSetAdxVol_8c010972(int volNo, int handle);
 void SndSetMidiVol_8c0109f4(int volNo);
 void SndUpdateAdxVolFade_8c010a40();
 void SndStartAdxFadeOut_8c010bae(int handle);
+/* Fades out MUSIC and VOICE. A block, as in the original: SHC does not
+ * tail-merge it with an identical neighbour, and the code depends on that. */
+#define SND_FADE_OUT_ADX() { SndStartAdxFadeOut_8c010bae(0); SndStartAdxFadeOut_8c010bae(1); }
 void SndUpdateEngine_8c010c6e();
 void SndStopAllAdx_8c010c7c();
 void SndStopBgm_8c010d8a();
