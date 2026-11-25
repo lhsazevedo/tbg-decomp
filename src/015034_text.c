@@ -818,6 +818,7 @@ STATIC void demoLoadTask_8c01594c(Task *task)
     }
 
     data = &var_demoBuf_8c1ba3c4[4];
+reread:
     header = var_demoBuf_8c1ba3c4;
     size = header[0];
     var_currentCourse_8c1bb868.courseId_0x00 = header[1];
@@ -825,6 +826,7 @@ STATIC void demoLoadTask_8c01594c(Task *task)
     var_seed_8c157a64 = header[3];
     local = var_demoBuffer_8c1bc828;
     ReplayCodecInit_8c02f320();
+    if (0) goto reread; /* Compiled out in the original; the retry is a guess. */
     ReplayCodecUnpack_8c02fa14(data, &local, size);
     syFree(var_demoBuf_8c1ba3c4);
     var_demoBuf_8c1ba3c4 = (int *) -1;
