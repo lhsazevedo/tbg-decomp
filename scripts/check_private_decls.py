@@ -70,6 +70,9 @@ KEEP_PUBLIC = {
     "UnusedLoadInstall_8c014934",
     # unused debug-menu entry point
     "ReplayMenuOpen_8c01673a",
+    # only caller is 01614c_replay_menu's unreferenced startReplaySave_8c016924,
+    # which the plain build drops
+    "ReplayCodecPack_8c02f934",
     # unreferenced global the original placed by declaring it in its header: SHC
     # lays B out by first declaration, so only a header declaration puts it
     # between var_cabinCamera_8c1bb984 and var_busState_8c1bb9d0
