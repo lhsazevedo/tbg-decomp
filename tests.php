@@ -474,6 +474,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/01bb48_vm_game/8c01bb48_advanceLcdAnim.php",
                 "tests/01bb48_vm_game/8c01bc44_pollBupOp.php",
@@ -490,7 +493,6 @@ return [
                 "tests/01bb48_vm_game/8c01c910_VmGameUpdateLcd.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/01bb48_vm_game.obj",
                 "build/output_test/src/01bb48_vm_game.obj",
             ]
         ],
