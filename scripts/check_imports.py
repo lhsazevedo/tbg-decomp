@@ -53,6 +53,9 @@ NOT_CHECKED = {
     "015034_text": {"slow_mvn"},
     # The archive calls the SDK distance helper; the C computes it inline.
     "020594_vehicle_model": {"njDistanceP2P"},
+    # drawHud_8c01fbac's guessed dead code; a disassembly cannot show an import
+    # nothing reaches.
+    "01fa78_hud": {"njPrintF"},
 }
 
 ALIASES = {"slow_strcpy": "strcpy", "slow_strcmp1": "strcmp",
