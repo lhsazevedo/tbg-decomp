@@ -756,13 +756,7 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
         if (spec->nKindId_0x00 != 0xffff) {
             pageListIndex = task->pageListIndex_0x08;
 
-            if (spec->flX_0x04 == 0.0f || spec->flX_0x04 <= var_pedPaths_8c228238[pageListIndex].flLength_0x08) {
-                /* The original has dead code here reading pageListIndex (it
-                 * still shapes the code); this statement is a guess. */
-                if (0) {
-                    njPrintD(NJM_LOCATION(0, 0), pageListIndex, 2);
-                }
-
+            if (spec->flX_0x04 == 0.0f || var_pedPaths_8c228238[pageListIndex].flLength_0x08 >= spec->flX_0x04) {
                 /* Faithful to the original: an unrecognised nKind falls into the
                  * sprite setup below with subTask/state still uninitialised. */
                 switch (spec->nKind_0x02) {
