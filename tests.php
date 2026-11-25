@@ -47,6 +47,9 @@ return [
             ],
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             'tests' => [
                 "tests/015034_text/8c015034_getGlyphIndex.php",
                 "tests/015034_text/8c015110_unpackGlyph.php",
@@ -59,7 +62,6 @@ return [
                 "tests/015034_text/8c0159ac_TxtStartAttractDemo.php",
             ],
             'objects' => [
-                "build/output_test/src/asm/decompiled/015034_text.obj",
                 "build/output_test/src/015034_text.obj",
             ],
         ],
