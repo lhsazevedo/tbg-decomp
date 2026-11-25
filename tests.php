@@ -387,6 +387,9 @@ return [
             ]
         ],
         [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
             "tests" => [
                 "tests/01614c_replay_menu/8c01614c_ReplayMenuUninstallDrive.php",
                 "tests/01614c_replay_menu/8c016182_ReplayMenuFreeSessionAssets.php",
@@ -403,7 +406,6 @@ return [
                 "tests/01614c_replay_menu/8c016bf4_ReplayMenuDemoPlayTask.php",
             ],
             "objects" => [
-                "build/output_test/src/asm/decompiled/01614c_replay_menu.obj",
                 "build/output_test/src/01614c_replay_menu.obj",
             ]
         ],
