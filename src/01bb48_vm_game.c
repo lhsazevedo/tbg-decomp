@@ -407,15 +407,13 @@ STATIC void selectSlot_8c01bf2a(int slot)
     }
 }
 
-STATIC void vmGameTask_8c01bfec(VmGameTask *task)
+STATIC void vmGameTask_8c01bfec(VmGameTask *task, void *state)
 {
     int slot;
-    int drive;
     int pad[3]; /* Unused: the original's frame is 12 bytes larger. A guess. */
 
     VmSelectUpdateAllStatus_8c019550(init_vmuProbeNames_8c044e48, 45);
     slot = var_menuState_8c1bc7a8.selected_0x38;
-    drive = var_menuState_8c1bc7a8.selectedVmuSlot_0x6c;
 
     switch (var_menuState_8c1bc7a8.state_0x18) {
     case STATE_INIT:
@@ -709,7 +707,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
 
             case DOWNLOAD_PHASE_SAVING: {
                 switch (pollBupOp_8c01bc44(
-                    &var_lcdAnimDanger_8c2260b8, drive
+                    &var_lcdAnimDanger_8c2260b8, var_menuState_8c1bc7a8.selectedVmuSlot_0x6c
                 )) {
                     case VMGAME_BUP_IDLE:
                     case VMGAME_BUP_SAVE_DONE:
@@ -729,7 +727,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
             }
 
             case DOWNLOAD_PHASE_DEFRAG_SAVING: {
-                switch (pollBupOp_8c01bc44(&var_lcdAnimDanger_8c2260b8, drive)) {
+                switch (pollBupOp_8c01bc44(&var_lcdAnimDanger_8c2260b8, var_menuState_8c1bc7a8.selectedVmuSlot_0x6c)) {
                     case VMGAME_BUP_IDLE:
                         saveExecFile_8c01bd30(
                             var_vmGameBuf_8c1bc454,
@@ -788,7 +786,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
 
             case EXP_PHASE_LOADING: {
                 switch (pollBupOp_8c01bc44(
-                    &var_lcdAnimDanger_8c2260b8, drive
+                    &var_lcdAnimDanger_8c2260b8, var_menuState_8c1bc7a8.selectedVmuSlot_0x6c
                 )) {
                     case VMGAME_BUP_IDLE:
                     case VMGAME_BUP_LOAD_DONE: {
@@ -838,7 +836,7 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
 
             case EXP_PHASE_REWRITING: {
                 switch (pollBupOp_8c01bc44(
-                    &var_lcdAnimDanger_8c2260b8, drive
+                    &var_lcdAnimDanger_8c2260b8, var_menuState_8c1bc7a8.selectedVmuSlot_0x6c
                 )) {
                     case VMGAME_BUP_IDLE:
                     case VMGAME_BUP_SAVE_DONE:
