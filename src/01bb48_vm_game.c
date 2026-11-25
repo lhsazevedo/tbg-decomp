@@ -656,12 +656,11 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
                             case SAVE_ERR_WRITE:
                             case SAVE_ERR_UNFORMAT:
                             case SAVE_ERR_BUSY:
-                            case SAVE_ERR_NO_CARD: {
+                            case SAVE_ERR_NO_CARD:
                                 var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
                                 MessageBoxSetText_8c02aefc(MSG_DL_FAIL);
                                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 2, 0);
                                 break;
-                            }
 
                             case SAVE_NEEDS_DEFRAG: {
                                 if (defragDisk_8c01bde4(var_menuState_8c1bc7a8.selectedVmuSlot_0x6c) == 0) {
@@ -893,11 +892,6 @@ STATIC void vmGameTask_8c01bfec(VmGameTask *task)
     }
 
     case STATE_RETURN_FADE_OUT: {
-        /* Compiled out in the original, which used STATE_SELECT here; this
-         * statement is a guess. */
-        if (0) {
-            var_menuState_8c1bc7a8.state_0x18 = STATE_SELECT;
-        }
         if (!var_isFading_8c226568) {
             var_menuState_8c1bc7a8.state_0x18 = STATE_MENU_FADE_IN;
             var_menuState_8c1bc7a8.selected_0x38 = var_menuState_8c1bc7a8.subState_0x1c;
