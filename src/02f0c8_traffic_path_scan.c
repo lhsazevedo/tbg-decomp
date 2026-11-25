@@ -252,13 +252,9 @@ Sint32 TrafficPathScanJunctionOccupied_8c02f28a(Sint32 signalId)
     Uint32 waitId;
     Sint32 result = 0;
 
-    /* The original has a statement here that compiles to an empty one-trip
-     * loop (a disabled debug macro, `do { } while (0)`; it still shapes the
-     * code); this statement is a guess. */
-    do { } while (0);
-
     if (var_occupiedGroup_8c228b44 == (Sint32 *)-1) {
-        for (t = var_tasks_8c1bac28; t->action != NULL; t++) {
+        t = var_tasks_8c1bac28;
+        for (; t->action != NULL; t++) {
             if (t->action != (TaskAction)-1) {
                 entry = t->state;
                 if (entry->atGroundJunction_0x50c != 0) {
