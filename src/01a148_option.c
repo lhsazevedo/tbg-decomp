@@ -99,7 +99,7 @@ STATIC TaskAction init_topMenuActions_8c044e28[4] = {
  */
 
 /* Rows 0-4 are the toggles, row 5 DEFAULT, row 6 RETURN. */
-STATIC void settingTask_8c01a148(Task *task)
+STATIC void settingTask_8c01a148(Task *task, void *state)
 {
     int i;
 
@@ -122,9 +122,6 @@ STATIC void settingTask_8c01a148(Task *task)
                 }
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
             } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TB) {
-                /* The original stores the state twice here (it still shapes the code:
-                 * one more use of FADE_OUT); this statement is a guess. */
-                var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_FADE_OUT;
                 var_menuState_8c1bc7a8.state_0x18 = OPTION_STATE_FADE_OUT;
                 RenderStartFadeOut_8c022b60(10);
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
