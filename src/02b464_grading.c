@@ -19,6 +19,7 @@
 #include "02a9fc_message_box.h"
 #include "02c884_stop.h"
 #include "014a9c_tasks.h"
+#include "02239c_render_queue.h"
 #include "022464_render.h"
 #include "01614c_replay_menu.h"
 #include "01e27c_practice_menu.h"

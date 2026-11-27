@@ -28,8 +28,8 @@ int var_sceneVisible_8c226560;
 FadeRequest var_fadeRequest_8c226564;
 Bool var_isFading_8c226568;
 void (*var_fadeCompleteCallback_8c22656c)(void);
-STATIC int var_drawCommandCount_8c226570[RENDER_LAYER_COUNT];
-STATIC DrawCommand var_drawCommands_8c22657c[RENDER_LAYER_COUNT][128];
+int var_drawCommandCount_8c226570[RENDER_LAYER_COUNT];
+DrawCommand var_drawCommands_8c22657c[RENDER_LAYER_COUNT][128];
 STATIC FadePhase var_fadePhase_8c227d7c;
 STATIC Uint32 var_fadeProgress_8c227d80; // overlay alpha: bits 24-31 for fade-ins, bits 16-23 for fade-outs
 
@@ -155,66 +155,6 @@ STATIC NJS_SCREEN init_screenCabin_8c045624 = {
  * Functions
  * ====================
  */
-
-void RenderResetQueues_8c02239c(void)
-{
-    int i;
-
-    for (i = 0; i < RENDER_LAYER_COUNT; i++) {
-        var_drawCommandCount_8c226570[i] = 0;
-    }
-}
-
-/* Queues a draw-object command (types 0-4). Nothing calls it. */
-NM_STATIC void queueObjectDraw_8c0223b2(RenderLayer layer, DrawCommandType type, NJS_MATRIX *matrix, NJS_TEXLIST *texlist, NJS_OBJECT *object)
-{
-    DrawCommand *cmd;
-
-    if (var_drawCommandCount_8c226570[layer] >= 0x80) {
-        return;
-    }
-
-    cmd = var_drawCommands_8c22657c[layer]
-        + var_drawCommandCount_8c226570[layer];
-    cmd->type = type;
-    cmd->u.draw.matrix = matrix;
-    cmd->u.draw.texlist = texlist;
-    cmd->u.draw.obj.object = object;
-    var_drawCommandCount_8c226570[layer]++;
-}
-
-void RenderQueueDraw_8c0223ea(RenderLayer layer, DrawFn fn, int arg0)
-{
-    DrawCommand *cmd;
-
-    if (var_drawCommandCount_8c226570[layer] >= 0x80) {
-        return;
-    }
-
-    cmd = var_drawCommands_8c22657c[layer]
-        + var_drawCommandCount_8c226570[layer];
-    cmd->type = DRAW_CMD_CALL;
-    cmd->u.call.fn = fn;
-    cmd->u.call.arg0 = arg0;
-    var_drawCommandCount_8c226570[layer]++;
-}
-
-void RenderQueueDraw2_8c022420(RenderLayer layer, DrawFn2 fn, int arg0, int arg1)
-{
-    DrawCommand *cmd;
-
-    if (var_drawCommandCount_8c226570[layer] >= 0x80) {
-        return;
-    }
-
-    cmd = var_drawCommands_8c22657c[layer]
-        + var_drawCommandCount_8c226570[layer];
-    cmd->type = DRAW_CMD_CALL2;
-    cmd->u.call2.fn = fn;
-    cmd->u.call2.arg0 = arg0;
-    cmd->u.call2.arg1 = arg1;
-    var_drawCommandCount_8c226570[layer]++;
-}
 
 STATIC void drawLayer_8c022464(RenderLayer layer)
 {

@@ -6,7 +6,7 @@
 #include "014a9c_tasks.h" /* Task */
 #include "020914_ground_query.h" /* GroundQueryFindPolygon_8c020914, GroundQueryResult */
 #include "020b6c_ground_probe.h"
-#include "022464_render.h" /* RenderQueueDraw_8c0223ea, RenderQueueDraw2_8c022420 */
+#include "02239c_render_queue.h"
 #include "026710_traffic.h" /* TrafficMarkSignalIdsInUse_8c026dcc */
 #include "0281ac_signal_draw.h" /* SignalDrawHead_8c0281ac */
 #include "02b464_grading.h" /* var_runState_8c2285c4 */

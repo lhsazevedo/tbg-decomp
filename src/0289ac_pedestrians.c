@@ -9,7 +9,7 @@
 #include "0206f0_intersect.h"
 #include "020914_ground_query.h"
 #include "020b6c_ground_probe.h"
-#include "022464_render.h"
+#include "02239c_render_queue.h"
 #include "028258_signal.h"
 #include "02d06c_stop_draw.h"
 #include "02e400_collision.h"

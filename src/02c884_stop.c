@@ -19,6 +19,7 @@
 #include "02af78_event.h" /* EventScanCandidates_8c02b03c */
 #include "01614c_replay_menu.h" /* ReplayMenuResetDemoCursor_8c016770 */
 #include "02c884_stop.h" /* StopGetSegment_8c02cd6a */
+#include "02239c_render_queue.h"
 #include "022464_render.h" /* RenderQueueDraw_8c0223ea */
 #include "0100bc_sound.h" /* SND_FADE_OUT_ADX */
 #include "02b464_grading.h" /* GradeRunComplete_8c02c586, GradeOnFadePracticeEnd_8c02c784 */

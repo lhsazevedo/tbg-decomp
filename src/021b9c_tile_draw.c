@@ -9,6 +9,7 @@
 #include "014a9c_tasks.h"        /* Task */
 #include "021b9c_tile_draw.h"
 #include "02171c_tile_stream.h"  /* TileIndex, TileStreamDrawTile_8c021b34 */
+#include "02239c_render_queue.h"
 #include "022464_render.h"         /* RenderQueueDraw, RenderQueueDraw2 */
 
 /* ====================

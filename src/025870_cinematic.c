@@ -7,7 +7,7 @@
 #include "1ba1c8_globals.h"
 #include "013ae8_route.h"
 #include "014a9c_tasks.h"
-#include "022464_render.h"
+#include "02239c_render_queue.h"
 #include "024b4c_bus_camera.h"
 #include "02a9fc_message_box.h"
 #include "025870_cinematic.h"

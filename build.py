@@ -64,6 +64,7 @@ UNITS = [
     "020b6c_ground_probe",
     "02171c_tile_stream",
     "021b9c_tile_draw",
+    "02239c_render_queue",
     "022464_render",
     "022bdc_bus",
     "023310_bus_init",

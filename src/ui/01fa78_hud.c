@@ -5,7 +5,7 @@
 #include "014a9c_tasks.h"
 #include "014f54_sprite.h"
 #include "015034_text.h"
-#include "022464_render.h"
+#include "02239c_render_queue.h"
 #include "028258_signal.h"
 #include "02b464_grading.h"
 #include "1ba1c8_globals.h"

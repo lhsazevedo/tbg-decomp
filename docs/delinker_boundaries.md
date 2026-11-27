@@ -147,6 +147,14 @@ share no data and call neither way; D is text's items then the attract demo's
 from 1414 bytes away (REQUIRED cut at `015ab8`), so the attract demo was a
 file of its own, not part of title.
 
+`022464_render` was split at `02239c` (its true start) into `02239c_render_queue`
+(`RenderQueueReset`, `queueObjectDraw`, `RenderQueueDraw`, `RenderQueueDraw2`)
+and `022464_render`. The delinker rates `022464` an open place. No call crosses
+it except into the queue API, and data order is consistent. The queue half owns
+no data: the command count and buffer sit mid-B in render's run, between the
+fade vars, and `drawLayer` reads them too. Semantically the draw-command queue
+versus frame drawing and fades. A hypothesis, not proven.
+
 ## `02d968_stop_spawn`: the case in detail
 
 - One function, 253 lines, **zero** private bss, one D blob.

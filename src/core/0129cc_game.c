@@ -37,6 +37,7 @@
 #include "02c884_stop.h"
 #include "016d2c_course_menu.h"
 #include "01e27c_practice_menu.h"
+#include "02239c_render_queue.h"
 #include "022464_render.h"
 
 /* ====================
@@ -305,7 +306,7 @@ STATIC void pauseTask_8c012cbc()
     }
 
     if (pauseUpdate_8c0129cc() != 0) {
-        RenderResetQueues_8c02239c();
+        RenderQueueReset_8c02239c();
         TaskRunGroup_8c014b42(var_tasks_8c1ba5e8);
         RenderDrawFrame_8c022560();
     }
@@ -329,7 +330,7 @@ STATIC void pauseToggleTask_8c012d06()
     }
 
     if (var_pauseActive_8c1bb8cc == 0) {
-        RenderResetQueues_8c02239c();
+        RenderQueueReset_8c02239c();
         TaskRunGroup_8c014b42(var_tasks_8c1ba5e8);
     }
 
@@ -394,7 +395,7 @@ STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
         break;
     }
 
-    RenderResetQueues_8c02239c();
+    RenderQueueReset_8c02239c();
     TaskRunGroup_8c014b42(var_tasks_8c1ba5e8);
     RenderDrawFrameMainOnly_8c022910();
     SpriteDraw_8c014f54(0.0f, 0.0f, MARK_Z_BASE, (ResourceGroup *)&var_markTexlist_8c1bc418, MARK_DEMO);

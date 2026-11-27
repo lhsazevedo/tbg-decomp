@@ -1,19 +1,11 @@
 /* @unit Txt */
 /* 8c015034 */
 #include <shinobi.h>
-#include "013ae8_route.h"
 #include "014f54_sprite.h"
-#include "015ab8_title.h"
-#include "01614c_replay_menu.h"
-#include "014a9c_tasks.h"
-#include "011120_asset_queues.h"
 #include "015034_text.h"
-#include "026710_traffic.h"
-#include "0289ac_pedestrians.h" /* var_activePedPreset_8c22822c */
 #include "1ba1c8_globals.h"
 #include "includes.h" /* STATIC */
 #include "serial_debug.h"
-#include "02f320_replay_codec.h"
 
 /* ====================
  * Compiler Definitions

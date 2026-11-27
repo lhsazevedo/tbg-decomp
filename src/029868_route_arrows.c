@@ -7,6 +7,7 @@
 #include "014a9c_tasks.h"
 #include "020914_ground_query.h"
 #include "020b6c_ground_probe.h"
+#include "02239c_render_queue.h"
 #include "022464_render.h"
 #include "1ba1c8_globals.h"
 #include "includes.h"

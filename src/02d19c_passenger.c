@@ -9,6 +9,7 @@
 #include "014a9c_tasks.h"
 #include "013ae8_route.h"
 #include "015034_text.h"
+#include "02239c_render_queue.h"
 #include "022464_render.h"
 #include "0100bc_sound.h"
 #include "024b4c_bus_camera.h"

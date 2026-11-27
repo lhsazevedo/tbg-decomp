@@ -9,7 +9,7 @@
 #include "020914_ground_query.h" /* GroundQueryResult */
 #include "020b6c_ground_probe.h" /* GroundProbeTrackPolygonAtHeight_8c021290, GroundProbeInterpolateHeight_8c020f7e */
 #include "020594_vehicle_model.h" /* VehicleModelPlace_8c020594 */
-#include "022464_render.h"         /* RenderQueueDraw2_8c022420 */
+#include "02239c_render_queue.h"
 #include "02786c_bus_draw.h"
 
 /* ====================

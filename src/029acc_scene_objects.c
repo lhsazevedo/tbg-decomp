@@ -7,7 +7,7 @@
 #include "013ae8_route.h"
 #include "014a9c_tasks.h"
 #include "021b9c_tile_draw.h"
-#include "022464_render.h"
+#include "02239c_render_queue.h"
 #include "028258_signal.h"
 #include "02b464_grading.h"
 #include "024b4c_bus_camera.h"

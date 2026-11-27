@@ -4,6 +4,7 @@
 
 #include <njdef.h>
 #include "014a9c_tasks.h"
+#include "02239c_render_queue.h"
 
 /* =================
  * Type Declarations
@@ -54,55 +55,6 @@ typedef struct {
     FadeOutPhase phase_0x0c;
 } FadeOutTask;
 
-/* Draw-command queues; RenderDrawFrame_8c022560 draws each with its own camera. */
-typedef enum {
-    RENDER_LAYER_MAIN   = 0,
-    RENDER_LAYER_MIRROR = 1,
-    RENDER_LAYER_CABIN  = 2,
-    RENDER_LAYER_COUNT
-} RenderLayer;
-
-typedef void (*DrawFn)(int);
-typedef void (*DrawFn2)(int, int);
-
-/* Any other value is a no-op entry. */
-typedef enum {
-    /* Nothing in the game queues 0-4, only the callback entries 5-6. */
-    DRAW_CMD_DRAW_OBJECT            = 0,
-    DRAW_CMD_CNK_DRAW_OBJECT        = 1,
-    DRAW_CMD_CNK_EASY_DRAW_OBJECT   = 2,
-    DRAW_CMD_CNK_SIMPLE_DRAW_OBJECT = 3,
-    DRAW_CMD_CNK_MOD_DRAW_OBJECT    = 4,
-    DRAW_CMD_CALL                   = 5,
-    DRAW_CMD_CALL2                  = 6
-} DrawCommandType;
-
-typedef struct {
-    DrawCommandType type;
-    union {
-        /* 0-4; type 4 skips njSetTexture */
-        struct {
-            NJS_MATRIX *matrix;
-            NJS_TEXLIST *texlist;
-            union {
-                NJS_OBJECT *object;        /* type 0 */
-                NJS_CNK_OBJECT *cnkObject; /* types 1-4 */
-            } obj;
-        } draw;
-        /* 5 */
-        struct {
-            DrawFn fn;
-            int arg0;
-        } call;
-        /* 6 */
-        struct {
-            DrawFn2 fn;
-            int arg0;
-            int arg1;
-        } call2;
-    } u;
-} DrawCommand;
-
 /* =======================
  * Non-initialized Globals
  * =======================
@@ -114,15 +66,14 @@ extern int var_sceneVisible_8c226560; // cleared once a fade-out reaches black
 extern FadeRequest var_fadeRequest_8c226564;
 extern Bool var_isFading_8c226568;
 extern void (*var_fadeCompleteCallback_8c22656c)(void); // -1 when unset
+extern int var_drawCommandCount_8c226570[RENDER_LAYER_COUNT];
+extern DrawCommand var_drawCommands_8c22657c[RENDER_LAYER_COUNT][128];
 
 /* =========
  * Functions
  * =========
  */
 
-void RenderResetQueues_8c02239c(void);
-void RenderQueueDraw_8c0223ea(RenderLayer layer, DrawFn fn, int arg0);
-void RenderQueueDraw2_8c022420(RenderLayer layer, DrawFn2 fn, int arg0, int arg1);
 void RenderDrawFrame_8c022560(void);
 void RenderStartRunFade_8c0228a2(void);
 void RenderDrawFrameMainOnly_8c022910(void);
