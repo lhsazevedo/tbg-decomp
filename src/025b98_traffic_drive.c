@@ -197,6 +197,15 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                     if (e->laneChangeTimer_0x488-- <= 0) {
                         e->laneChangeState_0x474 = 3;
                         e->laneChangeStep_0x420 = speed / 30.0f;
+                        /* Guess, to revisit: compiled-out code read waitAdvance
+                         * three more times. An immediate lane switch, from
+                         * before case 3's clearance scan? */
+                        if (0) {
+                            e->laneChangeState_0x474 = 4;
+                            v->recordDistance_0x2bc += waitAdvance;
+                            v->blockDistance_0x2c0 += waitAdvance;
+                            e->lookaheadCacheLen_0x4ec -= waitAdvance;
+                        }
                     }
                     TrafficBlinkTurnSignal_8c026f7e(v);
                     break;
@@ -248,13 +257,6 @@ void TrafficDriveVehicleTask_8c025b98(Task *task, TrafficEntry *e)
                     break;
                 default:
                     break;
-                }
-                /* Compiled out in the original, which read waitAdvance three
-                 * more times here; these prints are a guess. */
-                if (0) {
-                    njPrintF(NJM_LOCATION(1, 1), waitAdvance, 4);
-                    njPrintF(NJM_LOCATION(1, 2), waitAdvance, 4);
-                    njPrintF(NJM_LOCATION(1, 3), waitAdvance, 4);
                 }
             }
 
