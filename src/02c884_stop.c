@@ -225,7 +225,10 @@ void StopSetup_8c02caba(void)
                      activeStopCount;
 
     /* Original bug: segments is left at the terminator, so the type-3 check
-     * below reads past the end of the table. */
+     * below reads past the end of the table. Fixed in Rev A. */
+#if VERSION >= VERSION_REVA
+    segments = var_currentCourseConfig_8c18ad18->segments_0x08;
+#endif
     if (extraStopCount > 0) {
         while (extraStopCount != 0) {
             pick = AsqGetRandomInRangeA_8c012178(totalSegments);
