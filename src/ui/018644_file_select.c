@@ -180,7 +180,7 @@ void FileSelectFreeBuffers_8c0187d0(void)
  * the courses_0x44 records, save[0x24] exp_0x90. */
 int FileSelectIsSaveValid_8c018804(PlayerProgress *save)
 {
-    CourseProgress *rec;
+    int i;
 
 #if VERSION >= VERSION_REVA
     if (save->days_0x00 < 1) {
@@ -194,9 +194,10 @@ int FileSelectIsSaveValid_8c018804(PlayerProgress *save)
         return 0;
     }
 #endif
-    for (rec = &save->courses_0x44[0]; rec < &save->courses_0x44[9]; rec++) {
-        if (rec->unlocked_0x00 > 1 || rec->new_0x01 > 1 || rec->everPlayed_0x02 > 1
-            || rec->storyAward_0x03 > 3 || rec->freeRunAward_0x04 > 3) {
+    for (i = 0; i < 9; i++) {
+        if (save->courses_0x44[i].unlocked_0x00 > 1 || save->courses_0x44[i].new_0x01 > 1
+            || save->courses_0x44[i].everPlayed_0x02 > 1 || save->courses_0x44[i].storyAward_0x03 > 3
+            || save->courses_0x44[i].freeRunAward_0x04 > 3) {
             return 0;
         }
     }
