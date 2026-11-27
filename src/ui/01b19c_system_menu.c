@@ -117,7 +117,7 @@ void SystemMenuWriteToVmu_8c01b26c(void)
 {
     int size;
 
-#if FIX_VMU_RUN_REPORT_GAME_MODE
+#if REV_A_FIX_VMU_RUN_REPORT_GAME_MODE
     if (var_gameMode_8c1bb8fc == 0) {
         var_progress_8c1ba1cc.runReportPending_0xd8 = var_runReportPending_8c1bb8b8;
         var_progress_8c1ba1cc.runWasPractice_0xdc = var_runWasPractice_8c1bb8bc;

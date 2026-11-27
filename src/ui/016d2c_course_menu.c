@@ -1812,7 +1812,7 @@ STATIC InstructorLine init_seqFreeRunChooseCourse_8c044bf8[] = {
     { "", 0 },
 };
 
-#if CHANGE_TRIAL_VERSION_DIALOG
+#if REV_A_CHANGE_TRIAL_VERSION_DIALOG
 /* Left over from the trial version. */
 STATIC InstructorLine init_seqTrialVersion_8c044d68[] = {
     { MSG_SEQ_STORY_INTRO_01, 1 },
@@ -1889,7 +1889,7 @@ InstructorLine *init_instructorDialogs_8c044c08[] = {
     init_seqDoorOperation_8c044bd0,
     init_seqFreeRunIntro2_8c044be0,
     init_seqFreeRunChooseCourse_8c044bf8,
-#if CHANGE_TRIAL_VERSION_DIALOG
+#if REV_A_CHANGE_TRIAL_VERSION_DIALOG
     init_seqTrialVersion_8c044d68,
 #endif
 };

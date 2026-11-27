@@ -43,18 +43,18 @@ course_menu below).
 
 | Function | Flag | Rev A |
 |---|---|---|
-| `RouteSpawnLoadTask`, `UnusedLoadSpawnTask` | `FIX_ROUTE_LOAD_STALE_POINTERS` | Also zero `var_viewParams_8c18ad28` and `var_routeModelIndexes_8c18adb0` |
-| `SystemMenuWriteToVmu` | `FIX_VMU_RUN_REPORT_GAME_MODE` | Run report / unlock update only when `var_gameMode == 0` |
-| `drawMirror` | `CHANGE_FAR_MIRROR_NIGHT_LIGHT` | The far (`lod != 0`) mirror model at night draws with the simple light (`njCnkSimpleDrawObject`), as `drawAhead` already did, instead of the easy light |
-| `HudSpawnTask` | `FIX_HUD_MARK_TIMER_INIT` | Also initializes `var_hudMark_8c2264a8+0x8` |
-| `BusInputUpdate` | `FIX_MIRROR_ODD_LANE` | The four turn-signal mirror tests also show the mirror when `lane_0x6c & 1` (an odd lane) |
-| `gradeLaneUse` | `CHANGE_LANE_STRADDLE_RULE` | New lane-straddle rule: graded only while all three road probes have a `0x0f000000` lane-flags nibble and neither road A nor B has the illegal-change `0x40000` bit; the side comes from probe C (A and B agree) or from `var_prevLane` (they differ); the allowance is 270 frames when `signalSide_0x25c` signals that side, else 180 (after a first penalty 120; was 210/60/120 from the road's turn bits); moving frames count only while straddling |
-| `onFadeRunFailed` | `FIX_FAILED_RUN_DAY_GAME_MODE` | Advances `var_progress.days_0x00` only when `var_gameMode == 0`, as a passed run already did |
-| `GameInit` | `CHANGE_GAME_INIT_SKIP_UNUSED_VARS` | No longer touches `var_8c226434` / `var_8c226438` |
-| `GameStartSelectedCourse` | `FIX_START_STOP_INDEX_RESET` | Non-normal play modes also reset `var_startStopIndex_8c228704` to 0 |
-| `FileSelectIsSaveValid` | `CHANGE_SAVE_DAYS_CLAMP` | A day count above 30 is clamped to 30 instead of failing validation |
-| `StopSetup` | `FIX_STOP_SETUP_SEGMENT_REREAD` | Fixes the extra-stop pick reading past the segment table: re-reads `segments_0x08` from the course config before the loop |
-| `BusDrawPlaceEntity` | `CHANGE_TRAFFIC_PITCH_SPEED_LIMIT` | A traffic vehicle's acceleration pitch is stored only below 60 km/h (`speed_0x27c < 5/9`); at or above it the pitch is 0 |
+| `RouteSpawnLoadTask`, `UnusedLoadSpawnTask` | `REV_A_FIX_ROUTE_LOAD_STALE_POINTERS` | Also zero `var_viewParams_8c18ad28` and `var_routeModelIndexes_8c18adb0` |
+| `SystemMenuWriteToVmu` | `REV_A_FIX_VMU_RUN_REPORT_GAME_MODE` | Run report / unlock update only when `var_gameMode == 0` |
+| `drawMirror` | `REV_A_CHANGE_FAR_MIRROR_NIGHT_LIGHT` | The far (`lod != 0`) mirror model at night draws with the simple light (`njCnkSimpleDrawObject`), as `drawAhead` already did, instead of the easy light |
+| `HudSpawnTask` | `REV_A_FIX_HUD_MARK_TIMER_INIT` | Also initializes `var_hudMark_8c2264a8+0x8` |
+| `BusInputUpdate` | `REV_A_FIX_MIRROR_ODD_LANE` | The four turn-signal mirror tests also show the mirror when `lane_0x6c & 1` (an odd lane) |
+| `gradeLaneUse` | `REV_A_CHANGE_LANE_STRADDLE_RULE` | New lane-straddle rule: graded only while all three road probes have a `0x0f000000` lane-flags nibble and neither road A nor B has the illegal-change `0x40000` bit; the side comes from probe C (A and B agree) or from `var_prevLane` (they differ); the allowance is 270 frames when `signalSide_0x25c` signals that side, else 180 (after a first penalty 120; was 210/60/120 from the road's turn bits); moving frames count only while straddling |
+| `onFadeRunFailed` | `REV_A_FIX_FAILED_RUN_DAY_GAME_MODE` | Advances `var_progress.days_0x00` only when `var_gameMode == 0`, as a passed run already did |
+| `GameInit` | `REV_A_CHANGE_GAME_INIT_SKIP_UNUSED_VARS` | No longer touches `var_8c226434` / `var_8c226438` |
+| `GameStartSelectedCourse` | `REV_A_FIX_START_STOP_INDEX_RESET` | Non-normal play modes also reset `var_startStopIndex_8c228704` to 0 |
+| `FileSelectIsSaveValid` | `REV_A_CHANGE_SAVE_DAYS_CLAMP` | A day count above 30 is clamped to 30 instead of failing validation |
+| `StopSetup` | `REV_A_FIX_STOP_SETUP_SEGMENT_REREAD` | Fixes the extra-stop pick reading past the segment table: re-reads `segments_0x08` from the course config before the loop |
+| `BusDrawPlaceEntity` | `REV_A_CHANGE_TRAFFIC_PITCH_SPEED_LIMIT` | A traffic vehicle's acceleration pitch is stored only below 60 km/h (`speed_0x27c < 5/9`); at or above it the pitch is 0 |
 
 `segmentReloadTask` has no source change: its case blocks move only because
 `RouteInstallLoad`'s pool entries share its literal pool. The rest of
@@ -69,7 +69,7 @@ lines after 「さぁ、コースを選んでくれ」:
 - 「この体験版では３つのコースの中の一部分を<E>走ることができるぞ」
 - 「ここで運転のこつをつかんだら<E>ぜひ製品版に挑戦してみてくれ」
 
-Flag: `CHANGE_TRIAL_VERSION_DIALOG`. Its D gains `init_seqTrialVersion_8c044d68` (`{STORY_INTRO_01, 1}`, the two
+Flag: `REV_A_CHANGE_TRIAL_VERSION_DIALOG`. Its D gains `init_seqTrialVersion_8c044d68` (`{STORY_INTRO_01, 1}`, the two
 lines, `{"", 0}`) after `init_seqFreeRunChooseCourse`, and a 67th
 `init_instructorDialogs` entry pointing at it (`INSTR_TRIAL_VERSION`, 66).
 Nothing requests dialog 66: every code change is ported and the build matches,
@@ -130,8 +130,8 @@ Game code ends at 8C02FC3C (original 8C02FB50). C grows by 0x7C in
 
 `./build.py [regular|matching] --version reva` builds Rev A (outputs in
 `build/output_reva`, `build/output_matching_reva`; the matching build compares
-against the Rev A SHA-1). Each change is its own flag, defined in `src/version.h` (`FIX_` = bug fix,
-`CHANGE_` = rule or content change); `--version` only picks the defaults
+against the Rev A SHA-1). Each change is its own flag, defined in `src/version.h` (`REV_A_FIX_` = bug fix,
+`REV_A_CHANGE_` = rule or content change); `--version` only picks the defaults
 (`VERSION_ORIG`, `VERSION_REVA`). Units test `#if FLAG`, never `VERSION`.
 Any single flag can be overridden with `-define=FLAG=0/1` (add it to `build.py`'s
 defines). `scripts/check_data_match.sh reva` checks the Rev A objects. The unit
@@ -166,7 +166,7 @@ symbol (scratch diff), not yet confirmed by a full Rev A match.
 | Function / data | Rev A | Status | Notes |
 |---|---|---|---|
 | `GameStartSelectedCourse` | 8C01328C | matches | else arm wraps the demo if/else and stores `var_startStopIndex = 0` first |
-| `GameInit` | 8C0134F0~ | matches | `var_8c226434/438` stores under `#if !CHANGE_GAME_INIT_SKIP_UNUSED_VARS` |
+| `GameInit` | 8C0134F0~ | matches | `var_8c226434/438` stores under `#if !REV_A_CHANGE_GAME_INIT_SKIP_UNUSED_VARS` |
 | `RouteInstallLoad` | 8C0144F4 | matches | `var_routeModelIndexes = NULL; var_viewParams = NULL;` first, in that order |
 | `segmentReloadTask` | 8C01455C | matches | no source change |
 | `UnusedLoadInstall` | 8C014940 | matches | same two stores as `RouteInstallLoad` |

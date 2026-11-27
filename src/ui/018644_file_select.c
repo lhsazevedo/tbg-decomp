@@ -182,7 +182,7 @@ int FileSelectIsSaveValid_8c018804(PlayerProgress *save)
 {
     int i;
 
-#if CHANGE_SAVE_DAYS_CLAMP
+#if REV_A_CHANGE_SAVE_DAYS_CLAMP
     if (save->days_0x00 < 1) {
         return 0;
     }

@@ -537,7 +537,7 @@ void RouteInstallLoad_8c0144fc(void)
 
     LOG_DEBUG(("[ROUTE] installing routeLoadTask_8c014338\n"))
 
-#if FIX_ROUTE_LOAD_STALE_POINTERS
+#if REV_A_FIX_ROUTE_LOAD_STALE_POINTERS
     var_routeModelIndexes_8c18adb0 = NULL;
     var_viewParams_8c18ad28 = NULL;
 #endif

@@ -398,7 +398,7 @@ void HudInstall_8c02018c(void) {
     var_hudState_8c22643c.field_0x30 = 0;
     var_hudState_8c22643c.gearLatch_0x34 = 0;
     var_hudState_8c22643c.laneLatch_0x38 = 0;
-#if FIX_HUD_MARK_TIMER_INIT
+#if REV_A_FIX_HUD_MARK_TIMER_INIT
     var_hudMark_8c2264a8.displayTimer_0x08 = 0;
 #endif
 

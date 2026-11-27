@@ -531,7 +531,7 @@ STATIC void gradeLaneUse_8c02b986(void) {
         adjustPoints_8c02b464(0x12, -10); /* -> INSTR_ILLEGAL_LANE_CHANGE */
         armCooldowns_8c02b578(4);
     } else if (var_driveMode_8c1bb8c8 == 0) {
-#if CHANGE_LANE_STRADDLE_RULE
+#if REV_A_CHANGE_LANE_STRADDLE_RULE
         if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) != 0
             && (var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 & 0xf000000) != 0
             && (var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & 0xf000000) != 0
@@ -1189,7 +1189,7 @@ STATIC void enterDriveEnd_8c02c738(void) {
 
 /* Fade-complete callback for a non-practice run that ran out of points. */
 STATIC void onFadeRunFailed_8c02c76a(void) {
-#if FIX_FAILED_RUN_DAY_GAME_MODE
+#if REV_A_FIX_FAILED_RUN_DAY_GAME_MODE
     if (var_gameMode_8c1bb8fc == 0) {
         var_progress_8c1ba1cc.days_0x00++;
     }
