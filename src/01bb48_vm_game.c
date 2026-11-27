@@ -410,7 +410,9 @@ STATIC void selectSlot_8c01bf2a(int slot)
 STATIC void vmGameTask_8c01bfec(VmGameTask *task, void *state)
 {
     int slot;
-    int pad[3]; /* Unused: the original's frame is 12 bytes larger. A guess. */
+    /* Unused: the original's frame holds an aggregate of 9-12 bytes that no
+     * code touches. The type, saveExecFile's date, is a guess. */
+    SYS_RTC_DATE rtc;
 
     VmSelectUpdateAllStatus_8c019550(init_vmuProbeNames_8c044e48, 45);
     slot = var_menuState_8c1bc7a8.selected_0x38;
