@@ -1,0 +1,41 @@
+TOKYO BUS GUIDE DECOMPILATION
+Dreamcast / SH4 / 1ST_READ.BIN
+
+  game ...... Tokyo Bus Guide, original Japanese release
+  toolchain . Hitachi SHC, Sega SDK 1.55J
+  status .... 100% decompiled, matching
+
+BUILD
+
+  ./build.py              the game
+  ./build.py matching     checked against the original binary
+  ./scripts/run_tests.py  the tests
+
+  --lang en               English text
+  --serial-debug          logs over the serial port
+  --debug-menu            boots into the unused debug menu
+
+  Setup is in docs/setup.md. The SDK: Google is your friend.
+
+NOTES
+
+  Tests run on https://github.com/lhsazevedo/sh4objtest
+
+  A few spots hold dead code whose content is a guess. They are marked.
+
+  docs/gameplay.md         what the code implements
+  docs/lessons_learned.md  toolchain and asm quirks
+  docs/rev_a.md            what Rev A changed
+
+SEE ALSO
+
+  https://mc.pp.se/dc/
+  https://github.com/flyinghead/flycast
+
+DISCLAIMER
+
+  It is not possible to build a playable ROM from this project without
+  a legitimate backup of the original game. This project is intended
+  for educational and research purposes only, and users must ensure
+  they have the legal right to use any game assets in their possession.
+  Unauthorized distribution or use of game data is strictly prohibited.
