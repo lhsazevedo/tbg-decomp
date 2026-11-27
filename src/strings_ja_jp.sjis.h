@@ -188,6 +188,9 @@
 
 #define MSG_SEQ_FREE_RUN_CHOOSE_COURSE_01 "さぁ、コースを選んでくれ"
 
+#define MSG_SEQ_TRIAL_VERSION_01 "この体験版では３つのコースの中の一部分を<E>走ることができるぞ"
+#define MSG_SEQ_TRIAL_VERSION_02 "ここで運転のこつをつかんだら<E>ぜひ製品版に挑戦してみてくれ"
+
 #define MSG_LOAD_FAIL "ロードに失敗しました"
 #define MSG_CONFIRM_NEW_FILE "新たにファイルを作成します<E>よろしいですか？"
 #define MSG_CONFIRM_FILE "このファイルでよろしいですか？"

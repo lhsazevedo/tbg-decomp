@@ -121,7 +121,7 @@ STATIC void courseMenuConfirmInit_8c0184cc(Task *task);
 void CourseMenuFreeResourceGroup_8c0185c4(ResourceGroup *res_group);
 STATIC void freeRunMenuTask_8c017ada(Task * task, void *state);
 void CourseMenuRequestCommonResources_8c01852c(void);
-InstructorLine *init_instructorDialogs_8c044c08[66];
+InstructorLine *init_instructorDialogs_8c044c08[INSTR_COUNT];
 STATIC Uint8 init_courseVariants_8c044d10[30];
 STATIC Uint8 init_routeInfoTime_8c044d2e[3 * 3 * 2];
 
@@ -1812,6 +1812,16 @@ STATIC InstructorLine init_seqFreeRunChooseCourse_8c044bf8[] = {
     { "", 0 },
 };
 
+#if VERSION >= VERSION_REVA
+/* Left over from the trial version. */
+STATIC InstructorLine init_seqTrialVersion_8c044d68[] = {
+    { MSG_SEQ_STORY_INTRO_01, 1 },
+    { MSG_SEQ_TRIAL_VERSION_01, 0 },
+    { MSG_SEQ_TRIAL_VERSION_02, 0 },
+    { "", 0 },
+};
+#endif
+
 InstructorLine *init_instructorDialogs_8c044c08[] = {
     init_seqStoryIntro_8c0445d0,
     init_seqSuccessPerfect_8c044620,
@@ -1878,7 +1888,10 @@ InstructorLine *init_instructorDialogs_8c044c08[] = {
     init_seqAnnouncement_8c044bc0,
     init_seqDoorOperation_8c044bd0,
     init_seqFreeRunIntro2_8c044be0,
-    init_seqFreeRunChooseCourse_8c044bf8
+    init_seqFreeRunChooseCourse_8c044bf8,
+#if VERSION >= VERSION_REVA
+    init_seqTrialVersion_8c044d68,
+#endif
 };
 
 // 30 days -> course variant index (0-2)

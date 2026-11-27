@@ -6,6 +6,7 @@
 #include <shinobi.h>
 #include "014a9c_tasks.h"
 #include "015ab8_title.h"
+#include "includes.h"
 
 typedef struct {
     char *text_0x00;
@@ -92,9 +93,14 @@ enum {
     // --- Free Run Mode ---
     INSTR_FREE_RUN_INTRO_2       = 64,
     INSTR_FREE_RUN_CHOOSE_COURSE = 65,
+#if VERSION >= VERSION_REVA
+    INSTR_TRIAL_VERSION          = 66, // never raised
+#endif
+
+    INSTR_COUNT
 };
 
-extern InstructorLine *init_instructorDialogs_8c044c08[66];
+extern InstructorLine *init_instructorDialogs_8c044c08[INSTR_COUNT];
 extern void* var_currentSysResGroupInfo_8c225fb0;
 extern int var_instructorDialogActive_8c225fb4;
 extern int var_menuTextboxCharLimit_8c225fb8;
