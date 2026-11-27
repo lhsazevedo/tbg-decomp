@@ -15,7 +15,7 @@
 #include "01b19c_system_menu.h"
 #include "022464_render.h"
 #include "1ba1c8_globals.h"
-#include "includes.h" /* STATIC */
+#include "includes.h" /* STATIC, VERSION */
 #include "serial_debug.h"
 #include "strings.h"
 
@@ -182,9 +182,18 @@ int FileSelectIsSaveValid_8c018804(PlayerProgress *save)
 {
     CourseProgress *rec;
 
+#if VERSION >= VERSION_REVA
+    if (save->days_0x00 < 1) {
+        return 0;
+    }
+    if (save->days_0x00 > 30) {
+        save->days_0x00 = 30;
+    }
+#else
     if (save->days_0x00 < 1 || save->days_0x00 > 30) {
         return 0;
     }
+#endif
     for (rec = &save->courses_0x44[0]; rec < &save->courses_0x44[9]; rec++) {
         if (rec->unlocked_0x00 > 1 || rec->new_0x01 > 1 || rec->everPlayed_0x02 > 1
             || rec->storyAward_0x03 > 3 || rec->freeRunAward_0x04 > 3) {
