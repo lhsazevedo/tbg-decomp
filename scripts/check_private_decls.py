@@ -186,7 +186,7 @@ def main():
             for r in sec.get("externalRelocations", []):
                 importers.setdefault(r["name"].lstrip("_"), set()).add(importer_id)
 
-    headers = {p: p.read_text(encoding="shift_jis") for p in sorted((repo_root / "src").glob("*.h"))}
+    headers = {p: p.read_text(encoding="shift_jis") for p in sorted((repo_root / "src").rglob("*.h"))}
 
     violations = []
     for sym, (obj_id, okind, skind) in sorted(owner.items()):
@@ -199,7 +199,7 @@ def main():
                 unit = obj_id[:-len(".obj")]
                 violations.append(f"[{unit}] {skind} '{sym}' is private; make it "
                                   f"STATIC (NM_STATIC if the unit is in a matching "
-                                  f"build) and remove from src/{hp.name}")
+                                  f"build) and remove from {hp.relative_to(repo_root)}")
                 break
 
     if violations:

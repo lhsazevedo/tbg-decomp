@@ -238,11 +238,13 @@ def inspect_defined(obj):
 def unit_shortunit(repo_root, unit_stem):
     """Locate a unit's primary source file (its `.c`, else its undecompiled
     `.src`) and return (source_rel_path_str_or_None, shortunit_or_None,
-    error_or_None). error is set when the `@unit` token is present but malformed."""
-    src = repo_root / "src" / f"{unit_stem}.c"
-    if not src.is_file():
+    error_or_None). error is set when the `@unit` token is present but
+    malformed."""
+    cands = sorted(p for p in (repo_root / "src").rglob(f"{unit_stem}.c")
+                   if "asm" not in p.relative_to(repo_root / "src").parts)
+    if not cands:
         cands = sorted((repo_root / "src" / "asm").rglob(f"{unit_stem}.src"))
-        src = cands[0] if cands else None
+    src = cands[0] if cands else None
     if src is None:
         return None, None, None
     m = UNIT_TAG_RE.search(src.read_text(encoding="shift_jis"))
@@ -429,9 +431,11 @@ def main():
     # unit: a rename keeps the `_8c<addr>` suffix, so at any address defined in
     # both, the names must agree. Symbols present in only one object (SHC inlined a
     # static; compiler-specific data layout) are skipped -- not drift.
+    c_objs = {o.stem: o for o in objs
+              if "asm" not in o.relative_to(obj_root).parts[:-1]}
     for src_obj in src_objs:
-        c_obj = obj_root / f"{src_obj.stem}.obj"
-        if not c_obj.is_file():
+        c_obj = c_objs.get(src_obj.stem)
+        if c_obj is None:
             continue
         def by_addr(o):
             d = {}

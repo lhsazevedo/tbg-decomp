@@ -35,6 +35,7 @@ requires a symbol per referenced address, while the C keeps them as literals in
 one section C blob. Imports are the half that fails open.
 """
 import json
+from pathlib import Path
 import os
 import re
 import subprocess
@@ -93,12 +94,14 @@ def object_imports(path):
 def main():
     fail = 0
     checked = 0
+    c_objs = {p.stem: str(p) for p in sorted(Path("build/output/src").rglob("*.obj"))
+              if "asm" not in p.parts}
     for src in sorted(os.listdir("src/asm/decompiled")):
         if not src.endswith(".src"):
             continue
         unit = src[:-4]
-        obj = "build/output/src/%s.obj" % unit
-        if not os.path.exists(obj):
+        obj = c_objs.get(unit)
+        if obj is None:
             continue
         checked += 1
         archive = archive_imports(os.path.join("src/asm/decompiled", src))

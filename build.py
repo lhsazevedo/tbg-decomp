@@ -20,40 +20,40 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BUILD = Path("build")
 
-# Link order
+# Link order. A unit is its path under src/, without the extension.
 UNITS = [
-    "010080_main",
-    "0100bc_sound",
-    "010e90_vibration",
-    "010fe8_heap",
-    "011120_asset_queues",
-    "012324_input",
-    "0129cc_game",
-    "013ae8_route",
-    "014934_unused_load",
-    "0149b0_sbinit",
-    "1ba1c8_globals",
-    "014a9c_tasks",
-    "014b8c_backup",
-    "014f54_sprite",
-    "015034_text",
-    "015ab8_title",
-    "016108_resgrp_free",
-    "01614c_replay_menu",
-    "016c58_prompt",
-    "016d2c_course_menu",
-    "018644_file_select",
-    "0193c8_vm_select",
-    "019e98_main_menu",
-    "01a148_option",
-    "01b19c_system_menu",
-    "01bb48_vm_game",
-    "01c980_profile_file",
-    "01d290_album",
-    "01d7fc_results",
-    "01e27c_practice_menu",
-    "01f3c0_ending",
-    "01fa78_hud",
+    "core/010080_main",
+    "core/0100bc_sound",
+    "core/010e90_vibration",
+    "core/010fe8_heap",
+    "core/011120_asset_queues",
+    "core/012324_input",
+    "core/0129cc_game",
+    "core/013ae8_route",
+    "core/014934_unused_load",
+    "core/0149b0_sbinit",
+    "core/1ba1c8_globals",
+    "core/014a9c_tasks",
+    "core/014b8c_backup",
+    "core/014f54_sprite",
+    "core/015034_text",
+    "ui/015ab8_title",
+    "ui/016108_resgrp_free",
+    "ui/01614c_replay_menu",
+    "ui/016c58_prompt",
+    "ui/016d2c_course_menu",
+    "ui/018644_file_select",
+    "ui/0193c8_vm_select",
+    "ui/019e98_main_menu",
+    "ui/01a148_option",
+    "ui/01b19c_system_menu",
+    "ui/01bb48_vm_game",
+    "ui/01c980_profile_file",
+    "ui/01d290_album",
+    "ui/01d7fc_results",
+    "ui/01e27c_practice_menu",
+    "ui/01f3c0_ending",
+    "ui/01fa78_hud",
     "020214_drive_cue",
     "020594_vehicle_model",
     "0206f0_intersect",
@@ -291,7 +291,7 @@ def build_matching(sdk, args):
     for unit in UNITS:
         if unit in EXTRA_UNITS:
             continue
-        src = DECOMPILED_ASM_DIR / f"{unit}.src"
+        src = DECOMPILED_ASM_DIR / f"{Path(unit).name}.src"
         if src.exists():
             obj = obj_path(out, src)
             sdk.asmsh(src, obj, ["MATCHING"])
@@ -318,7 +318,7 @@ def build_test(sdk, args):
     fresh(out)
     for src in sorted(DECOMPILED_ASM_DIR.glob("*.src")):
         sdk.asmsh(src, obj_path(out, src), ["UNIT_TESTING"])
-    for src in sorted(Path("src").glob("*.c")):
+    for src in sorted(Path("src").rglob("*.c")):
         sdk.shc(src, obj_path(out, src), BUILD / "shc_testing.sub")
     sdk.summary()
 

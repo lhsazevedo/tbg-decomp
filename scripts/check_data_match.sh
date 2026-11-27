@@ -26,7 +26,7 @@ is_allowlisted() {
   return 1
 }
 
-for c_obj in build/output/src/*.obj; do
+for c_obj in $(find build/output/src -name "*.obj" -not -path "*/asm/*" | sort); do
   unit=$(basename "$c_obj" .obj)
   ref_obj="build/output_matching/src/asm/decompiled/${unit}.obj"
   [ -f "$ref_obj" ] || continue   # no decompiled-asm reference to match against

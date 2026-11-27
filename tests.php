@@ -18,7 +18,7 @@ return [
                 "tests/010e90_vibration/8c010fbe_VibClear.php",
             ],
             'objects' => [
-                "build/output_test/src/010e90_vibration.obj",
+                "build/output_test/src/core/010e90_vibration.obj",
             ],
         ],
         [
@@ -31,7 +31,7 @@ return [
                 "tests/010fe8_heap/8c0110c4_heapFree.php",
             ],
             'objects' => [
-                "build/output_test/src/010fe8_heap.obj",
+                "build/output_test/src/core/010fe8_heap.obj",
             ],
         ],
         [
@@ -43,7 +43,7 @@ return [
                 "tests/014f54_sprite/8c014ff6_drawSpriteLerp.php",
             ],
             'objects' => [
-                "build/output_test/src/014f54_sprite.obj",
+                "build/output_test/src/core/014f54_sprite.obj",
             ],
         ],
         [
@@ -62,7 +62,7 @@ return [
                 "tests/015034_text/8c0159ac_TxtStartAttractDemo.php",
             ],
             'objects' => [
-                "build/output_test/src/015034_text.obj",
+                "build/output_test/src/core/015034_text.obj",
             ],
         ],
         [
@@ -80,7 +80,7 @@ return [
                 "tests/0100bc_sound/8c010cd6_SndPlayAdx.php",
             ],
             'objects' => [
-                "build/output_test/src/0100bc_sound.obj",
+                "build/output_test/src/core/0100bc_sound.obj",
             ],
         ],
         [
@@ -89,7 +89,7 @@ return [
             // the only one.
             'tests' => ["tests/015ab8_title.php"],
             'objects' => [
-                "build/output_test/src/015ab8_title.obj",
+                "build/output_test/src/ui/015ab8_title.obj",
             ],
         ],
         [
@@ -112,7 +112,7 @@ return [
                 "tests/0193c8_vm_select/8c0197c0_drawVmMenu.php",
             ],
             'objects' => [
-                "build/output_test/src/0193c8_vm_select.obj",
+                "build/output_test/src/ui/0193c8_vm_select.obj",
             ],
         ],
         [
@@ -159,7 +159,7 @@ return [
                 "tests/016c58.php"
             ],
             'objects' => [
-                "build/output_test/src/016c58_prompt.obj",
+                "build/output_test/src/ui/016c58_prompt.obj",
             ],
         ],
         [
@@ -174,7 +174,7 @@ return [
                 "tests/0129cc_game/game.php",
             ],
             'objects' => [
-                "build/output_test/src/0129cc_game.obj",
+                "build/output_test/src/core/0129cc_game.obj",
             ],
         ],
         [
@@ -222,7 +222,7 @@ return [
                 "tests/011120_asset_queues/8c0121e8_AsqApplyButtonConfig.php",
             ],
             'objects' => [
-                "build/output_test/src/011120_asset_queues.obj",
+                "build/output_test/src/core/011120_asset_queues.obj",
             ],
         ],
         [
@@ -234,7 +234,7 @@ return [
                 "tests/019e98_main_menu/8c01a09a_MainMenuEnter.php",
             ],
             "objects" => [
-                "build/output_test/src/019e98_main_menu.obj",
+                "build/output_test/src/ui/019e98_main_menu.obj",
             ]
         ],
         [
@@ -270,7 +270,7 @@ return [
                 "tests/016d2c_course_menu/8c0185c4_CourseMenuFreeResourceGroup.php",
             ],
             "objects" => [
-                "build/output_test/src/016d2c_course_menu.obj",
+                "build/output_test/src/ui/016d2c_course_menu.obj",
             ]
             ],
         [
@@ -286,7 +286,7 @@ return [
                 "tests/012324_input/8c012984_InputCheckColdBoot.php",
             ],
             "objects" => [
-                "build/output_test/src/012324_input.obj",
+                "build/output_test/src/core/012324_input.obj",
             ]
         ],
         [
@@ -299,7 +299,7 @@ return [
                 "tests/01d290_album/8c01d6e2_AlbumEnter.php",
             ],
             "objects" => [
-                "build/output_test/src/01d290_album.obj",
+                "build/output_test/src/ui/01d290_album.obj",
             ]
         ],
         [
@@ -315,7 +315,7 @@ return [
                 "tests/01d7fc_results/8c01d8e0_resultsTask.php",
             ],
             "objects" => [
-                "build/output_test/src/01d7fc_results.obj",
+                "build/output_test/src/ui/01d7fc_results.obj",
             ]
         ],
         [
@@ -383,7 +383,7 @@ return [
                 "tests/013ae8_route/8c014784_RouteUnusedTask.php",
             ],
             "objects" => [
-                "build/output_test/src/013ae8_route.obj",
+                "build/output_test/src/core/013ae8_route.obj",
             ]
         ],
         [
@@ -406,7 +406,7 @@ return [
                 "tests/01614c_replay_menu/8c016bf4_ReplayMenuDemoPlayTask.php",
             ],
             "objects" => [
-                "build/output_test/src/01614c_replay_menu.obj",
+                "build/output_test/src/ui/01614c_replay_menu.obj",
             ]
         ],
         [
@@ -433,7 +433,7 @@ return [
                 "tests/018644_file_select/8c019334_FileSelectEnter.php",
             ],
             "objects" => [
-                "build/output_test/src/018644_file_select.obj",
+                "build/output_test/src/ui/018644_file_select.obj",
             ]
         ],
         [
@@ -458,7 +458,7 @@ return [
                 "tests/01a148_option/8c01b122_OptionEnter.php",
             ],
             "objects" => [
-                "build/output_test/src/01a148_option.obj",
+                "build/output_test/src/ui/01a148_option.obj",
             ]
         ],
         [
@@ -474,7 +474,7 @@ return [
                 "tests/01b19c_system_menu/8c01ba64_SystemMenuEnter.php",
             ],
             "objects" => [
-                "build/output_test/src/01b19c_system_menu.obj",
+                "build/output_test/src/ui/01b19c_system_menu.obj",
             ]
         ],
         [
@@ -497,7 +497,7 @@ return [
                 "tests/01bb48_vm_game/8c01c910_VmGameUpdateLcd.php",
             ],
             "objects" => [
-                "build/output_test/src/01bb48_vm_game.obj",
+                "build/output_test/src/ui/01bb48_vm_game.obj",
             ]
         ],
         [
@@ -513,7 +513,7 @@ return [
                 "tests/01c980_profile_file/8c01d1c4_ProfileFileEnter.php",
             ],
             "objects" => [
-                "build/output_test/src/01c980_profile_file.obj",
+                "build/output_test/src/ui/01c980_profile_file.obj",
             ]
         ],
         [
@@ -533,7 +533,7 @@ return [
                 "tests/01e27c/8c01f21c_PracticeMenuReturn.php",
             ],
             "objects" => [
-                "build/output_test/src/01e27c_practice_menu.obj",
+                "build/output_test/src/ui/01e27c_practice_menu.obj",
             ]
         ],
         [
@@ -548,7 +548,7 @@ return [
                 "tests/01f3c0_ending/8c01f954_EndingStart.php",
             ],
             "objects" => [
-                "build/output_test/src/01f3c0_ending.obj",
+                "build/output_test/src/ui/01f3c0_ending.obj",
             ]
         ],
         [
@@ -563,7 +563,7 @@ return [
                 "tests/01fa78_hud/8c02018c_HudInstall.php",
             ],
             "objects" => [
-                "build/output_test/src/01fa78_hud.obj",
+                "build/output_test/src/ui/01fa78_hud.obj",
             ]
         ],
         [

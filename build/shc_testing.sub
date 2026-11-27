@@ -1,4 +1,4 @@
--include=src
+-include=src,src/core,src/ui
 -debug 
 -section=p=P,c=C,d=D,b=B 
 -fpu=single 

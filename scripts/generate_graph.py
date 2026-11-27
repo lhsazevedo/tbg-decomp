@@ -39,7 +39,9 @@ def node_id(obj_type, stem):
 
 def discover_objects():
     """Yield (node_id, type, Path) for every built object."""
-    for obj in sorted(C_OBJ_DIR.glob("*.obj")):
+    for obj in sorted(C_OBJ_DIR.rglob("*.obj")):
+        if ASM_OBJ_DIR in obj.parents:
+            continue
         yield node_id("c", obj.stem), "c", obj
     for obj in sorted(ASM_OBJ_DIR.glob("*.obj")):
         yield node_id("asm", obj.stem), "asm", obj
