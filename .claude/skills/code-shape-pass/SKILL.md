@@ -18,7 +18,7 @@ Comments are out of scope -- `unit-pass` owns those.
 
 ## Before you start
 
-1. **Check the matching build.** If the unit has no archived `src/asm/decompiled/<addr>.src`,
+1. **Check the matching build.** If the unit has no archived `asm/decompiled/<addr>.src`,
    stop and ask: that unit is compiled from C into the byte-matching build, and
    reshaping its code can move codegen off the match. As of this writing that is only
    `010080_main`, `010e90`, `014934`, `0149b0_sbinit`, `014a9c_tasks`, `014b8c_backup`,
@@ -27,7 +27,7 @@ Comments are out of scope -- `unit-pass` owns those.
 2. **Get a green baseline.** `./scripts/run_tests.py -c /app/tests/<unit>/<file>.php` for
    the unit, plus `./scripts/check_data_match.sh` if the unit has a data section. A pass
    that starts red cannot tell its own breakage from the pre-existing kind.
-3. **Have the asm open.** `src/asm/decompiled/<addr>.src` is the authority on what the
+3. **Have the asm open.** `asm/decompiled/<addr>.src` is the authority on what the
    function does. When C and asm disagree about what a reshape preserves, the asm wins.
 
 ## The worklist

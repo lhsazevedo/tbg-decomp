@@ -5,7 +5,7 @@ wine $SHC_BIN/shc.exe src\\_027736_8c016c58.c \
  -code=asmcode \
  -sub=shc.sub && \
  delta -s \
- <(cat src/asm/_027736_8c016c58.src) \
+ <(cat asm/_027736_8c016c58.src) \
  <(cat build/_027736_8c016c58.src | sed '/.LINE/d' | ./tools/rename_labels.py | ./tools/ljust_labels.py )
 
 #  <(cat src/_004384_8c011120.src | sed '0,/^_requestDat_8c011182/d') \

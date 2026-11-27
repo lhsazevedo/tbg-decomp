@@ -5,11 +5,11 @@ description: Moves global data ownership between pre-data asm files and unit fil
 
 # Move Data Ownership
 
-Use this workflow when a variable currently lives in a shared pre-data file (for example `src/asm/014f54_text_pre_data.src`) and should be owned by a specific unit (`.c` and/or `src/asm/decompiled/*.src`).
+Use this workflow when a variable currently lives in a shared pre-data file (for example `asm/014f54_text_pre_data.src`) and should be owned by a specific unit (`.c` and/or `asm/decompiled/*.src`).
 
 ## Automated: `.src` -> `.src` moves
 
-For the asm-to-asm case (temp file -> owning unit's `src/asm/decompiled/*.src`), use
+For the asm-to-asm case (temp file -> owning unit's `asm/decompiled/*.src`), use
 `scripts/move_data.py` instead of hand-editing:
 
 ```
@@ -60,7 +60,7 @@ move (`STATIC` gating, headers, `tests/*` fixups), which the script does not tou
 - Remove moved symbol allocations from `.SECTION B,DATA,ALIGN=4`.
 - Keep remaining groups intact and in order.
 
-### 2) To target decompiled asm owner (`src/asm/decompiled/<unit>.src` or unit asm)
+### 2) To target decompiled asm owner (`asm/decompiled/<unit>.src` or unit asm)
 
 - For symbols now owned by this file:
   - Replace `.IMPORT _symbol` with `.EXPORT _symbol` if present.

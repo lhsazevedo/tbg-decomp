@@ -1,6 +1,6 @@
 ---
 name: decompile-function
-description: Incrementally decompile one SH4 function (or block) into C with mirroring unit tests. Use when porting a function from src/asm/<addr>.src to src/<addr>.c, adding tests under tests/<unit>/, or continuing a partially-decompiled translation unit.
+description: Incrementally decompile one SH4 function (or block) into C with mirroring unit tests. Use when porting a function from asm/<addr>.src to src/<addr>.c, adding tests under tests/<unit>/, or continuing a partially-decompiled translation unit.
 --- 
 
 # Decompile a Function
@@ -17,7 +17,7 @@ Get a body into `src/<addr>.c` and run a test against it as early as possible. U
 
 ### 2. Do not read the raw asm
 
-Do not open `src/asm/decompiled/<addr>.src` to understand the function. Do not use a Ghidra tool to get the same thing instead, for example `disassemble_function`, `get_assembly_context`, `get_function_pcode`, `disassemble_bytes`, or `search_instructions` on the whole function. `decompile_function` is fine; raw disassembly, from any source, is not.
+Do not open `asm/decompiled/<addr>.src` to understand the function. Do not use a Ghidra tool to get the same thing instead, for example `disassemble_function`, `get_assembly_context`, `get_function_pcode`, `disassemble_bytes`, or `search_instructions` on the whole function. `decompile_function` is fine; raw disassembly, from any source, is not.
 
 Reading raw disassembly is slow and can cause you to repeat the same mistaken interpretation in both the C code and its tests. Use the dual-object tests instead.
 
@@ -36,12 +36,12 @@ The normal loop is:
   * Use `mcp__ghidra__decompile_function` for pseudocode.
   * See `docs/ghidra-mcp.md` for the other tools.
   * Ghidra may still use old symbol names such as `var_8c...` after the project has renamed them to names such as `var_pauseActive_8c...`. Use the project's current symbol names.
-  * Do not use a Ghidra tool for raw disassembly (`disassemble_function`, `get_assembly_context`, `get_function_pcode`, `disassemble_bytes`, `search_instructions`, etc.) as a stand-in for reading `src/asm/decompiled/<addr>.src`. Same rule, same permission requirement: see "Do not read the raw asm" below.
-* Do not use `src/asm/decompiled/<addr>.src` as an input.
+  * Do not use a Ghidra tool for raw disassembly (`disassemble_function`, `get_assembly_context`, `get_function_pcode`, `disassemble_bytes`, `search_instructions`, etc.) as a stand-in for reading `asm/decompiled/<addr>.src`. Same rule, same permission requirement: see "Do not read the raw asm" below.
+* Do not use `asm/decompiled/<addr>.src` as an input.
 
 ## Why testing is enough
 
-Each TU group in `tests.php` contains both the unit's asm object (`build/output_test/src/asm/decompiled/<unit>.obj`) and its C object (`build/output_test/src/<unit>.obj`). Every test runs against both objects.
+Each TU group in `tests.php` contains both the unit's asm object (`build/output_test/asm/decompiled/<unit>.obj`) and its C object (`build/output_test/src/<unit>.obj`). Every test runs against both objects.
 
 If the same test passes against both, the original asm and your C behave the same for that test. Use failed tests to learn the behavior instead of trying to understand everything before writing code.
 
@@ -81,7 +81,7 @@ You may leave magic numbers as-is for now. Looking up named SDK macros in `shino
 
 The original and C objects must export the same symbol so the dual-object test can target both.
 
-Use `sed` to change the export directive, label, and internal call sites in `src/asm/decompiled/<addr>.src` from:
+Use `sed` to change the export directive, label, and internal call sites in `asm/decompiled/<addr>.src` from:
 
 `_FUN_8c<addr>`
 
@@ -236,4 +236,4 @@ Add a new entry when you encounter a new non-obvious issue.
 * C macros are not visible to PHP tests. Use the raw hexadecimal value and add a comment naming the macro.
 * For loop bounds, asm often computes `base + size` directly, so the end symbol usually does not need to be pinned. Only `rellocate()` an imported bound symbol; never use it for a local bound.
 * Coverage includes padding bytes, so a fully tested unit may still report less than 100% coverage. Do not try to eliminate that difference.
-* Keep the decompiled function in `src/asm/decompiled/<addr>.src`. The matching build continues assembling the original asm until the unit's C implementation has been proven byte-matching.
+* Keep the decompiled function in `asm/decompiled/<addr>.src`. The matching build continues assembling the original asm until the unit's C implementation has been proven byte-matching.

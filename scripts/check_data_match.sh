@@ -6,7 +6,7 @@
 #
 # The set of checked units is derived: every unit built from C
 # (build/output/src/*.obj) that also has an archived decompiled-asm reference
-# (build/output_matching/src/asm/decompiled/<unit>.obj). Such a unit is expected
+# (build/output_matching/asm/decompiled/<unit>.obj). Such a unit is expected
 # to data-match, and a diff FAILS the build.
 #
 # NOT_MATCHING is the allowlist of exceptions -- units not yet data-matching,
@@ -26,9 +26,9 @@ is_allowlisted() {
   return 1
 }
 
-for c_obj in $(find build/output/src -name "*.obj" -not -path "*/asm/*" | sort); do
+for c_obj in $(find build/output/src -name "*.obj" | sort); do
   unit=$(basename "$c_obj" .obj)
-  ref_obj="build/output_matching/src/asm/decompiled/${unit}.obj"
+  ref_obj="build/output_matching/asm/decompiled/${unit}.obj"
   [ -f "$ref_obj" ] || continue   # no decompiled-asm reference to match against
 
   echo "=== $unit ==="

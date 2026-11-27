@@ -2,13 +2,11 @@
 """Check symbol names, the public/private naming split, and header coverage.
 
 Symbols are read from the built objects (not source) via `sh4objtest inspect`,
-covering three object kinds so a name is checked wherever it is defined:
+covering two object kinds so a name is checked wherever it is defined:
   - a decompiled unit's C object (build/output/src/<unit>.obj),
   - that unit's archived `.src` assembled by the matching build
-    (build/output_matching/src/asm/decompiled/<unit>.obj) -- this is where a
-    STATIC private, or a symbol SHC inlined away, still has a real label,
-  - an undecompiled raw-asm unit's object (build/output/src/asm/**/*.obj), where
-    only exported symbols are in scope (the rest are `FUN_`/local until named).
+    (build/output_matching/asm/decompiled/<unit>.obj) -- this is where a
+    STATIC private, or a symbol SHC inlined away, still has a real label.
 `inspect --format=json` `debugSymbols` gives every defined symbol and, via its
 `externalName`, whether it is exported -- i.e. public in the real program (a
 plain build keeps STATIC private; a private only shows as exported under
@@ -177,14 +175,6 @@ def inspect_imports(obj):
     return out
 
 
-def owning_unit(obj, obj_root):
-    """Returns (unit_stem, kind) for one object. kind is "c" for a unit's own
-    compiled-from-C object, or "raw_asm" for an untouched, undecompiled unit
-    (no .c counterpart at all, object lives under build/output/src/asm/)."""
-    is_raw_asm = "asm" in obj.relative_to(obj_root).parts[:-1]
-    return obj.stem, ("raw_asm" if is_raw_asm else "c")
-
-
 def inspect_bare_declarations(obj):
     """Returns the set of file-scope Var/Func names that a unit's own `.c` file
     (debugSymbols fileNumber == 0, i.e. sourceFiles[0]) declares but never
@@ -240,10 +230,7 @@ def unit_shortunit(repo_root, unit_stem):
     `.src`) and return (source_rel_path_str_or_None, shortunit_or_None,
     error_or_None). error is set when the `@unit` token is present but
     malformed."""
-    cands = sorted(p for p in (repo_root / "src").rglob(f"{unit_stem}.c")
-                   if "asm" not in p.relative_to(repo_root / "src").parts)
-    if not cands:
-        cands = sorted((repo_root / "src" / "asm").rglob(f"{unit_stem}.src"))
+    cands = sorted((repo_root / "src").rglob(f"{unit_stem}.c"))
     src = cands[0] if cands else None
     if src is None:
         return None, None, None
@@ -268,9 +255,8 @@ def check_externs(repo_root, obj_root, units):
     all_objs = sorted(obj_root.rglob("*.obj"))
     symbol_owner = {}
     for obj in all_objs:
-        stem, kind = owning_unit(obj, obj_root)
         for name, _kind in inspect_exports(str(obj)):
-            symbol_owner.setdefault(name, (stem, kind))
+            symbol_owner.setdefault(name, obj.stem)
 
     violations = []
     for unit in units:
@@ -302,7 +288,7 @@ def check_externs(repo_root, obj_root, units):
             has_extern_kw = name in extern_named
             label = f"local extern '{name}'" if has_extern_kw else f"local declaration of '{name}'"
 
-            if owner is not None and owner[0] == unit and owner[1] == "c":
+            if owner == unit:
                 # Defined later in this same .c file -- a same-object call needs
                 # no external relocation, so this isn't a cross-unit extern at
                 # all. A plain forward declaration (no 'extern') is fine and
@@ -323,13 +309,10 @@ def check_externs(repo_root, obj_root, units):
                 violations.append(f"[{unit}] {label} is unused -- remove it")
             elif owner is None:
                 violations.append(f"[{unit}] {label} -- owning unit unknown")
-            elif owner[0] == unit:
+            elif owner == unit:
                 violations.append(f"[{unit}] {label} -- move to src/{unit}.h")
-            elif owner[1] == "raw_asm":
-                violations.append(f"[{unit}] {label} -- owned by undecompiled "
-                                   f"asm unit {owner[0]}, create src/{owner[0]}.h")
             else:
-                violations.append(f"[{unit}] {label} -- move to src/{owner[0]}.h")
+                violations.append(f"[{unit}] {label} -- move to src/{owner}.h")
     return violations
 
 
@@ -375,7 +358,7 @@ def main():
     # where a unit's original disassembly symbols live (incl. STATIC privates and
     # SHC-inlined ones that never get a standalone symbol in the C object), so we
     # check symbol names here too, not just in the C object.
-    src_root = repo_root / "build" / "output_matching" / "src" / "asm" / "decompiled"
+    src_root = repo_root / "build" / "output_matching" / "asm" / "decompiled"
     objs = sorted(obj_root.rglob("*.obj")) if obj_root.is_dir() else []
     if not objs:
         sys.exit(f"No objects found under {obj_root} -- run `./build.py` first")
@@ -397,9 +380,6 @@ def main():
     # Naming rules, applied per defined symbol of every object:
     #  - decompiled C object + its archived `.src` object: full defined set (the
     #    object's own export state gives each symbol's public/private status).
-    #  - undecompiled raw-asm object (src/asm/**, no .c): only exported symbols --
-    #    original disassembly is all `FUN_`/unnamed until someone names a symbol
-    #    "by usage", and its private internal labels aren't in scope yet.
     # deduped: a symbol wrong the same way in both the .c and .src objects (e.g. a
     # private in both) reports once.
     def scan(obj, symbols):
@@ -413,17 +393,7 @@ def main():
     _progress["total"] = len(objs) + len(src_objs)
 
     for obj in objs:
-        from_raw_asm = "asm" in obj.relative_to(obj_root).parts[:-1]
-        if from_raw_asm:
-            # Undecompiled unit: its exports are the original disassembly's, mostly
-            # `FUN_`/unnamed. Enforce function names only once the unit opts in with
-            # an `@unit` tag (in its .src) -- a name given "by usage" before that is
-            # tolerated, like FUN_. Data is always checked.
-            tagged = shortunit(obj.stem) is not None
-            scan(obj, [(n, k, True) for n, k in inspect_exports(str(obj))
-                       if tagged or k != "func"])
-        else:
-            scan(obj, inspect_defined(str(obj)))
+        scan(obj, inspect_defined(str(obj)))
     for obj in src_objs:
         scan(obj, inspect_defined(str(obj)))
 
@@ -431,8 +401,7 @@ def main():
     # unit: a rename keeps the `_8c<addr>` suffix, so at any address defined in
     # both, the names must agree. Symbols present in only one object (SHC inlined a
     # static; compiler-specific data layout) are skipped -- not drift.
-    c_objs = {o.stem: o for o in objs
-              if "asm" not in o.relative_to(obj_root).parts[:-1]}
+    c_objs = {o.stem: o for o in objs}
     for src_obj in src_objs:
         c_obj = c_objs.get(src_obj.stem)
         if c_obj is None:

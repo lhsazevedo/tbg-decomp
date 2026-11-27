@@ -94,9 +94,8 @@ def object_imports(path):
 def main():
     fail = 0
     checked = 0
-    c_objs = {p.stem: str(p) for p in sorted(Path("build/output/src").rglob("*.obj"))
-              if "asm" not in p.parts}
-    for src in sorted(os.listdir("src/asm/decompiled")):
+    c_objs = {p.stem: str(p) for p in sorted(Path("build/output/src").rglob("*.obj"))}
+    for src in sorted(os.listdir("asm/decompiled")):
         if not src.endswith(".src"):
             continue
         unit = src[:-4]
@@ -104,7 +103,7 @@ def main():
         if obj is None:
             continue
         checked += 1
-        archive = archive_imports(os.path.join("src/asm/decompiled", src))
+        archive = archive_imports(os.path.join("asm/decompiled", src))
         c = object_imports(obj)
         allowed = NOT_CHECKED.get(unit, set())
         only_a, only_c = archive - c - allowed, c - archive - allowed

@@ -33,11 +33,11 @@ A matching build (`./build.py matching`) prints `Yay! Build matches :)`; a non-m
 src/
   <addr>_name.c              # Decompiled C unit
   <addr>_name.h              # Public interface for that unit
-  asm/<addr>.src             # Original assembly. All game code is decompiled;
-                             # what is left is section data.
-  asm/decompiled/<addr>.src  # Original assembly, decompiled (used for archival and unit tests)
   includes.h                 # Shared macros (STATIC, NM_STATIC, TWO_PI)
   serial_debug.h             # LOG_* serial debug logging macros
+asm/
+  decompiled/<addr>.src      # Original assembly, decompiled (used for archival and unit tests)
+  matched/<addr>.src         # Original assembly of units now matched from C (archival)
 tests/
   <unit>/<addr>_name.php     # One PHP test file per function
   AGENTS.md                  # ← DSL reference and test-writing guide
@@ -77,14 +77,10 @@ PascalCase ShortUnit prefix, private starts lowercase. A `STATIC` function must 
 The `8c<addr>` suffix is always the full address, never shortened. Names are checked
 by `scripts/check_naming.py` (CI-blocking via `scripts/lint.sh`), which inspects the
 built objects' symbols directly (see that script's docstring) rather than grepping
-source. It reads each symbol from the C object, its archived `.src` (matching build),
-and undecompiled `src/asm/*.src` objects -- so a name is checked wherever it is
-defined, public or private -- and reads each unit's ShortUnit from its `@unit` tag.
+source. It reads each symbol from the C object and its archived `.src` (matching
+build) -- so a name is checked wherever it is defined, public or private -- and reads each unit's ShortUnit from its `@unit` tag.
 It also cross-checks that a decompiled unit's `.c` and `.src` agree on the name at
-every shared address. A decompiled (`.c`) unit is always strict; an undecompiled
-raw-asm (`src/asm/*.src`) unit's function names are enforced only once it declares an
-`@unit` tag (a name given "by usage" beforehand is tolerated, like `FUN_`), so such
-units can be named incrementally. Two kinds of names are exempt from the address suffix:
+every shared address. Two kinds of names are exempt from the address suffix:
 
 - **SDK-mirrored functions**: a small, explicit allowlist in `check_naming.py` for
   functions whose name must match an official SDK header verbatim (e.g. `BupInit`,
@@ -124,8 +120,8 @@ Sections in order, each with a banner like the one below; omit empty sections:
 
 - `STATIC` macro (from `includes.h`): expands to `static` in production, empty in unit tests so test harness can access the symbol.
 - Private globals in asm: export only under `.AIFDEF UNIT_TESTING` / `.AENDI`.
-- Each unit has two object files, built into a tree mirroring `src/`:
-  `<out>/src/asm/decompiled/<addr>.obj` (asm) and `<out>/src/<addr>.obj` (C).
+- Each unit has two object files, built into a tree mirroring the repo root:
+  `<out>/asm/decompiled/<addr>.obj` (asm) and `<out>/src/<addr>.obj` (C).
 - **ASCII only** in `src/` and `tests/` files — they are Shift-JIS encoded; non-ASCII characters (including Unicode arrows `→`, smart quotes, etc.) will corrupt the file. Use plain ASCII alternatives (e.g. `->` instead of `→`). Plain `grep` treats these files as binary and skips them; use `grep -a` to search them.
 - **No local `extern` declarations in `.c` files.** Every external symbol must come
   from an `#include`d header: the owning unit's header if it already has one, or a
@@ -146,7 +142,7 @@ Sections in order, each with a banner like the one below; omit empty sections:
 Initial setup, before decompiling any function (`git mv` the asm, not `mv` --
 the tests dir can be plain `mkdir` since it starts empty):
 
-1. `git mv src/asm/<addr>.src src/asm/decompiled/<addr>.src` (rename to
+1. `git mv asm/<addr>.src asm/decompiled/<addr>.src` (rename to
    `<addr>_name.src` once a name is chosen; ok to leave hex-only if not yet).
 2. Create `src/<addr>.c` — can start as just `#include <shinobi.h>`, no
    functions yet.
@@ -155,7 +151,7 @@ the tests dir can be plain `mkdir` since it starts empty):
    function).
 4. Add `<addr>` to `UNITS` in `build.py`, in link order. The regular build
    compiles `src/<addr>.c`; the matching build keeps using the archived
-   `src/asm/decompiled/<addr>.src` while it exists.
+   `asm/decompiled/<addr>.src` while it exists.
 
 Step 4 intentionally breaks `./build.py` (full non-matching build) until every
 function in the unit is decompiled — other units still import the

@@ -8,7 +8,7 @@ minimal stdlib-only unittest module -- run directly, not part of any suite:
 
 The live-.SDATA byte layout asserted here (test_live_sdata_matches_assembled_bytes)
 was verified against the real assembler: `.SDATA "common_parts.dat"` from
-src/asm/decompiled/015ab8_title.src was assembled with asmsh.exe and inspected
+asm/decompiled/015ab8_title.src was assembled with asmsh.exe and inspected
 with `sh4objtest inspect -x`, which showed the literal ASCII bytes of the
 string with NO implicit terminator -- section C offset 0x0..0x11 is exactly
 "common_parts.dat" (17 bytes), followed by the file's own `.DATA.B H'00` /
@@ -30,7 +30,7 @@ def write_src(text):
 
 class LiveSdataTest(unittest.TestCase):
     def test_live_sdata_matches_assembled_bytes(self):
-        # Mirrors src/asm/decompiled/015ab8_title.src's
+        # Mirrors asm/decompiled/015ab8_title.src's
         # _const_8c035fb8 / _const_8c035fcc pair.
         path = write_src(
             "          .SECTION    C, DATA, ALIGN=4\n"
@@ -63,7 +63,7 @@ class LiveSdataTest(unittest.TestCase):
         self.assertEqual(second_bytes, list(b"common.dat") + [0, 0])
 
     def test_live_sdata_with_trailing_comment(self):
-        # e.g. src/asm/decompiled/0129cc_game.src: `.SDATA "..." ; H'8c033364`
+        # e.g. asm/decompiled/0129cc_game.src: `.SDATA "..." ; H'8c033364`
         path = write_src(
             "          .SECTION    D, DATA, ALIGN=4\n"
             "_init_8c033364:\n"

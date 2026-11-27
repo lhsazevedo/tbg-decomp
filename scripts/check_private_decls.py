@@ -20,7 +20,7 @@ The plain build's call graph is necessarily incomplete mid-project: a symbol
 whose only C-side caller lives in a not-yet-decompiled function looks private
 there even though the shipped game calls it cross-unit. So a symbol is also
 considered referenced if some OTHER unit's archived original `.src`
-(build/output_matching/src/asm/decompiled/*.obj -- same source check_naming.py
+(build/output_matching/asm/decompiled/*.obj -- same source check_naming.py
 trusts for original symbol names) still holds a live `.IMPORT` of it; that
 `.IMPORT` is ground truth that the real game links it across units, whether or
 not our decompilation has reached the call site yet.
@@ -127,13 +127,6 @@ def inspect(obj):
     return json.loads(txt[brace:])
 
 
-def owning_kind(obj, obj_root):
-    """"c" for a unit's own compiled-from-C object, "raw_asm" for an
-    undecompiled unit assembled straight from disassembly."""
-    is_raw_asm = "asm" in obj.relative_to(obj_root).parts[:-1]
-    return "raw_asm" if is_raw_asm else "c"
-
-
 def header_declares(header_text, name, kind):
     """A function is declared by a prototype `... name(`; data by a bare
     word-boundary match on a non-comment line (mirrors check_naming.py). Both
@@ -157,17 +150,16 @@ def main():
     if not objs:
         sys.exit(f"No objects found under {obj_root} -- run `./build.py` first")
 
-    # owner[symbol] = (obj_id, owning_kind, symbol_kind); importers[symbol] = {obj_id}
+    # owner[symbol] = (obj_id, symbol_kind); importers[symbol] = {obj_id}
     owner = {}
     importers = {}
     for obj in objs:
         obj_id = str(obj.relative_to(obj_root))
-        okind = owning_kind(obj, obj_root)
         doc = inspect(str(obj))
         for sec in doc.get("sections", []):
             skind = "func" if sec.get("contents") == "code" else "data"
             for e in sec.get("exports", []):
-                owner.setdefault(e["name"].lstrip("_"), (obj_id, okind, skind))
+                owner.setdefault(e["name"].lstrip("_"), (obj_id, skind))
             for r in sec.get("externalRelocations", []):
                 importers.setdefault(r["name"].lstrip("_"), set()).add(obj_id)
 
@@ -178,7 +170,7 @@ def main():
     # a live one there as evidence the symbol is public. `.IMPORT` syntax can
     # only name a symbol the importing unit does NOT itself define, so these
     # entries are inherently cross-unit -- no self-reference to guard against.
-    archived_root = repo_root / "build" / "output_matching" / "src" / "asm" / "decompiled"
+    archived_root = repo_root / "build" / "output_matching" / "asm" / "decompiled"
     for obj in sorted(archived_root.glob("*.obj")) if archived_root.is_dir() else []:
         importer_id = f"archived:{obj.stem}"
         doc = inspect(str(obj))
@@ -189,8 +181,8 @@ def main():
     headers = {p: p.read_text(encoding="shift_jis") for p in sorted((repo_root / "src").rglob("*.h"))}
 
     violations = []
-    for sym, (obj_id, okind, skind) in sorted(owner.items()):
-        if okind != "c" or sym in EXEMPT:
+    for sym, (obj_id, skind) in sorted(owner.items()):
+        if sym in EXEMPT:
             continue
         if importers.get(sym, set()) - {obj_id}:
             continue  # referenced elsewhere -> public

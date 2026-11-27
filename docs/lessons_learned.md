@@ -246,7 +246,7 @@ section symbol `P`) do not -- a clean filter.
 
 `check_naming.py` cross-checks a decompiled unit's `.c` object against its
 **matching** object (`build/output_matching/.../<unit>.obj`), which is assembled
-from the archived `src/asm/decompiled/<unit>.src`. A `./scripts/run_tests.py -c`
+from the archived `asm/decompiled/<unit>.src`. A `./scripts/run_tests.py -c`
 run only refreshes `build/output_test/` objects, so after `sed`-renaming a symbol
 in the `.src` the matching object stays stale and the check reports
 `symbol at <addr> differs: .c has '<New>', .src has 'FUN_<addr>' -- rename both`
@@ -298,7 +298,7 @@ all inside one struct's extent, are the tell -- they are just
 
 A `STATIC const` array already sitting in the C file (message box text, etc.)
 compiles and links fine even when the matching label in
-`src/asm/decompiled/<addr>.src` isn't `.EXPORT`ed -- nothing needs it *until*
+`asm/decompiled/<addr>.src` isn't `.EXPORT`ed -- nothing needs it *until*
 a test's `addressOf('_const_...')` tries to resolve it against the asm object.
 Without the export, `addressOf()` can't find the real symbol there and falls
 back to an auto-allocated placeholder address, which happens to coincide
@@ -642,7 +642,7 @@ old `FUN_` names; the non-matching build tolerates this until the matching
 build's link fails on them.
 
 Two things make this hard to read. A stale object from before a file rename
-(e.g. `build/output_matching/src/asm/<old>.obj`) keeps getting linked and
+(e.g. `build/output_matching/asm/<old>.obj`) keeps getting linked and
 reports misleading undefined-symbol names. And the failure surfaces only at final link, long after the rename.
 
 Sweep with `command grep -ran '<old_name>' src/ tests/` across the entire tree

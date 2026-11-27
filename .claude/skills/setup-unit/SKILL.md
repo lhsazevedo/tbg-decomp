@@ -1,11 +1,11 @@
 ---
 name: setup-unit
-description: Scaffold a new translation unit before decompiling any of its functions -- move the raw asm under decompiled/, create the empty C file and test dir, and wire it into build.py and tests.php. Use when starting on a fresh src/asm/<addr>.src, before the decompile-function skill.
+description: Scaffold a new translation unit before decompiling any of its functions -- move the raw asm under decompiled/, create the empty C file and test dir, and wire it into build.py and tests.php. Use when starting on a fresh asm/<addr>.src, before the decompile-function skill.
 ---
 
 # Set Up a New Unit
 
-One-time scaffolding for a `src/asm/<addr>.src` you are about to start decompiling.
+One-time scaffolding for a `asm/<addr>.src` you are about to start decompiling.
 This precedes the [decompile-function](../decompile-function/SKILL.md) skill: it makes
 the unit build from C (non-matching) and from the archived asm (matching), and gives
 tests somewhere to live. No functions are ported here.
@@ -20,7 +20,7 @@ Given `<addr>` (e.g. `018644`):
 1. **Move the asm** into the decompiled archive (use `git mv`, the matching build
    reads it from here):
    ```bash
-   git mv src/asm/<addr>.src src/asm/decompiled/<addr>.src
+   git mv asm/<addr>.src asm/decompiled/<addr>.src
    ```
 
 2. **Create `src/<addr>.c`** -- just the include, no functions yet:
@@ -44,7 +44,7 @@ Given `<addr>` (e.g. `018644`):
        "tests" => [
        ],
        "objects" => [
-           "build/output_test/src/asm/decompiled/<addr>.obj",
+           "build/output_test/asm/decompiled/<addr>.obj",
            "build/output_test/src/<addr>.obj",
        ]
    ],
@@ -55,7 +55,7 @@ Given `<addr>` (e.g. `018644`):
    assert against, and doing it up front avoids porting them piecemeal later.
    `scripts/dump_src_data.py` does this mechanically -- never hand-retype the tables:
    ```bash
-   scripts/dump_src_data.py src/asm/decompiled/<addr>.src > /tmp/<addr>_data.c
+   scripts/dump_src_data.py asm/decompiled/<addr>.src > /tmp/<addr>_data.c
    ```
    Paste its output into `src/<addr>.c`'s **Initialized Globals** section (see the C
    Source File Structure banners in AGENTS.md). It emits untyped `STATIC Uint8[]` /
@@ -76,7 +76,7 @@ Given `<addr>` (e.g. `018644`):
 Confirm the ported data is byte-identical to the asm's:
 
 ```bash
-scripts/dcdiff.py build/output_matching/src/asm/decompiled/<addr>.obj build/output/src/<addr>.obj
+scripts/dcdiff.py build/output_matching/asm/decompiled/<addr>.obj build/output/src/<addr>.obj
 ```
 
 Sections C/D/B must match (P is code and is expected to differ). `scripts/check_data_match.sh`

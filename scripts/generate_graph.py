@@ -15,7 +15,7 @@ Outputs:
 
 Node ids mirror the object layout:
   build/output/src/<stem>.obj      (C-decompiled units) -> c_<stem>
-  build/output/src/asm/<stem>.obj  (still-asm units)    -> asm_<stem>
+  build/output/asm/<stem>.obj      (still-asm units)    -> asm_<stem>
 """
 
 import argparse
@@ -28,7 +28,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 C_OBJ_DIR = REPO_ROOT / "build" / "output" / "src"
-ASM_OBJ_DIR = C_OBJ_DIR / "asm"
+ASM_OBJ_DIR = REPO_ROOT / "build" / "output" / "asm"
 OUT_DIR = REPO_ROOT / "build" / "inspect_graph"
 TEMPLATE = REPO_ROOT / "scripts" / "graph-template.html"
 
@@ -40,8 +40,6 @@ def node_id(obj_type, stem):
 def discover_objects():
     """Yield (node_id, type, Path) for every built object."""
     for obj in sorted(C_OBJ_DIR.rglob("*.obj")):
-        if ASM_OBJ_DIR in obj.parents:
-            continue
         yield node_id("c", obj.stem), "c", obj
     for obj in sorted(ASM_OBJ_DIR.glob("*.obj")):
         yield node_id("asm", obj.stem), "asm", obj

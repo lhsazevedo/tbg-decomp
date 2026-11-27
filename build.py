@@ -103,7 +103,7 @@ UNITS = [
 # Not in the original game
 EXTRA_UNITS = {"scif", "serial_debug"}
 
-DECOMPILED_ASM_DIR = Path("src/asm/decompiled")
+DECOMPILED_ASM_DIR = Path("asm/decompiled")
 ORIGINAL_SHA1 = "a6df9e0de39b2d11e9339aef915d20e35763ec81"
 ASMSH_FLAGS = ["-debug", "-cpu=sh4", "-endian=little", "-sjis"]
 
