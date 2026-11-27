@@ -271,14 +271,19 @@ def output_dir(name, version):
     return BUILD / (name if version == "orig" else f"{name}_{version}")
 
 
-def version_define(args):
-    return f"VERSION={VERSIONS[args.version][0]}"
+def version_define(version):
+    return f"VERSION={VERSIONS[version][0]}"
+
+
+def matching_defines(version):
+    """Also read by the matching study's tools."""
+    return ["__SHC__", "MATCHING", version_define(version)]
 
 
 def build_regular(sdk, args):
     out = output_dir("output", args.version)
     fresh(out)
-    defines = ["__SHC__", version_define(args)]
+    defines = ["__SHC__", version_define(args.version)]
     if args.serial_debug:
         defines.append("SERIAL_DEBUG")
     if args.debug_menu:
@@ -303,7 +308,7 @@ def build_regular(sdk, args):
 def build_matching(sdk, args):
     out = output_dir("output_matching", args.version)
     fresh(out)
-    defines = ["__SHC__", "MATCHING", version_define(args)]
+    defines = matching_defines(args.version)
     objs = []
     for unit in UNITS:
         if unit in EXTRA_UNITS:
