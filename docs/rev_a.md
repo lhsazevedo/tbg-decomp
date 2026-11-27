@@ -121,6 +121,25 @@ against the Rev A SHA-1). C sees `VERSION` (`VERSION_ORIG`, `VERSION_REVA` in
 units. `scripts/check_data_match.sh reva` checks the Rev A objects. The unit
 tests cover the original only.
 
+## Reference asm
+
+`asm/reva/<unit>.src` holds Rev A's assembly of each unit whose code differs,
+the matching reference for Rev A (the original's is `asm/matched/`). It is
+generated, never edited:
+
+```sh
+./build.py matching    # the original: names and original addresses
+scripts/export_asm.py --version reva path/to/1ST_READ.BIN
+```
+
+The script finds every object of the original build in the Rev A binary (the
+changed units are the ones it cannot find), maps function starts through an
+instruction alignment, disassembles the changed units with our names and
+checks that each assembles back to Rev A's bytes, relocations resolved. Re-run
+it after a rename. Run on the original binary
+(`--version orig -o DIR UNIT...`) it reproduces `asm/matched/` (same bytes
+and relocation symbols), which is how it was checked.
+
 ## Matching status (start list for the Rev A matching wave)
 
 As of `9b629a3d`: `./build.py matching` matches, `./build.py matching

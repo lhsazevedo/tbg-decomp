@@ -41,6 +41,7 @@ src/
 asm/
   decompiled/<addr>.src      # Original assembly, decompiled (used for archival and unit tests)
   matched/<addr>.src         # Original assembly of units now matched from C (archival)
+  reva/<addr>_name.src       # Rev A's assembly of the units it changed (generated; see docs/rev_a.md)
 tests/
   <unit>/<addr>_name.php     # One PHP test file per function
   AGENTS.md                  # ← DSL reference and test-writing guide
