@@ -7,21 +7,21 @@ Dreamcast / SH4 / 1ST_READ.BIN
 
 BUILD
 
-  ./build.py              the game
-  ./build.py matching     checked against the original binary
+  ./build.py              build the binary
+  ./build.py matching     build and checks the hash
   ./scripts/run_tests.py  the tests
 
   --lang en               English text
   --serial-debug          logs over the serial port
   --debug-menu            boots into the unused debug menu
 
-  Setup is in docs/setup.md. The SDK: Google is your friend.
+  Setup is in docs/setup.md.
 
 NOTES
 
-  Tests run on https://github.com/lhsazevedo/sh4objtest
+  Tests use https://github.com/lhsazevedo/sh4objtest
 
-  A few spots hold dead code whose content is a guess. They are marked.
+  A few spots hold guessed dead code, they're marked.
 
   docs/gameplay.md         what the code implements
   docs/lessons_learned.md  toolchain and asm quirks
