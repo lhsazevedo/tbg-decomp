@@ -160,7 +160,7 @@ symbol (scratch diff), not yet confirmed by a full Rev A match.
 | `RouteInstallLoad` | 8C0144F4 | matches | `var_routeModelIndexes = NULL; var_viewParams = NULL;` first, in that order |
 | `segmentReloadTask` | 8C01455C | matches | no source change |
 | `UnusedLoadInstall` | 8C014940 | matches | same two stores as `RouteInstallLoad` |
-| `FileSelectIsSaveValid` | 8C018824 | C written, differs | logic right; the constant 1 and the 30/`rec` pair swap r5/r6. Tried: else-if, nested if, operand swaps, `<= 0`, `>= 31`, `rec` init forms; none gives the reference allocation |
+| `FileSelectIsSaveValid` | 8C018824 | matches | `< 1` returns 0, then `if (days > 30) days = 30;`; the course loop is indexed (`courses_0x44[i]`, matches the original too): the pointer walk ranked 1 above `rec` |
 | `SystemMenuWriteToVmu` | 8C01B290 | matches | the four run-report copies inside `if (var_gameMode == 0)`; `ProfileFileUpdateUnlocks` stays unconditional |
 | `HudInstall` | 8C0201BC | matches | `var_hudMark.displayTimer_0x08 = 0;` after `laneLatch_0x38` |
 | `BusInputUpdate` | 8C0246EA | matches | `(lane & 1) != 0 \|\| lane != X` at all four mirror tests |
