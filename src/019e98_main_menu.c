@@ -94,13 +94,11 @@ STATIC void mainMenuTask_8c019e98(Task *task) {
                 }
             } else if (var_peripherals_8c1ba35c.press & PDD_DGT_TA) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0, 0);
+                /* Guess, to revisit: the original keeps a 2 live across the
+                 * sound call for a store that is gone. */
+                var_menuState_8c1bc7a8.state_0x18 = MAIN_MENU_STATE_IDLE;
                 var_menuState_8c1bc7a8.state_0x18 = MAIN_MENU_STATE_SELECTED;
                 RenderStartFadeOut_8c022b60(10);
-                /* The original has dead code here that uses the constant 2
-                 * (it still shapes the code); this statement is a guess. */
-                if (0) {
-                    var_menuState_8c1bc7a8.selected_0x38 = 2;
-                }
             }
             break;
         }
