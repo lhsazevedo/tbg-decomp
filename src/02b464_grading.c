@@ -511,7 +511,7 @@ STATIC void gradeSignals_8c02b8b8(void) {
  * road flags marks a lane change as illegal; the straddle threshold depends
  * on the road's turn-direction bits. */
 STATIC void gradeLaneUse_8c02b986(void) {
-    int n; /* straddle side (1 or 2), then the frame limit */
+    int n; /* straddle side (1 or 2; Rev A 0x40000000 or 0x80000000), then the frame limit */
 
     if (var_headingVsRoad_8c22868c != 0 && var_offCourseBits_8c228680 != 0) {
         if (var_runState_8c2285c4.wrongLaneCount_0x2c == 0) {
@@ -531,6 +531,58 @@ STATIC void gradeLaneUse_8c02b986(void) {
         adjustPoints_8c02b464(0x12, -10); /* -> INSTR_ILLEGAL_LANE_CHANGE */
         armCooldowns_8c02b578(4);
     } else if (var_driveMode_8c1bb8c8 == 0) {
+#if VERSION >= VERSION_REVA
+        if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) != 0
+            && (var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 & 0xf000000) != 0
+            && (var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & 0xf000000) != 0
+            && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0x40000) == 0
+            && (var_busState_8c1bb9d0.junctionBRoadFlags_0x368 & 0x40000) == 0) {
+            if (var_laneA_8c228674 == var_laneB_8c228678) {
+                if (var_laneA_8c228674 < var_laneC_8c22867c) {
+                    n = 0x40000000;
+                } else if (var_laneA_8c228674 > var_laneC_8c22867c) {
+                    n = 0x80000000;
+                } else {
+                    n = 0;
+                }
+            } else if ((int)(var_prevLane_8c228684 & 0xf0000000) > (int)(var_laneA_8c228674 & 0xf0000000)) {
+                n = 0x40000000;
+            } else {
+                n = 0x80000000;
+            }
+            if (n != 0) {
+                if (var_runState_8c2285c4.straddleCount_0x48 == 0) {
+                    if ((n == 0x40000000 && var_busState_8c1bb9d0.base.signalSide_0x25c == 1)
+                        || (n == 0x80000000 && var_busState_8c1bb9d0.base.signalSide_0x25c == 2)) {
+                        n = 270;
+                    } else {
+                        n = 180;
+                    }
+                } else {
+                    n = 120;
+                }
+                if (var_runState_8c2285c4.straddleFrames_0x44 > n) {
+                    var_runState_8c2285c4.straddleFrames_0x44 = 0;
+                    if (var_runState_8c2285c4.straddleCount_0x48 == 0) {
+                        adjustPoints_8c02b464(0xd, -10); /* -> INSTR_LANE_STRADDLE */
+                    } else {
+                        adjustPoints_8c02b464(0xe, -20); /* -> INSTR_LANE_STRADDLE */
+                    }
+                    var_runState_8c2285c4.straddleCount_0x48++;
+                }
+                if (var_frameSpeed_8c22866c != 0.0f) {
+                    var_runState_8c2285c4.straddleFrames_0x44++;
+                }
+            } else {
+                var_runState_8c2285c4.straddleFrames_0x44 = 0;
+                var_runState_8c2285c4.straddleCount_0x48 = 0;
+            }
+        } else {
+            var_runState_8c2285c4.straddleFrames_0x44 = 0;
+            var_runState_8c2285c4.straddleCount_0x48 = 0;
+        }
+    }
+#else
         if ((var_laneA_8c228674 != var_laneC_8c22867c && (n = (var_laneA_8c228674 < var_laneC_8c22867c) + 1))
             || (var_laneB_8c228678 != var_laneC_8c22867c && (n = (var_laneB_8c228678 < var_laneC_8c22867c) + 1))) {
             if (var_runState_8c2285c4.straddleCount_0x48 == 0) {
@@ -561,6 +613,7 @@ STATIC void gradeLaneUse_8c02b986(void) {
     if (var_frameSpeed_8c22866c != 0.0f) {
         var_runState_8c2285c4.straddleFrames_0x44++;
     }
+#endif
 }
 
 /* Blocking an intersection, speeding, and changing lanes or turning at a
