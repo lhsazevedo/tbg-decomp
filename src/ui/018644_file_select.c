@@ -15,7 +15,7 @@
 #include "01b19c_system_menu.h"
 #include "022464_render.h"
 #include "1ba1c8_globals.h"
-#include "includes.h" /* STATIC, VERSION */
+#include "includes.h" /* STATIC */
 #include "serial_debug.h"
 #include "strings.h"
 
@@ -182,7 +182,7 @@ int FileSelectIsSaveValid_8c018804(PlayerProgress *save)
 {
     int i;
 
-#if VERSION >= VERSION_REVA
+#if CHANGE_SAVE_DAYS_CLAMP
     if (save->days_0x00 < 1) {
         return 0;
     }

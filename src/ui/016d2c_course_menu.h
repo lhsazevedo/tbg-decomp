@@ -93,7 +93,7 @@ enum {
     // --- Free Run Mode ---
     INSTR_FREE_RUN_INTRO_2       = 64,
     INSTR_FREE_RUN_CHOOSE_COURSE = 65,
-#if VERSION >= VERSION_REVA
+#if CHANGE_TRIAL_VERSION_DIALOG
     INSTR_TRIAL_VERSION          = 66, // never raised
 #endif
 

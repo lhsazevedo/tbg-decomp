@@ -226,7 +226,7 @@ void StopSetup_8c02caba(void)
 
     /* Original bug: segments is left at the terminator, so the type-3 check
      * below reads past the end of the table. Fixed in Rev A. */
-#if VERSION >= VERSION_REVA
+#if FIX_STOP_SETUP_SEGMENT_REREAD
     segments = var_currentCourseConfig_8c18ad18->segments_0x08;
 #endif
     if (extraStopCount > 0) {

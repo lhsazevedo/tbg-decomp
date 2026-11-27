@@ -18,7 +18,7 @@
 #include "015ab8_title.h"
 #include "01614c_replay_menu.h"
 #include "0100bc_sound.h"
-#include "includes.h" /* STATIC, VERSION */
+#include "includes.h" /* STATIC */
 #include "serial_debug.h"
 #include "strings.h"
 
@@ -117,7 +117,7 @@ void SystemMenuWriteToVmu_8c01b26c(void)
 {
     int size;
 
-#if VERSION >= VERSION_REVA
+#if FIX_VMU_RUN_REPORT_GAME_MODE
     if (var_gameMode_8c1bb8fc == 0) {
         var_progress_8c1ba1cc.runReportPending_0xd8 = var_runReportPending_8c1bb8b8;
         var_progress_8c1ba1cc.runWasPractice_0xdc = var_runWasPractice_8c1bb8bc;

@@ -7,7 +7,7 @@
 #include "014934_unused_load.h"
 #include "011120_asset_queues.h"
 #include "1ba1c8_globals.h"
-#include "includes.h" /* VERSION */
+#include "includes.h" /* flags */
 
 /* ====================
  * Functions
@@ -19,7 +19,7 @@ void UnusedLoadInstall_8c014934()
     RouteLoadTask *task;
     void *state;
 
-#if VERSION >= VERSION_REVA
+#if FIX_ROUTE_LOAD_STALE_POINTERS
     var_routeModelIndexes_8c18adb0 = NULL;
     var_viewParams_8c18ad28 = NULL;
 #endif

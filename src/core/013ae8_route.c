@@ -19,7 +19,7 @@
 #include "04ce10_line_nodes.h"
 #include "024b4c_bus_camera.h"
 #include "1ba1c8_globals.h"
-#include "includes.h" /* STATIC, VERSION */
+#include "includes.h" /* STATIC */
 #include "serial_debug.h"
 
 /* ====================
@@ -537,7 +537,7 @@ void RouteInstallLoad_8c0144fc(void)
 
     LOG_DEBUG(("[ROUTE] installing routeLoadTask_8c014338\n"))
 
-#if VERSION >= VERSION_REVA
+#if FIX_ROUTE_LOAD_STALE_POINTERS
     var_routeModelIndexes_8c18adb0 = NULL;
     var_viewParams_8c18ad28 = NULL;
 #endif
