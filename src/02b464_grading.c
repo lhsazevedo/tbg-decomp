@@ -1136,7 +1136,13 @@ STATIC void enterDriveEnd_8c02c738(void) {
 
 /* Fade-complete callback for a non-practice run that ran out of points. */
 STATIC void onFadeRunFailed_8c02c76a(void) {
+#if VERSION >= VERSION_REVA
+    if (var_gameMode_8c1bb8fc == 0) {
+        var_progress_8c1ba1cc.days_0x00++;
+    }
+#else
     var_progress_8c1ba1cc.days_0x00++;
+#endif
     var_runSucceeded_8c1bb8dc = 0;
     var_runReportPending_8c1bb8b8 = 1;
     var_runWasPractice_8c1bb8bc = 0;
