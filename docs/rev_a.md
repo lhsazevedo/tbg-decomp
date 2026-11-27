@@ -45,13 +45,15 @@ course_menu below).
 | `SystemMenuWriteToVmu` | Run report / unlock update only when `var_gameMode == 0` |
 | `drawMirror` | Extra branch for `var_timeOfDay == 2`: `njCnkSetSimpleLightIntensity` / `njCnkSetSimpleLightColor` before drawing |
 | `HudSpawnTask` | Also initializes `var_hudMark_8c2264a8+0x8` |
-| `BusInputUpdate` | +0x1c bytes; drops a `njMultiMatrix` call, reads `var_cameraHeightDelta_8c227de8` |
+| `BusInputUpdate` | The four turn-signal mirror tests also show the mirror when `lane_0x6c & 1` (an odd lane) |
 | `gradeLaneUse` | Substantially reworked (+0x40 bytes, different `var_busState` fields and thresholds) |
 | `GameInit` | No longer touches `var_8c226434` / `var_8c226438` |
-| `BusDrawPlaceEntity`, `StopUpdateArrival`, `gradeIntersection`, `enterDriveEnd`, `segmentReloadTask` | Smaller logic changes, not yet characterized |
+| `GameStartSelectedCourse` | Non-normal play modes also reset `var_startStopIndex_8c228704` to 0 |
+| `FileSelectIsSaveValid` | A day count above 30 is clamped to 30 instead of failing validation |
+| `BusDrawPlaceEntity`, `StopUpdateArrival`, `StopSetup`, `gradeIntersection` | Not yet characterized (see the matching start list) |
 
-`GameStartSelectedCourse` and `StopSetup` differ only in register allocation and
-scheduling as far as the diff shows; not verified line by line.
+`segmentReloadTask` has no source change: its case blocks move only because
+`RouteInstallLoad`'s pool entries share its literal pool.
 
 ## Data changes
 
@@ -109,6 +111,45 @@ Game code ends at 8C02FC3C (original 8C02FB50). C grows by 0x7C in
 
 `tbg_reva_ram.bin` (the Ghidra dump) matches `1ST_READ.BIN` loaded at
 8C010000, apart from data written at run time.
+
+## Building
+
+`./build.py [regular|matching] --version reva` builds Rev A (outputs in
+`build/output_reva`, `build/output_matching_reva`; the matching build compares
+against the Rev A SHA-1). C sees `VERSION` (`VERSION_ORIG`, `VERSION_REVA` in
+`includes.h`); differences are `#if VERSION >= VERSION_REVA` blocks in the
+units. `scripts/check_data_match.sh reva` checks the Rev A objects. The unit
+tests cover the original only.
+
+## Matching status (start list for the Rev A matching wave)
+
+As of `9b629a3d`: `./build.py matching` matches, `./build.py matching
+--version reva` does not (layout: the course_menu data is not ported, and the
+units below still differ). Function addresses are Rev A; those marked ~ are
+our names carried over by instruction alignment and may be off by a few
+bytes. "Matches" means the unit's code equals Rev A with pointers compared by
+symbol (scratch diff), not yet confirmed by a full Rev A match.
+
+| Function / data | Rev A | Status | Notes |
+|---|---|---|---|
+| `GameStartSelectedCourse` | 8C01328C | matches | else arm wraps the demo if/else and stores `var_startStopIndex = 0` first |
+| `GameInit` | 8C0134F0~ | matches | `var_8c226434/438` stores under `#if VERSION < VERSION_REVA` |
+| `RouteInstallLoad` | 8C0144F4 | matches | `var_routeModelIndexes = NULL; var_viewParams = NULL;` first, in that order |
+| `segmentReloadTask` | 8C01455C | matches | no source change |
+| `UnusedLoadInstall` | 8C014940 | matches | same two stores as `RouteInstallLoad` |
+| `FileSelectIsSaveValid` | 8C018824 | C written, differs | logic right; the constant 1 and the 30/`rec` pair swap r5/r6. Tried: else-if, nested if, operand swaps, `<= 0`, `>= 31`, `rec` init forms; none gives the reference allocation |
+| `SystemMenuWriteToVmu` | 8C01B290 | matches | the four run-report copies inside `if (var_gameMode == 0)`; `ProfileFileUpdateUnlocks` stays unconditional |
+| `HudInstall` | 8C0201BC | matches | `var_hudMark.displayTimer_0x08 = 0;` after `laneLatch_0x38` |
+| `BusInputUpdate` | 8C0246EA | matches | `(lane & 1) != 0 \|\| lane != X` at all four mirror tests |
+| `drawMirror` | 8C027C00 | not started | Rev A: when `lod != 0` and `var_timeOfDay == 2`, sets the simple light (intensity 0xc4, color 0xcc) and draws the large model with `njCnkSimpleDrawObject`, else the easy-light path; `njSetTexture` held in r13, r12 saved |
+| `BusDrawPlaceEntity`, `BusDrawFadeLights` | 8C027D04~, 8C0280E0~ | not started | differ in the scratch diff; FadeLights may only be a knock-on of the drawMirror growth |
+| `gradeLaneUse` | 8C02BA1C~ | not started | reworked: other `var_busState` fields and thresholds |
+| `gradeIntersection`, `gradeFrame`, `runPhaseTask`, `onFadeRunFailed` | 8C02BBF2~ .. 8C02C836~ | not started | differ in the scratch diff; which are real changes and which are knock-ons is unknown |
+| `StopSetup`, `StopUpdateArrival`, `drawStopMarker` | 8C02CB8E~, 8C02CEFC~, 8C02CEB0~ | not started | the unit differs from its first byte (8C02C958) |
+| course_menu C | 8C037F24 (+0x7C) | not started | two trial-version lines inserted after the "choose a course" line |
+| course_menu D | 8C044D68 (+0x24) | not started | a new sequence `{ MSG_SEQ_STORY_INTRO_01, 1 }, { trial 1, 0 }, { trial 2, 0 }, { "", 0 }` after `init_seqFreeRunChooseCourse`, and a 67th `init_instructorDialogs` entry pointing at it; which code requests dialog 66 is not found yet |
+| hud, bus_input, grading D | | not checked | reported as same-size content changes; my word compare masked pointer words, so these are probably pointer values |
+| 0129cc_game C (+3), system_menu C (+1) | | not checked | a word compare of all of C shows no content change besides course_menu's insert: probably padding only |
 
 ## Pending
 

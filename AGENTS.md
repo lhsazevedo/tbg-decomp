@@ -14,6 +14,9 @@ Commands run natively (see `docs/setup.md`) or inside Docker:
 # Build (regular; `./build.py --help` for the matching/test targets and options)
 ./build.py
 
+# Rev A (V2.000) instead of the original (see docs/rev_a.md)
+./build.py [regular|matching] --version reva
+
 # Test (full suite; --parallel speeds this up, sh4objtest v0.1.28+)
 ./scripts/run_tests.py --parallel
 
