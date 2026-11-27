@@ -384,7 +384,15 @@ void BusDrawPlaceEntity_8c027c3c(Vehicle *v, float accel)
                 delta = PITCH_MAX;
             }
         }
+#if VERSION >= VERSION_REVA
+        if (speed < 0.5555556f) { /* 60 km/h */
+            v->pitchAngle_0x078 = delta;
+        } else {
+            v->pitchAngle_0x078 = 0;
+        }
+#else
         v->pitchAngle_0x078 = delta;
+#endif
 
         if (e->groundAligned_0x494 == 0 || v->speed_0x27c != 0.0f) {
             /* An entity being pushed out of a collision is probed against the
