@@ -46,15 +46,18 @@ course_menu below).
 | `drawMirror` | Extra branch for `var_timeOfDay == 2`: `njCnkSetSimpleLightIntensity` / `njCnkSetSimpleLightColor` before drawing |
 | `HudSpawnTask` | Also initializes `var_hudMark_8c2264a8+0x8` |
 | `BusInputUpdate` | The four turn-signal mirror tests also show the mirror when `lane_0x6c & 1` (an odd lane) |
-| `gradeLaneUse` | Substantially reworked (+0x40 bytes, different `var_busState` fields and thresholds) |
+| `gradeLaneUse` | New lane-straddle rule: graded only while all three road probes have a `0x0f000000` lane-flags nibble and neither road A nor B has the illegal-change `0x40000` bit; the side comes from probe C (A and B agree) or from `var_prevLane` (they differ); the allowance is 270 frames when `signalSide_0x25c` signals that side, else 180 (after a first penalty 120; was 210/60/120 from the road's turn bits); moving frames count only while straddling |
+| `onFadeRunFailed` | Advances `var_progress.days_0x00` only when `var_gameMode == 0`, as a passed run already did |
 | `GameInit` | No longer touches `var_8c226434` / `var_8c226438` |
 | `GameStartSelectedCourse` | Non-normal play modes also reset `var_startStopIndex_8c228704` to 0 |
 | `FileSelectIsSaveValid` | A day count above 30 is clamped to 30 instead of failing validation |
 | `StopSetup` | Fixes the extra-stop pick reading past the segment table: re-reads `segments_0x08` from the course config before the loop |
-| `BusDrawPlaceEntity`, `gradeIntersection` | Not yet characterized (see the matching start list) |
+| `BusDrawPlaceEntity` | Not yet characterized (see the matching start list) |
 
 `segmentReloadTask` has no source change: its case blocks move only because
-`RouteInstallLoad`'s pool entries share its literal pool.
+`RouteInstallLoad`'s pool entries share its literal pool. The rest of
+`02b464_grading` (`gradeIntersection`, `gradeFrame`, `runPhaseTask`, ...) differs
+only in pool placement.
 
 ## Data changes
 
@@ -163,12 +166,14 @@ symbol (scratch diff), not yet confirmed by a full Rev A match.
 | `BusInputUpdate` | 8C0246EA | matches | `(lane & 1) != 0 \|\| lane != X` at all four mirror tests |
 | `drawMirror` | 8C027C00 | not started | Rev A: when `lod != 0` and `var_timeOfDay == 2`, sets the simple light (intensity 0xc4, color 0xcc) and draws the large model with `njCnkSimpleDrawObject`, else the easy-light path; `njSetTexture` held in r13, r12 saved |
 | `BusDrawPlaceEntity`, `BusDrawFadeLights` | 8C027D04~, 8C0280E0~ | not started | differ in the scratch diff; FadeLights may only be a knock-on of the drawMirror growth |
-| `gradeLaneUse` | 8C02BA1C~ | not started | reworked: other `var_busState` fields and thresholds |
-| `gradeIntersection`, `gradeFrame`, `runPhaseTask`, `onFadeRunFailed` | 8C02BBF2~ .. 8C02C836~ | not started | differ in the scratch diff; which are real changes and which are knock-ons is unknown |
+| `gradeLaneUse` | 8C02BA1A | matches | Rev A block replaces the straddle check; the masked lanes compare signed: `(int)(var_prevLane & 0xf0000000) > (int)(var_laneA & 0xf0000000)` |
+| `onFadeRunFailed` | 8C02C836 | matches | `days_0x00++` inside `if (var_gameMode == 0)` |
+| `gradeIntersection`, `gradeFrame`, `runPhaseTask` | 8C02BBF2 .. | matches | no source change (pool placement) |
 | `StopSetup` | 8C02CB8E | matches | `segments = var_currentCourseConfig->segments_0x08;` before `if (extraStopCount > 0)`; the rest of the unit differed only in pool placement |
 | course_menu C | 8C037F24 (+0x7C) | not started | two trial-version lines inserted after the "choose a course" line |
 | course_menu D | 8C044D68 (+0x24) | not started | a new sequence `{ MSG_SEQ_STORY_INTRO_01, 1 }, { trial 1, 0 }, { trial 2, 0 }, { "", 0 }` after `init_seqFreeRunChooseCourse`, and a 67th `init_instructorDialogs` entry pointing at it; which code requests dialog 66 is not found yet |
-| hud, bus_input, grading D | | not checked | reported as same-size content changes; my word compare masked pointer words, so these are probably pointer values |
+| grading D | 8C04C074 | matches | same bytes; the 34 changed words are its pointers into itself, moved +0x184 |
+| hud, bus_input D | | not checked | reported as same-size content changes; my word compare masked pointer words, so these are probably pointer values |
 | 0129cc_game C (+3), system_menu C (+1) | | not checked | a word compare of all of C shows no content change besides course_menu's insert: probably padding only |
 
 ## Pending
