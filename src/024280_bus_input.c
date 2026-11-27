@@ -1,7 +1,7 @@
 /* @unit BusInput */
 #include <shinobi.h>
 #include <math.h>                 /* asinf */
-#include "includes.h" /* TWO_PI, STATIC */
+#include "includes.h" /* TWO_PI, STATIC, VERSION */
 
 #include "serial_debug.h"
 #include "024b4c_bus_camera.h"
@@ -371,7 +371,11 @@ void BusInputUpdate_8c0246b2(void)
                 switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
                 case 0:
                     var_busState_8c1bb9d0.base.signalSide_0x25c = 1;
+#if VERSION >= VERSION_REVA
+                    if ((var_runState_8c2285c4.lane_0x6c & 1) != 0 || var_runState_8c2285c4.lane_0x6c != 0x10000000) {
+#else
                     if (var_runState_8c2285c4.lane_0x6c != 0x10000000) {
+#endif
                         var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_LEFT;
                     }
                     break;
@@ -387,7 +391,11 @@ void BusInputUpdate_8c0246b2(void)
                 switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
                 case 0:
                     var_busState_8c1bb9d0.base.signalSide_0x25c = 2;
+#if VERSION >= VERSION_REVA
+                    if ((var_runState_8c2285c4.lane_0x6c & 1) != 0 || var_runState_8c2285c4.lane_0x6c != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
+#else
                     if ((var_runState_8c2285c4.lane_0x6c & ~1) != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
+#endif
                         var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_RIGHT;
                     }
                     break;
@@ -409,7 +417,11 @@ void BusInputUpdate_8c0246b2(void)
             switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
             case 0:
                 var_busState_8c1bb9d0.base.signalSide_0x25c = 1;
+#if VERSION >= VERSION_REVA
+                if ((var_runState_8c2285c4.lane_0x6c & 1) != 0 || var_runState_8c2285c4.lane_0x6c != 0x10000000) {
+#else
                 if (var_runState_8c2285c4.lane_0x6c != 0x10000000) {
+#endif
                     var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_LEFT;
                 }
                 break;
@@ -426,7 +438,11 @@ void BusInputUpdate_8c0246b2(void)
             switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
             case 0:
                 var_busState_8c1bb9d0.base.signalSide_0x25c = 2;
+#if VERSION >= VERSION_REVA
+                if ((var_runState_8c2285c4.lane_0x6c & 1) != 0 || var_runState_8c2285c4.lane_0x6c != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
+#else
                 if ((var_runState_8c2285c4.lane_0x6c & ~1) != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
+#endif
                     var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_RIGHT;
                 }
                 break;
