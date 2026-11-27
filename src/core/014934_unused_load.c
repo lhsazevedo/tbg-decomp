@@ -7,6 +7,7 @@
 #include "014934_unused_load.h"
 #include "011120_asset_queues.h"
 #include "1ba1c8_globals.h"
+#include "includes.h" /* VERSION */
 
 /* ====================
  * Functions
@@ -17,6 +18,11 @@ void UnusedLoadInstall_8c014934()
 {
     RouteLoadTask *task;
     void *state;
+
+#if VERSION >= VERSION_REVA
+    var_routeModelIndexes_8c18adb0 = NULL;
+    var_viewParams_8c18ad28 = NULL;
+#endif
 
     njSetBackColor(0xff418dff, 0xff418dff, 0xff418dff);
     var_loadScreenActive_8c157a6c = 1;

@@ -19,7 +19,7 @@
 #include "04ce10_line_nodes.h"
 #include "024b4c_bus_camera.h"
 #include "1ba1c8_globals.h"
-#include "includes.h" /* STATIC */
+#include "includes.h" /* STATIC, VERSION */
 #include "serial_debug.h"
 
 /* ====================
@@ -536,6 +536,11 @@ void RouteInstallLoad_8c0144fc(void)
     void *state;
 
     LOG_DEBUG(("[ROUTE] installing routeLoadTask_8c014338\n"))
+
+#if VERSION >= VERSION_REVA
+    var_routeModelIndexes_8c18adb0 = NULL;
+    var_viewParams_8c18ad28 = NULL;
+#endif
 
     njSetBackColor(0xff418dff, 0xff418dff, 0xff418dff);
     var_loadScreenActive_8c157a6c = 1;
