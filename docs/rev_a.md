@@ -30,6 +30,8 @@ course_menu below).
 
 ## Summary
 
+- `./build.py matching --version reva` matches Rev A byte for byte (since
+  `96a0dd31`); the original still matches.
 - SDK libraries are identical (5,054 objects placed in the original, 5,045 in
   Rev A; the 9 missing are ours).
 - 59 of 69 game objects with code are identical modulo relocations.
@@ -67,10 +69,18 @@ lines after 「さぁ、コースを選んでくれ」:
 - 「この体験版では３つのコースの中の一部分を<E>走ることができるぞ」
 - 「ここで運転のこつをつかんだら<E>ぜひ製品版に挑戦してみてくれ」
 
-Other changed data: `0129cc_game` C (+3 bytes), `01b19c_system_menu` C (+1),
-an extra 0x24 bytes of D between `016d2c_course_menu` and `0193c8_vm_select`, and
-same-size D content changes in `01fa78_hud`, `024280_bus_input` and
-`02b464_grading`. BSS sizes are unchanged.
+Its D gains `init_seqTrialVersion_8c044d68` (`{STORY_INTRO_01, 1}`, the two
+lines, `{"", 0}`) after `init_seqFreeRunChooseCourse`, and a 67th
+`init_instructorDialogs` entry pointing at it (`INSTR_TRIAL_VERSION`, 66).
+Nothing requests dialog 66: every code change is ported and the build matches,
+the only data-driven request (`init_penaltyMsgSetInstr`) is unchanged, and no
+call site produces 66. A trial-version leftover.
+
+No other data changed. The "+3" of `0129cc_game` C and "+1" of
+`01b19c_system_menu` C are alignment padding (both sections are the same size
+and bytes as the original's); `01fa78_hud` and `024280_bus_input` D are
+byte-identical; `02b464_grading` D differs only in its pointers into itself
+(+0x184). BSS sizes are unchanged.
 
 ## Layout
 
@@ -146,9 +156,7 @@ and relocation symbols), which is how it was checked.
 
 ## Matching status (start list for the Rev A matching wave)
 
-As of `9b629a3d`: `./build.py matching` matches, `./build.py matching
---version reva` does not (layout: the course_menu data is not ported, and the
-units below still differ). Function addresses are Rev A; those marked ~ are
+Both `./build.py matching` and `./build.py matching --version reva` match. Function addresses are Rev A; those marked ~ are
 our names carried over by instruction alignment and may be off by a few
 bytes. "Matches" means the unit's code equals Rev A with pointers compared by
 symbol (scratch diff), not yet confirmed by a full Rev A match.
@@ -171,11 +179,11 @@ symbol (scratch diff), not yet confirmed by a full Rev A match.
 | `onFadeRunFailed` | 8C02C836 | matches | `days_0x00++` inside `if (var_gameMode == 0)` |
 | `gradeIntersection`, `gradeFrame`, `runPhaseTask` | 8C02BBF2 .. | matches | no source change (pool placement) |
 | `StopSetup` | 8C02CB8E | matches | `segments = var_currentCourseConfig->segments_0x08;` before `if (extraStopCount > 0)`; the rest of the unit differed only in pool placement |
-| course_menu C | 8C037F24 (+0x7C) | not started | two trial-version lines inserted after the "choose a course" line |
-| course_menu D | 8C044D68 (+0x24) | not started | a new sequence `{ MSG_SEQ_STORY_INTRO_01, 1 }, { trial 1, 0 }, { trial 2, 0 }, { "", 0 }` after `init_seqFreeRunChooseCourse`, and a 67th `init_instructorDialogs` entry pointing at it; which code requests dialog 66 is not found yet |
+| course_menu C | 8C037F24 (+0x7C) | matches | `MSG_SEQ_TRIAL_VERSION_01/02`, first used by the new sequence |
+| course_menu D | 8C044D68 (+0x24) | matches | `init_seqTrialVersion_8c044d68` and its `init_instructorDialogs` entry under `#if`; the table is sized `INSTR_COUNT`; dialog 66 is never requested |
 | grading D | 8C04C074 | matches | same bytes; the 34 changed words are its pointers into itself, moved +0x184 |
-| hud, bus_input D | | not checked | reported as same-size content changes; my word compare masked pointer words, so these are probably pointer values |
-| 0129cc_game C (+3), system_menu C (+1) | | not checked | a word compare of all of C shows no content change besides course_menu's insert: probably padding only |
+| hud, bus_input D | | matches | byte-identical to the original's |
+| 0129cc_game C (+3), system_menu C (+1) | | matches | alignment padding only |
 
 ## Pending
 
