@@ -551,11 +551,16 @@ void GameStartSelectedCourse_8c01328c() {
         var_startStopIndex_8c228704 = var_replayMenuCourseSel_8c1bc824->startStopIndex_0x04;
         var_driveMode_8c1bb8c8 = var_replayMenuCourseSel_8c1bc824->driveMode_0x08;
         var_seed_8c157a64 = AsqGetRandomA_8c012166();
-    } else if ((var_playMode_8c1bb8d0 == PLAY_MODE_DEMO) && (var_isAttractDemo_8c1bb8d4 != 0)) {
-        var_demoShotId_8c227dd4 = init_demoFirstShot_8c0460b0[var_currentCourse_8c1bb868.courseId_0x00 - 0x26];
-        FileSelectResetNewGame_8c01895e();
     } else {
-        var_demoShotId_8c227dd4 = 0;
+#if VERSION >= VERSION_REVA
+        var_startStopIndex_8c228704 = 0;
+#endif
+        if ((var_playMode_8c1bb8d0 == PLAY_MODE_DEMO) && (var_isAttractDemo_8c1bb8d4 != 0)) {
+            var_demoShotId_8c227dd4 = init_demoFirstShot_8c0460b0[var_currentCourse_8c1bb868.courseId_0x00 - 0x26];
+            FileSelectResetNewGame_8c01895e();
+        } else {
+            var_demoShotId_8c227dd4 = 0;
+        }
     }
 
     njRandomSeed(var_seed_8c157a64);
@@ -705,8 +710,10 @@ void GameInit_8c0134ec() {
     MessageBoxClearAssets_8c02aa28();
 
     var_messageTextBoxes_8c1bc404[0] = (TextBox *) -1;
+#if VERSION < VERSION_REVA
     var_8c226434 = (void *) -1;
     var_8c226438 = (void *) -1;
+#endif
     var_pedGroupCount_8c228234 = -1;
     var_trafficSignalTasks_8c227e20 = (void *) -1;
     var_trafficSignalFrames_8c227e24 = (void *) -1;
