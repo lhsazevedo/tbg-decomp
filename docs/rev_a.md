@@ -43,7 +43,7 @@ course_menu below).
 |---|---|
 | `RouteSpawnLoadTask`, `UnusedLoadSpawnTask` | Also zero `var_viewParams_8c18ad28` and `var_routeModelIndexes_8c18adb0` |
 | `SystemMenuWriteToVmu` | Run report / unlock update only when `var_gameMode == 0` |
-| `drawMirror` | Extra branch for `var_timeOfDay == 2`: `njCnkSetSimpleLightIntensity` / `njCnkSetSimpleLightColor` before drawing |
+| `drawMirror` | The far (`lod != 0`) mirror model at night draws with the simple light (`njCnkSimpleDrawObject`), as `drawAhead` already did, instead of the easy light |
 | `HudSpawnTask` | Also initializes `var_hudMark_8c2264a8+0x8` |
 | `BusInputUpdate` | The four turn-signal mirror tests also show the mirror when `lane_0x6c & 1` (an odd lane) |
 | `gradeLaneUse` | New lane-straddle rule: graded only while all three road probes have a `0x0f000000` lane-flags nibble and neither road A nor B has the illegal-change `0x40000` bit; the side comes from probe C (A and B agree) or from `var_prevLane` (they differ); the allowance is 270 frames when `signalSide_0x25c` signals that side, else 180 (after a first penalty 120; was 210/60/120 from the road's turn bits); moving frames count only while straddling |
@@ -52,7 +52,7 @@ course_menu below).
 | `GameStartSelectedCourse` | Non-normal play modes also reset `var_startStopIndex_8c228704` to 0 |
 | `FileSelectIsSaveValid` | A day count above 30 is clamped to 30 instead of failing validation |
 | `StopSetup` | Fixes the extra-stop pick reading past the segment table: re-reads `segments_0x08` from the course config before the loop |
-| `BusDrawPlaceEntity` | Not yet characterized (see the matching start list) |
+| `BusDrawPlaceEntity` | A traffic vehicle's acceleration pitch is stored only below 60 km/h (`speed_0x27c < 5/9`); at or above it the pitch is 0 |
 
 `segmentReloadTask` has no source change: its case blocks move only because
 `RouteInstallLoad`'s pool entries share its literal pool. The rest of
@@ -164,8 +164,9 @@ symbol (scratch diff), not yet confirmed by a full Rev A match.
 | `SystemMenuWriteToVmu` | 8C01B290 | matches | the four run-report copies inside `if (var_gameMode == 0)`; `ProfileFileUpdateUnlocks` stays unconditional |
 | `HudInstall` | 8C0201BC | matches | `var_hudMark.displayTimer_0x08 = 0;` after `laneLatch_0x38` |
 | `BusInputUpdate` | 8C0246EA | matches | `(lane & 1) != 0 \|\| lane != X` at all four mirror tests |
-| `drawMirror` | 8C027C00 | not started | Rev A: when `lod != 0` and `var_timeOfDay == 2`, sets the simple light (intensity 0xc4, color 0xcc) and draws the large model with `njCnkSimpleDrawObject`, else the easy-light path; `njSetTexture` held in r13, r12 saved |
-| `BusDrawPlaceEntity`, `BusDrawFadeLights` | 8C027D04~, 8C0280E0~ | not started | differ in the scratch diff; FadeLights may only be a knock-on of the drawMirror growth |
+| `drawMirror` | 8C027C00 | matches | `drawAhead`'s `TIME_OF_DAY_NIGHT` else-if arm copied verbatim |
+| `BusDrawPlaceEntity` | 8C027D04 | matches | `if (speed < 0.5555556f) pitchAngle = delta; else pitchAngle = 0;` after the pitch clamp; the FR14/FR15 swap in the mirror test is a knock-on |
+| `BusDrawFadeLights` | 8C0280E0 | matches | no source change (pool placement) |
 | `gradeLaneUse` | 8C02BA1A | matches | Rev A block replaces the straddle check; the masked lanes compare signed: `(int)(var_prevLane & 0xf0000000) > (int)(var_laneA & 0xf0000000)` |
 | `onFadeRunFailed` | 8C02C836 | matches | `days_0x00++` inside `if (var_gameMode == 0)` |
 | `gradeIntersection`, `gradeFrame`, `runPhaseTask` | 8C02BBF2 .. | matches | no source change (pool placement) |
