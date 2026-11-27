@@ -50,7 +50,8 @@ course_menu below).
 | `GameInit` | No longer touches `var_8c226434` / `var_8c226438` |
 | `GameStartSelectedCourse` | Non-normal play modes also reset `var_startStopIndex_8c228704` to 0 |
 | `FileSelectIsSaveValid` | A day count above 30 is clamped to 30 instead of failing validation |
-| `BusDrawPlaceEntity`, `StopUpdateArrival`, `StopSetup`, `gradeIntersection` | Not yet characterized (see the matching start list) |
+| `StopSetup` | Fixes the extra-stop pick reading past the segment table: re-reads `segments_0x08` from the course config before the loop |
+| `BusDrawPlaceEntity`, `gradeIntersection` | Not yet characterized (see the matching start list) |
 
 `segmentReloadTask` has no source change: its case blocks move only because
 `RouteInstallLoad`'s pool entries share its literal pool.
@@ -164,7 +165,7 @@ symbol (scratch diff), not yet confirmed by a full Rev A match.
 | `BusDrawPlaceEntity`, `BusDrawFadeLights` | 8C027D04~, 8C0280E0~ | not started | differ in the scratch diff; FadeLights may only be a knock-on of the drawMirror growth |
 | `gradeLaneUse` | 8C02BA1C~ | not started | reworked: other `var_busState` fields and thresholds |
 | `gradeIntersection`, `gradeFrame`, `runPhaseTask`, `onFadeRunFailed` | 8C02BBF2~ .. 8C02C836~ | not started | differ in the scratch diff; which are real changes and which are knock-ons is unknown |
-| `StopSetup`, `StopUpdateArrival`, `drawStopMarker` | 8C02CB8E~, 8C02CEFC~, 8C02CEB0~ | not started | the unit differs from its first byte (8C02C958) |
+| `StopSetup` | 8C02CB8E | matches | `segments = var_currentCourseConfig->segments_0x08;` before `if (extraStopCount > 0)`; the rest of the unit differed only in pool placement |
 | course_menu C | 8C037F24 (+0x7C) | not started | two trial-version lines inserted after the "choose a course" line |
 | course_menu D | 8C044D68 (+0x24) | not started | a new sequence `{ MSG_SEQ_STORY_INTRO_01, 1 }, { trial 1, 0 }, { trial 2, 0 }, { "", 0 }` after `init_seqFreeRunChooseCourse`, and a 67th `init_instructorDialogs` entry pointing at it; which code requests dialog 66 is not found yet |
 | hud, bus_input, grading D | | not checked | reported as same-size content changes; my word compare masked pointer words, so these are probably pointer values |
