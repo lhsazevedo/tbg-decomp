@@ -18,7 +18,7 @@
 #include "015ab8_title.h"
 #include "01614c_replay_menu.h"
 #include "0100bc_sound.h"
-#include "includes.h" /* STATIC */
+#include "includes.h" /* STATIC, VERSION */
 #include "serial_debug.h"
 #include "strings.h"
 
@@ -117,10 +117,19 @@ void SystemMenuWriteToVmu_8c01b26c(void)
 {
     int size;
 
+#if VERSION >= VERSION_REVA
+    if (var_gameMode_8c1bb8fc == 0) {
+        var_progress_8c1ba1cc.runReportPending_0xd8 = var_runReportPending_8c1bb8b8;
+        var_progress_8c1ba1cc.runWasPractice_0xdc = var_runWasPractice_8c1bb8bc;
+        var_progress_8c1ba1cc.runSucceeded_0xe0 = var_runSucceeded_8c1bb8dc;
+        var_progress_8c1ba1cc.award_0xe4 = var_award_8c1bb8f8;
+    }
+#else
     var_progress_8c1ba1cc.runReportPending_0xd8 = var_runReportPending_8c1bb8b8;
     var_progress_8c1ba1cc.runWasPractice_0xdc = var_runWasPractice_8c1bb8bc;
     var_progress_8c1ba1cc.runSucceeded_0xe0 = var_runSucceeded_8c1bb8dc;
     var_progress_8c1ba1cc.award_0xe4 = var_award_8c1bb8f8;
+#endif
     ProfileFileUpdateUnlocks_8c01c980();
     var_progress_8c1ba1cc.profileUnlockedCount_0x8c = var_profileUnlockedCount_8c2263a4;
     updateVmsComment_8c01b206();
