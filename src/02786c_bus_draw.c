@@ -261,6 +261,16 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod)
         BusDrawUpdateModels_8c027958(&entity->base);
         njSetTexture(entity->base.parts.texlistLarge_0x004);
         njCnkSimpleDrawObject((NJS_CNK_OBJECT *)entity->base.parts.modelLarge_0x00c);
+#if VERSION >= VERSION_REVA
+    } else if (var_timeOfDay_8c18ad20 == TIME_OF_DAY_NIGHT) {
+        njCnkSetSimpleLightIntensity(entity->base.simpleLightIntensity_0x0c4[0],
+                                     entity->base.simpleLightIntensity_0x0c4[1]);
+        njCnkSetSimpleLightColor(entity->base.simpleLightColor_0x0cc[0],
+                                 entity->base.simpleLightColor_0x0cc[1],
+                                 entity->base.simpleLightColor_0x0cc[2]);
+        njSetTexture(entity->base.parts.texlistSmall_0x008);
+        njCnkSimpleDrawObject((NJS_CNK_OBJECT *)entity->base.parts.modelSmall_0x010);
+#endif
     } else {
         njCnkSetEasyLightIntensity(entity->base.easyLightIntensity_0x0d8[0],
                                    entity->base.easyLightIntensity_0x0d8[1]);
