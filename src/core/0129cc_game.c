@@ -725,7 +725,7 @@ void GameInit_8c0134ec() {
     var_titleActive_8c1bb8c4 = 0;
 
     /* Past the end of init_demos_8c044154, so the first
-     * TxtStartAttractDemo_8c0159ac wraps to demo 0. */
+     * AttractStart_8c0159ac wraps to demo 0. */
     var_demoIndex_8c1bb8d8 = 100;
     var_loadScreenActive_8c157a6c = 0;
 

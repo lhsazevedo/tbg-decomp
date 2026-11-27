@@ -139,6 +139,14 @@ B from `8c228288` the scene objects'. The literal pools flushed before both
 boundaries sit far below SHC's pool distance limit, which only a file end
 explains: compiled as three files, the merged C's pool-only differences go away.
 
+`015034_text` was split at `01594c` into `015034_text` and `01594c_attract`
+(`demoLoadTask`, `AttractStart`, the `init_demos` table). The delinker rates
+`01594c` an open place and no PC-relative reference crosses it. The halves
+share no data and call neither way; D is text's items then the attract demo's
+`init_demos`, and all B is text's. Title reaches `AttractStart` with a `jsr`
+from 1414 bytes away (REQUIRED cut at `015ab8`), so the attract demo was a
+file of its own, not part of title.
+
 ## `02d968_stop_spawn`: the case in detail
 
 - One function, 253 lines, **zero** private bss, one D blob.

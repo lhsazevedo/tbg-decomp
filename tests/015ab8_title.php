@@ -998,7 +998,7 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_isFading_8c226568'), 0);
         $this->shouldReadSymbolOffset('_init_adxPlaying_8c03bd80', 0, 0);
         $this->shouldCall('_ReplayMenuFreeSessionAssets_8c016182');
-        $this->shouldCall('_TxtStartAttractDemo_8c0159ac');
+        $this->shouldCall('_AttractStart_8c0159ac');
 
         $this->singleCall('_titleTask_8c015ab8')
             ->with(0xbebacafe, 0)

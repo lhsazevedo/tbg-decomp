@@ -58,11 +58,21 @@ return [
                 "tests/015034_text/8c0152fc_TxtCreateTextBox.php",
                 "tests/015034_text/8c01543a_TxtPrepareTextBoxLayout.php",
                 "tests/015034_text/8c0155e0_TxtDrawTextBox.php",
-                "tests/015034_text/8c01594c_demoLoadTask.php",
-                "tests/015034_text/8c0159ac_TxtStartAttractDemo.php",
             ],
             'objects' => [
                 "build/output_test/src/core/015034_text.obj",
+            ],
+        ],
+        [
+            // The matching build compiles this unit from C, so there is no
+            // archived original asm to run these against -- the C object is
+            // the only one.
+            'tests' => [
+                "tests/01594c_attract/8c01594c_demoLoadTask.php",
+                "tests/01594c_attract/8c0159ac_AttractStart.php",
+            ],
+            'objects' => [
+                "build/output_test/src/ui/01594c_attract.obj",
             ],
         ],
         [

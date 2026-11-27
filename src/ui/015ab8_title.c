@@ -9,6 +9,7 @@
 #include "014f54_sprite.h"
 #include "015034_text.h"
 #include "015ab8_title.h"
+#include "01594c_attract.h"
 #include "includes.h" /* STATIC */
 #include "serial_debug.h"
 #include "0100bc_sound.h"
@@ -396,7 +397,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
             if (var_isFading_8c226568 == FALSE) {
                 if (init_adxPlaying_8c03bd80 == FALSE) {
                     ReplayMenuFreeSessionAssets_8c016182();
-                    TxtStartAttractDemo_8c0159ac();
+                    AttractStart_8c0159ac();
                 }
 
                 return;

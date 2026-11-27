@@ -37,6 +37,7 @@ UNITS = [
     "core/014b8c_backup",
     "core/014f54_sprite",
     "core/015034_text",
+    "ui/01594c_attract",
     "ui/015ab8_title",
     "ui/016108_resgrp_free",
     "ui/01614c_replay_menu",

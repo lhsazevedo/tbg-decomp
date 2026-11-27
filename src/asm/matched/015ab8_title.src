@@ -26,7 +26,7 @@
           .IMPORT     _VmSelectUpdateAllStatus_8c019550
           .IMPORT     _VmSelectEnter_8c019e44
           .IMPORT     _ReplayMenuFreeSessionAssets_8c016182
-          .IMPORT     _TxtStartAttractDemo_8c0159ac
+          .IMPORT     _AttractStart_8c0159ac
           .IMPORT     _AsqResetQueues_8c011f6c
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
           .IMPORT     _CourseMenuRequestCommonResources_8c01852c
@@ -668,7 +668,7 @@ L48:
           .DATA.L     _var_titleActive_8c1bb8c4 ; H'8c015f50
           .DATA.L     _VmSelectEnter_8c019e44
           .DATA.L     _ReplayMenuFreeSessionAssets_8c016182
-          .DATA.L     _TxtStartAttractDemo_8c0159ac
+          .DATA.L     _AttractStart_8c0159ac
 
 L49:                              
           MOV         R14,R4
