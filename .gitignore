@@ -1,6 +1,8 @@
 /build/output
 /build/output_matching
 /build/output_test
+/build/output_reva
+/build/output_matching_reva
 /build/tmp
 /build/tools
 /build/inspect

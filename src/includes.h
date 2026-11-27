@@ -1,6 +1,15 @@
 #ifndef _INCLUDES_H
 #define _INCLUDES_H
 
+/* Game versions, set by build.py --version. Ordered: a later release
+   compares greater. */
+#define VERSION_ORIG 0 /* V1.003, 1999-11-24 */
+#define VERSION_REVA 1 /* V2.000, 2000-01-06 */
+
+#ifndef VERSION
+#define VERSION VERSION_ORIG
+#endif
+
 /* 2*pi as the original spelled it -- 3 ULP short of the real value
  * (matches the asm literal pool constant H'40C90FD8). */
 #define TWO_PI 6.283184f

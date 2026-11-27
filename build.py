@@ -104,7 +104,12 @@ UNITS = [
 EXTRA_UNITS = {"scif", "serial_debug"}
 
 DECOMPILED_ASM_DIR = Path("asm/decompiled")
-ORIGINAL_SHA1 = "a6df9e0de39b2d11e9339aef915d20e35763ec81"
+
+# Game versions: the VERSION macro's value, and the matching build's SHA-1
+VERSIONS = {
+    "orig": ("VERSION_ORIG", "a6df9e0de39b2d11e9339aef915d20e35763ec81"),  # V1.003
+    "reva": ("VERSION_REVA", "f9794ad94564e78e35909bdde03221d3af3efd62"),  # V2.000
+}
 ASMSH_FLAGS = ["-debug", "-cpu=sh4", "-endian=little", "-sjis"]
 
 # shc/asmsh `file(line) : NNNN (W) message`
@@ -261,10 +266,19 @@ def obj_path(out, src):
     return obj
 
 
+def output_dir(name, version):
+    """The original's outputs keep their plain names."""
+    return BUILD / (name if version == "orig" else f"{name}_{version}")
+
+
+def version_define(args):
+    return f"VERSION={VERSIONS[args.version][0]}"
+
+
 def build_regular(sdk, args):
-    out = BUILD / "output"
+    out = output_dir("output", args.version)
     fresh(out)
-    defines = ["__SHC__"]
+    defines = ["__SHC__", version_define(args)]
     if args.serial_debug:
         defines.append("SERIAL_DEBUG")
     if args.debug_menu:
@@ -287,8 +301,9 @@ def build_regular(sdk, args):
 
 
 def build_matching(sdk, args):
-    out = BUILD / "output_matching"
+    out = output_dir("output_matching", args.version)
     fresh(out)
+    defines = ["__SHC__", "MATCHING", version_define(args)]
     objs = []
     for unit in UNITS:
         if unit in EXTRA_UNITS:
@@ -300,14 +315,14 @@ def build_matching(sdk, args):
         else:
             src = Path("src") / f"{unit}.c"
             obj = obj_path(out, src)
-            sdk.shc(src, obj, BUILD / "shc_matching.sub")
+            sdk.shc(src, obj, BUILD / "shc_matching.sub", defines)
         objs.append(obj)
     sdk.link(objs, out)
     sdk.elf2bin(out / "tbg.elf")
     sdk.summary()
 
     sha1 = hashlib.sha1((out / "tbg.bin").read_bytes()).hexdigest()
-    if sha1 != ORIGINAL_SHA1:
+    if sha1 != VERSIONS[args.version][1]:
         banner("Oops, build differs :/")
         sys.exit(1)
     banner("Yay! Build matches :)")
@@ -331,8 +346,10 @@ def banner(msg):
 
 
 def clean():
-    for out in ("output", "output_matching", "output_test"):
-        fresh(BUILD / out)
+    for version in VERSIONS:
+        for out in ("output", "output_matching"):
+            fresh(output_dir(out, version))
+    fresh(BUILD / "output_test")
 
 
 def main():
@@ -345,6 +362,9 @@ def main():
                         help="show the full tool commands and their output")
     parser.add_argument("--listing", action="store_true",
                         help="also write each C unit's compiled asm to <obj>.src")
+    parser.add_argument("--version", choices=VERSIONS, default="orig",
+                        help="game version for the regular and matching builds "
+                             "(default: orig, V1.003; reva is V2.000)")
     regular = parser.add_argument_group("regular build options")
     regular.add_argument("--serial-debug", action="store_true",
                        help="enable serial logging")
@@ -360,6 +380,8 @@ def main():
     if args.target != "regular" and (args.serial_debug or args.log_level
                                    or args.debug_menu or args.lang != "ja"):
         parser.error("build options only apply to the regular build")
+    if args.target == "test" and args.version != "orig":
+        parser.error("the unit tests cover the original version only")
 
     os.chdir(ROOT)
     if args.target == "clean":

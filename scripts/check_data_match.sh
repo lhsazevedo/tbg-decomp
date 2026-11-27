@@ -9,6 +9,8 @@
 # (build/output_matching/asm/decompiled/<unit>.obj). Such a unit is expected
 # to data-match, and a diff FAILS the build.
 #
+# Usage: check_data_match.sh [orig|reva] (default orig), the game version.
+#
 # NOT_MATCHING is the allowlist of exceptions -- units not yet data-matching,
 # where a diff is only logged. Drop a unit from this list once its data matches.
 set -e
@@ -16,8 +18,14 @@ set -e
 NOT_MATCHING="
 "
 
-python3 build.py matching
-python3 build.py
+version=${1:-orig}
+suffix=""
+[ "$version" = orig ] || suffix="_$version"
+regular_dir="build/output$suffix"
+matching_dir="build/output_matching$suffix"
+
+python3 build.py matching --version "$version"
+python3 build.py --version "$version"
 
 fail=0
 
@@ -26,9 +34,9 @@ is_allowlisted() {
   return 1
 }
 
-for c_obj in $(find build/output/src -name "*.obj" | sort); do
+for c_obj in $(find "$regular_dir/src" -name "*.obj" | sort); do
   unit=$(basename "$c_obj" .obj)
-  ref_obj="build/output_matching/asm/decompiled/${unit}.obj"
+  ref_obj="$matching_dir/asm/decompiled/${unit}.obj"
   [ -f "$ref_obj" ] || continue   # no decompiled-asm reference to match against
 
   echo "=== $unit ==="
@@ -47,7 +55,7 @@ for c_obj in $(find build/output/src -name "*.obj" | sort); do
 done
 
 echo "=== Imported symbols ==="
-python3 scripts/check_imports.py || fail=1
+python3 scripts/check_imports.py "$regular_dir" || fail=1
 echo
 
 echo "=== Summary ==="

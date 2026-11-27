@@ -92,9 +92,11 @@ def object_imports(path):
 
 
 def main():
+    """argv[1]: the regular build's output dir (default build/output)."""
+    out = Path(sys.argv[1] if len(sys.argv) > 1 else "build/output")
     fail = 0
     checked = 0
-    c_objs = {p.stem: str(p) for p in sorted(Path("build/output/src").rglob("*.obj"))}
+    c_objs = {p.stem: str(p) for p in sorted((out / "src").rglob("*.obj"))}
     for src in sorted(os.listdir("asm/decompiled")):
         if not src.endswith(".src"):
             continue
