@@ -1,0 +1,48 @@
+<?php
+
+// Paths are relative to this file: NAOMI's own tests are under naomi/tests/,
+// the shared units' under ../tests/.
+return [
+    'callBlocklist' => ['/LAB_/', '/^L\d+$/', '/^caseD_/'],
+    'sourcePaths' => [
+        // Where the compiler saw src/: wibo puts the host root at Z:
+        (DIRECTORY_SEPARATOR === '/' ? 'Z:' : '') . strtr(dirname(__DIR__), '/', '\\') . '\\src' => '../src',
+    ],
+    'groups' => [
+        [
+            'tests' => [
+                "../tests/02a9fc_message_box/8c02a9fc_relocateMessageText.php",
+                "../tests/02a9fc_message_box/8c02aa28_MessageBoxClearAssets.php",
+                "../tests/02a9fc_message_box/8c02aa36_MessageBoxRequestAssets.php",
+                "../tests/02a9fc_message_box/8c02ab7a_slideshowTask.php",
+                "../tests/02a9fc_message_box/8c02ad8c_MessageBoxStart.php",
+                "../tests/02a9fc_message_box/8c02adee_MessageBoxFreeAssets.php",
+                "../tests/02a9fc_message_box/8c02ae3e_MessageBoxOpenTextbox.php",
+                "../tests/02a9fc_message_box/8c02aefc_MessageBoxSetText.php",
+                "../tests/02a9fc_message_box/8c02af1c_MessageBoxDrawText.php",
+                "../tests/02a9fc_message_box/8c02af32_MessageBoxFreeTextboxes.php",
+                "tests/02a9fc_message_box/8c042554_MessageBoxScrollWrapped.php",
+                "tests/02a9fc_message_box/8c04255a_MessageBoxScrollStart.php",
+                "tests/02a9fc_message_box/8c042592_MessageBoxScroll.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/041ff4_message_box.obj",
+                "../build/output_test_naomi/src/02a9fc_message_box.obj",
+            ]
+        ],
+        [
+            // CinematicStartTour's test expects DC's two-line textbox
+            // (NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE).
+            "tests" => [
+                "../tests/025870_cinematic/8c025870_CinematicBoardingCamera.php",
+                "../tests/025870_cinematic/8c0258ba_applyShotPosition.php",
+                "../tests/025870_cinematic/8c025906_CinematicUpdateCamera.php",
+                "../tests/025870_cinematic/8c0259e8_demoShotTask.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/03cdd4_cinematic.obj",
+                "../build/output_test_naomi/src/025870_cinematic.obj",
+            ]
+        ],
+    ],
+];

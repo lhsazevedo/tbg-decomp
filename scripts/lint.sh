@@ -38,6 +38,7 @@ fi
 echo
 echo "=== check_test_naming.py (informational) ==="
 python3 scripts/check_test_naming.py || echo "NOTE: check_test_naming.py exited non-zero"
+python3 scripts/check_test_naming.py naomi/tests || echo "NOTE: check_test_naming.py exited non-zero"
 
 echo
 if [ $fail -ne 0 ]; then

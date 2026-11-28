@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the test objects and run the suite.
 
-Usage: run_tests.py [sh4objtest suite options] [test file]
+Usage: run_tests.py [--version naomi] [sh4objtest suite options] [test file]
 """
+import argparse
 import os
 import shutil
 import subprocess
@@ -11,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
+SUITES = {"orig": "tests.php", "naomi": "naomi/tests.php"}
 
 
 def lock(f):
@@ -29,6 +31,10 @@ def lock(f):
 
 
 def main():
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--version", choices=SUITES, default="orig")
+    args, rest = parser.parse_known_args()
+
     tools = os.pathsep.join([str(BUILD / "tools"), os.environ.get("PATH", "")])
     sh4objtest = shutil.which("sh4objtest", path=tools)
     if not sh4objtest:
@@ -36,14 +42,14 @@ def main():
 
     os.chdir(ROOT)
     BUILD.mkdir(exist_ok=True)
-    # `build.py test` wipes build/output_test, so two concurrent runs delete
+    # `build.py test` wipes its output dir, so two concurrent runs delete
     # each other's objects mid-build. Serialize instead of racing.
     with open(BUILD / ".test.lock", "a") as f:
         lock(f)
-        build = subprocess.run([sys.executable, "build.py", "test"])
+        build = subprocess.run([sys.executable, "build.py", "test", "--version", args.version])
         if build.returncode:
             sys.exit(build.returncode)
-        suite = subprocess.run([sh4objtest, "suite", "-s", "tests.php", *sys.argv[1:]])
+        suite = subprocess.run([sh4objtest, "suite", "-s", SUITES[args.version], *rest])
     sys.exit(suite.returncode)
 
 
