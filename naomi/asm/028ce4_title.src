@@ -93,7 +93,7 @@
           .IMPORT     _var_8c173cb4
           .IMPORT     _var_tex_8c157af8
           .IMPORT     _var_tasks_8c1ba3c8
-          .IMPORT     _var_8c1d8140
+          .IMPORT     _var_titleActive_8c1bb8c4
           .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_relineMode_8c1d8d1c
           .IMPORT     _var_8c1d8d20
@@ -8060,7 +8060,7 @@ LP_8c02c648:
 LP_8c02c64c:
           .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c02c650:
-          .DATA.L     _var_8c1d8140
+          .DATA.L     _var_titleActive_8c1bb8c4
 LP_8c02c654:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c02c658:
@@ -8299,7 +8299,7 @@ LP_8c02c80c:
 LP_8c02c810:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c02c814:
-          .DATA.L     _var_8c1d8140
+          .DATA.L     _var_titleActive_8c1bb8c4
 LP_8c02c818:
           .DATA.L     _var_8c1d9128
 LP_8c02c81c:

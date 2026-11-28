@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 66 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 12 NAOMI-only |
+| Units | 78 game objects: 67 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 11 NAOMI-only |
 
 ## Building
 
@@ -115,7 +115,7 @@ estimates.
 | 8C024EEC-8C025BB4 | `024eec_route` | naomi/asm (C D B) | `013ae8_route` |
 | 8C025BB4-8C026EF8 | `025bb4` | naomi/asm (C D B) | - |
 | 8C026EF8-8C026FE4 | `0149b0_sbinit` | src (C, NAOMI flags) | same |
-| - | `026fe4_globals` | naomi/asm (D B) | `1ba1c8_globals` |
+| - | `1ba1c8_globals` | src (C, NAOMI flags) | same |
 | 8C026FE4-8C0270D4 | `014a9c_tasks` | src (C) | same |
 | 8C0270D4-8C02749C | `014b8c_backup` | src (C) | same |
 | 8C02749C-8C0275AC | `014f54_sprite` | src (C, NAOMI flags) | same |
@@ -190,8 +190,9 @@ Cuts the code settled, against the draft map: `unused_load`'s code is in
 `bus_input` (its literal pool is past 8C03B818), and `drive_msg` and
 `grading` are one unit (`bra` across 8C042B40). B: `sbinit`'s buffers start
 at 8C1A763C, so the bootstrap's `route` B ends there, and everything after them
-up to `026fe4_globals`' own (DC `globals`' B, and `025bb4`'s one item) is
-`026fe4_globals`'. C: the bootstrap gave `cinematic`'s strings
+up to `globals`' own (DC `globals`' B, and `025bb4`'s one item) is
+`globals`'. D: `init_bupGameName` (DC `route`'s last D item) had gone to `globals`;
+it ends `025bb4`'s D. C: the bootstrap gave `cinematic`'s strings
 (8C0565B0-8C056718) to `hud`, whose own C is the 8 bytes before them, and
 `ending`'s (8C054FE4-8C056578) to `practice_menu`, and `profile_file`'s
 (8C052E28-8C052F5C) and `album`'s (8C052F5C-8C052F84) to `course_menu`;
@@ -337,6 +338,8 @@ with its copy where NAOMI inserts new ones:
 | `AttractStart` | `NAOMI_CHANGE_ATTRACT_DEMOS` | Two demos (index 1 then 0: `demo1`, `demo10`) from a 14-entry table of NAOMI's own (DC: 10 of 20) |
 | `demoLoadTask`, `AttractStart` | `NAOMI_CHANGE_DEMO_QUEUES` | `AttractStart` collects texture memory (`njGarbageTexture(var_tex, 0xc00)`) and inits the queues for 3 DATs and 1 PVM (DC 1 DAT); the load task frees them after unpacking |
 | `AttractRequestAssets`, `AttractInstallGuide` and 20 helpers | `NAOMI_CHANGE_ATTRACT_GUIDE` | New: `025bb4` requests `add_demo_parts.dat`/`.dat`/`.pvm` into `var_8c1d9094.res_0x04` (16 bytes: the demo bus camera word, then the resource group), and `route` installs a task over the demo player: demo 1 runs the cinematic tour, demo 0 a guide of twelve phases (scrolling prompts: close the doors, accelerate, drive safely, announce, signal, brake; bobbing arrows and blinking sprites, the demo paused while a prompt is up, `var_8c1d9094` giving it the bus camera). Either ends after its time (the tour's 1800 frames), on switch 0x80 (free play: `var_8c1d8d60` 1; else when `049b60`'s `FUN_8c0499c4` allows, starting a game through `game`'s `FUN_8c024976`/`FUN_8c024514`), or when `var_8c1d8d20`'s first two words pass their values at the start (to the title); one empty uncalled function (`FUN_8c0280f8`) |
+| `var_loadingResourceGroup` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | Gone from `globals`' B, and `game` no longer requests `loading.pvm`/`load_parts.dat`/`loading.dat`: NAOMI's `route` (still asm) draws a loading screen of its own (`load_arcade.pvr`/`.bin`, quad textures). `route`'s and `game`'s DC uses are under the flag, their NAOMI replacements not yet written |
+| `globals` | `NAOMI_CHANGE_RELINE_BUS`, `NAOMI_CHANGE_ATTRACT_GUIDE`, `NAOMI_CHANGE_SEGMENT_START_CARDS`/`NAOMI_CHANGE_HUD_OVERLAY` | B gains, last, `var_relineMode`, `var_8c1d8d20`, `var_8c1d8d60` (44 bytes, `ArcadeSettings`: only the free-play word is read) and `var_8c1d8d8c` |
 
 ## Rev A flags in NAOMI
 

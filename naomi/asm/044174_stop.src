@@ -21,10 +21,10 @@
           .IMPORT     _syFree
           .IMPORT     _syMalloc
           .IMPORT     _var_currentCourseConfig_8c18ad18
-          .IMPORT     _var_8c1d6b08
-          .IMPORT     _var_8c1d8cb0
-          .IMPORT     _var_8c1d8cb4
-          .IMPORT     _var_8c1d8cb8
+          .IMPORT     _var_progress_8c1ba1cc
+          .IMPORT     _var_fuuTexlist_8c1bc440
+          .IMPORT     _var_fuuNj_8c1bc444
+          .IMPORT     _var_fuuNjm_8c1bc448
           .IMPORT     _var_fuuFrame_8c1bc44c
           .IMPORT     _var_fuuLastFrame_8c1bc450
           .IMPORT     _var_hudState_8c22643c
@@ -598,7 +598,7 @@ LP_8c044550:
 LP_8c044554:
           .DATA.L     _var_runState_8c2285c4
 LP_8c044558:
-          .DATA.L     _var_8c1d6b08
+          .DATA.L     _var_progress_8c1ba1cc+H'C4
 _FUN_8c04455c:
           MOV.L       LP_8c044768,R4
           MOV.L       LP_8c04476c,R3
@@ -918,15 +918,15 @@ LP_8c0447b4:
 LP_8c0447b8:
           .DATA.L     _njMultiMatrix
 LP_8c0447bc:
-          .DATA.L     _var_8c1d8cb0
+          .DATA.L     _var_fuuTexlist_8c1bc440
 LP_8c0447c0:
           .DATA.L     _njSetTexture
 LP_8c0447c4:
           .DATA.L     _var_fuuFrame_8c1bc44c
 LP_8c0447c8:
-          .DATA.L     _var_8c1d8cb8
+          .DATA.L     _var_fuuNjm_8c1bc448
 LP_8c0447cc:
-          .DATA.L     _var_8c1d8cb4
+          .DATA.L     _var_fuuNj_8c1bc444
 LP_8c0447d0:
           .DATA.L     _njCnkSimpleDrawMotion
 _FUN_8c0447d4:

@@ -367,4 +367,11 @@
 #define NAOMI_CHANGE_ATTRACT_GUIDE NAOMI_DEFAULT
 #endif
 
+/* The loading screen is NAOMI's own (route: load_arcade.pvr/.bin, drawn as
+   quad textures); game no longer loads DC's, and var_loadingResourceGroup is
+   gone. */
+#ifndef NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#define NAOMI_CHANGE_ARCADE_LOADING_SCREEN NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

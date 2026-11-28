@@ -120,7 +120,7 @@
           .IMPORT     _var_8c1a7610
           .IMPORT     _var_8c1a7624
           .IMPORT     _var_8c1a7630
-          .IMPORT     _var_8c1d6b08
+          .IMPORT     _var_progress_8c1ba1cc
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_routeModelSlots_8c1bbddc
@@ -185,6 +185,7 @@
           .EXPORT     _RouteClearLatch_8c014322
           .EXPORT     _RouteGetLatch_8c01432a
           .EXPORT     _RouteSetLatch_8c014330
+          .EXPORT     _init_bupGameName_8c04410c
           .EXPORT     _const_8c04f01c
           .EXPORT     _const_8c04f028
           .EXPORT     _const_8c04f034
@@ -2650,7 +2651,7 @@ LP_8c026894:
 LP_8c026896:
           .DATA.W     H'0800
 LP_8c026898:
-          .DATA.L     _var_8c1d6b08
+          .DATA.L     _var_progress_8c1ba1cc+H'C4
 LP_8c02689c:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c0268a0:
@@ -7362,4 +7363,9 @@ _init_8c061eac:
 _init_8c061edc:
           .DATA.L     _FUN_8c026d62
           .DATA.L     _FUN_8c026cf8
+_init_bupGameName_8c04410c:
+          .DATA.L     H'490E0529
+          .DATA.L     H'0D1A3105
+          .DATA.L     H'28002A03
+          .DATA.L     H'00002009
           .END

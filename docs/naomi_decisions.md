@@ -176,6 +176,26 @@ Each one says what was done and how to undo it.
     the last string's 4-byte pad to `attract`; the C object is 0x15F, and
     `title`'s C is 4-aligned either way).
 
+36. **DC `globals`' matching build compiles its C** (`asm/decompiled/1ba1c8_globals.src`
+    moved to `asm/matched/`). The C already matched the asm (dcdiff: B identical;
+    orig and Rev A still match). NAOMI needs it: a unit's matching build takes
+    `asm/decompiled` while it exists, for every version. Undo: `git mv` it back
+    (NAOMI's `globals` then goes back to `naomi/asm`).
+37. **`NAOMI_CHANGE_ARCADE_LOADING_SCREEN`**: NAOMI's `globals` has no
+    `var_loadingResourceGroup` (12 bytes missing between `var_trafficModels` and
+    `var_messageTextBoxes`), and nothing in `naomi/asm` reads it; `route`'s NAOMI-only
+    code draws `load_arcade.pvr`/`.bin` instead. `globals`' definition and
+    declaration, `game`'s three requests and `route`'s nine uses are under the flag
+    (`game` and `route` are still asm in NAOMI, so the test build needs the guards;
+    their replacements come with the ports). Undo: drop the `#if`s; then
+    `globals` misses by 12 bytes of B.
+38. **`var_8c1d8d60` is `ArcadeSettings`** (`freePlay_0x00`, `field_0x04[10]`): the
+    object is 44 bytes and only its first word is read. `int [11]` changes
+    `attract`'s register choice in `tourWaitPhase`; the struct does not. The name
+    is a guess. Undo: rename (or back to `int` with a 40-byte neighbour).
+39. **`globals.h`: `var_relineMode` moved before `attract`'s two variables**, the
+    order of NAOMI's B (SHC lays B out in first-declaration order). No DC effect.
+
 ## Open (yours)
 
 - **sh4objtest struct returns.** The `SpriteGetQuadSize` test passes dummy
@@ -266,3 +286,4 @@ Each one says what was done and how to undo it.
 - Batch 9: passenger built from C (three flags, reused `NAOMI_CHANGE_RELINE_BUS`; see Taken 24 for its shared-code form).
 - Batch 9: stop still blocked (oracle result under Open).
 - Batch 9: attract built from C (`NAOMI_CHANGE_ATTRACT_GUIDE`, `NAOMI_CHANGE_ATTRACT_DEMOS`, `NAOMI_CHANGE_DEMO_QUEUES`).
+- Batch 10: globals built from C (`NAOMI_CHANGE_ARCADE_LOADING_SCREEN`; DC `globals` now builds from C too, Taken 36).

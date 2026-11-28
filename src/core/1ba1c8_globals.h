@@ -249,7 +249,9 @@ extern ModelSlot var_pedestrianAssets_8c1bbfdc[0x41];
 extern LoadedModel *var_routeModels_8c1bc3ec;
 extern LoadedModel *var_segmentModels_8c1bc3f0;
 extern LoadedModel *var_trafficModels_8c1bc3f4;
+#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
 extern ResourceGroup var_loadingResourceGroup_8c1bc3f8;
+#endif
 extern TextBox *var_messageTextBoxes_8c1bc404[2];
 extern int var_messageTextBoxIndex_8c1bc40c;   /* indexes var_messageTextBoxes_8c1bc404 */
 extern NJS_MOTION* var_busDoorMotion_8c1bc410;
@@ -284,17 +286,23 @@ extern NJS_POINT3 var_groundQueryPoint_8c1bc460; // scratch point for ground-hei
 /* Shared; each user rebuilds it before reading. */
 extern NJS_MATRIX var_scratchMatrix_8c1bc46c;
 
-#if NAOMI_CHANGE_ATTRACT_GUIDE
-/* NAOMI's own; the attract's overlay compares the first two words. */
-extern int var_8c1d8d20[16];
-extern int var_8c1d8d60;
-#endif
-
 #if NAOMI_CHANGE_RELINE_BUS
 /* Nonzero: the bus starts at var_hudState_8c22643c.relinePoint_0x3c, not at
    the current segment's stop; 1 also keeps its doors shut and skips the
    stop scenes. */
 extern int var_relineMode_8c1d8d1c;
+#endif
+
+#if NAOMI_CHANGE_ATTRACT_GUIDE
+/* NAOMI's own; the attract's overlay compares the first two words. */
+extern int var_8c1d8d20[16];
+/* NAOMI's own; only freePlay_0x00 is read. */
+typedef struct {
+    int freePlay_0x00; /* 1: free play */
+    int field_0x04[10];
+} ArcadeSettings;
+
+extern ArcadeSettings var_8c1d8d60;
 #endif
 
 #if NAOMI_CHANGE_SEGMENT_START_CARDS || NAOMI_CHANGE_HUD_OVERLAY

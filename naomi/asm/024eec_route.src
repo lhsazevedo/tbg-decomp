@@ -602,14 +602,14 @@
           .IMPORT     _var_routeModels_8c1bc3ec
           .IMPORT     _var_segmentModels_8c1bc3f0
           .IMPORT     _var_vmGameBuf_8c1bc454
-          .IMPORT     _var_8c1d6b0a
+          .IMPORT     _var_progress_8c1ba1cc
           .IMPORT     _var_vibport_8c1ba354
           .IMPORT     _var_demoBuf_8c1ba3c4
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_tasks_8c1bb448
-          .IMPORT     _var_8c1d8140
+          .IMPORT     _var_titleActive_8c1bb8c4
           .IMPORT     _var_driveMode_8c1bb8c8
-          .IMPORT     _var_8c1d8148
+          .IMPORT     _var_pauseActive_8c1bb8cc
           .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_demoIndex_8c1bb8d8
           .IMPORT     _var_routeModelSlots_8c1bbddc
@@ -617,14 +617,14 @@
           .IMPORT     _var_messageTextBoxes_8c1bc404
           .IMPORT     _var_busDoorMotion_8c1bc410
           .IMPORT     _var_busDoorShape_8c1bc414
-          .IMPORT     _var_8c1d8c8c
-          .IMPORT     _var_8c1d8c90
-          .IMPORT     _var_8c1d8c98
-          .IMPORT     _var_8c1d8c9c
+          .IMPORT     _var_markPartsDat_8c1bc41c
+          .IMPORT     _var_markDat_8c1bc420
+          .IMPORT     _var_busstopPartsDat_8c1bc428
+          .IMPORT     _var_busstopDat_8c1bc42c
           .IMPORT     _var_interiorTexlist_8c1bc438
-          .IMPORT     _var_8c1d8cb0
-          .IMPORT     _var_8c1d8cb4
-          .IMPORT     _var_8c1d8cb8
+          .IMPORT     _var_fuuTexlist_8c1bc440
+          .IMPORT     _var_fuuNj_8c1bc444
+          .IMPORT     _var_fuuNjm_8c1bc448
           .IMPORT     _var_fuuLastFrame_8c1bc450
           .IMPORT     _var_relineMode_8c1d8d1c
           .IMPORT     _gdFsGetStat
@@ -1369,7 +1369,7 @@ LP_8c024fc4:
 LP_8c024fc8:
           .DATA.L     _RenderDrawFrame_8c022560
 LP_8c024fcc:
-          .DATA.L     _var_8c1d8148
+          .DATA.L     _var_pauseActive_8c1bb8cc
 LP_8c024fd0:
           .DATA.L     _RenderDrawFrameMainOnly_8c022910
 LP_8c024fd4:
@@ -1387,7 +1387,7 @@ LP_8c024fe8:
 LP_8c024fec:
           .DATA.L     _ReplayMenuFreeSessionAssets_8c016182
 LP_8c024ff0:
-          .DATA.L     _var_8c1d8140
+          .DATA.L     _var_titleActive_8c1bb8c4
 LP_8c024ff4:
           .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c024ff8:
@@ -1940,7 +1940,7 @@ LAB_8c0253ec:
 LP_8c025400:
           .DATA.L     _AttractInstallGuide_8c028bd0
 LP_8c025404:
-          .DATA.L     _var_8c1d8148
+          .DATA.L     _var_pauseActive_8c1bb8cc
 LP_8c025408:
           .DATA.L     _var_messageBoxActive_8c22847c
 LP_8c02540c:
@@ -2012,7 +2012,7 @@ LP_8c02548c:
 LP_8c025490:
           .DATA.L     _AsqApplyButtonConfig_8c0121e8
 LP_8c025494:
-          .DATA.L     _var_8c1d6b0a
+          .DATA.L     _var_progress_8c1ba1cc+H'C6
 LP_8c025498:
           .DATA.L     _var_savedCameraMode_8c227da0
 LP_8c02549c:
@@ -2022,7 +2022,7 @@ LP_8c0254a0:
 LP_8c0254a4:
           .DATA.L     _RouteGetLatch_8c01432a
 LP_8c0254a8:
-          .DATA.L     _var_8c1d8cb8
+          .DATA.L     _var_fuuNjm_8c1bc448
 LP_8c0254ac:
           .DATA.L     H'4F800000
 LP_8c0254b0:
@@ -2471,7 +2471,7 @@ LP_8c0257fc:
 LP_8c025800:
           .DATA.L     _var_selectedVm_8c1ba34c
 LP_8c025804:
-          .DATA.L     _var_8c1d8140
+          .DATA.L     _var_titleActive_8c1bb8c4
 LP_8c025808:
           .DATA.L     _var_demoIndex_8c1bb8d8
 LP_8c02580c:
@@ -2664,19 +2664,19 @@ LP_8c02597c:
 LP_8c025980:
           .DATA.L     _const_8c04ef24
 LP_8c025984:
-          .DATA.L     _var_8c1d8c8c
+          .DATA.L     _var_markPartsDat_8c1bc41c
 LP_8c025988:
           .DATA.L     _const_8c04ef2c
 LP_8c02598c:
-          .DATA.L     _var_8c1d8c90
+          .DATA.L     _var_markDat_8c1bc420
 LP_8c025990:
           .DATA.L     _const_8c04ef3c
 LP_8c025994:
-          .DATA.L     _var_8c1d8c98
+          .DATA.L     _var_busstopPartsDat_8c1bc428
 LP_8c025998:
           .DATA.L     _const_8c04ef48
 LP_8c02599c:
-          .DATA.L     _var_8c1d8c9c
+          .DATA.L     _var_busstopDat_8c1bc42c
 LP_8c0259a0:
           .DATA.L     _const_8c04ef5c
 LP_8c0259a4:
@@ -2696,7 +2696,7 @@ LP_8c0259bc:
 LP_8c0259c0:
           .DATA.L     _const_8c04ef94
 LP_8c0259c4:
-          .DATA.L     _var_8c1d8cb0
+          .DATA.L     _var_fuuTexlist_8c1bc440
 LP_8c0259c8:
           .DATA.L     _const_8c04efa4
 LP_8c0259cc:
@@ -2704,11 +2704,11 @@ LP_8c0259cc:
 LP_8c0259d0:
           .DATA.L     _AsqRequestNj_8c011492
 LP_8c0259d4:
-          .DATA.L     _var_8c1d8cb4
+          .DATA.L     _var_fuuNj_8c1bc444
 LP_8c0259d8:
           .DATA.L     _const_8c04efac
 LP_8c0259dc:
-          .DATA.L     _var_8c1d8cb8
+          .DATA.L     _var_fuuNjm_8c1bc448
 LP_8c0259e0:
           .DATA.L     _const_8c04efb4
 LP_8c0259e4:

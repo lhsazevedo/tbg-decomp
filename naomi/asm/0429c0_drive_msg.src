@@ -43,7 +43,6 @@
           .IMPORT     _sdMidiPlay
           .IMPORT     _sdMidiStopAll
           .IMPORT     _var_currentCourseConfig_8c18ad18
-          .IMPORT     _var_8c1d6b08
           .IMPORT     _var_vibport_8c1ba354
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_tasks_8c1bb448
@@ -51,9 +50,6 @@
           .IMPORT     _var_worstPenaltyMsgSet_8c1bb8ec
           .IMPORT     _var_worstPenaltyDelta_8c1bb8f0
           .IMPORT     _var_penaltyCount_8c1bb8f4
-          .IMPORT     _var_8c1d8598
-          .IMPORT     _var_8c1d85b4
-          .IMPORT     _var_8c1d85d0
           .IMPORT     _var_markTexlist_8c1bc418
           .IMPORT     _var_relineMode_8c1d8d1c
           .IMPORT     _var_8c1d90e0
@@ -481,7 +477,7 @@ LP_8c042bf0:
 LP_8c042bf4:
           .DATA.L     _var_penaltyCount_8c1bb8f4
 LP_8c042bf8:
-          .DATA.L     _var_8c1d6b08
+          .DATA.L     _var_progress_8c1ba1cc+H'C4
 LP_8c042bfc:
           .DATA.L     _var_runState_8c2285c4
 LP_8c042c00:
@@ -1422,9 +1418,9 @@ LP_8c0432a4:
 LP_8c0432a8:
           .DATA.L     H'00040000
 LP_8c0432ac:
-          .DATA.L     _var_8c1d8598
+          .DATA.L     _var_busState_8c1bb9d0+H'34C
 LP_8c0432b0:
-          .DATA.L     _var_8c1d85b4
+          .DATA.L     _var_busState_8c1bb9d0+H'368
 LP_8c0432b4:
           .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c0432b8:
@@ -1976,11 +1972,11 @@ LP_8c043688:
 LP_8c04368c:
           .DATA.L     H'30000000
 LP_8c043690:
-          .DATA.L     _var_8c1d8598
+          .DATA.L     _var_busState_8c1bb9d0+H'34C
 LP_8c043694:
           .DATA.L     H'20000000
 LP_8c043698:
-          .DATA.L     _var_8c1d85d0
+          .DATA.L     _var_busState_8c1bb9d0+H'384
 LP_8c04369c:
           .DATA.L     _FUN_8c024c26
 LAB_8c0436a0:

@@ -299,7 +299,7 @@ STATIC int tourWaitPhase_8c0281de(AttractGuideState *state)
         startExit_8c0281c2(state);
     }
 
-    if (var_8c1d8d60 == 1) {
+    if (var_8c1d8d60.freePlay_0x00 == 1) {
         if (FUN_8c024c7e(1, 0x80)) {
             state->exit_0x28 = 2;
             startExit_8c0281c2(state);
@@ -564,7 +564,7 @@ STATIC int guideMode_8c0289ac(Task *task, AttractGuideState *state)
         return 1;
     }
 
-    if (var_8c1d8d60 == 1) {
+    if (var_8c1d8d60.freePlay_0x00 == 1) {
         if (FUN_8c024c7e(1, 0x80)) {
             FUN_8c024294(1);
             state->exit_0x28 = 2;

@@ -476,8 +476,10 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
     switch (task->stage_0x08) {
         case ROUTE_LOAD_STATE_INIT:
             AsqResetQueues_8c011f6c();
+#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
             njSetTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
             njLoadCacheTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
+#endif
             requestCourseAssets_8c014088();
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteSetLatch_8c014330);
@@ -520,14 +522,18 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
             TaskUninstall_8c014b66((Task *) task);
             AsqFreeQueues_8c011f7e();
             var_loadScreenActive_8c157a6c = 0;
+#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
             njReleaseTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
+#endif
             GameEnterDrive_8c01306e();
             InputPollDrive_8c012970();
             return;
     }
 
+#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
     SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (task->frame_0x0c++ >> 2) % 6 + 1);
+#endif
 }
 
 void RouteInstallLoad_8c0144fc(void)
@@ -585,7 +591,9 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
             TaskUninstall_8c014b66((Task *) task);
             AsqFreeQueues_8c011f7e();
             var_loadScreenActive_8c157a6c = 0;
+#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
             njReleaseTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
+#endif
             njSetTexture(var_interiorTexlist_8c1bc438);
             njLoadCacheTexture(var_interiorTexlist_8c1bc438);
             GameEnterDrive_8c01306e();
@@ -593,8 +601,10 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
             return;
     }
 
+#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
     SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (task->frame_0x0c++ >> 2) % 6 + 1);
+#endif
 }
 
 void RouteInstallSegmentReload_8c01468e(void)
@@ -621,8 +631,10 @@ void RouteInstallSegmentReload_8c01468e(void)
 
     njGarbageTexture(var_tex_8c157af8, 0xc00);
     AsqInitQueues_8c011f36(0x20, 0x800, 0x800, 0x40);
+#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
     njSetTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
     njLoadCacheTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
+#endif
     njSetBackColor(0xff418dff, 0xff418dff, 0xff418dff);
 }
 
@@ -634,8 +646,10 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
     switch (task->stage_0x08) {
         case ROUTE_LOAD_STATE_INIT:
             AsqResetQueues_8c011f6c();
+#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
             njSetTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
             njLoadCacheTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
+#endif
             requestCourseAssets_8c014088();
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteSetLatch_8c014330);
@@ -678,7 +692,9 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
             TaskUninstall_8c014b66((Task *) task);
             AsqFreeQueues_8c011f7e();
             var_loadScreenActive_8c157a6c = 0;
+#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
             njReleaseTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
+#endif
             njSetTexture(var_interiorTexlist_8c1bc438);
             njLoadCacheTexture(var_interiorTexlist_8c1bc438);
             GameEnterDrive_8c01306e();
@@ -686,6 +702,8 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
             return;
     }
 
+#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
     SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (task->frame_0x0c++ >> 2) % 6 + 1);
+#endif
 }

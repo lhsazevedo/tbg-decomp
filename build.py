@@ -122,7 +122,7 @@ NAOMI_UNITS = [
     "naomi/024eec_route",
     "naomi/025bb4",
     "core/0149b0_sbinit",
-    "naomi/026fe4_globals",
+    "core/1ba1c8_globals",
     "core/014a9c_tasks",
     "core/014b8c_backup",
     "core/014f54_sprite",
