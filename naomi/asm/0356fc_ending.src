@@ -6,11 +6,11 @@
           .IMPORT     _AsqResetQueues_8c011f6c
           .IMPORT     _CourseMenuInstallDialog_8c0170c6
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
-          .IMPORT     _FUN_8c023988
+          .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _FUN_8c024f20
           .IMPORT     _FUN_8c0344b2
           .IMPORT     _MessageBoxFreeTextboxes_8c02af32
-          .IMPORT     _FUN_8c077fca
+          .IMPORT     _njSetBackColor
           .IMPORT     _MessageBoxDrawText_8c02af1c
           .IMPORT     _MessageBoxOpenTextbox_8c02ae3e
           .IMPORT     _MessageBoxSetText_8c02aefc
@@ -411,7 +411,7 @@ LP_8c035938:
 LP_8c03593c:
           .DATA.L     H'005CA3D9
 LP_8c035940:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c035944:
           .DATA.L     _var_messageTextBoxes_8c1bc404
 LP_8c035948:
@@ -974,7 +974,7 @@ LP_8c035d54:
 LP_8c035d58:
           .DATA.L     _init_8c062eb0
 LP_8c035d5c:
-          .DATA.L     _FUN_8c023988
+          .DATA.L     _InputInstall_8c0128cc
 LP_8c035d60:
           .DATA.L     _FUN_8c024f20
 LP_8c035d64:

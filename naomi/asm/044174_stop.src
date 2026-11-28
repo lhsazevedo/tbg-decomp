@@ -46,7 +46,7 @@
           .IMPORT     _var_scratchMatrix_8c1bc46c
           .EXPORT     _FUN_8c044174
           .EXPORT     _FUN_8c04419e
-          .EXPORT     _FUN_8c044380
+          .EXPORT     _StopUninstallGroup_8c02ca96
           .EXPORT     _FUN_8c0443a4
           .EXPORT     _FUN_8c04455c
           .EXPORT     _FUN_8c044574
@@ -348,7 +348,7 @@ LAB_8c04435e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c044380:
+_StopUninstallGroup_8c02ca96:
           MOV.L       R14,@-R15
           MOV.L       LP_8c044430,R14
           STS.L       PR,@-R15

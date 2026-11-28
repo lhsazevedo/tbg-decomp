@@ -8,8 +8,8 @@
           .IMPORT     _CourseMenuInterpolateCursor_8c016d2c
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
           .IMPORT     _EventHasProfileProgressFlag_8c02aff0
-          .IMPORT     _FUN_8c030cc2
-          .IMPORT     _FUN_8c077fca
+          .IMPORT     _CourseMenuReturn_8c017ef2
+          .IMPORT     _njSetBackColor
           .IMPORT     _PromptHandleMultiple_8c016c58
           .IMPORT     _RenderStartFadeIn_8c022a9c
           .IMPORT     _RenderStartFadeOut_8c022b60
@@ -1258,7 +1258,7 @@ LP_8c02f3e8:
 LP_8c02f3ec:
           .DATA.L     _ReplayMenuFreeSessionAssets_8c016182
 LP_8c02f3f0:
-          .DATA.L     _FUN_8c030cc2
+          .DATA.L     _CourseMenuReturn_8c017ef2
 LP_8c02f3f4:
           .DATA.L     H'C0A00000
 LP_8c02f3f8:
@@ -1266,7 +1266,7 @@ LP_8c02f3f8:
 LP_8c02f3fc:
           .DATA.L     H'FF000000
 LP_8c02f400:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 _FUN_8c02f404:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15

@@ -12,7 +12,7 @@
           .IMPORT     _FUN_8c02507c
           .IMPORT     _FUN_8c0267d4
           .IMPORT     _FUN_8c02ad5c
-          .IMPORT     _FUN_8c02c8b4
+          .IMPORT     _ReplayMenuUninstallDrive_8c01614c
           .IMPORT     _FUN_8c034580
           .IMPORT     _FUN_8c035564
           .IMPORT     _FUN_8c044574
@@ -45,10 +45,10 @@
           .IMPORT     _var_8c119a1c
           .IMPORT     _var_8c1a7578
           .IMPORT     _var_8c1d6b08
-          .IMPORT     _var_8c1d6bcc
+          .IMPORT     _var_vibport_8c1ba354
           .IMPORT     _var_tasks_8c1ba3c8
-          .IMPORT     _var_8c1d7cc0
-          .IMPORT     _var_8c1d8144
+          .IMPORT     _var_tasks_8c1bb448
+          .IMPORT     _var_driveMode_8c1bb8c8
           .IMPORT     _var_8c1d8168
           .IMPORT     _var_8c1d816c
           .IMPORT     _var_8c1d8170
@@ -1296,7 +1296,7 @@ LP_8c0431c0:
           .DATA.W     H'0358
           .DATA.W     H'0000
 LP_8c0431c4:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c0431c8:
           .DATA.L     _var_8c24504c
 LP_8c0431cc:
@@ -1429,7 +1429,7 @@ LP_8c0432ac:
 LP_8c0432b0:
           .DATA.L     _var_8c1d85b4
 LP_8c0432b4:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c0432b8:
           .DATA.L     H'0F000000
 LP_8c0432bc:
@@ -1711,7 +1711,7 @@ LP_8c0434ac:
 LP_8c0434ae:
           .DATA.W     H'034C
 LP_8c0434b0:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c0434b4:
           .DATA.L     _var_8c245050
 LP_8c0434b8:
@@ -2115,7 +2115,7 @@ LP_8c043778:
 LP_8c04377c:
           .DATA.L     _FUN_8c0242f4
 LP_8c043780:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c043784:
           .DATA.L     H'C4FA0000
 LP_8c043788:
@@ -2372,7 +2372,7 @@ LP_8c043940:
 LP_8c043942:
           .DATA.W     H'C000
 LP_8c043944:
-          .DATA.L     _var_8c1d6bcc
+          .DATA.L     _var_vibport_8c1ba354
 LP_8c043948:
           .DATA.L     _var_8c242eec
 LP_8c04394c:
@@ -2712,7 +2712,7 @@ LP_8c043ba8:
           .DATA.W     H'02B4
           .DATA.W     H'0000
 LP_8c043bac:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c043bb0:
           .DATA.L     _var_8c2450ec
 LP_8c043bb4:
@@ -3381,7 +3381,7 @@ LP_8c044084:
 LP_8c044088:
           .DATA.L     _TaskUninstallGroup_8c014ab4
 LP_8c04408c:
-          .DATA.L     _var_8c1d7cc0
+          .DATA.L     _var_tasks_8c1bb448
 LP_8c044090:
           .DATA.L     _var_tasks_8c1bac28
 LP_8c044094:
@@ -3425,7 +3425,7 @@ LP_8c0440dc:
 LP_8c0440e0:
           .DATA.L     _SpriteDraw_8c014f54
 LP_8c0440e4:
-          .DATA.L     _FUN_8c02c8b4
+          .DATA.L     _ReplayMenuUninstallDrive_8c01614c
 LP_8c0440e8:
           .DATA.L     _FUN_8c043f00
 LP_8c0440ec:
@@ -3488,7 +3488,7 @@ LP_8c044158:
 LP_8c04415c:
           .DATA.L     _TaskUninstallGroup_8c014ab4
 LP_8c044160:
-          .DATA.L     _var_8c1d7cc0
+          .DATA.L     _var_tasks_8c1bb448
 LP_8c044164:
           .DATA.L     _var_tasks_8c1bac28
 LP_8c044168:

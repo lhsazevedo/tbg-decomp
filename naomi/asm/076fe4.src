@@ -138,7 +138,7 @@
           .EXPORT     _FUN_8c077ea0
           .EXPORT     _FUN_8c077ebe
           .EXPORT     _FUN_8c077f5c
-          .EXPORT     _FUN_8c077fca
+          .EXPORT     _njSetBackColor
           .EXPORT     _njExitSystem
           .EXPORT     _FUN_8c078528
           .EXPORT     _FUN_8c07852e
@@ -2334,7 +2334,7 @@ LAB_8c077f8a:
           .DATA.L     H'E4071F51
           .DATA.L     H'AFE765F2
           .DATA.W     H'7F08
-_FUN_8c077fca:
+_njSetBackColor:
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
           ADD         #-108,R15

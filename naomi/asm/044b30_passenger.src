@@ -4,7 +4,7 @@
           .IMPORT     _BusCameraRestoreState_8c024b86
           .IMPORT     _CinematicBoardingCamera_8c025870
           .IMPORT     _FUN_8c0232ca
-          .IMPORT     _FUN_8c044380
+          .IMPORT     _StopUninstallGroup_8c02ca96
           .IMPORT     _MessageBoxStart_8c02ad8c
           .IMPORT     _RenderQueueDraw_8c0223ea
           .IMPORT     _RouteGetLatch_8c01432a
@@ -28,7 +28,7 @@
           .IMPORT     _sdMidiPlay
           .IMPORT     _syFree
           .IMPORT     _syMalloc
-          .IMPORT     _var_8c1d8150
+          .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d8160
           .IMPORT     _var_8c1d82d0
           .IMPORT     _var_8c1d8500
@@ -946,7 +946,7 @@ LP_8c045164:
 LP_8c045168:
           .DATA.L     _var_isFading_8c226568
 LP_8c04516c:
-          .DATA.L     _FUN_8c044380
+          .DATA.L     _StopUninstallGroup_8c02ca96
 LP_8c045170:
           .DATA.L     _var_8c1d8ca8
 LP_8c045174:
@@ -1386,7 +1386,7 @@ LAB_8c045470:
           FMOV        @R0,FR15
           .DATA.W     H'0000
 LP_8c0454a8:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c0454ac:
           .DATA.L     _SndPlayAdx_8c010cd6
 LP_8c0454b0:

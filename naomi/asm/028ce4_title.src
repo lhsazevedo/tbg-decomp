@@ -10,7 +10,7 @@
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
           .IMPORT     _FUN_8c021994
           .IMPORT     _FUN_8c021abc
-          .IMPORT     _FUN_8c023988
+          .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _FUN_8c023f7e
           .IMPORT     _FUN_8c023fd4
           .IMPORT     _FUN_8c024012
@@ -42,7 +42,7 @@
           .IMPORT     _FUN_8c047508
           .IMPORT     _FUN_8c048f4c
           .IMPORT     _FUN_8c0499c4
-          .IMPORT     _FUN_8c077fca
+          .IMPORT     _njSetBackColor
           .IMPORT     _MessageBoxOpenTextbox_8c02ae3e
           .IMPORT     _RenderStartFadeIn_8c022a9c
           .IMPORT     _RenderStartFadeOut_8c022b60
@@ -95,7 +95,7 @@
           .IMPORT     _var_8c174358
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d8140
-          .IMPORT     _var_8c1d8150
+          .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d8d1c
           .IMPORT     _var_8c1d8d20
           .IMPORT     _var_8c1d8d60
@@ -3072,7 +3072,7 @@ LP_8c02a124:
 LP_8c02a128:
           .DATA.L     H'FF131C46
 LP_8c02a12c:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c02a130:
           .DATA.L     _init_8c06208c
 LP_8c02a134:
@@ -4598,7 +4598,7 @@ LP_8c02ac74:
 LP_8c02ac78:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c02ac7c:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c02ac80:
           .DATA.L     _FUN_8c02533c
 LP_8c02ac84:
@@ -4864,7 +4864,7 @@ LP_8c02ae60:
 LP_8c02ae64:
           .DATA.L     H'FF000000
 LP_8c02ae68:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c02ae6c:
           .DATA.L     _var_8c174358
 LP_8c02ae70:
@@ -7012,7 +7012,7 @@ LP_8c02be78:
 LP_8c02be7c:
           .DATA.L     H'FF000000
 LP_8c02be80:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c02be84:
           .DATA.L     _var_isFading_8c226568
 LP_8c02be88:
@@ -7366,7 +7366,7 @@ LP_8c02c114:
 LP_8c02c118:
           .DATA.L     H'00DCDCDC
 LP_8c02c11c:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c02c120:
           .DATA.L     H'44200000
 LP_8c02c124:
@@ -8282,9 +8282,9 @@ LP_8c02c7f4:
 LP_8c02c7f8:
           .DATA.L     _var_8c1d8d1c
 LP_8c02c7fc:
-          .DATA.L     _FUN_8c023988
+          .DATA.L     _InputInstall_8c0128cc
 LP_8c02c800:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c02c804:
           .DATA.L     _FUN_8c02c690
 LP_8c02c808:

@@ -11,7 +11,7 @@
           .IMPORT     _FUN_8c021e02
           .IMPORT     _AsqRequestPvm_8c011ac0
           .IMPORT     _AsqReleaseAndFreeTexlist_8c011e3c
-          .IMPORT     _FUN_8c023988
+          .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _FUN_8c024f20
           .IMPORT     _FUN_8c02533c
           .IMPORT     _FUN_8c02f404
@@ -96,7 +96,7 @@
           .EXPORT     _FUN_8c0307f0
           .EXPORT     _FUN_8c0308aa
           .EXPORT     _FUN_8c030b24
-          .EXPORT     _FUN_8c030cc2
+          .EXPORT     _CourseMenuReturn_8c017ef2
           .EXPORT     _FUN_8c030e0a
           .EXPORT     _FUN_8c030ee4
           .EXPORT     _FUN_8c030f82
@@ -2798,7 +2798,7 @@ LAB_8c030cb8:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c030cc2:
+_CourseMenuReturn_8c017ef2:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -2876,7 +2876,7 @@ LP_8c030d50:
 LP_8c030d54:
           .DATA.L     _SndPlayAdx_8c010cd6
 LP_8c030d58:
-          .DATA.L     _FUN_8c023988
+          .DATA.L     _InputInstall_8c0128cc
 LP_8c030d5c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c030d60:

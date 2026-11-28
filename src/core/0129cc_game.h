@@ -4,8 +4,13 @@
 
 #include <njdef.h>
 #include "014a9c_tasks.h"
+#include "version.h"
 
 #define TEX_NUM 3072
+
+#if NAOMI_CHANGE_VIB_CLEAR_IN_GAME
+void FUN_8c0243a2(void);
+#endif
 
 extern NJS_TEXMEMLIST var_tex_8c157af8[TEX_NUM];
 

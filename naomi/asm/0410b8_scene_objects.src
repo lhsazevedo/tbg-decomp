@@ -24,7 +24,7 @@
           .IMPORT     _njSqrt
           .IMPORT     _syFree
           .IMPORT     _var_8c1a75ec
-          .IMPORT     _var_8c1d7cc0
+          .IMPORT     _var_tasks_8c1bb448
           .IMPORT     _var_8c1d8608
           .IMPORT     _var_8c1d8658
           .IMPORT     _var_cameraMode_8c227d9c
@@ -38,7 +38,7 @@
           .IMPORT     _var_trafficSignalFrames_8c227e24
           .EXPORT     _FUN_8c0410b8
           .EXPORT     _FUN_8c0410c0
-          .EXPORT     _FUN_8c0412f6
+          .EXPORT     _SceneObjectsFreeAssetRequests_8c029cfe
           .EXPORT     _FUN_8c041438
           .EXPORT     _FUN_8c04145a
           .EXPORT     _FUN_8c041486
@@ -111,7 +111,7 @@ LAB_8c0410da:
           BRA         LAB_8c0412e4
           NOP
 LAB_8c0410e6:
-          BSR         _FUN_8c0412f6
+          BSR         _SceneObjectsFreeAssetRequests_8c029cfe
           NOP
           MOV.L       LP_8c041324,R1
           MOV.L       LP_8c04132c,R12
@@ -380,7 +380,7 @@ LAB_8c0412d2:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c0412f6
+          BRA         _SceneObjectsFreeAssetRequests_8c029cfe
           MOV.L       @R15+,R14
 LAB_8c0412e4:
           LDS.L       @R15+,PR
@@ -392,7 +392,7 @@ LAB_8c0412e4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0412f6:
+_SceneObjectsFreeAssetRequests_8c029cfe:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -835,7 +835,7 @@ LP_8c041624:
 LP_8c041628:
           .DATA.L     _FUN_8c04145a
 LP_8c04162c:
-          .DATA.L     _var_8c1d7cc0
+          .DATA.L     _var_tasks_8c1bb448
 LP_8c041630:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c041634:
@@ -1655,7 +1655,7 @@ LP_8c041c94:
 LP_8c041c98:
           .DATA.L     _FUN_8c041bc8
 LP_8c041c9c:
-          .DATA.L     _var_8c1d7cc0
+          .DATA.L     _var_tasks_8c1bb448
 LP_8c041ca0:
           .DATA.L     _TaskRunGroup_8c014b42
 _FUN_8c041ca4:
@@ -2005,7 +2005,7 @@ LP_8c041f30:
 LP_8c041f34:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c041f38:
-          .DATA.L     _var_8c1d7cc0
+          .DATA.L     _var_tasks_8c1bb448
 LP_8c041f3c:
           .DATA.L     _FUN_8c041486
 LP_8c041f40:

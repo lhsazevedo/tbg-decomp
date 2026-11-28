@@ -141,7 +141,11 @@ void ReplayMenuFreeSessionAssets_8c016182(void)
     if (var_vibport_8c1ba354 != -1) {
         pdVibMxStop(var_vibport_8c1ba354);
     }
+#if NAOMI_CHANGE_VIB_CLEAR_IN_GAME
+    FUN_8c0243a2();
+#else
     VibClear_8c010fbe();
+#endif
     ReplayMenuUninstallDrive_8c01614c();
     TaskUninstallGroup_8c014ab4(var_tasks_8c1ba3c8);
     MessageBoxFreeAssets_8c02adee();
@@ -174,6 +178,11 @@ void ReplayMenuFreeSessionAssets_8c016182(void)
         syFree(var_currentCourse_8c1bb868.tileLayers_0x3c[2]);
         syFree(var_currentCourse_8c1bb868.tileLayers_0x3c[3]);
         syFree(var_currentCourse_8c1bb868.tileLayers_0x3c[4]);
+#if NAOMI_CHANGE_RELINE_BUS
+        if (!var_isAttractDemo_8c1bb8d4) {
+            syFree(var_currentCourse_8c1bb868.relineBus_0x50);
+        }
+#endif
         var_currentCourse_8c1bb868.atariBus_0x04 = (void *)-1;
     }
     if (var_demoBuf_8c1ba3c4 != (int *)-1) {

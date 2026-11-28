@@ -111,4 +111,15 @@
 #define NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE NAOMI_DEFAULT
 #endif
 
+/* CurrentCourse gains relineBus_0x50, which ReplayMenuFreeSessionAssets frees. */
+#ifndef NAOMI_CHANGE_RELINE_BUS
+#define NAOMI_CHANGE_RELINE_BUS NAOMI_DEFAULT
+#endif
+
+/* VibClear's callers call game's FUN_8c0243a2, which resets a pattern player of
+   NAOMI's own, instead. */
+#ifndef NAOMI_CHANGE_VIB_CLEAR_IN_GAME
+#define NAOMI_CHANGE_VIB_CLEAR_IN_GAME NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

@@ -28,7 +28,7 @@
           .IMPORT     _njSqrt
           .IMPORT     _njTranslateCameraPosition
           .IMPORT     _njUnitMatrix
-          .IMPORT     _var_8c1d8150
+          .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d8500
           .IMPORT     _var_8c1d8c80
           .IMPORT     _var_8c1d8c84
@@ -1153,7 +1153,7 @@ LP_8c03c850:
 LP_8c03c854:
           .DATA.L     _var_8c1d8500
 LP_8c03c858:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c03c85c:
           .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03c860:

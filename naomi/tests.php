@@ -10,6 +10,16 @@ return [
     ],
     'groups' => [
         [
+            "tests" => [
+                "../tests/01614c_replay_menu/8c01614c_ReplayMenuUninstallDrive.php",
+                "tests/01614c_replay_menu/8c016182_ReplayMenuFreeSessionAssets.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/02c8b4_replay_menu.obj",
+                "../build/output_test_naomi/src/ui/01614c_replay_menu.obj",
+            ]
+        ],
+        [
             'tests' => [
                 "../tests/02a9fc_message_box/8c02a9fc_relocateMessageText.php",
                 "../tests/02a9fc_message_box/8c02aa28_MessageBoxClearAssets.php",

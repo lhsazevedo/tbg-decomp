@@ -6,6 +6,7 @@
 #include "011120_asset_queues.h"
 #include "014a9c_tasks.h"
 #include "02171c_tile_stream.h" /* TileIndex */
+#include "version.h"
 
 /* =================
  * Type Declarations
@@ -111,6 +112,10 @@ typedef struct {
     /* road_x, machi_x (town), uv_x, shadow_x -- Ome splits uv into uv1/uv2,
      * Shinjuku and Wangan repeat shadow_x for the model-only 5th layer. */
     TileIndex *tileLayers_0x3c[5];
+#if NAOMI_CHANGE_RELINE_BUS
+    /* s_/w_reline_bus.dat; Ome and the attract demo load none */
+    void *relineBus_0x50;
+#endif
 } CurrentCourse;
 
 /* =====================

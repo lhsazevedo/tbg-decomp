@@ -71,7 +71,7 @@
           .EXPORT     _FUN_8c022fc6
           .EXPORT     _FUN_8c022fe6
           .EXPORT     _FUN_8c023156
-          .EXPORT     _FUN_8c023250
+          .EXPORT     _AsqFreeModels_8c0120fe
           .EXPORT     _FUN_8c0232b2
           .EXPORT     _FUN_8c0232ca
           .EXPORT     _FUN_8c0232f4
@@ -79,7 +79,7 @@
           .EXPORT     _FUN_8c02333a
           .EXPORT     _init_8c0584f4
           .EXPORT     _var_8c173c88
-          .EXPORT     _var_8c173c8c
+          .EXPORT     _var_seed_8c157a64
           .EXPORT     _var_8c173c90
           .EXPORT     _var_8c173c94
           .EXPORT     _var_8c173c9c
@@ -2423,7 +2423,7 @@ LAB_8c023232:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c023250:
+_AsqFreeModels_8c0120fe:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2736,7 +2736,7 @@ _init_8c0584f4:
           .SECTION    B, DATA, ALIGN=4
 _var_8c173c88:
           .RES.B      4
-_var_8c173c8c:
+_var_seed_8c157a64:
           .RES.B      4
 _var_8c173c90:
           .RES.B      4

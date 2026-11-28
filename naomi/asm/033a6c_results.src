@@ -9,13 +9,13 @@
           .IMPORT     _CourseMenuBuildCourseUnlockList_8c0172dc
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
           .IMPORT     _FUN_8c021994
-          .IMPORT     _FUN_8c023988
+          .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _FUN_8c024f20
           .IMPORT     _FUN_8c02ad5c
           .IMPORT     _FUN_8c0301b6
-          .IMPORT     _FUN_8c030cc2
+          .IMPORT     _CourseMenuReturn_8c017ef2
           .IMPORT     _FUN_8c035c90
-          .IMPORT     _FUN_8c077fca
+          .IMPORT     _njSetBackColor
           .IMPORT     _FileSelectResetProgress_8c01890a
           .IMPORT     _MessageBoxDrawText_8c02af1c
           .IMPORT     _MessageBoxOpenTextbox_8c02ae3e
@@ -1085,7 +1085,7 @@ LP_8c034188:
 LP_8c03418c:
           .DATA.L     _var_progress_8c1ba1cc
 LP_8c034190:
-          .DATA.L     _FUN_8c030cc2
+          .DATA.L     _CourseMenuReturn_8c017ef2
 LP_8c034194:
           .DATA.L     _CourseMenuBuildCourseUnlockList_8c0172dc
 LP_8c034198:
@@ -1242,9 +1242,9 @@ LP_8c0342b0:
 LP_8c0342b4:
           .DATA.L     H'FF418DFF
 LP_8c0342b8:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c0342bc:
-          .DATA.L     _FUN_8c023988
+          .DATA.L     _InputInstall_8c0128cc
 LP_8c0342c0:
           .DATA.L     _FUN_8c024f20
 LP_8c0342c4:

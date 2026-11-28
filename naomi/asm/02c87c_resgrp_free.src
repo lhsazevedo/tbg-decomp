@@ -4,9 +4,9 @@
           .IMPORT     _var_8c1d90b4
           .IMPORT     _var_8c242c64
           .IMPORT     _var_resourceGroup_8c2263a8
-          .EXPORT     _FUN_8c02c87c
+          .EXPORT     _ResGroupFreeAll_8c016108
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c02c87c:
+_ResGroupFreeAll_8c016108:
           STS.L       PR,@-R15
           MOV.L       LP_8c02c8a4,R3
           MOV.L       LP_8c02c8a0,R4

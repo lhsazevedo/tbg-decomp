@@ -5,18 +5,18 @@
           .IMPORT     _BupMount_8c014c00
           .IMPORT     _BupSave_8c014bcc
           .IMPORT     _BupUnmount_8c014c46
-          .IMPORT     _FUN_8c023250
-          .IMPORT     _FUN_8c023988
+          .IMPORT     _AsqFreeModels_8c0120fe
+          .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _FUN_8c0243a2
-          .IMPORT     _FUN_8c0252b4
-          .IMPORT     _FUN_8c025c34
-          .IMPORT     _FUN_8c025e80
-          .IMPORT     _FUN_8c025f9c
-          .IMPORT     _FUN_8c02c87c
-          .IMPORT     _FUN_8c030cc2
-          .IMPORT     _FUN_8c0412f6
-          .IMPORT     _FUN_8c044380
-          .IMPORT     _FUN_8c077fca
+          .IMPORT     _GameStartSelectedCourse_8c01328c
+          .IMPORT     _RouteFreeVehicleAssets_8c013b5a
+          .IMPORT     _RouteFreeAllModels_8c013dae
+          .IMPORT     _RouteFreePedestrianAssets_8c013ee4
+          .IMPORT     _ResGroupFreeAll_8c016108
+          .IMPORT     _CourseMenuReturn_8c017ef2
+          .IMPORT     _SceneObjectsFreeAssetRequests_8c029cfe
+          .IMPORT     _StopUninstallGroup_8c02ca96
+          .IMPORT     _njSetBackColor
           .IMPORT     _FileSelectFreeBuffers_8c0187d0
           .IMPORT     _MessageBoxFreeAssets_8c02adee
           .IMPORT     _MessageBoxRequestAssets_8c02aa36
@@ -42,18 +42,17 @@
           .IMPORT     _sdMidiStopAll
           .IMPORT     _syFree
           .IMPORT     _syMalloc
-          .IMPORT     _var_8c173c8c
-          .IMPORT     _var_8c1d6bcc
-          .IMPORT     _var_8c1d6be4
-          .IMPORT     _var_8c1d6c3c
-          .IMPORT     _var_tasks_8c1ba3c8
-          .IMPORT     _var_8c1d7cc0
-          .IMPORT     _var_8c1d8144
-          .IMPORT     _var_8c1d8150
-          .IMPORT     _var_8c1d8500
-          .IMPORT     _var_8c1d8c70
-          .IMPORT     _var_currentCourse_8c1bb868
+          .IMPORT     _var_seed_8c157a64
+          .IMPORT     _var_vibport_8c1ba354
           .IMPORT     _var_peripherals_8c1ba35c
+          .IMPORT     _var_demoBuf_8c1ba3c4
+          .IMPORT     _var_tasks_8c1ba3c8
+          .IMPORT     _var_tasks_8c1bb448
+          .IMPORT     _var_driveMode_8c1bb8c8
+          .IMPORT     _var_isAttractDemo_8c1bb8d4
+          .IMPORT     _var_busState_8c1bb9d0
+          .IMPORT     _var_trafficModels_8c1bc3f4
+          .IMPORT     _var_currentCourse_8c1bb868
           .IMPORT     _var_playMode_8c1bb8d0
           .IMPORT     _var_replayPackedSize_8c228ba4
           .IMPORT     _var_routeModels_8c1bc3ec
@@ -64,58 +63,30 @@
           .IMPORT     _var_tasks_8c1bac28
           .IMPORT     _var_vmGameBuf_8c1bc454
           .IMPORT     _var_vmuStatus_8c226048
-          .EXPORT     _FUN_8c02c8b4
-          .EXPORT     _FUN_8c02ca02
-          .EXPORT     _FUN_8c02cdae
-          .EXPORT     _FUN_8c02cde2
-          .EXPORT     _FUN_8c02cf38
-          .EXPORT     _FUN_8c02cf42
-          .EXPORT     _FUN_8c02d134
-          .EXPORT     _FUN_8c02d2c4
+          .EXPORT     _ReplayMenuUninstallDrive_8c01614c
           .EXPORT     _ReplayMenuDemoPlayTask_8c016bf4
           .EXPORT     _ReplayMenuDemoRecordTask_8c01677e
           .EXPORT     _ReplayMenuFreeSessionAssets_8c016182
           .EXPORT     _ReplayMenuOpen_8c01673a
           .EXPORT     _ReplayMenuResetDemoCursor_8c016770
-          .EXPORT     _const_8c052644
-          .EXPORT     _const_8c052650
-          .EXPORT     _const_8c052654
-          .EXPORT     _const_8c052660
-          .EXPORT     _const_8c052674
-          .EXPORT     _const_8c052684
-          .EXPORT     _const_8c05269c
-          .EXPORT     _const_8c0526c0
-          .EXPORT     _const_8c0526d0
-          .EXPORT     _const_8c0526e8
-          .EXPORT     _const_8c052700
-          .EXPORT     _const_8c05270c
-          .EXPORT     _const_8c052710
-          .EXPORT     _const_8c052720
-          .EXPORT     _const_8c052730
-          .EXPORT     _const_8c05273c
-          .EXPORT     _const_8c052748
-          .EXPORT     _const_8c052758
-          .EXPORT     _const_8c052768
-          .EXPORT     _const_8c05277c
-          .EXPORT     _const_8c05278c
-          .EXPORT     _const_8c0527a0
-          .EXPORT     _const_8c0527b8
-          .EXPORT     _const_8c0527c4
-          .EXPORT     _const_8c0527d4
-          .EXPORT     _const_8c0527e4
-          .EXPORT     _const_8c0527f0
-          .EXPORT     _const_8c052804
-          .EXPORT     _const_8c052814
-          .EXPORT     _const_8c05281c
-          .EXPORT     _init_8c0621b4
-          .EXPORT     _init_8c0621bc
+          .EXPORT     _init_replaySaveNames_8c044294
+          .EXPORT     _init_replayMenuEntries_8c04429c
           .EXPORT     _startReplaySave_8c016924
-          .EXPORT     _var_8c1d9184
-          .EXPORT     _var_8c1d9188
-          .EXPORT     _var_8c242908
-          .EXPORT     _var_8c24290c
+          .EXPORT     _var_replayMenuCourseSel_8c1bc824
+          .EXPORT     _var_demoBuffer_8c1bc828
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _saveMenuTask_8c01628c
+          .EXPORT     _openSaveMenu_8c016636
+          .EXPORT     _listMenuTask_8c01666a
+          .EXPORT     _startCourse_8c0167c0
+          .EXPORT     _replaySaveTask_8c0167ca
+          .EXPORT     _replayLoadTask_8c0169bc
+          .EXPORT     _startReplayLoad_8c016b4c
+          .EXPORT     _var_demoCursor_8c225fa8
+          .EXPORT     _var_demoPrevOn_8c225fac
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c02c8b4:
+_ReplayMenuUninstallDrive_8c01614c:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_8c02cae0,R3
@@ -166,7 +137,7 @@ LAB_8c02c90e:
           MOV.L       LP_8c02cb10,R3
           JSR         @R3
           NOP
-          BSR         _FUN_8c02c8b4
+          BSR         _ReplayMenuUninstallDrive_8c01614c
           NOP
           MOV.L       LP_8c02caec,R3
           MOV.L       LP_8c02cb14,R4
@@ -289,7 +260,7 @@ LAB_8c02c9ea:
           MOV.L       @R15+,R13
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c02ca02:
+_saveMenuTask_8c01628c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -420,11 +391,11 @@ LP_8c02cae0:
 LP_8c02cae4:
           .DATA.L     _SignalFree_8c0288be
 LP_8c02cae8:
-          .DATA.L     _FUN_8c044380
+          .DATA.L     _StopUninstallGroup_8c02ca96
 LP_8c02caec:
           .DATA.L     _TaskUninstallGroup_8c014ab4
 LP_8c02caf0:
-          .DATA.L     _var_8c1d7cc0
+          .DATA.L     _var_tasks_8c1bb448
 LP_8c02caf4:
           .DATA.L     _var_tasks_8c1bac28
 LP_8c02caf8:
@@ -436,7 +407,7 @@ LP_8c02cb00:
 LP_8c02cb04:
           .DATA.L     _sdMidiStopAll
 LP_8c02cb08:
-          .DATA.L     _var_8c1d6bcc
+          .DATA.L     _var_vibport_8c1ba354
 LP_8c02cb0c:
           .DATA.L     _pdVibMxStop
 LP_8c02cb10:
@@ -446,35 +417,35 @@ LP_8c02cb14:
 LP_8c02cb18:
           .DATA.L     _MessageBoxFreeAssets_8c02adee
 LP_8c02cb1c:
-          .DATA.L     _FUN_8c0412f6
+          .DATA.L     _SceneObjectsFreeAssetRequests_8c029cfe
 LP_8c02cb20:
-          .DATA.L     _FUN_8c025f9c
+          .DATA.L     _RouteFreePedestrianAssets_8c013ee4
 LP_8c02cb24:
-          .DATA.L     _FUN_8c025e80
+          .DATA.L     _RouteFreeAllModels_8c013dae
 LP_8c02cb28:
-          .DATA.L     _FUN_8c023250
+          .DATA.L     _AsqFreeModels_8c0120fe
 LP_8c02cb2c:
           .DATA.L     _var_routeModels_8c1bc3ec
 LP_8c02cb30:
           .DATA.L     _var_segmentModels_8c1bc3f0
 LP_8c02cb34:
-          .DATA.L     _var_8c1d8c70
+          .DATA.L     _var_trafficModels_8c1bc3f4
 LP_8c02cb38:
           .DATA.L     _TileStreamTeardown_8c021724
 LP_8c02cb3c:
-          .DATA.L     _FUN_8c025c34
+          .DATA.L     _RouteFreeVehicleAssets_8c013b5a
 LP_8c02cb40:
           .DATA.L     _var_currentCourse_8c1bb868
 LP_8c02cb44:
           .DATA.L     _syFree
 LP_8c02cb48:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c02cb4c:
-          .DATA.L     _var_8c1d6c3c
+          .DATA.L     _var_demoBuf_8c1ba3c4
 LP_8c02cb50:
           .DATA.L     _var_vmGameBuf_8c1bc454
 LP_8c02cb54:
-          .DATA.L     _FUN_8c02c87c
+          .DATA.L     _ResGroupFreeAll_8c016108
 LP_8c02cb58:
           .DATA.L     _FileSelectFreeBuffers_8c0187d0
 LP_8c02cb5c:
@@ -486,9 +457,9 @@ LP_8c02cb64:
 LP_8c02cb68:
           .DATA.L     _njPrintC
 LP_8c02cb6c:
-          .DATA.L     _init_8c0621b4
+          .DATA.L     _init_replaySaveNames_8c044294
 LP_8c02cb70:
-          .DATA.L     _var_8c1d6be4
+          .DATA.L     _var_peripherals_8c1ba35c+H'10
 LP_8c02cb74:
           .DATA.L     _VmSelectUpdateAllStatus_8c019550
 LP_8c02cb78:
@@ -610,7 +581,7 @@ LAB_8c02cc34:
           OR          R3,R4
           .DATA.W     H'0000
 LP_8c02cc44:
-          .DATA.L     _var_8c1d6be4
+          .DATA.L     _var_peripherals_8c1ba35c+H'10
 LP_8c02cc48:
           .DATA.L     _BupGetInfo_8c014bba
 LP_8c02cc4c:
@@ -812,7 +783,7 @@ LAB_8c02cd98:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02cdae:
+_openSaveMenu_8c016636:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c02cfac,R3
@@ -839,7 +810,7 @@ _FUN_8c02cdae:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c02cde2:
+_listMenuTask_8c01666a:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1022,13 +993,13 @@ LAB_8c02cf1a:
 LAB_8c02cf34:
           RTS
           NOP
-_FUN_8c02cf38:
+_startCourse_8c0167c0:
           MOV.L       LP_8c02d000,R3
           MOV         #0,R2
           MOV.L       LP_8c02cffc,R1
           JMP         @R3
           MOV.L       R2,@R1
-_FUN_8c02cf42:
+_replaySaveTask_8c0167ca:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -1086,19 +1057,19 @@ LP_8c02cfa4:
 LP_8c02cfa8:
           .DATA.L     H'0000C060
 LP_8c02cfac:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c02cfb0:
-          .DATA.L     _FUN_8c02ca02
+          .DATA.L     _saveMenuTask_8c01628c
 LP_8c02cfb4:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02cfb8:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02cfbc:
-          .DATA.L     _init_8c0621bc
+          .DATA.L     _init_replayMenuEntries_8c04429c
 LP_8c02cfc0:
-          .DATA.L     _var_8c1d6be4
+          .DATA.L     _var_peripherals_8c1ba35c+H'10
 LP_8c02cfc4:
-          .DATA.L     _var_8c1d9184
+          .DATA.L     _var_replayMenuCourseSel_8c1bc824
 LP_8c02cfc8:
           .DATA.L     _njPrintC
 LP_8c02cfcc:
@@ -1110,29 +1081,29 @@ LP_8c02cfd4:
 LP_8c02cfd8:
           .DATA.L     _AsqGetRandomA_8c012166
 LP_8c02cfdc:
-          .DATA.L     _FUN_8c023988
+          .DATA.L     _InputInstall_8c0128cc
 LP_8c02cfe0:
-          .DATA.L     _FUN_8c02cde2
+          .DATA.L     _listMenuTask_8c01666a
 LP_8c02cfe4:
-          .DATA.L     _var_8c1d9188
+          .DATA.L     _var_demoBuffer_8c1bc828
 LP_8c02cfe8:
-          .DATA.L     _var_8c242908
+          .DATA.L     _var_demoCursor_8c225fa8
 LP_8c02cfec:
-          .DATA.L     _var_8c24290c
+          .DATA.L     _var_demoPrevOn_8c225fac
 LP_8c02cff0:
-          .DATA.L     _var_8c1d8500
+          .DATA.L     _var_busState_8c1bb9d0+H'2B4
 LP_8c02cff4:
-          .DATA.L     _var_8c242908
+          .DATA.L     _var_demoBuffer_8c1bc828+H'69780
 LP_8c02cff8:
           .DATA.L     _var_peripherals_8c1ba35c
 LP_8c02cffc:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c02d000:
-          .DATA.L     _FUN_8c0252b4
+          .DATA.L     _GameStartSelectedCourse_8c01328c
 LP_8c02d004:
           .DATA.L     _BupGetInfo_8c014bba
 LP_8c02d008:
-          .DATA.L     _var_8c1d6c3c
+          .DATA.L     _var_demoBuf_8c1ba3c4
 LP_8c02d00c:
           .DATA.L     _var_selectedVm_8c1ba34c
 LP_8c02d010:
@@ -1290,7 +1261,7 @@ LAB_8c02d128:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02d134:
+_replayLoadTask_8c0169bc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1381,9 +1352,9 @@ LP_8c02d1d4:
 LP_8c02d1d8:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c02d1dc:
-          .DATA.L     _FUN_8c030cc2
+          .DATA.L     _CourseMenuReturn_8c017ef2
 LP_8c02d1e0:
-          .DATA.L     _FUN_8c02cf42
+          .DATA.L     _replaySaveTask_8c0167ca
 LP_8c02d1e4:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02d1e8:
@@ -1391,13 +1362,13 @@ LP_8c02d1e8:
 LP_8c02d1ec:
           .DATA.L     _var_selectedVm_8c1ba34c
 LP_8c02d1f0:
-          .DATA.L     _var_8c242908
+          .DATA.L     _var_demoBuffer_8c1bc828+H'69780
 LP_8c02d1f4:
-          .DATA.L     _var_8c242908
+          .DATA.L     _var_demoCursor_8c225fa8
 LP_8c02d1f8:
-          .DATA.L     _var_8c1d9188
+          .DATA.L     _var_demoBuffer_8c1bc828
 LP_8c02d1fc:
-          .DATA.L     _var_8c1d6c3c
+          .DATA.L     _var_demoBuf_8c1ba3c4
 LP_8c02d200:
           .DATA.L     _syMalloc
 LP_8c02d204:
@@ -1407,9 +1378,9 @@ LP_8c02d208:
 LP_8c02d20c:
           .DATA.L     _var_currentCourse_8c1bb868
 LP_8c02d210:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c02d214:
-          .DATA.L     _var_8c173c8c
+          .DATA.L     _var_seed_8c157a64
 LP_8c02d218:
           .DATA.L     _BupGetInfo_8c014bba
 LP_8c02d21c:
@@ -1500,7 +1471,7 @@ LAB_8c02d2b4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02d2c4:
+_startReplayLoad_8c016b4c:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -1558,11 +1529,11 @@ LP_8c02d328:
 LP_8c02d32c:
           .DATA.L     _var_currentCourse_8c1bb868
 LP_8c02d330:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c02d334:
-          .DATA.L     _var_8c173c8c
+          .DATA.L     _var_seed_8c157a64
 LP_8c02d338:
-          .DATA.L     _var_8c1d9188
+          .DATA.L     _var_demoBuffer_8c1bc828
 LP_8c02d33c:
           .DATA.L     _ReplayCodecInit_8c02f320
 LP_8c02d340:
@@ -1574,15 +1545,15 @@ LP_8c02d348:
 LP_8c02d34c:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c02d350:
-          .DATA.L     _FUN_8c0252b4
+          .DATA.L     _GameStartSelectedCourse_8c01328c
 LP_8c02d354:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c02d358:
           .DATA.L     _var_selectedVm_8c1ba34c
 LP_8c02d35c:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c02d360:
-          .DATA.L     _FUN_8c02d134
+          .DATA.L     _replayLoadTask_8c0169bc
 LP_8c02d364:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02d368:
@@ -1630,15 +1601,15 @@ LAB_8c02d3b8:
           RTS
           ADD         #4,R15
 LP_8c02d3bc:
-          .DATA.L     _var_8c1d8500
+          .DATA.L     _var_busState_8c1bb9d0+H'2B4
 LP_8c02d3c0:
-          .DATA.L     _var_8c242908
+          .DATA.L     _var_demoCursor_8c225fa8
 LP_8c02d3c4:
-          .DATA.L     _var_8c242908
+          .DATA.L     _var_demoBuffer_8c1bc828+H'69780
 LP_8c02d3c8:
           .DATA.L     _var_peripherals_8c1ba35c
 LP_8c02d3cc:
-          .DATA.L     _var_8c24290c
+          .DATA.L     _var_demoPrevOn_8c225fac
           .SECTION    C, DATA, ALIGN=4
 _const_8c052644:
           .DATA.L     H'53204F4E
@@ -1793,10 +1764,10 @@ _const_8c05281c:
           .DATA.L     H'524F4D45
           .DATA.L     H'00000059
           .SECTION    D, DATA, ALIGN=4
-_init_8c0621b4:
+_init_replaySaveNames_8c044294:
           .DATA.L     _const_8c052700
           .DATA.L     _const_8c05270c
-_init_8c0621bc:
+_init_replayMenuEntries_8c04429c:
           .DATA.L     _const_8c052710
           .DATA.L     _MessageBoxRequestAssets_8c02aa36
           .DATA.L     H'00000000
@@ -1813,82 +1784,82 @@ _init_8c0621bc:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     _const_8c05273c
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'00000000
           .DATA.L     H'0000000A
           .DATA.L     H'00000000
           .DATA.L     _const_8c052748
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'00000000
           .DATA.L     H'0000000A
           .DATA.L     H'00000001
           .DATA.L     _const_8c052758
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'00000009
           .DATA.L     H'00000014
           .DATA.L     H'00000000
           .DATA.L     _const_8c052768
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'0000000C
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     _const_8c05277c
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'0000000F
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     _const_8c05278c
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'00000009
           .DATA.L     H'00000000
           .DATA.L     H'00000001
           .DATA.L     _const_8c052768
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'0000000C
           .DATA.L     H'00000000
           .DATA.L     H'00000001
           .DATA.L     _const_8c0527a0
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'0000000F
           .DATA.L     H'00000000
           .DATA.L     H'00000001
           .DATA.L     _const_8c0527b8
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'00000012
           .DATA.L     H'0000000A
           .DATA.L     H'00000000
           .DATA.L     _const_8c0527c4
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'00000012
           .DATA.L     H'00000000
           .DATA.L     H'00000001
           .DATA.L     _const_8c0527d4
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'00000006
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     _const_8c0527e4
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'00000018
           .DATA.L     H'00000011
           .DATA.L     H'00000000
           .DATA.L     _const_8c0527f0
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'00000006
           .DATA.L     H'00000000
           .DATA.L     H'00000001
           .DATA.L     _const_8c052804
-          .DATA.L     _FUN_8c02cf38
+          .DATA.L     _startCourse_8c0167c0
           .DATA.L     H'00000018
           .DATA.L     H'00000000
           .DATA.L     H'00000001
           .DATA.L     _const_8c052814
-          .DATA.L     _FUN_8c02d2c4
+          .DATA.L     _startReplayLoad_8c016b4c
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     _const_8c05281c
-          .DATA.L     _FUN_8c02cdae
+          .DATA.L     _openSaveMenu_8c016636
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -1898,12 +1869,12 @@ _init_8c0621bc:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .SECTION    B, DATA, ALIGN=4
-_var_8c1d9184:
+_var_replayMenuCourseSel_8c1bc824:
           .RES.B      4
-_var_8c1d9188:
+_var_demoBuffer_8c1bc828:
           .RES.B      432000
-_var_8c242908:
+_var_demoCursor_8c225fa8:
           .RES.B      4
-_var_8c24290c:
+_var_demoPrevOn_8c225fac:
           .RES.B      4
           .END

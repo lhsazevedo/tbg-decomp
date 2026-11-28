@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 40 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 38 NAOMI-only |
+| Units | 78 game objects: 41 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 37 NAOMI-only |
 
 ## Building
 
@@ -59,9 +59,11 @@ An archive must carry the C's names, so a test finds the same symbols in both
 objects: when a unit moves to `naomi/asm/matched/`, give its `.src` the names
 the C uses (its own symbols and the ones it imports, `alias+H'n` where the C
 reaches into a struct), gate the exports of the C's `STATIC` symbols under
-`.AIFDEF UNIT_TESTING`, and define the data the C defines. The three archives
-here were renamed by pairing each symbol and relocation with the C object's at
-the same section offset.
+`.AIFDEF UNIT_TESTING`, and define the data the C defines. The archives here
+were renamed by pairing each symbol and relocation with the C object's at the
+same section offset. A pointer into the unit's own data has no relocation to
+pair, so it keeps whatever label the address had: `replay_menu`'s end of
+`var_demoBuffer` had become `var_demoCursor`, the next variable.
 
 ## Layout
 
@@ -120,7 +122,7 @@ estimates.
 | 8C027FF0-8C028CE4 | `027ff0_attract` | naomi/asm (C D B) | `01594c_attract` |
 | 8C028CE4-8C02C87C | `028ce4_title` | naomi/asm (C D B) | `015ab8_title` |
 | 8C02C87C-8C02C8B4 | `02c87c_resgrp_free` | naomi/asm | `016108_resgrp_free` |
-| 8C02C8B4-8C02D3D0 | `02c8b4_replay_menu` | naomi/asm (C D B) | `01614c_replay_menu` |
+| 8C02C8B4-8C02D3D0 | `01614c_replay_menu` | src (C, NAOMI flags) | same |
 | 8C02D3D0-8C02DD88 | `01b19c_system_menu` | src (C) | same |
 | 8C02DD88-8C02EBC0 | `01bb48_vm_game` | src (C) | same |
 | 8C02EBC0-8C02F4C8 | `02ebc0_profile_file` | naomi/asm (D B) | `01c980_profile_file` |
@@ -279,6 +281,8 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `SbInitSystem` | `NAOMI_CHANGE_WORK_RAM_32MB` | The heap runs to 0x8DFFFFFF (DC: 0x8D000000), NAOMI's 32 MB |
 | `MessageBoxScroll`, `MessageBoxScrollStart`, `MessageBoxScrollWrapped` | `NAOMI_CHANGE_SCROLLING_MESSAGE_BOX` | New: the current textbox scrolls sideways and wraps at the screen edge (`attract`'s ticker); one more B word, `var_scrollWrapped` |
 | `CinematicStartTour` | `NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE` | The caption textbox is 0x20 tall (one line; DC 0x40) |
+| `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_RELINE_BUS` | `CurrentCourse` gains `relineBus_0x50` (`s_`/`w_reline_bus.dat`, loaded by `route` outside the attract demo), freed here unless `var_isAttractDemo` |
+| `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_VIB_CLEAR_IN_GAME` | Calls `game`'s `FUN_8c0243a2` (resets a pattern player of NAOMI's own) where DC calls `VibClear` |
 
 ## Rev A flags in NAOMI
 

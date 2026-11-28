@@ -30,7 +30,7 @@
           .IMPORT     _var_8c173ca8
           .IMPORT     _var_8c1d8608
           .IMPORT     _var_8c1d8658
-          .IMPORT     _var_8c1d8c70
+          .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _var_8c244744
           .IMPORT     _var_activeAttrGrid_8c228b3c
           .IMPORT     _var_activeGroundGrid_8c2264d4
@@ -2229,7 +2229,7 @@ LP_8c03eb60:
 LP_8c03eb64:
           .DATA.L     _init_8c0642bc
 LP_8c03eb68:
-          .DATA.L     _var_8c1d8c70
+          .DATA.L     _var_trafficModels_8c1bc3f4
 LP_8c03eb6c:
           .DATA.L     _BusDrawBindVehicleParts_8c02786c
 LP_8c03eb70:

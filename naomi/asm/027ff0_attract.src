@@ -13,7 +13,7 @@
           .IMPORT     _FUN_8c024514
           .IMPORT     _FUN_8c024976
           .IMPORT     _FUN_8c024c7e
-          .IMPORT     _FUN_8c0252b4
+          .IMPORT     _GameStartSelectedCourse_8c01328c
           .IMPORT     _FUN_8c02bcdc
           .IMPORT     _FUN_8c038f34
           .IMPORT     _FUN_8c0394e4
@@ -43,19 +43,19 @@
           .IMPORT     _memset
           .IMPORT     _njGarbageTexture
           .IMPORT     _syFree
-          .IMPORT     _var_8c173c8c
+          .IMPORT     _var_seed_8c157a64
           .IMPORT     _var_8c174358
-          .IMPORT     _var_8c1d6c3c
+          .IMPORT     _var_demoBuf_8c1ba3c4
           .IMPORT     _var_tasks_8c1ba3c8
-          .IMPORT     _var_8c1d8144
-          .IMPORT     _var_8c1d8150
+          .IMPORT     _var_driveMode_8c1bb8c8
+          .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d8154
           .IMPORT     _var_8c1d8cbc
           .IMPORT     _var_8c1d8cc0
           .IMPORT     _var_8c1d8d20
           .IMPORT     _var_8c1d8d60
           .IMPORT     _var_8c1d9128
-          .IMPORT     _var_8c1d9188
+          .IMPORT     _var_demoBuffer_8c1bc828
           .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_activePedPreset_8c22822c
           .IMPORT     _var_activeTrafficPreset_8c227e14
@@ -260,15 +260,15 @@ LP_8c0280fc:
 LP_8c028100:
           .DATA.L     _RouteGetLatch_8c01432a
 LP_8c028104:
-          .DATA.L     _var_8c1d6c3c
+          .DATA.L     _var_demoBuf_8c1ba3c4
 LP_8c028108:
           .DATA.L     _var_currentCourse_8c1bb868
 LP_8c02810c:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c028110:
-          .DATA.L     _var_8c173c8c
+          .DATA.L     _var_seed_8c157a64
 LP_8c028114:
-          .DATA.L     _var_8c1d9188
+          .DATA.L     _var_demoBuffer_8c1bc828
 LP_8c028118:
           .DATA.L     _ReplayCodecInit_8c02f320
 LP_8c02811c:
@@ -280,7 +280,7 @@ LP_8c028124:
 LP_8c028128:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c02812c:
-          .DATA.L     _FUN_8c0252b4
+          .DATA.L     _GameStartSelectedCourse_8c01328c
 LP_8c028130:
           .DATA.L     _FUN_8c027ff0
 LP_8c028134:
@@ -290,7 +290,7 @@ LP_8c028138:
 LP_8c02813c:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c028140:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c028144:
           .DATA.L     _var_8c1d8154
 LP_8c028148:

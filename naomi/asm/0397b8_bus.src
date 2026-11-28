@@ -24,8 +24,8 @@
           .IMPORT     _var_8c1d80f0
           .IMPORT     _var_8c1d80f4
           .IMPORT     _var_8c1d8100
-          .IMPORT     _var_8c1d8144
-          .IMPORT     _var_8c1d8150
+          .IMPORT     _var_driveMode_8c1bb8c8
+          .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d9094
           .IMPORT     _var_8c242e40
           .IMPORT     _var_8c244730
@@ -337,7 +337,7 @@ LP_8c0399c4:
 LP_8c0399c6:
           .DATA.W     H'027C
 LP_8c0399c8:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c0399cc:
           .DATA.L     _var_8c1d6be4
 LP_8c0399d0:
@@ -349,7 +349,7 @@ LP_8c0399d8:
 LP_8c0399dc:
           .DATA.L     _var_8c242e40
 LP_8c0399e0:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LAB_8c0399e4:
           MOV.W       LP_8c039afa,R0
           FMOV        @(R0,R14),FR3
@@ -539,7 +539,7 @@ LP_8c039b24:
 LP_8c039b28:
           .DATA.L     H'3DCCCCCD
 LP_8c039b2c:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c039b30:
           .DATA.L     _GeomDistanceXZ_8c02081c
 LP_8c039b34:
@@ -945,7 +945,7 @@ LP_8c039de6:
 LP_8c039de8:
           .DATA.L     _var_8c1d80f4
 LP_8c039dec:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c039df0:
           .DATA.L     H'44800000
 LAB_8c039df4:

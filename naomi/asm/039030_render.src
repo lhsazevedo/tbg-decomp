@@ -1,5 +1,5 @@
 ; 039030_render: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c077fca
+          .IMPORT     _njSetBackColor
           .IMPORT     _FUN_8c07852e
           .IMPORT     _SpriteDraw_8c014f54
           .IMPORT     _TaskInstall_8c014ae8
@@ -1087,7 +1087,7 @@ LP_8c0397a8:
 LP_8c0397ac:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0397b0:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c0397b4:
           .DATA.L     _FUN_8c0396a4
           .SECTION    D, DATA, ALIGN=4

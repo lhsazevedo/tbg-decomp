@@ -17,11 +17,11 @@
           .IMPORT     _var_8c1742d8
           .IMPORT     _var_8c1742dc
           .IMPORT     _var_8c1742e0
-          .IMPORT     _var_8c1d6bcc
+          .IMPORT     _var_vibport_8c1ba354
           .IMPORT     _var_peripheral_8c1ba358
           .IMPORT     _var_8c1d6bdc
           .IMPORT     _var_tasks_8c1ba3c8
-          .IMPORT     _var_8c1d8144
+          .IMPORT     _var_driveMode_8c1bb8c8
           .IMPORT     _var_8c1d84c8
           .IMPORT     _var_8c1d8540
           .IMPORT     _var_activeCtrlType_8c157a70
@@ -30,7 +30,7 @@
           .EXPORT     _FUN_8c023648
           .EXPORT     _FUN_8c0237e8
           .EXPORT     _FUN_8c023956
-          .EXPORT     _FUN_8c023988
+          .EXPORT     _InputInstall_8c0128cc
           .EXPORT     _FUN_8c023a12
           .EXPORT     _FUN_8c023a26
           .EXPORT     _FUN_8c023a4e
@@ -308,7 +308,7 @@ LP_8c023630:
 LP_8c023634:
           .DATA.L     __quick_odd_mvn
 LP_8c023638:
-          .DATA.L     _var_8c1d6bcc
+          .DATA.L     _var_vibport_8c1ba354
 LP_8c02363c:
           .DATA.L     _var_8c173d0c
 LP_8c023640:
@@ -622,7 +622,7 @@ LP_8c023868:
 LP_8c02386c:
           .DATA.L     _var_8c173ca0
 LP_8c023870:
-          .DATA.L     _var_8c1d6bcc
+          .DATA.L     _var_vibport_8c1ba354
 LP_8c023874:
           .DATA.L     _VmGameUpdateLcd_8c01c910
 LP_8c023878:
@@ -778,7 +778,7 @@ LP_8c023980:
           .DATA.L     _var_peripheral_8c1ba358
 LP_8c023984:
           .DATA.L     _var_8c1d6bdc
-_FUN_8c023988:
+_InputInstall_8c0128cc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -919,7 +919,7 @@ LP_8c023a80:
 LP_8c023a84:
           .DATA.L     _var_8c173d0c
 LP_8c023a88:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c023a8c:
           .DATA.L     _FUN_8c023648
 LP_8c023a90:

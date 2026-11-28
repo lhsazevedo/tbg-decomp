@@ -9,13 +9,13 @@
           .IMPORT     _CourseMenuInstallDialog_8c0170c6
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
           .IMPORT     _FUN_8c021e02
-          .IMPORT     _FUN_8c023988
+          .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _FUN_8c024f20
           .IMPORT     _FUN_8c02533c
           .IMPORT     _FUN_8c0301b6
-          .IMPORT     _FUN_8c030cc2
+          .IMPORT     _CourseMenuReturn_8c017ef2
           .IMPORT     _FUN_8c035c90
-          .IMPORT     _FUN_8c077fca
+          .IMPORT     _njSetBackColor
           .IMPORT     _FUN_8c07852e
           .IMPORT     _MessageBoxDrawText_8c02af1c
           .IMPORT     _MessageBoxOpenTextbox_8c02ae3e
@@ -592,7 +592,7 @@ LP_8c034924:
 LP_8c034928:
           .DATA.L     H'C0A00000
 LP_8c03492c:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c034930:
           .DATA.L     _RenderStartFadeIn_8c022a9c
 LP_8c034934:
@@ -1895,7 +1895,7 @@ LP_8c03529c:
 LP_8c0352a0:
           .DATA.L     _ReplayMenuFreeSessionAssets_8c016182
 LP_8c0352a4:
-          .DATA.L     _FUN_8c030cc2
+          .DATA.L     _CourseMenuReturn_8c017ef2
 LAB_8c0352a8:
           MOV.L       LP_8c03531c,R2
           JSR         @R2
@@ -2242,7 +2242,7 @@ LP_8c035528:
 LP_8c03552c:
           .DATA.L     _init_8c062eb0
 LP_8c035530:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c035534:
           .DATA.L     _var_8c174358
 LP_8c035538:
@@ -2437,7 +2437,7 @@ LP_8c0356a0:
 LP_8c0356a4:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c0356a8:
-          .DATA.L     _FUN_8c023988
+          .DATA.L     _InputInstall_8c0128cc
 LP_8c0356ac:
           .DATA.L     _FUN_8c024f20
 LP_8c0356b0:

@@ -12,7 +12,7 @@
           .IMPORT     _AsqRequestPvm_8c011ac0
           .IMPORT     _AsqReleaseAndFreeTexlist_8c011e3c
           .IMPORT     _FUN_8c023156
-          .IMPORT     _FUN_8c023250
+          .IMPORT     _AsqFreeModels_8c0120fe
           .IMPORT     _FUN_8c023a12
           .IMPORT     _FUN_8c024012
           .IMPORT     _FUN_8c024294
@@ -33,7 +33,7 @@
           .IMPORT     _FUN_8c0410c0
           .IMPORT     _FUN_8c0443a4
           .IMPORT     _FUN_8c0499c4
-          .IMPORT     _FUN_8c077fca
+          .IMPORT     _njSetBackColor
           .IMPORT     _MessageBoxRequestAssets_8c02aa36
           .IMPORT     _PedestriansRelocateGroupDefs_8c028de8
           .IMPORT     _PedestriansRelocateGroupLists_8c028dd0
@@ -122,9 +122,9 @@
           .IMPORT     _var_8c1a7630
           .IMPORT     _var_8c1d6b08
           .IMPORT     _var_tasks_8c1ba3c8
-          .IMPORT     _var_8c1d8150
+          .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d8658
-          .IMPORT     _var_8c1d8c70
+          .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _var_8c1d8c88
           .IMPORT     _var_8c1d8c94
           .IMPORT     _var_8c1d8ca0
@@ -155,14 +155,14 @@
           .IMPORT     _var_tileDrawSpan_8c226504
           .IMPORT     _var_timeOfDay_8c18ad20
           .EXPORT     _FUN_8c025bb4
-          .EXPORT     _FUN_8c025c34
+          .EXPORT     _RouteFreeVehicleAssets_8c013b5a
           .EXPORT     _FUN_8c025c76
           .EXPORT     _FUN_8c025c90
           .EXPORT     _FUN_8c025e00
           .EXPORT     _RouteStartModelLoadPass_8c013d78
-          .EXPORT     _FUN_8c025e80
+          .EXPORT     _RouteFreeAllModels_8c013dae
           .EXPORT     _FUN_8c025ec8
-          .EXPORT     _FUN_8c025f9c
+          .EXPORT     _RouteFreePedestrianAssets_8c013ee4
           .EXPORT     _FUN_8c025fda
           .EXPORT     _FUN_8c026012
           .EXPORT     _FUN_8c026164
@@ -959,7 +959,7 @@ LAB_8c025c1e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c025c34:
+_RouteFreeVehicleAssets_8c013b5a:
           MOV.L       LP_8c025ce4,R2
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -1068,7 +1068,7 @@ LP_8c025cf4:
 LP_8c025cf8:
           .DATA.L     _const_8c04f058
 LP_8c025cfc:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c025d00:
           .DATA.L     _FUN_8c02817c
 LP_8c025d04:
@@ -1076,7 +1076,7 @@ LP_8c025d04:
 LP_8c025d08:
           .DATA.L     _FUN_8c023156
 LP_8c025d0c:
-          .DATA.L     _var_8c1d8c70
+          .DATA.L     _var_trafficModels_8c1bc3f4
 LP_8c025d10:
           .DATA.L     _AsqReleaseAndFreeTexlist_8c011e3c
 LP_8c025d14:
@@ -1270,7 +1270,7 @@ LP_8c025e78:
           .DATA.L     _AsqNop_8c011120
 LP_8c025e7c:
           .DATA.L     _AsqProcessQueues_8c011fe0
-_FUN_8c025e80:
+_RouteFreeAllModels_8c013dae:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1424,7 +1424,7 @@ LP_8c025f94:
           .DATA.L     _var_commonDir_8c18ad6c
 LP_8c025f98:
           .DATA.L     _AsqRequestPvm_8c011ac0
-_FUN_8c025f9c:
+_RouteFreePedestrianAssets_8c013ee4:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1574,7 +1574,7 @@ LP_8c0260a8:
 LP_8c0260ac:
           .DATA.L     _var_segmentModels_8c1bc3f0
 LP_8c0260b0:
-          .DATA.L     _FUN_8c023250
+          .DATA.L     _AsqFreeModels_8c0120fe
 LP_8c0260b4:
           .DATA.L     _TileStreamReleaseAll_8c021a24
 LP_8c0260b8:
@@ -1905,7 +1905,7 @@ LP_8c026310:
 LP_8c026314:
           .DATA.L     _FUN_8c02250e
 LP_8c026318:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c02631c:
           .DATA.L     _const_8c04f0b4
 LAB_8c026320:
@@ -2218,7 +2218,7 @@ LAB_8c02653c:
 LP_8c026564:
           .DATA.L     _const_8c04f0c8
 LP_8c026568:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c02656c:
           .DATA.L     _AsqRequestDat_8c011182
 LP_8c026570:
@@ -2538,7 +2538,7 @@ LP_8c0267bc:
 LP_8c0267c0:
           .DATA.L     _var_8c244f9c
 LP_8c0267c4:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c0267c8:
           .DATA.L     _FUN_8c0366f4
 LP_8c0267cc:
@@ -2991,7 +2991,7 @@ LP_8c026b10:
 LP_8c026b14:
           .DATA.L     H'FF418DFF
 LP_8c026b18:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c026b1c:
           .DATA.L     _var_8c173c94
 LP_8c026b20:
@@ -3407,7 +3407,7 @@ LP_8c026e1c:
 LP_8c026e20:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c026e24:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c026e28:
           .DATA.L     H'FFF5B757
 _FUN_8c026e2c:
@@ -3505,7 +3505,7 @@ LP_8c026edc:
 LP_8c026ee0:
           .DATA.L     H'43760000
 LP_8c026ee4:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c026ee8:
           .DATA.L     _init_8c061edc
 LP_8c026eec:

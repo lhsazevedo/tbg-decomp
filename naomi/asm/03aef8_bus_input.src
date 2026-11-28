@@ -13,12 +13,12 @@
           .IMPORT     _sdMidiPlay
           .IMPORT     _var_8c1d6b14
           .IMPORT     _var_8c1d6b15
-          .IMPORT     _var_8c1d6bcc
+          .IMPORT     _var_vibport_8c1ba354
           .IMPORT     _var_8c1d6be4
           .IMPORT     _var_8c1d6bec
           .IMPORT     _var_8c1d6bee
-          .IMPORT     _var_8c1d8144
-          .IMPORT     _var_8c1d8150
+          .IMPORT     _var_driveMode_8c1bb8c8
+          .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d8530
           .IMPORT     _var_8c1d8540
           .IMPORT     _var_cameraMode_8c227d9c
@@ -155,9 +155,9 @@ LP_8c03afb0:
 LP_8c03afb4:
           .DATA.L     _var_tasks_8c1bac28
 LP_8c03afb8:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c03afbc:
-          .DATA.L     _var_8c1d8150
+          .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c03afc0:
           .DATA.L     _FUN_8c024c7e
 LP_8c03afc4:
@@ -919,7 +919,7 @@ LP_8c03b52c:
           .DATA.W     H'00D0
           .DATA.W     H'0000
 LP_8c03b530:
-          .DATA.L     _var_8c1d6bcc
+          .DATA.L     _var_vibport_8c1ba354
 LP_8c03b534:
           .DATA.L     _pdVibMxStop
 LP_8c03b538:
@@ -1075,7 +1075,7 @@ LP_8c03b638:
 LP_8c03b63c:
           .DATA.L     _FUN_8c0242f4
 LP_8c03b640:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c03b644:
           .DATA.L     H'10000000
 LAB_8c03b648:
@@ -2125,7 +2125,7 @@ LP_8c03bda4:
 LP_8c03bda6:
           .DATA.W     H'0090
 LP_8c03bda8:
-          .DATA.L     _var_8c1d6bcc
+          .DATA.L     _var_vibport_8c1ba354
 LP_8c03bdac:
           .DATA.L     _pdVibMxStop
 LP_8c03bdb0:
@@ -2280,7 +2280,7 @@ LP_8c03beb0:
 LP_8c03beb4:
           .DATA.L     _FUN_8c0242f4
 LP_8c03beb8:
-          .DATA.L     _var_8c1d8144
+          .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c03bebc:
           .DATA.L     _var_8c1d6be4
 LP_8c03bec0:

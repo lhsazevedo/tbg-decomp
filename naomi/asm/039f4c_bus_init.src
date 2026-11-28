@@ -18,7 +18,7 @@
           .IMPORT     _VehicleModelPlace_8c020594
           .IMPORT     _acosf
           .IMPORT     _var_8c1d87f8
-          .IMPORT     _var_8c1d8c70
+          .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _var_8c1d8c80
           .IMPORT     _var_8c1d8d1c
           .IMPORT     _var_8c242d78
@@ -603,7 +603,7 @@ LP_8c03a350:
 LP_8c03a354:
           .DATA.L     _var_8c1d87f8
 LP_8c03a358:
-          .DATA.L     _var_8c1d8c70
+          .DATA.L     _var_trafficModels_8c1bc3f4
 LP_8c03a35c:
           .DATA.L     _BusDrawBindVehicleParts_8c02786c
 LP_8c03a360:

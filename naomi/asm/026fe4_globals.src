@@ -50,15 +50,15 @@
           .EXPORT     _var_8c1d6b30
           .EXPORT     _var_8c1d6b44
           .EXPORT     _var_8c1d6bb4
-          .EXPORT     _var_8c1d6bcc
+          .EXPORT     _var_vibport_8c1ba354
           .EXPORT     _var_peripheral_8c1ba358
           .EXPORT     _var_8c1d6bdc
           .EXPORT     _var_8c1d6be4
           .EXPORT     _var_8c1d6bec
           .EXPORT     _var_8c1d6bee
-          .EXPORT     _var_8c1d6c3c
+          .EXPORT     _var_demoBuf_8c1ba3c4
           .EXPORT     _var_tasks_8c1ba3c8
-          .EXPORT     _var_8c1d7cc0
+          .EXPORT     _var_tasks_8c1bb448
           .EXPORT     _var_8c1d80e4
           .EXPORT     _var_8c1d80e8
           .EXPORT     _var_8c1d80f0
@@ -66,9 +66,9 @@
           .EXPORT     _var_8c1d8100
           .EXPORT     _var_8c1d810c
           .EXPORT     _var_8c1d8140
-          .EXPORT     _var_8c1d8144
+          .EXPORT     _var_driveMode_8c1bb8c8
           .EXPORT     _var_8c1d8148
-          .EXPORT     _var_8c1d8150
+          .EXPORT     _var_isAttractDemo_8c1bb8d4
           .EXPORT     _var_8c1d8154
           .EXPORT     _var_8c1d815c
           .EXPORT     _var_8c1d8160
@@ -93,7 +93,7 @@
           .EXPORT     _var_8c1d8658
           .EXPORT     _var_8c1d87f8
           .EXPORT     _var_8c1d8860
-          .EXPORT     _var_8c1d8c70
+          .EXPORT     _var_trafficModels_8c1bc3f4
           .EXPORT     _var_messageTextBoxes_8c1bc404
           .EXPORT     _var_messageTextBoxIndex_8c1bc40c
           .EXPORT     _var_8c1d8c80
@@ -162,7 +162,7 @@ _var_selectedVm_8c1ba34c:
           .RES.B      4
 _var_saveSlot_8c1ba350:
           .RES.B      4
-_var_8c1d6bcc:
+_var_vibport_8c1ba354:
           .RES.B      4
 _var_peripheral_8c1ba358:
           .RES.B      4
@@ -176,7 +176,7 @@ _var_8c1d6bec:
           .RES.B      2
 _var_8c1d6bee:
           .RES.B      78
-_var_8c1d6c3c:
+_var_demoBuf_8c1ba3c4:
           .RES.B      4
 _var_tasks_8c1ba3c8:
           .RES.B      544
@@ -186,7 +186,7 @@ _var_tasks_8c1ba808:
           .RES.B      1056
 _var_tasks_8c1bac28:
           .RES.B      2080
-_var_8c1d7cc0:
+_var_tasks_8c1bb448:
           .RES.B      1056
 _var_currentCourse_8c1bb868:
           .RES.B      4
@@ -210,13 +210,13 @@ _var_shouldShowFreeRunIntro_8c1bb8c0:
           .RES.B      4
 _var_8c1d8140:
           .RES.B      4
-_var_8c1d8144:
+_var_driveMode_8c1bb8c8:
           .RES.B      4
 _var_8c1d8148:
           .RES.B      4
 _var_playMode_8c1bb8d0:
           .RES.B      4
-_var_8c1d8150:
+_var_isAttractDemo_8c1bb8d4:
           .RES.B      4
 _var_8c1d8154:
           .RES.B      4
@@ -300,7 +300,7 @@ _var_routeModels_8c1bc3ec:
           .RES.B      4
 _var_segmentModels_8c1bc3f0:
           .RES.B      4
-_var_8c1d8c70:
+_var_trafficModels_8c1bc3f4:
           .RES.B      4
 _var_messageTextBoxes_8c1bc404:
           .RES.B      8

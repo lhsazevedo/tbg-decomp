@@ -7,7 +7,7 @@
           .IMPORT     _FUN_8c02507c
           .IMPORT     _FUN_8c038ff0
           .IMPORT     _FUN_8c042c94
-          .IMPORT     _FUN_8c077fca
+          .IMPORT     _njSetBackColor
           .IMPORT     _RenderQueueDraw_8c0223ea
           .IMPORT     _RenderStartFadeOut_8c022b60
           .IMPORT     _SignalGetFrame_8c028900
@@ -1325,7 +1325,7 @@ LP_8c03669c:
 LP_8c0366a0:
           .DATA.L     H'FF000000
 LP_8c0366a4:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c0366a8:
           .DATA.L     _FUN_8c036578
 LP_8c0366ac:
@@ -1483,7 +1483,7 @@ LP_8c0367c4:
 LP_8c0367c8:
           .DATA.L     H'FF000000
 LP_8c0367cc:
-          .DATA.L     _FUN_8c077fca
+          .DATA.L     _njSetBackColor
 LP_8c0367d0:
           .DATA.L     _var_8c244fa0
 LP_8c0367d4:

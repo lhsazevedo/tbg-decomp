@@ -6,7 +6,7 @@
           .IMPORT     _AsqResetQueues_8c011f6c
           .IMPORT     _CourseMenuInterpolateCursor_8c016d2c
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
-          .IMPORT     _FUN_8c030cc2
+          .IMPORT     _CourseMenuReturn_8c017ef2
           .IMPORT     _RenderStartFadeIn_8c022a9c
           .IMPORT     _RenderStartFadeOut_8c022b60
           .IMPORT     _ReplayMenuFreeSessionAssets_8c016182
@@ -711,7 +711,7 @@ LP_8c02f990:
 LP_8c02f994:
           .DATA.L     _ReplayMenuFreeSessionAssets_8c016182
 LP_8c02f998:
-          .DATA.L     _FUN_8c030cc2
+          .DATA.L     _CourseMenuReturn_8c017ef2
 LP_8c02f99c:
           .DATA.L     _FUN_8c02f538
 LP_8c02f9a0:

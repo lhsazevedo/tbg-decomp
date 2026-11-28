@@ -131,7 +131,7 @@ NAOMI_UNITS = [
     "naomi/027ff0_attract",
     "naomi/028ce4_title",
     "naomi/02c87c_resgrp_free",
-    "naomi/02c8b4_replay_menu",
+    "ui/01614c_replay_menu",
     "ui/01b19c_system_menu",
     "ui/01bb48_vm_game",
     "naomi/02ebc0_profile_file",
