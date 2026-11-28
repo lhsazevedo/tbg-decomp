@@ -112,4 +112,10 @@ void TitleStart_8c015fd6(Bool direct);
 void FUN_8c02ad5c(int arg);
 #endif
 
+#if NAOMI_CHANGE_ATTRACT_GUIDE
+/* NAOMI's own; the attract's overlay calls it every frame with 1. */
+void FUN_8c02bcdc(int arg);
+extern int var_8c1d9128;
+#endif
+
 #endif /* _TITLE_H_ */

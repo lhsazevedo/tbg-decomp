@@ -134,6 +134,48 @@ Each one says what was done and how to undo it.
     (`setCountUpStep` and case 5's catch-up arm gone), `NAOMI_CHANGE_STOP_BGM_ADX`,
     `NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM`. Undo: a rename.
 
+27. **`attract`: three flags.** `NAOMI_CHANGE_ATTRACT_DEMOS` (the table and
+    the count of 2), `NAOMI_CHANGE_DEMO_QUEUES` (`njGarbageTexture`, the
+    queue sizes, `AsqFreeQueues` in the load task: one loading change), and
+    `NAOMI_CHANGE_ATTRACT_GUIDE` (the overlay and its asset requests). Merging
+    or splitting them is a rename or more `#if`s.
+28. **`var_8c1d9094` is one 16-byte object, `AttractOverlay`**
+    (`busCamera_0x00`, `res_0x04`). NAOMI's code reaches the resource group
+    as `var_8c1d9094+4` off the same base register; the bootstrap's
+    `var_8c1d9098` was a label inside it, folded into `var_8c1d9094+H'4` in
+    `025bb4`. `bus` reads `.busCamera_0x00`. Undo: two variables; the asset
+    request and phase functions then miss.
+29. **`attract`'s guide texts are one array, `init_guideTexts_8c061fdc[6]`**
+    (the bootstrap labelled each element); the array index is what puts each
+    text's load before the call's. Strings: `MSG_ATTRACT_GUIDE_01..06` in
+    `strings_ja_jp.sjis.h` (placeholders in `strings_en_us.h`).
+30. **`game`'s `FUN_8c024294` takes `Uint32`.** With `int`, `guideMode`'s
+    constant 1 is not kept in R12 (the call argument heads its chain); an
+    unsigned parameter, or an unsigned `var_8c1d9128`, both match. The
+    parameter was picked. Undo: `int`; `guideMode` then misses.
+31. **`tourMode`: a dead `if (0) { state->exit_0x28 = 1; }` after the call**
+    (inside the flag, a guess at `guideMode`'s checks). The oracle gives
+    `state` +1 priori as the whole difference. Undo: delete it; `tourMode`
+    then keeps `state` in the frame.
+32. **`FUN_8c0280f8`: an empty `NM_STATIC` function** after `AttractStart`,
+    unreferenced (`rts; nop`, raw data in the bootstrap). Undo: delete it;
+    the build then shifts by 4 bytes.
+33. **Names:** `AttractRequestAssets_8c02817c`, `AttractClearBusCamera_8c0281ba`,
+    `AttractInstallGuide_8c028bd0`, `guideTask`, `tourMode`/`guideMode`,
+    `tourWaitPhase`/`tourFadePhase`, `guidePhase0`..`11`, `startExit`,
+    `nextPhase`, `AttractGuideState` (its `frozen_0x08` stops the demo's
+    tasks); `init_demoModes_8c06202c` (1 guide, 0 tour). `game`'s, `title`'s
+    and `049b60`'s callees keep `FUN_`/`var_` names; `stop`'s `FUN_8c04471a`
+    (its `drawStopMarker`, exported by NAOMI) keeps its NAOMI name until
+    `stop` is ported. `var_8c1d8d60` is declared `int` (only its first word
+    is read; the object is 44 bytes in `globals`). Undo: rename.sh.
+34. **Added `src/049b60.h`** for the NAOMI-only asm unit's `FUN_8c0499c4`
+    (no DC header exists; the no-local-extern rule needs one). Undo: move the
+    declaration elsewhere.
+35. **`attract`'s archive ends its C one byte earlier** (the bootstrap gave
+    the last string's 4-byte pad to `attract`; the C object is 0x15F, and
+    `title`'s C is 4-aligned either way).
+
 ## Open (yours)
 
 - **sh4objtest struct returns.** The `SpriteGetQuadSize` test passes dummy
@@ -171,7 +213,9 @@ Each one says what was done and how to undo it.
   shared code. Tried and negative: chained `activeStopCount = totalSegments = 0`
   (both orders), initialisers in the declarations, `while (extraStopCount)`,
   `extraStopCount = extraStopCount - 1`, merged pick `if`s, plus batch 6's
-  loop forms. WIP: scratchpad `stop_wip_b9.patch` (not in the repo).
+  loop forms. WIP: scratchpad `stop_wip_b9.patch` (not in the repo). When it
+  ports, `drawStopMarker` must be public under NAOMI: `attract` calls it
+  (`FUN_8c04471a` in `stop.h`).
 - **`drive_msg` blocked: NAOMI built `drive_msg` and `grading` as one object.**
   Its `DriveMsgDraw` `bsr`s and tail-calls (`bra`) NAOMI-only functions that sit
   after `grading`'s first function, `adjustPoints`, so the two DC sources were
@@ -192,22 +236,6 @@ Each one says what was done and how to undo it.
   file that `#include`s both (naomi/src, or build.py units made of several
   sources)? Then the port is ordinary flag work.
 
-- **`attract` triaged, not ported (size): flaggable.** Both DC functions are
-  kept with changes:
-  - `demoLoadTask` also calls `AsqFreeQueues` after `syFree`;
-  - `AttractStart` cycles 2 demos (DC 10), calls `njGarbageTexture(var_tex,
-    0xc00)` before the queues, and inits them with `AsqInitQueues(3, 0, 0, 1)`
-    (DC `(1, 0, 0, 0)`).
-  New: 22 functions (8C02817C-8C028CE4, about 1230 instructions) with 16 C and
-  11 D objects and two B words (`var_8c1d9094`, the demo bus camera flag of
-  `NAOMI_CHANGE_DEMO_BUS_CAMERA`, and `var_8c1d9098`). They call `title`'s
-  `TitleStart` and `FUN_8c02bcdc`, `cinematic`'s `CinematicStartTour`,
-  `message_box`'s scrolling textbox (`NAOMI_CHANGE_SCROLLING_MESSAGE_BOX`),
-  `replay_menu`, and NAOMI-only code in `game`, `stop` (8C04471A) and
-  `049b60` (8C0499C4). `AttractStart`'s demo table is NAOMI's own
-  (`init_8c061f2c`). The last raw
-  block (8 bytes at 8C028BC8, an unreachable epilogue after a tail jump) is
-  decoded. No decision needed; port it whole next batch.
 - **`title` triaged: rewrite.** NAOMI's `title` is the arcade front end: 99
   functions, about 6430 instructions (DC: 2, about 650), with the export
   warning text, "FreePlay", name entry (`name_entry.bin`/`.pvr`), the course
@@ -237,3 +265,4 @@ Each one says what was done and how to undo it.
 - Batch 8: title triaged: a rewrite (see Open).
 - Batch 9: passenger built from C (three flags, reused `NAOMI_CHANGE_RELINE_BUS`; see Taken 24 for its shared-code form).
 - Batch 9: stop still blocked (oracle result under Open).
+- Batch 9: attract built from C (`NAOMI_CHANGE_ATTRACT_GUIDE`, `NAOMI_CHANGE_ATTRACT_DEMOS`, `NAOMI_CHANGE_DEMO_QUEUES`).

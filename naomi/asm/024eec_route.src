@@ -29,8 +29,8 @@
           .IMPORT     _FUN_8c026624
           .IMPORT     _FUN_8c026b54
           .IMPORT     _SbExitSystem_8c014a24
-          .IMPORT     _FUN_8c0281ba
-          .IMPORT     _FUN_8c028bd0
+          .IMPORT     _AttractClearBusCamera_8c0281ba
+          .IMPORT     _AttractInstallGuide_8c028bd0
           .IMPORT     _FUN_8c02a2ce
           .IMPORT     _FUN_8c02b8a4
           .IMPORT     _FileSelectResetOptionDefaults_8c0189d2
@@ -611,7 +611,7 @@
           .IMPORT     _var_driveMode_8c1bb8c8
           .IMPORT     _var_8c1d8148
           .IMPORT     _var_isAttractDemo_8c1bb8d4
-          .IMPORT     _var_8c1d8154
+          .IMPORT     _var_demoIndex_8c1bb8d8
           .IMPORT     _var_routeModelSlots_8c1bbddc
           .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _var_messageTextBoxes_8c1bc404
@@ -625,7 +625,7 @@
           .IMPORT     _var_8c1d8cb0
           .IMPORT     _var_8c1d8cb4
           .IMPORT     _var_8c1d8cb8
-          .IMPORT     _var_8c1d8cc0
+          .IMPORT     _var_fuuLastFrame_8c1bc450
           .IMPORT     _var_relineMode_8c1d8d1c
           .IMPORT     _gdFsGetStat
           .IMPORT     _init_adxPlaying_8c03bd80
@@ -1938,7 +1938,7 @@ LAB_8c0253ec:
           NOP
           .DATA.W     H'0000
 LP_8c025400:
-          .DATA.L     _FUN_8c028bd0
+          .DATA.L     _AttractInstallGuide_8c028bd0
 LP_8c025404:
           .DATA.L     _var_8c1d8148
 LP_8c025408:
@@ -2026,7 +2026,7 @@ LP_8c0254a8:
 LP_8c0254ac:
           .DATA.L     H'4F800000
 LP_8c0254b0:
-          .DATA.L     _var_8c1d8cc0
+          .DATA.L     _var_fuuLastFrame_8c1bc450
 LP_8c0254b4:
           .DATA.L     _FUN_8c02b8a4
 LAB_8c0254b8:
@@ -2473,7 +2473,7 @@ LP_8c025800:
 LP_8c025804:
           .DATA.L     _var_8c1d8140
 LP_8c025808:
-          .DATA.L     _var_8c1d8154
+          .DATA.L     _var_demoIndex_8c1bb8d8
 LP_8c02580c:
           .DATA.L     _var_loadScreenActive_8c157a6c
 LP_8c025810:
@@ -2750,7 +2750,7 @@ LP_8c025a28:
 LP_8c025a2c:
           .DATA.L     _FUN_8c024e4c
 LP_8c025a30:
-          .DATA.L     _FUN_8c0281ba
+          .DATA.L     _AttractClearBusCamera_8c0281ba
 LP_8c025a34:
           .DATA.L     _FUN_8c02a2ce
 LP_8c025a38:

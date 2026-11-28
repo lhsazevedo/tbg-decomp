@@ -422,4 +422,11 @@
 #define MSG_DEMO_SHOT_OME_21 ""
 #define MSG_DEMO_SHOT_OME_22 ""
 
+#define MSG_ATTRACT_GUIDE_01 "乗り降りが終了したら、ドアを締めましょう"
+#define MSG_ATTRACT_GUIDE_02 "アクセルを踏んで、発進しましょう"
+#define MSG_ATTRACT_GUIDE_03 "<R>安全運転<D>"
+#define MSG_ATTRACT_GUIDE_04 "車内にアナウンスを流しましょう"
+#define MSG_ATTRACT_GUIDE_05 "ウィンカーを左に倒し、停車の合図をだしましょう"
+#define MSG_ATTRACT_GUIDE_06 "ブレーキを踏んで、停留所内に停車しましょう"
+
 #endif /* STRINGS_JA_JP_SJIS_H */

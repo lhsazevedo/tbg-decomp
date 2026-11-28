@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 65 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 13 NAOMI-only |
+| Units | 78 game objects: 66 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 12 NAOMI-only |
 
 ## Building
 
@@ -54,7 +54,7 @@ archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
 does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
-`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s, `BusInputUpdate`'s, `updateTask`'s, `HudInstall`'s, `stopSceneTask`'s, `skipStopTask`'s and `PassengerStopSceneInit`'s, which have
+`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s, `BusInputUpdate`'s, `updateTask`'s, `HudInstall`'s, `stopSceneTask`'s, `skipStopTask`'s, `PassengerStopSceneInit`'s, `demoLoadTask`'s and `AttractStart`'s, which have
 NAOMI counterparts). Paths in `naomi/tests.php` are relative to it.
 
 An archive must carry the C's names, so a test finds the same symbols in both
@@ -121,7 +121,7 @@ estimates.
 | 8C02749C-8C0275AC | `014f54_sprite` | src (C, NAOMI flags) | same |
 | 8C0275AC-8C0276D8 | `0275ac` | naomi/asm | - |
 | 8C0276D8-8C027FF0 | `015034_text` | src (C) | same |
-| 8C027FF0-8C028CE4 | `027ff0_attract` | naomi/asm (C D B) | `01594c_attract` |
+| 8C027FF0-8C028CE4 | `01594c_attract` | src (C, NAOMI flags) | same |
 | 8C028CE4-8C02C87C | `028ce4_title` | naomi/asm (C D B) | `015ab8_title` |
 | 8C02C87C-8C02C8B4 | `016108_resgrp_free` | src (C, NAOMI flags) | same |
 | 8C02C8B4-8C02D3D0 | `01614c_replay_menu` | src (C, NAOMI flags) | same |
@@ -334,6 +334,9 @@ with its copy where NAOMI inserts new ones:
 | `stopSceneTask` | `NAOMI_CHANGE_STOP_BGM_ADX` | The BGM after a stop is ADX time of day + 4/1 (Wangan/Shinjuku; DC 8/2/5); Ome's case sets no track (the call passes whatever r5 holds) |
 | `skipStopTask` | `NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM` | Plays the route's BGM as `stopSceneTask`'s end does (Shinjuku's attract demo: track 2), and leaves the camera mode alone |
 | `PassengerStopSceneInit` | `NAOMI_CHANGE_RELINE_BUS` | Reline mode 1 skips the stop scene (`skipStopTask`); DC: practice mode unless its rules ask for the scene |
+| `AttractStart` | `NAOMI_CHANGE_ATTRACT_DEMOS` | Two demos (index 1 then 0: `demo1`, `demo10`) from a 14-entry table of NAOMI's own (DC: 10 of 20) |
+| `demoLoadTask`, `AttractStart` | `NAOMI_CHANGE_DEMO_QUEUES` | `AttractStart` collects texture memory (`njGarbageTexture(var_tex, 0xc00)`) and inits the queues for 3 DATs and 1 PVM (DC 1 DAT); the load task frees them after unpacking |
+| `AttractRequestAssets`, `AttractInstallGuide` and 20 helpers | `NAOMI_CHANGE_ATTRACT_GUIDE` | New: `025bb4` requests `add_demo_parts.dat`/`.dat`/`.pvm` into `var_8c1d9094.res_0x04` (16 bytes: the demo bus camera word, then the resource group), and `route` installs a task over the demo player: demo 1 runs the cinematic tour, demo 0 a guide of twelve phases (scrolling prompts: close the doors, accelerate, drive safely, announce, signal, brake; bobbing arrows and blinking sprites, the demo paused while a prompt is up, `var_8c1d9094` giving it the bus camera). Either ends after its time (the tour's 1800 frames), on switch 0x80 (free play: `var_8c1d8d60` 1; else when `049b60`'s `FUN_8c0499c4` allows, starting a game through `game`'s `FUN_8c024976`/`FUN_8c024514`), or when `var_8c1d8d20`'s first two words pass their values at the start (to the title); one empty uncalled function (`FUN_8c0280f8`) |
 
 ## Rev A flags in NAOMI
 

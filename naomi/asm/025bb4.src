@@ -24,7 +24,7 @@
           .IMPORT     _FUN_8c024c7e
           .IMPORT     _FUN_8c02507c
           .IMPORT     _FUN_8c027660
-          .IMPORT     _FUN_8c02817c
+          .IMPORT     _AttractRequestAssets_8c02817c
           .IMPORT     _FUN_8c02b8d4
           .IMPORT     _FUN_8c02baec
           .IMPORT     _FUN_8c0365e4
@@ -132,7 +132,6 @@
           .IMPORT     _var_interiorTexlist_8c1bc438
           .IMPORT     _var_interiorNj_8c1bc43c
           .IMPORT     _var_8c1d9094
-          .IMPORT     _var_8c1d9098
           .IMPORT     _var_8c1d90a4
           .IMPORT     _var_hudState_8c22643c
           .IMPORT     _var_farClipDepth_8c227dd0
@@ -1070,7 +1069,7 @@ LP_8c025cf8:
 LP_8c025cfc:
           .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c025d00:
-          .DATA.L     _FUN_8c02817c
+          .DATA.L     _AttractRequestAssets_8c02817c
 LP_8c025d04:
           .DATA.L     _init_8c061b34
 LP_8c025d08:
@@ -2387,7 +2386,7 @@ LP_8c0266a0:
 LP_8c0266a4:
           .DATA.L     _ReplayMenuFreeSessionAssets_8c016182
 LP_8c0266a8:
-          .DATA.L     _var_8c1d9098
+          .DATA.L     _var_8c1d9094+H'4
 LP_8c0266ac:
           .DATA.L     _CourseMenuFreeResourceGroup_8c0185c4
 LP_8c0266b0:

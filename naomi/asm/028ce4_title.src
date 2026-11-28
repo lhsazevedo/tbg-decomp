@@ -37,7 +37,7 @@
           .IMPORT     _SpriteGetQuadSize_8c027570
           .IMPORT     _FUN_8c0275ac
           .IMPORT     _FUN_8c027660
-          .IMPORT     _FUN_8c028054
+          .IMPORT     _AttractStart_8c0159ac
           .IMPORT     _FUN_8c0474c4
           .IMPORT     _FUN_8c047508
           .IMPORT     _FUN_8c048f4c
@@ -8070,7 +8070,7 @@ LP_8c02c65c:
 LP_8c02c660:
           .DATA.L     _FUN_8c024294
 LP_8c02c664:
-          .DATA.L     _FUN_8c028054
+          .DATA.L     _AttractStart_8c0159ac
 _FUN_8c02c668:
           MOV.L       LP_8c02c6bc,R3
           MOV         #2,R2

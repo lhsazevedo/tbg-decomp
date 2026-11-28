@@ -6,9 +6,25 @@
 
 void AttractStart_8c0159ac();
 
-#if NAOMI_CHANGE_DEMO_BUS_CAMERA
-/* NAOMI's own; 1 gives the demo the bus camera. */
-extern int var_8c1d9094;
+#if NAOMI_CHANGE_DEMO_BUS_CAMERA || NAOMI_CHANGE_ATTRACT_GUIDE
+#include "015ab8_title.h"
+
+/* NAOMI's own. */
+typedef struct {
+    /* 1 gives the demo the bus camera. */
+    int busCamera_0x00;
+    /* add_demo.pvm and its parts. */
+    ResourceGroup res_0x04;
+} AttractOverlay;
+
+extern AttractOverlay var_8c1d9094;
+#endif
+
+#if NAOMI_CHANGE_ATTRACT_GUIDE
+
+void AttractRequestAssets_8c02817c(void);
+void AttractClearBusCamera_8c0281ba(void);
+void AttractInstallGuide_8c028bd0(void);
 #endif
 
 #endif /* _01594C_ATTRACT_H */

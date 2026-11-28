@@ -62,6 +62,13 @@ int FUN_8c024c26(int axis);
 int FUN_8c024c14(void);
 #endif
 
+#if NAOMI_CHANGE_ATTRACT_GUIDE
+void FUN_8c02426a(void);
+void FUN_8c024294(Uint32 arg);
+void FUN_8c024514(void);
+void FUN_8c024976(void);
+#endif
+
 #if NAOMI_CHANGE_HUD_OVERLAY
 /* NAOMI's own cabinet lamps: mode 0 turns `bits` on, 1 keeps only `bits`. */
 void FUN_8c024560(int bits, int mode);

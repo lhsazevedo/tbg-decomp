@@ -58,7 +58,7 @@
           .EXPORT     _var_driveMode_8c1bb8c8
           .EXPORT     _var_8c1d8148
           .EXPORT     _var_isAttractDemo_8c1bb8d4
-          .EXPORT     _var_8c1d8154
+          .EXPORT     _var_demoIndex_8c1bb8d8
           .EXPORT     _var_firstRunOfCourse_8c1bb8e0
           .EXPORT     _var_passengerCount_8c1bb8e4
           .EXPORT     _var_eventCount_8c1bb8e8
@@ -96,8 +96,8 @@
           .EXPORT     _var_8c1d8cb0
           .EXPORT     _var_8c1d8cb4
           .EXPORT     _var_8c1d8cb8
-          .EXPORT     _var_8c1d8cbc
-          .EXPORT     _var_8c1d8cc0
+          .EXPORT     _var_fuuFrame_8c1bc44c
+          .EXPORT     _var_fuuLastFrame_8c1bc450
           .EXPORT     _var_relineMode_8c1d8d1c
           .EXPORT     _var_8c1d8d20
           .EXPORT     _var_8c1d8d60
@@ -181,7 +181,7 @@ _var_playMode_8c1bb8d0:
           .RES.B      4
 _var_isAttractDemo_8c1bb8d4:
           .RES.B      4
-_var_8c1d8154:
+_var_demoIndex_8c1bb8d8:
           .RES.B      4
 _var_runSucceeded_8c1bb8dc:
           .RES.B      4
@@ -291,9 +291,9 @@ _var_8c1d8cb4:
           .RES.B      4
 _var_8c1d8cb8:
           .RES.B      4
-_var_8c1d8cbc:
+_var_fuuFrame_8c1bc44c:
           .RES.B      4
-_var_8c1d8cc0:
+_var_fuuLastFrame_8c1bc450:
           .RES.B      4
 _var_vmGameBuf_8c1bc454:
           .RES.B      4

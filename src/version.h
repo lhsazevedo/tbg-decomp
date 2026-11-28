@@ -240,7 +240,7 @@
 #endif
 
 /* BusTask: the demo play mode also takes the bus camera while attract's
-   var_8c1d9094 is 1. */
+   var_8c1d9094.busCamera_0x00 is 1. */
 #ifndef NAOMI_CHANGE_DEMO_BUS_CAMERA
 #define NAOMI_CHANGE_DEMO_BUS_CAMERA NAOMI_DEFAULT
 #endif
@@ -345,6 +345,26 @@
    attract demo track 2) and leaves the camera mode alone. */
 #ifndef NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM
 #define NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM NAOMI_DEFAULT
+#endif
+
+/* attract plays two demos, demo1 and demo10, from a table of NAOMI's own
+   (DC: 10 of its 20 entries). */
+#ifndef NAOMI_CHANGE_ATTRACT_DEMOS
+#define NAOMI_CHANGE_ATTRACT_DEMOS NAOMI_DEFAULT
+#endif
+
+/* AttractStart collects texture memory and sizes the queues for the demo
+   and the overlay's three add_demo files (DC: the demo only); the demo's
+   load task frees them. */
+#ifndef NAOMI_CHANGE_DEMO_QUEUES
+#define NAOMI_CHANGE_DEMO_QUEUES NAOMI_DEFAULT
+#endif
+
+/* attract: an overlay task over the demo (route installs it): the tour, or
+   a guide of scrolling prompts and sprites that pauses the demo; either
+   ends on a timeout, the start switch or a credit. */
+#ifndef NAOMI_CHANGE_ATTRACT_GUIDE
+#define NAOMI_CHANGE_ATTRACT_GUIDE NAOMI_DEFAULT
 #endif
 
 #endif // _VERSION_H

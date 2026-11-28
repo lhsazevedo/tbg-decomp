@@ -25,8 +25,8 @@
           .IMPORT     _var_8c1d8cb0
           .IMPORT     _var_8c1d8cb4
           .IMPORT     _var_8c1d8cb8
-          .IMPORT     _var_8c1d8cbc
-          .IMPORT     _var_8c1d8cc0
+          .IMPORT     _var_fuuFrame_8c1bc44c
+          .IMPORT     _var_fuuLastFrame_8c1bc450
           .IMPORT     _var_hudState_8c22643c
           .IMPORT     _var_driveCueState_8c2264b8
           .IMPORT     _var_fadeCompleteCallback_8c22656c
@@ -922,7 +922,7 @@ LP_8c0447bc:
 LP_8c0447c0:
           .DATA.L     _njSetTexture
 LP_8c0447c4:
-          .DATA.L     _var_8c1d8cbc
+          .DATA.L     _var_fuuFrame_8c1bc44c
 LP_8c0447c8:
           .DATA.L     _var_8c1d8cb8
 LP_8c0447cc:
@@ -1039,7 +1039,7 @@ LP_8c044892:
 LP_8c044894:
           .DATA.L     _var_hudState_8c22643c
 LP_8c044898:
-          .DATA.L     _var_8c1d8cbc
+          .DATA.L     _var_fuuFrame_8c1bc44c
 LP_8c04489c:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c0448a0:
@@ -1208,7 +1208,7 @@ LP_8c0449c8:
 LP_8c0449cc:
           .DATA.L     _njSqrt
 LP_8c0449d0:
-          .DATA.L     _var_8c1d8cc0
+          .DATA.L     _var_fuuLastFrame_8c1bc450
 LP_8c0449d4:
           .DATA.L     _FUN_8c04471a
 LP_8c0449d8:

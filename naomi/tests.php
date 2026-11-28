@@ -10,6 +10,43 @@ return [
     ],
     'groups' => [
         [
+            // demoLoadTask frees the queues and AttractStart sizes them for the
+            // overlay (NAOMI_CHANGE_DEMO_QUEUES); two demos from NAOMI's table
+            // (NAOMI_CHANGE_ATTRACT_DEMOS); the overlay task and its phases
+            // (NAOMI_CHANGE_ATTRACT_GUIDE).
+            "tests" => [
+                "tests/01594c_attract/8c01594c_demoLoadTask.php",
+                "tests/01594c_attract/8c0159ac_AttractStart.php",
+                "tests/01594c_attract/8c0280f8_FUN_8c0280f8.php",
+                "tests/01594c_attract/8c02817c_AttractRequestAssets.php",
+                "tests/01594c_attract/8c0281ba_AttractClearBusCamera.php",
+                "tests/01594c_attract/8c0281c2_startExit.php",
+                "tests/01594c_attract/8c0281de_tourWaitPhase.php",
+                "tests/01594c_attract/8c028260_tourFadePhase.php",
+                "tests/01594c_attract/8c0282b0_tourMode.php",
+                "tests/01594c_attract/8c0282d6_nextPhase.php",
+                "tests/01594c_attract/8c0282ea_guidePhase0.php",
+                "tests/01594c_attract/8c028344_guidePhase1.php",
+                "tests/01594c_attract/8c028378_guidePhase2.php",
+                "tests/01594c_attract/8c028452_guidePhase3.php",
+                "tests/01594c_attract/8c0284a6_guidePhase4.php",
+                "tests/01594c_attract/8c028558_guidePhase5.php",
+                "tests/01594c_attract/8c028608_guidePhase6.php",
+                "tests/01594c_attract/8c0286f8_guidePhase7.php",
+                "tests/01594c_attract/8c0287e2_guidePhase8.php",
+                "tests/01594c_attract/8c0288f0_guidePhase9.php",
+                "tests/01594c_attract/8c028940_guidePhase10.php",
+                "tests/01594c_attract/8c02897e_guidePhase11.php",
+                "tests/01594c_attract/8c0289ac_guideMode.php",
+                "tests/01594c_attract/8c028b30_guideTask.php",
+                "tests/01594c_attract/8c028bd0_AttractInstallGuide.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/027ff0_attract.obj",
+                "../build/output_test_naomi/src/ui/01594c_attract.obj",
+            ]
+        ],
+        [
             // stopSceneTask has no clock catch-up (NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP)
             // and other BGM tracks (NAOMI_CHANGE_STOP_BGM_ADX); skipStopTask plays
             // the BGM (NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM); reline mode 1 skips the

@@ -128,7 +128,7 @@ NAOMI_UNITS = [
     "core/014f54_sprite",
     "naomi/0275ac",
     "core/015034_text",
-    "naomi/027ff0_attract",
+    "ui/01594c_attract",
     "naomi/028ce4_title",
     "ui/016108_resgrp_free",
     "ui/01614c_replay_menu",
