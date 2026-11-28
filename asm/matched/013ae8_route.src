@@ -63,6 +63,7 @@
           .IMPORT     _var_progress_8c1ba1cc
           .IMPORT     _var_runState_8c2285c4
           .IMPORT     _InputPollDrive_8c012970
+          .EXPORT     _RouteInstallUnusedLoad_8c014934
           .EXPORT     _RouteFreeVehicleAssets_8c013b5a
           .EXPORT     _RouteClearModelSlots_8c013bbc
           .EXPORT     _RouteStartModelLoadPass_8c013d78
@@ -1873,6 +1874,71 @@ LP_GEN_48435:
           .DATA.L _SpriteDraw_8c014f54
           .DATA.L __modls
           .DATA.L H'C0800000
+_RouteInstallUnusedLoad_8c014934:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c01498c,R14
+          MOV.L       LP_8c014990,R3
+          MOV         R14,R5
+          MOV         R14,R6
+          JSR         @R3
+          MOV         R14,R4
+          MOV.L       LP_8c014994,R3
+          MOV         #0,R1
+          MOV         #1,R2
+          MOV.L       LP_8c014998,R5
+          MOV.L       R2,@R3
+          MOV.L       R1,@-R15
+          MOV.L       LP_8c01499c,R4
+          MOV         R15,R7
+          MOV.L       LP_8c0149a0,R2
+          ADD         #8,R7
+          MOV         R15,R6
+          JSR         @R2
+          ADD         #4,R6
+          MOV.L       @(4,R15),R3
+          MOV         #0,R4
+          MOV.W       LP_8c014988,R5
+          MOV.L       R4,@(8,R3)
+          MOV.L       @(4,R15),R3
+          MOV.L       R4,@(12,R3)
+          MOV.L       LP_8c0149a8,R3
+          MOV.L       LP_8c0149a4,R4
+          JSR         @R3
+          NOP
+          MOV.W       LP_8c01498a,R6
+          MOV         #64,R7
+          MOV.L       LP_8c0149ac,R2
+          MOV         R6,R5
+          JSR         @R2
+          MOV         #32,R4
+          ADD         #12,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LP_8c014988:
+          .DATA.W H'0C00
+LP_8c01498a:
+          .DATA.W H'0400
+LP_8c01498c:
+          .DATA.L H'FF418DFF
+LP_8c014990:
+          .DATA.L _njSetBackColor
+LP_8c014994:
+          .DATA.L _var_loadScreenActive_8c157a6c
+LP_8c014998:
+          .DATA.L _unusedLoadTask_8c014784
+LP_8c01499c:
+          .DATA.L _var_tasks_8c1ba3c8
+LP_8c0149a0:
+          .DATA.L _TaskInstall_8c014ae8
+LP_8c0149a4:
+          .DATA.L _var_tex_8c157af8
+LP_8c0149a8:
+          .DATA.L _njGarbageTexture
+LP_8c0149ac:
+          .DATA.L _AsqInitQueues_8c011f36
 
           .SECTION    D,DATA,ALIGN=4
 _init_8c03bfac:        ; from ghidra
