@@ -6,6 +6,7 @@
 #include <shinobi.h>
 #include "014a9c_tasks.h"
 #include "014b8c_backup.h"
+#include "version.h"
 
 enum TITLE_STATE {
     TITLE_STATE_0X00_INIT,
@@ -89,6 +90,10 @@ struct MenuState {
     Sint32 selectedVmuSlot_0x6c;  /* except in 01d7fc, which caches a VMU status here */
     Sint32 returnAction_0x70;
     Sint32 returnActionArg_0x74;
+#if NAOMI_CHANGE_MENU_STATE_WORD_0X78
+    /* NAOMI's own; bupInfo_0x78 is at 0x7c. */
+    Sint32 naomiField_0x78;
+#endif
     BACKUPINFO* bupInfo_0x78;
 }
 typedef MenuState;

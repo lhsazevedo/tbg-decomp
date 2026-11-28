@@ -14,9 +14,6 @@
           .IMPORT     _var_8c1d6b14
           .IMPORT     _var_8c1d6b15
           .IMPORT     _var_vibport_8c1ba354
-          .IMPORT     _var_8c1d6be4
-          .IMPORT     _var_8c1d6bec
-          .IMPORT     _var_8c1d6bee
           .IMPORT     _var_driveMode_8c1bb8c8
           .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d8530
@@ -320,7 +317,7 @@ LP_8c03b0e4:
 LP_8c03b0e6:
           .DATA.W     H'027C
 LP_8c03b0e8:
-          .DATA.L     _var_8c1d6bec
+          .DATA.L     _var_peripherals_8c1ba35c+H'18
 LP_8c03b0ec:
           .DATA.L     _var_8c1d6b14
 LP_8c03b0f0:
@@ -609,7 +606,7 @@ LP_8c03b2fc:
 LP_8c03b2fe:
           .DATA.W     H'0080
 LP_8c03b300:
-          .DATA.L     _var_8c1d6bee
+          .DATA.L     _var_peripherals_8c1ba35c+H'1A
 LP_8c03b304:
           .DATA.L     _var_8c1d6b15
 LP_8c03b308:
@@ -2282,7 +2279,7 @@ LP_8c03beb4:
 LP_8c03beb8:
           .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c03bebc:
-          .DATA.L     _var_8c1d6be4
+          .DATA.L     _var_peripherals_8c1ba35c+H'10
 LP_8c03bec0:
           .DATA.L     H'10000000
 LAB_8c03bec4:

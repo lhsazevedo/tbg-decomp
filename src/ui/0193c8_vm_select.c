@@ -336,6 +336,7 @@ STATIC void initCursorLerp_8c019788(int drive)
 
 STATIC void drawVmMenu_8c0197c0()
 {
+#if !NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING
     int drive;
     int textureId;
 
@@ -377,10 +378,12 @@ STATIC void drawVmMenu_8c0197c0()
         0.0,
         0.0, -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0
     );
+#endif
 }
 
 STATIC void drawVmWarning_8c019852()
 {
+#if !NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING
     SpriteDraw_8c014f54(0.0, 0.0, -5.0, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 0x11);
     SpriteDraw_8c014f54(
         228.0,
@@ -391,6 +394,7 @@ STATIC void drawVmWarning_8c019852()
         0.0, 0.0,
         -7.0, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0
     );
+#endif
 }
 
 STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
@@ -665,7 +669,9 @@ STATIC void vmMenuTask_8c0198a0(Task* task, void *actionState)
 
         case VM_SELECT_STATE_FADE_OUT_TO_FILE_SELECT: {
             if (!var_isFading_8c226568) {
+#if !NAOMI_CHANGE_VM_SELECT_SKIPS_FILE_SELECT
                 FileSelectEnter_8c019334(task);
+#endif
                 return;
             }
 

@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 55 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 23 NAOMI-only |
+| Units | 78 game objects: 56 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 22 NAOMI-only |
 
 ## Building
 
@@ -54,7 +54,7 @@ archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
 does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
-`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s and ten of `asset_queues`', which have
+`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`' and three of `vm_select`'s, which have
 NAOMI counterparts). Paths in `naomi/tests.php` are relative to it.
 
 An archive must carry the C's names, so a test finds the same symbols in both
@@ -132,7 +132,7 @@ estimates.
 | 8C02FA28-8C02FAFC | `016c58_prompt` | src (C) | same |
 | 8C02FAFC-8C031410 | `016d2c_course_menu` | src (C, NAOMI flags) | same |
 | 8C031410-8C031DB0 | `031410_file_select` | naomi/asm (C B) | `018644_file_select` |
-| 8C031DB0-8C032768 | `031db0_vm_select` | naomi/asm (C D B) | `0193c8_vm_select` |
+| 8C031DB0-8C032768 | `0193c8_vm_select` | src (C, NAOMI flags) | same |
 | 8C032768-8C032A18 | `019e98_main_menu` | src (C) | same |
 | 8C032A18-8C033A6C | `01a148_option` | src (C) | same |
 | 8C033A6C-8C0345C4 | `033a6c_results` | naomi/asm (C D B) | `01d7fc_results` |
@@ -298,6 +298,9 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `initEntryState` | `NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END` | A spawn's path seek that reaches the path's end (-1) or a block the script does not enter with opcode 1 restarts at the first block, distance 2.0 (DC reads past the end); a dead `if (0)` before the check (a guess) shapes the registers |
 | `TrafficRunEntryScript` | `NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE` | While `asset_queues`' `var_8c173ca8` (NAOMI's own, unnamed; `title` also reads it) is 1, opcode 1 sets the cruise speed to 100 |
 | `taskLoadQueuedPvms`, `taskLoadQueuedTexlists` | `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` | While `var_8c173cac` is 1 (`title` sets it when a 32-byte block's checksum does not match; `route`'s `GameMain` clears it and `var_8c173cb4`), a failed PVM read zeroes two bytes of the buffer at `rand() / 32768 * 50` unless that is a multiple of 10; the texlist loader draws a random number per texture and drops it (the store through `&r` is a guess). Three B words of NAOMI's own after `var_vmBusy` (`var_8c173cb0` unreferenced) |
+| `drawVmMenu`, `drawVmWarning` | `NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING` | Empty. NAOMI's `title` never enters VM select, so neither it nor file select is reachable |
+| `vmMenuTask` | `NAOMI_CHANGE_VM_SELECT_SKIPS_FILE_SELECT` | The fade out to file select ends without calling `FileSelectEnter` |
+| `vmMenuTask` | `NAOMI_CHANGE_MENU_STATE_WORD_0X78` | `MenuState` has a word of NAOMI's own at 0x78 (unidentified; `title` owns the struct), so `bupInfo_0x78` is at 0x7c |
 | `init_dataEmpty` | `NAOMI_CHANGE_DATA_EMPTY_IN_GAME` | Points at `game`'s `const_dataEmpty` (8C04EF04, between its "DJG" and `input`'s "FortyFive"); `asset_queues` has no C section |
 | `BusCameraUpdate` | `NAOMI_CHANGE_ARCADE_VIEW_BUTTON` | The view changes on the cabinet's switch 0x10 (`game`'s `FUN_8c024c7e(1, mask)`, pressed switches) instead of the pad's Y, and never in the attract demo |
 | `BusCameraUpdate` | `NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME` | The cockpit camera is (0, 2 + pitch offset, 0) through the bus's world matrix (`njCalcPoint`), not its position raised by that height; a dead `if (0)` before `njInitCamera` (a guess) shapes the registers |

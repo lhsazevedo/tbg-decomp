@@ -19,7 +19,7 @@
           .IMPORT     _njSin
           .IMPORT     _sdMidiPlay
           .IMPORT     _sdMidiStop
-          .IMPORT     _var_8c1d6be4
+          .IMPORT     _var_peripherals_8c1ba35c
           .IMPORT     _var_8c1d80e4
           .IMPORT     _var_8c1d80f0
           .IMPORT     _var_8c1d80f4
@@ -339,7 +339,7 @@ LP_8c0399c6:
 LP_8c0399c8:
           .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c0399cc:
-          .DATA.L     _var_8c1d6be4
+          .DATA.L     _var_peripherals_8c1ba35c+H'10
 LP_8c0399d0:
           .DATA.L     _FUN_8c024c7e
 LP_8c0399d4:

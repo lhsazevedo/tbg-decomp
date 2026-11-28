@@ -10,6 +10,31 @@ return [
     ],
     'groups' => [
         [
+            // The draw functions draw nothing
+            // (NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING); vmMenuTask writes
+            // bupInfo at 0x7c (NAOMI_CHANGE_MENU_STATE_WORD_0X78) and does not
+            // enter file select (NAOMI_CHANGE_VM_SELECT_SKIPS_FILE_SELECT).
+            "tests" => [
+                "../tests/0193c8_vm_select/8c0193c8_mountWaitTask.php",
+                "../tests/0193c8_vm_select/8c01940e_VmSelectMountAll.php",
+                "../tests/0193c8_vm_select/8c01946a_unmountTask.php",
+                "../tests/0193c8_vm_select/8c0194de_VmSelectUnmountAll.php",
+                "../tests/0193c8_vm_select/8c019504_VmSelectFreeAndClear.php",
+                "../tests/0193c8_vm_select/8c019550_VmSelectUpdateAllStatus.php",
+                "../tests/0193c8_vm_select/8c01967c_VmSelectUpdateStatus.php",
+                "../tests/0193c8_vm_select/8c019730_saveFileExists.php",
+                "../tests/0193c8_vm_select/8c019788_initCursorLerp.php",
+                "tests/0193c8_vm_select/8c0197c0_drawVmMenu.php",
+                "tests/0193c8_vm_select/8c019852_drawVmWarning.php",
+                "tests/0193c8_vm_select/8c0198a0_vmMenuTask.php",
+                "../tests/0193c8_vm_select/8c019e44_VmSelectEnter.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/031db0_vm_select.obj",
+                "../build/output_test_naomi/src/ui/0193c8_vm_select.obj",
+            ]
+        ],
+        [
             // The empty base dir's "DATA EMPTY" is game's
             // (NAOMI_CHANGE_DATA_EMPTY_IN_GAME), so the tests that read it
             // have NAOMI counterparts; the texlist and PVM loaders' also

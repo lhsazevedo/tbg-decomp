@@ -139,7 +139,7 @@ NAOMI_UNITS = [
     "ui/016c58_prompt",
     "ui/016d2c_course_menu",
     "naomi/031410_file_select",
-    "naomi/031db0_vm_select",
+    "ui/0193c8_vm_select",
     "ui/019e98_main_menu",
     "ui/01a148_option",
     "naomi/033a6c_results",

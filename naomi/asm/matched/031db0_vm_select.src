@@ -24,51 +24,35 @@
           .IMPORT     _init_adxPlaying_8c03bd80
           .IMPORT     _sdMidiPlay
           .IMPORT     _syFree
-          .IMPORT     _var_8c1d6be4
+          .IMPORT     _var_peripherals_8c1ba35c
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_gBupInfo_8c1bc4ac
           .IMPORT     _var_isFading_8c226568
           .IMPORT     _var_menuState_8c1bc7a8
           .IMPORT     _var_midiHandles_8c0fcd28
           .IMPORT     _var_selectedVm_8c1ba34c
-          .EXPORT     _FUN_8c031db0
-          .EXPORT     _FUN_8c031e52
-          .EXPORT     _FUN_8c032118
-          .EXPORT     _FUN_8c032170
-          .EXPORT     _FUN_8c0321a8
-          .EXPORT     _FUN_8c0321ac
-          .EXPORT     _FUN_8c0321b0
-          .EXPORT     _FUN_8c032736
+          .EXPORT     _saveFileExists_8c019730
+          .EXPORT     _VmSelectEnter_8c019e44
           .EXPORT     _VmSelectFreeAndClear_8c019504
           .EXPORT     _VmSelectMountAll_8c01940e
           .EXPORT     _VmSelectUnmountAll_8c0194de
           .EXPORT     _VmSelectUpdateAllStatus_8c019550
           .EXPORT     _VmSelectUpdateStatus_8c01967c
-          .EXPORT     _const_8c054c80
-          .EXPORT     _const_8c054c94
-          .EXPORT     _const_8c054ce8
-          .EXPORT     _const_8c054cf8
-          .EXPORT     _const_8c054d08
-          .EXPORT     _const_8c054d18
-          .EXPORT     _const_8c054d28
-          .EXPORT     _const_8c054d38
-          .EXPORT     _const_8c054d48
-          .EXPORT     _const_8c054d58
-          .EXPORT     _const_8c054d68
-          .EXPORT     _const_8c054d78
-          .EXPORT     _const_8c054d88
-          .EXPORT     _const_8c054d8c
-          .EXPORT     _const_8c054d9c
-          .EXPORT     _const_8c054dd8
-          .EXPORT     _const_8c054e04
-          .EXPORT     _const_8c054e14
-          .EXPORT     _init_8c063028
-          .EXPORT     _init_8c063070
+          .EXPORT     _init_cursorPositions_8c044d7c
+          .EXPORT     _init_vmuStatusMessages_8c044dc4
           .EXPORT     _init_saveNames_8c044d50
           .EXPORT     _var_vmMountBusy_8c22606c
           .EXPORT     _var_vmuStatus_8c226048
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _mountWaitTask_8c0193c8
+          .EXPORT     _unmountTask_8c01946a
+          .EXPORT     _initCursorLerp_8c019788
+          .EXPORT     _drawVmMenu_8c0197c0
+          .EXPORT     _drawVmWarning_8c019852
+          .EXPORT     _vmMenuTask_8c0198a0
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c031db0:
+_mountWaitTask_8c0193c8:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -157,7 +141,7 @@ LAB_8c031e24:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c031e52:
+_unmountTask_8c01946a:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -333,7 +317,7 @@ LP_8c031f8c:
 LP_8c031f90:
           .DATA.L     _BupMount_8c014c00
 LP_8c031f94:
-          .DATA.L     _FUN_8c031db0
+          .DATA.L     _mountWaitTask_8c0193c8
 LP_8c031f98:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c031f9c:
@@ -343,7 +327,7 @@ LP_8c031fa0:
 LP_8c031fa4:
           .DATA.L     _buStat
 LP_8c031fa8:
-          .DATA.L     _FUN_8c031e52
+          .DATA.L     _unmountTask_8c01946a
 LP_8c031fac:
           .DATA.L     _syFree
 LP_8c031fb0:
@@ -553,7 +537,7 @@ LAB_8c03210a:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c032118:
+_saveFileExists_8c019730:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c032160,R3
@@ -600,7 +584,7 @@ LP_8c032168:
           .DATA.L     _BupMount_8c014c00
 LP_8c03216c:
           .DATA.L     _buIsExistFile
-_FUN_8c032170:
+_initCursorLerp_8c019788:
           MOV         R4,R5
           MOV.L       LP_8c03235c,R3
           SHLL2       R5
@@ -629,13 +613,13 @@ _FUN_8c032170:
           FDIV        FR6,FR5
           RTS
           FMOV        FR5,@(R0,R4)
-_FUN_8c0321a8:
+_drawVmMenu_8c0197c0:
           RTS
           NOP
-_FUN_8c0321ac:
+_drawVmWarning_8c019852:
           RTS
           NOP
-_FUN_8c0321b0:
+_vmMenuTask_8c0198a0:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -743,7 +727,7 @@ LAB_8c032264:
           MOV.L       @(R0,R13),R3
           TST         R3,R3
           BT          LAB_8c032262
-          BSR         _FUN_8c032170
+          BSR         _initCursorLerp_8c019788
           MOV         R14,R4
           MOV         R12,R2
           MOV.L       LP_8c032380,R3
@@ -879,7 +863,7 @@ LAB_8c03234c:
           NOP
           .DATA.W     H'0000
 LP_8c03235c:
-          .DATA.L     _init_8c063028
+          .DATA.L     _init_cursorPositions_8c044d7c
 LP_8c032360:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c032364:
@@ -899,7 +883,7 @@ LP_8c03237c:
 LP_8c032380:
           .DATA.L     __quick_evn_mvn
 LP_8c032384:
-          .DATA.L     _init_8c063070
+          .DATA.L     _init_vmuStatusMessages_8c044dc4
 LP_8c032388:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c03238c:
@@ -911,7 +895,7 @@ LP_8c032394:
 LP_8c032398:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c03239c:
-          .DATA.L     _var_8c1d6be4
+          .DATA.L     _var_peripherals_8c1ba35c+H'10
 LAB_8c0323a0:
           TST         R4,R6
           BT          LAB_8c0323ba
@@ -1058,7 +1042,7 @@ LAB_8c03248c:
           MOV         #3,R6
           JSR         @R3
           MOV.L       @R4,R4
-          BSR         _FUN_8c032170
+          BSR         _initCursorLerp_8c019788
           MOV         R14,R4
           MOV         R14,R0
           SHLL2       R0
@@ -1087,7 +1071,7 @@ LAB_8c0324ba:
           JSR         @R3
           MOV.L       @(R0,R4),R4
 LAB_8c0324d6:
-          BSR         _FUN_8c0321a8
+          BSR         _drawVmMenu_8c0197c0
           NOP
           BRA         LAB_8c0325b2
           MOV         #32,R4
@@ -1168,7 +1152,7 @@ LP_8c032564:
 LP_8c032568:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c03256c:
-          .DATA.L     _init_8c063070
+          .DATA.L     _init_vmuStatusMessages_8c044dc4
 LP_8c032570:
           .DATA.L     _CourseMenuInterpolateCursor_8c016d2c
 LP_8c032574:
@@ -1201,7 +1185,7 @@ LAB_8c03259c:
           FMOV        FR15,FR6
           JSR         @R3
           FMOV        FR13,FR4
-          BSR         _FUN_8c0321a8
+          BSR         _drawVmMenu_8c0197c0
           NOP
           MOV.W       LP_8c032660,R4
 LAB_8c0325b2:
@@ -1217,7 +1201,7 @@ LAB_8c0325bc:
           MOV         #7,R3
           MOV.L       R3,@(24,R12)
 LAB_8c0325c6:
-          BSR         _FUN_8c0321ac
+          BSR         _drawVmWarning_8c019852
           NOP
           BRA         LAB_8c03271a
           NOP
@@ -1277,7 +1261,7 @@ LAB_8c032626:
           MOV.L       @(R0,R13),R3
           TST         R3,R3
           BT          LAB_8c032624
-          BSR         _FUN_8c032170
+          BSR         _initCursorLerp_8c019788
           MOV         R14,R4
           MOV         R12,R2
           MOV.L       LP_8c032680,R3
@@ -1306,7 +1290,7 @@ LP_8c032660:
           .DATA.W     H'00FF
           .DATA.W     H'0000
 LP_8c032664:
-          .DATA.L     _init_8c063070
+          .DATA.L     _init_vmuStatusMessages_8c044dc4
 LP_8c032668:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c03266c:
@@ -1355,7 +1339,7 @@ LAB_8c0326aa:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c0321ac
+          BRA         _drawVmWarning_8c019852
           MOV.L       @R15+,R14
 LAB_8c0326c4:
           MOV.L       @R5,R3
@@ -1403,7 +1387,7 @@ LAB_8c03270c:
           MOV         #2,R3
           MOV.L       R3,@(24,R12)
 LAB_8c032716:
-          BSR         _FUN_8c0321a8
+          BSR         _drawVmMenu_8c0197c0
           NOP
 LAB_8c03271a:
           MOV.L       R14,@(56,R12)
@@ -1421,7 +1405,7 @@ LAB_8c03271c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c032736:
+_VmSelectEnter_8c019e44:
           STS.L       PR,@-R15
           MOV.L       LP_8c032760,R3
           MOV.L       LP_8c03275c,R5
@@ -1442,7 +1426,7 @@ LP_8c032754:
 LP_8c032758:
           .DATA.L     _MainMenuEnter_8c01a09a
 LP_8c03275c:
-          .DATA.L     _FUN_8c0321b0
+          .DATA.L     _vmMenuTask_8c0198a0
 LP_8c032760:
           .DATA.L     _TaskReinstall_8c014b3e
 LP_8c032764:
@@ -1586,7 +1570,7 @@ _init_saveNames_8c044d50:
           .DATA.L     _const_8c054d68
           .DATA.L     _const_8c054d78
           .DATA.L     _const_8c054d88
-_init_8c063028:
+_init_cursorPositions_8c044d7c:
           .DATA.L     H'43390000
           .DATA.L     H'42C40000
           .DATA.L     H'437F0000
@@ -1605,7 +1589,7 @@ _init_8c063028:
           .DATA.L     H'43420000
           .DATA.L     H'43D70000
           .DATA.L     H'43420000
-_init_8c063070:
+_init_vmuStatusMessages_8c044dc4:
           .DATA.L     H'00000000
           .DATA.L     _const_8c054d8c
           .DATA.L     _const_8c054d9c

@@ -205,4 +205,21 @@
 #define NAOMI_CHANGE_DATA_EMPTY_IN_GAME NAOMI_DEFAULT
 #endif
 
+/* MenuState gains a word at 0x78 (unidentified; title's), which moves
+   bupInfo_0x78 to 0x7c. */
+#ifndef NAOMI_CHANGE_MENU_STATE_WORD_0X78
+#define NAOMI_CHANGE_MENU_STATE_WORD_0X78 NAOMI_DEFAULT
+#endif
+
+/* vm_select's draw functions draw nothing (NAOMI's title never enters the
+   screen). */
+#ifndef NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING
+#define NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING NAOMI_DEFAULT
+#endif
+
+/* vmMenuTask's fade out to file select ends without entering it. */
+#ifndef NAOMI_CHANGE_VM_SELECT_SKIPS_FILE_SELECT
+#define NAOMI_CHANGE_VM_SELECT_SKIPS_FILE_SELECT NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H
