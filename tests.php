@@ -847,40 +847,30 @@ return [
             // archived original asm to run these against -- the C object is
             // the only one.
             "tests" => [
-                "tests/02b2f0_drive_msg/8c02b2f0_drawMsgGlyphRow.php",
-                "tests/02b2f0_drive_msg/8c02b388_DriveMsgDraw.php",
+                "tests/02b2f0_grading/8c02b2f0_drawMsgGlyphRow.php",
+                "tests/02b2f0_grading/8c02b388_driveMsgDraw.php",
+                "tests/02b2f0_grading/8c02b464_adjustPoints.php",
+                "tests/02b2f0_grading/8c02b578_armCooldowns.php",
+                "tests/02b2f0_grading/8c02b5d0_knockBackPlayer.php",
+                "tests/02b2f0_grading/8c02b6d4_handleBump.php",
+                "tests/02b2f0_grading/8c02b7ea_gradeWallHit.php",
+                "tests/02b2f0_grading/8c02b864_gradeOffCourseSevere.php",
+                "tests/02b2f0_grading/8c02b886_gradeOffCourse.php",
+                "tests/02b2f0_grading/8c02b8b8_gradeSignals.php",
+                "tests/02b2f0_grading/8c02b986_gradeLaneUse.php",
+                "tests/02b2f0_grading/8c02bb1c_gradeIntersection.php",
+                "tests/02b2f0_grading/8c02bcd8_gradeFrame.php",
+                "tests/02b2f0_grading/8c02c072_runPhaseTask.php",
+                "tests/02b2f0_grading/8c02c46a_GradeInstall.php",
+                "tests/02b2f0_grading/8c02c624_onFadeStopEnded.php",
+                "tests/02b2f0_grading/8c02c76a_onFadeRunFailed.php",
+                "tests/02b2f0_grading/8c02c586_GradeRunComplete.php",
+                "tests/02b2f0_grading/8c02c69a_driveEndFadeTask.php",
+                "tests/02b2f0_grading/8c02c738_enterDriveEnd.php",
+                "tests/02b2f0_grading/8c02c784_GradeOnFadePracticeEnd.php",
             ],
             "objects" => [
-                "build/output_test/src/02b2f0_drive_msg.obj",
-            ]
-        ],
-        [
-            // The matching build compiles this unit from C, so there is no
-            // archived original asm to run these against -- the C object is
-            // the only one.
-            "tests" => [
-                "tests/02b464_grading/8c02b464_adjustPoints.php",
-                "tests/02b464_grading/8c02b578_armCooldowns.php",
-                "tests/02b464_grading/8c02b5d0_knockBackPlayer.php",
-                "tests/02b464_grading/8c02b6d4_handleBump.php",
-                "tests/02b464_grading/8c02b7ea_gradeWallHit.php",
-                "tests/02b464_grading/8c02b864_gradeOffCourseSevere.php",
-                "tests/02b464_grading/8c02b886_gradeOffCourse.php",
-                "tests/02b464_grading/8c02b8b8_gradeSignals.php",
-                "tests/02b464_grading/8c02b986_gradeLaneUse.php",
-                "tests/02b464_grading/8c02bb1c_gradeIntersection.php",
-                "tests/02b464_grading/8c02bcd8_gradeFrame.php",
-                "tests/02b464_grading/8c02c072_runPhaseTask.php",
-                "tests/02b464_grading/8c02c46a_GradeInstall.php",
-                "tests/02b464_grading/8c02c624_onFadeStopEnded.php",
-                "tests/02b464_grading/8c02c76a_onFadeRunFailed.php",
-                "tests/02b464_grading/8c02c586_GradeRunComplete.php",
-                "tests/02b464_grading/8c02c69a_driveEndFadeTask.php",
-                "tests/02b464_grading/8c02c738_enterDriveEnd.php",
-                "tests/02b464_grading/8c02c784_GradeOnFadePracticeEnd.php",
-            ],
-            "objects" => [
-                "build/output_test/src/02b464_grading.obj",
+                "build/output_test/src/02b2f0_grading.obj",
             ]
         ],
         [

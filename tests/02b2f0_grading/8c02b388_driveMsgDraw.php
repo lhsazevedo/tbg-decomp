@@ -5,11 +5,10 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 // DriveMsgDraw_8c02b388(unused): DrawFn for the drive-message HUD
-// banner -- see src/02b2f0_drive_msg.h for the full contract.
+// banner -- see src/02b2f0_grading.h for the full contract.
 
 return new class extends TestCase {
     private function resolveSymbols(): void {
-        $this->setSize('_var_runState_8c2285c4', 0x9c);
         $this->setSize('_var_markTexlist_8c1bc418', 4);
         $this->setSize('_njSetTexture', 4);
         $this->setSize('_njQuadTextureStart', 4);
@@ -38,7 +37,7 @@ return new class extends TestCase {
 
         $this->initUint32($this->addressOf('_var_runState_8c2285c4') + 0x04, 1);
 
-        $this->call('_DriveMsgDraw_8c02b388')->with(0);
+        $this->call('_driveMsgDraw_8c02b388')->with(0);
 
         // &var_markTexlist_8c1bc418 is the mark ResourceGroup's own address
         // (its first field is the texlist), not a cast of its value.
@@ -66,7 +65,7 @@ return new class extends TestCase {
         $this->makeSlot(2, $ids2, 7, 20.0, 60);
         $this->makeSlot(3, 0, 0, 0.0, 0); // idle
 
-        $this->call('_DriveMsgDraw_8c02b388')->with(0);
+        $this->call('_driveMsgDraw_8c02b388')->with(0);
 
         $this->shouldCall('_njSetTexture')->with($texlist);
         $this->shouldCall('_njQuadTextureStart')->with(1);

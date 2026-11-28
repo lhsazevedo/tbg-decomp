@@ -38,7 +38,8 @@ course_menu below).
 - Code changed in 10 units: `0129cc_game`, `013ae8_route`, `014934_unused_load`,
   `018644_file_select`, `01b19c_system_menu`, `01fa78_hud`, `024280_bus_input`,
   `02786c_bus_draw`, `02b464_grading`, `02c884_stop`. `014934_unused_load`
-  has since been merged into `013ae8_route` (see `docs/naomi_decisions.md`).
+  has since been merged into `013ae8_route`, and `02b464_grading` (with
+  `02b2f0_drive_msg`) into `02b2f0_grading` (see `docs/naomi_decisions.md`).
 
 ## Code changes
 

@@ -98,11 +98,11 @@ rows; their sum is added to `exp_0x90`.
   "mirror button" -- see the Penalties section's naming note) is 0 = off,
   1 = left, 2 = right, set by the same two buttons that also switch the
   mirror view (`mirror_0x268`, `024280_bus_input.c:441-511`); it clears itself once a
-  lane change completes (`02b464_grading.c`) or when auto drive mode
+  lane change completes (`02b2f0_grading.c`) or when auto drive mode
   finishes a lane change (`023938_bus_drive.c:213-219`).
 - One control genuinely does three jobs: it is the driver's turn signal, the
   mirror-view selector, and the input the lane-change penalty check reads
-  (`02b464_grading.c:577`). Naming it after any single one of those
+  (`02b2f0_grading.c`). Naming it after any single one of those
   (e.g. a "mirror button" or a "turn signal") would misdescribe the other
   two, so the field is named for the shared thing it actually holds -- the
   driver's latched left/right side intent.
@@ -145,12 +145,12 @@ The messages are rows of `init_instructorDialogs_8c044c08`
 variants.
 
 **Where penalties actually fire, and where they're shown.** In-drive,
-`02b464_grading.c` grades every penalty through
+`02b2f0_grading.c` grades every penalty through
 `adjustPoints_8c02b464(msgSet, delta)`, where `msgSet` is a bare numeric literal in
 a *local* id space (0-33, documented at `init_penaltyMsgGlyphs_8c04c35c` in that file) --
 **not** an `INSTR_*` id. `msgSet` selects which HUD glyph banner is drawn
 in-drive (`init_penaltyMsgGlyphs_8c04c35c[msgSet]`, glyph ids for `drawMsgGlyphRow_8c02b2f0`
-in `02b2f0_drive_msg.c`), which is a third, unrelated id space again (glyph ids run
+in `02b2f0_grading.c`), which is a third, unrelated id space again (glyph ids run
 past 63). The `INSTR_*` dialog is shown only once, after the run: returning to
 the practice lesson list (`01e27c_practice_menu.c`) queues it, with the run's
 single worst `msgSet` (`var_worstPenaltyMsgSet_8c1bb8ec`) converted to an
@@ -159,7 +159,7 @@ instructor comment. **Story and free-run results
 (`01d7fc_results.c`) never consult that table** -- those modes show only the
 pass/fail badge, no per-offense commentary. So every `INSTR_*` penalty
 message that fires at all is practice-mode-only; each `adjustPoints_8c02b464` call
-site in `02b464_grading.c` now carries a `/* -> INSTR_* */` comment
+site in `02b2f0_grading.c` now carries a `/* -> INSTR_* */` comment
 naming which one it ends up showing there.
 
 Four of the 32 defined penalties never appear as a value in
@@ -195,7 +195,7 @@ off-course case shows the same message as the medium one).
 
 **Railway crossings.** Graded, on the Ome route only. Its one crossing sits
 between stops 2 and 3, on every Ome course. The rules come from road attribute bits
-`0x30000000` (`ROAD_CROSSING_*`, `02b464_grading.c`), and only 4 polygons in
+`0x30000000` (`ROAD_CROSSING_*`, `02b2f0_grading.c`), and only 4 polygons in
 the game's attribute maps carry them, all at the `O_FUMI` gate posts
 (~(7225, 6347)). `gradeFrame_8c02bcd8` enforces two rules:
 
@@ -227,7 +227,7 @@ collision. Renamed to `laneTargetSearchDone_0x334`/`laneTargetSearchSide_0x338`
 to remove the trap.
 
 The score bar itself is `var_runState_8c2285c4.driverPoints_0x0c`, driven by
-`02b464_grading.c`; it also feeds the end-of-run badge tier (see
+`02b2f0_grading.c`; it also feeds the end-of-run badge tier (see
 `AWARD_TIER_*`).
 
 ## Stops and segments

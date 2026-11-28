@@ -10,7 +10,7 @@
           .AIFDEF UNIT_TESTING
           .EXPORT     _drawMsgGlyphRow_8c02b2f0
           .AENDI
-          .EXPORT     _DriveMsgDraw_8c02b388
+          .EXPORT     _driveMsgDraw_8c02b388
           .EXPORT     _var_driveMsgQueue_8c228564 ; 02b464_grading
           .SECTION     P, CODE, ALIGN=4
 _drawMsgGlyphRow_8c02b2f0:
@@ -92,7 +92,7 @@ LAB_8c02b370:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_DriveMsgDraw_8c02b388:
+_driveMsgDraw_8c02b388:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15

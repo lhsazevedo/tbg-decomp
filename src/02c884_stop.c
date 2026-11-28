@@ -22,7 +22,7 @@
 #include "02239c_render_queue.h"
 #include "022464_render.h" /* RenderQueueDraw_8c0223ea */
 #include "0100bc_sound.h" /* SND_FADE_OUT_ADX */
-#include "02b464_grading.h" /* GradeRunComplete_8c02c586, GradeOnFadePracticeEnd_8c02c784 */
+#include "02b2f0_grading.h" /* GradeRunComplete_8c02c586, GradeOnFadePracticeEnd_8c02c784 */
 
 /* ====================
  * Compiler Definitions

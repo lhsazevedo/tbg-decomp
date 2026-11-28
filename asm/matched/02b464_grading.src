@@ -33,7 +33,7 @@
           .IMPORT     _var_fadeRequest_8c226564
           .IMPORT     _BusCameraSaveState_8c024b4c
           .IMPORT     _SndUpdateAdxVolFade_8c010a40
-          .IMPORT     _DriveMsgDraw_8c02b388
+          .IMPORT     _driveMsgDraw_8c02b388
           .IMPORT     _RenderQueueDraw_8c0223ea
           .IMPORT     _var_tasks_8c1ba5e8
           .IMPORT     _TaskInstall_8c014ae8
@@ -2209,7 +2209,7 @@ LP_GEN_93947:
           .DATA.L _BusCameraSaveState_8c024b4c ; H'8C02C4B8
           .DATA.L _SndUpdateAdxVolFade_8c010a40 ; H'8C02C4BC
           .DATA.L _var_driveMsgQueue_8c228564 ; H'8C02C4C0
-          .DATA.L _DriveMsgDraw_8c02b388 ; H'8C02C4C4
+          .DATA.L _driveMsgDraw_8c02b388 ; H'8C02C4C4
           .DATA.L _RenderQueueDraw_8c0223ea ; H'8C02C4C8
           .DATA.L _runPhaseTask_8c02c072 ; H'8C02C4CC
           .DATA.L _var_tasks_8c1ba5e8 ; H'8C02C4D0

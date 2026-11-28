@@ -10,7 +10,7 @@
 #include "026710_traffic.h"       /* TrafficEntry */
 #include "0100bc_sound.h"         /* var_midiHandles_8c0fcd28 */
 #include "024280_bus_input.h"
-#include "02b464_grading.h"
+#include "02b2f0_grading.h"
 #include "version.h"
 #if NAOMI_CHANGE_ARCADE_BUS_CONTROLS || NAOMI_CHANGE_GAME_VIB_PLAYER
 #include "0129cc_game.h"

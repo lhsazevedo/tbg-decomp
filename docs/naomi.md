@@ -167,7 +167,7 @@ estimates.
 | 8C0410B8-8C041FF4 | `029acc_scene_objects` | src (C, NAOMI flags) | same |
 | 8C041FF4-8C042648 | `02a9fc_message_box` | src (C, NAOMI flags) | same |
 | 8C042648-8C0429C0 | `02af78_event` | src (C) | same |
-| 8C0429C0-8C044174 | `0429c0_drive_msg` | naomi/asm (D B) | `02b2f0_drive_msg` |
+| 8C0429C0-8C044174 | `0429c0_grading` | naomi/asm (D B) | `02b2f0_grading` |
 | 8C044174-8C044A00 | `044174_stop` | naomi/asm (B) | `02c884_stop` |
 | 8C044A00-8C044B30 | `02d06c_stop_draw` | src (C) | same |
 | 8C044B30-8C04589C | `02d19c_passenger` | src (C, NAOMI flags) | same |

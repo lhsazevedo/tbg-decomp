@@ -17,7 +17,7 @@
 #include "02786c_bus_draw.h"      /* BusDrawFadeLights_8c028022 */
 #include "022bdc_bus.h"           /* BusTask_8c022bdc */
 #include "02e51c_attr_query.h"
-#include "02b464_grading.h"
+#include "02b2f0_grading.h"
 #include "020214_drive_cue.h" /* var_driveCueState_8c2264b8 */
 #include "020914_ground_query.h" /* var_activeGroundGrid_8c2264d4 */
 #include "0129cc_game.h" /* FUN_8c024c7e */

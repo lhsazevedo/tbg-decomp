@@ -12,7 +12,7 @@
 #include "01f3c0_ending.h"
 #include "02a9fc_message_box.h"
 #include "0100bc_sound.h"
-#include "02b464_grading.h"
+#include "02b2f0_grading.h"
 #include "014f54_sprite.h"
 #include "022464_render.h"
 #include "014a9c_tasks.h"

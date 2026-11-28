@@ -222,7 +222,8 @@ Each one says what was done and how to undo it.
   (`delinker_boundaries.md` already had `drive_msg` + `grading` as a suspect,
   and `unused_load` only takes `route`'s task's address). The merge must keep
   all three matching builds; if one breaks, it's disproved and the wrapper
-  comes back.
+  comes back. Done: `unused_load` is in `013ae8_route`, `drive_msg` in
+  `02b2f0_grading` (NAOMI's `0429c0_grading`); all three builds still match.
 - **`naomi/src/`** holds NAOMI-only C: `title`'s rewrite, `023be8` and the
   other NAOMI-only units.
 - **`stop`:** duplicate `StopSetup` under a NAOMI flag for now. Later: look

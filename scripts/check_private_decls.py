@@ -101,6 +101,9 @@ KEEP_PUBLIC = {
     "var_boardSpot1_8c228928", "var_exitSpot1_8c228934",
     "var_exitSpot2_8c228940", "var_exitSpot3_8c22894c",
     "var_passengerActed_8c228958", "var_passengersFadedOut_8c22895c",
+    # SHC changes the data layout otherwise: ahead of 02b2f0_grading's public
+    # var_runState_8c2285c4
+    "var_driveMsgQueue_8c228564",
     # unreferenced tail after var_peripherals_8c1ba35c; SHC changes the data
     # layout otherwise
     "var_8c1ba390",

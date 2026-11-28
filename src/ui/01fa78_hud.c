@@ -7,7 +7,7 @@
 #include "015034_text.h"
 #include "02239c_render_queue.h"
 #include "028258_signal.h"
-#include "02b464_grading.h"
+#include "02b2f0_grading.h"
 #include "1ba1c8_globals.h"
 #include "includes.h" /* STATIC */
 #include "serial_debug.h"
@@ -19,7 +19,6 @@
 #include "013ae8_route.h"
 #include "020214_drive_cue.h"
 #include "022464_render.h"
-#include "02b2f0_drive_msg.h"
 #include "02c884_stop.h"
 #include "023be8.h"
 #endif

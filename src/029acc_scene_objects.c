@@ -9,7 +9,7 @@
 #include "021b9c_tile_draw.h"
 #include "02239c_render_queue.h"
 #include "028258_signal.h"
-#include "02b464_grading.h"
+#include "02b2f0_grading.h"
 #include "024b4c_bus_camera.h"
 #include "1ba1c8_globals.h"
 #include "includes.h"
