@@ -170,6 +170,34 @@ Each one says what was done and how to undo it.
   file that `#include`s both (naomi/src, or build.py units made of several
   sources)? Then the port is ordinary flag work.
 
+- **`attract` triaged, not ported (size): flaggable.** Both DC functions are
+  kept with changes:
+  - `demoLoadTask` also calls `AsqFreeQueues` after `syFree`;
+  - `AttractStart` cycles 2 demos (DC 10), calls `njGarbageTexture(var_tex,
+    0xc00)` before the queues, and inits them with `AsqInitQueues(3, 0, 0, 1)`
+    (DC `(1, 0, 0, 0)`).
+  New: 22 functions (8C02817C-8C028CE4, about 1230 instructions) with 16 C and
+  11 D objects and two B words (`var_8c1d9094`, the demo bus camera flag of
+  `NAOMI_CHANGE_DEMO_BUS_CAMERA`, and `var_8c1d9098`). They call `title`'s
+  `TitleStart` and `FUN_8c02bcdc`, `cinematic`'s `CinematicStartTour`,
+  `message_box`'s scrolling textbox (`NAOMI_CHANGE_SCROLLING_MESSAGE_BOX`),
+  `replay_menu`, and NAOMI-only code in `game`, `stop` (8C04471A) and
+  `049b60` (8C0499C4). `AttractStart`'s demo table is NAOMI's own
+  (`init_8c061f2c`). The last raw
+  block (8 bytes at 8C028BC8, an unreachable epilogue after a tail jump) is
+  decoded. No decision needed; port it whole next batch.
+- **`title` triaged: rewrite.** NAOMI's `title` is the arcade front end: 99
+  functions, about 6430 instructions (DC: 2, about 650), with the export
+  warning text, "FreePlay", name entry (`name_entry.bin`/`.pvr`), the course
+  map (`all_map_*`), `course.bin`/`.pvr`, and the title, menu and practice
+  assets in C.
+  - `titleTask` (555 instructions): 36 align, all in `FUN_8c028e04` (281);
+    replaced.
+  - `TitleStart` (97): spread over five functions, at most 27 in
+    `FUN_8c02ad5c` (57, the one `results` calls with 1); replaced.
+  So it goes to `naomi/src/`, which is not set up. Its 26-byte raw block
+  (8C0297DA, an unreferenced function) is decoded.
+
 ## Log
 
 - Batch 5 (asset_queues, vm_select, file_select, bus): done, commits
@@ -183,3 +211,5 @@ Each one says what was done and how to undo it.
 - Batch 7: drive_msg blocked: one object for `drive_msg` and `grading` (see Open).
 - Batch 7: hud triaged (flaggable, see Open), not ported for size.
 - Batch 8: hud built from C (`NAOMI_CHANGE_HUD_OVERLAY`, `NAOMI_CHANGE_SEGMENT_START_CARDS`, `NAOMI_FIX_HUD_PANEL_SCREEN_EDGE`, reused `NAOMI_CHANGE_RELINE_BUS`).
+- Batch 8: attract triaged (flaggable, see Open), not ported for size.
+- Batch 8: title triaged: a rewrite (see Open).

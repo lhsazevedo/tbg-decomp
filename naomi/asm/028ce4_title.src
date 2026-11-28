@@ -1802,13 +1802,19 @@ LAB_8c0297b8:
           RTS
           MOV.L       @R15+,R14
 LAB_8c0297da:
-          .DATA.W     H'F48D
-          .DATA.L     H'E203E018
-          .DATA.L     H'2422E500
-          .DATA.L     H'14541453
-          .DATA.L     H'E01CF447
-          .DATA.L     H'E014F447
-          .DATA.L     H'F447000B
+          FLDI0       FR4
+          MOV         #24,R0
+          MOV         #3,R2
+          MOV         #0,R5
+          MOV.L       R2,@R4
+          MOV.L       R5,@(12,R4)
+          MOV.L       R5,@(16,R4)
+          FMOV        FR4,@(R0,R4)
+          MOV         #28,R0
+          FMOV        FR4,@(R0,R4)
+          MOV         #20,R0
+          RTS
+          FMOV        FR4,@(R0,R4)
 _FUN_8c0297f4:
           TST         R6,R6
           BF          LAB_8c0297fe

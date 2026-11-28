@@ -225,7 +225,6 @@ C and DSGLH.
   - the cart header (`020000_header`, all `.DATA.L`);
   - code no function start reaches, emitted as `.DATA.W`: game units
     `023be8_game`,
-    `027ff0_attract`, `028ce4_title`,
     `0429c0_drive_msg`, `0475c4`, `021000_startup` (one halfword); library
     units `04b1ac`, `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
     `09b9a4`, `09cc00`, `09ff98`, `0a6344`, `0a75f4`, `0b5080`, `0b7238`,

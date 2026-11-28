@@ -1722,8 +1722,10 @@ LAB_8c028bb6:
           MOV.L       LP_8c028c84,R2
           JMP         @R2
           MOV.L       @R15+,R14
-          .DATA.L     H'4F267F08
-          .DATA.L     H'6EF6000B
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
 _FUN_8c028bd0:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
