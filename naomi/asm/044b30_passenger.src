@@ -35,7 +35,7 @@
           .IMPORT     _var_8c1d8860
           .IMPORT     _var_8c1d8ca8
           .IMPORT     _var_8c1d8cac
-          .IMPORT     _var_8c1d8d1c
+          .IMPORT     _var_relineMode_8c1d8d1c
           .IMPORT     _var_8c242edc
           .IMPORT     _var_sceneVisible_8c226560
           .IMPORT     _var_fadeRequest_8c226564
@@ -1398,7 +1398,7 @@ LP_8c0454b8:
 LP_8c0454bc:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c0454c0:
-          .DATA.L     _var_8c1d8d1c
+          .DATA.L     _var_relineMode_8c1d8d1c
 LP_8c0454c4:
           .DATA.L     _FUN_8c044f6c
 LP_8c0454c8:

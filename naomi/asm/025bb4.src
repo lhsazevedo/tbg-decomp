@@ -123,7 +123,7 @@
           .IMPORT     _var_8c1d6b08
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_isAttractDemo_8c1bb8d4
-          .IMPORT     _var_8c1d8658
+          .IMPORT     _var_routeModelSlots_8c1bbddc
           .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _var_8c1d8c88
           .IMPORT     _var_8c1d8c94
@@ -134,7 +134,7 @@
           .IMPORT     _var_8c1d9094
           .IMPORT     _var_8c1d9098
           .IMPORT     _var_8c1d90a4
-          .IMPORT     _var_8c242de0
+          .IMPORT     _var_relinePoint_8c242de0
           .IMPORT     _var_8c244750
           .IMPORT     _var_8c244f9c
           .IMPORT     _var_8c2450e4
@@ -1082,7 +1082,7 @@ LP_8c025d10:
 LP_8c025d14:
           .DATA.L     _syFree
 LP_8c025d18:
-          .DATA.L     _var_8c1d8658
+          .DATA.L     _var_routeModelSlots_8c1bbddc
 LAB_8c025d1c:
           MOV         R7,R14
           SHLL2       R14
@@ -1411,7 +1411,7 @@ LP_8c025f7c:
 LP_8c025f7e:
           .DATA.W     H'0410
 LP_8c025f80:
-          .DATA.L     _var_8c1d8658
+          .DATA.L     _var_routeModelSlots_8c1bbddc
 LP_8c025f84:
           .DATA.L     _AsqReleaseAndFreeTexlist_8c011e3c
 LP_8c025f88:
@@ -2266,7 +2266,7 @@ LP_8c0265c0:
 LP_8c0265c4:
           .DATA.L     _var_8c173c94
 LP_8c0265c8:
-          .DATA.L     _var_8c242de0
+          .DATA.L     _var_relinePoint_8c242de0
 LP_8c0265cc:
           .DATA.L     _FUN_8c0365e4
 LAB_8c0265d0:

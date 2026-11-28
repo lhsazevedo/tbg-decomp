@@ -5,6 +5,7 @@
 
 #include "013ae8_route.h" /* CourseSegment */
 #include "026710_traffic.h" /* PathRecord */
+#include "version.h"
 
 void StopUninstallGroup_8c02ca96(void);
 
@@ -20,6 +21,11 @@ CourseSegment *StopGetSegment_8c02cd6a(int segmentIndex);
 /* The first record of the segment's stop line in lineBus_0x08: where the bus
  * pulls up. */
 PathRecord *StopGetArea_8c02cd7a(int segmentIndex);
+
+#if NAOMI_CHANGE_RELINE_BUS
+/* From CurrentCourse.relineBus_0x50; 99 is the first stop's area. */
+PathRecord *StopGetRelineArea_8c0446de(int relinePoint);
+#endif
 
 /* Steps RunState.stopPhase_0x20 once per frame. */
 void StopUpdateArrival_8c02ce48(void);

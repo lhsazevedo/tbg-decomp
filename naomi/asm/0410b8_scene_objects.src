@@ -26,7 +26,7 @@
           .IMPORT     _var_8c1a75ec
           .IMPORT     _var_tasks_8c1bb448
           .IMPORT     _var_8c1d8608
-          .IMPORT     _var_8c1d8658
+          .IMPORT     _var_routeModelSlots_8c1bbddc
           .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_mirrorSimpleLightDir_8c2264e4
@@ -839,7 +839,7 @@ LP_8c04162c:
 LP_8c041630:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c041634:
-          .DATA.L     _var_8c1d8658
+          .DATA.L     _var_routeModelSlots_8c1bbddc
 LP_8c041638:
           .DATA.L     _njCnkSimpleDrawObject
 LP_8c04163c:

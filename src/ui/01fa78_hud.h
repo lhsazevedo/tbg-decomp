@@ -1,6 +1,8 @@
 #ifndef _01FA78_HUD_H
 #define _01FA78_HUD_H
 
+#include "version.h"
+
 /* Driver-points meter fill, ramped toward
  * var_runState_8c2285c4.driverPoints_0x0c over 20 frames. */
 typedef struct {
@@ -44,5 +46,10 @@ extern HudState var_hudState_8c22643c;
 
 /* Also resets the HUD state for a new run. */
 void HudInstall_8c02018c(void);
+
+#if NAOMI_CHANGE_RELINE_BUS
+/* An index into CurrentCourse.relineBus_0x50, or 99 for the course start. */
+extern int var_relinePoint_8c242de0;
+#endif
 
 #endif // _01FA78_HUD_H

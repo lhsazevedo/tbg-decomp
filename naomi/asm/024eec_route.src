@@ -40,7 +40,7 @@
           .IMPORT     _FUN_8c038f34
           .IMPORT     _FUN_8c039134
           .IMPORT     _FUN_8c0394e4
-          .IMPORT     _FUN_8c03a26c
+          .IMPORT     _BusInitStart_8c023610
           .IMPORT     _CinematicStartTour_8c025af4
           .IMPORT     _FUN_8c0410b8
           .IMPORT     _FUN_8c041ca4
@@ -613,10 +613,10 @@
           .IMPORT     _var_8c1d8148
           .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d8154
-          .IMPORT     _var_8c1d8658
+          .IMPORT     _var_routeModelSlots_8c1bbddc
           .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _var_messageTextBoxes_8c1bc404
-          .IMPORT     _var_8c1d8c80
+          .IMPORT     _var_busDoorMotion_8c1bc410
           .IMPORT     _var_8c1d8c84
           .IMPORT     _var_8c1d8c8c
           .IMPORT     _var_8c1d8c90
@@ -627,7 +627,7 @@
           .IMPORT     _var_8c1d8cb4
           .IMPORT     _var_8c1d8cb8
           .IMPORT     _var_8c1d8cc0
-          .IMPORT     _var_8c1d8d1c
+          .IMPORT     _var_relineMode_8c1d8d1c
           .IMPORT     _gdFsGetStat
           .IMPORT     _init_adxPlaying_8c03bd80
           .IMPORT     _init_8c058404
@@ -1463,7 +1463,7 @@ LP_8c02506c:
 LP_8c02506e:
           .DATA.W     H'025C
 LP_8c025070:
-          .DATA.L     _var_8c1d8d1c
+          .DATA.L     _var_relineMode_8c1d8d1c
 LP_8c025074:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c025078:
@@ -1945,7 +1945,7 @@ LP_8c025404:
 LP_8c025408:
           .DATA.L     _var_messageBoxActive_8c22847c
 LP_8c02540c:
-          .DATA.L     _FUN_8c03a26c
+          .DATA.L     _BusInitStart_8c023610
 LP_8c025410:
           .DATA.L     _SignalInit_8c02845a
 LP_8c025414:
@@ -1973,7 +1973,7 @@ LP_8c02543c:
 LP_8c025440:
           .DATA.L     _RenderStartRunFade_8c0228a2
 LP_8c025444:
-          .DATA.L     _var_8c1d8d1c
+          .DATA.L     _var_relineMode_8c1d8d1c
 LP_8c025448:
           .DATA.L     _FUN_8c044042
 LP_8c02544c:
@@ -2424,7 +2424,7 @@ LP_8c02579c:
 LP_8c0257a0:
           .DATA.L     _var_8c1d80e4
 LP_8c0257a4:
-          .DATA.L     _var_8c1d8658
+          .DATA.L     _var_routeModelSlots_8c1bbddc
 LP_8c0257a8:
           .DATA.L     _FUN_8c025c76
 LP_8c0257ac:
@@ -2713,7 +2713,7 @@ LP_8c0259dc:
 LP_8c0259e0:
           .DATA.L     _const_8c04efb4
 LP_8c0259e4:
-          .DATA.L     _var_8c1d8c80
+          .DATA.L     _var_busDoorMotion_8c1bc410
 LP_8c0259e8:
           .DATA.L     _const_8c04efc4
 LP_8c0259ec:

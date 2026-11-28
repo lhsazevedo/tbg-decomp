@@ -96,7 +96,7 @@
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d8140
           .IMPORT     _var_isAttractDemo_8c1bb8d4
-          .IMPORT     _var_8c1d8d1c
+          .IMPORT     _var_relineMode_8c1d8d1c
           .IMPORT     _var_8c1d8d20
           .IMPORT     _var_8c1d8d60
           .IMPORT     _var_currentSysResGroupInfo_8c225fb0
@@ -8280,7 +8280,7 @@ LP_8c02c7f4:
           .DATA.W     H'1593
           .DATA.W     H'0000
 LP_8c02c7f8:
-          .DATA.L     _var_8c1d8d1c
+          .DATA.L     _var_relineMode_8c1d8d1c
 LP_8c02c7fc:
           .DATA.L     _InputInstall_8c0128cc
 LP_8c02c800:

@@ -10,6 +10,18 @@ return [
     ],
     'groups' => [
         [
+            // Both DC tests read var_relineMode_8c1d8d1c's arms
+            // (NAOMI_CHANGE_RELINE_BUS), so they have NAOMI counterparts.
+            "tests" => [
+                "tests/023310_bus_init/8c023310_placeBus.php",
+                "tests/023310_bus_init/8c023610_BusInitStart.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/039f4c_bus_init.obj",
+                "../build/output_test_naomi/src/023310_bus_init.obj",
+            ]
+        ],
+        [
             "tests" => [
                 "../tests/014f54_sprite/8c014f54_SpriteDraw.php",
                 "../tests/014f54_sprite/8c014ff6_drawSpriteLerp.php",

@@ -57,12 +57,12 @@
           .IMPORT     _var_8c1d85b4
           .IMPORT     _var_8c1d85d0
           .IMPORT     _var_8c1d8c88
-          .IMPORT     _var_8c1d8d1c
+          .IMPORT     _var_relineMode_8c1d8d1c
           .IMPORT     _var_8c1d90e0
           .IMPORT     _var_practiceLesson_8c22640c
           .IMPORT     _var_practiceRules_8c226410
           .IMPORT     _var_8c242db8
-          .IMPORT     _var_8c242de0
+          .IMPORT     _var_relinePoint_8c242de0
           .IMPORT     _var_8c242e40
           .IMPORT     _var_fadeRequest_8c226564
           .IMPORT     _var_8c242eec
@@ -1164,7 +1164,7 @@ LP_8c0430cc:
 LP_8c0430d0:
           .DATA.L     _var_runState_8c2285c4
 LP_8c0430d4:
-          .DATA.L     _var_8c242de0
+          .DATA.L     _var_relinePoint_8c242de0
 LP_8c0430d8:
           .DATA.L     _FUN_8c0246ea
 LP_8c0430dc:
@@ -2903,7 +2903,7 @@ LP_8c043d08:
 LP_8c043d0c:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c043d10:
-          .DATA.L     _var_8c1d8d1c
+          .DATA.L     _var_relineMode_8c1d8d1c
 LP_8c043d14:
           .DATA.L     _FUN_8c044114
 LP_8c043d18:

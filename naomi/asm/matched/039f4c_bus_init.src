@@ -7,26 +7,26 @@
           .IMPORT     _BusDrawBindVehicleParts_8c02786c
           .IMPORT     _BusDriveApplyGround_8c023cba
           .IMPORT     _BusDriveSampleGround_8c023938
-          .IMPORT     _FUN_8c0397b8
-          .IMPORT     _FUN_8c0446b6
-          .IMPORT     _FUN_8c0446c6
-          .IMPORT     _FUN_8c0446de
+          .IMPORT     _BusTask_8c022bdc
+          .IMPORT     _StopGetSegment_8c02cd6a
+          .IMPORT     _StopGetArea_8c02cd7a
+          .IMPORT     _StopGetRelineArea_8c0446de
           .IMPORT     _GroundProbeFindPolygonAtHeight_8c020fe4
           .IMPORT     _GroundProbeInterpolateHeight_8c020f7e
           .IMPORT     _GroundQueryFindPolygon_8c020914
           .IMPORT     _TaskInstall_8c014ae8
           .IMPORT     _VehicleModelPlace_8c020594
           .IMPORT     _acosf
-          .IMPORT     _var_8c1d87f8
+          .IMPORT     _var_routeModelSlots_8c1bbddc
           .IMPORT     _var_trafficModels_8c1bc3f4
-          .IMPORT     _var_8c1d8c80
-          .IMPORT     _var_8c1d8d1c
+          .IMPORT     _var_busDoorMotion_8c1bc410
+          .IMPORT     _var_relineMode_8c1d8d1c
           .IMPORT     _var_practiceRules_8c226410
-          .IMPORT     _var_8c242de0
-          .IMPORT     _var_8c24470c
+          .IMPORT     _var_relinePoint_8c242de0
+          .IMPORT     _var_brakePressPeak_8c227d8c
           .IMPORT     _var_cameraMode_8c227d9c
-          .IMPORT     _var_8c24472c
-          .IMPORT     _var_8c244734
+          .IMPORT     _var_cameraCueBusy_8c227dac
+          .IMPORT     _var_busDoorLastFrame_8c227db4
           .IMPORT     _var_activeAttrGrid_8c228b3c
           .IMPORT     _var_activeGroundGrid_8c2264d4
           .IMPORT     _var_busState_8c1bb9d0
@@ -38,12 +38,14 @@
           .IMPORT     _var_sceneParams_8c18ad24
           .IMPORT     _var_tasks_8c1ba5e8
           .IMPORT     _var_timeOfDay_8c18ad20
-          .EXPORT     _FUN_8c039f4c
-          .EXPORT     _FUN_8c03a26c
+          .EXPORT     _BusInitStart_8c023610
           .EXPORT     _var_lineNodes_8c227d88
           .EXPORT     _var_lineSegments_8c227d84
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _placeBus_8c023310
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c039f4c:
+_placeBus_8c023310:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -192,15 +194,15 @@ LP_8c03a050:
           .DATA.W     H'025C
           .DATA.W     H'0000
 LP_8c03a054:
-          .DATA.L     _var_8c1d8d1c
+          .DATA.L     _var_relineMode_8c1d8d1c
 LP_8c03a058:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c03a05c:
-          .DATA.L     _FUN_8c0446c6
+          .DATA.L     _StopGetArea_8c02cd7a
 LP_8c03a060:
-          .DATA.L     _var_8c242de0
+          .DATA.L     _var_relinePoint_8c242de0
 LP_8c03a064:
-          .DATA.L     _FUN_8c0446de
+          .DATA.L     _StopGetRelineArea_8c0446de
 LP_8c03a068:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c03a06c:
@@ -479,7 +481,7 @@ LAB_8c03a25e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c03a26c:
+_BusInitStart_8c023610:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -573,7 +575,7 @@ LAB_8c03a314:
           ADD         #76,R4
           .DATA.W     H'0000
 LP_8c03a31c:
-          .DATA.L     _var_8c24472c
+          .DATA.L     _var_cameraCueBusy_8c227dac
 LP_8c03a320:
           .DATA.L     _var_currentCourse_8c1bb868
 LP_8c03a324:
@@ -585,13 +587,13 @@ LP_8c03a32c:
 LP_8c03a330:
           .DATA.L     _var_lineNodes_8c227d88
 LP_8c03a334:
-          .DATA.L     _var_8c1d8c80
+          .DATA.L     _var_busDoorMotion_8c1bc410
 LP_8c03a338:
           .DATA.L     H'4F800000
 LP_8c03a33c:
-          .DATA.L     _var_8c244734
+          .DATA.L     _var_busDoorLastFrame_8c227db4
 LP_8c03a340:
-          .DATA.L     _FUN_8c0397b8
+          .DATA.L     _BusTask_8c022bdc
 LP_8c03a344:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c03a348:
@@ -601,7 +603,7 @@ LP_8c03a34c:
 LP_8c03a350:
           .DATA.L     _var_playerBus_8c1bbd9c
 LP_8c03a354:
-          .DATA.L     _var_8c1d87f8
+          .DATA.L     _var_routeModelSlots_8c1bbddc+H'1A0
 LP_8c03a358:
           .DATA.L     _var_trafficModels_8c1bc3f4
 LP_8c03a35c:
@@ -647,7 +649,7 @@ LAB_8c03a39a:
           ADD         #4,R0
           MOV.L       R12,@(R0,R14)
 LAB_8c03a3aa:
-          BSR         _FUN_8c039f4c
+          BSR         _placeBus_8c023310
           NOP
           MOV.W       LP_8c03a486,R0
           MOV         #0,R13
@@ -798,7 +800,7 @@ LP_8c03a4b4:
 LP_8c03a4b8:
           .DATA.L     _AttrQueryFindConvexPolygon_8c02e51c
 LP_8c03a4bc:
-          .DATA.L     _FUN_8c0446b6
+          .DATA.L     _StopGetSegment_8c02cd6a
 LP_8c03a4c0:
           .DATA.L     _BusDriveSampleGround_8c023938
 LP_8c03a4c4:
@@ -930,9 +932,9 @@ LP_8c03a59c:
 LP_8c03a5a0:
           .DATA.L     _var_practiceRules_8c226410
 LP_8c03a5a4:
-          .DATA.L     _var_8c1d8d1c
+          .DATA.L     _var_relineMode_8c1d8d1c
 LP_8c03a5a8:
-          .DATA.L     _var_8c24470c
+          .DATA.L     _var_brakePressPeak_8c227d8c
 LP_8c03a5ac:
           .DATA.L     _BusCameraRestoreState_8c024b86
           .SECTION    B, DATA, ALIGN=4

@@ -158,7 +158,7 @@ NAOMI_UNITS = [
     "naomi/038f34_render_queue",
     "naomi/039030_render",
     "naomi/0397b8_bus",
-    "naomi/039f4c_bus_init",
+    "023310_bus_init",
     "023938_bus_drive",
     "02412c_bus_line",
     "naomi/03aef8_bus_input",

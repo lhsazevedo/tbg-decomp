@@ -30,7 +30,7 @@
           .IMPORT     _njUnitMatrix
           .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d8500
-          .IMPORT     _var_8c1d8c80
+          .IMPORT     _var_busDoorMotion_8c1bc410
           .IMPORT     _var_8c1d8c84
           .IMPORT     _var_8c1d8ca0
           .IMPORT     _var_8c1d8ca4
@@ -54,9 +54,9 @@
           .EXPORT     _var_8c244720
           .EXPORT     _var_8c244724
           .EXPORT     _var_8c244728
-          .EXPORT     _var_8c24472c
+          .EXPORT     _var_cameraCueBusy_8c227dac
           .EXPORT     _var_8c244730
-          .EXPORT     _var_8c244734
+          .EXPORT     _var_busDoorLastFrame_8c227db4
           .EXPORT     _var_8c244744
           .EXPORT     _var_8c244750
           .EXPORT     _var_demoShotId_8c227dd4
@@ -250,7 +250,7 @@ LP_8c03c1ec:
 LP_8c03c1f0:
           .DATA.L     _var_8c1d8c84
 LP_8c03c1f4:
-          .DATA.L     _var_8c1d8c80
+          .DATA.L     _var_busDoorMotion_8c1bc410
 LP_8c03c1f8:
           .DATA.L     _njCnkSimpleDrawShapeMotion
 LAB_8c03c1fc:
@@ -924,7 +924,7 @@ LP_8c03c6b8:
           .DATA.W     H'0222
           .DATA.W     H'0000
 LP_8c03c6bc:
-          .DATA.L     _var_8c24472c
+          .DATA.L     _var_cameraCueBusy_8c227dac
 LP_8c03c6c0:
           .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03c6c4:
@@ -1932,11 +1932,11 @@ _var_8c244724:
           .RES.B      4
 _var_8c244728:
           .RES.B      4
-_var_8c24472c:
+_var_cameraCueBusy_8c227dac:
           .RES.B      4
 _var_8c244730:
           .RES.B      4
-_var_8c244734:
+_var_busDoorLastFrame_8c227db4:
           .RES.B      4
 _var_busSimpleLightDir_8c227db8:
           .RES.B      12

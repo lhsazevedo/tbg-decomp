@@ -12,6 +12,7 @@
 #include "02e51c_attr_query.h" /* AttrQueryResult */
 #include "022464_render.h" /* MirrorSelect */
 #include "026710_traffic.h" /* Vehicle */
+#include "version.h"
 
 /* =================
  * Type Declarations
@@ -282,5 +283,11 @@ extern float var_crossingIntersectPointZ_8c1bc45c;
 extern NJS_POINT3 var_groundQueryPoint_8c1bc460; // scratch point for ground-height queries
 /* Shared; each user rebuilds it before reading. */
 extern NJS_MATRIX var_scratchMatrix_8c1bc46c;
+
+#if NAOMI_CHANGE_RELINE_BUS
+/* Nonzero: the bus starts at var_relinePoint_8c242de0, not at the current
+   segment's stop; 1 also keeps its doors shut. */
+extern int var_relineMode_8c1d8d1c;
+#endif
 
 #endif // _1BA1C8_GLOBALS_H

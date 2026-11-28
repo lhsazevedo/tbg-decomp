@@ -90,13 +90,12 @@
           .EXPORT     _var_8c1d85fc
           .EXPORT     _var_8c1d8600
           .EXPORT     _var_8c1d8608
-          .EXPORT     _var_8c1d8658
-          .EXPORT     _var_8c1d87f8
+          .EXPORT     _var_routeModelSlots_8c1bbddc
           .EXPORT     _var_8c1d8860
           .EXPORT     _var_trafficModels_8c1bc3f4
           .EXPORT     _var_messageTextBoxes_8c1bc404
           .EXPORT     _var_messageTextBoxIndex_8c1bc40c
-          .EXPORT     _var_8c1d8c80
+          .EXPORT     _var_busDoorMotion_8c1bc410
           .EXPORT     _var_8c1d8c84
           .EXPORT     _var_8c1d8c88
           .EXPORT     _var_8c1d8c8c
@@ -113,7 +112,7 @@
           .EXPORT     _var_8c1d8cb8
           .EXPORT     _var_8c1d8cbc
           .EXPORT     _var_8c1d8cc0
-          .EXPORT     _var_8c1d8d1c
+          .EXPORT     _var_relineMode_8c1d8d1c
           .EXPORT     _var_8c1d8d20
           .EXPORT     _var_8c1d8d60
           .EXPORT     _var_8c1d8d8c
@@ -288,10 +287,8 @@ _var_nightLightColorOff_8c1bbdc4:
           .RES.B      12
 _var_nightLightColorOn_8c1bbdd0:
           .RES.B      12
-_var_8c1d8658:
-          .RES.B      416
-_var_8c1d87f8:
-          .RES.B      96
+_var_routeModelSlots_8c1bbddc:
+          .RES.B      512
 _var_pedestrianAssets_8c1bbfdc:
           .RES.B      8
 _var_8c1d8860:
@@ -306,7 +303,7 @@ _var_messageTextBoxes_8c1bc404:
           .RES.B      8
 _var_messageTextBoxIndex_8c1bc40c:
           .RES.B      4
-_var_8c1d8c80:
+_var_busDoorMotion_8c1bc410:
           .RES.B      4
 _var_8c1d8c84:
           .RES.B      4
@@ -350,7 +347,7 @@ _var_groundQueryPoint_8c1bc460:
           .RES.B      12
 _var_scratchMatrix_8c1bc46c:
           .RES.B      64
-_var_8c1d8d1c:
+_var_relineMode_8c1d8d1c:
           .RES.B      4
 _var_8c1d8d20:
           .RES.B      64

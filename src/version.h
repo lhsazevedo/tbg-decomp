@@ -111,7 +111,8 @@
 #define NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE NAOMI_DEFAULT
 #endif
 
-/* CurrentCourse gains relineBus_0x50, which ReplayMenuFreeSessionAssets frees. */
+/* CurrentCourse gains relineBus_0x50, which ReplayMenuFreeSessionAssets frees;
+   while var_relineMode_8c1d8d1c is set, the bus starts at one of its points. */
 #ifndef NAOMI_CHANGE_RELINE_BUS
 #define NAOMI_CHANGE_RELINE_BUS NAOMI_DEFAULT
 #endif

@@ -19,6 +19,7 @@
 #include "02e51c_attr_query.h"               /* AttrQueryFindConvexPolygon_8c02e51c, AttrQueryFindConvexPolygonAtHeight_8c02eab4, AttrQueryFindPolygon_8c02e69c, AttrQueryFindPolygonAtHeight_8c02ec50 */
 #include "020594_vehicle_model.h" /* VehicleModelPlace_8c020594 */
 #include "022bdc_bus.h"               /* BusTask_8c022bdc */
+#include "01fa78_hud.h" /* var_relinePoint_8c242de0 */
 
 /* ====================
  * Non-initialized Globals
@@ -35,10 +36,20 @@ LineBusNode *var_lineNodes_8c227d88;
 
 STATIC void placeBus_8c023310(void)
 {
-    PathRecord *stopArea = StopGetArea_8c02cd7a(var_currentSegment_8c228708);
+    PathRecord *stopArea;
     GroundQueryResult groundResult;
     int ang;
     int i;
+
+#if NAOMI_CHANGE_RELINE_BUS
+    if (var_relineMode_8c1d8d1c == 0) {
+        stopArea = StopGetArea_8c02cd7a(var_currentSegment_8c228708);
+    } else {
+        stopArea = StopGetRelineArea_8c0446de(var_relinePoint_8c242de0);
+    }
+#else
+    stopArea = StopGetArea_8c02cd7a(var_currentSegment_8c228708);
+#endif
 
     var_busState_8c1bb9d0.base.field_0x064 = 0;
     var_busState_8c1bb9d0.base.field_0x068 = 0;
@@ -296,7 +307,11 @@ void BusInitStart_8c023610(void)
     var_busState_8c1bb9d0.scenePresetIds_0x3bc = 0;
     var_busState_8c1bb9d0.doorState_0x3c0 = 0;
 
-    if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 8) == 8) {
+    if ((var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 8) == 8)
+#if NAOMI_CHANGE_RELINE_BUS
+        && var_relineMode_8c1d8d1c != 1
+#endif
+    ) {
         var_busState_8c1bb9d0.doorRequest_0x3c4 = 1;
     } else {
         var_busState_8c1bb9d0.doorRequest_0x3c4 = 0;
@@ -306,4 +321,10 @@ void BusInitStart_8c023610(void)
     var_busState_8c1bb9d0.rpmRampAngle_0x2e4 = 0;
     var_busState_8c1bb9d0.targetRpm_0x2e8 = 0.0f;
     var_busState_8c1bb9d0.cameraYawEase_0x3c8 = 0;
+
+#if NAOMI_CHANGE_RELINE_BUS
+    if (var_relineMode_8c1d8d1c != 0) {
+        BusCameraRestoreState_8c024b86();
+    }
+#endif
 }

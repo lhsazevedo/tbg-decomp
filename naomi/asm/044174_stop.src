@@ -51,9 +51,9 @@
           .EXPORT     _FUN_8c04455c
           .EXPORT     _FUN_8c044574
           .EXPORT     _FUN_8c044618
-          .EXPORT     _FUN_8c0446b6
-          .EXPORT     _FUN_8c0446c6
-          .EXPORT     _FUN_8c0446de
+          .EXPORT     _StopGetSegment_8c02cd6a
+          .EXPORT     _StopGetArea_8c02cd7a
+          .EXPORT     _StopGetRelineArea_8c0446de
           .EXPORT     _FUN_8c04471a
           .EXPORT     _FUN_8c0447d4
           .EXPORT     _var_8c24507c
@@ -134,7 +134,7 @@ _FUN_8c04419e:
           JSR         @R2
           ADD         #16,R4
           MOV.L       LP_8c044400,R3
-          BSR         _FUN_8c0446b6
+          BSR         _StopGetSegment_8c02cd6a
           MOV.L       @R3,R4
           MOV.L       LP_8c044404,R3
           MOV         R0,R11
@@ -627,7 +627,7 @@ _FUN_8c044574:
           MOV.L       @R14,R3
           MOV.L       LP_8c044774,R13
           MOV.L       R3,@R13
-          BSR         _FUN_8c0446c6
+          BSR         _StopGetArea_8c02cd7a
           MOV         R3,R4
           MOV         R0,R12
           MOVA        LP_8c04477c,R0
@@ -664,7 +664,7 @@ LAB_8c0445c4:
           MOV.L       @(R0,R4),R3
           TST         R3,R3
           BT          LAB_8c0445be
-          BSR         _FUN_8c0446c6
+          BSR         _StopGetArea_8c02cd7a
           MOV.L       @R14,R4
           MOV         R0,R14
           MOV         #4,R0
@@ -709,7 +709,7 @@ _FUN_8c044618:
           FMOV        FR14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_8c044774,R2
-          BSR         _FUN_8c0446c6
+          BSR         _StopGetArea_8c02cd7a
           MOV.L       @R2,R4
           MOV         R0,R14
           MOVA        LP_8c04477c,R0
@@ -748,7 +748,7 @@ LAB_8c044664:
           MOV.L       @(R0,R4),R3
           TST         R3,R3
           BT          LAB_8c04465e
-          BSR         _FUN_8c0446c6
+          BSR         _StopGetArea_8c02cd7a
           MOV.L       @R14,R4
           MOV         R0,R14
           MOV         #4,R0
@@ -785,7 +785,7 @@ LAB_8c0446aa:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0446b6:
+_StopGetSegment_8c02cd6a:
           MOV         #44,R3
           MOV.L       LP_8c04476c,R2
           MUL.L       R3,R4
@@ -794,9 +794,9 @@ _FUN_8c0446b6:
           STS         MACL,R4
           RTS
           ADD         R4,R0
-_FUN_8c0446c6:
+_StopGetArea_8c02cd7a:
           STS.L       PR,@-R15
-          BSR         _FUN_8c0446b6
+          BSR         _StopGetSegment_8c02cd6a
           NOP
           MOV         R0,R4
           MOV.L       LP_8c0447a0,R2
@@ -807,11 +807,11 @@ _FUN_8c0446c6:
           SHLL        R0
           RTS
           MOV.L       @(R0,R3),R0
-_FUN_8c0446de:
+_StopGetRelineArea_8c0446de:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       R4,@R15
-          BSR         _FUN_8c0446b6
+          BSR         _StopGetSegment_8c02cd6a
           MOV         #0,R4
           MOV         R0,R4
           MOV.L       @R15,R0

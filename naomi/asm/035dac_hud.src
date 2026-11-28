@@ -84,7 +84,7 @@
           .EXPORT     _var_8c242da4
           .EXPORT     _var_8c242db8
           .EXPORT     _var_8c242dd0
-          .EXPORT     _var_8c242de0
+          .EXPORT     _var_relinePoint_8c242de0
           .EXPORT     _var_8c242de4
           .EXPORT     _var_8c242e14
           .EXPORT     _var_8c242e1c
@@ -2464,7 +2464,7 @@ _var_8c242db8:
           .RES.B      24
 _var_8c242dd0:
           .RES.B      16
-_var_8c242de0:
+_var_relinePoint_8c242de0:
           .RES.B      4
 _var_8c242de4:
           .RES.B      48

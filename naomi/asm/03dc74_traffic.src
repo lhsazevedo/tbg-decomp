@@ -3,7 +3,7 @@
           .IMPORT     _AttrQueryFindConvexPolygonAtHeight_8c02eab4
           .IMPORT     _AttrQueryFindConvexPolygon_8c02e51c
           .IMPORT     _BusDrawBindVehicleParts_8c02786c
-          .IMPORT     _FUN_8c0446b6
+          .IMPORT     _StopGetSegment_8c02cd6a
           .IMPORT     _GroundProbeInterpolateHeight_8c020f7e
           .IMPORT     _GroundProbeTrackPolygonAtHeight_8c021290
           .IMPORT     _GroundProbeTrackPolygon_8c020b6c
@@ -29,7 +29,7 @@
           .IMPORT     _njSqrt
           .IMPORT     _var_8c173ca8
           .IMPORT     _var_8c1d8608
-          .IMPORT     _var_8c1d8658
+          .IMPORT     _var_routeModelSlots_8c1bbddc
           .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _var_8c244744
           .IMPORT     _var_activeAttrGrid_8c228b3c
@@ -1128,7 +1128,7 @@ LP_8c03e3c8:
 LP_8c03e3cc:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c03e3d0:
-          .DATA.L     _FUN_8c0446b6
+          .DATA.L     _StopGetSegment_8c02cd6a
 LP_8c03e3d4:
           .DATA.L     _var_trafficSignalFrames_8c227e24
 LP_8c03e3d8:
@@ -2043,7 +2043,7 @@ LP_8c03ea0c:
 LP_8c03ea10:
           .DATA.L     _AttrQueryFindConvexPolygon_8c02e51c
 LP_8c03ea14:
-          .DATA.L     _var_8c1d8658
+          .DATA.L     _var_routeModelSlots_8c1bbddc
 LP_8c03ea18:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c03ea1c:

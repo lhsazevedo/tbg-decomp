@@ -40,7 +40,7 @@
           .EXPORT     _FUN_8c03bafc
           .EXPORT     _FUN_8c03bbaa
           .EXPORT     _init_8c0636c8
-          .EXPORT     _var_8c24470c
+          .EXPORT     _var_brakePressPeak_8c227d8c
           .SECTION    P, CODE, ALIGN=4
 _FUN_8c03aef8:
           MOVA        LP_8c03afb0,R0
@@ -633,7 +633,7 @@ LP_8c03b328:
 LP_8c03b32c:
           .DATA.L     _var_runState_8c2285c4
 LP_8c03b330:
-          .DATA.L     _var_8c24470c
+          .DATA.L     _var_brakePressPeak_8c227d8c
 LP_8c03b334:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c03b338:
@@ -1816,7 +1816,7 @@ LP_8c03bb68:
 LP_8c03bb6c:
           .DATA.L     _var_runState_8c2285c4
 LP_8c03bb70:
-          .DATA.L     _var_8c24470c
+          .DATA.L     _var_brakePressPeak_8c227d8c
 LP_8c03bb74:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c03bb78:
@@ -2587,6 +2587,6 @@ _init_8c0636c8:
           .DATA.L     H'38E28B50
           .DATA.L     H'3F25ED09
           .SECTION    B, DATA, ALIGN=4
-_var_8c24470c:
+_var_brakePressPeak_8c227d8c:
           .RES.B      4
           .END

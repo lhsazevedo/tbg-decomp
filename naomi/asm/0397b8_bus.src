@@ -29,7 +29,7 @@
           .IMPORT     _var_8c1d9094
           .IMPORT     _var_8c242e40
           .IMPORT     _var_8c244730
-          .IMPORT     _var_8c244734
+          .IMPORT     _var_busDoorLastFrame_8c227db4
           .IMPORT     _var_activeAttrGrid_8c228b3c
           .IMPORT     _var_activeGroundGrid_8c2264d4
           .IMPORT     _var_busState_8c1bb9d0
@@ -39,9 +39,9 @@
           .IMPORT     _var_runState_8c2285c4
           .IMPORT     _var_timeOfDay_8c18ad20
           .IMPORT     _var_wallHitBits_8c228660
-          .EXPORT     _FUN_8c0397b8
+          .EXPORT     _BusTask_8c022bdc
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c0397b8:
+_BusTask_8c022bdc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -213,7 +213,7 @@ LP_8c0398e4:
 LP_8c0398e8:
           .DATA.L     _var_8c244730
 LP_8c0398ec:
-          .DATA.L     _var_8c244734
+          .DATA.L     _var_busDoorLastFrame_8c227db4
 LAB_8c0398f0:
           MOV.L       LP_8c0399c8,R2
           MOV.L       @R2,R3
