@@ -58,7 +58,24 @@ Each one says what was done and how to undo it.
   - `njSetPvmTextureList`/`njLoadTexturePvmMemory` in lib unit 078cb8;
   - `pdGetPeripheral` for lib unit 073374's `FUN_8c073870` (`input` calls it as
     DC calls the SDK's).
-- **`stop` blocked:** one R10/R11 swap in `StopSetup`. Status below.
+- **`stop` blocked:** one R10/R11 swap in `StopSetup` (`&var_currentCourseConfig`
+  ranks above `totalSegments`: priori 7 each, profit 2 vs 1). Batch 6 also tried
+  loop forms (`for`, increment and init order, `while (n)`), a schedule pointer
+  local and a split clock store; none moves it. WIP patch:
+  scratchpad `stop_wip.patch` (not in the repo).
+- **`passenger` blocked:** everything matches but `stopSceneTask`'s callee-saved
+  registers. Its four changes are clear (no clock catch-up after a stop, the
+  stop BGM tracks, `skipStopTask` playing the BGM, practice always skipping the
+  stop scene). NAOMI ranks `&var_runState` 5th where ours ranks it 1st: only
+  `runClock_0x18++` in place of `= runClock_0x18 + 1` (three statements) gets
+  that, and the DC build needs the `+ 1` form, so it would be a shape shim. Even
+  then the constant 5 and `&RenderQueueDraw` tie (priori 5, profit -1) and the
+  sort puts 5 first. Not committed; WIP in scratchpad `passenger_wip.patch`.
+- **`sound` not attempted:** after decoding its two raw blocks (`updateEngineVoices`,
+  the unused fade-in) about 360 lines still differ: the driver init
+  (`downloadSoundBank`, `initSoundDriver`), a new file loader at 8C0215D2,
+  `SndSetSoundMode`/`SndGetSoundMode` reduced to stubs, `SndInit`. It reads as a
+  rewrite of the init and file I/O; it needs a closer look before porting.
 
 ## Log
 
@@ -67,3 +84,4 @@ Each one says what was done and how to undo it.
 - Batch 6: scene_objects built from C (`NAOMI_CHANGE_SCENE_OBJECT_START_PHASE`).
 - Batch 6: results built from C (`NAOMI_CHANGE_ARCADE_RUN_END_SCREEN`, reused `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT`).
 - Batch 6: input built from C (five flags; see table).
+- Batch 6: passenger and stop blocked on register allocation, sound not attempted (see Open).
