@@ -52,8 +52,8 @@
           .EXPORT     _var_sceneVisible_8c226560
           .EXPORT     _var_fadeRequest_8c226564
           .EXPORT     _var_8c242eec
-          .EXPORT     _var_8c242ef0
-          .EXPORT     _var_8c242efc
+          .EXPORT     _var_drawCommandCount_8c226570
+          .EXPORT     _var_drawCommands_8c22657c
           .EXPORT     _var_8c2446fc
           .EXPORT     _var_8c244700
           .EXPORT     _var_drawCamera_8c226558
@@ -183,9 +183,9 @@ LAB_8c0390f4:
           MOV.L       @R15+,R14
           .DATA.W     H'0000
 LP_8c039108:
-          .DATA.L     _var_8c242ef0
+          .DATA.L     _var_drawCommandCount_8c226570
 LP_8c03910c:
-          .DATA.L     _var_8c242efc
+          .DATA.L     _var_drawCommands_8c22657c
 LP_8c039110:
           .DATA.L     _var_drawCamera_8c226558
 LP_8c039114:
@@ -1245,9 +1245,9 @@ _var_isFading_8c226568:
           .RES.B      4
 _var_8c242eec:
           .RES.B      4
-_var_8c242ef0:
+_var_drawCommandCount_8c226570:
           .RES.B      12
-_var_8c242efc:
+_var_drawCommands_8c22657c:
           .RES.B      6144
 _var_8c2446fc:
           .RES.B      4

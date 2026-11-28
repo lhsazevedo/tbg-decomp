@@ -3,6 +3,7 @@
 #define _02239C_RENDER_QUEUE_H
 
 #include <njdef.h>
+#include "version.h"
 
 /* =================
  * Type Declarations
@@ -29,7 +30,11 @@ typedef enum {
     DRAW_CMD_CNK_SIMPLE_DRAW_OBJECT = 3,
     DRAW_CMD_CNK_MOD_DRAW_OBJECT    = 4,
     DRAW_CMD_CALL                   = 5,
-    DRAW_CMD_CALL2                  = 6
+    DRAW_CMD_CALL2                  = 6,
+#if NAOMI_CHANGE_DRAW_CMD_CALL_ALT
+    /* Drawn as DRAW_CMD_CALL. */
+    DRAW_CMD_CALL_ALT               = 7
+#endif
 } DrawCommandType;
 
 typedef struct {
@@ -44,7 +49,7 @@ typedef struct {
                 NJS_CNK_OBJECT *cnkObject; /* types 1-4 */
             } obj;
         } draw;
-        /* 5 */
+        /* 5, 7 */
         struct {
             DrawFn fn;
             int arg0;
@@ -66,5 +71,8 @@ typedef struct {
 void RenderQueueReset_8c02239c(void);
 void RenderQueueDraw_8c0223ea(RenderLayer layer, DrawFn fn, int arg0);
 void RenderQueueDraw2_8c022420(RenderLayer layer, DrawFn2 fn, int arg0, int arg1);
+#if NAOMI_CHANGE_DRAW_CMD_CALL_ALT
+void RenderQueueDrawAlt_8c038ff0(RenderLayer layer, DrawFn fn, int arg0);
+#endif
 
 #endif // _02239C_RENDER_QUEUE_H

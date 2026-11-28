@@ -1,13 +1,15 @@
 ; 038f34_render_queue: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _var_8c242ef0
-          .IMPORT     _var_8c242efc
-          .EXPORT     _FUN_8c038f34
-          .EXPORT     _FUN_8c038f4a
-          .EXPORT     _FUN_8c038ff0
+          .IMPORT     _var_drawCommandCount_8c226570
+          .IMPORT     _var_drawCommands_8c22657c
+          .EXPORT     _RenderQueueReset_8c02239c
+          .EXPORT     _RenderQueueDrawAlt_8c038ff0
           .EXPORT     _RenderQueueDraw2_8c022420
           .EXPORT     _RenderQueueDraw_8c0223ea
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _queueObjectDraw_8c0223b2
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c038f34:
+_RenderQueueReset_8c02239c:
           MOV.L       LP_8c039028,R7
           MOV         #0,R5
           MOV         R7,R6
@@ -20,7 +22,7 @@ LAB_8c038f3e:
           BF          LAB_8c038f3e
           RTS
           NOP
-_FUN_8c038f4a:
+_queueObjectDraw_8c0223b2:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       LP_8c039028,R3
@@ -109,7 +111,7 @@ _RenderQueueDraw2_8c022420:
 LAB_8c038fec:
           RTS
           MOV.L       @R15+,R14
-_FUN_8c038ff0:
+_RenderQueueDrawAlt_8c038ff0:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       LP_8c039028,R3
@@ -141,7 +143,7 @@ LAB_8c039022:
 LP_8c039026:
           .DATA.W     H'0080
 LP_8c039028:
-          .DATA.L     _var_8c242ef0
+          .DATA.L     _var_drawCommandCount_8c226570
 LP_8c03902c:
-          .DATA.L     _var_8c242efc
+          .DATA.L     _var_drawCommands_8c22657c
           .END

@@ -136,4 +136,10 @@
 #define NAOMI_CHANGE_QUAD_SPRITE_SHEETS NAOMI_DEFAULT
 #endif
 
+/* RenderQueueDrawAlt queues DRAW_CMD_CALL_ALT (7), which render draws as
+   DRAW_CMD_CALL; hud uses it. */
+#ifndef NAOMI_CHANGE_DRAW_CMD_CALL_ALT
+#define NAOMI_CHANGE_DRAW_CMD_CALL_ALT NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

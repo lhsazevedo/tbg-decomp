@@ -15,7 +15,7 @@
           .IMPORT     _FUN_8c024c7e
           .IMPORT     _GameStartSelectedCourse_8c01328c
           .IMPORT     _FUN_8c02bcdc
-          .IMPORT     _FUN_8c038f34
+          .IMPORT     _RenderQueueReset_8c02239c
           .IMPORT     _FUN_8c0394e4
           .IMPORT     _CinematicStartTour_8c025af4
           .IMPORT     _MessageBoxScrollWrapped_8c042554
@@ -1795,7 +1795,7 @@ LP_8c028c50:
 LP_8c028c54:
           .DATA.L     _init_8c062024
 LP_8c028c58:
-          .DATA.L     _FUN_8c038f34
+          .DATA.L     _RenderQueueReset_8c02239c
 LP_8c028c5c:
           .DATA.L     _var_8c1d9094
 LP_8c028c60:

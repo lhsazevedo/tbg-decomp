@@ -29,7 +29,7 @@
           .IMPORT     _FUN_8c02baec
           .IMPORT     _FUN_8c0365e4
           .IMPORT     _FUN_8c0366f4
-          .IMPORT     _FUN_8c038f34
+          .IMPORT     _RenderQueueReset_8c02239c
           .IMPORT     _FUN_8c0410c0
           .IMPORT     _FUN_8c0443a4
           .IMPORT     _FUN_8c0499c4
@@ -2381,7 +2381,7 @@ LP_8c026696:
 LP_8c026698:
           .DATA.L     _var_8c1d90a4
 LP_8c02669c:
-          .DATA.L     _FUN_8c038f34
+          .DATA.L     _RenderQueueReset_8c02239c
 LP_8c0266a0:
           .DATA.L     _var_8c1d9094
 LP_8c0266a4:

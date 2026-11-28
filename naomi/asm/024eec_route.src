@@ -37,7 +37,7 @@
           .IMPORT     _FUN_8c0364e8
           .IMPORT     _FUN_8c036d0e
           .IMPORT     _FUN_8c037078
-          .IMPORT     _FUN_8c038f34
+          .IMPORT     _RenderQueueReset_8c02239c
           .IMPORT     _FUN_8c039134
           .IMPORT     _FUN_8c0394e4
           .IMPORT     _BusInitStart_8c023610
@@ -1362,7 +1362,7 @@ LP_8c024fb8:
           .DATA.W     H'027C
           .DATA.W     H'0000
 LP_8c024fbc:
-          .DATA.L     _FUN_8c038f34
+          .DATA.L     _RenderQueueReset_8c02239c
 LP_8c024fc0:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c024fc4:

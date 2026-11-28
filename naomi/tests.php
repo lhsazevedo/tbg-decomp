@@ -10,6 +10,19 @@ return [
     ],
     'groups' => [
         [
+            "tests" => [
+                "../tests/02239c_render_queue/8c02239c_RenderQueueReset.php",
+                "../tests/02239c_render_queue/8c0223b2_queueObjectDraw.php",
+                "../tests/02239c_render_queue/8c0223ea_RenderQueueDraw.php",
+                "../tests/02239c_render_queue/8c022420_RenderQueueDraw2.php",
+                "tests/02239c_render_queue/8c038ff0_RenderQueueDrawAlt.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/038f34_render_queue.obj",
+                "../build/output_test_naomi/src/02239c_render_queue.obj",
+            ]
+        ],
+        [
             // ProfileFileEnter's test expects DC's resourceGroupA_0x00 free
             // (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT).
             "tests" => [

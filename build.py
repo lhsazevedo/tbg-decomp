@@ -155,7 +155,7 @@ NAOMI_UNITS = [
     "020b6c_ground_probe",
     "02171c_tile_stream",
     "021b9c_tile_draw",
-    "naomi/038f34_render_queue",
+    "02239c_render_queue",
     "naomi/039030_render",
     "naomi/0397b8_bus",
     "023310_bus_init",

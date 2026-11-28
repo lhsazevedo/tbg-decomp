@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 47 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 31 NAOMI-only |
+| Units | 78 game objects: 48 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 30 NAOMI-only |
 
 ## Building
 
@@ -147,7 +147,7 @@ estimates.
 | 8C037704-8C0382B4 | `020b6c_ground_probe` | src (C) | same |
 | 8C0382B4-8C038734 | `02171c_tile_stream` | src (C) | same |
 | 8C038734-8C038F34 | `021b9c_tile_draw` | src (C) | same |
-| 8C038F34-8C039030 | `038f34_render_queue` | naomi/asm | `02239c_render_queue` |
+| 8C038F34-8C039030 | `02239c_render_queue` | src (C, NAOMI flags) | same |
 | 8C039030-8C0397B8 | `039030_render` | naomi/asm (D B) | `022464_render` |
 | 8C0397B8-8C039F4C | `0397b8_bus` | naomi/asm | `022bdc_bus` |
 | 8C039F4C-8C03A5B0 | `023310_bus_init` | src (C, NAOMI flags) | same |
@@ -290,6 +290,7 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `placeBus`, `BusInitStart` | `NAOMI_CHANGE_RELINE_BUS` | While `var_relineMode` is set, the bus starts at reline point `var_relinePoint` (`stop`'s `StopGetRelineArea`; 99 = the first stop) instead of the segment's stop, and its camera state is restored; mode 1 also keeps the doors shut |
 | `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_VIB_CLEAR_IN_GAME` | Calls `game`'s `FUN_8c0243a2` (resets a pattern player of NAOMI's own) where DC calls `VibClear` |
 | `SpriteGetQuadSize` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: the width and height of an entry of a quad-texture sprite sheet (byte offsets to entries of size then UVs; `0275ac` draws them), for `title` |
+| `RenderQueueDrawAlt` | `NAOMI_CHANGE_DRAW_CMD_CALL_ALT` | New: queues `DRAW_CMD_CALL_ALT` (7), which `render` draws as `DRAW_CMD_CALL`; `hud` uses it |
 | `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn`, `ProfileFileEnter` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll` and `ProfileFileEnter` no longer free them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
 
 ## Rev A flags in NAOMI

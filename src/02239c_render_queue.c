@@ -69,3 +69,21 @@ void RenderQueueDraw2_8c022420(RenderLayer layer, DrawFn2 fn, int arg0, int arg1
     cmd->u.call2.arg1 = arg1;
     var_drawCommandCount_8c226570[layer]++;
 }
+
+#if NAOMI_CHANGE_DRAW_CMD_CALL_ALT
+void RenderQueueDrawAlt_8c038ff0(RenderLayer layer, DrawFn fn, int arg0)
+{
+    DrawCommand *cmd;
+
+    if (var_drawCommandCount_8c226570[layer] >= 0x80) {
+        return;
+    }
+
+    cmd = var_drawCommands_8c22657c[layer]
+        + var_drawCommandCount_8c226570[layer];
+    cmd->type = DRAW_CMD_CALL_ALT;
+    cmd->u.call.fn = fn;
+    cmd->u.call.arg0 = arg0;
+    var_drawCommandCount_8c226570[layer]++;
+}
+#endif

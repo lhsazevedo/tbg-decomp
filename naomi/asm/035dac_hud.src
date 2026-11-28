@@ -5,7 +5,7 @@
           .IMPORT     _FUN_8c0249ac
           .IMPORT     _FUN_8c024c7e
           .IMPORT     _FUN_8c02507c
-          .IMPORT     _FUN_8c038ff0
+          .IMPORT     _RenderQueueDrawAlt_8c038ff0
           .IMPORT     _FUN_8c042c94
           .IMPORT     _njSetBackColor
           .IMPORT     _RenderQueueDraw_8c0223ea
@@ -2277,7 +2277,7 @@ LP_8c036d90:
 LP_8c036d94:
           .DATA.L     _var_runState_8c2285c4
 LP_8c036d98:
-          .DATA.L     _FUN_8c038ff0
+          .DATA.L     _RenderQueueDrawAlt_8c038ff0
 LP_8c036d9c:
           .DATA.L     _FUN_8c036c54
 LP_8c036da0:
