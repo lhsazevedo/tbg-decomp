@@ -63,7 +63,7 @@
           .IMPORT     __quick_evn_mvn
           .IMPORT     __quick_odd_mvn
           .IMPORT     __slow_mvn
-          .IMPORT     _init_8c058400
+          .IMPORT     _init_adxPlaying_8c03bd80
           .IMPORT     _init_8c058a1c
           .IMPORT     _init_8c058a44
           .IMPORT     _init_saveNames_8c044d50
@@ -92,7 +92,7 @@
           .IMPORT     _var_8c173ca8
           .IMPORT     _var_8c173cac
           .IMPORT     _var_8c173cb4
-          .IMPORT     _var_8c174358
+          .IMPORT     _var_tex_8c157af8
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d8140
           .IMPORT     _var_isAttractDemo_8c1bb8d4
@@ -3387,7 +3387,7 @@ LP_8c02a378:
 LP_8c02a37c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02a380:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c02a384:
           .DATA.L     _njGarbageTexture
 LP_8c02a388:
@@ -4866,7 +4866,7 @@ LP_8c02ae64:
 LP_8c02ae68:
           .DATA.L     _njSetBackColor
 LP_8c02ae6c:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c02ae70:
           .DATA.L     _njGarbageTexture
 LP_8c02ae74:
@@ -6197,7 +6197,7 @@ LP_8c02b868:
 LP_8c02b86c:
           .DATA.L     _memset
 LP_8c02b870:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c02b874:
           .DATA.L     _njGarbageTexture
 LP_8c02b878:
@@ -8053,7 +8053,7 @@ LP_8c02c644:
 LP_8c02c648:
           .DATA.L     _var_isFading_8c226568
 LP_8c02c64c:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c02c650:
           .DATA.L     _var_8c1d8140
 LP_8c02c654:
@@ -8300,7 +8300,7 @@ LP_8c02c818:
 LP_8c02c81c:
           .DATA.L     _var_8c1d90a4
 LP_8c02c820:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c02c824:
           .DATA.L     _njGarbageTexture
 LP_8c02c828:

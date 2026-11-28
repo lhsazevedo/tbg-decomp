@@ -11,6 +11,16 @@ return [
     'groups' => [
         [
             "tests" => [
+                "../tests/01f3c0_ending/8c01f3c0_selectEndingDialog.php",
+                "tests/01f3c0_ending/8c01f954_EndingStart.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0356fc_ending.obj",
+                "../build/output_test_naomi/src/ui/01f3c0_ending.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/016108_resgrp_free/8c016108_ResGroupFreeAll.php",
             ],
             "objects" => [

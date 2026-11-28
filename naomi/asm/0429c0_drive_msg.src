@@ -31,7 +31,7 @@
           .IMPORT     _TaskUninstall_8c014b66
           .IMPORT     __modls
           .IMPORT     __quick_evn_mvn
-          .IMPORT     _init_8c058400
+          .IMPORT     _init_adxPlaying_8c03bd80
           .IMPORT     _memset
           .IMPORT     _njDrawQuadTexture
           .IMPORT     _njQuadTextureEnd
@@ -2726,7 +2726,7 @@ LP_8c043bc0:
 LP_8c043bc4:
           .DATA.L     _FUN_8c043e88
 LP_8c043bc8:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c043bcc:
           .DATA.L     _sdMidiStopAll
 LP_8c043bd0:
@@ -2893,7 +2893,7 @@ LP_8c043cf6:
 LP_8c043cf8:
           .DATA.L     _SndStartAdxFadeOut_8c010bae
 LP_8c043cfc:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c043d00:
           .DATA.L     _sdMidiStopAll
 LP_8c043d04:

@@ -77,7 +77,7 @@
           .EXPORT     _const_8c04ecd0
           .EXPORT     _const_8c04ecd8
           .EXPORT     _const_8c04ece4
-          .EXPORT     _init_8c058400
+          .EXPORT     _init_adxPlaying_8c03bd80
           .EXPORT     _init_8c058404
           .EXPORT     _init_8c058408
           .EXPORT     _init_8c05840c
@@ -857,7 +857,7 @@ LP_8c0217f8:
 LP_8c0217fc:
           .DATA.L     _strncmp
 LP_8c021800:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c021804:
           .DATA.L     _init_8c058404
 LP_8c021808:
@@ -1010,7 +1010,7 @@ LP_8c02190c:
 LP_8c021910:
           .DATA.L     _FUN_8c070e24
 LP_8c021914:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c021918:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c02191c:
@@ -1357,7 +1357,7 @@ LP_8c021b94:
 LP_8c021b98:
           .DATA.L     _var_8c173c5c
 LP_8c021b9c:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c021ba0:
           .DATA.L     _FUN_8c070db4
 LP_8c021ba4:
@@ -1627,7 +1627,7 @@ LAB_8c021d9a:
           .DATA.L     H'0000FC22
           .DATA.L     H'8C173C5C
 LP_8c021db4:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
           .DATA.L     H'8C05840C
           .DATA.L     H'8C04AB7C
 LP_8c021dc0:
@@ -1792,7 +1792,7 @@ LP_8c021ee8:
 LP_8c021eec:
           .DATA.L     _var_8c173c5c
 LP_8c021ef0:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c021ef4:
           .DATA.L     _sdMidiStopAll
 LP_8c021ef8:
@@ -1846,7 +1846,7 @@ _const_8c04ecd8:
 _const_8c04ece4:
           .DATA.L     H'00000000
           .SECTION    D, DATA, ALIGN=4
-_init_8c058400:
+_init_adxPlaying_8c03bd80:
           .DATA.L     H'00000000
 _init_8c058404:
           .DATA.L     H'00000001

@@ -44,7 +44,7 @@
           .IMPORT     _const_8c052f50
           .IMPORT     _njGarbageTexture
           .IMPORT     _sdMidiPlay
-          .IMPORT     _var_8c174358
+          .IMPORT     _var_tex_8c157af8
           .IMPORT     _var_currentSysResGroupInfo_8c225fb0
           .IMPORT     _var_isFading_8c226568
           .IMPORT     _var_menuState_8c1bc7a8
@@ -565,7 +565,7 @@ LP_8c02eef4:
 LP_8c02eef8:
           .DATA.L     _CourseMenuFreeResourceGroup_8c0185c4
 LP_8c02eefc:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c02ef00:
           .DATA.L     _njGarbageTexture
 LP_8c02ef04:
@@ -1349,7 +1349,7 @@ LP_8c02f498:
 LP_8c02f49c:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c02f4a0:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c02f4a4:
           .DATA.L     _njGarbageTexture
 LP_8c02f4a8:

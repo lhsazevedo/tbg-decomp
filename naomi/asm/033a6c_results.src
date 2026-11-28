@@ -10,11 +10,11 @@
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
           .IMPORT     _FUN_8c021994
           .IMPORT     _InputInstall_8c0128cc
-          .IMPORT     _FUN_8c024f20
+          .IMPORT     _GameSoftResetTask_8c012f44
           .IMPORT     _FUN_8c02ad5c
           .IMPORT     _FUN_8c0301b6
           .IMPORT     _CourseMenuReturn_8c017ef2
-          .IMPORT     _FUN_8c035c90
+          .IMPORT     _EndingStart_8c01f954
           .IMPORT     _njSetBackColor
           .IMPORT     _FileSelectResetProgress_8c01890a
           .IMPORT     _MessageBoxDrawText_8c02af1c
@@ -45,7 +45,7 @@
           .IMPORT     _sdMidiPlay
           .IMPORT     _syFree
           .IMPORT     _var_8c119a18
-          .IMPORT     _var_8c174358
+          .IMPORT     _var_tex_8c157af8
           .IMPORT     _var_8c1d6be4
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d90b4
@@ -67,7 +67,7 @@
           .EXPORT     _FUN_8c033ad4
           .EXPORT     _FUN_8c033b50
           .EXPORT     _FUN_8c0341fe
-          .EXPORT     _FUN_8c0344b2
+          .EXPORT     _ResultsShowFailedRun_8c01e24e
           .EXPORT     _FUN_8c0344ba
           .EXPORT     _FUN_8c0344f2
           .EXPORT     _FUN_8c034524
@@ -1091,7 +1091,7 @@ LP_8c034194:
 LP_8c034198:
           .DATA.L     _FUN_8c0301b6
 LP_8c03419c:
-          .DATA.L     _FUN_8c035c90
+          .DATA.L     _EndingStart_8c01f954
 LP_8c0341a0:
           .DATA.L     _TitleStart_8c015fd6
 LAB_8c0341a4:
@@ -1246,7 +1246,7 @@ LP_8c0342b8:
 LP_8c0342bc:
           .DATA.L     _InputInstall_8c0128cc
 LP_8c0342c0:
-          .DATA.L     _FUN_8c024f20
+          .DATA.L     _GameSoftResetTask_8c012f44
 LP_8c0342c4:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0342c8:
@@ -1256,7 +1256,7 @@ LP_8c0342cc:
 LP_8c0342d0:
           .DATA.L     _var_8c1d90c0
 LP_8c0342d4:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c0342d8:
           .DATA.L     _njGarbageTexture
 LP_8c0342dc:
@@ -1392,7 +1392,7 @@ LP_8c034314:
           .DATA.L     H'6CF66BF6
           .DATA.L     H'AEA66DF6
           .DATA.W     H'6EF6
-_FUN_8c0344b2:
+_ResultsShowFailedRun_8c01e24e:
           MOV.L       LP_8c034554,R1
           MOV         #1,R2
           BRA         _FUN_8c0341fe

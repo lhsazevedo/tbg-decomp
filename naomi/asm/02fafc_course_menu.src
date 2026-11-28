@@ -12,7 +12,7 @@
           .IMPORT     _AsqRequestPvm_8c011ac0
           .IMPORT     _AsqReleaseAndFreeTexlist_8c011e3c
           .IMPORT     _InputInstall_8c0128cc
-          .IMPORT     _FUN_8c024f20
+          .IMPORT     _GameSoftResetTask_8c012f44
           .IMPORT     _FUN_8c02533c
           .IMPORT     _FUN_8c02f404
           .IMPORT     _FUN_8c02f91a
@@ -40,14 +40,14 @@
           .IMPORT     __modls
           .IMPORT     __modlu
           .IMPORT     __quick_evn_mvn
-          .IMPORT     _init_8c058400
+          .IMPORT     _init_adxPlaying_8c03bd80
           .IMPORT     _init_mainMenuResourceGroup_8c044264
           .IMPORT     _njCos
           .IMPORT     _njGarbageTexture
           .IMPORT     _sdMidiPlay
           .IMPORT     _syFree
           .IMPORT     _var_8c119a1c
-          .IMPORT     _var_8c174358
+          .IMPORT     _var_tex_8c157af8
           .IMPORT     _var_8c1d6a88
           .IMPORT     _var_8c1d6ad4
           .IMPORT     _var_8c1d6b30
@@ -326,15 +326,15 @@
           .EXPORT     _init_8c062e68
           .EXPORT     _init_8c062e80
           .EXPORT     _init_8c062e90
-          .EXPORT     _init_8c062eb0
+          .EXPORT     _init_instructorDialogs_8c044c08
           .EXPORT     _init_8c062fbc
           .EXPORT     _init_8c062fda
           .EXPORT     _init_8c062fdb
           .EXPORT     _init_8c062fec
           .EXPORT     _var_currentSysResGroupInfo_8c225fb0
-          .EXPORT     _var_8c242c68
+          .EXPORT     _var_instructorDialogActive_8c225fb4
           .EXPORT     _var_menuTextboxCharLimit_8c225fb8
-          .EXPORT     _var_8c242c70
+          .EXPORT     _var_dialogQueue_8c225fbc
           .EXPORT     _var_8c242c88
           .SECTION    P, CODE, ALIGN=4
 _CourseMenuInterpolateCursor_8c016d2c:
@@ -780,7 +780,7 @@ LAB_8c02fe2a:
 LP_8c02fe30:
           .DATA.L     _var_peripherals_8c1ba35c
 LP_8c02fe34:
-          .DATA.L     _var_8c242c68
+          .DATA.L     _var_instructorDialogActive_8c225fb4
 LP_8c02fe38:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c02fe3c:
@@ -955,9 +955,9 @@ LP_8c02ff7c:
 LP_8c02ff80:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02ff84:
-          .DATA.L     _init_8c062eb0
+          .DATA.L     _init_instructorDialogs_8c044c08
 LP_8c02ff88:
-          .DATA.L     _var_8c242c68
+          .DATA.L     _var_instructorDialogActive_8c225fb4
 LP_8c02ff8c:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c02ff90:
@@ -1509,7 +1509,7 @@ LP_8c030354:
 LP_8c030358:
           .DATA.L     _AsqGetRandomInRangeB_8c0121be
 LP_8c03035c:
-          .DATA.L     _var_8c242c70
+          .DATA.L     _var_dialogQueue_8c225fbc
 _FUN_8c030360:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -1825,11 +1825,11 @@ LP_8c0305a2:
 LP_8c0305a4:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c0305a8:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c0305ac:
           .DATA.L     _var_isFading_8c226568
 LP_8c0305b0:
-          .DATA.L     _var_8c242c70
+          .DATA.L     _var_dialogQueue_8c225fbc
 LP_8c0305b4:
           .DATA.L     _RouteGetLatch_8c01432a
 LP_8c0305b8:
@@ -2161,7 +2161,7 @@ LAB_8c030808:
           NOP
           .DATA.W     H'0000
 LP_8c030818:
-          .DATA.L     _var_8c242c68
+          .DATA.L     _var_instructorDialogActive_8c225fb4
 LP_8c03081c:
           .DATA.L     _init_8c0626b4
 LP_8c030820:
@@ -2207,7 +2207,7 @@ LP_8c03086c:
 LP_8c030870:
           .DATA.L     _var_shouldShowFreeRunIntro_8c1bb8c0
 LP_8c030874:
-          .DATA.L     _var_8c242c70
+          .DATA.L     _var_dialogQueue_8c225fbc
 LAB_8c030878:
           MOV.L       @R14,R3
           TST         R3,R3
@@ -2380,9 +2380,9 @@ LAB_8c03098c:
 LP_8c0309a8:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c0309ac:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c0309b0:
-          .DATA.L     _var_8c242c70
+          .DATA.L     _var_dialogQueue_8c225fbc
 LP_8c0309b4:
           .DATA.L     _var_isFading_8c226568
 LP_8c0309b8:
@@ -2396,7 +2396,7 @@ LP_8c0309c4:
 LP_8c0309c8:
           .DATA.L     _RenderStartFadeIn_8c022a9c
 LP_8c0309cc:
-          .DATA.L     _var_8c242c68
+          .DATA.L     _var_instructorDialogActive_8c225fb4
 LP_8c0309d0:
           .DATA.L     _const_8c052f84
 LP_8c0309d4:
@@ -2844,15 +2844,15 @@ LP_8c030d10:
 LP_8c030d14:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c030d18:
-          .DATA.L     _var_8c242c70
+          .DATA.L     _var_dialogQueue_8c225fbc
 LP_8c030d1c:
-          .DATA.L     _init_8c062eb0
+          .DATA.L     _init_instructorDialogs_8c044c08
 LP_8c030d20:
           .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c030d24:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c030d28:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c030d2c:
           .DATA.L     _njGarbageTexture
 LP_8c030d30:
@@ -2880,7 +2880,7 @@ LP_8c030d58:
 LP_8c030d5c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c030d60:
-          .DATA.L     _FUN_8c024f20
+          .DATA.L     _GameSoftResetTask_8c012f44
 LP_8c030d64:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c030d68:
@@ -3037,13 +3037,13 @@ LP_8c030e84:
 LP_8c030e88:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c030e8c:
-          .DATA.L     _var_8c242c70
+          .DATA.L     _var_dialogQueue_8c225fbc
 LP_8c030e90:
-          .DATA.L     _init_8c062eb0
+          .DATA.L     _init_instructorDialogs_8c044c08
 LP_8c030e94:
           .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c030e98:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c030e9c:
           .DATA.L     _njGarbageTexture
 LP_8c030ea0:
@@ -3409,7 +3409,7 @@ LP_8c031140:
 LP_8c031144:
           .DATA.L     H'C0E00000
 LP_8c031148:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c03114c:
           .DATA.L     _SndStartAdxFadeOut_8c010bae
 LP_8c031150:
@@ -3738,7 +3738,7 @@ LP_8c0313b8:
           .DATA.W     H'0C00
           .DATA.W     H'0000
 LP_8c0313bc:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c0313c0:
           .DATA.L     _njGarbageTexture
 LP_8c0313c4:
@@ -6421,7 +6421,7 @@ _init_8c062e90:
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062eb0:
+_init_instructorDialogs_8c044c08:
           .DATA.L     _init_8c062858
           .DATA.L     _init_8c0628a8
           .DATA.L     _init_8c0628d8
@@ -6514,11 +6514,11 @@ _init_8c062fec:
           .SECTION    B, DATA, ALIGN=4
 _var_currentSysResGroupInfo_8c225fb0:
           .RES.B      4
-_var_8c242c68:
+_var_instructorDialogActive_8c225fb4:
           .RES.B      4
 _var_menuTextboxCharLimit_8c225fb8:
           .RES.B      4
-_var_8c242c70:
+_var_dialogQueue_8c225fbc:
           .RES.B      24
 _var_8c242c88:
           .RES.B      12

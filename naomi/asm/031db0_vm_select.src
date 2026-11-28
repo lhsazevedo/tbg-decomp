@@ -21,7 +21,7 @@
           .IMPORT     __quick_evn_mvn
           .IMPORT     _buIsExistFile
           .IMPORT     _buStat
-          .IMPORT     _init_8c058400
+          .IMPORT     _init_adxPlaying_8c03bd80
           .IMPORT     _sdMidiPlay
           .IMPORT     _syFree
           .IMPORT     _var_8c1d6be4
@@ -1438,7 +1438,7 @@ _FUN_8c032736:
 LP_8c032750:
           .DATA.L     _SpriteDraw_8c014f54
 LP_8c032754:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c032758:
           .DATA.L     _MainMenuEnter_8c01a09a
 LP_8c03275c:

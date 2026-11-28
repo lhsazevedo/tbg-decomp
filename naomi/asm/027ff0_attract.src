@@ -44,7 +44,7 @@
           .IMPORT     _njGarbageTexture
           .IMPORT     _syFree
           .IMPORT     _var_seed_8c157a64
-          .IMPORT     _var_8c174358
+          .IMPORT     _var_tex_8c157af8
           .IMPORT     _var_demoBuf_8c1ba3c4
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_driveMode_8c1bb8c8
@@ -294,7 +294,7 @@ LP_8c028140:
 LP_8c028144:
           .DATA.L     _var_8c1d8154
 LP_8c028148:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c02814c:
           .DATA.L     _njGarbageTexture
 LP_8c028150:

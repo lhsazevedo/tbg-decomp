@@ -110,7 +110,7 @@
           .IMPORT     _syMalloc
           .IMPORT     _var_8c119a0c
           .IMPORT     _var_8c173c94
-          .IMPORT     _var_8c174358
+          .IMPORT     _var_tex_8c157af8
           .IMPORT     _var_8c1a7578
           .IMPORT     _var_8c1a7588
           .IMPORT     _var_8c1a758c
@@ -2411,7 +2411,7 @@ LP_8c0266d0:
 LP_8c0266d4:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0266d8:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c0266dc:
           .DATA.L     _njGarbageTexture
 LP_8c0266e0:
@@ -2667,7 +2667,7 @@ LP_8c0268b0:
 LP_8c0268b4:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0268b8:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c0268bc:
           .DATA.L     _njGarbageTexture
 LP_8c0268c0:
@@ -3001,7 +3001,7 @@ LP_8c026b24:
 LP_8c026b28:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c026b2c:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c026b30:
           .DATA.L     _njGarbageTexture
 LP_8c026b34:

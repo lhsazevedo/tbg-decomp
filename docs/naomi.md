@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 42 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 36 NAOMI-only |
+| Units | 78 game objects: 43 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 35 NAOMI-only |
 
 ## Building
 
@@ -135,7 +135,7 @@ estimates.
 | 8C032A18-8C033A6C | `01a148_option` | src (C) | same |
 | 8C033A6C-8C0345C4 | `033a6c_results` | naomi/asm (C D B) | `01d7fc_results` |
 | 8C0345C4-8C0356FC | `0345c4_practice_menu` | naomi/asm (C D B) | `01e27c_practice_menu` |
-| 8C0356FC-8C035DAC | `0356fc_ending` | naomi/asm (C D B) | `01f3c0_ending` |
+| 8C0356FC-8C035DAC | `01f3c0_ending` | src (C, NAOMI flags) | same |
 | 8C035DAC-8C036DC0 | `035dac_hud` | naomi/asm (C D B) | `01fa78_hud` |
 | 8C036DC0-8C03712C | `036dc0_drive_cue` | naomi/asm (B) | `020214_drive_cue` |
 | 8C03712C-8C037288 | `020594_vehicle_model` | src (C) | same |
@@ -190,7 +190,10 @@ Cuts the code settled, against the draft map: `unused_load`'s code is in
 at 8C1A763C, so the bootstrap's `route` B ends there, and everything after them
 up to `026fe4_globals`' own (DC `globals`' B, and `025bb4`'s one item) is
 `026fe4_globals`'. C: the bootstrap gave `cinematic`'s strings
-(8C0565B0-8C056718) to `hud`, whose own C is the 8 bytes before them.
+(8C0565B0-8C056718) to `hud`, whose own C is the 8 bytes before them, and
+`ending`'s (8C054FE4-8C056578) to `practice_menu`; B: `hud`'s starts at
+8C242D9C, the 8 bytes the bootstrap gave `ending` (DC `hud`'s
+`var_8c226434`/`var_8c226438`).
 
 The scan only places objects with code, so data-only library members are
 invisible to it: `_rnext` (D) and `_errno` (B) had been folded into `049d8c`
@@ -283,7 +286,7 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `CinematicStartTour` | `NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE` | The caption textbox is 0x20 tall (one line; DC 0x40) |
 | `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_RELINE_BUS` | `CurrentCourse` gains `relineBus_0x50` (`s_`/`w_reline_bus.dat`, loaded by `route` outside the attract demo), freed here unless `var_isAttractDemo` |
 | `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_VIB_CLEAR_IN_GAME` | Calls `game`'s `FUN_8c0243a2` (resets a pattern player of NAOMI's own) where DC calls `VibClear` |
-| `ResGroupFreeAll` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | No longer frees `var_menuState.resourceGroupA_0x00`, the common menu resources (`CourseMenuRequestCommonResources`), which stay loaded |
+| `ResGroupFreeAll`, `EndingStart` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll` no longer frees them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
 
 ## Rev A flags in NAOMI
 

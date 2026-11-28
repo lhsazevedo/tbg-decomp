@@ -21,7 +21,7 @@
           .IMPORT     _buGetLastError
           .IMPORT     _buIsExistFile
           .IMPORT     _buStat
-          .IMPORT     _init_8c058400
+          .IMPORT     _init_adxPlaying_8c03bd80
           .IMPORT     _init_saveNames_8c044d50
           .IMPORT     _njMemCopy
           .IMPORT     _sdMidiPlay
@@ -1323,7 +1323,7 @@ LP_8c031cf4:
 LP_8c031cf8:
           .DATA.L     _var_vmMountBusy_8c22606c
 LP_8c031cfc:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c031d00:
           .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c031d04:

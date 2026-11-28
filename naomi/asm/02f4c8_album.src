@@ -20,10 +20,10 @@
           .IMPORT     _const_8c052f5c
           .IMPORT     _const_8c052f6c
           .IMPORT     _const_8c052f78
-          .IMPORT     _init_8c058400
+          .IMPORT     _init_adxPlaying_8c03bd80
           .IMPORT     _njGarbageTexture
           .IMPORT     _sdMidiPlay
-          .IMPORT     _var_8c174358
+          .IMPORT     _var_tex_8c157af8
           .IMPORT     _var_isFading_8c226568
           .IMPORT     _var_menuState_8c1bc7a8
           .IMPORT     _var_midiHandles_8c0fcd28
@@ -707,7 +707,7 @@ LP_8c02f988:
 LP_8c02f98c:
           .DATA.L     _SpriteDraw_8c014f54
 LP_8c02f990:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c02f994:
           .DATA.L     _ReplayMenuFreeSessionAssets_8c016182
 LP_8c02f998:
@@ -766,7 +766,7 @@ LP_8c02f9fc:
           .DATA.W     H'0C00
           .DATA.W     H'0000
 LP_8c02fa00:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c02fa04:
           .DATA.L     _njGarbageTexture
 LP_8c02fa08:

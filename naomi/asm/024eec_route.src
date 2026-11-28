@@ -629,7 +629,7 @@
           .IMPORT     _var_8c1d8cc0
           .IMPORT     _var_8c1d8d1c
           .IMPORT     _gdFsGetStat
-          .IMPORT     _init_8c058400
+          .IMPORT     _init_adxPlaying_8c03bd80
           .IMPORT     _init_8c058404
           .IMPORT     _init_demoFirstShot_8c0460b0
           .IMPORT     _init_lineNodesOme_8c04df38
@@ -692,7 +692,7 @@
           .IMPORT     _var_vmBusy_8c157a7c
           .EXPORT     _FUN_8c024eec
           .EXPORT     _FUN_8c024f02
-          .EXPORT     _FUN_8c024f20
+          .EXPORT     _GameSoftResetTask_8c012f44
           .EXPORT     _FUN_8c024f78
           .EXPORT     _FUN_8c02507c
           .EXPORT     _GameStartSelectedCourse_8c01328c
@@ -1227,7 +1227,7 @@
           .EXPORT     _init_8c061978
           .EXPORT     _init_8c061980
           .EXPORT     _init_8c061a04
-          .EXPORT     _var_8c174358
+          .EXPORT     _var_tex_8c157af8
           .EXPORT     _var_8c1a7358
           .EXPORT     _var_8c1a7558
           .EXPORT     _var_8c1a7574
@@ -1275,7 +1275,7 @@ LAB_8c024f1a:
           MOV.L       LP_8c024fd0,R3
           JMP         @R3
           LDS.L       @R15+,PR
-_FUN_8c024f20:
+_GameSoftResetTask_8c012f44:
           MOV.L       LP_8c024fd4,R2
           STS.L       PR,@-R15
           MOV.L       @R2,R3
@@ -1390,7 +1390,7 @@ LP_8c024fec:
 LP_8c024ff0:
           .DATA.L     _var_8c1d8140
 LP_8c024ff4:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c024ff8:
           .DATA.L     _init_8c058404
 LP_8c024ffc:
@@ -2223,7 +2223,7 @@ LP_8c025618:
 LP_8c02561c:
           .DATA.L     _njInitTextureBuffer
 LP_8c025620:
-          .DATA.L     _var_8c174358
+          .DATA.L     _var_tex_8c157af8
 LP_8c025624:
           .DATA.L     _njInitTexture
 LP_8c025628:
@@ -2889,7 +2889,7 @@ LP_8c025b28:
 LP_8c025b2c:
           .DATA.L     _FUN_8c049cec
 LP_8c025b30:
-          .DATA.L     _init_8c058400
+          .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c025b34:
           .DATA.L     _init_8c058404
 LP_8c025b38:
@@ -12823,7 +12823,7 @@ _init_8c061a04:
           .DATA.L     _const_8c051270
           .DATA.L     _init_8c058b40
           .SECTION    B, DATA, ALIGN=4
-_var_8c174358:
+_var_tex_8c157af8:
           .RES.B      208896
 _var_8c1a7358:
           .RES.B      512

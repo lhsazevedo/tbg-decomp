@@ -2456,6 +2456,8 @@ _init_8c0634c0:
           .DATA.L     _init_8c063488
           .DATA.L     _init_8c0634a0
           .SECTION    B, DATA, ALIGN=4
+_var_8c242d9c:
+          .RES.B      8
 _var_8c242da4:
           .RES.B      20
 _var_8c242db8:
