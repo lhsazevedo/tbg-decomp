@@ -1,22 +1,24 @@
 ; 026ef8_sbinit: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c073374
-          .IMPORT     _FUN_8c073894
-          .IMPORT     _FUN_8c073a38
-          .IMPORT     _FUN_8c073a92
-          .IMPORT     _FUN_8c075c2a
-          .IMPORT     _FUN_8c076d4c
-          .IMPORT     _FUN_8c076d7c
-          .IMPORT     _FUN_8c076d94
-          .IMPORT     _FUN_8c076e8c
-          .IMPORT     _FUN_8c0771de
-          .IMPORT     _FUN_8c078040
+          .IMPORT     _pdInitPeripheral
+          .IMPORT     _pdExitPeripheral
+          .IMPORT     _syMallocInit
+          .IMPORT     _syMallocFinish
+          .IMPORT     _gdFsInit
+          .IMPORT     _syHwInit
+          .IMPORT     _syHwInit2
+          .IMPORT     _syHwFinish
+          .IMPORT     _syBtExit
+          .IMPORT     _njInitSystem
+          .IMPORT     _njExitSystem
           .IMPORT     __BSG_END
-          .IMPORT     _var_8c1a763c
-          .IMPORT     _var_8c1b365c
-          .IMPORT     _var_8c1bf67c
-          .IMPORT     _var_8c1c0a10
-          .EXPORT     _FUN_8c026f6c
+          .EXPORT     _SbExitSystem_8c014a24
           .EXPORT     _SbInitSystem_8c0149b0
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _gMapleRecvBuf
+          .EXPORT     _gMapleSendBuf
+          .EXPORT     _gdfswork
+          .EXPORT     _gdfscurdir
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
 _SbInitSystem_8c0149b0:
           MOV.L       R14,@-R15
@@ -77,7 +79,7 @@ _SbInitSystem_8c0149b0:
           MOV.L       LP_8c026fcc,R3
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c026f6c:
+_SbExitSystem_8c014a24:
           STS.L       PR,@-R15
           MOV.L       LP_8c026fd0,R3
           JSR         @R3
@@ -105,7 +107,7 @@ LP_8c026f98:
           .DATA.W     H'0800
           .DATA.W     H'0000
 LP_8c026f9c:
-          .DATA.L     _FUN_8c076d4c
+          .DATA.L     _syHwInit
 LP_8c026fa0:
           .DATA.L     H'80000000
 LP_8c026fa4:
@@ -113,31 +115,40 @@ LP_8c026fa4:
 LP_8c026fa8:
           .DATA.L     H'8DFFFFDF
 LP_8c026fac:
-          .DATA.L     _FUN_8c073a38
+          .DATA.L     _syMallocInit
 LP_8c026fb0:
-          .DATA.L     _FUN_8c0771de
+          .DATA.L     _njInitSystem
 LP_8c026fb4:
-          .DATA.L     _FUN_8c076d7c
+          .DATA.L     _syHwInit2
 LP_8c026fb8:
-          .DATA.L     _var_8c1b365c
+          .DATA.L     _gMapleSendBuf
 LP_8c026fbc:
-          .DATA.L     _var_8c1a763c
+          .DATA.L     _gMapleRecvBuf
 LP_8c026fc0:
-          .DATA.L     _FUN_8c073374
+          .DATA.L     _pdInitPeripheral
 LP_8c026fc4:
-          .DATA.L     _var_8c1bf67c
+          .DATA.L     _gdfswork
 LP_8c026fc8:
-          .DATA.L     _var_8c1c0a10
+          .DATA.L     _gdfscurdir
 LP_8c026fcc:
-          .DATA.L     _FUN_8c075c2a
+          .DATA.L     _gdFsInit
 LP_8c026fd0:
-          .DATA.L     _FUN_8c073894
+          .DATA.L     _pdExitPeripheral
 LP_8c026fd4:
-          .DATA.L     _FUN_8c078040
+          .DATA.L     _njExitSystem
 LP_8c026fd8:
-          .DATA.L     _FUN_8c073a92
+          .DATA.L     _syMallocFinish
 LP_8c026fdc:
-          .DATA.L     _FUN_8c076d94
+          .DATA.L     _syHwFinish
 LP_8c026fe0:
-          .DATA.L     _FUN_8c076e8c
+          .DATA.L     _syBtExit
+          .SECTION    B, DATA, ALIGN=4
+_gMapleRecvBuf:
+          .RES.B      49184
+_gMapleSendBuf:
+          .RES.B      49184
+_gdfswork:
+          .RES.B      5012
+_gdfscurdir:
+          .RES.B      90160
           .END

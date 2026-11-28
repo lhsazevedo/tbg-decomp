@@ -12,54 +12,27 @@
           .IMPORT     _njSetCameraAngle
           .IMPORT     _njSetCameraDepth
           .IMPORT     _njTranslateCameraPosition
-          .IMPORT     _var_8c1d8200
-          .IMPORT     _var_8c1d85fc
-          .IMPORT     _var_8c24471c
-          .IMPORT     _var_8c244754
+          .IMPORT     _var_cabinCamera_8c1bb984
           .IMPORT     _var_busState_8c1bb9d0
+          .IMPORT     _var_cameraMode_8c227d9c
+          .IMPORT     _var_demoShotId_8c227dd4
           .IMPORT     _var_camera_8c1bb904
           .IMPORT     _var_route_8c18ad1c
           .IMPORT     _var_tasks_8c1ba5e8
           .EXPORT     _CinematicBoardingCamera_8c025870
           .EXPORT     _CinematicUpdateCamera_8c025906
-          .EXPORT     _FUN_8c03ce1e
-          .EXPORT     _FUN_8c03cf4c
-          .EXPORT     _FUN_8c03d058
-          .EXPORT     _const_8c0565b0
-          .EXPORT     _const_8c0565b8
-          .EXPORT     _const_8c0565bc
-          .EXPORT     _const_8c0565c4
-          .EXPORT     _const_8c0565d0
-          .EXPORT     _const_8c0565e0
-          .EXPORT     _const_8c0565e8
-          .EXPORT     _const_8c0565f4
-          .EXPORT     _const_8c056600
-          .EXPORT     _const_8c056610
-          .EXPORT     _const_8c05661c
-          .EXPORT     _const_8c056630
-          .EXPORT     _const_8c05663c
-          .EXPORT     _const_8c056650
-          .EXPORT     _const_8c05665c
-          .EXPORT     _const_8c056668
-          .EXPORT     _const_8c056674
-          .EXPORT     _const_8c056680
-          .EXPORT     _const_8c05668c
-          .EXPORT     _const_8c056698
-          .EXPORT     _const_8c0566a4
-          .EXPORT     _const_8c0566b0
-          .EXPORT     _const_8c0566bc
-          .EXPORT     _const_8c0566cc
-          .EXPORT     _const_8c0566d8
-          .EXPORT     _const_8c0566e8
-          .EXPORT     _const_8c0566fc
-          .EXPORT     _const_8c056708
-          .EXPORT     _init_8c063704
-          .EXPORT     _init_8c063bf0
-          .EXPORT     _init_8c063f74
-          .EXPORT     _init_8c064140
-          .EXPORT     _var_8c244780
-          .EXPORT     _var_8c24478c
-          .EXPORT     _var_8c244790
+          .EXPORT     _CinematicStartTour_8c025af4
+          .EXPORT     _init_demoFirstShot_8c0460b0
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _applyShotPosition_8c0258ba
+          .EXPORT     _demoShotTask_8c0259e8
+          .EXPORT     _init_demoShotsShinjuku_8c045674
+          .EXPORT     _init_demoShotsWangan_8c045b60
+          .EXPORT     _init_demoShotsOme_8c045ee4
+          .EXPORT     _var_demoShotPos_8c227e00
+          .EXPORT     _var_demoShots_8c227e0c
+          .EXPORT     _var_demoShotRearm_8c227e10
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
 _CinematicBoardingCamera_8c025870:
           FMOV        FR15,@-R15
@@ -99,7 +72,7 @@ _CinematicBoardingCamera_8c025870:
           FLDI0       FR4
           JMP         @R3
           FMOV        @R15+,FR15
-_FUN_8c03ce1e:
+_applyShotPosition_8c0258ba:
           MOV.L       LP_8c03cee4,R3
           MOV.L       R14,@-R15
           MOV.L       @R3,R0
@@ -187,7 +160,7 @@ LP_8c03ceb0:
           .DATA.W     H'27D2
           .DATA.W     H'0000
 LP_8c03ceb4:
-          .DATA.L     _var_8c1d8200
+          .DATA.L     _var_cabinCamera_8c1bb984
 LP_8c03ceb8:
           .DATA.L     _njInitCamera
 LP_8c03cebc:
@@ -211,9 +184,9 @@ LP_8c03cedc:
 LP_8c03cee0:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c03cee4:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03cee8:
-          .DATA.L     _var_8c244780
+          .DATA.L     _var_demoShotPos_8c227e00
 LP_8c03ceec:
           .DATA.L     _njCalcPoint
 LP_8c03cef0:
@@ -265,7 +238,7 @@ LAB_8c03cf46:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c03cf4c:
+_demoShotTask_8c0259e8:
           MOV.L       R14,@-R15
           MOV         R5,R14
           MOV.L       R13,@-R15
@@ -347,7 +320,7 @@ LAB_8c03cf92:
 LAB_8c03cfe2:
           MOV.L       R12,@(8,R14)
 LAB_8c03cfe4:
-          BSR         _FUN_8c03ce1e
+          BSR         _applyShotPosition_8c0258ba
           NOP
           MOV         #1,R2
           BRA         LAB_8c03d032
@@ -363,7 +336,7 @@ LP_8c03cff4:
 LP_8c03cff6:
           .DATA.W     H'00F4
 LP_8c03cff8:
-          .DATA.L     _var_8c244780
+          .DATA.L     _var_demoShotPos_8c227e00
 LP_8c03cffc:
           .DATA.L     _njCalcPoint
 LP_8c03d000:
@@ -375,15 +348,15 @@ LP_8c03d008:
 LP_8c03d00c:
           .DATA.L     H'FF000000
 LP_8c03d010:
-          .DATA.L     _var_8c1d85fc
+          .DATA.L     _var_busState_8c1bb9d0+H'3B0
 LP_8c03d014:
-          .DATA.L     _var_8c244790
+          .DATA.L     _var_demoShotRearm_8c227e10
 LP_8c03d018:
-          .DATA.L     _var_8c244754
+          .DATA.L     _var_demoShotId_8c227dd4
 LP_8c03d01c:
-          .DATA.L     _var_8c24478c
+          .DATA.L     _var_demoShots_8c227e0c
 LP_8c03d020:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03d024:
           .DATA.L     __quick_odd_mvn
 LP_8c03d028:
@@ -413,7 +386,7 @@ LAB_8c03d046:
           MOV.L       @R15+,R13
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c03d058:
+_CinematicStartTour_8c025af4:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -483,17 +456,17 @@ LP_8c03d0cc:
 LP_8c03d0d0:
           .DATA.L     _RenderQueueDraw_8c0223ea
 LP_8c03d0d4:
-          .DATA.L     _var_8c24478c
+          .DATA.L     _var_demoShots_8c227e0c
 LP_8c03d0d8:
           .DATA.L     _var_route_8c18ad1c
 LP_8c03d0dc:
-          .DATA.L     _init_8c063704
+          .DATA.L     _init_demoShotsShinjuku_8c045674
 LP_8c03d0e0:
-          .DATA.L     _init_8c063bf0
+          .DATA.L     _init_demoShotsWangan_8c045b60
 LP_8c03d0e4:
-          .DATA.L     _init_8c063f74
+          .DATA.L     _init_demoShotsOme_8c045ee4
 LP_8c03d0e8:
-          .DATA.L     _FUN_8c03cf4c
+          .DATA.L     _demoShotTask_8c0259e8
 LP_8c03d0ec:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c03d0f0:
@@ -501,7 +474,7 @@ LP_8c03d0f0:
 LP_8c03d0f4:
           .DATA.L     _MessageBoxOpenTextbox_8c02ae3e
 LP_8c03d0f8:
-          .DATA.L     _var_8c244790
+          .DATA.L     _var_demoShotRearm_8c227e10
           .SECTION    C, DATA, ALIGN=4
 _const_8c0565b0:
           .DATA.L     H'6D838692
@@ -622,7 +595,7 @@ _const_8c056708:
           .DATA.L     H'4F918A8F
           .DATA.L     H'00000000
           .SECTION    D, DATA, ALIGN=4
-_init_8c063704:
+_init_demoShotsShinjuku_8c045674:
           .DATA.L     H'00000001
           .DATA.L     H'40800000
           .DATA.L     H'3F000000
@@ -938,7 +911,7 @@ _init_8c063704:
           .DATA.L     H'00000000
           .DATA.L     H'43B00000
           .DATA.L     _const_8c0565b8
-_init_8c063bf0:
+_init_demoShotsWangan_8c045b60:
           .DATA.L     H'00000000
           .DATA.L     H'456D0000
           .DATA.L     H'3F99999A
@@ -1164,7 +1137,7 @@ _init_8c063bf0:
           .DATA.L     H'3FC00000
           .DATA.L     H'43928000
           .DATA.L     _const_8c0565b8
-_init_8c063f74:
+_init_demoShotsOme_8c045ee4:
           .DATA.L     H'00000000
           .DATA.L     H'45DA8000
           .DATA.L     H'3F333333
@@ -1280,15 +1253,15 @@ _init_8c063f74:
           .DATA.L     H'41400000
           .DATA.L     H'44474000
           .DATA.L     _const_8c0565b8
-_init_8c064140:
+_init_demoFirstShot_8c0460b0:
           .DATA.L     H'00331306
           .DATA.L     H'251D140A
           .DATA.L     H'00000E00
           .SECTION    B, DATA, ALIGN=4
-_var_8c244780:
+_var_demoShotPos_8c227e00:
           .RES.B      12
-_var_8c24478c:
+_var_demoShots_8c227e0c:
           .RES.B      4
-_var_8c244790:
+_var_demoShotRearm_8c227e10:
           .RES.B      4
           .END
