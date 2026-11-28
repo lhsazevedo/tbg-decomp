@@ -10,6 +10,19 @@ return [
     ],
     'groups' => [
         [
+            // AlbumEnter's test expects DC's resourceGroupA_0x00 free
+            // (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT).
+            "tests" => [
+                "../tests/01d290_album/8c01d290_drawGrid.php",
+                "../tests/01d290_album/8c01d300_albumMenuTask.php",
+                "tests/01d290_album/8c01d6e2_AlbumEnter.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/02f4c8_album.obj",
+                "../build/output_test_naomi/src/ui/01d290_album.obj",
+            ]
+        ],
+        [
             // drawLayer's type 7 test expects a skip (NAOMI_CHANGE_DRAW_CMD_CALL_ALT),
             // fadeOutTask's no var_sceneVisible write (NAOMI_CHANGE_FADE_OUT_HIDES_SCENE).
             "tests" => [

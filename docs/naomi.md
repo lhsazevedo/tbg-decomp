@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 50 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 28 NAOMI-only |
+| Units | 78 game objects: 51 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 27 NAOMI-only |
 
 ## Building
 
@@ -53,7 +53,7 @@ assembled back to the ROM's bytes.
 archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
-does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `CourseMenuReturn`'s,
+does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
 `CourseMenuRequestCommonResources`', `bus_init`'s and two of `render`'s, which have
 NAOMI counterparts). Paths in `naomi/tests.php` are relative to it.
 
@@ -128,7 +128,7 @@ estimates.
 | 8C02D3D0-8C02DD88 | `01b19c_system_menu` | src (C) | same |
 | 8C02DD88-8C02EBC0 | `01bb48_vm_game` | src (C) | same |
 | 8C02EBC0-8C02F4C8 | `01c980_profile_file` | src (C, NAOMI flags) | same |
-| 8C02F4C8-8C02FA28 | `02f4c8_album` | naomi/asm (C D) | `01d290_album` |
+| 8C02F4C8-8C02FA28 | `01d290_album` | src (C, NAOMI flags) | same |
 | 8C02FA28-8C02FAFC | `016c58_prompt` | src (C) | same |
 | 8C02FAFC-8C031410 | `016d2c_course_menu` | src (C, NAOMI flags) | same |
 | 8C031410-8C031DB0 | `031410_file_select` | naomi/asm (C B) | `018644_file_select` |
@@ -293,7 +293,7 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `SpriteGetQuadSize` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: the width and height of an entry of a quad-texture sprite sheet (byte offsets to entries of size then UVs; `0275ac` draws them), for `title` |
 | `RenderQueueDrawAlt`, `drawLayer` | `NAOMI_CHANGE_DRAW_CMD_CALL_ALT` | New: queues `DRAW_CMD_CALL_ALT` (7), which `drawLayer` draws as `DRAW_CMD_CALL`; `hud` uses it |
 | `fadeOutTask` | `NAOMI_CHANGE_FADE_OUT_HIDES_SCENE` | Ending the hold also clears `var_sceneVisible`, as `RenderDrawFrame`'s fade-out does; a dead `if (0)` in the ramp arm (a guess) shapes the registers |
-| `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn`, `ProfileFileEnter`, `CourseMenuReturn` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll` and `ProfileFileEnter` no longer free them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
+| `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn`, `ProfileFileEnter`, `AlbumEnter`, `CourseMenuReturn` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll`, `ProfileFileEnter` and `AlbumEnter` no longer free them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
 | `CourseMenuRequestCommonResources` | `NAOMI_CHANGE_ARCADE_COMMON_RESOURCES` | Loads `arcade_common_parts.dat`, `arcade_common.dat` and `arcade_common.pvm` (DC: `common_*`); `course_menu`'s C grows by 0x16 |
 
 ## Rev A flags in NAOMI

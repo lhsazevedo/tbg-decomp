@@ -135,7 +135,7 @@ NAOMI_UNITS = [
     "ui/01b19c_system_menu",
     "ui/01bb48_vm_game",
     "ui/01c980_profile_file",
-    "naomi/02f4c8_album",
+    "ui/01d290_album",
     "ui/016c58_prompt",
     "ui/016d2c_course_menu",
     "naomi/031410_file_select",

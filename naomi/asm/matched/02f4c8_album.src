@@ -26,16 +26,15 @@
           .IMPORT     _var_midiHandles_8c0fcd28
           .IMPORT     _var_peripherals_8c1ba35c
           .IMPORT     _var_progress_8c1ba1cc
-          .EXPORT     _FUN_8c02f4c8
-          .EXPORT     _FUN_8c02f538
           .EXPORT     _AlbumEnter_8c01d6e2
-          .EXPORT     _const_8c052f5c
-          .EXPORT     _const_8c052f6c
-          .EXPORT     _const_8c052f78
-          .EXPORT     _init_8c062674
-          .EXPORT     _init_8c062684
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _drawGrid_8c01d290
+          .EXPORT     _albumMenuTask_8c01d300
+          .EXPORT     _init_albumResourceGroup_8c045160
+          .EXPORT     _init_slotCursorPos_8c045170
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c02f4c8:
+_drawGrid_8c01d290:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -95,7 +94,7 @@ LAB_8c02f524:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02f538:
+_albumMenuTask_8c01d300:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -509,7 +508,7 @@ LAB_8c02f7ce:
 LP_8c02f81e:
           .DATA.W     H'270F
 LP_8c02f820:
-          .DATA.L     _init_8c062684
+          .DATA.L     _init_slotCursorPos_8c045170
 LP_8c02f824:
           .DATA.L     H'40C00000
 LP_8c02f828:
@@ -628,7 +627,7 @@ LAB_8c02f8c6:
           JMP         @R2
           MOV.L       @R15+,R14
 LAB_8c02f8fe:
-          BSR         _FUN_8c02f4c8
+          BSR         _drawGrid_8c01d290
           NOP
           MOV.L       R14,@(56,R13)
 LAB_8c02f904:
@@ -713,7 +712,7 @@ LP_8c02f994:
 LP_8c02f998:
           .DATA.L     _CourseMenuReturn_8c017ef2
 LP_8c02f99c:
-          .DATA.L     _FUN_8c02f538
+          .DATA.L     _albumMenuTask_8c01d300
 LP_8c02f9a0:
           .DATA.L     _TaskReinstall_8c014b3e
 LP_8c02f9a4:
@@ -721,7 +720,7 @@ LP_8c02f9a4:
 LP_8c02f9a8:
           .DATA.L     _var_progress_8c1ba1cc
 LP_8c02f9ac:
-          .DATA.L     _init_8c062684
+          .DATA.L     _init_slotCursorPos_8c045170
 LAB_8c02f9b0:
           MOV         #1,R3
           MOV.L       R3,@(8,R13)
@@ -774,7 +773,7 @@ LP_8c02fa08:
 LP_8c02fa0c:
           .DATA.L     _AsqResetQueues_8c011f6c
 LP_8c02fa10:
-          .DATA.L     _init_8c062674
+          .DATA.L     _init_albumResourceGroup_8c045160
 LP_8c02fa14:
           .DATA.L     _CourseMenuRequestSysResgrp_8c018568
 LP_8c02fa18:
@@ -800,12 +799,12 @@ _const_8c052f78:
           .DATA.L     H'76702E6D
           .DATA.L     H'0000006D
           .SECTION    D, DATA, ALIGN=4
-_init_8c062674:
+_init_albumResourceGroup_8c045160:
           .DATA.L     _const_8c052f5c
           .DATA.L     _const_8c052f6c
           .DATA.L     _const_8c052f78
           .DATA.L     H'00000006
-_init_8c062684:
+_init_slotCursorPos_8c045170:
           .DATA.L     H'43130000
           .DATA.L     H'43260000
           .DATA.L     H'43978000
