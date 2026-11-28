@@ -1,0 +1,6 @@
+; 0583f8: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .SECTION    C, DATA, ALIGN=4
+LC_8c0583f8:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .END

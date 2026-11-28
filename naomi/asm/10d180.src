@@ -1,0 +1,7 @@
+; 10d180: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _const_8c10d180
+          .SECTION    CSG, DATA, ALIGN=4
+_const_8c10d180:
+          .DATA.L     H'5256502E
+          .DATA.L     H'00000000
+          .END

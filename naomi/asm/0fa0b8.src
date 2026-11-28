@@ -1,0 +1,146 @@
+; 0fa0b8: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _sdHostCmdSet
+          .IMPORT     _sdPstmSetPitch
+          .IMPORT     _sdSysErrTrap
+          .IMPORT     _sdgWrkPtr
+          .IMPORT     _var_8c37c024
+          .IMPORT     _var_8c37c028
+          .IMPORT     _var_8c37c02a
+          .EXPORT     _sdDrvPstmSetPitch
+          .SECTION    PSG, CODE, ALIGN=4
+_sdDrvPstmSetPitch:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          MOV.L       R9,@-R15
+          MOV.L       R8,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0fa17c,R3
+          MOV         #0,R7
+          MOV.B       R5,@R15
+          MOV.L       @R3,R5
+          TST         R5,R5
+          BF/S        LAB_8c0fa0de
+          MOV         R7,R14
+          MOV.L       LP_8c0fa180,R14
+          BRA         LAB_8c0fa150
+          NOP
+LAB_8c0fa0de:
+          TST         R4,R4
+          BF          LAB_8c0fa0e8
+          MOV.L       LP_8c0fa184,R14
+          BRA         LAB_8c0fa150
+          NOP
+LAB_8c0fa0e8:
+          MOV.W       LP_8c0fa172,R2
+          EXTS.W      R6,R13
+          CMP/GE      R2,R13
+          BF          LAB_8c0fa0f6
+          MOV.W       LP_8c0fa174,R1
+          CMP/GT      R1,R13
+          BF          LAB_8c0fa0fc
+LAB_8c0fa0f6:
+          MOV.L       LP_8c0fa188,R14
+          BRA         LAB_8c0fa150
+          NOP
+LAB_8c0fa0fc:
+          MOV.W       LP_8c0fa176,R12
+          MOV.B       @R4,R4
+          MOV.L       LP_8c0fa18c,R11
+          MUL.L       R12,R4
+          MOV.L       @(4,R5),R3
+          ADD         R13,R11
+          MOV         R11,R9
+          MOV.L       LP_8c0fa190,R8
+          MOV         R7,R13
+          STS         MACL,R12
+          ADD         R3,R12
+          MOV         #-8,R3
+          SHAD        R3,R9
+          BRA         LAB_8c0fa14a
+          MOV         #40,R10
+LAB_8c0fa11a:
+          MOV.B       @R15,R4
+          CMP/EQ      R13,R4
+          BT          LAB_8c0fa126
+          MOV         R4,R0
+          CMP/EQ      #-1,R0
+          BF          LAB_8c0fa148
+LAB_8c0fa126:
+          MOV.W       LP_8c0fa178,R1
+          MOV.L       LP_8c0fa194,R3
+          ADD         R12,R1
+          MOV.L       LP_8c0fa198,R2
+          ADD         R13,R1
+          MOV.L       LP_8c0fa194,R4
+          MOV.L       R10,@R3
+          ADD         #7,R3
+          MOV.B       @R1,R0
+          MOV.L       LP_8c0fa19c,R1
+          MOV.B       R0,@R2
+          MOV.B       R11,@R1
+          JSR         @R8
+          MOV.B       R9,@R3
+          MOV         R0,R14
+          TST         R14,R14
+          BF          LAB_8c0fa150
+LAB_8c0fa148:
+          ADD         #1,R13
+LAB_8c0fa14a:
+          MOV.B       @(9,R12),R0
+          CMP/GE      R0,R13
+          BF          LAB_8c0fa11a
+LAB_8c0fa150:
+          TST         R14,R14
+          BT          LAB_8c0fa15c
+          MOV.L       LP_8c0fa1a4,R3
+          MOV.L       LP_8c0fa1a0,R4
+          JSR         @R3
+          MOV         R14,R5
+LAB_8c0fa15c:
+          MOV         R14,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+LP_8c0fa172:
+          .DATA.W     H'E701
+LP_8c0fa174:
+          .DATA.W     H'18FF
+LP_8c0fa176:
+          .DATA.W     H'02A0
+LP_8c0fa178:
+          .DATA.W     H'021C
+          .DATA.W     H'0000
+LP_8c0fa17c:
+          .DATA.L     _sdgWrkPtr
+LP_8c0fa180:
+          .DATA.L     H'0D000001
+LP_8c0fa184:
+          .DATA.L     H'07000103
+LP_8c0fa188:
+          .DATA.L     H'03000001
+LP_8c0fa18c:
+          .DATA.L     H'00008000
+LP_8c0fa190:
+          .DATA.L     _sdHostCmdSet
+LP_8c0fa194:
+          .DATA.L     _var_8c37c024
+LP_8c0fa198:
+          .DATA.L     _var_8c37c028
+LP_8c0fa19c:
+          .DATA.L     _var_8c37c02a
+LP_8c0fa1a0:
+          .DATA.L     _sdPstmSetPitch
+LP_8c0fa1a4:
+          .DATA.L     _sdSysErrTrap
+          .END

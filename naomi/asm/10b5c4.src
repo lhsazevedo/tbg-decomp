@@ -1,0 +1,120 @@
+; 10b5c4: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _const_8c10b5c4
+          .EXPORT     _const_8c10b5e4
+          .EXPORT     _const_8c10b618
+          .EXPORT     _const_8c10b644
+          .EXPORT     _const_8c10b648
+          .EXPORT     _const_8c10b674
+          .EXPORT     _const_8c10b6a4
+          .EXPORT     _const_8c10b72c
+          .SECTION    CSG, DATA, ALIGN=4
+_const_8c10b5c4:
+          .DATA.L     H'00090009
+          .DATA.L     H'001B0009
+          .DATA.L     H'0009AFFD
+          .DATA.L     H'00000000
+          .DATA.L     H'00090009
+          .DATA.L     H'0009002B
+          .DATA.L     H'00090009
+          .DATA.L     H'0009000B
+_const_8c10b5e4:
+          .DATA.L     H'5379730A
+          .DATA.L     H'74726174
+          .DATA.L     H'56206E4B
+          .DATA.L     H'31207265
+          .DATA.L     H'2037312E
+          .DATA.L     H'6C697542
+          .DATA.L     H'65443A64
+          .DATA.L     H'31302063
+          .DATA.L     H'39393120
+          .DATA.L     H'32312039
+          .DATA.L     H'3A37313A
+          .DATA.L     H'000A3935
+          .DATA.L     _const_8c10b618
+_const_8c10b618:
+          .DATA.L     H'5049410A
+          .DATA.L     H'56204E4B
+          .DATA.L     H'30207265
+          .DATA.L     H'2032302E
+          .DATA.L     H'6C697542
+          .DATA.L     H'65443A64
+          .DATA.L     H'31302063
+          .DATA.L     H'39393120
+          .DATA.L     H'32312039
+          .DATA.L     H'3A37313A
+          .DATA.L     H'000A3935
+_const_8c10b644:
+          .DATA.L     H'00007325
+_const_8c10b648:
+          .DATA.L     H'30313845
+          .DATA.L     H'38303231
+          .DATA.L     H'6170203A
+          .DATA.L     H'656D6172
+          .DATA.L     H'20726574
+          .DATA.L     H'6F727265
+          .DATA.L     H'41282072
+          .DATA.L     H'5F545844
+          .DATA.L     H'4F746553
+          .DATA.L     H'61507475
+          .DATA.L     H'0000296E
+_const_8c10b674:
+          .DATA.L     H'30313845
+          .DATA.L     H'32303231
+          .DATA.L     H'6163203A
+          .DATA.L     H'2074276E
+          .DATA.L     H'6E65706F
+          .DATA.L     H'2C642520
+          .DATA.L     H'20642520
+          .DATA.L     H'58444128
+          .DATA.L     H'74535F54
+          .DATA.L     H'41747261
+          .DATA.L     H'0A297366
+          .DATA.L     H'00000000
+_const_8c10b6a4:
+          .DATA.L     H'30313845
+          .DATA.L     H'35303231
+          .DATA.L     H'6163203A
+          .DATA.L     H'2074276E
+          .DATA.L     H'6E65706F
+          .DATA.L     H'73252720
+          .DATA.L     H'41282027
+          .DATA.L     H'5F545844
+          .DATA.L     H'72617453
+          .DATA.L     H'616E4674
+          .DATA.L     H'0029656D
+          .DATA.L     H'30313845
+          .DATA.L     H'37303231
+          .DATA.L     H'6163203A
+          .DATA.L     H'2074276E
+          .DATA.L     H'61657263
+          .DATA.L     H'73206574
+          .DATA.L     H'4128206A
+          .DATA.L     H'5F545844
+          .DATA.L     H'72617453
+          .DATA.L     H'6D654D74
+          .DATA.L     H'00000A29
+          .DATA.L     H'30313845
+          .DATA.L     H'37303231
+          .DATA.L     H'6163203A
+          .DATA.L     H'2074276E
+          .DATA.L     H'61657263
+          .DATA.L     H'73206574
+          .DATA.L     H'4128206A
+          .DATA.L     H'5F545844
+          .DATA.L     H'72617453
+          .DATA.L     H'6D654D74
+          .DATA.L     H'29786449
+          .DATA.L     H'00000000
+_const_8c10b72c:
+          .DATA.L     H'5844410A
+          .DATA.L     H'65562054
+          .DATA.L     H'2E352E72
+          .DATA.L     H'42203337
+          .DATA.L     H'646C6975
+          .DATA.L     H'766F4E3A
+          .DATA.L     H'20303320
+          .DATA.L     H'39393931
+          .DATA.L     H'3A363120
+          .DATA.L     H'353A3835
+          .DATA.L     H'00000A31
+          .END

@@ -1,0 +1,489 @@
+; 343480: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _kmiDeviceExtension
+          .EXPORT     _kmiExtension
+          .EXPORT     _var_8c343484
+          .EXPORT     _var_8c343488
+          .EXPORT     _var_8c343494
+          .EXPORT     _var_8c343498
+          .EXPORT     _var_8c34349c
+          .EXPORT     _var_8c3434a0
+          .EXPORT     _var_8c3434a4
+          .EXPORT     _var_8c3434a8
+          .EXPORT     _var_8c3434ac
+          .EXPORT     _var_8c3434b0
+          .EXPORT     _var_8c3434b8
+          .EXPORT     _var_8c3434bc
+          .EXPORT     _var_8c3434c0
+          .EXPORT     _var_8c3434c4
+          .EXPORT     _var_8c3434c8
+          .EXPORT     _var_8c3434cc
+          .EXPORT     _var_8c3434d0
+          .EXPORT     _var_8c3434d4
+          .EXPORT     _var_8c3434d8
+          .EXPORT     _var_8c3434dc
+          .EXPORT     _var_8c3434e0
+          .EXPORT     _var_8c3434e4
+          .EXPORT     _var_8c3434e8
+          .EXPORT     _var_8c3434ec
+          .EXPORT     _var_8c3434f0
+          .EXPORT     _var_8c343510
+          .EXPORT     _var_8c343518
+          .EXPORT     _var_8c34351c
+          .EXPORT     _var_8c343520
+          .EXPORT     _var_8c343524
+          .EXPORT     _var_8c343528
+          .EXPORT     _var_8c343624
+          .EXPORT     _var_8c343628
+          .EXPORT     _var_8c34362c
+          .EXPORT     _var_8c343630
+          .EXPORT     _var_8c343634
+          .EXPORT     _var_8c343638
+          .EXPORT     _var_8c34363c
+          .EXPORT     _var_8c343640
+          .EXPORT     _var_8c343644
+          .EXPORT     _var_8c343648
+          .EXPORT     _var_8c34364c
+          .EXPORT     _var_8c343650
+          .EXPORT     _var_8c343654
+          .EXPORT     _var_8c343658
+          .EXPORT     _var_8c34365c
+          .EXPORT     _var_8c343660
+          .EXPORT     _var_8c343664
+          .EXPORT     _var_8c343668
+          .EXPORT     _var_8c34366c
+          .EXPORT     _var_8c343670
+          .EXPORT     _var_8c34368c
+          .EXPORT     _var_8c343690
+          .EXPORT     _var_8c34369c
+          .EXPORT     _var_8c3436a0
+          .EXPORT     _var_8c3436a8
+          .EXPORT     _var_8c3436ac
+          .EXPORT     _var_8c3436b0
+          .EXPORT     _var_8c3436b4
+          .EXPORT     _var_8c3436ec
+          .EXPORT     _var_8c3436f4
+          .EXPORT     _var_8c343708
+          .EXPORT     _var_8c34372c
+          .EXPORT     _var_8c343730
+          .EXPORT     _var_8c343734
+          .EXPORT     _var_8c343738
+          .EXPORT     _var_8c34373c
+          .EXPORT     _var_8c343740
+          .EXPORT     _var_8c343744
+          .EXPORT     _var_8c343748
+          .EXPORT     _var_8c34374c
+          .EXPORT     _var_8c343750
+          .EXPORT     _var_8c343754
+          .EXPORT     _var_8c343758
+          .EXPORT     _var_8c343764
+          .EXPORT     _var_8c343768
+          .EXPORT     _var_8c34376c
+          .EXPORT     _var_8c343770
+          .EXPORT     _var_8c343774
+          .EXPORT     _var_8c343778
+          .EXPORT     _var_8c34377c
+          .EXPORT     _var_8c343780
+          .EXPORT     _var_8c343784
+          .EXPORT     _var_8c343788
+          .EXPORT     _var_8c34378c
+          .EXPORT     _var_8c343790
+          .EXPORT     _var_8c343798
+          .EXPORT     _var_8c34379c
+          .EXPORT     _var_8c3437a0
+          .EXPORT     _var_8c3437a4
+          .EXPORT     _var_8c3437a8
+          .EXPORT     _var_8c3437bc
+          .EXPORT     _var_8c3437c0
+          .EXPORT     _var_8c3437c4
+          .EXPORT     _var_8c3437c8
+          .EXPORT     _var_8c3437cc
+          .EXPORT     _var_8c3437d4
+          .EXPORT     _var_8c3437d8
+          .EXPORT     _var_8c3437dc
+          .EXPORT     _var_8c3437e4
+          .EXPORT     _var_8c3437e8
+          .EXPORT     _var_8c3437ec
+          .EXPORT     _var_8c3437f0
+          .EXPORT     _var_8c3437f4
+          .EXPORT     _var_8c3437f8
+          .EXPORT     _var_8c3437fc
+          .EXPORT     _var_8c343800
+          .EXPORT     _var_8c343804
+          .EXPORT     _var_8c343808
+          .EXPORT     _var_8c343818
+          .EXPORT     _var_8c343828
+          .EXPORT     _var_8c343838
+          .EXPORT     _var_8c343848
+          .EXPORT     _var_8c343858
+          .EXPORT     _var_8c343868
+          .EXPORT     _var_8c343878
+          .EXPORT     _var_8c343888
+          .EXPORT     _var_8c343898
+          .EXPORT     _var_8c3438a8
+          .EXPORT     _var_8c3438ac
+          .EXPORT     _var_8c3438b0
+          .EXPORT     _var_8c3438b4
+          .EXPORT     _var_8c3438b8
+          .EXPORT     _var_8c3438bc
+          .EXPORT     _var_8c3438c0
+          .EXPORT     _var_8c3438c4
+          .EXPORT     _var_8c3438c8
+          .EXPORT     _var_8c3438cc
+          .EXPORT     _var_8c3438d0
+          .EXPORT     _var_8c3438d4
+          .EXPORT     _var_8c3438d8
+          .EXPORT     _var_8c3438e0
+          .EXPORT     _var_8c3438e4
+          .EXPORT     _var_8c3438e8
+          .EXPORT     _var_8c3438ec
+          .EXPORT     _var_8c3438f0
+          .EXPORT     _var_8c3438f4
+          .EXPORT     _var_8c3438f8
+          .EXPORT     _var_8c343900
+          .EXPORT     _var_8c343904
+          .EXPORT     _var_8c343908
+          .EXPORT     _var_8c34390c
+          .EXPORT     _var_8c343910
+          .EXPORT     _var_8c343934
+          .EXPORT     _var_8c343938
+          .EXPORT     _var_8c34393c
+          .EXPORT     _var_8c343940
+          .EXPORT     _var_8c343944
+          .EXPORT     _var_8c343948
+          .EXPORT     _var_8c34394c
+          .EXPORT     _var_8c343950
+          .EXPORT     _var_8c343954
+          .EXPORT     _var_8c343958
+          .EXPORT     _var_8c343974
+          .EXPORT     _var_8c343978
+          .EXPORT     _var_8c34398c
+          .EXPORT     _var_8c343990
+          .EXPORT     _var_8c343994
+          .EXPORT     _var_8c343998
+          .EXPORT     _var_8c34399c
+          .SECTION    BSG, DATA, ALIGN=4
+_kmiDeviceExtension:
+          .RES.B      4
+_var_8c343484:
+          .RES.B      4
+_var_8c343488:
+          .RES.B      12
+_var_8c343494:
+          .RES.B      4
+_var_8c343498:
+          .RES.B      4
+_var_8c34349c:
+          .RES.B      4
+_var_8c3434a0:
+          .RES.B      4
+_var_8c3434a4:
+          .RES.B      4
+_var_8c3434a8:
+          .RES.B      4
+_var_8c3434ac:
+          .RES.B      4
+_var_8c3434b0:
+          .RES.B      8
+_var_8c3434b8:
+          .RES.B      4
+_var_8c3434bc:
+          .RES.B      4
+_var_8c3434c0:
+          .RES.B      4
+_var_8c3434c4:
+          .RES.B      4
+_var_8c3434c8:
+          .RES.B      4
+_var_8c3434cc:
+          .RES.B      4
+_var_8c3434d0:
+          .RES.B      4
+_var_8c3434d4:
+          .RES.B      4
+_var_8c3434d8:
+          .RES.B      4
+_var_8c3434dc:
+          .RES.B      4
+_var_8c3434e0:
+          .RES.B      4
+_var_8c3434e4:
+          .RES.B      4
+_var_8c3434e8:
+          .RES.B      4
+_var_8c3434ec:
+          .RES.B      4
+_var_8c3434f0:
+          .RES.B      32
+_var_8c343510:
+          .RES.B      8
+_var_8c343518:
+          .RES.B      4
+_var_8c34351c:
+          .RES.B      4
+_var_8c343520:
+          .RES.B      4
+_var_8c343524:
+          .RES.B      4
+_var_8c343528:
+          .RES.B      252
+_var_8c343624:
+          .RES.B      4
+_var_8c343628:
+          .RES.B      4
+_var_8c34362c:
+          .RES.B      4
+_var_8c343630:
+          .RES.B      4
+_var_8c343634:
+          .RES.B      4
+_var_8c343638:
+          .RES.B      4
+_var_8c34363c:
+          .RES.B      4
+_var_8c343640:
+          .RES.B      4
+_var_8c343644:
+          .RES.B      4
+_var_8c343648:
+          .RES.B      4
+_var_8c34364c:
+          .RES.B      4
+_var_8c343650:
+          .RES.B      4
+_var_8c343654:
+          .RES.B      4
+_var_8c343658:
+          .RES.B      4
+_var_8c34365c:
+          .RES.B      4
+_var_8c343660:
+          .RES.B      4
+_var_8c343664:
+          .RES.B      4
+_var_8c343668:
+          .RES.B      4
+_var_8c34366c:
+          .RES.B      4
+_var_8c343670:
+          .RES.B      28
+_var_8c34368c:
+          .RES.B      4
+_var_8c343690:
+          .RES.B      12
+_var_8c34369c:
+          .RES.B      4
+_var_8c3436a0:
+          .RES.B      8
+_var_8c3436a8:
+          .RES.B      4
+_var_8c3436ac:
+          .RES.B      4
+_var_8c3436b0:
+          .RES.B      4
+_var_8c3436b4:
+          .RES.B      56
+_var_8c3436ec:
+          .RES.B      8
+_var_8c3436f4:
+          .RES.B      20
+_var_8c343708:
+          .RES.B      36
+_var_8c34372c:
+          .RES.B      4
+_var_8c343730:
+          .RES.B      4
+_var_8c343734:
+          .RES.B      4
+_var_8c343738:
+          .RES.B      4
+_var_8c34373c:
+          .RES.B      4
+_var_8c343740:
+          .RES.B      4
+_var_8c343744:
+          .RES.B      4
+_var_8c343748:
+          .RES.B      4
+_var_8c34374c:
+          .RES.B      4
+_var_8c343750:
+          .RES.B      4
+_var_8c343754:
+          .RES.B      4
+_var_8c343758:
+          .RES.B      12
+_var_8c343764:
+          .RES.B      4
+_var_8c343768:
+          .RES.B      4
+_var_8c34376c:
+          .RES.B      4
+_var_8c343770:
+          .RES.B      4
+_var_8c343774:
+          .RES.B      4
+_var_8c343778:
+          .RES.B      4
+_var_8c34377c:
+          .RES.B      4
+_var_8c343780:
+          .RES.B      4
+_var_8c343784:
+          .RES.B      4
+_var_8c343788:
+          .RES.B      4
+_var_8c34378c:
+          .RES.B      4
+_var_8c343790:
+          .RES.B      8
+_var_8c343798:
+          .RES.B      4
+_var_8c34379c:
+          .RES.B      4
+_var_8c3437a0:
+          .RES.B      4
+_var_8c3437a4:
+          .RES.B      4
+_var_8c3437a8:
+          .RES.B      20
+_var_8c3437bc:
+          .RES.B      4
+_var_8c3437c0:
+          .RES.B      4
+_var_8c3437c4:
+          .RES.B      4
+_var_8c3437c8:
+          .RES.B      4
+_var_8c3437cc:
+          .RES.B      8
+_var_8c3437d4:
+          .RES.B      4
+_var_8c3437d8:
+          .RES.B      4
+_var_8c3437dc:
+          .RES.B      8
+_var_8c3437e4:
+          .RES.B      4
+_var_8c3437e8:
+          .RES.B      4
+_var_8c3437ec:
+          .RES.B      4
+_var_8c3437f0:
+          .RES.B      4
+_var_8c3437f4:
+          .RES.B      4
+_var_8c3437f8:
+          .RES.B      4
+_var_8c3437fc:
+          .RES.B      4
+_var_8c343800:
+          .RES.B      4
+_var_8c343804:
+          .RES.B      4
+_var_8c343808:
+          .RES.B      16
+_var_8c343818:
+          .RES.B      16
+_var_8c343828:
+          .RES.B      16
+_var_8c343838:
+          .RES.B      16
+_var_8c343848:
+          .RES.B      16
+_var_8c343858:
+          .RES.B      16
+_var_8c343868:
+          .RES.B      16
+_var_8c343878:
+          .RES.B      16
+_var_8c343888:
+          .RES.B      16
+_var_8c343898:
+          .RES.B      16
+_var_8c3438a8:
+          .RES.B      4
+_var_8c3438ac:
+          .RES.B      4
+_var_8c3438b0:
+          .RES.B      4
+_var_8c3438b4:
+          .RES.B      4
+_var_8c3438b8:
+          .RES.B      4
+_var_8c3438bc:
+          .RES.B      4
+_var_8c3438c0:
+          .RES.B      4
+_var_8c3438c4:
+          .RES.B      4
+_var_8c3438c8:
+          .RES.B      4
+_var_8c3438cc:
+          .RES.B      4
+_var_8c3438d0:
+          .RES.B      4
+_var_8c3438d4:
+          .RES.B      4
+_var_8c3438d8:
+          .RES.B      8
+_var_8c3438e0:
+          .RES.B      4
+_var_8c3438e4:
+          .RES.B      4
+_var_8c3438e8:
+          .RES.B      4
+_var_8c3438ec:
+          .RES.B      4
+_var_8c3438f0:
+          .RES.B      4
+_var_8c3438f4:
+          .RES.B      4
+_var_8c3438f8:
+          .RES.B      8
+_var_8c343900:
+          .RES.B      4
+_var_8c343904:
+          .RES.B      4
+_var_8c343908:
+          .RES.B      4
+_var_8c34390c:
+          .RES.B      4
+_var_8c343910:
+          .RES.B      36
+_var_8c343934:
+          .RES.B      4
+_var_8c343938:
+          .RES.B      4
+_var_8c34393c:
+          .RES.B      4
+_var_8c343940:
+          .RES.B      4
+_var_8c343944:
+          .RES.B      4
+_var_8c343948:
+          .RES.B      4
+_var_8c34394c:
+          .RES.B      4
+_var_8c343950:
+          .RES.B      4
+_var_8c343954:
+          .RES.B      4
+_var_8c343958:
+          .RES.B      12
+_kmiExtension:
+          .RES.B      16
+_var_8c343974:
+          .RES.B      4
+_var_8c343978:
+          .RES.B      20
+_var_8c34398c:
+          .RES.B      4
+_var_8c343990:
+          .RES.B      4
+_var_8c343994:
+          .RES.B      4
+_var_8c343998:
+          .RES.B      4
+_var_8c34399c:
+          .RES.B      8
+          .END

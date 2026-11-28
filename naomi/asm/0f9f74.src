@@ -1,0 +1,82 @@
+; 0f9f74: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _sdHostCmdSet
+          .IMPORT     _sdSysErrTrap
+          .IMPORT     _sdgWrkPtr
+          .IMPORT     _var_8c37bffc
+          .IMPORT     _var_8c37c000
+          .IMPORT     _var_8c37c002
+          .IMPORT     _var_8c37c003
+          .EXPORT     _sdDrvMidiSetSpeed
+          .SECTION    PSG, CODE, ALIGN=4
+_sdDrvMidiSetSpeed:
+          MOV.L       LP_8c0f9fcc,R2
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          MOV.L       @R2,R3
+          TST         R3,R3
+          BF          LAB_8c0f9f86
+          MOV.L       LP_8c0f9fd0,R14
+          BRA         LAB_8c0f9fb8
+          NOP
+LAB_8c0f9f86:
+          TST         R4,R4
+          BF          LAB_8c0f9f90
+          MOV.L       LP_8c0f9fd4,R14
+          BRA         LAB_8c0f9fb8
+          NOP
+LAB_8c0f9f90:
+          MOV.L       LP_8c0f9fdc,R1
+          MOV         #7,R2
+          MOV.L       LP_8c0f9fd8,R3
+          EXTS.W      R5,R5
+          MOV.L       R2,@R1
+          MOV         #-8,R1
+          MOV.L       LP_8c0f9fe4,R2
+          ADD         R3,R5
+          MOV.B       @R4,R3
+          MOV.L       LP_8c0f9fe0,R0
+          MOV.L       LP_8c0f9fdc,R4
+          MOV.B       R3,@R0
+          MOV.B       R5,@R2
+          SHAD        R1,R5
+          MOV.L       LP_8c0f9fec,R1
+          MOV.L       LP_8c0f9fe8,R3
+          JSR         @R1
+          MOV.B       R5,@R3
+          MOV         R0,R14
+          TST         R14,R14
+LAB_8c0f9fb8:
+          TST         R14,R14
+          BT          LAB_8c0f9fc4
+          MOV.L       LP_8c0f9ff4,R2
+          MOV.L       LP_8c0f9ff0,R4
+          JSR         @R2
+          MOV         R14,R5
+LAB_8c0f9fc4:
+          LDS.L       @R15+,PR
+          MOV         R14,R0
+          RTS
+          MOV.L       @R15+,R14
+LP_8c0f9fcc:
+          .DATA.L     _sdgWrkPtr
+LP_8c0f9fd0:
+          .DATA.L     H'0D000001
+LP_8c0f9fd4:
+          .DATA.L     H'07000103
+LP_8c0f9fd8:
+          .DATA.L     H'00008000
+LP_8c0f9fdc:
+          .DATA.L     _var_8c37bffc
+LP_8c0f9fe0:
+          .DATA.L     _var_8c37c000
+LP_8c0f9fe4:
+          .DATA.L     _var_8c37c002
+LP_8c0f9fe8:
+          .DATA.L     _var_8c37c003
+LP_8c0f9fec:
+          .DATA.L     _sdHostCmdSet
+LP_8c0f9ff0:
+          .DATA.L     _sdDrvMidiSetSpeed
+LP_8c0f9ff4:
+          .DATA.L     _sdSysErrTrap
+          .END

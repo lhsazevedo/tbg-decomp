@@ -1,0 +1,45 @@
+; 1131c4: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _const_8c10c48c
+          .IMPORT     _const_8c10c63c
+          .IMPORT     _const_8c10c650
+          .IMPORT     _const_8c10c684
+          .EXPORT     _init_8c1131c4
+          .EXPORT     _init_8c1131c8
+          .EXPORT     _init_8c1131cc
+          .EXPORT     _init_8c1131d0
+          .EXPORT     _init_8c1131d4
+          .EXPORT     _init_8c1131ec
+          .EXPORT     _init_8c1131f0
+          .EXPORT     _init_8c1131f4
+          .EXPORT     _init_8c1131f8
+          .EXPORT     _init_8c1131fc
+          .SECTION    DSG, DATA, ALIGN=4
+_init_8c1131c4:
+          .DATA.L     H'00000000
+_init_8c1131c8:
+          .DATA.L     H'00000000
+_init_8c1131cc:
+          .DATA.L     H'00000000
+_init_8c1131d0:
+          .DATA.L     H'00000000
+_init_8c1131d4:
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c10c48c
+          .DATA.L     _const_8c10c63c
+          .DATA.L     _const_8c10c650
+          .DATA.L     H'01200106
+          .DATA.L     _const_8c10c684
+_init_8c1131ec:
+          .DATA.L     H'00000000
+_init_8c1131f0:
+          .DATA.L     H'00000000
+_init_8c1131f4:
+          .DATA.L     H'8C000000
+_init_8c1131f8:
+          .DATA.L     H'A05F7800
+_init_8c1131fc:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'41980000
+          .DATA.L     H'41600000
+          .END

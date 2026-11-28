@@ -1,0 +1,138 @@
+; 02749c_sprite: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     __slow_mvn
+          .IMPORT     _njDrawSprite2D
+          .EXPORT     _FUN_8c027570
+          .EXPORT     _SpriteDraw_8c014f54
+          .SECTION    P, CODE, ALIGN=4
+_SpriteDraw_8c014f54:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          FMOV        FR15,@-R15
+          FMOV        FR14,@-R15
+          FMOV        FR13,@-R15
+          FMOV        FR12,@-R15
+          STS.L       PR,@-R15
+          ADD         #-32,R15
+          MOV.W       LP_8c02759e,R3
+          FMOV        FR4,FR12
+          CMP/EQ      R3,R5
+          FMOV        FR5,FR13
+          BF/S        LAB_8c0274c0
+          FMOV        FR6,FR15
+          BRA         LAB_8c0274ce
+          MOV.L       @(8,R4),R13
+LAB_8c0274c0:
+          MOV         R5,R13
+          MOV.L       @(8,R4),R6
+          SHLL2       R13
+          ADD         R6,R13
+          MOV.L       @R13,R13
+          SHLL2       R13
+          ADD         R6,R13
+LAB_8c0274ce:
+          FLDI1       FR4
+          MOV         #12,R0
+          MOV.L       @R4,R3
+          MOV         #0,R14
+          MOV.L       LP_8c0275a0,R11
+          MOV.L       R3,@(24,R15)
+          MOV.L       @(4,R4),R2
+          MOV         #0,R4
+          MOV         R4,R12
+          MOV.L       R2,@(28,R15)
+          MOV.L       R4,@(20,R15)
+          FMOV        FR4,@(R0,R15)
+          MOV         #16,R0
+          FMOV        FR4,@(R0,R15)
+          MOVA        LP_8c0275a4,R0
+          FMOV        @R0,FR14
+          BRA         LAB_8c027518
+          ADD         R13,R14
+LAB_8c0274f2:
+          MOV         #4,R0
+          FMOV        FR12,FR2
+          FMOV        @(R0,R14),FR3
+          MOV         #8,R0
+          FMOV        FR15,FR4
+          MOV         #32,R6
+          FADD        FR3,FR2
+          FMOV        FR2,@R15
+          FMOV        @(R0,R14),FR3
+          MOV         #4,R0
+          FMOV        FR13,FR2
+          FADD        FR3,FR2
+          FMOV        FR2,@(R0,R15)
+          MOV.L       @R14,R5
+          JSR         @R11
+          MOV         R15,R4
+          FADD        FR14,FR15
+          ADD         #12,R14
+          ADD         #1,R12
+LAB_8c027518:
+          MOV         R12,R0
+          SHLL        R0
+          MOV         R12,R3
+          ADD         R3,R0
+          SHLL2       R0
+          MOV.L       @(R0,R13),R0
+          CMP/EQ      #-1,R0
+          BF          LAB_8c0274f2
+          ADD         #32,R15
+          LDS.L       @R15+,PR
+          FMOV        @R15+,FR12
+          FMOV        @R15+,FR13
+          FMOV        @R15+,FR14
+          FMOV        @R15+,FR15
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+          .DATA.W     H'FFFB
+          .DATA.L     H'7FF8FFEB
+          .DATA.L     H'F741445A
+          .DATA.L     H'2F62F851
+          .DATA.L     H'F32D1F71
+          .DATA.L     H'FA7C455A
+          .DATA.L     H'64F26573
+          .DATA.L     H'F93CF22D
+          .DATA.L     H'F893FA33
+          .DATA.L     H'F72CF02C
+          .DATA.L     H'F58EF4AE
+          .DATA.L     H'FEF97F08
+          .DATA.L     H'FFF9AF96
+_FUN_8c027570:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV         R5,R0
+          SHLL2       R0
+          MOV.L       @(R0,R4),R3
+          SHLR2       R3
+          SHLL2       R3
+          MOV         R3,R5
+          ADD         R4,R5
+          MOV.W       @(4,R5),R0
+          MOV         R15,R4
+          MOV.L       LP_8c0275a8,R3
+          MOV         R4,R2
+          MOV.W       R0,@R4
+          MOV.W       @(6,R5),R0
+          MOV.W       R0,@(2,R4)
+          MOV.L       @(8,R15),R1
+          JSR         @R3
+          MOV         #4,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+LP_8c02759e:
+          .DATA.W     H'07D0
+LP_8c0275a0:
+          .DATA.L     _njDrawSprite2D
+LP_8c0275a4:
+          .DATA.L     H'38D1B717
+LP_8c0275a8:
+          .DATA.L     __slow_mvn
+          .END

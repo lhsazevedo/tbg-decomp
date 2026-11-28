@@ -1,0 +1,9 @@
+; 1194a0: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _init_8c1194a0
+          .EXPORT     _init_8c1194a4
+          .SECTION    DSG, DATA, ALIGN=4
+_init_8c1194a0:
+          .DATA.L     H'00000000
+_init_8c1194a4:
+          .DATA.L     H'00000000
+          .END

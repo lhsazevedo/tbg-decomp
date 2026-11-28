@@ -1,0 +1,165 @@
+; 0c3510: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _syMmuAddEntry
+          .EXPORT     _syMmuCacheCtrl
+          .EXPORT     _syMmuDeleteEntry
+          .EXPORT     _syMmuInit
+          .SECTION    PSG, CODE, ALIGN=4
+_syMmuInit:
+          MOV.L       LP_8c0c3604,R2
+          MOV.L       LP_8c0c3600,R3
+          RTS
+          MOV.L       R3,@R2
+_syMmuAddEntry:
+          MOV.L       R13,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0c3604,R1
+          MOV         #63,R7
+          MOV.L       LP_8c0c3608,R13
+          MOV.L       @R1,R0
+          MOV.W       LP_8c0c35f2,R1
+          SHLR16      R0
+          SHLR2       R0
+          AND         R0,R7
+          MOV         #64,R0
+          CMP/HS      R0,R7
+          BT          LAB_8c0c3546
+LAB_8c0c3532:
+          MOV         R7,R2
+          SHLL8       R2
+          ADD         R13,R2
+          MOV.L       @R2,R3
+          AND         R1,R3
+          CMP/EQ      R1,R3
+          BF          LAB_8c0c3546
+          ADD         #1,R7
+          CMP/HS      R0,R7
+          BF          LAB_8c0c3532
+LAB_8c0c3546:
+          MOV         R7,R0
+          CMP/EQ      #64,R0
+          BF          LAB_8c0c3552
+          MOV.W       LP_8c0c35f4,R4
+          BRA         LAB_8c0c35a2
+          NOP
+LAB_8c0c3552:
+          MOV.W       LP_8c0c35f6,R3
+          EXTS.B      R6,R0
+          CMP/EQ      #1,R0
+          AND         R3,R5
+          OR          R1,R5
+          MOV.L       R5,@R15
+          BT          LAB_8c0c3570
+          CMP/EQ      #2,R0
+          BT          LAB_8c0c3576
+          CMP/EQ      #3,R0
+          BT          LAB_8c0c357c
+          CMP/EQ      #4,R0
+          BT          LAB_8c0c3584
+          BRA         LAB_8c0c3588
+          NOP
+LAB_8c0c3570:
+          MOV.L       LP_8c0c360c,R5
+          BRA         LAB_8c0c3588
+          MOV         #0,R6
+LAB_8c0c3576:
+          MOV.L       LP_8c0c3610,R5
+          BRA         LAB_8c0c3588
+          MOV         #16,R6
+LAB_8c0c357c:
+          MOV.L       LP_8c0c3614,R5
+          MOV.W       LP_8c0c35f8,R6
+          BRA         LAB_8c0c3588
+          NOP
+LAB_8c0c3584:
+          MOV.L       LP_8c0c3618,R5
+          MOV.W       LP_8c0c35fa,R6
+LAB_8c0c3588:
+          AND         R5,R4
+          MOV         R7,R5
+          SHLL8       R5
+          MOV.L       LP_8c0c361c,R1
+          MOV.W       LP_8c0c35fc,R3
+          ADD         R5,R13
+          OR          R6,R4
+          MOV.L       @R15,R2
+          OR          R3,R4
+          ADD         R1,R5
+          MOV.L       R2,@R13
+          MOV.L       R4,@R5
+          MOV         R7,R4
+LAB_8c0c35a2:
+          MOV         R4,R0
+          ADD         #4,R15
+          RTS
+          MOV.L       @R15+,R13
+_syMmuDeleteEntry:
+          MOV         #64,R3
+          CMP/HS      R3,R4
+          BT          LAB_8c0c35cc
+          MOV         R4,R5
+          SHLL8       R5
+          MOV.L       LP_8c0c3608,R6
+          MOV         R5,R2
+          MOV.W       LP_8c0c35fe,R1
+          MOV         #0,R3
+          ADD         R6,R2
+          MOV.L       @R2,R4
+          ADD         R5,R6
+          MOV.L       LP_8c0c361c,R2
+          AND         R1,R4
+          ADD         R2,R5
+          MOV.L       R4,@R6
+          MOV.L       R3,@R5
+LAB_8c0c35cc:
+          RTS
+          NOP
+_syMmuCacheCtrl:
+          MOV         #64,R2
+          CMP/HS      R2,R4
+          BT          LAB_8c0c35ee
+          MOV         R4,R6
+          MOV.L       LP_8c0c361c,R7
+          SHLL8       R6
+          ADD         R7,R6
+          MOV.L       @R6,R6
+          MOV         #-10,R3
+          EXTS.B      R5,R5
+          AND         R3,R6
+          SHLL8       R4
+          OR          R5,R6
+          ADD         R7,R4
+          MOV.L       R6,@R4
+LAB_8c0c35ee:
+          RTS
+          NOP
+LP_8c0c35f2:
+          .DATA.W     H'0100
+LP_8c0c35f4:
+          .DATA.W     H'00FF
+LP_8c0c35f6:
+          .DATA.W     H'FC00
+LP_8c0c35f8:
+          .DATA.W     H'0080
+LP_8c0c35fa:
+          .DATA.W     H'0090
+LP_8c0c35fc:
+          .DATA.W     H'013E
+LP_8c0c35fe:
+          .DATA.W     H'FEFF
+LP_8c0c3600:
+          .DATA.L     H'00040005
+LP_8c0c3604:
+          .DATA.L     H'FF000010
+LP_8c0c3608:
+          .DATA.L     H'F6000000
+LP_8c0c360c:
+          .DATA.L     H'1FFFFC00
+LP_8c0c3610:
+          .DATA.L     H'1FFFF000
+LP_8c0c3614:
+          .DATA.L     H'1FFF0000
+LP_8c0c3618:
+          .DATA.L     H'1FF00000
+LP_8c0c361c:
+          .DATA.L     H'F7000000
+          .END

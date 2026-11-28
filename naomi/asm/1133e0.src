@@ -1,0 +1,9 @@
+; 1133e0: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _sdgExistSndDrv
+          .EXPORT     _sdgWrkPtr
+          .SECTION    DSG, DATA, ALIGN=4
+_sdgWrkPtr:
+          .DATA.L     H'00000000
+_sdgExistSndDrv:
+          .DATA.L     H'00000000
+          .END

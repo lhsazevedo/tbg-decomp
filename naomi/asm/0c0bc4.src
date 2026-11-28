@@ -1,0 +1,11 @@
+; 0c0bc4: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _FUN_8c0c0bc4
+          .EXPORT     _FUN_8c0c0bc8
+          .SECTION    PSG, CODE, ALIGN=4
+_FUN_8c0c0bc4:
+          RTS
+          NOP
+_FUN_8c0c0bc8:
+          RTS
+          NOP
+          .END

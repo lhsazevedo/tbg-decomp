@@ -1,0 +1,11 @@
+; 0c4fa4: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _FUN_8c0c4fa8
+          .EXPORT     __mp_SemaphoreAddress
+          .SECTION    PSG, CODE, ALIGN=4
+__mp_SemaphoreAddress:
+          .DATA.W     H'4FA8
+          .DATA.W     H'8C0C
+_FUN_8c0c4fa8:
+          .DATA.W     H'0000
+          .DATA.W     H'0000
+          .END

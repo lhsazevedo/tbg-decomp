@@ -1,0 +1,42 @@
+; 37e080: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     __nj_camera_matrix_
+          .EXPORT     __nj_cnk_clip_num_
+          .EXPORT     __nj_cnk_clip_vtx_
+          .EXPORT     __nj_cnk_plist_stack_cnt_
+          .EXPORT     __nj_cnk_polygon_cache_tbl_
+          .EXPORT     __nj_light_control_
+          .EXPORT     __nj_light_material_
+          .EXPORT     __nj_light_queue_
+          .EXPORT     __nj_tmp_local_mtrx_
+          .EXPORT     __nj_view_matrix_
+          .EXPORT     _var_8c37e080
+          .EXPORT     _var_8c37e120
+          .EXPORT     _var_8c37e240
+          .SECTION    BSG32, DATA, ALIGN=4
+_var_8c37e080:
+          .RES.B      32
+__nj_view_matrix_:
+          .RES.B      64
+__nj_tmp_local_mtrx_:
+          .RES.B      64
+_var_8c37e120:
+          .RES.B      288
+_var_8c37e240:
+          .RES.B      288
+__nj_cnk_clip_num_:
+          .RES.B      4
+__nj_cnk_clip_vtx_:
+          .RES.B      4
+__nj_cnk_plist_stack_cnt_:
+          .RES.B      4
+__nj_cnk_polygon_cache_tbl_:
+          .RES.B      500
+__nj_light_material_:
+          .RES.B      64
+__nj_light_control_:
+          .RES.B      160
+__nj_light_queue_:
+          .RES.B      160
+__nj_camera_matrix_:
+          .RES.B      128
+          .END

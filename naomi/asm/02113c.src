@@ -1,0 +1,13 @@
+; 02113c: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _const_8c10c084
+          .SECTION    DSGLH, DATA, ALIGN=4
+LDSGLH_8c02113c:
+          .DATA.L     _const_8c10c084
+          .DATA.L     H'00000601
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'AC19E50A
+          .DATA.L     H'11D20797
+          .DATA.L     H'1000D3AC
+          .DATA.L     H'D5E82A4B
+          .END

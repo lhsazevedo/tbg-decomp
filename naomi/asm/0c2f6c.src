@@ -1,0 +1,15 @@
+; 0c2f6c: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _sdgWrkPtr
+          .EXPORT     _sdSysSetErrCallback
+          .SECTION    PSG, CODE, ALIGN=4
+_sdSysSetErrCallback:
+          MOV.L       LP_8c0c2f78,R2
+          MOV.W       LP_8c0c2f76,R0
+          MOV.L       @R2,R3
+          RTS
+          MOV.L       R4,@(R0,R3)
+LP_8c0c2f76:
+          .DATA.W     H'0438
+LP_8c0c2f78:
+          .DATA.L     _sdgWrkPtr
+          .END

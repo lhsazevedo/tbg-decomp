@@ -1,0 +1,41 @@
+; 119980: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     __nj_lcolor_easy
+          .EXPORT     __nj_lcolor_simple
+          .EXPORT     __nj_unit_matrix_
+          .SECTION    DSG32, DATA, ALIGN=4
+__nj_lcolor_easy:
+          .DATA.L     H'3F800000
+          .DATA.L     H'3F800000
+          .DATA.L     H'3F800000
+          .DATA.L     H'3F800000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+__nj_lcolor_simple:
+          .DATA.L     H'3F800000
+          .DATA.L     H'3F800000
+          .DATA.L     H'3F800000
+          .DATA.L     H'3F800000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+__nj_unit_matrix_:
+          .DATA.L     H'3F800000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'3F800000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'3F800000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'3F800000
+          .END

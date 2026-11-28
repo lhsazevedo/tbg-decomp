@@ -1,0 +1,128 @@
+; 021000_startup: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _START_SYS
+          .IMPORT     _memset
+          .EXPORT     _FUN_8c021000
+          .EXPORT     _FUN_8c0210ac
+          .EXPORT     _FUN_8c0210b8
+          .SECTION    IP, CODE, ALIGN=4
+_FUN_8c021000:
+          MOV.L       LP_8c021020,R2
+          MOV.L       LP_8c02101c,R3
+          OR          R3,R2
+          JSR         @R2
+          NOP
+          STC         sr,R0
+          MOV.W       LP_8c021018,R1
+          AND         R1,R0
+          OR          #240,R0
+          LDC         R0,sr
+          BRA         LAB_8c021024
+          NOP
+LP_8c021018:
+          .DATA.W     H'FF0F
+          .DATA.W     H'0000
+LP_8c02101c:
+          .DATA.L     H'A0000000
+LP_8c021020:
+          .DATA.L     _FUN_8c0210b8
+LAB_8c021024:
+          MOV.L       LP_8c02102c,R0
+          MOV         R0,R15
+          BRA         LAB_8c021030
+          NOP
+LP_8c02102c:
+          .DATA.L     H'AC00F400
+LAB_8c021030:
+          MOV.L       LP_8c021050,R2
+          MOV.L       LP_8c02104c,R3
+          OR          R3,R2
+          JSR         @R2
+          NOP
+          MOV.L       LP_8c021058,R3
+          MOV.L       LP_8c021054,R4
+          MOV.W       LP_8c021048,R6
+          JSR         @R3
+          MOV         #0,R5
+          BRA         LAB_8c02105c
+          NOP
+LP_8c021048:
+          .DATA.W     H'0400
+          .DATA.W     H'0000
+LP_8c02104c:
+          .DATA.L     H'A0000000
+LP_8c021050:
+          .DATA.L     _FUN_8c0210ac
+LP_8c021054:
+          .DATA.L     H'AC00FC00
+LP_8c021058:
+          .DATA.L     _memset
+LAB_8c02105c:
+          MOV.L       LP_8c0210a0,R0
+          LDC         R0,sr
+          SUB         R0,R0
+          MOV         R0,R1
+          MOV         R0,R2
+          MOV         R0,R3
+          MOV         R0,R4
+          MOV         R0,R5
+          MOV         R0,R6
+          MOV         R0,R7
+          MOV         R0,R8
+          MOV         R0,R9
+          MOV         R0,R10
+          MOV         R0,R11
+          MOV         R0,R12
+          MOV         R0,R13
+          MOV         R0,R14
+          MOV.L       LP_8c021098,R0
+          MOV         R0,R15
+          MOV.L       LP_8c0210a4,R0
+          LDC         R0,VBR
+          MOV.L       LP_8c02109c,R0
+          LDS         R0,FPSCR
+          MOV.L       LP_8c021094,R0
+          JSR         @R0
+          MOV         R1,R0
+LAB_8c021090:
+          BRA         LAB_8c021090
+          NOP
+LP_8c021094:
+          .DATA.L     _START_SYS
+LP_8c021098:
+          .DATA.L     H'8C00F400
+LP_8c02109c:
+          .DATA.L     H'00040000
+LP_8c0210a0:
+          .DATA.L     H'700000F0
+LP_8c0210a4:
+          .DATA.L     H'8C00F400
+          .DATA.L     H'0009AFFE
+_FUN_8c0210ac:
+          MOV.L       LP_8c0210b4,R2
+          MOV         #0,R3
+          RTS
+          MOV.L       R3,@R2
+LP_8c0210b4:
+          .DATA.L     H'FF00001C
+_FUN_8c0210b8:
+          MOV.L       LP_8c0210d0,R0
+          MOV.L       @R0,R1
+          MOV.L       LP_8c0210d4,R2
+          AND         R2,R1
+          MOV.W       LP_8c0210cc,R2
+          OR          R2,R1
+          MOV.L       R1,@R0
+          BRA         LAB_8c0210d8
+          NOP
+          .DATA.W     H'0009
+LP_8c0210cc:
+          .DATA.W     H'0800
+          .DATA.W     H'0009
+LP_8c0210d0:
+          .DATA.L     H'FF00001C
+LP_8c0210d4:
+          .DATA.L     H'000089AF
+LAB_8c0210d8:
+          RTS
+          NOP
+          .END

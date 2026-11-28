@@ -1,0 +1,29 @@
+; 09647c: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _FUN_8c0b846e
+          .IMPORT     _FUN_8c0b84d0
+          .EXPORT     _FUN_8c09647c
+          .EXPORT     _FUN_8c096498
+          .SECTION    PSG, CODE, ALIGN=4
+_FUN_8c09647c:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c096494,R2
+          MOV         R4,R3
+          MOV.L       R4,@R15
+          JSR         @R2
+          MOV.L       R4,@-R15
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+          .DATA.W     H'0000
+LP_8c096494:
+          .DATA.L     _FUN_8c0b846e
+_FUN_8c096498:
+          MOV.L       LP_8c0964a0,R3
+          JMP         @R3
+          NOP
+          .DATA.W     H'0000
+LP_8c0964a0:
+          .DATA.L     _FUN_8c0b84d0
+          .END

@@ -1,0 +1,1909 @@
+; 02c8b4_replay_menu: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _AsqGetRandomA_8c012166
+          .IMPORT     _BupGetInfo_8c014bba
+          .IMPORT     _BupLoad_8c014bc6
+          .IMPORT     _BupMount_8c014c00
+          .IMPORT     _BupSave_8c014bcc
+          .IMPORT     _BupUnmount_8c014c46
+          .IMPORT     _FUN_8c023250
+          .IMPORT     _FUN_8c023988
+          .IMPORT     _FUN_8c0243a2
+          .IMPORT     _FUN_8c0252b4
+          .IMPORT     _FUN_8c025c34
+          .IMPORT     _FUN_8c025e80
+          .IMPORT     _FUN_8c025f9c
+          .IMPORT     _FUN_8c02c87c
+          .IMPORT     _FUN_8c030cc2
+          .IMPORT     _FUN_8c0412f6
+          .IMPORT     _FUN_8c044380
+          .IMPORT     _FUN_8c077fca
+          .IMPORT     _FileSelectFreeBuffers_8c0187d0
+          .IMPORT     _MessageBoxFreeAssets_8c02adee
+          .IMPORT     _MessageBoxRequestAssets_8c02aa36
+          .IMPORT     _PedestriansUninstallGroups_8c0297da
+          .IMPORT     _ReplayCodecInit_8c02f320
+          .IMPORT     _ReplayCodecPack_8c02f934
+          .IMPORT     _ReplayCodecUnpack_8c02fa14
+          .IMPORT     _SignalFree_8c0288be
+          .IMPORT     _SndStopAllAdx_8c010c7c
+          .IMPORT     _TaskInstall_8c014ae8
+          .IMPORT     _TaskUninstallGroup_8c014ab4
+          .IMPORT     _TaskUninstall_8c014b66
+          .IMPORT     _TileStreamTeardown_8c021724
+          .IMPORT     _VmSelectFreeAndClear_8c019504
+          .IMPORT     _VmSelectUpdateAllStatus_8c019550
+          .IMPORT     __divlu
+          .IMPORT     _buIsExistFile
+          .IMPORT     _buStat
+          .IMPORT     _njPrint
+          .IMPORT     _njPrintC
+          .IMPORT     _njPrintD
+          .IMPORT     _pdVibMxStop
+          .IMPORT     _sdMidiStopAll
+          .IMPORT     _syFree
+          .IMPORT     _syMalloc
+          .IMPORT     _var_8c173c8c
+          .IMPORT     _var_8c1d6bcc
+          .IMPORT     _var_8c1d6be4
+          .IMPORT     _var_8c1d6c3c
+          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_8c1d7cc0
+          .IMPORT     _var_8c1d8144
+          .IMPORT     _var_8c1d8150
+          .IMPORT     _var_8c1d8500
+          .IMPORT     _var_8c1d8c70
+          .IMPORT     _var_currentCourse_8c1bb868
+          .IMPORT     _var_peripherals_8c1ba35c
+          .IMPORT     _var_playMode_8c1bb8d0
+          .IMPORT     _var_replayPackedSize_8c228ba4
+          .IMPORT     _var_routeModels_8c1bc3ec
+          .IMPORT     _var_segmentModels_8c1bc3f0
+          .IMPORT     _var_selectedVm_8c1ba34c
+          .IMPORT     _var_tasks_8c1ba5e8
+          .IMPORT     _var_tasks_8c1ba808
+          .IMPORT     _var_tasks_8c1bac28
+          .IMPORT     _var_vmGameBuf_8c1bc454
+          .IMPORT     _var_vmuStatus_8c226048
+          .EXPORT     _FUN_8c02c8b4
+          .EXPORT     _FUN_8c02ca02
+          .EXPORT     _FUN_8c02cdae
+          .EXPORT     _FUN_8c02cde2
+          .EXPORT     _FUN_8c02cf38
+          .EXPORT     _FUN_8c02cf42
+          .EXPORT     _FUN_8c02d134
+          .EXPORT     _FUN_8c02d2c4
+          .EXPORT     _ReplayMenuDemoPlayTask_8c016bf4
+          .EXPORT     _ReplayMenuDemoRecordTask_8c01677e
+          .EXPORT     _ReplayMenuFreeSessionAssets_8c016182
+          .EXPORT     _ReplayMenuOpen_8c01673a
+          .EXPORT     _ReplayMenuResetDemoCursor_8c016770
+          .EXPORT     _const_8c052644
+          .EXPORT     _const_8c052650
+          .EXPORT     _const_8c052654
+          .EXPORT     _const_8c052660
+          .EXPORT     _const_8c052674
+          .EXPORT     _const_8c052684
+          .EXPORT     _const_8c05269c
+          .EXPORT     _const_8c0526c0
+          .EXPORT     _const_8c0526d0
+          .EXPORT     _const_8c0526e8
+          .EXPORT     _const_8c052700
+          .EXPORT     _const_8c05270c
+          .EXPORT     _const_8c052710
+          .EXPORT     _const_8c052720
+          .EXPORT     _const_8c052730
+          .EXPORT     _const_8c05273c
+          .EXPORT     _const_8c052748
+          .EXPORT     _const_8c052758
+          .EXPORT     _const_8c052768
+          .EXPORT     _const_8c05277c
+          .EXPORT     _const_8c05278c
+          .EXPORT     _const_8c0527a0
+          .EXPORT     _const_8c0527b8
+          .EXPORT     _const_8c0527c4
+          .EXPORT     _const_8c0527d4
+          .EXPORT     _const_8c0527e4
+          .EXPORT     _const_8c0527f0
+          .EXPORT     _const_8c052804
+          .EXPORT     _const_8c052814
+          .EXPORT     _const_8c05281c
+          .EXPORT     _init_8c0621b4
+          .EXPORT     _init_8c0621bc
+          .EXPORT     _startReplaySave_8c016924
+          .EXPORT     _var_8c1d9184
+          .EXPORT     _var_8c1d9188
+          .EXPORT     _var_8c242908
+          .EXPORT     _var_8c24290c
+          .SECTION    P, CODE, ALIGN=4
+_FUN_8c02c8b4:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          MOV.L       LP_8c02cae0,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c02cae4,R2
+          JSR         @R2
+          NOP
+          MOV.L       LP_8c02cae8,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c02caf0,R4
+          MOV.L       LP_8c02caec,R14
+          JSR         @R14
+          NOP
+          MOV.L       LP_8c02caf4,R4
+          JSR         @R14
+          NOP
+          MOV.L       LP_8c02caf8,R4
+          JSR         @R14
+          NOP
+          MOV.L       LP_8c02cafc,R4
+          JSR         @R14
+          NOP
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_ReplayMenuFreeSessionAssets_8c016182:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          STS.L       PR,@-R15
+          MOV.L       LP_8c02cb00,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c02cb04,R2
+          JSR         @R2
+          NOP
+          MOV.L       LP_8c02cb08,R3
+          MOV.L       @R3,R0
+          CMP/EQ      #-1,R0
+          BT/S        LAB_8c02c90e
+          MOV         R0,R4
+          MOV.L       LP_8c02cb0c,R1
+          JSR         @R1
+          NOP
+LAB_8c02c90e:
+          MOV.L       LP_8c02cb10,R3
+          JSR         @R3
+          NOP
+          BSR         _FUN_8c02c8b4
+          NOP
+          MOV.L       LP_8c02caec,R3
+          MOV.L       LP_8c02cb14,R4
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c02cb18,R2
+          JSR         @R2
+          NOP
+          MOV.L       LP_8c02cb1c,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c02cb20,R2
+          JSR         @R2
+          NOP
+          MOV.L       LP_8c02cb24,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c02cb2c,R4
+          MOV.L       LP_8c02cb28,R14
+          JSR         @R14
+          NOP
+          MOV.L       LP_8c02cb30,R4
+          JSR         @R14
+          NOP
+          MOV.L       LP_8c02cb34,R4
+          JSR         @R14
+          NOP
+          MOV.L       LP_8c02cb38,R2
+          JSR         @R2
+          NOP
+          MOV.L       LP_8c02cb3c,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c02cb40,R13
+          MOV         #-1,R12
+          MOV.L       LP_8c02cb44,R14
+          MOV.L       @(4,R13),R0
+          CMP/EQ      #-1,R0
+          BT/S        LAB_8c02c9c6
+          MOV         R0,R4
+          JSR         @R14
+          NOP
+          JSR         @R14
+          MOV.L       @(8,R13),R4
+          JSR         @R14
+          MOV.L       @(16,R13),R4
+          JSR         @R14
+          MOV.L       @(20,R13),R4
+          JSR         @R14
+          MOV.L       @(24,R13),R4
+          JSR         @R14
+          MOV.L       @(28,R13),R4
+          JSR         @R14
+          MOV.L       @(32,R13),R4
+          JSR         @R14
+          MOV.L       @(36,R13),R4
+          JSR         @R14
+          MOV.L       @(40,R13),R4
+          JSR         @R14
+          MOV.L       @(44,R13),R4
+          JSR         @R14
+          MOV.L       @(48,R13),R4
+          JSR         @R14
+          MOV.L       @(52,R13),R4
+          JSR         @R14
+          MOV.L       @(56,R13),R4
+          JSR         @R14
+          MOV.L       @(60,R13),R4
+          MOV         #64,R0
+          JSR         @R14
+          MOV.L       @(R0,R13),R4
+          MOV         #68,R0
+          JSR         @R14
+          MOV.L       @(R0,R13),R4
+          MOV         #72,R0
+          JSR         @R14
+          MOV.L       @(R0,R13),R4
+          MOV         #76,R0
+          JSR         @R14
+          MOV.L       @(R0,R13),R4
+          MOV.L       LP_8c02cb48,R2
+          MOV.L       @R2,R3
+          TST         R3,R3
+          BF          LAB_8c02c9c4
+          MOV         #80,R0
+          JSR         @R14
+          MOV.L       @(R0,R13),R4
+LAB_8c02c9c4:
+          MOV.L       R12,@(4,R13)
+LAB_8c02c9c6:
+          MOV.L       LP_8c02cb4c,R3
+          MOV.L       @R3,R0
+          CMP/EQ      #-1,R0
+          BT/S        LAB_8c02c9d8
+          MOV         R0,R4
+          JSR         @R14
+          NOP
+          MOV.L       LP_8c02cb4c,R3
+          MOV.L       R12,@R3
+LAB_8c02c9d8:
+          MOV.L       LP_8c02cb50,R2
+          MOV.L       @R2,R0
+          CMP/EQ      #-1,R0
+          BT/S        LAB_8c02c9ea
+          MOV         R0,R4
+          JSR         @R14
+          NOP
+          MOV.L       LP_8c02cb50,R2
+          MOV.L       R12,@R2
+LAB_8c02c9ea:
+          MOV.L       LP_8c02cb54,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c02cb58,R1
+          JSR         @R1
+          NOP
+          LDS.L       @R15+,PR
+          MOV.L       LP_8c02cb5c,R3
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          JMP         @R3
+          MOV.L       @R15+,R14
+_FUN_8c02ca02:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          MOV.L       R9,@-R15
+          MOV.L       R8,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c02cb6c,R0
+          MOV         R5,R13
+          MOV.L       LP_8c02cb68,R8
+          MOV         #1,R12
+          MOV.L       LP_8c02cb70,R3
+          MOV         #0,R11
+          MOV.L       LP_8c02cb60,R7
+          MOV         #8,R9
+          MOV.L       @(16,R13),R6
+          MOV.L       @(4,R13),R14
+          MOV.L       R0,@R15
+          MOV.L       @R13,R0
+          MOV.L       LP_8c02cb64,R10
+          CMP/EQ      #0,R0
+          BT/S        LAB_8c02ca74
+          MOV.L       @R3,R5
+          CMP/EQ      #1,R0
+          BT          LAB_8c02ca9a
+          CMP/EQ      #2,R0
+          BF          LAB_8c02ca40
+          BRA         LAB_8c02cc58
+          NOP
+LAB_8c02ca40:
+          CMP/EQ      #3,R0
+          BF          LAB_8c02ca48
+          BRA         LAB_8c02cca4
+          NOP
+LAB_8c02ca48:
+          CMP/EQ      #4,R0
+          BF          LAB_8c02ca50
+          BRA         LAB_8c02ccf0
+          NOP
+LAB_8c02ca50:
+          CMP/EQ      #5,R0
+          BF          LAB_8c02ca58
+          BRA         LAB_8c02cd0e
+          NOP
+LAB_8c02ca58:
+          CMP/EQ      #6,R0
+          BF          LAB_8c02ca60
+          BRA         LAB_8c02cd1e
+          NOP
+LAB_8c02ca60:
+          CMP/EQ      #7,R0
+          BF          LAB_8c02ca68
+          BRA         LAB_8c02cd60
+          NOP
+LAB_8c02ca68:
+          CMP/EQ      #8,R0
+          BF          LAB_8c02ca70
+          BRA         LAB_8c02cd7c
+          NOP
+LAB_8c02ca70:
+          BRA         LAB_8c02cd98
+          NOP
+LAB_8c02ca74:
+          MOV.L       @(12,R13),R2
+          MOV         #10,R1
+          ADD         #1,R2
+          CMP/HI      R1,R2
+          MOV.L       R2,@(12,R13)
+          BT          LAB_8c02ca84
+          BRA         LAB_8c02cd98
+          NOP
+LAB_8c02ca84:
+          MOV.L       LP_8c02cb74,R2
+          MOV.L       LP_8c02cb6c,R4
+          JSR         @R2
+          MOV         #30,R5
+          TST         R0,R0
+          BT          LAB_8c02ca94
+          BRA         LAB_8c02cd6c
+          NOP
+LAB_8c02ca94:
+          MOV         #7,R2
+          BRA         LAB_8c02cd98
+          MOV.L       R2,@R13
+LAB_8c02ca9a:
+          MOV.L       LP_8c02cb74,R2
+          MOV         #30,R5
+          JSR         @R2
+          MOV.L       @R15,R4
+          MOV.L       LP_8c02cb78,R12
+          BRA         LAB_8c02cac6
+          MOV         R11,R10
+LAB_8c02caa8:
+          MOV         R10,R0
+          SHLL2       R0
+          MOV.L       @(R0,R12),R3
+          TST         R3,R3
+          BT          LAB_8c02cac4
+          MOV         R10,R4
+          MOV.L       LP_8c02cb7c,R3
+          MOV.L       LP_8c02cb80,R2
+          SHLL        R4
+          MOV         #1,R6
+          MOV         R10,R5
+          ADD         #8,R4
+          JSR         @R2
+          OR          R3,R4
+LAB_8c02cac4:
+          ADD         #1,R10
+LAB_8c02cac6:
+          CMP/GE      R9,R10
+          BF          LAB_8c02caa8
+          MOV.L       LP_8c02cb88,R4
+          MOV.L       LP_8c02cb84,R5
+          JSR         @R8
+          NOP
+          MOV         R14,R0
+          SHLL2       R0
+          MOV.L       @(R0,R12),R3
+          TST         R3,R3
+          BF          LAB_8c02cb9c
+          BRA         LAB_8c02cb8e
+          MOV         R11,R14
+LP_8c02cae0:
+          .DATA.L     _PedestriansUninstallGroups_8c0297da
+LP_8c02cae4:
+          .DATA.L     _SignalFree_8c0288be
+LP_8c02cae8:
+          .DATA.L     _FUN_8c044380
+LP_8c02caec:
+          .DATA.L     _TaskUninstallGroup_8c014ab4
+LP_8c02caf0:
+          .DATA.L     _var_8c1d7cc0
+LP_8c02caf4:
+          .DATA.L     _var_tasks_8c1bac28
+LP_8c02caf8:
+          .DATA.L     _var_tasks_8c1ba808
+LP_8c02cafc:
+          .DATA.L     _var_tasks_8c1ba5e8
+LP_8c02cb00:
+          .DATA.L     _SndStopAllAdx_8c010c7c
+LP_8c02cb04:
+          .DATA.L     _sdMidiStopAll
+LP_8c02cb08:
+          .DATA.L     _var_8c1d6bcc
+LP_8c02cb0c:
+          .DATA.L     _pdVibMxStop
+LP_8c02cb10:
+          .DATA.L     _FUN_8c0243a2
+LP_8c02cb14:
+          .DATA.L     _var_8c1d6c40
+LP_8c02cb18:
+          .DATA.L     _MessageBoxFreeAssets_8c02adee
+LP_8c02cb1c:
+          .DATA.L     _FUN_8c0412f6
+LP_8c02cb20:
+          .DATA.L     _FUN_8c025f9c
+LP_8c02cb24:
+          .DATA.L     _FUN_8c025e80
+LP_8c02cb28:
+          .DATA.L     _FUN_8c023250
+LP_8c02cb2c:
+          .DATA.L     _var_routeModels_8c1bc3ec
+LP_8c02cb30:
+          .DATA.L     _var_segmentModels_8c1bc3f0
+LP_8c02cb34:
+          .DATA.L     _var_8c1d8c70
+LP_8c02cb38:
+          .DATA.L     _TileStreamTeardown_8c021724
+LP_8c02cb3c:
+          .DATA.L     _FUN_8c025c34
+LP_8c02cb40:
+          .DATA.L     _var_currentCourse_8c1bb868
+LP_8c02cb44:
+          .DATA.L     _syFree
+LP_8c02cb48:
+          .DATA.L     _var_8c1d8150
+LP_8c02cb4c:
+          .DATA.L     _var_8c1d6c3c
+LP_8c02cb50:
+          .DATA.L     _var_vmGameBuf_8c1bc454
+LP_8c02cb54:
+          .DATA.L     _FUN_8c02c87c
+LP_8c02cb58:
+          .DATA.L     _FileSelectFreeBuffers_8c0187d0
+LP_8c02cb5c:
+          .DATA.L     _VmSelectFreeAndClear_8c019504
+LP_8c02cb60:
+          .DATA.L     _var_selectedVm_8c1ba34c
+LP_8c02cb64:
+          .DATA.L     H'000A000A
+LP_8c02cb68:
+          .DATA.L     _njPrintC
+LP_8c02cb6c:
+          .DATA.L     _init_8c0621b4
+LP_8c02cb70:
+          .DATA.L     _var_8c1d6be4
+LP_8c02cb74:
+          .DATA.L     _VmSelectUpdateAllStatus_8c019550
+LP_8c02cb78:
+          .DATA.L     _var_vmuStatus_8c226048
+LP_8c02cb7c:
+          .DATA.L     H'000F0000
+LP_8c02cb80:
+          .DATA.L     _njPrintD
+LP_8c02cb84:
+          .DATA.L     _const_8c052644
+LP_8c02cb88:
+          .DATA.L     H'000F0018
+LAB_8c02cb8c:
+          ADD         #1,R14
+LAB_8c02cb8e:
+          MOV         R14,R0
+          SHLL2       R0
+          MOV.L       @(R0,R12),R3
+          TST         R3,R3
+          BT          LAB_8c02cb8c
+          BRA         LAB_8c02cc34
+          NOP
+LAB_8c02cb9c:
+          MOV.L       LP_8c02cc44,R2
+          MOV.L       @R2,R0
+          TST         #16,R0
+          BT          LAB_8c02cbcc
+LAB_8c02cba4:
+          ADD         #-1,R14
+          MOV         R14,R0
+          SHLL2       R0
+          MOV.L       @(R0,R12),R3
+          TST         R3,R3
+          BF          LAB_8c02cbb4
+          CMP/PZ      R14
+          BT          LAB_8c02cba4
+LAB_8c02cbb4:
+          CMP/PZ      R14
+          BT          LAB_8c02cc34
+          BRA         LAB_8c02cbbe
+          MOV         R9,R14
+LAB_8c02cbbc:
+          ADD         #-1,R14
+LAB_8c02cbbe:
+          MOV         R14,R0
+          SHLL2       R0
+          MOV.L       @(R0,R12),R3
+          TST         R3,R3
+          BT          LAB_8c02cbbc
+          BRA         LAB_8c02cc34
+          NOP
+LAB_8c02cbcc:
+          MOV.L       LP_8c02cc44,R3
+          MOV.L       @R3,R0
+          TST         #32,R0
+          BT          LAB_8c02cc00
+LAB_8c02cbd4:
+          ADD         #1,R14
+          MOV         R14,R0
+          SHLL2       R0
+          MOV.L       @(R0,R12),R3
+          TST         R3,R3
+          BF          LAB_8c02cbe6
+          MOV         #9,R1
+          CMP/GE      R1,R14
+          BF          LAB_8c02cbd4
+LAB_8c02cbe6:
+          MOV         #9,R2
+          CMP/GE      R2,R14
+          BF          LAB_8c02cc34
+          BRA         LAB_8c02cbf2
+          MOV         R11,R14
+LAB_8c02cbf0:
+          ADD         #1,R14
+LAB_8c02cbf2:
+          MOV         R14,R0
+          SHLL2       R0
+          MOV.L       @(R0,R12),R3
+          TST         R3,R3
+          BT          LAB_8c02cbf0
+          BRA         LAB_8c02cc34
+          NOP
+LAB_8c02cc00:
+          MOV.L       LP_8c02cc44,R1
+          MOV.L       @R1,R0
+          TST         #4,R0
+          BT          LAB_8c02cc34
+          MOV         R14,R0
+          CMP/EQ      #8,R0
+          BT          LAB_8c02cc30
+          MOV.L       LP_8c02cc48,R2
+          MOV         R14,R12
+          MOV.L       R14,@(8,R13)
+          JSR         @R2
+          MOV         R14,R4
+          MOV         R0,R4
+          MOV.L       R0,@(16,R13)
+          MOV         #80,R0
+          MOV.L       @(R0,R4),R3
+          TST         R3,R3
+          BF          LAB_8c02cc2a
+          MOV.L       LP_8c02cc4c,R3
+          JSR         @R3
+          MOV         R12,R4
+LAB_8c02cc2a:
+          MOV         #2,R2
+          BRA         LAB_8c02cc34
+          MOV.L       R2,@R13
+LAB_8c02cc30:
+          MOV         #4,R0
+          MOV.L       R0,@R13
+LAB_8c02cc34:
+          MOV         R14,R4
+          MOV.L       LP_8c02cc54,R3
+          SHLL        R4
+          MOV.L       LP_8c02cc50,R5
+          ADD         #8,R4
+          BRA         LAB_8c02cd2c
+          OR          R3,R4
+          .DATA.W     H'0000
+LP_8c02cc44:
+          .DATA.L     _var_8c1d6be4
+LP_8c02cc48:
+          .DATA.L     _BupGetInfo_8c014bba
+LP_8c02cc4c:
+          .DATA.L     _BupMount_8c014c00
+LP_8c02cc50:
+          .DATA.L     _const_8c052650
+LP_8c02cc54:
+          .DATA.L     H'000A0000
+LAB_8c02cc58:
+          MOV.W       @R6,R1
+          TST         R1,R1
+          BT          LAB_8c02cc96
+          MOV.W       @(2,R6),R0
+          TST         R0,R0
+          BT          LAB_8c02cc90
+          MOV         R6,R2
+          ADD         #20,R2
+          MOV.L       R2,@R15
+          MOV.L       LP_8c02cd3c,R2
+          MOV.L       LP_8c02cd38,R5
+          JSR         @R2
+          MOV.L       @(8,R13),R4
+          MOV.W       LP_8c02cd34,R3
+          CMP/EQ      R3,R0
+          BF          LAB_8c02cc8a
+          MOV.L       @R15,R1
+          MOV         #38,R0
+          MOV.W       @(R0,R1),R2
+          MOV         #30,R1
+          EXTU.W      R2,R2
+          CMP/GE      R1,R2
+          BT          LAB_8c02cc8a
+          BRA         LAB_8c02cc92
+          MOV         #6,R2
+LAB_8c02cc8a:
+          MOV         #3,R1
+          BRA         LAB_8c02cd98
+          MOV.L       R1,@R13
+LAB_8c02cc90:
+          MOV         #5,R2
+LAB_8c02cc92:
+          BRA         LAB_8c02cd98
+          MOV.L       R2,@R13
+LAB_8c02cc96:
+          MOV.L       LP_8c02cd40,R1
+          MOV.L       LP_8c02cd44,R2
+          MOV.L       R1,@-R15
+          JSR         @R2
+          MOV         R10,R4
+          BRA         LAB_8c02cd98
+          ADD         #4,R15
+LAB_8c02cca4:
+          MOV         #4,R2
+          TST         R5,R2
+          BT          LAB_8c02ccb2
+          MOV.L       R9,@R13
+          MOV.L       @(8,R13),R2
+          BRA         LAB_8c02cd98
+          MOV.L       R2,@R7
+LAB_8c02ccb2:
+          MOV         #2,R0
+          TST         R0,R5
+          BT          LAB_8c02ccce
+          MOV         #80,R0
+          MOV.L       R12,@R13
+          MOV.L       R11,@(4,R13)
+          MOV.L       @(R0,R6),R1
+          TST         R1,R1
+          BT          LAB_8c02cd98
+          MOV.L       LP_8c02cd48,R2
+          JSR         @R2
+          MOV.L       @(8,R13),R4
+          BRA         LAB_8c02cd98
+          NOP
+LAB_8c02ccce:
+          MOV         R6,R12
+          MOV         #34,R0
+          ADD         #20,R12
+          MOV.L       LP_8c02cd44,R3
+          MOV.W       @(R0,R12),R2
+          MOV         #38,R0
+          EXTU.W      R2,R2
+          MOV.L       R2,@-R15
+          MOV.W       @(R0,R12),R1
+          MOV.L       LP_8c02cd4c,R2
+          EXTU.W      R1,R1
+          MOV.L       R1,@-R15
+          MOV.L       R2,@-R15
+          JSR         @R3
+          MOV         R10,R4
+          BRA         LAB_8c02cd98
+          ADD         #12,R15
+LAB_8c02ccf0:
+          MOV         #4,R1
+          TST         R5,R1
+          BT          LAB_8c02ccfe
+          MOV         #-1,R1
+          MOV.L       R9,@R13
+          BRA         LAB_8c02cd08
+          MOV.L       R1,@R7
+LAB_8c02ccfe:
+          MOV         #2,R0
+          TST         R0,R5
+          BT          LAB_8c02cd08
+          MOV.L       R12,@R13
+          MOV.L       R11,@(4,R13)
+LAB_8c02cd08:
+          MOV.L       LP_8c02cd50,R5
+          BRA         LAB_8c02cd2c
+          MOV         R10,R4
+LAB_8c02cd0e:
+          MOV         #6,R2
+          TST         R2,R5
+          BT          LAB_8c02cd18
+          MOV.L       R12,@R13
+          MOV.L       R11,@(4,R13)
+LAB_8c02cd18:
+          MOV.L       LP_8c02cd54,R5
+          BRA         LAB_8c02cd2c
+          MOV         R10,R4
+LAB_8c02cd1e:
+          MOV         #6,R2
+          TST         R2,R5
+          BT          LAB_8c02cd28
+          MOV.L       R12,@R13
+          MOV.L       R11,@(4,R13)
+LAB_8c02cd28:
+          MOV.L       LP_8c02cd5c,R4
+          MOV.L       LP_8c02cd58,R5
+LAB_8c02cd2c:
+          JSR         @R8
+          NOP
+          BRA         LAB_8c02cd98
+          NOP
+LP_8c02cd34:
+          .DATA.W     H'FF05
+          .DATA.W     H'0000
+LP_8c02cd38:
+          .DATA.L     _const_8c052700
+LP_8c02cd3c:
+          .DATA.L     _buIsExistFile
+LP_8c02cd40:
+          .DATA.L     _const_8c052654
+LP_8c02cd44:
+          .DATA.L     _njPrint
+LP_8c02cd48:
+          .DATA.L     _BupUnmount_8c014c46
+LP_8c02cd4c:
+          .DATA.L     _const_8c052660
+LP_8c02cd50:
+          .DATA.L     _const_8c052674
+LP_8c02cd54:
+          .DATA.L     _const_8c052684
+LP_8c02cd58:
+          .DATA.L     _const_8c05269c
+LP_8c02cd5c:
+          .DATA.L     H'0002000A
+LAB_8c02cd60:
+          MOV.L       LP_8c02cf9c,R2
+          MOV         #30,R5
+          JSR         @R2
+          MOV.L       @R15,R4
+          TST         R0,R0
+          BT          LAB_8c02cd72
+LAB_8c02cd6c:
+          MOV.L       R12,@R13
+          BRA         LAB_8c02cd98
+          MOV.L       R11,@(4,R13)
+LAB_8c02cd72:
+          MOV.L       LP_8c02cfa0,R5
+          JSR         @R8
+          MOV         R10,R4
+          BRA         LAB_8c02cd98
+          NOP
+LAB_8c02cd7c:
+          MOV.L       LP_8c02cfa4,R2
+          JSR         @R2
+          NOP
+          MOV         #0,R4
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          BRA         _ReplayMenuOpen_8c01673a
+          MOV.L       @R15+,R14
+LAB_8c02cd98:
+          MOV.L       R14,@(4,R13)
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_FUN_8c02cdae:
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c02cfac,R3
+          MOV         #0,R5
+          MOV.L       LP_8c02cfa8,R6
+          JSR         @R3
+          MOV         R5,R4
+          MOV         #20,R2
+          MOV.L       LP_8c02cfb4,R4
+          MOV.L       R2,@-R15
+          MOV.L       LP_8c02cfb0,R5
+          MOV         R15,R7
+          MOV.L       LP_8c02cfb8,R3
+          ADD         #4,R7
+          MOV         R15,R6
+          JSR         @R3
+          ADD         #8,R6
+          MOV.L       @(4,R15),R2
+          MOV         #0,R3
+          MOV.L       R3,@R2
+          MOV.L       @(4,R15),R2
+          MOV.L       R3,@(12,R2)
+          ADD         #12,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_FUN_8c02cde2:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          MOV.L       R9,@-R15
+          MOV.L       R8,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c02cfc0,R3
+          MOV         R4,R8
+          MOV.L       LP_8c02cfbc,R12
+          MOV.L       @R3,R0
+          TST         #4,R0
+          BT/S        LAB_8c02ce34
+          MOV.L       @(8,R8),R14
+          MOV.L       LP_8c02cfa4,R1
+          JSR         @R1
+          MOV         R8,R4
+          MOV         R14,R3
+          SHLL2       R14
+          ADD         R3,R14
+          MOV.L       LP_8c02cfc4,R2
+          SHLL2       R14
+          ADD         R12,R14
+          MOV         R14,R3
+          ADD         #8,R3
+          MOV.L       R14,@R15
+          MOV.L       R3,@R2
+          MOV.L       @R15,R1
+          MOV.L       @(4,R1),R3
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          JMP         @R3
+          MOV.L       @R15+,R14
+LAB_8c02ce34:
+          MOV.L       LP_8c02cfcc,R10
+          MOV         #0,R13
+          MOV.L       LP_8c02cfc8,R9
+          BRA         LAB_8c02ce56
+          MOV         #8,R11
+LAB_8c02ce3e:
+          MOV         R13,R5
+          SHLL2       R5
+          MOV         R13,R3
+          ADD         R3,R5
+          SHLL2       R5
+          MOV         R11,R4
+          ADD         R12,R5
+          MOV.L       @R5,R5
+          JSR         @R9
+          OR          R10,R4
+          ADD         #1,R11
+          ADD         #1,R13
+LAB_8c02ce56:
+          MOV         R13,R2
+          SHLL2       R2
+          MOV         R13,R3
+          ADD         R3,R2
+          SHLL2       R2
+          ADD         R12,R2
+          MOV.L       @R2,R1
+          MOV.B       @R1,R3
+          TST         R3,R3
+          BF          LAB_8c02ce3e
+          MOV.L       LP_8c02cfc0,R1
+          MOV         #16,R3
+          MOV.L       @R1,R4
+          TST         R4,R3
+          BT          LAB_8c02ce80
+          ADD         #-1,R14
+          CMP/PZ      R14
+          BT          LAB_8c02ce8e
+          MOV         R13,R14
+          BRA         LAB_8c02ce8e
+          ADD         #-1,R14
+LAB_8c02ce80:
+          MOV         #32,R3
+          TST         R3,R4
+          BT          LAB_8c02ce8e
+          ADD         #1,R14
+          CMP/GE      R13,R14
+          BF          LAB_8c02ce8e
+          MOV         #0,R14
+LAB_8c02ce8e:
+          MOV.L       LP_8c02cfd4,R3
+          MOV         R14,R4
+          MOV.L       LP_8c02cfd0,R5
+          ADD         #8,R4
+          JSR         @R9
+          OR          R3,R4
+          MOV.L       R14,@(8,R8)
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          MOV.L       LP_8c02cfd8,R2
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          JMP         @R2
+          MOV.L       @R15+,R14
+_ReplayMenuOpen_8c01673a:
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c02cfac,R3
+          MOV         #0,R6
+          MOV         R6,R5
+          JSR         @R3
+          MOV         R6,R4
+          MOV.L       LP_8c02cfdc,R2
+          JSR         @R2
+          MOV         #0,R4
+          MOV         #0,R3
+          MOV.L       LP_8c02cfb4,R4
+          MOV.L       R3,@-R15
+          MOV.L       LP_8c02cfe0,R5
+          MOV         R15,R7
+          MOV.L       LP_8c02cfb8,R2
+          ADD         #8,R7
+          MOV         R15,R6
+          JSR         @R2
+          ADD         #4,R6
+          MOV.L       @(4,R15),R3
+          MOV         #0,R2
+          MOV.L       R2,@(8,R3)
+          ADD         #12,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_ReplayMenuResetDemoCursor_8c016770:
+          MOV.L       LP_8c02cfe8,R1
+          MOV         #0,R2
+          MOV.L       LP_8c02cfe4,R3
+          MOV.L       LP_8c02cfec,R0
+          MOV.L       R3,@R1
+          RTS
+          MOV.L       R2,@R0
+_ReplayMenuDemoRecordTask_8c01677e:
+          MOV.L       LP_8c02cff0,R2
+          MOV         #1,R3
+          MOV.L       @R2,R1
+          CMP/GE      R3,R1
+          BF          LAB_8c02cf34
+          MOV.L       LP_8c02cfe8,R4
+          MOV.L       LP_8c02cff4,R2
+          MOV.L       @R4,R1
+          CMP/HS      R2,R1
+          BT          LAB_8c02cf34
+          MOV.L       LP_8c02cff8,R5
+          MOV.L       @(8,R5),R0
+          TST         R0,R0
+          BT/S        LAB_8c02cf18
+          MOV.L       @R4,R1
+          BRA         LAB_8c02cf1a
+          MOV         #1,R3
+LAB_8c02cf18:
+          MOV         #0,R3
+LAB_8c02cf1a:
+          MOV.L       R3,@R1
+          MOV.W       @(28,R5),R0
+          MOV.L       @R4,R1
+          MOV.B       R0,@(4,R1)
+          MOV.W       @(24,R5),R0
+          MOV.L       @R4,R3
+          MOV.B       R0,@(5,R3)
+          MOV.W       @(26,R5),R0
+          MOV.L       @R4,R3
+          MOV.B       R0,@(6,R3)
+          MOV.L       @R4,R3
+          ADD         #8,R3
+          MOV.L       R3,@R4
+LAB_8c02cf34:
+          RTS
+          NOP
+_FUN_8c02cf38:
+          MOV.L       LP_8c02d000,R3
+          MOV         #0,R2
+          MOV.L       LP_8c02cffc,R1
+          JMP         @R3
+          MOV.L       R2,@R1
+_FUN_8c02cf42:
+          MOV.L       R14,@-R15
+          MOV         R4,R14
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          STS.L       PR,@-R15
+          MOV.L       @(8,R14),R3
+          TST         R3,R3
+          BF          LAB_8c02cf58
+          BRA         LAB_8c02d07c
+          NOP
+LAB_8c02cf58:
+          MOV.L       @(12,R14),R0
+          MOV.L       LP_8c02d00c,R13
+          MOV.L       LP_8c02d004,R11
+          CMP/EQ      #0,R0
+          MOV.L       LP_8c02d008,R12
+          BT          LAB_8c02cf74
+          CMP/EQ      #1,R0
+          BT          LAB_8c02d014
+          CMP/EQ      #2,R0
+          BT          LAB_8c02d026
+          CMP/EQ      #3,R0
+          BT          LAB_8c02d040
+          BRA         LAB_8c02d090
+          NOP
+LAB_8c02cf74:
+          JSR         @R11
+          MOV.L       @R13,R4
+          MOV         R0,R4
+          MOV         #76,R0
+          MOV.L       @(R0,R4),R3
+          TST         R3,R3
+          BT          LAB_8c02cf96
+          MOV         #80,R0
+          MOV.L       @(R0,R4),R3
+          TST         R3,R3
+          BF          LAB_8c02d020
+          MOV.L       LP_8c02d010,R3
+          JSR         @R3
+          MOV.L       @R13,R4
+          MOV         #1,R2
+          BRA         LAB_8c02d090
+          MOV.L       R2,@(12,R14)
+LAB_8c02cf96:
+          MOV         #0,R1
+          BRA         LAB_8c02d090
+          MOV.L       R1,@(8,R14)
+LP_8c02cf9c:
+          .DATA.L     _VmSelectUpdateAllStatus_8c019550
+LP_8c02cfa0:
+          .DATA.L     _const_8c0526c0
+LP_8c02cfa4:
+          .DATA.L     _TaskUninstall_8c014b66
+LP_8c02cfa8:
+          .DATA.L     H'0000C060
+LP_8c02cfac:
+          .DATA.L     _FUN_8c077fca
+LP_8c02cfb0:
+          .DATA.L     _FUN_8c02ca02
+LP_8c02cfb4:
+          .DATA.L     _var_8c1d6c40
+LP_8c02cfb8:
+          .DATA.L     _TaskInstall_8c014ae8
+LP_8c02cfbc:
+          .DATA.L     _init_8c0621bc
+LP_8c02cfc0:
+          .DATA.L     _var_8c1d6be4
+LP_8c02cfc4:
+          .DATA.L     _var_8c1d9184
+LP_8c02cfc8:
+          .DATA.L     _njPrintC
+LP_8c02cfcc:
+          .DATA.L     H'000C0000
+LP_8c02cfd0:
+          .DATA.L     _const_8c052650
+LP_8c02cfd4:
+          .DATA.L     H'000A0000
+LP_8c02cfd8:
+          .DATA.L     _AsqGetRandomA_8c012166
+LP_8c02cfdc:
+          .DATA.L     _FUN_8c023988
+LP_8c02cfe0:
+          .DATA.L     _FUN_8c02cde2
+LP_8c02cfe4:
+          .DATA.L     _var_8c1d9188
+LP_8c02cfe8:
+          .DATA.L     _var_8c242908
+LP_8c02cfec:
+          .DATA.L     _var_8c24290c
+LP_8c02cff0:
+          .DATA.L     _var_8c1d8500
+LP_8c02cff4:
+          .DATA.L     _var_8c242908
+LP_8c02cff8:
+          .DATA.L     _var_peripherals_8c1ba35c
+LP_8c02cffc:
+          .DATA.L     _var_playMode_8c1bb8d0
+LP_8c02d000:
+          .DATA.L     _FUN_8c0252b4
+LP_8c02d004:
+          .DATA.L     _BupGetInfo_8c014bba
+LP_8c02d008:
+          .DATA.L     _var_8c1d6c3c
+LP_8c02d00c:
+          .DATA.L     _var_selectedVm_8c1ba34c
+LP_8c02d010:
+          .DATA.L     _BupMount_8c014c00
+LAB_8c02d014:
+          JSR         @R11
+          MOV.L       @R13,R4
+          MOV         R0,R4
+          MOV.W       @R4,R2
+          TST         R2,R2
+          BT          LAB_8c02d090
+LAB_8c02d020:
+          MOV         #2,R3
+          BRA         LAB_8c02d090
+          MOV.L       R3,@(12,R14)
+LAB_8c02d026:
+          MOV.L       LP_8c02d1b0,R2
+          MOV.L       LP_8c02d1b4,R5
+          MOV.L       @R2,R7
+          MOV.L       LP_8c02d1b8,R1
+          ADD         #16,R7
+          MOV.L       @R12,R6
+          SHLR8       R7
+          SHLR        R7
+          ADD         #1,R7
+          JSR         @R1
+          MOV.L       @R13,R4
+          MOV         #3,R3
+          MOV.L       R3,@(12,R14)
+LAB_8c02d040:
+          JSR         @R11
+          MOV.L       @R13,R4
+          MOV         R0,R11
+          MOV.L       @(8,R11),R2
+          MOV         #100,R3
+          MUL.L       R3,R2
+          MOV.L       LP_8c02d1bc,R2
+          STS         MACL,R1
+          JSR         @R2
+          MOV.L       @(12,R11),R0
+          MOV.L       LP_8c02d1c4,R4
+          MOV.L       LP_8c02d1c8,R2
+          MOV.L       LP_8c02d1c0,R1
+          MOV.L       R0,@-R15
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #8,R15
+          MOV.L       LP_8c02d1cc,R3
+          JSR         @R3
+          MOV.L       @R13,R4
+          TST         R0,R0
+          BF          LAB_8c02d090
+          MOV.L       LP_8c02d1d0,R3
+          JSR         @R3
+          MOV.L       @R12,R4
+          MOV.L       LP_8c02d1d4,R3
+          MOV         #-1,R2
+          MOV.L       R2,@R12
+          JSR         @R3
+          MOV.L       @R13,R4
+LAB_8c02d07c:
+          MOV.L       LP_8c02d1d8,R3
+          JSR         @R3
+          MOV         R14,R4
+          LDS.L       @R15+,PR
+          MOV.L       LP_8c02d1dc,R2
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          JMP         @R2
+          MOV.L       @R15+,R14
+LAB_8c02d090:
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_startReplaySave_8c016924:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          STS.L       PR,@-R15
+          ADD         #-12,R15
+          MOV         #0,R3
+          MOV.L       LP_8c02d1e4,R4
+          MOV.L       R3,@-R15
+          MOV.L       LP_8c02d1e0,R5
+          MOV         R15,R7
+          MOV.L       LP_8c02d1e8,R2
+          ADD         #12,R7
+          MOV         R15,R6
+          JSR         @R2
+          ADD         #4,R6
+          MOV.L       LP_8c02d1ec,R3
+          MOV.L       @R3,R0
+          CMP/EQ      #-1,R0
+          BT/S        LAB_8c02d122
+          ADD         #4,R15
+          MOV.L       LP_8c02d1f4,R0
+          MOV.L       LP_8c02d1f0,R1
+          MOV.L       @R0,R2
+          CMP/HS      R1,R2
+          BT          LAB_8c02d122
+          MOV.L       LP_8c02d1f4,R2
+          MOV.L       LP_8c02d1f8,R3
+          MOV.L       @R2,R13
+          MOV.L       LP_8c02d1fc,R12
+          MOV.L       LP_8c02d200,R1
+          SUB         R3,R13
+          ADD         #16,R13
+          JSR         @R1
+          MOV         R13,R4
+          MOV         R0,R3
+          MOV.L       LP_8c02d204,R2
+          MOV.L       R0,@R12
+          ADD         #16,R3
+          MOV         R0,R14
+          JSR         @R2
+          MOV.L       R3,@(4,R15)
+          MOV.L       LP_8c02d1f8,R4
+          MOV         R13,R6
+          MOV.L       LP_8c02d208,R3
+          MOV         R15,R5
+          JSR         @R3
+          ADD         #4,R5
+          MOV.L       LP_8c02d20c,R0
+          MOV.L       LP_8c02d1b0,R3
+          MOV.L       @R3,R2
+          MOV.L       R2,@R14
+          MOV.L       @R0,R1
+          MOV.L       R1,@(4,R14)
+          MOV.L       LP_8c02d210,R1
+          MOV.L       @R1,R2
+          MOV.L       R2,@(8,R14)
+          MOV.L       LP_8c02d214,R2
+          MOV.L       @R2,R3
+          MOV.L       R3,@(12,R14)
+          MOV         #1,R3
+          MOV.L       @R15,R0
+          MOV.L       R3,@(8,R0)
+          MOV         #0,R3
+          MOV.L       @R15,R0
+          MOV.L       R3,@(12,R0)
+          BRA         LAB_8c02d128
+          NOP
+LAB_8c02d122:
+          MOV.L       @R15,R2
+          MOV         #0,R3
+          MOV.L       R3,@(8,R2)
+LAB_8c02d128:
+          ADD         #12,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_FUN_8c02d134:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          STS.L       PR,@-R15
+          ADD         #-12,R15
+          MOV.L       LP_8c02d1ec,R14
+          MOV         R4,R12
+          MOV.L       @R14,R0
+          CMP/EQ      #-1,R0
+          BF/S        LAB_8c02d152
+          MOV         R0,R11
+          BRA         LAB_8c02d2a8
+          NOP
+LAB_8c02d152:
+          MOV.L       @(8,R12),R0
+          MOV.L       LP_8c02d1fc,R13
+          MOV.L       LP_8c02d218,R10
+          CMP/EQ      #0,R0
+          BT          LAB_8c02d16c
+          CMP/EQ      #1,R0
+          BT          LAB_8c02d19a
+          CMP/EQ      #2,R0
+          BT          LAB_8c02d224
+          CMP/EQ      #3,R0
+          BT          LAB_8c02d23c
+          BRA         LAB_8c02d2b4
+          NOP
+LAB_8c02d16c:
+          JSR         @R10
+          MOV         R11,R4
+          MOV         R0,R4
+          MOV         #76,R0
+          MOV.L       @(R0,R4),R2
+          TST         R2,R2
+          BT          LAB_8c02d18e
+          MOV         #80,R0
+          MOV.L       @(R0,R4),R3
+          TST         R3,R3
+          BF          LAB_8c02d1aa
+          MOV.L       LP_8c02d21c,R3
+          JSR         @R3
+          MOV.L       @R14,R4
+          MOV         #1,R2
+          BRA         LAB_8c02d2b4
+          MOV.L       R2,@(8,R12)
+LAB_8c02d18e:
+          MOV.L       LP_8c02d220,R2
+          MOV         #-1,R1
+          MOV         #0,R3
+          MOV.L       R1,@R14
+          BRA         LAB_8c02d2b4
+          MOV.L       R3,@R2
+LAB_8c02d19a:
+          JSR         @R10
+          MOV         R11,R4
+          MOV         R0,R4
+          MOV.W       @R4,R3
+          TST         R3,R3
+          BF          LAB_8c02d1aa
+          BRA         LAB_8c02d2b4
+          NOP
+LAB_8c02d1aa:
+          MOV         #2,R3
+          BRA         LAB_8c02d2b4
+          MOV.L       R3,@(8,R12)
+LP_8c02d1b0:
+          .DATA.L     _var_replayPackedSize_8c228ba4
+LP_8c02d1b4:
+          .DATA.L     _const_8c052700
+LP_8c02d1b8:
+          .DATA.L     _BupSave_8c014bcc
+LP_8c02d1bc:
+          .DATA.L     __divlu
+LP_8c02d1c0:
+          .DATA.L     _const_8c0526d0
+LP_8c02d1c4:
+          .DATA.L     H'00040008
+LP_8c02d1c8:
+          .DATA.L     _njPrint
+LP_8c02d1cc:
+          .DATA.L     _buStat
+LP_8c02d1d0:
+          .DATA.L     _syFree
+LP_8c02d1d4:
+          .DATA.L     _BupUnmount_8c014c46
+LP_8c02d1d8:
+          .DATA.L     _TaskUninstall_8c014b66
+LP_8c02d1dc:
+          .DATA.L     _FUN_8c030cc2
+LP_8c02d1e0:
+          .DATA.L     _FUN_8c02cf42
+LP_8c02d1e4:
+          .DATA.L     _var_8c1d6c40
+LP_8c02d1e8:
+          .DATA.L     _TaskInstall_8c014ae8
+LP_8c02d1ec:
+          .DATA.L     _var_selectedVm_8c1ba34c
+LP_8c02d1f0:
+          .DATA.L     _var_8c242908
+LP_8c02d1f4:
+          .DATA.L     _var_8c242908
+LP_8c02d1f8:
+          .DATA.L     _var_8c1d9188
+LP_8c02d1fc:
+          .DATA.L     _var_8c1d6c3c
+LP_8c02d200:
+          .DATA.L     _syMalloc
+LP_8c02d204:
+          .DATA.L     _ReplayCodecInit_8c02f320
+LP_8c02d208:
+          .DATA.L     _ReplayCodecPack_8c02f934
+LP_8c02d20c:
+          .DATA.L     _var_currentCourse_8c1bb868
+LP_8c02d210:
+          .DATA.L     _var_8c1d8144
+LP_8c02d214:
+          .DATA.L     _var_8c173c8c
+LP_8c02d218:
+          .DATA.L     _BupGetInfo_8c014bba
+LP_8c02d21c:
+          .DATA.L     _BupMount_8c014c00
+LP_8c02d220:
+          .DATA.L     _var_playMode_8c1bb8d0
+LAB_8c02d224:
+          MOV.L       LP_8c02d30c,R3
+          MOV.W       LP_8c02d30a,R4
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c02d310,R5
+          MOV         R0,R6
+          MOV.L       LP_8c02d314,R2
+          MOV.L       R0,@R13
+          JSR         @R2
+          MOV.L       @R14,R4
+          MOV         #3,R3
+          MOV.L       R3,@(8,R12)
+LAB_8c02d23c:
+          JSR         @R10
+          MOV.L       @R14,R4
+          MOV         R0,R11
+          MOV.L       @(8,R11),R2
+          MOV         #100,R3
+          MUL.L       R3,R2
+          MOV.L       LP_8c02d318,R2
+          STS         MACL,R1
+          JSR         @R2
+          MOV.L       @(12,R11),R0
+          MOV.L       LP_8c02d320,R4
+          MOV.L       LP_8c02d324,R2
+          MOV.L       LP_8c02d31c,R1
+          MOV.L       R0,@-R15
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #8,R15
+          MOV.L       LP_8c02d328,R3
+          JSR         @R3
+          MOV.L       @R14,R4
+          TST         R0,R0
+          BF          LAB_8c02d2b4
+          MOV.L       @R13,R3
+          MOV.L       LP_8c02d330,R0
+          ADD         #16,R3
+          MOV.L       LP_8c02d32c,R1
+          MOV.L       R3,@(8,R15)
+          MOV.L       @R13,R4
+          MOV.L       @R4,R3
+          MOV.L       R3,@(4,R15)
+          MOV.L       @(4,R4),R2
+          MOV.L       R2,@R1
+          MOV.L       @(8,R4),R3
+          MOV.L       LP_8c02d338,R1
+          MOV.L       R3,@R0
+          MOV.L       LP_8c02d334,R3
+          MOV.L       @(12,R4),R2
+          MOV.L       R2,@R3
+          MOV.L       LP_8c02d33c,R2
+          JSR         @R2
+          MOV.L       R1,@R15
+          MOV.L       LP_8c02d340,R3
+          MOV         R15,R5
+          MOV.L       @(4,R15),R6
+          JSR         @R3
+          MOV.L       @(8,R15),R4
+          MOV.L       LP_8c02d344,R2
+          JSR         @R2
+          MOV.L       @R13,R4
+          MOV.L       LP_8c02d348,R2
+          MOV         #-1,R3
+          MOV.L       R3,@R13
+          JSR         @R2
+          MOV.L       @R14,R4
+LAB_8c02d2a8:
+          MOV.L       LP_8c02d34c,R2
+          JSR         @R2
+          MOV         R12,R4
+          MOV.L       LP_8c02d350,R3
+          JSR         @R3
+          NOP
+LAB_8c02d2b4:
+          ADD         #12,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_FUN_8c02d2c4:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c02d358,R3
+          MOV.L       LP_8c02d354,R4
+          MOV.L       @R3,R0
+          CMP/EQ      #-1,R0
+          BT/S        LAB_8c02d300
+          MOV         #0,R14
+          MOV         #2,R1
+          MOV.L       LP_8c02d35c,R2
+          MOV.L       R1,@R4
+          MOV         #0,R1
+          MOV.L       LP_8c02d364,R4
+          MOV.L       LP_8c02d360,R5
+          MOV.L       LP_8c02d368,R3
+          MOV.L       R14,@R2
+          MOV.L       R1,@-R15
+          MOV         R15,R7
+          ADD         #8,R7
+          MOV         R15,R6
+          JSR         @R3
+          ADD         #4,R6
+          ADD         #4,R15
+          MOV.L       @R15,R2
+          MOV.L       R14,@(8,R2)
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c02d300:
+          MOV.L       R14,@R4
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LP_8c02d30a:
+          .DATA.W     H'4000
+LP_8c02d30c:
+          .DATA.L     _syMalloc
+LP_8c02d310:
+          .DATA.L     _const_8c052700
+LP_8c02d314:
+          .DATA.L     _BupLoad_8c014bc6
+LP_8c02d318:
+          .DATA.L     __divlu
+LP_8c02d31c:
+          .DATA.L     _const_8c0526e8
+LP_8c02d320:
+          .DATA.L     H'00040008
+LP_8c02d324:
+          .DATA.L     _njPrint
+LP_8c02d328:
+          .DATA.L     _buStat
+LP_8c02d32c:
+          .DATA.L     _var_currentCourse_8c1bb868
+LP_8c02d330:
+          .DATA.L     _var_8c1d8144
+LP_8c02d334:
+          .DATA.L     _var_8c173c8c
+LP_8c02d338:
+          .DATA.L     _var_8c1d9188
+LP_8c02d33c:
+          .DATA.L     _ReplayCodecInit_8c02f320
+LP_8c02d340:
+          .DATA.L     _ReplayCodecUnpack_8c02fa14
+LP_8c02d344:
+          .DATA.L     _syFree
+LP_8c02d348:
+          .DATA.L     _BupUnmount_8c014c46
+LP_8c02d34c:
+          .DATA.L     _TaskUninstall_8c014b66
+LP_8c02d350:
+          .DATA.L     _FUN_8c0252b4
+LP_8c02d354:
+          .DATA.L     _var_playMode_8c1bb8d0
+LP_8c02d358:
+          .DATA.L     _var_selectedVm_8c1ba34c
+LP_8c02d35c:
+          .DATA.L     _var_8c1d8150
+LP_8c02d360:
+          .DATA.L     _FUN_8c02d134
+LP_8c02d364:
+          .DATA.L     _var_8c1d6c40
+LP_8c02d368:
+          .DATA.L     _TaskInstall_8c014ae8
+_ReplayMenuDemoPlayTask_8c016bf4:
+          ADD         #-4,R15
+          MOV.L       LP_8c02d3bc,R1
+          MOV         #1,R3
+          MOV.L       @R1,R2
+          CMP/GE      R3,R2
+          BF          LAB_8c02d3b8
+          MOV.L       LP_8c02d3c0,R5
+          MOV.L       LP_8c02d3c4,R2
+          MOV.L       @R5,R6
+          CMP/HS      R2,R6
+          BT          LAB_8c02d3b8
+          MOV.L       @R6,R0
+          MOV.L       LP_8c02d3c8,R4
+          MOV         R0,R7
+          MOV.L       LP_8c02d3cc,R6
+          MOV.L       R0,@(8,R4)
+          MOV.L       @R6,R1
+          XOR         R7,R1
+          MOV         R1,R3
+          AND         R3,R7
+          MOV.L       R1,@R15
+          MOV.L       R7,@(16,R4)
+          MOV.L       @(8,R4),R3
+          MOV.L       R3,@R6
+          MOV.L       @R5,R0
+          MOV.B       @(4,R0),R0
+          MOV.W       R0,@(28,R4)
+          MOV.L       @R5,R0
+          MOV.B       @(5,R0),R0
+          EXTU.B      R0,R0
+          MOV.W       R0,@(24,R4)
+          MOV.L       @R5,R0
+          MOV.B       @(6,R0),R0
+          EXTU.B      R0,R0
+          MOV.W       R0,@(26,R4)
+          MOV.L       @R5,R3
+          ADD         #8,R3
+          MOV.L       R3,@R5
+LAB_8c02d3b8:
+          RTS
+          ADD         #4,R15
+LP_8c02d3bc:
+          .DATA.L     _var_8c1d8500
+LP_8c02d3c0:
+          .DATA.L     _var_8c242908
+LP_8c02d3c4:
+          .DATA.L     _var_8c242908
+LP_8c02d3c8:
+          .DATA.L     _var_peripherals_8c1ba35c
+LP_8c02d3cc:
+          .DATA.L     _var_8c24290c
+          .SECTION    C, DATA, ALIGN=4
+_const_8c052644:
+          .DATA.L     H'53204F4E
+          .DATA.L     H'4E495641
+          .DATA.L     H'00000047
+_const_8c052650:
+          .DATA.L     H'0000002D
+_const_8c052654:
+          .DATA.L     H'43454843
+          .DATA.L     H'474E494B
+          .DATA.L     H'002E2E2E
+_const_8c052660:
+          .DATA.L     H'64343025
+          .DATA.L     H'3430252F
+          .DATA.L     H'4C422064
+          .DATA.L     H'534B434F
+          .DATA.L     H'00000000
+_const_8c052674:
+          .DATA.L     H'53204F4E
+          .DATA.L     H'4E495641
+          .DATA.L     H'4B4F2047
+          .DATA.L     H'0000003F
+_const_8c052684:
+          .DATA.L     H'4F4D454D
+          .DATA.L     H'435F5952
+          .DATA.L     H'20445241
+          .DATA.L     H'55205349
+          .DATA.L     H'524F464E
+          .DATA.L     H'0054414D
+_const_8c05269c:
+          .DATA.L     H'4F4D454D
+          .DATA.L     H'435F5952
+          .DATA.L     H'20445241
+          .DATA.L     H'4E205349
+          .DATA.L     H'4520544F
+          .DATA.L     H'47554F4E
+          .DATA.L     H'52462048
+          .DATA.L     H'41204545
+          .DATA.L     H'00414552
+_const_8c0526c0:
+          .DATA.L     H'4D5F4F4E
+          .DATA.L     H'524F4D45
+          .DATA.L     H'41435F59
+          .DATA.L     H'00004452
+_const_8c0526d0:
+          .DATA.L     H'20574F4E
+          .DATA.L     H'49564153
+          .DATA.L     H'2E2E474E
+          .DATA.L     H'3025282E
+          .DATA.L     H'25256433
+          .DATA.L     H'00000029
+_const_8c0526e8:
+          .DATA.L     H'20574F4E
+          .DATA.L     H'44414F4C
+          .DATA.L     H'2E474E49
+          .DATA.L     H'25282E2E
+          .DATA.L     H'25643330
+          .DATA.L     H'00002925
+_const_8c052700:
+          .DATA.L     H'5F535542
+          .DATA.L     H'4C504552
+          .DATA.L     H'00005941
+_const_8c05270c:
+          .DATA.L     H'00000000
+_const_8c052710:
+          .DATA.L     H'4E494853
+          .DATA.L     H'4B55594A
+          .DATA.L     H'56455F55
+          .DATA.L     H'00544E45
+_const_8c052720:
+          .DATA.L     H'474E4157
+          .DATA.L     H'455F4E41
+          .DATA.L     H'544E4556
+          .DATA.L     H'00000000
+_const_8c052730:
+          .DATA.L     H'454D554F
+          .DATA.L     H'4556455F
+          .DATA.L     H'0000544E
+_const_8c05273c:
+          .DATA.L     H'474E4157
+          .DATA.L     H'445F4E41
+          .DATA.L     H'00005941
+_const_8c052748:
+          .DATA.L     H'474E4157
+          .DATA.L     H'445F4E41
+          .DATA.L     H'415F5941
+          .DATA.L     H'004F5455
+_const_8c052758:
+          .DATA.L     H'4E494853
+          .DATA.L     H'4B55594A
+          .DATA.L     H'41445F55
+          .DATA.L     H'00000059
+_const_8c052768:
+          .DATA.L     H'4E494853
+          .DATA.L     H'4B55594A
+          .DATA.L     H'56455F55
+          .DATA.L     H'4E494E45
+          .DATA.L     H'00000047
+_const_8c05277c:
+          .DATA.L     H'4E494853
+          .DATA.L     H'4B55594A
+          .DATA.L     H'494E5F55
+          .DATA.L     H'00544847
+_const_8c05278c:
+          .DATA.L     H'4E494853
+          .DATA.L     H'4B55594A
+          .DATA.L     H'41445F55
+          .DATA.L     H'55415F59
+          .DATA.L     H'00004F54
+_const_8c0527a0:
+          .DATA.L     H'4E494853
+          .DATA.L     H'4B55594A
+          .DATA.L     H'494E5F55
+          .DATA.L     H'5F544847
+          .DATA.L     H'4F545541
+          .DATA.L     H'00000000
+_const_8c0527b8:
+          .DATA.L     H'454D554F
+          .DATA.L     H'5941445F
+          .DATA.L     H'00000000
+_const_8c0527c4:
+          .DATA.L     H'454D554F
+          .DATA.L     H'5941445F
+          .DATA.L     H'5455415F
+          .DATA.L     H'0000004F
+_const_8c0527d4:
+          .DATA.L     H'474E4157
+          .DATA.L     H'4E5F4E41
+          .DATA.L     H'54484749
+          .DATA.L     H'00000000
+_const_8c0527e4:
+          .DATA.L     H'454D554F
+          .DATA.L     H'47494E5F
+          .DATA.L     H'00005448
+_const_8c0527f0:
+          .DATA.L     H'474E4157
+          .DATA.L     H'4E5F4E41
+          .DATA.L     H'54484749
+          .DATA.L     H'5455415F
+          .DATA.L     H'0000004F
+_const_8c052804:
+          .DATA.L     H'454D554F
+          .DATA.L     H'47494E5F
+          .DATA.L     H'415F5448
+          .DATA.L     H'004F5455
+_const_8c052814:
+          .DATA.L     H'4C504552
+          .DATA.L     H'00005941
+_const_8c05281c:
+          .DATA.L     H'55534956
+          .DATA.L     H'4D5F4C41
+          .DATA.L     H'524F4D45
+          .DATA.L     H'00000059
+          .SECTION    D, DATA, ALIGN=4
+_init_8c0621b4:
+          .DATA.L     _const_8c052700
+          .DATA.L     _const_8c05270c
+_init_8c0621bc:
+          .DATA.L     _const_8c052710
+          .DATA.L     _MessageBoxRequestAssets_8c02aa36
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c052720
+          .DATA.L     _MessageBoxRequestAssets_8c02aa36
+          .DATA.L     H'00000001
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c052730
+          .DATA.L     _MessageBoxRequestAssets_8c02aa36
+          .DATA.L     H'00000002
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c05273c
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'00000000
+          .DATA.L     H'0000000A
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c052748
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'00000000
+          .DATA.L     H'0000000A
+          .DATA.L     H'00000001
+          .DATA.L     _const_8c052758
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'00000009
+          .DATA.L     H'00000014
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c052768
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'0000000C
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c05277c
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'0000000F
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c05278c
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'00000009
+          .DATA.L     H'00000000
+          .DATA.L     H'00000001
+          .DATA.L     _const_8c052768
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'0000000C
+          .DATA.L     H'00000000
+          .DATA.L     H'00000001
+          .DATA.L     _const_8c0527a0
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'0000000F
+          .DATA.L     H'00000000
+          .DATA.L     H'00000001
+          .DATA.L     _const_8c0527b8
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'00000012
+          .DATA.L     H'0000000A
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c0527c4
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'00000012
+          .DATA.L     H'00000000
+          .DATA.L     H'00000001
+          .DATA.L     _const_8c0527d4
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'00000006
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c0527e4
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'00000018
+          .DATA.L     H'00000011
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c0527f0
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'00000006
+          .DATA.L     H'00000000
+          .DATA.L     H'00000001
+          .DATA.L     _const_8c052804
+          .DATA.L     _FUN_8c02cf38
+          .DATA.L     H'00000018
+          .DATA.L     H'00000000
+          .DATA.L     H'00000001
+          .DATA.L     _const_8c052814
+          .DATA.L     _FUN_8c02d2c4
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c05281c
+          .DATA.L     _FUN_8c02cdae
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c05270c
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .SECTION    B, DATA, ALIGN=4
+_var_8c1d9184:
+          .RES.B      4
+_var_8c1d9188:
+          .RES.B      432000
+_var_8c242908:
+          .RES.B      4
+_var_8c24290c:
+          .RES.B      4
+          .END

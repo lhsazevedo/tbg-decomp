@@ -1,0 +1,108 @@
+; 113314: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _FUN_8c09e406
+          .IMPORT     _FUN_8c09e424
+          .IMPORT     _FUN_8c09e428
+          .IMPORT     _FUN_8c09e42e
+          .IMPORT     _FUN_8c09e438
+          .IMPORT     _FUN_8c09e482
+          .IMPORT     _FUN_8c09e4f4
+          .IMPORT     _FUN_8c09e54c
+          .IMPORT     _FUN_8c09e5e4
+          .IMPORT     _FUN_8c09e71a
+          .IMPORT     _FUN_8c09e738
+          .IMPORT     _FUN_8c09e73c
+          .IMPORT     _FUN_8c09e742
+          .IMPORT     _FUN_8c09e750
+          .IMPORT     _FUN_8c09e7a2
+          .IMPORT     _FUN_8c09e874
+          .IMPORT     _FUN_8c09e948
+          .IMPORT     _FUN_8c09ea1c
+          .IMPORT     _FUN_8c09eb8e
+          .IMPORT     _FUN_8c09ebac
+          .IMPORT     _FUN_8c09ebb0
+          .IMPORT     _FUN_8c09ebb6
+          .IMPORT     _FUN_8c09ec24
+          .IMPORT     _FUN_8c09ec6a
+          .IMPORT     _FUN_8c09ed36
+          .IMPORT     _FUN_8c09edfe
+          .IMPORT     _FUN_8c09eeda
+          .IMPORT     _const_8c10cb7c
+          .IMPORT     _const_8c10cbc8
+          .EXPORT     _init_8c113314
+          .EXPORT     _init_8c113318
+          .EXPORT     _init_8c11331c
+          .EXPORT     _init_8c113320
+          .EXPORT     _init_8c113324
+          .EXPORT     _init_8c113328
+          .EXPORT     _init_8c11332c
+          .EXPORT     _init_8c113330
+          .EXPORT     _init_8c113334
+          .EXPORT     _init_8c113364
+          .EXPORT     _init_8c11336c
+          .EXPORT     _init_8c11339c
+          .EXPORT     _init_8c1133a0
+          .EXPORT     _init_8c1133d0
+          .SECTION    DSG, DATA, ALIGN=4
+_init_8c113314:
+          .DATA.L     H'00000000
+_init_8c113318:
+          .DATA.L     H'00000000
+_init_8c11331c:
+          .DATA.L     H'00000000
+_init_8c113320:
+          .DATA.L     _const_8c10cb7c
+_init_8c113324:
+          .DATA.L     H'00000000
+_init_8c113328:
+          .DATA.L     H'00000000
+_init_8c11332c:
+          .DATA.L     H'00000000
+_init_8c113330:
+          .DATA.L     H'00000000
+_init_8c113334:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     _FUN_8c09e406
+          .DATA.L     _FUN_8c09e424
+          .DATA.L     _FUN_8c09e42e
+          .DATA.L     _FUN_8c09e482
+          .DATA.L     _FUN_8c09e54c
+          .DATA.L     _FUN_8c09e4f4
+          .DATA.L     _FUN_8c09e438
+          .DATA.L     _FUN_8c09e5e4
+          .DATA.L     _FUN_8c09e428
+_init_8c113364:
+          .DATA.L     H'00000000
+          .DATA.L     _const_8c10cbc8
+_init_8c11336c:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     _FUN_8c09e71a
+          .DATA.L     _FUN_8c09e738
+          .DATA.L     _FUN_8c09e742
+          .DATA.L     _FUN_8c09e7a2
+          .DATA.L     _FUN_8c09e948
+          .DATA.L     _FUN_8c09e874
+          .DATA.L     _FUN_8c09e750
+          .DATA.L     _FUN_8c09ea1c
+          .DATA.L     _FUN_8c09e73c
+_init_8c11339c:
+          .DATA.L     H'00000000
+_init_8c1133a0:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     _FUN_8c09eb8e
+          .DATA.L     _FUN_8c09ebac
+          .DATA.L     _FUN_8c09ebb6
+          .DATA.L     _FUN_8c09ec6a
+          .DATA.L     _FUN_8c09edfe
+          .DATA.L     _FUN_8c09ed36
+          .DATA.L     _FUN_8c09ec24
+          .DATA.L     _FUN_8c09eeda
+          .DATA.L     _FUN_8c09ebb0
+_init_8c1133d0:
+          .DATA.L     H'00000000
+          .END

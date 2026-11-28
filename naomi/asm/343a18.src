@@ -1,0 +1,48 @@
+; 343a18: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _kmiCurrentListState
+          .EXPORT     _kmiCurrentListType
+          .EXPORT     _kmiCurrentVertexBuff
+          .EXPORT     _kmiDstVertexBuffer
+          .EXPORT     _var_8c343a18
+          .EXPORT     _var_8c343a7c
+          .EXPORT     _var_8c343a8c
+          .EXPORT     _var_8c343a90
+          .EXPORT     _var_8c343a9c
+          .EXPORT     _var_8c343aa4
+          .EXPORT     _var_8c343acc
+          .EXPORT     _var_8c343ae0
+          .EXPORT     _var_8c343af8
+          .EXPORT     _var_8c343afc
+          .EXPORT     _var_8c343b00
+          .SECTION    BSG, DATA, ALIGN=4
+_var_8c343a18:
+          .RES.B      100
+_var_8c343a7c:
+          .RES.B      4
+_kmiCurrentListState:
+          .RES.B      12
+_var_8c343a8c:
+          .RES.B      4
+_var_8c343a90:
+          .RES.B      4
+_kmiCurrentVertexBuff:
+          .RES.B      4
+_kmiDstVertexBuffer:
+          .RES.B      4
+_var_8c343a9c:
+          .RES.B      8
+_var_8c343aa4:
+          .RES.B      40
+_var_8c343acc:
+          .RES.B      20
+_var_8c343ae0:
+          .RES.B      20
+_kmiCurrentListType:
+          .RES.B      4
+_var_8c343af8:
+          .RES.B      4
+_var_8c343afc:
+          .RES.B      4
+_var_8c343b00:
+          .RES.B      20
+          .END

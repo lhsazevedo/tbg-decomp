@@ -1,0 +1,19 @@
+; 10dba4: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _const_8c10dbac
+          .SECTION    CSG, DATA, ALIGN=4
+LCSG_8c10dba4:
+          .DATA.L     _const_8c10dbac
+          .DATA.L     H'00000501
+_const_8c10dbac:
+          .DATA.L     H'4D79730A
+          .DATA.L     H'5620756D
+          .DATA.L     H'31207265
+          .DATA.L     H'2030352E
+          .DATA.L     H'6C697542
+          .DATA.L     H'614D3A64
+          .DATA.L     H'31332079
+          .DATA.L     H'39393120
+          .DATA.L     H'36312039
+          .DATA.L     H'3A35323A
+          .DATA.L     H'000A3331
+          .END

@@ -1,0 +1,17 @@
+; 37ef60: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     __njm_col
+          .EXPORT     __njm_col2
+          .EXPORT     _var_8c37ef60
+          .EXPORT     _vtx2
+          .EXPORT     _vtx4
+          .SECTION    BSG32, DATA, ALIGN=4
+_var_8c37ef60:
+          .RES.B      4160
+_vtx2:
+          .RES.B      256
+_vtx4:
+          .RES.B      256
+__njm_col:
+__njm_col2:
+          .RES.B      96
+          .END

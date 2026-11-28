@@ -1,0 +1,38 @@
+; 10d058: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _FUN_8c0a6e14
+          .IMPORT     _FUN_8c0a6e22
+          .IMPORT     _FUN_8c0a6ea2
+          .IMPORT     _FUN_8c0a6ebe
+          .IMPORT     _FUN_8c0a6f16
+          .IMPORT     _FUN_8c0a6fd0
+          .IMPORT     _FUN_8c0a6fd6
+          .IMPORT     _FUN_8c0a6ff4
+          .IMPORT     _FUN_8c0a7028
+          .IMPORT     _FUN_8c0a7044
+          .IMPORT     _FUN_8c0a7052
+          .IMPORT     _FUN_8c0a7060
+          .IMPORT     _FUN_8c0a7066
+          .EXPORT     _const_8c10d058
+          .SECTION    CSG, DATA, ALIGN=4
+_const_8c10d058:
+          .DATA.L     _FUN_8c0a6e14
+          .DATA.L     _FUN_8c0a6e22
+          .DATA.L     _FUN_8c0a6ea2
+          .DATA.L     _FUN_8c0a6ebe
+          .DATA.L     _FUN_8c0a6f16
+          .DATA.L     _FUN_8c0a6fd0
+          .DATA.L     _FUN_8c0a6fd6
+          .DATA.L     _FUN_8c0a6ff4
+          .DATA.L     _FUN_8c0a7028
+          .DATA.L     _FUN_8c0a7044
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     _FUN_8c0a7052
+          .DATA.L     _FUN_8c0a7060
+          .DATA.L     H'00000000
+          .DATA.L     _FUN_8c0a7066
+          .END

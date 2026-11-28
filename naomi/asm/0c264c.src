@@ -1,0 +1,52 @@
+; 0c264c: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _syG2Write
+          .EXPORT     _FUN_8c0c264c
+          .SECTION    PSG, CODE, ALIGN=4
+_FUN_8c0c264c:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV         #3,R2
+          MOV         R4,R14
+          TST         R14,R2
+          MOV.L       R5,@R15
+          MOV         #0,R12
+          BT/S        LAB_8c0c266a
+          MOV         R12,R13
+          MOV.L       LP_8c0c2694,R13
+          BRA         LAB_8c0c2686
+          NOP
+LAB_8c0c266a:
+          MOV.L       LP_8c0c2698,R3
+          CMP/GE      R3,R14
+          BT          LAB_8c0c2686
+          MOV.L       LP_8c0c269c,R5
+          MOV         #1,R7
+          MOV.L       R12,@-R15
+          MOV         #4,R6
+          MOV.L       LP_8c0c26a0,R1
+          ADD         R14,R5
+          MOV.L       R12,@-R15
+          MOV         R15,R4
+          JSR         @R1
+          ADD         #8,R4
+          ADD         #8,R15
+LAB_8c0c2686:
+          MOV         R13,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+LP_8c0c2694:
+          .DATA.L     H'0F010101
+LP_8c0c2698:
+          .DATA.L     H'00200000
+LP_8c0c269c:
+          .DATA.L     H'A0800000
+LP_8c0c26a0:
+          .DATA.L     _syG2Write
+          .END

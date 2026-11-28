@@ -1,0 +1,16 @@
+; 026fe4_globals: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _init_bupGameName_8c04410c
+          .EXPORT     _var_8c1d8d60
+          .EXPORT     _var_8c1d8d8c
+          .SECTION    D, DATA, ALIGN=4
+_init_bupGameName_8c04410c:
+          .DATA.L     H'490E0529
+          .DATA.L     H'0D1A3105
+          .DATA.L     H'28002A03
+          .DATA.L     H'00002009
+          .SECTION    B, DATA, ALIGN=4
+_var_8c1d8d60:
+          .RES.B      44
+_var_8c1d8d8c:
+          .RES.B      12
+          .END

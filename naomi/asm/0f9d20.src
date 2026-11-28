@@ -1,0 +1,103 @@
+; 0f9d20: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _FUN_8c0c1fbc
+          .IMPORT     _sdMemBlkCpuTransfer
+          .IMPORT     _sdMemBlkExecuteCallback
+          .IMPORT     _sdMemBlkQueueGetPushNum
+          .IMPORT     _sdMemBlkQueuePop
+          .IMPORT     _sdgWrkPtr
+          .EXPORT     _sdMemBlkEndTransferHandller
+          .SECTION    PSG, CODE, ALIGN=4
+_sdMemBlkEndTransferHandller:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-16,R15
+          STC         sr,R0
+          MOV.W       LP_8c0f9db4,R3
+          SHLR2       R0
+          SHLR2       R0
+          AND         #15,R0
+          MOV.L       R0,@(12,R15)
+          STC         sr,R0
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MOV.L       @(4,R4),R0
+          CMP/EQ      #1,R0
+          BT          LAB_8c0f9d9a
+          MOV.L       LP_8c0f9db8,R3
+          MOV         #1,R2
+          JSR         @R3
+          MOV.L       R2,@(4,R4)
+          MOV.L       LP_8c0f9dbc,R14
+          MOV         #100,R0
+          MOV         #0,R3
+          MOV         R15,R4
+          MOV.L       @R14,R2
+          MOV.L       R3,@(R0,R2)
+          MOV         #92,R0
+          MOV.L       @R14,R2
+          MOV.L       @(R0,R2),R3
+          ADD         #1,R3
+          MOV.L       R3,@(R0,R2)
+          MOV.L       LP_8c0f9dc0,R2
+          JSR         @R2
+          ADD         #8,R4
+          MOV.L       @(8,R15),R3
+          CMP/PL      R3
+          BF          LAB_8c0f9d9a
+          MOV.L       LP_8c0f9dc4,R3
+          MOV         R15,R5
+          ADD         #4,R5
+          JSR         @R3
+          MOV         R15,R4
+          MOV.L       @R14,R0
+          MOV         #124,R1
+          MOV.L       @(R0,R1),R0
+          CMP/EQ      #0,R0
+          BT          LAB_8c0f9d86
+          CMP/EQ      #1,R0
+          BT          LAB_8c0f9d92
+          BRA         LAB_8c0f9d9a
+          NOP
+LAB_8c0f9d86:
+          MOV.L       LP_8c0f9dc8,R3
+          MOV.L       @(4,R15),R5
+          JSR         @R3
+          MOV.L       @R15,R4
+          BRA         LAB_8c0f9d9a
+          NOP
+LAB_8c0f9d92:
+          MOV.L       LP_8c0f9dcc,R3
+          MOV.L       @(4,R15),R5
+          JSR         @R3
+          MOV.L       @R15,R4
+LAB_8c0f9d9a:
+          MOV.L       @(12,R15),R0
+          STC         sr,R3
+          MOV.W       LP_8c0f9db4,R2
+          AND         #15,R0
+          SHLL2       R0
+          AND         R2,R3
+          SHLL2       R0
+          OR          R3,R0
+          LDC         R0,sr
+          ADD         #16,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LP_8c0f9db4:
+          .DATA.W     H'FF0F
+          .DATA.W     H'0000
+LP_8c0f9db8:
+          .DATA.L     _sdMemBlkExecuteCallback
+LP_8c0f9dbc:
+          .DATA.L     _sdgWrkPtr
+LP_8c0f9dc0:
+          .DATA.L     _sdMemBlkQueueGetPushNum
+LP_8c0f9dc4:
+          .DATA.L     _sdMemBlkQueuePop
+LP_8c0f9dc8:
+          .DATA.L     _sdMemBlkCpuTransfer
+LP_8c0f9dcc:
+          .DATA.L     _FUN_8c0c1fbc
+          .END

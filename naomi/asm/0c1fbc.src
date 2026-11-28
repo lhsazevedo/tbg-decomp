@@ -1,0 +1,159 @@
+; 0c1fbc: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _init_8c1195a8
+          .IMPORT     _sdMemBlkCheck
+          .IMPORT     _sdMemBlkEndTransferHandller
+          .IMPORT     _sdSysErrTrap
+          .IMPORT     _sdgG2LibResult
+          .IMPORT     _sdgWrkPtr
+          .IMPORT     _syG2DmaSetPrm
+          .IMPORT     _syG2DmaTrigger
+          .EXPORT     _FUN_8c0c1fbc
+          .EXPORT     _FUN_8c0c2098
+          .SECTION    PSG, CODE, ALIGN=4
+_FUN_8c0c1fbc:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          MOV.L       R9,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          STC         sr,R0
+          MOV.W       LP_8c0c20a2,R3
+          MOV         R4,R10
+          MOV.L       R5,@R15
+          SHLR2       R0
+          SHLR2       R0
+          AND         #15,R0
+          MOV.L       R0,@(4,R15)
+          STC         sr,R0
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MOV.L       LP_8c0c20a4,R2
+          JSR         @R2
+          MOV         R10,R4
+          MOV         R0,R13
+          TST         R13,R13
+          BF          LAB_8c0c2066
+          MOV         R10,R14
+          MOV.L       @(32,R14),R0
+          TST         #31,R0
+          BT          LAB_8c0c1ffe
+          MOV.L       LP_8c0c20a8,R13
+          BRA         LAB_8c0c2066
+          NOP
+LAB_8c0c1ffe:
+          MOV.L       LP_8c0c20b4,R3
+          MOV         #1,R2
+          MOV         #0,R9
+          MOV.L       LP_8c0c20b8,R1
+          MOV.L       LP_8c0c20b0,R11
+          MOV         #96,R0
+          MOV.L       LP_8c0c20ac,R12
+          MOV.L       R9,@R12
+          MOV.L       R9,@(8,R14)
+          MOV.L       R14,@-R15
+          MOV.L       R3,@-R15
+          MOV.L       R2,@-R15
+          MOV.L       R2,@-R15
+          MOV.L       R9,@-R15
+          MOV.L       @(20,R15),R5
+          MOV.L       @R11,R4
+          ADD         R1,R5
+          MOV.L       LP_8c0c20bc,R1
+          MOV.L       @(32,R14),R7
+          MOV.L       @(28,R14),R6
+          JSR         @R1
+          MOV.L       @(R0,R4),R4
+          ADD         #20,R15
+          MOV         R0,R3
+          TST         R3,R3
+          BT/S        LAB_8c0c2038
+          MOV.L       R0,@R12
+          BSR         _FUN_8c0c2098
+          NOP
+LAB_8c0c2038:
+          MOV.L       @R11,R2
+          MOV         #100,R0
+          MOV         #0,R5
+          MOV.L       R10,@(R0,R2)
+          MOV         #88,R0
+          MOV.L       @R11,R3
+          MOV.L       @(R0,R3),R2
+          ADD         #1,R2
+          MOV.L       R2,@(R0,R3)
+          MOV         #96,R0
+          MOV.L       @R11,R4
+          MOV.L       LP_8c0c20c0,R3
+          JSR         @R3
+          MOV.L       @(R0,R4),R4
+          MOV         R0,R2
+          TST         R2,R2
+          BT/S        LAB_8c0c2060
+          MOV.L       R0,@R12
+          BSR         _FUN_8c0c2098
+          NOP
+LAB_8c0c2060:
+          MOV.L       @R11,R2
+          MOV         #100,R0
+          MOV.L       R10,@(R0,R2)
+LAB_8c0c2066:
+          TST         R13,R13
+          BT          LAB_8c0c2072
+          MOV.L       LP_8c0c20c8,R2
+          MOV.L       LP_8c0c20c4,R4
+          JSR         @R2
+          MOV         R13,R5
+LAB_8c0c2072:
+          MOV.L       @(4,R15),R0
+          STC         sr,R3
+          MOV.W       LP_8c0c20a2,R2
+          AND         #15,R0
+          SHLL2       R0
+          AND         R2,R3
+          SHLL2       R0
+          OR          R3,R0
+          LDC         R0,sr
+          MOV         R13,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_FUN_8c0c2098:
+          MOV.L       LP_8c0c20cc,R4
+          MOV.L       @R4,R3
+          ADD         #1,R3
+          RTS
+          MOV.L       R3,@R4
+LP_8c0c20a2:
+          .DATA.W     H'FF0F
+LP_8c0c20a4:
+          .DATA.L     _sdMemBlkCheck
+LP_8c0c20a8:
+          .DATA.L     H'03000002
+LP_8c0c20ac:
+          .DATA.L     _sdgG2LibResult
+LP_8c0c20b0:
+          .DATA.L     _sdgWrkPtr
+LP_8c0c20b4:
+          .DATA.L     _sdMemBlkEndTransferHandller
+LP_8c0c20b8:
+          .DATA.L     H'A0800000
+LP_8c0c20bc:
+          .DATA.L     _syG2DmaSetPrm
+LP_8c0c20c0:
+          .DATA.L     _syG2DmaTrigger
+LP_8c0c20c4:
+          .DATA.L     _FUN_8c0c1fbc
+LP_8c0c20c8:
+          .DATA.L     _sdSysErrTrap
+LP_8c0c20cc:
+          .DATA.L     _init_8c1195a8
+          .END

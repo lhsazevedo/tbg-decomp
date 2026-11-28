@@ -1,0 +1,13 @@
+; 0ede50: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _FUN_8c0ede50
+          .SECTION    PSG, CODE, ALIGN=4
+_FUN_8c0ede50:
+          .DATA.W     H'0000
+          .DATA.W     H'0000
+          .DATA.W     H'0000
+          .DATA.W     H'0000
+          .DATA.W     H'0000
+          .DATA.W     H'0000
+          .DATA.W     H'0000
+          .DATA.W     H'0000
+          .END

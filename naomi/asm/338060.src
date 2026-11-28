@@ -1,0 +1,39 @@
+; 338060: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _sdgG2LibResult
+          .EXPORT     _sygChainIsrPool
+          .EXPORT     _sygChainKeyTbl
+          .EXPORT     _sygSqMmuTAFIFO_POLYEntry
+          .EXPORT     _sygSqMmuTAFIFO_YUVEntry
+          .EXPORT     _sygSqMmuWorkRAMEntry
+          .EXPORT     _var_8c3392b8
+          .EXPORT     _var_8c3392c0
+          .EXPORT     _var_8c3393dc
+          .EXPORT     _var_8c3393e0
+          .EXPORT     _var_8c3393e4
+          .EXPORT     _var_8c3393e8
+          .SECTION    BSG, DATA, ALIGN=4
+_sdgG2LibResult:
+          .RES.B      24
+_sygChainIsrPool:
+          .RES.B      4096
+_sygChainKeyTbl:
+          .RES.B      576
+_var_8c3392b8:
+          .RES.B      8
+_var_8c3392c0:
+          .RES.B      184
+_sygSqMmuWorkRAMEntry:
+          .RES.B      64
+_sygSqMmuTAFIFO_POLYEntry:
+          .RES.B      32
+_sygSqMmuTAFIFO_YUVEntry:
+          .RES.B      4
+_var_8c3393dc:
+          .RES.B      4
+_var_8c3393e0:
+          .RES.B      4
+_var_8c3393e4:
+          .RES.B      4
+_var_8c3393e8:
+          .RES.B      4
+          .END

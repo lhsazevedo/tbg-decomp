@@ -1,0 +1,294 @@
+; 10d1d0: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _const_8c10d1d4
+          .EXPORT     _const_8c10d1dc
+          .EXPORT     _const_8c10d1e8
+          .EXPORT     _const_8c10d1f4
+          .EXPORT     _const_8c10d200
+          .EXPORT     _const_8c10d210
+          .EXPORT     _const_8c10d220
+          .EXPORT     _const_8c10d230
+          .EXPORT     _const_8c10d23c
+          .EXPORT     _const_8c10d248
+          .EXPORT     _const_8c10d258
+          .EXPORT     _const_8c10d268
+          .EXPORT     _const_8c10d278
+          .EXPORT     _const_8c10d288
+          .EXPORT     _const_8c10d2b8
+          .EXPORT     _const_8c10d2c0
+          .EXPORT     _const_8c10d2cc
+          .EXPORT     _const_8c10d2d8
+          .EXPORT     _const_8c10d2e4
+          .EXPORT     _const_8c10d2ec
+          .EXPORT     _const_8c10d304
+          .EXPORT     _const_8c10d30c
+          .EXPORT     _const_8c10d32c
+          .EXPORT     _const_8c10d330
+          .EXPORT     _const_8c10d350
+          .EXPORT     _const_8c10d36c
+          .EXPORT     _const_8c10d388
+          .EXPORT     _const_8c10d3b4
+          .EXPORT     _const_8c10d3e0
+          .EXPORT     _const_8c10d438
+          .EXPORT     _const_8c10d464
+          .EXPORT     _const_8c10d490
+          .EXPORT     _const_8c10d4bc
+          .EXPORT     _const_8c10d4e8
+          .EXPORT     _const_8c10d514
+          .SECTION    CSG, DATA, ALIGN=4
+LCSG_8c10d1d0:
+          .DATA.L     _const_8c10d288
+_const_8c10d1d4:
+          .DATA.L     H'444E4552
+          .DATA.L     H'00005245
+_const_8c10d1dc:
+          .DATA.L     H'4E595356
+          .DATA.L     H'756F4343
+          .DATA.L     H'0000746E
+_const_8c10d1e8:
+          .DATA.L     H'69676552
+          .DATA.L     H'69536E6F
+          .DATA.L     H'0000657A
+_const_8c10d1f4:
+          .DATA.L     H'4C6A624F
+          .DATA.L     H'53747369
+          .DATA.L     H'00657A69
+_const_8c10d200:
+          .DATA.L     H'50505349
+          .DATA.L     H'6D617261
+          .DATA.L     H'657A6953
+          .DATA.L     H'00000000
+_const_8c10d210:
+          .DATA.L     H'50505354
+          .DATA.L     H'6D617261
+          .DATA.L     H'657A6953
+          .DATA.L     H'00000000
+_const_8c10d220:
+          .DATA.L     H'74726556
+          .DATA.L     H'75427865
+          .DATA.L     H'72656666
+          .DATA.L     H'00000000
+_const_8c10d230:
+          .DATA.L     H'66667542
+          .DATA.L     H'61427265
+          .DATA.L     H'00006573
+_const_8c10d23c:
+          .DATA.L     H'66667542
+          .DATA.L     H'69537265
+          .DATA.L     H'0000657A
+_const_8c10d248:
+          .DATA.L     H'6C6F6F50
+          .DATA.L     H'54676E69
+          .DATA.L     H'61745341
+          .DATA.L     H'00737574
+_const_8c10d258:
+          .DATA.L     H'646E6552
+          .DATA.L     H'69547265
+          .DATA.L     H'754F656D
+          .DATA.L     H'00000074
+_const_8c10d268:
+          .DATA.L     H'74726556
+          .DATA.L     H'69547865
+          .DATA.L     H'754F656D
+          .DATA.L     H'00000074
+_const_8c10d278:
+          .DATA.L     H'4E595356
+          .DATA.L     H'6D695443
+          .DATA.L     H'74754F65
+          .DATA.L     H'00000000
+_const_8c10d288:
+          .DATA.L     H'314D4B0A
+          .DATA.L     H'6D6F614E
+          .DATA.L     H'65562069
+          .DATA.L     H'2E312072
+          .DATA.L     H'42203333
+          .DATA.L     H'646C6975
+          .DATA.L     H'766F4E3A
+          .DATA.L     H'20353120
+          .DATA.L     H'39393931
+          .DATA.L     H'3A303220
+          .DATA.L     H'343A3132
+          .DATA.L     H'00000A38
+_const_8c10d2b8:
+          .DATA.L     H'554D414B
+          .DATA.L     H'00000049
+_const_8c10d2c0:
+          .DATA.L     H'65646956
+          .DATA.L     H'646F4D6F
+          .DATA.L     H'00000065
+_const_8c10d2cc:
+          .DATA.L     H'70736944
+          .DATA.L     H'4D79616C
+          .DATA.L     H'0065646F
+_const_8c10d2d8:
+          .DATA.L     H'69746E41
+          .DATA.L     H'61696C41
+          .DATA.L     H'00000073
+_const_8c10d2e4:
+          .DATA.L     H'68746944
+          .DATA.L     H'00007265
+_const_8c10d2ec:
+          .DATA.L     H'00000010
+          .DATA.L     H'00000010
+          .DATA.L     H'00000010
+          .DATA.L     H'00000010
+          .DATA.L     H'00000018
+          .DATA.L     H'00000020
+_const_8c10d304:
+          .DATA.L     H'00000000
+          .DATA.L     H'40000000
+_const_8c10d30c:
+          .DATA.L     H'80000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00800400
+          .DATA.L     H'00000000
+          .DATA.L     H'FFFFFFFF
+          .DATA.L     H'FFFFFFFF
+          .DATA.L     H'FFFFFFFF
+          .DATA.L     H'FFFFFFFF
+_const_8c10d32c:
+          .DATA.L     H'00000000
+_const_8c10d330:
+          .DATA.L     H'80000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00800400
+          .DATA.L     H'00000000
+          .DATA.L     H'FFFFFFFF
+          .DATA.L     H'FFFFFFFF
+          .DATA.L     H'FFFFFFFF
+          .DATA.L     H'FFFFFFFF
+_const_8c10d350:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000080
+          .DATA.L     H'00000080
+          .DATA.L     H'00000100
+          .DATA.L     H'00000400
+_const_8c10d36c:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000080
+          .DATA.L     H'00000080
+          .DATA.L     H'00000200
+          .DATA.L     H'00000800
+_const_8c10d388:
+          .DATA.L     H'00000006
+          .DATA.L     H'00000008
+          .DATA.L     H'00000010
+          .DATA.L     H'00000030
+          .DATA.L     H'000000B0
+          .DATA.L     H'000002B0
+          .DATA.L     H'00000AB0
+          .DATA.L     H'00002AB0
+          .DATA.L     H'0000AAB0
+          .DATA.L     H'0002AAB0
+          .DATA.L     H'000AAAB0
+_const_8c10d3b4:
+          .DATA.L     H'00000002
+          .DATA.L     H'00000008
+          .DATA.L     H'00000020
+          .DATA.L     H'00000080
+          .DATA.L     H'00000200
+          .DATA.L     H'00000800
+          .DATA.L     H'00002000
+          .DATA.L     H'00008000
+          .DATA.L     H'00020000
+          .DATA.L     H'00080000
+          .DATA.L     H'00200000
+_const_8c10d3e0:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'000000AC
+          .DATA.L     H'000002AC
+          .DATA.L     H'00000AAC
+          .DATA.L     H'00002AAC
+          .DATA.L     H'0000AAAC
+          .DATA.L     H'0002AAAC
+          .DATA.L     H'000AAAAC
+          .DATA.L     H'002AAAAC
+          .DATA.L     H'00000000
+          .DATA.L     H'00000001
+          .DATA.L     H'00000000
+          .DATA.L     H'00000001
+          .DATA.L     H'00000000
+          .DATA.L     H'00000001
+          .DATA.L     H'00000000
+          .DATA.L     H'00000001
+          .DATA.L     H'00000000
+          .DATA.L     H'00000001
+          .DATA.L     H'00000000
+_const_8c10d438:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000001
+          .DATA.L     H'00000004
+          .DATA.L     H'00000010
+          .DATA.L     H'00000040
+          .DATA.L     H'00000100
+          .DATA.L     H'00000400
+          .DATA.L     H'00001000
+          .DATA.L     H'00004000
+          .DATA.L     H'00010000
+          .DATA.L     H'00040000
+_const_8c10d464:
+          .DATA.L     H'00000001
+          .DATA.L     H'00000002
+          .DATA.L     H'00000006
+          .DATA.L     H'00000016
+          .DATA.L     H'00000056
+          .DATA.L     H'00000156
+          .DATA.L     H'00000556
+          .DATA.L     H'00001556
+          .DATA.L     H'00005556
+          .DATA.L     H'00015556
+          .DATA.L     H'00055556
+_const_8c10d490:
+          .DATA.L     H'00000003
+          .DATA.L     H'00000004
+          .DATA.L     H'00000008
+          .DATA.L     H'00000018
+          .DATA.L     H'00000058
+          .DATA.L     H'00000158
+          .DATA.L     H'00000558
+          .DATA.L     H'00001558
+          .DATA.L     H'00005558
+          .DATA.L     H'00015558
+          .DATA.L     H'00055558
+_const_8c10d4bc:
+          .DATA.L     H'00000001
+          .DATA.L     H'00000004
+          .DATA.L     H'00000010
+          .DATA.L     H'00000040
+          .DATA.L     H'00000100
+          .DATA.L     H'00000400
+          .DATA.L     H'00001000
+          .DATA.L     H'00004000
+          .DATA.L     H'00010000
+          .DATA.L     H'00040000
+          .DATA.L     H'00100000
+_const_8c10d4e8:
+          .DATA.L     H'00000001
+          .DATA.L     H'00000002
+          .DATA.L     H'00000004
+          .DATA.L     H'0000000C
+          .DATA.L     H'0000002C
+          .DATA.L     H'000000AC
+          .DATA.L     H'000002AC
+          .DATA.L     H'00000AAC
+          .DATA.L     H'00002AAC
+          .DATA.L     H'0000AAAC
+          .DATA.L     H'0002AAAC
+_const_8c10d514:
+          .DATA.L     H'00000001
+          .DATA.L     H'00000002
+          .DATA.L     H'00000008
+          .DATA.L     H'00000020
+          .DATA.L     H'00000080
+          .DATA.L     H'00000200
+          .DATA.L     H'00000800
+          .DATA.L     H'00002000
+          .DATA.L     H'00008000
+          .DATA.L     H'00020000
+          .DATA.L     H'00080000
+          .END

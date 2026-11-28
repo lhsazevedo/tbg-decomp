@@ -1,0 +1,15 @@
+; 37bffc: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _var_8c37bffc
+          .EXPORT     _var_8c37c000
+          .EXPORT     _var_8c37c002
+          .EXPORT     _var_8c37c003
+          .SECTION    BSG, DATA, ALIGN=4
+_var_8c37bffc:
+          .RES.B      4
+_var_8c37c000:
+          .RES.B      2
+_var_8c37c002:
+          .RES.B      1
+_var_8c37c003:
+          .RES.B      13
+          .END

@@ -1,0 +1,7 @@
+; 113550: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _const_8c10d120
+          .SECTION    DSG, DATA, ALIGN=4
+LDSG_8c113550:
+          .DATA.L     H'00800000
+          .DATA.L     _const_8c10d120
+          .END

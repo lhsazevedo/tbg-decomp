@@ -1,0 +1,30 @@
+; 34464c: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _sdgGlobalWrk
+          .EXPORT     _sdgHostCmd2ndBuf
+          .EXPORT     _sdgHostCmdPrimBuf
+          .EXPORT     _sdgMemBlk
+          .EXPORT     _sdgMemBlkQueue
+          .EXPORT     _sdgModuleRef
+          .EXPORT     _sdgPstmPortExtRef
+          .EXPORT     _sygG2DmaSuspendAll
+          .EXPORT     _sygG2WrkImg
+          .SECTION    BSG, DATA, ALIGN=4
+_sdgModuleRef:
+          .RES.B      10080
+_sdgPstmPortExtRef:
+          .RES.B      10752
+_sdgGlobalWrk:
+          .RES.B      1116
+_sdgMemBlk:
+          .RES.B      4096
+_sdgMemBlkQueue:
+          .RES.B      512
+_sdgHostCmdPrimBuf:
+          .RES.B      544
+_sdgHostCmd2ndBuf:
+          .RES.B      16384
+_sygG2WrkImg:
+          .RES.B      308
+_sygG2DmaSuspendAll:
+          .RES.B      4
+          .END

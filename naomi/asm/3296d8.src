@@ -1,0 +1,51 @@
+; 3296d8: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .EXPORT     _var_8c3296d8
+          .EXPORT     _var_8c3296dc
+          .EXPORT     _var_8c3296e0
+          .EXPORT     _var_8c3296e4
+          .EXPORT     _var_8c329bc4
+          .EXPORT     _var_8c329c24
+          .EXPORT     _var_8c329c28
+          .EXPORT     _var_8c329c29
+          .EXPORT     _var_8c329c2a
+          .EXPORT     _var_8c329c42
+          .EXPORT     _var_8c329c5c
+          .EXPORT     _var_8c329c60
+          .EXPORT     _var_8c329c80
+          .EXPORT     _var_8c329c84
+          .EXPORT     _var_8c329c88
+          .EXPORT     _var_8c329c8c
+          .SECTION    BSG, DATA, ALIGN=4
+_var_8c3296d8:
+          .RES.B      4
+_var_8c3296dc:
+          .RES.B      4
+_var_8c3296e0:
+          .RES.B      4
+_var_8c3296e4:
+          .RES.B      1248
+_var_8c329bc4:
+          .RES.B      96
+_var_8c329c24:
+          .RES.B      4
+_var_8c329c28:
+          .RES.B      1
+_var_8c329c29:
+          .RES.B      1
+_var_8c329c2a:
+          .RES.B      24
+_var_8c329c42:
+          .RES.B      26
+_var_8c329c5c:
+          .RES.B      4
+_var_8c329c60:
+          .RES.B      32
+_var_8c329c80:
+          .RES.B      4
+_var_8c329c84:
+          .RES.B      4
+_var_8c329c88:
+          .RES.B      4
+_var_8c329c8c:
+          .RES.B      4
+          .END

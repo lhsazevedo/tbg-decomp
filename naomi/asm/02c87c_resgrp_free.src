@@ -1,0 +1,38 @@
+; 02c87c_resgrp_free: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _CourseMenuFreeResourceGroup_8c0185c4
+          .IMPORT     _FUN_8c04252a
+          .IMPORT     _var_8c1d90b4
+          .IMPORT     _var_8c242c64
+          .IMPORT     _var_resourceGroup_8c2263a8
+          .EXPORT     _FUN_8c02c87c
+          .SECTION    P, CODE, ALIGN=4
+_FUN_8c02c87c:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c02c8a4,R3
+          MOV.L       LP_8c02c8a0,R4
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c02c8a4,R2
+          MOV.L       LP_8c02c8a8,R4
+          JSR         @R2
+          NOP
+          MOV.L       LP_8c02c8ac,R3
+          JSR         @R3
+          NOP
+          LDS.L       @R15+,PR
+          MOV.L       LP_8c02c8b0,R3
+          MOV         #-1,R2
+          RTS
+          MOV.L       R2,@R3
+          .DATA.W     H'0000
+LP_8c02c8a0:
+          .DATA.L     _var_8c1d90b4
+LP_8c02c8a4:
+          .DATA.L     _CourseMenuFreeResourceGroup_8c0185c4
+LP_8c02c8a8:
+          .DATA.L     _var_resourceGroup_8c2263a8
+LP_8c02c8ac:
+          .DATA.L     _FUN_8c04252a
+LP_8c02c8b0:
+          .DATA.L     _var_8c242c64
+          .END

@@ -1,0 +1,83 @@
+; 09f230: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+          .IMPORT     _sdMemBlkCheck
+          .IMPORT     _sdMemBlkServer
+          .IMPORT     _sdSysErrTrap
+          .EXPORT     _sdMemBlkGetStat
+          .SECTION    PSG, CODE, ALIGN=4
+_sdMemBlkGetStat:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          STC         sr,R0
+          MOV.W       LP_8c09f2a6,R3
+          MOV.L       R4,@(4,R15)
+          SHLR2       R0
+          MOV.L       R5,@R15
+          SHLR2       R0
+          AND         #15,R0
+          MOV         R0,R13
+          STC         sr,R0
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MOV         R13,R0
+          CMP/EQ      #15,R0
+          BF          LAB_8c09f25c
+          MOV.L       LP_8c09f2a8,R3
+          JSR         @R3
+          NOP
+LAB_8c09f25c:
+          MOV.L       LP_8c09f2ac,R3
+          JSR         @R3
+          MOV.L       @(4,R15),R4
+          MOV         R0,R14
+          TST         R14,R14
+          BF          LAB_8c09f27c
+          MOV.L       @R15,R2
+          TST         R2,R2
+          BF          LAB_8c09f274
+          MOV.L       LP_8c09f2b0,R14
+          BRA         LAB_8c09f27c
+          NOP
+LAB_8c09f274:
+          MOV.L       @(4,R15),R3
+          MOV.L       @R15,R2
+          MOV.L       @(4,R3),R1
+          MOV.L       R1,@R2
+LAB_8c09f27c:
+          STC         sr,R3
+          MOV         R13,R0
+          MOV.W       LP_8c09f2a6,R2
+          AND         #15,R0
+          SHLL2       R0
+          AND         R2,R3
+          SHLL2       R0
+          OR          R3,R0
+          LDC         R0,sr
+          TST         R14,R14
+          BT          LAB_8c09f29a
+          MOV.L       LP_8c09f2b8,R3
+          MOV.L       LP_8c09f2b4,R4
+          JSR         @R3
+          MOV         R14,R5
+LAB_8c09f29a:
+          MOV         R14,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+LP_8c09f2a6:
+          .DATA.W     H'FF0F
+LP_8c09f2a8:
+          .DATA.L     _sdMemBlkServer
+LP_8c09f2ac:
+          .DATA.L     _sdMemBlkCheck
+LP_8c09f2b0:
+          .DATA.L     H'07000203
+LP_8c09f2b4:
+          .DATA.L     _sdMemBlkGetStat
+LP_8c09f2b8:
+          .DATA.L     _sdSysErrTrap
+          .END
