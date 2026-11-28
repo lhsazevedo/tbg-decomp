@@ -214,6 +214,23 @@ Each one says what was done and how to undo it.
     of 209 instructions align): renamed in `naomi/asm`, `hud`'s C, archive and
     NAOMI tests; `route.h`'s declaration is gone. Undo: rename back.
 
+## Decided (2026-11-28)
+
+- **One object, two sources:** merge the DC pairs (`route` + `unused_load`,
+  `drive_msg` + `grading`) instead of a NAOMI wrapper. NAOMI's cross-boundary
+  `bsr`s make each one file there; on DC nothing contradicts it
+  (`delinker_boundaries.md` already had `drive_msg` + `grading` as a suspect,
+  and `unused_load` only takes `route`'s task's address). The merge must keep
+  all three matching builds; if one breaks, it's disproved and the wrapper
+  comes back.
+- **`naomi/src/`** holds NAOMI-only C: `title`'s rewrite, `023be8` and the
+  other NAOMI-only units.
+- **`stop`:** duplicate `StopSetup` under a NAOMI flag for now. Later: look
+  again for one shared source, or for a compiler change between the DC and
+  NAOMI builds (which would mean adapting the tools).
+- **`game`:** keep searching for `GameInit`'s dead `mov r12,r2`, probably with
+  better tooling. Deferred, since everything else matches.
+
 ## Open (yours)
 
 - **`route` blocked: NAOMI built `route` and `unused_load` as one object**, the
