@@ -27,7 +27,7 @@
           .IMPORT     _var_8c1d7cc0
           .IMPORT     _var_8c1d8608
           .IMPORT     _var_8c1d8658
-          .IMPORT     _var_8c24471c
+          .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_mirrorSimpleLightDir_8c2264e4
           .IMPORT     _var_runState_8c2285c4
@@ -1307,7 +1307,7 @@ LP_8c0419c0:
 LP_8c0419c2:
           .DATA.W     H'0304
 LP_8c0419c4:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c0419c8:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c0419cc:

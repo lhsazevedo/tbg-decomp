@@ -20,7 +20,7 @@
           .IMPORT     _njSetScreen
           .IMPORT     _njSetTexture
           .IMPORT     _var_tasks_8c1ba3c8
-          .IMPORT     _var_8c1d8200
+          .IMPORT     _var_cabinCamera_8c1bb984
           .IMPORT     _var_8c1d84b4
           .IMPORT     _var_8c1d8c94
           .IMPORT     _var_8c242d78
@@ -528,7 +528,7 @@ LP_8c039390:
 LP_8c039394:
           .DATA.L     _init_8c0636b4
 LP_8c039398:
-          .DATA.L     _var_8c1d8200
+          .DATA.L     _var_cabinCamera_8c1bb984
 LP_8c03939c:
           .DATA.L     _init_8c063678
 LP_8c0393a0:

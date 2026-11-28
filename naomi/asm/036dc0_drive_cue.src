@@ -12,7 +12,7 @@
           .IMPORT     _var_8c1d84c8
           .IMPORT     _var_8c242d74
           .IMPORT     _var_8c242d78
-          .IMPORT     _var_8c24471c
+          .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_8c244fa8
           .IMPORT     _var_8c2450e4
           .IMPORT     _var_8c2450e8
@@ -413,7 +413,7 @@ LP_8c037064:
 LP_8c037068:
           .DATA.L     _var_8c244fa8
 LP_8c03706c:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c037070:
           .DATA.L     _FUN_8c0232fa
 LP_8c037074:

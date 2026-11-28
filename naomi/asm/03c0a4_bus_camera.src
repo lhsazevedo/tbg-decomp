@@ -50,7 +50,7 @@
           .EXPORT     _FUN_8c03c5d0
           .EXPORT     _FUN_8c03cb6a
           .EXPORT     _var_8c244710
-          .EXPORT     _var_8c24471c
+          .EXPORT     _var_cameraMode_8c227d9c
           .EXPORT     _var_8c244720
           .EXPORT     _var_8c244724
           .EXPORT     _var_8c244728
@@ -59,7 +59,7 @@
           .EXPORT     _var_8c244734
           .EXPORT     _var_8c244744
           .EXPORT     _var_8c244750
-          .EXPORT     _var_8c244754
+          .EXPORT     _var_demoShotId_8c227dd4
           .EXPORT     _var_8c244758
           .EXPORT     _var_8c24475c
           .EXPORT     _var_8c244760
@@ -202,7 +202,7 @@ LP_8c03c190:
           .DATA.W     H'03C0
           .DATA.W     H'0000
 LP_8c03c194:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03c198:
           .DATA.L     _var_8c244720
 LP_8c03c19c:
@@ -682,7 +682,7 @@ LP_8c03c508:
 LP_8c03c50c:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c03c510:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LAB_8c03c514:
           MOV.W       LP_8c03c5bc,R0
           MOV.L       @R6,R3
@@ -792,7 +792,7 @@ LP_8c03c5c6:
 LP_8c03c5c8:
           .DATA.L     _var_8c244760
 LP_8c03c5cc:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 _FUN_8c03c5d0:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -926,7 +926,7 @@ LP_8c03c6b8:
 LP_8c03c6bc:
           .DATA.L     _var_8c24472c
 LP_8c03c6c0:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03c6c4:
           .DATA.L     _var_8c244770
 LP_8c03c6c8:
@@ -1155,7 +1155,7 @@ LP_8c03c854:
 LP_8c03c858:
           .DATA.L     _var_8c1d8150
 LP_8c03c85c:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03c860:
           .DATA.L     _var_camera_8c1bb904
 LP_8c03c864:
@@ -1924,7 +1924,7 @@ LP_8c03cdd0:
           .SECTION    B, DATA, ALIGN=4
 _var_8c244710:
           .RES.B      12
-_var_8c24471c:
+_var_cameraMode_8c227d9c:
           .RES.B      4
 _var_8c244720:
           .RES.B      4
@@ -1944,7 +1944,7 @@ _var_8c244744:
           .RES.B      12
 _var_8c244750:
           .RES.B      4
-_var_8c244754:
+_var_demoShotId_8c227dd4:
           .RES.B      4
 _var_8c244758:
           .RES.B      4

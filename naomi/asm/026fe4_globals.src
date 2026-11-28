@@ -76,7 +76,7 @@
           .EXPORT     _var_8c1d8168
           .EXPORT     _var_8c1d816c
           .EXPORT     _var_8c1d8170
-          .EXPORT     _var_8c1d8200
+          .EXPORT     _var_cabinCamera_8c1bb984
           .EXPORT     _var_8c1d82d0
           .EXPORT     _var_8c1d84a8
           .EXPORT     _var_8c1d84b4
@@ -244,7 +244,7 @@ _var_camera_8c1bb904:
           .RES.B      64
 _var_mirrorCamera_8c1bb944:
           .RES.B      64
-_var_8c1d8200:
+_var_cabinCamera_8c1bb984:
           .RES.B      76
 _var_busState_8c1bb9d0:
           .RES.B      132

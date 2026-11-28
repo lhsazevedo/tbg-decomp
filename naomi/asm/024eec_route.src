@@ -41,7 +41,7 @@
           .IMPORT     _FUN_8c039134
           .IMPORT     _FUN_8c0394e4
           .IMPORT     _FUN_8c03a26c
-          .IMPORT     _FUN_8c03d058
+          .IMPORT     _CinematicStartTour_8c025af4
           .IMPORT     _FUN_8c0410b8
           .IMPORT     _FUN_8c041ca4
           .IMPORT     _FUN_8c043cba
@@ -631,7 +631,7 @@
           .IMPORT     _gdFsGetStat
           .IMPORT     _init_8c058400
           .IMPORT     _init_8c058404
-          .IMPORT     _init_8c064140
+          .IMPORT     _init_demoFirstShot_8c0460b0
           .IMPORT     _init_lineNodesOme_8c04df38
           .IMPORT     _init_lineNodesShinjuku_8c04ce10
           .IMPORT     _init_lineNodesWangan_8c04e988
@@ -668,7 +668,7 @@
           .IMPORT     _var_8c242edc
           .IMPORT     _var_8c244720
           .IMPORT     _var_8c244728
-          .IMPORT     _var_8c244754
+          .IMPORT     _var_demoShotId_8c227dd4
           .IMPORT     _var_messageBoxActive_8c22847c
           .IMPORT     _var_8c2450dc
           .IMPORT     _var_8c2452d0
@@ -1666,7 +1666,7 @@ LP_8c0251f8:
 LP_8c0251fc:
           .DATA.L     _ReplayMenuDemoPlayTask_8c016bf4
 LP_8c025200:
-          .DATA.L     _FUN_8c03d058
+          .DATA.L     _CinematicStartTour_8c025af4
 LAB_8c025204:
           MOV.L       LP_8c025400,R1
           JSR         @R1
@@ -1999,9 +1999,9 @@ LP_8c025470:
 LP_8c025474:
           .DATA.L     _AsqGetRandomA_8c012166
 LP_8c025478:
-          .DATA.L     _var_8c244754
+          .DATA.L     _var_demoShotId_8c227dd4
 LP_8c02547c:
-          .DATA.L     _init_8c064140
+          .DATA.L     _init_demoFirstShot_8c0460b0
 LP_8c025480:
           .DATA.L     _FileSelectResetNewGame_8c01895e
 LP_8c025484:

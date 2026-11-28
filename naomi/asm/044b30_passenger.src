@@ -39,7 +39,7 @@
           .IMPORT     _var_8c242edc
           .IMPORT     _var_sceneVisible_8c226560
           .IMPORT     _var_fadeRequest_8c226564
-          .IMPORT     _var_8c24471c
+          .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_8c244724
           .IMPORT     _var_messageBoxActive_8c22847c
           .IMPORT     _var_8c2450f0
@@ -952,7 +952,7 @@ LP_8c045170:
 LP_8c045174:
           .DATA.L     _njReleaseTexture
 LP_8c045178:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c04517c:
           .DATA.L     _var_8c244724
 LP_8c045180:

@@ -17,7 +17,7 @@
           .IMPORT     _FUN_8c02bcdc
           .IMPORT     _FUN_8c038f34
           .IMPORT     _FUN_8c0394e4
-          .IMPORT     _FUN_8c03d058
+          .IMPORT     _CinematicStartTour_8c025af4
           .IMPORT     _MessageBoxScrollWrapped_8c042554
           .IMPORT     _MessageBoxScrollStart_8c04255a
           .IMPORT     _MessageBoxScroll_8c042592
@@ -56,7 +56,7 @@
           .IMPORT     _var_8c1d8d60
           .IMPORT     _var_8c1d9128
           .IMPORT     _var_8c1d9188
-          .IMPORT     _var_8c24471c
+          .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_activePedPreset_8c22822c
           .IMPORT     _var_activeTrafficPreset_8c227e14
           .IMPORT     _var_currentCourse_8c1bb868
@@ -814,7 +814,7 @@ LAB_8c02850a:
 LP_8c028514:
           .DATA.L     _init_8c061fd4
 LP_8c028518:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c02851c:
           .DATA.L     _var_8c1d9094
 LP_8c028520:
@@ -1839,7 +1839,7 @@ LP_8c028ca8:
 LP_8c028cac:
           .DATA.L     _FUN_8c02426a
 LP_8c028cb0:
-          .DATA.L     _FUN_8c03d058
+          .DATA.L     _CinematicStartTour_8c025af4
 LAB_8c028cb4:
           MOV         #-1,R2
           MOV.W       LP_8c028cd8,R6

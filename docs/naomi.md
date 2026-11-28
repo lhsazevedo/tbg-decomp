@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 39 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 39 NAOMI-only |
+| Units | 78 game objects: 40 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 38 NAOMI-only |
 
 ## Building
 
@@ -132,7 +132,7 @@ estimates.
 | 8C03ADA4-8C03AEF8 | `02412c_bus_line` | src (C) | same |
 | 8C03AEF8-8C03C0A4 | `03aef8_bus_input` | naomi/asm (D B) | `024280_bus_input` |
 | 8C03C0A4-8C03CDD4 | `03c0a4_bus_camera` | naomi/asm (B) | `024b4c_bus_camera` |
-| 8C03CDD4-8C03D0FC | `03cdd4_cinematic` | naomi/asm (D B) | `025870_cinematic` |
+| 8C03CDD4-8C03D0FC | `025870_cinematic` | src (C, NAOMI flags) | same |
 | 8C03D0FC-8C03DC74 | `025b98_traffic_drive` | src (C) | same |
 | 8C03DC74-8C03EE18 | `03dc74_traffic` | naomi/asm (D B) | `026710_traffic` |
 | 8C03EE18-8C03F798 | `02786c_bus_draw` | src (C) | same |
@@ -167,7 +167,8 @@ Cuts the code settled, against the draft map: `unused_load`'s code is in
 `grading` are one unit (`bra` across 8C042B40). B: `sbinit`'s buffers start
 at 8C1A763C, so the bootstrap's `route` B ends there, and everything after them
 up to `026fe4_globals`' own (DC `globals`' B, and `025bb4`'s one item) is
-`026fe4_globals`'.
+`026fe4_globals`'. C: the bootstrap gave `cinematic`'s strings
+(8C0565B0-8C056718) to `hud`, whose own C is the 8 bytes before them.
 
 The scan only places objects with code, so data-only library members are
 invisible to it: `_rnext` (D) and `_errno` (B) had been folded into `049d8c`
@@ -257,6 +258,7 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 |---|---|---|
 | `SbInitSystem` | `NAOMI_CHANGE_WORK_RAM_32MB` | The heap runs to 0x8DFFFFFF (DC: 0x8D000000), NAOMI's 32 MB |
 | `MessageBoxScroll`, `MessageBoxScrollStart`, `MessageBoxScrollWrapped` | `NAOMI_CHANGE_SCROLLING_MESSAGE_BOX` | New: the current textbox scrolls sideways and wraps at the screen edge (`attract`'s ticker); one more B word, `var_scrollWrapped` |
+| `CinematicStartTour` | `NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE` | The caption textbox is 0x20 tall (one line; DC 0x40) |
 
 ## Rev A flags in NAOMI
 

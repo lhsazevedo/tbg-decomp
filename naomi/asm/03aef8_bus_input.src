@@ -21,7 +21,7 @@
           .IMPORT     _var_8c1d8150
           .IMPORT     _var_8c1d8530
           .IMPORT     _var_8c1d8540
-          .IMPORT     _var_8c24471c
+          .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_8c245010
           .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_midiHandles_8c0fcd28
@@ -342,7 +342,7 @@ LP_8c03b10c:
 LP_8c03b110:
           .DATA.L     _njSin
 LP_8c03b114:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03b118:
           .DATA.L     _var_8c245010
 LP_8c03b11c:
@@ -445,7 +445,7 @@ LP_8c03b1ca:
 LP_8c03b1cc:
           .DATA.L     H'3983126F
 LP_8c03b1d0:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03b1d4:
           .DATA.L     _FUN_8c04af84
 LP_8c03b1d8:
@@ -1497,7 +1497,7 @@ LP_8c03b91c:
 LP_8c03b920:
           .DATA.L     _njSin
 LP_8c03b924:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LAB_8c03b928:
           MOV         #37,R6
           MOV         #0,R7
@@ -1630,7 +1630,7 @@ LP_8c03ba0c:
 LP_8c03ba10:
           .DATA.L     H'3983126F
 LP_8c03ba14:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03ba18:
           .DATA.L     _FUN_8c04af84
 LP_8c03ba1c:

@@ -106,4 +106,9 @@
 #define NAOMI_CHANGE_SCROLLING_MESSAGE_BOX NAOMI_DEFAULT
 #endif
 
+/* CinematicStartTour: the caption textbox is one line (32 px) tall, not two. */
+#ifndef NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE
+#define NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

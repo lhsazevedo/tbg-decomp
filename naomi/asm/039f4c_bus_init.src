@@ -24,7 +24,7 @@
           .IMPORT     _var_8c242d78
           .IMPORT     _var_8c242de0
           .IMPORT     _var_8c24470c
-          .IMPORT     _var_8c24471c
+          .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_8c24472c
           .IMPORT     _var_8c244734
           .IMPORT     _var_activeAttrGrid_8c228b3c
@@ -459,7 +459,7 @@ LP_8c03a240:
 LP_8c03a244:
           .DATA.L     H'40C90FD8
 LP_8c03a248:
-          .DATA.L     _var_8c24471c
+          .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03a24c:
           .DATA.L     _var_playMode_8c1bb8d0
 LAB_8c03a250:
