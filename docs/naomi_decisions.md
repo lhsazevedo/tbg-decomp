@@ -109,6 +109,26 @@ Each one says what was done and how to undo it.
   that, and the DC build needs the `+ 1` form, so it would be a shape shim. Even
   then the constant 5 and `&RenderQueueDraw` tie (priori 5, profit -1) and the
   sort puts 5 first. Not committed; WIP in scratchpad `passenger_wip.patch`.
+- **`drive_msg` blocked: NAOMI built `drive_msg` and `grading` as one object.**
+  Its `DriveMsgDraw` `bsr`s and tail-calls (`bra`) NAOMI-only functions that sit
+  after `grading`'s first function, `adjustPoints`, so the two DC sources were
+  one translation unit (an `#include`, or merged). The content itself looks
+  flaggable (by `scripts/fdiff`-style alignment, raw `.DATA` left undecoded):
+  - same: `drawMsgGlyphRow`, `armCooldowns`, `GradeRunComplete`,
+    `enterDriveEnd`, `GradeOnFadePracticeEnd`; within a few instructions:
+    `knockBackPlayer`, `handleBump`, `gradeWallHit`, `gradeOffCourseSevere`,
+    `gradeOffCourse`, `gradeSignals`, `gradeLaneUse`, `onFadeStopEnded`,
+    `driveEndFadeTask`;
+  - changed: `DriveMsgDraw` (+10 insns: a blinking message), `adjustPoints`
+    (114 -> 133), `gradeIntersection` (128 of 186 aligned), `gradeFrame` (298 of
+    387), `runPhaseTask` (320 of 397), `GradeInstall` (62 of 110);
+    `onFadeRunFailed` not found (raw?);
+  - NAOMI-only: 8C042C86/C94/CF4/CFC (a blink timer and flag: reset to 60,
+    draw a quad for 15 of 27 frames, set, get), 8C044042, 8C044058, 8C044114.
+  How should one NAOMI object build from two shared sources: a NAOMI-only C
+  file that `#include`s both (naomi/src, or build.py units made of several
+  sources)? Then the port is ordinary flag work.
+
 ## Log
 
 - Batch 5 (asset_queues, vm_select, file_select, bus): done, commits
@@ -119,3 +139,4 @@ Each one says what was done and how to undo it.
 - Batch 6: passenger and stop blocked on register allocation, sound not attempted (see Open).
 - Batch 7: sound built from C (four flags; batch 6's "rewrite" was a new loader and two stubbed functions).
 - Batch 7: bus_input built from C (`NAOMI_CHANGE_ARCADE_BUS_CONTROLS`, reused `NAOMI_CHANGE_REVERSE_BEEP` and `NAOMI_CHANGE_GAME_VIB_PLAYER`); `BusInputUpdateCabinet` untested (struct return).
+- Batch 7: drive_msg blocked: one object for `drive_msg` and `grading` (see Open).
