@@ -7,7 +7,7 @@
           .IMPORT     _AsqProcessQueues_8c011fe0
           .IMPORT     _AsqRequestDat_8c011182
           .IMPORT     _AsqResetQueues_8c011f6c
-          .IMPORT     _FUN_8c021994
+          .IMPORT     _SndMidiResetFxAndPlay_8c010846
           .IMPORT     _SndStopBgm_8c010d8a
           .IMPORT     _AsqRequestPvm_8c011ac0
           .IMPORT     _AsqReleaseAndFreeTexlist_8c011e3c
@@ -15,7 +15,7 @@
           .IMPORT     _GameSoftResetTask_8c012f44
           .IMPORT     _GameStartCourse_8c013310
           .IMPORT     _ProfileFileEnter_8c01d1c4
-          .IMPORT     _FUN_8c02f91a
+          .IMPORT     _AlbumEnter_8c01d6e2
           .IMPORT     _MainMenuEnter_8c01a09a
           .IMPORT     _MessageBoxDrawText_8c02af1c
           .IMPORT     _MessageBoxOpenTextbox_8c02ae3e
@@ -46,31 +46,24 @@
           .IMPORT     _njGarbageTexture
           .IMPORT     _sdMidiPlay
           .IMPORT     _syFree
-          .IMPORT     _var_8c119a1c
+          .IMPORT     _var_midiHandles_8c0fcd28
           .IMPORT     _var_tex_8c157af8
-          .IMPORT     _var_8c1d6a88
-          .IMPORT     _var_8c1d6ad4
-          .IMPORT     _var_8c1d6b30
-          .IMPORT     _var_8c1d6b44
-          .IMPORT     _var_8c1d6be4
+          .IMPORT     _var_progress_8c1ba1cc
+          .IMPORT     _var_eventFlagsSnapshot_8c1ba2b8
+          .IMPORT     _var_profileFlagsSnapshot_8c1ba2cc
+          .IMPORT     _var_peripherals_8c1ba35c
           .IMPORT     _var_tasks_8c1ba3c8
-          .IMPORT     _var_8c1d815c
-          .IMPORT     _var_8c1d8160
+          .IMPORT     _var_firstRunOfCourse_8c1bb8e0
+          .IMPORT     _var_passengerCount_8c1bb8e4
           .IMPORT     _var_eventCount_8c1bb8e8
           .IMPORT     _var_worstPenaltyMsgSet_8c1bb8ec
           .IMPORT     _var_worstPenaltyDelta_8c1bb8f0
           .IMPORT     _var_penaltyCount_8c1bb8f4
-          .IMPORT     _var_8c1d90cc
-          .IMPORT     _var_8c1d90d4
-          .IMPORT     _var_8c1d9108
+          .IMPORT     _var_menuState_8c1bc7a8
           .IMPORT     _var_award_8c1bb8f8
           .IMPORT     _var_gameMode_8c1bb8fc
           .IMPORT     _var_isFading_8c226568
-          .IMPORT     _var_menuState_8c1bc7a8
-          .IMPORT     _var_midiHandles_8c0fcd28
-          .IMPORT     _var_peripherals_8c1ba35c
           .IMPORT     _var_playMode_8c1bb8d0
-          .IMPORT     _var_progress_8c1ba1cc
           .IMPORT     _var_runReportPending_8c1bb8b8
           .IMPORT     _var_runSucceeded_8c1bb8dc
           .IMPORT     _var_runWasPractice_8c1bb8bc
@@ -83,238 +76,103 @@
           .EXPORT     _CourseMenuInterpolateCursor_8c016d2c
           .EXPORT     _CourseMenuRequestCommonResources_8c01852c
           .EXPORT     _CourseMenuRequestSysResgrp_8c018568
-          .EXPORT     _FUN_8c02fb96
-          .EXPORT     _FUN_8c02fc3c
-          .EXPORT     _FUN_8c02fca2
-          .EXPORT     _FUN_8c02fd68
-          .EXPORT     _FUN_8c02fed8
-          .EXPORT     _FUN_8c02fef6
           .EXPORT     _CourseMenuApplyUnlocks_8c0173e6
-          .EXPORT     _FUN_8c0301f0
-          .EXPORT     _FUN_8c030360
-          .EXPORT     _FUN_8c0304e8
-          .EXPORT     _FUN_8c0307f0
-          .EXPORT     _FUN_8c0308aa
-          .EXPORT     _FUN_8c030b24
           .EXPORT     _CourseMenuReturn_8c017ef2
-          .EXPORT     _FUN_8c030e0a
-          .EXPORT     _FUN_8c030ee4
-          .EXPORT     _FUN_8c030f82
-          .EXPORT     _FUN_8c031298
-          .EXPORT     _const_8c052f5c
-          .EXPORT     _const_8c052f6c
-          .EXPORT     _const_8c052f78
-          .EXPORT     _const_8c052f84
-          .EXPORT     _const_8c052f88
-          .EXPORT     _const_8c052f90
-          .EXPORT     _const_8c052fa8
-          .EXPORT     _const_8c052fbc
-          .EXPORT     _const_8c052fd0
-          .EXPORT     _const_8c053004
-          .EXPORT     _const_8c053040
-          .EXPORT     _const_8c053078
-          .EXPORT     _const_8c0530a4
-          .EXPORT     _const_8c0530e8
-          .EXPORT     _const_8c05313c
-          .EXPORT     _const_8c05317c
-          .EXPORT     _const_8c0531b8
-          .EXPORT     _const_8c0531f4
-          .EXPORT     _const_8c05322c
-          .EXPORT     _const_8c053258
-          .EXPORT     _const_8c053280
-          .EXPORT     _const_8c0532c0
-          .EXPORT     _const_8c0532f8
-          .EXPORT     _const_8c053330
-          .EXPORT     _const_8c053368
-          .EXPORT     _const_8c0533a4
-          .EXPORT     _const_8c0533cc
-          .EXPORT     _const_8c053410
-          .EXPORT     _const_8c053454
-          .EXPORT     _const_8c053484
-          .EXPORT     _const_8c0534c8
-          .EXPORT     _const_8c0534e8
-          .EXPORT     _const_8c053534
-          .EXPORT     _const_8c053554
-          .EXPORT     _const_8c053590
-          .EXPORT     _const_8c0535d4
-          .EXPORT     _const_8c053614
-          .EXPORT     _const_8c053648
-          .EXPORT     _const_8c053670
-          .EXPORT     _const_8c053690
-          .EXPORT     _const_8c0536b4
-          .EXPORT     _const_8c0536f4
-          .EXPORT     _const_8c053714
-          .EXPORT     _const_8c05374c
-          .EXPORT     _const_8c053768
-          .EXPORT     _const_8c0537a0
-          .EXPORT     _const_8c0537e0
-          .EXPORT     _const_8c053818
-          .EXPORT     _const_8c053864
-          .EXPORT     _const_8c0538a4
-          .EXPORT     _const_8c0538e4
-          .EXPORT     _const_8c05392c
-          .EXPORT     _const_8c053968
-          .EXPORT     _const_8c053988
-          .EXPORT     _const_8c0539b4
-          .EXPORT     _const_8c0539f4
-          .EXPORT     _const_8c053a40
-          .EXPORT     _const_8c053a80
-          .EXPORT     _const_8c053abc
-          .EXPORT     _const_8c053adc
-          .EXPORT     _const_8c053afc
-          .EXPORT     _const_8c053b3c
-          .EXPORT     _const_8c053b8c
-          .EXPORT     _const_8c053bbc
-          .EXPORT     _const_8c053bf0
-          .EXPORT     _const_8c053c30
-          .EXPORT     _const_8c053c6c
-          .EXPORT     _const_8c053c90
-          .EXPORT     _const_8c053cdc
-          .EXPORT     _const_8c053d10
-          .EXPORT     _const_8c053d60
-          .EXPORT     _const_8c053d84
-          .EXPORT     _const_8c053dc4
-          .EXPORT     _const_8c053e00
-          .EXPORT     _const_8c053e2c
-          .EXPORT     _const_8c053e50
-          .EXPORT     _const_8c053e94
-          .EXPORT     _const_8c053ebc
-          .EXPORT     _const_8c053efc
-          .EXPORT     _const_8c053f34
-          .EXPORT     _const_8c053f70
-          .EXPORT     _const_8c053fb4
-          .EXPORT     _const_8c054000
-          .EXPORT     _const_8c054040
-          .EXPORT     _const_8c054080
-          .EXPORT     _const_8c0540c4
-          .EXPORT     _const_8c05411c
-          .EXPORT     _const_8c054140
-          .EXPORT     _const_8c054180
-          .EXPORT     _const_8c0541c4
-          .EXPORT     _const_8c0541ec
-          .EXPORT     _const_8c054234
-          .EXPORT     _const_8c054274
-          .EXPORT     _const_8c0542c0
-          .EXPORT     _const_8c0542fc
-          .EXPORT     _const_8c05433c
-          .EXPORT     _const_8c054374
-          .EXPORT     _const_8c05438c
-          .EXPORT     _const_8c0543c0
-          .EXPORT     _const_8c05440c
-          .EXPORT     _const_8c054454
-          .EXPORT     _const_8c0544a0
-          .EXPORT     _const_8c0544ec
-          .EXPORT     _const_8c054538
-          .EXPORT     _const_8c054580
-          .EXPORT     _const_8c0545b8
-          .EXPORT     _const_8c0545f4
-          .EXPORT     _const_8c054630
-          .EXPORT     _const_8c054658
-          .EXPORT     _const_8c05467c
-          .EXPORT     _const_8c0546b8
-          .EXPORT     _const_8c0546d4
-          .EXPORT     _const_8c054714
-          .EXPORT     _const_8c054740
-          .EXPORT     _const_8c05477c
-          .EXPORT     _const_8c0547ac
-          .EXPORT     _const_8c0547f8
-          .EXPORT     _const_8c054820
-          .EXPORT     _const_8c05486c
-          .EXPORT     _const_8c0548bc
-          .EXPORT     _const_8c054908
-          .EXPORT     _const_8c05493c
-          .EXPORT     _const_8c054978
-          .EXPORT     _const_8c0549a0
-          .EXPORT     _const_8c0549e0
-          .EXPORT     _const_8c054a08
-          .EXPORT     _const_8c054a4c
-          .EXPORT     _const_8c054a84
-          .EXPORT     _const_8c054ad8
-          .EXPORT     _const_8c054af8
-          .EXPORT     _const_8c054b28
-          .EXPORT     _const_8c054b44
-          .EXPORT     _const_8c054b84
-          .EXPORT     _const_8c054bc0
-          .EXPORT     _const_8c054bd0
-          .EXPORT     _const_8c054bdc
-          .EXPORT     _init_8c0626b4
-          .EXPORT     _init_8c062858
-          .EXPORT     _init_8c0628a8
-          .EXPORT     _init_8c0628d8
-          .EXPORT     _init_8c062908
-          .EXPORT     _init_8c062940
-          .EXPORT     _init_8c062968
-          .EXPORT     _init_8c062980
-          .EXPORT     _init_8c062990
-          .EXPORT     _init_8c0629a0
-          .EXPORT     _init_8c0629b0
-          .EXPORT     _init_8c0629d0
-          .EXPORT     _init_8c0629e8
-          .EXPORT     _init_8c062a00
-          .EXPORT     _init_8c062a18
-          .EXPORT     _init_8c062a38
-          .EXPORT     _init_8c062a58
-          .EXPORT     _init_8c062a68
-          .EXPORT     _init_8c062a78
-          .EXPORT     _init_8c062a90
-          .EXPORT     _init_8c062aa8
-          .EXPORT     _init_8c062ad0
-          .EXPORT     _init_8c062ae0
-          .EXPORT     _init_8c062af0
-          .EXPORT     _init_8c062b00
-          .EXPORT     _init_8c062b10
-          .EXPORT     _init_8c062b20
-          .EXPORT     _init_8c062b30
-          .EXPORT     _init_8c062b48
-          .EXPORT     _init_8c062b60
-          .EXPORT     _init_8c062b80
-          .EXPORT     _init_8c062b98
-          .EXPORT     _init_8c062bb0
-          .EXPORT     _init_8c062bd0
-          .EXPORT     _init_8c062be8
-          .EXPORT     _init_8c062c00
-          .EXPORT     _init_8c062c18
-          .EXPORT     _init_8c062c30
-          .EXPORT     _init_8c062c48
-          .EXPORT     _init_8c062c60
-          .EXPORT     _init_8c062c78
-          .EXPORT     _init_8c062c90
-          .EXPORT     _init_8c062ca8
-          .EXPORT     _init_8c062cb8
-          .EXPORT     _init_8c062cc8
-          .EXPORT     _init_8c062cd8
-          .EXPORT     _init_8c062ce8
-          .EXPORT     _init_8c062cf8
-          .EXPORT     _init_8c062d08
-          .EXPORT     _init_8c062d28
-          .EXPORT     _init_8c062d38
-          .EXPORT     _init_8c062d40
-          .EXPORT     _init_8c062d58
-          .EXPORT     _init_8c062d70
-          .EXPORT     _init_8c062d88
-          .EXPORT     _init_8c062da0
-          .EXPORT     _init_8c062db8
-          .EXPORT     _init_8c062dc8
-          .EXPORT     _init_8c062dd8
-          .EXPORT     _init_8c062df0
-          .EXPORT     _init_8c062e08
-          .EXPORT     _init_8c062e20
-          .EXPORT     _init_8c062e38
-          .EXPORT     _init_8c062e48
-          .EXPORT     _init_8c062e58
-          .EXPORT     _init_8c062e68
-          .EXPORT     _init_8c062e80
-          .EXPORT     _init_8c062e90
           .EXPORT     _init_instructorDialogs_8c044c08
-          .EXPORT     _init_8c062fbc
-          .EXPORT     _init_8c062fda
-          .EXPORT     _init_8c062fdb
-          .EXPORT     _init_8c062fec
           .EXPORT     _var_currentSysResGroupInfo_8c225fb0
           .EXPORT     _var_instructorDialogActive_8c225fb4
           .EXPORT     _var_menuTextboxCharLimit_8c225fb8
           .EXPORT     _var_dialogQueue_8c225fbc
-          .EXPORT     _var_8c242c88
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _startCursorMove_8c016dc6
+          .EXPORT     _drawInteger_8c016e6c
+          .EXPORT     _getWeekDayIndex_8c016ed2
+          .EXPORT     _instructorDialogTask_8c016f98
+          .EXPORT     _swapDialogMessageBox_8c017108
+          .EXPORT     _handleCourseMenuInput_8c017126
+          .EXPORT     _buildStoryDialogQueue_8c017420
+          .EXPORT     _drawCourseButtons_8c017590
+          .EXPORT     _storyMenuTask_8c017718
+          .EXPORT     _buildFreeRunDialogQueue_8c017a20
+          .EXPORT     _freeRunMenuTask_8c017ada
+          .EXPORT     _refreshCourseGrid_8c017d54
+          .EXPORT     _drawFixedInteger_8c01803e
+          .EXPORT     _drawRouteInfo_8c018118
+          .EXPORT     _courseConfirmMenuTask_8c0181b6
+          .EXPORT     _courseMenuConfirmInit_8c0184cc
+          .EXPORT     _init_courseMenuButtons_8c04442c
+          .EXPORT     _init_seqStoryIntro_8c0445d0
+          .EXPORT     _init_seqSuccessPerfect_8c044620
+          .EXPORT     _init_seqSuccessHigh_8c044650
+          .EXPORT     _init_seqSuccessNormal_8c044680
+          .EXPORT     _init_seqFailureFinal_8c0446b8
+          .EXPORT     _init_seqFreeRunIntro_8c0446e0
+          .EXPORT     _init_seqStoryChooseCourse_8c0446f8
+          .EXPORT     _init_seqGoodPractice_8c044708
+          .EXPORT     _init_seqSuccess_8c044718
+          .EXPORT     _init_seqAwardBadgeGold_8c044728
+          .EXPORT     _init_seqAwardBadgeSilver_8c044748
+          .EXPORT     _init_seqAwardBadgeBronze_8c044760
+          .EXPORT     _init_seqFailureRetry_8c044778
+          .EXPORT     _init_seqCourseUnlocked_8c044790
+          .EXPORT     _init_seqPassengerLetter_8c0447b0
+          .EXPORT     _init_seqCourseLocked_8c0447d0
+          .EXPORT     _init_seqForcePractice_8c0447e0
+          .EXPORT     _init_seqFinalDay_8c0447f0
+          .EXPORT     _init_seqLessonIntro_8c044808
+          .EXPORT     _init_seqLessonComplete_8c044820
+          .EXPORT     _init_seqLessonNext_8c044848
+          .EXPORT     _init_seqLessonRetry_8c044858
+          .EXPORT     _init_seqLessonTips_8c044868
+          .EXPORT     _init_seqLessonWarning_8c044878
+          .EXPORT     _init_seqLessonChoose_8c044888
+          .EXPORT     _init_seqScoreRecord_8c044898
+          .EXPORT     _init_seqLessonFinalDay_8c0448a8
+          .EXPORT     _init_seqLessonPerfect_8c0448c0
+          .EXPORT     _init_seqLessonGood_8c0448d8
+          .EXPORT     _init_seqLessonPass_8c0448f8
+          .EXPORT     _init_seqLessonFailMinor_8c044910
+          .EXPORT     _init_seqLessonFailMajor_8c044928
+          .EXPORT     _init_seqCollisionCarMinor_8c044948
+          .EXPORT     _init_seqCollisionCarMedium_8c044960
+          .EXPORT     _init_seqCollisionCarSevere_8c044978
+          .EXPORT     _init_seqCollisionCarFatal_8c044990
+          .EXPORT     _init_seqCollisionWallMinor_8c0449a8
+          .EXPORT     _init_seqCollisionWallMedium_8c0449c0
+          .EXPORT     _init_seqCollisionWallSevere_8c0449d8
+          .EXPORT     _init_seqNearMissPedestrian_8c0449f0
+          .EXPORT     _init_seqOffCourseMinor_8c044a08
+          .EXPORT     _init_seqOffCourseMedium_8c044a20
+          .EXPORT     _init_seqOffCourseMajor_8c044a30
+          .EXPORT     _init_seqSpeedingMinor_8c044a40
+          .EXPORT     _init_seqSpeedingMajor_8c044a50
+          .EXPORT     _init_seqWrongLane_8c044a60
+          .EXPORT     _init_seqLaneStraddle_8c044a70
+          .EXPORT     _init_seqNoSignal_8c044a80
+          .EXPORT     _init_seqNoSignalTurn_8c044aa0
+          .EXPORT     _init_seqBlank_8c044ab0
+          .EXPORT     _init_seqSignalViolation_8c044ab8
+          .EXPORT     _init_seqBadStopLine_8c044ad0
+          .EXPORT     _init_seqIllegalLaneChange_8c044ae8
+          .EXPORT     _init_seqBlockIntersection_8c044b00
+          .EXPORT     _init_seqWrongWay_8c044b18
+          .EXPORT     _init_seqRapidAccel_8c044b30
+          .EXPORT     _init_seqHardBrake_8c044b40
+          .EXPORT     _init_seqSwerving_8c044b50
+          .EXPORT     _init_seqMissedStop_8c044b68
+          .EXPORT     _init_seqBadStopPosition1_8c044b80
+          .EXPORT     _init_seqBadStopPosition2_8c044b98
+          .EXPORT     _init_seqTimeManagement_8c044bb0
+          .EXPORT     _init_seqAnnouncement_8c044bc0
+          .EXPORT     _init_seqDoorOperation_8c044bd0
+          .EXPORT     _init_seqFreeRunIntro2_8c044be0
+          .EXPORT     _init_seqFreeRunChooseCourse_8c044bf8
+          .EXPORT     _init_seqTrialVersion_8c044d68
+          .EXPORT     _init_courseVariants_8c044d10
+          .EXPORT     _init_routeInfoTime_8c044d2e
+          .EXPORT     _init_courseResourceGroup_8c044d40
+          .EXPORT     _var_coursesToUnlock_8c225fd4
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
 _CourseMenuInterpolateCursor_8c016d2c:
           MOV.L       LP_8c02fc14,R4
@@ -400,7 +258,7 @@ LAB_8c02fb8e:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c02fb96:
+_startCursorMove_8c016dc6:
           MOV.L       LP_8c02fc14,R4
           MOV         #64,R0
           MOV.W       LP_8c02fc12,R3
@@ -469,13 +327,13 @@ LP_8c02fc12:
 LP_8c02fc14:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c02fc18:
-          .DATA.L     _var_8c1d90d4
+          .DATA.L     _var_menuState_8c1bc7a8+H'2C
 LP_8c02fc1c:
-          .DATA.L     _var_8c1d90cc
+          .DATA.L     _var_menuState_8c1bc7a8+H'24
 LP_8c02fc20:
           .DATA.L     __quick_evn_mvn
 LP_8c02fc24:
-          .DATA.L     _init_8c0626b4
+          .DATA.L     _init_courseMenuButtons_8c04442c
 LP_8c02fc28:
           .DATA.L     H'40C00000
 LP_8c02fc2c:
@@ -486,7 +344,7 @@ LP_8c02fc34:
           .DATA.L     _const_8c052f84
 LP_8c02fc38:
           .DATA.L     _MessageBoxSetText_8c02aefc
-_FUN_8c02fc3c:
+_drawInteger_8c016e6c:
           MOV.L       R14,@-R15
           MOVA        LP_8c02fd3c,R0
           MOV.L       R13,@-R15
@@ -539,7 +397,7 @@ LAB_8c02fc64:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02fca2:
+_getWeekDayIndex_8c016ed2:
           MOV.L       LP_8c02fd4c,R3
           STS.L       PR,@-R15
           MOV.L       @R3,R1
@@ -574,7 +432,7 @@ LAB_8c02fcda:
           FMOV        FR15,FR5
           FMOV        @R0,FR4
 LAB_8c02fce0:
-          BSR         _FUN_8c02fc3c
+          BSR         _drawInteger_8c016e6c
           NOP
           MOVA        LP_8c02fd3c,R0
           MOV.L       LP_8c02fd34,R12
@@ -596,7 +454,7 @@ LAB_8c02fd02:
           BRA         LAB_8c02fd0e
           MOV         #14,R5
 LAB_8c02fd06:
-          BSR         _FUN_8c02fca2
+          BSR         _getWeekDayIndex_8c016ed2
           NOP
           MOV         R0,R5
           ADD         #6,R5
@@ -617,7 +475,7 @@ LAB_8c02fd0e:
           FMOV        @R15+,FR15
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c02fc3c
+          BRA         _drawInteger_8c016e6c
           MOV.L       @R15+,R14
 LP_8c02fd32:
           .DATA.W     H'0090
@@ -647,7 +505,7 @@ LP_8c02fd60:
           .DATA.L     H'42E00000
 LP_8c02fd64:
           .DATA.L     H'44058000
-_FUN_8c02fd68:
+_instructorDialogTask_8c016f98:
           MOV.L       R14,@-R15
           MOV         R5,R14
           MOV.L       R13,@-R15
@@ -767,7 +625,7 @@ LP_8c02fe3c:
 LP_8c02fe40:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c02fe44:
-          .DATA.L     _var_8c1d9108
+          .DATA.L     _var_menuState_8c1bc7a8+H'60
 LP_8c02fe48:
           .DATA.L     _SndStopAdx_8c010ca6
 LAB_8c02fe4c:
@@ -844,7 +702,7 @@ _CourseMenuInstallDialog_8c0170c6:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c02fed8:
+_swapDialogMessageBox_8c017108:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c02ff84,R0
@@ -860,7 +718,7 @@ _FUN_8c02fed8:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c02fef6:
+_handleCourseMenuInput_8c017126:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -928,7 +786,7 @@ LP_8c02ff70:
 LP_8c02ff74:
           .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c02ff78:
-          .DATA.L     _FUN_8c02fd68
+          .DATA.L     _instructorDialogTask_8c016f98
 LP_8c02ff7c:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02ff80:
@@ -940,9 +798,9 @@ LP_8c02ff88:
 LP_8c02ff8c:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c02ff90:
-          .DATA.L     _init_8c0626b4
+          .DATA.L     _init_courseMenuButtons_8c04442c
 LP_8c02ff94:
-          .DATA.L     _var_8c1d6be4
+          .DATA.L     _var_peripherals_8c1ba35c+H'10
 LP_8c02ff98:
           .DATA.L     _SndStartAdxFadeOut_8c010bae
 LP_8c02ff9c:
@@ -957,7 +815,7 @@ LAB_8c02ffa4:
           MOV         #2,R6
           JSR         @R1
           MOV.L       @R4,R4
-          BSR         _FUN_8c02fed8
+          BSR         _swapDialogMessageBox_8c017108
           MOV         #15,R4
 LAB_8c02ffb6:
           MOV.L       LP_8c0300a8,R2
@@ -1017,7 +875,7 @@ LAB_8c030006:
           TST         R1,R1
           BT          LAB_8c02fff6
 LAB_8c03001c:
-          BSR         _FUN_8c02fb96
+          BSR         _startCursorMove_8c016dc6
           NOP
           TST         R0,R0
           BT          LAB_8c03008e
@@ -1076,7 +934,7 @@ LAB_8c03006e:
           TST         R1,R1
           BT          LAB_8c03005e
 LAB_8c030084:
-          BSR         _FUN_8c02fb96
+          BSR         _startCursorMove_8c016dc6
           NOP
           TST         R0,R0
           BT          LAB_8c03008e
@@ -1098,7 +956,7 @@ LP_8c0300a0:
 LP_8c0300a4:
           .DATA.L     _sdMidiPlay
 LP_8c0300a8:
-          .DATA.L     _var_8c1d6be4
+          .DATA.L     _var_peripherals_8c1ba35c+H'10
 _CourseMenuBuildCourseUnlockList_8c0172dc:
           MOV         #0,R4
           MOV.L       R14,@-R15
@@ -1212,7 +1070,7 @@ LP_8c03016a:
 LP_8c03016c:
           .DATA.L     _var_progress_8c1ba1cc
 LP_8c030170:
-          .DATA.L     _var_8c1d6ad4
+          .DATA.L     _var_progress_8c1ba1cc+H'90
 LAB_8c030174:
           MOV         #3,R6
           CMP/GE      R6,R4
@@ -1283,7 +1141,7 @@ LAB_8c0301e0:
           MOV.L       @R15+,R12
           RTS
           MOV.L       @R15+,R13
-_FUN_8c0301f0:
+_buildStoryDialogQueue_8c017420:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1355,9 +1213,9 @@ LP_8c030268:
 LP_8c03026a:
           .DATA.W     H'00FF
 LP_8c03026c:
-          .DATA.L     _var_8c1d6ad4
+          .DATA.L     _var_progress_8c1ba1cc+H'90
 LP_8c030270:
-          .DATA.L     _var_8c242c88
+          .DATA.L     _var_coursesToUnlock_8c225fd4
 LP_8c030274:
           .DATA.L     _var_progress_8c1ba1cc
 LP_8c030278:
@@ -1489,7 +1347,7 @@ LP_8c030358:
           .DATA.L     _AsqGetRandomInRangeB_8c0121be
 LP_8c03035c:
           .DATA.L     _var_dialogQueue_8c225fbc
-_FUN_8c030360:
+_drawCourseButtons_8c017590:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1629,7 +1487,7 @@ LP_8c03045c:
 LP_8c030460:
           .DATA.L     H'C0400000
 LP_8c030464:
-          .DATA.L     _init_8c0626b4
+          .DATA.L     _init_courseMenuButtons_8c04442c
 LP_8c030468:
           .DATA.L     H'C0800000
 LP_8c03046c:
@@ -1696,7 +1554,7 @@ LAB_8c0304bc:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0304e8:
+_storyMenuTask_8c017718:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1906,7 +1764,7 @@ LAB_8c030656:
           BRA         LAB_8c03075a
           NOP
 LAB_8c030662:
-          BSR         _FUN_8c02fef6
+          BSR         _handleCourseMenuInput_8c017126
           NOP
           BRA         LAB_8c03075a
           NOP
@@ -2042,7 +1900,7 @@ LAB_8c03072c:
 LAB_8c03075a:
           BSR         _CourseMenuDrawDateAndExp_8c016ee6
           NOP
-          BSR         _FUN_8c030360
+          BSR         _drawCourseButtons_8c017590
           NOP
           MOVA        LP_8c030850,R0
           MOV         R14,R4
@@ -2117,7 +1975,7 @@ LAB_8c0307d8:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0307f0:
+_buildFreeRunDialogQueue_8c017a20:
           MOV.L       R14,@-R15
           MOV         #2,R7
           MOV.L       R13,@-R15
@@ -2142,15 +2000,15 @@ LAB_8c030808:
 LP_8c030818:
           .DATA.L     _var_instructorDialogActive_8c225fb4
 LP_8c03081c:
-          .DATA.L     _init_8c0626b4
+          .DATA.L     _init_courseMenuButtons_8c04442c
 LP_8c030820:
-          .DATA.L     _var_8c1d6a88
+          .DATA.L     _var_progress_8c1ba1cc+H'44
 LP_8c030824:
-          .DATA.L     _var_8c119a1c
+          .DATA.L     _var_midiHandles_8c0fcd28+H'14
 LP_8c030828:
           .DATA.L     _sdMidiPlay
 LP_8c03082c:
-          .DATA.L     _FUN_8c021994
+          .DATA.L     _SndMidiResetFxAndPlay_8c010846
 LP_8c030830:
           .DATA.L     _const_8c052f84
 LP_8c030834:
@@ -2215,7 +2073,7 @@ LAB_8c030890:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0308aa:
+_freeRunMenuTask_8c017ada:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV         R4,R13
@@ -2326,7 +2184,7 @@ LAB_8c030964:
           BRA         LAB_8c030a88
           NOP
 LAB_8c030972:
-          BSR         _FUN_8c02fef6
+          BSR         _handleCourseMenuInput_8c017126
           NOP
           BRA         LAB_8c030a88
           NOP
@@ -2476,7 +2334,7 @@ LAB_8c030a68:
           JMP         @R3
           MOV.L       @R15+,R14
 LAB_8c030a88:
-          BSR         _FUN_8c030360
+          BSR         _drawCourseButtons_8c017590
           NOP
           MOVA        LP_8c030b08,R0
           MOV         R14,R4
@@ -2540,7 +2398,7 @@ LP_8c030af8:
 LP_8c030afc:
           .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c030b00:
-          .DATA.L     _init_8c0626b4
+          .DATA.L     _init_courseMenuButtons_8c04442c
 LP_8c030b04:
           .DATA.L     _MainMenuEnter_8c01a09a
 LP_8c030b08:
@@ -2557,7 +2415,7 @@ LP_8c030b1c:
           .DATA.L     H'C0E00000
 LP_8c030b20:
           .DATA.L     _AsqGetRandomA_8c012166
-_FUN_8c030b24:
+_refreshCourseGrid_8c017d54:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2568,7 +2426,7 @@ _FUN_8c030b24:
           MOV.L       LP_8c030c0c,R14
           MOV         #72,R0
           MOV         #1,R11
-          BSR         _FUN_8c02fb96
+          BSR         _startCursorMove_8c016dc6
           MOV.L       R11,@(R0,R14)
           MOV         R14,R2
           MOV.L       LP_8c030c10,R3
@@ -2676,7 +2534,7 @@ _CourseMenuEnter_8c017e18:
           MOV.L       LP_8c030c20,R5
           JSR         @R3
           MOV         R12,R4
-          BSR         _FUN_8c0301f0
+          BSR         _buildStoryDialogQueue_8c017420
           NOP
           BRA         LAB_8c030c34
           NOP
@@ -2687,13 +2545,13 @@ LP_8c030c0c:
 LP_8c030c10:
           .DATA.L     __quick_evn_mvn
 LP_8c030c14:
-          .DATA.L     _init_8c0626b4
+          .DATA.L     _init_courseMenuButtons_8c04442c
 LP_8c030c18:
           .DATA.L     _var_progress_8c1ba1cc
 LP_8c030c1c:
           .DATA.L     _var_gameMode_8c1bb8fc
 LP_8c030c20:
-          .DATA.L     _FUN_8c0304e8
+          .DATA.L     _storyMenuTask_8c017718
 LP_8c030c24:
           .DATA.L     _TaskReinstall_8c014b3e
 LAB_8c030c28:
@@ -2701,7 +2559,7 @@ LAB_8c030c28:
           MOV.L       LP_8c030d0c,R5
           JSR         @R1
           MOV         R12,R4
-          BSR         _FUN_8c0307f0
+          BSR         _buildFreeRunDialogQueue_8c017a20
           NOP
 LAB_8c030c34:
           MOV.L       LP_8c030d18,R2
@@ -2718,7 +2576,7 @@ LAB_8c030c34:
           MOV.L       LP_8c030d20,R3
           MOV.L       R13,@(8,R12)
           MOV.L       R13,@R3
-          BSR         _FUN_8c030b24
+          BSR         _refreshCourseGrid_8c017d54
           MOV.L       R13,@R2
           MOV.L       LP_8c030d2c,R3
           MOV.L       LP_8c030d28,R4
@@ -2809,7 +2667,7 @@ _CourseMenuReturn_8c017ef2:
           ADD         #8,R7
           JSR         @R14
           ADD         #4,R6
-          BSR         _FUN_8c0301f0
+          BSR         _buildStoryDialogQueue_8c017420
           ADD         #4,R15
           BRA         LAB_8c030d84
           NOP
@@ -2817,7 +2675,7 @@ LP_8c030d08:
           .DATA.W     H'0C00
           .DATA.W     H'0000
 LP_8c030d0c:
-          .DATA.L     _FUN_8c0308aa
+          .DATA.L     _freeRunMenuTask_8c017ada
 LP_8c030d10:
           .DATA.L     _TaskReinstall_8c014b3e
 LP_8c030d14:
@@ -2865,7 +2723,7 @@ LP_8c030d64:
 LP_8c030d68:
           .DATA.L     _var_gameMode_8c1bb8fc
 LP_8c030d6c:
-          .DATA.L     _FUN_8c0304e8
+          .DATA.L     _storyMenuTask_8c017718
 LAB_8c030d70:
           MOV         #0,R1
           MOV.L       LP_8c030e84,R5
@@ -2875,7 +2733,7 @@ LAB_8c030d70:
           ADD         #8,R7
           JSR         @R14
           ADD         #4,R6
-          BSR         _FUN_8c0307f0
+          BSR         _buildFreeRunDialogQueue_8c017a20
           ADD         #4,R15
 LAB_8c030d84:
           MOV.L       LP_8c030e8c,R2
@@ -2913,7 +2771,7 @@ LAB_8c030d84:
           JSR         @R3
           NOP
           MOV.L       LP_8c030eb0,R2
-          BSR         _FUN_8c030b24
+          BSR         _refreshCourseGrid_8c017d54
           MOV.L       R14,@R2
           MOV.L       LP_8c030eb4,R2
           MOV         R14,R5
@@ -2945,7 +2803,7 @@ LAB_8c030d84:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c030e0a:
+_drawFixedInteger_8c01803e:
           MOV.L       R14,@-R15
           MOVA        LP_8c030ed4,R0
           MOV.L       R13,@-R15
@@ -3012,7 +2870,7 @@ LP_8c030e80:
 LP_8c030e82:
           .DATA.W     H'0180
 LP_8c030e84:
-          .DATA.L     _FUN_8c0308aa
+          .DATA.L     _freeRunMenuTask_8c017ada
 LP_8c030e88:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c030e8c:
@@ -3059,7 +2917,7 @@ LP_8c030edc:
           .DATA.L     __modls
 LP_8c030ee0:
           .DATA.L     __divls
-_FUN_8c030ee4:
+_drawRouteInfo_8c018118:
           MOV.L       R14,@-R15
           MOVA        LP_8c031110,R0
           MOV.L       LP_8c031114,R3
@@ -3070,7 +2928,7 @@ _FUN_8c030ee4:
           MOVA        LP_8c031118,R0
           MOV.L       @R3,R4
           FMOV        FR15,FR5
-          BSR         _FUN_8c030e0a
+          BSR         _drawFixedInteger_8c01803e
           FMOV        @R0,FR4
           MOV.L       LP_8c031120,R3
           MOV.L       LP_8c03111c,R14
@@ -3104,7 +2962,7 @@ _FUN_8c030ee4:
           MOV.B       @(R0,R4),R4
           MOVA        LP_8c031138,R0
           EXTU.B      R4,R4
-          BSR         _FUN_8c030e0a
+          BSR         _drawFixedInteger_8c01803e
           FMOV        @R0,FR4
           MOV         #64,R0
           MOV.L       @(60,R14),R2
@@ -3122,7 +2980,7 @@ _FUN_8c030ee4:
           MOV.B       @(R0,R4),R4
           MOVA        LP_8c031140,R0
           EXTU.B      R4,R4
-          BSR         _FUN_8c030e0a
+          BSR         _drawFixedInteger_8c01803e
           FMOV        @R0,FR4
           MOV         #64,R0
           FLDI0       FR15
@@ -3139,7 +2997,7 @@ _FUN_8c030ee4:
           FMOV        @R0,FR6
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c030f82:
+_courseConfirmMenuTask_8c0181b6:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3368,7 +3226,7 @@ LP_8c031118:
 LP_8c03111c:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c031120:
-          .DATA.L     _FUN_8c02fca2
+          .DATA.L     _getWeekDayIndex_8c016ed2
 LP_8c031124:
           .DATA.L     H'C0800000
 LP_8c031128:
@@ -3378,11 +3236,11 @@ LP_8c03112c:
 LP_8c031130:
           .DATA.L     _SpriteDraw_8c014f54
 LP_8c031134:
-          .DATA.L     _init_8c062fda
+          .DATA.L     _init_routeInfoTime_8c044d2e
 LP_8c031138:
           .DATA.L     H'43D28000
 LP_8c03113c:
-          .DATA.L     _init_8c062fdb
+          .DATA.L     _init_routeInfoTime_8c044d2e+H'1
 LP_8c031140:
           .DATA.L     H'43EB8000
 LP_8c031144:
@@ -3408,13 +3266,13 @@ LP_8c031168:
 LP_8c03116c:
           .DATA.L     _ReplayMenuFreeSessionAssets_8c016182
 LP_8c031170:
-          .DATA.L     _var_8c1d815c
+          .DATA.L     _var_firstRunOfCourse_8c1bb8e0
 LP_8c031174:
           .DATA.L     __divls
 LP_8c031178:
           .DATA.L     _var_eventCount_8c1bb8e8
 LP_8c03117c:
-          .DATA.L     _var_8c1d8160
+          .DATA.L     _var_passengerCount_8c1bb8e4
 LP_8c031180:
           .DATA.L     _var_worstPenaltyDelta_8c1bb8f0
 LP_8c031184:
@@ -3422,9 +3280,9 @@ LP_8c031184:
 LP_8c031188:
           .DATA.L     _var_penaltyCount_8c1bb8f4
 LP_8c03118c:
-          .DATA.L     _var_8c1d6b44
+          .DATA.L     _var_profileFlagsSnapshot_8c1ba2cc
 LP_8c031190:
-          .DATA.L     _var_8c1d6b30
+          .DATA.L     _var_eventFlagsSnapshot_8c1ba2b8
 LAB_8c031194:
           MOV         R5,R3
           ADD         #4,R3
@@ -3473,7 +3331,7 @@ LAB_8c0311de:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c030ee4
+          BRA         _drawRouteInfo_8c018118
           MOV.L       @R15+,R14
 LAB_8c0311f2:
           MOV.L       @R4,R3
@@ -3544,7 +3402,7 @@ LAB_8c031260:
           RTS
           MOV.L       @R15+,R14
 LP_8c031274:
-          .DATA.L     _init_8c062fbc
+          .DATA.L     _init_courseVariants_8c044d10
 LP_8c031278:
           .DATA.L     _GameStartCourse_8c013310
 LP_8c03127c:
@@ -3561,7 +3419,7 @@ LP_8c031290:
           .DATA.L     H'43BC0000
 LP_8c031294:
           .DATA.L     H'C0E00000
-_FUN_8c031298:
+_courseMenuConfirmInit_8c0184cc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -3721,7 +3579,7 @@ LP_8c0313bc:
 LP_8c0313c0:
           .DATA.L     _njGarbageTexture
 LP_8c0313c4:
-          .DATA.L     _FUN_8c030f82
+          .DATA.L     _courseConfirmMenuTask_8c0181b6
 LP_8c0313c8:
           .DATA.L     _TaskReinstall_8c014b3e
 LP_8c0313cc:
@@ -3731,7 +3589,7 @@ LP_8c0313d0:
 LP_8c0313d4:
           .DATA.L     _AsqResetQueues_8c011f6c
 LP_8c0313d8:
-          .DATA.L     _init_8c062fec
+          .DATA.L     _init_courseResourceGroup_8c044d40
 LP_8c0313dc:
           .DATA.L     _RouteSetLatch_8c014330
 LP_8c0313e0:
@@ -3759,19 +3617,6 @@ LP_8c031408:
 LP_8c03140c:
           .DATA.L     _syFree
           .SECTION    C, DATA, ALIGN=4
-_const_8c052f5c:
-          .DATA.L     H'75626C61
-          .DATA.L     H'61705F6D
-          .DATA.L     H'2E737472
-          .DATA.L     H'00746164
-_const_8c052f6c:
-          .DATA.L     H'75626C61
-          .DATA.L     H'61642E6D
-          .DATA.L     H'00000074
-_const_8c052f78:
-          .DATA.L     H'75626C61
-          .DATA.L     H'76702E6D
-          .DATA.L     H'0000006D
 _const_8c052f84:
           .DATA.L     H'00000000
 _const_8c052f88:
@@ -5723,7 +5568,7 @@ _const_8c054bdc:
           .DATA.L     H'76702E65
           .DATA.L     H'0000006D
           .SECTION    D, DATA, ALIGN=4
-_init_8c0626b4:
+_init_courseMenuButtons_8c04442c:
           .DATA.L     H'00000001
           .DATA.L     H'00000001
           .DATA.L     H'42340000
@@ -5743,21 +5588,21 @@ _init_8c0626b4:
           .DATA.L     H'433E0000
           .DATA.L     H'42DA0000
           .DATA.L     H'0000000B
-          .DATA.L     _FUN_8c031298
+          .DATA.L     _courseMenuConfirmInit_8c0184cc
           .DATA.L     H'00000000
           .DATA.L     H'00000001
           .DATA.L     H'00000001
           .DATA.L     H'438E0000
           .DATA.L     H'42DA0000
           .DATA.L     H'0000000C
-          .DATA.L     _FUN_8c031298
+          .DATA.L     _courseMenuConfirmInit_8c0184cc
           .DATA.L     H'00000003
           .DATA.L     H'00000001
           .DATA.L     H'00000001
           .DATA.L     H'43BC8000
           .DATA.L     H'42DA0000
           .DATA.L     H'0000000D
-          .DATA.L     _FUN_8c031298
+          .DATA.L     _courseMenuConfirmInit_8c0184cc
           .DATA.L     H'00000006
           .DATA.L     H'00000001
           .DATA.L     H'00000001
@@ -5771,28 +5616,28 @@ _init_8c0626b4:
           .DATA.L     H'42DA0000
           .DATA.L     H'43360000
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c02f91a
+          .DATA.L     _AlbumEnter_8c01d6e2
           .DATA.L     H'00000000
           .DATA.L     H'00000001
           .DATA.L     H'00000001
           .DATA.L     H'433E0000
           .DATA.L     H'43360000
           .DATA.L     H'0000000E
-          .DATA.L     _FUN_8c031298
+          .DATA.L     _courseMenuConfirmInit_8c0184cc
           .DATA.L     H'00000009
           .DATA.L     H'00000001
           .DATA.L     H'00000001
           .DATA.L     H'438E8000
           .DATA.L     H'43360000
           .DATA.L     H'0000000F
-          .DATA.L     _FUN_8c031298
+          .DATA.L     _courseMenuConfirmInit_8c0184cc
           .DATA.L     H'0000000C
           .DATA.L     H'00000001
           .DATA.L     H'00000001
           .DATA.L     H'43BD0000
           .DATA.L     H'43360000
           .DATA.L     H'00000010
-          .DATA.L     _FUN_8c031298
+          .DATA.L     _courseMenuConfirmInit_8c0184cc
           .DATA.L     H'0000000F
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -5813,23 +5658,23 @@ _init_8c0626b4:
           .DATA.L     H'433F0000
           .DATA.L     H'43800000
           .DATA.L     H'00000011
-          .DATA.L     _FUN_8c031298
+          .DATA.L     _courseMenuConfirmInit_8c0184cc
           .DATA.L     H'00000012
           .DATA.L     H'00000001
           .DATA.L     H'00000001
           .DATA.L     H'438E8000
           .DATA.L     H'43800000
           .DATA.L     H'00000012
-          .DATA.L     _FUN_8c031298
+          .DATA.L     _courseMenuConfirmInit_8c0184cc
           .DATA.L     H'00000015
           .DATA.L     H'00000001
           .DATA.L     H'00000001
           .DATA.L     H'43BD0000
           .DATA.L     H'43800000
           .DATA.L     H'00000013
-          .DATA.L     _FUN_8c031298
+          .DATA.L     _courseMenuConfirmInit_8c0184cc
           .DATA.L     H'00000018
-_init_8c062858:
+_init_seqStoryIntro_8c0445d0:
           .DATA.L     _const_8c052fd0
           .DATA.L     H'00000001
           .DATA.L     _const_8c053004
@@ -5850,7 +5695,7 @@ _init_8c062858:
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c0628a8:
+_init_seqSuccessPerfect_8c044620:
           .DATA.L     _const_8c0531f4
           .DATA.L     H'00000000
           .DATA.L     _const_8c05322c
@@ -5863,7 +5708,7 @@ _init_8c0628a8:
           .DATA.L     H'00000003
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c0628d8:
+_init_seqSuccessHigh_8c044650:
           .DATA.L     _const_8c0532f8
           .DATA.L     H'00000000
           .DATA.L     _const_8c053330
@@ -5876,7 +5721,7 @@ _init_8c0628d8:
           .DATA.L     H'00000003
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062908:
+_init_seqSuccessNormal_8c044680:
           .DATA.L     _const_8c0532f8
           .DATA.L     H'00000000
           .DATA.L     _const_8c053410
@@ -5891,7 +5736,7 @@ _init_8c062908:
           .DATA.L     H'00000003
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062940:
+_init_seqFailureFinal_8c0446b8:
           .DATA.L     _const_8c053534
           .DATA.L     H'00000000
           .DATA.L     _const_8c053554
@@ -5902,29 +5747,29 @@ _init_8c062940:
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062968:
+_init_seqFreeRunIntro_8c0446e0:
           .DATA.L     _const_8c053614
           .DATA.L     H'00000000
           .DATA.L     _const_8c053648
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062980:
+_init_seqStoryChooseCourse_8c0446f8:
           .DATA.L     _const_8c053670
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062990:
+_init_seqGoodPractice_8c044708:
           .DATA.L     _const_8c053690
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c0629a0:
+_init_seqSuccess_8c044718:
           .DATA.L     _const_8c0536b4
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c0629b0:
+_init_seqAwardBadgeGold_8c044728:
           .DATA.L     _const_8c0536f4
           .DATA.L     H'00000000
           .DATA.L     _const_8c053714
@@ -5933,28 +5778,28 @@ _init_8c0629b0:
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c0629d0:
+_init_seqAwardBadgeSilver_8c044748:
           .DATA.L     _const_8c053768
           .DATA.L     H'00000001
           .DATA.L     _const_8c0537a0
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c0629e8:
+_init_seqAwardBadgeBronze_8c044760:
           .DATA.L     _const_8c0537e0
           .DATA.L     H'00000001
           .DATA.L     _const_8c053818
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062a00:
+_init_seqFailureRetry_8c044778:
           .DATA.L     _const_8c053864
           .DATA.L     H'00000000
           .DATA.L     _const_8c0538a4
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062a18:
+_init_seqCourseUnlocked_8c044790:
           .DATA.L     _const_8c0538e4
           .DATA.L     H'00000000
           .DATA.L     _const_8c05392c
@@ -5963,7 +5808,7 @@ _init_8c062a18:
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062a38:
+_init_seqPassengerLetter_8c0447b0:
           .DATA.L     _const_8c053988
           .DATA.L     H'00000000
           .DATA.L     _const_8c0539b4
@@ -5972,31 +5817,31 @@ _init_8c062a38:
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062a58:
+_init_seqCourseLocked_8c0447d0:
           .DATA.L     _const_8c053a40
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062a68:
+_init_seqForcePractice_8c0447e0:
           .DATA.L     _const_8c053a80
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062a78:
+_init_seqFinalDay_8c0447f0:
           .DATA.L     _const_8c053abc
           .DATA.L     H'00000000
           .DATA.L     _const_8c053adc
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062a90:
+_init_seqLessonIntro_8c044808:
           .DATA.L     _const_8c053afc
           .DATA.L     H'00000000
           .DATA.L     _const_8c053b3c
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062aa8:
+_init_seqLessonComplete_8c044820:
           .DATA.L     _const_8c053b8c
           .DATA.L     H'00000000
           .DATA.L     _const_8c053bbc
@@ -6007,51 +5852,51 @@ _init_8c062aa8:
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062ad0:
+_init_seqLessonNext_8c044848:
           .DATA.L     _const_8c053c6c
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062ae0:
+_init_seqLessonRetry_8c044858:
           .DATA.L     _const_8c053c90
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062af0:
+_init_seqLessonTips_8c044868:
           .DATA.L     _const_8c053cdc
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062b00:
+_init_seqLessonWarning_8c044878:
           .DATA.L     _const_8c053d10
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062b10:
+_init_seqLessonChoose_8c044888:
           .DATA.L     _const_8c053d60
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062b20:
+_init_seqScoreRecord_8c044898:
           .DATA.L     _const_8c053d84
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062b30:
+_init_seqLessonFinalDay_8c0448a8:
           .DATA.L     _const_8c053dc4
           .DATA.L     H'00000000
           .DATA.L     _const_8c053e00
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062b48:
+_init_seqLessonPerfect_8c0448c0:
           .DATA.L     _const_8c053e2c
           .DATA.L     H'00000000
           .DATA.L     _const_8c053e50
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062b60:
+_init_seqLessonGood_8c0448d8:
           .DATA.L     _const_8c053e94
           .DATA.L     H'00000000
           .DATA.L     _const_8c053ebc
@@ -6060,21 +5905,21 @@ _init_8c062b60:
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062b80:
+_init_seqLessonPass_8c0448f8:
           .DATA.L     _const_8c053f34
           .DATA.L     H'00000000
           .DATA.L     _const_8c053f70
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062b98:
+_init_seqLessonFailMinor_8c044910:
           .DATA.L     _const_8c053fb4
           .DATA.L     H'00000001
           .DATA.L     _const_8c054000
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062bb0:
+_init_seqLessonFailMajor_8c044928:
           .DATA.L     _const_8c054040
           .DATA.L     H'00000001
           .DATA.L     _const_8c054080
@@ -6083,100 +5928,100 @@ _init_8c062bb0:
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062bd0:
+_init_seqCollisionCarMinor_8c044948:
           .DATA.L     _const_8c05411c
           .DATA.L     H'00000001
           .DATA.L     _const_8c054140
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062be8:
+_init_seqCollisionCarMedium_8c044960:
           .DATA.L     _const_8c054180
           .DATA.L     H'00000001
           .DATA.L     _const_8c0541c4
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062c00:
+_init_seqCollisionCarSevere_8c044978:
           .DATA.L     _const_8c0541ec
           .DATA.L     H'00000001
           .DATA.L     _const_8c0541c4
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062c18:
+_init_seqCollisionCarFatal_8c044990:
           .DATA.L     _const_8c054234
           .DATA.L     H'00000001
           .DATA.L     _const_8c054274
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062c30:
+_init_seqCollisionWallMinor_8c0449a8:
           .DATA.L     _const_8c0542c0
           .DATA.L     H'00000001
           .DATA.L     _const_8c0541c4
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062c48:
+_init_seqCollisionWallMedium_8c0449c0:
           .DATA.L     _const_8c0542fc
           .DATA.L     H'00000001
           .DATA.L     _const_8c0541c4
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062c60:
+_init_seqCollisionWallSevere_8c0449d8:
           .DATA.L     _const_8c05433c
           .DATA.L     H'00000001
           .DATA.L     _const_8c054274
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062c78:
+_init_seqNearMissPedestrian_8c0449f0:
           .DATA.L     _const_8c054374
           .DATA.L     H'00000001
           .DATA.L     _const_8c05438c
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062c90:
+_init_seqOffCourseMinor_8c044a08:
           .DATA.L     _const_8c0543c0
           .DATA.L     H'00000001
           .DATA.L     _const_8c05440c
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062ca8:
+_init_seqOffCourseMedium_8c044a20:
           .DATA.L     _const_8c0543c0
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062cb8:
+_init_seqOffCourseMajor_8c044a30:
           .DATA.L     _const_8c0543c0
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062cc8:
+_init_seqSpeedingMinor_8c044a40:
           .DATA.L     _const_8c054454
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062cd8:
+_init_seqSpeedingMajor_8c044a50:
           .DATA.L     _const_8c0544a0
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062ce8:
+_init_seqWrongLane_8c044a60:
           .DATA.L     _const_8c0544ec
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062cf8:
+_init_seqLaneStraddle_8c044a70:
           .DATA.L     _const_8c054538
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062d08:
+_init_seqNoSignal_8c044a80:
           .DATA.L     _const_8c054580
           .DATA.L     H'00000001
           .DATA.L     _const_8c0545b8
@@ -6185,115 +6030,115 @@ _init_8c062d08:
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062d28:
+_init_seqNoSignalTurn_8c044aa0:
           .DATA.L     _const_8c054630
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062d38:
+_init_seqBlank_8c044ab0:
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062d40:
+_init_seqSignalViolation_8c044ab8:
           .DATA.L     _const_8c054658
           .DATA.L     H'00000001
           .DATA.L     _const_8c05467c
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062d58:
+_init_seqBadStopLine_8c044ad0:
           .DATA.L     _const_8c0546b8
           .DATA.L     H'00000001
           .DATA.L     _const_8c0546d4
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062d70:
+_init_seqIllegalLaneChange_8c044ae8:
           .DATA.L     _const_8c054714
           .DATA.L     H'00000001
           .DATA.L     _const_8c054740
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062d88:
+_init_seqBlockIntersection_8c044b00:
           .DATA.L     _const_8c05477c
           .DATA.L     H'00000001
           .DATA.L     _const_8c0547ac
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062da0:
+_init_seqWrongWay_8c044b18:
           .DATA.L     _const_8c0547f8
           .DATA.L     H'00000001
           .DATA.L     _const_8c054820
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062db8:
+_init_seqRapidAccel_8c044b30:
           .DATA.L     _const_8c05486c
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062dc8:
+_init_seqHardBrake_8c044b40:
           .DATA.L     _const_8c0548bc
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062dd8:
+_init_seqSwerving_8c044b50:
           .DATA.L     _const_8c054908
           .DATA.L     H'00000001
           .DATA.L     _const_8c05493c
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062df0:
+_init_seqMissedStop_8c044b68:
           .DATA.L     _const_8c054978
           .DATA.L     H'00000001
           .DATA.L     _const_8c0549a0
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062e08:
+_init_seqBadStopPosition1_8c044b80:
           .DATA.L     _const_8c0549e0
           .DATA.L     H'00000001
           .DATA.L     _const_8c054a08
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062e20:
+_init_seqBadStopPosition2_8c044b98:
           .DATA.L     _const_8c0549e0
           .DATA.L     H'00000001
           .DATA.L     _const_8c054a08
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062e38:
+_init_seqTimeManagement_8c044bb0:
           .DATA.L     _const_8c054a4c
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062e48:
+_init_seqAnnouncement_8c044bc0:
           .DATA.L     _const_8c054a84
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062e58:
+_init_seqDoorOperation_8c044bd0:
           .DATA.L     _const_8c054ad8
           .DATA.L     H'00000001
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062e68:
+_init_seqFreeRunIntro2_8c044be0:
           .DATA.L     _const_8c053614
           .DATA.L     H'00000000
           .DATA.L     _const_8c054af8
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062e80:
+_init_seqFreeRunChooseCourse_8c044bf8:
           .DATA.L     _const_8c054b28
           .DATA.L     H'00000000
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
-_init_8c062e90:
+_init_seqTrialVersion_8c044d68:
           .DATA.L     _const_8c052fd0
           .DATA.L     H'00000001
           .DATA.L     _const_8c054b44
@@ -6303,74 +6148,74 @@ _init_8c062e90:
           .DATA.L     _const_8c052f84
           .DATA.L     H'00000000
 _init_instructorDialogs_8c044c08:
-          .DATA.L     _init_8c062858
-          .DATA.L     _init_8c0628a8
-          .DATA.L     _init_8c0628d8
-          .DATA.L     _init_8c062908
-          .DATA.L     _init_8c062940
-          .DATA.L     _init_8c062968
-          .DATA.L     _init_8c062980
-          .DATA.L     _init_8c062990
-          .DATA.L     _init_8c0629a0
-          .DATA.L     _init_8c0629b0
-          .DATA.L     _init_8c0629d0
-          .DATA.L     _init_8c0629e8
-          .DATA.L     _init_8c062a00
-          .DATA.L     _init_8c062a18
-          .DATA.L     _init_8c062a38
-          .DATA.L     _init_8c062a58
-          .DATA.L     _init_8c062a68
-          .DATA.L     _init_8c062a78
-          .DATA.L     _init_8c062a90
-          .DATA.L     _init_8c062aa8
-          .DATA.L     _init_8c062ad0
-          .DATA.L     _init_8c062ae0
-          .DATA.L     _init_8c062af0
-          .DATA.L     _init_8c062b00
-          .DATA.L     _init_8c062b10
-          .DATA.L     _init_8c062b20
-          .DATA.L     _init_8c062b30
-          .DATA.L     _init_8c062b48
-          .DATA.L     _init_8c062b60
-          .DATA.L     _init_8c062b80
-          .DATA.L     _init_8c062b98
-          .DATA.L     _init_8c062bb0
-          .DATA.L     _init_8c062bd0
-          .DATA.L     _init_8c062be8
-          .DATA.L     _init_8c062c00
-          .DATA.L     _init_8c062c18
-          .DATA.L     _init_8c062c30
-          .DATA.L     _init_8c062c48
-          .DATA.L     _init_8c062c60
-          .DATA.L     _init_8c062c78
-          .DATA.L     _init_8c062c90
-          .DATA.L     _init_8c062ca8
-          .DATA.L     _init_8c062cb8
-          .DATA.L     _init_8c062cc8
-          .DATA.L     _init_8c062cd8
-          .DATA.L     _init_8c062ce8
-          .DATA.L     _init_8c062cf8
-          .DATA.L     _init_8c062d08
-          .DATA.L     _init_8c062d28
-          .DATA.L     _init_8c062d38
-          .DATA.L     _init_8c062d40
-          .DATA.L     _init_8c062d58
-          .DATA.L     _init_8c062d70
-          .DATA.L     _init_8c062d88
-          .DATA.L     _init_8c062da0
-          .DATA.L     _init_8c062db8
-          .DATA.L     _init_8c062dc8
-          .DATA.L     _init_8c062dd8
-          .DATA.L     _init_8c062df0
-          .DATA.L     _init_8c062e08
-          .DATA.L     _init_8c062e20
-          .DATA.L     _init_8c062e38
-          .DATA.L     _init_8c062e48
-          .DATA.L     _init_8c062e58
-          .DATA.L     _init_8c062e68
-          .DATA.L     _init_8c062e80
-          .DATA.L     _init_8c062e90
-_init_8c062fbc:
+          .DATA.L     _init_seqStoryIntro_8c0445d0
+          .DATA.L     _init_seqSuccessPerfect_8c044620
+          .DATA.L     _init_seqSuccessHigh_8c044650
+          .DATA.L     _init_seqSuccessNormal_8c044680
+          .DATA.L     _init_seqFailureFinal_8c0446b8
+          .DATA.L     _init_seqFreeRunIntro_8c0446e0
+          .DATA.L     _init_seqStoryChooseCourse_8c0446f8
+          .DATA.L     _init_seqGoodPractice_8c044708
+          .DATA.L     _init_seqSuccess_8c044718
+          .DATA.L     _init_seqAwardBadgeGold_8c044728
+          .DATA.L     _init_seqAwardBadgeSilver_8c044748
+          .DATA.L     _init_seqAwardBadgeBronze_8c044760
+          .DATA.L     _init_seqFailureRetry_8c044778
+          .DATA.L     _init_seqCourseUnlocked_8c044790
+          .DATA.L     _init_seqPassengerLetter_8c0447b0
+          .DATA.L     _init_seqCourseLocked_8c0447d0
+          .DATA.L     _init_seqForcePractice_8c0447e0
+          .DATA.L     _init_seqFinalDay_8c0447f0
+          .DATA.L     _init_seqLessonIntro_8c044808
+          .DATA.L     _init_seqLessonComplete_8c044820
+          .DATA.L     _init_seqLessonNext_8c044848
+          .DATA.L     _init_seqLessonRetry_8c044858
+          .DATA.L     _init_seqLessonTips_8c044868
+          .DATA.L     _init_seqLessonWarning_8c044878
+          .DATA.L     _init_seqLessonChoose_8c044888
+          .DATA.L     _init_seqScoreRecord_8c044898
+          .DATA.L     _init_seqLessonFinalDay_8c0448a8
+          .DATA.L     _init_seqLessonPerfect_8c0448c0
+          .DATA.L     _init_seqLessonGood_8c0448d8
+          .DATA.L     _init_seqLessonPass_8c0448f8
+          .DATA.L     _init_seqLessonFailMinor_8c044910
+          .DATA.L     _init_seqLessonFailMajor_8c044928
+          .DATA.L     _init_seqCollisionCarMinor_8c044948
+          .DATA.L     _init_seqCollisionCarMedium_8c044960
+          .DATA.L     _init_seqCollisionCarSevere_8c044978
+          .DATA.L     _init_seqCollisionCarFatal_8c044990
+          .DATA.L     _init_seqCollisionWallMinor_8c0449a8
+          .DATA.L     _init_seqCollisionWallMedium_8c0449c0
+          .DATA.L     _init_seqCollisionWallSevere_8c0449d8
+          .DATA.L     _init_seqNearMissPedestrian_8c0449f0
+          .DATA.L     _init_seqOffCourseMinor_8c044a08
+          .DATA.L     _init_seqOffCourseMedium_8c044a20
+          .DATA.L     _init_seqOffCourseMajor_8c044a30
+          .DATA.L     _init_seqSpeedingMinor_8c044a40
+          .DATA.L     _init_seqSpeedingMajor_8c044a50
+          .DATA.L     _init_seqWrongLane_8c044a60
+          .DATA.L     _init_seqLaneStraddle_8c044a70
+          .DATA.L     _init_seqNoSignal_8c044a80
+          .DATA.L     _init_seqNoSignalTurn_8c044aa0
+          .DATA.L     _init_seqBlank_8c044ab0
+          .DATA.L     _init_seqSignalViolation_8c044ab8
+          .DATA.L     _init_seqBadStopLine_8c044ad0
+          .DATA.L     _init_seqIllegalLaneChange_8c044ae8
+          .DATA.L     _init_seqBlockIntersection_8c044b00
+          .DATA.L     _init_seqWrongWay_8c044b18
+          .DATA.L     _init_seqRapidAccel_8c044b30
+          .DATA.L     _init_seqHardBrake_8c044b40
+          .DATA.L     _init_seqSwerving_8c044b50
+          .DATA.L     _init_seqMissedStop_8c044b68
+          .DATA.L     _init_seqBadStopPosition1_8c044b80
+          .DATA.L     _init_seqBadStopPosition2_8c044b98
+          .DATA.L     _init_seqTimeManagement_8c044bb0
+          .DATA.L     _init_seqAnnouncement_8c044bc0
+          .DATA.L     _init_seqDoorOperation_8c044bd0
+          .DATA.L     _init_seqFreeRunIntro2_8c044be0
+          .DATA.L     _init_seqFreeRunChooseCourse_8c044bf8
+          .DATA.L     _init_seqTrialVersion_8c044d68
+_init_courseVariants_8c044d10:
           .DATA.L     H'02010000
           .DATA.L     H'01000002
           .DATA.L     H'02020001
@@ -6379,15 +6224,14 @@ _init_8c062fbc:
           .DATA.L     H'00020101
           .DATA.L     H'01000202
           .DATA.B     H'01,H'00
-_init_8c062fda:
+_init_routeInfoTime_8c044d2e:
           .DATA.B     H'0C
-_init_8c062fdb:
           .DATA.B     H'1C
           .DATA.L     H'24143410
           .DATA.L     H'2C10050C
           .DATA.L     H'2E0C3014
           .DATA.L     H'16130411
-_init_8c062fec:
+_init_courseResourceGroup_8c044d40:
           .DATA.L     _const_8c054bc0
           .DATA.L     _const_8c054bd0
           .DATA.L     _const_8c054bdc
@@ -6401,6 +6245,6 @@ _var_menuTextboxCharLimit_8c225fb8:
           .RES.B      4
 _var_dialogQueue_8c225fbc:
           .RES.B      24
-_var_8c242c88:
+_var_coursesToUnlock_8c225fd4:
           .RES.B      12
           .END

@@ -8,7 +8,7 @@
           .IMPORT     _BupGetInfo_8c014bba
           .IMPORT     _CourseMenuBuildCourseUnlockList_8c0172dc
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
-          .IMPORT     _FUN_8c021994
+          .IMPORT     _SndMidiResetFxAndPlay_8c010846
           .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _GameSoftResetTask_8c012f44
           .IMPORT     _FUN_8c02ad5c
@@ -563,7 +563,7 @@ LP_8c033dc4:
 LP_8c033dc8:
           .DATA.L     _var_runSucceeded_8c1bb8dc
 LP_8c033dcc:
-          .DATA.L     _FUN_8c021994
+          .DATA.L     _SndMidiResetFxAndPlay_8c010846
 LP_8c033dd0:
           .DATA.L     _var_8c119a18
 LP_8c033dd4:

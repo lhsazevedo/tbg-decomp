@@ -29,7 +29,7 @@
           .IMPORT     _syFree
           .IMPORT     _syMalloc
           .IMPORT     _var_isAttractDemo_8c1bb8d4
-          .IMPORT     _var_8c1d8160
+          .IMPORT     _var_passengerCount_8c1bb8e4
           .IMPORT     _var_8c1d82d0
           .IMPORT     _var_8c1d8500
           .IMPORT     _var_8c1d8860
@@ -1468,7 +1468,7 @@ LP_8c045544:
 LP_8c045548:
           .DATA.L     _TaskInitGroup_8c014a9c
 LP_8c04554c:
-          .DATA.L     _var_8c1d8160
+          .DATA.L     _var_passengerCount_8c1bb8e4
 LP_8c045550:
           .DATA.L     H'47000000
 LP_8c045554:

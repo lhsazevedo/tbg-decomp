@@ -25,6 +25,7 @@
 #include "includes.h" /* STATIC */
 #include "serial_debug.h"
 #include "strings.h"
+#include "version.h"
 
 /* ====================
  * Compiler Definitions
@@ -1014,7 +1015,9 @@ void CourseMenuReturn_8c017ef2(void)
         &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
         &init_mainMenuResourceGroup_8c044264
     );
+#if !NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT
     CourseMenuRequestCommonResources_8c01852c();
+#endif
     RouteSetLatch_8c014330();
     AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
 
@@ -1237,9 +1240,15 @@ STATIC void courseMenuConfirmInit_8c0184cc(Task *task)
 
 void CourseMenuRequestCommonResources_8c01852c(void)
 {
+#if NAOMI_CHANGE_ARCADE_COMMON_RESOURCES
+    AsqRequestDat_8c011182("\\SYSTEM", "arcade_common_parts.dat", &var_menuState_8c1bc7a8.resourceGroupA_0x00.tanim_0x04);
+    AsqRequestDat_8c011182("\\SYSTEM", "arcade_common.dat", &var_menuState_8c1bc7a8.resourceGroupA_0x00.contents_0x08);
+    AsqRequestPvm_8c011ac0("\\SYSTEM", "arcade_common.pvm", &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1, 0);
+#else
     AsqRequestDat_8c011182("\\SYSTEM", "common_parts.dat", &var_menuState_8c1bc7a8.resourceGroupA_0x00.tanim_0x04);
     AsqRequestDat_8c011182("\\SYSTEM", "common.dat", &var_menuState_8c1bc7a8.resourceGroupA_0x00.contents_0x08);
     AsqRequestPvm_8c011ac0("\\SYSTEM", "common.pvm", &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1, 0);
+#endif
 }
 
 int CourseMenuRequestSysResgrp_8c018568(ResourceGroup *res_group, ResourceGroupInfo *res_group_info)

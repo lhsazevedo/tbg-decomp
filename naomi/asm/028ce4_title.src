@@ -8,7 +8,7 @@
           .IMPORT     _AsqResetQueues_8c011f6c
           .IMPORT     _CourseMenuFreeResourceGroup_8c0185c4
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
-          .IMPORT     _FUN_8c021994
+          .IMPORT     _SndMidiResetFxAndPlay_8c010846
           .IMPORT     _FUN_8c021abc
           .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _FUN_8c023f7e
@@ -3791,7 +3791,7 @@ LP_8c02a668:
 LP_8c02a66c:
           .DATA.L     _FUN_8c047508
 LP_8c02a670:
-          .DATA.L     _FUN_8c021994
+          .DATA.L     _SndMidiResetFxAndPlay_8c010846
 LP_8c02a674:
           .DATA.L     _var_8c173cac
 _FUN_8c02a678:
@@ -5156,7 +5156,7 @@ LP_8c02b090:
 LP_8c02b094:
           .DATA.L     _FUN_8c024c7e
 LP_8c02b098:
-          .DATA.L     _FUN_8c021994
+          .DATA.L     _SndMidiResetFxAndPlay_8c010846
 LP_8c02b09c:
           .DATA.L     _RenderStartFadeOut_8c022b60
 LP_8c02b0a0:

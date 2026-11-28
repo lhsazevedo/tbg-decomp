@@ -10,6 +10,44 @@ return [
     ],
     'groups' => [
         [
+            // CourseMenuReturn's test expects DC's CourseMenuRequestCommonResources
+            // call (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT), and
+            // CourseMenuRequestCommonResources' DC's file names
+            // (NAOMI_CHANGE_ARCADE_COMMON_RESOURCES).
+            "tests" => [
+                "../tests/016d2c_course_menu/8c016d2c_CourseMenuInterpolateCursor.php",
+                "../tests/016d2c_course_menu/8c016dc6_startCursorMove.php",
+                "../tests/016d2c_course_menu/8c016e6c_drawInteger.php",
+                "../tests/016d2c_course_menu/8c016ed2_getWeekDayIndex.php",
+                "../tests/016d2c_course_menu/8c016ee6_CourseMenuDrawDateAndExp.php",
+                "../tests/016d2c_course_menu/8c016f98_instructorDialogTask.php",
+                "../tests/016d2c_course_menu/8c0170c6_CourseMenuInstallDialog.php",
+                "../tests/016d2c_course_menu/8c017108_swapDialogMessageBox.php",
+                "../tests/016d2c_course_menu/8c017126_handleCourseMenuInput.php",
+                "../tests/016d2c_course_menu/8c0172dc_CourseMenuBuildCourseUnlockList.php",
+                "../tests/016d2c_course_menu/8c0173e6_CourseMenuApplyUnlocks.php",
+                "../tests/016d2c_course_menu/8c017420_buildStoryDialogQueue.php",
+                "../tests/016d2c_course_menu/8c017590_drawCourseButtons.php",
+                "../tests/016d2c_course_menu/8c017718_storyMenuTask.php",
+                "../tests/016d2c_course_menu/8c017a20_buildFreeRunDialogQueue.php",
+                "../tests/016d2c_course_menu/8c017ada_freeRunMenuTask.php",
+                "../tests/016d2c_course_menu/8c017d54_refreshCourseGrid.php",
+                "../tests/016d2c_course_menu/8c017e18_CourseMenuEnter.php",
+                "tests/016d2c_course_menu/8c017ef2_CourseMenuReturn.php",
+                "../tests/016d2c_course_menu/8c01803e_drawFixedInteger.php",
+                "../tests/016d2c_course_menu/8c018118_drawRouteInfo.php",
+                "../tests/016d2c_course_menu/8c0181b6_courseConfirmMenuTask.php",
+                "../tests/016d2c_course_menu/8c0184cc_courseMenuConfirmInit.php",
+                "tests/016d2c_course_menu/8c01852c_CourseMenuRequestCommonResources.php",
+                "../tests/016d2c_course_menu/8c018568_CourseMenuRequestSysResgrp.php",
+                "../tests/016d2c_course_menu/8c0185c4_CourseMenuFreeResourceGroup.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/02fafc_course_menu.obj",
+                "../build/output_test_naomi/src/ui/016d2c_course_menu.obj",
+            ]
+        ],
+        [
             "tests" => [
                 "../tests/02239c_render_queue/8c02239c_RenderQueueReset.php",
                 "../tests/02239c_render_queue/8c0223b2_queueObjectDraw.php",

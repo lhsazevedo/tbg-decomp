@@ -47,8 +47,8 @@
           .EXPORT     _var_8c1d6b0a
           .EXPORT     _var_8c1d6b14
           .EXPORT     _var_8c1d6b15
-          .EXPORT     _var_8c1d6b30
-          .EXPORT     _var_8c1d6b44
+          .EXPORT     _var_eventFlagsSnapshot_8c1ba2b8
+          .EXPORT     _var_profileFlagsSnapshot_8c1ba2cc
           .EXPORT     _var_8c1d6bb4
           .EXPORT     _var_vibport_8c1ba354
           .EXPORT     _var_peripheral_8c1ba358
@@ -70,8 +70,8 @@
           .EXPORT     _var_8c1d8148
           .EXPORT     _var_isAttractDemo_8c1bb8d4
           .EXPORT     _var_8c1d8154
-          .EXPORT     _var_8c1d815c
-          .EXPORT     _var_8c1d8160
+          .EXPORT     _var_firstRunOfCourse_8c1bb8e0
+          .EXPORT     _var_passengerCount_8c1bb8e4
           .EXPORT     _var_eventCount_8c1bb8e8
           .EXPORT     _var_worstPenaltyMsgSet_8c1bb8ec
           .EXPORT     _var_worstPenaltyDelta_8c1bb8f0
@@ -143,9 +143,9 @@ _var_8c1d6b15:
           .RES.B      23
 _var_runEventFlags_8c1ba2b4:
           .RES.B      4
-_var_8c1d6b30:
+_var_eventFlagsSnapshot_8c1ba2b8:
           .RES.B      20
-_var_8c1d6b44:
+_var_profileFlagsSnapshot_8c1ba2cc:
           .RES.B      20
 _var_saveBuf_8c1ba2e0:
           .RES.B      4
@@ -221,9 +221,9 @@ _var_8c1d8154:
           .RES.B      4
 _var_runSucceeded_8c1bb8dc:
           .RES.B      4
-_var_8c1d815c:
+_var_firstRunOfCourse_8c1bb8e0:
           .RES.B      4
-_var_8c1d8160:
+_var_passengerCount_8c1bb8e4:
           .RES.B      4
 _var_eventCount_8c1bb8e8:
           .RES.B      4

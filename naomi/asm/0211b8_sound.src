@@ -53,7 +53,7 @@
           .EXPORT     _FUN_8c0217be
           .EXPORT     _SndPollVoiceEnd_8c0106ac
           .EXPORT     _FUN_8c021920
-          .EXPORT     _FUN_8c021994
+          .EXPORT     _SndMidiResetFxAndPlay_8c010846
           .EXPORT     _FUN_8c0219e4
           .EXPORT     _FUN_8c021abc
           .EXPORT     _FUN_8c021ce6
@@ -917,7 +917,7 @@ LAB_8c021864:
           CMP/GE      R2,R14
           BT          LAB_8c021878
           MOV         R14,R5
-          BSR         _FUN_8c021994
+          BSR         _SndMidiResetFxAndPlay_8c010846
           MOV         #0,R4
           BRA         LAB_8c021894
           NOP
@@ -1078,7 +1078,7 @@ LAB_8c021986:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c021994:
+_SndMidiResetFxAndPlay_8c010846:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15

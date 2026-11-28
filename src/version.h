@@ -142,4 +142,10 @@
 #define NAOMI_CHANGE_DRAW_CMD_CALL_ALT NAOMI_DEFAULT
 #endif
 
+/* CourseMenuRequestCommonResources loads arcade_common_parts.dat,
+   arcade_common.dat and arcade_common.pvm. */
+#ifndef NAOMI_CHANGE_ARCADE_COMMON_RESOURCES
+#define NAOMI_CHANGE_ARCADE_COMMON_RESOURCES NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

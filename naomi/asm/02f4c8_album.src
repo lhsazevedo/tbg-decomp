@@ -17,9 +17,6 @@
           .IMPORT     _SndStartAdxFadeOut_8c010bae
           .IMPORT     _SpriteDraw_8c014f54
           .IMPORT     _TaskReinstall_8c014b3e
-          .IMPORT     _const_8c052f5c
-          .IMPORT     _const_8c052f6c
-          .IMPORT     _const_8c052f78
           .IMPORT     _init_adxPlaying_8c03bd80
           .IMPORT     _njGarbageTexture
           .IMPORT     _sdMidiPlay
@@ -31,7 +28,10 @@
           .IMPORT     _var_progress_8c1ba1cc
           .EXPORT     _FUN_8c02f4c8
           .EXPORT     _FUN_8c02f538
-          .EXPORT     _FUN_8c02f91a
+          .EXPORT     _AlbumEnter_8c01d6e2
+          .EXPORT     _const_8c052f5c
+          .EXPORT     _const_8c052f6c
+          .EXPORT     _const_8c052f78
           .EXPORT     _init_8c062674
           .EXPORT     _init_8c062684
           .SECTION    P, CODE, ALIGN=4
@@ -643,7 +643,7 @@ LAB_8c02f904:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02f91a:
+_AlbumEnter_8c01d6e2:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -785,6 +785,20 @@ LP_8c02fa20:
           .DATA.L     _AsqNop_8c011120
 LP_8c02fa24:
           .DATA.L     _AsqProcessQueues_8c011fe0
+          .SECTION    C, DATA, ALIGN=4
+_const_8c052f5c:
+          .DATA.L     H'75626C61
+          .DATA.L     H'61705F6D
+          .DATA.L     H'2E737472
+          .DATA.L     H'00746164
+_const_8c052f6c:
+          .DATA.L     H'75626C61
+          .DATA.L     H'61642E6D
+          .DATA.L     H'00000074
+_const_8c052f78:
+          .DATA.L     H'75626C61
+          .DATA.L     H'76702E6D
+          .DATA.L     H'0000006D
           .SECTION    D, DATA, ALIGN=4
 _init_8c062674:
           .DATA.L     _const_8c052f5c
