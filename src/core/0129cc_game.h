@@ -45,6 +45,23 @@ extern MotorLink var_8c1742d8;
 int FUN_8c024c7e(int edge, int mask);
 #endif
 
+#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+/* A cabinet axis's raw readings at rest and fully pressed. */
+typedef struct {
+    Uint8 max_0x00;
+    Uint8 min_0x01;
+    Uint8 field_0x02;
+    Uint8 field_0x03;
+} AxisRange;
+
+/* NAOMI's own analog axes: 0 steering, 1 accelerator, 2 brake. */
+AxisRange FUN_8c0249e4(int axis);
+/* Past the axis's rest reading, rescaled. */
+int FUN_8c024c26(int axis);
+/* The steering axis, centred. */
+int FUN_8c024c14(void);
+#endif
+
 extern NJS_TEXMEMLIST var_tex_8c157af8[TEX_NUM];
 
 extern NJS_TEXLIST init_renderTexlist_8c03bf44;

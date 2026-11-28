@@ -40,7 +40,7 @@ return new class extends TestCase {
         $this->shouldCall('_sdMidiPlay')->with($this->midiHandle0, 1, 0x1e, 0);
         $this->shouldWriteLong($this->base + 0x3c0, 3);
 
-        $this->shouldCall('_FUN_8c03bbaa');
+        $this->shouldCall('_BusInputUpdateCabinet_8c03bbaa');
 
         $this->shouldCall('_FUN_8c024c7e')->with(1, 8)->andReturn(1);
         $this->shouldWriteLong($this->addressOf('_var_driveCueState_8c2264b8') + 0x0c, 1);
@@ -170,7 +170,7 @@ return new class extends TestCase {
         $this->setSize('_var_busDoorLastFrame_8c227db4', 4);
         $this->setSize('_var_peripherals_8c1ba35c', 0x28);
         $this->setSize('_BusInputUpdate_8c0246b2', 4);
-        $this->setSize('_FUN_8c03bbaa', 4);
+        $this->setSize('_BusInputUpdateCabinet_8c03bbaa', 4);
         $this->setSize('_FUN_8c024c7e', 4);
         $this->setSize('_var_isAttractDemo_8c1bb8d4', 4);
         $this->setSize('_var_8c1d9094', 4);

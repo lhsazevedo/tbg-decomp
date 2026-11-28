@@ -60,11 +60,28 @@ Each one says what was done and how to undo it.
     pool word decoded as `mov.w` had turned real code into pool). Undo: revert
     its pool loop.
 
+15. **`bus_input`'s cabinet code is under `NAOMI_CHANGE_ARCADE_BUS_CONTROLS`**
+    (the flag that already chose `BusInputUpdateCabinet` in `bus`), gear lever
+    included; its beep calls are `NAOMI_CHANGE_REVERSE_BEEP`'s and its
+    `FUN_8c0242f4(1)` is `NAOMI_CHANGE_GAME_VIB_PLAYER`'s. Splitting the lever
+    out is one more `#if`.
+16. **Named the copies `<DC name>Cabinet`** (`BusInputUpdateCabinet_8c03bbaa`,
+    was `FUN_8c03bbaa`; `applyThrottleCabinet`, `applyBrakingCabinet`,
+    `applyBrakingSfxCabinet`), and `game`'s axis record `AxisRange`
+    (`max_0x00`/`min_0x01`, as `FUN_8c024c26` uses them). `game`'s three axis
+    functions keep `FUN_` names. The copies carry Rev A's mirror fix without
+    the `REV_A_` `#if`, being NAOMI's. Undo: a rename.
+17. **Lib unit `04af84`'s function is `asinf`** (was `FUN_8c04af84`; it calls
+    `__in_asins`, and `applyThrottle`'s `asinf` pairs with it). Undo: rename.sh.
+
 ## Open (yours)
 
 - **sh4objtest struct returns.** The `SpriteGetQuadSize` test passes dummy
   arguments to reach @(0,R15). Functions that would need another such
   workaround are left untested and listed below.
+  - `BusInputUpdateCabinet` (`bus_input`): mocking `game`'s `FUN_8c0249e4`,
+    which returns a 4-byte struct through a pointer at @(0,R15), would need the
+    same dummy arguments.
 - **Suite-level setup in sh4objtest.** Data that moves out of a unit forces a
   NAOMI counterpart of every test reading it; there were 10 for "DATA EMPTY".
   A suite-wide `rellocate`/string setup would remove them.
@@ -101,3 +118,4 @@ Each one says what was done and how to undo it.
 - Batch 6: input built from C (five flags; see table).
 - Batch 6: passenger and stop blocked on register allocation, sound not attempted (see Open).
 - Batch 7: sound built from C (four flags; batch 6's "rewrite" was a new loader and two stubbed functions).
+- Batch 7: bus_input built from C (`NAOMI_CHANGE_ARCADE_BUS_CONTROLS`, reused `NAOMI_CHANGE_REVERSE_BEEP` and `NAOMI_CHANGE_GAME_VIB_PLAYER`); `BusInputUpdateCabinet` untested (struct return).

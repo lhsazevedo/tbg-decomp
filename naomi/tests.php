@@ -10,6 +10,28 @@ return [
     ],
     'groups' => [
         [
+            // The cabinet's gear lever and its copies of the pedal functions
+            // (NAOMI_CHANGE_ARCADE_BUS_CONTROLS); BusInputUpdate starts game's
+            // vibration pattern (NAOMI_CHANGE_GAME_VIB_PLAYER).
+            // BusInputUpdateCabinet is untested: its FUN_8c0249e4 returns a
+            // struct, which sh4objtest cannot mock.
+            "tests" => [
+                "../tests/024280_bus_input/8c024280_BusInputCapMirrorTraffic.php",
+                "tests/024280_bus_input/8c0242ce_updateGearSelector.php",
+                "../tests/024280_bus_input/8c024320_applyThrottle.php",
+                "../tests/024280_bus_input/8c024530_applyBraking.php",
+                "../tests/024280_bus_input/8c024606_applyBrakingSfx.php",
+                "tests/024280_bus_input/8c0246b2_BusInputUpdate.php",
+                "tests/024280_bus_input/8c03b816_applyThrottleCabinet.php",
+                "tests/024280_bus_input/8c03ba24_applyBrakingCabinet.php",
+                "tests/024280_bus_input/8c03bafc_applyBrakingSfxCabinet.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/03aef8_bus_input.obj",
+                "../build/output_test_naomi/src/024280_bus_input.obj",
+            ]
+        ],
+        [
             // The driver and tone bank (NAOMI_CHANGE_SOUND_LOADS_OWN_FILES), the
             // partitions (NAOMI_CHANGE_VOICE_AFS_ONLY), the SFX volume steps
             // (NAOMI_CHANGE_MIDI_VOL_STEPS) and the sound mode stubs

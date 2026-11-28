@@ -6,38 +6,35 @@
           .IMPORT     _FUN_8c024c7e
           .IMPORT     _DriveCueStopReverseBeep_8c0370c8
           .IMPORT     _DriveCueStartReverseBeep_8c0370e4
-          .IMPORT     _FUN_8c04af84
+          .IMPORT     _asinf
           .IMPORT     __divls
           .IMPORT     _njSin
           .IMPORT     _pdVibMxStop
           .IMPORT     _sdMidiPlay
-          .IMPORT     _var_8c1d6b14
-          .IMPORT     _var_8c1d6b15
+          .IMPORT     _var_progress_8c1ba1cc
           .IMPORT     _var_vibport_8c1ba354
           .IMPORT     _var_driveMode_8c1bb8c8
           .IMPORT     _var_isAttractDemo_8c1bb8d4
-          .IMPORT     _var_8c1d8530
-          .IMPORT     _var_8c1d8540
-          .IMPORT     _var_cameraMode_8c227d9c
-          .IMPORT     _var_8c245010
           .IMPORT     _var_busState_8c1bb9d0
+          .IMPORT     _var_cameraMode_8c227d9c
+          .IMPORT     _var_runState_8c2285c4
           .IMPORT     _var_midiHandles_8c0fcd28
           .IMPORT     _var_peripherals_8c1ba35c
-          .IMPORT     _var_progress_8c1ba1cc
-          .IMPORT     _var_runState_8c2285c4
           .IMPORT     _var_tasks_8c1bac28
           .EXPORT     _BusInputCapMirrorTraffic_8c024280
-          .EXPORT     _FUN_8c03af46
-          .EXPORT     _FUN_8c03afd0
-          .EXPORT     _FUN_8c03b1e0
-          .EXPORT     _FUN_8c03b2b6
           .EXPORT     _BusInputUpdate_8c0246b2
-          .EXPORT     _FUN_8c03b816
-          .EXPORT     _FUN_8c03ba24
-          .EXPORT     _FUN_8c03bafc
-          .EXPORT     _FUN_8c03bbaa
-          .EXPORT     _init_8c0636c8
+          .EXPORT     _BusInputUpdateCabinet_8c03bbaa
           .EXPORT     _var_brakePressPeak_8c227d8c
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _updateGearSelector_8c0242ce
+          .EXPORT     _applyThrottle_8c024320
+          .EXPORT     _applyBraking_8c024530
+          .EXPORT     _applyBrakingSfx_8c024606
+          .EXPORT     _applyThrottleCabinet_8c03b816
+          .EXPORT     _applyBrakingCabinet_8c03ba24
+          .EXPORT     _applyBrakingSfxCabinet_8c03bafc
+          .EXPORT     _init_gears_8c045638
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
 _BusInputCapMirrorTraffic_8c024280:
           MOVA        LP_8c03afb0,R0
@@ -84,7 +81,7 @@ LAB_8c03af3c:
           BF          LAB_8c03af14
           RTS
           NOP
-_FUN_8c03af46:
+_updateGearSelector_8c0242ce:
           MOV.L       LP_8c03afb8,R2
           STS.L       PR,@-R15
           MOV.L       @R2,R3
@@ -158,12 +155,12 @@ LP_8c03afbc:
 LP_8c03afc0:
           .DATA.L     _FUN_8c024c7e
 LP_8c03afc4:
-          .DATA.L     _var_8c1d8540
+          .DATA.L     _var_busState_8c1bb9d0+H'2F4
 LP_8c03afc8:
           .DATA.L     _DriveCueStopReverseBeep_8c0370c8
 LP_8c03afcc:
           .DATA.L     _DriveCueStartReverseBeep_8c0370e4
-_FUN_8c03afd0:
+_applyThrottle_8c024320:
           MOV.L       LP_8c03b0e8,R1
           MOVA        LP_8c03b0f0,R0
           MOV.L       LP_8c03b0ec,R3
@@ -319,7 +316,7 @@ LP_8c03b0e6:
 LP_8c03b0e8:
           .DATA.L     _var_peripherals_8c1ba35c+H'18
 LP_8c03b0ec:
-          .DATA.L     _var_8c1d6b14
+          .DATA.L     _var_progress_8c1ba1cc+H'D0
 LP_8c03b0f0:
           .DATA.L     H'437F0000
 LP_8c03b0f4:
@@ -331,17 +328,17 @@ LP_8c03b0fc:
 LP_8c03b100:
           .DATA.L     _sdMidiPlay
 LP_8c03b104:
-          .DATA.L     _init_8c0636c8
+          .DATA.L     _init_gears_8c045638
 LP_8c03b108:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c03b10c:
-          .DATA.L     _var_8c1d8530
+          .DATA.L     _var_busState_8c1bb9d0+H'2E4
 LP_8c03b110:
           .DATA.L     _njSin
 LP_8c03b114:
           .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03b118:
-          .DATA.L     _var_8c245010
+          .DATA.L     _var_runState_8c2285c4+H'88
 LP_8c03b11c:
           .DATA.L     H'3F25ED09
 LAB_8c03b120:
@@ -444,12 +441,12 @@ LP_8c03b1cc:
 LP_8c03b1d0:
           .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03b1d4:
-          .DATA.L     _FUN_8c04af84
+          .DATA.L     _asinf
 LP_8c03b1d8:
           .DATA.L     H'47800000
 LP_8c03b1dc:
           .DATA.L     H'40C90FD8
-_FUN_8c03b1e0:
+_applyBraking_8c024530:
           MOV.L       LP_8c03b300,R1
           MOV.L       LP_8c03b304,R3
           MOV.L       R14,@-R15
@@ -559,7 +556,7 @@ LAB_8c03b25c:
           FMOV        @R15+,FR15
           RTS
           MOV.L       @R15+,R14
-_FUN_8c03b2b6:
+_applyBrakingSfx_8c024606:
           MOV.L       LP_8c03b304,R2
           MOV.L       LP_8c03b300,R3
           MOV.L       R14,@-R15
@@ -608,7 +605,7 @@ LP_8c03b2fe:
 LP_8c03b300:
           .DATA.L     _var_peripherals_8c1ba35c+H'1A
 LP_8c03b304:
-          .DATA.L     _var_8c1d6b15
+          .DATA.L     _var_progress_8c1ba1cc+H'D1
 LP_8c03b308:
           .DATA.L     H'437F0000
 LP_8c03b30c:
@@ -618,11 +615,11 @@ LP_8c03b310:
 LP_8c03b314:
           .DATA.L     H'3B03126F
 LP_8c03b318:
-          .DATA.L     _init_8c0636c8
+          .DATA.L     _init_gears_8c045638
 LP_8c03b31c:
           .DATA.L     H'45BB8000
 LP_8c03b320:
-          .DATA.L     _FUN_8c04af84
+          .DATA.L     _asinf
 LP_8c03b324:
           .DATA.L     H'47800000
 LP_8c03b328:
@@ -671,7 +668,7 @@ _BusInputUpdate_8c0246b2:
           MOV.L       LP_8c03b434,R11
           MOV.L       LP_8c03b438,R14
           MOV.L       LP_8c03b430,R10
-          BSR         _FUN_8c03b2b6
+          BSR         _applyBrakingSfx_8c024606
           MOV         #0,R13
           MOV.W       @(26,R11),R0
           MOV.L       LP_8c03b43c,R4
@@ -794,7 +791,7 @@ LAB_8c03b444:
           JSR         @R1
           NOP
 LAB_8c03b45c:
-          BSR         _FUN_8c03af46
+          BSR         _updateGearSelector_8c0242ce
           NOP
           BRA         LAB_8c03b5c8
           NOP
@@ -826,13 +823,13 @@ LAB_8c03b486:
           EXTU.B      R3,R3
           CMP/GT      R3,R0
           BT          LAB_8c03b4a0
-          BSR         _FUN_8c03afd0
+          BSR         _applyThrottle_8c024320
           NOP
           MOV.W       LP_8c03b52a,R0
           BRA         LAB_8c03b592
           FMOV        FR15,@(R0,R10)
 LAB_8c03b4a0:
-          BSR         _FUN_8c03b1e0
+          BSR         _applyBraking_8c024530
           NOP
           MOV.W       LP_8c03b526,R0
           MOV.L       @(R0,R14),R3
@@ -973,7 +970,7 @@ LAB_8c03b592:
           FMOV        @(R0,R14),FR2
           FCMP/EQ     FR3,FR2
           BF          LAB_8c03b5c4
-          BSR         _FUN_8c03af46
+          BSR         _updateGearSelector_8c0242ce
           NOP
           MOV.W       LP_8c03b626,R0
           MOV         #30,R3
@@ -1350,7 +1347,7 @@ LAB_8c03b802:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c03b816:
+_applyThrottleCabinet_8c03b816:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1486,11 +1483,11 @@ LP_8c03b90c:
 LP_8c03b910:
           .DATA.L     _sdMidiPlay
 LP_8c03b914:
-          .DATA.L     _init_8c0636c8
+          .DATA.L     _init_gears_8c045638
 LP_8c03b918:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c03b91c:
-          .DATA.L     _var_8c1d8530
+          .DATA.L     _var_busState_8c1bb9d0+H'2E4
 LP_8c03b920:
           .DATA.L     _njSin
 LP_8c03b924:
@@ -1621,7 +1618,7 @@ LP_8c03ba04:
           .DATA.W     H'02E4
           .DATA.W     H'0000
 LP_8c03ba08:
-          .DATA.L     _var_8c245010
+          .DATA.L     _var_runState_8c2285c4+H'88
 LP_8c03ba0c:
           .DATA.L     H'3F25ED09
 LP_8c03ba10:
@@ -1629,12 +1626,12 @@ LP_8c03ba10:
 LP_8c03ba14:
           .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03ba18:
-          .DATA.L     _FUN_8c04af84
+          .DATA.L     _asinf
 LP_8c03ba1c:
           .DATA.L     H'47800000
 LP_8c03ba20:
           .DATA.L     H'40C90FD8
-_FUN_8c03ba24:
+_applyBrakingCabinet_8c03ba24:
           MOV.L       R14,@-R15
           FMOV        FR15,@-R15
           STS.L       PR,@-R15
@@ -1745,7 +1742,7 @@ LAB_8c03baa0:
           FMOV        @R15+,FR15
           RTS
           MOV.L       @R15+,R14
-_FUN_8c03bafc:
+_applyBrakingSfxCabinet_8c03bafc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1801,11 +1798,11 @@ LP_8c03bb50:
 LP_8c03bb54:
           .DATA.L     H'3B03126F
 LP_8c03bb58:
-          .DATA.L     _init_8c0636c8
+          .DATA.L     _init_gears_8c045638
 LP_8c03bb5c:
           .DATA.L     H'45BB8000
 LP_8c03bb60:
-          .DATA.L     _FUN_8c04af84
+          .DATA.L     _asinf
 LP_8c03bb64:
           .DATA.L     H'47800000
 LP_8c03bb68:
@@ -1843,7 +1840,7 @@ LAB_8c03bb9e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c03bbaa:
+_BusInputUpdateCabinet_8c03bbaa:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1883,7 +1880,7 @@ _FUN_8c03bbaa:
           ADD         #16,R9
           MOV         R0,R4
           MOV         R9,R5
-          BSR         _FUN_8c03bafc
+          BSR         _applyBrakingSfxCabinet_8c03bafc
           EXTU.B      R4,R4
           MOV.W       LP_8c03bc86,R0
           MOV.L       LP_8c03bc8c,R8
@@ -1990,7 +1987,7 @@ LAB_8c03bca4:
           JSR         @R1
           NOP
 LAB_8c03bcbc:
-          BSR         _FUN_8c03af46
+          BSR         _updateGearSelector_8c0242ce
           NOP
           BRA         LAB_8c03be40
           NOP
@@ -2025,7 +2022,7 @@ LAB_8c03bce8:
           MOV         R0,R4
           MOV.B       @(9,R15),R0
           EXTU.B      R0,R0
-          BSR         _FUN_8c03b816
+          BSR         _applyThrottleCabinet_8c03b816
           SUB         R0,R4
           MOV.W       LP_8c03bda6,R0
           BRA         LAB_8c03be0a
@@ -2037,7 +2034,7 @@ LAB_8c03bd06:
           MOV         R0,R4
           MOV.B       @(5,R15),R0
           EXTU.B      R0,R0
-          BSR         _FUN_8c03ba24
+          BSR         _applyBrakingCabinet_8c03ba24
           SUB         R0,R4
           MOV.W       LP_8c03bda4,R0
           MOV.L       @(R0,R14),R3
@@ -2179,7 +2176,7 @@ LAB_8c03be0a:
           FMOV        @(R0,R14),FR2
           FCMP/EQ     FR3,FR2
           BF          LAB_8c03be3c
-          BSR         _FUN_8c03af46
+          BSR         _updateGearSelector_8c0242ce
           NOP
           MOV.W       LP_8c03be9e,R0
           MOV         #30,R3
@@ -2567,7 +2564,7 @@ LAB_8c03c08c:
 LP_8c03c0a2:
           .DATA.W     H'0258
           .SECTION    D, DATA, ALIGN=4
-_init_8c0636c8:
+_init_gears_8c045638:
           .DATA.L     H'00000222
           .DATA.L     H'37B53C40
           .DATA.L     H'3DBDA12F

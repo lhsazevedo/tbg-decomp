@@ -108,7 +108,7 @@ void BusTask_8c022bdc(Task *task, void *state)
         if (var_isAttractDemo_8c1bb8d4) {
             BusInputUpdate_8c0246b2();
         } else if (!var_isAttractDemo_8c1bb8d4) {
-            FUN_8c03bbaa();
+            BusInputUpdateCabinet_8c03bbaa();
         }
 
         if (var_driveCueState_8c2264b8.announceRequested_0x0c == 0 && FUN_8c024c7e(1, 8)) {

@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 62 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 16 NAOMI-only |
+| Units | 78 game objects: 63 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 15 NAOMI-only |
 
 ## Building
 
@@ -54,7 +54,7 @@ archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
 does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
-`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`' and four of `input`'s, which have
+`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s and `BusInputUpdate`'s, which have
 NAOMI counterparts). Paths in `naomi/tests.php` are relative to it.
 
 An archive must carry the C's names, so a test finds the same symbols in both
@@ -154,7 +154,7 @@ estimates.
 | 8C039F4C-8C03A5B0 | `023310_bus_init` | src (C, NAOMI flags) | same |
 | 8C03A5B0-8C03ADA4 | `023938_bus_drive` | src (C) | same |
 | 8C03ADA4-8C03AEF8 | `02412c_bus_line` | src (C) | same |
-| 8C03AEF8-8C03C0A4 | `03aef8_bus_input` | naomi/asm (D B) | `024280_bus_input` |
+| 8C03AEF8-8C03C0A4 | `024280_bus_input` | src (C, NAOMI flags) | same |
 | 8C03C0A4-8C03CDD4 | `024b4c_bus_camera` | src (C, NAOMI flags) | same |
 | 8C03CDD4-8C03D0FC | `025870_cinematic` | src (C, NAOMI flags) | same |
 | 8C03D0FC-8C03DC74 | `025b98_traffic_drive` | src (C) | same |
@@ -311,7 +311,9 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `init_dataEmpty` | `NAOMI_CHANGE_DATA_EMPTY_IN_GAME` | Points at `game`'s `const_dataEmpty` (8C04EF04, between its "DJG" and `input`'s "FortyFive"); `asset_queues` has no C section |
 | `BusCameraUpdate` | `NAOMI_CHANGE_ARCADE_VIEW_BUTTON` | The view changes on the cabinet's switch 0x10 (`game`'s `FUN_8c024c7e(1, mask)`, pressed switches) instead of the pad's Y, and never in the attract demo |
 | `BusCameraUpdate` | `NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME` | The cockpit camera is (0, 2 + pitch offset, 0) through the bus's world matrix (`njCalcPoint`), not its position raised by that height; a dead `if (0)` before `njInitCamera` (a guess) shapes the registers |
-| `BusTask` | `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` | Outside the attract demo the cabinet drives the bus: `bus_input`'s `FUN_8c03bbaa` (NAOMI's own) runs instead of `BusInputUpdate`, switch 4 closes the doors and 8 requests the stop announcement (DC: the pad's A for both; the demo keeps A for the doors), and 2 plays SFX 25. The input call re-reads `var_isAttractDemo` in its else arm |
+| `BusTask` | `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` | Outside the attract demo the cabinet drives the bus: `bus_input`'s `BusInputUpdateCabinet` (NAOMI's own) runs instead of `BusInputUpdate`, switch 4 closes the doors and 8 requests the stop announcement (DC: the pad's A for both; the demo keeps A for the doors), and 2 plays SFX 25. The input call re-reads `var_isAttractDemo` in its else arm |
+| `updateGearSelector`, `applyThrottleCabinet`, `applyBrakingCabinet`, `applyBrakingSfxCabinet`, `BusInputUpdateCabinet` | `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` | `bus_input`: the gear selector is a reverse lever (held switch 0x2000 takes gear 5 to 0, 0x1000 gear 0 to 5, starting or stopping the reverse beep; not in the attract demo), for both input paths. New: copies of the pedal functions and `BusInputUpdate` on the cabinet's axes (`game`'s `FUN_8c0249e4` range, `FUN_8c024c26` reading; deadzone = rest + 16, the peak rescaled to the axis's own maximum), signal switches 0x100/0x200 (toward the side already on does nothing) and wheel (`FUN_8c024c14`, deadzone 4; DC 8) |
+| `BusInputUpdate` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | Starting the engine plays `game`'s pattern 1 (DC `VibStart(0)`) |
 | `BusTask` | `NAOMI_CHANGE_DEMO_BUS_CAMERA` | The demo play mode also takes the bus camera while `attract`'s `var_8c1d9094` (NAOMI's own) is 1 |
 | `SceneObjectsStartAssetRequests`, `SceneObjectsInstall` | `NAOMI_CHANGE_SCENE_OBJECT_START_PHASE` | Type-2/3 rows carry a fifth flag byte that their slot keeps (`AssetRequestSlot` grows to 0x1c, `startPhase_0x18`) and their task starts in (DC: phase 0); an empty `default:` first in `SceneObjectsInstall`'s switch (a guess) shapes the scratch registers |
 | `ResultsShowRunEndScreen`, `runEndScreenTask`, `runEndScreenHold`, `runEndScreenExit` | `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN` | New: `drive_msg` (`grading`) installs a task that draws the common sprite 0 at (160, 160) for 60 frames, fades out over 20, frees the session assets and calls `title`'s `FUN_8c02ad5c(1)`. Its phase table is D after `init_finishBonusTable`, its 8-byte state B after `var_runFailed`. NAOMI never calls `ResultsShowPassedRun` (the bootstrap left it raw) |

@@ -1,9 +1,9 @@
 ; 04af84: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     __errno
           .IMPORT     __in_asins
-          .EXPORT     _FUN_8c04af84
+          .EXPORT     _asinf
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c04af84:
+_asinf:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c04afc4,R3

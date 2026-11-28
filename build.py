@@ -161,7 +161,7 @@ NAOMI_UNITS = [
     "023310_bus_init",
     "023938_bus_drive",
     "02412c_bus_line",
-    "naomi/03aef8_bus_input",
+    "024280_bus_input",
     "024b4c_bus_camera",
     "025870_cinematic",
     "025b98_traffic_drive",

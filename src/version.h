@@ -120,7 +120,8 @@
 /* Vibration goes through a pattern player of NAOMI's own in game: VibClear's
    callers call FUN_8c0243a2 instead, driveCueTask starts pattern 0
    (FUN_8c0242f4) where it called VibStart and steps it (FUN_8c024332) where
-   it called VibUpdate. */
+   it called VibUpdate, and BusInputUpdate starts pattern 1 where it called
+   VibStart(0). */
 #ifndef NAOMI_CHANGE_GAME_VIB_PLAYER
 #define NAOMI_CHANGE_GAME_VIB_PLAYER NAOMI_DEFAULT
 #endif
@@ -229,8 +230,10 @@
 #endif
 
 /* BusTask: outside the attract demo the cabinet drives the bus (bus_input's
-   FUN_8c03bbaa, not BusInputUpdate); switch 4 closes the doors, 8 requests
-   the stop announcement (DC: the pad's A for both) and 2 plays SFX 25. */
+   BusInputUpdateCabinet, not BusInputUpdate); switch 4 closes the doors, 8
+   requests the stop announcement (DC: the pad's A for both) and 2 plays SFX
+   25. bus_input: the pedals, wheel and signal switches, and a reverse lever
+   for the gear selector. */
 #ifndef NAOMI_CHANGE_ARCADE_BUS_CONTROLS
 #define NAOMI_CHANGE_ARCADE_BUS_CONTROLS NAOMI_DEFAULT
 #endif
