@@ -83,7 +83,7 @@
           .EXPORT     _var_messageTextBoxIndex_8c1bc40c
           .EXPORT     _var_busDoorMotion_8c1bc410
           .EXPORT     _var_busDoorShape_8c1bc414
-          .EXPORT     _var_8c1d8c88
+          .EXPORT     _var_markTexlist_8c1bc418
           .EXPORT     _var_8c1d8c8c
           .EXPORT     _var_8c1d8c90
           .EXPORT     _var_busStopTexlist_8c1bc424
@@ -265,7 +265,7 @@ _var_busDoorMotion_8c1bc410:
           .RES.B      4
 _var_busDoorShape_8c1bc414:
           .RES.B      4
-_var_8c1d8c88:
+_var_markTexlist_8c1bc418:
           .RES.B      4
 _var_8c1d8c8c:
           .RES.B      4

@@ -77,6 +77,43 @@ Each one says what was done and how to undo it.
     `fdiff.py`'s parser folded in; same output): the per-function triage
     alignment across a whole unit. Undo: delete the script and its sentence in
     docs/naomi.md (NAOMI changes).
+19. **`var_relinePoint` is `HudState.relinePoint_0x3c`.** NAOMI's `updateTask`
+    stores it off `var_hudState`'s base register, which SHC does only within one
+    object. `bus_init`'s C, archive and NAOMI test, and the `naomi/asm` users
+    (`025bb4`, `drive_msg`, as `var_hudState+H'3C`) follow. The store is
+    `NAOMI_CHANGE_RELINE_BUS`'s. Undo: a separate `int` after `var_hudState`
+    in `hud.h` (B order keeps it there) and the renames back.
+20. **`hud`: three new flags.** `NAOMI_FIX_HUD_PANEL_SCREEN_EDGE` (data),
+    `NAOMI_CHANGE_SEGMENT_START_CARDS` (`025bb4`'s entry points, their two
+    tasks) and `NAOMI_CHANGE_HUD_OVERLAY` (the first-segment task and its
+    helpers, with `updateTask`'s two calls into it). The late-points drain and
+    the on-time sign run inside the overlay task, so they share its flag.
+    Splitting them is more `#if`s. Names for what the code does
+    (`HudInstallOverlay_8c036d0e`, `phaseDoors`/`Announce`/`Lane`,
+    `phaseSprite<N>`, `drawArrows`, `drawOnTime`, `drainLatePoints`, `blinkLamp`,
+    `HudOverlayState`); the cards and `globals`' sprite sheet `var_8c1d8d8c`
+    keep `FUN_`/`var_` names, as do `game`'s lamp/drain functions. Undo: rename.
+21. **`updateTask`: `if ((cue = ...) != 0)`, `signalMarkId = 0` first (shared
+    code).** Both DC builds compile to the same object either way (checked
+    against orig and Rev A); NAOMI's extra calls make `cue` and `sig` tie for
+    R8, and only this form gives NAOMI's ranking and schedule (found with the
+    matching study's forcing oracle). One source for all three builds, no
+    `#if`, so I read it as the better reconstruction, not a shim; it is at the
+    edge of the rule, so check it. Undo: the old two statements; `hud` then
+    misses by that block's registers (back to `naomi/asm`).
+22. **`hud`'s render callbacks take `int arg`** (`DrawFn`), copying it to a
+    local `overlay` whose address the prompt helper takes. With a pointer
+    parameter three phases (`phaseAnnounce`, `phaseLane`, `drawArrows`) pick
+    other scratch registers; in `phaseLane` the copy follows the two flag
+    locals. `drawArrows` keeps `SpriteDraw` in a local function pointer, a guess
+    at the shape (it orders the prologue's loads), inside the flag. Undo:
+    pointer parameters; those three then miss.
+23. **Renamed `naomi/asm` symbols for `hud`'s C:** `route`'s `var_8c1a7578` ->
+    `var_currentCourseConfig_8c18ad18` (its place before `var_route`, and
+    `hud` reads `timeOfDay_0x04` and `ukn_0x0c` through it), `globals`'
+    `var_8c1d8c88` -> `var_markTexlist_8c1bc418`, and folded `busState`'s
+    and `runState`'s field labels (`var_8c1d84a8` etc., `var_8c244f94`,
+    `var_8c244fa0`) into `alias+H'n` in their importers. Undo: rename.sh back.
 
 ## Open (yours)
 
@@ -133,18 +170,6 @@ Each one says what was done and how to undo it.
   file that `#include`s both (naomi/src, or build.py units made of several
   sources)? Then the port is ordinary flag work.
 
-- **`hud` triaged, not ported (size): flaggable.** `showMark`, `drawTimeDigits`,
-  `drawHud` and `HudInstall` are unchanged; `updateTask` gains a call to the
-  NAOMI-only 8C036AEE after each `showMark` and, before its draw, stores
-  `(Uint8)markAudioCue_0x3b8` (when nonzero) to `var_relinePoint` and passes it
-  to another new function. `var_relinePoint` is `hud`'s, the B word between
-  `var_hudState` and `var_tachoNeedleVerts` (so `HudMark` moves to 8C242E14),
-  plus four new B words after. New: 22 functions (8C036578-8C036DC0, about
-  950 instructions: sprite/polygon overlays run from two phase tables,
-  `init_8c063488`/`init_8c0634a0`, and five vertex tables in D, `const_8c0565a8`
-  in C), calling NAOMI-only code in `game`, `route` and `drive_msg`. No decision
-  needed; it is the next batch's first unit.
-
 ## Log
 
 - Batch 5 (asset_queues, vm_select, file_select, bus): done, commits
@@ -157,3 +182,4 @@ Each one says what was done and how to undo it.
 - Batch 7: bus_input built from C (`NAOMI_CHANGE_ARCADE_BUS_CONTROLS`, reused `NAOMI_CHANGE_REVERSE_BEEP` and `NAOMI_CHANGE_GAME_VIB_PLAYER`); `BusInputUpdateCabinet` untested (struct return).
 - Batch 7: drive_msg blocked: one object for `drive_msg` and `grading` (see Open).
 - Batch 7: hud triaged (flaggable, see Open), not ported for size.
+- Batch 8: hud built from C (`NAOMI_CHANGE_HUD_OVERLAY`, `NAOMI_CHANGE_SEGMENT_START_CARDS`, `NAOMI_FIX_HUD_PANEL_SCREEN_EDGE`, reused `NAOMI_CHANGE_RELINE_BUS`).

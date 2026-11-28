@@ -10,6 +10,45 @@ return [
     ],
     'groups' => [
         [
+            // The relinePoint store (NAOMI_CHANGE_RELINE_BUS), the start cards
+            // (NAOMI_CHANGE_SEGMENT_START_CARDS) and the overlay
+            // (NAOMI_CHANGE_HUD_OVERLAY) are NAOMI's; updateTask calls into the
+            // overlay. The panel edge (NAOMI_FIX_HUD_PANEL_SCREEN_EDGE) is data.
+            "tests" => [
+                "../tests/01fa78_hud/8c01fa78_showMark.php",
+                "../tests/01fa78_hud/8c01fa80_drawTimeDigits.php",
+                "../tests/01fa78_hud/8c01fbac_drawHud.php",
+                "tests/01fa78_hud/8c01ff48_updateTask.php",
+                "tests/01fa78_hud/8c02018c_HudInstall.php",
+                "tests/01fa78_hud/8c036578_FUN_8c036578.php",
+                "tests/01fa78_hud/8c0365e4_FUN_8c0365e4.php",
+                "tests/01fa78_hud/8c036648_FUN_8c036648.php",
+                "tests/01fa78_hud/8c0366f4_FUN_8c0366f4.php",
+                "tests/01fa78_hud/8c03676c_drawOverlaySprite.php",
+                "tests/01fa78_hud/8c03681e_drawOverlayBackdrop.php",
+                "tests/01fa78_hud/8c03684c_blinkLamp.php",
+                "tests/01fa78_hud/8c03688a_phaseDoors.php",
+                "tests/01fa78_hud/8c036950_phaseAnnounce.php",
+                "tests/01fa78_hud/8c0369a4_phaseLane.php",
+                "tests/01fa78_hud/8c036a2e_phaseSprite5.php",
+                "tests/01fa78_hud/8c036a4e_phaseSprite9.php",
+                "tests/01fa78_hud/8c036a6e_phaseSprite7.php",
+                "tests/01fa78_hud/8c036a8e_phaseSprite8.php",
+                "tests/01fa78_hud/8c036aae_phaseSprite10.php",
+                "tests/01fa78_hud/8c036ace_setPhaseFromCue.php",
+                "tests/01fa78_hud/8c036aee_setMarkArrowFrames.php",
+                "tests/01fa78_hud/8c036b08_drainLatePoints.php",
+                "tests/01fa78_hud/8c036b54_drawArrows.php",
+                "tests/01fa78_hud/8c036c54_drawOnTime.php",
+                "tests/01fa78_hud/8c036cb2_overlayTask.php",
+                "tests/01fa78_hud/8c036d0e_HudInstallOverlay.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/035dac_hud.obj",
+                "../build/output_test_naomi/src/ui/01fa78_hud.obj",
+            ]
+        ],
+        [
             // The cabinet's gear lever and its copies of the pedal functions
             // (NAOMI_CHANGE_ARCADE_BUS_CONTROLS); BusInputUpdate starts game's
             // vibration pattern (NAOMI_CHANGE_GAME_VIB_PLAYER).

@@ -24,18 +24,12 @@
           .IMPORT     _njRotateZ
           .IMPORT     _njTranslate
           .IMPORT     _njUnitMatrix
-          .IMPORT     _var_8c1a7578
+          .IMPORT     _var_currentCourseConfig_8c18ad18
           .IMPORT     _var_tasks_8c1ba3c8
-          .IMPORT     _var_8c1d84a8
-          .IMPORT     _var_8c1d84c8
-          .IMPORT     _var_8c1d85fc
-          .IMPORT     _var_8c1d8600
-          .IMPORT     _var_8c1d8c88
+          .IMPORT     _var_markTexlist_8c1bc418
           .IMPORT     _var_busStopTexlist_8c1bc424
           .IMPORT     _var_8c1d8d8c
           .IMPORT     _var_driveCueState_8c2264b8
-          .IMPORT     _var_8c244f94
-          .IMPORT     _var_8c244fa0
           .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_currentSegment_8c228708
           .IMPORT     _var_isFading_8c226568
@@ -43,61 +37,60 @@
           .IMPORT     _var_runState_8c2285c4
           .IMPORT     _var_scratchMatrix_8c1bc46c
           .IMPORT     _var_tasks_8c1ba5e8
-          .EXPORT     _FUN_8c035dac
-          .EXPORT     _FUN_8c035db4
-          .EXPORT     _FUN_8c035ee0
-          .EXPORT     _FUN_8c03627c
-          .EXPORT     _FUN_8c0364e8
-          .EXPORT     _FUN_8c036578
+          .EXPORT     _HudInstall_8c02018c
           .EXPORT     _FUN_8c0365e4
-          .EXPORT     _FUN_8c036648
           .EXPORT     _FUN_8c0366f4
-          .EXPORT     _FUN_8c03676c
-          .EXPORT     _FUN_8c03681e
-          .EXPORT     _FUN_8c03684c
-          .EXPORT     _FUN_8c03688a
-          .EXPORT     _FUN_8c036950
-          .EXPORT     _FUN_8c0369a4
-          .EXPORT     _FUN_8c036a2e
-          .EXPORT     _FUN_8c036a4e
-          .EXPORT     _FUN_8c036a6e
-          .EXPORT     _FUN_8c036a8e
-          .EXPORT     _FUN_8c036aae
-          .EXPORT     _FUN_8c036ace
-          .EXPORT     _FUN_8c036aee
-          .EXPORT     _FUN_8c036b08
-          .EXPORT     _FUN_8c036b54
-          .EXPORT     _FUN_8c036c54
-          .EXPORT     _FUN_8c036cb2
-          .EXPORT     _FUN_8c036d0e
-          .EXPORT     _const_8c0565a8
-          .EXPORT     _init_8c063284
-          .EXPORT     _init_8c0632c4
-          .EXPORT     _init_8c063304
-          .EXPORT     _init_8c063364
-          .EXPORT     _init_8c063388
-          .EXPORT     _init_8c063408
-          .EXPORT     _init_8c063488
-          .EXPORT     _init_8c0634a0
-          .EXPORT     _init_8c0634c0
+          .EXPORT     _HudInstallOverlay_8c036d0e
+          .EXPORT     _var_8c226434
+          .EXPORT     _var_8c226438
           .EXPORT     _var_hudState_8c22643c
-          .EXPORT     _var_8c242db8
-          .EXPORT     _var_8c242dd0
-          .EXPORT     _var_relinePoint_8c242de0
-          .EXPORT     _var_8c242de4
-          .EXPORT     _var_8c242e14
-          .EXPORT     _var_8c242e1c
-          .EXPORT     _var_8c242e24
-          .EXPORT     _var_8c242e28
-          .EXPORT     _var_8c242e2c
-          .EXPORT     _var_8c242e30
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _showMark_8c01fa78
+          .EXPORT     _drawTimeDigits_8c01fa80
+          .EXPORT     _drawHud_8c01fbac
+          .EXPORT     _updateTask_8c01ff48
+          .EXPORT     _FUN_8c036578
+          .EXPORT     _FUN_8c036648
+          .EXPORT     _drawOverlaySprite_8c03676c
+          .EXPORT     _drawOverlayBackdrop_8c03681e
+          .EXPORT     _blinkLamp_8c03684c
+          .EXPORT     _phaseDoors_8c03688a
+          .EXPORT     _phaseAnnounce_8c036950
+          .EXPORT     _phaseLane_8c0369a4
+          .EXPORT     _phaseSprite5_8c036a2e
+          .EXPORT     _phaseSprite9_8c036a4e
+          .EXPORT     _phaseSprite7_8c036a6e
+          .EXPORT     _phaseSprite8_8c036a8e
+          .EXPORT     _phaseSprite10_8c036aae
+          .EXPORT     _setPhaseFromCue_8c036ace
+          .EXPORT     _setMarkArrowFrames_8c036aee
+          .EXPORT     _drainLatePoints_8c036b08
+          .EXPORT     _drawArrows_8c036b54
+          .EXPORT     _drawOnTime_8c036c54
+          .EXPORT     _overlayTask_8c036cb2
+          .EXPORT     _init_pointsMeterFill_8c045334
+          .EXPORT     _init_pointsMeterTrack_8c045374
+          .EXPORT     _init_hudPanel_8c0453b4
+          .EXPORT     _init_tachoNeedle_8c045414
+          .EXPORT     _init_overlayBackdrop0_8c063388
+          .EXPORT     _init_overlayBackdrop1_8c063408
+          .EXPORT     _init_phases0_8c063488
+          .EXPORT     _init_phases1_8c0634a0
+          .EXPORT     _init_phaseTables_8c0634c0
+          .EXPORT     _var_tachoNeedleVerts_8c226478
+          .EXPORT     _var_hudMark_8c2264a8
+          .EXPORT     _var_spriteBlinkOn_8c242e24
+          .EXPORT     _var_spriteFrames_8c242e28
+          .EXPORT     _var_phase_8c242e2c
+          .EXPORT     _var_pendingMarkArrow_8c242e30
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c035dac:
+_showMark_8c01fa78:
           MOV.L       LP_8c035eac,R6
           MOV.L       R4,@R6
           RTS
           MOV.L       R5,@(8,R6)
-_FUN_8c035db4:
+_drawTimeDigits_8c01fa80:
           MOV.L       R14,@-R15
           MOV         R4,R1
           MOV.L       R13,@-R15
@@ -224,7 +217,7 @@ LP_8c035ea8:
           .DATA.W     H'0708
           .DATA.W     H'0000
 LP_8c035eac:
-          .DATA.L     _var_8c242e14
+          .DATA.L     _var_hudMark_8c2264a8
 LP_8c035eb0:
           .DATA.L     H'0001A5E0
 LP_8c035eb4:
@@ -249,7 +242,7 @@ LP_8c035ed8:
           .DATA.L     H'43FD0000
 LP_8c035edc:
           .DATA.L     H'43F70000
-_FUN_8c035ee0:
+_drawHud_8c01fbac:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -377,9 +370,9 @@ LP_8c035fc4:
 LP_8c035fc8:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c035fcc:
-          .DATA.L     _var_8c242e14
+          .DATA.L     _var_hudMark_8c2264a8
 LP_8c035fd0:
-          .DATA.L     _var_8c1d8c88
+          .DATA.L     _var_markTexlist_8c1bc418
 LP_8c035fd4:
           .DATA.L     H'BF99999A
 LP_8c035fd8:
@@ -520,15 +513,15 @@ LP_8c0360cc:
 LP_8c0360d0:
           .DATA.L     H'42180000
 LP_8c0360d4:
-          .DATA.L     _init_8c063284
+          .DATA.L     _init_pointsMeterFill_8c045334
 LP_8c0360d8:
           .DATA.L     H'434A0000
 LP_8c0360dc:
           .DATA.L     H'C1800000
 LP_8c0360e0:
-          .DATA.L     _init_8c0632c4
+          .DATA.L     _init_pointsMeterTrack_8c045374
 LP_8c0360e4:
-          .DATA.L     _init_8c063304
+          .DATA.L     _init_hudPanel_8c0453b4
 LP_8c0360e8:
           .DATA.L     H'43FA0000
 LP_8c0360ec:
@@ -670,12 +663,12 @@ LAB_8c0361be:
           MOVA        LP_8c036270,R0
           FMOV        @R0,FR4
           MOV         #10,R5
-          BSR         _FUN_8c035db4
+          BSR         _drawTimeDigits_8c01fa80
           MOV.L       @(20,R10),R4
           MOVA        LP_8c036274,R0
           FMOV        @R0,FR4
           MOV         #20,R5
-          BSR         _FUN_8c035db4
+          BSR         _drawTimeDigits_8c01fa80
           MOV.L       @(24,R10),R4
           MOVA        LP_8c036278,R0
           MOV.L       LP_8c036268,R4
@@ -720,9 +713,9 @@ LP_8c036244:
 LP_8c036248:
           .DATA.L     _njRotateZ
 LP_8c03624c:
-          .DATA.L     _init_8c063364
+          .DATA.L     _init_tachoNeedle_8c045414
 LP_8c036250:
-          .DATA.L     _var_8c242de4
+          .DATA.L     _var_tachoNeedleVerts_8c226478
 LP_8c036254:
           .DATA.L     _njCalcPoint
 LP_8c036258:
@@ -743,7 +736,7 @@ LP_8c036274:
           .DATA.L     H'43D38000
 LP_8c036278:
           .DATA.L     H'BF9D70A4
-_FUN_8c03627c:
+_updateTask_8c01ff48:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -798,22 +791,22 @@ LAB_8c0362ba:
           NOP
 LAB_8c0362e0:
           MOV         R10,R5
-          BSR         _FUN_8c035dac
+          BSR         _showMark_8c01fa78
           MOV         #24,R4
           BRA         LAB_8c0362fa
           NOP
 LAB_8c0362ea:
           MOV         R10,R5
-          BSR         _FUN_8c035dac
+          BSR         _showMark_8c01fa78
           MOV         #25,R4
           BRA         LAB_8c0362fa
           NOP
 LAB_8c0362f4:
           MOV         R10,R5
-          BSR         _FUN_8c035dac
+          BSR         _showMark_8c01fa78
           MOV         #23,R4
 LAB_8c0362fa:
-          BSR         _FUN_8c036aee
+          BSR         _setMarkArrowFrames_8c036aee
           MOV         R10,R4
 LAB_8c0362fe:
           MOV.W       LP_8c03633a,R0
@@ -843,9 +836,9 @@ LAB_8c03632a:
           MOV         #29,R4
           MOV         R10,R5
 LAB_8c03632e:
-          BSR         _FUN_8c035dac
+          BSR         _showMark_8c01fa78
           NOP
-          BSR         _FUN_8c036aee
+          BSR         _setMarkArrowFrames_8c036aee
           MOV         R10,R4
 LAB_8c036336:
           BRA         LAB_8c0363a6
@@ -857,7 +850,7 @@ LP_8c03633c:
 LP_8c03633e:
           .DATA.W     H'00B4
 LP_8c036340:
-          .DATA.L     _var_8c242e14
+          .DATA.L     _var_hudMark_8c2264a8
 LP_8c036344:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c036348:
@@ -884,7 +877,7 @@ LAB_8c03636a:
           TST         R3,R2
           BT          LAB_8c036378
           MOV         R10,R5
-          BSR         _FUN_8c035dac
+          BSR         _showMark_8c01fa78
           MOV         #27,R4
 LAB_8c036378:
           MOV.W       LP_8c03641c,R0
@@ -900,9 +893,9 @@ LAB_8c036378:
           EXTS.W      R10,R10
           MOV         R10,R4
           MOV         #120,R5
-          BSR         _FUN_8c035dac
+          BSR         _showMark_8c01fa78
           ADD         #30,R4
-          BSR         _FUN_8c036aee
+          BSR         _setMarkArrowFrames_8c036aee
           MOV         #120,R4
           MOV.L       R9,@(56,R14)
           BRA         LAB_8c0363a6
@@ -1073,7 +1066,7 @@ LAB_8c0364bc:
           BT          LAB_8c0364c8
           MOV.L       R4,@(60,R14)
 LAB_8c0364c8:
-          BSR         _FUN_8c036ace
+          BSR         _setPhaseFromCue_8c036ace
           MOV.L       @(R0,R13),R4
           MOV.L       LP_8c036554,R5
           MOV         #0,R4
@@ -1089,7 +1082,7 @@ LAB_8c0364c8:
           MOV.L       @R15+,R13
           JMP         @R2
           MOV.L       @R15+,R14
-_FUN_8c0364e8:
+_HudInstall_8c02018c:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV         #0,R3
@@ -1143,15 +1136,15 @@ LP_8c036548:
 LP_8c03654a:
           .DATA.W     H'03B8
 LP_8c03654c:
-          .DATA.L     _var_8c244f94
+          .DATA.L     _var_runState_8c2285c4+H'C
 LP_8c036550:
           .DATA.L     H'41A00000
 LP_8c036554:
-          .DATA.L     _FUN_8c035ee0
+          .DATA.L     _drawHud_8c01fbac
 LP_8c036558:
           .DATA.L     _RenderQueueDraw_8c0223ea
 LP_8c03655c:
-          .DATA.L     _FUN_8c03627c
+          .DATA.L     _updateTask_8c01ff48
 LP_8c036560:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c036564:
@@ -1159,9 +1152,9 @@ LP_8c036564:
 LP_8c036568:
           .DATA.L     _var_hudState_8c22643c
 LP_8c03656c:
-          .DATA.L     _var_8c242e1c
+          .DATA.L     _var_hudMark_8c2264a8+H'8
 LP_8c036570:
-          .DATA.L     _var_8c242de4
+          .DATA.L     _var_tachoNeedleVerts_8c226478
 LP_8c036574:
           .DATA.L     H'FFFF0000
 _FUN_8c036578:
@@ -1320,7 +1313,7 @@ LP_8c036694:
 LP_8c036698:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c03669c:
-          .DATA.L     _var_8c1a7578
+          .DATA.L     _var_currentCourseConfig_8c18ad18
 LP_8c0366a0:
           .DATA.L     H'FF000000
 LP_8c0366a4:
@@ -1429,7 +1422,7 @@ LAB_8c036720:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c03676c:
+_drawOverlaySprite_8c03676c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           FMOV        FR15,@-R15
@@ -1478,13 +1471,13 @@ LP_8c0367bc:
 LP_8c0367c0:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c0367c4:
-          .DATA.L     _var_8c1a7578
+          .DATA.L     _var_currentCourseConfig_8c18ad18
 LP_8c0367c8:
           .DATA.L     H'FF000000
 LP_8c0367cc:
           .DATA.L     _njSetBackColor
 LP_8c0367d0:
-          .DATA.L     _var_8c244fa0
+          .DATA.L     _var_runState_8c2285c4+H'18
 LP_8c0367d4:
           .DATA.L     _FUN_8c036648
 LP_8c0367d8:
@@ -1492,9 +1485,9 @@ LP_8c0367d8:
 LP_8c0367dc:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0367e0:
-          .DATA.L     _var_8c242e28
+          .DATA.L     _var_spriteFrames_8c242e28
 LP_8c0367e4:
-          .DATA.L     _var_8c242e24
+          .DATA.L     _var_spriteBlinkOn_8c242e24
 LP_8c0367e8:
           .DATA.L     _var_8c1d8d8c
 LP_8c0367ec:
@@ -1525,7 +1518,7 @@ LAB_8c036814:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c03681e:
+_drawOverlayBackdrop_8c03681e:
           STS.L       PR,@-R15
           ADD         #-12,R15
           MOV.L       LP_8c0368d8,R2
@@ -1549,7 +1542,7 @@ _FUN_8c03681e:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c03684c:
+_blinkLamp_8c03684c:
           ADD         #-4,R15
           MOVA        LP_8c0368e4,R0
           MOV.L       R5,@R15
@@ -1584,7 +1577,7 @@ LAB_8c036882:
           MOV.L       R3,@R4
           RTS
           ADD         #4,R15
-_FUN_8c03688a:
+_phaseDoors_8c03688a:
           MOV.L       R14,@-R15
           FMOV        FR15,@-R15
           STS.L       PR,@-R15
@@ -1602,16 +1595,16 @@ _FUN_8c03688a:
           FMOV        @(R0,R14),FR2
           FCMP/EQ     FR3,FR2
           BF          LAB_8c0368f4
-          BSR         _FUN_8c03681e
+          BSR         _drawOverlayBackdrop_8c03681e
           MOV         #0,R4
           MOV         #0,R5
           FMOV        FR15,FR4
           FMOV        FR15,FR5
-          BSR         _FUN_8c03676c
+          BSR         _drawOverlaySprite_8c03676c
           MOV         R15,R4
           MOV.L       @R15,R4
           MOV         #4,R5
-          BSR         _FUN_8c03684c
+          BSR         _blinkLamp_8c03684c
           ADD         #28,R4
           BRA         LAB_8c036920
           NOP
@@ -1656,12 +1649,12 @@ LAB_8c0368f4:
           MOV         #1,R5
           JSR         @R2
           MOV         #0,R4
-          BSR         _FUN_8c03681e
+          BSR         _drawOverlayBackdrop_8c03681e
           MOV         #1,R4
           MOV         #1,R5
           FMOV        FR15,FR4
           FMOV        FR15,FR5
-          BSR         _FUN_8c03676c
+          BSR         _drawOverlaySprite_8c03676c
           MOV         R15,R4
 LAB_8c036920:
           MOV.W       LP_8c0369e8,R0
@@ -1690,7 +1683,7 @@ LAB_8c036946:
           FMOV        @R15+,FR15
           RTS
           MOV.L       @R15+,R14
-_FUN_8c036950:
+_phaseAnnounce_8c036950:
           FMOV        FR15,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -1700,17 +1693,17 @@ _FUN_8c036950:
           CMP/EQ      #1,R0
           BT/S        LAB_8c03697e
           MOV         R0,R4
-          BSR         _FUN_8c03681e
+          BSR         _drawOverlayBackdrop_8c03681e
           MOV         #1,R4
           FLDI0       FR15
           MOV         #2,R5
           FMOV        FR15,FR4
           FMOV        FR15,FR5
-          BSR         _FUN_8c03676c
+          BSR         _drawOverlaySprite_8c03676c
           MOV         R15,R4
           MOV.L       @R15,R4
           MOV         #8,R5
-          BSR         _FUN_8c03684c
+          BSR         _blinkLamp_8c03684c
           ADD         #28,R4
           BRA         LAB_8c03699c
           NOP
@@ -1735,7 +1728,7 @@ LAB_8c03699c:
           LDS.L       @R15+,PR
           RTS
           FMOV        @R15+,FR15
-_FUN_8c0369a4:
+_phaseLane_8c0369a4:
           FMOV        FR15,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -1761,12 +1754,12 @@ _FUN_8c0369a4:
           MOV.L       @(R0,R5),R0
           CMP/EQ      #2,R0
           BF          LAB_8c036a0c
-          BSR         _FUN_8c03681e
+          BSR         _drawOverlayBackdrop_8c03681e
           MOV         #1,R4
           MOV         #4,R5
           FMOV        FR15,FR4
           FMOV        FR15,FR5
-          BSR         _FUN_8c03676c
+          BSR         _drawOverlaySprite_8c03676c
           MOV         R15,R4
           BRA         LAB_8c036a26
           NOP
@@ -1778,7 +1771,7 @@ LP_8c0369ec:
           .DATA.W     H'025C
           .DATA.W     H'0000
 LP_8c0369f0:
-          .DATA.L     _var_8c1d84c8
+          .DATA.L     _var_busState_8c1bb9d0+H'27C
 LP_8c0369f4:
           .DATA.L     _FUN_8c024560
 LP_8c0369f8:
@@ -1798,104 +1791,104 @@ LAB_8c036a0c:
           MOV.L       @R2,R0
           CMP/EQ      #2,R0
           BT          LAB_8c036a26
-          BSR         _FUN_8c03681e
+          BSR         _drawOverlayBackdrop_8c03681e
           MOV         #1,R4
           MOV         #3,R5
           FMOV        FR15,FR4
           FMOV        FR15,FR5
-          BSR         _FUN_8c03676c
+          BSR         _drawOverlaySprite_8c03676c
           MOV         R15,R4
 LAB_8c036a26:
           ADD         #4,R15
           LDS.L       @R15+,PR
           RTS
           FMOV        @R15+,FR15
-_FUN_8c036a2e:
+_phaseSprite5_8c036a2e:
           FMOV        FR15,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       R4,@R15
-          BSR         _FUN_8c03681e
+          BSR         _drawOverlayBackdrop_8c03681e
           MOV         #1,R4
           FLDI0       FR15
           MOV         #5,R5
           FMOV        FR15,FR4
           FMOV        FR15,FR5
-          BSR         _FUN_8c03676c
+          BSR         _drawOverlaySprite_8c03676c
           MOV         R15,R4
           ADD         #4,R15
           LDS.L       @R15+,PR
           RTS
           FMOV        @R15+,FR15
-_FUN_8c036a4e:
+_phaseSprite9_8c036a4e:
           FMOV        FR15,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       R4,@R15
-          BSR         _FUN_8c03681e
+          BSR         _drawOverlayBackdrop_8c03681e
           MOV         #1,R4
           FLDI0       FR15
           MOV         #9,R5
           FMOV        FR15,FR4
           FMOV        FR15,FR5
-          BSR         _FUN_8c03676c
+          BSR         _drawOverlaySprite_8c03676c
           MOV         R15,R4
           ADD         #4,R15
           LDS.L       @R15+,PR
           RTS
           FMOV        @R15+,FR15
-_FUN_8c036a6e:
+_phaseSprite7_8c036a6e:
           FMOV        FR15,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       R4,@R15
-          BSR         _FUN_8c03681e
+          BSR         _drawOverlayBackdrop_8c03681e
           MOV         #1,R4
           FLDI0       FR15
           MOV         #7,R5
           FMOV        FR15,FR4
           FMOV        FR15,FR5
-          BSR         _FUN_8c03676c
+          BSR         _drawOverlaySprite_8c03676c
           MOV         R15,R4
           ADD         #4,R15
           LDS.L       @R15+,PR
           RTS
           FMOV        @R15+,FR15
-_FUN_8c036a8e:
+_phaseSprite8_8c036a8e:
           FMOV        FR15,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       R4,@R15
-          BSR         _FUN_8c03681e
+          BSR         _drawOverlayBackdrop_8c03681e
           MOV         #1,R4
           FLDI0       FR15
           MOV         #8,R5
           FMOV        FR15,FR4
           FMOV        FR15,FR5
-          BSR         _FUN_8c03676c
+          BSR         _drawOverlaySprite_8c03676c
           MOV         R15,R4
           ADD         #4,R15
           LDS.L       @R15+,PR
           RTS
           FMOV        @R15+,FR15
-_FUN_8c036aae:
+_phaseSprite10_8c036aae:
           FMOV        FR15,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       R4,@R15
-          BSR         _FUN_8c03681e
+          BSR         _drawOverlayBackdrop_8c03681e
           MOV         #1,R4
           FLDI0       FR15
           MOV         #10,R5
           FMOV        FR15,FR4
           FMOV        FR15,FR5
-          BSR         _FUN_8c03676c
+          BSR         _drawOverlaySprite_8c03676c
           MOV         R15,R4
           ADD         #4,R15
           LDS.L       @R15+,PR
           RTS
           FMOV        @R15+,FR15
-_FUN_8c036ace:
+_setPhaseFromCue_8c036ace:
           MOV.L       R14,@-R15
           MOV.W       LP_8c036af4,R14
           STS.L       PR,@-R15
@@ -1913,7 +1906,7 @@ LAB_8c036ae8:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c036aee:
+_setMarkArrowFrames_8c036aee:
           MOV.L       LP_8c036b04,R3
           RTS
           MOV.L       R4,@R3
@@ -1921,14 +1914,14 @@ LP_8c036af4:
           .DATA.W     H'0F00
           .DATA.W     H'0000
 LP_8c036af8:
-          .DATA.L     _var_8c1d84a8
+          .DATA.L     _var_busState_8c1bb9d0+H'25C
 LP_8c036afc:
           .DATA.L     _FUN_8c024560
 LP_8c036b00:
-          .DATA.L     _var_8c242e2c
+          .DATA.L     _var_phase_8c242e2c
 LP_8c036b04:
-          .DATA.L     _var_8c242e30
-_FUN_8c036b08:
+          .DATA.L     _var_pendingMarkArrow_8c242e30
+_drainLatePoints_8c036b08:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -1969,7 +1962,7 @@ LAB_8c036b4c:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c036b54:
+_drawArrows_8c036b54:
           MOV.L       R14,@-R15
           MOVA        LP_8c036bf8,R0
           MOV.L       R13,@-R15
@@ -2063,7 +2056,7 @@ LP_8c036bfc:
 LP_8c036c00:
           .DATA.L     H'FF000000
 LP_8c036c04:
-          .DATA.L     _var_8c1d8600
+          .DATA.L     _var_busState_8c1bb9d0+H'3B4
 LP_8c036c08:
           .DATA.L     _var_8c1d8d8c
 LP_8c036c0c:
@@ -2077,7 +2070,7 @@ LP_8c036c18:
 LP_8c036c1c:
           .DATA.L     H'41400000
 LP_8c036c20:
-          .DATA.L     _var_8c1d85fc
+          .DATA.L     _var_busState_8c1bb9d0+H'3B0
 LAB_8c036c24:
           MOV.L       @(32,R14),R3
           ADD         #-1,R3
@@ -2104,7 +2097,7 @@ LAB_8c036c48:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c036c54:
+_drawOnTime_8c036c54:
           MOV.L       R14,@-R15
           MOVA        LP_8c036d74,R0
           FMOV        FR15,@-R15
@@ -2154,7 +2147,7 @@ LAB_8c036caa:
           FMOV        @R15+,FR15
           RTS
           MOV.L       @R15+,R14
-_FUN_8c036cb2:
+_overlayTask_8c036cb2:
           MOV.L       R14,@-R15
           MOV         R5,R14
           MOV.L       LP_8c036d8c,R5
@@ -2202,9 +2195,9 @@ LAB_8c036d04:
           LDS.L       @R15+,PR
           MOV.L       LP_8c036d94,R4
           MOV.L       @R15+,R13
-          BRA         _FUN_8c036b08
+          BRA         _drainLatePoints_8c036b08
           MOV.L       @R15+,R14
-_FUN_8c036d0e:
+_HudInstallOverlay_8c036d0e:
           STS.L       PR,@-R15
           ADD         #-12,R15
           MOV.L       LP_8c036dac,R1
@@ -2270,7 +2263,7 @@ LP_8c036d84:
 LP_8c036d88:
           .DATA.L     H'41F00000
 LP_8c036d8c:
-          .DATA.L     _var_8c242e30
+          .DATA.L     _var_pendingMarkArrow_8c242e30
 LP_8c036d90:
           .DATA.L     _var_busState_8c1bb9d0+H'2B4
 LP_8c036d94:
@@ -2278,17 +2271,17 @@ LP_8c036d94:
 LP_8c036d98:
           .DATA.L     _RenderQueueDrawAlt_8c038ff0
 LP_8c036d9c:
-          .DATA.L     _FUN_8c036c54
+          .DATA.L     _drawOnTime_8c036c54
 LP_8c036da0:
-          .DATA.L     _FUN_8c036b54
+          .DATA.L     _drawArrows_8c036b54
 LP_8c036da4:
-          .DATA.L     _var_8c242e2c
+          .DATA.L     _var_phase_8c242e2c
 LP_8c036da8:
-          .DATA.L     _init_8c0634c0
+          .DATA.L     _init_phaseTables_8c0634c0
 LP_8c036dac:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c036db0:
-          .DATA.L     _FUN_8c036cb2
+          .DATA.L     _overlayTask_8c036cb2
 LP_8c036db4:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c036db8:
@@ -2297,10 +2290,10 @@ LP_8c036dbc:
           .DATA.L     _memset
           .SECTION    C, DATA, ALIGN=4
 _const_8c0565a8:
-          .DATA.L     _init_8c063388
-          .DATA.L     _init_8c063408
+          .DATA.L     _init_overlayBackdrop0_8c063388
+          .DATA.L     _init_overlayBackdrop1_8c063408
           .SECTION    D, DATA, ALIGN=4
-_init_8c063284:
+_init_pointsMeterFill_8c045334:
           .DATA.L     H'42180000
           .DATA.L     H'43D80000
           .DATA.L     H'3F5391FB
@@ -2317,7 +2310,7 @@ _init_8c063284:
           .DATA.L     H'43DE0000
           .DATA.L     H'3F5391FB
           .DATA.L     H'FF00F400
-_init_8c0632c4:
+_init_pointsMeterTrack_8c045374:
           .DATA.L     H'42180000
           .DATA.L     H'43D80000
           .DATA.L     H'3F50214D
@@ -2334,7 +2327,7 @@ _init_8c0632c4:
           .DATA.L     H'43DE0000
           .DATA.L     H'3F50214D
           .DATA.L     H'FFB80000
-_init_8c063304:
+_init_hudPanel_8c0453b4:
           .DATA.L     H'00000000
           .DATA.L     H'43D48000
           .DATA.L     H'3F4E739D
@@ -2359,7 +2352,7 @@ _init_8c063304:
           .DATA.L     H'43C10000
           .DATA.L     H'3F4E739D
           .DATA.L     H'80000000
-_init_8c063364:
+_init_tachoNeedle_8c045414:
           .DATA.L     H'00000000
           .DATA.L     H'C0000000
           .DATA.L     H'3F51D608
@@ -2369,7 +2362,7 @@ _init_8c063364:
           .DATA.L     H'C2200000
           .DATA.L     H'00000000
           .DATA.L     H'3F51D608
-_init_8c063388:
+_init_overlayBackdrop0_8c063388:
           .DATA.L     H'43160000
           .DATA.L     H'43950000
           .DATA.L     H'3F800000
@@ -2402,7 +2395,7 @@ _init_8c063388:
           .DATA.L     H'43AB0000
           .DATA.L     H'3F800000
           .DATA.L     H'64000000
-_init_8c063408:
+_init_overlayBackdrop1_8c063408:
           .DATA.L     H'430C0000
           .DATA.L     H'43920000
           .DATA.L     H'3F800000
@@ -2435,48 +2428,42 @@ _init_8c063408:
           .DATA.L     H'43B20000
           .DATA.L     H'3F800000
           .DATA.L     H'64000000
-_init_8c063488:
-          .DATA.L     _FUN_8c03688a
-          .DATA.L     _FUN_8c036950
-          .DATA.L     _FUN_8c0369a4
-          .DATA.L     _FUN_8c036a2e
-          .DATA.L     _FUN_8c036a4e
-          .DATA.L     _FUN_8c036a6e
-_init_8c0634a0:
-          .DATA.L     _FUN_8c03688a
-          .DATA.L     _FUN_8c036950
-          .DATA.L     _FUN_8c036a8e
-          .DATA.L     _FUN_8c036a4e
-          .DATA.L     _FUN_8c0369a4
-          .DATA.L     _FUN_8c036aae
-          .DATA.L     _FUN_8c036a4e
-          .DATA.L     _FUN_8c036a6e
-_init_8c0634c0:
-          .DATA.L     _init_8c063488
-          .DATA.L     _init_8c0634a0
+_init_phases0_8c063488:
+          .DATA.L     _phaseDoors_8c03688a
+          .DATA.L     _phaseAnnounce_8c036950
+          .DATA.L     _phaseLane_8c0369a4
+          .DATA.L     _phaseSprite5_8c036a2e
+          .DATA.L     _phaseSprite9_8c036a4e
+          .DATA.L     _phaseSprite7_8c036a6e
+_init_phases1_8c0634a0:
+          .DATA.L     _phaseDoors_8c03688a
+          .DATA.L     _phaseAnnounce_8c036950
+          .DATA.L     _phaseSprite8_8c036a8e
+          .DATA.L     _phaseSprite9_8c036a4e
+          .DATA.L     _phaseLane_8c0369a4
+          .DATA.L     _phaseSprite10_8c036aae
+          .DATA.L     _phaseSprite9_8c036a4e
+          .DATA.L     _phaseSprite7_8c036a6e
+_init_phaseTables_8c0634c0:
+          .DATA.L     _init_phases0_8c063488
+          .DATA.L     _init_phases1_8c0634a0
           .SECTION    B, DATA, ALIGN=4
-_var_8c242d9c:
-          .RES.B      8
+_var_8c226434:
+          .RES.B      4
+_var_8c226438:
+          .RES.B      4
 _var_hudState_8c22643c:
-          .RES.B      20
-_var_8c242db8:
-          .RES.B      24
-_var_8c242dd0:
-          .RES.B      16
-_var_relinePoint_8c242de0:
-          .RES.B      4
-_var_8c242de4:
+          .RES.B      64
+_var_tachoNeedleVerts_8c226478:
           .RES.B      48
-_var_8c242e14:
-          .RES.B      8
-_var_8c242e1c:
-          .RES.B      8
-_var_8c242e24:
+_var_hudMark_8c2264a8:
+          .RES.B      16
+_var_spriteBlinkOn_8c242e24:
           .RES.B      4
-_var_8c242e28:
+_var_spriteFrames_8c242e28:
           .RES.B      4
-_var_8c242e2c:
+_var_phase_8c242e2c:
           .RES.B      4
-_var_8c242e30:
+_var_pendingMarkArrow_8c242e30:
           .RES.B      4
           .END

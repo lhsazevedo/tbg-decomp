@@ -40,7 +40,7 @@ extern Uint8 var_8c174162;
 extern MotorLink var_8c1742d8;
 #endif
 
-#if NAOMI_CHANGE_ARCADE_VIEW_BUTTON || NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+#if NAOMI_CHANGE_ARCADE_VIEW_BUTTON || NAOMI_CHANGE_ARCADE_BUS_CONTROLS || NAOMI_CHANGE_HUD_OVERLAY
 /* NAOMI's own switch query: `mask` of the held (0) or pressed (1) switches. */
 int FUN_8c024c7e(int edge, int mask);
 #endif
@@ -60,6 +60,13 @@ AxisRange FUN_8c0249e4(int axis);
 int FUN_8c024c26(int axis);
 /* The steering axis, centred. */
 int FUN_8c024c14(void);
+#endif
+
+#if NAOMI_CHANGE_HUD_OVERLAY
+/* NAOMI's own cabinet lamps: mode 0 turns `bits` on, 1 keeps only `bits`. */
+void FUN_8c024560(int bits, int mode);
+void FUN_8c0246ea(int delta);
+Sint16 FUN_8c0249ac(void);
 #endif
 
 extern NJS_TEXMEMLIST var_tex_8c157af8[TEX_NUM];

@@ -34,8 +34,8 @@
           .IMPORT     _FUN_8c02a2ce
           .IMPORT     _FUN_8c02b8a4
           .IMPORT     _FileSelectResetOptionDefaults_8c0189d2
-          .IMPORT     _FUN_8c0364e8
-          .IMPORT     _FUN_8c036d0e
+          .IMPORT     _HudInstall_8c02018c
+          .IMPORT     _HudInstallOverlay_8c036d0e
           .IMPORT     _DriveCueInit_8c020528
           .IMPORT     _RenderQueueReset_8c02239c
           .IMPORT     _RenderDrawFrame_8c022560
@@ -1230,7 +1230,7 @@
           .EXPORT     _var_8c1a7358
           .EXPORT     _var_8c1a7558
           .EXPORT     _var_8c1a7574
-          .EXPORT     _var_8c1a7578
+          .EXPORT     _var_currentCourseConfig_8c18ad18
           .EXPORT     _var_8c1a7588
           .EXPORT     _var_8c1a758c
           .EXPORT     _var_commonDir_8c18ad6c
@@ -1962,7 +1962,7 @@ LP_8c025428:
 LP_8c02542c:
           .DATA.L     _FUN_8c043cba
 LP_8c025430:
-          .DATA.L     _FUN_8c0364e8
+          .DATA.L     _HudInstall_8c02018c
 LP_8c025434:
           .DATA.L     _FUN_8c0452bc
 LP_8c025438:
@@ -1978,13 +1978,13 @@ LP_8c025448:
 LP_8c02544c:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c025450:
-          .DATA.L     _var_8c1a7578
+          .DATA.L     _var_currentCourseConfig_8c18ad18
 LP_8c025454:
           .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c025458:
           .DATA.L     _var_route_8c18ad1c
 LP_8c02545c:
-          .DATA.L     _FUN_8c036d0e
+          .DATA.L     _HudInstallOverlay_8c036d0e
 LP_8c025460:
           .DATA.L     _var_8c2450dc
 LP_8c025464:
@@ -12830,7 +12830,7 @@ _var_8c1a7558:
           .RES.B      28
 _var_8c1a7574:
           .RES.B      4
-_var_8c1a7578:
+_var_currentCourseConfig_8c18ad18:
           .RES.B      4
 _var_route_8c18ad1c:
           .RES.B      4

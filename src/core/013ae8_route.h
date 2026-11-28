@@ -217,4 +217,9 @@ void RouteFreePedestrianAssets_8c013ee4(void);
 int RouteGetLatch_8c01432a(void);
 void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state);
 
+#if NAOMI_CHANGE_SEGMENT_START_CARDS
+/* NAOMI's own; 025bb4's load task has hud call it once a segment is in. */
+void FUN_8c02507c(void);
+#endif
+
 #endif // _013AE8_ROUTE_H

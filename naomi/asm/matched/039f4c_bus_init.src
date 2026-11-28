@@ -22,7 +22,7 @@
           .IMPORT     _var_busDoorMotion_8c1bc410
           .IMPORT     _var_relineMode_8c1d8d1c
           .IMPORT     _var_practiceRules_8c226410
-          .IMPORT     _var_relinePoint_8c242de0
+          .IMPORT     _var_hudState_8c22643c
           .IMPORT     _var_brakePressPeak_8c227d8c
           .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_cameraCueBusy_8c227dac
@@ -200,7 +200,7 @@ LP_8c03a058:
 LP_8c03a05c:
           .DATA.L     _StopGetArea_8c02cd7a
 LP_8c03a060:
-          .DATA.L     _var_relinePoint_8c242de0
+          .DATA.L     _var_hudState_8c22643c+H'3C
 LP_8c03a064:
           .DATA.L     _StopGetRelineArea_8c0446de
 LP_8c03a068:

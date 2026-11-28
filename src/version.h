@@ -307,4 +307,25 @@
 #define NAOMI_CHANGE_VOICE_AFS_ONLY NAOMI_DEFAULT
 #endif
 
+/* hud's bottom panel reaches the screen's edge, x 640 and y 480 (DC 639,
+   479). */
+#ifndef NAOMI_FIX_HUD_PANEL_SCREEN_EDGE
+#define NAOMI_FIX_HUD_PANEL_SCREEN_EDGE NAOMI_DEFAULT
+#endif
+
+/* hud: before the first segment of a day or night course, and the second, a
+   card of NAOMI's sprite sheet for 180 frames, then a fade out, before the
+   drive starts (called from 025bb4's load task). */
+#ifndef NAOMI_CHANGE_SEGMENT_START_CARDS
+#define NAOMI_CHANGE_SEGMENT_START_CARDS NAOMI_DEFAULT
+#endif
+
+/* hud: an overlay task on the first segment (HudInstallOverlay, from route):
+   guide prompts picked by the map's cues, with the cabinet's lamps blinking;
+   arrows at the HUD's popups; an on-time sign; and points drained every
+   second once late. */
+#ifndef NAOMI_CHANGE_HUD_OVERLAY
+#define NAOMI_CHANGE_HUD_OVERLAY NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

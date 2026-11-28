@@ -285,9 +285,14 @@ extern NJS_POINT3 var_groundQueryPoint_8c1bc460; // scratch point for ground-hei
 extern NJS_MATRIX var_scratchMatrix_8c1bc46c;
 
 #if NAOMI_CHANGE_RELINE_BUS
-/* Nonzero: the bus starts at var_relinePoint_8c242de0, not at the current
-   segment's stop; 1 also keeps its doors shut. */
+/* Nonzero: the bus starts at var_hudState_8c22643c.relinePoint_0x3c, not at
+   the current segment's stop; 1 also keeps its doors shut. */
 extern int var_relineMode_8c1d8d1c;
+#endif
+
+#if NAOMI_CHANGE_SEGMENT_START_CARDS || NAOMI_CHANGE_HUD_OVERLAY
+/* NAOMI's own sprite sheet: hud's cards and overlay. */
+extern ResourceGroup var_8c1d8d8c;
 #endif
 
 #endif // _1BA1C8_GLOBALS_H

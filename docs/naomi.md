@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 63 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 15 NAOMI-only |
+| Units | 78 game objects: 64 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 14 NAOMI-only |
 
 ## Building
 
@@ -54,7 +54,7 @@ archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
 does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
-`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s and `BusInputUpdate`'s, which have
+`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s, `BusInputUpdate`'s, `updateTask`'s and `HudInstall`'s, which have
 NAOMI counterparts). Paths in `naomi/tests.php` are relative to it.
 
 An archive must carry the C's names, so a test finds the same symbols in both
@@ -138,7 +138,7 @@ estimates.
 | 8C033A6C-8C0345C4 | `01d7fc_results` | src (C, NAOMI flags) | same |
 | 8C0345C4-8C0356FC | `01e27c_practice_menu` | src (C, NAOMI flags) | same |
 | 8C0356FC-8C035DAC | `01f3c0_ending` | src (C, NAOMI flags) | same |
-| 8C035DAC-8C036DC0 | `035dac_hud` | naomi/asm (C D B) | `01fa78_hud` |
+| 8C035DAC-8C036DC0 | `01fa78_hud` | src (C, NAOMI flags) | same |
 | 8C036DC0-8C03712C | `020214_drive_cue` | src (C, NAOMI flags) | same |
 | 8C03712C-8C037288 | `020594_vehicle_model` | src (C) | same |
 | 8C037288-8C03736C | `0206f0_intersect` | src (C) | same |
@@ -293,7 +293,7 @@ with its copy where NAOMI inserts new ones:
 | `MessageBoxScroll`, `MessageBoxScrollStart`, `MessageBoxScrollWrapped` | `NAOMI_CHANGE_SCROLLING_MESSAGE_BOX` | New: the current textbox scrolls sideways and wraps at the screen edge (`attract`'s ticker); one more B word, `var_scrollWrapped` |
 | `CinematicStartTour` | `NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE` | The caption textbox is 0x20 tall (one line; DC 0x40) |
 | `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_RELINE_BUS` | `CurrentCourse` gains `relineBus_0x50` (`s_`/`w_reline_bus.dat`, loaded by `route` outside the attract demo), freed here unless `var_isAttractDemo` |
-| `placeBus`, `BusInitStart` | `NAOMI_CHANGE_RELINE_BUS` | While `var_relineMode` is set, the bus starts at reline point `var_relinePoint` (`stop`'s `StopGetRelineArea`; 99 = the first stop) instead of the segment's stop, and its camera state is restored; mode 1 also keeps the doors shut |
+| `placeBus`, `BusInitStart` | `NAOMI_CHANGE_RELINE_BUS` | While `var_relineMode` is set, the bus starts at reline point `var_hudState.relinePoint_0x3c` (`stop`'s `StopGetRelineArea`; 99 = the first stop) instead of the segment's stop, and its camera state is restored; mode 1 also keeps the doors shut |
 | `ReplayMenuFreeSessionAssets`, `driveCueTask` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | Vibration goes through a pattern player of NAOMI's own in `game`: `FUN_8c0243a2` resets it where DC calls `VibClear`, `FUN_8c0242f4(0)` starts a pattern where `driveCueTask` called `VibStart(1/2)`, and `FUN_8c024332` steps it every frame where it called `VibUpdate` (no port or setting check) |
 | `driveCueTask` | `NAOMI_CHANGE_STOP_NAME_ADX` | The stop-name ADX is segment + 30/8/17 (Wangan/Shinjuku/Ome; DC 63/40/17), with no practice-lesson offset (the lesson tests are left, dead) |
 | `DriveCueStartReverseBeep`, `DriveCueStopReverseBeep`, `clearReverseBeep`, `DriveCueInit` | `NAOMI_CHANGE_REVERSE_BEEP` | New: `bus_input` starts a MIDI loop (`midiHandles[2]`, sequence 2) on shifting into reverse (gear 5) and stops it on shifting out; `DriveCueState` gains `reverseBeepOn_0x1c` (B 0x20), cleared by `DriveCueInit` |
@@ -326,6 +326,10 @@ with its copy where NAOMI inserts new ones:
 | `SndSetSoundMode`, `SndGetSoundMode` | `NAOMI_CHANGE_NO_SOUND_MODE_CONFIG` | Empty: no console system config to read or write |
 | `SndSetMidiVol` | `NAOMI_CHANGE_MIDI_VOL_STEPS` | The SFX volume steps are 0, 14, .. 127 (DC 0, 25, .. 229) |
 | `init_adxfPartitionInfo` | `NAOMI_CHANGE_VOICE_AFS_ONLY` | One ADXF partition, `voice.afs` with 50 files (DC: `bgm.afs`, 80, then `voice.afs`, 1326); `var_adxfWork` is 136 bytes (`MAX_NFILES` 56 or 57 both fit; 56 taken) |
+| `updateTask` | `NAOMI_CHANGE_RELINE_BUS` | A nonzero low byte of the map's `markAudioCue_0x3b8` is stored to `HudState.relinePoint_0x3c` (HudState grows to 0x40; `bus_init` reads it) |
+| `init_hudPanel` | `NAOMI_FIX_HUD_PANEL_SCREEN_EDGE` | The bottom panel reaches x 640 and y 480 (DC 639, 479) |
+| `FUN_8c0365e4`, `FUN_8c0366f4`, `FUN_8c036578`, `FUN_8c036648` | `NAOMI_CHANGE_SEGMENT_START_CARDS` | New: `025bb4`'s load task starts the drive (`route`'s `FUN_8c02507c`, then `InputPollDrive`) through `hud`: on the first segment, and on the second (whose run clock then starts 450 frames before the course config's `ukn_0x0c` time for it), of a day or night course, after 180 frames of card 14/13 of NAOMI's sprite sheet `var_8c1d8d8c` (`globals`) and a fade out |
+| `HudInstallOverlay` and 19 helpers, `updateTask` | `NAOMI_CHANGE_HUD_OVERLAY` | New: on the first segment (`route` installs it), a task draws guide prompts from two phase tables (`HudOverlayState.mode_0x10`; the phase is bits 8-11 of the map's cue, set by `updateTask`): doors, announce (blinking the cabinet lamp of that switch, `game`'s `FUN_8c024560`), lane, and sprite-only ones on translucent backdrops; blinking arrows at the signal mark, at each popup for its frames (`updateTask` passes them) and at a new drive instruction; an on-time sign; and once late, `game`'s drain (`FUN_8c0249ac`) off the driver points every 30 frames, with `drive_msg`'s `FUN_8c042c94` |
 | `CourseMenuRequestCommonResources` | `NAOMI_CHANGE_ARCADE_COMMON_RESOURCES` | Loads `arcade_common_parts.dat`, `arcade_common.dat` and `arcade_common.pvm` (DC: `common_*`); `course_menu`'s C grows by 0x16 |
 
 ## Rev A flags in NAOMI

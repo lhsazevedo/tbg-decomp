@@ -19,7 +19,7 @@
 #include "02e51c_attr_query.h"               /* AttrQueryFindConvexPolygon_8c02e51c, AttrQueryFindConvexPolygonAtHeight_8c02eab4, AttrQueryFindPolygon_8c02e69c, AttrQueryFindPolygonAtHeight_8c02ec50 */
 #include "020594_vehicle_model.h" /* VehicleModelPlace_8c020594 */
 #include "022bdc_bus.h"               /* BusTask_8c022bdc */
-#include "01fa78_hud.h" /* var_relinePoint_8c242de0 */
+#include "01fa78_hud.h" /* var_hudState_8c22643c */
 
 /* ====================
  * Non-initialized Globals
@@ -45,7 +45,7 @@ STATIC void placeBus_8c023310(void)
     if (var_relineMode_8c1d8d1c == 0) {
         stopArea = StopGetArea_8c02cd7a(var_currentSegment_8c228708);
     } else {
-        stopArea = StopGetRelineArea_8c0446de(var_relinePoint_8c242de0);
+        stopArea = StopGetRelineArea_8c0446de(var_hudState_8c22643c.relinePoint_0x3c);
     }
 #else
     stopArea = StopGetArea_8c02cd7a(var_currentSegment_8c228708);

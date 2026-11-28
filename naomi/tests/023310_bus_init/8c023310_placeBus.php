@@ -22,7 +22,8 @@ if (!function_exists('fdec')) {
  * (var_cameraMode_8c227d9c / var_cameraCueBusy_8c227dac) depending on var_playMode_8c1bb8d0.
  *
  * NAOMI (NAOMI_CHANGE_RELINE_BUS): with var_relineMode_8c1d8d1c set, the
- * spawn strip is StopGetRelineArea_8c0446de(var_relinePoint_8c242de0) instead.
+ * spawn strip is
+ * StopGetRelineArea_8c0446de(var_hudState_8c22643c.relinePoint_0x3c) instead.
  */
 return new class extends TestCase {
     private function resolveSymbols(): void
@@ -36,7 +37,7 @@ return new class extends TestCase {
         $this->setSize('_var_cameraCueBusy_8c227dac', 4);
 
         $this->setSize('_var_relineMode_8c1d8d1c', 4);
-        $this->setSize('_var_relinePoint_8c242de0', 4);
+        $this->setSize('_var_hudState_8c22643c', 0x40);
 
         $this->setSize('_StopGetArea_8c02cd7a', 4);
         $this->setSize('_StopGetRelineArea_8c0446de', 4);
@@ -99,7 +100,7 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_practiceRules_8c226410'), $var8c226410);
 
         $this->initUint32($this->addressOf('_var_relineMode_8c1d8d1c'), $relinePoint === null ? 0 : 1);
-        $this->initUint32($this->addressOf('_var_relinePoint_8c242de0'), $relinePoint ?? 0);
+        $this->initUint32($this->addressOf('_var_hudState_8c22643c') + 0x3c, $relinePoint ?? 0);
 
         $this->call('_placeBus_8c023310')->with();
 

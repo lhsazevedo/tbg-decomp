@@ -37,6 +37,12 @@ typedef struct {
     /* Set once the popup is shown, cleared when the bus flag drops. */
     int gearLatch_0x34;
     int laneLatch_0x38;
+
+#if NAOMI_CHANGE_RELINE_BUS
+    /* An index into CurrentCourse.relineBus_0x50, or 99 for the course
+     * start. */
+    int relinePoint_0x3c;
+#endif
 } HudState;
 
 /* Never read. */
@@ -47,9 +53,18 @@ extern HudState var_hudState_8c22643c;
 /* Also resets the HUD state for a new run. */
 void HudInstall_8c02018c(void);
 
-#if NAOMI_CHANGE_RELINE_BUS
-/* An index into CurrentCourse.relineBus_0x50, or 99 for the course start. */
-extern int var_relinePoint_8c242de0;
+#if NAOMI_CHANGE_SEGMENT_START_CARDS
+/* Start the drive (route's FUN_8c02507c, then InputPollDrive_8c012970), on
+ * the first segment of a day or night course only after a card. */
+void FUN_8c0365e4(void);
+/* The same on the second segment, which then starts 450 frames before its
+ * scheduled time. */
+void FUN_8c0366f4(void);
+#endif
+
+#if NAOMI_CHANGE_HUD_OVERLAY
+/* On the first segment only; mode picks the guide's phase table. */
+void HudInstallOverlay_8c036d0e(int mode);
 #endif
 
 #endif // _01FA78_HUD_H

@@ -11,6 +11,17 @@
 #include "1ba1c8_globals.h"
 #include "includes.h" /* STATIC */
 #include "serial_debug.h"
+#include "version.h"
+#if NAOMI_CHANGE_SEGMENT_START_CARDS || NAOMI_CHANGE_HUD_OVERLAY
+#include <string.h>
+#include "0129cc_game.h"
+#include "012324_input.h"
+#include "013ae8_route.h"
+#include "020214_drive_cue.h"
+#include "022464_render.h"
+#include "02b2f0_drive_msg.h"
+#include "02c884_stop.h"
+#endif
 
 /* ====================
  * Type Declarations
@@ -26,6 +37,31 @@ typedef struct {
     int blinkCounter_0x0c;
 } HudMarkState;
 
+#if NAOMI_CHANGE_SEGMENT_START_CARDS
+typedef struct {
+    int phase_0x00; /* 0 = showing, 1 = fading out */
+    int timer_0x04;
+} StartCardState;
+#endif
+
+#if NAOMI_CHANGE_HUD_OVERLAY
+typedef struct {
+    int flags_0x00; /* 1: the announcement was requested; 2: drive-mark arrow armed */
+    int flags_0x04; /* 1: the bus has moved */
+    int field_0x08;
+    int field_0x0c;
+    int mode_0x10; /* picks the phase table */
+    int onTimeBlink_0x14;
+    int field_0x18;
+    int lampBlink_0x1c;
+    int driveArrowTimer_0x20;
+    int markArrowTimer_0x24;
+    int arrowBlink_0x28;
+    int spriteId_0x2c;
+} HudOverlayState;
+
+#endif
+
 /* ====================
  * Non-initialized Globals
  * ====================
@@ -36,6 +72,15 @@ void* var_8c226438;
 HudState var_hudState_8c22643c;
 STATIC NJS_POLYGON_VTX var_tachoNeedleVerts_8c226478[3];
 STATIC HudMarkState var_hudMark_8c2264a8;
+#if NAOMI_CHANGE_HUD_OVERLAY
+/* drawOverlaySprite_8c03676c's blink, restarted when its sprite changes. */
+STATIC int var_spriteBlinkOn_8c242e24;
+STATIC int var_spriteFrames_8c242e28;
+/* From the map's cues, bits 8-11 of markAudioCue_0x3b8. */
+STATIC int var_phase_8c242e2c;
+/* A popup's frames for the overlay's arrow at it; -1 once taken. */
+STATIC int var_pendingMarkArrow_8c242e30;
+#endif
 
 /* ====================
  * Initialized Globals
@@ -61,12 +106,21 @@ STATIC NJS_POLYGON_VTX init_pointsMeterTrack_8c045374[4] = {
 
 /* Half-transparent backdrop under the bottom HUD strip. */
 STATIC NJS_POLYGON_VTX init_hudPanel_8c0453b4[6] = {
+#if NAOMI_FIX_HUD_PANEL_SCREEN_EDGE
+    { 0.0f, 425.0f, 0.8064516f, 0x80000000 },
+    { 0.0f, 480.0f, 0.8064516f, 0x80000000 },
+    { 242.0f, 425.0f, 0.8064516f, 0x80000000 },
+    { 640.0f, 480.0f, 0.8064516f, 0x80000000 },
+    { 289.0f, 386.0f, 0.8064516f, 0x80000000 },
+    { 640.0f, 386.0f, 0.8064516f, 0x80000000 },
+#else
     { 0.0f, 425.0f, 0.8064516f, 0x80000000 },
     { 0.0f, 479.0f, 0.8064516f, 0x80000000 },
     { 242.0f, 425.0f, 0.8064516f, 0x80000000 },
     { 639.0f, 479.0f, 0.8064516f, 0x80000000 },
     { 289.0f, 386.0f, 0.8064516f, 0x80000000 },
     { 639.0f, 386.0f, 0.8064516f, 0x80000000 },
+#endif
 };
 
 /* Tachometer needle triangle, in local space. */
@@ -75,6 +129,77 @@ STATIC NJS_POINT3 init_tachoNeedle_8c045414[3] = {
     { 0.0f, 2.0f, 0.8196721f },
     { -40.0f, 0.0f, 0.8196721f },
 };
+
+#if NAOMI_CHANGE_HUD_OVERLAY
+/* Translucent octagons behind the guide's prompts. */
+STATIC NJS_POLYGON_VTX init_overlayBackdrop0_8c063388[8] = {
+    { 150.0f, 298.0f, 1.0f, 0x64000000 },
+    { 150.0f, 342.0f, 1.0f, 0x64000000 },
+    { 160.0f, 288.0f, 1.0f, 0x64000000 },
+    { 160.0f, 352.0f, 1.0f, 0x64000000 },
+    { 480.0f, 288.0f, 1.0f, 0x64000000 },
+    { 480.0f, 352.0f, 1.0f, 0x64000000 },
+    { 490.0f, 298.0f, 1.0f, 0x64000000 },
+    { 490.0f, 342.0f, 1.0f, 0x64000000 },
+};
+
+STATIC NJS_POLYGON_VTX init_overlayBackdrop1_8c063408[8] = {
+    { 140.0f, 292.0f, 1.0f, 0x64000000 },
+    { 140.0f, 356.0f, 1.0f, 0x64000000 },
+    { 160.0f, 272.0f, 1.0f, 0x64000000 },
+    { 160.0f, 376.0f, 1.0f, 0x64000000 },
+    { 480.0f, 272.0f, 1.0f, 0x64000000 },
+    { 480.0f, 376.0f, 1.0f, 0x64000000 },
+    { 500.0f, 292.0f, 1.0f, 0x64000000 },
+    { 500.0f, 356.0f, 1.0f, 0x64000000 },
+};
+
+STATIC void phaseDoors_8c03688a(int arg);
+STATIC void phaseAnnounce_8c036950(int arg);
+STATIC void phaseLane_8c0369a4(int arg);
+STATIC void phaseSprite5_8c036a2e(int arg);
+STATIC void phaseSprite9_8c036a4e(int arg);
+STATIC void phaseSprite7_8c036a6e(int arg);
+STATIC void phaseSprite8_8c036a8e(int arg);
+STATIC void phaseSprite10_8c036aae(int arg);
+
+/* By var_phase_8c242e2c. */
+STATIC DrawFn init_phases0_8c063488[6] = {
+    phaseDoors_8c03688a,
+    phaseAnnounce_8c036950,
+    phaseLane_8c0369a4,
+    phaseSprite5_8c036a2e,
+    phaseSprite9_8c036a4e,
+    phaseSprite7_8c036a6e,
+};
+
+STATIC DrawFn init_phases1_8c0634a0[8] = {
+    phaseDoors_8c03688a,
+    phaseAnnounce_8c036950,
+    phaseSprite8_8c036a8e,
+    phaseSprite9_8c036a4e,
+    phaseLane_8c0369a4,
+    phaseSprite10_8c036aae,
+    phaseSprite9_8c036a4e,
+    phaseSprite7_8c036a6e,
+};
+
+/* By HudOverlayState.mode_0x10. */
+STATIC DrawFn *init_phaseTables_8c0634c0[2] = {
+    init_phases0_8c063488,
+    init_phases1_8c0634a0,
+};
+#endif
+
+#if NAOMI_CHANGE_HUD_OVERLAY
+/* ====================
+ * Forward Declarations
+ * ====================
+ */
+
+STATIC void setPhaseFromCue_8c036ace(int cue);
+STATIC void setMarkArrowFrames_8c036aee(int frames);
+#endif
 
 /* ====================
  * Functions
@@ -263,12 +388,21 @@ STATIC void updateTask_8c01ff48() {
         switch (wiper) {
         case 0x20000:
             showMark_8c01fa78(0x18, 300);
+#if NAOMI_CHANGE_HUD_OVERLAY
+            setMarkArrowFrames_8c036aee(300);
+#endif
             break;
         case 0x30000:
             showMark_8c01fa78(0x19, 300);
+#if NAOMI_CHANGE_HUD_OVERLAY
+            setMarkArrowFrames_8c036aee(300);
+#endif
             break;
         case 0x10000:
             showMark_8c01fa78(0x17, 300);
+#if NAOMI_CHANGE_HUD_OVERLAY
+            setMarkArrowFrames_8c036aee(300);
+#endif
             break;
         }
     }
@@ -281,9 +415,15 @@ STATIC void updateTask_8c01ff48() {
             switch (gear) {
             case 0x40000:
                 showMark_8c01fa78(0x1c, 0xb4);
+#if NAOMI_CHANGE_HUD_OVERLAY
+                setMarkArrowFrames_8c036aee(0xb4);
+#endif
                 break;
             case 0x80000:
                 showMark_8c01fa78(0x1d, 0xb4);
+#if NAOMI_CHANGE_HUD_OVERLAY
+                setMarkArrowFrames_8c036aee(0xb4);
+#endif
                 break;
             }
             var_hudState_8c22643c.gearLatch_0x34 = 1;
@@ -302,6 +442,9 @@ STATIC void updateTask_8c01ff48() {
         if (lane != 0) {
             lane >>= 0x10;
             showMark_8c01fa78(lane + 0x1e, 0x78);
+#if NAOMI_CHANGE_HUD_OVERLAY
+            setMarkArrowFrames_8c036aee(0x78);
+#endif
             var_hudState_8c22643c.laneLatch_0x38 = 1;
             var_hudMark_8c2264a8.blinkCounter_0x0c = 0;
         }
@@ -321,9 +464,8 @@ blink:
         var_hudMark_8c2264a8.blinkIconId_0x04 = 0;
     }
 
-    cue = var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000U;
     signalMarkId = 0;
-    if (cue != 0) {
+    if ((cue = var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000U) != 0) {
         TrafficSignal *sig;
         int frame;
         cue >>= 0x18;
@@ -374,6 +516,16 @@ blink:
         }
     }
 
+#if NAOMI_CHANGE_RELINE_BUS
+    /* The cue's low byte: the reline point being passed. */
+    if ((Uint8)var_busState_8c1bb9d0.markAudioCue_0x3b8 != 0) {
+        var_hudState_8c22643c.relinePoint_0x3c = (Uint8)var_busState_8c1bb9d0.markAudioCue_0x3b8;
+    }
+#endif
+#if NAOMI_CHANGE_HUD_OVERLAY
+    setPhaseFromCue_8c036ace(var_busState_8c1bb9d0.markAudioCue_0x3b8);
+#endif
+
     RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawHud_8c01fbac, signalMarkId);
 }
 
@@ -406,3 +558,339 @@ void HudInstall_8c02018c(void) {
     var_tachoNeedleVerts_8c226478[1].col = 0xffff0000;
     var_tachoNeedleVerts_8c226478[2].col = 0xffff0000;
 }
+
+#if NAOMI_CHANGE_SEGMENT_START_CARDS
+STATIC void FUN_8c036578(Task *task, void *state)
+{
+    StartCardState *card = state;
+
+    SpriteDraw_8c014f54(0.0f, 0.0f, -2.0f, &var_8c1d8d8c, 14);
+    switch (card->phase_0x00) {
+    case 0:
+        if (--card->timer_0x04 <= 0) {
+            RenderStartFadeOut_8c022b60(3);
+            card->phase_0x00 = 1;
+        }
+        break;
+    case 1:
+        if (!var_isFading_8c226568) {
+            TaskUninstall_8c014b66(task);
+            FUN_8c02507c();
+            InputPollDrive_8c012970();
+        }
+        break;
+    }
+}
+
+void FUN_8c0365e4(void)
+{
+    Task *task;
+    StartCardState *card;
+
+    if (var_currentSegment_8c228708 >= 1
+        || var_currentCourseConfig_8c18ad18->timeOfDay_0x04 == TIME_OF_DAY_EVENING) {
+        FUN_8c02507c();
+        InputPollDrive_8c012970();
+        return;
+    }
+
+    njSetBackColor(0xff000000, 0xff000000, 0xff000000);
+    TaskInstall_8c014ae8(var_tasks_8c1ba3c8, FUN_8c036578, &task, (void **)&card, sizeof(StartCardState));
+    card->phase_0x00 = 0;
+    card->timer_0x04 = 180;
+}
+
+STATIC void FUN_8c036648(Task *task, void *state)
+{
+    StartCardState *card = state;
+
+    SpriteDraw_8c014f54(0.0f, 0.0f, -2.0f, &var_8c1d8d8c, 13);
+    switch (card->phase_0x00) {
+    case 0:
+        if (--card->timer_0x04 <= 0) {
+            RenderStartFadeOut_8c022b60(3);
+            card->phase_0x00 = 1;
+        }
+        break;
+    case 1:
+        if (!var_isFading_8c226568) {
+            TaskUninstall_8c014b66(task);
+            FUN_8c02507c();
+            InputPollDrive_8c012970();
+        }
+        break;
+    }
+}
+
+void FUN_8c0366f4(void)
+{
+    Task *task;
+    StartCardState *card;
+
+    if (var_currentSegment_8c228708 != 1
+        || var_currentCourseConfig_8c18ad18->timeOfDay_0x04 == TIME_OF_DAY_EVENING) {
+        FUN_8c02507c();
+        InputPollDrive_8c012970();
+        return;
+    }
+
+    njSetBackColor(0xff000000, 0xff000000, 0xff000000);
+    var_runState_8c2285c4.runClock_0x18 =
+        ((int *)var_currentCourseConfig_8c18ad18->ukn_0x0c)[var_currentSegment_8c228708] - 450;
+    TaskInstall_8c014ae8(var_tasks_8c1ba3c8, FUN_8c036648, &task, (void **)&card, sizeof(StartCardState));
+    card->phase_0x00 = 0;
+    card->timer_0x04 = 180;
+}
+#endif
+
+#if NAOMI_CHANGE_HUD_OVERLAY
+/* Blinks for its first 60 frames on screen. */
+STATIC void drawOverlaySprite_8c03676c(HudOverlayState **overlay, int spriteId, float x, float y)
+{
+    if ((*overlay)->spriteId_0x2c != spriteId) {
+        var_spriteBlinkOn_8c242e24 = 1;
+        var_spriteFrames_8c242e28 = 0;
+        (*overlay)->spriteId_0x2c = spriteId;
+    }
+
+    if (var_spriteFrames_8c242e28 > 60) {
+        SpriteDraw_8c014f54(x, y, -1.0f, &var_8c1d8d8c, spriteId);
+    } else {
+        if (var_spriteBlinkOn_8c242e24) {
+            SpriteDraw_8c014f54(x, y, -1.0f, &var_8c1d8d8c, spriteId);
+        }
+        if (++var_spriteFrames_8c242e28 % 6 == 0) {
+            var_spriteBlinkOn_8c242e24 ^= 1;
+        }
+    }
+}
+
+STATIC void drawOverlayBackdrop_8c03681e(int i)
+{
+    NJS_POLYGON_VTX *backdrops[2] = { init_overlayBackdrop0_8c063388, init_overlayBackdrop1_8c063408 };
+
+    njDrawPolygon(backdrops[i], 8, 1);
+}
+
+/* On for 18 frames, off for 9. */
+STATIC void blinkLamp_8c03684c(int *frames, int lamp)
+{
+    if (++*frames < 18.0f) {
+        FUN_8c024560(lamp, 0);
+    } else if (*frames < 27.0f) {
+        FUN_8c024560(~lamp, 1);
+    } else {
+        *frames = 0;
+    }
+}
+
+/* At a stop with the doors open, the close-door prompt and lamp; stopped
+ * with them shut, until the bus first moves, the next prompt. */
+STATIC void phaseDoors_8c03688a(int arg)
+{
+    HudOverlayState *overlay = (HudOverlayState *)arg;
+
+    if (var_busState_8c1bb9d0.doorState_0x3c0 == 2 && var_busState_8c1bb9d0.base.speed_0x27c == 0.0f) {
+        drawOverlayBackdrop_8c03681e(0);
+        drawOverlaySprite_8c03676c(&overlay, 0, 0.0f, 0.0f);
+        blinkLamp_8c03684c(&overlay->lampBlink_0x1c, 4);
+    } else if (var_busState_8c1bb9d0.doorState_0x3c0 == 0 && var_busState_8c1bb9d0.base.speed_0x27c == 0.0f
+               && !(overlay->flags_0x04 & 1)) {
+        FUN_8c024560(0, 1);
+        drawOverlayBackdrop_8c03681e(1);
+        drawOverlaySprite_8c03676c(&overlay, 1, 0.0f, 0.0f);
+    }
+
+    if (var_busState_8c1bb9d0.base.speed_0x27c > 0.0f) {
+        overlay->flags_0x04 |= 1;
+    }
+    if (FUN_8c024c7e(1, 4)) {
+        FUN_8c024560(0, 1);
+    }
+}
+
+/* Until the stop is announced, its prompt and lamp. */
+STATIC void phaseAnnounce_8c036950(int arg)
+{
+    HudOverlayState *overlay = (HudOverlayState *)arg;
+
+    if (var_driveCueState_8c2264b8.announceRequested_0x0c != 1) {
+        drawOverlayBackdrop_8c03681e(1);
+        drawOverlaySprite_8c03676c(&overlay, 2, 0.0f, 0.0f);
+        blinkLamp_8c03684c(&overlay->lampBlink_0x1c, 8);
+    } else if (var_driveCueState_8c2264b8.announceRequested_0x0c == 1 && !(overlay->flags_0x00 & 1)) {
+        FUN_8c024560(0, 1);
+        overlay->flags_0x00 |= 1;
+    }
+}
+
+/* While junction A's lane field (bits 28-31) is below junction C's (bits
+ * 24-27): prompt 4 with signalSide_0x25c 2, else 3. */
+STATIC void phaseLane_8c0369a4(int arg)
+{
+    int target = (Sint8)((var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & 0x0f000000) >> 24);
+    unsigned int lane = (int)(var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf0000000) >> 28;
+    HudOverlayState *overlay = (HudOverlayState *)arg;
+
+    if (lane < target && var_busState_8c1bb9d0.base.signalSide_0x25c == 2) {
+        drawOverlayBackdrop_8c03681e(1);
+        drawOverlaySprite_8c03676c(&overlay, 4, 0.0f, 0.0f);
+    } else if (lane < target && var_busState_8c1bb9d0.base.signalSide_0x25c != 2) {
+        drawOverlayBackdrop_8c03681e(1);
+        drawOverlaySprite_8c03676c(&overlay, 3, 0.0f, 0.0f);
+    }
+}
+
+STATIC void phaseSprite5_8c036a2e(int arg)
+{
+    HudOverlayState *overlay = (HudOverlayState *)arg;
+
+    drawOverlayBackdrop_8c03681e(1);
+    drawOverlaySprite_8c03676c(&overlay, 5, 0.0f, 0.0f);
+}
+
+STATIC void phaseSprite9_8c036a4e(int arg)
+{
+    HudOverlayState *overlay = (HudOverlayState *)arg;
+
+    drawOverlayBackdrop_8c03681e(1);
+    drawOverlaySprite_8c03676c(&overlay, 9, 0.0f, 0.0f);
+}
+
+STATIC void phaseSprite7_8c036a6e(int arg)
+{
+    HudOverlayState *overlay = (HudOverlayState *)arg;
+
+    drawOverlayBackdrop_8c03681e(1);
+    drawOverlaySprite_8c03676c(&overlay, 7, 0.0f, 0.0f);
+}
+
+STATIC void phaseSprite8_8c036a8e(int arg)
+{
+    HudOverlayState *overlay = (HudOverlayState *)arg;
+
+    drawOverlayBackdrop_8c03681e(1);
+    drawOverlaySprite_8c03676c(&overlay, 8, 0.0f, 0.0f);
+}
+
+STATIC void phaseSprite10_8c036aae(int arg)
+{
+    HudOverlayState *overlay = (HudOverlayState *)arg;
+
+    drawOverlayBackdrop_8c03681e(1);
+    drawOverlaySprite_8c03676c(&overlay, 10, 0.0f, 0.0f);
+}
+
+STATIC void setPhaseFromCue_8c036ace(int cue)
+{
+    unsigned int phase = cue & 0xf00;
+
+    if (phase != 0) {
+        FUN_8c024560(0, 1);
+        var_phase_8c242e2c = phase >> 8;
+    }
+}
+
+STATIC void setMarkArrowFrames_8c036aee(int frames)
+{
+    var_pendingMarkArrow_8c242e30 = frames;
+}
+
+/* Late: game's drain off the points every 30 frames. */
+STATIC void drainLatePoints_8c036b08(RunState *runState)
+{
+    Sint16 drain = FUN_8c0249ac();
+
+    if (runState->runClock_0x18 >= runState->scheduleTime_0x14) {
+        FUN_8c042c94();
+        if (runState->runClock_0x18 % 30 == 0) {
+            runState->driverPoints_0x0c -= drain;
+            FUN_8c0246ea(-drain);
+        }
+        if (runState->driverPoints_0x0c < 0) {
+            runState->driverPoints_0x0c = 0;
+        }
+    }
+}
+
+/* Blinking arrows at the signal mark, a popup and, for 150 frames after it
+ * changes, the drive instruction. The `draw` local is a guess at the shape
+ * (it orders the prologue's loads). */
+STATIC void drawArrows_8c036b54(int arg)
+{
+    HudOverlayState *overlay = (HudOverlayState *)arg;
+    void (*draw)(float, float, float, ResourceGroup *, Sint32) = SpriteDraw_8c014f54;
+    float z = -2.0f;
+    float half = 6.0f;
+
+    if ((var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000) != 0 && !(overlay->arrowBlink_0x28 > half)) {
+        draw(156.0f, 32.0f, z, &var_8c1d8d8c, 15);
+    }
+    if (--overlay->markArrowTimer_0x24 >= 0 && !(overlay->arrowBlink_0x28 > half)) {
+        draw(66.0f, 72.0f, z, &var_8c1d8d8c, 16);
+    }
+    if (++overlay->arrowBlink_0x28 > 12.0f) {
+        overlay->arrowBlink_0x28 = 0;
+    }
+
+    if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 7) != 0 && !(overlay->flags_0x00 & 2)) {
+        overlay->driveArrowTimer_0x20 = 150;
+        overlay->flags_0x00 |= 2;
+    } else if (--overlay->driveArrowTimer_0x20 >= 0 && !(overlay->arrowBlink_0x28 > half)) {
+        draw(534.0f, 294.0f, z, &var_8c1d8d8c, 16);
+    }
+}
+
+STATIC void drawOnTime_8c036c54(int arg)
+{
+    HudOverlayState *overlay = (HudOverlayState *)arg;
+
+    SpriteDraw_8c014f54(0.0f, 0.0f, -1.11f, &var_8c1d8d8c, 11);
+    if (++overlay->onTimeBlink_0x14 < 21.0f) {
+        SpriteDraw_8c014f54(10.0f, 0.0f, -1.1f, &var_8c1d8d8c, 12);
+    } else if (overlay->onTimeBlink_0x14 > 30.0f) {
+        overlay->onTimeBlink_0x14 = 0;
+    }
+}
+
+STATIC void overlayTask_8c036cb2(Task *task, void *state)
+{
+    HudOverlayState *overlay = state;
+
+    if (var_pendingMarkArrow_8c242e30 != -1) {
+        overlay->markArrowTimer_0x24 = var_pendingMarkArrow_8c242e30;
+        var_pendingMarkArrow_8c242e30 = -1;
+    }
+
+    if (var_busState_8c1bb9d0.base.driveState_0x2b4 == 1) {
+        if (var_runState_8c2285c4.runClock_0x18 <= var_runState_8c2285c4.scheduleTime_0x14) {
+            RenderQueueDrawAlt_8c038ff0(RENDER_LAYER_MAIN, drawOnTime_8c036c54, (int)overlay);
+        }
+        RenderQueueDrawAlt_8c038ff0(RENDER_LAYER_MAIN, drawArrows_8c036b54, (int)overlay);
+        RenderQueueDrawAlt_8c038ff0(RENDER_LAYER_MAIN,
+                                    init_phaseTables_8c0634c0[overlay->mode_0x10][var_phase_8c242e2c],
+                                    (int)overlay);
+    }
+
+    drainLatePoints_8c036b08(&var_runState_8c2285c4);
+}
+
+void HudInstallOverlay_8c036d0e(int mode)
+{
+    Task *task;
+    HudOverlayState *overlay;
+
+    if (var_currentSegment_8c228708 >= 1) {
+        return;
+    }
+
+    TaskInstall_8c014ae8(var_tasks_8c1ba5e8, overlayTask_8c036cb2, &task, (void **)&overlay, sizeof(HudOverlayState));
+    memset(overlay, 0, sizeof(HudOverlayState));
+    overlay->field_0x08 = 0;
+    overlay->mode_0x10 = mode;
+    overlay->onTimeBlink_0x14 = 0;
+    overlay->spriteId_0x2c = -1;
+    var_pendingMarkArrow_8c242e30 = -1;
+    var_phase_8c242e2c = 0;
+}
+#endif

@@ -20,9 +20,8 @@
           .IMPORT     _rand
           .IMPORT     _syFree
           .IMPORT     _syMalloc
-          .IMPORT     _var_8c1a7578
+          .IMPORT     _var_currentCourseConfig_8c18ad18
           .IMPORT     _var_8c1d6b08
-          .IMPORT     _var_8c1d84c8
           .IMPORT     _var_8c1d8cb0
           .IMPORT     _var_8c1d8cb4
           .IMPORT     _var_8c1d8cb8
@@ -443,7 +442,7 @@ LP_8c044430:
 LP_8c044434:
           .DATA.L     _TaskUninstallGroup_8c014ab4
 LP_8c044438:
-          .DATA.L     _var_8c1a7578
+          .DATA.L     _var_currentCourseConfig_8c18ad18
 LAB_8c04443c:
           MOV         R11,R5
           SHLL2       R5
@@ -879,7 +878,7 @@ _FUN_8c04471a:
 LP_8c044768:
           .DATA.L     _var_prevStopSegment_8c22870c
 LP_8c04476c:
-          .DATA.L     _var_8c1a7578
+          .DATA.L     _var_currentCourseConfig_8c18ad18
 LP_8c044770:
           .DATA.L     _var_8c244f9c
 LP_8c044774:
@@ -1217,7 +1216,7 @@ LP_8c0449d8:
 LP_8c0449dc:
           .DATA.L     H'40A00000
 LP_8c0449e0:
-          .DATA.L     _var_8c1d84c8
+          .DATA.L     _var_busState_8c1bb9d0+H'27C
 LP_8c0449e4:
           .DATA.L     H'40400000
 LP_8c0449e8:
