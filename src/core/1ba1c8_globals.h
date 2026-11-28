@@ -286,7 +286,8 @@ extern NJS_MATRIX var_scratchMatrix_8c1bc46c;
 
 #if NAOMI_CHANGE_RELINE_BUS
 /* Nonzero: the bus starts at var_hudState_8c22643c.relinePoint_0x3c, not at
-   the current segment's stop; 1 also keeps its doors shut. */
+   the current segment's stop; 1 also keeps its doors shut and skips the
+   stop scenes. */
 extern int var_relineMode_8c1d8d1c;
 #endif
 

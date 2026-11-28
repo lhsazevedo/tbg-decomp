@@ -57,8 +57,8 @@
           .EXPORT     _var_prevStopSegment_8c22870c
           .EXPORT     _var_nextStopSegment_8c228710
           .EXPORT     _var_8c2450ec
-          .EXPORT     _var_8c2450f0
-          .EXPORT     _var_8c2452d0
+          .EXPORT     _var_seats_8c228718
+          .EXPORT     _var_stopTaskGroup_8c2288f8
           .EXPORT     _var_8c2452d4
           .EXPORT     _var_8c2452d8
           .EXPORT     _var_8c2452e0
@@ -394,7 +394,7 @@ LAB_8c0443c8:
           MOV         R13,R11
           .DATA.W     H'0000
 LP_8c0443d8:
-          .DATA.L     _var_8c2450f0
+          .DATA.L     _var_seats_8c228718
 LP_8c0443dc:
           .DATA.L     H'3C656042
 LP_8c0443e0:
@@ -438,7 +438,7 @@ LP_8c044428:
 LP_8c04442c:
           .DATA.L     _syFree
 LP_8c044430:
-          .DATA.L     _var_8c2452d0
+          .DATA.L     _var_stopTaskGroup_8c2288f8
 LP_8c044434:
           .DATA.L     _TaskUninstallGroup_8c014ab4
 LP_8c044438:
@@ -1244,7 +1244,7 @@ _var_nextStopSegment_8c228710:
           .RES.B      4
 _var_8c2450ec:
           .RES.B      4
-_var_8c2450f0:
+_var_seats_8c228718:
           .RES.B      124
 _var_waitingPassengerCount_8c228794:
           .RES.B      4
@@ -1252,7 +1252,7 @@ _var_waitingPassengers_8c228798:
           .RES.B      320
 _var_passengerSprite_8c2288d8:
           .RES.B      32
-_var_8c2452d0:
+_var_stopTaskGroup_8c2288f8:
           .RES.B      4
 _var_8c2452d4:
           .RES.B      4

@@ -177,7 +177,7 @@ NAOMI_UNITS = [
     "naomi/0429c0_drive_msg",
     "naomi/044174_stop",
     "02d06c_stop_draw",
-    "naomi/044b30_passenger",
+    "02d19c_passenger",
     "02df3c_traffic_lookahead",
     "02e2dc_bus_collision",
     "02e400_collision",

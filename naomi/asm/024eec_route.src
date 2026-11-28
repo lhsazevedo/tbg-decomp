@@ -46,7 +46,7 @@
           .IMPORT     _SceneObjectsInstall_8c02a6ac
           .IMPORT     _FUN_8c043cba
           .IMPORT     _FUN_8c044042
-          .IMPORT     _FUN_8c0452bc
+          .IMPORT     _PassengerStopSceneInit_8c02d968
           .IMPORT     _FUN_8c048f4c
           .IMPORT     _FUN_8c049bf0
           .IMPORT     _FUN_8c049cec
@@ -621,7 +621,7 @@
           .IMPORT     _var_8c1d8c90
           .IMPORT     _var_8c1d8c98
           .IMPORT     _var_8c1d8c9c
-          .IMPORT     _var_8c1d8ca8
+          .IMPORT     _var_interiorTexlist_8c1bc438
           .IMPORT     _var_8c1d8cb0
           .IMPORT     _var_8c1d8cb4
           .IMPORT     _var_8c1d8cb8
@@ -670,7 +670,7 @@
           .IMPORT     _var_demoShotId_8c227dd4
           .IMPORT     _var_messageBoxActive_8c22847c
           .IMPORT     _var_8c2450dc
-          .IMPORT     _var_8c2452d0
+          .IMPORT     _var_stopTaskGroup_8c2288f8
           .IMPORT     _var_cachebuf_8c235ca0
           .IMPORT     _var_currentSegment_8c228708
           .IMPORT     _var_lcdAnimActive_8c2260a8
@@ -1964,7 +1964,7 @@ LP_8c02542c:
 LP_8c025430:
           .DATA.L     _HudInstall_8c02018c
 LP_8c025434:
-          .DATA.L     _FUN_8c0452bc
+          .DATA.L     _PassengerStopSceneInit_8c02d968
 LP_8c025438:
           .DATA.L     _DriveCueInit_8c020528
 LP_8c02543c:
@@ -2449,9 +2449,9 @@ LP_8c0257d0:
 LP_8c0257d4:
           .DATA.L     _var_trafficSignalFrames_8c227e24
 LP_8c0257d8:
-          .DATA.L     _var_8c2452d0
+          .DATA.L     _var_stopTaskGroup_8c2288f8
 LP_8c0257dc:
-          .DATA.L     _var_8c1d8ca8
+          .DATA.L     _var_interiorTexlist_8c1bc438
 LP_8c0257e0:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c0257e4:

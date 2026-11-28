@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 64 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 14 NAOMI-only |
+| Units | 78 game objects: 65 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 13 NAOMI-only |
 
 ## Building
 
@@ -54,7 +54,7 @@ archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
 does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
-`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s, `BusInputUpdate`'s, `updateTask`'s and `HudInstall`'s, which have
+`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s, `BusInputUpdate`'s, `updateTask`'s, `HudInstall`'s, `stopSceneTask`'s, `skipStopTask`'s and `PassengerStopSceneInit`'s, which have
 NAOMI counterparts). Paths in `naomi/tests.php` are relative to it.
 
 An archive must carry the C's names, so a test finds the same symbols in both
@@ -170,7 +170,7 @@ estimates.
 | 8C0429C0-8C044174 | `0429c0_drive_msg` | naomi/asm (D B) | `02b2f0_drive_msg` |
 | 8C044174-8C044A00 | `044174_stop` | naomi/asm (B) | `02c884_stop` |
 | 8C044A00-8C044B30 | `02d06c_stop_draw` | src (C) | same |
-| 8C044B30-8C04589C | `044b30_passenger` | naomi/asm (D B) | `02d19c_passenger` |
+| 8C044B30-8C04589C | `02d19c_passenger` | src (C, NAOMI flags) | same |
 | 8C04589C-8C045C3C | `02df3c_traffic_lookahead` | src (C) | same |
 | 8C045C3C-8C045D60 | `02e2dc_bus_collision` | src (C) | same |
 | 8C045D60-8C045E7C | `02e400_collision` | src (C) | same |
@@ -330,6 +330,10 @@ with its copy where NAOMI inserts new ones:
 | `FUN_8c0365e4`, `FUN_8c0366f4`, `FUN_8c036578`, `FUN_8c036648` | `NAOMI_CHANGE_SEGMENT_START_CARDS` | New: `025bb4`'s load task starts the drive (`route`'s `FUN_8c02507c`, then `InputPollDrive`) through `hud`: on the first segment, and on the second (whose run clock then starts 450 frames before the course config's `ukn_0x0c` time for it), of a day or night course, after 180 frames of card 14/13 of NAOMI's sprite sheet `var_8c1d8d8c` (`globals`) and a fade out |
 | `HudInstallOverlay` and 19 helpers, `updateTask` | `NAOMI_CHANGE_HUD_OVERLAY` | New: on the first segment (`route` installs it), a task draws guide prompts from two phase tables (`HudOverlayState.mode_0x10`; the phase is bits 8-11 of the map's cue, set by `updateTask`): doors, announce (blinking the cabinet lamp of that switch, `game`'s `FUN_8c024560`), lane, and sprite-only ones on translucent backdrops; blinking arrows at the signal mark, at each popup for its frames (`updateTask` passes them) and at a new drive instruction; an on-time sign; and once late, `game`'s drain (`FUN_8c0249ac`) off the driver points every 30 frames, with `drive_msg`'s `FUN_8c042c94` |
 | `CourseMenuRequestCommonResources` | `NAOMI_CHANGE_ARCADE_COMMON_RESOURCES` | Loads `arcade_common_parts.dat`, `arcade_common.dat` and `arcade_common.pvm` (DC: `common_*`); `course_menu`'s C grows by 0x16 |
+| `stopSceneTask`, `setCountUpStep` | `NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP` | The stop scene ends as soon as its last phase starts: the run clock no longer counts up to the schedule time (`setCountUpStep` is gone) |
+| `stopSceneTask` | `NAOMI_CHANGE_STOP_BGM_ADX` | The BGM after a stop is ADX time of day + 4/1 (Wangan/Shinjuku; DC 8/2/5); Ome's case sets no track (the call passes whatever r5 holds) |
+| `skipStopTask` | `NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM` | Plays the route's BGM as `stopSceneTask`'s end does (Shinjuku's attract demo: track 2), and leaves the camera mode alone |
+| `PassengerStopSceneInit` | `NAOMI_CHANGE_RELINE_BUS` | Reline mode 1 skips the stop scene (`skipStopTask`); DC: practice mode unless its rules ask for the scene |
 
 ## Rev A flags in NAOMI
 

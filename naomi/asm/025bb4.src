@@ -129,8 +129,8 @@
           .IMPORT     _var_busStopTexlist_8c1bc424
           .IMPORT     _var_frontTexlist_8c1bc430
           .IMPORT     _var_frontNj_8c1bc434
-          .IMPORT     _var_8c1d8ca8
-          .IMPORT     _var_8c1d8cac
+          .IMPORT     _var_interiorTexlist_8c1bc438
+          .IMPORT     _var_interiorNj_8c1bc43c
           .IMPORT     _var_8c1d9094
           .IMPORT     _var_8c1d9098
           .IMPORT     _var_8c1d90a4
@@ -1050,13 +1050,13 @@ LP_8c025cd0:
 LP_8c025cd4:
           .DATA.L     _const_8c04f028
 LP_8c025cd8:
-          .DATA.L     _var_8c1d8cac
+          .DATA.L     _var_interiorNj_8c1bc43c
 LP_8c025cdc:
           .DATA.L     _const_8c04f034
 LP_8c025ce0:
           .DATA.L     H'80000000
 LP_8c025ce4:
-          .DATA.L     _var_8c1d8ca8
+          .DATA.L     _var_interiorTexlist_8c1bc438
 LP_8c025ce8:
           .DATA.L     _const_8c04f040
 LP_8c025cec:
@@ -2810,7 +2810,7 @@ LP_8c0269c0:
 LP_8c0269c4:
           .DATA.L     _var_loadScreenActive_8c157a6c
 LP_8c0269c8:
-          .DATA.L     _var_8c1d8ca8
+          .DATA.L     _var_interiorTexlist_8c1bc438
 LP_8c0269cc:
           .DATA.L     _njSetTexture
 LP_8c0269d0:

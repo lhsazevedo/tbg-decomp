@@ -112,7 +112,8 @@
 #endif
 
 /* CurrentCourse gains relineBus_0x50, which ReplayMenuFreeSessionAssets frees;
-   while var_relineMode_8c1d8d1c is set, the bus starts at one of its points. */
+   while var_relineMode_8c1d8d1c is set, the bus starts at one of its points
+   (mode 1 also skips the stop scenes). */
 #ifndef NAOMI_CHANGE_RELINE_BUS
 #define NAOMI_CHANGE_RELINE_BUS NAOMI_DEFAULT
 #endif
@@ -326,6 +327,24 @@
    second once late. */
 #ifndef NAOMI_CHANGE_HUD_OVERLAY
 #define NAOMI_CHANGE_HUD_OVERLAY NAOMI_DEFAULT
+#endif
+
+/* stopSceneTask: the stop scene ends as soon as its last phase starts; the run
+   clock no longer counts up to the schedule time (setCountUpStep is gone). */
+#ifndef NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP
+#define NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP NAOMI_DEFAULT
+#endif
+
+/* stopSceneTask: the BGM after a stop is ADX time of day + 4/1 (Wangan/
+   Shinjuku; DC 8/2/5); Ome's case sets no track. */
+#ifndef NAOMI_CHANGE_STOP_BGM_ADX
+#define NAOMI_CHANGE_STOP_BGM_ADX NAOMI_DEFAULT
+#endif
+
+/* skipStopTask plays the route's BGM (as stopSceneTask's end does, Shinjuku's
+   attract demo track 2) and leaves the camera mode alone. */
+#ifndef NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM
+#define NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM NAOMI_DEFAULT
 #endif
 
 #endif // _VERSION_H

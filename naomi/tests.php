@@ -10,6 +10,26 @@ return [
     ],
     'groups' => [
         [
+            // stopSceneTask has no clock catch-up (NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP)
+            // and other BGM tracks (NAOMI_CHANGE_STOP_BGM_ADX); skipStopTask plays
+            // the BGM (NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM); reline mode 1 skips the
+            // stop scene (NAOMI_CHANGE_RELINE_BUS).
+            "tests" => [
+                "../tests/02d19c_passenger/8c02d19c_drawPassengerSprite.php",
+                "../tests/02d19c_passenger/8c02d1f4_drawInterior.php",
+                "../tests/02d19c_passenger/8c02d5ca_seatedTask.php",
+                "../tests/02d19c_passenger/8c02d21c_boardTask.php",
+                "../tests/02d19c_passenger/8c02d46c_exitTask.php",
+                "tests/02d19c_passenger/8c02d644_stopSceneTask.php",
+                "tests/02d19c_passenger/8c02d8f0_skipStopTask.php",
+                "tests/02d19c_passenger/8c02d968_PassengerStopSceneInit.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/044b30_passenger.obj",
+                "../build/output_test_naomi/src/02d19c_passenger.obj",
+            ]
+        ],
+        [
             // The relinePoint store (NAOMI_CHANGE_RELINE_BUS), the start cards
             // (NAOMI_CHANGE_SEGMENT_START_CARDS) and the overlay
             // (NAOMI_CHANGE_HUD_OVERLAY) are NAOMI's; updateTask calls into the

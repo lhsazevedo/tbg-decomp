@@ -30,10 +30,10 @@
           .IMPORT     _syMalloc
           .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_passengerCount_8c1bb8e4
-          .IMPORT     _var_8c1d82d0
-          .IMPORT     _var_8c1d8860
-          .IMPORT     _var_8c1d8ca8
-          .IMPORT     _var_8c1d8cac
+          .IMPORT     _var_busState_8c1bb9d0
+          .IMPORT     _var_pedestrianAssets_8c1bbfdc
+          .IMPORT     _var_interiorTexlist_8c1bc438
+          .IMPORT     _var_interiorNj_8c1bc43c
           .IMPORT     _var_relineMode_8c1d8d1c
           .IMPORT     _var_viewLayout_8c22655c
           .IMPORT     _var_sceneVisible_8c226560
@@ -41,10 +41,9 @@
           .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_cameraCueState_8c227da4
           .IMPORT     _var_messageBoxActive_8c22847c
-          .IMPORT     _var_8c2450f0
-          .IMPORT     _var_8c2452d0
+          .IMPORT     _var_seats_8c228718
+          .IMPORT     _var_stopTaskGroup_8c2288f8
           .IMPORT     _var_busSimpleLightDir_8c227db8
-          .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_currentSegment_8c228708
           .IMPORT     _var_cutsceneActive_8c1bb900
           .IMPORT     _var_isFading_8c226568
@@ -57,27 +56,30 @@
           .IMPORT     _var_timeOfDay_8c18ad20
           .IMPORT     _var_waitingPassengerCount_8c228794
           .IMPORT     _var_waitingPassengers_8c228798
-          .EXPORT     _FUN_8c044b30
-          .EXPORT     _FUN_8c044b88
-          .EXPORT     _FUN_8c044bb0
-          .EXPORT     _FUN_8c044e00
-          .EXPORT     _FUN_8c044f5e
-          .EXPORT     _FUN_8c044f6c
-          .EXPORT     _FUN_8c045222
-          .EXPORT     _FUN_8c0452bc
-          .EXPORT     _init_8c06a4c0
-          .EXPORT     _init_8c06a5b8
-          .EXPORT     _var_8c2452e8
-          .EXPORT     _var_8c2452f4
-          .EXPORT     _var_8c245300
-          .EXPORT     _var_8c24530c
-          .EXPORT     _var_8c245318
-          .EXPORT     _var_8c245324
-          .EXPORT     _var_8c245330
-          .EXPORT     _var_8c245334
+          .EXPORT     _PassengerStopSceneInit_8c02d968
+          .EXPORT     _var_boardSpot2_8c228910
+          .EXPORT     _var_boardSpot3_8c22891c
+          .EXPORT     _var_boardSpot1_8c228928
+          .EXPORT     _var_exitSpot1_8c228934
+          .EXPORT     _var_exitSpot2_8c228940
+          .EXPORT     _var_exitSpot3_8c22894c
+          .EXPORT     _var_passengerActed_8c228958
+          .EXPORT     _var_passengersFadedOut_8c22895c
           .EXPORT     _var_passengerFadeColor_8c228960
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _drawPassengerSprite_8c02d19c
+          .EXPORT     _drawInterior_8c02d1f4
+          .EXPORT     _boardTask_8c02d21c
+          .EXPORT     _exitTask_8c02d46c
+          .EXPORT     _seatedTask_8c02d5ca
+          .EXPORT     _stopSceneTask_8c02d644
+          .EXPORT     _skipStopTask_8c02d8f0
+          .EXPORT     _init_seatPositions_8c04c3e4
+          .EXPORT     _init_passengerVoiceVariant_8c04c4dc
+          .EXPORT     _var_8c228970
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c044b30:
+_drawPassengerSprite_8c02d19c:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -125,7 +127,7 @@ LAB_8c044b82:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c044b88:
+_drawInterior_8c02d1f4:
           MOV.L       R14,@-R15
           MOV         #8,R0
           MOV.L       LP_8c044d70,R14
@@ -146,7 +148,7 @@ _FUN_8c044b88:
           MOV.L       @R1,R4
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c044bb0:
+_boardTask_8c02d21c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -384,7 +386,7 @@ LAB_8c044d5a:
           BRA         LAB_8c044dd0
           MOV.L       R2,@(4,R14)
 LP_8c044d60:
-          .DATA.L     _var_8c1d8860
+          .DATA.L     _var_pedestrianAssets_8c1bbfdc+H'8
 LP_8c044d64:
           .DATA.L     _var_passengerSprite_8c2288d8
 LP_8c044d68:
@@ -396,15 +398,15 @@ LP_8c044d70:
 LP_8c044d74:
           .DATA.L     _njCnkSetSimpleLight
 LP_8c044d78:
-          .DATA.L     _var_8c1d8ca8
+          .DATA.L     _var_interiorTexlist_8c1bc438
 LP_8c044d7c:
           .DATA.L     _njSetTexture
 LP_8c044d80:
-          .DATA.L     _var_8c1d8cac
+          .DATA.L     _var_interiorNj_8c1bc43c
 LP_8c044d84:
           .DATA.L     _njCnkSimpleDrawObject
 LP_8c044d88:
-          .DATA.L     _var_8c245334
+          .DATA.L     _var_passengersFadedOut_8c22895c
 LP_8c044d8c:
           .DATA.L     _sdMidiPlay
 LP_8c044d90:
@@ -414,21 +416,21 @@ LP_8c044d94:
 LP_8c044d98:
           .DATA.L     _var_route_8c18ad1c
 LP_8c044d9c:
-          .DATA.L     _var_8c245300
+          .DATA.L     _var_boardSpot1_8c228928
 LP_8c044da0:
-          .DATA.L     _var_8c2452e8
+          .DATA.L     _var_boardSpot2_8c228910
 LP_8c044da4:
           .DATA.L     _AsqGetRandomInRangeB_8c0121be
 LP_8c044da8:
-          .DATA.L     _FUN_8c044b30
+          .DATA.L     _drawPassengerSprite_8c02d19c
 LP_8c044dac:
-          .DATA.L     _var_8c2452f4
+          .DATA.L     _var_boardSpot3_8c22891c
 LP_8c044db0:
           .DATA.L     _AsqGetRandomInRangeA_8c012178
 LP_8c044db4:
-          .DATA.L     _var_8c2450f0
+          .DATA.L     _var_seats_8c228718
 LP_8c044db8:
-          .DATA.L     _init_8c06a4c0
+          .DATA.L     _init_seatPositions_8c04c3e4
 LP_8c044dbc:
           .DATA.L     H'3E3851EC
 LAB_8c044dc0:
@@ -469,7 +471,7 @@ LAB_8c044df0:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c044e00:
+_exitTask_8c02d46c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -658,7 +660,7 @@ LAB_8c044f4c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c044f5e:
+_seatedTask_8c02d5ca:
           MOV         R5,R6
           MOV.L       R5,@-R15
           MOV.L       LP_8c045020,R3
@@ -666,7 +668,7 @@ _FUN_8c044f5e:
           MOV.L       LP_8c044fec,R5
           JMP         @R3
           ADD         #4,R15
-_FUN_8c044f6c:
+_stopSceneTask_8c02d644:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -738,11 +740,11 @@ LAB_8c044fde:
 LP_8c044fe8:
           .DATA.L     _var_passengerFadeColor_8c228960
 LP_8c044fec:
-          .DATA.L     _FUN_8c044b30
+          .DATA.L     _drawPassengerSprite_8c02d19c
 LP_8c044ff0:
-          .DATA.L     _var_8c245330
+          .DATA.L     _var_passengerActed_8c228958
 LP_8c044ff4:
-          .DATA.L     _var_8c245334
+          .DATA.L     _var_passengersFadedOut_8c22895c
 LP_8c044ff8:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c044ffc:
@@ -750,17 +752,17 @@ LP_8c044ffc:
 LP_8c045000:
           .DATA.L     _var_route_8c18ad1c
 LP_8c045004:
-          .DATA.L     _var_8c2450f0
+          .DATA.L     _var_seats_8c228718
 LP_8c045008:
-          .DATA.L     _var_8c24530c
+          .DATA.L     _var_exitSpot1_8c228934
 LP_8c04500c:
-          .DATA.L     _var_8c245318
+          .DATA.L     _var_exitSpot2_8c228940
 LP_8c045010:
           .DATA.L     __quick_odd_mvn
 LP_8c045014:
           .DATA.L     _AsqGetRandomInRangeB_8c0121be
 LP_8c045018:
-          .DATA.L     _var_8c245324
+          .DATA.L     _var_exitSpot3_8c22894c
 LP_8c04501c:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c045020:
@@ -770,7 +772,7 @@ LP_8c045024:
 LP_8c045028:
           .DATA.L     _var_runState_8c2285c4
 LP_8c04502c:
-          .DATA.L     _FUN_8c044b88
+          .DATA.L     _drawInterior_8c02d1f4
 LP_8c045030:
           .DATA.L     _StopDrawLightBegin_8c02d0fc
 LP_8c045034:
@@ -917,15 +919,15 @@ LAB_8c045110:
           BRA         LAB_8c04518e
           NOP
 LP_8c045134:
-          .DATA.L     _var_8c245334
+          .DATA.L     _var_passengersFadedOut_8c22895c
 LP_8c045138:
           .DATA.L     H'3D888889
 LP_8c04513c:
           .DATA.L     _var_passengerFadeColor_8c228960
 LP_8c045140:
-          .DATA.L     _var_8c245330
+          .DATA.L     _var_passengerActed_8c228958
 LP_8c045144:
-          .DATA.L     _var_8c2452d0
+          .DATA.L     _var_stopTaskGroup_8c2288f8
 LP_8c045148:
           .DATA.L     _TaskRunGroup_8c014b42
 LP_8c04514c:
@@ -947,7 +949,7 @@ LP_8c045168:
 LP_8c04516c:
           .DATA.L     _StopUninstallGroup_8c02ca96
 LP_8c045170:
-          .DATA.L     _var_8c1d8ca8
+          .DATA.L     _var_interiorTexlist_8c1bc438
 LP_8c045174:
           .DATA.L     _njReleaseTexture
 LP_8c045178:
@@ -1044,7 +1046,7 @@ LAB_8c0451fe:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c045222:
+_skipStopTask_8c02d8f0:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c045288,R2
@@ -1129,7 +1131,7 @@ LAB_8c0452b4:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0452bc:
+_PassengerStopSceneInit_8c02d968:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1393,19 +1395,19 @@ LP_8c0454b0:
 LP_8c0454b4:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0454b8:
-          .DATA.L     _var_8c24530c
+          .DATA.L     _var_exitSpot1_8c228934
 LP_8c0454bc:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c0454c0:
           .DATA.L     _var_relineMode_8c1d8d1c
 LP_8c0454c4:
-          .DATA.L     _FUN_8c044f6c
+          .DATA.L     _stopSceneTask_8c02d644
 LP_8c0454c8:
-          .DATA.L     _FUN_8c045222
+          .DATA.L     _skipStopTask_8c02d8f0
 LP_8c0454cc:
           .DATA.L     _var_runState_8c2285c4
 LP_8c0454d0:
-          .DATA.L     _var_8c1d8ca8
+          .DATA.L     _var_interiorTexlist_8c1bc438
 LP_8c0454d4:
           .DATA.L     _njSetTexture
 LP_8c0454d8:
@@ -1417,17 +1419,17 @@ LP_8c0454e0:
 LP_8c0454e4:
           .DATA.L     H'3EB33333
 LP_8c0454e8:
-          .DATA.L     _var_8c245324
+          .DATA.L     _var_exitSpot3_8c22894c
 LP_8c0454ec:
-          .DATA.L     _var_8c245300
+          .DATA.L     _var_boardSpot1_8c228928
 LP_8c0454f0:
           .DATA.L     H'3F2E147B
 LP_8c0454f4:
-          .DATA.L     _var_8c2452e8
+          .DATA.L     _var_boardSpot2_8c228910
 LP_8c0454f8:
-          .DATA.L     _var_8c245318
+          .DATA.L     _var_exitSpot2_8c228940
 LP_8c0454fc:
-          .DATA.L     _var_8c2452f4
+          .DATA.L     _var_boardSpot3_8c22891c
 LP_8c045500:
           .DATA.L     _var_route_8c18ad1c
 LP_8c045504:
@@ -1435,7 +1437,7 @@ LP_8c045504:
 LP_8c045508:
           .DATA.L     H'3F666666
 LP_8c04550c:
-          .DATA.L     _var_8c1d82d0
+          .DATA.L     _var_busState_8c1bb9d0+H'84
 LP_8c045510:
           .DATA.L     _njCalcPoint
 LP_8c045514:
@@ -1453,17 +1455,17 @@ LP_8c045528:
 LP_8c04552c:
           .DATA.L     H'402851EC
 LP_8c045530:
-          .DATA.L     _var_8c245334
+          .DATA.L     _var_passengersFadedOut_8c22895c
 LP_8c045534:
           .DATA.L     _var_passengerFadeColor_8c228960
 LP_8c045538:
-          .DATA.L     _var_8c2450f0
+          .DATA.L     _var_seats_8c228718
 LP_8c04553c:
           .DATA.L     _var_waitingPassengerCount_8c228794
 LP_8c045540:
           .DATA.L     _syMalloc
 LP_8c045544:
-          .DATA.L     _var_8c2452d0
+          .DATA.L     _var_stopTaskGroup_8c2288f8
 LP_8c045548:
           .DATA.L     _TaskInitGroup_8c014a9c
 LP_8c04554c:
@@ -1609,9 +1611,9 @@ LAB_8c045628:
 LP_8c04565a:
           .DATA.W     H'00F8
 LP_8c04565c:
-          .DATA.L     _FUN_8c044bb0
+          .DATA.L     _boardTask_8c02d21c
 LP_8c045660:
-          .DATA.L     _var_8c2452d0
+          .DATA.L     _var_stopTaskGroup_8c2288f8
 LP_8c045664:
           .DATA.L     _var_waitingPassengers_8c228798
 LP_8c045668:
@@ -1619,7 +1621,7 @@ LP_8c045668:
 LP_8c04566c:
           .DATA.L     _rand
 LP_8c045670:
-          .DATA.L     _init_8c06a5b8
+          .DATA.L     _init_passengerVoiceVariant_8c04c4dc
 LP_8c045674:
           .DATA.L     _var_waitingPassengerCount_8c228794
 LP_8c045678:
@@ -1895,25 +1897,25 @@ LAB_8c04585a:
           MOV.L       @R15+,R14
           .DATA.W     H'0000
 LP_8c045878:
-          .DATA.L     _FUN_8c044f5e
+          .DATA.L     _seatedTask_8c02d5ca
 LP_8c04587c:
-          .DATA.L     _var_8c2452d0
+          .DATA.L     _var_stopTaskGroup_8c2288f8
 LP_8c045880:
-          .DATA.L     _init_8c06a4c0
+          .DATA.L     _init_seatPositions_8c04c3e4
 LP_8c045884:
           .DATA.L     _AsqGetRandomInRangeA_8c012178
 LP_8c045888:
           .DATA.L     __quick_evn_mvn
 LP_8c04588c:
-          .DATA.L     _FUN_8c044e00
+          .DATA.L     _exitTask_8c02d46c
 LP_8c045890:
           .DATA.L     _rand
 LP_8c045894:
-          .DATA.L     _init_8c06a5b8
+          .DATA.L     _init_passengerVoiceVariant_8c04c4dc
 LP_8c045898:
           .DATA.L     _syFree
           .SECTION    D, DATA, ALIGN=4
-_init_8c06a4c0:
+_init_seatPositions_8c04c3e4:
           .DATA.L     H'3F570A3D
           .DATA.L     H'BEA8F5C3
           .DATA.L     H'3F5C28F6
@@ -1976,7 +1978,7 @@ _init_8c06a4c0:
           .DATA.L     H'4035C28F
           .DATA.L     H'BE83126F
           .DATA.L     H'40800000
-_init_8c06a5b8:
+_init_passengerVoiceVariant_8c04c4dc:
           .DATA.L     H'01020303
           .DATA.L     H'01020000
           .DATA.L     H'03000102
@@ -1995,22 +1997,24 @@ _init_8c06a5b8:
           .DATA.L     H'01010000
           .DATA.L     H'00000003
           .SECTION    B, DATA, ALIGN=4
-_var_8c2452e8:
+_var_boardSpot2_8c228910:
           .RES.B      12
-_var_8c2452f4:
+_var_boardSpot3_8c22891c:
           .RES.B      12
-_var_8c245300:
+_var_boardSpot1_8c228928:
           .RES.B      12
-_var_8c24530c:
+_var_exitSpot1_8c228934:
           .RES.B      12
-_var_8c245318:
+_var_exitSpot2_8c228940:
           .RES.B      12
-_var_8c245324:
+_var_exitSpot3_8c22894c:
           .RES.B      12
-_var_8c245330:
+_var_passengerActed_8c228958:
           .RES.B      4
-_var_8c245334:
+_var_passengersFadedOut_8c22895c:
           .RES.B      4
 _var_passengerFadeColor_8c228960:
-          .RES.B      20
+          .RES.B      16
+_var_8c228970:
+          .RES.B      4
           .END

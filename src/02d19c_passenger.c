@@ -20,6 +20,7 @@
 #include "02b464_grading.h"
 #include "01e27c_practice_menu.h"
 #include "025870_cinematic.h"
+#include "version.h"
 
 /* ====================
  * Compiler Definitions
@@ -70,7 +71,9 @@ typedef struct {
 
 STATIC void drawPassengerSprite_8c02d19c(int arg0);
 STATIC void drawInterior_8c02d1f4(int arg0);
+#if !NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP
 STATIC void setCountUpStep_8c02d5d8(void);
+#endif
 
 /* ====================
  * Non-initialized Globals
@@ -337,6 +340,7 @@ STATIC void seatedTask_8c02d5ca(Task *task, void *state)
     RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);
 }
 
+#if !NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP
 STATIC void setCountUpStep_8c02d5d8(void)
 {
     int remaining = var_runState_8c2285c4.scheduleTime_0x14 - var_runState_8c2285c4.runClock_0x18;
@@ -347,6 +351,7 @@ STATIC void setCountUpStep_8c02d5d8(void)
         var_runState_8c2285c4.clockCatchUpStep_0x1c = remaining / 5;
     }
 }
+#endif
 
 STATIC void stopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
 {
@@ -354,13 +359,18 @@ STATIC void stopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
     RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawInterior_8c02d1f4, 0);
     RenderQueueDraw_8c0223ea(RENDER_LAYER_MIRROR, StopDrawLightBegin_8c02d0fc, 0);
     RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, StopDrawLightBegin_8c02d0fc, 0);
+    /* The original has dead code here, probably a compiled-out draw (it
+     * still shapes the registers); the call is a guess. */
+    if (0) {
+        RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, StopDrawLightEnd_8c02d146, 0);
+    }
 
     switch (state->phase_0x00) {
     case 0:
         if (var_isFading_8c226568 == 0) {
             state->phase_0x00 = 1;
         }
-        var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.runClock_0x18 + 1;
+        var_runState_8c2285c4.runClock_0x18++;
         TaskRunGroup_8c014b42((Task *)var_stopTaskGroup_8c2288f8);
         break;
 
@@ -392,15 +402,17 @@ STATIC void stopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
                 if (var_cutsceneActive_8c1bb900 == 0 || var_playMode_8c1bb8d0 != PLAY_MODE_NORMAL) {
                     var_runState_8c2285c4.runPhase_0x00 = 2;
                     state->phase_0x00 = 5;
+#if !NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP
                     setCountUpStep_8c02d5d8();
+#endif
                 } else {
                     state->phase_0x00 = 2;
                     var_fadeRequest_8c226564 = FADE_REQUEST_OUT;
                 }
-                var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.runClock_0x18 + 1;
+                var_runState_8c2285c4.runClock_0x18++;
                 break;
             }
-            var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.runClock_0x18 + 1;
+            var_runState_8c2285c4.runClock_0x18++;
         } while (var_playMode_8c1bb8d0 == PLAY_MODE_DEMO);
         break;
     }
@@ -425,12 +437,15 @@ STATIC void stopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
         if (RouteGetLatch_8c01432a() != 0 && var_isFading_8c226568 == 0) {
             var_runState_8c2285c4.runPhase_0x00 = 2;
             state->phase_0x00 = 5;
+#if !NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP
             setCountUpStep_8c02d5d8();
+#endif
         }
         TaskRunGroup_8c014b42((Task *)var_stopTaskGroup_8c2288f8);
         break;
 
     case 5:
+#if !NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP
         if (var_runState_8c2285c4.runClock_0x18 < var_runState_8c2285c4.scheduleTime_0x14) {
             var_runState_8c2285c4.runClock_0x18 += var_runState_8c2285c4.clockCatchUpStep_0x1c;
             if (var_runState_8c2285c4.runClock_0x18 >= var_runState_8c2285c4.scheduleTime_0x14) {
@@ -440,7 +455,9 @@ STATIC void stopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 6, 0);
             }
             TaskRunGroup_8c014b42((Task *)var_stopTaskGroup_8c2288f8);
-        } else {
+        } else
+#endif
+        {
             StopUninstallGroup_8c02ca96();
             njReleaseTexture(var_interiorTexlist_8c1bc438);
             if (var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE) {
@@ -467,6 +484,16 @@ STATIC void stopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
                 int track;
 
                 switch (var_route_8c18ad1c) {
+#if NAOMI_CHANGE_STOP_BGM_ADX
+                case ROUTE_WANGAN:
+                    track = var_timeOfDay_8c18ad20 + 4;
+                    break;
+                case ROUTE_SHINJUKU:
+                    track = var_timeOfDay_8c18ad20 + 1;
+                    break;
+                case ROUTE_OME:
+                    break;
+#else
                 case ROUTE_WANGAN:
                     track = var_timeOfDay_8c18ad20 + 8;
                     break;
@@ -476,6 +503,7 @@ STATIC void stopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
                 case ROUTE_OME:
                     track = var_timeOfDay_8c18ad20 + 5;
                     break;
+#endif
                 }
                 SndPlayAdx_8c010cd6(0, track);
             }
@@ -499,9 +527,32 @@ STATIC void skipStopTask_8c02d8f0(Task *task, void *state)
     if (var_isFading_8c226568 == 0) {
         var_busState_8c1bb9d0.base.driveState_0x2b4 = 1; /* driving */
         var_viewLayout_8c22655c = 0;
+#if NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM
+        var_cameraCueState_8c227da4 = 0;
+        {
+            int track;
+
+            switch (var_route_8c18ad1c) {
+            case ROUTE_WANGAN:
+                track = var_timeOfDay_8c18ad20 + 4;
+                break;
+            case ROUTE_SHINJUKU:
+                if (var_isAttractDemo_8c1bb8d4 == 0) {
+                    track = var_timeOfDay_8c18ad20 + 1;
+                } else {
+                    track = 2;
+                }
+                break;
+            case ROUTE_OME:
+                break;
+            }
+            SndPlayAdx_8c010cd6(0, track);
+        }
+#else
         var_cameraMode_8c227d9c = 2;
         var_cameraCueState_8c227da4 = 0;
         BusCameraApplyMode_8c024f32();
+#endif
         TaskUninstall_8c014b66(task);
     }
 }
@@ -515,7 +566,11 @@ void PassengerStopSceneInit_8c02d968(void)
     ExitingSeat *matched;
     ExitingSeat tmp;
 
+#if NAOMI_CHANGE_RELINE_BUS
+    if (var_relineMode_8c1d8d1c != 1) {
+#else
     if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 8) == 8) {
+#endif
         TaskInstall_8c014ae8(var_tasks_8c1ba5e8, &stopSceneTask_8c02d644, &task, (void **)&rawState, 8);
         rawState->phase_0x00 = 0;
         rawState->subPhase_0x04 = 0;

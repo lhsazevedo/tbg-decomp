@@ -115,6 +115,25 @@ Each one says what was done and how to undo it.
     and `runState`'s field labels (`var_8c1d84a8` etc., `var_8c244f94`,
     `var_8c244fa0`) into `alias+H'n` in their importers. Undo: rename.sh back.
 
+24. **`passenger`: `runClock_0x18++` and a dead draw in `stopSceneTask` (shared
+    code).** NAOMI ranks `&var_runState` 5th, which needs `++` in place of
+    `= runClock_0x18 + 1` (three statements). With `++` alone the DC builds
+    and NAOMI each miss by one tie (constant 5 over `&RenderQueueDraw` in r8);
+    the forcing oracle's single flips that fix all three are the same two
+    (`&RenderQueueDraw` +1, constant 5 -1). `if (0) { RenderQueueDraw(..); }`
+    after the frame's three draws gives the +1: orig, Rev A and NAOMI all
+    match from one source, no `#if`. It is a dead-code guess outside a flag
+    (the call is a guess), the edge of the rule: check it. Undo: the `+ 1`
+    form, drop the `if (0)`; `passenger` then goes back to `naomi/asm`.
+25. **`PassengerStopSceneInit`'s skip is `NAOMI_CHANGE_RELINE_BUS`'s.** NAOMI
+    tests `var_relineMode != 1` where DC tests practice mode and its rules
+    (batch 6's WIP had read it as practice mode: the build missed by that
+    one pointer). The skip belongs to reline mode 1, so it shares the reline
+    flag. A flag of its own is one more `#if` name.
+26. **`passenger`'s flag names** (batch 6's WIP): `NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP`
+    (`setCountUpStep` and case 5's catch-up arm gone), `NAOMI_CHANGE_STOP_BGM_ADX`,
+    `NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM`. Undo: a rename.
+
 ## Open (yours)
 
 - **sh4objtest struct returns.** The `SpriteGetQuadSize` test passes dummy
@@ -123,6 +142,9 @@ Each one says what was done and how to undo it.
   - `BusInputUpdateCabinet` (`bus_input`): mocking `game`'s `FUN_8c0249e4`,
     which returns a 4-byte struct through a pointer at @(0,R15), would need the
     same dummy arguments.
+- **Left untested: `passenger`'s Ome BGM case** (`stopSceneTask`'s end and
+  `skipStopTask`): NAOMI's Ome arm sets no track, so the call passes whatever
+  r5 holds; nothing real to assert.
 - **Suite-level setup in sh4objtest.** Data that moves out of a unit forces a
   NAOMI counterpart of every test reading it; there were 10 for "DATA EMPTY".
   A suite-wide `rellocate`/string setup would remove them.
@@ -137,19 +159,19 @@ Each one says what was done and how to undo it.
   - `njSetPvmTextureList`/`njLoadTexturePvmMemory` in lib unit 078cb8;
   - `pdGetPeripheral` for lib unit 073374's `FUN_8c073870` (`input` calls it as
     DC calls the SDK's).
-- **`stop` blocked:** one R10/R11 swap in `StopSetup` (`&var_currentCourseConfig`
-  ranks above `totalSegments`: priori 7 each, profit 2 vs 1). Batch 6 also tried
-  loop forms (`for`, increment and init order, `while (n)`), a schedule pointer
-  local and a split clock store; none moves it. WIP patch:
-  scratchpad `stop_wip.patch` (not in the repo).
-- **`passenger` blocked:** everything matches but `stopSceneTask`'s callee-saved
-  registers. Its four changes are clear (no clock catch-up after a stop, the
-  stop BGM tracks, `skipStopTask` playing the BGM, practice always skipping the
-  stop scene). NAOMI ranks `&var_runState` 5th where ours ranks it 1st: only
-  `runClock_0x18++` in place of `= runClock_0x18 + 1` (three statements) gets
-  that, and the DC build needs the `+ 1` form, so it would be a shape shim. Even
-  then the constant 5 and `&RenderQueueDraw` tie (priori 5, profit -1) and the
-  sort puts 5 first. Not committed; WIP in scratchpad `passenger_wip.patch`.
+- **`stop` blocked:** one R10/R11 swap in `StopSetup` (NAOMI keeps
+  `totalSegments` in R11, `&var_currentCourseConfig` in R10; ours the other
+  way: priori 7 each, profit 2 vs 1). Batch 9 ran the forcing oracle on it
+  (NAOMI reference): the single changes that match are `totalSegments` +1,
+  `extraStopCount`, `activeStopCount` or the `segmentHasStop[pick]` CSE temp
+  -1, or constant 44 -1. Forcing the same items on DC: every one breaks Rev A
+  but the 44 one, and 44 counts only as weight-4 loop occurrences, so no
+  source gives it -1. So no shared form keeps both DC objects; NAOMI may have
+  respelled a shared line (unknowable), which would need an `#if` around
+  shared code. Tried and negative: chained `activeStopCount = totalSegments = 0`
+  (both orders), initialisers in the declarations, `while (extraStopCount)`,
+  `extraStopCount = extraStopCount - 1`, merged pick `if`s, plus batch 6's
+  loop forms. WIP: scratchpad `stop_wip_b9.patch` (not in the repo).
 - **`drive_msg` blocked: NAOMI built `drive_msg` and `grading` as one object.**
   Its `DriveMsgDraw` `bsr`s and tail-calls (`bra`) NAOMI-only functions that sit
   after `grading`'s first function, `adjustPoints`, so the two DC sources were
@@ -213,3 +235,5 @@ Each one says what was done and how to undo it.
 - Batch 8: hud built from C (`NAOMI_CHANGE_HUD_OVERLAY`, `NAOMI_CHANGE_SEGMENT_START_CARDS`, `NAOMI_FIX_HUD_PANEL_SCREEN_EDGE`, reused `NAOMI_CHANGE_RELINE_BUS`).
 - Batch 8: attract triaged (flaggable, see Open), not ported for size.
 - Batch 8: title triaged: a rewrite (see Open).
+- Batch 9: passenger built from C (three flags, reused `NAOMI_CHANGE_RELINE_BUS`; see Taken 24 for its shared-code form).
+- Batch 9: stop still blocked (oracle result under Open).

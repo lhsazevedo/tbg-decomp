@@ -91,8 +91,8 @@
           .EXPORT     _var_8c1d8c9c
           .EXPORT     _var_frontTexlist_8c1bc430
           .EXPORT     _var_frontNj_8c1bc434
-          .EXPORT     _var_8c1d8ca8
-          .EXPORT     _var_8c1d8cac
+          .EXPORT     _var_interiorTexlist_8c1bc438
+          .EXPORT     _var_interiorNj_8c1bc43c
           .EXPORT     _var_8c1d8cb0
           .EXPORT     _var_8c1d8cb4
           .EXPORT     _var_8c1d8cb8
@@ -281,9 +281,9 @@ _var_frontTexlist_8c1bc430:
           .RES.B      4
 _var_frontNj_8c1bc434:
           .RES.B      4
-_var_8c1d8ca8:
+_var_interiorTexlist_8c1bc438:
           .RES.B      4
-_var_8c1d8cac:
+_var_interiorNj_8c1bc43c:
           .RES.B      4
 _var_8c1d8cb0:
           .RES.B      4
