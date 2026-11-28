@@ -38,6 +38,10 @@ Each one says what was done and how to undo it.
    `var_8c1742d8`) and `game`'s two I/O words are `Uint16[4]` arrays, as
    `game`'s B lays them out. The code stays in `input`: the P cut at 8C023A4E is not
    4-aligned, so `game` cannot start there.
+9. **Added `scripts/decode_raw.py`** (batch 6's scratchpad `decode.py`): decodes
+   raw `.DATA` code in a `naomi/asm` unit into instructions, pools and labels.
+   Its own-data pointer naming is a known caveat, in its docstring. Undo: delete
+   the script and its line in docs/naomi.md.
 
 ## Open (yours)
 

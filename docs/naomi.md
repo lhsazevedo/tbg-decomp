@@ -231,7 +231,8 @@ C and DSGLH.
     `09b9a4`, `09cc00`, `09ff98`, `0a6344`, `0a75f4`, `0b5080`, `0b7238`,
     `0b8ea0`, `0bd2e0`, `0bee00`, `0c3f50`, `0c525c`, `0f0320`, `0f6004`
     (unreferenced functions without a prologue, data in P, or jump-table
-    targets);
+    targets). `scripts/decode_raw.py` turns a range of them back into
+    instructions, pools and labels;
   - the `braf` at 8C04BDA4 (`04bca4`, runtime): no table bound found, so its
     targets are data;
   - pool words: only words with 0x8C in the top byte that land in a known
