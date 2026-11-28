@@ -121,8 +121,8 @@
    callers call FUN_8c0243a2 instead, driveCueTask starts pattern 0
    (FUN_8c0242f4) where it called VibStart and steps it (FUN_8c024332) where
    it called VibUpdate. */
-#ifndef NAOMI_CHANGE_VIB_CLEAR_IN_GAME
-#define NAOMI_CHANGE_VIB_CLEAR_IN_GAME NAOMI_DEFAULT
+#ifndef NAOMI_CHANGE_GAME_VIB_PLAYER
+#define NAOMI_CHANGE_GAME_VIB_PLAYER NAOMI_DEFAULT
 #endif
 
 /* The common menu resources (var_menuState.resourceGroupA_0x00) stay loaded:

@@ -10,7 +10,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
  *
  * NAOMI: vibration goes through game's pattern player (FUN_8c0242f4 starts
  * pattern 0 after the moving chime, FUN_8c024332 steps it every frame;
- * NAOMI_CHANGE_VIB_CLEAR_IN_GAME), and the stop-name ADX is 30/8/17 +
+ * NAOMI_CHANGE_GAME_VIB_PLAYER), and the stop-name ADX is 30/8/17 +
  * segment with no practice-lesson offset (NAOMI_CHANGE_STOP_NAME_ADX).
  */
 return new class extends TestCase {

@@ -142,7 +142,7 @@ return [
         ],
         [
             // NAOMI changes what both DC tests check: vibration
-            // (NAOMI_CHANGE_VIB_CLEAR_IN_GAME), the stop-name ADX
+            // (NAOMI_CHANGE_GAME_VIB_PLAYER), the stop-name ADX
             // (NAOMI_CHANGE_STOP_NAME_ADX) and DriveCueInit's reverse-beep
             // reset (NAOMI_CHANGE_REVERSE_BEEP).
             "tests" => [

@@ -141,7 +141,7 @@ void ReplayMenuFreeSessionAssets_8c016182(void)
     if (var_vibport_8c1ba354 != -1) {
         pdVibMxStop(var_vibport_8c1ba354);
     }
-#if NAOMI_CHANGE_VIB_CLEAR_IN_GAME
+#if NAOMI_CHANGE_GAME_VIB_PLAYER
     FUN_8c0243a2();
 #else
     VibClear_8c010fbe();

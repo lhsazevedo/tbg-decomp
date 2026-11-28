@@ -1,0 +1,44 @@
+# NAOMI port: decisions for review
+
+Decisions taken in advance during the unattended run, plus the ones still open.
+Each one says what was done and how to undo it.
+
+## Taken (review)
+
+1. **Renamed `NAOMI_CHANGE_VIB_CLEAR_IN_GAME` to `NAOMI_CHANGE_GAME_VIB_PLAYER`.**
+   The flag also covers `VibStart`/`VibUpdate`, which now go through `game`'s
+   pattern player, not just `VibClear`. Undo: a single sed.
+2. **Kept `NAOMI_CHANGE_ARCADE_VIEW_BUTTON` and `NAOMI_CHANGE_ARCADE_BUS_CONTROLS`
+   as separate flags.** They are different changes in different units: the view
+   button is in `bus_camera`, the doors/announce/SFX switches are in `bus`. The
+   rule is one flag per change, not one per theme. Merging them is a rename.
+3. **Left the anti-tamper reading out of the names.**
+   - `NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE` and
+     `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` both fire on flags that `title`
+     sets on a failed checksum: 48 and 32 bytes.
+   - They are named for what they do. The "anti-tamper" reading is an inference,
+     noted in docs/naomi.md.
+
+## Open (yours)
+
+- **sh4objtest struct returns.** The `SpriteGetQuadSize` test passes dummy
+  arguments to reach @(0,R15). Functions that would need another such
+  workaround are left untested and listed below.
+- **Suite-level setup in sh4objtest.** Data that moves out of a unit forces a
+  NAOMI counterpart of every test reading it; there were 10 for "DATA EMPTY".
+  A suite-wide `rellocate`/string setup would remove them.
+- **Rev A test suite.** None exists, so a DC test can fail under Rev A behaviour
+  that NAOMI inherits (as `FileSelectIsSaveValid` did).
+- **Dead-code `if (0)` guesses** in `render`, `traffic` and `bus_camera`, each
+  inside its flag.
+- **Inferred names to confirm:**
+  - `var_relineMode` and "reverse beep";
+  - the parameters of `FUN_8c0242f4`/`FUN_8c024c7e`;
+  - `var_8c173cac` (checksum-fail flag) and `const_dataEmpty_8c04ef04`;
+  - `njSetPvmTextureList`/`njLoadTexturePvmMemory` in lib unit 078cb8.
+- **`stop` blocked:** one R10/R11 swap in `StopSetup`. Status below.
+
+## Log
+
+- Batch 5 (asset_queues, vm_select, file_select, bus): done, commits
+  88059d57..3ffa1d5f. stop deferred.

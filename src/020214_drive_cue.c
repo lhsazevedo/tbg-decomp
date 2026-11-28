@@ -63,14 +63,14 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
                    --var_driveCueState_8c2264b8.ambientChimeTimer_0x04 < 0) {
             if (AsqGetRandomB_8c0121a8() & 1) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x3b, 0);
-#if NAOMI_CHANGE_VIB_CLEAR_IN_GAME
+#if NAOMI_CHANGE_GAME_VIB_PLAYER
                 FUN_8c0242f4(0);
 #else
                 VibStart_8c010f7a(1);
 #endif
             } else {
                 sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x3c, 0);
-#if NAOMI_CHANGE_VIB_CLEAR_IN_GAME
+#if NAOMI_CHANGE_GAME_VIB_PLAYER
                 FUN_8c0242f4(0);
 #else
                 VibStart_8c010f7a(2);
@@ -246,7 +246,7 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
         var_driveCueState_8c2264b8.segmentChimeLatch_0x14 = 0;
     }
 
-#if NAOMI_CHANGE_VIB_CLEAR_IN_GAME
+#if NAOMI_CHANGE_GAME_VIB_PLAYER
     FUN_8c024332();
 #else
     if (var_vibport_8c1ba354 != (Uint32)-1 && var_progress_8c1ba1cc.vibration_0xc7 == 0) {
