@@ -18,6 +18,14 @@ Each one says what was done and how to undo it.
      sets on a failed checksum: 48 and 32 bytes.
    - They are named for what they do. The "anti-tamper" reading is an inference,
      noted in docs/naomi.md.
+4. **`scene_objects`: an empty `default: break;` first in `SceneObjectsInstall`'s
+   switch, inside `NAOMI_CHANGE_SCENE_OBJECT_START_PHASE`.** Without it case 0's
+   `mov #124` takes r2 where NAOMI has r3; every other register matched. It is the
+   only placement that matches (swept all eight); in the DC build it breaks the
+   match, so it cannot be shared. Same class as the `if (0)` guesses. Undo: delete
+   the three lines; the unit then misses by that one register.
+5. **Named the new scene-object byte `startPhase`.** NAOMI's `SceneObjectsInstall`
+   stores it into `phase_0x54`, where DC stores 0. Undo: a rename.
 
 ## Open (yours)
 
@@ -42,3 +50,4 @@ Each one says what was done and how to undo it.
 
 - Batch 5 (asset_queues, vm_select, file_select, bus): done, commits
   88059d57..3ffa1d5f. stop deferred.
+- Batch 6: scene_objects built from C (`NAOMI_CHANGE_SCENE_OBJECT_START_PHASE`).

@@ -23,7 +23,7 @@
           .IMPORT     _njSetTexture
           .IMPORT     _njSqrt
           .IMPORT     _syFree
-          .IMPORT     _var_8c1a75ec
+          .IMPORT     _var_commonDirCopy_8c18ad8c
           .IMPORT     _var_tasks_8c1bb448
           .IMPORT     _var_routeModelSlots_8c1bbddc
           .IMPORT     _var_cameraMode_8c227d9c
@@ -35,60 +35,53 @@
           .IMPORT     _var_simpleLightIntensity_8c2264f0
           .IMPORT     _var_tasks_8c1ba5e8
           .IMPORT     _var_trafficSignalFrames_8c227e24
-          .EXPORT     _FUN_8c0410b8
-          .EXPORT     _FUN_8c0410c0
+          .EXPORT     _SceneObjectsClearAssetRequestTable_8c029acc
+          .EXPORT     _SceneObjectsStartAssetRequests_8c029ad4
           .EXPORT     _SceneObjectsFreeAssetRequests_8c029cfe
-          .EXPORT     _FUN_8c041438
-          .EXPORT     _FUN_8c04145a
-          .EXPORT     _FUN_8c041486
-          .EXPORT     _FUN_8c04151c
-          .EXPORT     _FUN_8c041534
-          .EXPORT     _FUN_8c041546
-          .EXPORT     _FUN_8c0415be
-          .EXPORT     _FUN_8c041640
-          .EXPORT     _FUN_8c041682
-          .EXPORT     _FUN_8c0416ce
-          .EXPORT     _FUN_8c041718
-          .EXPORT     _FUN_8c0417aa
-          .EXPORT     _FUN_8c0417e8
-          .EXPORT     _FUN_8c0417fe
-          .EXPORT     _FUN_8c041874
-          .EXPORT     _FUN_8c04191a
-          .EXPORT     _FUN_8c041a74
-          .EXPORT     _FUN_8c041af0
-          .EXPORT     _FUN_8c041bc8
-          .EXPORT     _FUN_8c041c06
-          .EXPORT     _FUN_8c041ca4
-          .EXPORT     _const_8c056718
-          .EXPORT     _const_8c056728
-          .EXPORT     _const_8c056734
-          .EXPORT     _const_8c056744
-          .EXPORT     _const_8c056754
-          .EXPORT     _const_8c056764
-          .EXPORT     _const_8c056774
-          .EXPORT     _const_8c056784
-          .EXPORT     _const_8c056794
-          .EXPORT     _const_8c0567a4
-          .EXPORT     _var_8c244c08
-          .EXPORT     _var_8c244dc8
-          .EXPORT     _var_8c244dcc
-          .EXPORT     _var_8c244dd0
-          .EXPORT     _var_8c244dd4
-          .EXPORT     _var_8c244dd8
-          .EXPORT     _var_8c244ddc
-          .EXPORT     _var_8c244de0
-          .EXPORT     _var_8c244de4
-          .EXPORT     _var_8c244de8
-          .EXPORT     _var_8c244dec
-          .EXPORT     _var_8c244df0
-          .EXPORT     _var_8c244df4
+          .EXPORT     _SceneObjectsInstall_8c02a6ac
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _setGrandchildEvalFlags_8c02a370
+          .EXPORT     _drawFlyByModel_8c029e46
+          .EXPORT     _flyByModelTask_8c029e68
+          .EXPORT     _rowFlyByTask_8c029e94
+          .EXPORT     _drawDatModel_8c029f2a
+          .EXPORT     _initDatBlob_8c029f42
+          .EXPORT     _advanceDatBlob_8c029f54
+          .EXPORT     _rowDatTask_8c029fcc
+          .EXPORT     _drawRowModel_8c02a048
+          .EXPORT     _rowModelTask_8c02a08a
+          .EXPORT     _drawRowMotionModel_8c02a0d6
+          .EXPORT     _rowMotionModelTask_8c02a120
+          .EXPORT     _drawRowSimpleModel_8c02a1b2
+          .EXPORT     _rowSimpleModelTask_8c02a1f0
+          .EXPORT     _drawRowMaterialModel_8c02a206
+          .EXPORT     _rowMaterialModelTask_8c02a27c
+          .EXPORT     _resolveObjectGrandchildren_8c02a322
+          .EXPORT     _drawFumiCrossing_8c02a47c
+          .EXPORT     _fumiCrossingTask_8c02a4f8
+          .EXPORT     _setSimpleLightCallback_8c02a5d0
+          .EXPORT     _execRowTaskGroupTask_8c02a60e
+          .EXPORT     _var_assetRequestSlots_8c228288
+          .EXPORT     _var_assetRequestTable_8c228408
+          .EXPORT     _var_fumiGateModel_8c22840c
+          .EXPORT     _var_fumiTexlist_8c228410
+          .EXPORT     _var_fumiCloseMotion_8c228414
+          .EXPORT     _var_fumiOpenMotion_8c228418
+          .EXPORT     _var_fumiLampModel_8c22841c
+          .EXPORT     _var_fumiLampTexlist_8c228420
+          .EXPORT     _var_fumiTrainModel_8c228424
+          .EXPORT     _var_fumiTrainTexlist_8c228428
+          .EXPORT     _var_fumiTrainMotionA_8c22842c
+          .EXPORT     _var_fumiTrainMotionB_8c228430
+          .EXPORT     _var_fumiLampNodes_8c228434
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c0410b8:
+_SceneObjectsClearAssetRequestTable_8c029acc:
           MOV.L       LP_8c041324,R2
           MOV         #-1,R3
           RTS
           MOV.L       R3,@R2
-_FUN_8c0410c0:
+_SceneObjectsStartAssetRequests_8c029ad4:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -417,57 +410,57 @@ LAB_8c041314:
           MOV         #0,R10
           .DATA.W     H'0000
 LP_8c041324:
-          .DATA.L     _var_8c244dc8
+          .DATA.L     _var_assetRequestTable_8c228408
 LP_8c041328:
           .DATA.L     _AsqRequestPvm_8c011ac0
 LP_8c04132c:
           .DATA.L     _AsqRequestNj_8c011492
 LP_8c041330:
-          .DATA.L     _var_8c1a75ec
+          .DATA.L     _var_commonDirCopy_8c18ad8c
 LP_8c041334:
-          .DATA.L     _var_8c244c08
+          .DATA.L     _var_assetRequestSlots_8c228288
 LP_8c041338:
           .DATA.L     _AsqRequestDat_8c011182
 LP_8c04133c:
           .DATA.L     __quick_evn_mvn
 LP_8c041340:
-          .DATA.L     _var_8c244dcc
+          .DATA.L     _var_fumiGateModel_8c22840c
 LP_8c041344:
           .DATA.L     _const_8c056718
 LP_8c041348:
-          .DATA.L     _var_8c244dd0
+          .DATA.L     _var_fumiTexlist_8c228410
 LP_8c04134c:
           .DATA.L     _const_8c056728
 LP_8c041350:
-          .DATA.L     _var_8c244dd4
+          .DATA.L     _var_fumiCloseMotion_8c228414
 LP_8c041354:
           .DATA.L     _const_8c056734
 LP_8c041358:
-          .DATA.L     _var_8c244dd8
+          .DATA.L     _var_fumiOpenMotion_8c228418
 LP_8c04135c:
           .DATA.L     _const_8c056744
 LP_8c041360:
-          .DATA.L     _var_8c244ddc
+          .DATA.L     _var_fumiLampModel_8c22841c
 LP_8c041364:
           .DATA.L     _const_8c056754
 LP_8c041368:
-          .DATA.L     _var_8c244de0
+          .DATA.L     _var_fumiLampTexlist_8c228420
 LP_8c04136c:
           .DATA.L     _const_8c056764
 LP_8c041370:
-          .DATA.L     _var_8c244de4
+          .DATA.L     _var_fumiTrainModel_8c228424
 LP_8c041374:
           .DATA.L     _const_8c056774
 LP_8c041378:
-          .DATA.L     _var_8c244de8
+          .DATA.L     _var_fumiTrainTexlist_8c228428
 LP_8c04137c:
           .DATA.L     _const_8c056784
 LP_8c041380:
-          .DATA.L     _var_8c244dec
+          .DATA.L     _var_fumiTrainMotionA_8c22842c
 LP_8c041384:
           .DATA.L     _const_8c056794
 LP_8c041388:
-          .DATA.L     _var_8c244df0
+          .DATA.L     _var_fumiTrainMotionB_8c228430
 LP_8c04138c:
           .DATA.L     _const_8c0567a4
 LP_8c041390:
@@ -563,7 +556,7 @@ LAB_8c041426:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c041438:
+_drawFlyByModel_8c029e46:
           MOV.L       R14,@-R15
           MOV         #64,R0
           STS.L       PR,@-R15
@@ -581,7 +574,7 @@ _FUN_8c041438:
           MOV.L       @(R0,R14),R4
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c04145a:
+_flyByModelTask_8c029e68:
           MOV.L       R14,@-R15
           MOV         #88,R0
           MOV         R5,R14
@@ -605,7 +598,7 @@ LAB_8c041480:
           MOV.L       LP_8c041620,R2
           JMP         @R2
           MOV.L       @R15+,R14
-_FUN_8c041486:
+_rowFlyByTask_8c029e94:
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
           MOV.L       R8,@-R15
@@ -684,7 +677,7 @@ LAB_8c041510:
           MOV.L       @R15+,R12
           RTS
           MOV.L       @R15+,R13
-_FUN_8c04151c:
+_drawDatModel_8c029f2a:
           MOV.L       R14,@-R15
           MOV         #72,R0
           STS.L       PR,@-R15
@@ -697,7 +690,7 @@ _FUN_8c04151c:
           MOV.L       @(28,R14),R4
           JMP         @R2
           MOV.L       @R15+,R14
-_FUN_8c041534:
+_initDatBlob_8c029f42:
           MOV         R4,R3
           MOV         #0,R7
           ADD         #32,R3
@@ -707,7 +700,7 @@ _FUN_8c041534:
           MOV.L       R6,@(28,R4)
           RTS
           MOV.L       R3,@(20,R4)
-_FUN_8c041546:
+_advanceDatBlob_8c029f54:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       @(16,R4),R2
@@ -777,12 +770,12 @@ LAB_8c0415b8:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0415be:
+_rowDatTask_8c029fcc:
           MOV.L       R14,@-R15
           MOV         #72,R0
           STS.L       PR,@-R15
           MOV         R5,R14
-          BSR         _FUN_8c041546
+          BSR         _advanceDatBlob_8c029f54
           MOV.L       @(R0,R14),R4
           MOV.L       LP_8c04161c,R2
           MOV         R14,R6
@@ -798,33 +791,33 @@ _FUN_8c0415be:
           MOV.L       @R15+,R14
           .DATA.W     H'0000
 LP_8c0415e4:
-          .DATA.L     _var_8c244dcc
+          .DATA.L     _var_fumiGateModel_8c22840c
 LP_8c0415e8:
-          .DATA.L     _var_8c244dd0
+          .DATA.L     _var_fumiTexlist_8c228410
 LP_8c0415ec:
-          .DATA.L     _var_8c244dd4
+          .DATA.L     _var_fumiCloseMotion_8c228414
 LP_8c0415f0:
-          .DATA.L     _var_8c244dd8
+          .DATA.L     _var_fumiOpenMotion_8c228418
 LP_8c0415f4:
-          .DATA.L     _var_8c244ddc
+          .DATA.L     _var_fumiLampModel_8c22841c
 LP_8c0415f8:
-          .DATA.L     _var_8c244de0
+          .DATA.L     _var_fumiLampTexlist_8c228420
 LP_8c0415fc:
-          .DATA.L     _var_8c244de4
+          .DATA.L     _var_fumiTrainModel_8c228424
 LP_8c041600:
-          .DATA.L     _var_8c244de8
+          .DATA.L     _var_fumiTrainTexlist_8c228428
 LP_8c041604:
-          .DATA.L     _var_8c244dec
+          .DATA.L     _var_fumiTrainMotionA_8c22842c
 LP_8c041608:
-          .DATA.L     _var_8c244df0
+          .DATA.L     _var_fumiTrainMotionB_8c228430
 LP_8c04160c:
-          .DATA.L     _var_8c244dc8
+          .DATA.L     _var_assetRequestTable_8c228408
 LP_8c041610:
           .DATA.L     _njSetTexture
 LP_8c041614:
           .DATA.L     _njCnkSimpleDrawMotion
 LP_8c041618:
-          .DATA.L     _FUN_8c041438
+          .DATA.L     _drawFlyByModel_8c029e46
 LP_8c04161c:
           .DATA.L     _RenderQueueDraw_8c0223ea
 LP_8c041620:
@@ -832,7 +825,7 @@ LP_8c041620:
 LP_8c041624:
           .DATA.L     _AsqGetRandomInRangeA_8c012178
 LP_8c041628:
-          .DATA.L     _FUN_8c04145a
+          .DATA.L     _flyByModelTask_8c029e68
 LP_8c04162c:
           .DATA.L     _var_tasks_8c1bb448
 LP_8c041630:
@@ -842,8 +835,8 @@ LP_8c041634:
 LP_8c041638:
           .DATA.L     _njCnkSimpleDrawObject
 LP_8c04163c:
-          .DATA.L     _FUN_8c04151c
-_FUN_8c041640:
+          .DATA.L     _drawDatModel_8c029f2a
+_drawRowModel_8c02a048:
           MOV.L       R14,@-R15
           MOV         #121,R0
           MOV         R4,R14
@@ -879,7 +872,7 @@ LAB_8c041662:
           MOV.W       LP_8c04172c,R4
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c041682:
+_rowModelTask_8c02a08a:
           MOV.L       R14,@-R15
           MOV         #84,R0
           MOV         R5,R14
@@ -921,7 +914,7 @@ LAB_8c0416c8:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0416ce:
+_drawRowMotionModel_8c02a0d6:
           MOV.L       R14,@-R15
           MOV         #121,R0
           MOV         R4,R14
@@ -961,7 +954,7 @@ LAB_8c0416f0:
           MOV.W       LP_8c04172c,R4
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c041718:
+_rowMotionModelTask_8c02a120:
           MOV.L       R14,@-R15
           MOV         #84,R0
           MOV         R5,R14
@@ -990,7 +983,7 @@ LP_8c041744:
 LP_8c041748:
           .DATA.L     _var_busState_8c1bb9d0+H'3BC
 LP_8c04174c:
-          .DATA.L     _FUN_8c041640
+          .DATA.L     _drawRowModel_8c02a048
 LP_8c041750:
           .DATA.L     _RenderQueueDraw_8c0223ea
 LP_8c041754:
@@ -1041,7 +1034,7 @@ LAB_8c0417a0:
 LAB_8c0417a6:
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0417aa:
+_drawRowSimpleModel_8c02a1b2:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c041850,R3
@@ -1074,7 +1067,7 @@ LAB_8c0417c4:
           MOV.L       LP_8c041850,R3
           JMP         @R3
           LDS.L       @R15+,PR
-_FUN_8c0417e8:
+_rowSimpleModelTask_8c02a1f0:
           ADD         #-8,R15
           MOV         R5,R6
           MOV.L       LP_8c041868,R3
@@ -1086,7 +1079,7 @@ _FUN_8c0417e8:
           MOV.L       @(8,R7),R7
           JMP         @R3
           ADD         #8,R15
-_FUN_8c0417fe:
+_drawRowMaterialModel_8c02a206:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -1126,7 +1119,7 @@ LP_8c04183c:
 LP_8c041840:
           .DATA.L     _var_busState_8c1bb9d0+H'3BC
 LP_8c041844:
-          .DATA.L     _FUN_8c0416ce
+          .DATA.L     _drawRowMotionModel_8c02a0d6
 LP_8c041848:
           .DATA.L     _RenderQueueDraw_8c0223ea
 LP_8c04184c:
@@ -1142,14 +1135,14 @@ LP_8c04185c:
 LP_8c041860:
           .DATA.L     _njFogEnable
 LP_8c041864:
-          .DATA.L     _FUN_8c0417aa
+          .DATA.L     _drawRowSimpleModel_8c02a1b2
 LP_8c041868:
           .DATA.L     _RenderQueueDraw2_8c022420
 LP_8c04186c:
           .DATA.L     _njSetConstantAttr
 LP_8c041870:
           .DATA.L     _njSetConstantMaterial
-_FUN_8c041874:
+_rowMaterialModelTask_8c02a27c:
           MOV.L       R14,@-R15
           MOV         #2,R3
           FMOV        FR15,@-R15
@@ -1236,7 +1229,7 @@ LAB_8c0418fa:
           FMOV        @R15+,FR15
           JMP         @R2
           MOV.L       @R15+,R14
-_FUN_8c04191a:
+_resolveObjectGrandchildren_8c02a322:
           MOV.L       @R4,R5
           MOV.L       @(44,R5),R5
           MOV.L       @(44,R5),R5
@@ -1276,27 +1269,50 @@ _FUN_8c04191a:
           MOV.L       @(48,R5),R5
           RTS
           MOV.L       R5,@(R0,R4)
-          .DATA.L     H'8800605C
-          .DATA.L     H'8D06E737
-          .DATA.L     H'8801E63F
-          .DATA.L     H'88028938
-          .DATA.L     H'A0798959
-          .DATA.L     H'53410009
-          .DATA.L     H'52422372
-          .DATA.L     H'53432272
-          .DATA.L     H'52442362
-          .DATA.L     H'53452262
-          .DATA.L     H'52462362
-          .DATA.L     H'53472262
-          .DATA.L     H'52482362
-          .DATA.L     H'53492262
-          .DATA.L     H'524A2372
-          .DATA.L     H'534B2272
-          .DATA.L     H'524C2362
-          .DATA.L     H'534D2262
-          .DATA.L     H'524E2362
-          .DATA.L     H'534F2262
-          .DATA.L     H'2362A057
+_setGrandchildEvalFlags_8c02a370:
+          EXTU.B      R5,R0
+          CMP/EQ      #0,R0
+          MOV         #55,R7
+          BT/S        LAB_8c04197e
+          MOV         #63,R6
+          CMP/EQ      #1,R0
+          BT          LAB_8c0419e8
+          CMP/EQ      #2,R0
+          BT          LAB_8c041a2e
+          BRA         LAB_8c041a70
+          NOP
+LAB_8c04197e:
+          MOV.L       @(4,R4),R3
+          MOV.L       R7,@R3
+          MOV.L       @(8,R4),R2
+          MOV.L       R7,@R2
+          MOV.L       @(12,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(16,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(20,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(24,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(28,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(32,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(36,R4),R3
+          MOV.L       R7,@R3
+          MOV.L       @(40,R4),R2
+          MOV.L       R7,@R2
+          MOV.L       @(44,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(48,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(52,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(56,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(60,R4),R3
+          BRA         LAB_8c041a6a
+          MOV.L       R6,@R3
 LP_8c0419bc:
           .DATA.W     H'00F4
 LP_8c0419be:
@@ -1320,45 +1336,84 @@ LP_8c0419d8:
 LP_8c0419dc:
           .DATA.L     H'3D4CCCCD
 LP_8c0419e0:
-          .DATA.L     _FUN_8c0417fe
+          .DATA.L     _drawRowMaterialModel_8c02a206
 LP_8c0419e4:
           .DATA.L     _RenderQueueDraw_8c0223ea
-          .DATA.L     H'E0405241
-          .DATA.L     H'53422262
-          .DATA.L     H'52432362
-          .DATA.L     H'53442272
-          .DATA.L     H'52452372
-          .DATA.L     H'53462262
-          .DATA.L     H'52472362
-          .DATA.L     H'53482262
-          .DATA.L     H'52492372
-          .DATA.L     H'534A2262
-          .DATA.L     H'524B2362
-          .DATA.L     H'534C2272
-          .DATA.L     H'524D2372
-          .DATA.L     H'534E2262
-          .DATA.L     H'524F2362
-          .DATA.L     H'034E2262
-          .DATA.L     H'A0212372
-          .DATA.L     H'52410009
-          .DATA.L     H'53422262
-          .DATA.L     H'52432362
-          .DATA.L     H'53442262
-          .DATA.L     H'52452362
-          .DATA.L     H'53462272
-          .DATA.L     H'52472372
-          .DATA.L     H'53482272
-          .DATA.L     H'52492362
-          .DATA.L     H'534A2262
-          .DATA.L     H'524B2362
-          .DATA.L     H'534C2262
-          .DATA.L     H'524D2362
-          .DATA.L     H'534E2272
-          .DATA.L     H'524F2372
-          .DATA.L     H'E0402272
-          .DATA.L     H'2362034E
-          .DATA.L     H'0009000B
-_FUN_8c041a74:
+LAB_8c0419e8:
+          MOV.L       @(4,R4),R2
+          MOV         #64,R0
+          MOV.L       R6,@R2
+          MOV.L       @(8,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(12,R4),R2
+          MOV.L       R7,@R2
+          MOV.L       @(16,R4),R3
+          MOV.L       R7,@R3
+          MOV.L       @(20,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(24,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(28,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(32,R4),R3
+          MOV.L       R7,@R3
+          MOV.L       @(36,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(40,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(44,R4),R2
+          MOV.L       R7,@R2
+          MOV.L       @(48,R4),R3
+          MOV.L       R7,@R3
+          MOV.L       @(52,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(56,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(60,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(R0,R4),R3
+          MOV.L       R7,@R3
+          BRA         LAB_8c041a70
+          NOP
+LAB_8c041a2e:
+          MOV.L       @(4,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(8,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(12,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(16,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(20,R4),R2
+          MOV.L       R7,@R2
+          MOV.L       @(24,R4),R3
+          MOV.L       R7,@R3
+          MOV.L       @(28,R4),R2
+          MOV.L       R7,@R2
+          MOV.L       @(32,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(36,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(40,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(44,R4),R2
+          MOV.L       R6,@R2
+          MOV.L       @(48,R4),R3
+          MOV.L       R6,@R3
+          MOV.L       @(52,R4),R2
+          MOV.L       R7,@R2
+          MOV.L       @(56,R4),R3
+          MOV.L       R7,@R3
+          MOV.L       @(60,R4),R2
+          MOV.L       R7,@R2
+LAB_8c041a6a:
+          MOV         #64,R0
+          MOV.L       @(R0,R4),R3
+          MOV.L       R6,@R3
+LAB_8c041a70:
+          RTS
+          NOP
+_drawFumiCrossing_8c02a47c:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -1426,7 +1481,7 @@ LAB_8c041ae6:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c041af0:
+_fumiCrossingTask_8c02a4f8:
           MOV.L       R14,@-R15
           MOV         #84,R0
           MOV         R5,R14
@@ -1542,7 +1597,7 @@ LAB_8c041bb8:
 LAB_8c041bc4:
           RTS
           MOV.L       @R15+,R14
-_FUN_8c041bc8:
+_setSimpleLightCallback_8c02a5d0:
           MOV.L       R14,@-R15
           TST         R4,R4
           STS.L       PR,@-R15
@@ -1576,7 +1631,7 @@ LAB_8c041bda:
           FMOV        @R14,FR4
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c041c06:
+_execRowTaskGroupTask_8c02a60e:
           MOV.L       LP_8c041c94,R2
           STS.L       PR,@-R15
           MOV.L       @R2,R3
@@ -1604,23 +1659,23 @@ LAB_8c041c2c:
 LP_8c041c34:
           .DATA.L     _njSetTexture
 LP_8c041c38:
-          .DATA.L     _var_8c244dd0
+          .DATA.L     _var_fumiTexlist_8c228410
 LP_8c041c3c:
           .DATA.L     _njCnkSimpleDrawMotion
 LP_8c041c40:
-          .DATA.L     _var_8c244dcc
+          .DATA.L     _var_fumiGateModel_8c22840c
 LP_8c041c44:
-          .DATA.L     _var_8c244dd4
+          .DATA.L     _var_fumiCloseMotion_8c228414
 LP_8c041c48:
-          .DATA.L     _var_8c244dd8
+          .DATA.L     _var_fumiOpenMotion_8c228418
 LP_8c041c4c:
-          .DATA.L     _var_8c244de0
+          .DATA.L     _var_fumiLampTexlist_8c228420
 LP_8c041c50:
-          .DATA.L     _var_8c244ddc
+          .DATA.L     _var_fumiLampModel_8c22841c
 LP_8c041c54:
           .DATA.L     _njCnkSimpleDrawObject
 LP_8c041c58:
-          .DATA.L     _var_8c244de8
+          .DATA.L     _var_fumiTrainTexlist_8c228428
 LP_8c041c5c:
           .DATA.L     H'FF000000
 LP_8c041c60:
@@ -1630,7 +1685,7 @@ LP_8c041c64:
 LP_8c041c68:
           .DATA.L     H'4F800000
 LP_8c041c6c:
-          .DATA.L     _FUN_8c041a74
+          .DATA.L     _drawFumiCrossing_8c02a47c
 LP_8c041c70:
           .DATA.L     _RenderQueueDraw_8c0223ea
 LP_8c041c74:
@@ -1652,12 +1707,12 @@ LP_8c041c90:
 LP_8c041c94:
           .DATA.L     _var_runState_8c2285c4
 LP_8c041c98:
-          .DATA.L     _FUN_8c041bc8
+          .DATA.L     _setSimpleLightCallback_8c02a5d0
 LP_8c041c9c:
           .DATA.L     _var_tasks_8c1bb448
 LP_8c041ca0:
           .DATA.L     _TaskRunGroup_8c014b42
-_FUN_8c041ca4:
+_SceneObjectsInstall_8c02a6ac:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1765,7 +1820,7 @@ LAB_8c041d50:
           ADD         R13,R10
           MOV.L       @R10,R5
           MOV.L       @(4,R10),R6
-          BSR         _FUN_8c041534
+          BSR         _initDatBlob_8c029f42
           MOV.L       @(8,R10),R4
           MOV.L       @(8,R10),R3
           MOV         #72,R0
@@ -1998,37 +2053,37 @@ LAB_8c041f08:
           BRA         LAB_8c041f76
           NOP
 LP_8c041f2c:
-          .DATA.L     _var_8c244dc8
+          .DATA.L     _var_assetRequestTable_8c228408
 LP_8c041f30:
-          .DATA.L     _var_8c244c08
+          .DATA.L     _var_assetRequestSlots_8c228288
 LP_8c041f34:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c041f38:
           .DATA.L     _var_tasks_8c1bb448
 LP_8c041f3c:
-          .DATA.L     _FUN_8c041486
+          .DATA.L     _rowFlyByTask_8c029e94
 LP_8c041f40:
           .DATA.L     H'4F800000
 LP_8c041f44:
-          .DATA.L     _FUN_8c0415be
+          .DATA.L     _rowDatTask_8c029fcc
 LP_8c041f48:
-          .DATA.L     _FUN_8c041682
+          .DATA.L     _rowModelTask_8c02a08a
 LP_8c041f4c:
-          .DATA.L     _FUN_8c041718
+          .DATA.L     _rowMotionModelTask_8c02a120
 LP_8c041f50:
-          .DATA.L     _FUN_8c0417e8
+          .DATA.L     _rowSimpleModelTask_8c02a1f0
 LP_8c041f54:
-          .DATA.L     _FUN_8c041874
+          .DATA.L     _rowMaterialModelTask_8c02a27c
 LP_8c041f58:
           .DATA.L     __quick_evn_mvn
 LP_8c041f5c:
-          .DATA.L     _FUN_8c041af0
+          .DATA.L     _fumiCrossingTask_8c02a4f8
 LP_8c041f60:
-          .DATA.L     _var_8c244dd4
+          .DATA.L     _var_fumiCloseMotion_8c228414
 LP_8c041f64:
           .DATA.L     _AsqGetRandomInRangeA_8c012178
 LP_8c041f68:
-          .DATA.L     _var_8c244dec
+          .DATA.L     _var_fumiTrainMotionA_8c22842c
 LAB_8c041f6c:
           MOV.L       LP_8c041fdc,R1
           MOV         #72,R0
@@ -2056,7 +2111,7 @@ LAB_8c041f8e:
           FMOV        FR3,@(R0,R3)
           MOV.L       @R2,R3
           MOV.L       R3,@R1
-          BSR         _FUN_8c04191a
+          BSR         _resolveObjectGrandchildren_8c02a322
           MOV         R1,R4
 LAB_8c041fa0:
           ADD         #1,R8
@@ -2093,15 +2148,15 @@ LAB_8c041fc2:
           MOV.L       @R15+,R14
           .DATA.W     H'0000
 LP_8c041fdc:
-          .DATA.L     _var_8c244df0
+          .DATA.L     _var_fumiTrainMotionB_8c228430
 LP_8c041fe0:
           .DATA.L     H'4F800000
 LP_8c041fe4:
-          .DATA.L     _var_8c244ddc
+          .DATA.L     _var_fumiLampModel_8c22841c
 LP_8c041fe8:
-          .DATA.L     _var_8c244df4
+          .DATA.L     _var_fumiLampNodes_8c228434
 LP_8c041fec:
-          .DATA.L     _FUN_8c041c06
+          .DATA.L     _execRowTaskGroupTask_8c02a60e
 LP_8c041ff0:
           .DATA.L     _var_tasks_8c1ba5e8
           .SECTION    C, DATA, ALIGN=4
@@ -2155,30 +2210,30 @@ _const_8c0567a4:
           .DATA.L     H'6D6A6E2E
           .DATA.L     H'00000000
           .SECTION    B, DATA, ALIGN=4
-_var_8c244c08:
+_var_assetRequestSlots_8c228288:
           .RES.B      448
-_var_8c244dc8:
+_var_assetRequestTable_8c228408:
           .RES.B      4
-_var_8c244dcc:
+_var_fumiGateModel_8c22840c:
           .RES.B      4
-_var_8c244dd0:
+_var_fumiTexlist_8c228410:
           .RES.B      4
-_var_8c244dd4:
+_var_fumiCloseMotion_8c228414:
           .RES.B      4
-_var_8c244dd8:
+_var_fumiOpenMotion_8c228418:
           .RES.B      4
-_var_8c244ddc:
+_var_fumiLampModel_8c22841c:
           .RES.B      4
-_var_8c244de0:
+_var_fumiLampTexlist_8c228420:
           .RES.B      4
-_var_8c244de4:
+_var_fumiTrainModel_8c228424:
           .RES.B      4
-_var_8c244de8:
+_var_fumiTrainTexlist_8c228428:
           .RES.B      4
-_var_8c244dec:
+_var_fumiTrainMotionA_8c22842c:
           .RES.B      4
-_var_8c244df0:
+_var_fumiTrainMotionB_8c228430:
           .RES.B      4
-_var_8c244df4:
+_var_fumiLampNodes_8c228434:
           .RES.B      68
           .END

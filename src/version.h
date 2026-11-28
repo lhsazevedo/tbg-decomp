@@ -241,4 +241,10 @@
 #define NAOMI_CHANGE_DEMO_BUS_CAMERA NAOMI_DEFAULT
 #endif
 
+/* scene_objects: type-2/3 rows (and their request slots) carry a fifth flag
+   byte, the phase their task starts in (DC: 0). */
+#ifndef NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+#define NAOMI_CHANGE_SCENE_OBJECT_START_PHASE NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

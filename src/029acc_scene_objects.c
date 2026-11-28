@@ -13,6 +13,7 @@
 #include "024b4c_bus_camera.h"
 #include "1ba1c8_globals.h"
 #include "includes.h"
+#include "version.h"
 
 /* ====================
  * Type Declarations
@@ -37,6 +38,9 @@ typedef struct {
     Sint8 taskFlag;
     Uint8 fogEnable;
     Uint8 control3DEnable;
+#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+    Sint8 startPhase;
+#endif
 } SceneObjectFlags;
 
 /* The data of a {type, data} table row. */
@@ -67,6 +71,9 @@ typedef struct {
     Sint8 taskFlag_0x15;            /* type 3: loop the motion; type 4: fog enable */
     Uint8 fogEnable_0x16;            /* types 2/3 */
     Uint8 control3DEnable_0x17;      /* types 2/3 */
+#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+    Sint8 startPhase_0x18;          /* types 2/3 */
+#endif
 } AssetRequestSlot;
 
 /* A type-1 row's DAT file: a header, then one child-visibility bitmask per
@@ -170,6 +177,9 @@ void SceneObjectsStartAssetRequests_8c029ad4(int *table)
                     slot->taskFlag_0x15 = row->ext_0x0c.flags.taskFlag;
                     slot->fogEnable_0x16 = row->ext_0x0c.flags.fogEnable;
                     slot->control3DEnable_0x17 = row->ext_0x0c.flags.control3DEnable;
+#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+                    slot->startPhase_0x18 = row->ext_0x0c.flags.startPhase;
+#endif
                     break;
                 case 3:
                     row = *(SceneObjectRow **)(table + 1);
@@ -180,6 +190,9 @@ void SceneObjectsStartAssetRequests_8c029ad4(int *table)
                     slot->taskFlag_0x15 = row->ext_0x0c.motion.flags.taskFlag;
                     slot->fogEnable_0x16 = row->ext_0x0c.motion.flags.fogEnable;
                     slot->control3DEnable_0x17 = row->ext_0x0c.motion.flags.control3DEnable;
+#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+                    slot->startPhase_0x18 = row->ext_0x0c.motion.flags.startPhase;
+#endif
                     break;
                 case 4:
                     row = *(SceneObjectRow **)(table + 1);
@@ -661,6 +674,10 @@ void SceneObjectsInstall_8c02a6ac(void)
 
     for (entry = var_assetRequestTable_8c228408, rowIndex = 0; *entry != -1; entry += 2, rowIndex++) {
         switch (*entry) {
+#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+        default: /* a guess; shapes the scratch registers */
+            break;
+#endif
         case 0:
             TaskInstall_8c014ae8(var_tasks_8c1bb448, &rowFlyByTask_8c029e94, &task, (void **)&state, sizeof(RowTaskState));
             state->dat_0x48 = var_assetRequestSlots_8c228288[rowIndex].dat_0x08;
@@ -674,7 +691,11 @@ void SceneObjectsInstall_8c02a6ac(void)
             break;
         case 2:
             TaskInstall_8c014ae8(var_tasks_8c1bb448, &rowModelTask_8c02a08a, &task, (void **)&state, sizeof(RowTaskState));
+#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+            state->phase_0x54 = var_assetRequestSlots_8c228288[rowIndex].startPhase_0x18;
+#else
             state->phase_0x54 = 0;
+#endif
             state->texlist_0x40 = var_assetRequestSlots_8c228288[rowIndex].pvm_0x00;
             state->model_0x44 = var_assetRequestSlots_8c228288[rowIndex].nj_0x04;
             task->field_0x08 = (int)var_assetRequestSlots_8c228288[rowIndex].sceneGate_0x14 << 0x18;
@@ -684,7 +705,11 @@ void SceneObjectsInstall_8c02a6ac(void)
             break;
         case 3:
             TaskInstall_8c014ae8(var_tasks_8c1bb448, &rowMotionModelTask_8c02a120, &task, (void **)&state, sizeof(RowTaskState));
+#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+            state->phase_0x54 = var_assetRequestSlots_8c228288[rowIndex].startPhase_0x18;
+#else
             state->phase_0x54 = 0;
+#endif
             state->texlist_0x40 = var_assetRequestSlots_8c228288[rowIndex].pvm_0x00;
             state->model_0x44 = var_assetRequestSlots_8c228288[rowIndex].nj_0x04;
             state->dat_0x48 = var_assetRequestSlots_8c228288[rowIndex].dat_0x08;

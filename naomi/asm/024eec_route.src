@@ -42,8 +42,8 @@
           .IMPORT     _RenderDrawFrameMainOnly_8c022910
           .IMPORT     _BusInitStart_8c023610
           .IMPORT     _CinematicStartTour_8c025af4
-          .IMPORT     _FUN_8c0410b8
-          .IMPORT     _FUN_8c041ca4
+          .IMPORT     _SceneObjectsClearAssetRequestTable_8c029acc
+          .IMPORT     _SceneObjectsInstall_8c02a6ac
           .IMPORT     _FUN_8c043cba
           .IMPORT     _FUN_8c044042
           .IMPORT     _FUN_8c0452bc
@@ -1234,7 +1234,7 @@
           .EXPORT     _var_8c1a7588
           .EXPORT     _var_8c1a758c
           .EXPORT     _var_commonDir_8c18ad6c
-          .EXPORT     _var_8c1a75ec
+          .EXPORT     _var_commonDirCopy_8c18ad8c
           .EXPORT     _var_8c1a760c
           .EXPORT     _var_8c1a7610
           .EXPORT     _var_8c1a7624
@@ -1958,7 +1958,7 @@ LP_8c025420:
 LP_8c025424:
           .DATA.L     _TileDrawInstall_8c0222dc
 LP_8c025428:
-          .DATA.L     _FUN_8c041ca4
+          .DATA.L     _SceneObjectsInstall_8c02a6ac
 LP_8c02542c:
           .DATA.L     _FUN_8c043cba
 LP_8c025430:
@@ -2437,7 +2437,7 @@ LP_8c0257b8:
 LP_8c0257bc:
           .DATA.L     _TileStreamClearSlots_8c02171c
 LP_8c0257c0:
-          .DATA.L     _FUN_8c0410b8
+          .DATA.L     _SceneObjectsClearAssetRequestTable_8c029acc
 LP_8c0257c4:
           .DATA.L     _MessageBoxClearAssets_8c02aa28
 LP_8c0257c8:
@@ -12846,7 +12846,7 @@ _var_pvrDir_8c18ad4c:
           .RES.B      32
 _var_commonDir_8c18ad6c:
           .RES.B      32
-_var_8c1a75ec:
+_var_commonDirCopy_8c18ad8c:
           .RES.B      32
 _var_8c1a760c:
           .RES.B      4

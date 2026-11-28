@@ -10,6 +10,42 @@ return [
     ],
     'groups' => [
         [
+            // The slots grow a start-phase byte (NAOMI_CHANGE_SCENE_OBJECT_START_PHASE),
+            // so the tests of the three functions that index or fill them have
+            // NAOMI counterparts.
+            "tests" => [
+                "../tests/029acc_scene_objects/8c029acc_SceneObjectsClearAssetRequestTable.php",
+                "tests/029acc_scene_objects/8c029ad4_SceneObjectsStartAssetRequests.php",
+                "tests/029acc_scene_objects/8c029cfe_SceneObjectsFreeAssetRequests.php",
+                "../tests/029acc_scene_objects/8c029e46_drawFlyByModel.php",
+                "../tests/029acc_scene_objects/8c029e68_flyByModelTask.php",
+                "../tests/029acc_scene_objects/8c029e94_rowFlyByTask.php",
+                "../tests/029acc_scene_objects/8c029f2a_drawDatModel.php",
+                "../tests/029acc_scene_objects/8c029f42_initDatBlob.php",
+                "../tests/029acc_scene_objects/8c029f54_advanceDatBlob.php",
+                "../tests/029acc_scene_objects/8c029fcc_rowDatTask.php",
+                "../tests/029acc_scene_objects/8c02a048_drawRowModel.php",
+                "../tests/029acc_scene_objects/8c02a08a_rowModelTask.php",
+                "../tests/029acc_scene_objects/8c02a0d6_drawRowMotionModel.php",
+                "../tests/029acc_scene_objects/8c02a120_rowMotionModelTask.php",
+                "../tests/029acc_scene_objects/8c02a1b2_drawRowSimpleModel.php",
+                "../tests/029acc_scene_objects/8c02a1f0_rowSimpleModelTask.php",
+                "../tests/029acc_scene_objects/8c02a206_drawRowMaterialModel.php",
+                "../tests/029acc_scene_objects/8c02a27c_rowMaterialModelTask.php",
+                "../tests/029acc_scene_objects/8c02a322_resolveObjectGrandchildren.php",
+                "../tests/029acc_scene_objects/8c02a370_setGrandchildEvalFlags.php",
+                "../tests/029acc_scene_objects/8c02a47c_drawFumiCrossing.php",
+                "../tests/029acc_scene_objects/8c02a4f8_fumiCrossingTask.php",
+                "../tests/029acc_scene_objects/8c02a5d0_setSimpleLightCallback.php",
+                "../tests/029acc_scene_objects/8c02a60e_execRowTaskGroupTask.php",
+                "tests/029acc_scene_objects/8c02a6ac_SceneObjectsInstall.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0410b8_scene_objects.obj",
+                "../build/output_test_naomi/src/029acc_scene_objects.obj",
+            ]
+        ],
+        [
             // The DC test's boarding path still holds; NAOMI's covers
             // NAOMI_CHANGE_ARCADE_BUS_CONTROLS and NAOMI_CHANGE_DEMO_BUS_CAMERA.
             "tests" => [

@@ -30,7 +30,7 @@
           .IMPORT     _FUN_8c0365e4
           .IMPORT     _FUN_8c0366f4
           .IMPORT     _RenderQueueReset_8c02239c
-          .IMPORT     _FUN_8c0410c0
+          .IMPORT     _SceneObjectsStartAssetRequests_8c029ad4
           .IMPORT     _FUN_8c0443a4
           .IMPORT     _FUN_8c0499c4
           .IMPORT     _njSetBackColor
@@ -115,7 +115,7 @@
           .IMPORT     _var_8c1a7588
           .IMPORT     _var_8c1a758c
           .IMPORT     _var_commonDir_8c18ad6c
-          .IMPORT     _var_8c1a75ec
+          .IMPORT     _var_commonDirCopy_8c18ad8c
           .IMPORT     _var_8c1a760c
           .IMPORT     _var_8c1a7610
           .IMPORT     _var_8c1a7624
@@ -1847,7 +1847,7 @@ LAB_8c026296:
 LP_8c0262a0:
           .DATA.L     _init_8c061da4
 LP_8c0262a4:
-          .DATA.L     _FUN_8c0410c0
+          .DATA.L     _SceneObjectsStartAssetRequests_8c029ad4
 LP_8c0262a8:
           .DATA.L     _var_currentTileRegionList_8c226534
 LP_8c0262ac:
@@ -1901,7 +1901,7 @@ LP_8c026308:
 LP_8c02630c:
           .DATA.L     _const_8c04f0ac
 LP_8c026310:
-          .DATA.L     _var_8c1a75ec
+          .DATA.L     _var_commonDirCopy_8c18ad8c
 LP_8c026314:
           .DATA.L     _AsqRequestNj_8c011492
 LP_8c026318:
