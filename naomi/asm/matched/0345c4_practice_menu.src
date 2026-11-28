@@ -8,15 +8,15 @@
           .IMPORT     _CourseMenuDrawDateAndExp_8c016ee6
           .IMPORT     _CourseMenuInstallDialog_8c0170c6
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
-          .IMPORT     _FUN_8c021e02
+          .IMPORT     _SndStopBgm_8c010d8a
           .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _GameSoftResetTask_8c012f44
-          .IMPORT     _FUN_8c02533c
-          .IMPORT     _FUN_8c0301b6
+          .IMPORT     _GameStartCourse_8c013310
+          .IMPORT     _CourseMenuApplyUnlocks_8c0173e6
           .IMPORT     _CourseMenuReturn_8c017ef2
           .IMPORT     _EndingStart_8c01f954
           .IMPORT     _njSetBackColor
-          .IMPORT     _FUN_8c07852e
+          .IMPORT     _njUserClipping
           .IMPORT     _MessageBoxDrawText_8c02af1c
           .IMPORT     _MessageBoxOpenTextbox_8c02ae3e
           .IMPORT     _MessageBoxSetText_8c02aefc
@@ -35,58 +35,57 @@
           .IMPORT     __divls
           .IMPORT     __modls
           .IMPORT     _init_adxPlaying_8c03bd80
-          .IMPORT     _init_8c062134
-          .IMPORT     _init_8c062144
+          .IMPORT     _init_practice01ResourceGroup_8c044274
+          .IMPORT     _init_practice02ResourceGroup_8c044284
           .IMPORT     _init_instructorDialogs_8c044c08
           .IMPORT     _njGarbageTexture
           .IMPORT     _sdMidiPlay
           .IMPORT     _var_tex_8c157af8
-          .IMPORT     _var_8c1d6adc
-          .IMPORT     _var_8c1d6be4
+          .IMPORT     _var_progress_8c1ba1cc
+          .IMPORT     _var_peripherals_8c1ba35c
           .IMPORT     _var_tasks_8c1ba3c8
-          .IMPORT     _var_8c1d8168
-          .IMPORT     _var_8c1d816c
-          .IMPORT     _var_8c1d8170
-          .IMPORT     _var_8c1d90b4
-          .IMPORT     _var_8c1d90c0
+          .IMPORT     _var_worstPenaltyMsgSet_8c1bb8ec
+          .IMPORT     _var_worstPenaltyDelta_8c1bb8f0
+          .IMPORT     _var_penaltyCount_8c1bb8f4
+          .IMPORT     _var_menuState_8c1bc7a8
           .IMPORT     _var_currentSysResGroupInfo_8c225fb0
           .IMPORT     _var_instructorDialogActive_8c225fb4
           .IMPORT     _var_menuTextboxCharLimit_8c225fb8
-          .IMPORT     _var_8c244f94
+          .IMPORT     _var_runState_8c2285c4
           .IMPORT     _var_award_8c1bb8f8
           .IMPORT     _var_gameMode_8c1bb8fc
           .IMPORT     _var_isFading_8c226568
-          .IMPORT     _var_menuState_8c1bc7a8
           .IMPORT     _var_midiHandles_8c0fcd28
           .IMPORT     _var_playMode_8c1bb8d0
-          .IMPORT     _var_progress_8c1ba1cc
           .IMPORT     _var_runReportPending_8c1bb8b8
           .IMPORT     _var_runSucceeded_8c1bb8dc
           .IMPORT     _var_runWasPractice_8c1bb8bc
-          .EXPORT     _FUN_8c0345c4
-          .EXPORT     _FUN_8c0348be
-          .EXPORT     _FUN_8c034984
-          .EXPORT     _FUN_8c034c68
-          .EXPORT     _FUN_8c034cda
-          .EXPORT     _FUN_8c034e20
-          .EXPORT     _FUN_8c034f10
-          .EXPORT     _FUN_8c034f3a
-          .EXPORT     _FUN_8c035564
+          .EXPORT     _PracticeMenuReturn_8c01f21c
           .EXPORT     _PracticeMenuEnter_8c01f114
-          .EXPORT     _const_8c054f9c
-          .EXPORT     _const_8c054fb4
-          .EXPORT     _const_8c054fb8
-          .EXPORT     _init_8c063104
-          .EXPORT     _init_8c063110
-          .EXPORT     _init_8c06313c
-          .EXPORT     _init_8c063148
-          .EXPORT     _init_8c063158
-          .EXPORT     _var_8c242d74
-          .EXPORT     _var_8c242d78
-          .EXPORT     _var_8c242d7c
-          .EXPORT     _var_8c242d94
+          .EXPORT     _var_practiceLesson_8c22640c
+          .EXPORT     _var_practiceRules_8c226410
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _lessonDescriptionTask_8c01e27c
+          .EXPORT     _enterDescription_8c01e576
+          .EXPORT     _lessonGuideTask_8c01e63c
+          .EXPORT     _enterGuide_8c01e920
+          .EXPORT     _buildDialogQueue_8c01e992
+          .EXPORT     _drawDigits_8c01ead8
+          .EXPORT     _scrollTowardSelection_8c01ebc8
+          .EXPORT     _lessonMenuTask_8c01ebf2
+          .EXPORT     _const_confirmStartMsg_8c03896c
+          .EXPORT     _const_emptyMsg_8c038984
+          .EXPORT     _const_confirmQuitMsg_8c038988
+          .EXPORT     _init_lessonPageStarts_8c0451b4
+          .EXPORT     _init_practiceRules_8c0451c0
+          .EXPORT     _init_lessonGuideRows_8c0451ec
+          .EXPORT     _init_guideClipRect_8c0451f8
+          .EXPORT     _init_penaltyMsgSetInstr_8c045208
+          .EXPORT     _var_lessonDialogQueue_8c226414
+          .EXPORT     _var_lessonAttempts_8c22642c
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c0345c4:
+_lessonDescriptionTask_8c01e27c:
           MOV.L       R14,@-R15
           MOVA        LP_8c0346bc,R0
           MOV.L       R13,@-R15
@@ -237,7 +236,7 @@ LP_8c0346d0:
 LP_8c0346d4:
           .DATA.L     H'C0900000
 LP_8c0346d8:
-          .DATA.L     _var_8c242d74
+          .DATA.L     _var_practiceLesson_8c22640c
 LP_8c0346dc:
           .DATA.L     _var_isFading_8c226568
 LP_8c0346e0:
@@ -245,13 +244,13 @@ LP_8c0346e0:
 LP_8c0346e4:
           .DATA.L     _AsqFreeQueues_8c011f7e
 LP_8c0346e8:
-          .DATA.L     _init_8c063104
+          .DATA.L     _init_lessonPageStarts_8c0451b4
 LP_8c0346ec:
           .DATA.L     _SndPlayAdx_8c010cd6
 LP_8c0346f0:
           .DATA.L     _RenderStartFadeIn_8c022a9c
 LP_8c0346f4:
-          .DATA.L     _var_8c1d6be4
+          .DATA.L     _var_peripherals_8c1ba35c+H'10
 LAB_8c0346f8:
           MOV.L       LP_8c034908,R4
           MOV         #3,R3
@@ -464,7 +463,7 @@ LAB_8c03485e:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c034c68
+          BRA         _enterGuide_8c01e920
           MOV.L       @R15+,R14
 LAB_8c034882:
           MOVA        LP_8c034924,R0
@@ -498,7 +497,7 @@ LAB_8c0348a6:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0348be:
+_enterDescription_8c01e576:
           STS.L       PR,@-R15
           MOV.L       LP_8c034958,R3
           MOV.L       LP_8c034954,R5
@@ -537,7 +536,7 @@ _FUN_8c0348be:
           RTS
           NOP
 LP_8c034908:
-          .DATA.L     _const_8c054f9c
+          .DATA.L     _const_confirmStartMsg_8c03896c
 LP_8c03490c:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c034910:
@@ -563,31 +562,31 @@ LP_8c034934:
 LP_8c034938:
           .DATA.L     _ReplayMenuFreeSessionAssets_8c016182
 LP_8c03493c:
-          .DATA.L     _var_8c1d816c
+          .DATA.L     _var_worstPenaltyDelta_8c1bb8f0
 LP_8c034940:
-          .DATA.L     _var_8c1d8168
+          .DATA.L     _var_worstPenaltyMsgSet_8c1bb8ec
 LP_8c034944:
-          .DATA.L     _var_8c1d8170
+          .DATA.L     _var_penaltyCount_8c1bb8f4
 LP_8c034948:
-          .DATA.L     _init_8c063110
+          .DATA.L     _init_practiceRules_8c0451c0
 LP_8c03494c:
-          .DATA.L     _var_8c242d78
+          .DATA.L     _var_practiceRules_8c226410
 LP_8c034950:
-          .DATA.L     _FUN_8c02533c
+          .DATA.L     _GameStartCourse_8c013310
 LP_8c034954:
-          .DATA.L     _FUN_8c0345c4
+          .DATA.L     _lessonDescriptionTask_8c01e27c
 LP_8c034958:
           .DATA.L     _TaskReinstall_8c014b3e
 LP_8c03495c:
-          .DATA.L     _var_8c1d90c0
+          .DATA.L     _var_menuState_8c1bc7a8+H'18
 LP_8c034960:
           .DATA.L     _AsqInitQueues_8c011f36
 LP_8c034964:
           .DATA.L     _AsqResetQueues_8c011f6c
 LP_8c034968:
-          .DATA.L     _init_8c062144
+          .DATA.L     _init_practice02ResourceGroup_8c044284
 LP_8c03496c:
-          .DATA.L     _var_8c1d90b4
+          .DATA.L     _var_menuState_8c1bc7a8+H'C
 LP_8c034970:
           .DATA.L     _CourseMenuRequestSysResgrp_8c018568
 LP_8c034974:
@@ -598,7 +597,7 @@ LP_8c03497c:
           .DATA.L     _AsqNop_8c011120
 LP_8c034980:
           .DATA.L     _AsqProcessQueues_8c011fe0
-_FUN_8c034984:
+_lessonGuideTask_8c01e63c:
           MOV.L       R14,@-R15
           MOV         #2,R6
           MOV.L       R13,@-R15
@@ -771,7 +770,7 @@ LAB_8c034aac:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c0348be
+          BRA         _enterDescription_8c01e576
           MOV.L       @R15+,R14
 LAB_8c034abe:
           MOV.L       @R10,R2
@@ -790,7 +789,7 @@ LAB_8c034abe:
           MOV.L       @R15+,R14
           .DATA.W     H'0000
 LP_8c034adc:
-          .DATA.L     _var_8c242d74
+          .DATA.L     _var_practiceLesson_8c22640c
 LP_8c034ae0:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c034ae4:
@@ -800,7 +799,7 @@ LP_8c034ae8:
 LP_8c034aec:
           .DATA.L     _sdMidiPlay
 LP_8c034af0:
-          .DATA.L     _var_8c1d6be4
+          .DATA.L     _var_peripherals_8c1ba35c+H'10
 LP_8c034af4:
           .DATA.L     _RouteGetLatch_8c01432a
 LP_8c034af8:
@@ -812,7 +811,7 @@ LP_8c034b00:
 LP_8c034b04:
           .DATA.L     _SndStartAdxFadeOut_8c010bae
 LP_8c034b08:
-          .DATA.L     _init_8c06313c
+          .DATA.L     _init_lessonGuideRows_8c0451ec
 LP_8c034b0c:
           .DATA.L     _RenderStartFadeOut_8c022b60
 LP_8c034b10:
@@ -974,9 +973,9 @@ LP_8c034c30:
 LP_8c034c34:
           .DATA.L     _SpriteDraw_8c014f54
 LP_8c034c38:
-          .DATA.L     _init_8c063148
+          .DATA.L     _init_guideClipRect_8c0451f8
 LP_8c034c3c:
-          .DATA.L     _FUN_8c07852e
+          .DATA.L     _njUserClipping
 LP_8c034c40:
           .DATA.L     H'41C00000
 LP_8c034c44:
@@ -986,7 +985,7 @@ LP_8c034c48:
 LP_8c034c4c:
           .DATA.L     H'C0900000
 LP_8c034c50:
-          .DATA.L     _init_8c06313c
+          .DATA.L     _init_lessonGuideRows_8c0451ec
 LP_8c034c54:
           .DATA.L     _MessageBoxDrawText_8c02af1c
 LP_8c034c58:
@@ -997,7 +996,7 @@ LP_8c034c60:
           .DATA.L     H'C0E00000
 LP_8c034c64:
           .DATA.L     H'C1000000
-_FUN_8c034c68:
+_enterGuide_8c01e920:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_8c034e94,R3
@@ -1057,7 +1056,7 @@ LAB_8c034cd4:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c034cda:
+_buildDialogQueue_8c01e992:
           MOV.L       R14,@-R15
           MOV         #0,R5
           MOV.L       R13,@-R15
@@ -1240,7 +1239,7 @@ LAB_8c034e0c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c034e20:
+_drawDigits_8c01ead8:
           MOV.L       R14,@-R15
           MOVA        LP_8c034ef4,R0
           MOV.L       R13,@-R15
@@ -1299,13 +1298,13 @@ LAB_8c034e50:
           RTS
           MOV.L       @R15+,R14
 LP_8c034e90:
-          .DATA.L     _FUN_8c034984
+          .DATA.L     _lessonGuideTask_8c01e63c
 LP_8c034e94:
           .DATA.L     _TaskReinstall_8c014b3e
 LP_8c034e98:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c034e9c:
-          .DATA.L     _const_8c054fb4
+          .DATA.L     _const_emptyMsg_8c038984
 LP_8c034ea0:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c034ea4:
@@ -1313,7 +1312,7 @@ LP_8c034ea4:
 LP_8c034ea8:
           .DATA.L     _AsqResetQueues_8c011f6c
 LP_8c034eac:
-          .DATA.L     _init_8c062134
+          .DATA.L     _init_practice01ResourceGroup_8c044274
 LP_8c034eb0:
           .DATA.L     _CourseMenuRequestSysResgrp_8c018568
 LP_8c034eb4:
@@ -1337,17 +1336,17 @@ LP_8c034ed4:
 LP_8c034ed8:
           .DATA.L     _var_progress_8c1ba1cc
 LP_8c034edc:
-          .DATA.L     _var_8c1d8170
+          .DATA.L     _var_penaltyCount_8c1bb8f4
 LP_8c034ee0:
-          .DATA.L     _init_8c063158
+          .DATA.L     _init_penaltyMsgSetInstr_8c045208
 LP_8c034ee4:
-          .DATA.L     _var_8c1d8168
+          .DATA.L     _var_worstPenaltyMsgSet_8c1bb8ec
 LP_8c034ee8:
           .DATA.L     _var_runSucceeded_8c1bb8dc
 LP_8c034eec:
           .DATA.L     _var_award_8c1bb8f8
 LP_8c034ef0:
-          .DATA.L     _var_8c242d7c
+          .DATA.L     _var_lessonDialogQueue_8c226414
 LP_8c034ef4:
           .DATA.L     H'40C00000
 LP_8c034ef8:
@@ -1362,7 +1361,7 @@ LP_8c034f08:
           .DATA.L     __modls
 LP_8c034f0c:
           .DATA.L     __divls
-_FUN_8c034f10:
+_scrollTowardSelection_8c01ebc8:
           MOV.L       LP_8c035124,R4
           MOV         #68,R0
           MOV.L       @(56,R4),R5
@@ -1386,7 +1385,7 @@ LAB_8c034f30:
 LAB_8c034f36:
           RTS
           NOP
-_FUN_8c034f3a:
+_lessonMenuTask_8c01ebf2:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1609,7 +1608,7 @@ LAB_8c0350cc:
           JSR         @R9
           MOV.L       @R11,R4
 LAB_8c0350d4:
-          BSR         _FUN_8c034f10
+          BSR         _scrollTowardSelection_8c01ebc8
           NOP
           BRA         LAB_8c0352e6
           NOP
@@ -1669,29 +1668,29 @@ LP_8c03513c:
 LP_8c035140:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c035144:
-          .DATA.L     _var_8c1d6be4
+          .DATA.L     _var_peripherals_8c1ba35c+H'10
 LP_8c035148:
           .DATA.L     _RouteGetLatch_8c01432a
 LP_8c03514c:
           .DATA.L     _AsqFreeQueues_8c011f7e
 LP_8c035150:
-          .DATA.L     _FUN_8c021e02
+          .DATA.L     _SndStopBgm_8c010d8a
 LP_8c035154:
           .DATA.L     _SndPlayAdx_8c010cd6
 LP_8c035158:
           .DATA.L     _RenderStartFadeIn_8c022a9c
 LP_8c03515c:
-          .DATA.L     _var_8c242d7c
+          .DATA.L     _var_lessonDialogQueue_8c226414
 LP_8c035160:
           .DATA.L     _CourseMenuInstallDialog_8c0170c6
 LP_8c035164:
           .DATA.L     _var_instructorDialogActive_8c225fb4
 LP_8c035168:
-          .DATA.L     _const_8c054fb4
+          .DATA.L     _const_emptyMsg_8c038984
 LP_8c03516c:
           .DATA.L     _RenderStartFadeOut_8c022b60
 LP_8c035170:
-          .DATA.L     _const_8c054fb8
+          .DATA.L     _const_confirmQuitMsg_8c038988
 LP_8c035174:
           .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LAB_8c035178:
@@ -1756,7 +1755,7 @@ LAB_8c0351c8:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c034c68
+          BRA         _enterGuide_8c01e920
           MOV.L       @R15+,R14
 LAB_8c0351ee:
           MOV.L       @R5,R2
@@ -1840,11 +1839,11 @@ LP_8c035278:
 LP_8c03527c:
           .DATA.L     _RenderStartFadeOut_8c022b60
 LP_8c035280:
-          .DATA.L     _const_8c054fb4
+          .DATA.L     _const_emptyMsg_8c038984
 LP_8c035284:
           .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c035288:
-          .DATA.L     _var_8c242d74
+          .DATA.L     _var_practiceLesson_8c22640c
 LP_8c03528c:
           .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c035290:
@@ -1852,7 +1851,7 @@ LP_8c035290:
 LP_8c035294:
           .DATA.L     _var_runReportPending_8c1bb8b8
 LP_8c035298:
-          .DATA.L     _var_8c242d94
+          .DATA.L     _var_lessonAttempts_8c22642c
 LP_8c03529c:
           .DATA.L     H'0001869F
 LP_8c0352a0:
@@ -1926,7 +1925,7 @@ LAB_8c035314:
 LP_8c03531c:
           .DATA.L     _CourseMenuBuildCourseUnlockList_8c0172dc
 LP_8c035320:
-          .DATA.L     _FUN_8c0301b6
+          .DATA.L     _CourseMenuApplyUnlocks_8c0173e6
 LP_8c035324:
           .DATA.L     _EndingStart_8c01f954
 LP_8c035328:
@@ -1961,7 +1960,7 @@ LAB_8c03534c:
           ADD         R12,R3
           ADD         R3,R4
           MOV.L       @R4,R4
-          BSR         _FUN_8c034e20
+          BSR         _drawDigits_8c01ead8
           FMOV        FR14,FR4
           MOVA        LP_8c035438,R0
           FMOV        @R0,FR3
@@ -2110,12 +2109,12 @@ _PracticeMenuEnter_8c01f114:
           MOV.L       LP_8c03551c,R14
           MOV         #68,R0
           MOV         #0,R13
-          BSR         _FUN_8c034f10
+          BSR         _scrollTowardSelection_8c01ebc8
           MOV.L       R13,@(R0,R14)
           MOV.L       LP_8c035520,R2
           MOV.L       LP_8c035524,R3
           MOV.L       R13,@R2
-          BSR         _FUN_8c034cda
+          BSR         _buildDialogQueue_8c01e992
           MOV.B       R13,@R3
           MOV.L       @R15,R2
           MOV         R13,R5
@@ -2191,17 +2190,17 @@ LP_8c03550e:
 LP_8c035510:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c035514:
-          .DATA.L     _FUN_8c034f3a
+          .DATA.L     _lessonMenuTask_8c01ebf2
 LP_8c035518:
           .DATA.L     _TaskReinstall_8c014b3e
 LP_8c03551c:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c035520:
-          .DATA.L     _var_8c242d94
+          .DATA.L     _var_lessonAttempts_8c22642c
 LP_8c035524:
           .DATA.L     _var_award_8c1bb8f8
 LP_8c035528:
-          .DATA.L     _var_8c242d7c
+          .DATA.L     _var_lessonDialogQueue_8c226414
 LP_8c03552c:
           .DATA.L     _init_instructorDialogs_8c044c08
 LP_8c035530:
@@ -2215,7 +2214,7 @@ LP_8c03553c:
 LP_8c035540:
           .DATA.L     _AsqResetQueues_8c011f6c
 LP_8c035544:
-          .DATA.L     _init_8c062134
+          .DATA.L     _init_practice01ResourceGroup_8c044274
 LP_8c035548:
           .DATA.L     _CourseMenuRequestSysResgrp_8c018568
 LP_8c03554c:
@@ -2230,7 +2229,7 @@ LP_8c03555c:
           .DATA.L     _AsqFreeQueues_8c011f7e
 LP_8c035560:
           .DATA.L     _RenderStartFadeIn_8c022a9c
-_FUN_8c035564:
+_PracticeMenuReturn_8c01f21c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2239,7 +2238,7 @@ _FUN_8c035564:
           MOV.L       LP_8c035680,R14
           MOV         #68,R0
           MOV         #0,R3
-          BSR         _FUN_8c034f10
+          BSR         _scrollTowardSelection_8c01ebc8
           MOV.L       R3,@(R0,R14)
           MOV.L       LP_8c035684,R6
           MOV         #0,R3
@@ -2271,7 +2270,7 @@ LAB_8c0355ac:
           MOV.L       LP_8c0356a0,R4
           MOV.L       @R4,R2
           ADD         #1,R2
-          BSR         _FUN_8c034cda
+          BSR         _buildDialogQueue_8c01e992
           MOV.L       R2,@R4
           BRA         LAB_8c0355c0
           NOP
@@ -2384,19 +2383,19 @@ LP_8c035680:
 LP_8c035684:
           .DATA.L     _var_award_8c1bb8f8
 LP_8c035688:
-          .DATA.L     _var_8c242d7c
+          .DATA.L     _var_lessonDialogQueue_8c226414
 LP_8c03568c:
           .DATA.L     _var_runWasPractice_8c1bb8bc
 LP_8c035690:
           .DATA.L     _var_runSucceeded_8c1bb8dc
 LP_8c035694:
-          .DATA.L     _var_8c242d74
+          .DATA.L     _var_practiceLesson_8c22640c
 LP_8c035698:
-          .DATA.L     _var_8c1d6adc
+          .DATA.L     _var_progress_8c1ba1cc+H'98
 LP_8c03569c:
-          .DATA.L     _var_8c244f94
+          .DATA.L     _var_runState_8c2285c4+H'C
 LP_8c0356a0:
-          .DATA.L     _var_8c242d94
+          .DATA.L     _var_lessonAttempts_8c22642c
 LP_8c0356a4:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c0356a8:
@@ -2408,7 +2407,7 @@ LP_8c0356b0:
 LP_8c0356b4:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0356b8:
-          .DATA.L     _FUN_8c034f3a
+          .DATA.L     _lessonMenuTask_8c01ebf2
 LP_8c0356bc:
           .DATA.L     _init_instructorDialogs_8c044c08
 LP_8c0356c0:
@@ -2420,7 +2419,7 @@ LP_8c0356c8:
 LP_8c0356cc:
           .DATA.L     _MessageBoxOpenTextbox_8c02ae3e
 LP_8c0356d0:
-          .DATA.L     _const_8c054fb4
+          .DATA.L     _const_emptyMsg_8c038984
 LP_8c0356d4:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c0356d8:
@@ -2430,7 +2429,7 @@ LP_8c0356dc:
 LP_8c0356e0:
           .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c0356e4:
-          .DATA.L     _init_8c062134
+          .DATA.L     _init_practice01ResourceGroup_8c044274
 LP_8c0356e8:
           .DATA.L     _CourseMenuRequestSysResgrp_8c018568
 LP_8c0356ec:
@@ -2442,16 +2441,16 @@ LP_8c0356f4:
 LP_8c0356f8:
           .DATA.L     _AsqProcessQueues_8c011fe0
           .SECTION    C, DATA, ALIGN=4
-_const_8c054f9c:
+_const_confirmStartMsg_8c03896c:
           .DATA.L     H'4B8FFB97
           .DATA.L     H'CD82F082
           .DATA.L     H'DF82B682
           .DATA.L     H'B782DC82
           .DATA.L     H'4881A982
           .DATA.L     H'00000000
-_const_8c054fb4:
+_const_emptyMsg_8c038984:
           .DATA.L     H'00000000
-_const_8c054fb8:
+_const_confirmQuitMsg_8c038988:
           .DATA.L     H'4B8FFB97
           .DATA.L     H'5B818283
           .DATA.L     H'F0826883
@@ -2464,11 +2463,11 @@ _const_8c054fb8:
           .DATA.L     H'81A982B7
           .DATA.L     H'00000048
           .SECTION    D, DATA, ALIGN=4
-_init_8c063104:
+_init_lessonPageStarts_8c0451b4:
           .DATA.L     H'04030200
           .DATA.L     H'0F0C0906
           .DATA.L     H'19181311
-_init_8c063110:
+_init_practiceRules_8c0451c0:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -2480,16 +2479,16 @@ _init_8c063110:
           .DATA.L     H'0000000F
           .DATA.L     H'0000000F
           .DATA.L     H'0000000F
-_init_8c06313c:
+_init_lessonGuideRows_8c0451ec:
           .DATA.L     H'11140A10
           .DATA.L     H'13151412
           .DATA.L     H'00091B13
-_init_8c063148:
+_init_guideClipRect_8c0451f8:
           .DATA.L     H'40000000
           .DATA.L     H'40C00000
           .DATA.L     H'41300000
           .DATA.L     H'40E00000
-_init_8c063158:
+_init_penaltyMsgSetInstr_8c045208:
           .DATA.L     H'24232120
           .DATA.L     H'29282625
           .DATA.L     H'2D2C2B29
@@ -2500,12 +2499,12 @@ _init_8c063158:
           .DATA.L     H'27313D3B
           .DATA.L     H'00003F3E
           .SECTION    B, DATA, ALIGN=4
-_var_8c242d74:
+_var_practiceLesson_8c22640c:
           .RES.B      4
-_var_8c242d78:
+_var_practiceRules_8c226410:
           .RES.B      4
-_var_8c242d7c:
+_var_lessonDialogQueue_8c226414:
           .RES.B      24
-_var_8c242d94:
+_var_lessonAttempts_8c22642c:
           .RES.B      4
           .END

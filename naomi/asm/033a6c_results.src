@@ -12,7 +12,7 @@
           .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _GameSoftResetTask_8c012f44
           .IMPORT     _FUN_8c02ad5c
-          .IMPORT     _FUN_8c0301b6
+          .IMPORT     _CourseMenuApplyUnlocks_8c0173e6
           .IMPORT     _CourseMenuReturn_8c017ef2
           .IMPORT     _EndingStart_8c01f954
           .IMPORT     _njSetBackColor
@@ -1089,7 +1089,7 @@ LP_8c034190:
 LP_8c034194:
           .DATA.L     _CourseMenuBuildCourseUnlockList_8c0172dc
 LP_8c034198:
-          .DATA.L     _FUN_8c0301b6
+          .DATA.L     _CourseMenuApplyUnlocks_8c0173e6
 LP_8c03419c:
           .DATA.L     _EndingStart_8c01f954
 LP_8c0341a0:

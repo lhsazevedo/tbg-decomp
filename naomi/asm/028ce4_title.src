@@ -31,7 +31,7 @@
           .IMPORT     _FUN_8c0249e4
           .IMPORT     _FUN_8c024c26
           .IMPORT     _FUN_8c024c7e
-          .IMPORT     _FUN_8c02533c
+          .IMPORT     _GameStartCourse_8c013310
           .IMPORT     _FUN_8c026a3c
           .IMPORT     _FUN_8c026a7a
           .IMPORT     _FUN_8c027570
@@ -298,8 +298,8 @@
           .EXPORT     _init_8c0620e8
           .EXPORT     _init_8c0620f8
           .EXPORT     _init_8c062114
-          .EXPORT     _init_8c062134
-          .EXPORT     _init_8c062144
+          .EXPORT     _init_practice01ResourceGroup_8c044274
+          .EXPORT     _init_practice02ResourceGroup_8c044284
           .EXPORT     _init_8c062160
           .EXPORT     _init_8c062168
           .EXPORT     _init_mainMenuResourceGroup_8c044264
@@ -4600,7 +4600,7 @@ LP_8c02ac78:
 LP_8c02ac7c:
           .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c02ac80:
-          .DATA.L     _FUN_8c02533c
+          .DATA.L     _GameStartCourse_8c013310
 LP_8c02ac84:
           .DATA.L     _rand
 LP_8c02ac88:
@@ -8923,12 +8923,12 @@ _init_mainMenuResourceGroup_8c044264:
           .DATA.L     _const_8c0525bc
           .DATA.L     _const_8c0525c8
           .DATA.L     H'00000002
-_init_8c062134:
+_init_practice01ResourceGroup_8c044274:
           .DATA.L     _const_8c0525d4
           .DATA.L     _const_8c0525ec
           .DATA.L     _const_8c0525fc
           .DATA.L     H'00000003
-_init_8c062144:
+_init_practice02ResourceGroup_8c044284:
           .DATA.L     _const_8c05260c
           .DATA.L     _const_8c052624
           .DATA.L     _const_8c052634

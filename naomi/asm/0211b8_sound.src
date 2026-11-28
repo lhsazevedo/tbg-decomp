@@ -57,7 +57,7 @@
           .EXPORT     _FUN_8c0219e4
           .EXPORT     _FUN_8c021abc
           .EXPORT     _FUN_8c021ce6
-          .EXPORT     _FUN_8c021e02
+          .EXPORT     _SndStopBgm_8c010d8a
           .EXPORT     _FUN_8c021e5e
           .EXPORT     _FUN_8c021e90
           .EXPORT     _SndPlayAdx_8c010cd6
@@ -1668,7 +1668,7 @@ LAB_8c021df0:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c021e02:
+_SndStopBgm_8c010d8a:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15

@@ -21,7 +21,7 @@
           .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _var_8c1d8c80
           .IMPORT     _var_8c1d8d1c
-          .IMPORT     _var_8c242d78
+          .IMPORT     _var_practiceRules_8c226410
           .IMPORT     _var_8c242de0
           .IMPORT     _var_8c24470c
           .IMPORT     _var_cameraMode_8c227d9c
@@ -220,7 +220,7 @@ LP_8c03a084:
 LP_8c03a088:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c03a08c:
-          .DATA.L     _var_8c242d78
+          .DATA.L     _var_practiceRules_8c226410
 LAB_8c03a090:
           MOV.W       LP_8c03a218,R0
           MOV         #2,R4
@@ -928,7 +928,7 @@ LP_8c03a59a:
 LP_8c03a59c:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c03a5a0:
-          .DATA.L     _var_8c242d78
+          .DATA.L     _var_practiceRules_8c226410
 LP_8c03a5a4:
           .DATA.L     _var_8c1d8d1c
 LP_8c03a5a8:

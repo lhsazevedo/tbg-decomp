@@ -696,7 +696,7 @@
           .EXPORT     _FUN_8c024f78
           .EXPORT     _FUN_8c02507c
           .EXPORT     _GameStartSelectedCourse_8c01328c
-          .EXPORT     _FUN_8c02533c
+          .EXPORT     _GameStartCourse_8c013310
           .EXPORT     _FUN_8c0253b0
           .EXPORT     _FUN_8c0254ec
           .EXPORT     _GameExit_8c0139d4
@@ -1832,7 +1832,7 @@ LAB_8c02530e:
           MOV.L       @R15+,R13
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c02533c:
+_GameStartCourse_8c013310:
           MOV.L       LP_8c025414,R3
           MOV.L       R14,@-R15
           MOV         #0,R14

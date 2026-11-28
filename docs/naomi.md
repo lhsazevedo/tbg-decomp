@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 43 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 35 NAOMI-only |
+| Units | 78 game objects: 44 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 34 NAOMI-only |
 
 ## Building
 
@@ -53,7 +53,8 @@ assembled back to the ROM's bytes.
 archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
-does, so it is left out). Paths in `naomi/tests.php` are relative to it.
+does, so it is left out, as is `PracticeMenuReturn`'s, which has a NAOMI
+counterpart). Paths in `naomi/tests.php` are relative to it.
 
 An archive must carry the C's names, so a test finds the same symbols in both
 objects: when a unit moves to `naomi/asm/matched/`, give its `.src` the names
@@ -134,7 +135,7 @@ estimates.
 | 8C032768-8C032A18 | `019e98_main_menu` | src (C) | same |
 | 8C032A18-8C033A6C | `01a148_option` | src (C) | same |
 | 8C033A6C-8C0345C4 | `033a6c_results` | naomi/asm (C D B) | `01d7fc_results` |
-| 8C0345C4-8C0356FC | `0345c4_practice_menu` | naomi/asm (C D B) | `01e27c_practice_menu` |
+| 8C0345C4-8C0356FC | `01e27c_practice_menu` | src (C, NAOMI flags) | same |
 | 8C0356FC-8C035DAC | `01f3c0_ending` | src (C, NAOMI flags) | same |
 | 8C035DAC-8C036DC0 | `035dac_hud` | naomi/asm (C D B) | `01fa78_hud` |
 | 8C036DC0-8C03712C | `036dc0_drive_cue` | naomi/asm (B) | `020214_drive_cue` |
@@ -286,7 +287,7 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `CinematicStartTour` | `NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE` | The caption textbox is 0x20 tall (one line; DC 0x40) |
 | `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_RELINE_BUS` | `CurrentCourse` gains `relineBus_0x50` (`s_`/`w_reline_bus.dat`, loaded by `route` outside the attract demo), freed here unless `var_isAttractDemo` |
 | `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_VIB_CLEAR_IN_GAME` | Calls `game`'s `FUN_8c0243a2` (resets a pattern player of NAOMI's own) where DC calls `VibClear` |
-| `ResGroupFreeAll`, `EndingStart` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll` no longer frees them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
+| `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll` no longer frees them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
 
 ## Rev A flags in NAOMI
 

@@ -141,7 +141,7 @@
           .EXPORT     _njSetBackColor
           .EXPORT     _njExitSystem
           .EXPORT     _FUN_8c078528
-          .EXPORT     _FUN_8c07852e
+          .EXPORT     _njUserClipping
           .EXPORT     _FUN_8c0788ec
           .EXPORT     _FUN_8c07890c
           .EXPORT     _FUN_8c07893e
@@ -2739,7 +2739,7 @@ _FUN_8c078528:
           MOV.L       LP_8c078574,R3
           JMP         @R3
           NOP
-_FUN_8c07852e:
+_njUserClipping:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15

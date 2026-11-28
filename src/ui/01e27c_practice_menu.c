@@ -836,7 +836,9 @@ void PracticeMenuReturn_8c01f21c(void)
     AsqResetQueues_8c011f6c();
     var_currentSysResGroupInfo_8c225fb0 = (void *) -1;
     CourseMenuRequestSysResgrp_8c018568(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, &init_practice01ResourceGroup_8c044274);
+#if !NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT
     CourseMenuRequestCommonResources_8c01852c();
+#endif
     RouteSetLatch_8c014330();
     AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
 }

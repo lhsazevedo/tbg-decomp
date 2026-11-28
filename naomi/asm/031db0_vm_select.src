@@ -4,7 +4,7 @@
           .IMPORT     _BupMount_8c014c00
           .IMPORT     _BupUnmount_8c014c46
           .IMPORT     _CourseMenuInterpolateCursor_8c016d2c
-          .IMPORT     _FUN_8c021e02
+          .IMPORT     _SndStopBgm_8c010d8a
           .IMPORT     _FileSelectResetNewGame_8c01895e
           .IMPORT     _MainMenuEnter_8c01a09a
           .IMPORT     _MessageBoxDrawText_8c02af1c
@@ -903,7 +903,7 @@ LP_8c032384:
 LP_8c032388:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c03238c:
-          .DATA.L     _FUN_8c021e02
+          .DATA.L     _SndStopBgm_8c010d8a
 LP_8c032390:
           .DATA.L     _SndPlayAdx_8c010cd6
 LP_8c032394:

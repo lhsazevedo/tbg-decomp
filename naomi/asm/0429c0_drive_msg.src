@@ -14,7 +14,7 @@
           .IMPORT     _FUN_8c02ad5c
           .IMPORT     _ReplayMenuUninstallDrive_8c01614c
           .IMPORT     _FUN_8c034580
-          .IMPORT     _FUN_8c035564
+          .IMPORT     _PracticeMenuReturn_8c01f21c
           .IMPORT     _FUN_8c044574
           .IMPORT     _FUN_8c0447d4
           .IMPORT     _PedestriansUninstallGroups_8c0297da
@@ -49,9 +49,9 @@
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_tasks_8c1bb448
           .IMPORT     _var_driveMode_8c1bb8c8
-          .IMPORT     _var_8c1d8168
-          .IMPORT     _var_8c1d816c
-          .IMPORT     _var_8c1d8170
+          .IMPORT     _var_worstPenaltyMsgSet_8c1bb8ec
+          .IMPORT     _var_worstPenaltyDelta_8c1bb8f0
+          .IMPORT     _var_penaltyCount_8c1bb8f4
           .IMPORT     _var_8c1d84a8
           .IMPORT     _var_8c1d8598
           .IMPORT     _var_8c1d85b4
@@ -59,8 +59,8 @@
           .IMPORT     _var_8c1d8c88
           .IMPORT     _var_8c1d8d1c
           .IMPORT     _var_8c1d90e0
-          .IMPORT     _var_8c242d74
-          .IMPORT     _var_8c242d78
+          .IMPORT     _var_practiceLesson_8c22640c
+          .IMPORT     _var_practiceRules_8c226410
           .IMPORT     _var_8c242db8
           .IMPORT     _var_8c242de0
           .IMPORT     _var_8c242e40
@@ -482,7 +482,7 @@ LP_8c042bec:
 LP_8c042bf0:
           .DATA.L     _var_8c244f28
 LP_8c042bf4:
-          .DATA.L     _var_8c1d8170
+          .DATA.L     _var_penaltyCount_8c1bb8f4
 LP_8c042bf8:
           .DATA.L     _var_8c1d6b08
 LP_8c042bfc:
@@ -494,9 +494,9 @@ LP_8c042c04:
 LP_8c042c08:
           .DATA.L     _FUN_8c0246ea
 LP_8c042c0c:
-          .DATA.L     _var_8c1d816c
+          .DATA.L     _var_worstPenaltyDelta_8c1bb8f0
 LP_8c042c10:
-          .DATA.L     _var_8c1d8168
+          .DATA.L     _var_worstPenaltyMsgSet_8c1bb8ec
 LP_8c042c14:
           .DATA.L     _var_8c119a1c
 LAB_8c042c18:
@@ -2238,7 +2238,7 @@ LP_8c043858:
 LP_8c04385c:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c043860:
-          .DATA.L     _var_8c242d78
+          .DATA.L     _var_practiceRules_8c226410
 LP_8c043864:
           .DATA.L     __modls
 LP_8c043868:
@@ -2925,7 +2925,7 @@ LP_8c043d34:
 LP_8c043d38:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c043d3c:
-          .DATA.L     _var_8c242d78
+          .DATA.L     _var_practiceRules_8c226410
 LAB_8c043d40:
           MOV         #4,R2
           MOV.L       R2,@(32,R4)
@@ -3086,9 +3086,9 @@ LP_8c043e60:
 LP_8c043e64:
           .DATA.L     _var_route_8c18ad1c
 LP_8c043e68:
-          .DATA.L     _var_8c242d78
+          .DATA.L     _var_practiceRules_8c226410
 LP_8c043e6c:
-          .DATA.L     _var_8c242d74
+          .DATA.L     _var_practiceLesson_8c22640c
 LAB_8c043e70:
           BRA         LAB_8c043e76
           MOV         #1,R4
@@ -3417,7 +3417,7 @@ LP_8c0440cc:
 LP_8c0440d0:
           .DATA.L     _FUN_8c034580
 LP_8c0440d4:
-          .DATA.L     _FUN_8c035564
+          .DATA.L     _PracticeMenuReturn_8c01f21c
 LP_8c0440d8:
           .DATA.L     _var_8c1d8c88
 LP_8c0440dc:
@@ -3435,7 +3435,7 @@ LP_8c0440f0:
 LP_8c0440f4:
           .DATA.L     _var_8c244f94
 LP_8c0440f8:
-          .DATA.L     _var_8c242d74
+          .DATA.L     _var_practiceLesson_8c22640c
 LP_8c0440fc:
           .DATA.L     _var_8c1d90e0
 LP_8c044100:

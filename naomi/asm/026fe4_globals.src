@@ -73,9 +73,9 @@
           .EXPORT     _var_8c1d815c
           .EXPORT     _var_8c1d8160
           .EXPORT     _var_eventCount_8c1bb8e8
-          .EXPORT     _var_8c1d8168
-          .EXPORT     _var_8c1d816c
-          .EXPORT     _var_8c1d8170
+          .EXPORT     _var_worstPenaltyMsgSet_8c1bb8ec
+          .EXPORT     _var_worstPenaltyDelta_8c1bb8f0
+          .EXPORT     _var_penaltyCount_8c1bb8f4
           .EXPORT     _var_cabinCamera_8c1bb984
           .EXPORT     _var_8c1d82d0
           .EXPORT     _var_8c1d84a8
@@ -228,11 +228,11 @@ _var_8c1d8160:
           .RES.B      4
 _var_eventCount_8c1bb8e8:
           .RES.B      4
-_var_8c1d8168:
+_var_worstPenaltyMsgSet_8c1bb8ec:
           .RES.B      4
-_var_8c1d816c:
+_var_worstPenaltyDelta_8c1bb8f0:
           .RES.B      4
-_var_8c1d8170:
+_var_penaltyCount_8c1bb8f4:
           .RES.B      4
 _var_award_8c1bb8f8:
           .RES.B      4

@@ -8,12 +8,12 @@
           .IMPORT     _AsqRequestDat_8c011182
           .IMPORT     _AsqResetQueues_8c011f6c
           .IMPORT     _FUN_8c021994
-          .IMPORT     _FUN_8c021e02
+          .IMPORT     _SndStopBgm_8c010d8a
           .IMPORT     _AsqRequestPvm_8c011ac0
           .IMPORT     _AsqReleaseAndFreeTexlist_8c011e3c
           .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _GameSoftResetTask_8c012f44
-          .IMPORT     _FUN_8c02533c
+          .IMPORT     _GameStartCourse_8c013310
           .IMPORT     _FUN_8c02f404
           .IMPORT     _FUN_8c02f91a
           .IMPORT     _MainMenuEnter_8c01a09a
@@ -57,9 +57,9 @@
           .IMPORT     _var_8c1d815c
           .IMPORT     _var_8c1d8160
           .IMPORT     _var_eventCount_8c1bb8e8
-          .IMPORT     _var_8c1d8168
-          .IMPORT     _var_8c1d816c
-          .IMPORT     _var_8c1d8170
+          .IMPORT     _var_worstPenaltyMsgSet_8c1bb8ec
+          .IMPORT     _var_worstPenaltyDelta_8c1bb8f0
+          .IMPORT     _var_penaltyCount_8c1bb8f4
           .IMPORT     _var_8c1d90cc
           .IMPORT     _var_8c1d90d4
           .IMPORT     _var_8c1d9108
@@ -89,7 +89,7 @@
           .EXPORT     _FUN_8c02fd68
           .EXPORT     _FUN_8c02fed8
           .EXPORT     _FUN_8c02fef6
-          .EXPORT     _FUN_8c0301b6
+          .EXPORT     _CourseMenuApplyUnlocks_8c0173e6
           .EXPORT     _FUN_8c0301f0
           .EXPORT     _FUN_8c030360
           .EXPORT     _FUN_8c0304e8
@@ -1272,7 +1272,7 @@ LAB_8c0301a0:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0301b6:
+_CourseMenuApplyUnlocks_8c0173e6:
           MOV.L       R13,@-R15
           MOV         #0,R6
           MOV.L       R12,@-R15
@@ -1835,7 +1835,7 @@ LP_8c0305b4:
 LP_8c0305b8:
           .DATA.L     _AsqFreeQueues_8c011f7e
 LP_8c0305bc:
-          .DATA.L     _FUN_8c021e02
+          .DATA.L     _SndStopBgm_8c010d8a
 LP_8c0305c0:
           .DATA.L     _SndPlayAdx_8c010cd6
 LP_8c0305c4:
@@ -1854,7 +1854,7 @@ LAB_8c0305d4:
           MOV.L       @(R0,R2),R0
           CMP/EQ      #13,R0
           BF          LAB_8c030622
-          BSR         _FUN_8c0301b6
+          BSR         _CourseMenuApplyUnlocks_8c0173e6
           NOP
           MOV.L       LP_8c03081c,R9
           BRA         LAB_8c03060e
@@ -2390,7 +2390,7 @@ LP_8c0309b8:
 LP_8c0309bc:
           .DATA.L     _AsqFreeQueues_8c011f7e
 LP_8c0309c0:
-          .DATA.L     _FUN_8c021e02
+          .DATA.L     _SndStopBgm_8c010d8a
 LP_8c0309c4:
           .DATA.L     _SndPlayAdx_8c010cd6
 LP_8c0309c8:
@@ -3437,11 +3437,11 @@ LP_8c031178:
 LP_8c03117c:
           .DATA.L     _var_8c1d8160
 LP_8c031180:
-          .DATA.L     _var_8c1d816c
+          .DATA.L     _var_worstPenaltyDelta_8c1bb8f0
 LP_8c031184:
-          .DATA.L     _var_8c1d8168
+          .DATA.L     _var_worstPenaltyMsgSet_8c1bb8ec
 LP_8c031188:
-          .DATA.L     _var_8c1d8170
+          .DATA.L     _var_penaltyCount_8c1bb8f4
 LP_8c03118c:
           .DATA.L     _var_8c1d6b44
 LP_8c031190:
@@ -3567,7 +3567,7 @@ LAB_8c031260:
 LP_8c031274:
           .DATA.L     _init_8c062fbc
 LP_8c031278:
-          .DATA.L     _FUN_8c02533c
+          .DATA.L     _GameStartCourse_8c013310
 LP_8c03127c:
           .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c031280:

@@ -10,8 +10,8 @@
           .IMPORT     _sdMidiStop
           .IMPORT     _var_8c119a10
           .IMPORT     _var_8c1d84c8
-          .IMPORT     _var_8c242d74
-          .IMPORT     _var_8c242d78
+          .IMPORT     _var_practiceLesson_8c22640c
+          .IMPORT     _var_practiceRules_8c226410
           .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_8c244fa8
           .IMPORT     _var_8c2450e4
@@ -401,11 +401,11 @@ LAB_8c03703c:
           MOV.L       @R15+,R14
           .DATA.W     H'0000
 LP_8c037054:
-          .DATA.L     _var_8c242d78
+          .DATA.L     _var_practiceRules_8c226410
 LP_8c037058:
           .DATA.L     _var_route_8c18ad1c
 LP_8c03705c:
-          .DATA.L     _var_8c242d74
+          .DATA.L     _var_practiceLesson_8c22640c
 LP_8c037060:
           .DATA.L     _SndPlayAdx_8c010cd6
 LP_8c037064:

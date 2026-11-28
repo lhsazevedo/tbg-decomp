@@ -1,6 +1,6 @@
 ; 039030_render: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _njSetBackColor
-          .IMPORT     _FUN_8c07852e
+          .IMPORT     _njUserClipping
           .IMPORT     _SpriteDraw_8c014f54
           .IMPORT     _TaskInstall_8c014ae8
           .IMPORT     _TaskUninstall_8c014b66
@@ -23,7 +23,7 @@
           .IMPORT     _var_cabinCamera_8c1bb984
           .IMPORT     _var_8c1d84b4
           .IMPORT     _var_8c1d8c94
-          .IMPORT     _var_8c242d78
+          .IMPORT     _var_practiceRules_8c226410
           .IMPORT     _var_camera_8c1bb904
           .IMPORT     _var_mirrorCamera_8c1bb944
           .IMPORT     _var_playMode_8c1bb8d0
@@ -343,7 +343,7 @@ LP_8c03922a:
 LP_8c03922c:
           .DATA.L     _init_8c063628
 LP_8c039230:
-          .DATA.L     _FUN_8c07852e
+          .DATA.L     _njUserClipping
 LP_8c039234:
           .DATA.L     _var_sceneVisible_8c226560
 LP_8c039238:
@@ -701,7 +701,7 @@ LP_8c0394d0:
 LP_8c0394d4:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c0394d8:
-          .DATA.L     _var_8c242d78
+          .DATA.L     _var_practiceRules_8c226410
 LP_8c0394dc:
           .DATA.L     _var_8c2446fc
 LP_8c0394e0:
@@ -800,7 +800,7 @@ LP_8c039588:
 LP_8c03958c:
           .DATA.L     _init_8c063608
 LP_8c039590:
-          .DATA.L     _FUN_8c07852e
+          .DATA.L     _njUserClipping
 LP_8c039594:
           .DATA.L     _init_8c063678
 LP_8c039598:

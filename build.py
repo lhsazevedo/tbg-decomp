@@ -143,7 +143,7 @@ NAOMI_UNITS = [
     "ui/019e98_main_menu",
     "ui/01a148_option",
     "naomi/033a6c_results",
-    "naomi/0345c4_practice_menu",
+    "ui/01e27c_practice_menu",
     "ui/01f3c0_ending",
     "naomi/035dac_hud",
     "naomi/036dc0_drive_cue",

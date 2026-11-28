@@ -10,6 +10,26 @@ return [
     ],
     'groups' => [
         [
+            // PracticeMenuReturn's test expects DC's CourseMenuRequestCommonResources
+            // call (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT).
+            "tests" => [
+                "../tests/01e27c/8c01e27c_lessonDescriptionTask.php",
+                "../tests/01e27c/8c01e576_enterDescription.php",
+                "../tests/01e27c/8c01e63c_lessonGuideTask.php",
+                "../tests/01e27c/8c01e920_enterGuide.php",
+                "../tests/01e27c/8c01e992_buildDialogQueue.php",
+                "../tests/01e27c/8c01ead8_drawDigits.php",
+                "../tests/01e27c/8c01ebc8_scrollTowardSelection.php",
+                "../tests/01e27c/8c01ebf2_lessonMenuTask.php",
+                "../tests/01e27c/8c01f114_PracticeMenuEnter.php",
+                "tests/01e27c_practice_menu/8c01f21c_PracticeMenuReturn.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0345c4_practice_menu.obj",
+                "../build/output_test_naomi/src/ui/01e27c_practice_menu.obj",
+            ]
+        ],
+        [
             "tests" => [
                 "../tests/01f3c0_ending/8c01f3c0_selectEndingDialog.php",
                 "tests/01f3c0_ending/8c01f954_EndingStart.php",
