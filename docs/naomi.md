@@ -24,7 +24,9 @@ program; the test-mode program after it is ignored). It derives from Rev A
   every C unit to the same object as 1.55J's Release08.
 - The other game units, and every part of the libraries no R10.1 object
   accounts for, are asm in `naomi/asm/<NAOMI address>[_<DC unit>].src`.
-  These are build inputs, edited like `asm/decompiled/`.
+  These are build inputs, edited like `asm/decompiled/`. Once a unit builds
+  from C, its `.src` moves to `naomi/asm/matched/` (as `asm/matched/` for the
+  DC units): archival, never assembled.
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
   then the game, then 608 R10.1 library members named one by one
