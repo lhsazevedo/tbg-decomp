@@ -9,7 +9,7 @@
           .IMPORT     _CourseMenuFreeResourceGroup_8c0185c4
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
           .IMPORT     _SndMidiResetFxAndPlay_8c010846
-          .IMPORT     _FUN_8c021abc
+          .IMPORT     _SndUpdateAdxVolFade_8c010a40
           .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _FUN_8c023f7e
           .IMPORT     _FUN_8c023fd4
@@ -4580,7 +4580,7 @@ LP_8c02ac50:
 LP_8c02ac54:
           .DATA.L     _const_8c052144
 LP_8c02ac58:
-          .DATA.L     _FUN_8c021abc
+          .DATA.L     _SndUpdateAdxVolFade_8c010a40
 LP_8c02ac5c:
           .DATA.L     _init_8c0620d4
 LP_8c02ac60:

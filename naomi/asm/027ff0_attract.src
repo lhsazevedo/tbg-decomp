@@ -6,7 +6,7 @@
           .IMPORT     _AsqRequestDat_8c011182
           .IMPORT     _AsqResetQueues_8c011f6c
           .IMPORT     _CourseMenuFreeResourceGroup_8c0185c4
-          .IMPORT     _FUN_8c021abc
+          .IMPORT     _SndUpdateAdxVolFade_8c010a40
           .IMPORT     _AsqRequestPvm_8c011ac0
           .IMPORT     _FUN_8c02426a
           .IMPORT     _FUN_8c024294
@@ -1791,7 +1791,7 @@ LAB_8c028c46:
           BRA         LAB_8c028cd0
           NOP
 LP_8c028c50:
-          .DATA.L     _FUN_8c021abc
+          .DATA.L     _SndUpdateAdxVolFade_8c010a40
 LP_8c028c54:
           .DATA.L     _init_8c062024
 LP_8c028c58:

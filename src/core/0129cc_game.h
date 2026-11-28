@@ -20,6 +20,26 @@ void FUN_8c0243a2(void);
 extern char const_dataEmpty_8c04ef04[];
 #endif
 
+#if NAOMI_CHANGE_FORTY_FIVE_IN_GAME
+extern char const_fortyFive_8c04ef10[];
+#endif
+
+#if NAOMI_CHANGE_MOTOR_STATUS
+/* NAOMI's own motor board link: game's state machine, input's status checks. */
+typedef struct {
+    int field_0x00;
+    int phase_0x04;
+    Uint8 status_0x08;
+    Uint8 field_0x09;
+    Sint8 retries_0x0a;
+} MotorLink;
+
+extern Uint16 var_8c173d4e[4];
+extern Uint16 var_8c173d56[4];
+extern Uint8 var_8c174162;
+extern MotorLink var_8c1742d8;
+#endif
+
 #if NAOMI_CHANGE_ARCADE_VIEW_BUTTON || NAOMI_CHANGE_ARCADE_BUS_CONTROLS
 /* NAOMI's own switch query: `mask` of the held (0) or pressed (1) switches. */
 int FUN_8c024c7e(int edge, int mask);

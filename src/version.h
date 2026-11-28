@@ -254,4 +254,32 @@
 #define NAOMI_CHANGE_ARCADE_RUN_END_SCREEN NAOMI_DEFAULT
 #endif
 
+/* InputCheckColdBoot's "FortyFive" is game's (8C04EF10, after "DATA EMPTY"). */
+#ifndef NAOMI_CHANGE_FORTY_FIVE_IN_GAME
+#define NAOMI_CHANGE_FORTY_FIVE_IN_GAME NAOMI_DEFAULT
+#endif
+
+/* var_bootSentinel is 8 bytes: strcpy's "FortyFive" runs 2 bytes into game's
+   B. */
+#ifndef NAOMI_CHANGE_BOOT_SENTINEL_8_BYTES
+#define NAOMI_CHANGE_BOOT_SENTINEL_8_BYTES NAOMI_DEFAULT
+#endif
+
+/* The drive input tasks look for no vibration pack (var_vibport is -1 every
+   frame) and leave the pad state alone when port 0 has no controller. */
+#ifndef NAOMI_CHANGE_NO_PAD_VIB_PORT
+#define NAOMI_CHANGE_NO_PAD_VIB_PORT NAOMI_DEFAULT
+#endif
+
+/* InputInstall mode 2: a task that copies port 0's held buttons as they are. */
+#ifndef NAOMI_CHANGE_INPUT_RAW_TASK
+#define NAOMI_CHANGE_INPUT_RAW_TASK NAOMI_DEFAULT
+#endif
+
+/* input: the motor board's status check and error prints, for game's motor
+   state machine. */
+#ifndef NAOMI_CHANGE_MOTOR_STATUS
+#define NAOMI_CHANGE_MOTOR_STATUS NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

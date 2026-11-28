@@ -133,7 +133,7 @@
           .EXPORT     _const_8c04eeec
           .EXPORT     _const_8c04ef00
           .EXPORT     _const_dataEmpty_8c04ef04
-          .EXPORT     _const_8c04ef10
+          .EXPORT     _const_fortyFive_8c04ef10
           .EXPORT     _init_8c0585c4
           .EXPORT     _init_8c0585d8
           .EXPORT     _init_8c0585e0
@@ -2971,7 +2971,7 @@ _const_dataEmpty_8c04ef04:
           .DATA.L     H'41544144
           .DATA.L     H'504D4520
           .DATA.L     H'00005954
-_const_8c04ef10:
+_const_fortyFive_8c04ef10:
           .DATA.L     H'74726F46
           .DATA.L     H'76694679
           .DATA.L     H'00000065

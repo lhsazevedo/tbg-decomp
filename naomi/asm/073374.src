@@ -36,7 +36,7 @@
           .EXPORT     _FUN_8c0736e6
           .EXPORT     _FUN_8c073736
           .EXPORT     _FUN_8c07376a
-          .EXPORT     _FUN_8c073870
+          .EXPORT     _pdGetPeripheral
           .EXPORT     _pdExitPeripheral
           .EXPORT     _syMallocInit
           .EXPORT     _FUN_8c073a7e
@@ -749,7 +749,7 @@ LAB_8c073858:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c073870:
+_pdGetPeripheral:
           MOV         #52,R0
           MOV.L       LP_8c073884,R3
           MUL.L       R0,R4

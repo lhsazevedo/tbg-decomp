@@ -13,7 +13,7 @@
           .IMPORT     _AsqReleaseAndFreeTexlist_8c011e3c
           .IMPORT     _AsqRequestModels_8c012030
           .IMPORT     _AsqFreeModels_8c0120fe
-          .IMPORT     _FUN_8c023a12
+          .IMPORT     _InputPollDrive_8c012970
           .IMPORT     _FUN_8c024012
           .IMPORT     _FUN_8c024294
           .IMPORT     _FUN_8c0243a2
@@ -2397,7 +2397,7 @@ LP_8c0266b4:
 LP_8c0266b8:
           .DATA.L     _FUN_8c02507c
 LP_8c0266bc:
-          .DATA.L     _FUN_8c023a12
+          .DATA.L     _InputPollDrive_8c012970
 LP_8c0266c0:
           .DATA.L     _var_8c1a7610
 LP_8c0266c4:
@@ -2544,7 +2544,7 @@ LP_8c0267c8:
 LP_8c0267cc:
           .DATA.L     _FUN_8c02507c
 LP_8c0267d0:
-          .DATA.L     _FUN_8c023a12
+          .DATA.L     _InputPollDrive_8c012970
 _FUN_8c0267d4:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -2818,7 +2818,7 @@ LP_8c0269d0:
 LP_8c0269d4:
           .DATA.L     _FUN_8c02507c
 LP_8c0269d8:
-          .DATA.L     _FUN_8c023a12
+          .DATA.L     _InputPollDrive_8c012970
 _FUN_8c0269dc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15

@@ -3,7 +3,7 @@
           .IMPORT     _BusCollisionFindHit_8c02e2dc
           .IMPORT     _BusDriveEnterKnockback_8c023bce
           .IMPORT     _CollisionQueueTest_8c02e4ac
-          .IMPORT     _FUN_8c021abc
+          .IMPORT     _SndUpdateAdxVolFade_8c010a40
           .IMPORT     _FUN_8c0242f4
           .IMPORT     _FUN_8c0246ea
           .IMPORT     _FUN_8c0249ac
@@ -2907,7 +2907,7 @@ LP_8c043d10:
 LP_8c043d14:
           .DATA.L     _FUN_8c044114
 LP_8c043d18:
-          .DATA.L     _FUN_8c021abc
+          .DATA.L     _SndUpdateAdxVolFade_8c010a40
 LP_8c043d1c:
           .DATA.L     _var_8c244f28
 LP_8c043d20:

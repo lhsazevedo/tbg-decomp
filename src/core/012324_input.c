@@ -6,6 +6,8 @@
 #include "014a9c_tasks.h"
 #include "01bb48_vm_game.h"
 #include "1ba1c8_globals.h"
+#include "0129cc_game.h"
+#include "version.h"
 #include "includes.h" /* STATIC */
 #include "serial_debug.h"
 
@@ -48,14 +50,33 @@ STATIC KeyRepeat var_keyRepeat_8c157ad4;
 STATIC Uint32 var_stickLatchX_8c157ae4;
 STATIC Uint32 var_stickLatchY_8c157ae8;
 
+#if NAOMI_CHANGE_BOOT_SENTINEL_8_BYTES
+STATIC char var_bootSentinel_8c157aec[8];
+#else
 STATIC char var_bootSentinel_8c157aec[12];
+#endif
 
 /* ===================
  * Initialized Globals
  * ===================
  */
 
+#if NAOMI_CHANGE_FORTY_FIVE_IN_GAME
+STATIC const char *init_fortyFive_8c03bf40 = const_fortyFive_8c04ef10;
+#else
 STATIC const char *init_fortyFive_8c03bf40 = "FortyFive";
+#endif
+
+#if NAOMI_CHANGE_MOTOR_STATUS
+STATIC void FUN_8c023ab8(MotorLink *link);
+STATIC void FUN_8c023a4e(MotorLink *link);
+
+/* By var_8c1742d8.phase_0x04; game's FUN_8c023ca0 takes phase 2 on. */
+STATIC void (*init_8c0585bc[])(MotorLink *link) = {
+    FUN_8c023ab8,
+    FUN_8c023a4e,
+};
+#endif
 
 /* =========
  * Functions
@@ -253,6 +274,7 @@ STATIC void inputManualTask_8c012504(Task *task, void *state)
             break;
         }
 
+#if !NAOMI_CHANGE_NO_PAD_VIB_PORT
         per = pdGetPeripheral(1);
         if (per->info->type & PDD_DEVTYPE_VIBRATION) {
             var_vibport_8c1ba354 = 1;
@@ -269,7 +291,11 @@ STATIC void inputManualTask_8c012504(Task *task, void *state)
         var_peripherals_8c1ba35c = const_peripheralZero_8c033318;
         var_vibport_8c1ba354 = -1;
         var_activeCtrlType_8c157a70 = -1;
+#endif
     }
+#if NAOMI_CHANGE_NO_PAD_VIB_PORT
+    var_vibport_8c1ba354 = -1;
+#endif
 
     VmGameUpdateLcd_8c01c910();
 }
@@ -339,6 +365,7 @@ STATIC void inputAutoTask_8c012718(Task *task, void *state)
             break;
         }
 
+#if !NAOMI_CHANGE_NO_PAD_VIB_PORT
         per = pdGetPeripheral(1);
         if (per->info->type & PDD_DEVTYPE_VIBRATION) {
             var_vibport_8c1ba354 = 1;
@@ -350,15 +377,27 @@ STATIC void inputAutoTask_8c012718(Task *task, void *state)
                 var_vibport_8c1ba354 = -1;
             }
         }
+#endif
     } else {
+#if !NAOMI_CHANGE_NO_PAD_VIB_PORT
         LOG_TRACE(("[INPUT] inputAutoTask_8c012718: no supported controller on port 0\n"))
         var_peripherals_8c1ba35c = const_peripheralZero_8c033318;
         var_vibport_8c1ba354 = -1;
         var_activeCtrlType_8c157a70 = -1;
+#endif
     }
 
     VmGameUpdateLcd_8c01c910();
 }
+
+#if NAOMI_CHANGE_INPUT_RAW_TASK
+/* Port 0's held buttons as they are. */
+STATIC void inputRawTask_8c023956(Task *task, void *state)
+{
+    var_peripheral_8c1ba358 = pdGetPeripheral(0);
+    var_peripherals_8c1ba35c.on = var_peripheral_8c1ba358->on;
+}
+#endif
 
 /* mode: 0 menus, 1 drive; anything else installs nothing. */
 void InputInstall_8c0128cc(int mode)
@@ -386,6 +425,13 @@ void InputInstall_8c0128cc(int mode)
                                   &var_pushedTask_8c157a74, &installed_state, 0);
             }
             break;
+#if NAOMI_CHANGE_INPUT_RAW_TASK
+
+        case 2:
+            TaskInstall_8c014ae8(var_tasks_8c1ba3c8, inputRawTask_8c023956,
+                              &var_pushedTask_8c157a74, &installed_state, 0);
+            break;
+#endif
     }
 }
 
@@ -414,3 +460,42 @@ int InputCheckColdBoot_8c012984(void)
     LOG_DEBUG(("[INPUT] InputCheckColdBoot_8c012984: name already \"%s\"\n", var_bootSentinel_8c157aec))
     return 0;
 }
+
+#if NAOMI_CHANGE_MOTOR_STATUS
+STATIC void FUN_8c023a4e(MotorLink *link)
+{
+    njPrint(NJM_LOCATION(15, 28), "MOTOR TROUBLE CODE:%x", var_8c1742d8.status_0x08);
+}
+
+STATIC void FUN_8c023ab8(MotorLink *link)
+{
+    if (var_8c174162 == 0) {
+        var_8c1742d8.status_0x08 = ~(((var_8c173d4e[0] & 0x8000) >> 15) + ((var_8c173d4e[0] & 0x4000) >> 13) +
+                                     ((var_8c173d4e[0] & 0x2000) >> 11) + ((var_8c173d4e[0] & 0x1000) >> 9) +
+                                     ((var_8c173d56[0] & 0x8000) >> 11) + ((var_8c173d56[0] & 0x4000) >> 9) +
+                                     ((var_8c173d56[0] & 0x2000) >> 7) + ((var_8c173d56[0] & 0x1000) >> 5));
+        if (var_8c1742d8.status_0x08 == 0xff) {
+            if (++link->retries_0x0a > 30) {
+                var_8c1742d8.field_0x00 = 0;
+                var_8c1742d8.phase_0x04 = 2;
+            }
+        } else if ((var_8c1742d8.status_0x08 >= 0xe0 && var_8c1742d8.status_0x08 <= 0xe3) ||
+                   (var_8c1742d8.status_0x08 >= 0xe6 && var_8c1742d8.status_0x08 <= 0xe9) ||
+                   var_8c1742d8.status_0x08 == 0xea) {
+            link->phase_0x04++;
+        } else {
+            link->retries_0x0a = 0;
+        }
+    }
+}
+
+void FUN_8c023b74(void)
+{
+    init_8c0585bc[var_8c1742d8.phase_0x04](&var_8c1742d8);
+}
+
+void FUN_8c023b84(MotorLink *link)
+{
+    njPrint(NJM_LOCATION(4, 28), "MOTOR NETWORK ERROR IN:%x OUT:%x", link->field_0x09, link->status_0x08);
+}
+#endif

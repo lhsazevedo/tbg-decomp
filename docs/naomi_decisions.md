@@ -30,6 +30,14 @@ Each one says what was done and how to undo it.
    `runEndScreenTask`/`Hold`/`Exit`, `var_runEndScreen`, `init_runEndScreenPhases`
    (flag `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN`). What the sprite shows (game over?
    time up?) is not known; `title`'s `FUN_8c02ad5c` stays unnamed. Undo: a rename.
+7. **`input`: one flag, `NAOMI_CHANGE_NO_PAD_VIB_PORT`, for both tail changes** (no
+   vibration lookup, no clearing without a controller): NAOMI rewrote the same few
+   lines. The auto task keeps an empty `else` (the shape that matches; the manual
+   task's has no `else`). Splitting it is two `#if`s.
+8. **`input`'s motor code keeps `FUN_` names; its struct is `MotorLink`** (`game`'s
+   `var_8c1742d8`) and `game`'s two I/O words are `Uint16[4]` arrays, as
+   `game`'s B lays them out. The code stays in `input`: the P cut at 8C023A4E is not
+   4-aligned, so `game` cannot start there.
 
 ## Open (yours)
 
@@ -47,7 +55,9 @@ Each one says what was done and how to undo it.
   - `var_relineMode` and "reverse beep";
   - the parameters of `FUN_8c0242f4`/`FUN_8c024c7e`;
   - `var_8c173cac` (checksum-fail flag) and `const_dataEmpty_8c04ef04`;
-  - `njSetPvmTextureList`/`njLoadTexturePvmMemory` in lib unit 078cb8.
+  - `njSetPvmTextureList`/`njLoadTexturePvmMemory` in lib unit 078cb8;
+  - `pdGetPeripheral` for lib unit 073374's `FUN_8c073870` (`input` calls it as
+    DC calls the SDK's).
 - **`stop` blocked:** one R10/R11 swap in `StopSetup`. Status below.
 
 ## Log
@@ -56,3 +66,4 @@ Each one says what was done and how to undo it.
   88059d57..3ffa1d5f. stop deferred.
 - Batch 6: scene_objects built from C (`NAOMI_CHANGE_SCENE_OBJECT_START_PHASE`).
 - Batch 6: results built from C (`NAOMI_CHANGE_ARCADE_RUN_END_SCREEN`, reused `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT`).
+- Batch 6: input built from C (five flags; see table).

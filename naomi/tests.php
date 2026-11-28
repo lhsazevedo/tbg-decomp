@@ -10,6 +10,28 @@ return [
     ],
     'groups' => [
         [
+            // NAOMI_CHANGE_NO_PAD_VIB_PORT, NAOMI_CHANGE_INPUT_RAW_TASK and
+            // NAOMI_CHANGE_FORTY_FIVE_IN_GAME give four of these NAOMI
+            // counterparts; the motor checks are NAOMI_CHANGE_MOTOR_STATUS.
+            "tests" => [
+                "../tests/012324_input/8c012324_inputMenuTask.php",
+                "tests/012324_input/8c012504_inputManualTask.php",
+                "tests/012324_input/8c012718_inputAutoTask.php",
+                "tests/012324_input/8c023956_inputRawTask.php",
+                "tests/012324_input/8c0128cc_InputInstall.php",
+                "../tests/012324_input/8c012970_InputPollDrive.php",
+                "tests/012324_input/8c012984_InputCheckColdBoot.php",
+                "tests/012324_input/8c023a4e_FUN.php",
+                "tests/012324_input/8c023ab8_FUN.php",
+                "tests/012324_input/8c023b74_FUN.php",
+                "tests/012324_input/8c023b84_FUN.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/023468_input.obj",
+                "../build/output_test_naomi/src/core/012324_input.obj",
+            ]
+        ],
+        [
             // installResults no longer requests the common resources
             // (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT); the run-end screen is
             // NAOMI_CHANGE_ARCADE_RUN_END_SCREEN.

@@ -55,7 +55,7 @@
           .EXPORT     _FUN_8c021920
           .EXPORT     _SndMidiResetFxAndPlay_8c010846
           .EXPORT     _SndGetSoundMode_8c010924
-          .EXPORT     _FUN_8c021abc
+          .EXPORT     _SndUpdateAdxVolFade_8c010a40
           .EXPORT     _SndUpdateEngine_8c010c6e
           .EXPORT     _SndStopBgm_8c010d8a
           .EXPORT     _FUN_8c021e5e
@@ -1238,7 +1238,7 @@ LAB_8c021a9c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c021abc:
+_SndUpdateAdxVolFade_8c010a40:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15

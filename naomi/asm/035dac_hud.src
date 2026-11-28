@@ -1,5 +1,5 @@
 ; 035dac_hud: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c023a12
+          .IMPORT     _InputPollDrive_8c012970
           .IMPORT     _FUN_8c024560
           .IMPORT     _FUN_8c0246ea
           .IMPORT     _FUN_8c0249ac
@@ -1316,7 +1316,7 @@ LP_8c03668c:
 LP_8c036690:
           .DATA.L     _FUN_8c02507c
 LP_8c036694:
-          .DATA.L     _FUN_8c023a12
+          .DATA.L     _InputPollDrive_8c012970
 LP_8c036698:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c03669c:
@@ -1474,7 +1474,7 @@ LP_8c0367b4:
 LP_8c0367b8:
           .DATA.L     _FUN_8c02507c
 LP_8c0367bc:
-          .DATA.L     _FUN_8c023a12
+          .DATA.L     _InputPollDrive_8c012970
 LP_8c0367c0:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c0367c4:

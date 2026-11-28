@@ -1,14 +1,14 @@
 ; 023468_input: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c021abc
+          .IMPORT     _SndUpdateAdxVolFade_8c010a40
           .IMPORT     _init_btnRemapManual_8c03be80
           .IMPORT     _init_btnRemapAuto_8c03beb8
           .IMPORT     _init_btnRemapWheelManual_8c03bef0
           .IMPORT     _init_btnRemapWheelAuto_8c03bf18
-          .IMPORT     _FUN_8c073870
+          .IMPORT     _pdGetPeripheral
           .IMPORT     _TaskInstall_8c014ae8
           .IMPORT     _VmGameUpdateLcd_8c01c910
           .IMPORT     __quick_odd_mvn
-          .IMPORT     _const_8c04ef10
+          .IMPORT     _const_fortyFive_8c04ef10
           .IMPORT     _const_peripheralZero_8c033318
           .IMPORT     _njPrint
           .IMPORT     _strcmp
@@ -19,37 +19,34 @@
           .IMPORT     _var_8c173d56
           .IMPORT     _var_8c174162
           .IMPORT     _var_8c1742d8
-          .IMPORT     _var_8c1742dc
-          .IMPORT     _var_8c1742e0
           .IMPORT     _var_vibport_8c1ba354
           .IMPORT     _var_peripheral_8c1ba358
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_driveMode_8c1bb8c8
-          .IMPORT     _var_8c1d84c8
-          .IMPORT     _var_8c1d8540
+          .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_activeCtrlType_8c157a70
           .IMPORT     _var_peripherals_8c1ba35c
-          .EXPORT     _FUN_8c023468
-          .EXPORT     _FUN_8c023648
-          .EXPORT     _FUN_8c0237e8
-          .EXPORT     _FUN_8c023956
           .EXPORT     _InputInstall_8c0128cc
-          .EXPORT     _FUN_8c023a12
-          .EXPORT     _FUN_8c023a26
-          .EXPORT     _FUN_8c023a4e
-          .EXPORT     _FUN_8c023ab8
+          .EXPORT     _InputPollDrive_8c012970
+          .EXPORT     _InputCheckColdBoot_8c012984
           .EXPORT     _FUN_8c023b74
           .EXPORT     _FUN_8c023b84
-          .EXPORT     _const_8c04ed1c
-          .EXPORT     _const_8c04ed34
-          .EXPORT     _init_8c0585b8
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _inputMenuTask_8c012324
+          .EXPORT     _inputManualTask_8c012504
+          .EXPORT     _inputAutoTask_8c012718
+          .EXPORT     _inputRawTask_8c023956
+          .EXPORT     _FUN_8c023a4e
+          .EXPORT     _FUN_8c023ab8
+          .EXPORT     _init_fortyFive_8c03bf40
           .EXPORT     _init_8c0585bc
-          .EXPORT     _var_8c173d0c
-          .EXPORT     _var_8c173d1c
-          .EXPORT     _var_8c173d20
-          .EXPORT     _var_8c173d24
+          .EXPORT     _var_keyRepeat_8c157ad4
+          .EXPORT     _var_stickLatchX_8c157ae4
+          .EXPORT     _var_stickLatchY_8c157ae8
+          .EXPORT     _var_bootSentinel_8c157aec
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c023468:
+_inputMenuTask_8c012324:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV         #0,R13
@@ -184,7 +181,7 @@ LP_8c023554:
 LP_8c023558:
           .DATA.L     _var_peripheral_8c1ba358
 LP_8c02355c:
-          .DATA.L     _FUN_8c073870
+          .DATA.L     _pdGetPeripheral
 LP_8c023560:
           .DATA.L     H'000F06FE
 LP_8c023564:
@@ -194,9 +191,9 @@ LP_8c023568:
 LP_8c02356c:
           .DATA.L     __quick_odd_mvn
 LP_8c023570:
-          .DATA.L     _var_8c173d1c
+          .DATA.L     _var_stickLatchX_8c157ae4
 LP_8c023574:
-          .DATA.L     _var_8c173d20
+          .DATA.L     _var_stickLatchY_8c157ae8
 LAB_8c023578:
           MOV.L       R13,@R5
 LAB_8c02357a:
@@ -309,12 +306,12 @@ LP_8c023634:
 LP_8c023638:
           .DATA.L     _var_vibport_8c1ba354
 LP_8c02363c:
-          .DATA.L     _var_8c173d0c
+          .DATA.L     _var_keyRepeat_8c157ad4
 LP_8c023640:
           .DATA.L     _VmGameUpdateLcd_8c01c910
 LP_8c023644:
-          .DATA.L     _FUN_8c021abc
-_FUN_8c023648:
+          .DATA.L     _SndUpdateAdxVolFade_8c010a40
+_inputManualTask_8c012504:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -460,7 +457,7 @@ LP_8c023744:
 LP_8c023748:
           .DATA.L     _var_peripheral_8c1ba358
 LP_8c02374c:
-          .DATA.L     _FUN_8c073870
+          .DATA.L     _pdGetPeripheral
 LP_8c023750:
           .DATA.L     H'000F06FE
 LP_8c023754:
@@ -544,7 +541,7 @@ LAB_8c0237d6:
           MOV.L       @R15+,R13
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c0237e8:
+_inputAutoTask_8c012718:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -615,9 +612,9 @@ LP_8c023860:
           .DATA.W     H'0220
           .DATA.W     H'0000
 LP_8c023864:
-          .DATA.L     _var_8c1d84c8
+          .DATA.L     _var_busState_8c1bb9d0+H'27C
 LP_8c023868:
-          .DATA.L     _var_8c1d8540
+          .DATA.L     _var_busState_8c1bb9d0+H'2F4
 LP_8c02386c:
           .DATA.L     _var_resetRequested_8c157a78
 LP_8c023870:
@@ -627,7 +624,7 @@ LP_8c023874:
 LP_8c023878:
           .DATA.L     _var_peripheral_8c1ba358
 LP_8c02387c:
-          .DATA.L     _FUN_8c073870
+          .DATA.L     _pdGetPeripheral
 LP_8c023880:
           .DATA.L     H'000F06FE
 LP_8c023884:
@@ -750,7 +747,7 @@ LAB_8c02394a:
           MOV.L       @R15+,R13
           JMP         @R1
           MOV.L       @R15+,R14
-_FUN_8c023956:
+_inputRawTask_8c023956:
           STS.L       PR,@-R15
           MOV.L       LP_8c02397c,R3
           JSR         @R3
@@ -772,7 +769,7 @@ LP_8c023974:
 LP_8c023978:
           .DATA.L     _VmGameUpdateLcd_8c01c910
 LP_8c02397c:
-          .DATA.L     _FUN_8c073870
+          .DATA.L     _pdGetPeripheral
 LP_8c023980:
           .DATA.L     _var_peripheral_8c1ba358
 LP_8c023984:
@@ -853,19 +850,19 @@ LAB_8c023a08:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c023a12:
+_InputPollDrive_8c012970:
           MOV.L       LP_8c023a88,R2
           MOV.L       @R2,R3
           TST         R3,R3
           BF          LAB_8c023a20
           MOV         #0,R5
-          BRA         _FUN_8c023648
+          BRA         _inputManualTask_8c012504
           MOV         R5,R4
 LAB_8c023a20:
           MOV         #0,R5
-          BRA         _FUN_8c0237e8
+          BRA         _inputAutoTask_8c012718
           MOV         R5,R4
-_FUN_8c023a26:
+_InputCheckColdBoot_8c012984:
           STS.L       PR,@-R15
           MOV.L       LP_8c023aa0,R2
           MOV.L       LP_8c023a9c,R4
@@ -910,31 +907,31 @@ LP_8c023a70:
 LP_8c023a74:
           .DATA.L     _var_pushedTask_8c157a74
 LP_8c023a78:
-          .DATA.L     _FUN_8c023468
+          .DATA.L     _inputMenuTask_8c012324
 LP_8c023a7c:
-          .DATA.L     _var_8c173d1c
+          .DATA.L     _var_stickLatchX_8c157ae4
 LP_8c023a80:
-          .DATA.L     _var_8c173d20
+          .DATA.L     _var_stickLatchY_8c157ae8
 LP_8c023a84:
-          .DATA.L     _var_8c173d0c
+          .DATA.L     _var_keyRepeat_8c157ad4
 LP_8c023a88:
           .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c023a8c:
-          .DATA.L     _FUN_8c023648
+          .DATA.L     _inputManualTask_8c012504
 LP_8c023a90:
-          .DATA.L     _FUN_8c0237e8
+          .DATA.L     _inputAutoTask_8c012718
 LP_8c023a94:
-          .DATA.L     _FUN_8c023956
+          .DATA.L     _inputRawTask_8c023956
 LP_8c023a98:
-          .DATA.L     _init_8c0585b8
+          .DATA.L     _init_fortyFive_8c03bf40
 LP_8c023a9c:
-          .DATA.L     _var_8c173d24
+          .DATA.L     _var_bootSentinel_8c157aec
 LP_8c023aa0:
           .DATA.L     _strcmp
 LP_8c023aa4:
           .DATA.L     _strcpy
 LP_8c023aa8:
-          .DATA.L     _var_8c1742e0
+          .DATA.L     _var_8c1742d8+H'8
 LP_8c023aac:
           .DATA.L     _const_8c04ed1c
 LP_8c023ab0:
@@ -1104,7 +1101,7 @@ LP_8c023bd0:
 LP_8c023bd4:
           .DATA.L     _init_8c0585bc
 LP_8c023bd8:
-          .DATA.L     _var_8c1742dc
+          .DATA.L     _var_8c1742d8+H'4
 LP_8c023bdc:
           .DATA.L     _const_8c04ed34
 LP_8c023be0:
@@ -1130,18 +1127,18 @@ _const_8c04ed34:
           .DATA.L     H'78253A54
           .DATA.L     H'00000000
           .SECTION    D, DATA, ALIGN=4
-_init_8c0585b8:
-          .DATA.L     _const_8c04ef10
+_init_fortyFive_8c03bf40:
+          .DATA.L     _const_fortyFive_8c04ef10
 _init_8c0585bc:
           .DATA.L     _FUN_8c023ab8
           .DATA.L     _FUN_8c023a4e
           .SECTION    B, DATA, ALIGN=4
-_var_8c173d0c:
+_var_keyRepeat_8c157ad4:
           .RES.B      16
-_var_8c173d1c:
+_var_stickLatchX_8c157ae4:
           .RES.B      4
-_var_8c173d20:
+_var_stickLatchY_8c157ae8:
           .RES.B      4
-_var_8c173d24:
+_var_bootSentinel_8c157aec:
           .RES.B      8
           .END

@@ -117,7 +117,7 @@ NAOMI_UNITS = [
     "core/010e90_vibration",
     "core/010fe8_heap",
     "core/011120_asset_queues",
-    "naomi/023468_input",
+    "core/012324_input",
     "naomi/023be8_game",
     "naomi/024eec_route",
     "naomi/025bb4",
