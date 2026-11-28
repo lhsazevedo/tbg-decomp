@@ -128,4 +128,10 @@
 #define NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT NAOMI_DEFAULT
 #endif
 
+/* Sprite: SpriteGetQuadSize, for the quad-texture sprite sheets NAOMI's title
+   draws. */
+#ifndef NAOMI_CHANGE_QUAD_SPRITE_SHEETS
+#define NAOMI_CHANGE_QUAD_SPRITE_SHEETS NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

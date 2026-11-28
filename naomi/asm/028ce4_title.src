@@ -34,7 +34,7 @@
           .IMPORT     _GameStartCourse_8c013310
           .IMPORT     _FUN_8c026a3c
           .IMPORT     _FUN_8c026a7a
-          .IMPORT     _FUN_8c027570
+          .IMPORT     _SpriteGetQuadSize_8c027570
           .IMPORT     _FUN_8c0275ac
           .IMPORT     _FUN_8c027660
           .IMPORT     _FUN_8c028054
@@ -5450,7 +5450,7 @@ LP_8c02b2c8:
 LP_8c02b2cc:
           .DATA.L     H'43400000
 LP_8c02b2d0:
-          .DATA.L     _FUN_8c027570
+          .DATA.L     _SpriteGetQuadSize_8c027570
 LP_8c02b2d4:
           .DATA.L     _njDrawPolygon
 LP_8c02b2d8:

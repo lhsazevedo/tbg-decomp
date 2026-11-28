@@ -1,8 +1,11 @@
 ; 02749c_sprite: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     __slow_mvn
           .IMPORT     _njDrawSprite2D
-          .EXPORT     _FUN_8c027570
+          .EXPORT     _SpriteGetQuadSize_8c027570
           .EXPORT     _SpriteDraw_8c014f54
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _drawSpriteLerp_8c014ff6
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
 _SpriteDraw_8c014f54:
           MOV.L       R14,@-R15
@@ -90,20 +93,33 @@ LAB_8c027518:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-          .DATA.W     H'FFFB
-          .DATA.L     H'7FF8FFEB
-          .DATA.L     H'F741445A
-          .DATA.L     H'2F62F851
-          .DATA.L     H'F32D1F71
-          .DATA.L     H'FA7C455A
-          .DATA.L     H'64F26573
-          .DATA.L     H'F93CF22D
-          .DATA.L     H'F893FA33
-          .DATA.L     H'F72CF02C
-          .DATA.L     H'F58EF4AE
-          .DATA.L     H'FEF97F08
-          .DATA.L     H'FFF9AF96
-_FUN_8c027570:
+_drawSpriteLerp_8c014ff6:
+          FMOV        FR15,@-R15
+          FMOV        FR14,@-R15
+          ADD         #-8,R15
+          LDS         R4,FPUL
+          FSUB        FR4,FR7
+          FSUB        FR5,FR8
+          MOV.L       R6,@R15
+          MOV.L       R7,@(4,R15)
+          FLOAT       FPUL,FR3
+          LDS         R5,FPUL
+          FMOV        FR7,FR10
+          MOV         R7,R5
+          MOV.L       @R15,R4
+          FLOAT       FPUL,FR2
+          FMOV        FR3,FR9
+          FDIV        FR3,FR10
+          FDIV        FR9,FR8
+          FMOV        FR2,FR0
+          FMOV        FR2,FR7
+          FMAC        FR0,FR10,FR4
+          FMAC        FR0,FR8,FR5
+          ADD         #8,R15
+          FMOV        @R15+,FR14
+          BRA         _SpriteDraw_8c014f54
+          FMOV        @R15+,FR15
+_SpriteGetQuadSize_8c027570:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV         R5,R0

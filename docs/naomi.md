@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 44 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 34 NAOMI-only |
+| Units | 78 game objects: 45 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 33 NAOMI-only |
 
 ## Building
 
@@ -117,7 +117,7 @@ estimates.
 | - | `026fe4_globals` | naomi/asm (D B) | `1ba1c8_globals` |
 | 8C026FE4-8C0270D4 | `014a9c_tasks` | src (C) | same |
 | 8C0270D4-8C02749C | `014b8c_backup` | src (C) | same |
-| 8C02749C-8C0275AC | `02749c_sprite` | naomi/asm | `014f54_sprite` |
+| 8C02749C-8C0275AC | `014f54_sprite` | src (C, NAOMI flags) | same |
 | 8C0275AC-8C0276D8 | `0275ac` | naomi/asm | - |
 | 8C0276D8-8C027FF0 | `015034_text` | src (C) | same |
 | 8C027FF0-8C028CE4 | `027ff0_attract` | naomi/asm (C D B) | `01594c_attract` |
@@ -221,7 +221,7 @@ C and DSGLH.
 - No `.INCBIN`. Raw data left in `naomi/asm` for hand-fixing:
   - the cart header (`020000_header`, all `.DATA.L`);
   - code no function start reaches, emitted as `.DATA.W`: game units
-    `0211b8_sound`, `02219c_asset_queues`, `023be8_game`, `02749c_sprite`,
+    `0211b8_sound`, `02219c_asset_queues`, `023be8_game`,
     `027ff0_attract`, `028ce4_title`, `033a6c_results`, `0410b8_scene_objects`,
     `0429c0_drive_msg`, `0475c4`, `021000_startup` (one halfword); library
     units `04b1ac`, `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
@@ -287,6 +287,7 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `CinematicStartTour` | `NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE` | The caption textbox is 0x20 tall (one line; DC 0x40) |
 | `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_RELINE_BUS` | `CurrentCourse` gains `relineBus_0x50` (`s_`/`w_reline_bus.dat`, loaded by `route` outside the attract demo), freed here unless `var_isAttractDemo` |
 | `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_VIB_CLEAR_IN_GAME` | Calls `game`'s `FUN_8c0243a2` (resets a pattern player of NAOMI's own) where DC calls `VibClear` |
+| `SpriteGetQuadSize` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: the width and height of an entry of a quad-texture sprite sheet (byte offsets to entries of size then UVs; `0275ac` draws them), for `title` |
 | `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll` no longer frees them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
 
 ## Rev A flags in NAOMI

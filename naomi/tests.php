@@ -10,6 +10,17 @@ return [
     ],
     'groups' => [
         [
+            "tests" => [
+                "../tests/014f54_sprite/8c014f54_SpriteDraw.php",
+                "../tests/014f54_sprite/8c014ff6_drawSpriteLerp.php",
+                "tests/014f54_sprite/8c027570_SpriteGetQuadSize.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/02749c_sprite.obj",
+                "../build/output_test_naomi/src/core/014f54_sprite.obj",
+            ]
+        ],
+        [
             // PracticeMenuReturn's test expects DC's CourseMenuRequestCommonResources
             // call (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT).
             "tests" => [
