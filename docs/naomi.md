@@ -113,7 +113,7 @@ estimates.
 | 8C023468-8C023BE8 | `012324_input` | src (C, NAOMI flags) | same |
 | 8C023BE8-8C024EEC | `023be8` | naomi/asm (C D B) | - |
 | 8C024EEC-8C025BB4 | `024eec_game` | naomi/asm (C D B) | `0129cc_game` |
-| 8C025BB4-8C026EF8 | `025bb4_route` | naomi/asm (C D B) | `013ae8_route`, `014934_unused_load` |
+| 8C025BB4-8C026EF8 | `025bb4_route` | naomi/asm (C D B) | `013ae8_route` |
 | 8C026EF8-8C026FE4 | `0149b0_sbinit` | src (C, NAOMI flags) | same |
 | - | `1ba1c8_globals` | src (C, NAOMI flags) | same |
 | 8C026FE4-8C0270D4 | `014a9c_tasks` | src (C) | same |

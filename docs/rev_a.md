@@ -37,13 +37,14 @@ course_menu below).
 - 59 of 69 game objects with code are identical modulo relocations.
 - Code changed in 10 units: `0129cc_game`, `013ae8_route`, `014934_unused_load`,
   `018644_file_select`, `01b19c_system_menu`, `01fa78_hud`, `024280_bus_input`,
-  `02786c_bus_draw`, `02b464_grading`, `02c884_stop`.
+  `02786c_bus_draw`, `02b464_grading`, `02c884_stop`. `014934_unused_load`
+  has since been merged into `013ae8_route` (see `docs/naomi_decisions.md`).
 
 ## Code changes
 
 | Function | Flag | Rev A |
 |---|---|---|
-| `RouteSpawnLoadTask`, `UnusedLoadSpawnTask` | `REV_A_FIX_ROUTE_LOAD_STALE_POINTERS` | Also zero `var_viewParams_8c18ad28` and `var_routeModelIndexes_8c18adb0` |
+| `RouteInstallLoad`, `RouteInstallUnusedLoad` | `REV_A_FIX_ROUTE_LOAD_STALE_POINTERS` | Also zero `var_viewParams_8c18ad28` and `var_routeModelIndexes_8c18adb0` |
 | `SystemMenuWriteToVmu` | `REV_A_FIX_VMU_RUN_REPORT_GAME_MODE` | Run report / unlock update only when `var_gameMode == 0` |
 | `drawMirror` | `REV_A_CHANGE_FAR_MIRROR_NIGHT_LIGHT` | The far (`lod != 0`) mirror model at night draws with the simple light (`njCnkSimpleDrawObject`), as `drawAhead` already did, instead of the easy light |
 | `HudSpawnTask` | `REV_A_FIX_HUD_MARK_TIMER_INIT` | Also initializes `var_hudMark_8c2264a8+0x8` |
@@ -169,7 +170,7 @@ symbol (scratch diff), not yet confirmed by a full Rev A match.
 | `GameInit` | 8C0134F0~ | matches | `var_8c226434/438` stores under `#if !REV_A_CHANGE_GAME_INIT_SKIP_UNUSED_VARS` |
 | `RouteInstallLoad` | 8C0144F4 | matches | `var_routeModelIndexes = NULL; var_viewParams = NULL;` first, in that order |
 | `segmentReloadTask` | 8C01455C | matches | no source change |
-| `UnusedLoadInstall` | 8C014940 | matches | same two stores as `RouteInstallLoad` |
+| `RouteInstallUnusedLoad` | 8C014940 | matches | same two stores as `RouteInstallLoad` |
 | `FileSelectIsSaveValid` | 8C018824 | matches | `< 1` returns 0, then `if (days > 30) days = 30;`; the course loop is indexed (`courses_0x44[i]`, matches the original too): the pointer walk ranked 1 above `rec` |
 | `SystemMenuWriteToVmu` | 8C01B290 | matches | the four run-report copies inside `if (var_gameMode == 0)`; `ProfileFileUpdateUnlocks` stays unconditional |
 | `HudInstall` | 8C0201BC | matches | `var_hudMark.displayTimer_0x08 = 0;` after `laneLatch_0x38` |

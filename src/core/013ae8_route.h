@@ -215,6 +215,7 @@ void RouteStartModelLoadPass_8c013d78(void);
 void RouteFreeAllModels_8c013dae(void);
 void RouteFreePedestrianAssets_8c013ee4(void);
 int RouteGetLatch_8c01432a(void);
-void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state);
+/* Nothing calls it. */
+void RouteInstallUnusedLoad_8c014934();
 
 #endif // _013AE8_ROUTE_H

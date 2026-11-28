@@ -390,7 +390,7 @@ return [
                 "tests/013ae8_route/8c0144fc_RouteInstallLoad.php",
                 "tests/013ae8_route/8c014550_segmentReloadTask.php",
                 "tests/013ae8_route/8c01468e_RouteInstallSegmentReload.php",
-                "tests/013ae8_route/8c014784_RouteUnusedTask.php",
+                "tests/013ae8_route/8c014784_unusedLoadTask.php",
             ],
             "objects" => [
                 "build/output_test/src/core/013ae8_route.obj",

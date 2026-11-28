@@ -639,9 +639,9 @@ void RouteInstallSegmentReload_8c01468e(void)
 }
 
 /* routeLoadTask_8c014338 without TileStreamLoad_8c021810, rebinding the
- * interior texture at the end. Only UnusedLoadInstall_8c014934 installs it, and
- * nothing calls that. */
-void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
+ * interior texture at the end. Only RouteInstallUnusedLoad_8c014934 installs
+ * it, and nothing calls that. */
+STATIC void unusedLoadTask_8c014784(RouteLoadTask *task, void *state)
 {
     switch (task->stage_0x08) {
         case ROUTE_LOAD_STATE_INIT:
@@ -706,4 +706,34 @@ void RouteUnusedTask_8c014784(RouteLoadTask *task, void *state)
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
     SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_loadingResourceGroup_8c1bc3f8, (task->frame_0x0c++ >> 2) % 6 + 1);
 #endif
+}
+
+/* Unused twin of RouteInstallLoad_8c0144fc. */
+void RouteInstallUnusedLoad_8c014934()
+{
+    RouteLoadTask *task;
+    void *state;
+
+#if REV_A_FIX_ROUTE_LOAD_STALE_POINTERS
+    var_routeModelIndexes_8c18adb0 = NULL;
+    var_viewParams_8c18ad28 = NULL;
+#endif
+
+    njSetBackColor(0xff418dff, 0xff418dff, 0xff418dff);
+    var_loadScreenActive_8c157a6c = 1;
+
+    TaskInstall_8c014ae8(
+        var_tasks_8c1ba3c8,
+        (void *) &unusedLoadTask_8c014784,
+        (Task **) &task,
+        &state,
+        0
+    );
+    task->stage_0x08 = ROUTE_LOAD_STATE_INIT;
+    task->frame_0x0c = 0;
+
+    njGarbageTexture(var_tex_8c157af8, 0xc00);
+
+    /* Half RouteInstallLoad_8c0144fc's dat/nj queue sizes. */
+    AsqInitQueues_8c011f36(0x20, 0x400, 0x400, 0x40);
 }

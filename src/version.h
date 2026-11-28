@@ -29,7 +29,7 @@
 #define NAOMI_DEFAULT 0
 #endif
 
-/* RouteInstallLoad / UnusedLoadInstall also NULL var_routeModelIndexes and var_viewParams. */
+/* RouteInstallLoad / RouteInstallUnusedLoad also NULL var_routeModelIndexes and var_viewParams. */
 #ifndef REV_A_FIX_ROUTE_LOAD_STALE_POINTERS
 #define REV_A_FIX_ROUTE_LOAD_STALE_POINTERS VERSION_DEFAULT
 #endif

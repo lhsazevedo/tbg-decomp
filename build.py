@@ -31,7 +31,6 @@ UNITS = [
     "core/012324_input",
     "core/0129cc_game",
     "core/013ae8_route",
-    "core/014934_unused_load",
     "core/0149b0_sbinit",
     "core/1ba1c8_globals",
     "core/014a9c_tasks",
