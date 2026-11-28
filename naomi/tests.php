@@ -10,6 +10,23 @@ return [
     ],
     'groups' => [
         [
+            // NAOMI changes what both DC tests check: vibration
+            // (NAOMI_CHANGE_VIB_CLEAR_IN_GAME), the stop-name ADX
+            // (NAOMI_CHANGE_STOP_NAME_ADX) and DriveCueInit's reverse-beep
+            // reset (NAOMI_CHANGE_REVERSE_BEEP).
+            "tests" => [
+                "tests/020214_drive_cue/8c020214_driveCueTask.php",
+                "tests/020214_drive_cue/8c020528_DriveCueInit.php",
+                "tests/020214_drive_cue/8c0370c8_DriveCueStopReverseBeep.php",
+                "tests/020214_drive_cue/8c0370e4_DriveCueStartReverseBeep.php",
+                "tests/020214_drive_cue/8c0370f8_clearReverseBeep.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/036dc0_drive_cue.obj",
+                "../build/output_test_naomi/src/020214_drive_cue.obj",
+            ]
+        ],
+        [
             // initEntryState's segment-advance test leaves the next opcode
             // unset (NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END), and
             // TrafficRunEntryScript's opcode-1 test var_8c173ca8

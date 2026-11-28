@@ -146,7 +146,7 @@ NAOMI_UNITS = [
     "ui/01e27c_practice_menu",
     "ui/01f3c0_ending",
     "naomi/035dac_hud",
-    "naomi/036dc0_drive_cue",
+    "020214_drive_cue",
     "020594_vehicle_model",
     "0206f0_intersect",
     "0207d4_vec_xz",

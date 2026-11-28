@@ -117,8 +117,10 @@
 #define NAOMI_CHANGE_RELINE_BUS NAOMI_DEFAULT
 #endif
 
-/* VibClear's callers call game's FUN_8c0243a2, which resets a pattern player of
-   NAOMI's own, instead. */
+/* Vibration goes through a pattern player of NAOMI's own in game: VibClear's
+   callers call FUN_8c0243a2 instead, driveCueTask starts pattern 0
+   (FUN_8c0242f4) where it called VibStart and steps it (FUN_8c024332) where
+   it called VibUpdate. */
 #ifndef NAOMI_CHANGE_VIB_CLEAR_IN_GAME
 #define NAOMI_CHANGE_VIB_CLEAR_IN_GAME NAOMI_DEFAULT
 #endif
@@ -164,6 +166,18 @@
    the cruise speed to 100. */
 #ifndef NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE
 #define NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE NAOMI_DEFAULT
+#endif
+
+/* driveCueTask: the stop-name ADX starts at 30/8/17 (Wangan/Shinjuku/Ome; DC
+   63/40/17), with no practice-lesson offset. */
+#ifndef NAOMI_CHANGE_STOP_NAME_ADX
+#define NAOMI_CHANGE_STOP_NAME_ADX NAOMI_DEFAULT
+#endif
+
+/* DriveCue: a MIDI loop (midiHandles[2], sequence 2) that bus_input starts and
+   stops as the bus shifts into and out of reverse. */
+#ifndef NAOMI_CHANGE_REVERSE_BEEP
+#define NAOMI_CHANGE_REVERSE_BEEP NAOMI_DEFAULT
 #endif
 
 #endif // _VERSION_H

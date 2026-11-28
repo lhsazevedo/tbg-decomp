@@ -34,7 +34,7 @@
           .IMPORT     _var_8c1d8c88
           .IMPORT     _var_busStopTexlist_8c1bc424
           .IMPORT     _var_8c1d8d8c
-          .IMPORT     _var_8c242e40
+          .IMPORT     _var_driveCueState_8c2264b8
           .IMPORT     _var_8c244f94
           .IMPORT     _var_8c244fa0
           .IMPORT     _var_busState_8c1bb9d0
@@ -1785,7 +1785,7 @@ LP_8c0369f4:
 LP_8c0369f8:
           .DATA.L     _FUN_8c024c7e
 LP_8c0369fc:
-          .DATA.L     _var_8c242e40
+          .DATA.L     _var_driveCueState_8c2264b8+H'C
 LP_8c036a00:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c036a04:

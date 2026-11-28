@@ -4,8 +4,8 @@
           .IMPORT     _FUN_8c024c14
           .IMPORT     _FUN_8c024c26
           .IMPORT     _FUN_8c024c7e
-          .IMPORT     _FUN_8c0370c8
-          .IMPORT     _FUN_8c0370e4
+          .IMPORT     _DriveCueStopReverseBeep_8c0370c8
+          .IMPORT     _DriveCueStartReverseBeep_8c0370e4
           .IMPORT     _FUN_8c04af84
           .IMPORT     __divls
           .IMPORT     _njSin
@@ -163,9 +163,9 @@ LP_8c03afc0:
 LP_8c03afc4:
           .DATA.L     _var_8c1d8540
 LP_8c03afc8:
-          .DATA.L     _FUN_8c0370c8
+          .DATA.L     _DriveCueStopReverseBeep_8c0370c8
 LP_8c03afcc:
-          .DATA.L     _FUN_8c0370e4
+          .DATA.L     _DriveCueStartReverseBeep_8c0370e4
 _FUN_8c03afd0:
           MOV.L       LP_8c03b0e8,R1
           MOVA        LP_8c03b0f0,R0

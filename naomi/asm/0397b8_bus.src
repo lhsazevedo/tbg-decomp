@@ -27,7 +27,7 @@
           .IMPORT     _var_driveMode_8c1bb8c8
           .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d9094
-          .IMPORT     _var_8c242e40
+          .IMPORT     _var_driveCueState_8c2264b8
           .IMPORT     _var_8c244730
           .IMPORT     _var_busDoorLastFrame_8c227db4
           .IMPORT     _var_activeAttrGrid_8c228b3c
@@ -347,7 +347,7 @@ LP_8c0399d4:
 LP_8c0399d8:
           .DATA.L     _FUN_8c03bbaa
 LP_8c0399dc:
-          .DATA.L     _var_8c242e40
+          .DATA.L     _var_driveCueState_8c2264b8+H'C
 LP_8c0399e0:
           .DATA.L     _var_driveMode_8c1bb8c8
 LAB_8c0399e4:

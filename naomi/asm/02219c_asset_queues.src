@@ -75,7 +75,7 @@
           .EXPORT     _FUN_8c0232b2
           .EXPORT     _FUN_8c0232ca
           .EXPORT     _FUN_8c0232f4
-          .EXPORT     _FUN_8c0232fa
+          .EXPORT     _AsqGetRandomB_8c0121a8
           .EXPORT     _FUN_8c02333a
           .EXPORT     _init_8c0584f4
           .EXPORT     _var_8c173c88
@@ -2519,7 +2519,7 @@ _FUN_8c0232f4:
           MOV.L       LP_8c023368,R3
           RTS
           MOV.L       R4,@R3
-_FUN_8c0232fa:
+_AsqGetRandomB_8c0121a8:
           MOV.L       LP_8c023368,R4
           MOV.L       @R4,R3
           SHAR        R3
@@ -2538,7 +2538,7 @@ _AsqGetRandomInRangeB_8c0121be:
           TST         R3,R3
           BT/S        LAB_8c023330
           MOV.L       R4,@R15
-          BSR         _FUN_8c0232fa
+          BSR         _AsqGetRandomB_8c0121a8
           NOP
           MOV.L       LP_8c023364,R2
           MOV         R0,R1

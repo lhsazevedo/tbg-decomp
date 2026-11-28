@@ -100,7 +100,7 @@
           .IMPORT     _var_8c1d8d20
           .IMPORT     _var_8c1d8d60
           .IMPORT     _var_currentSysResGroupInfo_8c225fb0
-          .IMPORT     _var_8c2450e4
+          .IMPORT     _var_prevStopSegment_8c22870c
           .IMPORT     _var_currentCourse_8c1bb868
           .IMPORT     _var_gameMode_8c1bb8fc
           .IMPORT     _var_isFading_8c226568
@@ -4287,7 +4287,7 @@ LP_8c02aa24:
 LP_8c02aa28:
           .DATA.L     _sdMidiStopAll
 LP_8c02aa2c:
-          .DATA.L     _var_8c2450e4
+          .DATA.L     _var_prevStopSegment_8c22870c
 LP_8c02aa30:
           .DATA.L     _init_8c0620a8
 LP_8c02aa34:
@@ -4608,7 +4608,7 @@ LP_8c02ac88:
 LP_8c02ac8c:
           .DATA.L     _syMalloc
 LP_8c02ac90:
-          .DATA.L     _var_8c2450e4
+          .DATA.L     _var_prevStopSegment_8c22870c
 LAB_8c02ac94:
           MOV         #0,R4
 LAB_8c02ac96:
@@ -4719,7 +4719,7 @@ LP_8c02ad4c:
 LP_8c02ad50:
           .DATA.L     _syMalloc
 LP_8c02ad54:
-          .DATA.L     _var_8c2450e4
+          .DATA.L     _var_prevStopSegment_8c22870c
 LP_8c02ad58:
           .DATA.L     _memset
 _FUN_8c02ad5c:

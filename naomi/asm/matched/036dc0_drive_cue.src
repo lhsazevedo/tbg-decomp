@@ -1,6 +1,6 @@
 ; 036dc0_drive_cue: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AsqGetRandomInRangeB_8c0121be
-          .IMPORT     _FUN_8c0232fa
+          .IMPORT     _AsqGetRandomB_8c0121a8
           .IMPORT     _FUN_8c0242f4
           .IMPORT     _FUN_8c024332
           .IMPORT     _SndPlayAdx_8c010cd6
@@ -8,30 +8,27 @@
           .IMPORT     _TaskUninstall_8c014b66
           .IMPORT     _sdMidiPlay
           .IMPORT     _sdMidiStop
-          .IMPORT     _var_8c119a10
-          .IMPORT     _var_8c1d84c8
+          .IMPORT     _var_midiHandles_8c0fcd28
+          .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_practiceLesson_8c22640c
           .IMPORT     _var_practiceRules_8c226410
           .IMPORT     _var_cameraMode_8c227d9c
-          .IMPORT     _var_8c244fa8
-          .IMPORT     _var_8c2450e4
-          .IMPORT     _var_8c2450e8
-          .IMPORT     _var_midiHandles_8c0fcd28
+          .IMPORT     _var_runState_8c2285c4
+          .IMPORT     _var_prevStopSegment_8c22870c
+          .IMPORT     _var_nextStopSegment_8c228710
           .IMPORT     _var_playMode_8c1bb8d0
           .IMPORT     _var_route_8c18ad1c
-          .IMPORT     _var_runState_8c2285c4
           .IMPORT     _var_tasks_8c1ba5e8
-          .EXPORT     _FUN_8c036dc0
-          .EXPORT     _FUN_8c037078
-          .EXPORT     _FUN_8c0370c8
-          .EXPORT     _FUN_8c0370e4
-          .EXPORT     _FUN_8c0370f8
-          .EXPORT     _var_8c242e38
-          .EXPORT     _var_8c242e40
-          .EXPORT     _var_8c242e50
+          .EXPORT     _DriveCueInit_8c020528
+          .EXPORT     _DriveCueStopReverseBeep_8c0370c8
+          .EXPORT     _DriveCueStartReverseBeep_8c0370e4
           .EXPORT     _var_driveCueState_8c2264b8
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _driveCueTask_8c020214
+          .EXPORT     _clearReverseBeep_8c0370f8
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c036dc0:
+_driveCueTask_8c020214:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -173,7 +170,7 @@ LP_8c036eb8:
 LP_8c036ebc:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c036ec0:
-          .DATA.L     _var_8c2450e4
+          .DATA.L     _var_prevStopSegment_8c22870c
 LP_8c036ec4:
           .DATA.L     _var_driveCueState_8c2264b8
 LP_8c036ec8:
@@ -183,11 +180,11 @@ LP_8c036ecc:
 LP_8c036ed0:
           .DATA.L     H'3DBDA12F
 LP_8c036ed4:
-          .DATA.L     _var_8c1d84c8
+          .DATA.L     _var_busState_8c1bb9d0+H'27C
 LP_8c036ed8:
-          .DATA.L     _var_8c242e38
+          .DATA.L     _var_driveCueState_8c2264b8+H'4
 LP_8c036edc:
-          .DATA.L     _FUN_8c0232fa
+          .DATA.L     _AsqGetRandomB_8c0121a8
 LP_8c036ee0:
           .DATA.L     _FUN_8c0242f4
 LP_8c036ee4:
@@ -409,16 +406,16 @@ LP_8c03705c:
 LP_8c037060:
           .DATA.L     _SndPlayAdx_8c010cd6
 LP_8c037064:
-          .DATA.L     _var_8c2450e8
+          .DATA.L     _var_nextStopSegment_8c228710
 LP_8c037068:
-          .DATA.L     _var_8c244fa8
+          .DATA.L     _var_runState_8c2285c4+H'20
 LP_8c03706c:
           .DATA.L     _var_cameraMode_8c227d9c
 LP_8c037070:
-          .DATA.L     _FUN_8c0232fa
+          .DATA.L     _AsqGetRandomB_8c0121a8
 LP_8c037074:
           .DATA.L     _FUN_8c024332
-_FUN_8c037078:
+_DriveCueInit_8c020528:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -452,7 +449,7 @@ _FUN_8c037078:
           MOV.L       R3,@(8,R14)
           MOV.L       R1,@(12,R14)
           MOV.L       R13,@(20,R14)
-          BSR         _FUN_8c0370f8
+          BSR         _clearReverseBeep_8c0370f8
           MOV.L       R13,@(24,R14)
 LAB_8c0370be:
           ADD         #8,R15
@@ -460,7 +457,7 @@ LAB_8c0370be:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0370c8:
+_DriveCueStopReverseBeep_8c0370c8:
           MOV.L       LP_8c03711c,R3
           STS.L       PR,@-R15
           MOV.L       @R3,R0
@@ -476,7 +473,7 @@ LAB_8c0370da:
           MOV         #0,R3
           RTS
           MOV.L       R3,@R2
-_FUN_8c0370e4:
+_DriveCueStartReverseBeep_8c0370e4:
           MOV.L       LP_8c03711c,R0
           MOV         #0,R7
           MOV.L       LP_8c037120,R4
@@ -487,7 +484,7 @@ _FUN_8c0370e4:
           MOV         #2,R5
           JMP         @R3
           MOV.L       @R4,R4
-_FUN_8c0370f8:
+_clearReverseBeep_8c0370f8:
           MOV.L       LP_8c03711c,R2
           MOV         #0,R3
           RTS
@@ -499,7 +496,7 @@ LP_8c037102:
 LP_8c037104:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c037108:
-          .DATA.L     _FUN_8c036dc0
+          .DATA.L     _driveCueTask_8c020214
 LP_8c03710c:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c037110:
@@ -509,20 +506,14 @@ LP_8c037114:
 LP_8c037118:
           .DATA.L     _AsqGetRandomInRangeB_8c0121be
 LP_8c03711c:
-          .DATA.L     _var_8c242e50
+          .DATA.L     _var_driveCueState_8c2264b8+H'1C
 LP_8c037120:
-          .DATA.L     _var_8c119a10
+          .DATA.L     _var_midiHandles_8c0fcd28+H'8
 LP_8c037124:
           .DATA.L     _sdMidiStop
 LP_8c037128:
           .DATA.L     _sdMidiPlay
           .SECTION    B, DATA, ALIGN=4
 _var_driveCueState_8c2264b8:
-          .RES.B      4
-_var_8c242e38:
-          .RES.B      8
-_var_8c242e40:
-          .RES.B      16
-_var_8c242e50:
-          .RES.B      4
+          .RES.B      32
           .END

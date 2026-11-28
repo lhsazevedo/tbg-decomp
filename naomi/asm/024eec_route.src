@@ -36,7 +36,7 @@
           .IMPORT     _FUN_8c03179e
           .IMPORT     _FUN_8c0364e8
           .IMPORT     _FUN_8c036d0e
-          .IMPORT     _FUN_8c037078
+          .IMPORT     _DriveCueInit_8c020528
           .IMPORT     _RenderQueueReset_8c02239c
           .IMPORT     _RenderDrawFrame_8c022560
           .IMPORT     _RenderDrawFrameMainOnly_8c022910
@@ -1967,7 +1967,7 @@ LP_8c025430:
 LP_8c025434:
           .DATA.L     _FUN_8c0452bc
 LP_8c025438:
-          .DATA.L     _FUN_8c037078
+          .DATA.L     _DriveCueInit_8c020528
 LP_8c02543c:
           .DATA.L     _FUN_8c024f78
 LP_8c025440:

@@ -63,11 +63,11 @@
           .IMPORT     _var_practiceRules_8c226410
           .IMPORT     _var_8c242db8
           .IMPORT     _var_relinePoint_8c242de0
-          .IMPORT     _var_8c242e40
+          .IMPORT     _var_driveCueState_8c2264b8
           .IMPORT     _var_fadeRequest_8c226564
           .IMPORT     _var_fadeCompleteCallback_8c22656c
           .IMPORT     _var_messageBoxActive_8c22847c
-          .IMPORT     _var_8c2450e8
+          .IMPORT     _var_nextStopSegment_8c228710
           .IMPORT     _var_8c2450ec
           .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_currentSegment_8c228708
@@ -2123,7 +2123,7 @@ LP_8c043788:
 LP_8c04378c:
           .DATA.L     _FUN_8c0447d4
 LP_8c043790:
-          .DATA.L     _var_8c242e40
+          .DATA.L     _var_driveCueState_8c2264b8+H'C
 LAB_8c043794:
           MOV         #124,R0
           MOV.L       @(R0,R14),R1
@@ -3373,7 +3373,7 @@ _FUN_8c044058:
           RTS
           MOV.L       R2,@(8,R4)
 LP_8c04407c:
-          .DATA.L     _var_8c2450e8
+          .DATA.L     _var_nextStopSegment_8c228710
 LP_8c044080:
           .DATA.L     _PedestriansUninstallGroups_8c0297da
 LP_8c044084:
@@ -3445,7 +3445,7 @@ LP_8c044104:
 LP_8c044108:
           .DATA.L     _var_8c244fa8
 LP_8c04410c:
-          .DATA.L     _var_8c242e40
+          .DATA.L     _var_driveCueState_8c2264b8+H'C
 LP_8c044110:
           .DATA.L     _memset
 _FUN_8c044114:

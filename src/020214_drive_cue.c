@@ -14,6 +14,8 @@
 #include "020214_drive_cue.h"
 #include "02c884_stop.h"
 #include "02b464_grading.h"
+#include "0129cc_game.h" /* FUN_8c0242f4, FUN_8c024332 */
+#include "version.h"
 
 /* ====================
  * Non-initialized Globals
@@ -21,6 +23,15 @@
  */
 
 DriveCueState var_driveCueState_8c2264b8;
+
+/* ====================
+ * Forward Declarations
+ * ====================
+ */
+
+#if NAOMI_CHANGE_REVERSE_BEEP
+STATIC void clearReverseBeep_8c0370f8(void);
+#endif
 
 /* ====================
  * Functions
@@ -52,10 +63,18 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
                    --var_driveCueState_8c2264b8.ambientChimeTimer_0x04 < 0) {
             if (AsqGetRandomB_8c0121a8() & 1) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x3b, 0);
+#if NAOMI_CHANGE_VIB_CLEAR_IN_GAME
+                FUN_8c0242f4(0);
+#else
                 VibStart_8c010f7a(1);
+#endif
             } else {
                 sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x3c, 0);
+#if NAOMI_CHANGE_VIB_CLEAR_IN_GAME
+                FUN_8c0242f4(0);
+#else
                 VibStart_8c010f7a(2);
+#endif
             }
             var_driveCueState_8c2264b8.ambientChimeTimer_0x04 = 60;
             var_driveCueState_8c2264b8.ambientChimeState_0x00 = 1;
@@ -125,6 +144,21 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
                 }
             }
 
+#if NAOMI_CHANGE_STOP_NAME_ADX
+            switch (var_route_8c18ad1c) {
+            case ROUTE_WANGAN:
+                local1 = var_prevStopSegment_8c22870c + 30;
+                break;
+            case ROUTE_SHINJUKU:
+                local1 = var_prevStopSegment_8c22870c + 8;
+                break;
+            case ROUTE_OME:
+                local1 = var_prevStopSegment_8c22870c + 17;
+                break;
+            }
+
+            SndPlayAdx_8c010cd6(1, local1);
+#else
             switch (var_route_8c18ad1c) {
             case ROUTE_WANGAN:
                 local1 = var_prevStopSegment_8c22870c + 0x3f;
@@ -138,6 +172,7 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
             }
 
             SndPlayAdx_8c010cd6(1, local0 + local1);
+#endif
 
             if (var_prevStopSegment_8c22870c == var_nextStopSegment_8c228710) {
                 var_driveCueState_8c2264b8.stopAnnounceState_0x08 = 2;
@@ -211,9 +246,13 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
         var_driveCueState_8c2264b8.segmentChimeLatch_0x14 = 0;
     }
 
+#if NAOMI_CHANGE_VIB_CLEAR_IN_GAME
+    FUN_8c024332();
+#else
     if (var_vibport_8c1ba354 != (Uint32)-1 && var_progress_8c1ba1cc.vibration_0xc7 == 0) {
         VibUpdate_8c010fae(var_vibport_8c1ba354);
     }
+#endif
 }
 
 void DriveCueInit_8c020528()
@@ -229,5 +268,29 @@ void DriveCueInit_8c020528()
         var_driveCueState_8c2264b8.announceRequested_0x0c = 1;
         var_driveCueState_8c2264b8.segmentChimeLatch_0x14 = 0;
         var_driveCueState_8c2264b8.trafficChimeArmed_0x18 = 0;
+#if NAOMI_CHANGE_REVERSE_BEEP
+        clearReverseBeep_8c0370f8();
+#endif
     }
 }
+
+#if NAOMI_CHANGE_REVERSE_BEEP
+void DriveCueStopReverseBeep_8c0370c8(void)
+{
+    if (var_driveCueState_8c2264b8.reverseBeepOn_0x1c == 1) {
+        sdMidiStop(var_midiHandles_8c0fcd28[2]);
+    }
+    var_driveCueState_8c2264b8.reverseBeepOn_0x1c = 0;
+}
+
+void DriveCueStartReverseBeep_8c0370e4(void)
+{
+    var_driveCueState_8c2264b8.reverseBeepOn_0x1c = 1;
+    sdMidiPlay(var_midiHandles_8c0fcd28[2], 2, 0, 0);
+}
+
+STATIC void clearReverseBeep_8c0370f8(void)
+{
+    var_driveCueState_8c2264b8.reverseBeepOn_0x1c = 0;
+}
+#endif

@@ -137,7 +137,7 @@
           .IMPORT     _var_relinePoint_8c242de0
           .IMPORT     _var_8c244750
           .IMPORT     _var_8c244f9c
-          .IMPORT     _var_8c2450e4
+          .IMPORT     _var_prevStopSegment_8c22870c
           .IMPORT     _var_currentCourse_8c1bb868
           .IMPORT     _var_currentSegment_8c228708
           .IMPORT     _var_currentTileRegionList_8c226534
@@ -2534,7 +2534,7 @@ LP_8c0267b4:
 LP_8c0267b8:
           .DATA.L     _var_8c1a7578
 LP_8c0267bc:
-          .DATA.L     _var_8c2450e4
+          .DATA.L     _var_prevStopSegment_8c22870c
 LP_8c0267c0:
           .DATA.L     _var_8c244f9c
 LP_8c0267c4:

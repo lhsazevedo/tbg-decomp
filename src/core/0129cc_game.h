@@ -9,6 +9,10 @@
 #define TEX_NUM 3072
 
 #if NAOMI_CHANGE_VIB_CLEAR_IN_GAME
+/* NAOMI's own vibration pattern player: start a pattern, step it each frame,
+   reset it. */
+void FUN_8c0242f4(int pattern);
+void FUN_8c024332(void);
 void FUN_8c0243a2(void);
 #endif
 
