@@ -607,7 +607,6 @@
           .IMPORT     _var_demoBuf_8c1ba3c4
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_tasks_8c1bb448
-          .IMPORT     _var_8c1d80e4
           .IMPORT     _var_8c1d8140
           .IMPORT     _var_driveMode_8c1bb8c8
           .IMPORT     _var_8c1d8148
@@ -2422,7 +2421,7 @@ LP_8c025798:
 LP_8c02579c:
           .DATA.L     _var_tasks_8c1bb448
 LP_8c0257a0:
-          .DATA.L     _var_8c1d80e4
+          .DATA.L     _var_currentCourse_8c1bb868+H'4
 LP_8c0257a4:
           .DATA.L     _var_routeModelSlots_8c1bbddc
 LP_8c0257a8:

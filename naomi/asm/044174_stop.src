@@ -22,9 +22,6 @@
           .IMPORT     _syMalloc
           .IMPORT     _var_8c1a7578
           .IMPORT     _var_8c1d6b08
-          .IMPORT     _var_8c1d80e4
-          .IMPORT     _var_8c1d80e8
-          .IMPORT     _var_8c1d810c
           .IMPORT     _var_8c1d84c8
           .IMPORT     _var_8c1d8cb0
           .IMPORT     _var_8c1d8cb4
@@ -408,7 +405,7 @@ LP_8c0443e4:
 LP_8c0443e8:
           .DATA.L     _var_waitingPassengerCount_8c228794
 LP_8c0443ec:
-          .DATA.L     _var_8c1d80e4
+          .DATA.L     _var_currentCourse_8c1bb868+H'4
 LP_8c0443f0:
           .DATA.L     _var_activeGroundGrid_8c2264d4
 LP_8c0443f4:
@@ -426,7 +423,7 @@ LP_8c044408:
 LP_8c04440c:
           .DATA.L     _var_8c2452e4
 LP_8c044410:
-          .DATA.L     _var_8c1d810c
+          .DATA.L     _var_currentCourse_8c1bb868+H'2C
 LP_8c044414:
           .DATA.L     H'47000000
 LP_8c044418:
@@ -908,7 +905,7 @@ LP_8c044798:
 LP_8c04479c:
           .DATA.L     H'FFFF0000
 LP_8c0447a0:
-          .DATA.L     _var_8c1d80e8
+          .DATA.L     _var_currentCourse_8c1bb868+H'8
 LP_8c0447a4:
           .DATA.L     _var_currentCourse_8c1bb868
 LP_8c0447a8:

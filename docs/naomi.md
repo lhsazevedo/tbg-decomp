@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 57 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 21 NAOMI-only |
+| Units | 78 game objects: 58 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 20 NAOMI-only |
 
 ## Building
 
@@ -150,7 +150,7 @@ estimates.
 | 8C038734-8C038F34 | `021b9c_tile_draw` | src (C) | same |
 | 8C038F34-8C039030 | `02239c_render_queue` | src (C, NAOMI flags) | same |
 | 8C039030-8C0397B8 | `022464_render` | src (C, NAOMI flags) | same |
-| 8C0397B8-8C039F4C | `0397b8_bus` | naomi/asm | `022bdc_bus` |
+| 8C0397B8-8C039F4C | `022bdc_bus` | src (C, NAOMI flags) | same |
 | 8C039F4C-8C03A5B0 | `023310_bus_init` | src (C, NAOMI flags) | same |
 | 8C03A5B0-8C03ADA4 | `023938_bus_drive` | src (C) | same |
 | 8C03ADA4-8C03AEF8 | `02412c_bus_line` | src (C) | same |
@@ -305,6 +305,8 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `init_dataEmpty` | `NAOMI_CHANGE_DATA_EMPTY_IN_GAME` | Points at `game`'s `const_dataEmpty` (8C04EF04, between its "DJG" and `input`'s "FortyFive"); `asset_queues` has no C section |
 | `BusCameraUpdate` | `NAOMI_CHANGE_ARCADE_VIEW_BUTTON` | The view changes on the cabinet's switch 0x10 (`game`'s `FUN_8c024c7e(1, mask)`, pressed switches) instead of the pad's Y, and never in the attract demo |
 | `BusCameraUpdate` | `NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME` | The cockpit camera is (0, 2 + pitch offset, 0) through the bus's world matrix (`njCalcPoint`), not its position raised by that height; a dead `if (0)` before `njInitCamera` (a guess) shapes the registers |
+| `BusTask` | `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` | Outside the attract demo the cabinet drives the bus: `bus_input`'s `FUN_8c03bbaa` (NAOMI's own) runs instead of `BusInputUpdate`, switch 4 closes the doors and 8 requests the stop announcement (DC: the pad's A for both; the demo keeps A for the doors), and 2 plays SFX 25. The input call re-reads `var_isAttractDemo` in its else arm |
+| `BusTask` | `NAOMI_CHANGE_DEMO_BUS_CAMERA` | The demo play mode also takes the bus camera while `attract`'s `var_8c1d9094` (NAOMI's own) is 1 |
 | `fadeOutTask` | `NAOMI_CHANGE_FADE_OUT_HIDES_SCENE` | Ending the hold also clears `var_sceneVisible`, as `RenderDrawFrame`'s fade-out does; a dead `if (0)` in the ramp arm (a guess) shapes the registers |
 | `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn`, `ProfileFileEnter`, `AlbumEnter`, `CourseMenuReturn` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll`, `ProfileFileEnter` and `AlbumEnter` no longer free them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
 | `CourseMenuRequestCommonResources` | `NAOMI_CHANGE_ARCADE_COMMON_RESOURCES` | Loads `arcade_common_parts.dat`, `arcade_common.dat` and `arcade_common.pvm` (DC: `common_*`); `course_menu`'s C grows by 0x16 |

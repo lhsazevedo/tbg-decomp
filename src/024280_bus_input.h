@@ -1,6 +1,8 @@
 #ifndef _024280_BUS_INPUT_H
 #define _024280_BUS_INPUT_H
 
+#include "version.h"
+
 /* =======================
  * Non-initialized Globals
  * =======================
@@ -21,5 +23,10 @@ void BusInputUpdate_8c0246b2(void);
 /* Holds same-direction traffic in the mirror view to 20 km/h below the
  * bus. */
 void BusInputCapMirrorTraffic_8c024280(void);
+
+#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+/* NAOMI's own: drives the bus from the cabinet's controls. */
+void FUN_8c03bbaa(void);
+#endif
 
 #endif // _024280_BUS_INPUT_H

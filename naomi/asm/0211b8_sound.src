@@ -56,7 +56,7 @@
           .EXPORT     _SndMidiResetFxAndPlay_8c010846
           .EXPORT     _SndGetSoundMode_8c010924
           .EXPORT     _FUN_8c021abc
-          .EXPORT     _FUN_8c021ce6
+          .EXPORT     _SndUpdateEngine_8c010c6e
           .EXPORT     _SndStopBgm_8c010d8a
           .EXPORT     _FUN_8c021e5e
           .EXPORT     _FUN_8c021e90
@@ -1516,7 +1516,7 @@ LP_8c021ca0:
           .DATA.L     H'26122129
           .DATA.L     H'000B4F26
           .DATA.W     H'0009
-_FUN_8c021ce6:
+_SndUpdateEngine_8c010c6e:
           STS.L       PR,@-R15
           BSR         _FUN_8c021224
           NOP

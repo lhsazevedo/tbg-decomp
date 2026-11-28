@@ -20,7 +20,7 @@ void FUN_8c0243a2(void);
 extern char const_dataEmpty_8c04ef04[];
 #endif
 
-#if NAOMI_CHANGE_ARCADE_VIEW_BUTTON
+#if NAOMI_CHANGE_ARCADE_VIEW_BUTTON || NAOMI_CHANGE_ARCADE_BUS_CONTROLS
 /* NAOMI's own switch query: `mask` of the held (0) or pressed (1) switches. */
 int FUN_8c024c7e(int edge, int mask);
 #endif

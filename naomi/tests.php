@@ -10,6 +10,18 @@ return [
     ],
     'groups' => [
         [
+            // The DC test's boarding path still holds; NAOMI's covers
+            // NAOMI_CHANGE_ARCADE_BUS_CONTROLS and NAOMI_CHANGE_DEMO_BUS_CAMERA.
+            "tests" => [
+                "../tests/022bdc_bus/8c022bdc_BusTask.php",
+                "tests/022bdc_bus/8c022bdc_BusTask.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0397b8_bus.obj",
+                "../build/output_test_naomi/src/022bdc_bus.obj",
+            ]
+        ],
+        [
             // The draw functions are gone (NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING),
             // so are their tests; the default view is the cockpit
             // (NAOMI_CHANGE_DEFAULT_VIEW_COCKPIT); NAOMI has Rev A's save-days

@@ -54,12 +54,6 @@
           .EXPORT     _var_demoBuf_8c1ba3c4
           .EXPORT     _var_tasks_8c1ba3c8
           .EXPORT     _var_tasks_8c1bb448
-          .EXPORT     _var_8c1d80e4
-          .EXPORT     _var_8c1d80e8
-          .EXPORT     _var_8c1d80f0
-          .EXPORT     _var_8c1d80f4
-          .EXPORT     _var_8c1d8100
-          .EXPORT     _var_8c1d810c
           .EXPORT     _var_8c1d8140
           .EXPORT     _var_driveMode_8c1bb8c8
           .EXPORT     _var_8c1d8148
@@ -170,19 +164,7 @@ _var_tasks_8c1bac28:
 _var_tasks_8c1bb448:
           .RES.B      1056
 _var_currentCourse_8c1bb868:
-          .RES.B      4
-_var_8c1d80e4:
-          .RES.B      4
-_var_8c1d80e8:
-          .RES.B      8
-_var_8c1d80f0:
-          .RES.B      4
-_var_8c1d80f4:
-          .RES.B      12
-_var_8c1d8100:
-          .RES.B      12
-_var_8c1d810c:
-          .RES.B      40
+          .RES.B      84
 _var_runReportPending_8c1bb8b8:
           .RES.B      4
 _var_runWasPractice_8c1bb8bc:

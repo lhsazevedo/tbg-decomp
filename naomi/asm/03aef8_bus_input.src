@@ -26,12 +26,12 @@
           .IMPORT     _var_progress_8c1ba1cc
           .IMPORT     _var_runState_8c2285c4
           .IMPORT     _var_tasks_8c1bac28
-          .EXPORT     _FUN_8c03aef8
+          .EXPORT     _BusInputCapMirrorTraffic_8c024280
           .EXPORT     _FUN_8c03af46
           .EXPORT     _FUN_8c03afd0
           .EXPORT     _FUN_8c03b1e0
           .EXPORT     _FUN_8c03b2b6
-          .EXPORT     _FUN_8c03b362
+          .EXPORT     _BusInputUpdate_8c0246b2
           .EXPORT     _FUN_8c03b816
           .EXPORT     _FUN_8c03ba24
           .EXPORT     _FUN_8c03bafc
@@ -39,7 +39,7 @@
           .EXPORT     _init_8c0636c8
           .EXPORT     _var_brakePressPeak_8c227d8c
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c03aef8:
+_BusInputCapMirrorTraffic_8c024280:
           MOVA        LP_8c03afb0,R0
           MOV.L       LP_8c03afac,R1
           FMOV        @R0,FR3
@@ -656,7 +656,7 @@ LAB_8c03b35a:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c03b362:
+_BusInputUpdate_8c0246b2:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15

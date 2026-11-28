@@ -228,4 +228,17 @@
 #define NAOMI_CHANGE_DEFAULT_VIEW_COCKPIT NAOMI_DEFAULT
 #endif
 
+/* BusTask: outside the attract demo the cabinet drives the bus (bus_input's
+   FUN_8c03bbaa, not BusInputUpdate); switch 4 closes the doors, 8 requests
+   the stop announcement (DC: the pad's A for both) and 2 plays SFX 25. */
+#ifndef NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+#define NAOMI_CHANGE_ARCADE_BUS_CONTROLS NAOMI_DEFAULT
+#endif
+
+/* BusTask: the demo play mode also takes the bus camera while attract's
+   var_8c1d9094 is 1. */
+#ifndef NAOMI_CHANGE_DEMO_BUS_CAMERA
+#define NAOMI_CHANGE_DEMO_BUS_CAMERA NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

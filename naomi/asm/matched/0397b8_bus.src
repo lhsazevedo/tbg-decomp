@@ -5,10 +5,10 @@
           .IMPORT     _BusDriveSampleGround_8c023938
           .IMPORT     _BusLineAdvance_8c02412c
           .IMPORT     _CinematicUpdateCamera_8c025906
-          .IMPORT     _FUN_8c021ce6
+          .IMPORT     _SndUpdateEngine_8c010c6e
           .IMPORT     _FUN_8c024c7e
-          .IMPORT     _FUN_8c03aef8
-          .IMPORT     _FUN_8c03b362
+          .IMPORT     _BusInputCapMirrorTraffic_8c024280
+          .IMPORT     _BusInputUpdate_8c0246b2
           .IMPORT     _FUN_8c03bbaa
           .IMPORT     _BusCameraUpdate_8c025078
           .IMPORT     _BusCameraUpdateMirror_8c025604
@@ -20,10 +20,7 @@
           .IMPORT     _sdMidiPlay
           .IMPORT     _sdMidiStop
           .IMPORT     _var_peripherals_8c1ba35c
-          .IMPORT     _var_8c1d80e4
-          .IMPORT     _var_8c1d80f0
-          .IMPORT     _var_8c1d80f4
-          .IMPORT     _var_8c1d8100
+          .IMPORT     _var_currentCourse_8c1bb868
           .IMPORT     _var_driveMode_8c1bb8c8
           .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d9094
@@ -199,7 +196,7 @@ LP_8c0398c8:
 LP_8c0398cc:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c0398d0:
-          .DATA.L     _var_8c1d80e4
+          .DATA.L     _var_currentCourse_8c1bb868+H'4
 LP_8c0398d4:
           .DATA.L     _var_activeGroundGrid_8c2264d4
 LP_8c0398d8:
@@ -343,7 +340,7 @@ LP_8c0399cc:
 LP_8c0399d0:
           .DATA.L     _FUN_8c024c7e
 LP_8c0399d4:
-          .DATA.L     _FUN_8c03b362
+          .DATA.L     _BusInputUpdate_8c0246b2
 LP_8c0399d8:
           .DATA.L     _FUN_8c03bbaa
 LP_8c0399dc:
@@ -535,7 +532,7 @@ LP_8c039b1c:
 LP_8c039b20:
           .DATA.L     _njCos
 LP_8c039b24:
-          .DATA.L     _FUN_8c03aef8
+          .DATA.L     _BusInputCapMirrorTraffic_8c024280
 LP_8c039b28:
           .DATA.L     H'3DCCCCCD
 LP_8c039b2c:
@@ -764,7 +761,7 @@ LP_8c039cb0:
           .DATA.W     H'02DC
           .DATA.W     H'0000
 LP_8c039cb4:
-          .DATA.L     _FUN_8c021ce6
+          .DATA.L     _SndUpdateEngine_8c010c6e
 LP_8c039cb8:
           .DATA.L     _BusDriveSampleGround_8c023938
 LP_8c039cbc:
@@ -772,9 +769,9 @@ LP_8c039cbc:
 LP_8c039cc0:
           .DATA.L     _var_activeAttrGrid_8c228b3c
 LP_8c039cc4:
-          .DATA.L     _var_8c1d80f0
+          .DATA.L     _var_currentCourse_8c1bb868+H'10
 LP_8c039cc8:
-          .DATA.L     _var_8c1d8100
+          .DATA.L     _var_currentCourse_8c1bb868+H'20
 LAB_8c039ccc:
           MOV.W       LP_8c039dcc,R0
           MOV         #-1,R1
@@ -943,7 +940,7 @@ LP_8c039de4:
 LP_8c039de6:
           .DATA.W     H'0280
 LP_8c039de8:
-          .DATA.L     _var_8c1d80f4
+          .DATA.L     _var_currentCourse_8c1bb868+H'14
 LP_8c039dec:
           .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c039df0:

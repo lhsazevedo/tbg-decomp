@@ -20,6 +20,9 @@
 #include "02b464_grading.h"
 #include "020214_drive_cue.h" /* var_driveCueState_8c2264b8 */
 #include "020914_ground_query.h" /* var_activeGroundGrid_8c2264d4 */
+#include "0129cc_game.h" /* FUN_8c024c7e */
+#include "01594c_attract.h" /* var_8c1d9094 */
+#include "version.h"
 
 /* =====================
  * Functions
@@ -74,9 +77,19 @@ void BusTask_8c022bdc(Task *task, void *state)
         /* A, or a scripted request, closes the doors. */
         switch (var_busState_8c1bb9d0.doorState_0x3c0) {
         case 2:
+#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+            if (var_isAttractDemo_8c1bb8d4) {
+                if ((var_peripherals_8c1ba35c.press & PDD_DGT_TA) != 0) {
+                    var_busState_8c1bb9d0.doorRequest_0x3c4 = 1;
+                }
+            } else if (FUN_8c024c7e(1, 4)) {
+                var_busState_8c1bb9d0.doorRequest_0x3c4 = 1;
+            }
+#else
             if ((var_peripherals_8c1ba35c.press & PDD_DGT_TA) != 0) {
                 var_busState_8c1bb9d0.doorRequest_0x3c4 = 1;
             }
+#endif
             if (var_busState_8c1bb9d0.doorRequest_0x3c4 != 0) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x1e, 0);
                 var_busState_8c1bb9d0.doorState_0x3c0 = 3;
@@ -91,6 +104,21 @@ void BusTask_8c022bdc(Task *task, void *state)
             break;
         }
 
+#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+        if (var_isAttractDemo_8c1bb8d4) {
+            BusInputUpdate_8c0246b2();
+        } else if (!var_isAttractDemo_8c1bb8d4) {
+            FUN_8c03bbaa();
+        }
+
+        if (var_driveCueState_8c2264b8.announceRequested_0x0c == 0 && FUN_8c024c7e(1, 8)) {
+            var_driveCueState_8c2264b8.announceRequested_0x0c = 1;
+        }
+
+        if (FUN_8c024c7e(1, 2)) {
+            sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x19, 0);
+        }
+#else
         BusInputUpdate_8c0246b2();
 
         /* The first A press of a drive requests the stop announcement. */
@@ -98,6 +126,7 @@ void BusTask_8c022bdc(Task *task, void *state)
             (var_peripherals_8c1ba35c.press & PDD_DGT_TA) != 0) {
             var_driveCueState_8c2264b8.announceRequested_0x0c = 1;
         }
+#endif
 
         if (var_driveMode_8c1bb8c8 != 0) {
             /* Line following; a pathOffset_0x2c4 of 2.0 is centred. */
@@ -337,7 +366,11 @@ void BusTask_8c022bdc(Task *task, void *state)
 
     VehicleModelPlace_8c020594(var_busState_8c1bb9d0.base.worldMatrix_0x084, var_playerBus_8c1bbd9c);
 
+#if NAOMI_CHANGE_DEMO_BUS_CAMERA
+    if (var_playMode_8c1bb8d0 != PLAY_MODE_DEMO || var_8c1d9094 == 1) {
+#else
     if (var_playMode_8c1bb8d0 != PLAY_MODE_DEMO) {
+#endif
         BusCameraUpdate_8c025078();
     } else {
         CinematicUpdateCamera_8c025906();
