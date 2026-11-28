@@ -129,6 +129,18 @@ Each one says what was done and how to undo it.
   file that `#include`s both (naomi/src, or build.py units made of several
   sources)? Then the port is ordinary flag work.
 
+- **`hud` triaged, not ported (size): flaggable.** `showMark`, `drawTimeDigits`,
+  `drawHud` and `HudInstall` are unchanged; `updateTask` gains a call to the
+  NAOMI-only 8C036AEE after each `showMark` and, before its draw, stores
+  `(Uint8)markAudioCue_0x3b8` (when nonzero) to `var_relinePoint` and passes it
+  to another new function. `var_relinePoint` is `hud`'s, the B word between
+  `var_hudState` and `var_tachoNeedleVerts` (so `HudMark` moves to 8C242E14),
+  plus four new B words after. New: 22 functions (8C036578-8C036DC0, about
+  950 instructions: sprite/polygon overlays run from two phase tables,
+  `init_8c063488`/`init_8c0634a0`, and five vertex tables in D, `const_8c0565a8`
+  in C), calling NAOMI-only code in `game`, `route` and `drive_msg`. No decision
+  needed; it is the next batch's first unit.
+
 ## Log
 
 - Batch 5 (asset_queues, vm_select, file_select, bus): done, commits
@@ -140,3 +152,4 @@ Each one says what was done and how to undo it.
 - Batch 7: sound built from C (four flags; batch 6's "rewrite" was a new loader and two stubbed functions).
 - Batch 7: bus_input built from C (`NAOMI_CHANGE_ARCADE_BUS_CONTROLS`, reused `NAOMI_CHANGE_REVERSE_BEEP` and `NAOMI_CHANGE_GAME_VIB_PLAYER`); `BusInputUpdateCabinet` untested (struct return).
 - Batch 7: drive_msg blocked: one object for `drive_msg` and `grading` (see Open).
+- Batch 7: hud triaged (flaggable, see Open), not ported for size.
