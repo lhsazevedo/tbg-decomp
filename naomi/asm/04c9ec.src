@@ -10,12 +10,6 @@
           .IMPORT     __QUOPAIS
           .IMPORT     __app_atans
           .IMPORT     __in_ldexps
-          .IMPORT     _const_8c057ff8
-          .IMPORT     _const_8c057ffc
-          .IMPORT     _const_8c058000
-          .IMPORT     _const_8c058004
-          .IMPORT     _const_8c058008
-          .IMPORT     _const_8c05800c
           .EXPORT     __in_atans
           .SECTION    P, CODE, ALIGN=4
 __in_atans:
@@ -281,4 +275,17 @@ LP_8c04cbc4:
           .DATA.L     _const_8c058008
 LP_8c04cbc8:
           .DATA.L     _const_8c058004
+          .SECTION    C, DATA, ALIGN=4
+_const_8c057ff8:
+          .DATA.L     H'3E7ADBB1
+_const_8c057ffc:
+          .DATA.L     H'3EED6338
+_const_8c058000:
+          .DATA.L     H'3F24BC7D
+_const_8c058004:
+          .DATA.L     H'3F400000
+_const_8c058008:
+          .DATA.L     H'BF400000
+_const_8c05800c:
+          .DATA.L     H'3E000000
           .END

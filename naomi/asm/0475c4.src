@@ -105,12 +105,6 @@
           .EXPORT     _FUN_8c049b22
           .EXPORT     _const_8c057fac
           .EXPORT     _const_8c057fcc
-          .EXPORT     _const_8c057ff8
-          .EXPORT     _const_8c057ffc
-          .EXPORT     _const_8c058000
-          .EXPORT     _const_8c058004
-          .EXPORT     _const_8c058008
-          .EXPORT     _const_8c05800c
           .EXPORT     _init_8c06db48
           .EXPORT     _init_8c06fb38
           .EXPORT     _init_8c06fb39
@@ -5178,18 +5172,6 @@ _const_8c057fcc:
           .DATA.L     H'3A363120
           .DATA.L     H'353A3934
           .DATA.L     H'00000A39
-_const_8c057ff8:
-          .DATA.L     H'3E7ADBB1
-_const_8c057ffc:
-          .DATA.L     H'3EED6338
-_const_8c058000:
-          .DATA.L     H'3F24BC7D
-_const_8c058004:
-          .DATA.L     H'3F400000
-_const_8c058008:
-          .DATA.L     H'BF400000
-_const_8c05800c:
-          .DATA.L     H'3E000000
           .SECTION    D, DATA, ALIGN=4
 LD_8c06d784:
           .DATA.L     H'6D616C6E

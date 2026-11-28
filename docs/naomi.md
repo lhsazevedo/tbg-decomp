@@ -166,7 +166,9 @@ Cuts the code settled, against the draft map: `unused_load`'s code is in
 
 The scan only places objects with code, so data-only library members are
 invisible to it: `_rnext` (D) and `_errno` (B) had been folded into `049d8c`
-until check_naming flagged their names. Others may still hide in the game
+until check_naming flagged their names, and `04c9ec` (NAOMI's `_i_atans`, 4
+bytes shorter than R10.1's) had its C constants in `0475c4` until the LIS
+data-ownership check found them. Others may still hide in the game
 units' data under generated names.
 
 Library side: 608 R10.1 members (ninja 355, sg_sd 114, sh4nlfzn 72, shinobi
