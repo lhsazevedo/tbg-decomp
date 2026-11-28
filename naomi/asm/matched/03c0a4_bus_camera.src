@@ -29,11 +29,10 @@
           .IMPORT     _njTranslateCameraPosition
           .IMPORT     _njUnitMatrix
           .IMPORT     _var_isAttractDemo_8c1bb8d4
-          .IMPORT     _var_8c1d8500
           .IMPORT     _var_busDoorMotion_8c1bc410
-          .IMPORT     _var_8c1d8c84
-          .IMPORT     _var_8c1d8ca0
-          .IMPORT     _var_8c1d8ca4
+          .IMPORT     _var_busDoorShape_8c1bc414
+          .IMPORT     _var_frontTexlist_8c1bc430
+          .IMPORT     _var_frontNj_8c1bc434
           .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_camera_8c1bb904
           .IMPORT     _var_groundQueryPoint_8c1bc460
@@ -45,32 +44,34 @@
           .EXPORT     _BusCameraDrawBusModel_8c024bb8
           .EXPORT     _BusCameraRestoreState_8c024b86
           .EXPORT     _BusCameraSaveState_8c024b4c
-          .EXPORT     _FUN_8c03c220
-          .EXPORT     _FUN_8c03c2c4
-          .EXPORT     _FUN_8c03c5d0
-          .EXPORT     _FUN_8c03cb6a
-          .EXPORT     _var_8c244710
+          .EXPORT     _BusCameraUpdate_8c025078
+          .EXPORT     _BusCameraUpdateMirror_8c025604
+          .EXPORT     _var_fixedCameraTarget_8c227d90
           .EXPORT     _var_cameraMode_8c227d9c
-          .EXPORT     _var_8c244720
-          .EXPORT     _var_8c244724
-          .EXPORT     _var_8c244728
+          .EXPORT     _var_savedCameraMode_8c227da0
+          .EXPORT     _var_cameraCueState_8c227da4
+          .EXPORT     _var_savedCameraCueState_8c227da8
           .EXPORT     _var_cameraCueBusy_8c227dac
-          .EXPORT     _var_8c244730
+          .EXPORT     _var_busDoorFrame_8c227db0
           .EXPORT     _var_busDoorLastFrame_8c227db4
           .EXPORT     _var_mirrorLightDir_8c227dc4
-          .EXPORT     _var_8c244750
+          .EXPORT     _var_farClipDepth_8c227dd0
           .EXPORT     _var_demoShotId_8c227dd4
-          .EXPORT     _var_8c244758
-          .EXPORT     _var_8c24475c
-          .EXPORT     _var_8c244760
-          .EXPORT     _var_8c244764
-          .EXPORT     _var_8c244768
-          .EXPORT     _var_8c24476c
-          .EXPORT     _var_8c244770
-          .EXPORT     _var_8c244774
-          .EXPORT     _var_8c244778
-          .EXPORT     _var_8c24477c
           .EXPORT     _var_busSimpleLightDir_8c227db8
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _drawFrontBusModel_8c024cc8
+          .EXPORT     _positionCamera_8c024d6c
+          .EXPORT     _var_cameraHeightFrom_8c227dd8
+          .EXPORT     _var_savedCameraHeightFrom_8c227ddc
+          .EXPORT     _var_cameraHeightTo_8c227de0
+          .EXPORT     _var_savedCameraHeightTo_8c227de4
+          .EXPORT     _var_cameraHeightDelta_8c227de8
+          .EXPORT     _var_savedCameraHeightDelta_8c227dec
+          .EXPORT     _var_cameraHeight_8c227df0
+          .EXPORT     _var_savedCameraHeight_8c227df4
+          .EXPORT     _var_cameraHeightPhase_8c227df8
+          .EXPORT     _var_savedCameraHeightPhase_8c227dfc
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
 _BusCameraSaveState_8c024b4c:
           MOV.L       LP_8c03c194,R2
@@ -204,31 +205,31 @@ LP_8c03c190:
 LP_8c03c194:
           .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03c198:
-          .DATA.L     _var_8c244720
+          .DATA.L     _var_savedCameraMode_8c227da0
 LP_8c03c19c:
-          .DATA.L     _var_8c244724
+          .DATA.L     _var_cameraCueState_8c227da4
 LP_8c03c1a0:
-          .DATA.L     _var_8c244728
+          .DATA.L     _var_savedCameraCueState_8c227da8
 LP_8c03c1a4:
-          .DATA.L     _var_8c244758
+          .DATA.L     _var_cameraHeightFrom_8c227dd8
 LP_8c03c1a8:
-          .DATA.L     _var_8c24475c
+          .DATA.L     _var_savedCameraHeightFrom_8c227ddc
 LP_8c03c1ac:
-          .DATA.L     _var_8c244760
+          .DATA.L     _var_cameraHeightTo_8c227de0
 LP_8c03c1b0:
-          .DATA.L     _var_8c244764
+          .DATA.L     _var_savedCameraHeightTo_8c227de4
 LP_8c03c1b4:
-          .DATA.L     _var_8c244768
+          .DATA.L     _var_cameraHeightDelta_8c227de8
 LP_8c03c1b8:
-          .DATA.L     _var_8c24476c
+          .DATA.L     _var_savedCameraHeightDelta_8c227dec
 LP_8c03c1bc:
-          .DATA.L     _var_8c244770
+          .DATA.L     _var_cameraHeight_8c227df0
 LP_8c03c1c0:
-          .DATA.L     _var_8c244774
+          .DATA.L     _var_savedCameraHeight_8c227df4
 LP_8c03c1c4:
-          .DATA.L     _var_8c244778
+          .DATA.L     _var_cameraHeightPhase_8c227df8
 LP_8c03c1c8:
-          .DATA.L     _var_8c24477c
+          .DATA.L     _var_savedCameraHeightPhase_8c227dfc
 LP_8c03c1cc:
           .DATA.L     _var_busSimpleLightDir_8c227db8
 LP_8c03c1d0:
@@ -248,7 +249,7 @@ LP_8c03c1e8:
 LP_8c03c1ec:
           .DATA.L     _njSetTexture
 LP_8c03c1f0:
-          .DATA.L     _var_8c1d8c84
+          .DATA.L     _var_busDoorShape_8c1bc414
 LP_8c03c1f4:
           .DATA.L     _var_busDoorMotion_8c1bc410
 LP_8c03c1f8:
@@ -273,7 +274,7 @@ LAB_8c03c204:
           MOV.L       @R15+,R13
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c03c220:
+_drawFrontBusModel_8c024cc8:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -334,7 +335,7 @@ LP_8c03c288:
           .DATA.W     H'0084
           .DATA.W     H'0000
 LP_8c03c28c:
-          .DATA.L     _var_8c244730
+          .DATA.L     _var_busDoorFrame_8c227db0
 LP_8c03c290:
           .DATA.L     _njCnkSimpleDrawShapeMotion
 LP_8c03c294:
@@ -354,14 +355,14 @@ LP_8c03c2ac:
 LP_8c03c2b0:
           .DATA.L     _njMultiMatrix
 LP_8c03c2b4:
-          .DATA.L     _var_8c1d8ca0
+          .DATA.L     _var_frontTexlist_8c1bc430
 LP_8c03c2b8:
           .DATA.L     _njSetTexture
 LP_8c03c2bc:
-          .DATA.L     _var_8c1d8ca4
+          .DATA.L     _var_frontNj_8c1bc434
 LP_8c03c2c0:
           .DATA.L     _njCnkSimpleDrawObject
-_FUN_8c03c2c4:
+_positionCamera_8c024d6c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           FMOV        FR15,@-R15
@@ -672,13 +673,13 @@ LP_8c03c4f4:
 LP_8c03c4f8:
           .DATA.L     H'40A00000
 LP_8c03c4fc:
-          .DATA.L     _var_8c244724
+          .DATA.L     _var_cameraCueState_8c227da4
 LP_8c03c500:
           .DATA.L     H'41F00000
 LP_8c03c504:
           .DATA.L     H'41900000
 LP_8c03c508:
-          .DATA.L     _var_8c244770
+          .DATA.L     _var_cameraHeight_8c227df0
 LP_8c03c50c:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c03c510:
@@ -790,10 +791,10 @@ LP_8c03c5c4:
 LP_8c03c5c6:
           .DATA.W     H'0304
 LP_8c03c5c8:
-          .DATA.L     _var_8c244760
+          .DATA.L     _var_cameraHeightTo_8c227de0
 LP_8c03c5cc:
           .DATA.L     _var_cameraMode_8c227d9c
-_FUN_8c03c5d0:
+_BusCameraUpdate_8c025078:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -928,7 +929,7 @@ LP_8c03c6bc:
 LP_8c03c6c0:
           .DATA.L     _var_cameraMode_8c227d9c
 LP_8c03c6c4:
-          .DATA.L     _var_8c244770
+          .DATA.L     _var_cameraHeight_8c227df0
 LP_8c03c6c8:
           .DATA.L     _var_groundQueryPoint_8c1bc460
 LP_8c03c6cc:
@@ -936,19 +937,19 @@ LP_8c03c6cc:
 LP_8c03c6d0:
           .DATA.L     H'40A00000
 LP_8c03c6d4:
-          .DATA.L     _var_8c244724
+          .DATA.L     _var_cameraCueState_8c227da4
 LP_8c03c6d8:
-          .DATA.L     _var_8c244760
+          .DATA.L     _var_cameraHeightTo_8c227de0
 LP_8c03c6dc:
-          .DATA.L     _var_8c244778
+          .DATA.L     _var_cameraHeightPhase_8c227df8
 LP_8c03c6e0:
           .DATA.L     H'0F000000
 LP_8c03c6e4:
           .DATA.L     H'09000000
 LP_8c03c6e8:
-          .DATA.L     _var_8c244758
+          .DATA.L     _var_cameraHeightFrom_8c227dd8
 LP_8c03c6ec:
-          .DATA.L     _var_8c244768
+          .DATA.L     _var_cameraHeightDelta_8c227de8
 LP_8c03c6f0:
           .DATA.L     _njSin
 LAB_8c03c6f4:
@@ -1032,9 +1033,9 @@ LP_8c03c778:
 LP_8c03c77c:
           .DATA.L     H'41900000
 LP_8c03c780:
-          .DATA.L     _var_8c244758
+          .DATA.L     _var_cameraHeightFrom_8c227dd8
 LP_8c03c784:
-          .DATA.L     _var_8c244768
+          .DATA.L     _var_cameraHeightDelta_8c227de8
 LP_8c03c788:
           .DATA.L     _njSin
 LAB_8c03c78c:
@@ -1151,7 +1152,7 @@ LP_8c03c84e:
 LP_8c03c850:
           .DATA.L     _FUN_8c024c7e
 LP_8c03c854:
-          .DATA.L     _var_8c1d8500
+          .DATA.L     _var_busState_8c1bb9d0+H'2B4
 LP_8c03c858:
           .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c03c85c:
@@ -1163,7 +1164,7 @@ LP_8c03c864:
 LP_8c03c868:
           .DATA.L     _njSetCameraAngle
 LP_8c03c86c:
-          .DATA.L     _var_8c244750
+          .DATA.L     _var_farClipDepth_8c227dd0
 LP_8c03c870:
           .DATA.L     _njSetCameraDepth
 LP_8c03c874:
@@ -1435,7 +1436,7 @@ LAB_8c03ca52:
           FMOV        @R0,FR4
           FMOV        FR15,FR6
 LAB_8c03ca5a:
-          BSR         _FUN_8c03c2c4
+          BSR         _positionCamera_8c024d6c
           NOP
           BRA         LAB_8c03cae6
           NOP
@@ -1589,7 +1590,7 @@ LAB_8c03cb4e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c03cb6a:
+_BusCameraUpdateMirror_8c025604:
           MOV.L       R14,@-R15
           FMOV        FR15,@-R15
           FMOV        FR14,@-R15
@@ -1635,7 +1636,7 @@ LP_8c03cbb4:
 LP_8c03cbb6:
           .DATA.W     H'238E
 LP_8c03cbb8:
-          .DATA.L     _var_8c244710
+          .DATA.L     _var_fixedCameraTarget_8c227d90
 LP_8c03cbbc:
           .DATA.L     _var_camera_8c1bb904
 LP_8c03cbc0:
@@ -1651,7 +1652,7 @@ LP_8c03cbd0:
 LP_8c03cbd4:
           .DATA.L     _njCalcVector
 LP_8c03cbd8:
-          .DATA.L     _FUN_8c03c220
+          .DATA.L     _drawFrontBusModel_8c024cc8
 LP_8c03cbdc:
           .DATA.L     _BusCameraDrawBusModel_8c024bb8
 LP_8c03cbe0:
@@ -1922,19 +1923,19 @@ LP_8c03cdcc:
 LP_8c03cdd0:
           .DATA.L     _RenderQueueDraw_8c0223ea
           .SECTION    B, DATA, ALIGN=4
-_var_8c244710:
+_var_fixedCameraTarget_8c227d90:
           .RES.B      12
 _var_cameraMode_8c227d9c:
           .RES.B      4
-_var_8c244720:
+_var_savedCameraMode_8c227da0:
           .RES.B      4
-_var_8c244724:
+_var_cameraCueState_8c227da4:
           .RES.B      4
-_var_8c244728:
+_var_savedCameraCueState_8c227da8:
           .RES.B      4
 _var_cameraCueBusy_8c227dac:
           .RES.B      4
-_var_8c244730:
+_var_busDoorFrame_8c227db0:
           .RES.B      4
 _var_busDoorLastFrame_8c227db4:
           .RES.B      4
@@ -1942,28 +1943,28 @@ _var_busSimpleLightDir_8c227db8:
           .RES.B      12
 _var_mirrorLightDir_8c227dc4:
           .RES.B      12
-_var_8c244750:
+_var_farClipDepth_8c227dd0:
           .RES.B      4
 _var_demoShotId_8c227dd4:
           .RES.B      4
-_var_8c244758:
+_var_cameraHeightFrom_8c227dd8:
           .RES.B      4
-_var_8c24475c:
+_var_savedCameraHeightFrom_8c227ddc:
           .RES.B      4
-_var_8c244760:
+_var_cameraHeightTo_8c227de0:
           .RES.B      4
-_var_8c244764:
+_var_savedCameraHeightTo_8c227de4:
           .RES.B      4
-_var_8c244768:
+_var_cameraHeightDelta_8c227de8:
           .RES.B      4
-_var_8c24476c:
+_var_savedCameraHeightDelta_8c227dec:
           .RES.B      4
-_var_8c244770:
+_var_cameraHeight_8c227df0:
           .RES.B      4
-_var_8c244774:
+_var_savedCameraHeight_8c227df4:
           .RES.B      4
-_var_8c244778:
+_var_cameraHeightPhase_8c227df8:
           .RES.B      4
-_var_8c24477c:
+_var_savedCameraHeightPhase_8c227dfc:
           .RES.B      4
           .END

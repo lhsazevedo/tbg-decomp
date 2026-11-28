@@ -180,4 +180,17 @@
 #define NAOMI_CHANGE_REVERSE_BEEP NAOMI_DEFAULT
 #endif
 
+/* BusCameraUpdate: the view changes on the cabinet's switch 0x10 (game's
+   FUN_8c024c7e), not the pad's Y, and never in the attract demo. */
+#ifndef NAOMI_CHANGE_ARCADE_VIEW_BUTTON
+#define NAOMI_CHANGE_ARCADE_VIEW_BUTTON NAOMI_DEFAULT
+#endif
+
+/* BusCameraUpdate: the cockpit camera sits 2 + the pitch offset above the
+   bus's origin in its own frame (through its world matrix), not straight
+   above its position. */
+#ifndef NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME
+#define NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

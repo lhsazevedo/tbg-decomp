@@ -127,15 +127,15 @@
           .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _var_8c1d8c88
           .IMPORT     _var_busStopTexlist_8c1bc424
-          .IMPORT     _var_8c1d8ca0
-          .IMPORT     _var_8c1d8ca4
+          .IMPORT     _var_frontTexlist_8c1bc430
+          .IMPORT     _var_frontNj_8c1bc434
           .IMPORT     _var_8c1d8ca8
           .IMPORT     _var_8c1d8cac
           .IMPORT     _var_8c1d9094
           .IMPORT     _var_8c1d9098
           .IMPORT     _var_8c1d90a4
           .IMPORT     _var_relinePoint_8c242de0
-          .IMPORT     _var_8c244750
+          .IMPORT     _var_farClipDepth_8c227dd0
           .IMPORT     _var_8c244f9c
           .IMPORT     _var_prevStopSegment_8c22870c
           .IMPORT     _var_currentCourse_8c1bb868
@@ -1038,7 +1038,7 @@ LP_8c025cba:
 LP_8c025cbc:
           .DATA.L     _var_commonDir_8c18ad6c
 LP_8c025cc0:
-          .DATA.L     _var_8c1d8ca4
+          .DATA.L     _var_frontNj_8c1bc434
 LP_8c025cc4:
           .DATA.L     _const_8c04f01c
 LP_8c025cc8:
@@ -1046,7 +1046,7 @@ LP_8c025cc8:
 LP_8c025ccc:
           .DATA.L     _AsqRequestPvm_8c011ac0
 LP_8c025cd0:
-          .DATA.L     _var_8c1d8ca0
+          .DATA.L     _var_frontTexlist_8c1bc430
 LP_8c025cd4:
           .DATA.L     _const_8c04f028
 LP_8c025cd8:
@@ -1584,7 +1584,7 @@ LP_8c0260bc:
 LP_8c0260c0:
           .DATA.L     _var_tileDrawRadius_8c226508
 LP_8c0260c4:
-          .DATA.L     _var_8c244750
+          .DATA.L     _var_farClipDepth_8c227dd0
 LP_8c0260c8:
           .DATA.L     _var_commonDir_8c18ad6c
 LP_8c0260cc:

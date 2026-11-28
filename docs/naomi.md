@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 53 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 25 NAOMI-only |
+| Units | 78 game objects: 54 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 24 NAOMI-only |
 
 ## Building
 
@@ -54,7 +54,7 @@ archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
 does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
-`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s and `drive_cue`'s, which have
+`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s and `BusCameraUpdate`'s, which have
 NAOMI counterparts). Paths in `naomi/tests.php` are relative to it.
 
 An archive must carry the C's names, so a test finds the same symbols in both
@@ -155,7 +155,7 @@ estimates.
 | 8C03A5B0-8C03ADA4 | `023938_bus_drive` | src (C) | same |
 | 8C03ADA4-8C03AEF8 | `02412c_bus_line` | src (C) | same |
 | 8C03AEF8-8C03C0A4 | `03aef8_bus_input` | naomi/asm (D B) | `024280_bus_input` |
-| 8C03C0A4-8C03CDD4 | `03c0a4_bus_camera` | naomi/asm (B) | `024b4c_bus_camera` |
+| 8C03C0A4-8C03CDD4 | `024b4c_bus_camera` | src (C, NAOMI flags) | same |
 | 8C03CDD4-8C03D0FC | `025870_cinematic` | src (C, NAOMI flags) | same |
 | 8C03D0FC-8C03DC74 | `025b98_traffic_drive` | src (C) | same |
 | 8C03DC74-8C03EE18 | `026710_traffic` | src (C, NAOMI flags) | same |
@@ -296,6 +296,8 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `RenderQueueDrawAlt`, `drawLayer` | `NAOMI_CHANGE_DRAW_CMD_CALL_ALT` | New: queues `DRAW_CMD_CALL_ALT` (7), which `drawLayer` draws as `DRAW_CMD_CALL`; `hud` uses it |
 | `initEntryState` | `NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END` | A spawn's path seek that reaches the path's end (-1) or a block the script does not enter with opcode 1 restarts at the first block, distance 2.0 (DC reads past the end); a dead `if (0)` before the check (a guess) shapes the registers |
 | `TrafficRunEntryScript` | `NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE` | While `asset_queues`' `var_8c173ca8` (NAOMI's own, unnamed; `title` also reads it) is 1, opcode 1 sets the cruise speed to 100 |
+| `BusCameraUpdate` | `NAOMI_CHANGE_ARCADE_VIEW_BUTTON` | The view changes on the cabinet's switch 0x10 (`game`'s `FUN_8c024c7e(1, mask)`, pressed switches) instead of the pad's Y, and never in the attract demo |
+| `BusCameraUpdate` | `NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME` | The cockpit camera is (0, 2 + pitch offset, 0) through the bus's world matrix (`njCalcPoint`), not its position raised by that height; a dead `if (0)` before `njInitCamera` (a guess) shapes the registers |
 | `fadeOutTask` | `NAOMI_CHANGE_FADE_OUT_HIDES_SCENE` | Ending the hold also clears `var_sceneVisible`, as `RenderDrawFrame`'s fade-out does; a dead `if (0)` in the ramp arm (a guess) shapes the registers |
 | `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn`, `ProfileFileEnter`, `AlbumEnter`, `CourseMenuReturn` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll`, `ProfileFileEnter` and `AlbumEnter` no longer free them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
 | `CourseMenuRequestCommonResources` | `NAOMI_CHANGE_ARCADE_COMMON_RESOURCES` | Loads `arcade_common_parts.dat`, `arcade_common.dat` and `arcade_common.pvm` (DC: `common_*`); `course_menu`'s C grows by 0x16 |

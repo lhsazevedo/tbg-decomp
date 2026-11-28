@@ -617,7 +617,7 @@
           .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _var_messageTextBoxes_8c1bc404
           .IMPORT     _var_busDoorMotion_8c1bc410
-          .IMPORT     _var_8c1d8c84
+          .IMPORT     _var_busDoorShape_8c1bc414
           .IMPORT     _var_8c1d8c8c
           .IMPORT     _var_8c1d8c90
           .IMPORT     _var_8c1d8c98
@@ -666,8 +666,8 @@
           .IMPORT     _var_replayMenuCourseSel_8c1bc824
           .IMPORT     _var_currentSysResGroupInfo_8c225fb0
           .IMPORT     _var_viewLayout_8c22655c
-          .IMPORT     _var_8c244720
-          .IMPORT     _var_8c244728
+          .IMPORT     _var_savedCameraMode_8c227da0
+          .IMPORT     _var_savedCameraCueState_8c227da8
           .IMPORT     _var_demoShotId_8c227dd4
           .IMPORT     _var_messageBoxActive_8c22847c
           .IMPORT     _var_8c2450dc
@@ -2015,9 +2015,9 @@ LP_8c025490:
 LP_8c025494:
           .DATA.L     _var_8c1d6b0a
 LP_8c025498:
-          .DATA.L     _var_8c244720
+          .DATA.L     _var_savedCameraMode_8c227da0
 LP_8c02549c:
-          .DATA.L     _var_8c244728
+          .DATA.L     _var_savedCameraCueState_8c227da8
 LP_8c0254a0:
           .DATA.L     _FUN_8c026624
 LP_8c0254a4:
@@ -2719,7 +2719,7 @@ LP_8c0259e8:
 LP_8c0259ec:
           .DATA.L     _const_8c04efbc
 LP_8c0259f0:
-          .DATA.L     _var_8c1d8c84
+          .DATA.L     _var_busDoorShape_8c1bc414
 LP_8c0259f4:
           .DATA.L     _const_8c04efd4
 LP_8c0259f8:

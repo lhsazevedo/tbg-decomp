@@ -80,7 +80,6 @@
           .EXPORT     _var_8c1d82d0
           .EXPORT     _var_8c1d84a8
           .EXPORT     _var_8c1d84c8
-          .EXPORT     _var_8c1d8500
           .EXPORT     _var_8c1d8530
           .EXPORT     _var_8c1d8540
           .EXPORT     _var_8c1d8598
@@ -94,15 +93,15 @@
           .EXPORT     _var_messageTextBoxes_8c1bc404
           .EXPORT     _var_messageTextBoxIndex_8c1bc40c
           .EXPORT     _var_busDoorMotion_8c1bc410
-          .EXPORT     _var_8c1d8c84
+          .EXPORT     _var_busDoorShape_8c1bc414
           .EXPORT     _var_8c1d8c88
           .EXPORT     _var_8c1d8c8c
           .EXPORT     _var_8c1d8c90
           .EXPORT     _var_busStopTexlist_8c1bc424
           .EXPORT     _var_8c1d8c98
           .EXPORT     _var_8c1d8c9c
-          .EXPORT     _var_8c1d8ca0
-          .EXPORT     _var_8c1d8ca4
+          .EXPORT     _var_frontTexlist_8c1bc430
+          .EXPORT     _var_frontNj_8c1bc434
           .EXPORT     _var_8c1d8ca8
           .EXPORT     _var_8c1d8cac
           .EXPORT     _var_8c1d8cb0
@@ -250,9 +249,7 @@ _var_8c1d82d0:
 _var_8c1d84a8:
           .RES.B      32
 _var_8c1d84c8:
-          .RES.B      56
-_var_8c1d8500:
-          .RES.B      48
+          .RES.B      104
 _var_8c1d8530:
           .RES.B      16
 _var_8c1d8540:
@@ -299,7 +296,7 @@ _var_messageTextBoxIndex_8c1bc40c:
           .RES.B      4
 _var_busDoorMotion_8c1bc410:
           .RES.B      4
-_var_8c1d8c84:
+_var_busDoorShape_8c1bc414:
           .RES.B      4
 _var_8c1d8c88:
           .RES.B      4
@@ -313,9 +310,9 @@ _var_8c1d8c98:
           .RES.B      4
 _var_8c1d8c9c:
           .RES.B      4
-_var_8c1d8ca0:
+_var_frontTexlist_8c1bc430:
           .RES.B      4
-_var_8c1d8ca4:
+_var_frontNj_8c1bc434:
           .RES.B      4
 _var_8c1d8ca8:
           .RES.B      4

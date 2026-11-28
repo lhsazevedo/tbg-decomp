@@ -10,6 +10,8 @@
 #include "02239c_render_queue.h"
 #include "022464_render.h"
 #include "024b4c_bus_camera.h"
+#include "0129cc_game.h" /* FUN_8c024c7e */
+#include "version.h"
 
 /* ====================
  * Non-initialized Globals
@@ -347,7 +349,11 @@ void BusCameraUpdate_8c025078(void)
         break;
     }
 
+#if NAOMI_CHANGE_ARCADE_VIEW_BUTTON
+    if (FUN_8c024c7e(1, 0x10) && var_busState_8c1bb9d0.base.driveState_0x2b4 == 1 && !var_isAttractDemo_8c1bb8d4) {
+#else
     if ((var_peripherals_8c1ba35c.press & PDD_DGT_TY) && var_busState_8c1bb9d0.base.driveState_0x2b4 == 1) {
+#endif
         if (var_cameraCueBusy_8c227dac == 0 || var_cameraMode_8c227d9c < BUS_CAMERA_THIRD_PERSON_NEAR) {
             var_cameraMode_8c227d9c++;
             if (var_cameraMode_8c227d9c > BUS_CAMERA_THIRD_PERSON_FAR) {
@@ -356,6 +362,14 @@ void BusCameraUpdate_8c025078(void)
             BusCameraApplyMode_8c024f32();
         }
     }
+
+#if NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME
+    /* NAOMI has dead code here (it shapes the registers); the statement is a
+     * guess. */
+    if (0) {
+        var_groundQueryPoint_8c1bc460.x = 0.0f;
+    }
+#endif
 
     njInitCamera(&var_camera_8c1bb904);
     njSetCameraAngle(&var_camera_8c1bb904, 10194);
@@ -371,10 +385,17 @@ void BusCameraUpdate_8c025078(void)
             ang = 0;
         }
 
+#if NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME
+        var_groundQueryPoint_8c1bc460.z = var_groundQueryPoint_8c1bc460.x = 0.0f;
+        var_groundQueryPoint_8c1bc460.y = pitchOffset + 2.0f;
+        njCalcPoint(&var_busState_8c1bb9d0.base.worldMatrix_0x084, &var_groundQueryPoint_8c1bc460,
+                    (NJS_POINT3 *)&var_busState_8c1bb9d0.posX_0x2fc);
+#else
         var_busState_8c1bb9d0.posX_0x2fc = var_busState_8c1bb9d0.base.posX_0x0f4;
         var_busState_8c1bb9d0.posZ_0x304 = var_busState_8c1bb9d0.base.posZ_0x0fc;
         var_busState_8c1bb9d0.posY_0x300 =
             var_busState_8c1bb9d0.base.posY_0x0f8 + pitchOffset + 2.0f;
+#endif
 
         target = var_busState_8c1bb9d0.base.steering_0x258 / 3;
         if (var_busState_8c1bb9d0.cameraYawEase_0x3c8 != 0 || target < -728 || target > 728) {

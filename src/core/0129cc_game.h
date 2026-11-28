@@ -16,6 +16,11 @@ void FUN_8c024332(void);
 void FUN_8c0243a2(void);
 #endif
 
+#if NAOMI_CHANGE_ARCADE_VIEW_BUTTON
+/* NAOMI's own switch query: `mask` of the held (0) or pressed (1) switches. */
+int FUN_8c024c7e(int edge, int mask);
+#endif
+
 extern NJS_TEXMEMLIST var_tex_8c157af8[TEX_NUM];
 
 extern NJS_TEXLIST init_renderTexlist_8c03bf44;

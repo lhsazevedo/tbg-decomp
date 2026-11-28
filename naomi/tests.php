@@ -10,6 +10,24 @@ return [
     ],
     'groups' => [
         [
+            // BusCameraUpdate's test presses the pad's Y
+            // (NAOMI_CHANGE_ARCADE_VIEW_BUTTON) and expects the cockpit camera
+            // at the bus's position (NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME).
+            "tests" => [
+                "../tests/024b4c_bus_camera/8c024b4c_BusCameraSaveState.php",
+                "../tests/024b4c_bus_camera/8c024b86_BusCameraRestoreState.php",
+                "../tests/024b4c_bus_camera/8c024bb8_BusCameraDrawBusModel.php",
+                "../tests/024b4c_bus_camera/8c024d6c_positionCamera.php",
+                "../tests/024b4c_bus_camera/8c024f32_BusCameraApplyMode.php",
+                "tests/024b4c_bus_camera/8c025078_BusCameraUpdate.php",
+                "../tests/024b4c_bus_camera/8c025604_BusCameraUpdateMirror.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/03c0a4_bus_camera.obj",
+                "../build/output_test_naomi/src/024b4c_bus_camera.obj",
+            ]
+        ],
+        [
             // NAOMI changes what both DC tests check: vibration
             // (NAOMI_CHANGE_VIB_CLEAR_IN_GAME), the stop-name ADX
             // (NAOMI_CHANGE_STOP_NAME_ADX) and DriveCueInit's reverse-beep

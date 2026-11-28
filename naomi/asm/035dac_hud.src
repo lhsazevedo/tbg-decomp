@@ -28,7 +28,6 @@
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d84a8
           .IMPORT     _var_8c1d84c8
-          .IMPORT     _var_8c1d8500
           .IMPORT     _var_8c1d85fc
           .IMPORT     _var_8c1d8600
           .IMPORT     _var_8c1d8c88
@@ -2273,7 +2272,7 @@ LP_8c036d88:
 LP_8c036d8c:
           .DATA.L     _var_8c242e30
 LP_8c036d90:
-          .DATA.L     _var_8c1d8500
+          .DATA.L     _var_busState_8c1bb9d0+H'2B4
 LP_8c036d94:
           .DATA.L     _var_runState_8c2285c4
 LP_8c036d98:

@@ -10,8 +10,8 @@
           .IMPORT     _FUN_8c03aef8
           .IMPORT     _FUN_8c03b362
           .IMPORT     _FUN_8c03bbaa
-          .IMPORT     _FUN_8c03c5d0
-          .IMPORT     _FUN_8c03cb6a
+          .IMPORT     _BusCameraUpdate_8c025078
+          .IMPORT     _BusCameraUpdateMirror_8c025604
           .IMPORT     _GeomDistanceXZ_8c02081c
           .IMPORT     _VehicleModelPlace_8c020594
           .IMPORT     _acosf
@@ -28,7 +28,7 @@
           .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_8c1d9094
           .IMPORT     _var_driveCueState_8c2264b8
-          .IMPORT     _var_8c244730
+          .IMPORT     _var_busDoorFrame_8c227db0
           .IMPORT     _var_busDoorLastFrame_8c227db4
           .IMPORT     _var_activeAttrGrid_8c228b3c
           .IMPORT     _var_activeGroundGrid_8c2264d4
@@ -211,7 +211,7 @@ LP_8c0398e0:
 LP_8c0398e4:
           .DATA.L     H'3F000000
 LP_8c0398e8:
-          .DATA.L     _var_8c244730
+          .DATA.L     _var_busDoorFrame_8c227db0
 LP_8c0398ec:
           .DATA.L     _var_busDoorLastFrame_8c227db4
 LAB_8c0398f0:
@@ -1141,9 +1141,9 @@ LP_8c039f38:
 LP_8c039f3c:
           .DATA.L     _var_8c1d9094
 LP_8c039f40:
-          .DATA.L     _FUN_8c03c5d0
+          .DATA.L     _BusCameraUpdate_8c025078
 LP_8c039f44:
           .DATA.L     _CinematicUpdateCamera_8c025906
 LP_8c039f48:
-          .DATA.L     _FUN_8c03cb6a
+          .DATA.L     _BusCameraUpdateMirror_8c025604
           .END

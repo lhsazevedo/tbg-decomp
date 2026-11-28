@@ -31,7 +31,6 @@
           .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_passengerCount_8c1bb8e4
           .IMPORT     _var_8c1d82d0
-          .IMPORT     _var_8c1d8500
           .IMPORT     _var_8c1d8860
           .IMPORT     _var_8c1d8ca8
           .IMPORT     _var_8c1d8cac
@@ -40,7 +39,7 @@
           .IMPORT     _var_sceneVisible_8c226560
           .IMPORT     _var_fadeRequest_8c226564
           .IMPORT     _var_cameraMode_8c227d9c
-          .IMPORT     _var_8c244724
+          .IMPORT     _var_cameraCueState_8c227da4
           .IMPORT     _var_messageBoxActive_8c22847c
           .IMPORT     _var_8c2450f0
           .IMPORT     _var_8c2452d0
@@ -954,7 +953,7 @@ LP_8c045174:
 LP_8c045178:
           .DATA.L     _var_cameraMode_8c227d9c
 LP_8c04517c:
-          .DATA.L     _var_8c244724
+          .DATA.L     _var_cameraCueState_8c227da4
 LP_8c045180:
           .DATA.L     _BusCameraApplyMode_8c024f32
 LAB_8c045184:
@@ -1103,9 +1102,9 @@ LP_8c045284:
 LP_8c045288:
           .DATA.L     _var_isFading_8c226568
 LP_8c04528c:
-          .DATA.L     _var_8c1d8500
+          .DATA.L     _var_busState_8c1bb9d0+H'2B4
 LP_8c045290:
-          .DATA.L     _var_8c244724
+          .DATA.L     _var_cameraCueState_8c227da4
 LAB_8c045294:
           MOV.L       LP_8c0454a8,R2
           MOV.L       @R2,R1
