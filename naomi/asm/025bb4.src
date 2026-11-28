@@ -8,10 +8,10 @@
           .IMPORT     _AsqResetQueues_8c011f6c
           .IMPORT     _CourseMenuFreeResourceGroup_8c0185c4
           .IMPORT     _EventPickForSegment_8c02b170
-          .IMPORT     _FUN_8c02250e
+          .IMPORT     _AsqRequestNj_8c011492
           .IMPORT     _AsqRequestPvm_8c011ac0
           .IMPORT     _AsqReleaseAndFreeTexlist_8c011e3c
-          .IMPORT     _FUN_8c023156
+          .IMPORT     _AsqRequestModels_8c012030
           .IMPORT     _AsqFreeModels_8c0120fe
           .IMPORT     _FUN_8c023a12
           .IMPORT     _FUN_8c024012
@@ -109,7 +109,7 @@
           .IMPORT     _syFree
           .IMPORT     _syMalloc
           .IMPORT     _var_8c119a0c
-          .IMPORT     _var_8c173c94
+          .IMPORT     _var_loadScreenActive_8c157a6c
           .IMPORT     _var_tex_8c157af8
           .IMPORT     _var_8c1a7578
           .IMPORT     _var_8c1a7588
@@ -1042,7 +1042,7 @@ LP_8c025cc0:
 LP_8c025cc4:
           .DATA.L     _const_8c04f01c
 LP_8c025cc8:
-          .DATA.L     _FUN_8c02250e
+          .DATA.L     _AsqRequestNj_8c011492
 LP_8c025ccc:
           .DATA.L     _AsqRequestPvm_8c011ac0
 LP_8c025cd0:
@@ -1074,7 +1074,7 @@ LP_8c025d00:
 LP_8c025d04:
           .DATA.L     _init_8c061b34
 LP_8c025d08:
-          .DATA.L     _FUN_8c023156
+          .DATA.L     _AsqRequestModels_8c012030
 LP_8c025d0c:
           .DATA.L     _var_trafficModels_8c1bc3f4
 LP_8c025d10:
@@ -1247,7 +1247,7 @@ LP_8c025e48:
 LP_8c025e4c:
           .DATA.L     _init_8c061b94
 LP_8c025e50:
-          .DATA.L     _FUN_8c02250e
+          .DATA.L     _AsqRequestNj_8c011492
 LP_8c025e54:
           .DATA.L     _init_8c061c9c
 LP_8c025e58:
@@ -1588,7 +1588,7 @@ LP_8c0260c4:
 LP_8c0260c8:
           .DATA.L     _var_commonDir_8c18ad6c
 LP_8c0260cc:
-          .DATA.L     _FUN_8c023156
+          .DATA.L     _AsqRequestModels_8c012030
 LP_8c0260d0:
           .DATA.L     _var_8c1a7610
 LP_8c0260d4:
@@ -1903,7 +1903,7 @@ LP_8c02630c:
 LP_8c026310:
           .DATA.L     _var_8c1a75ec
 LP_8c026314:
-          .DATA.L     _FUN_8c02250e
+          .DATA.L     _AsqRequestNj_8c011492
 LP_8c026318:
           .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c02631c:
@@ -2224,7 +2224,7 @@ LP_8c02656c:
 LP_8c026570:
           .DATA.L     _init_8c061eac
 LP_8c026574:
-          .DATA.L     _FUN_8c023156
+          .DATA.L     _AsqRequestModels_8c012030
 LP_8c026578:
           .DATA.L     _var_routeModels_8c1bc3ec
 LP_8c02657c:
@@ -2264,7 +2264,7 @@ LP_8c0265bc:
 LP_8c0265c0:
           .DATA.L     _AsqFreeQueues_8c011f7e
 LP_8c0265c4:
-          .DATA.L     _var_8c173c94
+          .DATA.L     _var_loadScreenActive_8c157a6c
 LP_8c0265c8:
           .DATA.L     _var_relinePoint_8c242de0
 LP_8c0265cc:
@@ -2403,7 +2403,7 @@ LP_8c0266c0:
 LP_8c0266c4:
           .DATA.L     _var_8c1a7588
 LP_8c0266c8:
-          .DATA.L     _var_8c173c94
+          .DATA.L     _var_loadScreenActive_8c157a6c
 LP_8c0266cc:
           .DATA.L     _FUN_8c026464
 LP_8c0266d0:
@@ -2530,7 +2530,7 @@ LP_8c0267ac:
 LP_8c0267b0:
           .DATA.L     _AsqFreeQueues_8c011f7e
 LP_8c0267b4:
-          .DATA.L     _var_8c173c94
+          .DATA.L     _var_loadScreenActive_8c157a6c
 LP_8c0267b8:
           .DATA.L     _var_8c1a7578
 LP_8c0267bc:
@@ -2659,7 +2659,7 @@ LP_8c0268a0:
 LP_8c0268a4:
           .DATA.L     _FUN_8c0249b8
 LP_8c0268a8:
-          .DATA.L     _var_8c173c94
+          .DATA.L     _var_loadScreenActive_8c157a6c
 LP_8c0268ac:
           .DATA.L     _FUN_8c026674
 LP_8c0268b0:
@@ -2808,7 +2808,7 @@ LP_8c0269bc:
 LP_8c0269c0:
           .DATA.L     _AsqFreeQueues_8c011f7e
 LP_8c0269c4:
-          .DATA.L     _var_8c173c94
+          .DATA.L     _var_loadScreenActive_8c157a6c
 LP_8c0269c8:
           .DATA.L     _var_8c1d8ca8
 LP_8c0269cc:
@@ -2993,7 +2993,7 @@ LP_8c026b14:
 LP_8c026b18:
           .DATA.L     _njSetBackColor
 LP_8c026b1c:
-          .DATA.L     _var_8c173c94
+          .DATA.L     _var_loadScreenActive_8c157a6c
 LP_8c026b20:
           .DATA.L     _FUN_8c02684c
 LP_8c026b24:

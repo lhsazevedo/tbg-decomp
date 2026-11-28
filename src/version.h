@@ -193,4 +193,16 @@
 #define NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME NAOMI_DEFAULT
 #endif
 
+/* asset_queues: while title's checksum check has failed (var_8c173cac == 1),
+   a failed PVM read zeroes two bytes of the buffer at a random offset. */
+#ifndef NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
+#define NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS NAOMI_DEFAULT
+#endif
+
+/* asset_queues' empty base dir points at game's "DATA EMPTY"; asset_queues
+   has no C section. */
+#ifndef NAOMI_CHANGE_DATA_EMPTY_IN_GAME
+#define NAOMI_CHANGE_DATA_EMPTY_IN_GAME NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

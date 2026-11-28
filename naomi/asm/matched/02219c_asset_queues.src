@@ -1,6 +1,6 @@
 ; 02219c_asset_queues: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c078f9c
-          .IMPORT     _FUN_8c07a0c8
+          .IMPORT     _njSetPvmTextureList
+          .IMPORT     _njLoadTexturePvmMemory
           .IMPORT     _TaskInstall_8c014ae8
           .IMPORT     _TaskUninstall_8c014b66
           .IMPORT     _VmGameSetLcdAnim_8c01c8fc
@@ -9,7 +9,7 @@
           .IMPORT     __modlu
           .IMPORT     __quick_evn_mvn
           .IMPORT     __quick_odd_mvn
-          .IMPORT     _const_8c04ef04
+          .IMPORT     _const_dataEmpty_8c04ef04
           .IMPORT     _gdFsChangeDir
           .IMPORT     _gdFsClose
           .IMPORT     _gdFsGetFileSctSize
@@ -18,10 +18,6 @@
           .IMPORT     _gdFsOpen
           .IMPORT     _gdFsRead
           .IMPORT     _gdFsTrans32
-          .IMPORT     _init_8c0584f8
-          .IMPORT     _init_8c058530
-          .IMPORT     _init_8c058568
-          .IMPORT     _init_8c058590
           .IMPORT     _njLoadTextureNum
           .IMPORT     _njReadBinary
           .IMPORT     _njReleaseTexture
@@ -42,79 +38,87 @@
           .EXPORT     _AsqRequestDat_8c011182
           .EXPORT     _AsqRequestTexlist_8c01181c
           .EXPORT     _AsqResetQueues_8c011f6c
-          .EXPORT     _FUN_8c0221a0
-          .EXPORT     _FUN_8c0221e6
-          .EXPORT     _FUN_8c022230
-          .EXPORT     _FUN_8c02238c
-          .EXPORT     _FUN_8c02244e
-          .EXPORT     _FUN_8c022454
-          .EXPORT     _FUN_8c0224ac
-          .EXPORT     _FUN_8c0224f6
-          .EXPORT     _FUN_8c02250e
-          .EXPORT     _FUN_8c022548
-          .EXPORT     _FUN_8c022732
-          .EXPORT     _FUN_8c02281a
-          .EXPORT     _FUN_8c022820
-          .EXPORT     _FUN_8c022834
-          .EXPORT     _FUN_8c02287a
-          .EXPORT     _FUN_8c0228ba
-          .EXPORT     _FUN_8c022ab4
-          .EXPORT     _FUN_8c022afe
-          .EXPORT     _FUN_8c022b04
-          .EXPORT     _FUN_8c022b18
+          .EXPORT     _AsqRequestNj_8c011492
           .EXPORT     _AsqRequestPvm_8c011ac0
-          .EXPORT     _FUN_8c022c26
-          .EXPORT     _FUN_8c022e76
-          .EXPORT     _FUN_8c022f88
-          .EXPORT     _FUN_8c022f8e
           .EXPORT     _AsqReleaseAndFreeTexlist_8c011e3c
-          .EXPORT     _FUN_8c022fc6
-          .EXPORT     _FUN_8c022fe6
-          .EXPORT     _FUN_8c023156
+          .EXPORT     _asqFreeTexlist_8c011e60
+          .EXPORT     _AsqRequestModels_8c012030
           .EXPORT     _AsqFreeModels_8c0120fe
-          .EXPORT     _FUN_8c0232b2
-          .EXPORT     _FUN_8c0232ca
-          .EXPORT     _FUN_8c0232f4
+          .EXPORT     _AsqSetSeedA_8c012160
+          .EXPORT     _AsqGetRandomInRangeA_8c012178
+          .EXPORT     _AsqSetSeedB_8c0121a2
           .EXPORT     _AsqGetRandomB_8c0121a8
-          .EXPORT     _FUN_8c02333a
-          .EXPORT     _init_8c0584f4
-          .EXPORT     _var_8c173c88
+          .EXPORT     _AsqApplyButtonConfig_8c0121e8
+          .EXPORT     _init_btnRemapManual_8c03be80
+          .EXPORT     _init_btnRemapAuto_8c03beb8
+          .EXPORT     _init_btnRemapWheelManual_8c03bef0
+          .EXPORT     _init_btnRemapWheelAuto_8c03bf18
+          .EXPORT     _var_queuesAreInitialized_8c157a60
           .EXPORT     _var_seed_8c157a64
-          .EXPORT     _var_8c173c90
-          .EXPORT     _var_8c173c94
-          .EXPORT     _var_8c173c9c
-          .EXPORT     _var_8c173ca0
+          .EXPORT     _var_texlistQueueDoneCount_8c157a68
+          .EXPORT     _var_loadScreenActive_8c157a6c
+          .EXPORT     _var_pushedTask_8c157a74
+          .EXPORT     _var_resetRequested_8c157a78
           .EXPORT     _var_8c173ca8
           .EXPORT     _var_8c173cac
+          .EXPORT     _var_8c173cb0
           .EXPORT     _var_8c173cb4
-          .EXPORT     _var_8c173cb8
-          .EXPORT     _var_8c173cbc
-          .EXPORT     _var_8c173cc0
-          .EXPORT     _var_8c173cc4
-          .EXPORT     _var_8c173cc8
-          .EXPORT     _var_8c173ccc
-          .EXPORT     _var_8c173cd0
-          .EXPORT     _var_8c173cd4
-          .EXPORT     _var_8c173cd8
-          .EXPORT     _var_8c173cdc
-          .EXPORT     _var_8c173ce0
-          .EXPORT     _var_8c173ce4
-          .EXPORT     _var_8c173ce8
-          .EXPORT     _var_8c173cec
-          .EXPORT     _var_8c173cf0
-          .EXPORT     _var_8c173cf4
-          .EXPORT     _var_8c173cf8
-          .EXPORT     _var_8c173cfc
-          .EXPORT     _var_8c173d00
-          .EXPORT     _var_8c173d04
-          .EXPORT     _var_8c173d08
           .EXPORT     _var_activeCtrlType_8c157a70
           .EXPORT     _var_vmBusy_8c157a7c
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _resetPvmQueue_8c011aa8
+          .EXPORT     _initDatQueue_8c011124
+          .EXPORT     _resetDatQueue_8c01116a
+          .EXPORT     _taskLoadQueuedDats_8c0111b4
+          .EXPORT     _sortAndLoadDatQueue_8c011310
+          .EXPORT     _datQueueIsIdle_8c0113d2
+          .EXPORT     _freeDatQueue_8c0113d8
+          .EXPORT     _initNjQueue_8c011430
+          .EXPORT     _resetNjQueue_8c01147a
+          .EXPORT     _taskLoadQueuedNjs_8c0114cc
+          .EXPORT     _sortAndLoadNjQueue_8c0116b6
+          .EXPORT     _njQueueIsIdle_8c01179e
+          .EXPORT     _freeNjQueue_8c0117a4
+          .EXPORT     _initTexlistQueue_8c0117b8
+          .EXPORT     _resetTexlistQueue_8c0117fe
+          .EXPORT     _taskLoadQueuedTexlists_8c01183e
+          .EXPORT     _loadTexlistQueue_8c0119f8
+          .EXPORT     _texlistQueueIsIdle_8c011a42
+          .EXPORT     _freeTexlistQueue_8c011a48
+          .EXPORT     _initPvmQueue_8c011a5c
+          .EXPORT     _taskLoadQueuedPvms_8c011b00
+          .EXPORT     _sortAndLoadPvmQueue_8c011d24
+          .EXPORT     _pvmQueueIsIdle_8c011e22
+          .EXPORT     _freePvmQueue_8c011e28
+          .EXPORT     _taskProcessQueues_8c011e80
+          .EXPORT     _init_dataEmpty_8c03be7c
+          .EXPORT     _var_queueBaseDir_8c157a80
+          .EXPORT     _var_queueBuffer_8c157a84
+          .EXPORT     _var_loadRetryNeeded_8c157a88
+          .EXPORT     _var_datQueue_8c157a8c
+          .EXPORT     _var_datQueueRear_8c157a90
+          .EXPORT     _var_datQueueTail_8c157a94
+          .EXPORT     _var_datQueueIsIdle_8c157a98
+          .EXPORT     _var_njQueue_8c157a9c
+          .EXPORT     _var_njQueueRear_8c157aa0
+          .EXPORT     _var_njQueueTail_8c157aa4
+          .EXPORT     _var_njQueueIsIdle_8c157aa8
+          .EXPORT     _var_texlistQueue_8c157aac
+          .EXPORT     _var_texlistQueueRear_8c157ab0
+          .EXPORT     _var_texlistQueueTail_8c157ab4
+          .EXPORT     _var_texlistQueueIsIdle_8c157ab8
+          .EXPORT     _var_pvmQueue_8c157abc
+          .EXPORT     _var_pvmQueueRear_8c157ac0
+          .EXPORT     _var_pvmQueueTail_8c157ac4
+          .EXPORT     _var_pvmQueueIsIdle_8c157ac8
+          .EXPORT     _var_seed_8c157acc
+          .EXPORT     _var_seed_8c157ad0
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
 _AsqNop_8c011120:
           RTS
           NOP
-_FUN_8c0221a0:
+_initDatQueue_8c011124:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -154,7 +158,7 @@ LAB_8c0221dc:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0221e6:
+_resetDatQueue_8c01116a:
           MOV.L       LP_8c022308,R2
           MOV.L       LP_8c022314,R1
           MOV.L       @R2,R3
@@ -195,7 +199,7 @@ LAB_8c022214:
           MOV.L       R3,@R7
           RTS
           NOP
-_FUN_8c022230:
+_taskLoadQueuedDats_8c0111b4:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -312,21 +316,21 @@ LAB_8c0222fe:
           BRA         LAB_8c022372
           MOV.L       R10,@(12,R14)
 LP_8c022308:
-          .DATA.L     _var_8c173cc4
+          .DATA.L     _var_datQueue_8c157a8c
 LP_8c02230c:
           .DATA.L     _syMalloc
 LP_8c022310:
-          .DATA.L     _var_8c173ccc
+          .DATA.L     _var_datQueueTail_8c157a94
 LP_8c022314:
-          .DATA.L     _var_8c173cc8
+          .DATA.L     _var_datQueueRear_8c157a90
 LP_8c022318:
-          .DATA.L     _init_8c0584f4
+          .DATA.L     _init_dataEmpty_8c03be7c
 LP_8c02231c:
-          .DATA.L     _var_8c173cb8
+          .DATA.L     _var_queueBaseDir_8c157a80
 LP_8c022320:
-          .DATA.L     _var_8c173cd0
+          .DATA.L     _var_datQueueIsIdle_8c157a98
 LP_8c022324:
-          .DATA.L     _var_8c173cc0
+          .DATA.L     _var_loadRetryNeeded_8c157a88
 LP_8c022328:
           .DATA.L     _strcmp
 LP_8c02232c:
@@ -382,7 +386,7 @@ LAB_8c02237a:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02238c:
+_sortAndLoadDatQueue_8c011310:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -487,11 +491,11 @@ LAB_8c02243a:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02244e:
+_datQueueIsIdle_8c0113d2:
           MOV.L       LP_8c022484,R3
           RTS
           MOV.L       @R3,R0
-_FUN_8c022454:
+_freeDatQueue_8c0113d8:
           MOV.L       LP_8c022480,R2
           MOV.L       @R2,R0
           CMP/EQ      #-1,R0
@@ -515,11 +519,11 @@ LP_8c022474:
 LP_8c022478:
           .DATA.L     _syFree
 LP_8c02247c:
-          .DATA.L     _var_8c173cc8
+          .DATA.L     _var_datQueueRear_8c157a90
 LP_8c022480:
-          .DATA.L     _var_8c173cc4
+          .DATA.L     _var_datQueue_8c157a8c
 LP_8c022484:
-          .DATA.L     _var_8c173cd0
+          .DATA.L     _var_datQueueIsIdle_8c157a98
 LP_8c022488:
           .DATA.L     _syMalloc
 LP_8c02248c:
@@ -527,18 +531,18 @@ LP_8c02248c:
 LP_8c022490:
           .DATA.L     __quick_evn_mvn
 LP_8c022494:
-          .DATA.L     _FUN_8c022230
+          .DATA.L     _taskLoadQueuedDats_8c0111b4
 LP_8c022498:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02249c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0224a0:
-          .DATA.L     _var_8c173cc0
+          .DATA.L     _var_loadRetryNeeded_8c157a88
 LP_8c0224a4:
-          .DATA.L     _init_8c0584f4
+          .DATA.L     _init_dataEmpty_8c03be7c
 LP_8c0224a8:
-          .DATA.L     _var_8c173cb8
-_FUN_8c0224ac:
+          .DATA.L     _var_queueBaseDir_8c157a80
+_initNjQueue_8c011430:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -580,7 +584,7 @@ LAB_8c0224ec:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0224f6:
+_resetNjQueue_8c01147a:
           MOV.L       LP_8c02258c,R2
           MOV.L       LP_8c022598,R1
           MOV.L       @R2,R3
@@ -593,7 +597,7 @@ _FUN_8c0224f6:
           MOV.L       LP_8c0225a4,R0
           RTS
           MOV.L       R1,@R0
-_FUN_8c02250e:
+_AsqRequestNj_8c011492:
           MOV.L       R14,@-R15
           MOV.B       @R5,R3
           TST         R3,R3
@@ -625,7 +629,7 @@ LAB_8c022528:
           MOV.L       R2,@R14
           RTS
           MOV.L       @R15+,R14
-_FUN_8c022548:
+_taskLoadQueuedNjs_8c0114cc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -662,25 +666,25 @@ LAB_8c022576:
           ADD         #20,R14
           .DATA.W     H'0000
 LP_8c02258c:
-          .DATA.L     _var_8c173cd4
+          .DATA.L     _var_njQueue_8c157a9c
 LP_8c022590:
           .DATA.L     _syMalloc
 LP_8c022594:
-          .DATA.L     _var_8c173cdc
+          .DATA.L     _var_njQueueTail_8c157aa4
 LP_8c022598:
-          .DATA.L     _var_8c173cd8
+          .DATA.L     _var_njQueueRear_8c157aa0
 LP_8c02259c:
-          .DATA.L     _init_8c0584f4
+          .DATA.L     _init_dataEmpty_8c03be7c
 LP_8c0225a0:
-          .DATA.L     _var_8c173cb8
+          .DATA.L     _var_queueBaseDir_8c157a80
 LP_8c0225a4:
-          .DATA.L     _var_8c173ce0
+          .DATA.L     _var_njQueueIsIdle_8c157aa8
 LP_8c0225a8:
           .DATA.L     _syFree
 LP_8c0225ac:
           .DATA.L     _var_texbuf_8c277ca0
 LP_8c0225b0:
-          .DATA.L     _var_8c173cbc
+          .DATA.L     _var_queueBuffer_8c157a84
 LAB_8c0225b4:
           MOV.L       @R14,R2
           MOV.B       @R2,R3
@@ -790,13 +794,13 @@ LP_8c022670:
 LP_8c022674:
           .DATA.L     _gdFsRead
 LP_8c022678:
-          .DATA.L     _var_8c173cc0
+          .DATA.L     _var_loadRetryNeeded_8c157a88
 LP_8c02267c:
-          .DATA.L     _var_8c173cd4
+          .DATA.L     _var_njQueue_8c157a9c
 LP_8c022680:
-          .DATA.L     _init_8c0584f4
+          .DATA.L     _init_dataEmpty_8c03be7c
 LP_8c022684:
-          .DATA.L     _var_8c173ce0
+          .DATA.L     _var_njQueueIsIdle_8c157aa8
 LP_8c022688:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c02268c:
@@ -891,7 +895,7 @@ LAB_8c02271e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c022732:
+_sortAndLoadNjQueue_8c0116b6:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -932,13 +936,13 @@ LP_8c022774:
 LP_8c022778:
           .DATA.L     _gdFsTrans32
 LP_8c02277c:
-          .DATA.L     _var_8c173cc0
+          .DATA.L     _var_loadRetryNeeded_8c157a88
 LP_8c022780:
-          .DATA.L     _var_8c173cd8
+          .DATA.L     _var_njQueueRear_8c157aa0
 LP_8c022784:
-          .DATA.L     _var_8c173cd4
+          .DATA.L     _var_njQueue_8c157a9c
 LP_8c022788:
-          .DATA.L     _var_8c173ce0
+          .DATA.L     _var_njQueueIsIdle_8c157aa8
 LP_8c02278c:
           .DATA.L     _syMalloc
 LAB_8c022790:
@@ -1016,11 +1020,11 @@ LAB_8c022806:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02281a:
+_njQueueIsIdle_8c01179e:
           MOV.L       LP_8c022970,R3
           RTS
           MOV.L       @R3,R0
-_FUN_8c022820:
+_freeNjQueue_8c0117a4:
           MOV.L       LP_8c022974,R2
           MOV.L       @R2,R0
           CMP/EQ      #-1,R0
@@ -1032,7 +1036,7 @@ _FUN_8c022820:
 LAB_8c022830:
           RTS
           NOP
-_FUN_8c022834:
+_initTexlistQueue_8c0117b8:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -1072,7 +1076,7 @@ LAB_8c022870:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02287a:
+_resetTexlistQueue_8c0117fe:
           MOV.L       LP_8c022978,R2
           MOV.L       LP_8c022984,R1
           MOV.L       @R2,R3
@@ -1107,7 +1111,7 @@ LAB_8c0228a8:
           MOV.L       R2,@R6
           RTS
           NOP
-_FUN_8c0228ba:
+_taskLoadQueuedTexlists_8c01183e:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1192,33 +1196,33 @@ LP_8c022950:
 LP_8c022954:
           .DATA.L     _syFree
 LP_8c022958:
-          .DATA.L     _FUN_8c022548
+          .DATA.L     _taskLoadQueuedNjs_8c0114cc
 LP_8c02295c:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c022960:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c022964:
-          .DATA.L     _var_8c173cc0
+          .DATA.L     _var_loadRetryNeeded_8c157a88
 LP_8c022968:
-          .DATA.L     _init_8c0584f4
+          .DATA.L     _init_dataEmpty_8c03be7c
 LP_8c02296c:
-          .DATA.L     _var_8c173cb8
+          .DATA.L     _var_queueBaseDir_8c157a80
 LP_8c022970:
-          .DATA.L     _var_8c173ce0
+          .DATA.L     _var_njQueueIsIdle_8c157aa8
 LP_8c022974:
-          .DATA.L     _var_8c173cd4
+          .DATA.L     _var_njQueue_8c157a9c
 LP_8c022978:
-          .DATA.L     _var_8c173ce4
+          .DATA.L     _var_texlistQueue_8c157aac
 LP_8c02297c:
           .DATA.L     _syMalloc
 LP_8c022980:
-          .DATA.L     _var_8c173cec
+          .DATA.L     _var_texlistQueueTail_8c157ab4
 LP_8c022984:
-          .DATA.L     _var_8c173ce8
+          .DATA.L     _var_texlistQueueRear_8c157ab0
 LP_8c022988:
-          .DATA.L     _var_8c173c90
+          .DATA.L     _var_texlistQueueDoneCount_8c157a68
 LP_8c02298c:
-          .DATA.L     _var_8c173cf0
+          .DATA.L     _var_texlistQueueIsIdle_8c157ab8
 LAB_8c022990:
           ADD         #1,R14
           CMP/HS      R11,R14
@@ -1383,7 +1387,7 @@ LAB_8c022a9a:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c022ab4:
+_loadTexlistQueue_8c0119f8:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c022bd4,R0
@@ -1423,11 +1427,11 @@ LAB_8c022aec:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c022afe:
+_texlistQueueIsIdle_8c011a42:
           MOV.L       LP_8c022bcc,R3
           RTS
           MOV.L       @R3,R0
-_FUN_8c022b04:
+_freeTexlistQueue_8c011a48:
           MOV.L       LP_8c022bd4,R2
           MOV.L       @R2,R0
           CMP/EQ      #-1,R0
@@ -1439,7 +1443,7 @@ _FUN_8c022b04:
 LAB_8c022b14:
           RTS
           NOP
-_FUN_8c022b18:
+_initPvmQueue_8c011a5c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -1482,13 +1486,19 @@ LAB_8c022b5a:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-LAB_8c022b64:
-          .DATA.L     H'D123D220
-          .DATA.L     H'D20C6322
-          .DATA.L     H'E1012132
-          .DATA.L     H'6032D321
-          .DATA.L     H'D0212202
-          .DATA.L     H'2012000B
+_resetPvmQueue_8c011aa8:
+          MOV.L       LP_8c022be8,R2
+          MOV.L       LP_8c022bf4,R1
+          MOV.L       @R2,R3
+          MOV.L       LP_8c022b9c,R2
+          MOV.L       R3,@R1
+          MOV         #1,R1
+          MOV.L       LP_8c022bf8,R3
+          MOV.L       @R3,R0
+          MOV.L       R0,@R2
+          MOV.L       LP_8c022bfc,R0
+          RTS
+          MOV.L       R1,@R0
 _AsqRequestPvm_8c011ac0:
           MOV.L       R14,@-R15
           MOV.B       @R5,R3
@@ -1506,9 +1516,9 @@ LAB_8c022b90:
           MOV.L       @R15+,R14
           .DATA.W     H'0000
 LP_8c022b98:
-          .DATA.L     _var_8c173c90
+          .DATA.L     _var_texlistQueueDoneCount_8c157a68
 LP_8c022b9c:
-          .DATA.L     _var_8c173cb8
+          .DATA.L     _var_queueBaseDir_8c157a80
 LP_8c022ba0:
           .DATA.L     _strcmp
 LP_8c022ba4:
@@ -1530,15 +1540,15 @@ LP_8c022bc0:
 LP_8c022bc4:
           .DATA.L     H'4F800000
 LP_8c022bc8:
-          .DATA.L     _var_8c173ce8
+          .DATA.L     _var_texlistQueueRear_8c157ab0
 LP_8c022bcc:
-          .DATA.L     _var_8c173cf0
+          .DATA.L     _var_texlistQueueIsIdle_8c157ab8
 LP_8c022bd0:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c022bd4:
-          .DATA.L     _var_8c173ce4
+          .DATA.L     _var_texlistQueue_8c157aac
 LP_8c022bd8:
-          .DATA.L     _FUN_8c0228ba
+          .DATA.L     _taskLoadQueuedTexlists_8c01183e
 LP_8c022bdc:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c022be0:
@@ -1546,15 +1556,17 @@ LP_8c022be0:
 LP_8c022be4:
           .DATA.L     _syFree
 LP_8c022be8:
-          .DATA.L     _var_8c173cf4
+          .DATA.L     _var_pvmQueue_8c157abc
 LP_8c022bec:
           .DATA.L     _syMalloc
 LP_8c022bf0:
-          .DATA.L     _var_8c173cfc
+          .DATA.L     _var_pvmQueueTail_8c157ac4
 LP_8c022bf4:
-          .DATA.L     _var_8c173cf8
-          .DATA.L     H'8C0584F4
-          .DATA.L     H'8C173D00
+          .DATA.L     _var_pvmQueueRear_8c157ac0
+LP_8c022bf8:
+          .DATA.L     _init_dataEmpty_8c03be7c
+LP_8c022bfc:
+          .DATA.L     _var_pvmQueueIsIdle_8c157ac8
 LAB_8c022c00:
           MOV.L       R4,@R0
           MOV         #1,R0
@@ -1575,7 +1587,7 @@ LAB_8c022c00:
           MOV.L       R2,@R14
           RTS
           MOV.L       @R15+,R14
-_FUN_8c022c26:
+_taskLoadQueuedPvms_8c011b00:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1661,11 +1673,11 @@ LP_8c022cb8:
 LP_8c022cbc:
           .DATA.L     _syMalloc
 LP_8c022cc0:
-          .DATA.L     _var_8c173cbc
+          .DATA.L     _var_queueBuffer_8c157a84
 LP_8c022cc4:
-          .DATA.L     _var_8c173cb8
+          .DATA.L     _var_queueBaseDir_8c157a80
 LP_8c022cc8:
-          .DATA.L     _var_8c173cf8
+          .DATA.L     _var_pvmQueueRear_8c157ac0
 LP_8c022ccc:
           .DATA.L     _strcmp
 LP_8c022cd0:
@@ -1833,13 +1845,13 @@ LP_8c022dfc:
 LP_8c022e00:
           .DATA.L     __modls
 LP_8c022e04:
-          .DATA.L     _var_8c173cc0
+          .DATA.L     _var_loadRetryNeeded_8c157a88
 LP_8c022e08:
-          .DATA.L     _var_8c173cf4
+          .DATA.L     _var_pvmQueue_8c157abc
 LP_8c022e0c:
-          .DATA.L     _init_8c0584f4
+          .DATA.L     _init_dataEmpty_8c03be7c
 LP_8c022e10:
-          .DATA.L     _var_8c173d00
+          .DATA.L     _var_pvmQueueIsIdle_8c157ac8
 LP_8c022e14:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c022e18:
@@ -1847,9 +1859,9 @@ LP_8c022e18:
 LP_8c022e1c:
           .DATA.L     _gdFsClose
 LP_8c022e20:
-          .DATA.L     _FUN_8c078f9c
+          .DATA.L     _njSetPvmTextureList
 LP_8c022e24:
-          .DATA.L     _FUN_8c07a0c8
+          .DATA.L     _njLoadTexturePvmMemory
 LP_8c022e28:
           .DATA.L     _syFree
 LAB_8c022e2c:
@@ -1894,7 +1906,7 @@ LAB_8c022e62:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c022e76:
+_sortAndLoadPvmQueue_8c011d24:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2016,36 +2028,36 @@ LP_8c022f4c:
 LP_8c022f50:
           .DATA.L     _syFree
 LP_8c022f54:
-          .DATA.L     _var_8c173cc0
+          .DATA.L     _var_loadRetryNeeded_8c157a88
 LP_8c022f58:
-          .DATA.L     _var_8c173cf8
+          .DATA.L     _var_pvmQueueRear_8c157ac0
 LP_8c022f5c:
-          .DATA.L     _var_8c173cf4
+          .DATA.L     _var_pvmQueue_8c157abc
 LP_8c022f60:
-          .DATA.L     _var_8c173d00
+          .DATA.L     _var_pvmQueueIsIdle_8c157ac8
 LP_8c022f64:
           .DATA.L     _syMalloc
 LP_8c022f68:
-          .DATA.L     _var_8c173c94
+          .DATA.L     _var_loadScreenActive_8c157a6c
 LP_8c022f6c:
           .DATA.L     _strcmp
 LP_8c022f70:
           .DATA.L     __quick_evn_mvn
 LP_8c022f74:
-          .DATA.L     _FUN_8c022c26
+          .DATA.L     _taskLoadQueuedPvms_8c011b00
 LP_8c022f78:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c022f7c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c022f80:
-          .DATA.L     _init_8c0584f4
+          .DATA.L     _init_dataEmpty_8c03be7c
 LP_8c022f84:
-          .DATA.L     _var_8c173cb8
-_FUN_8c022f88:
+          .DATA.L     _var_queueBaseDir_8c157a80
+_pvmQueueIsIdle_8c011e22:
           MOV.L       LP_8c023174,R3
           RTS
           MOV.L       @R3,R0
-_FUN_8c022f8e:
+_freePvmQueue_8c011e28:
           MOV.L       LP_8c023178,R2
           MOV.L       @R2,R0
           CMP/EQ      #-1,R0
@@ -2076,7 +2088,7 @@ _AsqReleaseAndFreeTexlist_8c011e3c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c022fc6:
+_asqFreeTexlist_8c011e60:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -2093,7 +2105,7 @@ _FUN_8c022fc6:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c022fe6:
+_taskProcessQueues_8c011e80:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -2111,7 +2123,7 @@ _FUN_8c022fe6:
           BRA         LAB_8c023084
           NOP
 LAB_8c023006:
-          BSR         _FUN_8c02244e
+          BSR         _datQueueIsIdle_8c0113d2
           NOP
           TST         R0,R0
           BT          LAB_8c023084
@@ -2124,12 +2136,12 @@ LAB_8c023006:
 LAB_8c02301a:
           MOV.L       @R14,R2
           ADD         #1,R2
-          BSR         _FUN_8c022732
+          BSR         _sortAndLoadNjQueue_8c0116b6
           MOV.L       R2,@R14
           BRA         LAB_8c023084
           NOP
 LAB_8c023026:
-          BSR         _FUN_8c02281a
+          BSR         _njQueueIsIdle_8c01179e
           NOP
           TST         R0,R0
           BT          LAB_8c023084
@@ -2142,12 +2154,12 @@ LAB_8c023026:
 LAB_8c02303a:
           MOV.L       @R14,R2
           ADD         #1,R2
-          BSR         _FUN_8c022e76
+          BSR         _sortAndLoadPvmQueue_8c011d24
           MOV.L       R2,@R14
           BRA         LAB_8c023084
           NOP
 LAB_8c023046:
-          BSR         _FUN_8c022f88
+          BSR         _pvmQueueIsIdle_8c011e22
           NOP
           TST         R0,R0
           BT          LAB_8c023084
@@ -2160,12 +2172,12 @@ LAB_8c023046:
 LAB_8c02305a:
           MOV.L       @R14,R2
           ADD         #1,R2
-          BSR         _FUN_8c022ab4
+          BSR         _loadTexlistQueue_8c0119f8
           MOV.L       R2,@R14
           BRA         LAB_8c023084
           NOP
 LAB_8c023066:
-          BSR         _FUN_8c022afe
+          BSR         _texlistQueueIsIdle_8c011a42
           NOP
           TST         R0,R0
           BT          LAB_8c023084
@@ -2201,13 +2213,13 @@ _AsqInitQueues_8c011f36:
           MOV.L       R5,@(8,R15)
           MOV.L       R6,@(4,R15)
           MOV.L       R7,@R15
-          BSR         _FUN_8c0221a0
+          BSR         _initDatQueue_8c011124
           MOV.L       @(12,R15),R4
-          BSR         _FUN_8c0224ac
+          BSR         _initNjQueue_8c011430
           MOV.L       @(8,R15),R4
-          BSR         _FUN_8c022834
+          BSR         _initTexlistQueue_8c0117b8
           MOV.L       @(4,R15),R4
-          BSR         _FUN_8c022b18
+          BSR         _initPvmQueue_8c011a5c
           MOV.L       @R15,R4
           MOV.L       LP_8c023188,R2
           JSR         @R2
@@ -2224,23 +2236,23 @@ _AsqInitQueues_8c011f36:
           NOP
 _AsqResetQueues_8c011f6c:
           STS.L       PR,@-R15
-          BSR         _FUN_8c0221e6
+          BSR         _resetDatQueue_8c01116a
           NOP
-          BSR         _FUN_8c0224f6
+          BSR         _resetNjQueue_8c01147a
           NOP
-          BSR         _FUN_8c02287a
+          BSR         _resetTexlistQueue_8c0117fe
           NOP
-          BRA         LAB_8c022b64
+          BRA         _resetPvmQueue_8c011aa8
           LDS.L       @R15+,PR
 _AsqFreeQueues_8c011f7e:
           STS.L       PR,@-R15
-          BSR         _FUN_8c022454
+          BSR         _freeDatQueue_8c0113d8
           NOP
-          BSR         _FUN_8c022820
+          BSR         _freeNjQueue_8c0117a4
           NOP
-          BSR         _FUN_8c022b04
+          BSR         _freeTexlistQueue_8c011a48
           NOP
-          BSR         _FUN_8c022f8e
+          BSR         _freePvmQueue_8c011e28
           NOP
           MOV.L       LP_8c023188,R2
           JSR         @R2
@@ -2285,13 +2297,13 @@ _AsqProcessQueues_8c011fe0:
           MOV.L       @(12,R15),R2
           MOV.L       @(4,R15),R3
           MOV.L       R2,@(4,R3)
-          BSR         _FUN_8c02238c
+          BSR         _sortAndLoadDatQueue_8c011310
           NOP
           ADD         #28,R15
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c023156:
+_AsqRequestModels_8c012030:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2308,9 +2320,9 @@ _FUN_8c023156:
           BRA         LAB_8c0231a2
           MOV         R8,R13
 LP_8c023174:
-          .DATA.L     _var_8c173d00
+          .DATA.L     _var_pvmQueueIsIdle_8c157ac8
 LP_8c023178:
-          .DATA.L     _var_8c173cf4
+          .DATA.L     _var_pvmQueue_8c157abc
 LP_8c02317c:
           .DATA.L     _syFree
 LP_8c023180:
@@ -2322,9 +2334,9 @@ LP_8c023188:
 LP_8c02318c:
           .DATA.L     _VmGameUpdateLcd_8c01c910
 LP_8c023190:
-          .DATA.L     _var_8c173c88
+          .DATA.L     _var_queuesAreInitialized_8c157a60
 LP_8c023194:
-          .DATA.L     _FUN_8c022fe6
+          .DATA.L     _taskProcessQueues_8c011e80
 LP_8c023198:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02319c:
@@ -2375,7 +2387,7 @@ LAB_8c0231e2:
           MOV.L       @(R0,R9),R5
           ADD         #4,R7
           MOV         #0,R6
-          BSR         _FUN_8c02250e
+          BSR         _AsqRequestNj_8c011492
           MOV.L       @R15,R4
           TST         R0,R0
           BF          LAB_8c023208
@@ -2478,7 +2490,7 @@ LAB_8c0232a4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0232b2:
+_AsqSetSeedA_8c012160:
           MOV.L       LP_8c023360,R3
           RTS
           MOV.L       R4,@R3
@@ -2492,7 +2504,7 @@ _AsqGetRandomA_8c012166:
           MOV.L       R3,@R4
           RTS
           MOV         R3,R0
-_FUN_8c0232ca:
+_AsqGetRandomInRangeA_8c012178:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV         R4,R3
@@ -2515,7 +2527,7 @@ LAB_8c0232ea:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0232f4:
+_AsqSetSeedB_8c0121a2:
           MOV.L       LP_8c023368,R3
           RTS
           MOV.L       R4,@R3
@@ -2554,7 +2566,7 @@ LAB_8c023330:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c02333a:
+_AsqApplyButtonConfig_8c0121e8:
           MOV.L       R14,@-R15
           MOV         #4,R6
           MOV.L       R13,@-R15
@@ -2575,17 +2587,17 @@ LP_8c023358:
 LP_8c02335c:
           .DATA.L     _syFree
 LP_8c023360:
-          .DATA.L     _var_8c173d04
+          .DATA.L     _var_seed_8c157acc
 LP_8c023364:
           .DATA.L     __modlu
 LP_8c023368:
-          .DATA.L     _var_8c173d08
+          .DATA.L     _var_seed_8c157ad0
 LP_8c02336c:
           .DATA.L     _var_progress_8c1ba1cc
 LP_8c023370:
-          .DATA.L     _init_8c058590
+          .DATA.L     _init_btnRemapWheelAuto_8c03bf18
 LP_8c023374:
-          .DATA.L     _init_8c0584f8
+          .DATA.L     _init_btnRemapManual_8c03be80
 LAB_8c023378:
           MOV.L       @(4,R4),R2
           MOV.L       R2,@R4
@@ -2727,75 +2739,129 @@ LP_8c02345c:
           .DATA.W     H'00CF
           .DATA.W     H'0000
 LP_8c023460:
-          .DATA.L     _init_8c058530
+          .DATA.L     _init_btnRemapAuto_8c03beb8
 LP_8c023464:
-          .DATA.L     _init_8c058568
+          .DATA.L     _init_btnRemapWheelManual_8c03bef0
           .SECTION    D, DATA, ALIGN=4
-_init_8c0584f4:
-          .DATA.L     _const_8c04ef04
+_init_dataEmpty_8c03be7c:
+          .DATA.L     _const_dataEmpty_8c04ef04
+_init_btnRemapManual_8c03be80:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000400
+          .DATA.L     H'00000000
+          .DATA.L     H'00000002
+          .DATA.L     H'00000000
+          .DATA.L     H'00000200
+          .DATA.L     H'00000000
+          .DATA.L     H'00000004
+          .DATA.L     H'00000000
+          .DATA.L     H'00000010
+          .DATA.L     H'00000000
+          .DATA.L     H'00000020
+          .DATA.L     H'00000000
+          .DATA.L     H'00000008
+_init_btnRemapAuto_8c03beb8:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000400
+          .DATA.L     H'00000000
+          .DATA.L     H'00000002
+          .DATA.L     H'00000000
+          .DATA.L     H'00000200
+          .DATA.L     H'00000000
+          .DATA.L     H'00000004
+          .DATA.L     H'00000000
+          .DATA.L     H'00000400
+          .DATA.L     H'00000000
+          .DATA.L     H'00000002
+          .DATA.L     H'00000000
+          .DATA.L     H'00000008
+_init_btnRemapWheelManual_8c03bef0:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000400
+          .DATA.L     H'00000000
+          .DATA.L     H'00000002
+          .DATA.L     H'00000000
+          .DATA.L     H'00000200
+          .DATA.L     H'00000000
+          .DATA.L     H'00000004
+          .DATA.L     H'00000000
+          .DATA.L     H'00000008
+_init_btnRemapWheelAuto_8c03bf18:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000400
+          .DATA.L     H'00000000
+          .DATA.L     H'00000002
+          .DATA.L     H'00000000
+          .DATA.L     H'00000200
+          .DATA.L     H'00000000
+          .DATA.L     H'00000004
+          .DATA.L     H'00000000
+          .DATA.L     H'00000008
           .SECTION    B, DATA, ALIGN=4
-_var_8c173c88:
+_var_queuesAreInitialized_8c157a60:
           .RES.B      4
 _var_seed_8c157a64:
           .RES.B      4
-_var_8c173c90:
+_var_texlistQueueDoneCount_8c157a68:
           .RES.B      4
-_var_8c173c94:
+_var_loadScreenActive_8c157a6c:
           .RES.B      4
 _var_activeCtrlType_8c157a70:
           .RES.B      4
-_var_8c173c9c:
+_var_pushedTask_8c157a74:
           .RES.B      4
-_var_8c173ca0:
+_var_resetRequested_8c157a78:
           .RES.B      4
 _var_vmBusy_8c157a7c:
           .RES.B      4
 _var_8c173ca8:
           .RES.B      4
 _var_8c173cac:
-          .RES.B      8
+          .RES.B      4
+_var_8c173cb0:
+          .RES.B      4
 _var_8c173cb4:
           .RES.B      4
-_var_8c173cb8:
+_var_queueBaseDir_8c157a80:
           .RES.B      4
-_var_8c173cbc:
+_var_queueBuffer_8c157a84:
           .RES.B      4
-_var_8c173cc0:
+_var_loadRetryNeeded_8c157a88:
           .RES.B      4
-_var_8c173cc4:
+_var_datQueue_8c157a8c:
           .RES.B      4
-_var_8c173cc8:
+_var_datQueueRear_8c157a90:
           .RES.B      4
-_var_8c173ccc:
+_var_datQueueTail_8c157a94:
           .RES.B      4
-_var_8c173cd0:
+_var_datQueueIsIdle_8c157a98:
           .RES.B      4
-_var_8c173cd4:
+_var_njQueue_8c157a9c:
           .RES.B      4
-_var_8c173cd8:
+_var_njQueueRear_8c157aa0:
           .RES.B      4
-_var_8c173cdc:
+_var_njQueueTail_8c157aa4:
           .RES.B      4
-_var_8c173ce0:
+_var_njQueueIsIdle_8c157aa8:
           .RES.B      4
-_var_8c173ce4:
+_var_texlistQueue_8c157aac:
           .RES.B      4
-_var_8c173ce8:
+_var_texlistQueueRear_8c157ab0:
           .RES.B      4
-_var_8c173cec:
+_var_texlistQueueTail_8c157ab4:
           .RES.B      4
-_var_8c173cf0:
+_var_texlistQueueIsIdle_8c157ab8:
           .RES.B      4
-_var_8c173cf4:
+_var_pvmQueue_8c157abc:
           .RES.B      4
-_var_8c173cf8:
+_var_pvmQueueRear_8c157ac0:
           .RES.B      4
-_var_8c173cfc:
+_var_pvmQueueTail_8c157ac4:
           .RES.B      4
-_var_8c173d00:
+_var_pvmQueueIsIdle_8c157ac8:
           .RES.B      4
-_var_8c173d04:
+_var_seed_8c157acc:
           .RES.B      4
-_var_8c173d08:
+_var_seed_8c157ad0:
           .RES.B      4
           .END

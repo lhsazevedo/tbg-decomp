@@ -1,5 +1,9 @@
 ; 023468_input: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c021abc
+          .IMPORT     _init_btnRemapManual_8c03be80
+          .IMPORT     _init_btnRemapAuto_8c03beb8
+          .IMPORT     _init_btnRemapWheelManual_8c03bef0
+          .IMPORT     _init_btnRemapWheelAuto_8c03bf18
           .IMPORT     _FUN_8c073870
           .IMPORT     _TaskInstall_8c014ae8
           .IMPORT     _VmGameUpdateLcd_8c01c910
@@ -9,8 +13,8 @@
           .IMPORT     _njPrint
           .IMPORT     _strcmp
           .IMPORT     _strcpy
-          .IMPORT     _var_8c173c9c
-          .IMPORT     _var_8c173ca0
+          .IMPORT     _var_pushedTask_8c157a74
+          .IMPORT     _var_resetRequested_8c157a78
           .IMPORT     _var_8c173d4e
           .IMPORT     _var_8c173d56
           .IMPORT     _var_8c174162
@@ -39,10 +43,6 @@
           .EXPORT     _FUN_8c023b84
           .EXPORT     _const_8c04ed1c
           .EXPORT     _const_8c04ed34
-          .EXPORT     _init_8c0584f8
-          .EXPORT     _init_8c058530
-          .EXPORT     _init_8c058568
-          .EXPORT     _init_8c058590
           .EXPORT     _init_8c0585b8
           .EXPORT     _init_8c0585bc
           .EXPORT     _var_8c173d0c
@@ -181,7 +181,7 @@ LP_8c02354e:
 LP_8c023550:
           .DATA.L     _var_peripherals_8c1ba35c
 LP_8c023554:
-          .DATA.L     _var_8c173ca0
+          .DATA.L     _var_resetRequested_8c157a78
 LP_8c023558:
           .DATA.L     _var_peripheral_8c1ba358
 LP_8c02355c:
@@ -302,7 +302,7 @@ LP_8c023628:
           .DATA.W     H'00F0
           .DATA.W     H'0000
 LP_8c02362c:
-          .DATA.L     _var_8c173ca0
+          .DATA.L     _var_resetRequested_8c157a78
 LP_8c023630:
           .DATA.L     _const_peripheralZero_8c033318
 LP_8c023634:
@@ -457,7 +457,7 @@ LP_8c023740:
           .DATA.W     H'0606
           .DATA.W     H'0000
 LP_8c023744:
-          .DATA.L     _var_8c173ca0
+          .DATA.L     _var_resetRequested_8c157a78
 LP_8c023748:
           .DATA.L     _var_peripheral_8c1ba358
 LP_8c02374c:
@@ -471,9 +471,9 @@ LP_8c023758:
 LP_8c02375c:
           .DATA.L     _var_activeCtrlType_8c157a70
 LP_8c023760:
-          .DATA.L     _init_8c0584f8
+          .DATA.L     _init_btnRemapManual_8c03be80
 LP_8c023764:
-          .DATA.L     _init_8c058568
+          .DATA.L     _init_btnRemapWheelManual_8c03bef0
 LAB_8c023768:
           MOV.L       @R14,R2
           MOV.L       @R5,R3
@@ -620,7 +620,7 @@ LP_8c023864:
 LP_8c023868:
           .DATA.L     _var_8c1d8540
 LP_8c02386c:
-          .DATA.L     _var_8c173ca0
+          .DATA.L     _var_resetRequested_8c157a78
 LP_8c023870:
           .DATA.L     _var_vibport_8c1ba354
 LP_8c023874:
@@ -638,7 +638,7 @@ LP_8c023888:
 LP_8c02388c:
           .DATA.L     _var_activeCtrlType_8c157a70
 LP_8c023890:
-          .DATA.L     _init_8c058530
+          .DATA.L     _init_btnRemapAuto_8c03beb8
 LAB_8c023894:
           MOV.L       @R14,R3
           MOV.L       @R5,R2
@@ -767,9 +767,9 @@ LP_8c02396c:
           .DATA.W     H'0606
           .DATA.W     H'0000
 LP_8c023970:
-          .DATA.L     _init_8c058590
+          .DATA.L     _init_btnRemapWheelAuto_8c03bf18
 LP_8c023974:
-          .DATA.L     _var_8c173ca0
+          .DATA.L     _var_resetRequested_8c157a78
 LP_8c023978:
           .DATA.L     _VmGameUpdateLcd_8c01c910
 LP_8c02397c:
@@ -909,7 +909,7 @@ LP_8c023a6c:
 LP_8c023a70:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c023a74:
-          .DATA.L     _var_8c173c9c
+          .DATA.L     _var_pushedTask_8c157a74
 LP_8c023a78:
           .DATA.L     _FUN_8c023468
 LP_8c023a7c:
@@ -1131,58 +1131,6 @@ _const_8c04ed34:
           .DATA.L     H'78253A54
           .DATA.L     H'00000000
           .SECTION    D, DATA, ALIGN=4
-_init_8c0584f8:
-          .DATA.L     H'00000000
-          .DATA.L     H'00000400
-          .DATA.L     H'00000000
-          .DATA.L     H'00000002
-          .DATA.L     H'00000000
-          .DATA.L     H'00000200
-          .DATA.L     H'00000000
-          .DATA.L     H'00000004
-          .DATA.L     H'00000000
-          .DATA.L     H'00000010
-          .DATA.L     H'00000000
-          .DATA.L     H'00000020
-          .DATA.L     H'00000000
-          .DATA.L     H'00000008
-_init_8c058530:
-          .DATA.L     H'00000000
-          .DATA.L     H'00000400
-          .DATA.L     H'00000000
-          .DATA.L     H'00000002
-          .DATA.L     H'00000000
-          .DATA.L     H'00000200
-          .DATA.L     H'00000000
-          .DATA.L     H'00000004
-          .DATA.L     H'00000000
-          .DATA.L     H'00000400
-          .DATA.L     H'00000000
-          .DATA.L     H'00000002
-          .DATA.L     H'00000000
-          .DATA.L     H'00000008
-_init_8c058568:
-          .DATA.L     H'00000000
-          .DATA.L     H'00000400
-          .DATA.L     H'00000000
-          .DATA.L     H'00000002
-          .DATA.L     H'00000000
-          .DATA.L     H'00000200
-          .DATA.L     H'00000000
-          .DATA.L     H'00000004
-          .DATA.L     H'00000000
-          .DATA.L     H'00000008
-_init_8c058590:
-          .DATA.L     H'00000000
-          .DATA.L     H'00000400
-          .DATA.L     H'00000000
-          .DATA.L     H'00000002
-          .DATA.L     H'00000000
-          .DATA.L     H'00000200
-          .DATA.L     H'00000000
-          .DATA.L     H'00000004
-          .DATA.L     H'00000000
-          .DATA.L     H'00000008
 _init_8c0585b8:
           .DATA.L     _const_8c04ef10
 _init_8c0585bc:

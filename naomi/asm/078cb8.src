@@ -38,14 +38,14 @@
           .EXPORT     _FUN_8c078d56
           .EXPORT     _FUN_8c078e3e
           .EXPORT     _FUN_8c078f7c
-          .EXPORT     _FUN_8c078f9c
+          .EXPORT     _njSetPvmTextureList
           .EXPORT     _FUN_8c078fd4
           .EXPORT     _FUN_8c07903e
           .EXPORT     _FUN_8c079db0
           .EXPORT     _FUN_8c079ea4
           .EXPORT     _FUN_8c079fdc
           .EXPORT     _FUN_8c07a048
-          .EXPORT     _FUN_8c07a0c8
+          .EXPORT     _njLoadTexturePvmMemory
           .SECTION    PSG, CODE, ALIGN=4
 _FUN_8c078cb8:
           MOV.L       LP_8c078da0,R5
@@ -458,7 +458,7 @@ LAB_8c078f7e:
           MOV         R6,R0
           RTS
           ADD         #-1,R0
-_FUN_8c078f9c:
+_njSetPvmTextureList:
           CMP/PL      R7
           MOV         #0,R0
           MOV         #0,R1
@@ -2795,7 +2795,7 @@ LP_8c07a0c0:
           .DATA.L     _var_8c332314
 LP_8c07a0c4:
           .DATA.L     H'0000FF00
-_FUN_8c07a0c8:
+_njLoadTexturePvmMemory:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15

@@ -1,9 +1,9 @@
 ; 0410b8_scene_objects: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AsqRequestDat_8c011182
-          .IMPORT     _FUN_8c02250e
+          .IMPORT     _AsqRequestNj_8c011492
           .IMPORT     _AsqRequestPvm_8c011ac0
           .IMPORT     _AsqReleaseAndFreeTexlist_8c011e3c
-          .IMPORT     _FUN_8c0232ca
+          .IMPORT     _AsqGetRandomInRangeA_8c012178
           .IMPORT     _RenderQueueDraw2_8c022420
           .IMPORT     _RenderQueueDraw_8c0223ea
           .IMPORT     _TaskInstall_8c014ae8
@@ -421,7 +421,7 @@ LP_8c041324:
 LP_8c041328:
           .DATA.L     _AsqRequestPvm_8c011ac0
 LP_8c04132c:
-          .DATA.L     _FUN_8c02250e
+          .DATA.L     _AsqRequestNj_8c011492
 LP_8c041330:
           .DATA.L     _var_8c1a75ec
 LP_8c041334:
@@ -830,7 +830,7 @@ LP_8c04161c:
 LP_8c041620:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c041624:
-          .DATA.L     _FUN_8c0232ca
+          .DATA.L     _AsqGetRandomInRangeA_8c012178
 LP_8c041628:
           .DATA.L     _FUN_8c04145a
 LP_8c04162c:
@@ -2026,7 +2026,7 @@ LP_8c041f5c:
 LP_8c041f60:
           .DATA.L     _var_8c244dd4
 LP_8c041f64:
-          .DATA.L     _FUN_8c0232ca
+          .DATA.L     _AsqGetRandomInRangeA_8c012178
 LP_8c041f68:
           .DATA.L     _var_8c244dec
 LAB_8c041f6c:

@@ -16,6 +16,10 @@ void FUN_8c024332(void);
 void FUN_8c0243a2(void);
 #endif
 
+#if NAOMI_CHANGE_DATA_EMPTY_IN_GAME
+extern char const_dataEmpty_8c04ef04[];
+#endif
+
 #if NAOMI_CHANGE_ARCADE_VIEW_BUTTON
 /* NAOMI's own switch query: `mask` of the held (0) or pressed (1) switches. */
 int FUN_8c024c7e(int edge, int mask);

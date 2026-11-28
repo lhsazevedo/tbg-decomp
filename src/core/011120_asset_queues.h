@@ -96,4 +96,13 @@ void AsqApplyButtonConfig_8c0121e8();
 extern int var_8c173ca8;
 #endif
 
+#if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
+/* title sets it to 1 when a checksum fails; route's GameMain clears it. */
+extern int var_8c173cac;
+/* Unreferenced; declared here for its place in B. */
+extern int var_8c173cb0;
+/* Cleared with var_8c173cac; nothing reads it. */
+extern int var_8c173cb4;
+#endif
+
 #endif // _011120_ASSET_QUEUES_H

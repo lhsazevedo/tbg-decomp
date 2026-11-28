@@ -10,6 +10,56 @@ return [
     ],
     'groups' => [
         [
+            // The empty base dir's "DATA EMPTY" is game's
+            // (NAOMI_CHANGE_DATA_EMPTY_IN_GAME), so the tests that read it
+            // have NAOMI counterparts; the texlist and PVM loaders' also
+            // cover NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS.
+            "tests" => [
+                "../tests/011120_asset_queues/8c011124_initDatQueue.php",
+                "../tests/011120_asset_queues/8c011120_AsqNop.php",
+                "tests/011120_asset_queues/8c01116a_resetDatQueue.php",
+                "tests/011120_asset_queues/8c0111b4_taskLoadQueuedDats.php",
+                "tests/011120_asset_queues/8c011310_sortAndLoadDatQueue.php",
+                "tests/011120_asset_queues/8c0114cc_taskLoadQueuedNjs.php",
+                "tests/011120_asset_queues/8c0116b6_sortAndLoadNjQueue.php",
+                "../tests/011120_asset_queues/8c0117a4_freeNjQueue.php",
+                "../tests/011120_asset_queues/8c0117b8_initTexlistQueue.php",
+                "tests/011120_asset_queues/8c0117fe_resetTexlistQueue.php",
+                "../tests/011120_asset_queues/8c01181c_AsqRequestTexlist.php",
+                "tests/011120_asset_queues/8c01183e_taskLoadQueuedTexlists.php",
+                "../tests/011120_asset_queues/8c0119f8_loadTexlistQueue.php",
+                "../tests/011120_asset_queues/8c011a42_texlistQueueIsIdle.php",
+                "../tests/011120_asset_queues/8c011a48_freeTexlistQueue.php",
+                "../tests/011120_asset_queues/8c011a5c_initPvmQueue.php",
+                "tests/011120_asset_queues/8c011aa8_resetPvmQueue.php",
+                "../tests/011120_asset_queues/8c011ac0_AsqRequestPvm.php",
+                "tests/011120_asset_queues/8c011b00_taskLoadQueuedPvms.php",
+                "tests/011120_asset_queues/8c011d24_sortAndLoadPvmQueue.php",
+                "../tests/011120_asset_queues/8c011e22_pvmQueueIsIdle.php",
+                "../tests/011120_asset_queues/8c011e28_freePvmQueue.php",
+                "../tests/011120_asset_queues/8c011e3c_AsqReleaseAndFreeTexlist.php",
+                "../tests/011120_asset_queues/8c011e60_asqFreeTexlist.php",
+                "../tests/011120_asset_queues/8c011e80_taskProcessQueues.php",
+                "../tests/011120_asset_queues/8c011f36_AsqInitQueues.php",
+                "../tests/011120_asset_queues/8c011f6c_AsqResetQueues.php",
+                "../tests/011120_asset_queues/8c011f7e_AsqFreeQueues.php",
+                "../tests/011120_asset_queues/8c011fe0_AsqProcessQueues.php",
+                "../tests/011120_asset_queues/8c012030_AsqRequestModels.php",
+                "../tests/011120_asset_queues/8c0120fe_AsqFreeModels.php",
+                "../tests/011120_asset_queues/8c012160_AsqSetSeedA.php",
+                "../tests/011120_asset_queues/8c012166_AsqGetRandomA.php",
+                "../tests/011120_asset_queues/8c012178_AsqGetRandomInRangeA.php",
+                "../tests/011120_asset_queues/8c0121a2_AsqSetSeedB.php",
+                "../tests/011120_asset_queues/8c0121a8_AsqGetRandomB.php",
+                "../tests/011120_asset_queues/8c0121be_AsqGetRandomInRangeB.php",
+                "../tests/011120_asset_queues/8c0121e8_AsqApplyButtonConfig.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/02219c_asset_queues.obj",
+                "../build/output_test_naomi/src/core/011120_asset_queues.obj",
+            ]
+        ],
+        [
             // BusCameraUpdate's test presses the pad's Y
             // (NAOMI_CHANGE_ARCADE_VIEW_BUTTON) and expects the cockpit camera
             // at the bus's position (NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME).

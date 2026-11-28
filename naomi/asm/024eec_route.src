@@ -10,11 +10,11 @@
           .IMPORT     _CourseMenuRequestCommonResources_8c01852c
           .IMPORT     _FUN_8c0219e4
           .IMPORT     _FUN_8c021e90
-          .IMPORT     _FUN_8c02250e
+          .IMPORT     _AsqRequestNj_8c011492
           .IMPORT     _AsqRequestPvm_8c011ac0
-          .IMPORT     _FUN_8c0232b2
-          .IMPORT     _FUN_8c0232f4
-          .IMPORT     _FUN_8c02333a
+          .IMPORT     _AsqSetSeedA_8c012160
+          .IMPORT     _AsqSetSeedB_8c0121a2
+          .IMPORT     _AsqApplyButtonConfig_8c0121e8
           .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _FUN_8c023d34
           .IMPORT     _FUN_8c023d52
@@ -656,10 +656,10 @@
           .IMPORT     _sdMidiStopAll
           .IMPORT     _srand
           .IMPORT     _syRtcInit
-          .IMPORT     _var_8c173c88
+          .IMPORT     _var_queuesAreInitialized_8c157a60
           .IMPORT     _var_seed_8c157a64
-          .IMPORT     _var_8c173c94
-          .IMPORT     _var_8c173ca0
+          .IMPORT     _var_loadScreenActive_8c157a6c
+          .IMPORT     _var_resetRequested_8c157a78
           .IMPORT     _var_8c173cac
           .IMPORT     _var_8c173cb4
           .IMPORT     _var_8c1d8d8c
@@ -1374,7 +1374,7 @@ LP_8c024fcc:
 LP_8c024fd0:
           .DATA.L     _RenderDrawFrameMainOnly_8c022910
 LP_8c024fd4:
-          .DATA.L     _var_8c173ca0
+          .DATA.L     _var_resetRequested_8c157a78
 LP_8c024fd8:
           .DATA.L     _var_vmBusy_8c157a7c
 LP_8c024fdc:
@@ -1644,9 +1644,9 @@ LP_8c0251cc:
 LP_8c0251d0:
           .DATA.L     _srand
 LP_8c0251d4:
-          .DATA.L     _FUN_8c0232b2
+          .DATA.L     _AsqSetSeedA_8c012160
 LP_8c0251d8:
-          .DATA.L     _FUN_8c0232f4
+          .DATA.L     _AsqSetSeedB_8c0121a2
 LP_8c0251dc:
           .DATA.L     _InputInstall_8c0128cc
 LP_8c0251e0:
@@ -2007,11 +2007,11 @@ LP_8c025480:
 LP_8c025484:
           .DATA.L     _srand
 LP_8c025488:
-          .DATA.L     _FUN_8c0232b2
+          .DATA.L     _AsqSetSeedA_8c012160
 LP_8c02548c:
-          .DATA.L     _FUN_8c0232f4
+          .DATA.L     _AsqSetSeedB_8c0121a2
 LP_8c025490:
-          .DATA.L     _FUN_8c02333a
+          .DATA.L     _AsqApplyButtonConfig_8c0121e8
 LP_8c025494:
           .DATA.L     _var_8c1d6b0a
 LP_8c025498:
@@ -2476,7 +2476,7 @@ LP_8c025804:
 LP_8c025808:
           .DATA.L     _var_8c1d8154
 LP_8c02580c:
-          .DATA.L     _var_8c173c94
+          .DATA.L     _var_loadScreenActive_8c157a6c
 LP_8c025810:
           .DATA.L     _VmGameResetLcdAnims_8c01c8dc
 LP_8c025814:
@@ -2703,7 +2703,7 @@ LP_8c0259c8:
 LP_8c0259cc:
           .DATA.L     _AsqRequestPvm_8c011ac0
 LP_8c0259d0:
-          .DATA.L     _FUN_8c02250e
+          .DATA.L     _AsqRequestNj_8c011492
 LP_8c0259d4:
           .DATA.L     _var_8c1d8cb4
 LP_8c0259d8:
@@ -2895,7 +2895,7 @@ LP_8c025b34:
 LP_8c025b38:
           .DATA.L     _pdVibMxStop
 LP_8c025b3c:
-          .DATA.L     _var_8c173c88
+          .DATA.L     _var_queuesAreInitialized_8c157a60
 LP_8c025b40:
           .DATA.L     _init_8c058ae0
 LP_8c025b44:

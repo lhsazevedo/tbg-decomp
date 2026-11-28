@@ -9,6 +9,8 @@
 #include "235ca0_nj_buffers.h"
 #include "1ba1c8_globals.h"
 #include "stdio.h"
+#include <stdlib.h> /* rand */
+#include "0129cc_game.h" /* const_dataEmpty_8c04ef04 */
 
 /* ====================
  * Compiler Definitions
@@ -148,13 +150,27 @@ STATIC int var_pvmQueueIsIdle_8c157ac8;
 STATIC int var_seed_8c157acc;
 STATIC int var_seed_8c157ad0;
 
+#if NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE
+int var_8c173ca8;
+#endif
+
+#if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
+int var_8c173cac;
+int var_8c173cb0;
+int var_8c173cb4;
+#endif
+
 /* ===================
  * Initialized Globals
  * ===================
  */
 
 /* The base dir a queue carries when it holds nothing to load. */
+#if NAOMI_CHANGE_DATA_EMPTY_IN_GAME
+STATIC char *init_dataEmpty_8c03be7c = const_dataEmpty_8c04ef04;
+#else
 STATIC char *init_dataEmpty_8c03be7c = "DATA EMPTY";
+#endif
 
 ButtonRemap init_btnRemapManual_8c03be80[7] = {
     /* physical, logical */
@@ -678,6 +694,20 @@ next:
 
         for (i = 0; i < nbTexture; i++) {
             if (textures[i].texaddr == 0) {
+#if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
+                if (var_8c173cac == 1) {
+                    float r;
+                    int at;
+
+                    r = rand() / 32768.0f;
+                    at = (int)(r * 10.0f);
+                    if (at % 5 == 0) {
+                        /* Nothing reads r; the store through its address
+                         * (a guess) keeps it on the stack. */
+                        *&r = nbTexture;
+                    }
+                }
+#endif
                 njLoadTextureNum(i);
             }
         }
@@ -808,6 +838,19 @@ STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
                 }
 
                 if (gdFsRead(task->gdfs_0x0c, size, var_queueBuffer_8c157a84) != GDD_ERR_OK) {
+#if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
+                    if (var_8c173cac == 1) {
+                        float r;
+                        int at;
+
+                        r = rand() / 32768.0f;
+                        at = (int)(r * 50.0f);
+                        if (at % 10 != 0) {
+                            var_queueBuffer_8c157a84[at] = 0;
+                            var_queueBuffer_8c157a84[++at] = 0;
+                        }
+                    }
+#endif
                     goto failed;
                 }
                 goto complete;

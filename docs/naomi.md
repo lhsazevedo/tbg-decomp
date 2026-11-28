@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 54 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 24 NAOMI-only |
+| Units | 78 game objects: 55 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 23 NAOMI-only |
 
 ## Building
 
@@ -54,7 +54,7 @@ archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
 does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
-`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s and `BusCameraUpdate`'s, which have
+`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s and ten of `asset_queues`', which have
 NAOMI counterparts). Paths in `naomi/tests.php` are relative to it.
 
 An archive must carry the C's names, so a test finds the same symbols in both
@@ -109,7 +109,7 @@ estimates.
 | 8C0211B8-8C021F0C | `0211b8_sound` | naomi/asm (C D B) | `0100bc_sound` |
 | 8C021F0C-8C022064 | `010e90_vibration` | src (C) | same |
 | 8C022064-8C02219C | `010fe8_heap` | src (C) | same |
-| 8C02219C-8C023468 | `02219c_asset_queues` | naomi/asm (D B) | `011120_asset_queues` |
+| 8C02219C-8C023468 | `011120_asset_queues` | src (C, NAOMI flags) | same |
 | 8C023468-8C023BE8 | `023468_input` | naomi/asm (C D B) | `012324_input` |
 | 8C023BE8-8C024EEC | `023be8_game` | naomi/asm (C D B) | `0129cc_game` |
 | 8C024EEC-8C025BB4 | `024eec_route` | naomi/asm (C D B) | `013ae8_route` |
@@ -196,7 +196,8 @@ up to `026fe4_globals`' own (DC `globals`' B, and `025bb4`'s one item) is
 `ending`'s (8C054FE4-8C056578) to `practice_menu`, and `profile_file`'s
 (8C052E28-8C052F5C) and `album`'s (8C052F5C-8C052F84) to `course_menu`;
 B: `hud`'s starts at 8C242D9C, the 8 bytes the bootstrap gave `ending` (DC
-`hud`'s `var_8c226434`/`var_8c226438`).
+`hud`'s `var_8c226434`/`var_8c226438`). D: `asset_queues`' four button-remap tables
+(8C0584F8-8C0585B8) had gone to `input`.
 
 The scan only places objects with code, so data-only library members are
 invisible to it: `_rnext` (D) and `_errno` (B) had been folded into `049d8c`
@@ -223,7 +224,7 @@ C and DSGLH.
 - No `.INCBIN`. Raw data left in `naomi/asm` for hand-fixing:
   - the cart header (`020000_header`, all `.DATA.L`);
   - code no function start reaches, emitted as `.DATA.W`: game units
-    `0211b8_sound`, `02219c_asset_queues`, `023be8_game`,
+    `0211b8_sound`, `023be8_game`,
     `027ff0_attract`, `028ce4_title`, `033a6c_results`, `0410b8_scene_objects`,
     `0429c0_drive_msg`, `0475c4`, `021000_startup` (one halfword); library
     units `04b1ac`, `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
@@ -296,6 +297,8 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `RenderQueueDrawAlt`, `drawLayer` | `NAOMI_CHANGE_DRAW_CMD_CALL_ALT` | New: queues `DRAW_CMD_CALL_ALT` (7), which `drawLayer` draws as `DRAW_CMD_CALL`; `hud` uses it |
 | `initEntryState` | `NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END` | A spawn's path seek that reaches the path's end (-1) or a block the script does not enter with opcode 1 restarts at the first block, distance 2.0 (DC reads past the end); a dead `if (0)` before the check (a guess) shapes the registers |
 | `TrafficRunEntryScript` | `NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE` | While `asset_queues`' `var_8c173ca8` (NAOMI's own, unnamed; `title` also reads it) is 1, opcode 1 sets the cruise speed to 100 |
+| `taskLoadQueuedPvms`, `taskLoadQueuedTexlists` | `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` | While `var_8c173cac` is 1 (`title` sets it when a 32-byte block's checksum does not match; `route`'s `GameMain` clears it and `var_8c173cb4`), a failed PVM read zeroes two bytes of the buffer at `rand() / 32768 * 50` unless that is a multiple of 10; the texlist loader draws a random number per texture and drops it (the store through `&r` is a guess). Three B words of NAOMI's own after `var_vmBusy` (`var_8c173cb0` unreferenced) |
+| `init_dataEmpty` | `NAOMI_CHANGE_DATA_EMPTY_IN_GAME` | Points at `game`'s `const_dataEmpty` (8C04EF04, between its "DJG" and `input`'s "FortyFive"); `asset_queues` has no C section |
 | `BusCameraUpdate` | `NAOMI_CHANGE_ARCADE_VIEW_BUTTON` | The view changes on the cabinet's switch 0x10 (`game`'s `FUN_8c024c7e(1, mask)`, pressed switches) instead of the pad's Y, and never in the attract demo |
 | `BusCameraUpdate` | `NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME` | The cockpit camera is (0, 2 + pitch offset, 0) through the bus's world matrix (`njCalcPoint`), not its position raised by that height; a dead `if (0)` before `njInitCamera` (a guess) shapes the registers |
 | `fadeOutTask` | `NAOMI_CHANGE_FADE_OUT_HIDES_SCENE` | Ending the hold also clears `var_sceneVisible`, as `RenderDrawFrame`'s fade-out does; a dead `if (0)` in the ramp arm (a guess) shapes the registers |

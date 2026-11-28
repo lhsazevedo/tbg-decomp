@@ -3,7 +3,7 @@
           .IMPORT     _BusCameraApplyMode_8c024f32
           .IMPORT     _BusCameraRestoreState_8c024b86
           .IMPORT     _CinematicBoardingCamera_8c025870
-          .IMPORT     _FUN_8c0232ca
+          .IMPORT     _AsqGetRandomInRangeA_8c012178
           .IMPORT     _StopUninstallGroup_8c02ca96
           .IMPORT     _MessageBoxStart_8c02ad8c
           .IMPORT     _RenderQueueDraw_8c0223ea
@@ -424,7 +424,7 @@ LP_8c044da8:
 LP_8c044dac:
           .DATA.L     _var_8c2452f4
 LP_8c044db0:
-          .DATA.L     _FUN_8c0232ca
+          .DATA.L     _AsqGetRandomInRangeA_8c012178
 LP_8c044db4:
           .DATA.L     _var_8c2450f0
 LP_8c044db8:
@@ -1901,7 +1901,7 @@ LP_8c04587c:
 LP_8c045880:
           .DATA.L     _init_8c06a4c0
 LP_8c045884:
-          .DATA.L     _FUN_8c0232ca
+          .DATA.L     _AsqGetRandomInRangeA_8c012178
 LP_8c045888:
           .DATA.L     __quick_evn_mvn
 LP_8c04588c:
