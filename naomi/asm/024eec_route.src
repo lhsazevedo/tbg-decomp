@@ -8,7 +8,7 @@
           .IMPORT     _AsqResetQueues_8c011f6c
           .IMPORT     _BupInit_8c014b8c
           .IMPORT     _CourseMenuRequestCommonResources_8c01852c
-          .IMPORT     _FUN_8c0219e4
+          .IMPORT     _SndGetSoundMode_8c010924
           .IMPORT     _FUN_8c021e90
           .IMPORT     _AsqRequestNj_8c011492
           .IMPORT     _AsqRequestPvm_8c011ac0
@@ -33,7 +33,7 @@
           .IMPORT     _FUN_8c028bd0
           .IMPORT     _FUN_8c02a2ce
           .IMPORT     _FUN_8c02b8a4
-          .IMPORT     _FUN_8c03179e
+          .IMPORT     _FileSelectResetOptionDefaults_8c0189d2
           .IMPORT     _FUN_8c0364e8
           .IMPORT     _FUN_8c036d0e
           .IMPORT     _DriveCueInit_8c020528
@@ -2239,7 +2239,7 @@ LP_8c025638:
 LP_8c02563c:
           .DATA.L     _syRtcInit
 LP_8c025640:
-          .DATA.L     _FUN_8c0219e4
+          .DATA.L     _SndGetSoundMode_8c010924
 LP_8c025644:
           .DATA.L     _var_soundMode_8c226070
 LAB_8c025648:
@@ -2480,7 +2480,7 @@ LP_8c02580c:
 LP_8c025810:
           .DATA.L     _VmGameResetLcdAnims_8c01c8dc
 LP_8c025814:
-          .DATA.L     _FUN_8c03179e
+          .DATA.L     _FileSelectResetOptionDefaults_8c0189d2
 LAB_8c025818:
           MOV.L       LP_8c02595c,R3
           JSR         @R3

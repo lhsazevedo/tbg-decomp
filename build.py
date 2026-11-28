@@ -138,7 +138,7 @@ NAOMI_UNITS = [
     "ui/01d290_album",
     "ui/016c58_prompt",
     "ui/016d2c_course_menu",
-    "naomi/031410_file_select",
+    "ui/018644_file_select",
     "ui/0193c8_vm_select",
     "ui/019e98_main_menu",
     "ui/01a148_option",

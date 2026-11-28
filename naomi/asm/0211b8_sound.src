@@ -54,7 +54,7 @@
           .EXPORT     _SndPollVoiceEnd_8c0106ac
           .EXPORT     _FUN_8c021920
           .EXPORT     _SndMidiResetFxAndPlay_8c010846
-          .EXPORT     _FUN_8c0219e4
+          .EXPORT     _SndGetSoundMode_8c010924
           .EXPORT     _FUN_8c021abc
           .EXPORT     _FUN_8c021ce6
           .EXPORT     _SndStopBgm_8c010d8a
@@ -1121,7 +1121,7 @@ LAB_8c0219b4:
 _SndSetSoundMode_8c0108c0:
           RTS
           NOP
-_FUN_8c0219e4:
+_SndGetSoundMode_8c010924:
           RTS
           NOP
 _SndSetAdxVol_8c010972:

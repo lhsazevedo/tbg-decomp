@@ -211,8 +211,8 @@
 #define NAOMI_CHANGE_MENU_STATE_WORD_0X78 NAOMI_DEFAULT
 #endif
 
-/* vm_select's draw functions draw nothing (NAOMI's title never enters the
-   screen). */
+/* vm_select's draw functions draw nothing and file_select's are gone (NAOMI's
+   title never enters either screen). */
 #ifndef NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING
 #define NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING NAOMI_DEFAULT
 #endif
@@ -220,6 +220,12 @@
 /* vmMenuTask's fade out to file select ends without entering it. */
 #ifndef NAOMI_CHANGE_VM_SELECT_SKIPS_FILE_SELECT
 #define NAOMI_CHANGE_VM_SELECT_SKIPS_FILE_SELECT NAOMI_DEFAULT
+#endif
+
+/* FileSelectResetSettingDefaults: the default view is the cockpit (0; DC 2,
+   third person near). */
+#ifndef NAOMI_CHANGE_DEFAULT_VIEW_COCKPIT
+#define NAOMI_CHANGE_DEFAULT_VIEW_COCKPIT NAOMI_DEFAULT
 #endif
 
 #endif // _VERSION_H

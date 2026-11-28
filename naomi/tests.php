@@ -10,6 +10,32 @@ return [
     ],
     'groups' => [
         [
+            // The draw functions are gone (NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING),
+            // so are their tests; the default view is the cockpit
+            // (NAOMI_CHANGE_DEFAULT_VIEW_COCKPIT); NAOMI has Rev A's save-days
+            // clamp, which the DC test of FileSelectIsSaveValid predates.
+            "tests" => [
+                "../tests/018644_file_select/8c018644_loadFileTask.php",
+                "../tests/018644_file_select/8c018784_startVmLoad.php",
+                "../tests/018644_file_select/8c0187d0_FileSelectFreeBuffers.php",
+                "tests/018644_file_select/8c018804_FileSelectIsSaveValid.php",
+                "tests/018644_file_select/8c018862_FileSelectResetSettingDefaults.php",
+                "../tests/018644_file_select/8c0188bc_FileSelectResetKeyConfigDefaults.php",
+                "../tests/018644_file_select/8c0188dc_FileSelectResetSoundDefaults.php",
+                "../tests/018644_file_select/8c01890a_FileSelectResetProgress.php",
+                "../tests/018644_file_select/8c01895e_FileSelectResetNewGame.php",
+                "../tests/018644_file_select/8c0189d2_FileSelectResetOptionDefaults.php",
+                "../tests/018644_file_select/8c0189fc_FileSelectApplySoundSettings.php",
+                "../tests/018644_file_select/8c018a22_buildFileList.php",
+                "tests/018644_file_select/8c018e7e_fileSelectTask.php",
+                "../tests/018644_file_select/8c019334_FileSelectEnter.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/031410_file_select.obj",
+                "../build/output_test_naomi/src/ui/018644_file_select.obj",
+            ]
+        ],
+        [
             // The draw functions draw nothing
             // (NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING); vmMenuTask writes
             // bupInfo at 0x7c (NAOMI_CHANGE_MENU_STATE_WORD_0X78) and does not

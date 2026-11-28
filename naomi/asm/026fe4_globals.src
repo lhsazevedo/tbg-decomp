@@ -49,7 +49,6 @@
           .EXPORT     _var_8c1d6b15
           .EXPORT     _var_eventFlagsSnapshot_8c1ba2b8
           .EXPORT     _var_profileFlagsSnapshot_8c1ba2cc
-          .EXPORT     _var_8c1d6bb4
           .EXPORT     _var_vibport_8c1ba354
           .EXPORT     _var_peripheral_8c1ba358
           .EXPORT     _var_demoBuf_8c1ba3c4
@@ -143,9 +142,7 @@ _var_profileFlagsSnapshot_8c1ba2cc:
 _var_saveBuf_8c1ba2e0:
           .RES.B      4
 _var_backupFileHeader_8c1ba2e4:
-          .RES.B      88
-_var_8c1d6bb4:
-          .RES.B      8
+          .RES.B      96
 _var_vmuIconFileBuf_8c1ba344:
           .RES.B      4
 _var_backupFileImageBuf_8c1ba348:

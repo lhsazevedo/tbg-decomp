@@ -1,6 +1,6 @@
 ; 031410_file_select: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _BupLoad_8c014bc6
-          .IMPORT     _FUN_8c0219e4
+          .IMPORT     _SndGetSoundMode_8c010924
           .IMPORT     _VmSelectEnter_8c019e44
           .IMPORT     _MainMenuEnter_8c01a09a
           .IMPORT     _MessageBoxDrawText_8c02af1c
@@ -27,11 +27,10 @@
           .IMPORT     _sdMidiPlay
           .IMPORT     _syFree
           .IMPORT     _syMalloc
-          .IMPORT     _var_8c1d6bb4
+          .IMPORT     _var_backupFileHeader_8c1ba2e4
           .IMPORT     _var_peripherals_8c1ba35c
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_currentSysResGroupInfo_8c225fb0
-          .IMPORT     _var_backupFileHeader_8c1ba2e4
           .IMPORT     _var_backupFileImageBuf_8c1ba348
           .IMPORT     _var_isFading_8c226568
           .IMPORT     _var_menuState_8c1bc7a8
@@ -47,12 +46,8 @@
           .IMPORT     _var_vmMountBusy_8c22606c
           .IMPORT     _var_vmuIconFileBuf_8c1ba344
           .IMPORT     _var_vmuStatus_8c226048
-          .EXPORT     _FUN_8c031410
-          .EXPORT     _FUN_8c031550
-          .EXPORT     _FUN_8c03179e
-          .EXPORT     _FUN_8c0317ee
-          .EXPORT     _FUN_8c031898
-          .EXPORT     _FUN_8c031d26
+          .EXPORT     _FileSelectResetOptionDefaults_8c0189d2
+          .EXPORT     _FileSelectEnter_8c019334
           .EXPORT     _FileSelectApplySoundSettings_8c0189fc
           .EXPORT     _FileSelectFreeBuffers_8c0187d0
           .EXPORT     _FileSelectIsSaveValid_8c018804
@@ -61,19 +56,20 @@
           .EXPORT     _FileSelectResetProgress_8c01890a
           .EXPORT     _FileSelectResetSettingDefaults_8c018862
           .EXPORT     _FileSelectResetSoundDefaults_8c0188dc
-          .EXPORT     _const_8c054be8
-          .EXPORT     _const_8c054c00
-          .EXPORT     _const_8c054c30
-          .EXPORT     _const_8c054c50
-          .EXPORT     _const_8c054c54
-          .EXPORT     _var_8c242c94
-          .EXPORT     _var_8c242c98
-          .EXPORT     _var_8c242cc0
-          .EXPORT     _var_8c242cc4
-          .EXPORT     _var_8c242cc8
-          .EXPORT     _var_8c242ccc
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _loadFileTask_8c018644
+          .EXPORT     _startVmLoad_8c018784
+          .EXPORT     _buildFileList_8c018a22
+          .EXPORT     _fileSelectTask_8c018e7e
+          .EXPORT     _var_saveBufCursor_8c225fe0
+          .EXPORT     _var_loadedSaveSlots_8c225fe4
+          .EXPORT     _var_loadedSaveCount_8c22600c
+          .EXPORT     _var_saveLoadResult_8c226010
+          .EXPORT     _var_fileCardCount_8c226014
+          .EXPORT     _var_fileCards_8c226018
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c031410:
+_loadFileTask_8c018644:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -211,21 +207,21 @@ LP_8c031508:
 LP_8c03150a:
           .DATA.W     H'0600
 LP_8c03150c:
-          .DATA.L     _var_8c242c94
+          .DATA.L     _var_saveBufCursor_8c225fe0
 LP_8c031510:
           .DATA.L     _var_selectedVm_8c1ba34c
 LP_8c031514:
-          .DATA.L     _var_8c242cc0
+          .DATA.L     _var_loadedSaveCount_8c22600c
 LP_8c031518:
           .DATA.L     _buIsExistFile
 LP_8c03151c:
           .DATA.L     _BupLoad_8c014bc6
 LP_8c031520:
-          .DATA.L     _var_8c242c98
+          .DATA.L     _var_loadedSaveSlots_8c225fe4
 LP_8c031524:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c031528:
-          .DATA.L     _var_8c242cc4
+          .DATA.L     _var_saveLoadResult_8c226010
 LP_8c03152c:
           .DATA.L     _buStat
 LP_8c031530:
@@ -239,12 +235,12 @@ LP_8c03153c:
 LP_8c031540:
           .DATA.L     _buAnalyzeBackupFileImage
 LP_8c031544:
-          .DATA.L     _var_8c1d6bb4
+          .DATA.L     _var_backupFileHeader_8c1ba2e4+H'58
 LP_8c031548:
           .DATA.L     _njMemCopy
 LP_8c03154c:
           .DATA.L     _syFree
-_FUN_8c031550:
+_startVmLoad_8c018784:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -389,7 +385,7 @@ LP_8c031650:
 LP_8c031652:
           .DATA.W     H'00C4
 LP_8c031654:
-          .DATA.L     _FUN_8c031410
+          .DATA.L     _loadFileTask_8c018644
 LP_8c031658:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c03165c:
@@ -403,9 +399,9 @@ LP_8c031668:
 LP_8c03166c:
           .DATA.L     _var_saveBuf_8c1ba2e0
 LP_8c031670:
-          .DATA.L     _var_8c242c94
+          .DATA.L     _var_saveBufCursor_8c225fe0
 LP_8c031674:
-          .DATA.L     _var_8c242cc4
+          .DATA.L     _var_saveLoadResult_8c226010
 LP_8c031678:
           .DATA.L     _syFree
 LP_8c03167c:
@@ -564,7 +560,7 @@ LAB_8c03178a:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c03179e:
+_FileSelectResetOptionDefaults_8c0189d2:
           STS.L       PR,@-R15
           BSR         _FileSelectResetSettingDefaults_8c018862
           NOP
@@ -582,7 +578,7 @@ LP_8c0317b0:
 LP_8c0317b4:
           .DATA.L     _var_progress_8c1ba1cc
 LP_8c0317b8:
-          .DATA.L     _FUN_8c0219e4
+          .DATA.L     _SndGetSoundMode_8c010924
 LP_8c0317bc:
           .DATA.L     _var_soundMode_8c226070
 LP_8c0317c0:
@@ -609,7 +605,7 @@ _FileSelectApplySoundSettings_8c0189fc:
           MOV.B       @(R0,R14),R4
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c0317ee:
+_buildFileList_8c018a22:
           MOV.L       R14,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c031880,R5
@@ -693,18 +689,18 @@ LP_8c031878:
 LP_8c03187c:
           .DATA.L     _SndSetMidiVol_8c0109f4
 LP_8c031880:
-          .DATA.L     _var_8c242cc8
+          .DATA.L     _var_fileCardCount_8c226014
 LP_8c031884:
-          .DATA.L     _var_8c242ccc
+          .DATA.L     _var_fileCards_8c226018
 LP_8c031888:
           .DATA.L     _var_selectedVm_8c1ba34c
 LP_8c03188c:
           .DATA.L     _var_vmuStatus_8c226048
 LP_8c031890:
-          .DATA.L     _var_8c242cc0
+          .DATA.L     _var_loadedSaveCount_8c22600c
 LP_8c031894:
-          .DATA.L     _var_8c242c98
-_FUN_8c031898:
+          .DATA.L     _var_loadedSaveSlots_8c225fe4
+_fileSelectTask_8c018e7e:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -835,7 +831,7 @@ LP_8c031978:
 LP_8c03197c:
           .DATA.L     _var_isFading_8c226568
 LP_8c031980:
-          .DATA.L     _var_8c242ccc
+          .DATA.L     _var_fileCards_8c226018
 LP_8c031984:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c031988:
@@ -849,17 +845,17 @@ LP_8c031994:
 LP_8c031998:
           .DATA.L     _const_8c054be8
 LP_8c03199c:
-          .DATA.L     _var_8c242cc4
+          .DATA.L     _var_saveLoadResult_8c226010
 LP_8c0319a0:
           .DATA.L     _MessageBoxDrawText_8c02af1c
 LP_8c0319a4:
           .DATA.L     _VmGameSetLcdAnim_8c01c8fc
 LP_8c0319a8:
-          .DATA.L     _var_8c242c94
+          .DATA.L     _var_saveBufCursor_8c225fe0
 LP_8c0319ac:
           .DATA.L     _var_saveBuf_8c1ba2e0
 LP_8c0319b0:
-          .DATA.L     _var_8c242cc0
+          .DATA.L     _var_loadedSaveCount_8c22600c
 LAB_8c0319b4:
           MOV.W       LP_8c031aba,R3
           ADD         #1,R11
@@ -874,7 +870,7 @@ LAB_8c0319c4:
           MOV.L       @R9,R2
           CMP/GE      R2,R11
           BF          LAB_8c0319e4
-          BSR         _FUN_8c0317ee
+          BSR         _buildFileList_8c018a22
           NOP
           MOV         #3,R1
           BRA         LAB_8c0319e4
@@ -1145,11 +1141,11 @@ LP_8c031ba8:
 LP_8c031bac:
           .DATA.L     _const_8c054c30
 LP_8c031bb0:
-          .DATA.L     _var_8c242cc8
+          .DATA.L     _var_fileCardCount_8c226014
 LP_8c031bb4:
           .DATA.L     _var_saveSlot_8c1ba350
 LP_8c031bb8:
-          .DATA.L     _var_8c242c98
+          .DATA.L     _var_loadedSaveSlots_8c225fe4
 LAB_8c031bbc:
           ADD         #1,R12
 LAB_8c031bbe:
@@ -1344,7 +1340,7 @@ LAB_8c031d0c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c031d26:
+_FileSelectEnter_8c019334:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -1375,14 +1371,14 @@ LAB_8c031d52:
           MOV.L       LP_8c031da4,R2
           JSR         @R2
           MOV         #1,R4
-          BSR         _FUN_8c031550
+          BSR         _startVmLoad_8c018784
           NOP
           MOV.L       LP_8c031da8,R3
           MOV         #1,R2
           BRA         LAB_8c031d74
           MOV.L       R2,@R3
 LAB_8c031d6c:
-          BSR         _FUN_8c0317ee
+          BSR         _buildFileList_8c018a22
           NOP
           MOV         #3,R1
           MOV.L       R1,@(24,R14)
@@ -1396,11 +1392,11 @@ LAB_8c031d74:
           JMP         @R3
           MOV.L       @R15+,R14
 LP_8c031d84:
-          .DATA.L     _FUN_8c031898
+          .DATA.L     _fileSelectTask_8c018e7e
 LP_8c031d88:
           .DATA.L     _TaskReinstall_8c014b3e
 LP_8c031d8c:
-          .DATA.L     _var_8c242cc0
+          .DATA.L     _var_loadedSaveCount_8c22600c
 LP_8c031d90:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c031d94:
@@ -1462,16 +1458,16 @@ _const_8c054c54:
           .DATA.L     H'82B382BA
           .DATA.L     H'000000A2
           .SECTION    B, DATA, ALIGN=4
-_var_8c242c94:
+_var_saveBufCursor_8c225fe0:
           .RES.B      4
-_var_8c242c98:
+_var_loadedSaveSlots_8c225fe4:
           .RES.B      40
-_var_8c242cc0:
+_var_loadedSaveCount_8c22600c:
           .RES.B      4
-_var_8c242cc4:
+_var_saveLoadResult_8c226010:
           .RES.B      4
-_var_8c242cc8:
+_var_fileCardCount_8c226014:
           .RES.B      4
-_var_8c242ccc:
+_var_fileCards_8c226018:
           .RES.B      48
           .END
