@@ -29,6 +29,15 @@ Naming rules (see AGENTS.md "Naming Conventions"):
     `scif_*`, ...; infra `serialprintf`; SDK inline `intArrayChecksum`) and
     `DEBUG_<Name>` (SERIAL_DEBUG string tables, compile-time only).
 
+The NAOMI game units (`naomi/<name>` entries of build.py's NAOMI_UNITS, built from
+naomi/asm/<name>.src by `./build.py matching --version naomi` into
+build/output_matching_naomi/naomi/asm/<name>.obj) are checked too, under the
+raw-asm rule: function names are enforced only once the unit's `.src` declares
+`; @unit <ShortUnit>`; data names always. The library-side gap units of
+naomi/asm (not in NAOMI_UNITS) are SDK territory and skipped. NAOMI names carry
+NAOMI addresses (load base 8c020000) or a Rev A name's DC address; both fit
+`_8c<hex6>`.
+
 Cross-checks the C object and archived `.src` object of each decompiled unit: a
 rename keeps the `_8c<addr>` suffix, so at any address defined in both, the names
 must agree (symbols present in only one -- SHC inlined a static, compiler data
@@ -66,7 +75,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from build import UNITS
+from build import UNITS, NAOMI_UNITS
 
 SH4OBJTEST = os.environ.get("SH4OBJTEST", "sh4objtest")
 
@@ -223,6 +232,12 @@ def inspect_defined(obj):
             kind = sec_kind[sect] if 0 <= sect < len(sec_kind) else "data"
             out.append((name[1:], kind, s["externalName"] is not None))
     return out
+
+
+def naomi_shortunit(src_path):
+    """The ShortUnit from a `; @unit <Token>` line in a naomi/asm `.src`, or None."""
+    m = UNIT_TAG_RE.search(src_path.read_text(encoding="shift_jis"))
+    return m.group(1) if m and SHORTUNIT_RE.match(m.group(1)) else None
 
 
 def unit_shortunit(repo_root, unit_stem):
@@ -390,12 +405,29 @@ def main():
                 naming_v.add(f"[{obj.stem}] {msg}")
 
     src_objs = sorted(src_root.glob("*.obj")) if src_root.is_dir() else []
-    _progress["total"] = len(objs) + len(src_objs)
+    # NAOMI game units (raw asm): function names are enforced only once tagged.
+    naomi_root = repo_root / "build" / "output_matching_naomi" / "naomi" / "asm"
+    naomi_objs = [(naomi_root / f"{u.split('/', 1)[1]}.obj",
+                   repo_root / "naomi" / "asm" / f"{u.split('/', 1)[1]}.src")
+                  for u in NAOMI_UNITS if u.startswith("naomi/")]
+    naomi_objs = [(o, s) for o, s in naomi_objs if o.is_file()]
+    _progress["total"] = len(objs) + len(src_objs) + len(naomi_objs)
+    naomi_checked = 0
 
     for obj in objs:
         scan(obj, inspect_defined(str(obj)))
     for obj in src_objs:
         scan(obj, inspect_defined(str(obj)))
+
+    for obj, src in naomi_objs:
+        su = naomi_shortunit(src)
+        for name, kind, is_public in inspect_defined(str(obj)):
+            if kind == "func" and su is None:
+                continue
+            naomi_checked += 1
+            msg = check_symbol(name, kind, is_public, su)
+            if msg:
+                naming_v.add(f"[naomi/{obj.stem}] {msg}")
 
     # Cross-check the C object and the archived `.src` object of each decompiled
     # unit: a rename keeps the `_8c<addr>` suffix, so at any address defined in
@@ -449,7 +481,8 @@ def main():
             print(f"  {v}")
         sys.exit(1)
 
-    print(f"OK: {len(objs)} object(s) checked, no violations")
+    print(f"OK: {len(objs)} object(s) + {len(naomi_objs)} NAOMI unit(s) "
+          f"({naomi_checked} symbols) checked, no violations")
 
 
 if __name__ == "__main__":

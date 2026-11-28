@@ -175,6 +175,10 @@ C and DSGLH.
 
 - Matches: SHA-1 above; `./build.py matching` (original) and
   `--version reva` still match, and `asm/reva` is unchanged.
+- Tooling: `scripts/check_naming.py` (via `scripts/lint.sh`, which runs the
+  NAOMI matching build) checks the game units' symbols; function names
+  only once a unit's `.src` carries `; @unit <ShortUnit>`. The library-side
+  units are skipped until the SDK work.
 - No `.INCBIN`. Raw data left in `naomi/asm` for hand-fixing:
   - the cart header (`020000_header`, all `.DATA.L`);
   - code no function start reaches, emitted as `.DATA.W`: game units

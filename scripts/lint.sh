@@ -11,6 +11,9 @@ set -e
 # so these checks want the default (Japanese) build, not --lang en.
 python3 build.py
 
+# check_naming.py also reads the NAOMI game units' objects (needs DC_SDK_R10_1).
+python3 build.py matching --version naomi
+
 set +e
 fail=0
 
