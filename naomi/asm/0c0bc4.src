@@ -1,4 +1,4 @@
-; 0c0bc4: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0c0bc4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _FUN_8c0c0bc4
           .EXPORT     _FUN_8c0c0bc8
           .SECTION    PSG, CODE, ALIGN=4

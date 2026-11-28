@@ -1,4 +1,4 @@
-; 04b1ac: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 04b1ac: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c0493ca
           .IMPORT     _FUN_8c0a0002
           .IMPORT     _init_8c06fbac

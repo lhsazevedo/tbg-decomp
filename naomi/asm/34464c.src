@@ -1,4 +1,4 @@
-; 34464c: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 34464c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _sdgGlobalWrk
           .EXPORT     _sdgHostCmd2ndBuf
           .EXPORT     _sdgHostCmdPrimBuf

@@ -1,4 +1,4 @@
-; 0b387c: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0b387c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     __nj_cnk_draw_model_
           .IMPORT     __nj_cnk_shape_c_ini_
           .IMPORT     __nj_cnk_shape_init_flag_

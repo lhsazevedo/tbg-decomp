@@ -1,4 +1,4 @@
-; 37ef60: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 37ef60: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     __njm_col
           .EXPORT     __njm_col2
           .EXPORT     _var_8c37ef60

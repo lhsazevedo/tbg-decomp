@@ -1,4 +1,4 @@
-; 09ff98: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 09ff98: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _kmSetHSyncCallback
           .IMPORT     _kmSetVSyncCallback
           .IMPORT     _syIntBrkRteRte

@@ -1,4 +1,4 @@
-; 036dc0_drive_cue: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 036dc0_drive_cue: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AsqGetRandomInRangeB_8c0121be
           .IMPORT     _FUN_8c0232fa
           .IMPORT     _FUN_8c0242f4

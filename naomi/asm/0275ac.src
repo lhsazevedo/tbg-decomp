@@ -1,4 +1,4 @@
-; 0275ac: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0275ac: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _njDrawQuadTexture
           .EXPORT     _FUN_8c0275ac
           .EXPORT     _FUN_8c027660

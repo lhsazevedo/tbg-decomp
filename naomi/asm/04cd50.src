@@ -1,4 +1,4 @@
-; 04cd50: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 04cd50: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     __IFNANS
           .IMPORT     __NQUOPAIS
           .IMPORT     __QUOPAIS

@@ -1,4 +1,4 @@
-; 04af84: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 04af84: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     __errno
           .IMPORT     __in_asins
           .EXPORT     _FUN_8c04af84

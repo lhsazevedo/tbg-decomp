@@ -1,4 +1,4 @@
-; 03dc74_traffic: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 03dc74_traffic: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AsqGetRandomA_8c012166
           .IMPORT     _AttrQueryFindConvexPolygonAtHeight_8c02eab4
           .IMPORT     _AttrQueryFindConvexPolygon_8c02e51c

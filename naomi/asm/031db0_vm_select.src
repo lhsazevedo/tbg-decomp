@@ -1,4 +1,4 @@
-; 031db0_vm_select: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 031db0_vm_select: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _BupClearInfo_8c014c8a
           .IMPORT     _BupGetInfo_8c014bba
           .IMPORT     _BupMount_8c014c00

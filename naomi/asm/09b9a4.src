@@ -1,4 +1,4 @@
-; 09b9a4: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 09b9a4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _ADXAMP_SetSfreq
           .IMPORT     _ADXCRS_Lock
           .IMPORT     _ADXCRS_Unlock

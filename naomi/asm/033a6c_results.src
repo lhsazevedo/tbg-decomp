@@ -1,4 +1,4 @@
-; 033a6c_results: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 033a6c_results: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AsqFreeQueues_8c011f7e
           .IMPORT     _AsqInitQueues_8c011f36
           .IMPORT     _AsqNop_8c011120

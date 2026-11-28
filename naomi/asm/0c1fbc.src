@@ -1,4 +1,4 @@
-; 0c1fbc: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0c1fbc: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _init_8c1195a8
           .IMPORT     _sdMemBlkCheck
           .IMPORT     _sdMemBlkEndTransferHandller

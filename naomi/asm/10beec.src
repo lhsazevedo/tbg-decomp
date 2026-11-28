@@ -1,4 +1,4 @@
-; 10beec: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 10beec: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c073b1a
           .IMPORT     _FUN_8c073be8
           .IMPORT     _FUN_8c073ca0

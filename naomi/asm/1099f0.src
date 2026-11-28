@@ -1,4 +1,4 @@
-; 1099f0: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 1099f0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c10a94c
           .IMPORT     _FUN_8c10a9e0
           .IMPORT     _FUN_8c10aaa4

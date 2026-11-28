@@ -1,4 +1,4 @@
-; 0397b8_bus: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0397b8_bus: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _BusDrawFadeLights_8c028022
           .IMPORT     _BusDriveApplyGround_8c023cba
           .IMPORT     _BusDriveFindLaneTarget_8c023e7e

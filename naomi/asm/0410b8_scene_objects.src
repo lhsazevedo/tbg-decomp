@@ -1,4 +1,4 @@
-; 0410b8_scene_objects: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0410b8_scene_objects: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AsqRequestDat_8c011182
           .IMPORT     _FUN_8c02250e
           .IMPORT     _FUN_8c022b7c

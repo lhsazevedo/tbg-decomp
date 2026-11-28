@@ -1,4 +1,4 @@
-; 03c0a4_bus_camera: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 03c0a4_bus_camera: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _BusDrawUpdateModels_8c027958
           .IMPORT     _FUN_8c024c7e
           .IMPORT     _RenderQueueDraw_8c0223ea

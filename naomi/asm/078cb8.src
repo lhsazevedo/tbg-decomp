@@ -1,4 +1,4 @@
-; 078cb8: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 078cb8: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     __nj_texerr_
           .IMPORT     __nj_texmemlist
           .IMPORT     __nj_texmemsize

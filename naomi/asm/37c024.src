@@ -1,4 +1,4 @@
-; 37c024: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 37c024: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _var_8c37c024
           .EXPORT     _var_8c37c028
           .EXPORT     _var_8c37c02a

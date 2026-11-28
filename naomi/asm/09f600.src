@@ -1,4 +1,4 @@
-; 09f600: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 09f600: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c0c264c
           .IMPORT     _sdgWrkPtr
           .EXPORT     _sdSndMemAllocateBank

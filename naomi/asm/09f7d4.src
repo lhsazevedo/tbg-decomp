@@ -1,4 +1,4 @@
-; 09f7d4: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 09f7d4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _sdgWrkPtr
           .EXPORT     _sdSndMemGetBankStat
           .SECTION    PSG, CODE, ALIGN=4

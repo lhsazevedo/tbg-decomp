@@ -1,4 +1,4 @@
-; 0fa0b8: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0fa0b8: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _sdHostCmdSet
           .IMPORT     _sdPstmSetPitch
           .IMPORT     _sdSysErrTrap

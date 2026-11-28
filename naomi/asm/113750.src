@@ -1,4 +1,4 @@
-; 113750: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 113750: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c0b38fc
           .IMPORT     _FUN_8c0b3f28
           .EXPORT     __nj_cnk_s_shape_int_func_table_

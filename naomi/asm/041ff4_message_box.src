@@ -1,4 +1,4 @@
-; 041ff4_message_box: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 041ff4_message_box: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AsqRequestDat_8c011182
           .IMPORT     _EventApplyFlags_8c02b292
           .IMPORT     _FUN_8c021830

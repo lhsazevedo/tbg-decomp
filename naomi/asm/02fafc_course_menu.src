@@ -1,4 +1,4 @@
-; 02fafc_course_menu: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 02fafc_course_menu: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AsqFreeQueues_8c011f7e
           .IMPORT     _AsqGetRandomA_8c012166
           .IMPORT     _AsqGetRandomInRangeB_8c0121be

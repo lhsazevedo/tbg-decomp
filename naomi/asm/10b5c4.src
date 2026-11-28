@@ -1,4 +1,4 @@
-; 10b5c4: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 10b5c4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _const_8c10b5c4
           .EXPORT     _const_8c10b5e4
           .EXPORT     _const_8c10b618

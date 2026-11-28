@@ -1,4 +1,4 @@
-; 021000_startup: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 021000_startup: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _START_SYS
           .IMPORT     _memset
           .EXPORT     _FUN_8c021000

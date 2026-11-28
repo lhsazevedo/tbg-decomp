@@ -1,4 +1,4 @@
-; 119970: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 119970: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .SECTION    DSG, DATA, ALIGN=4
 LDSG_8c119970:
           .DATA.L     H'00000000

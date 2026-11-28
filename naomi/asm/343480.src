@@ -1,4 +1,4 @@
-; 343480: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 343480: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _kmiDeviceExtension
           .EXPORT     _kmiExtension
           .EXPORT     _var_8c343484

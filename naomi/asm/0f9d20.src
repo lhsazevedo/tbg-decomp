@@ -1,4 +1,4 @@
-; 0f9d20: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0f9d20: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c0c1fbc
           .IMPORT     _sdMemBlkCpuTransfer
           .IMPORT     _sdMemBlkExecuteCallback

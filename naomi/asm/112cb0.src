@@ -1,4 +1,4 @@
-; 112cb0: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 112cb0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .SECTION    CSG, DATA, ALIGN=4
 LCSG_8c112cb0:
           .DATA.L     H'00000000

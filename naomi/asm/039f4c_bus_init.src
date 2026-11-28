@@ -1,4 +1,4 @@
-; 039f4c_bus_init: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 039f4c_bus_init: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AttrQueryFindConvexPolygonAtHeight_8c02eab4
           .IMPORT     _AttrQueryFindConvexPolygon_8c02e51c
           .IMPORT     _AttrQueryFindPolygonAtHeight_8c02ec50

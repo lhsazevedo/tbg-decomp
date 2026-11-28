@@ -1,4 +1,4 @@
-; 10a94c: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 10a94c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _sdSndMemReadSint32
           .IMPORT     _sdSndMemReadSint8
           .IMPORT     _sdSndMemReadUint16

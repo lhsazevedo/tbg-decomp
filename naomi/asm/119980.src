@@ -1,4 +1,4 @@
-; 119980: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 119980: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     __nj_lcolor_easy
           .EXPORT     __nj_lcolor_simple
           .EXPORT     __nj_unit_matrix_

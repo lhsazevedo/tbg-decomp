@@ -1,4 +1,4 @@
-; 37e080: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 37e080: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     __nj_camera_matrix_
           .EXPORT     __nj_cnk_clip_num_
           .EXPORT     __nj_cnk_clip_vtx_

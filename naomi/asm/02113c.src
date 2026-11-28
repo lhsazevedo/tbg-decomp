@@ -1,4 +1,4 @@
-; 02113c: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 02113c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _const_8c10c084
           .SECTION    DSGLH, DATA, ALIGN=4
 LDSGLH_8c02113c:

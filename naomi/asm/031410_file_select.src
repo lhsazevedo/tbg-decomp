@@ -1,4 +1,4 @@
-; 031410_file_select: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 031410_file_select: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _BupLoad_8c014bc6
           .IMPORT     _FUN_8c0219e4
           .IMPORT     _FUN_8c032736

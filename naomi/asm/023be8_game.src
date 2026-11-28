@@ -1,4 +1,4 @@
-; 023be8_game: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 023be8_game: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c023b74
           .IMPORT     _FUN_8c023b84
           .IMPORT     _FUN_8c026f6c

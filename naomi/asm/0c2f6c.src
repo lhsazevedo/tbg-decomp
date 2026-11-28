@@ -1,4 +1,4 @@
-; 0c2f6c: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0c2f6c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _sdgWrkPtr
           .EXPORT     _sdSysSetErrCallback
           .SECTION    PSG, CODE, ALIGN=4

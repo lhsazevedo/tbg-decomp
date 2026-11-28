@@ -1,4 +1,4 @@
-; 113314: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 113314: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c09e406
           .IMPORT     _FUN_8c09e424
           .IMPORT     _FUN_8c09e428

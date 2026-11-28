@@ -1,4 +1,4 @@
-; 020000_header: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 020000_header: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .SECTION    IP, CODE, ALIGN=4
           .DATA.L     H'4D4F414E
           .DATA.L     H'20202049

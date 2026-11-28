@@ -1,4 +1,4 @@
-; 0bd2e0: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0bd2e0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c0b8ef6
           .IMPORT     _FUN_8c0f03e0
           .IMPORT     _FUN_8c0f0770

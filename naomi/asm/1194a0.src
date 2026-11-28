@@ -1,4 +1,4 @@
-; 1194a0: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 1194a0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _init_8c1194a0
           .EXPORT     _init_8c1194a4
           .SECTION    DSG, DATA, ALIGN=4

@@ -1,4 +1,4 @@
-; 10bdc4: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 10bdc4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _const_8c10bdc4
           .SECTION    CSG, DATA, ALIGN=4
 _const_8c10bdc4:

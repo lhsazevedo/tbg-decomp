@@ -3,7 +3,7 @@ udfcheck
 elf
 output @OUTPUT@\tbg.elf
 
-; generated once by scripts/bootstrap_naomi_asm.py: the NAOMI link order
+; generated once (commit 59a6c41e): the NAOMI link order
 input @DC_SDK@\Libraries\strt1.obj
 input @OUTPUT@\naomi\asm\10b5c4.obj
 @INPUTS@

@@ -1,4 +1,4 @@
-; 0475c4: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0475c4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     __quick_evn_mvn
           .IMPORT     _kdGetDevice
           .IMPORT     _kdGetStatus

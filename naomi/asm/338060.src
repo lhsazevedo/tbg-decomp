@@ -1,4 +1,4 @@
-; 338060: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 338060: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _sdgG2LibResult
           .EXPORT     _sygChainIsrPool
           .EXPORT     _sygChainKeyTbl

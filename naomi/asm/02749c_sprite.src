@@ -1,4 +1,4 @@
-; 02749c_sprite: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 02749c_sprite: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     __slow_mvn
           .IMPORT     _njDrawSprite2D
           .EXPORT     _FUN_8c027570

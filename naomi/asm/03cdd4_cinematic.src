@@ -1,4 +1,4 @@
-; 03cdd4_cinematic: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 03cdd4_cinematic: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _BusCameraDrawBusModel_8c024bb8
           .IMPORT     _MessageBoxDrawText_8c02af1c
           .IMPORT     _MessageBoxOpenTextbox_8c02ae3e

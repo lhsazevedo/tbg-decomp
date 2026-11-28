@@ -35,25 +35,11 @@ program; the test-mode program after it is ignored). It derives from Rev A
   past the linked data (DSG32 ends at 8C119A00, which is also `__B_BGN`), and
   elf2bin fills them with zeros.
 
-`naomi/asm` and the template were generated once by
-`scripts/bootstrap_naomi_asm.py` and are not regenerated:
-
-```sh
-./build.py matching --version reva
-scripts/bootstrap_naomi_asm.py epr-23468a-main.bin --scan scan_r101.json \
-    --dcmatch dcmatch --names naomi_names.txt
-```
-
-`scan_r101.json` is `dcmatch scan` of the main program against the R10.1
-libraries, `naomi_names.txt` the game functions found identical to Rev A
-(`F address name`). The script places the shared units at their P address
-and reads every other address off their relocations; takes each R10.1
-object where the scan found it only if its relocations agree with what is
-known; walks every section in link order, giving the bytes between placed
-objects to the NAOMI units there (game units split them where their code
-points, library gaps become units of their own); then disassembles each
-unit with `scripts/asm_emitter.py` (shared with `scripts/export_asm.py`)
-and checks that it assembles back to the ROM's bytes.
+`naomi/asm` and the template are build inputs, edited by hand from here on.
+They were bootstrapped once from the ROM by a script since deleted (commit
+59a6c41e): it placed the shared units and the R10.1 objects the scan found,
+gave the bytes between them to NAOMI units, disassembled each and checked it
+assembled back to the ROM's bytes.
 
 ## Layout
 

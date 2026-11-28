@@ -1,4 +1,4 @@
-; 026fe4_globals: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 026fe4_globals: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _init_bupGameName_8c04410c
           .EXPORT     _var_8c1d8d60
           .EXPORT     _var_8c1d8d8c

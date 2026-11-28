@@ -1,4 +1,4 @@
-; 0c3510: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0c3510: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _syMmuAddEntry
           .EXPORT     _syMmuCacheCtrl
           .EXPORT     _syMmuDeleteEntry

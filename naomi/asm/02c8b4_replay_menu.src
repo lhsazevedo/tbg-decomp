@@ -1,4 +1,4 @@
-; 02c8b4_replay_menu: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 02c8b4_replay_menu: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AsqGetRandomA_8c012166
           .IMPORT     _BupGetInfo_8c014bba
           .IMPORT     _BupLoad_8c014bc6

@@ -1,4 +1,4 @@
-; 0429c0_drive_msg: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0429c0_drive_msg: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _BusCameraSaveState_8c024b4c
           .IMPORT     _BusCollisionFindHit_8c02e2dc
           .IMPORT     _BusDriveEnterKnockback_8c023bce

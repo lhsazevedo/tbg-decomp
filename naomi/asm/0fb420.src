@@ -1,4 +1,4 @@
-; 0fb420: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 0fb420: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _FUN_8c0fb420
           .SECTION    PSG, CODE, ALIGN=4
 _FUN_8c0fb420:

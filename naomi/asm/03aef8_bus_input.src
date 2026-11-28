@@ -1,4 +1,4 @@
-; 03aef8_bus_input: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 03aef8_bus_input: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c0242f4
           .IMPORT     _FUN_8c0249e4
           .IMPORT     _FUN_8c024c14

@@ -1,4 +1,4 @@
-; 341b34: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 341b34: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     __nj_2d_clip_
           .EXPORT     __nj_base_matrix_ptr_
           .EXPORT     __nj_calc_polygon_

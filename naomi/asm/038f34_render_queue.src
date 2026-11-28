@@ -1,4 +1,4 @@
-; 038f34_render_queue: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 038f34_render_queue: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _var_8c242ef0
           .IMPORT     _var_8c242efc
           .EXPORT     _FUN_8c038f34

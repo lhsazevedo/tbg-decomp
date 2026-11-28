@@ -1,4 +1,4 @@
-; 37dfcc: bootstrapped from epr-23468a.ic22 by scripts/bootstrap_naomi_asm.py
+; 37dfcc: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _var_8c37dfcc
           .EXPORT     _var_8c37dfd0
           .EXPORT     _var_8c37dfd1
