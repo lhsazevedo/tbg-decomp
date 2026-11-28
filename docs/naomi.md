@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 41 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 37 NAOMI-only |
+| Units | 78 game objects: 42 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 36 NAOMI-only |
 
 ## Building
 
@@ -121,7 +121,7 @@ estimates.
 | 8C0276D8-8C027FF0 | `015034_text` | src (C) | same |
 | 8C027FF0-8C028CE4 | `027ff0_attract` | naomi/asm (C D B) | `01594c_attract` |
 | 8C028CE4-8C02C87C | `028ce4_title` | naomi/asm (C D B) | `015ab8_title` |
-| 8C02C87C-8C02C8B4 | `02c87c_resgrp_free` | naomi/asm | `016108_resgrp_free` |
+| 8C02C87C-8C02C8B4 | `016108_resgrp_free` | src (C, NAOMI flags) | same |
 | 8C02C8B4-8C02D3D0 | `01614c_replay_menu` | src (C, NAOMI flags) | same |
 | 8C02D3D0-8C02DD88 | `01b19c_system_menu` | src (C) | same |
 | 8C02DD88-8C02EBC0 | `01bb48_vm_game` | src (C) | same |
@@ -283,6 +283,7 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `CinematicStartTour` | `NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE` | The caption textbox is 0x20 tall (one line; DC 0x40) |
 | `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_RELINE_BUS` | `CurrentCourse` gains `relineBus_0x50` (`s_`/`w_reline_bus.dat`, loaded by `route` outside the attract demo), freed here unless `var_isAttractDemo` |
 | `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_VIB_CLEAR_IN_GAME` | Calls `game`'s `FUN_8c0243a2` (resets a pattern player of NAOMI's own) where DC calls `VibClear` |
+| `ResGroupFreeAll` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | No longer frees `var_menuState.resourceGroupA_0x00`, the common menu resources (`CourseMenuRequestCommonResources`), which stay loaded |
 
 ## Rev A flags in NAOMI
 

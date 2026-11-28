@@ -11,6 +11,15 @@ return [
     'groups' => [
         [
             "tests" => [
+                "tests/016108_resgrp_free/8c016108_ResGroupFreeAll.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/02c87c_resgrp_free.obj",
+                "../build/output_test_naomi/src/ui/016108_resgrp_free.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "../tests/01614c_replay_menu/8c01614c_ReplayMenuUninstallDrive.php",
                 "tests/01614c_replay_menu/8c016182_ReplayMenuFreeSessionAssets.php",
             ],

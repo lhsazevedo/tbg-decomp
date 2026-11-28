@@ -30,7 +30,7 @@
           .IMPORT     _var_8c1d6bb4
           .IMPORT     _var_8c1d6be4
           .IMPORT     _var_tasks_8c1ba3c8
-          .IMPORT     _var_8c242c64
+          .IMPORT     _var_currentSysResGroupInfo_8c225fb0
           .IMPORT     _var_backupFileHeader_8c1ba2e4
           .IMPORT     _var_backupFileImageBuf_8c1ba348
           .IMPORT     _var_isFading_8c226568
@@ -1325,7 +1325,7 @@ LP_8c031cf8:
 LP_8c031cfc:
           .DATA.L     _init_8c058400
 LP_8c031d00:
-          .DATA.L     _var_8c242c64
+          .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c031d04:
           .DATA.L     _MainMenuEnter_8c01a09a
 LP_8c031d08:

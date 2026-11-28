@@ -1,8 +1,8 @@
 ; 02c87c_resgrp_free: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _CourseMenuFreeResourceGroup_8c0185c4
           .IMPORT     _MessageBoxFreeTextboxes_8c02af32
-          .IMPORT     _var_8c1d90b4
-          .IMPORT     _var_8c242c64
+          .IMPORT     _var_menuState_8c1bc7a8
+          .IMPORT     _var_currentSysResGroupInfo_8c225fb0
           .IMPORT     _var_resourceGroup_8c2263a8
           .EXPORT     _ResGroupFreeAll_8c016108
           .SECTION    P, CODE, ALIGN=4
@@ -26,7 +26,7 @@ _ResGroupFreeAll_8c016108:
           MOV.L       R2,@R3
           .DATA.W     H'0000
 LP_8c02c8a0:
-          .DATA.L     _var_8c1d90b4
+          .DATA.L     _var_menuState_8c1bc7a8+H'C
 LP_8c02c8a4:
           .DATA.L     _CourseMenuFreeResourceGroup_8c0185c4
 LP_8c02c8a8:
@@ -34,5 +34,5 @@ LP_8c02c8a8:
 LP_8c02c8ac:
           .DATA.L     _MessageBoxFreeTextboxes_8c02af32
 LP_8c02c8b0:
-          .DATA.L     _var_8c242c64
+          .DATA.L     _var_currentSysResGroupInfo_8c225fb0
           .END

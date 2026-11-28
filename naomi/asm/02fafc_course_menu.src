@@ -331,7 +331,7 @@
           .EXPORT     _init_8c062fda
           .EXPORT     _init_8c062fdb
           .EXPORT     _init_8c062fec
-          .EXPORT     _var_8c242c64
+          .EXPORT     _var_currentSysResGroupInfo_8c225fb0
           .EXPORT     _var_8c242c68
           .EXPORT     _var_menuTextboxCharLimit_8c225fb8
           .EXPORT     _var_8c242c70
@@ -2179,7 +2179,7 @@ LP_8c030834:
 LP_8c030838:
           .DATA.L     _RenderStartFadeOut_8c022b60
 LP_8c03083c:
-          .DATA.L     _var_8c242c64
+          .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c030840:
           .DATA.L     _var_runSucceeded_8c1bb8dc
 LP_8c030844:
@@ -2559,7 +2559,7 @@ LP_8c030af8:
           .DATA.W     H'008C
           .DATA.W     H'0000
 LP_8c030afc:
-          .DATA.L     _var_8c242c64
+          .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c030b00:
           .DATA.L     _init_8c0626b4
 LP_8c030b04:
@@ -3569,7 +3569,7 @@ LP_8c031274:
 LP_8c031278:
           .DATA.L     _FUN_8c02533c
 LP_8c03127c:
-          .DATA.L     _var_8c242c64
+          .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c031280:
           .DATA.L     H'C0800000
 LP_8c031284:
@@ -3774,7 +3774,7 @@ LP_8c0313fc:
 LP_8c031400:
           .DATA.L     _AsqRequestPvm_8c011ac0
 LP_8c031404:
-          .DATA.L     _var_8c242c64
+          .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c031408:
           .DATA.L     _AsqReleaseAndFreeTexlist_8c011e3c
 LP_8c03140c:
@@ -6512,7 +6512,7 @@ _init_8c062fec:
           .DATA.L     _const_8c054bdc
           .DATA.L     H'00000004
           .SECTION    B, DATA, ALIGN=4
-_var_8c242c64:
+_var_currentSysResGroupInfo_8c225fb0:
           .RES.B      4
 _var_8c242c68:
           .RES.B      4

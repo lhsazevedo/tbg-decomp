@@ -99,7 +99,7 @@
           .IMPORT     _var_8c1d8d1c
           .IMPORT     _var_8c1d8d20
           .IMPORT     _var_8c1d8d60
-          .IMPORT     _var_8c242c64
+          .IMPORT     _var_currentSysResGroupInfo_8c225fb0
           .IMPORT     _var_8c2450e4
           .IMPORT     _var_currentCourse_8c1bb868
           .IMPORT     _var_gameMode_8c1bb8fc
@@ -8314,7 +8314,7 @@ LP_8c02c834:
 LP_8c02c838:
           .DATA.L     _AsqResetQueues_8c011f6c
 LP_8c02c83c:
-          .DATA.L     _var_8c242c64
+          .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c02c840:
           .DATA.L     _init_8c062114
 LP_8c02c844:

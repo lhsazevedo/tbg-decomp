@@ -130,7 +130,7 @@ NAOMI_UNITS = [
     "core/015034_text",
     "naomi/027ff0_attract",
     "naomi/028ce4_title",
-    "naomi/02c87c_resgrp_free",
+    "ui/016108_resgrp_free",
     "ui/01614c_replay_menu",
     "ui/01b19c_system_menu",
     "ui/01bb48_vm_game",

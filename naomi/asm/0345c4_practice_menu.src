@@ -49,7 +49,7 @@
           .IMPORT     _var_8c1d8170
           .IMPORT     _var_8c1d90b4
           .IMPORT     _var_8c1d90c0
-          .IMPORT     _var_8c242c64
+          .IMPORT     _var_currentSysResGroupInfo_8c225fb0
           .IMPORT     _var_8c242c68
           .IMPORT     _var_menuTextboxCharLimit_8c225fb8
           .IMPORT     _var_8c244f94
@@ -2465,7 +2465,7 @@ LP_8c0356d8:
 LP_8c0356dc:
           .DATA.L     _AsqResetQueues_8c011f6c
 LP_8c0356e0:
-          .DATA.L     _var_8c242c64
+          .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c0356e4:
           .DATA.L     _init_8c062134
 LP_8c0356e8:
