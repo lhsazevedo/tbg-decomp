@@ -73,6 +73,10 @@ Each one says what was done and how to undo it.
     the `REV_A_` `#if`, being NAOMI's. Undo: a rename.
 17. **Lib unit `04af84`'s function is `asinf`** (was `FUN_8c04af84`; it calls
     `__in_asins`, and `applyThrottle`'s `asinf` pairs with it). Undo: rename.sh.
+18. **Added `scripts/naomi_cover.py`** (batch 7's scratchpad `cover.py`, with
+    `fdiff.py`'s parser folded in; same output): the per-function triage
+    alignment across a whole unit. Undo: delete the script and its sentence in
+    docs/naomi.md (NAOMI changes).
 
 ## Open (yours)
 

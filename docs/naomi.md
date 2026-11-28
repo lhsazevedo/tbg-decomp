@@ -282,7 +282,10 @@ python3 delink.py naomi.bin --base 8c020000 --range 8C02117C-8C04AB7C
 
 Shared units ported from `naomi/asm` to C, each difference a flag in
 `src/version.h` (`NAOMI_FIX_` / `NAOMI_CHANGE_`, defaulted on by
-`VERSION_NAOMI` through `NAOMI_DEFAULT`):
+`VERSION_NAOMI` through `NAOMI_DEFAULT`). To triage a unit,
+`scripts/naomi_cover.py` aligns its Rev A listing with its `naomi/asm` file
+function by function, across the whole unit, so a DC function still pairs
+with its copy where NAOMI inserts new ones:
 
 | Function | Flag | NAOMI |
 |---|---|---|
