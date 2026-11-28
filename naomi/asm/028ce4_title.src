@@ -88,7 +88,6 @@
           .IMPORT     _srand
           .IMPORT     _syFree
           .IMPORT     _syMalloc
-          .IMPORT     _var_8c119a0c
           .IMPORT     _var_8c173ca8
           .IMPORT     _var_8c173cac
           .IMPORT     _var_8c173cb4
@@ -7622,7 +7621,7 @@ LP_8c02c304:
 LP_8c02c308:
           .DATA.L     _SndStartAdxFadeOut_8c010bae
 LP_8c02c30c:
-          .DATA.L     _var_8c119a0c
+          .DATA.L     _var_midiHandles_8c0fcd28+H'4
 LP_8c02c310:
           .DATA.L     _sdMidiPlay
 LP_8c02c314:

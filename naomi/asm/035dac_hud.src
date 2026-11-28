@@ -80,7 +80,7 @@
           .EXPORT     _init_8c063488
           .EXPORT     _init_8c0634a0
           .EXPORT     _init_8c0634c0
-          .EXPORT     _var_8c242da4
+          .EXPORT     _var_hudState_8c22643c
           .EXPORT     _var_8c242db8
           .EXPORT     _var_8c242dd0
           .EXPORT     _var_relinePoint_8c242de0
@@ -373,7 +373,7 @@ LP_8c035fbc:
 LP_8c035fc0:
           .DATA.L     _SpriteDraw_8c014f54
 LP_8c035fc4:
-          .DATA.L     _var_8c242da4
+          .DATA.L     _var_hudState_8c22643c
 LP_8c035fc8:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c035fcc:
@@ -861,7 +861,7 @@ LP_8c036340:
 LP_8c036344:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c036348:
-          .DATA.L     _var_8c242da4
+          .DATA.L     _var_hudState_8c22643c
 LP_8c03634c:
           .DATA.L     H'00030000
 LP_8c036350:
@@ -1157,7 +1157,7 @@ LP_8c036560:
 LP_8c036564:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c036568:
-          .DATA.L     _var_8c242da4
+          .DATA.L     _var_hudState_8c22643c
 LP_8c03656c:
           .DATA.L     _var_8c242e1c
 LP_8c036570:
@@ -2457,7 +2457,7 @@ _init_8c0634c0:
           .SECTION    B, DATA, ALIGN=4
 _var_8c242d9c:
           .RES.B      8
-_var_8c242da4:
+_var_hudState_8c22643c:
           .RES.B      20
 _var_8c242db8:
           .RES.B      24

@@ -16,6 +16,7 @@
 #include "1ba1c8_globals.h"
 #include "includes.h"
 #include "serial_debug.h"
+#include "version.h"
 #include "014a9c_tasks.h"
 #include "015ab8_title.h"
 #include "scif.h"
@@ -608,8 +609,10 @@ STATIC void bootTask_8c013388(Task *task, void *state) {
                 var_fuuLastFrame_8c1bc450 = (Float) var_fuuNjm_8c1bc448->nbFrame - 1;
 
                 AsqResetQueues_8c011f6c();
+#if !NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
                 AsqRequestDat_8c011182("\\SOUND", "manatee.drv", &var_sndDrvData_8c0fcd48);
                 AsqRequestDat_8c011182("\\SOUND", "bus.mlt", &var_sndBankData_8c0fcd4c);
+#endif
                 RouteClearLatch_8c014322();
                 AsqProcessQueues_8c011fe0(&AsqNop_8c011120, 0, 0, 0, &RouteSetLatch_8c014330);
             }

@@ -108,7 +108,7 @@
           .IMPORT     _strcpy
           .IMPORT     _syFree
           .IMPORT     _syMalloc
-          .IMPORT     _var_8c119a0c
+          .IMPORT     _var_midiHandles_8c0fcd28
           .IMPORT     _var_loadScreenActive_8c157a6c
           .IMPORT     _var_tex_8c157af8
           .IMPORT     _var_8c1a7578
@@ -3395,7 +3395,7 @@ LP_8c026e04:
 LP_8c026e08:
           .DATA.L     _FUN_8c024294
 LP_8c026e0c:
-          .DATA.L     _var_8c119a0c
+          .DATA.L     _var_midiHandles_8c0fcd28+H'4
 LP_8c026e10:
           .DATA.L     _sdMidiPlay
 LP_8c026e14:

@@ -282,4 +282,26 @@
 #define NAOMI_CHANGE_MOTOR_STATUS NAOMI_DEFAULT
 #endif
 
+/* sound reads manatee.drv and bus.mlt itself (game no longer loads them into
+   var_sndDrvData/var_sndBankData, which are gone). */
+#ifndef NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
+#define NAOMI_CHANGE_SOUND_LOADS_OWN_FILES NAOMI_DEFAULT
+#endif
+
+/* SndSetSoundMode and SndGetSoundMode do nothing: no console system config. */
+#ifndef NAOMI_CHANGE_NO_SOUND_MODE_CONFIG
+#define NAOMI_CHANGE_NO_SOUND_MODE_CONFIG NAOMI_DEFAULT
+#endif
+
+/* SndSetMidiVol: the ten SFX volume steps top out at 127 (DC 229). */
+#ifndef NAOMI_CHANGE_MIDI_VOL_STEPS
+#define NAOMI_CHANGE_MIDI_VOL_STEPS NAOMI_DEFAULT
+#endif
+
+/* The only ADXF partition is voice.afs, 50 files (DC: bgm.afs, then
+   voice.afs). */
+#ifndef NAOMI_CHANGE_VOICE_AFS_ONLY
+#define NAOMI_CHANGE_VOICE_AFS_ONLY NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

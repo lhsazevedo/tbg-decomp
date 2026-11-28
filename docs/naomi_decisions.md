@@ -43,6 +43,23 @@ Each one says what was done and how to undo it.
    Its own-data pointer naming is a known caveat, in its docstring. Undo: delete
    the script and its line in docs/naomi.md.
 
+10. **`sound`: `MAX_NFILES` 56.** NAOMI's `var_adxfWork` is 136 bytes, which 56
+    and 57 both give. Undo: change the number.
+11. **`sound`'s NAOMI-only loader is `loadSoundFile_8c0215d2`**, and the library
+    functions it pairs with in `0705c0`/`09b9a4` got their SDK names
+    (`ADXT_Init`, `ADXT_EntryErrFunc`, `ADXT_Create`, `ADXT_GetStat`,
+    `ADXT_SetOutVol`, `ADXT_Stop`, `ADXT_StartAfs`; NAOMI-address FUN_ names
+    before), from the C's relocations at the same offsets. Undo: rename.sh back.
+12. **`downloadSoundBank` is `NM_STATIC`** (DC: `STATIC`): NAOMI keeps it as an
+    uncalled empty function, which `static` would drop. The DC builds still
+    match. Undo: back to `STATIC` (NAOMI then misses by its 4 bytes).
+13. **`game`'s `bootTask` skips its `manatee.drv`/`bus.mlt` requests under
+    `NAOMI_CHANGE_SOUND_LOADS_OWN_FILES`**, so DC `game` still compiles for the
+    NAOMI test build. NAOMI's `game` (still asm) loads neither file.
+14. **`scripts/decode_raw.py` ignores loads that pool words seem to make** (a
+    pool word decoded as `mov.w` had turned real code into pool). Undo: revert
+    its pool loop.
+
 ## Open (yours)
 
 - **sh4objtest struct returns.** The `SpriteGetQuadSize` test passes dummy
@@ -75,12 +92,6 @@ Each one says what was done and how to undo it.
   that, and the DC build needs the `+ 1` form, so it would be a shape shim. Even
   then the constant 5 and `&RenderQueueDraw` tie (priori 5, profit -1) and the
   sort puts 5 first. Not committed; WIP in scratchpad `passenger_wip.patch`.
-- **`sound` not attempted:** after decoding its two raw blocks (`updateEngineVoices`,
-  the unused fade-in) about 360 lines still differ: the driver init
-  (`downloadSoundBank`, `initSoundDriver`), a new file loader at 8C0215D2,
-  `SndSetSoundMode`/`SndGetSoundMode` reduced to stubs, `SndInit`. It reads as a
-  rewrite of the init and file I/O; it needs a closer look before porting.
-
 ## Log
 
 - Batch 5 (asset_queues, vm_select, file_select, bus): done, commits
@@ -89,3 +100,4 @@ Each one says what was done and how to undo it.
 - Batch 6: results built from C (`NAOMI_CHANGE_ARCADE_RUN_END_SCREEN`, reused `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT`).
 - Batch 6: input built from C (five flags; see table).
 - Batch 6: passenger and stop blocked on register allocation, sound not attempted (see Open).
+- Batch 7: sound built from C (four flags; batch 6's "rewrite" was a new loader and two stubbed functions).

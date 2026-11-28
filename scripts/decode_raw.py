@@ -117,11 +117,17 @@ for lo, hi in ranges:
     if (lo, hi) in dranges:
         insn = {}
         for i, a, n, v in raw: pool[a] = n
-    for a, t in insn.items():
-        m = re.match(r"(mov\.l|mov\.w|mova)\s+0x([0-9a-f]+),", t)
-        if m:
-            pa = int(m.group(2), 16)
-            pool[pa] = 2 if m.group(1) == "mov.w" else 4
+    # A pool word decodes as an instruction too; drop the loads it seems to make.
+    known = dict(pool)
+    for _ in range(10):
+        new = dict(known)
+        for a, t in insn.items():
+            if any(p <= a < p + n for p, n in pool.items()): continue
+            m = re.match(r"(mov\.l|mov\.w|mova)\s+0x([0-9a-f]+),", t)
+            if m:
+                new[int(m.group(2), 16)] = 2 if m.group(1) == "mov.w" else 4
+        if new == pool: break
+        pool = new
     for i, a, n, v in raw:
         if a in symdata or any(b == a and k == "label" and vv.startswith("LP_") for j, b, k, nn, vv in info):
             pool.setdefault(a, n)

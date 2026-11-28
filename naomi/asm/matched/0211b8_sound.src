@@ -1,13 +1,13 @@
 ; 0211b8_sound: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _ADXF_GetPtinfoSize
           .IMPORT     _ADXF_LoadPartition
-          .IMPORT     _FUN_8c070800
-          .IMPORT     _FUN_8c070990
-          .IMPORT     _FUN_8c070db4
-          .IMPORT     _FUN_8c070e24
-          .IMPORT     _FUN_8c070fde
-          .IMPORT     _FUN_8c071332
-          .IMPORT     _FUN_8c071558
+          .IMPORT     _ADXT_Init
+          .IMPORT     _ADXT_Create
+          .IMPORT     _ADXT_Stop
+          .IMPORT     _ADXT_GetStat
+          .IMPORT     _ADXT_SetOutVol
+          .IMPORT     _ADXT_EntryErrFunc
+          .IMPORT     _ADXT_StartAfs
           .IMPORT     __divls
           .IMPORT     __quick_evn_mvn
           .IMPORT     __slow_mvn
@@ -37,29 +37,16 @@
           .IMPORT     _strncmp
           .IMPORT     _syFree
           .IMPORT     _syMalloc
-          .IMPORT     _var_8c242dd0
-          .EXPORT     _FUN_8c0211b8
-          .EXPORT     _FUN_8c021224
-          .EXPORT     _FUN_8c021338
-          .EXPORT     _FUN_8c021524
-          .EXPORT     _FUN_8c021564
-          .EXPORT     _FUN_8c02158a
-          .EXPORT     _FUN_8c0215b8
-          .EXPORT     _FUN_8c0215d2
-          .EXPORT     _FUN_8c0216a8
-          .EXPORT     _FUN_8c021704
-          .EXPORT     _FUN_8c02174c
-          .EXPORT     _FUN_8c0217ac
-          .EXPORT     _FUN_8c0217be
+          .IMPORT     _var_hudState_8c22643c
+          .IMPORT     _var_busState_8c1bb9d0
           .EXPORT     _SndPollVoiceEnd_8c0106ac
-          .EXPORT     _FUN_8c021920
+          .EXPORT     _SndSetPaused_8c0107d2
           .EXPORT     _SndMidiResetFxAndPlay_8c010846
           .EXPORT     _SndGetSoundMode_8c010924
           .EXPORT     _SndUpdateAdxVolFade_8c010a40
           .EXPORT     _SndUpdateEngine_8c010c6e
           .EXPORT     _SndStopBgm_8c010d8a
-          .EXPORT     _FUN_8c021e5e
-          .EXPORT     _FUN_8c021e90
+          .EXPORT     _SndInit_8c010e18
           .EXPORT     _SndPlayAdx_8c010cd6
           .EXPORT     _SndPlayBgm_8c0107ac
           .EXPORT     _SndPlaySfx_8c0106d2
@@ -70,32 +57,39 @@
           .EXPORT     _SndStartAdxFadeOut_8c010bae
           .EXPORT     _SndStopAdx_8c010ca6
           .EXPORT     _SndStopAllAdx_8c010c7c
-          .EXPORT     _const_8c04ec68
-          .EXPORT     _const_8c04ec74
-          .EXPORT     _const_8c04ec80
-          .EXPORT     _const_8c04eca8
-          .EXPORT     _const_8c04ecd0
-          .EXPORT     _const_8c04ecd8
-          .EXPORT     _const_8c04ece4
           .EXPORT     _init_adxPlaying_8c03bd80
-          .EXPORT     _init_8c058404
-          .EXPORT     _init_8c058408
-          .EXPORT     _init_8c05840c
-          .EXPORT     _init_8c058410
-          .EXPORT     _init_8c058414
-          .EXPORT     _var_8c119a00
-          .EXPORT     _var_8c119a04
-          .EXPORT     _var_8c119a0c
-          .EXPORT     _var_8c119a10
-          .EXPORT     _var_8c119a18
-          .EXPORT     _var_8c119a1c
-          .EXPORT     _var_8c119a28
-          .EXPORT     _var_8c119a4c
-          .EXPORT     _var_8c173bd4
-          .EXPORT     _var_8c173c5c
+          .EXPORT     _init_soundOk_8c03bd84
+          .EXPORT     _init_adxMusicVol_8c03bd88
+          .EXPORT     _init_adxVoiceVol_8c03bd8c
+          .EXPORT     _init_midiVol_8c03bd90
+          .EXPORT     _init_adxfPartitionInfo_8c03bd94
+          .EXPORT     _var_adxtHandles_8c0fcd20
+          .EXPORT     _var_engineSound_8c0fcd50
+          .EXPORT     _var_adxtWork_8c0fcd74
+          .EXPORT     _var_adxfWork_8c156efc
+          .EXPORT     _var_adxFade_8c157a34
           .EXPORT     _var_midiHandles_8c0fcd28
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _initEngineVol_8c0100bc
+          .EXPORT     _updateEngineVol_8c010128
+          .EXPORT     _updateEnginePitch_8c01023c
+          .EXPORT     _updateEngineVoices_8c0102d8
+          .EXPORT     _createAdxHandles_8c010428
+          .EXPORT     _createMidiHandles_8c010468
+          .EXPORT     _createAdxAndMidiHandles_8c01048e
+          .EXPORT     _loadSoundFile_8c0215d2
+          .EXPORT     _adxErrFunc_8c010532
+          .EXPORT     _loadAdxPartitions_8c01057a
+          .EXPORT     _adxInit_8c01064c
+          .EXPORT     _initSoundDriver_8c01065e
+          .EXPORT     _unusedSectorAlign_8c0104bc
+          .EXPORT     _unusedReadFile_8c0104d6
+          .EXPORT     _downloadSoundBank_8c010614
+          .EXPORT     _unusedStopMidiAdx_8c010de6
+          .EXPORT     _unusedStartAdxFadeIn_8c010c2c
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c0211b8:
+_initEngineVol_8c0100bc:
           MOV.L       LP_8c021308,R5
           MOVA        LP_8c021304,R0
           MOV.L       LP_8c02130c,R4
@@ -150,7 +144,7 @@ _FUN_8c0211b8:
           FDIV        FR2,FR3
           RTS
           FMOV        FR3,@(R0,R4)
-_FUN_8c021224:
+_updateEngineVol_8c010128:
           MOV.L       LP_8c02131c,R3
           MOVA        LP_8c021324,R0
           MOV.L       R14,@-R15
@@ -271,9 +265,9 @@ LP_8c021302:
 LP_8c021304:
           .DATA.L     H'45228000
 LP_8c021308:
-          .DATA.L     _init_8c058410
+          .DATA.L     _init_midiVol_8c03bd90
 LP_8c02130c:
-          .DATA.L     _var_8c119a28
+          .DATA.L     _var_engineSound_8c0fcd50
 LP_8c021310:
           .DATA.L     H'453B8000
 LP_8c021314:
@@ -281,7 +275,7 @@ LP_8c021314:
 LP_8c021318:
           .DATA.L     H'4573C000
 LP_8c02131c:
-          .DATA.L     _var_8c242dd0
+          .DATA.L     _var_hudState_8c22643c+H'2C
 LP_8c021320:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c021324:
@@ -294,7 +288,7 @@ LP_8c021330:
           .DATA.L     H'C1200000
 LP_8c021334:
           .DATA.L     H'C47A0000
-_FUN_8c021338:
+_updateEnginePitch_8c01023c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -375,34 +369,60 @@ LAB_8c0213c2:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-LAB_8c0213d4:
-          .DATA.L     H'2FE6D218
-          .DATA.L     H'2FC62FD6
-          .DATA.L     H'DE212FB6
-          .DATA.L     H'2F962FA6
-          .DATA.L     H'D31C2F86
-          .DATA.L     H'4F22D916
-          .DATA.L     H'6C93F328
-          .DATA.L     H'F33D60E2
-          .DATA.L     H'C9016532
-          .DATA.L     H'DA18D813
-          .DATA.L     H'DB188801
-          .DATA.L     H'0D5A6403
-          .DATA.L     H'7C188D30
-          .DATA.L     H'88016053
-          .DATA.L     H'95118B2C
-          .DATA.L     H'480BE600
-          .DATA.L     H'55E564C2
-          .DATA.L     H'7581E600
-          .DATA.L     H'64C24B0B
-          .DATA.L     H'E62BE501
-          .DATA.L     H'4A0BE700
-          .DATA.L     H'E30064C2
-          .DATA.L     H'CB016033
-          .DATA.L     H'2E02A028
-          .DATA.L     H'0000FF38
+_updateEngineVoices_8c0102d8:
+          MOV.L       LP_8c021438,R2
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       LP_8c021464,R14
+          MOV.L       R10,@-R15
+          MOV.L       R9,@-R15
+          MOV.L       R8,@-R15
+          MOV.L       LP_8c021458,R3
+          MOV.L       LP_8c021444,R9
+          STS.L       PR,@-R15
+          FMOV        @R2,FR3
+          MOV         R9,R12
+          MOV.L       @R14,R0
+          FTRC        FR3,FPUL
+          MOV.L       @R3,R5
+          AND         #1,R0
+          MOV.L       LP_8c021448,R8
+          MOV.L       LP_8c02145c,R10
+          CMP/EQ      #1,R0
+          MOV.L       LP_8c021460,R11
+          MOV         R0,R4
+          STS         FPUL,R13
+          BT/S        LAB_8c021468
+          ADD         #24,R12
+          MOV         R5,R0
+          CMP/EQ      #1,R0
+          BF          LAB_8c021468
+          MOV.W       LP_8c021434,R5
+          MOV         #0,R6
+          JSR         @R8
+          MOV.L       @R12,R4
+          MOV.L       @(20,R14),R5
+          MOV         #0,R6
+          ADD         #-127,R5
+          JSR         @R11
+          MOV.L       @R12,R4
+          MOV         #1,R5
+          MOV         #43,R6
+          MOV         #0,R7
+          JSR         @R10
+          MOV.L       @R12,R4
+          MOV         #0,R3
+          MOV         R3,R0
+          OR          #1,R0
+          BRA         LAB_8c021484
+          MOV.L       R0,@R14
+LP_8c021434:
+          .DATA.W     H'FF38
+          .DATA.W     H'0000
 LP_8c021438:
-          .DATA.L     _var_8c242dd0
+          .DATA.L     _var_hudState_8c22643c+H'2C
 LP_8c02143c:
           .DATA.L     H'C1200000
 LP_8c021440:
@@ -417,58 +437,114 @@ LP_8c021450:
           .DATA.L     H'453B8000
 LP_8c021454:
           .DATA.L     H'457A0000
-          .DATA.L     H'8C1D852C
-          .DATA.L     H'8C072A9C
-          .DATA.L     H'8C072CCC
-          .DATA.L     H'8C119A28
-          .DATA.L     H'88016043
-          .DATA.L     H'60538B0A
-          .DATA.L     H'89078801
-          .DATA.L     H'E581968E
-          .DATA.L     H'64C24B0B
-          .DATA.L     H'E3FE62E2
-          .DATA.L     H'2E222239
-          .DATA.L     H'C90260E2
-          .DATA.L     H'8D198802
-          .DATA.L     H'4D5A6403
-          .DATA.L     H'F208C741
-          .DATA.L     H'F235F32D
-          .DATA.L     H'6C938912
-          .DATA.L     H'7C1CE600
-          .DATA.L     H'480B6563
-          .DATA.L     H'E58164C2
-          .DATA.L     H'4B0BE600
-          .DATA.L     H'E50164C2
-          .DATA.L     H'E700E62C
-          .DATA.L     H'64C24A0B
-          .DATA.L     H'CB0260E2
-          .DATA.L     H'2E02A00D
-          .DATA.L     H'88026043
-          .DATA.L     H'4D5A8B09
-          .DATA.L     H'F208C733
-          .DATA.L     H'F235F32D
-          .DATA.L     H'62E28B03
-          .DATA.L     H'2239E3FD
-          .DATA.L     H'60E22E22
-          .DATA.L     H'8804C904
-          .DATA.L     H'4D5A8917
-          .DATA.L     H'F208C72D
-          .DATA.L     H'F235F32D
-          .DATA.L     H'6D938911
-          .DATA.L     H'7D18E600
-          .DATA.L     H'480B6563
-          .DATA.L     H'E58164D2
-          .DATA.L     H'4B0BE600
-          .DATA.L     H'E50164D2
-          .DATA.L     H'E700E62D
-          .DATA.L     H'64D24A0B
-          .DATA.L     H'CB0460E2
-          .DATA.L     H'4F262E02
-          .DATA.L     H'69F668F6
-          .DATA.L     H'6BF66AF6
-          .DATA.L     H'6DF66CF6
-          .DATA.L     H'6EF6000B
-_FUN_8c021524:
+LP_8c021458:
+          .DATA.L     _var_busState_8c1bb9d0+H'2E0
+LP_8c02145c:
+          .DATA.L     _sdMidiPlay
+LP_8c021460:
+          .DATA.L     _sdMidiSetVol
+LP_8c021464:
+          .DATA.L     _var_engineSound_8c0fcd50
+LAB_8c021468:
+          MOV         R4,R0
+          CMP/EQ      #1,R0
+          BF          LAB_8c021484
+          MOV         R5,R0
+          CMP/EQ      #1,R0
+          BT          LAB_8c021484
+          MOV.W       LP_8c021594,R6
+          MOV         #-127,R5
+          JSR         @R11
+          MOV.L       @R12,R4
+          MOV.L       @R14,R2
+          MOV         #-2,R3
+          AND         R3,R2
+          MOV.L       R2,@R14
+LAB_8c021484:
+          MOV.L       @R14,R0
+          AND         #2,R0
+          CMP/EQ      #2,R0
+          BT/S        LAB_8c0214c0
+          MOV         R0,R4
+          LDS         R13,FPUL
+          MOVA        LP_8c021598,R0
+          FMOV        @R0,FR2
+          FLOAT       FPUL,FR3
+          FCMP/GT     FR3,FR2
+          BT          LAB_8c0214c0
+          MOV         R9,R12
+          MOV         #0,R6
+          ADD         #28,R12
+          MOV         R6,R5
+          JSR         @R8
+          MOV.L       @R12,R4
+          MOV         #-127,R5
+          MOV         #0,R6
+          JSR         @R11
+          MOV.L       @R12,R4
+          MOV         #1,R5
+          MOV         #44,R6
+          MOV         #0,R7
+          JSR         @R10
+          MOV.L       @R12,R4
+          MOV.L       @R14,R0
+          OR          #2,R0
+          BRA         LAB_8c0214da
+          MOV.L       R0,@R14
+LAB_8c0214c0:
+          MOV         R4,R0
+          CMP/EQ      #2,R0
+          BF          LAB_8c0214da
+          LDS         R13,FPUL
+          MOVA        LP_8c021598,R0
+          FMOV        @R0,FR2
+          FLOAT       FPUL,FR3
+          FCMP/GT     FR3,FR2
+          BF          LAB_8c0214da
+          MOV.L       @R14,R2
+          MOV         #-3,R3
+          AND         R3,R2
+          MOV.L       R2,@R14
+LAB_8c0214da:
+          MOV.L       @R14,R0
+          AND         #4,R0
+          CMP/EQ      #4,R0
+          BT          LAB_8c021512
+          LDS         R13,FPUL
+          MOVA        LP_8c02159c,R0
+          FMOV        @R0,FR2
+          FLOAT       FPUL,FR3
+          FCMP/GT     FR3,FR2
+          BT          LAB_8c021512
+          MOV         R9,R13
+          MOV         #0,R6
+          ADD         #24,R13
+          MOV         R6,R5
+          JSR         @R8
+          MOV.L       @R13,R4
+          MOV         #-127,R5
+          MOV         #0,R6
+          JSR         @R11
+          MOV.L       @R13,R4
+          MOV         #1,R5
+          MOV         #45,R6
+          MOV         #0,R7
+          JSR         @R10
+          MOV.L       @R13,R4
+          MOV.L       @R14,R0
+          OR          #4,R0
+          MOV.L       R0,@R14
+LAB_8c021512:
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_createAdxHandles_8c010428:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -502,7 +578,7 @@ LAB_8c02153e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c021564:
+_createMidiHandles_8c010468:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       LP_8c0215b0,R4
@@ -523,28 +599,32 @@ LAB_8c021576:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02158a:
+_createAdxAndMidiHandles_8c01048e:
           STS.L       PR,@-R15
-          BSR         _FUN_8c021524
+          BSR         _createAdxHandles_8c010428
           NOP
-          BRA         _FUN_8c021564
+          BRA         _createMidiHandles_8c010468
           LDS.L       @R15+,PR
-          .DATA.L     H'000007D0
+LP_8c021594:
+          .DATA.W     H'07D0
+          .DATA.W     H'0000
+LP_8c021598:
           .DATA.L     H'43C80000
+LP_8c02159c:
           .DATA.L     H'45034000
 LP_8c0215a0:
-          .DATA.L     _var_8c119a4c
+          .DATA.L     _var_adxtWork_8c0fcd74
 LP_8c0215a4:
-          .DATA.L     _FUN_8c070990
+          .DATA.L     _ADXT_Create
 LP_8c0215a8:
           .DATA.L     H'0002D0C4
 LP_8c0215ac:
-          .DATA.L     _var_8c119a00
+          .DATA.L     _var_adxtHandles_8c0fcd20
 LP_8c0215b0:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c0215b4:
           .DATA.L     _sdMidiOpenPort
-_FUN_8c0215b8:
+_unusedSectorAlign_8c0104bc:
           MOV.W       LP_8c02167a,R3
           ADD         R3,R4
           CMP/PZ      R4
@@ -559,7 +639,7 @@ LAB_8c0215c4:
           SHLL2       R0
           RTS
           SHLL        R0
-_FUN_8c0215d2:
+_loadSoundFile_8c0215d2:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -580,7 +660,7 @@ _FUN_8c0215d2:
           ADD         #4,R5
           JSR         @R2
           MOV         R13,R4
-          BSR         _FUN_8c0215b8
+          BSR         _unusedSectorAlign_8c0104bc
           MOV.L       @(4,R15),R4
           MOV.L       LP_8c021684,R2
           MOV         R0,R12
@@ -674,7 +754,7 @@ LP_8c0216a0:
           .DATA.L     _sdMemBlkDestroy
 LP_8c0216a4:
           .DATA.L     _syFree
-_FUN_8c0216a8:
+_unusedReadFile_8c0104d6:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -723,7 +803,7 @@ LAB_8c0216f0:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c021704:
+_adxErrFunc_8c010532:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-16,R15
@@ -761,7 +841,7 @@ LAB_8c021744:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02174c:
+_loadAdxPartitions_8c01057a:
           MOV.L       R14,@-R15
           MOV         #0,R4
           MOV.L       R13,@-R15
@@ -810,8 +890,10 @@ LAB_8c021788:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-          .DATA.L     H'0009000B
-_FUN_8c0217ac:
+_downloadSoundBank_8c010614:
+          RTS
+          NOP
+_adxInit_8c01064c:
           STS.L       PR,@-R15
           MOV.L       LP_8c021818,R2
           JSR         @R2
@@ -821,7 +903,7 @@ _FUN_8c0217ac:
           MOV.L       LP_8c02181c,R4
           JMP         @R3
           LDS.L       @R15+,PR
-_FUN_8c0217be:
+_initSoundDriver_8c01065e:
           STS.L       PR,@-R15
           MOV.L       LP_8c021824,R3
           MOV         #0,R6
@@ -833,7 +915,7 @@ _FUN_8c0217be:
           MOV         #1,R4
           MOV.L       LP_8c02182c,R4
           MOV         #0,R5
-          BRA         _FUN_8c0215d2
+          BRA         _loadSoundFile_8c0215d2
           LDS.L       @R15+,PR
 LP_8c0217d8:
           .DATA.W     H'07FF
@@ -859,21 +941,21 @@ LP_8c0217fc:
 LP_8c021800:
           .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c021804:
-          .DATA.L     _init_8c058404
+          .DATA.L     _init_soundOk_8c03bd84
 LP_8c021808:
           .DATA.L     _ADXF_LoadPartition
 LP_8c02180c:
           .DATA.L     _ADXF_GetPtinfoSize
 LP_8c021810:
-          .DATA.L     _init_8c058414
+          .DATA.L     _init_adxfPartitionInfo_8c03bd94
 LP_8c021814:
-          .DATA.L     _var_8c173bd4
+          .DATA.L     _var_adxfWork_8c156efc
 LP_8c021818:
-          .DATA.L     _FUN_8c070800
+          .DATA.L     _ADXT_Init
 LP_8c02181c:
-          .DATA.L     _FUN_8c021704
+          .DATA.L     _adxErrFunc_8c010532
 LP_8c021820:
-          .DATA.L     _FUN_8c071332
+          .DATA.L     _ADXT_EntryErrFunc
 LP_8c021824:
           .DATA.L     _sdLibInit
 LP_8c021828:
@@ -1006,16 +1088,16 @@ LAB_8c021902:
 LP_8c02190a:
           .DATA.W     H'056C
 LP_8c02190c:
-          .DATA.L     _var_8c119a04
+          .DATA.L     _var_adxtHandles_8c0fcd20+H'4
 LP_8c021910:
-          .DATA.L     _FUN_8c070e24
+          .DATA.L     _ADXT_GetStat
 LP_8c021914:
           .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c021918:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c02191c:
           .DATA.L     _sdMidiPlay
-_FUN_8c021920:
+_SndSetPaused_8c0107d2:
           MOV.L       R14,@-R15
           MOV         R4,R0
           MOV.L       R13,@-R15
@@ -1173,17 +1255,17 @@ LP_8c021a38:
           .DATA.W     H'FC22
           .DATA.W     H'0000
 LP_8c021a3c:
-          .DATA.L     _var_8c119a00
+          .DATA.L     _var_adxtHandles_8c0fcd20
 LP_8c021a40:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c021a44:
-          .DATA.L     _FUN_8c070fde
+          .DATA.L     _ADXT_SetOutVol
 LP_8c021a48:
           .DATA.L     _sdMidiPause
 LP_8c021a4c:
-          .DATA.L     _init_8c058408
+          .DATA.L     _init_adxMusicVol_8c03bd88
 LP_8c021a50:
-          .DATA.L     _init_8c05840c
+          .DATA.L     _init_adxVoiceVol_8c03bd8c
 LP_8c021a54:
           .DATA.L     _sdMidiContinue
 LP_8c021a58:
@@ -1197,7 +1279,7 @@ LP_8c021a64:
 LP_8c021a68:
           .DATA.L     __quick_evn_mvn
 LP_8c021a6c:
-          .DATA.L     _var_8c119a04
+          .DATA.L     _var_adxtHandles_8c0fcd20+H'4
 _SndSetMidiVol_8c0109f4:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -1229,7 +1311,7 @@ LAB_8c021a9c:
           MOV.L       @R14+,R4
           CMP/HS      R11,R14
           BF          LAB_8c021a9c
-          BSR         _FUN_8c0211b8
+          BSR         _initEngineVol_8c0100bc
           NOP
           ADD         #40,R15
           LDS.L       @R15+,PR
@@ -1345,25 +1427,25 @@ LP_8c021b7c:
 LP_8c021b80:
           .DATA.L     __quick_evn_mvn
 LP_8c021b84:
-          .DATA.L     _init_8c058410
+          .DATA.L     _init_midiVol_8c03bd90
 LP_8c021b88:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c021b8c:
           .DATA.L     _sdMidiSetVol
 LP_8c021b90:
-          .DATA.L     _var_8c119a00
+          .DATA.L     _var_adxtHandles_8c0fcd20
 LP_8c021b94:
-          .DATA.L     _FUN_8c070fde
+          .DATA.L     _ADXT_SetOutVol
 LP_8c021b98:
-          .DATA.L     _var_8c173c5c
+          .DATA.L     _var_adxFade_8c157a34
 LP_8c021b9c:
           .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c021ba0:
-          .DATA.L     _FUN_8c070db4
+          .DATA.L     _ADXT_Stop
 LP_8c021ba4:
-          .DATA.L     _init_8c058408
+          .DATA.L     _init_adxMusicVol_8c03bd88
 LP_8c021ba8:
-          .DATA.L     _init_8c05840c
+          .DATA.L     _init_adxVoiceVol_8c03bd8c
 LAB_8c021bac:
           MOV.W       LP_8c021c8e,R0
           TST         R4,R0
@@ -1492,37 +1574,55 @@ LP_8c021c90:
 LP_8c021c92:
           .DATA.W     H'FED4
 LP_8c021c94:
-          .DATA.L     _init_8c058408
+          .DATA.L     _init_adxMusicVol_8c03bd88
 LP_8c021c98:
-          .DATA.L     _init_8c05840c
+          .DATA.L     _init_adxVoiceVol_8c03bd8c
 LP_8c021c9c:
-          .DATA.L     _var_8c173c5c
+          .DATA.L     _var_adxFade_8c157a34
 LP_8c021ca0:
           .DATA.L     __divls
-          .DATA.L     H'4F22D542
-          .DATA.L     H'C80F6052
-          .DATA.L     H'E2018B18
-          .DATA.L     H'2428D640
-          .DATA.L     H'E75A8D14
-          .DATA.L     H'6012D13D
-          .DATA.L     H'8820C9F0
-          .DATA.L     H'D33D890E
-          .DATA.L     H'D23D6052
-          .DATA.L     H'2502CB20
-          .DATA.L     H'420B6132
-          .DATA.L     H'926B6073
-          .DATA.L     H'15241502
-          .DATA.L     H'6162E2EF
-          .DATA.L     H'26122129
-          .DATA.L     H'000B4F26
-          .DATA.W     H'0009
+_unusedStartAdxFadeIn_8c010c2c:
+          MOV.L       LP_8c021db0,R5
+          STS.L       PR,@-R15
+          MOV.L       @R5,R0
+          TST         #15,R0
+          BF          LAB_8c021ce0
+          MOV         #1,R2
+          MOV.L       LP_8c021db4,R6
+          TST         R2,R4
+          BT/S        LAB_8c021ce0
+          MOV         #90,R7
+          MOV.L       LP_8c021db0,R1
+          MOV.L       @R1,R0
+          AND         #240,R0
+          CMP/EQ      #32,R0
+          BT          LAB_8c021ce0
+          MOV.L       LP_8c021db8,R3
+          MOV.L       @R5,R0
+          MOV.L       LP_8c021dbc,R2
+          OR          #32,R0
+          MOV.L       R0,@R5
+          MOV.L       @R3,R1
+          JSR         @R2
+          MOV         R7,R0
+          MOV.W       LP_8c021dac,R2
+          MOV.L       R0,@(8,R5)
+          MOV.L       R2,@(16,R5)
+          MOV         #-17,R2
+          MOV.L       @R6,R1
+          AND         R2,R1
+          MOV.L       R1,@R6
+LAB_8c021ce0:
+          LDS.L       @R15+,PR
+          RTS
+          NOP
 _SndUpdateEngine_8c010c6e:
           STS.L       PR,@-R15
-          BSR         _FUN_8c021224
+          BSR         _updateEngineVol_8c010128
           NOP
-          BSR         _FUN_8c021338
+          BSR         _updateEnginePitch_8c01023c
           NOP
-          BRA         LAB_8c0213d4
+          BRA         _updateEngineVoices_8c0102d8
           LDS.L       @R15+,PR
 _SndStopAllAdx_8c010c7c:
           MOV.L       R14,@-R15
@@ -1624,18 +1724,23 @@ LAB_8c021d9a:
           MOV         R12,R6
           BRA         LAB_8c021dde
           MOV         #0,R5
-          .DATA.L     H'0000FC22
-          .DATA.L     H'8C173C5C
+LP_8c021dac:
+          .DATA.W     H'FC22
+          .DATA.W     H'0000
+LP_8c021db0:
+          .DATA.L     _var_adxFade_8c157a34
 LP_8c021db4:
           .DATA.L     _init_adxPlaying_8c03bd80
-          .DATA.L     H'8C05840C
-          .DATA.L     H'8C04AB7C
+LP_8c021db8:
+          .DATA.L     _init_adxVoiceVol_8c03bd8c
+LP_8c021dbc:
+          .DATA.L     __divls
 LP_8c021dc0:
-          .DATA.L     _var_8c119a00
+          .DATA.L     _var_adxtHandles_8c0fcd20
 LP_8c021dc4:
-          .DATA.L     _FUN_8c070db4
+          .DATA.L     _ADXT_Stop
 LP_8c021dc8:
-          .DATA.L     _FUN_8c071558
+          .DATA.L     _ADXT_StartAfs
 LAB_8c021dcc:
           MOV         R13,R4
           MOV.L       LP_8c021ed8,R2
@@ -1715,7 +1820,7 @@ _SndStopBgm_8c010d8a:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c021e5e:
+_unusedStopMidiAdx_8c010de6:
           STS.L       PR,@-R15
           MOV.L       LP_8c021ef4,R2
           JSR         @R2
@@ -1739,9 +1844,9 @@ _FUN_8c021e5e:
           MOV.L       R1,@R0
           JSR         @R3
           MOV         #20,R6
-          BRA         _FUN_8c0211b8
+          BRA         _initEngineVol_8c0100bc
           LDS.L       @R15+,PR
-_FUN_8c021e90:
+_SndInit_8c010e18:
           MOV.L       R14,@-R15
           MOV         #0,R3
           MOV.L       LP_8c021ef0,R14
@@ -1757,20 +1862,20 @@ _FUN_8c021e90:
           MOV.L       LP_8c021eec,R4
           JSR         @R2
           MOV         #0,R5
-          BSR         _FUN_8c0211b8
+          BSR         _initEngineVol_8c0100bc
           NOP
           MOV.L       @R14,R0
           OR          #17,R0
-          BSR         _FUN_8c0217be
+          BSR         _initSoundDriver_8c01065e
           MOV.L       R0,@R14
-          BSR         _FUN_8c0217ac
+          BSR         _adxInit_8c01064c
           NOP
-          BSR         _FUN_8c02158a
+          BSR         _createAdxAndMidiHandles_8c01048e
           NOP
-          BSR         _FUN_8c02174c
+          BSR         _loadAdxPartitions_8c01057a
           NOP
           MOV.L       LP_8c021f08,R4
-          BSR         _FUN_8c0215d2
+          BSR         _loadSoundFile_8c0215d2
           MOV         #1,R5
           MOV         #0,R3
           MOV.L       R3,@R14
@@ -1782,23 +1887,23 @@ LP_8c021ed6:
 LP_8c021ed8:
           .DATA.L     H'7FFFFFFF
 LP_8c021edc:
-          .DATA.L     _var_8c119a00
+          .DATA.L     _var_adxtHandles_8c0fcd20
 LP_8c021ee0:
-          .DATA.L     _FUN_8c070db4
+          .DATA.L     _ADXT_Stop
 LP_8c021ee4:
-          .DATA.L     _init_8c058408
+          .DATA.L     _init_adxMusicVol_8c03bd88
 LP_8c021ee8:
-          .DATA.L     _FUN_8c070fde
+          .DATA.L     _ADXT_SetOutVol
 LP_8c021eec:
-          .DATA.L     _var_8c173c5c
+          .DATA.L     _var_adxFade_8c157a34
 LP_8c021ef0:
           .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c021ef4:
           .DATA.L     _sdMidiStopAll
 LP_8c021ef8:
-          .DATA.L     _var_8c119a04
+          .DATA.L     _var_adxtHandles_8c0fcd20+H'4
 LP_8c021efc:
-          .DATA.L     _init_8c058404
+          .DATA.L     _init_soundOk_8c03bd84
 LP_8c021f00:
           .DATA.L     _memset
 LP_8c021f04:
@@ -1844,44 +1949,34 @@ _const_8c04ecd8:
           .DATA.L     H'66612E65
           .DATA.L     H'00000073
 _const_8c04ece4:
-          .DATA.L     H'00000000
+          .DATA.B     H'00
           .SECTION    D, DATA, ALIGN=4
 _init_adxPlaying_8c03bd80:
           .DATA.L     H'00000000
-_init_8c058404:
+_init_soundOk_8c03bd84:
           .DATA.L     H'00000001
-_init_8c058408:
+_init_adxMusicVol_8c03bd88:
           .DATA.L     H'000003DE
-_init_8c05840c:
+_init_adxVoiceVol_8c03bd8c:
           .DATA.L     H'000003DE
-_init_8c058410:
+_init_midiVol_8c03bd90:
           .DATA.L     H'0000007F
-_init_8c058414:
+_init_adxfPartitionInfo_8c03bd94:
           .DATA.L     _const_8c04ecd8
           .DATA.L     H'00000032
           .DATA.L     _const_8c04ece4
           .DATA.L     H'00000000
           .SECTION    B, DATA, ALIGN=4
-_var_8c119a00:
-          .RES.B      4
-_var_8c119a04:
-          .RES.B      4
-_var_midiHandles_8c0fcd28:
-          .RES.B      4
-_var_8c119a0c:
-          .RES.B      4
-_var_8c119a10:
+_var_adxtHandles_8c0fcd20:
           .RES.B      8
-_var_8c119a18:
-          .RES.B      4
-_var_8c119a1c:
-          .RES.B      12
-_var_8c119a28:
+_var_midiHandles_8c0fcd28:
+          .RES.B      32
+_var_engineSound_8c0fcd50:
           .RES.B      36
-_var_8c119a4c:
+_var_adxtWork_8c0fcd74:
           .RES.B      369032
-_var_8c173bd4:
+_var_adxfWork_8c156efc:
           .RES.B      136
-_var_8c173c5c:
+_var_adxFade_8c157a34:
           .RES.B      20
           .END

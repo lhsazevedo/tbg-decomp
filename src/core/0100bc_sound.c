@@ -9,6 +9,7 @@
 #include <string.h>
 #include "includes.h" /* STATIC, NM_STATIC */
 #include "serial_debug.h"
+#include "version.h"
 
 /* ====================
  * Compiler Definitions
@@ -16,7 +17,11 @@
  */
 
 #define WKSIZE 184516
+#if NAOMI_CHANGE_VOICE_AFS_ONLY
+#define	MAX_NFILES (56)
+#else
 #define	MAX_NFILES (1424)
+#endif
 
 /* init_adxPlaying_8c03bd80 bits, one per ADXT handle. */
 #define SND_ADX_BGM   (1 << 0)
@@ -69,9 +74,11 @@ typedef struct {
 /* [0] carries music, [1] the spoken announcements and dialogue. */
 ADXT var_adxtHandles_8c0fcd20[2];
 SDMIDI var_midiHandles_8c0fcd28[8];
+#if !NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
 /* manatee.drv and bus.mlt; freed once downloaded to the AICA. */
 void* var_sndDrvData_8c0fcd48;
 void* var_sndBankData_8c0fcd4c;
+#endif
 EngineSoundState var_engineSound_8c0fcd50;
 
 char var_adxtWork_8c0fcd74[WKSIZE * 2];
@@ -97,8 +104,12 @@ int init_midiVol_8c03bd90 = 127;
  * streams -- 0-16 music, 17-79 announcements -- and voice.afs the 1326
  * dialogue lines. */
 AdxfPartitionInfo init_adxfPartitionInfo_8c03bd94[] = {
+#if NAOMI_CHANGE_VOICE_AFS_ONLY
+    { "voice.afs", 0x32 },
+#else
     { "bgm.afs", 0x50 },
     { "voice.afs", 0x52e },
+#endif
     { "", 0 },
 };
 
@@ -262,6 +273,42 @@ NM_STATIC Sint32 unusedSectorAlign_8c0104bc(Sint32 fsize)
     return (fsize / 2048) * 2048;
 }
 
+#if NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
+/* kind 0 starts the driver with the file, 1 downloads it as a tone bank. */
+STATIC Bool loadSoundFile_8c0215d2(char *fname, int kind)
+{
+    SDMEMBLK memblk = NULL;
+    Sint32 fsize;
+    Sint32 size;
+    void *dat;
+    GDFS gdfs;
+
+    gdfs = gdFsOpen(fname, 0);
+    if (gdfs == NULL) {
+        return FALSE;
+    }
+    gdFsGetFileSize(gdfs, &fsize);
+    size = unusedSectorAlign_8c0104bc(fsize);
+    dat = syMalloc(size);
+    if (dat == NULL) {
+        return FALSE;
+    }
+    gdFsRead(gdfs, size / 2048, dat);
+    gdFsClose(gdfs);
+
+    sdMemBlkCreate(&memblk);
+    sdMemBlkSetPrm(memblk, dat, fsize, NULL, NULL);
+    if (kind == 0) {
+        sdDrvInit(memblk);
+    } else if (kind == 1) {
+        sdMultiUnitDownload(memblk);
+    }
+    sdMemBlkDestroy(memblk);
+    syFree(dat);
+    return TRUE;
+}
+#endif
+
 NM_STATIC void* unusedReadFile_8c0104d6(char* fname)
 {
     void* dat;
@@ -312,9 +359,11 @@ STATIC void loadAdxPartitions_8c01057a()
     }
 }
 
-/* bus.mlt: the tone bank the MIDI ports play from. */
-STATIC void downloadSoundBank_8c010614()
+/* bus.mlt: the tone bank the MIDI ports play from. Empty and uncalled in
+ * NAOMI. */
+NM_STATIC void downloadSoundBank_8c010614()
 {
+#if !NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
     SDMEMBLK memblk;
 
     sdMemBlkCreate(&memblk);
@@ -322,6 +371,7 @@ STATIC void downloadSoundBank_8c010614()
     sdMultiUnitDownload(memblk);
     syFree(var_sndBankData_8c0fcd4c);
     sdMemBlkDestroy(memblk);
+#endif
 }
 
 STATIC void adxInit_8c01064c()
@@ -332,6 +382,11 @@ STATIC void adxInit_8c01064c()
 
 STATIC void initSoundDriver_8c01065e()
 {
+#if NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
+    sdLibInit(NULL, 0, 0);
+    sdMemBlkSetTransferMode(SDE_MEMBLK_TRANSFER_MODE_DMA);
+    loadSoundFile_8c0215d2("manatee.drv", 0);
+#else
     SDMEMBLK memblk = NULL;
 
     sdLibInit(NULL, 0, 0);
@@ -341,6 +396,7 @@ STATIC void initSoundDriver_8c01065e()
     sdMemBlkDestroy(memblk);
     syFree(var_sndDrvData_8c0fcd48);
     sdMemBlkSetTransferMode(SDE_MEMBLK_TRANSFER_MODE_DMA);
+#endif
 }
 
 /* Nothing signals the end of an ADX stream, so it has to be polled. */
@@ -437,6 +493,7 @@ void SndMidiResetFxAndPlay_8c010846(int hld_idx, int data_num)
 /* Also saves the mode to the console's system config. */
 Bool SndSetSoundMode_8c0108c0(Sint32 mode)
 {
+#if !NAOMI_CHANGE_NO_SOUND_MODE_CONFIG
     void *dat;
     int r;
 
@@ -463,9 +520,11 @@ Bool SndSetSoundMode_8c0108c0(Sint32 mode)
     syFree(dat);
 
     return TRUE;
+#endif
 }
 
 int SndGetSoundMode_8c010924() {
+#if !NAOMI_CHANGE_NO_SOUND_MODE_CONFIG
     void* dat;
     int r;
     Sint32 mode;
@@ -487,6 +546,7 @@ int SndGetSoundMode_8c010924() {
     syFree(dat);
 
     return mode;
+#endif
 }
 
 /* ADXT_SetOutVol takes an attenuation: level - 990. */
@@ -520,6 +580,9 @@ void SndSetAdxVol_8c010972(int volNo, int handle) {
 void SndSetMidiVol_8c0109f4(int volNo) {
     int i;
     int midiVols[10] = {
+#if NAOMI_CHANGE_MIDI_VOL_STEPS
+        0, 14, 28, 42, 56, 70, 84, 98, 112, 127
+#else
         0,
         25,
         51,
@@ -530,6 +593,7 @@ void SndSetMidiVol_8c0109f4(int volNo) {
         178,
         204,
         229
+#endif
     };
 
     init_midiVol_8c03bd90 = midiVols[volNo];
@@ -744,6 +808,10 @@ void SndInit_8c010e18(char *dirname) {
     adxInit_8c01064c();
     createAdxAndMidiHandles_8c01048e();
     loadAdxPartitions_8c01057a();
+#if NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
+    loadSoundFile_8c0215d2("bus.mlt", 1);
+#else
     downloadSoundBank_8c010614();
+#endif
     init_adxPlaying_8c03bd80 = 0;
 }

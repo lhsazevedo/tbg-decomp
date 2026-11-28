@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 61 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 17 NAOMI-only |
+| Units | 78 game objects: 62 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 16 NAOMI-only |
 
 ## Building
 
@@ -106,7 +106,7 @@ estimates.
 | 8C020000-8C021000 | `020000_header` | naomi/asm | - |
 | 8C021000-8C0210DC | `021000_startup` | naomi/asm | - |
 | 8C02117C-8C0211B8 | `010080_main` | src (C) | same |
-| 8C0211B8-8C021F0C | `0211b8_sound` | naomi/asm (C D B) | `0100bc_sound` |
+| 8C0211B8-8C021F0C | `0100bc_sound` | src (C, NAOMI flags) | same |
 | 8C021F0C-8C022064 | `010e90_vibration` | src (C) | same |
 | 8C022064-8C02219C | `010fe8_heap` | src (C) | same |
 | 8C02219C-8C023468 | `011120_asset_queues` | src (C, NAOMI flags) | same |
@@ -224,7 +224,7 @@ C and DSGLH.
 - No `.INCBIN`. Raw data left in `naomi/asm` for hand-fixing:
   - the cart header (`020000_header`, all `.DATA.L`);
   - code no function start reaches, emitted as `.DATA.W`: game units
-    `0211b8_sound`, `023be8_game`,
+    `023be8_game`,
     `027ff0_attract`, `028ce4_title`,
     `0429c0_drive_msg`, `0475c4`, `021000_startup` (one halfword); library
     units `04b1ac`, `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
@@ -317,6 +317,10 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `ResultsShowRunEndScreen`, `runEndScreenTask`, `runEndScreenHold`, `runEndScreenExit` | `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN` | New: `drive_msg` (`grading`) installs a task that draws the common sprite 0 at (160, 160) for 60 frames, fades out over 20, frees the session assets and calls `title`'s `FUN_8c02ad5c(1)`. Its phase table is D after `init_finishBonusTable`, its 8-byte state B after `var_runFailed`. NAOMI never calls `ResultsShowPassedRun` (the bootstrap left it raw) |
 | `fadeOutTask` | `NAOMI_CHANGE_FADE_OUT_HIDES_SCENE` | Ending the hold also clears `var_sceneVisible`, as `RenderDrawFrame`'s fade-out does; a dead `if (0)` in the ramp arm (a guess) shapes the registers |
 | `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn`, `ProfileFileEnter`, `AlbumEnter`, `CourseMenuReturn`, `installResults` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll`, `ProfileFileEnter` and `AlbumEnter` no longer free them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
+| `loadSoundFile`, `initSoundDriver`, `downloadSoundBank`, `SndInit` | `NAOMI_CHANGE_SOUND_LOADS_OWN_FILES` | New: `sound` reads `manatee.drv` and `bus.mlt` itself (`loadSoundFile`: open, sector-align, read, then `sdDrvInit` or `sdMultiUnitDownload`); `game` no longer queues them, so `var_sndDrvData`/`var_sndBankData` are gone from B. `downloadSoundBank` is left empty and uncalled |
+| `SndSetSoundMode`, `SndGetSoundMode` | `NAOMI_CHANGE_NO_SOUND_MODE_CONFIG` | Empty: no console system config to read or write |
+| `SndSetMidiVol` | `NAOMI_CHANGE_MIDI_VOL_STEPS` | The SFX volume steps are 0, 14, .. 127 (DC 0, 25, .. 229) |
+| `init_adxfPartitionInfo` | `NAOMI_CHANGE_VOICE_AFS_ONLY` | One ADXF partition, `voice.afs` with 50 files (DC: `bgm.afs`, 80, then `voice.afs`, 1326); `var_adxfWork` is 136 bytes (`MAX_NFILES` 56 or 57 both fit; 56 taken) |
 | `CourseMenuRequestCommonResources` | `NAOMI_CHANGE_ARCADE_COMMON_RESOURCES` | Loads `arcade_common_parts.dat`, `arcade_common.dat` and `arcade_common.pvm` (DC: `common_*`); `course_menu`'s C grows by 0x16 |
 
 ## Rev A flags in NAOMI

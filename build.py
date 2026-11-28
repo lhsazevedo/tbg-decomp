@@ -113,7 +113,7 @@ NAOMI_UNITS = [
     "naomi/020000_header",
     "naomi/021000_startup",
     "core/010080_main",
-    "naomi/0211b8_sound",
+    "core/0100bc_sound",
     "core/010e90_vibration",
     "core/010fe8_heap",
     "core/011120_asset_queues",

@@ -36,7 +36,7 @@
           .IMPORT     _ADXSJD_SetTrapNumSmpl
           .IMPORT     _ADXSJD_Stop
           .IMPORT     _FUN_8c070c84
-          .IMPORT     _FUN_8c070db4
+          .IMPORT     _ADXT_Stop
           .IMPORT     _FUN_8c070f46
           .IMPORT     _FUN_8c076c48
           .IMPORT     _FUN_8c076c8c
@@ -1268,7 +1268,7 @@ LP_8c09c208:
 LP_8c09c20c:
           .DATA.L     _ADXERR_CallErrFunc
 LP_8c09c210:
-          .DATA.L     _FUN_8c070db4
+          .DATA.L     _ADXT_Stop
 LP_8c09c214:
           .DATA.L     _ADXSJD_GetSfreq
 LP_8c09c218:
@@ -2066,7 +2066,7 @@ LP_8c09c7e0:
 LP_8c09c7e4:
           .DATA.L     _ADXCRS_Unlock
 LP_8c09c7e8:
-          .DATA.L     _FUN_8c070db4
+          .DATA.L     _ADXT_Stop
 LP_8c09c7ec:
           .DATA.L     _syTmrGetCount
 LP_8c09c7f0:

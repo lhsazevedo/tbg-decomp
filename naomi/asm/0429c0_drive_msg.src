@@ -42,7 +42,6 @@
           .IMPORT     _pdVibMxStop
           .IMPORT     _sdMidiPlay
           .IMPORT     _sdMidiStopAll
-          .IMPORT     _var_8c119a1c
           .IMPORT     _var_8c1a7578
           .IMPORT     _var_8c1d6b08
           .IMPORT     _var_vibport_8c1ba354
@@ -498,7 +497,7 @@ LP_8c042c0c:
 LP_8c042c10:
           .DATA.L     _var_worstPenaltyMsgSet_8c1bb8ec
 LP_8c042c14:
-          .DATA.L     _var_8c119a1c
+          .DATA.L     _var_midiHandles_8c0fcd28+H'14
 LAB_8c042c18:
           MOV         #5,R6
           MOV         #0,R7

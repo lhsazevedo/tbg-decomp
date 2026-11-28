@@ -9,7 +9,7 @@
           .IMPORT     _BupInit_8c014b8c
           .IMPORT     _CourseMenuRequestCommonResources_8c01852c
           .IMPORT     _SndGetSoundMode_8c010924
-          .IMPORT     _FUN_8c021e90
+          .IMPORT     _SndInit_8c010e18
           .IMPORT     _AsqRequestNj_8c011492
           .IMPORT     _AsqRequestPvm_8c011ac0
           .IMPORT     _AsqSetSeedA_8c012160
@@ -629,7 +629,7 @@
           .IMPORT     _var_relineMode_8c1d8d1c
           .IMPORT     _gdFsGetStat
           .IMPORT     _init_adxPlaying_8c03bd80
-          .IMPORT     _init_8c058404
+          .IMPORT     _init_soundOk_8c03bd84
           .IMPORT     _init_demoFirstShot_8c0460b0
           .IMPORT     _init_lineNodesOme_8c04df38
           .IMPORT     _init_lineNodesShinjuku_8c04ce10
@@ -1391,7 +1391,7 @@ LP_8c024ff0:
 LP_8c024ff4:
           .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c024ff8:
-          .DATA.L     _init_8c058404
+          .DATA.L     _init_soundOk_8c03bd84
 LP_8c024ffc:
           .DATA.L     _TitleStart_8c015fd6
 LP_8c025000:
@@ -2107,7 +2107,7 @@ LP_8c02553c:
 LP_8c025540:
           .DATA.L     _const_8c04ef1c
 LP_8c025544:
-          .DATA.L     _FUN_8c021e90
+          .DATA.L     _SndInit_8c010e18
 LP_8c025548:
           .DATA.L     _var_lcdAnimActive_8c2260a8
 LP_8c02554c:
@@ -2890,7 +2890,7 @@ LP_8c025b2c:
 LP_8c025b30:
           .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c025b34:
-          .DATA.L     _init_8c058404
+          .DATA.L     _init_soundOk_8c03bd84
 LP_8c025b38:
           .DATA.L     _pdVibMxStop
 LP_8c025b3c:

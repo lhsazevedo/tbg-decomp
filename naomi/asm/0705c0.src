@@ -95,15 +95,15 @@
           .EXPORT     _FUN_8c0706a8
           .EXPORT     _FUN_8c0706fa
           .EXPORT     _FUN_8c0707e6
-          .EXPORT     _FUN_8c070800
-          .EXPORT     _FUN_8c070990
+          .EXPORT     _ADXT_Init
+          .EXPORT     _ADXT_Create
           .EXPORT     _FUN_8c070b4a
           .EXPORT     _FUN_8c070c52
           .EXPORT     _FUN_8c070c84
           .EXPORT     _FUN_8c070d10
           .EXPORT     _FUN_8c070d4e
-          .EXPORT     _FUN_8c070db4
-          .EXPORT     _FUN_8c070e24
+          .EXPORT     _ADXT_Stop
+          .EXPORT     _ADXT_GetStat
           .EXPORT     _FUN_8c070e28
           .EXPORT     _FUN_8c070ee0
           .EXPORT     _FUN_8c070f0a
@@ -112,10 +112,10 @@
           .EXPORT     _FUN_8c070f64
           .EXPORT     _FUN_8c070f82
           .EXPORT     _FUN_8c070fa0
-          .EXPORT     _FUN_8c070fde
+          .EXPORT     _ADXT_SetOutVol
           .EXPORT     _FUN_8c071160
-          .EXPORT     _FUN_8c071332
-          .EXPORT     _FUN_8c071558
+          .EXPORT     _ADXT_EntryErrFunc
+          .EXPORT     _ADXT_StartAfs
           .EXPORT     _FUN_8c0715bc
           .EXPORT     __INIT
           .SECTION    PSG, CODE, ALIGN=4
@@ -437,7 +437,7 @@ _FUN_8c0707e6:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c070800:
+_ADXT_Init:
           MOV.L       R14,@-R15
           MOV.L       LP_8c07089c,R14
           STS.L       PR,@-R15
@@ -598,7 +598,7 @@ LP_8c0708e4:
           .DATA.L     H'8C09E388
           .DATA.L     H'8C09E69C
           .DATA.L     H'8C09EB08
-_FUN_8c070990:
+_ADXT_Create:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -844,7 +844,7 @@ _FUN_8c070b4a:
           MOV         R4,R14
           TST         R14,R14
           BT          LAB_8c070c44
-          BSR         _FUN_8c070db4
+          BSR         _ADXT_Stop
           MOV         R14,R4
           MOV.L       @(12,R14),R3
           TST         R3,R3
@@ -1122,7 +1122,7 @@ _FUN_8c070d4e:
           ADD         #-4,R15
           MOV.L       R5,@R15
           MOV         R4,R14
-          BSR         _FUN_8c070db4
+          BSR         _ADXT_Stop
           MOV         R14,R4
           MOV.L       LP_8c070e8c,R2
           JSR         @R2
@@ -1168,7 +1168,7 @@ LAB_8c070d80:
           MOV.L       @R15+,R13
           JMP         @R2
           MOV.L       @R15+,R14
-_FUN_8c070db4:
+_ADXT_Stop:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -1227,7 +1227,7 @@ LAB_8c070e12:
           MOV.L       @R15+,R13
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c070e24:
+_ADXT_GetStat:
           RTS
           MOV.B       @(1,R4),R0
 _FUN_8c070e28:
@@ -1465,7 +1465,7 @@ LAB_8c070fc2:
           .DATA.L     H'73426053
           .DATA.L     H'000B4000
           .DATA.W     H'003D
-_FUN_8c070fde:
+_ADXT_SetOutVol:
           MOV         R4,R3
           MOV.L       R4,@-R15
           MOV         #64,R0
@@ -1765,7 +1765,7 @@ LP_8c0712d0:
           .DATA.L     H'D3442F46
           .DATA.L     H'432B5443
           .DATA.W     H'7F04
-_FUN_8c071332:
+_ADXT_EntryErrFunc:
           MOV.L       LP_8c071440,R3
           JMP         @R3
           NOP
@@ -1906,7 +1906,7 @@ LP_8c071440:
           .DATA.L     H'8C04AB7C
           .DATA.L     H'8C04B0E4
           .DATA.L     H'8C09EF84
-_FUN_8c071558:
+_ADXT_StartAfs:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-16,R15
@@ -2071,7 +2071,7 @@ LAB_8c0715fc:
           .DATA.L     H'000B6DF6
           .DATA.L     H'00006EF6
 LP_8c071720:
-          .DATA.L     _FUN_8c070db4
+          .DATA.L     _ADXT_Stop
 LP_8c071724:
           .DATA.L     _ADXCRS_Lock
 LP_8c071728:

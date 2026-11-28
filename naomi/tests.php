@@ -10,6 +10,33 @@ return [
     ],
     'groups' => [
         [
+            // The driver and tone bank (NAOMI_CHANGE_SOUND_LOADS_OWN_FILES), the
+            // partitions (NAOMI_CHANGE_VOICE_AFS_ONLY), the SFX volume steps
+            // (NAOMI_CHANGE_MIDI_VOL_STEPS) and the sound mode stubs
+            // (NAOMI_CHANGE_NO_SOUND_MODE_CONFIG) are NAOMI's.
+            "tests" => [
+                "../tests/0100bc_sound/8c0100bc_initEngineVol.php",
+                "../tests/0100bc_sound/8c010128_updateEngineVol.php",
+                "../tests/0100bc_sound/8c0102d8_updateEngineVoices.php",
+                "tests/0100bc_sound/8c01057a_loadAdxPartitions.php",
+                "tests/0100bc_sound/8c01065e_initSoundDriver.php",
+                "tests/0100bc_sound/8c0108c0_SndSetSoundMode.php",
+                "tests/0100bc_sound/8c010924_SndGetSoundMode.php",
+                "../tests/0100bc_sound/8c010972_SndSetAdxVol.php",
+                "tests/0100bc_sound/8c0109f4_SndSetMidiVol.php",
+                "../tests/0100bc_sound/8c010a40_SndUpdateAdxVolFade.php",
+                "../tests/0100bc_sound/8c010bae_SndStartAdxFadeOut.php",
+                "../tests/0100bc_sound/8c010c2c_unusedStartAdxFadeIn.php",
+                "../tests/0100bc_sound/8c010cd6_SndPlayAdx.php",
+                "tests/0100bc_sound/8c010e18_SndInit.php",
+                "tests/0100bc_sound/8c0215d2_loadSoundFile.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0211b8_sound.obj",
+                "../build/output_test_naomi/src/core/0100bc_sound.obj",
+            ]
+        ],
+        [
             // NAOMI_CHANGE_NO_PAD_VIB_PORT, NAOMI_CHANGE_INPUT_RAW_TASK and
             // NAOMI_CHANGE_FORTY_FIVE_IN_GAME give four of these NAOMI
             // counterparts; the motor checks are NAOMI_CHANGE_MOTOR_STATUS.

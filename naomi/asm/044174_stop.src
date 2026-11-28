@@ -28,7 +28,7 @@
           .IMPORT     _var_8c1d8cb8
           .IMPORT     _var_8c1d8cbc
           .IMPORT     _var_8c1d8cc0
-          .IMPORT     _var_8c242da4
+          .IMPORT     _var_hudState_8c22643c
           .IMPORT     _var_driveCueState_8c2264b8
           .IMPORT     _var_fadeCompleteCallback_8c22656c
           .IMPORT     _var_8c244f9c
@@ -1038,7 +1038,7 @@ LAB_8c044876:
 LP_8c044892:
           .DATA.W     H'03B4
 LP_8c044894:
-          .DATA.L     _var_8c242da4
+          .DATA.L     _var_hudState_8c22643c
 LP_8c044898:
           .DATA.L     _var_8c1d8cbc
 LP_8c04489c:
