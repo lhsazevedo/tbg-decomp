@@ -26,6 +26,10 @@ Each one says what was done and how to undo it.
    the three lines; the unit then misses by that one register.
 5. **Named the new scene-object byte `startPhase`.** NAOMI's `SceneObjectsInstall`
    stores it into `phase_0x54`, where DC stores 0. Undo: a rename.
+6. **Named `results`' NAOMI-only code for what it does:** `ResultsShowRunEndScreen`,
+   `runEndScreenTask`/`Hold`/`Exit`, `var_runEndScreen`, `init_runEndScreenPhases`
+   (flag `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN`). What the sprite shows (game over?
+   time up?) is not known; `title`'s `FUN_8c02ad5c` stays unnamed. Undo: a rename.
 
 ## Open (yours)
 
@@ -51,3 +55,4 @@ Each one says what was done and how to undo it.
 - Batch 5 (asset_queues, vm_select, file_select, bus): done, commits
   88059d57..3ffa1d5f. stop deferred.
 - Batch 6: scene_objects built from C (`NAOMI_CHANGE_SCENE_OBJECT_START_PHASE`).
+- Batch 6: results built from C (`NAOMI_CHANGE_ARCADE_RUN_END_SCREEN`, reused `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT`).

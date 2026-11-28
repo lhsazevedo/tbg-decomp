@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 59 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 19 NAOMI-only |
+| Units | 78 game objects: 60 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 18 NAOMI-only |
 
 ## Building
 
@@ -54,7 +54,7 @@ archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
 does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
-`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s and three of `scene_objects`', which have
+`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`' and `installResults`', which have
 NAOMI counterparts). Paths in `naomi/tests.php` are relative to it.
 
 An archive must carry the C's names, so a test finds the same symbols in both
@@ -135,7 +135,7 @@ estimates.
 | 8C031DB0-8C032768 | `0193c8_vm_select` | src (C, NAOMI flags) | same |
 | 8C032768-8C032A18 | `019e98_main_menu` | src (C) | same |
 | 8C032A18-8C033A6C | `01a148_option` | src (C) | same |
-| 8C033A6C-8C0345C4 | `033a6c_results` | naomi/asm (C D B) | `01d7fc_results` |
+| 8C033A6C-8C0345C4 | `01d7fc_results` | src (C, NAOMI flags) | same |
 | 8C0345C4-8C0356FC | `01e27c_practice_menu` | src (C, NAOMI flags) | same |
 | 8C0356FC-8C035DAC | `01f3c0_ending` | src (C, NAOMI flags) | same |
 | 8C035DAC-8C036DC0 | `035dac_hud` | naomi/asm (C D B) | `01fa78_hud` |
@@ -225,7 +225,7 @@ C and DSGLH.
   - the cart header (`020000_header`, all `.DATA.L`);
   - code no function start reaches, emitted as `.DATA.W`: game units
     `0211b8_sound`, `023be8_game`,
-    `027ff0_attract`, `028ce4_title`, `033a6c_results`,
+    `027ff0_attract`, `028ce4_title`,
     `0429c0_drive_msg`, `0475c4`, `021000_startup` (one halfword); library
     units `04b1ac`, `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
     `09b9a4`, `09cc00`, `09ff98`, `0a6344`, `0a75f4`, `0b5080`, `0b7238`,
@@ -308,8 +308,9 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `BusTask` | `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` | Outside the attract demo the cabinet drives the bus: `bus_input`'s `FUN_8c03bbaa` (NAOMI's own) runs instead of `BusInputUpdate`, switch 4 closes the doors and 8 requests the stop announcement (DC: the pad's A for both; the demo keeps A for the doors), and 2 plays SFX 25. The input call re-reads `var_isAttractDemo` in its else arm |
 | `BusTask` | `NAOMI_CHANGE_DEMO_BUS_CAMERA` | The demo play mode also takes the bus camera while `attract`'s `var_8c1d9094` (NAOMI's own) is 1 |
 | `SceneObjectsStartAssetRequests`, `SceneObjectsInstall` | `NAOMI_CHANGE_SCENE_OBJECT_START_PHASE` | Type-2/3 rows carry a fifth flag byte that their slot keeps (`AssetRequestSlot` grows to 0x1c, `startPhase_0x18`) and their task starts in (DC: phase 0); an empty `default:` first in `SceneObjectsInstall`'s switch (a guess) shapes the scratch registers |
+| `ResultsShowRunEndScreen`, `runEndScreenTask`, `runEndScreenHold`, `runEndScreenExit` | `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN` | New: `drive_msg` (`grading`) installs a task that draws the common sprite 0 at (160, 160) for 60 frames, fades out over 20, frees the session assets and calls `title`'s `FUN_8c02ad5c(1)`. Its phase table is D after `init_finishBonusTable`, its 8-byte state B after `var_runFailed`. NAOMI never calls `ResultsShowPassedRun` (the bootstrap left it raw) |
 | `fadeOutTask` | `NAOMI_CHANGE_FADE_OUT_HIDES_SCENE` | Ending the hold also clears `var_sceneVisible`, as `RenderDrawFrame`'s fade-out does; a dead `if (0)` in the ramp arm (a guess) shapes the registers |
-| `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn`, `ProfileFileEnter`, `AlbumEnter`, `CourseMenuReturn` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll`, `ProfileFileEnter` and `AlbumEnter` no longer free them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
+| `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn`, `ProfileFileEnter`, `AlbumEnter`, `CourseMenuReturn`, `installResults` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll`, `ProfileFileEnter` and `AlbumEnter` no longer free them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
 | `CourseMenuRequestCommonResources` | `NAOMI_CHANGE_ARCADE_COMMON_RESOURCES` | Loads `arcade_common_parts.dat`, `arcade_common.dat` and `arcade_common.pvm` (DC: `common_*`); `course_menu`'s C grows by 0x16 |
 
 ## Rev A flags in NAOMI

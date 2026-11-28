@@ -26,6 +26,7 @@
 #include "includes.h" /* STATIC */
 #include "serial_debug.h"
 #include "strings.h"
+#include "version.h"
 
 /* ====================
  * Non-initialized Globals
@@ -41,6 +42,15 @@ STATIC int var_scoreEventBonus_8c226400;
 STATIC int var_scoreTotal_8c226404;
 STATIC int var_runFailed_8c226408;
 
+#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+typedef struct {
+    int phase_0x00;
+    int timer_0x04;
+} RunEndScreenState;
+
+STATIC RunEndScreenState var_runEndScreen_8c242d6c;
+#endif
+
 /* ====================
  * Initialized Globals
  * ====================
@@ -50,6 +60,18 @@ STATIC int var_runFailed_8c226408;
 STATIC Uint16 init_finishBonusTable_8c0451a0[10] = {
     240, 320, 340, 200, 280, 300, 200, 220, 260, 0,
 };
+
+#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+STATIC void runEndScreenHold_8c0344f2(Task *task, void *state);
+STATIC void runEndScreenExit_8c0344ba(Task *task, void *state);
+
+/* By var_runEndScreen_8c242d6c.phase_0x00. */
+STATIC TaskAction init_runEndScreenPhases_8c0630f8[] = {
+    runEndScreenHold_8c0344f2,
+    runEndScreenExit_8c0344ba,
+    0,
+};
+#endif
 
 /* ====================
  * Functions
@@ -391,7 +413,9 @@ STATIC void installResults_8c01df8e(void)
     AsqInitQueues_8c011f36(8, 0, 0, 8);
     AsqResetQueues_8c011f6c();
     CourseMenuRequestSysResgrp_8c018568(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, &init_titleResourceGroup_8c044254);
+#if !NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT
     CourseMenuRequestCommonResources_8c01852c();
+#endif
     AsqRequestDat_8c011182("\\SYSTEM", "bus_mem.VMI", &var_vmuIconFileBuf_8c1ba344);
     RouteSetLatch_8c014330();
     AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
@@ -475,3 +499,40 @@ void ResultsShowFailedRun_8c01e24e(void)
     var_runFailed_8c226408 = 1;
     installResults_8c01df8e();
 }
+
+#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+STATIC void runEndScreenExit_8c0344ba(Task *task, void *state)
+{
+    if (var_isFading_8c226568 == 0) {
+        TaskUninstall_8c014b66(task);
+        ReplayMenuFreeSessionAssets_8c016182();
+        FUN_8c02ad5c(1);
+    } else {
+        SpriteDraw_8c014f54(160.0f, 160.0f, 1.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
+    }
+}
+
+STATIC void runEndScreenHold_8c0344f2(Task *task, void *state)
+{
+    if (++var_runEndScreen_8c242d6c.timer_0x04 > 60) {
+        var_runEndScreen_8c242d6c.phase_0x00 = 1;
+        RenderStartFadeOut_8c022b60(20);
+    }
+    SpriteDraw_8c014f54(160.0f, 160.0f, 1.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
+}
+
+STATIC void runEndScreenTask_8c034524(Task *task, void *state)
+{
+    init_runEndScreenPhases_8c0630f8[var_runEndScreen_8c242d6c.phase_0x00](task, state);
+}
+
+void ResultsShowRunEndScreen_8c034580(void)
+{
+    Task *task;
+    void *state;
+
+    memset(&var_runEndScreen_8c242d6c, 0, sizeof(RunEndScreenState));
+    TaskInstall_8c014ae8(var_tasks_8c1ba3c8, runEndScreenTask_8c034524, &task, &state, 0);
+    var_runEndScreen_8c242d6c.phase_0x00 = 0;
+}
+#endif

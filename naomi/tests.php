@@ -10,6 +10,27 @@ return [
     ],
     'groups' => [
         [
+            // installResults no longer requests the common resources
+            // (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT); the run-end screen is
+            // NAOMI_CHANGE_ARCADE_RUN_END_SCREEN.
+            "tests" => [
+                "../tests/01d7fc_results/8c01d7fc_drawScoreDigits.php",
+                "../tests/01d7fc_results/8c01d864_drawPrompt.php",
+                "../tests/01d7fc_results/8c01d8e0_resultsTask.php",
+                "tests/01d7fc_results/8c01df8e_installResults.php",
+                "../tests/01d7fc_results/8c01e0b4_ResultsShowPassedRun.php",
+                "../tests/01d7fc_results/8c01e24e_ResultsShowFailedRun.php",
+                "tests/01d7fc_results/8c0344ba_runEndScreenExit.php",
+                "tests/01d7fc_results/8c0344f2_runEndScreenHold.php",
+                "tests/01d7fc_results/8c034524_runEndScreenTask.php",
+                "tests/01d7fc_results/8c034580_ResultsShowRunEndScreen.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/033a6c_results.obj",
+                "../build/output_test_naomi/src/ui/01d7fc_results.obj",
+            ]
+        ],
+        [
             // The slots grow a start-phase byte (NAOMI_CHANGE_SCENE_OBJECT_START_PHASE),
             // so the tests of the three functions that index or fill them have
             // NAOMI counterparts.

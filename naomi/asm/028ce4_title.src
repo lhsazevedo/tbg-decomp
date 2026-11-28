@@ -297,7 +297,7 @@
           .EXPORT     _init_8c0620e0
           .EXPORT     _init_8c0620e8
           .EXPORT     _init_8c0620f8
-          .EXPORT     _init_8c062114
+          .EXPORT     _init_titleResourceGroup_8c044254
           .EXPORT     _init_practice01ResourceGroup_8c044274
           .EXPORT     _init_practice02ResourceGroup_8c044284
           .EXPORT     _init_8c062160
@@ -8316,7 +8316,7 @@ LP_8c02c838:
 LP_8c02c83c:
           .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c02c840:
-          .DATA.L     _init_8c062114
+          .DATA.L     _init_titleResourceGroup_8c044254
 LP_8c02c844:
           .DATA.L     _CourseMenuRequestSysResgrp_8c018568
 LP_8c02c848:
@@ -8913,7 +8913,7 @@ _init_8c0620f8:
           .DATA.L     _const_8c052554
           .DATA.L     _const_8c052568
           .DATA.L     H'00000001
-_init_8c062114:
+_init_titleResourceGroup_8c044254:
           .DATA.L     _const_8c05257c
           .DATA.L     _const_8c05258c
           .DATA.L     _const_8c052598

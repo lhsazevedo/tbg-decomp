@@ -247,4 +247,11 @@
 #define NAOMI_CHANGE_SCENE_OBJECT_START_PHASE NAOMI_DEFAULT
 #endif
 
+/* results: a run-end screen of NAOMI's own (ResultsShowRunEndScreen, for
+   grading): the common sprite 0 for 60 frames, a fade out, then title's
+   FUN_8c02ad5c(1). */
+#ifndef NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+#define NAOMI_CHANGE_ARCADE_RUN_END_SCREEN NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

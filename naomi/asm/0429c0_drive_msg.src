@@ -13,7 +13,7 @@
           .IMPORT     _FUN_8c0267d4
           .IMPORT     _FUN_8c02ad5c
           .IMPORT     _ReplayMenuUninstallDrive_8c01614c
-          .IMPORT     _FUN_8c034580
+          .IMPORT     _ResultsShowRunEndScreen_8c034580
           .IMPORT     _PracticeMenuReturn_8c01f21c
           .IMPORT     _FUN_8c044574
           .IMPORT     _FUN_8c0447d4
@@ -2738,7 +2738,7 @@ LP_8c043bd8:
 LP_8c043bdc:
           .DATA.L     _BusCameraSaveState_8c024b4c
 LP_8c043be0:
-          .DATA.L     _FUN_8c034580
+          .DATA.L     _ResultsShowRunEndScreen_8c034580
 LAB_8c043be4:
           MOV.W       LP_8c043cf6,R0
           MOV         #7,R3
@@ -3415,7 +3415,7 @@ LP_8c0440c8:
 LP_8c0440cc:
           .DATA.L     _var_shouldShowFreeRunIntro_8c1bb8c0
 LP_8c0440d0:
-          .DATA.L     _FUN_8c034580
+          .DATA.L     _ResultsShowRunEndScreen_8c034580
 LP_8c0440d4:
           .DATA.L     _PracticeMenuReturn_8c01f21c
 LP_8c0440d8:
