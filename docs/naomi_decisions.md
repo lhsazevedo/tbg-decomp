@@ -243,6 +243,8 @@ Each one says what was done and how to undo it.
 
 ## Decided (2026-11-28)
 
+- **Matching tools:** NAOMI support stays in the patched copy
+  (`~/code/tweaking/naomi_wip/matching`); `../tbg-experiments` is not changed.
 - **One object, two sources:** merge the DC pairs (`route` + `unused_load`,
   `drive_msg` + `grading`) instead of a NAOMI wrapper. NAOMI's cross-boundary
   `bsr`s make each one file there; on DC nothing contradicts it

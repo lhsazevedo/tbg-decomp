@@ -363,7 +363,7 @@ with its copy where NAOMI inserts new ones:
 
 | Flag | Function | NAOMI |
 |---|---|---|
-| `REV_A_FIX_ROUTE_LOAD_STALE_POINTERS` | `RouteSpawnLoadTask`, `UnusedLoadSpawnTask` | **Rev A**: both installs (`route`'s 8C026624 and 8C0269DC) clear `var_routeModelIndexes` and `var_viewParams` |
+| `REV_A_FIX_ROUTE_LOAD_STALE_POINTERS` | `RouteInstallLoad`, `RouteInstallUnusedLoad` | **Rev A**: both installs (`route`'s 8C026624 and 8C0269DC) clear `var_routeModelIndexes` and `var_viewParams` |
 | `REV_A_FIX_VMU_RUN_REPORT_GAME_MODE` | `SystemMenuWriteToVmu` | **Rev A**: exact at 8C02D4A0 (original: 221 bytes differ) |
 | `REV_A_CHANGE_FAR_MIRROR_NIGHT_LIGHT` | `drawMirror` | **Rev A**: `BusDrawUpdateModels` exact at 8C03EF04, 0x358 bytes (original 0x2E4) |
 | `REV_A_FIX_HUD_MARK_TIMER_INIT` | `HudSpawnTask` | **Rev A**: the extra `mov.l @(pc),r2` for `var_hudMark+8` is present (8C0364E8), rest identical bar PC displacements |
