@@ -14,7 +14,7 @@
           .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _GameSoftResetTask_8c012f44
           .IMPORT     _GameStartCourse_8c013310
-          .IMPORT     _FUN_8c02f404
+          .IMPORT     _ProfileFileEnter_8c01d1c4
           .IMPORT     _FUN_8c02f91a
           .IMPORT     _MainMenuEnter_8c01a09a
           .IMPORT     _MessageBoxDrawText_8c02af1c
@@ -101,27 +101,6 @@
           .EXPORT     _FUN_8c030ee4
           .EXPORT     _FUN_8c030f82
           .EXPORT     _FUN_8c031298
-          .EXPORT     _const_8c052e28
-          .EXPORT     _const_8c052e3c
-          .EXPORT     _const_8c052e48
-          .EXPORT     _const_8c052e54
-          .EXPORT     _const_8c052e68
-          .EXPORT     _const_8c052e74
-          .EXPORT     _const_8c052e80
-          .EXPORT     _const_8c052e94
-          .EXPORT     _const_8c052ea0
-          .EXPORT     _const_8c052eac
-          .EXPORT     _const_8c052ec0
-          .EXPORT     _const_8c052ecc
-          .EXPORT     _const_8c052ed8
-          .EXPORT     _const_8c052eec
-          .EXPORT     _const_8c052ef8
-          .EXPORT     _const_8c052f04
-          .EXPORT     _const_8c052f18
-          .EXPORT     _const_8c052f24
-          .EXPORT     _const_8c052f30
-          .EXPORT     _const_8c052f44
-          .EXPORT     _const_8c052f50
           .EXPORT     _const_8c052f5c
           .EXPORT     _const_8c052f6c
           .EXPORT     _const_8c052f78
@@ -3780,104 +3759,6 @@ LP_8c031408:
 LP_8c03140c:
           .DATA.L     _syFree
           .SECTION    C, DATA, ALIGN=4
-_const_8c052e28:
-          .DATA.L     H'666F7270
-          .DATA.L     H'705F3130
-          .DATA.L     H'73747261
-          .DATA.L     H'7461642E
-          .DATA.L     H'00000000
-_const_8c052e3c:
-          .DATA.L     H'666F7270
-          .DATA.L     H'642E3130
-          .DATA.L     H'00007461
-_const_8c052e48:
-          .DATA.L     H'666F7270
-          .DATA.L     H'702E3130
-          .DATA.L     H'00006D76
-_const_8c052e54:
-          .DATA.L     H'666F7270
-          .DATA.L     H'705F3230
-          .DATA.L     H'73747261
-          .DATA.L     H'7461642E
-          .DATA.L     H'00000000
-_const_8c052e68:
-          .DATA.L     H'666F7270
-          .DATA.L     H'642E3230
-          .DATA.L     H'00007461
-_const_8c052e74:
-          .DATA.L     H'666F7270
-          .DATA.L     H'702E3230
-          .DATA.L     H'00006D76
-_const_8c052e80:
-          .DATA.L     H'666F7270
-          .DATA.L     H'705F3330
-          .DATA.L     H'73747261
-          .DATA.L     H'7461642E
-          .DATA.L     H'00000000
-_const_8c052e94:
-          .DATA.L     H'666F7270
-          .DATA.L     H'642E3330
-          .DATA.L     H'00007461
-_const_8c052ea0:
-          .DATA.L     H'666F7270
-          .DATA.L     H'702E3330
-          .DATA.L     H'00006D76
-_const_8c052eac:
-          .DATA.L     H'666F7270
-          .DATA.L     H'705F3430
-          .DATA.L     H'73747261
-          .DATA.L     H'7461642E
-          .DATA.L     H'00000000
-_const_8c052ec0:
-          .DATA.L     H'666F7270
-          .DATA.L     H'642E3430
-          .DATA.L     H'00007461
-_const_8c052ecc:
-          .DATA.L     H'666F7270
-          .DATA.L     H'702E3430
-          .DATA.L     H'00006D76
-_const_8c052ed8:
-          .DATA.L     H'666F7270
-          .DATA.L     H'705F3530
-          .DATA.L     H'73747261
-          .DATA.L     H'7461642E
-          .DATA.L     H'00000000
-_const_8c052eec:
-          .DATA.L     H'666F7270
-          .DATA.L     H'642E3530
-          .DATA.L     H'00007461
-_const_8c052ef8:
-          .DATA.L     H'666F7270
-          .DATA.L     H'702E3530
-          .DATA.L     H'00006D76
-_const_8c052f04:
-          .DATA.L     H'666F7270
-          .DATA.L     H'705F3630
-          .DATA.L     H'73747261
-          .DATA.L     H'7461642E
-          .DATA.L     H'00000000
-_const_8c052f18:
-          .DATA.L     H'666F7270
-          .DATA.L     H'642E3630
-          .DATA.L     H'00007461
-_const_8c052f24:
-          .DATA.L     H'666F7270
-          .DATA.L     H'702E3630
-          .DATA.L     H'00006D76
-_const_8c052f30:
-          .DATA.L     H'666F7270
-          .DATA.L     H'705F3730
-          .DATA.L     H'73747261
-          .DATA.L     H'7461642E
-          .DATA.L     H'00000000
-_const_8c052f44:
-          .DATA.L     H'666F7270
-          .DATA.L     H'642E3730
-          .DATA.L     H'00007461
-_const_8c052f50:
-          .DATA.L     H'666F7270
-          .DATA.L     H'702E3730
-          .DATA.L     H'00006D76
 _const_8c052f5c:
           .DATA.L     H'75626C61
           .DATA.L     H'61705F6D
@@ -5883,7 +5764,7 @@ _init_8c0626b4:
           .DATA.L     H'42340000
           .DATA.L     H'43360000
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c02f404
+          .DATA.L     _ProfileFileEnter_8c01d1c4
           .DATA.L     H'00000000
           .DATA.L     H'00000001
           .DATA.L     H'00000001

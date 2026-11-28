@@ -124,7 +124,8 @@
 #endif
 
 /* The common menu resources (var_menuState.resourceGroupA_0x00) stay loaded:
-   ResGroupFreeAll keeps them, and the menus no longer request them. */
+   ResGroupFreeAll and ProfileFileEnter keep them, and the menus no longer
+   request them. */
 #ifndef NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT
 #define NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT NAOMI_DEFAULT
 #endif

@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 46 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 32 NAOMI-only |
+| Units | 78 game objects: 47 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 31 NAOMI-only |
 
 ## Building
 
@@ -53,8 +53,8 @@ assembled back to the ROM's bytes.
 archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
-does, so it is left out, as are `PracticeMenuReturn`'s and `bus_init`'s, which have NAOMI
-counterparts). Paths in `naomi/tests.php` are relative to it.
+does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s and `bus_init`'s,
+which have NAOMI counterparts). Paths in `naomi/tests.php` are relative to it.
 
 An archive must carry the C's names, so a test finds the same symbols in both
 objects: when a unit moves to `naomi/asm/matched/`, give its `.src` the names
@@ -126,7 +126,7 @@ estimates.
 | 8C02C8B4-8C02D3D0 | `01614c_replay_menu` | src (C, NAOMI flags) | same |
 | 8C02D3D0-8C02DD88 | `01b19c_system_menu` | src (C) | same |
 | 8C02DD88-8C02EBC0 | `01bb48_vm_game` | src (C) | same |
-| 8C02EBC0-8C02F4C8 | `02ebc0_profile_file` | naomi/asm (D B) | `01c980_profile_file` |
+| 8C02EBC0-8C02F4C8 | `01c980_profile_file` | src (C, NAOMI flags) | same |
 | 8C02F4C8-8C02FA28 | `02f4c8_album` | naomi/asm (D) | `01d290_album` |
 | 8C02FA28-8C02FAFC | `016c58_prompt` | src (C) | same |
 | 8C02FAFC-8C031410 | `02fafc_course_menu` | naomi/asm (C D B) | `016d2c_course_menu` |
@@ -192,7 +192,8 @@ at 8C1A763C, so the bootstrap's `route` B ends there, and everything after them
 up to `026fe4_globals`' own (DC `globals`' B, and `025bb4`'s one item) is
 `026fe4_globals`'. C: the bootstrap gave `cinematic`'s strings
 (8C0565B0-8C056718) to `hud`, whose own C is the 8 bytes before them, and
-`ending`'s (8C054FE4-8C056578) to `practice_menu`; B: `hud`'s starts at
+`ending`'s (8C054FE4-8C056578) to `practice_menu`, and `profile_file`'s
+(8C052E28-8C052F5C) to `course_menu`; B: `hud`'s starts at
 8C242D9C, the 8 bytes the bootstrap gave `ending` (DC `hud`'s
 `var_8c226434`/`var_8c226438`).
 
@@ -289,7 +290,7 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | `placeBus`, `BusInitStart` | `NAOMI_CHANGE_RELINE_BUS` | While `var_relineMode` is set, the bus starts at reline point `var_relinePoint` (`stop`'s `StopGetRelineArea`; 99 = the first stop) instead of the segment's stop, and its camera state is restored; mode 1 also keeps the doors shut |
 | `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_VIB_CLEAR_IN_GAME` | Calls `game`'s `FUN_8c0243a2` (resets a pattern player of NAOMI's own) where DC calls `VibClear` |
 | `SpriteGetQuadSize` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: the width and height of an entry of a quad-texture sprite sheet (byte offsets to entries of size then UVs; `0275ac` draws them), for `title` |
-| `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll` no longer frees them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
+| `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn`, `ProfileFileEnter` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll` and `ProfileFileEnter` no longer free them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
 
 ## Rev A flags in NAOMI
 

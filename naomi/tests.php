@@ -10,6 +10,22 @@ return [
     ],
     'groups' => [
         [
+            // ProfileFileEnter's test expects DC's resourceGroupA_0x00 free
+            // (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT).
+            "tests" => [
+                "../tests/01c980_profile_file/8c01c980_ProfileFileUpdateUnlocks.php",
+                "../tests/01c980_profile_file/8c01c9f2_drawUnlockGrid.php",
+                "../tests/01c980_profile_file/8c01cac8_drawPage.php",
+                "../tests/01c980_profile_file/8c01cbec_enterPage.php",
+                "../tests/01c980_profile_file/8c01ccec_menuTask.php",
+                "tests/01c980_profile_file/8c01d1c4_ProfileFileEnter.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/02ebc0_profile_file.obj",
+                "../build/output_test_naomi/src/ui/01c980_profile_file.obj",
+            ]
+        ],
+        [
             // Both DC tests read var_relineMode_8c1d8d1c's arms
             // (NAOMI_CHANGE_RELINE_BUS), so they have NAOMI counterparts.
             "tests" => [

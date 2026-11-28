@@ -21,27 +21,6 @@
           .IMPORT     _TaskReinstall_8c014b3e
           .IMPORT     __divls
           .IMPORT     __modls
-          .IMPORT     _const_8c052e28
-          .IMPORT     _const_8c052e3c
-          .IMPORT     _const_8c052e48
-          .IMPORT     _const_8c052e54
-          .IMPORT     _const_8c052e68
-          .IMPORT     _const_8c052e74
-          .IMPORT     _const_8c052e80
-          .IMPORT     _const_8c052e94
-          .IMPORT     _const_8c052ea0
-          .IMPORT     _const_8c052eac
-          .IMPORT     _const_8c052ec0
-          .IMPORT     _const_8c052ecc
-          .IMPORT     _const_8c052ed8
-          .IMPORT     _const_8c052eec
-          .IMPORT     _const_8c052ef8
-          .IMPORT     _const_8c052f04
-          .IMPORT     _const_8c052f18
-          .IMPORT     _const_8c052f24
-          .IMPORT     _const_8c052f30
-          .IMPORT     _const_8c052f44
-          .IMPORT     _const_8c052f50
           .IMPORT     _njGarbageTexture
           .IMPORT     _sdMidiPlay
           .IMPORT     _var_tex_8c157af8
@@ -50,79 +29,75 @@
           .IMPORT     _var_menuState_8c1bc7a8
           .IMPORT     _var_midiHandles_8c0fcd28
           .IMPORT     _var_peripherals_8c1ba35c
-          .EXPORT     _FUN_8c02ec32
-          .EXPORT     _FUN_8c02ed08
-          .EXPORT     _FUN_8c02ee2c
-          .EXPORT     _FUN_8c02ef2c
-          .EXPORT     _FUN_8c02f404
+          .EXPORT     _ProfileFileEnter_8c01d1c4
           .EXPORT     _ProfileFileUpdateUnlocks_8c01c980
-          .EXPORT     _init_8c0623b4
-          .EXPORT     _init_8c0623bd
-          .EXPORT     _init_8c0623c3
-          .EXPORT     _init_8c0623cb
-          .EXPORT     _init_8c0623d0
-          .EXPORT     _init_8c0623d4
-          .EXPORT     _init_8c0623d8
-          .EXPORT     _init_8c0623dc
-          .EXPORT     _init_8c0623ee
-          .EXPORT     _init_8c062413
-          .EXPORT     _init_8c062438
-          .EXPORT     _init_8c06243c
-          .EXPORT     _init_8c062440
-          .EXPORT     _init_8c062444
-          .EXPORT     _init_8c06244b
-          .EXPORT     _init_8c06244f
-          .EXPORT     _init_8c062455
-          .EXPORT     _init_8c062458
-          .EXPORT     _init_8c06245c
-          .EXPORT     _init_8c062460
-          .EXPORT     _init_8c062465
-          .EXPORT     _init_8c06246a
-          .EXPORT     _init_8c06246f
-          .EXPORT     _init_8c062473
-          .EXPORT     _init_8c062477
-          .EXPORT     _init_8c06247f
-          .EXPORT     _init_8c062487
-          .EXPORT     _init_8c06248d
-          .EXPORT     _init_8c062491
-          .EXPORT     _init_8c062496
-          .EXPORT     _init_8c06249b
-          .EXPORT     _init_8c0624a1
-          .EXPORT     _init_8c0624a6
-          .EXPORT     _init_8c0624aa
-          .EXPORT     _init_8c0624ae
-          .EXPORT     _init_8c0624b2
-          .EXPORT     _init_8c0624b5
-          .EXPORT     _init_8c0624b8
-          .EXPORT     _init_8c0624bf
-          .EXPORT     _init_8c0624c4
-          .EXPORT     _init_8c0624c9
-          .EXPORT     _init_8c0624ce
-          .EXPORT     _init_8c0624d9
-          .EXPORT     _init_8c0624dd
-          .EXPORT     _init_8c0624e1
-          .EXPORT     _init_8c0624e4
-          .EXPORT     _init_8c0624e7
-          .EXPORT     _init_8c0624ea
-          .EXPORT     _init_8c0624ed
-          .EXPORT     _init_8c0624f2
-          .EXPORT     _init_8c0624f7
-          .EXPORT     _init_8c0624fc
-          .EXPORT     _init_8c062501
-          .EXPORT     _init_8c062505
-          .EXPORT     _init_8c062509
-          .EXPORT     _init_8c062510
-          .EXPORT     _init_8c0625ec
-          .EXPORT     _init_8c0625fc
-          .EXPORT     _init_8c06260c
-          .EXPORT     _init_8c06261c
-          .EXPORT     _init_8c06262c
-          .EXPORT     _init_8c06263c
-          .EXPORT     _init_8c06264c
-          .EXPORT     _init_8c06265c
-          .EXPORT     _var_8c242c2c
+          .EXPORT     _init_profileUnlockFlags_8c044ffc
+          .EXPORT     _init_profileResgrps_8c0450d8
+          .EXPORT     _init_rowResgrps_8c045148
           .EXPORT     _var_profileUnlockedCount_8c2263a4
           .EXPORT     _var_resourceGroup_8c2263a8
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _drawUnlockGrid_8c01c9f2
+          .EXPORT     _drawPage_8c01cac8
+          .EXPORT     _enterPage_8c01cbec
+          .EXPORT     _menuTask_8c01ccec
+          .EXPORT     _init_slotFlags00_8c044ea0
+          .EXPORT     _init_slotFlags01_8c044ea9
+          .EXPORT     _init_slotFlags02_8c044eaf
+          .EXPORT     _init_slotFlags03_8c044eb7
+          .EXPORT     _init_slotFlags04_8c044ebc
+          .EXPORT     _init_slotFlags05_8c044ec0
+          .EXPORT     _init_slotFlags06_8c044ec4
+          .EXPORT     _init_slotFlags54_8c044ec8
+          .EXPORT     _init_slotFlags52_8c044eda
+          .EXPORT     _init_slotFlags53_8c044eff
+          .EXPORT     _init_slotFlags07_8c044f24
+          .EXPORT     _init_slotFlags08_8c044f28
+          .EXPORT     _init_slotFlags09_8c044f2c
+          .EXPORT     _init_slotFlags11_8c044f30
+          .EXPORT     _init_slotFlags12_8c044f37
+          .EXPORT     _init_slotFlags13_8c044f3b
+          .EXPORT     _init_slotFlags14_8c044f41
+          .EXPORT     _init_slotFlags15_8c044f44
+          .EXPORT     _init_slotFlags16_8c044f48
+          .EXPORT     _init_slotFlags10_8c044f4c
+          .EXPORT     _init_slotFlags17_8c044f51
+          .EXPORT     _init_slotFlags18_8c044f56
+          .EXPORT     _init_slotFlags19_8c044f5b
+          .EXPORT     _init_slotFlags20_8c044f5f
+          .EXPORT     _init_slotFlags21_8c044f63
+          .EXPORT     _init_slotFlags22_8c044f6b
+          .EXPORT     _init_slotFlags23_8c044f73
+          .EXPORT     _init_slotFlags24_8c044f79
+          .EXPORT     _init_slotFlags25_8c044f7d
+          .EXPORT     _init_slotFlags26_8c044f82
+          .EXPORT     _init_slotFlags30_8c044f87
+          .EXPORT     _init_slotFlags31_8c044f8d
+          .EXPORT     _init_slotFlags27_8c044f92
+          .EXPORT     _init_slotFlags28_8c044f96
+          .EXPORT     _init_slotFlags29_8c044f9a
+          .EXPORT     _init_slotFlags32_8c044f9e
+          .EXPORT     _init_slotFlags33_8c044fa1
+          .EXPORT     _init_slotFlags34_8c044fa4
+          .EXPORT     _init_slotFlags35_8c044fab
+          .EXPORT     _init_slotFlags36_8c044fb0
+          .EXPORT     _init_slotFlags43_8c044fb5
+          .EXPORT     _init_slotFlags44_8c044fba
+          .EXPORT     _init_slotFlags37_8c044fc5
+          .EXPORT     _init_slotFlags38_8c044fc9
+          .EXPORT     _init_slotFlags39_8c044fcd
+          .EXPORT     _init_slotFlags40_8c044fd0
+          .EXPORT     _init_slotFlags41_8c044fd3
+          .EXPORT     _init_slotFlags42_8c044fd6
+          .EXPORT     _init_slotFlags45_8c044fd9
+          .EXPORT     _init_slotFlags46_8c044fde
+          .EXPORT     _init_slotFlags47_8c044fe3
+          .EXPORT     _init_slotFlags48_8c044fe8
+          .EXPORT     _init_slotFlags49_8c044fed
+          .EXPORT     _init_slotFlags50_8c044ff1
+          .EXPORT     _init_slotFlags51_8c044ff5
+          .EXPORT     _var_profileUnlocked_8c2263b4
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
 _ProfileFileUpdateUnlocks_8c01c980:
           MOV.L       R14,@-R15
@@ -188,7 +163,7 @@ LAB_8c02ec18:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02ec32:
+_drawUnlockGrid_8c01c9f2:
           MOV.L       R14,@-R15
           MOVA        LP_8c02ecec,R0
           MOV.L       R13,@-R15
@@ -280,9 +255,9 @@ LP_8c02ecda:
 LP_8c02ecdc:
           .DATA.L     _var_profileUnlockedCount_8c2263a4
 LP_8c02ece0:
-          .DATA.L     _var_8c242c2c
+          .DATA.L     _var_profileUnlocked_8c2263b4
 LP_8c02ece4:
-          .DATA.L     _init_8c062510
+          .DATA.L     _init_profileUnlockFlags_8c044ffc
 LP_8c02ece8:
           .DATA.L     _EventHasProfileProgressFlag_8c02aff0
 LP_8c02ecec:
@@ -299,7 +274,7 @@ LP_8c02ed00:
           .DATA.L     H'C0000000
 LP_8c02ed04:
           .DATA.L     H'C0800000
-_FUN_8c02ed08:
+_drawPage_8c01cac8:
           MOV.L       R14,@-R15
           MOV         #64,R0
           MOV.L       LP_8c02edf8,R14
@@ -430,7 +405,7 @@ LP_8c02edf6:
 LP_8c02edf8:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c02edfc:
-          .DATA.L     _init_8c062510
+          .DATA.L     _init_profileUnlockFlags_8c044ffc
 LP_8c02ee00:
           .DATA.L     H'42C00000
 LP_8c02ee04:
@@ -453,7 +428,7 @@ LP_8c02ee24:
           .DATA.L     _var_resourceGroup_8c2263a8
 LP_8c02ee28:
           .DATA.L     H'C0800000
-_FUN_8c02ee2c:
+_enterPage_8c01cbec:
           MOV.L       R14,@-R15
           MOV         #64,R0
           MOV.L       LP_8c02eee8,R14
@@ -557,7 +532,7 @@ LP_8c02eee4:
 LP_8c02eee8:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c02eeec:
-          .DATA.L     _init_8c06265c
+          .DATA.L     _init_rowResgrps_8c045148
 LP_8c02eef0:
           .DATA.L     _var_currentSysResGroupInfo_8c225fb0
 LP_8c02eef4:
@@ -588,7 +563,7 @@ LP_8c02ef24:
           .DATA.L     _sdMidiPlay
 LP_8c02ef28:
           .DATA.L     _RenderStartFadeIn_8c022a9c
-_FUN_8c02ef2c:
+_menuTask_8c01ccec:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -864,7 +839,7 @@ LAB_8c02f118:
           BRA         LAB_8c02f2da
           NOP
 LAB_8c02f122:
-          BSR         _FUN_8c02ec32
+          BSR         _drawUnlockGrid_8c01c9f2
           NOP
           BRA         LAB_8c02f380
           NOP
@@ -1124,7 +1099,7 @@ LAB_8c02f2da:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c02ee2c
+          BRA         _enterPage_8c01cbec
           MOV.L       @R15+,R14
 LAB_8c02f2f6:
           MOV.L       @R6,R3
@@ -1168,7 +1143,7 @@ LAB_8c02f324:
           JMP         @R3
           MOV.L       @R15+,R14
 LAB_8c02f344:
-          BSR         _FUN_8c02ed08
+          BSR         _drawPage_8c01cac8
           NOP
           BRA         LAB_8c02f380
           NOP
@@ -1244,7 +1219,7 @@ LAB_8c02f3b6:
           MOV.L       @R15+,R14
           .DATA.W     H'0000
 LP_8c02f3d4:
-          .DATA.L     _var_8c242c2c
+          .DATA.L     _var_profileUnlocked_8c2263b4
 LP_8c02f3d8:
           .DATA.L     _var_profileUnlockedCount_8c2263a4
 LP_8c02f3dc:
@@ -1267,7 +1242,7 @@ LP_8c02f3fc:
           .DATA.L     H'FF000000
 LP_8c02f400:
           .DATA.L     _njSetBackColor
-_FUN_8c02f404:
+_ProfileFileEnter_8c01d1c4:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -1343,7 +1318,7 @@ LP_8c02f490:
           .DATA.W     H'0C00
           .DATA.W     H'0000
 LP_8c02f494:
-          .DATA.L     _FUN_8c02ef2c
+          .DATA.L     _menuTask_8c01ccec
 LP_8c02f498:
           .DATA.L     _TaskReinstall_8c014b3e
 LP_8c02f49c:
@@ -1357,7 +1332,7 @@ LP_8c02f4a8:
 LP_8c02f4ac:
           .DATA.L     _AsqResetQueues_8c011f6c
 LP_8c02f4b0:
-          .DATA.L     _init_8c0625ec
+          .DATA.L     _init_profileResgrps_8c0450d8
 LP_8c02f4b4:
           .DATA.L     _CourseMenuRequestSysResgrp_8c018568
 LP_8c02f4b8:
@@ -1368,34 +1343,133 @@ LP_8c02f4c0:
           .DATA.L     _AsqNop_8c011120
 LP_8c02f4c4:
           .DATA.L     _AsqProcessQueues_8c011fe0
+          .SECTION    C, DATA, ALIGN=4
+_const_8c052e28:
+          .DATA.L     H'666F7270
+          .DATA.L     H'705F3130
+          .DATA.L     H'73747261
+          .DATA.L     H'7461642E
+          .DATA.L     H'00000000
+_const_8c052e3c:
+          .DATA.L     H'666F7270
+          .DATA.L     H'642E3130
+          .DATA.L     H'00007461
+_const_8c052e48:
+          .DATA.L     H'666F7270
+          .DATA.L     H'702E3130
+          .DATA.L     H'00006D76
+_const_8c052e54:
+          .DATA.L     H'666F7270
+          .DATA.L     H'705F3230
+          .DATA.L     H'73747261
+          .DATA.L     H'7461642E
+          .DATA.L     H'00000000
+_const_8c052e68:
+          .DATA.L     H'666F7270
+          .DATA.L     H'642E3230
+          .DATA.L     H'00007461
+_const_8c052e74:
+          .DATA.L     H'666F7270
+          .DATA.L     H'702E3230
+          .DATA.L     H'00006D76
+_const_8c052e80:
+          .DATA.L     H'666F7270
+          .DATA.L     H'705F3330
+          .DATA.L     H'73747261
+          .DATA.L     H'7461642E
+          .DATA.L     H'00000000
+_const_8c052e94:
+          .DATA.L     H'666F7270
+          .DATA.L     H'642E3330
+          .DATA.L     H'00007461
+_const_8c052ea0:
+          .DATA.L     H'666F7270
+          .DATA.L     H'702E3330
+          .DATA.L     H'00006D76
+_const_8c052eac:
+          .DATA.L     H'666F7270
+          .DATA.L     H'705F3430
+          .DATA.L     H'73747261
+          .DATA.L     H'7461642E
+          .DATA.L     H'00000000
+_const_8c052ec0:
+          .DATA.L     H'666F7270
+          .DATA.L     H'642E3430
+          .DATA.L     H'00007461
+_const_8c052ecc:
+          .DATA.L     H'666F7270
+          .DATA.L     H'702E3430
+          .DATA.L     H'00006D76
+_const_8c052ed8:
+          .DATA.L     H'666F7270
+          .DATA.L     H'705F3530
+          .DATA.L     H'73747261
+          .DATA.L     H'7461642E
+          .DATA.L     H'00000000
+_const_8c052eec:
+          .DATA.L     H'666F7270
+          .DATA.L     H'642E3530
+          .DATA.L     H'00007461
+_const_8c052ef8:
+          .DATA.L     H'666F7270
+          .DATA.L     H'702E3530
+          .DATA.L     H'00006D76
+_const_8c052f04:
+          .DATA.L     H'666F7270
+          .DATA.L     H'705F3630
+          .DATA.L     H'73747261
+          .DATA.L     H'7461642E
+          .DATA.L     H'00000000
+_const_8c052f18:
+          .DATA.L     H'666F7270
+          .DATA.L     H'642E3630
+          .DATA.L     H'00007461
+_const_8c052f24:
+          .DATA.L     H'666F7270
+          .DATA.L     H'702E3630
+          .DATA.L     H'00006D76
+_const_8c052f30:
+          .DATA.L     H'666F7270
+          .DATA.L     H'705F3730
+          .DATA.L     H'73747261
+          .DATA.L     H'7461642E
+          .DATA.L     H'00000000
+_const_8c052f44:
+          .DATA.L     H'666F7270
+          .DATA.L     H'642E3730
+          .DATA.L     H'00007461
+_const_8c052f50:
+          .DATA.L     H'666F7270
+          .DATA.L     H'702E3730
+          .DATA.L     H'00006D76
           .SECTION    D, DATA, ALIGN=4
-_init_8c0623b4:
+_init_slotFlags00_8c044ea0:
           .DATA.L     H'347C3332
           .DATA.L     H'3B7E357D
           .DATA.B     H'FF
-_init_8c0623bd:
+_init_slotFlags01_8c044ea9:
           .DATA.B     H'32,H'33,H'34
           .DATA.B     H'35,H'3B,H'FF
-_init_8c0623c3:
+_init_slotFlags02_8c044eaf:
           .DATA.B     H'36
           .DATA.L     H'3B3A3837
           .DATA.B     H'8E,H'8F,H'FF
-_init_8c0623cb:
+_init_slotFlags03_8c044eb7:
           .DATA.B     H'39
           .DATA.L     H'FF383736
-_init_8c0623d0:
+_init_slotFlags04_8c044ebc:
           .DATA.L     H'FF3E3D3C
-_init_8c0623d4:
+_init_slotFlags05_8c044ec0:
           .DATA.L     H'FF3E3D3C
-_init_8c0623d8:
+_init_slotFlags06_8c044ec4:
           .DATA.L     H'FF3E3D3C
-_init_8c0623dc:
+_init_slotFlags54_8c044ec8:
           .DATA.L     H'825B713F
           .DATA.L     H'84455C83
           .DATA.L     H'28819180
           .DATA.L     H'5E11108D
           .DATA.B     H'27,H'FF
-_init_8c0623ee:
+_init_slotFlags52_8c044eda:
           .DATA.B     H'40,H'41
           .DATA.L     H'42128573
           .DATA.L     H'1E13744D
@@ -1406,7 +1480,7 @@ _init_8c0623ee:
           .DATA.L     H'11101F15
           .DATA.L     H'8F925E61
           .DATA.B     H'2B,H'27,H'FF
-_init_8c062413:
+_init_slotFlags53_8c044eff:
           .DATA.B     H'40
           .DATA.L     H'12857341
           .DATA.L     H'13744D42
@@ -1417,196 +1491,196 @@ _init_8c062413:
           .DATA.L     H'101F1587
           .DATA.L     H'925E6111
           .DATA.L     H'FF272B8F
-_init_8c062438:
+_init_slotFlags07_8c044f24:
           .DATA.L     H'FF484746
-_init_8c06243c:
+_init_slotFlags08_8c044f28:
           .DATA.L     H'FF484746
-_init_8c062440:
+_init_slotFlags09_8c044f2c:
           .DATA.L     H'FF484746
-_init_8c062444:
+_init_slotFlags11_8c044f30:
           .DATA.L     H'53525150
           .DATA.B     H'54,H'55,H'FF
-_init_8c06244b:
+_init_slotFlags12_8c044f37:
           .DATA.B     H'50
           .DATA.B     H'53,H'55,H'FF
-_init_8c06244f:
+_init_slotFlags13_8c044f3b:
           .DATA.B     H'51
           .DATA.L     H'5554565B
           .DATA.B     H'FF
-_init_8c062455:
+_init_slotFlags14_8c044f41:
           .DATA.B     H'52,H'55,H'FF
-_init_8c062458:
+_init_slotFlags15_8c044f44:
           .DATA.L     H'FF5A5758
-_init_8c06245c:
+_init_slotFlags16_8c044f48:
           .DATA.L     H'FF5A5758
-_init_8c062460:
+_init_slotFlags10_8c044f4c:
           .DATA.L     H'4C4B4A49
           .DATA.B     H'FF
-_init_8c062465:
+_init_slotFlags17_8c044f51:
           .DATA.B     H'00,H'01,H'02
           .DATA.B     H'03,H'FF
-_init_8c06246a:
+_init_slotFlags18_8c044f56:
           .DATA.B     H'00,H'01
           .DATA.B     H'02,H'03,H'FF
-_init_8c06246f:
+_init_slotFlags19_8c044f5b:
           .DATA.B     H'04
           .DATA.B     H'05,H'06,H'FF
-_init_8c062473:
+_init_slotFlags20_8c044f5f:
           .DATA.B     H'04
           .DATA.B     H'05,H'06,H'FF
-_init_8c062477:
+_init_slotFlags21_8c044f63:
           .DATA.B     H'07
           .DATA.L     H'0A090D08
           .DATA.B     H'0F,H'24,H'FF
-_init_8c06247f:
+_init_slotFlags22_8c044f6b:
           .DATA.B     H'07
           .DATA.L     H'0A090D08
           .DATA.B     H'0F,H'24,H'FF
-_init_8c062487:
+_init_slotFlags23_8c044f73:
           .DATA.B     H'0B
           .DATA.L     H'240E0D0C
           .DATA.B     H'FF
-_init_8c06248d:
+_init_slotFlags24_8c044f79:
           .DATA.B     H'0B,H'0C,H'0D
           .DATA.B     H'FF
-_init_8c062491:
+_init_slotFlags25_8c044f7d:
           .DATA.B     H'16,H'17,H'18
           .DATA.B     H'19,H'FF
-_init_8c062496:
+_init_slotFlags26_8c044f82:
           .DATA.B     H'16,H'17
           .DATA.B     H'18,H'19,H'FF
-_init_8c06249b:
+_init_slotFlags30_8c044f87:
           .DATA.B     H'1C
           .DATA.L     H'27261D25
           .DATA.B     H'FF
-_init_8c0624a1:
+_init_slotFlags31_8c044f8d:
           .DATA.B     H'1C,H'25,H'1D
           .DATA.B     H'26,H'FF
-_init_8c0624a6:
+_init_slotFlags27_8c044f92:
           .DATA.B     H'1A,H'22
           .DATA.B     H'1B,H'FF
-_init_8c0624aa:
+_init_slotFlags28_8c044f96:
           .DATA.B     H'1A,H'22
           .DATA.B     H'1B,H'FF
-_init_8c0624ae:
+_init_slotFlags29_8c044f9a:
           .DATA.B     H'1A,H'22
           .DATA.B     H'1B,H'FF
-_init_8c0624b2:
+_init_slotFlags32_8c044f9e:
           .DATA.B     H'2C,H'22
           .DATA.B     H'FF
-_init_8c0624b5:
+_init_slotFlags33_8c044fa1:
           .DATA.B     H'2C,H'22,H'FF
-_init_8c0624b8:
+_init_slotFlags34_8c044fa4:
           .DATA.L     H'668E6564
           .DATA.B     H'68,H'8F,H'FF
-_init_8c0624bf:
+_init_slotFlags35_8c044fab:
           .DATA.B     H'64
           .DATA.L     H'FF686665
-_init_8c0624c4:
+_init_slotFlags36_8c044fb0:
           .DATA.L     H'68666564
           .DATA.B     H'FF
-_init_8c0624c9:
+_init_slotFlags43_8c044fb5:
           .DATA.B     H'6E,H'6F,H'67
           .DATA.B     H'70,H'FF
-_init_8c0624ce:
+_init_slotFlags44_8c044fba:
           .DATA.B     H'6E,H'7F
           .DATA.L     H'806F8C83
           .DATA.L     H'70678D81
           .DATA.B     H'FF
-_init_8c0624d9:
+_init_slotFlags37_8c044fc5:
           .DATA.B     H'69,H'6A,H'6B
           .DATA.B     H'FF
-_init_8c0624dd:
+_init_slotFlags38_8c044fc9:
           .DATA.B     H'69,H'6A,H'6B
           .DATA.B     H'FF
-_init_8c0624e1:
+_init_slotFlags39_8c044fcd:
           .DATA.B     H'6C,H'6D,H'FF
-_init_8c0624e4:
+_init_slotFlags40_8c044fd0:
           .DATA.B     H'6C,H'6D,H'FF
-_init_8c0624e7:
+_init_slotFlags41_8c044fd3:
           .DATA.B     H'6C
           .DATA.B     H'6D,H'FF
-_init_8c0624ea:
+_init_slotFlags42_8c044fd6:
           .DATA.B     H'6C,H'6D
           .DATA.B     H'FF
-_init_8c0624ed:
+_init_slotFlags45_8c044fd9:
           .DATA.B     H'75,H'76,H'77
           .DATA.B     H'78,H'FF
-_init_8c0624f2:
+_init_slotFlags46_8c044fde:
           .DATA.B     H'75,H'76
           .DATA.B     H'77,H'78,H'FF
-_init_8c0624f7:
+_init_slotFlags47_8c044fe3:
           .DATA.B     H'75
           .DATA.L     H'FF787776
-_init_8c0624fc:
+_init_slotFlags48_8c044fe8:
           .DATA.L     H'78777675
           .DATA.B     H'FF
-_init_8c062501:
+_init_slotFlags49_8c044fed:
           .DATA.B     H'79,H'7A,H'7B
           .DATA.B     H'FF
-_init_8c062505:
+_init_slotFlags50_8c044ff1:
           .DATA.B     H'79,H'7A,H'7B
           .DATA.B     H'FF
-_init_8c062509:
+_init_slotFlags51_8c044ff5:
           .DATA.B     H'88,H'89,H'8A
           .DATA.L     H'0000FF8B
-_init_8c062510:
-          .DATA.L     _init_8c0623b4
-          .DATA.L     _init_8c0623bd
-          .DATA.L     _init_8c0623c3
-          .DATA.L     _init_8c0623cb
-          .DATA.L     _init_8c0623d0
-          .DATA.L     _init_8c0623d4
-          .DATA.L     _init_8c0623d8
-          .DATA.L     _init_8c062438
-          .DATA.L     _init_8c06243c
-          .DATA.L     _init_8c062440
-          .DATA.L     _init_8c062460
-          .DATA.L     _init_8c062444
-          .DATA.L     _init_8c06244b
-          .DATA.L     _init_8c06244f
-          .DATA.L     _init_8c062455
-          .DATA.L     _init_8c062458
-          .DATA.L     _init_8c06245c
-          .DATA.L     _init_8c062465
-          .DATA.L     _init_8c06246a
-          .DATA.L     _init_8c06246f
-          .DATA.L     _init_8c062473
-          .DATA.L     _init_8c062477
-          .DATA.L     _init_8c06247f
-          .DATA.L     _init_8c062487
-          .DATA.L     _init_8c06248d
-          .DATA.L     _init_8c062491
-          .DATA.L     _init_8c062496
-          .DATA.L     _init_8c0624a6
-          .DATA.L     _init_8c0624aa
-          .DATA.L     _init_8c0624ae
-          .DATA.L     _init_8c06249b
-          .DATA.L     _init_8c0624a1
-          .DATA.L     _init_8c0624b2
-          .DATA.L     _init_8c0624b5
-          .DATA.L     _init_8c0624b8
-          .DATA.L     _init_8c0624bf
-          .DATA.L     _init_8c0624c4
-          .DATA.L     _init_8c0624d9
-          .DATA.L     _init_8c0624dd
-          .DATA.L     _init_8c0624e1
-          .DATA.L     _init_8c0624e4
-          .DATA.L     _init_8c0624e7
-          .DATA.L     _init_8c0624ea
-          .DATA.L     _init_8c0624c9
-          .DATA.L     _init_8c0624ce
-          .DATA.L     _init_8c0624ed
-          .DATA.L     _init_8c0624f2
-          .DATA.L     _init_8c0624f7
-          .DATA.L     _init_8c0624fc
-          .DATA.L     _init_8c062501
-          .DATA.L     _init_8c062505
-          .DATA.L     _init_8c062509
-          .DATA.L     _init_8c0623ee
-          .DATA.L     _init_8c062413
-          .DATA.L     _init_8c0623dc
-_init_8c0625ec:
+_init_profileUnlockFlags_8c044ffc:
+          .DATA.L     _init_slotFlags00_8c044ea0
+          .DATA.L     _init_slotFlags01_8c044ea9
+          .DATA.L     _init_slotFlags02_8c044eaf
+          .DATA.L     _init_slotFlags03_8c044eb7
+          .DATA.L     _init_slotFlags04_8c044ebc
+          .DATA.L     _init_slotFlags05_8c044ec0
+          .DATA.L     _init_slotFlags06_8c044ec4
+          .DATA.L     _init_slotFlags07_8c044f24
+          .DATA.L     _init_slotFlags08_8c044f28
+          .DATA.L     _init_slotFlags09_8c044f2c
+          .DATA.L     _init_slotFlags10_8c044f4c
+          .DATA.L     _init_slotFlags11_8c044f30
+          .DATA.L     _init_slotFlags12_8c044f37
+          .DATA.L     _init_slotFlags13_8c044f3b
+          .DATA.L     _init_slotFlags14_8c044f41
+          .DATA.L     _init_slotFlags15_8c044f44
+          .DATA.L     _init_slotFlags16_8c044f48
+          .DATA.L     _init_slotFlags17_8c044f51
+          .DATA.L     _init_slotFlags18_8c044f56
+          .DATA.L     _init_slotFlags19_8c044f5b
+          .DATA.L     _init_slotFlags20_8c044f5f
+          .DATA.L     _init_slotFlags21_8c044f63
+          .DATA.L     _init_slotFlags22_8c044f6b
+          .DATA.L     _init_slotFlags23_8c044f73
+          .DATA.L     _init_slotFlags24_8c044f79
+          .DATA.L     _init_slotFlags25_8c044f7d
+          .DATA.L     _init_slotFlags26_8c044f82
+          .DATA.L     _init_slotFlags27_8c044f92
+          .DATA.L     _init_slotFlags28_8c044f96
+          .DATA.L     _init_slotFlags29_8c044f9a
+          .DATA.L     _init_slotFlags30_8c044f87
+          .DATA.L     _init_slotFlags31_8c044f8d
+          .DATA.L     _init_slotFlags32_8c044f9e
+          .DATA.L     _init_slotFlags33_8c044fa1
+          .DATA.L     _init_slotFlags34_8c044fa4
+          .DATA.L     _init_slotFlags35_8c044fab
+          .DATA.L     _init_slotFlags36_8c044fb0
+          .DATA.L     _init_slotFlags37_8c044fc5
+          .DATA.L     _init_slotFlags38_8c044fc9
+          .DATA.L     _init_slotFlags39_8c044fcd
+          .DATA.L     _init_slotFlags40_8c044fd0
+          .DATA.L     _init_slotFlags41_8c044fd3
+          .DATA.L     _init_slotFlags42_8c044fd6
+          .DATA.L     _init_slotFlags43_8c044fb5
+          .DATA.L     _init_slotFlags44_8c044fba
+          .DATA.L     _init_slotFlags45_8c044fd9
+          .DATA.L     _init_slotFlags46_8c044fde
+          .DATA.L     _init_slotFlags47_8c044fe3
+          .DATA.L     _init_slotFlags48_8c044fe8
+          .DATA.L     _init_slotFlags49_8c044fed
+          .DATA.L     _init_slotFlags50_8c044ff1
+          .DATA.L     _init_slotFlags51_8c044ff5
+          .DATA.L     _init_slotFlags52_8c044eda
+          .DATA.L     _init_slotFlags53_8c044eff
+          .DATA.L     _init_slotFlags54_8c044ec8
+_init_profileResgrps_8c0450d8:
           .DATA.L     _const_8c052e28
           .DATA.L     _const_8c052e3c
           .DATA.L     _const_8c052e48
@@ -1641,7 +1715,7 @@ _init_8c06264c:
           .DATA.L     _const_8c052f44
           .DATA.L     _const_8c052f50
           .DATA.L     H'00000004
-_init_8c06265c:
+_init_rowResgrps_8c045148:
           .DATA.L     _init_8c0625fc
           .DATA.L     _init_8c06260c
           .DATA.L     _init_8c06261c
@@ -1653,6 +1727,6 @@ _var_profileUnlockedCount_8c2263a4:
           .RES.B      4
 _var_resourceGroup_8c2263a8:
           .RES.B      12
-_var_8c242c2c:
+_var_profileUnlocked_8c2263b4:
           .RES.B      56
           .END

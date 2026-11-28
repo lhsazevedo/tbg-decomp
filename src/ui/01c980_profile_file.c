@@ -16,6 +16,7 @@
 #include "0129cc_game.h"
 #include "016c58_prompt.h"
 #include "01614c_replay_menu.h"
+#include "version.h"
 
 /* ====================
  * Compiler Definitions
@@ -767,7 +768,9 @@ void ProfileFileEnter_8c01d1c4(Task *task)
 
     ProfileFileUpdateUnlocks_8c01c980();
 
+#if !NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT
     CourseMenuFreeResourceGroup_8c0185c4(&var_menuState_8c1bc7a8.resourceGroupA_0x00);
+#endif
     njGarbageTexture(var_tex_8c157af8, 0xc00);
     AsqInitQueues_8c011f36(8, 0, 0, 8);
     AsqResetQueues_8c011f6c();

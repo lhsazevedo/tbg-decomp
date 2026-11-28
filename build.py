@@ -134,7 +134,7 @@ NAOMI_UNITS = [
     "ui/01614c_replay_menu",
     "ui/01b19c_system_menu",
     "ui/01bb48_vm_game",
-    "naomi/02ebc0_profile_file",
+    "ui/01c980_profile_file",
     "naomi/02f4c8_album",
     "ui/016c58_prompt",
     "naomi/02fafc_course_menu",
