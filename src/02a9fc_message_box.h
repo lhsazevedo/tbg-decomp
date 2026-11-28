@@ -3,6 +3,7 @@
 #define _02A9FC_MESSAGE_BOX_H
 
 #include <shinobi.h>
+#include "version.h"
 
 /* Index into var_routeEvents_8c22851c. */
 extern int var_selectedEventEntry_8c228478;
@@ -16,5 +17,10 @@ void MessageBoxOpenTextbox_8c02ae3e(int x, int y, float priority, int width, int
 int MessageBoxSetText_8c02aefc(char *text);
 int MessageBoxDrawText_8c02af1c(int limit);
 void MessageBoxFreeTextboxes_8c02af32(void);
+#if NAOMI_CHANGE_SCROLLING_MESSAGE_BOX
+int MessageBoxScrollWrapped_8c042554(void);
+void MessageBoxScrollStart_8c04255a(int width, int dir);
+void MessageBoxScroll_8c042592(int dir, int dx, int dy, int width);
+#endif
 
 #endif // _02A9FC_MESSAGE_BOX_H

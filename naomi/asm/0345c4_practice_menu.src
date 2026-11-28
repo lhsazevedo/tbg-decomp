@@ -43,7 +43,7 @@
           .IMPORT     _var_8c174358
           .IMPORT     _var_8c1d6adc
           .IMPORT     _var_8c1d6be4
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d8168
           .IMPORT     _var_8c1d816c
           .IMPORT     _var_8c1d8170
@@ -51,7 +51,7 @@
           .IMPORT     _var_8c1d90c0
           .IMPORT     _var_8c242c64
           .IMPORT     _var_8c242c68
-          .IMPORT     _var_8c242c6c
+          .IMPORT     _var_menuTextboxCharLimit_8c225fb8
           .IMPORT     _var_8c244f94
           .IMPORT     _var_award_8c1bb8f8
           .IMPORT     _var_gameMode_8c1bb8fc
@@ -1730,7 +1730,7 @@ LP_8c03516c:
 LP_8c035170:
           .DATA.L     _const_8c054fb8
 LP_8c035174:
-          .DATA.L     _var_8c242c6c
+          .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LAB_8c035178:
           MOV.L       LP_8c035274,R2
           MOV         R14,R4
@@ -1879,7 +1879,7 @@ LP_8c03527c:
 LP_8c035280:
           .DATA.L     _const_8c054fb4
 LP_8c035284:
-          .DATA.L     _var_8c242c6c
+          .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c035288:
           .DATA.L     _var_8c242d74
 LP_8c03528c:
@@ -2118,7 +2118,7 @@ LP_8c035438:
 LP_8c03543c:
           .DATA.L     H'C0000000
 LP_8c035440:
-          .DATA.L     _var_8c242c6c
+          .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c035444:
           .DATA.L     _MessageBoxDrawText_8c02af1c
 LP_8c035448:
@@ -2441,7 +2441,7 @@ LP_8c0356a8:
 LP_8c0356ac:
           .DATA.L     _FUN_8c024f20
 LP_8c0356b0:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0356b4:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0356b8:

@@ -25,7 +25,7 @@
           .IMPORT     _sdMidiPlay
           .IMPORT     _syFree
           .IMPORT     _var_8c1d6be4
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_gBupInfo_8c1bc4ac
           .IMPORT     _var_isFading_8c226568
           .IMPORT     _var_menuState_8c1bc7a8
@@ -335,7 +335,7 @@ LP_8c031f90:
 LP_8c031f94:
           .DATA.L     _FUN_8c031db0
 LP_8c031f98:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c031f9c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c031fa0:

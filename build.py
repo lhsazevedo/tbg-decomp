@@ -172,7 +172,7 @@ NAOMI_UNITS = [
     "0289ac_pedestrians",
     "029868_route_arrows",
     "naomi/0410b8_scene_objects",
-    "naomi/041ff4_message_box",
+    "02a9fc_message_box",
     "02af78_event",
     "naomi/0429c0_drive_msg",
     "naomi/044174_stop",

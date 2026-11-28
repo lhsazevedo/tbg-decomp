@@ -29,7 +29,7 @@
           .IMPORT     _syMalloc
           .IMPORT     _var_8c1d6bb4
           .IMPORT     _var_8c1d6be4
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c242c64
           .IMPORT     _var_backupFileHeader_8c1ba2e4
           .IMPORT     _var_backupFileImageBuf_8c1ba348
@@ -391,7 +391,7 @@ LP_8c031652:
 LP_8c031654:
           .DATA.L     _FUN_8c031410
 LP_8c031658:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c03165c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c031660:

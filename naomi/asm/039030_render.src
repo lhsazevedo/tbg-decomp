@@ -19,7 +19,7 @@
           .IMPORT     _njSetCamera
           .IMPORT     _njSetScreen
           .IMPORT     _njSetTexture
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d8200
           .IMPORT     _var_8c1d84b4
           .IMPORT     _var_8c1d8c94
@@ -49,8 +49,8 @@
           .EXPORT     _init_8c0636a0
           .EXPORT     _init_8c0636b4
           .EXPORT     _var_8c242edc
-          .EXPORT     _var_8c242ee0
-          .EXPORT     _var_8c242ee4
+          .EXPORT     _var_sceneVisible_8c226560
+          .EXPORT     _var_fadeRequest_8c226564
           .EXPORT     _var_8c242eec
           .EXPORT     _var_8c242ef0
           .EXPORT     _var_8c242efc
@@ -345,7 +345,7 @@ LP_8c03922c:
 LP_8c039230:
           .DATA.L     _FUN_8c07852e
 LP_8c039234:
-          .DATA.L     _var_8c242ee0
+          .DATA.L     _var_sceneVisible_8c226560
 LP_8c039238:
           .DATA.L     _SpriteDraw_8c014f54
 LP_8c03923c:
@@ -679,7 +679,7 @@ LAB_8c039494:
           RTS
           MOV.L       R4,@R3
 LP_8c0394ac:
-          .DATA.L     _var_8c242ee4
+          .DATA.L     _var_fadeRequest_8c226564
 LP_8c0394b0:
           .DATA.L     H'04400000
 LP_8c0394b4:
@@ -687,7 +687,7 @@ LP_8c0394b4:
 LP_8c0394b8:
           .DATA.L     H'00044000
 LP_8c0394bc:
-          .DATA.L     _var_8c242ee0
+          .DATA.L     _var_sceneVisible_8c226560
 LP_8c0394c0:
           .DATA.L     H'00FF0000
 LP_8c0394c4:
@@ -794,7 +794,7 @@ LP_8c03957c:
 LP_8c039580:
           .DATA.L     _var_8c242eec
 LP_8c039584:
-          .DATA.L     _var_8c242ee0
+          .DATA.L     _var_sceneVisible_8c226560
 LP_8c039588:
           .DATA.L     _njControl3D
 LP_8c03958c:
@@ -818,7 +818,7 @@ LP_8c0395ac:
 LP_8c0395b0:
           .DATA.L     _var_8c244700
 LP_8c0395b4:
-          .DATA.L     _var_8c242ee4
+          .DATA.L     _var_fadeRequest_8c226564
 LP_8c0395b8:
           .DATA.L     H'04400000
 LP_8c0395bc:
@@ -1063,7 +1063,7 @@ LP_8c039778:
 LP_8c03977c:
           .DATA.L     _var_isFading_8c226568
 LP_8c039780:
-          .DATA.L     _var_8c242ee0
+          .DATA.L     _var_sceneVisible_8c226560
 LP_8c039784:
           .DATA.L     H'00FF0000
 LP_8c039788:
@@ -1071,7 +1071,7 @@ LP_8c039788:
 LP_8c03978c:
           .DATA.L     _njDrawPolygon
 LP_8c039790:
-          .DATA.L     _var_8c242ee4
+          .DATA.L     _var_fadeRequest_8c226564
 LP_8c039794:
           .DATA.L     H'FF000000
 LP_8c039798:
@@ -1083,7 +1083,7 @@ LP_8c0397a0:
 LP_8c0397a4:
           .DATA.L     _FUN_8c039628
 LP_8c0397a8:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0397ac:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0397b0:
@@ -1237,9 +1237,9 @@ _var_drawCamera_8c226558:
           .RES.B      4
 _var_8c242edc:
           .RES.B      4
-_var_8c242ee0:
+_var_sceneVisible_8c226560:
           .RES.B      4
-_var_8c242ee4:
+_var_fadeRequest_8c226564:
           .RES.B      4
 _var_isFading_8c226568:
           .RES.B      4

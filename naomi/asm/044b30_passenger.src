@@ -37,11 +37,11 @@
           .IMPORT     _var_8c1d8cac
           .IMPORT     _var_8c1d8d1c
           .IMPORT     _var_8c242edc
-          .IMPORT     _var_8c242ee0
-          .IMPORT     _var_8c242ee4
+          .IMPORT     _var_sceneVisible_8c226560
+          .IMPORT     _var_fadeRequest_8c226564
           .IMPORT     _var_8c24471c
           .IMPORT     _var_8c244724
-          .IMPORT     _var_8c244e3c
+          .IMPORT     _var_messageBoxActive_8c22847c
           .IMPORT     _var_8c2450f0
           .IMPORT     _var_8c2452d0
           .IMPORT     _var_busSimpleLightDir_8c227db8
@@ -934,13 +934,13 @@ LP_8c04514c:
 LP_8c045150:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c045154:
-          .DATA.L     _var_8c242ee4
+          .DATA.L     _var_fadeRequest_8c226564
 LP_8c045158:
-          .DATA.L     _var_8c242ee0
+          .DATA.L     _var_sceneVisible_8c226560
 LP_8c04515c:
           .DATA.L     _MessageBoxStart_8c02ad8c
 LP_8c045160:
-          .DATA.L     _var_8c244e3c
+          .DATA.L     _var_messageBoxActive_8c22847c
 LP_8c045164:
           .DATA.L     _RouteGetLatch_8c01432a
 LP_8c045168:

@@ -1,6 +1,6 @@
 ; 02c87c_resgrp_free: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _CourseMenuFreeResourceGroup_8c0185c4
-          .IMPORT     _FUN_8c04252a
+          .IMPORT     _MessageBoxFreeTextboxes_8c02af32
           .IMPORT     _var_8c1d90b4
           .IMPORT     _var_8c242c64
           .IMPORT     _var_resourceGroup_8c2263a8
@@ -32,7 +32,7 @@ LP_8c02c8a4:
 LP_8c02c8a8:
           .DATA.L     _var_resourceGroup_8c2263a8
 LP_8c02c8ac:
-          .DATA.L     _FUN_8c04252a
+          .DATA.L     _MessageBoxFreeTextboxes_8c02af32
 LP_8c02c8b0:
           .DATA.L     _var_8c242c64
           .END

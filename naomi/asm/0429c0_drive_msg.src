@@ -46,7 +46,7 @@
           .IMPORT     _var_8c1a7578
           .IMPORT     _var_8c1d6b08
           .IMPORT     _var_8c1d6bcc
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d7cc0
           .IMPORT     _var_8c1d8144
           .IMPORT     _var_8c1d8168
@@ -64,9 +64,9 @@
           .IMPORT     _var_8c242db8
           .IMPORT     _var_8c242de0
           .IMPORT     _var_8c242e40
-          .IMPORT     _var_8c242ee4
+          .IMPORT     _var_fadeRequest_8c226564
           .IMPORT     _var_8c242eec
-          .IMPORT     _var_8c244e3c
+          .IMPORT     _var_messageBoxActive_8c22847c
           .IMPORT     _var_8c2450e8
           .IMPORT     _var_8c2450ec
           .IMPORT     _var_busState_8c1bb9d0
@@ -2581,7 +2581,7 @@ LP_8c043ac0:
 LP_8c043ac4:
           .DATA.L     _var_8c24506c
 LP_8c043ac8:
-          .DATA.L     _var_8c244e3c
+          .DATA.L     _var_messageBoxActive_8c22847c
 LAB_8c043acc:
           MOV.L       LP_8c043bac,R2
           MOV.L       @R2,R3
@@ -2722,7 +2722,7 @@ LP_8c043bb8:
 LP_8c043bbc:
           .DATA.L     _var_8c244fe0
 LP_8c043bc0:
-          .DATA.L     _var_8c244e3c
+          .DATA.L     _var_messageBoxActive_8c22847c
 LP_8c043bc4:
           .DATA.L     _FUN_8c043e88
 LP_8c043bc8:
@@ -2732,7 +2732,7 @@ LP_8c043bcc:
 LP_8c043bd0:
           .DATA.L     _pdVibMxStop
 LP_8c043bd4:
-          .DATA.L     _var_8c242ee4
+          .DATA.L     _var_fadeRequest_8c226564
 LP_8c043bd8:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c043bdc:
@@ -2899,7 +2899,7 @@ LP_8c043d00:
 LP_8c043d04:
           .DATA.L     _pdVibMxStop
 LP_8c043d08:
-          .DATA.L     _var_8c242ee4
+          .DATA.L     _var_fadeRequest_8c226564
 LP_8c043d0c:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c043d10:
@@ -3387,7 +3387,7 @@ LP_8c044090:
 LP_8c044094:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c044098:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c04409c:
           .DATA.L     _FUN_8c044574
 LP_8c0440a0:
@@ -3494,7 +3494,7 @@ LP_8c044164:
 LP_8c044168:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c04416c:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c044170:
           .DATA.L     _FUN_8c02507c
           .SECTION    D, DATA, ALIGN=4

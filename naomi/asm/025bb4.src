@@ -9,8 +9,8 @@
           .IMPORT     _CourseMenuFreeResourceGroup_8c0185c4
           .IMPORT     _EventPickForSegment_8c02b170
           .IMPORT     _FUN_8c02250e
-          .IMPORT     _FUN_8c022b7c
-          .IMPORT     _FUN_8c022fa2
+          .IMPORT     _AsqRequestPvm_8c011ac0
+          .IMPORT     _AsqReleaseAndFreeTexlist_8c011e3c
           .IMPORT     _FUN_8c023156
           .IMPORT     _FUN_8c023250
           .IMPORT     _FUN_8c023a12
@@ -114,14 +114,14 @@
           .IMPORT     _var_8c1a7578
           .IMPORT     _var_8c1a7588
           .IMPORT     _var_8c1a758c
-          .IMPORT     _var_8c1a75cc
+          .IMPORT     _var_commonDir_8c18ad6c
           .IMPORT     _var_8c1a75ec
           .IMPORT     _var_8c1a760c
           .IMPORT     _var_8c1a7610
           .IMPORT     _var_8c1a7624
           .IMPORT     _var_8c1a7630
           .IMPORT     _var_8c1d6b08
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d8150
           .IMPORT     _var_8c1d8658
           .IMPORT     _var_8c1d8c70
@@ -159,7 +159,7 @@
           .EXPORT     _FUN_8c025c76
           .EXPORT     _FUN_8c025c90
           .EXPORT     _FUN_8c025e00
-          .EXPORT     _FUN_8c025e0c
+          .EXPORT     _RouteStartModelLoadPass_8c013d78
           .EXPORT     _FUN_8c025e80
           .EXPORT     _FUN_8c025ec8
           .EXPORT     _FUN_8c025f9c
@@ -1036,7 +1036,7 @@ LAB_8c025cac:
 LP_8c025cba:
           .DATA.W     H'0200
 LP_8c025cbc:
-          .DATA.L     _var_8c1a75cc
+          .DATA.L     _var_commonDir_8c18ad6c
 LP_8c025cc0:
           .DATA.L     _var_8c1d8ca4
 LP_8c025cc4:
@@ -1044,7 +1044,7 @@ LP_8c025cc4:
 LP_8c025cc8:
           .DATA.L     _FUN_8c02250e
 LP_8c025ccc:
-          .DATA.L     _FUN_8c022b7c
+          .DATA.L     _AsqRequestPvm_8c011ac0
 LP_8c025cd0:
           .DATA.L     _var_8c1d8ca0
 LP_8c025cd4:
@@ -1078,7 +1078,7 @@ LP_8c025d08:
 LP_8c025d0c:
           .DATA.L     _var_8c1d8c70
 LP_8c025d10:
-          .DATA.L     _FUN_8c022fa2
+          .DATA.L     _AsqReleaseAndFreeTexlist_8c011e3c
 LP_8c025d14:
           .DATA.L     _syFree
 LP_8c025d18:
@@ -1211,7 +1211,7 @@ _FUN_8c025e00:
           MOV.L       LP_8c025e64,R1
           JMP         @R1
           LDS.L       @R15+,PR
-_FUN_8c025e0c:
+_RouteStartModelLoadPass_8c013d78:
           STS.L       PR,@-R15
           MOV.L       LP_8c025e68,R3
           MOV         #64,R7
@@ -1241,7 +1241,7 @@ _FUN_8c025e0c:
           NOP
           .DATA.W     H'0000
 LP_8c025e44:
-          .DATA.L     _var_8c1a75cc
+          .DATA.L     _var_commonDir_8c18ad6c
 LP_8c025e48:
           .DATA.L     _var_timeOfDay_8c18ad20
 LP_8c025e4c:
@@ -1251,9 +1251,9 @@ LP_8c025e50:
 LP_8c025e54:
           .DATA.L     _init_8c061c9c
 LP_8c025e58:
-          .DATA.L     _FUN_8c022b7c
+          .DATA.L     _AsqRequestPvm_8c011ac0
 LP_8c025e5c:
-          .DATA.L     _FUN_8c022fa2
+          .DATA.L     _AsqReleaseAndFreeTexlist_8c011e3c
 LP_8c025e60:
           .DATA.L     _syFree
 LP_8c025e64:
@@ -1413,7 +1413,7 @@ LP_8c025f7e:
 LP_8c025f80:
           .DATA.L     _var_8c1d8658
 LP_8c025f84:
-          .DATA.L     _FUN_8c022fa2
+          .DATA.L     _AsqReleaseAndFreeTexlist_8c011e3c
 LP_8c025f88:
           .DATA.L     _syFree
 LP_8c025f8c:
@@ -1421,9 +1421,9 @@ LP_8c025f8c:
 LP_8c025f90:
           .DATA.L     _init_8c061da8
 LP_8c025f94:
-          .DATA.L     _var_8c1a75cc
+          .DATA.L     _var_commonDir_8c18ad6c
 LP_8c025f98:
-          .DATA.L     _FUN_8c022b7c
+          .DATA.L     _AsqRequestPvm_8c011ac0
 _FUN_8c025f9c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -1566,7 +1566,7 @@ LP_8c02609a:
 LP_8c02609c:
           .DATA.L     _var_pedestrianAssets_8c1bbfdc
 LP_8c0260a0:
-          .DATA.L     _FUN_8c022fa2
+          .DATA.L     _AsqReleaseAndFreeTexlist_8c011e3c
 LP_8c0260a4:
           .DATA.L     _var_8c1a7578
 LP_8c0260a8:
@@ -1586,7 +1586,7 @@ LP_8c0260c0:
 LP_8c0260c4:
           .DATA.L     _var_8c244750
 LP_8c0260c8:
-          .DATA.L     _var_8c1a75cc
+          .DATA.L     _var_commonDir_8c18ad6c
 LP_8c0260cc:
           .DATA.L     _FUN_8c023156
 LP_8c0260d0:
@@ -1883,7 +1883,7 @@ LP_8c0262e4:
 LP_8c0262e8:
           .DATA.L     _strcpy
 LP_8c0262ec:
-          .DATA.L     _var_8c1a75cc
+          .DATA.L     _var_commonDir_8c18ad6c
 LP_8c0262f0:
           .DATA.L     _const_8c04f06c
 LP_8c0262f4:
@@ -2407,7 +2407,7 @@ LP_8c0266c8:
 LP_8c0266cc:
           .DATA.L     _FUN_8c026464
 LP_8c0266d0:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0266d4:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0266d8:
@@ -2663,7 +2663,7 @@ LP_8c0268a8:
 LP_8c0268ac:
           .DATA.L     _FUN_8c026674
 LP_8c0268b0:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0268b4:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0268b8:
@@ -2997,7 +2997,7 @@ LP_8c026b1c:
 LP_8c026b20:
           .DATA.L     _FUN_8c02684c
 LP_8c026b24:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c026b28:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c026b2c:

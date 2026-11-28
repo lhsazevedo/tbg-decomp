@@ -46,7 +46,7 @@
           .IMPORT     _var_8c1d6bcc
           .IMPORT     _var_8c1d6be4
           .IMPORT     _var_8c1d6c3c
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d7cc0
           .IMPORT     _var_8c1d8144
           .IMPORT     _var_8c1d8150
@@ -442,7 +442,7 @@ LP_8c02cb0c:
 LP_8c02cb10:
           .DATA.L     _FUN_8c0243a2
 LP_8c02cb14:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02cb18:
           .DATA.L     _MessageBoxFreeAssets_8c02adee
 LP_8c02cb1c:
@@ -1090,7 +1090,7 @@ LP_8c02cfac:
 LP_8c02cfb0:
           .DATA.L     _FUN_8c02ca02
 LP_8c02cfb4:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02cfb8:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02cfbc:
@@ -1385,7 +1385,7 @@ LP_8c02d1dc:
 LP_8c02d1e0:
           .DATA.L     _FUN_8c02cf42
 LP_8c02d1e4:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02d1e8:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02d1ec:
@@ -1584,7 +1584,7 @@ LP_8c02d35c:
 LP_8c02d360:
           .DATA.L     _FUN_8c02d134
 LP_8c02d364:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02d368:
           .DATA.L     _TaskInstall_8c014ae8
 _ReplayMenuDemoPlayTask_8c016bf4:

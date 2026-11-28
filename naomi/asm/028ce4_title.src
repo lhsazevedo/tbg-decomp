@@ -93,7 +93,7 @@
           .IMPORT     _var_8c173cac
           .IMPORT     _var_8c173cb4
           .IMPORT     _var_8c174358
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d8140
           .IMPORT     _var_8c1d8150
           .IMPORT     _var_8c1d8d1c
@@ -1537,7 +1537,7 @@ LP_8c0295d6:
 LP_8c0295d8:
           .DATA.L     _FUN_8c0293dc
 LP_8c0295dc:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0295e0:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0295e4:
@@ -3383,7 +3383,7 @@ LP_8c02a372:
 LP_8c02a374:
           .DATA.L     _FUN_8c02a0cc
 LP_8c02a378:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02a37c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02a380:
@@ -4858,7 +4858,7 @@ LP_8c02ae54:
 LP_8c02ae58:
           .DATA.L     _FUN_8c02ab44
 LP_8c02ae5c:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02ae60:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02ae64:
@@ -6191,7 +6191,7 @@ LP_8c02b85c:
 LP_8c02b860:
           .DATA.L     _FUN_8c02b6a4
 LP_8c02b864:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02b868:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02b86c:
@@ -8288,7 +8288,7 @@ LP_8c02c800:
 LP_8c02c804:
           .DATA.L     _FUN_8c02c690
 LP_8c02c808:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02c80c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02c810:

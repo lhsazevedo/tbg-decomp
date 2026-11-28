@@ -25,7 +25,7 @@
           .IMPORT     _njTranslate
           .IMPORT     _njUnitMatrix
           .IMPORT     _var_8c1a7578
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d84a8
           .IMPORT     _var_8c1d84c8
           .IMPORT     _var_8c1d8500
@@ -1357,7 +1357,7 @@ LP_8c0366a4:
 LP_8c0366a8:
           .DATA.L     _FUN_8c036578
 LP_8c0366ac:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0366b0:
           .DATA.L     _TaskInstall_8c014ae8
 LAB_8c0366b4:
@@ -1517,7 +1517,7 @@ LP_8c0367d0:
 LP_8c0367d4:
           .DATA.L     _FUN_8c036648
 LP_8c0367d8:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0367dc:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0367e0:

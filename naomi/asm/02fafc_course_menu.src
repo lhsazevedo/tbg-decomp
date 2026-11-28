@@ -9,8 +9,8 @@
           .IMPORT     _AsqResetQueues_8c011f6c
           .IMPORT     _FUN_8c021994
           .IMPORT     _FUN_8c021e02
-          .IMPORT     _FUN_8c022b7c
-          .IMPORT     _FUN_8c022fa2
+          .IMPORT     _AsqRequestPvm_8c011ac0
+          .IMPORT     _AsqReleaseAndFreeTexlist_8c011e3c
           .IMPORT     _FUN_8c023988
           .IMPORT     _FUN_8c024f20
           .IMPORT     _FUN_8c02533c
@@ -53,10 +53,10 @@
           .IMPORT     _var_8c1d6b30
           .IMPORT     _var_8c1d6b44
           .IMPORT     _var_8c1d6be4
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d815c
           .IMPORT     _var_8c1d8160
-          .IMPORT     _var_8c1d8164
+          .IMPORT     _var_eventCount_8c1bb8e8
           .IMPORT     _var_8c1d8168
           .IMPORT     _var_8c1d816c
           .IMPORT     _var_8c1d8170
@@ -333,7 +333,7 @@
           .EXPORT     _init_8c062fec
           .EXPORT     _var_8c242c64
           .EXPORT     _var_8c242c68
-          .EXPORT     _var_8c242c6c
+          .EXPORT     _var_menuTextboxCharLimit_8c225fb8
           .EXPORT     _var_8c242c70
           .EXPORT     _var_8c242c88
           .SECTION    P, CODE, ALIGN=4
@@ -947,11 +947,11 @@ LP_8c02ff6c:
 LP_8c02ff70:
           .DATA.L     _SpriteDraw_8c014f54
 LP_8c02ff74:
-          .DATA.L     _var_8c242c6c
+          .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c02ff78:
           .DATA.L     _FUN_8c02fd68
 LP_8c02ff7c:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02ff80:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02ff84:
@@ -2195,7 +2195,7 @@ LP_8c030854:
 LP_8c030858:
           .DATA.L     H'C0800000
 LP_8c03085c:
-          .DATA.L     _var_8c242c6c
+          .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c030860:
           .DATA.L     _MessageBoxDrawText_8c02af1c
 LP_8c030864:
@@ -2569,7 +2569,7 @@ LP_8c030b08:
 LP_8c030b0c:
           .DATA.L     _SpriteDraw_8c014f54
 LP_8c030b10:
-          .DATA.L     _var_8c242c6c
+          .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c030b14:
           .DATA.L     _MessageBoxDrawText_8c02af1c
 LP_8c030b18:
@@ -2848,7 +2848,7 @@ LP_8c030d18:
 LP_8c030d1c:
           .DATA.L     _init_8c062eb0
 LP_8c030d20:
-          .DATA.L     _var_8c242c6c
+          .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c030d24:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c030d28:
@@ -2882,7 +2882,7 @@ LP_8c030d5c:
 LP_8c030d60:
           .DATA.L     _FUN_8c024f20
 LP_8c030d64:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c030d68:
           .DATA.L     _var_gameMode_8c1bb8fc
 LP_8c030d6c:
@@ -3041,7 +3041,7 @@ LP_8c030e8c:
 LP_8c030e90:
           .DATA.L     _init_8c062eb0
 LP_8c030e94:
-          .DATA.L     _var_8c242c6c
+          .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c030e98:
           .DATA.L     _var_8c174358
 LP_8c030e9c:
@@ -3433,7 +3433,7 @@ LP_8c031170:
 LP_8c031174:
           .DATA.L     __divls
 LP_8c031178:
-          .DATA.L     _var_8c1d8164
+          .DATA.L     _var_eventCount_8c1bb8e8
 LP_8c03117c:
           .DATA.L     _var_8c1d8160
 LP_8c031180:
@@ -3772,11 +3772,11 @@ LP_8c0313f8:
 LP_8c0313fc:
           .DATA.L     _const_8c052fbc
 LP_8c031400:
-          .DATA.L     _FUN_8c022b7c
+          .DATA.L     _AsqRequestPvm_8c011ac0
 LP_8c031404:
           .DATA.L     _var_8c242c64
 LP_8c031408:
-          .DATA.L     _FUN_8c022fa2
+          .DATA.L     _AsqReleaseAndFreeTexlist_8c011e3c
 LP_8c03140c:
           .DATA.L     _syFree
           .SECTION    C, DATA, ALIGN=4
@@ -6516,7 +6516,7 @@ _var_8c242c64:
           .RES.B      4
 _var_8c242c68:
           .RES.B      4
-_var_8c242c6c:
+_var_menuTextboxCharLimit_8c225fb8:
           .RES.B      4
 _var_8c242c70:
           .RES.B      24

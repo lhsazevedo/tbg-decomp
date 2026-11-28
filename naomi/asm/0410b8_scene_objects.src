@@ -1,8 +1,8 @@
 ; 0410b8_scene_objects: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AsqRequestDat_8c011182
           .IMPORT     _FUN_8c02250e
-          .IMPORT     _FUN_8c022b7c
-          .IMPORT     _FUN_8c022fa2
+          .IMPORT     _AsqRequestPvm_8c011ac0
+          .IMPORT     _AsqReleaseAndFreeTexlist_8c011e3c
           .IMPORT     _FUN_8c0232ca
           .IMPORT     _RenderQueueDraw2_8c022420
           .IMPORT     _RenderQueueDraw_8c0223ea
@@ -420,7 +420,7 @@ LAB_8c041314:
 LP_8c041324:
           .DATA.L     _var_8c244dc8
 LP_8c041328:
-          .DATA.L     _FUN_8c022b7c
+          .DATA.L     _AsqRequestPvm_8c011ac0
 LP_8c04132c:
           .DATA.L     _FUN_8c02250e
 LP_8c041330:
@@ -472,7 +472,7 @@ LP_8c041388:
 LP_8c04138c:
           .DATA.L     _const_8c0567a4
 LP_8c041390:
-          .DATA.L     _FUN_8c022fa2
+          .DATA.L     _AsqReleaseAndFreeTexlist_8c011e3c
 LP_8c041394:
           .DATA.L     _syFree
 LAB_8c041398:

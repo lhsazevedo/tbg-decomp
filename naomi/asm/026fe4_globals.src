@@ -51,13 +51,13 @@
           .EXPORT     _var_8c1d6b44
           .EXPORT     _var_8c1d6bb4
           .EXPORT     _var_8c1d6bcc
-          .EXPORT     _var_8c1d6bd0
+          .EXPORT     _var_peripheral_8c1ba358
           .EXPORT     _var_8c1d6bdc
           .EXPORT     _var_8c1d6be4
           .EXPORT     _var_8c1d6bec
           .EXPORT     _var_8c1d6bee
           .EXPORT     _var_8c1d6c3c
-          .EXPORT     _var_8c1d6c40
+          .EXPORT     _var_tasks_8c1ba3c8
           .EXPORT     _var_8c1d7cc0
           .EXPORT     _var_8c1d80e4
           .EXPORT     _var_8c1d80e8
@@ -72,7 +72,7 @@
           .EXPORT     _var_8c1d8154
           .EXPORT     _var_8c1d815c
           .EXPORT     _var_8c1d8160
-          .EXPORT     _var_8c1d8164
+          .EXPORT     _var_eventCount_8c1bb8e8
           .EXPORT     _var_8c1d8168
           .EXPORT     _var_8c1d816c
           .EXPORT     _var_8c1d8170
@@ -94,9 +94,8 @@
           .EXPORT     _var_8c1d87f8
           .EXPORT     _var_8c1d8860
           .EXPORT     _var_8c1d8c70
-          .EXPORT     _var_8c1d8c74
-          .EXPORT     _var_8c1d8c78
-          .EXPORT     _var_8c1d8c7c
+          .EXPORT     _var_messageTextBoxes_8c1bc404
+          .EXPORT     _var_messageTextBoxIndex_8c1bc40c
           .EXPORT     _var_8c1d8c80
           .EXPORT     _var_8c1d8c84
           .EXPORT     _var_8c1d8c88
@@ -165,7 +164,7 @@ _var_saveSlot_8c1ba350:
           .RES.B      4
 _var_8c1d6bcc:
           .RES.B      4
-_var_8c1d6bd0:
+_var_peripheral_8c1ba358:
           .RES.B      4
 _var_peripherals_8c1ba35c:
           .RES.B      8
@@ -179,7 +178,7 @@ _var_8c1d6bee:
           .RES.B      78
 _var_8c1d6c3c:
           .RES.B      4
-_var_8c1d6c40:
+_var_tasks_8c1ba3c8:
           .RES.B      544
 _var_tasks_8c1ba5e8:
           .RES.B      544
@@ -227,7 +226,7 @@ _var_8c1d815c:
           .RES.B      4
 _var_8c1d8160:
           .RES.B      4
-_var_8c1d8164:
+_var_eventCount_8c1bb8e8:
           .RES.B      4
 _var_8c1d8168:
           .RES.B      4
@@ -303,11 +302,9 @@ _var_segmentModels_8c1bc3f0:
           .RES.B      4
 _var_8c1d8c70:
           .RES.B      4
-_var_8c1d8c74:
-          .RES.B      4
-_var_8c1d8c78:
-          .RES.B      4
-_var_8c1d8c7c:
+_var_messageTextBoxes_8c1bc404:
+          .RES.B      8
+_var_messageTextBoxIndex_8c1bc40c:
           .RES.B      4
 _var_8c1d8c80:
           .RES.B      4

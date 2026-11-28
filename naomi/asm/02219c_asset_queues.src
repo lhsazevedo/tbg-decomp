@@ -30,7 +30,7 @@
           .IMPORT     _strcmp
           .IMPORT     _syFree
           .IMPORT     _syMalloc
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_progress_8c1ba1cc
           .IMPORT     _var_texbuf_8c277ca0
           .EXPORT     _AsqFreeQueues_8c011f7e
@@ -62,12 +62,12 @@
           .EXPORT     _FUN_8c022afe
           .EXPORT     _FUN_8c022b04
           .EXPORT     _FUN_8c022b18
-          .EXPORT     _FUN_8c022b7c
+          .EXPORT     _AsqRequestPvm_8c011ac0
           .EXPORT     _FUN_8c022c26
           .EXPORT     _FUN_8c022e76
           .EXPORT     _FUN_8c022f88
           .EXPORT     _FUN_8c022f8e
-          .EXPORT     _FUN_8c022fa2
+          .EXPORT     _AsqReleaseAndFreeTexlist_8c011e3c
           .EXPORT     _FUN_8c022fc6
           .EXPORT     _FUN_8c022fe6
           .EXPORT     _FUN_8c023156
@@ -529,7 +529,7 @@ LP_8c022490:
 LP_8c022494:
           .DATA.L     _FUN_8c022230
 LP_8c022498:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02249c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0224a0:
@@ -1194,7 +1194,7 @@ LP_8c022954:
 LP_8c022958:
           .DATA.L     _FUN_8c022548
 LP_8c02295c:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c022960:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c022964:
@@ -1489,7 +1489,7 @@ LAB_8c022b64:
           .DATA.L     H'6032D321
           .DATA.L     H'D0212202
           .DATA.L     H'2012000B
-_FUN_8c022b7c:
+_AsqRequestPvm_8c011ac0:
           MOV.L       R14,@-R15
           MOV.B       @R5,R3
           TST         R3,R3
@@ -1540,7 +1540,7 @@ LP_8c022bd4:
 LP_8c022bd8:
           .DATA.L     _FUN_8c0228ba
 LP_8c022bdc:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c022be0:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c022be4:
@@ -2034,7 +2034,7 @@ LP_8c022f70:
 LP_8c022f74:
           .DATA.L     _FUN_8c022c26
 LP_8c022f78:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c022f7c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c022f80:
@@ -2057,7 +2057,7 @@ _FUN_8c022f8e:
 LAB_8c022f9e:
           RTS
           NOP
-_FUN_8c022fa2:
+_AsqReleaseAndFreeTexlist_8c011e3c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -2326,7 +2326,7 @@ LP_8c023190:
 LP_8c023194:
           .DATA.L     _FUN_8c022fe6
 LP_8c023198:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02319c:
           .DATA.L     _TaskInstall_8c014ae8
 LAB_8c0231a0:
@@ -2389,7 +2389,7 @@ LAB_8c023208:
           MOV.L       @R11,R5
           MOV.L       @(8,R15),R6
           MOV.L       @(16,R15),R7
-          BSR         _FUN_8c022b7c
+          BSR         _AsqRequestPvm_8c011ac0
           MOV.L       @(4,R15),R4
           TST         R0,R0
           BF/S        LAB_8c02321e
@@ -2447,7 +2447,7 @@ LAB_8c02326e:
           MOV.L       @R14,R0
           CMP/EQ      #-1,R0
           BT          LAB_8c023280
-          BSR         _FUN_8c022fa2
+          BSR         _AsqReleaseAndFreeTexlist_8c011e3c
           MOV.L       @R14,R4
 LAB_8c023280:
           MOV.L       @(4,R14),R0

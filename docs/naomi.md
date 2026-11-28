@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 38 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 40 NAOMI-only |
+| Units | 78 game objects: 39 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 39 NAOMI-only |
 
 ## Building
 
@@ -139,7 +139,7 @@ estimates.
 | 8C03FF98-8C040E54 | `0289ac_pedestrians` | src (C) | same |
 | 8C040E54-8C0410B8 | `029868_route_arrows` | src (C) | same |
 | 8C0410B8-8C041FF4 | `0410b8_scene_objects` | naomi/asm (C B) | `029acc_scene_objects` |
-| 8C041FF4-8C042648 | `041ff4_message_box` | naomi/asm (C D B) | `02a9fc_message_box` |
+| 8C041FF4-8C042648 | `02a9fc_message_box` | src (C, NAOMI flags) | same |
 | 8C042648-8C0429C0 | `02af78_event` | src (C) | same |
 | 8C0429C0-8C044174 | `0429c0_drive_msg` | naomi/asm (D B) | `02b2f0_drive_msg` |
 | 8C044174-8C044A00 | `044174_stop` | naomi/asm (B) | `02c884_stop` |
@@ -254,6 +254,7 @@ Shared units ported from `naomi/asm` to C, each difference a flag in
 | Function | Flag | NAOMI |
 |---|---|---|
 | `SbInitSystem` | `NAOMI_CHANGE_WORK_RAM_32MB` | The heap runs to 0x8DFFFFFF (DC: 0x8D000000), NAOMI's 32 MB |
+| `MessageBoxScroll`, `MessageBoxScrollStart`, `MessageBoxScrollWrapped` | `NAOMI_CHANGE_SCROLLING_MESSAGE_BOX` | New: the current textbox scrolls sideways and wraps at the screen edge (`attract`'s ticker); one more B word, `var_scrollWrapped` |
 
 ## Rev A flags in NAOMI
 

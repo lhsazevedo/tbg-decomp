@@ -11,7 +11,7 @@
           .IMPORT     _FUN_8c0219e4
           .IMPORT     _FUN_8c021e90
           .IMPORT     _FUN_8c02250e
-          .IMPORT     _FUN_8c022b7c
+          .IMPORT     _AsqRequestPvm_8c011ac0
           .IMPORT     _FUN_8c0232b2
           .IMPORT     _FUN_8c0232f4
           .IMPORT     _FUN_8c02333a
@@ -605,7 +605,7 @@
           .IMPORT     _var_8c1d6b0a
           .IMPORT     _var_8c1d6bcc
           .IMPORT     _var_8c1d6c3c
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d7cc0
           .IMPORT     _var_8c1d80e4
           .IMPORT     _var_8c1d8140
@@ -615,7 +615,7 @@
           .IMPORT     _var_8c1d8154
           .IMPORT     _var_8c1d8658
           .IMPORT     _var_8c1d8c70
-          .IMPORT     _var_8c1d8c74
+          .IMPORT     _var_messageTextBoxes_8c1bc404
           .IMPORT     _var_8c1d8c80
           .IMPORT     _var_8c1d8c84
           .IMPORT     _var_8c1d8c8c
@@ -669,7 +669,7 @@
           .IMPORT     _var_8c244720
           .IMPORT     _var_8c244728
           .IMPORT     _var_8c244754
-          .IMPORT     _var_8c244e3c
+          .IMPORT     _var_messageBoxActive_8c22847c
           .IMPORT     _var_8c2450dc
           .IMPORT     _var_8c2452d0
           .IMPORT     _var_cachebuf_8c235ca0
@@ -1234,7 +1234,7 @@
           .EXPORT     _var_8c1a7578
           .EXPORT     _var_8c1a7588
           .EXPORT     _var_8c1a758c
-          .EXPORT     _var_8c1a75cc
+          .EXPORT     _var_commonDir_8c18ad6c
           .EXPORT     _var_8c1a75ec
           .EXPORT     _var_8c1a760c
           .EXPORT     _var_8c1a7610
@@ -1652,7 +1652,7 @@ LP_8c0251dc:
 LP_8c0251e0:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0251e4:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0251e8:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c0251ec:
@@ -1943,7 +1943,7 @@ LP_8c025400:
 LP_8c025404:
           .DATA.L     _var_8c1d8148
 LP_8c025408:
-          .DATA.L     _var_8c244e3c
+          .DATA.L     _var_messageBoxActive_8c22847c
 LP_8c02540c:
           .DATA.L     _FUN_8c03a26c
 LP_8c025410:
@@ -2412,7 +2412,7 @@ LP_8c025784:
 LP_8c025788:
           .DATA.L     _TaskInitGroup_8c014a9c
 LP_8c02578c:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c025790:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c025794:
@@ -2442,7 +2442,7 @@ LP_8c0257c0:
 LP_8c0257c4:
           .DATA.L     _MessageBoxClearAssets_8c02aa28
 LP_8c0257c8:
-          .DATA.L     _var_8c1d8c74
+          .DATA.L     _var_messageTextBoxes_8c1bc404
 LP_8c0257cc:
           .DATA.L     _var_pedGroupCount_8c228234
 LP_8c0257d0:
@@ -2653,7 +2653,7 @@ LP_8c025964:
 LP_8c025968:
           .DATA.L     _FUN_8c0253b0
 LP_8c02596c:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c025970:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c025974:
@@ -2701,7 +2701,7 @@ LP_8c0259c4:
 LP_8c0259c8:
           .DATA.L     _const_8c04efa4
 LP_8c0259cc:
-          .DATA.L     _FUN_8c022b7c
+          .DATA.L     _AsqRequestPvm_8c011ac0
 LP_8c0259d0:
           .DATA.L     _FUN_8c02250e
 LP_8c0259d4:
@@ -2946,7 +2946,7 @@ _GameExit_8c0139d4:
 LP_8c025b96:
           .DATA.W     H'00E0
 LP_8c025b98:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c025b9c:
           .DATA.L     _TaskRunGroup_8c014b42
 LP_8c025ba0:
@@ -12845,7 +12845,7 @@ _var_8c1a758c:
           .RES.B      32
 _var_pvrDir_8c18ad4c:
           .RES.B      32
-_var_8c1a75cc:
+_var_commonDir_8c18ad6c:
           .RES.B      32
 _var_8c1a75ec:
           .RES.B      32

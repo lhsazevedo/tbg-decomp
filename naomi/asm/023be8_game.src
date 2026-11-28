@@ -44,7 +44,7 @@
           .IMPORT     _syMalloc
           .IMPORT     _syRtcDateToCount
           .IMPORT     _syRtcGetDate
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d8d20
           .IMPORT     _var_8c1d8d60
           .IMPORT     _var_8c252661
@@ -1290,7 +1290,7 @@ LP_8c0243b4:
 LP_8c0243b8:
           .DATA.L     _FUN_8c024258
 LP_8c0243bc:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0243c0:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0243c4:
@@ -1548,7 +1548,7 @@ LP_8c02458c:
 LP_8c024590:
           .DATA.L     _FUN_8c0244f4
 LP_8c024594:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c024598:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02459c:

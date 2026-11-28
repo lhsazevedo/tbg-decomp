@@ -47,7 +47,7 @@
           .IMPORT     _var_8c119a18
           .IMPORT     _var_8c174358
           .IMPORT     _var_8c1d6be4
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d90b4
           .IMPORT     _var_8c1d90c0
           .IMPORT     _var_award_8c1bb8f8
@@ -1248,7 +1248,7 @@ LP_8c0342bc:
 LP_8c0342c0:
           .DATA.L     _FUN_8c024f20
 LP_8c0342c4:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0342c8:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0342cc:
@@ -1525,7 +1525,7 @@ LP_8c0345b4:
 LP_8c0345b8:
           .DATA.L     _FUN_8c034524
 LP_8c0345bc:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0345c0:
           .DATA.L     _TaskInstall_8c014ae8
           .SECTION    C, DATA, ALIGN=4

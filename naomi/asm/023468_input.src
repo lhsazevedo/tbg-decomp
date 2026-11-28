@@ -18,9 +18,9 @@
           .IMPORT     _var_8c1742dc
           .IMPORT     _var_8c1742e0
           .IMPORT     _var_8c1d6bcc
-          .IMPORT     _var_8c1d6bd0
+          .IMPORT     _var_peripheral_8c1ba358
           .IMPORT     _var_8c1d6bdc
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d8144
           .IMPORT     _var_8c1d84c8
           .IMPORT     _var_8c1d8540
@@ -183,7 +183,7 @@ LP_8c023550:
 LP_8c023554:
           .DATA.L     _var_8c173ca0
 LP_8c023558:
-          .DATA.L     _var_8c1d6bd0
+          .DATA.L     _var_peripheral_8c1ba358
 LP_8c02355c:
           .DATA.L     _FUN_8c073870
 LP_8c023560:
@@ -459,7 +459,7 @@ LP_8c023740:
 LP_8c023744:
           .DATA.L     _var_8c173ca0
 LP_8c023748:
-          .DATA.L     _var_8c1d6bd0
+          .DATA.L     _var_peripheral_8c1ba358
 LP_8c02374c:
           .DATA.L     _FUN_8c073870
 LP_8c023750:
@@ -626,7 +626,7 @@ LP_8c023870:
 LP_8c023874:
           .DATA.L     _VmGameUpdateLcd_8c01c910
 LP_8c023878:
-          .DATA.L     _var_8c1d6bd0
+          .DATA.L     _var_peripheral_8c1ba358
 LP_8c02387c:
           .DATA.L     _FUN_8c073870
 LP_8c023880:
@@ -775,7 +775,7 @@ LP_8c023978:
 LP_8c02397c:
           .DATA.L     _FUN_8c073870
 LP_8c023980:
-          .DATA.L     _var_8c1d6bd0
+          .DATA.L     _var_peripheral_8c1ba358
 LP_8c023984:
           .DATA.L     _var_8c1d6bdc
 _FUN_8c023988:
@@ -907,7 +907,7 @@ _FUN_8c023a4e:
 LP_8c023a6c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c023a70:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c023a74:
           .DATA.L     _var_8c173c9c
 LP_8c023a78:

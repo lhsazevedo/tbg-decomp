@@ -51,7 +51,7 @@
           .EXPORT     _FUN_8c02174c
           .EXPORT     _FUN_8c0217ac
           .EXPORT     _FUN_8c0217be
-          .EXPORT     _FUN_8c021830
+          .EXPORT     _SndPollVoiceEnd_8c0106ac
           .EXPORT     _FUN_8c021920
           .EXPORT     _FUN_8c021994
           .EXPORT     _FUN_8c0219e4
@@ -880,7 +880,7 @@ LP_8c021828:
           .DATA.L     _sdMemBlkSetTransferMode
 LP_8c02182c:
           .DATA.L     _const_8c04ec74
-_FUN_8c021830:
+_SndPollVoiceEnd_8c0106ac:
           STS.L       PR,@-R15
           MOV.L       LP_8c021910,R3
           MOV.L       LP_8c02190c,R4

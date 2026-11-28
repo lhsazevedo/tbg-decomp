@@ -65,6 +65,9 @@ STATIC EventSlide **var_eventSlides_8c228480;
 STATIC MessageAssetEntry var_messageAssets_8c228484[12];
 STATIC int var_messageAssetCount_8c228514;
 STATIC EventLine **var_messageTextDat_8c228518; /* -1 when not loaded */
+#if NAOMI_CHANGE_SCROLLING_MESSAGE_BOX
+STATIC int var_scrollWrapped_8c244edc;
+#endif
 
 /* ====================
  * Initialized Globals
@@ -4033,3 +4036,50 @@ void MessageBoxFreeTextboxes_8c02af32(void)
         var_messageTextBoxes_8c1bc404[0] = (TextBox *) -1;
     }
 }
+
+#if NAOMI_CHANGE_SCROLLING_MESSAGE_BOX
+int MessageBoxScrollWrapped_8c042554(void)
+{
+    return var_scrollWrapped_8c244edc;
+}
+
+/* Places the current textbox, `width` pixels of text, at the edge a
+ * MessageBoxScroll in direction `dir` (0 left, 1 right) enters from. */
+void MessageBoxScrollStart_8c04255a(int width, int dir)
+{
+    int margin = (640 - width) / 2;
+    TextBox **box = &var_messageTextBoxes_8c1bc404[var_messageTextBoxIndex_8c1bc40c];
+
+    if (dir == 0) {
+        (*box)->x_0x00 = 543 - margin;
+    } else if (dir == 1) {
+        (*box)->x_0x00 = 95 - width - margin;
+    }
+}
+
+/* Moves the current textbox by (dx, dy), first wrapping it back to its
+ * entry edge once it has left the screen in direction `dir`. */
+void MessageBoxScroll_8c042592(int dir, int dx, int dy, int width)
+{
+    int margin = (640 - width) / 2;
+
+    switch (dir) {
+    case 0:
+        var_scrollWrapped_8c244edc = 0;
+        if (var_messageTextBoxes_8c1bc404[var_messageTextBoxIndex_8c1bc40c]->x_0x00 + width + margin < 95) {
+            var_messageTextBoxes_8c1bc404[var_messageTextBoxIndex_8c1bc40c]->x_0x00 = 543 - margin;
+            var_scrollWrapped_8c244edc = 1;
+        }
+        break;
+    case 1:
+        var_scrollWrapped_8c244edc = 0;
+        if (var_messageTextBoxes_8c1bc404[var_messageTextBoxIndex_8c1bc40c]->x_0x00 > 543) {
+            var_messageTextBoxes_8c1bc404[var_messageTextBoxIndex_8c1bc40c]->x_0x00 = margin + 95;
+            var_scrollWrapped_8c244edc = 1;
+        }
+        break;
+    }
+    var_messageTextBoxes_8c1bc404[var_messageTextBoxIndex_8c1bc40c]->x_0x00 += dx;
+    var_messageTextBoxes_8c1bc404[var_messageTextBoxIndex_8c1bc40c]->y_0x04 += dy;
+}
+#endif

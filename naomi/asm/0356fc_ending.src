@@ -9,7 +9,7 @@
           .IMPORT     _FUN_8c023988
           .IMPORT     _FUN_8c024f20
           .IMPORT     _FUN_8c0344b2
-          .IMPORT     _FUN_8c04252a
+          .IMPORT     _MessageBoxFreeTextboxes_8c02af32
           .IMPORT     _FUN_8c077fca
           .IMPORT     _MessageBoxDrawText_8c02af1c
           .IMPORT     _MessageBoxOpenTextbox_8c02ae3e
@@ -70,11 +70,10 @@
           .IMPORT     _init_8c062eb0
           .IMPORT     _njGarbageTexture
           .IMPORT     _var_8c174358
-          .IMPORT     _var_8c1d6c40
-          .IMPORT     _var_8c1d8c74
-          .IMPORT     _var_8c1d8c78
+          .IMPORT     _var_tasks_8c1ba3c8
+          .IMPORT     _var_messageTextBoxes_8c1bc404
           .IMPORT     _var_8c242c68
-          .IMPORT     _var_8c242c6c
+          .IMPORT     _var_menuTextboxCharLimit_8c225fb8
           .IMPORT     _var_8c242c70
           .IMPORT     _var_isFading_8c226568
           .IMPORT     _var_menuState_8c1bc7a8
@@ -402,7 +401,7 @@ LP_8c035924:
 LP_8c035928:
           .DATA.L     H'C1080000
 LP_8c03592c:
-          .DATA.L     _var_8c242c6c
+          .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c035930:
           .DATA.L     _MessageBoxDrawText_8c02af1c
 LP_8c035934:
@@ -414,7 +413,7 @@ LP_8c03593c:
 LP_8c035940:
           .DATA.L     _FUN_8c077fca
 LP_8c035944:
-          .DATA.L     _var_8c1d8c74
+          .DATA.L     _var_messageTextBoxes_8c1bc404
 LP_8c035948:
           .DATA.L     H'C3F00000
 LP_8c03594c:
@@ -761,17 +760,17 @@ LP_8c035bbc:
 LP_8c035bc0:
           .DATA.L     _RenderStartFadeOut_8c022b60
 LP_8c035bc4:
-          .DATA.L     _FUN_8c04252a
+          .DATA.L     _MessageBoxFreeTextboxes_8c02af32
 LP_8c035bc8:
           .DATA.L     _TxtInit_8c01524c
 LP_8c035bcc:
           .DATA.L     H'C0A00000
 LP_8c035bd0:
-          .DATA.L     _var_8c1d8c74
+          .DATA.L     _var_messageTextBoxes_8c1bc404
 LP_8c035bd4:
           .DATA.L     _TxtCreateTextBox_8c0152fc
 LP_8c035bd8:
-          .DATA.L     _var_8c1d8c78
+          .DATA.L     _var_messageTextBoxes_8c1bc404+H'4
 LP_8c035bdc:
           .DATA.L     _init_8c0631dc
 LP_8c035be0:
@@ -979,7 +978,7 @@ LP_8c035d5c:
 LP_8c035d60:
           .DATA.L     _FUN_8c024f20
 LP_8c035d64:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c035d68:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c035d6c:
@@ -997,7 +996,7 @@ LP_8c035d80:
 LP_8c035d84:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c035d88:
-          .DATA.L     _var_8c242c6c
+          .DATA.L     _var_menuTextboxCharLimit_8c225fb8
 LP_8c035d8c:
           .DATA.L     _AsqInitQueues_8c011f36
 LP_8c035d90:

@@ -7,7 +7,7 @@
           .IMPORT     _AsqResetQueues_8c011f6c
           .IMPORT     _CourseMenuFreeResourceGroup_8c0185c4
           .IMPORT     _FUN_8c021abc
-          .IMPORT     _FUN_8c022b7c
+          .IMPORT     _AsqRequestPvm_8c011ac0
           .IMPORT     _FUN_8c02426a
           .IMPORT     _FUN_8c024294
           .IMPORT     _FUN_8c024514
@@ -18,9 +18,9 @@
           .IMPORT     _FUN_8c038f34
           .IMPORT     _FUN_8c0394e4
           .IMPORT     _FUN_8c03d058
-          .IMPORT     _FUN_8c042554
-          .IMPORT     _FUN_8c04255a
-          .IMPORT     _FUN_8c042592
+          .IMPORT     _MessageBoxScrollWrapped_8c042554
+          .IMPORT     _MessageBoxScrollStart_8c04255a
+          .IMPORT     _MessageBoxScroll_8c042592
           .IMPORT     _FUN_8c04471a
           .IMPORT     _FUN_8c0499c4
           .IMPORT     _MessageBoxDrawText_8c02af1c
@@ -46,7 +46,7 @@
           .IMPORT     _var_8c173c8c
           .IMPORT     _var_8c174358
           .IMPORT     _var_8c1d6c3c
-          .IMPORT     _var_8c1d6c40
+          .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_8c1d8144
           .IMPORT     _var_8c1d8150
           .IMPORT     _var_8c1d8154
@@ -284,7 +284,7 @@ LP_8c02812c:
 LP_8c028130:
           .DATA.L     _FUN_8c027ff0
 LP_8c028134:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c028138:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02813c:
@@ -467,7 +467,7 @@ LP_8c028280:
 LP_8c028284:
           .DATA.L     _const_8c051e88
 LP_8c028288:
-          .DATA.L     _FUN_8c022b7c
+          .DATA.L     _AsqRequestPvm_8c011ac0
 LP_8c02828c:
           .DATA.L     _SndStartAdxFadeOut_8c010bae
 LP_8c028290:
@@ -824,7 +824,7 @@ LP_8c028524:
 LP_8c028528:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c02852c:
-          .DATA.L     _FUN_8c04255a
+          .DATA.L     _MessageBoxScrollStart_8c04255a
 LP_8c028530:
           .DATA.L     _var_8c1d9098
 LP_8c028534:
@@ -838,9 +838,9 @@ LP_8c028540:
 LP_8c028544:
           .DATA.L     H'440D0000
 LP_8c028548:
-          .DATA.L     _FUN_8c042592
+          .DATA.L     _MessageBoxScroll_8c042592
 LP_8c02854c:
-          .DATA.L     _FUN_8c042554
+          .DATA.L     _MessageBoxScrollWrapped_8c042554
 LP_8c028550:
           .DATA.L     _init_8c061fe0
 LP_8c028554:
@@ -1133,15 +1133,15 @@ LP_8c02876c:
 LP_8c028770:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c028774:
-          .DATA.L     _FUN_8c04255a
+          .DATA.L     _MessageBoxScrollStart_8c04255a
 LP_8c028778:
           .DATA.L     H'43998000
 LP_8c02877c:
           .DATA.L     H'440D0000
 LP_8c028780:
-          .DATA.L     _FUN_8c042592
+          .DATA.L     _MessageBoxScroll_8c042592
 LP_8c028784:
-          .DATA.L     _FUN_8c042554
+          .DATA.L     _MessageBoxScrollWrapped_8c042554
 LP_8c028788:
           .DATA.L     _init_8c061fe4
 LAB_8c02878c:
@@ -1276,7 +1276,7 @@ LP_8c028874:
 LP_8c028878:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c02887c:
-          .DATA.L     _FUN_8c04255a
+          .DATA.L     _MessageBoxScrollStart_8c04255a
 LP_8c028880:
           .DATA.L     _var_8c1d9094
 LP_8c028884:
@@ -1455,15 +1455,15 @@ _FUN_8c0289ac:
           MOV         #1,R0
           .DATA.W     H'0000
 LP_8c0289d0:
-          .DATA.L     _FUN_8c042592
+          .DATA.L     _MessageBoxScroll_8c042592
 LP_8c0289d4:
-          .DATA.L     _FUN_8c042554
+          .DATA.L     _MessageBoxScrollWrapped_8c042554
 LP_8c0289d8:
           .DATA.L     _init_8c061ff0
 LP_8c0289dc:
           .DATA.L     _MessageBoxSetText_8c02aefc
 LP_8c0289e0:
-          .DATA.L     _FUN_8c04255a
+          .DATA.L     _MessageBoxScrollStart_8c04255a
 LP_8c0289e4:
           .DATA.L     _var_8c1d9098
 LP_8c0289e8:
@@ -1821,7 +1821,7 @@ LP_8c028c84:
 LP_8c028c88:
           .DATA.L     _FUN_8c028b30
 LP_8c028c8c:
-          .DATA.L     _var_8c1d6c40
+          .DATA.L     _var_tasks_8c1ba3c8
 LP_8c028c90:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c028c94:

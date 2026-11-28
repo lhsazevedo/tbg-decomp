@@ -101,4 +101,9 @@
 #define NAOMI_CHANGE_WORK_RAM_32MB NAOMI_DEFAULT
 #endif
 
+/* MessageBox: a textbox that scrolls sideways and wraps (the attract ticker). */
+#ifndef NAOMI_CHANGE_SCROLLING_MESSAGE_BOX
+#define NAOMI_CHANGE_SCROLLING_MESSAGE_BOX NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H
