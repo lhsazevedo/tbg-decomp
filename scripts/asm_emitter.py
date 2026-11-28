@@ -182,7 +182,9 @@ class Code:
         mova = next((p for p in range(pc - 2, max(start, pc - 24) - 2, -2)
                      if kind(self.hw(p)) == "mova"), None)
         if mova is None:
-            sys.exit(f"braf at {pc:08X} without mova")
+            print(f"warning: braf at {pc:08X} without mova: its targets left as data",
+                  file=sys.stderr)
+            return []
         table = pcrel_target(mova, self.hw(mova), "mova")
         count, imms = None, {}
         for p in range(max(start, pc - 40), pc, 2):
@@ -192,7 +194,9 @@ class Code:
             elif w & 0xF00F in (0x3002, 0x3006) and (w >> 4) & 0xF in imms:
                 count = imms[(w >> 4) & 0xF] + (1 if w & 0xF == 6 else 0)
         if count is None:
-            sys.exit(f"braf at {pc:08X}: no table bound")
+            print(f"warning: braf at {pc:08X}: no table bound: its targets left as data",
+                  file=sys.stderr)
+            return []
         self.slots.pop(table, None)
         out = []
         for i in range(count):
@@ -221,11 +225,13 @@ def start_label(sec, addr):
 COND = {"bt.s": "BT/S", "bf.s": "BF/S"}
 
 
-def emit_code(img, syms, unit, start, end, funcs, labels_out):
-    """P section lines of [start, end)."""
+def emit_code(img, syms, unit, start, end, funcs, labels_out, extra=None):
+    """P section lines of [start, end); extra: address -> name of labels the
+    descent does not start from."""
     starts = {a: n for n, a in funcs}
     code = Code(img, list(starts), end)
-    labels = dict((a, n) for a, n in starts.items())
+    labels = dict(extra or {})
+    labels.update(starts)
     for t in code.targets:
         if start <= t < end:
             labels.setdefault(t, f"LAB_{t:08x}".replace("LAB_8C", "LAB_8c"))
@@ -288,6 +294,8 @@ def emit_code(img, syms, unit, start, end, funcs, labels_out):
             continue
         lines.append(f"          .DATA.W     H'{w:04X}")
         a += 2
+    if end in labels:
+        lines.append(f"{labels[end]}:")
     for line in lines:
         for tok in re.findall(r"\b_\w+", line):
             used.add(tok)
@@ -322,25 +330,31 @@ def emit_data(img, syms, unit, sec, start, length, names, check_relocs):
 
 
 def write_unit(path, header, img, syms, unit, ranges, funcs, labels, exported,
-               bss=None, relocs=None):
-    """ranges: section -> (start, length) for P, C and D; funcs: [(name,
-    address)] in P; labels: section -> {offset: [name]} for C, D and B; bss: B
-    length, None for no B; relocs: section -> pointer offsets to check C/D
-    against (None or missing: unchecked). Names not in exported are exported
-    only under UNIT_TESTING."""
+               bss=None, relocs=None, code_labels=None, bss_section="B", code_sections=("P",)):
+    """ranges: section -> (start, length) of the code section (one of
+    code_sections) and the data sections, in output order; funcs: [(name,
+    address)] in the code; labels: section -> {offset: [name]} for the data
+    sections and B; bss: length of the bss_section (not emitted from ranges),
+    None for none; relocs: section -> pointer
+    offsets to check data against (None or missing: unchecked). Names not in
+    exported are exported only under UNIT_TESTING. code_labels: address ->
+    name in the code, besides the function starts."""
     body, used, defined = [], set(), set()
-    names = {n for n, _ in funcs} | {n for v in labels.values() for ns in v.values() for n in ns}
+    code_labels = code_labels or {}
+    names = {n for n, _ in funcs} | set(code_labels.values()) \
+        | {n for v in labels.values() for ns in v.values() for n in ns}
     relocs = relocs or {}
     fl = {}
-    if "P" in ranges:
-        s, ln = ranges["P"]
-        body.append("          .SECTION    P, CODE, ALIGN=4")
-        lines, us = emit_code(img, syms, unit, s, s + ln, funcs, fl)
+    code = next((sec for sec in ranges if sec in code_sections), None)
+    if code:
+        s, ln = ranges[code]
+        body.append(f"          .SECTION    {code}, CODE, ALIGN=4")
+        lines, us = emit_code(img, syms, unit, s, s + ln, funcs, fl, code_labels)
         body += lines
         used |= us
-        defined |= {n for n, _ in funcs}
-    for sec in ("C", "D"):
-        if sec not in ranges:
+        defined |= {n for n, _ in funcs} | set(code_labels.values())
+    for sec in ranges:
+        if sec in (code, bss_section):
             continue
         s, ln = ranges[sec]
         sec_names = {o: sorted(v) for o, v in labels.get(sec, {}).items()}
@@ -352,7 +366,7 @@ def write_unit(path, header, img, syms, unit, ranges, funcs, labels, exported,
         used |= us
         defined |= {n for v in sec_names.values() for n in v}
     if bss is not None:
-        body.append("          .SECTION    B, DATA, ALIGN=4")
+        body.append(f"          .SECTION    {bss_section}, DATA, ALIGN=4")
         offs = sorted(labels.get("B", {}))
         if not offs or offs[0]:
             sys.exit(f"{unit}: B without a symbol at its start")
@@ -388,7 +402,7 @@ def verify(src, syms, img, ranges, sdk="1.55J"):
             for s in d["sections"]}
     bad = []
     for s in d["sections"]:
-        if s["name"] == "B":
+        if s["name"] not in ranges or not s["objectDataHex"]:
             continue
         data = bytearray(bytes.fromhex(s["objectDataHex"]))
         for r in s["externalRelocations"]:
