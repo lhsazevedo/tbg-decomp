@@ -26,7 +26,8 @@ program; the test-mode program after it is ignored). It derives from Rev A
   accounts for, are asm in `naomi/asm/<NAOMI address>[_<DC unit>].src`.
   These are build inputs, edited like `asm/decompiled/`. Once a unit builds
   from C, its `.src` moves to `naomi/asm/matched/` (as `asm/matched/` for the
-  DC units): archival, never assembled.
+  DC units): the matching build no longer assembles it, the tests do (see
+  Testing).
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
   then the game, then 608 R10.1 library members named one by one
@@ -42,6 +43,25 @@ They were bootstrapped once from the ROM by a script since deleted (commit
 59a6c41e): it placed the shared units and the R10.1 objects the scan found,
 gave the bytes between them to NAOMI units, disassembled each and checked it
 assembled back to the ROM's bytes.
+
+## Testing
+
+`./scripts/run_tests.py --version naomi` builds the test objects
+(`./build.py test --version naomi`, into `build/output_test_naomi`) and runs
+`naomi/tests.php`. Each group runs against two objects: the C, compiled with
+`VERSION_NAOMI` and `UNIT_TESTING`, and the unit's `naomi/asm/matched/`
+archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
+`naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
+`tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
+does, so it is left out). Paths in `naomi/tests.php` are relative to it.
+
+An archive must carry the C's names, so a test finds the same symbols in both
+objects: when a unit moves to `naomi/asm/matched/`, give its `.src` the names
+the C uses (its own symbols and the ones it imports, `alias+H'n` where the C
+reaches into a struct), gate the exports of the C's `STATIC` symbols under
+`.AIFDEF UNIT_TESTING`, and define the data the C defines. The three archives
+here were renamed by pairing each symbol and relocation with the C object's at
+the same section offset.
 
 ## Layout
 

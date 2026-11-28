@@ -8,6 +8,9 @@ Tests are executable, frame-sized specs for an SH4 CPU simulator. Each test prep
 ./docker-run.sh ./scripts/run_tests.py -c /app/tests/path/to/test.php -d   # + debug trace
 ```
 
+NAOMI has its own suite, `naomi/tests.php` (tests in `naomi/tests/`), run with
+`./scripts/run_tests.py --version naomi`; see `docs/naomi.md` (Testing).
+
 For the full DSL reference and advanced patterns see [`dsl-reference.md`](dsl-reference.md).
 
 ---
