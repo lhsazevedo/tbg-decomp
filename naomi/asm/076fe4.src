@@ -127,7 +127,7 @@
           .EXPORT     _FUN_8c077088
           .EXPORT     _FUN_8c077194
           .EXPORT     _FUN_8c0771d6
-          .EXPORT     _FUN_8c0771de
+          .EXPORT     _njInitSystem
           .EXPORT     _FUN_8c077588
           .EXPORT     _FUN_8c07787c
           .EXPORT     _FUN_8c077a44
@@ -139,7 +139,7 @@
           .EXPORT     _FUN_8c077ebe
           .EXPORT     _FUN_8c077f5c
           .EXPORT     _FUN_8c077fca
-          .EXPORT     _FUN_8c078040
+          .EXPORT     _njExitSystem
           .EXPORT     _FUN_8c078528
           .EXPORT     _FUN_8c07852e
           .EXPORT     _FUN_8c0788ec
@@ -409,7 +409,7 @@ _FUN_8c0771d6:
           MOV.L       @R2,R3
           RTS
           MOV.L       R3,@(4,R4)
-_FUN_8c0771de:
+_njInitSystem:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2393,7 +2393,7 @@ _FUN_8c077fca:
           MOV.L       @R15+,R13
           .DATA.W     H'D317
           .DATA.L     H'6032000B
-_FUN_8c078040:
+_njExitSystem:
           STS.L       PR,@-R15
           MOV.L       LP_8c0780a0,R3
           MOV.L       LP_8c07809c,R4

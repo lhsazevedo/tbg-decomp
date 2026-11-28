@@ -1,7 +1,7 @@
 ; 023be8_game: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c023b74
           .IMPORT     _FUN_8c023b84
-          .IMPORT     _FUN_8c026f6c
+          .IMPORT     _SbExitSystem_8c014a24
           .IMPORT     _FUN_8c02b7ba
           .IMPORT     _FUN_8c04801c
           .IMPORT     _FUN_8c048076
@@ -548,7 +548,7 @@ LP_8c023e60:
 LP_8c023e64:
           .DATA.L     _FUN_8c0493ca
 LP_8c023e68:
-          .DATA.L     _FUN_8c026f6c
+          .DATA.L     _SbExitSystem_8c014a24
 LP_8c023e6c:
           .DATA.L     _FUN_8c048076
 LP_8c023e70:
@@ -2814,7 +2814,7 @@ LP_8c024eac:
 LP_8c024eb0:
           .DATA.L     _var_8c173d5e
 LP_8c024eb4:
-          .DATA.L     _FUN_8c026f6c
+          .DATA.L     _SbExitSystem_8c014a24
 LP_8c024eb8:
           .DATA.L     _njWaitVSync
 LP_8c024ebc:

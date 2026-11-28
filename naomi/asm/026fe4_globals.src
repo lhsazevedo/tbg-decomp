@@ -1,5 +1,121 @@
 ; 026fe4_globals: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _init_bupGameName_8c04410c
+          .EXPORT     _var_busFont_8c1ba1c8
+          .EXPORT     _var_progress_8c1ba1cc
+          .EXPORT     _var_runEventFlags_8c1ba2b4
+          .EXPORT     _var_saveBuf_8c1ba2e0
+          .EXPORT     _var_backupFileHeader_8c1ba2e4
+          .EXPORT     _var_vmuIconFileBuf_8c1ba344
+          .EXPORT     _var_backupFileImageBuf_8c1ba348
+          .EXPORT     _var_selectedVm_8c1ba34c
+          .EXPORT     _var_saveSlot_8c1ba350
+          .EXPORT     _var_peripherals_8c1ba35c
+          .EXPORT     _var_tasks_8c1ba5e8
+          .EXPORT     _var_tasks_8c1ba808
+          .EXPORT     _var_tasks_8c1bac28
+          .EXPORT     _var_currentCourse_8c1bb868
+          .EXPORT     _var_runReportPending_8c1bb8b8
+          .EXPORT     _var_runWasPractice_8c1bb8bc
+          .EXPORT     _var_shouldShowFreeRunIntro_8c1bb8c0
+          .EXPORT     _var_playMode_8c1bb8d0
+          .EXPORT     _var_runSucceeded_8c1bb8dc
+          .EXPORT     _var_award_8c1bb8f8
+          .EXPORT     _var_gameMode_8c1bb8fc
+          .EXPORT     _var_cutsceneActive_8c1bb900
+          .EXPORT     _var_camera_8c1bb904
+          .EXPORT     _var_mirrorCamera_8c1bb944
+          .EXPORT     _var_busState_8c1bb9d0
+          .EXPORT     _var_playerBus_8c1bbd9c
+          .EXPORT     _var_nightLightIntensityStep_8c1bbda0
+          .EXPORT     _var_nightLightIntensityOff_8c1bbda8
+          .EXPORT     _var_nightLightIntensityOn_8c1bbdb0
+          .EXPORT     _var_nightLightColorStep_8c1bbdb8
+          .EXPORT     _var_nightLightColorOff_8c1bbdc4
+          .EXPORT     _var_nightLightColorOn_8c1bbdd0
+          .EXPORT     _var_pedestrianAssets_8c1bbfdc
+          .EXPORT     _var_routeModels_8c1bc3ec
+          .EXPORT     _var_segmentModels_8c1bc3f0
+          .EXPORT     _var_vmGameBuf_8c1bc454
+          .EXPORT     _var_crossingIntersectPoint_8c1bc458
+          .EXPORT     _var_crossingIntersectPointZ_8c1bc45c
+          .EXPORT     _var_groundQueryPoint_8c1bc460
+          .EXPORT     _var_scratchMatrix_8c1bc46c
+          .EXPORT     _var_8c1d6a88
+          .EXPORT     _var_8c1d6ad4
+          .EXPORT     _var_8c1d6adc
+          .EXPORT     _var_8c1d6b08
+          .EXPORT     _var_8c1d6b0a
+          .EXPORT     _var_8c1d6b14
+          .EXPORT     _var_8c1d6b15
+          .EXPORT     _var_8c1d6b30
+          .EXPORT     _var_8c1d6b44
+          .EXPORT     _var_8c1d6bb4
+          .EXPORT     _var_8c1d6bcc
+          .EXPORT     _var_8c1d6bd0
+          .EXPORT     _var_8c1d6bdc
+          .EXPORT     _var_8c1d6be4
+          .EXPORT     _var_8c1d6bec
+          .EXPORT     _var_8c1d6bee
+          .EXPORT     _var_8c1d6c3c
+          .EXPORT     _var_8c1d6c40
+          .EXPORT     _var_8c1d7cc0
+          .EXPORT     _var_8c1d80e4
+          .EXPORT     _var_8c1d80e8
+          .EXPORT     _var_8c1d80f0
+          .EXPORT     _var_8c1d80f4
+          .EXPORT     _var_8c1d8100
+          .EXPORT     _var_8c1d810c
+          .EXPORT     _var_8c1d8140
+          .EXPORT     _var_8c1d8144
+          .EXPORT     _var_8c1d8148
+          .EXPORT     _var_8c1d8150
+          .EXPORT     _var_8c1d8154
+          .EXPORT     _var_8c1d815c
+          .EXPORT     _var_8c1d8160
+          .EXPORT     _var_8c1d8164
+          .EXPORT     _var_8c1d8168
+          .EXPORT     _var_8c1d816c
+          .EXPORT     _var_8c1d8170
+          .EXPORT     _var_8c1d8200
+          .EXPORT     _var_8c1d82d0
+          .EXPORT     _var_8c1d84a8
+          .EXPORT     _var_8c1d84b4
+          .EXPORT     _var_8c1d84c8
+          .EXPORT     _var_8c1d8500
+          .EXPORT     _var_8c1d8530
+          .EXPORT     _var_8c1d8540
+          .EXPORT     _var_8c1d8598
+          .EXPORT     _var_8c1d85b4
+          .EXPORT     _var_8c1d85d0
+          .EXPORT     _var_8c1d85fc
+          .EXPORT     _var_8c1d8600
+          .EXPORT     _var_8c1d8608
+          .EXPORT     _var_8c1d8658
+          .EXPORT     _var_8c1d87f8
+          .EXPORT     _var_8c1d8860
+          .EXPORT     _var_8c1d8c70
+          .EXPORT     _var_8c1d8c74
+          .EXPORT     _var_8c1d8c78
+          .EXPORT     _var_8c1d8c7c
+          .EXPORT     _var_8c1d8c80
+          .EXPORT     _var_8c1d8c84
+          .EXPORT     _var_8c1d8c88
+          .EXPORT     _var_8c1d8c8c
+          .EXPORT     _var_8c1d8c90
+          .EXPORT     _var_8c1d8c94
+          .EXPORT     _var_8c1d8c98
+          .EXPORT     _var_8c1d8c9c
+          .EXPORT     _var_8c1d8ca0
+          .EXPORT     _var_8c1d8ca4
+          .EXPORT     _var_8c1d8ca8
+          .EXPORT     _var_8c1d8cac
+          .EXPORT     _var_8c1d8cb0
+          .EXPORT     _var_8c1d8cb4
+          .EXPORT     _var_8c1d8cb8
+          .EXPORT     _var_8c1d8cbc
+          .EXPORT     _var_8c1d8cc0
+          .EXPORT     _var_8c1d8d1c
+          .EXPORT     _var_8c1d8d20
           .EXPORT     _var_8c1d8d60
           .EXPORT     _var_8c1d8d8c
           .SECTION    D, DATA, ALIGN=4
@@ -9,6 +125,238 @@ _init_bupGameName_8c04410c:
           .DATA.L     H'28002A03
           .DATA.L     H'00002009
           .SECTION    B, DATA, ALIGN=4
+_var_busFont_8c1ba1c8:
+          .RES.B      4
+_var_progress_8c1ba1cc:
+          .RES.B      68
+_var_8c1d6a88:
+          .RES.B      76
+_var_8c1d6ad4:
+          .RES.B      8
+_var_8c1d6adc:
+          .RES.B      44
+_var_8c1d6b08:
+          .RES.B      2
+_var_8c1d6b0a:
+          .RES.B      10
+_var_8c1d6b14:
+          .RES.B      1
+_var_8c1d6b15:
+          .RES.B      23
+_var_runEventFlags_8c1ba2b4:
+          .RES.B      4
+_var_8c1d6b30:
+          .RES.B      20
+_var_8c1d6b44:
+          .RES.B      20
+_var_saveBuf_8c1ba2e0:
+          .RES.B      4
+_var_backupFileHeader_8c1ba2e4:
+          .RES.B      88
+_var_8c1d6bb4:
+          .RES.B      8
+_var_vmuIconFileBuf_8c1ba344:
+          .RES.B      4
+_var_backupFileImageBuf_8c1ba348:
+          .RES.B      4
+_var_selectedVm_8c1ba34c:
+          .RES.B      4
+_var_saveSlot_8c1ba350:
+          .RES.B      4
+_var_8c1d6bcc:
+          .RES.B      4
+_var_8c1d6bd0:
+          .RES.B      4
+_var_peripherals_8c1ba35c:
+          .RES.B      8
+_var_8c1d6bdc:
+          .RES.B      8
+_var_8c1d6be4:
+          .RES.B      8
+_var_8c1d6bec:
+          .RES.B      2
+_var_8c1d6bee:
+          .RES.B      78
+_var_8c1d6c3c:
+          .RES.B      4
+_var_8c1d6c40:
+          .RES.B      544
+_var_tasks_8c1ba5e8:
+          .RES.B      544
+_var_tasks_8c1ba808:
+          .RES.B      1056
+_var_tasks_8c1bac28:
+          .RES.B      2080
+_var_8c1d7cc0:
+          .RES.B      1056
+_var_currentCourse_8c1bb868:
+          .RES.B      4
+_var_8c1d80e4:
+          .RES.B      4
+_var_8c1d80e8:
+          .RES.B      8
+_var_8c1d80f0:
+          .RES.B      4
+_var_8c1d80f4:
+          .RES.B      12
+_var_8c1d8100:
+          .RES.B      12
+_var_8c1d810c:
+          .RES.B      40
+_var_runReportPending_8c1bb8b8:
+          .RES.B      4
+_var_runWasPractice_8c1bb8bc:
+          .RES.B      4
+_var_shouldShowFreeRunIntro_8c1bb8c0:
+          .RES.B      4
+_var_8c1d8140:
+          .RES.B      4
+_var_8c1d8144:
+          .RES.B      4
+_var_8c1d8148:
+          .RES.B      4
+_var_playMode_8c1bb8d0:
+          .RES.B      4
+_var_8c1d8150:
+          .RES.B      4
+_var_8c1d8154:
+          .RES.B      4
+_var_runSucceeded_8c1bb8dc:
+          .RES.B      4
+_var_8c1d815c:
+          .RES.B      4
+_var_8c1d8160:
+          .RES.B      4
+_var_8c1d8164:
+          .RES.B      4
+_var_8c1d8168:
+          .RES.B      4
+_var_8c1d816c:
+          .RES.B      4
+_var_8c1d8170:
+          .RES.B      4
+_var_award_8c1bb8f8:
+          .RES.B      4
+_var_gameMode_8c1bb8fc:
+          .RES.B      4
+_var_cutsceneActive_8c1bb900:
+          .RES.B      4
+_var_camera_8c1bb904:
+          .RES.B      64
+_var_mirrorCamera_8c1bb944:
+          .RES.B      64
+_var_8c1d8200:
+          .RES.B      76
+_var_busState_8c1bb9d0:
+          .RES.B      132
+_var_8c1d82d0:
+          .RES.B      472
+_var_8c1d84a8:
+          .RES.B      12
+_var_8c1d84b4:
+          .RES.B      20
+_var_8c1d84c8:
+          .RES.B      56
+_var_8c1d8500:
+          .RES.B      48
+_var_8c1d8530:
+          .RES.B      16
+_var_8c1d8540:
+          .RES.B      88
+_var_8c1d8598:
+          .RES.B      28
+_var_8c1d85b4:
+          .RES.B      28
+_var_8c1d85d0:
+          .RES.B      44
+_var_8c1d85fc:
+          .RES.B      4
+_var_8c1d8600:
+          .RES.B      8
+_var_8c1d8608:
+          .RES.B      16
+_var_playerBus_8c1bbd9c:
+          .RES.B      4
+_var_nightLightIntensityStep_8c1bbda0:
+          .RES.B      8
+_var_nightLightIntensityOff_8c1bbda8:
+          .RES.B      8
+_var_nightLightIntensityOn_8c1bbdb0:
+          .RES.B      8
+_var_nightLightColorStep_8c1bbdb8:
+          .RES.B      12
+_var_nightLightColorOff_8c1bbdc4:
+          .RES.B      12
+_var_nightLightColorOn_8c1bbdd0:
+          .RES.B      12
+_var_8c1d8658:
+          .RES.B      416
+_var_8c1d87f8:
+          .RES.B      96
+_var_pedestrianAssets_8c1bbfdc:
+          .RES.B      8
+_var_8c1d8860:
+          .RES.B      1032
+_var_routeModels_8c1bc3ec:
+          .RES.B      4
+_var_segmentModels_8c1bc3f0:
+          .RES.B      4
+_var_8c1d8c70:
+          .RES.B      4
+_var_8c1d8c74:
+          .RES.B      4
+_var_8c1d8c78:
+          .RES.B      4
+_var_8c1d8c7c:
+          .RES.B      4
+_var_8c1d8c80:
+          .RES.B      4
+_var_8c1d8c84:
+          .RES.B      4
+_var_8c1d8c88:
+          .RES.B      4
+_var_8c1d8c8c:
+          .RES.B      4
+_var_8c1d8c90:
+          .RES.B      4
+_var_8c1d8c94:
+          .RES.B      4
+_var_8c1d8c98:
+          .RES.B      4
+_var_8c1d8c9c:
+          .RES.B      4
+_var_8c1d8ca0:
+          .RES.B      4
+_var_8c1d8ca4:
+          .RES.B      4
+_var_8c1d8ca8:
+          .RES.B      4
+_var_8c1d8cac:
+          .RES.B      4
+_var_8c1d8cb0:
+          .RES.B      4
+_var_8c1d8cb4:
+          .RES.B      4
+_var_8c1d8cb8:
+          .RES.B      4
+_var_8c1d8cbc:
+          .RES.B      4
+_var_8c1d8cc0:
+          .RES.B      4
+_var_vmGameBuf_8c1bc454:
+          .RES.B      4
+_var_crossingIntersectPoint_8c1bc458:
+          .RES.B      4
+_var_crossingIntersectPointZ_8c1bc45c:
+          .RES.B      4
+_var_groundQueryPoint_8c1bc460:
+          .RES.B      12
+_var_scratchMatrix_8c1bc46c:
+          .RES.B      64
+_var_8c1d8d1c:
+          .RES.B      4
+_var_8c1d8d20:
+          .RES.B      64
 _var_8c1d8d60:
           .RES.B      44
 _var_8c1d8d8c:

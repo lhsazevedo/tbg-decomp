@@ -28,7 +28,7 @@
           .IMPORT     _var_8c329c84
           .IMPORT     _var_8c329c88
           .IMPORT     _var_8c329c8c
-          .EXPORT     _FUN_8c073374
+          .EXPORT     _pdInitPeripheral
           .EXPORT     _FUN_8c07344c
           .EXPORT     _FUN_8c0734f2
           .EXPORT     _FUN_8c073530
@@ -37,10 +37,10 @@
           .EXPORT     _FUN_8c073736
           .EXPORT     _FUN_8c07376a
           .EXPORT     _FUN_8c073870
-          .EXPORT     _FUN_8c073894
-          .EXPORT     _FUN_8c073a38
+          .EXPORT     _pdExitPeripheral
+          .EXPORT     _syMallocInit
           .EXPORT     _FUN_8c073a7e
-          .EXPORT     _FUN_8c073a92
+          .EXPORT     _syMallocFinish
           .EXPORT     _FUN_8c073a96
           .EXPORT     _FUN_8c073b10
           .EXPORT     _FUN_8c073b1a
@@ -51,7 +51,7 @@
           .EXPORT     _syFree
           .EXPORT     _syMalloc
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c073374:
+_pdInitPeripheral:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -768,7 +768,7 @@ LP_8c07388c:
           .DATA.L     __modls
 LP_8c073890:
           .DATA.L     _var_8c329c24
-_FUN_8c073894:
+_pdExitPeripheral:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       LP_8c0739b4,R1
@@ -901,7 +901,7 @@ LP_8c0739c4:
           .DATA.L     H'00000009
           .DATA.L     H'8C0A8564
           .DATA.L     H'8C0A856C
-_FUN_8c073a38:
+_syMallocInit:
           MOV.L       R14,@-R15
           MOV         R5,R14
           ADD         #31,R4
@@ -950,7 +950,7 @@ LAB_8c073a8c:
 LAB_8c073a8e:
           RTS
           MOV         R6,R0
-_FUN_8c073a92:
+_syMallocFinish:
           RTS
           NOP
 _FUN_8c073a96:

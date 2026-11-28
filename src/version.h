@@ -14,12 +14,19 @@
 /* One flag per Rev A change; the version only picks the defaults. Units test
    `#if FLAG` (always 0 or 1), never VERSION. Override one with -DFLAG=0/1.
    REV_A_FIX_ = bug fix, REV_A_CHANGE_ = rule or content change; the REV_A_
-   prefix says where a change came from, apart from changes of our own. */
+   (or NAOMI_) prefix says where a change came from, apart from changes of our
+   own. */
 
 #if VERSION >= VERSION_REVA
 #define VERSION_DEFAULT 1
 #else
 #define VERSION_DEFAULT 0
+#endif
+
+#if VERSION >= VERSION_NAOMI
+#define NAOMI_DEFAULT 1
+#else
+#define NAOMI_DEFAULT 0
 #endif
 
 /* RouteInstallLoad / UnusedLoadInstall also NULL var_routeModelIndexes and var_viewParams. */
@@ -85,6 +92,13 @@
 /* Course menu: the unused trial-version dialog (data). */
 #ifndef REV_A_CHANGE_TRIAL_VERSION_DIALOG
 #define REV_A_CHANGE_TRIAL_VERSION_DIALOG VERSION_DEFAULT
+#endif
+
+/* NAOMI changes, on top of Rev A's. */
+
+/* SbInitSystem: the heap runs to 0x8dffffff, the end of NAOMI's 32 MB. */
+#ifndef NAOMI_CHANGE_WORK_RAM_32MB
+#define NAOMI_CHANGE_WORK_RAM_32MB NAOMI_DEFAULT
 #endif
 
 #endif // _VERSION_H

@@ -45,6 +45,7 @@
           .IMPORT     _TileStreamReleaseAll_8c021a24
           .IMPORT     _TileStreamRequestUpload_8c02190a
           .IMPORT     _TrafficRelocatePlacementTable_8c026da4
+          .IMPORT     _var_8c1d8d20
           .IMPORT     __divls
           .IMPORT     _init_8c059d34
           .IMPORT     _init_8c059da0
@@ -891,7 +892,6 @@
           .EXPORT     _init_8c061da8
           .EXPORT     _init_8c061eac
           .EXPORT     _init_8c061edc
-          .EXPORT     _var_8c1d8d20
           .SECTION    P, CODE, ALIGN=4
 _FUN_8c025bb4:
           MOV.L       R14,@-R15
@@ -7363,7 +7363,4 @@ _init_8c061eac:
 _init_8c061edc:
           .DATA.L     _FUN_8c026d62
           .DATA.L     _FUN_8c026cf8
-          .SECTION    B, DATA, ALIGN=4
-_var_8c1d8d20:
-          .RES.B      64
           .END

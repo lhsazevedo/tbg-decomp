@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 37 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`), 41 NAOMI-only |
+| Units | 78 game objects: 38 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 40 NAOMI-only |
 
 ## Building
 
@@ -88,7 +88,7 @@ estimates.
 | 8C023BE8-8C024EEC | `023be8_game` | naomi/asm (C D B) | `0129cc_game` |
 | 8C024EEC-8C025BB4 | `024eec_route` | naomi/asm (C D B) | `013ae8_route` |
 | 8C025BB4-8C026EF8 | `025bb4` | naomi/asm (C D B) | - |
-| 8C026EF8-8C026FE4 | `026ef8_sbinit` | naomi/asm | `0149b0_sbinit` |
+| 8C026EF8-8C026FE4 | `0149b0_sbinit` | src (C, NAOMI flags) | same |
 | - | `026fe4_globals` | naomi/asm (D B) | `1ba1c8_globals` |
 | 8C026FE4-8C0270D4 | `014a9c_tasks` | src (C) | same |
 | 8C0270D4-8C02749C | `014b8c_backup` | src (C) | same |
@@ -162,7 +162,10 @@ Cuts the code settled, against the draft map: `unused_load`'s code is in
 `025bb4` (a tail call crosses 8C026E2C), the stretch after `hud` belongs to
 `hud` (a `bsr` from it to 8C036AEE), the one after `bus_input` to
 `bus_input` (its literal pool is past 8C03B818), and `drive_msg` and
-`grading` are one unit (`bra` across 8C042B40).
+`grading` are one unit (`bra` across 8C042B40). B: `sbinit`'s buffers start
+at 8C1A763C, so the bootstrap's `route` B ends there, and everything after them
+up to `026fe4_globals`' own (DC `globals`' B, and `025bb4`'s one item) is
+`026fe4_globals`'.
 
 The scan only places objects with code, so data-only library members are
 invisible to it: `_rnext` (D) and `_errno` (B) had been folded into `049d8c`
@@ -241,6 +244,16 @@ dcmatch scan naomi.bin --base 0x8c020000 --db reva.json        # whole objects
 dcmatch scan naomi.bin --base 0x8c020000 --db db.json --sdk "Katana R10.1"
 python3 delink.py naomi.bin --base 8c020000 --range 8C02117C-8C04AB7C
 ```
+
+## NAOMI changes
+
+Shared units ported from `naomi/asm` to C, each difference a flag in
+`src/version.h` (`NAOMI_FIX_` / `NAOMI_CHANGE_`, defaulted on by
+`VERSION_NAOMI` through `NAOMI_DEFAULT`):
+
+| Function | Flag | NAOMI |
+|---|---|---|
+| `SbInitSystem` | `NAOMI_CHANGE_WORK_RAM_32MB` | The heap runs to 0x8DFFFFFF (DC: 0x8D000000), NAOMI's 32 MB |
 
 ## Rev A flags in NAOMI
 

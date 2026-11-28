@@ -27,7 +27,7 @@
           .EXPORT     _FUN_8c07599a
           .EXPORT     _FUN_8c0759b4
           .EXPORT     _FUN_8c0759d4
-          .EXPORT     _FUN_8c075c2a
+          .EXPORT     _gdFsInit
           .EXPORT     _FUN_8c075c48
           .EXPORT     _FUN_8c075d4c
           .EXPORT     _FUN_8c075e40
@@ -795,7 +795,7 @@ LAB_8c075c02:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c075c2a:
+_gdFsInit:
           MOV.L       LP_8c075c44,R3
           JMP         @R3
           NOP

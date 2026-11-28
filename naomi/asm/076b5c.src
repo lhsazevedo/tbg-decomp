@@ -27,13 +27,13 @@
           .EXPORT     _FUN_8c076ce6
           .EXPORT     _FUN_8c076cfc
           .EXPORT     _FUN_8c076d14
-          .EXPORT     _FUN_8c076d4c
-          .EXPORT     _FUN_8c076d7c
-          .EXPORT     _FUN_8c076d94
+          .EXPORT     _syHwInit
+          .EXPORT     _syHwInit2
+          .EXPORT     _syHwFinish
           .EXPORT     _FUN_8c076dd6
           .EXPORT     _FUN_8c076de6
           .EXPORT     _FUN_8c076e00
-          .EXPORT     _FUN_8c076e8c
+          .EXPORT     _syBtExit
           .EXPORT     _FUN_8c076ea4
           .EXPORT     _gdFsExecServer
           .EXPORT     _gdFsLoadDir
@@ -251,7 +251,7 @@ LP_8c076d44:
           .DATA.L     _init_8c1131d0
 LP_8c076d48:
           .DATA.L     _const_8c10c084
-_FUN_8c076d4c:
+_syHwInit:
           STS.L       PR,@-R15
           BSR         _FUN_8c076e00
           NOP
@@ -276,7 +276,7 @@ _FUN_8c076d4c:
           MOV.L       LP_8c076e4c,R2
           JMP         @R2
           LDS.L       @R15+,PR
-_FUN_8c076d7c:
+_syHwInit2:
           STS.L       PR,@-R15
           MOV.L       LP_8c076e50,R3
           JSR         @R3
@@ -289,7 +289,7 @@ _FUN_8c076d7c:
           MOV.L       LP_8c076e58,R5
           JMP         @R3
           LDS.L       @R15+,PR
-_FUN_8c076d94:
+_syHwFinish:
           STS.L       PR,@-R15
           ADD         #-4,R15
           STC         sr,R0
@@ -422,7 +422,7 @@ LP_8c076e84:
           .DATA.L     H'FFD00008
 LP_8c076e88:
           .DATA.L     _const_8c10c184
-_FUN_8c076e8c:
+_syBtExit:
           STS.L       PR,@-R15
           MOV.L       LP_8c076e9c,R3
           JSR         @R3
