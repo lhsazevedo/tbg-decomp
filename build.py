@@ -217,17 +217,20 @@ class Version(NamedTuple):
     end: int = None             # the image's end, when past the linked data
     asm: Path = None            # its own units' asm (units naomi/<name>); the ones not
                                 # in units are library objects the template places
+    test_asm: Path = None       # the asm the unit tests run against, besides the C
 
 
 VERSIONS = {
     "orig": Version("VERSION_ORIG", "a6df9e0de39b2d11e9339aef915d20e35763ec81",  # V1.003
-                    "1.55J", 0x8C010000, "lnk_template.sub", UNITS),
+                    "1.55J", 0x8C010000, "lnk_template.sub", UNITS,
+                    test_asm=DECOMPILED_ASM_DIR),
     "reva": Version("VERSION_REVA", "f9794ad94564e78e35909bdde03221d3af3efd62",  # V2.000
                     "1.55J", 0x8C010000, "lnk_template.sub", UNITS),
     # epr-23468a.ic22 0x0..0xF9B00, the main program
     "naomi": Version("VERSION_NAOMI", "556049ceba78d793e463bfc77f5102244e701522",
                      "R10.1", 0x8C020000, "lnk_naomi.sub", NAOMI_UNITS,
-                     end=0x8C119B00, asm=Path("naomi/asm")),
+                     end=0x8C119B00, asm=Path("naomi/asm"),
+                     test_asm=Path("naomi/asm/matched")),
 }
 ASMSH_FLAGS = ["-debug", "-cpu=sh4", "-endian=little", "-sjis"]
 
@@ -477,14 +480,16 @@ def build_matching(sdk, args):
 
 
 def build_test(sdk, args):
-    """A unit the matching build compiles from C has no archive and is tested
-    against the C alone."""
-    out = BUILD / "output_test"
+    """The C, and the asm the tests also run it against: the original's
+    asm/decompiled (a unit its matching build compiles from C is tested
+    against the C alone), NAOMI's naomi/asm/matched."""
+    out = output_dir("output_test", args.version)
     fresh(out)
-    for src in sorted(DECOMPILED_ASM_DIR.glob("*.src")):
+    for src in sorted(VERSIONS[args.version].test_asm.glob("*.src")):
         sdk.asmsh(src, obj_path(out, src), ["UNIT_TESTING"])
     for src in sorted(Path("src").rglob("*.c")):
-        sdk.shc(src, obj_path(out, src), BUILD / "shc_testing.sub")
+        sdk.shc(src, obj_path(out, src), BUILD / "shc_testing.sub",
+                ["__SHC__", "UNIT_TESTING", version_define(args.version)])
     sdk.summary()
 
 
@@ -495,9 +500,8 @@ def banner(msg):
 
 def clean():
     for version in VERSIONS:
-        for out in ("output", "output_matching"):
+        for out in ("output", "output_matching", "output_test"):
             fresh(output_dir(out, version))
-    fresh(BUILD / "output_test")
 
 
 def main():
@@ -511,9 +515,9 @@ def main():
     parser.add_argument("--listing", action="store_true",
                         help="also write each C unit's compiled asm to <obj>.src")
     parser.add_argument("--version", choices=VERSIONS, default="orig",
-                        help="game version for the regular and matching builds "
-                             "(default: orig, V1.003; reva is V2.000; naomi is the "
-                             "arcade release, matching build only)")
+                        help="game version (default: orig, V1.003; reva is V2.000, "
+                             "no unit tests; naomi is the arcade release, no regular "
+                             "build)")
     regular = parser.add_argument_group("regular build options")
     regular.add_argument("--serial-debug", action="store_true",
                        help="enable serial logging")
@@ -529,8 +533,8 @@ def main():
     if args.target != "regular" and (args.serial_debug or args.log_level
                                    or args.debug_menu or args.lang != "ja"):
         parser.error("build options only apply to the regular build")
-    if args.target == "test" and args.version != "orig":
-        parser.error("the unit tests cover the original version only")
+    if args.target == "test" and not VERSIONS[args.version].test_asm:
+        parser.error(f"{args.version} has no unit tests")
     if args.target == "regular" and args.version == "naomi":
         parser.error("naomi has only the matching build")
 

@@ -14,4 +14,3 @@
 -sjis
 -round=nearest
 -string=const 
--define=__SHC__,UNIT_TESTING
