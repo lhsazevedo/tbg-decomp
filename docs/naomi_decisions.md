@@ -213,6 +213,33 @@ Each one says what was done and how to undo it.
 42. **`hud`'s `FUN_8c02507c` is `GameEnterDrive_8c01306e`** (NAOMI's copy: 178
     of 209 instructions align): renamed in `naomi/asm`, `hud`'s C, archive and
     NAOMI tests; `route.h`'s declaration is gone. Undo: rename back.
+43. **One flag, `NAOMI_CHANGE_ARCADE_COURSES`, for `route`'s course data and
+    the schedule choice** in `requestCourseAssets`: the `schedules_0x68` it
+    indexes lives in that data. Undo: split it in two.
+44. **For review, shared data retyped:** DC's type-2 scene rows `init_8c040eb8`
+    and `init_8c040f18` are `Rec_ssib` (DC: `Rec_ssii`), the type NAOMI's rows
+    take (`NAOMI_CHANGE_SCENE_OBJECT_START_PHASE` adds their fifth byte). The DC
+    bytes are identical, and NAOMI shares the rows. Undo: retype them back and
+    give NAOMI its own arms.
+45. **Shape guesses inside the flags** (each matches; none is proven):
+    `segmentReloadTask`'s no-op `(int)` in
+    `[(int)(var_prevStopSegment_8c22870c + 1)]` (without it SHC folds the `+ 1`
+    into the load); `drawLoadingDots`/`drawLoadingTimer` use the global
+    directly, no local pointer; `drawLoadingDemo` reads `var_8c1d8d20` through
+    a local `ArcadeStatus *` cast (retyping the global breaks `attract`'s
+    `guideMode`). Undo: rewrite them.
+46. **For review: `drawLoadingScreen` has no prototype**, so `unusedLoadTask`
+    calls it without the argument, as NAOMI does (r4 is whatever it held; its
+    test does not assert it). Undo: give it a prototype and pass an argument
+    (NAOMI passes none).
+47. **Inferred names:** `OperatorSettings` (`023be8`'s settings, returned by
+    copy from `FUN_8c0249be`), `LoadingScreen`, `QuadSheet`;
+    `RouteFreeQuadSheet`, `RouteRequestQuadSheet`, `RouteRequestLoadingScreen`,
+    `loadingHoldDone`, `drawLoadingTimer`, `drawLoadingDots`, `drawLoadingDemo`,
+    `drawLoadingRoute`, `endLoadingScreen`, `startLoadingScreen`,
+    `drawLoadingScreen`; and `FUN_8c024012`'s comment ("unpacks the entries
+    registered with it", an inference). Added `src/0275ac.h` for the NAOMI-only
+    asm unit's `FUN_8c027660`. Undo: rename.
 
 ## Decided (2026-11-28)
 
@@ -234,27 +261,6 @@ Each one says what was done and how to undo it.
 
 ## Open (yours)
 
-- **`route` blocked: NAOMI built `route` and `unused_load` as one object**, the
-  `drive_msg`/`grading` question again. `UnusedLoadInstall` (8C0269DC, its 0x400
-  queues) sits after `RouteUnusedTask`, and NAOMI-only functions after it that
-  `route`'s tasks `bsr`/`bra` into (8C026E2C draws the loading screen, 8C026DCA
-  and 8C026DC0 start and end it, 8C026B98). Otherwise flaggable:
-  - same: `RouteClearModelSlots`, `syncRouteModelAssets`, `finishAssetLoad`,
-    `RouteStartModelLoadPass`, `RouteFreeAllModels`, `syncPedestrianAssets`,
-    `RouteFreePedestrianAssets`, `freeSegmentAssets`, `syncSegmentAssets`, the
-    three latch functions;
-  - changed: `requestVehicleAssets` (a branch on a global), `RouteFreeVehicleAssets`
-    (its loop gone), `requestCourseAssets` (+44: `ukn_0x0c` from a
-    struct-returning call indexing the config's 0x68 table, the reline load,
-    the mac loads reordered), `routeLoadTask` (6 states, NAOMI's loading screen,
-    the done arm starts `hud`'s cards or the guide), `RouteInstallLoad` (no back
-    colour), `segmentReloadTask`, `RouteInstallSegmentReload` (the refund is
-    `023be8`'s `FUN_8c0249b8()`, not 30), `RouteUnusedTask`;
-  - NAOMI-only: 8C026A3C..8C026E2C, eleven functions (loading screen
-    `load_arcade.pvr`/`.bin`, its 24-byte state `var_8c1a7624`/`var_8c1a7630`),
-    and 0x474 bytes of D (pointers into the course tables) before
-    `init_bupGameName`.
-  Same answer as `drive_msg` needed (one NAOMI object from two shared sources).
 - **`game` blocked by one instruction.** Everything else matches: every function
   of NAOMI's `game` compiles from the flagged C (`cc.py`) but `GameInit`, whose
   end has one more `mov r12,r2` (after `njRandomSeed(FUN_8c048f4c())`, before
@@ -289,6 +295,8 @@ Each one says what was done and how to undo it.
   - `BusInputUpdateCabinet` (`bus_input`): mocking `game`'s `FUN_8c0249e4`,
     which returns a 4-byte struct through a pointer at @(0,R15), would need the
     same dummy arguments.
+  - `requestCourseAssets` (`route`): `023be8`'s `FUN_8c0249be` returns
+    `OperatorSettings` through @(0,R15).
 - **Left untested: `passenger`'s Ome BGM case** (`stopSceneTask`'s end and
   `skipStopTask`): NAOMI's Ome arm sets no track, so the call passes whatever
   r5 holds; nothing real to assert.
@@ -374,3 +382,4 @@ Each one says what was done and how to undo it.
 - Batch 10: globals built from C (`NAOMI_CHANGE_ARCADE_LOADING_SCREEN`; DC `globals` now builds from C too, Taken 36).
 - Batch 10: route blocked (one object with `unused_load`, see Open); the bootstrap's game/route/023be8 names fixed (Taken 40).
 - Batch 10: game blocked by one instruction in `GameInit` (see Open; WIP in scratchpad).
+- Batch 11: route built from C, one object with `unused_load` (`NAOMI_CHANGE_ARCADE_COURSES`, `NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE`, `NAOMI_CHANGE_COMMON_DIR`, `NAOMI_CHANGE_ARCADE_MAC_FILES`, `NAOMI_CHANGE_SEGMENT_REFUND_SETTING`, reused six; Taken 43-47); `requestCourseAssets` untested (struct return).

@@ -25,6 +25,10 @@ typedef enum {
     ROUTE_LOAD_STATE_WAIT      = 2,
     ROUTE_LOAD_STATE_IDLE      = 3,
     ROUTE_LOAD_STATE_DONE      = 4,
+#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+    /* routeLoadTask_8c014338 only: DONE waits out the loading screen */
+    ROUTE_LOAD_STATE_EXIT      = 5,
+#endif
 } RouteLoadState;
 
 /* Task layout as seen by the course load tasks. */
@@ -181,6 +185,10 @@ typedef struct {
     char *tileLayer2File_0x5c;
     char *tileLayer3File_0x60;
     char *tileLayer4File_0x64;
+#if NAOMI_CHANGE_ARCADE_COURSES
+    /* ukn_0x0c's alternatives; requestCourseAssets_8c014088 picks one */
+    Uint8 **schedules_0x68;
+#endif
 } CourseConfig;
 
 extern CourseConfig *var_currentCourseConfig_8c18ad18;
@@ -217,5 +225,24 @@ void RouteFreePedestrianAssets_8c013ee4(void);
 int RouteGetLatch_8c01432a(void);
 /* Nothing calls it. */
 void RouteInstallUnusedLoad_8c014934();
+
+#if NAOMI_CHANGE_QUAD_SPRITE_SHEETS
+/* A quad-texture sprite sheet: its texlist and names, and the .bin of
+   entries (SpriteGetQuadSize_8c027570 reads it). */
+typedef struct {
+    NJS_TEXLIST *texlist_0x00;
+    NJS_TEXNAME *texnames_0x04;
+    void *data_0x08;
+} QuadSheet;
+
+void RouteFreeQuadSheet_8c026a3c(QuadSheet *sheet);
+/* Queues `count` textures `names` and `datFile`, all from \SYSTEM; 0 when
+   out of memory. */
+int RouteRequestQuadSheet_8c026a7a(QuadSheet *sheet, char **names, char *datFile, int count);
+#endif
+
+#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+void RouteRequestLoadingScreen_8c026b54(void);
+#endif
 
 #endif // _013AE8_ROUTE_H

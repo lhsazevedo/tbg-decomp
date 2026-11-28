@@ -374,4 +374,35 @@
 #define NAOMI_CHANGE_ARCADE_LOADING_SCREEN NAOMI_DEFAULT
 #endif
 
+/* route: NAOMI's course tables (segments, stop counts, scene objects, one
+   more course), and each course carries three schedules (ukn_0x0c), one
+   picked by 023be8's operator setting. */
+#ifndef NAOMI_CHANGE_ARCADE_COURSES
+#define NAOMI_CHANGE_ARCADE_COURSES NAOMI_DEFAULT
+#endif
+
+/* route: RouteFreeVehicleAssets no longer releases the interior's cache
+   textures, and segmentReloadTask no longer loads them. */
+#ifndef NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE
+#define NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE NAOMI_DEFAULT
+#endif
+
+/* route: Shinjuku's and Wangan's courses load from \COMMON (DC: \SD_COMMON
+   etc.); their PVR directories and Ome's stay. */
+#ifndef NAOMI_CHANGE_COMMON_DIR
+#define NAOMI_CHANGE_COMMON_DIR NAOMI_DEFAULT
+#endif
+
+/* route queues the course's four mac files only in the attract demo;
+   otherwise routeLoadTask has 023be8's FUN_8c024012 provide them. */
+#ifndef NAOMI_CHANGE_ARCADE_MAC_FILES
+#define NAOMI_CHANGE_ARCADE_MAC_FILES NAOMI_DEFAULT
+#endif
+
+/* RouteInstallSegmentReload refunds 023be8's FUN_8c0249b8() driver points
+   (an operator setting; DC 30). */
+#ifndef NAOMI_CHANGE_SEGMENT_REFUND_SETTING
+#define NAOMI_CHANGE_SEGMENT_REFUND_SETTING NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

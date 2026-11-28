@@ -25,9 +25,9 @@
           .IMPORT     _FUN_8c024dd4
           .IMPORT     _FUN_8c024e4c
           .IMPORT     _FUN_8c024e8e
-          .IMPORT     _FUN_8c025c76
-          .IMPORT     _FUN_8c026624
-          .IMPORT     _FUN_8c026b54
+          .IMPORT     _RouteClearModelSlots_8c013bbc
+          .IMPORT     _RouteInstallLoad_8c0144fc
+          .IMPORT     _RouteRequestLoadingScreen_8c026b54
           .IMPORT     _SbExitSystem_8c014a24
           .IMPORT     _AttractClearBusCamera_8c0281ba
           .IMPORT     _AttractInstallGuide_8c028bd0
@@ -56,7 +56,7 @@
           .IMPORT     _FUN_8c076d14
           .IMPORT     _var_currentCourseConfig_8c18ad18
           .IMPORT     _var_route_8c18ad1c
-          .IMPORT     _var_8c1a7588
+          .IMPORT     _var_viewParams_8c18ad28
           .IMPORT     _syBtExit
           .IMPORT     _FUN_8c076ea4
           .IMPORT     _FUN_8c076fe4
@@ -602,7 +602,7 @@ LP_8c025194:
 LP_8c025198:
           .DATA.L     _njSetBackColor
 LP_8c02519c:
-          .DATA.L     _var_8c1a7588
+          .DATA.L     _var_viewParams_8c18ad28
 LP_8c0251a0:
           .DATA.L     _FUN_8c09647c
 LP_8c0251a4:
@@ -1005,7 +1005,7 @@ LP_8c025498:
 LP_8c02549c:
           .DATA.L     _var_savedCameraCueState_8c227da8
 LP_8c0254a0:
-          .DATA.L     _FUN_8c026624
+          .DATA.L     _RouteInstallLoad_8c0144fc
 LP_8c0254a4:
           .DATA.L     _RouteGetLatch_8c01432a
 LP_8c0254a8:
@@ -1412,7 +1412,7 @@ LP_8c0257a0:
 LP_8c0257a4:
           .DATA.L     _var_routeModelSlots_8c1bbddc
 LP_8c0257a8:
-          .DATA.L     _FUN_8c025c76
+          .DATA.L     _RouteClearModelSlots_8c013bbc
 LP_8c0257ac:
           .DATA.L     _var_pedestrianAssets_8c1bbfdc
 LP_8c0257b0:
@@ -1717,7 +1717,7 @@ LP_8c025a00:
 LP_8c025a04:
           .DATA.L     _const_8c04f004
 LP_8c025a08:
-          .DATA.L     _FUN_8c026b54
+          .DATA.L     _RouteRequestLoadingScreen_8c026b54
 LP_8c025a0c:
           .DATA.L     _CourseMenuRequestCommonResources_8c01852c
 LP_8c025a10:

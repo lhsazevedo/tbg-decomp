@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 67 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 11 NAOMI-only |
+| Units | 78 game objects: 68 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 10 NAOMI-only |
 
 ## Building
 
@@ -54,8 +54,9 @@ archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
 does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
-`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s, `BusInputUpdate`'s, `updateTask`'s, `HudInstall`'s, `stopSceneTask`'s, `skipStopTask`'s, `PassengerStopSceneInit`'s, `demoLoadTask`'s and `AttractStart`'s, which have
-NAOMI counterparts). Paths in `naomi/tests.php` are relative to it.
+`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s, `BusInputUpdate`'s, `updateTask`'s, `HudInstall`'s, `stopSceneTask`'s, `skipStopTask`'s, `PassengerStopSceneInit`'s, `demoLoadTask`'s, `AttractStart`'s and seven of `route`'s, which have
+NAOMI counterparts; `requestCourseAssets`' has none: its `FUN_8c0249be` returns a
+struct through `@(0,R15)`, which sh4objtest cannot mock). Paths in `naomi/tests.php` are relative to it.
 
 An archive must carry the C's names, so a test finds the same symbols in both
 objects: when a unit moves to `naomi/asm/matched/`, give its `.src` the names
@@ -113,7 +114,7 @@ estimates.
 | 8C023468-8C023BE8 | `012324_input` | src (C, NAOMI flags) | same |
 | 8C023BE8-8C024EEC | `023be8` | naomi/asm (C D B) | - |
 | 8C024EEC-8C025BB4 | `024eec_game` | naomi/asm (C D B) | `0129cc_game` |
-| 8C025BB4-8C026EF8 | `025bb4_route` | naomi/asm (C D B) | `013ae8_route` |
+| 8C025BB4-8C026EF8 | `013ae8_route` | src (C, NAOMI flags) | same |
 | 8C026EF8-8C026FE4 | `0149b0_sbinit` | src (C, NAOMI flags) | same |
 | - | `1ba1c8_globals` | src (C, NAOMI flags) | same |
 | 8C026FE4-8C0270D4 | `014a9c_tasks` | src (C) | same |
@@ -344,7 +345,18 @@ with its copy where NAOMI inserts new ones:
 | `AttractStart` | `NAOMI_CHANGE_ATTRACT_DEMOS` | Two demos (index 1 then 0: `demo1`, `demo10`) from a 14-entry table of NAOMI's own (DC: 10 of 20) |
 | `demoLoadTask`, `AttractStart` | `NAOMI_CHANGE_DEMO_QUEUES` | `AttractStart` collects texture memory (`njGarbageTexture(var_tex, 0xc00)`) and inits the queues for 3 DATs and 1 PVM (DC 1 DAT); the load task frees them after unpacking |
 | `AttractRequestAssets`, `AttractInstallGuide` and 20 helpers | `NAOMI_CHANGE_ATTRACT_GUIDE` | New: `route` requests `add_demo_parts.dat`/`.dat`/`.pvm` into `var_8c1d9094.res_0x04` (16 bytes: the demo bus camera word, then the resource group), and `game`'s `GameEnterDrive` installs a task over the demo player (where DC installed `attractDemoTask`): demo 1 runs the cinematic tour, demo 0 a guide of twelve phases (scrolling prompts: close the doors, accelerate, drive safely, announce, signal, brake; bobbing arrows and blinking sprites, the demo paused while a prompt is up, `var_8c1d9094` giving it the bus camera). Either ends after its time (the tour's 1800 frames), on switch 0x80 (free play: `var_8c1d8d60` 1; else when `049b60`'s `FUN_8c0499c4` allows, starting a game through `game`'s `FUN_8c024976`/`FUN_8c024514`), or when `var_8c1d8d20`'s first two words pass their values at the start (to the title); one empty uncalled function (`FUN_8c0280f8`) |
-| `var_loadingResourceGroup` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | Gone from `globals`' B, and `game` no longer requests `loading.pvm`/`load_parts.dat`/`loading.dat`: NAOMI's `route` (still asm) draws a loading screen of its own (`load_arcade.pvr`/`.bin`, quad textures). `route`'s and `game`'s DC uses are under the flag, their NAOMI replacements not yet written |
+| `var_loadingResourceGroup` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | Gone from `globals`' B, and `game` no longer requests `loading.pvm`/`load_parts.dat`/`loading.dat`: NAOMI's `route` draws a loading screen of its own (`load_arcade.pvr`/`.bin`, quad textures). `route`'s and `game`'s DC uses are under the flag; `game`'s NAOMI replacement is not yet written |
+| `route` data, `requestCourseAssets` | `NAOMI_CHANGE_ARCADE_COURSES` | NAOMI's course tables (segments, stop counts, scene objects, a 49th course); each `CourseConfig` gains `schedules_0x68`, three schedules, and `requestCourseAssets` stores to `ukn_0x0c` the one `023be8`'s operator setting picks (`FUN_8c0249be`, `OperatorSettings.schedule_0x00`) |
+| `requestCourseAssets` | `NAOMI_CHANGE_COMMON_DIR` | Shinjuku's and Wangan's courses load from `\COMMON` (DC `\SD_COMMON` etc.); the PVR directories and Ome's stay |
+| `requestCourseAssets`, `routeLoadTask` | `NAOMI_CHANGE_ARCADE_MAC_FILES` | The four mac files are queued only in the attract demo; the load task calls `023be8`'s `FUN_8c024012` (unpacks the entries registered with it) before relocating them |
+| `requestCourseAssets`, `routeLoadTask` | `NAOMI_CHANGE_RELINE_BUS` | Outside the attract demo, `s_`/`w_reline_bus.dat` into `relineBus_0x50` (Shinjuku/Wangan); the load task's end clears `HudState.relinePoint_0x3c` |
+| `RouteFreeVehicleAssets`, `segmentReloadTask` | `NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE` | The interior's textures are neither released from nor loaded into the texture cache |
+| `RouteInstallSegmentReload` | `NAOMI_CHANGE_SEGMENT_REFUND_SETTING` | A segment boundary refunds `023be8`'s `FUN_8c0249b8()` driver points (an operator setting; DC 30) |
+| `requestVehicleAssets`, `routeLoadTask` | `NAOMI_CHANGE_ATTRACT_GUIDE` | The attract demo also requests the guide's assets (`AttractRequestAssets`); when the start switch went down during its loading screen (`var_8c1d90a4`), the load task's end drops the demo (render queue, overlay, `game`'s `FUN_8c024976`/`FUN_8c024514`) instead of entering the drive |
+| `routeLoadTask`, `segmentReloadTask` | `NAOMI_CHANGE_SEGMENT_START_CARDS` | Outside the attract demo the tasks end in `hud`'s `FUN_8c0365e4`/`FUN_8c0366f4` instead of `GameEnterDrive`; the segment reload first sets `RunState.scheduleTime_0x14` from the course's `ukn_0x0c` for the next stop |
+| `routeLoadTask`, `segmentReloadTask` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | `game`'s `FUN_8c0243a2` after the first queue pass starts |
+| `RouteRequestLoadingScreen` and 8 helpers; the three load tasks, `RouteInstallLoad`, `RouteInstallSegmentReload` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | New: `load_arcade.pvr`/`.bin` (`var_loadingScreen`, `LoadingScreen`), drawn through `0275ac`'s `FUN_8c027660` on a 0xfff5b757 back color: a frame, a 90-frame timer bar blinking every 10, nine dots with a walking gap, then (table `init_8c061edc`) the route's map at the current segment or, in the attract demo, a panel whose start switch can begin a game (`var_8c1d90a4`). The tasks draw it every frame and hold in a new state until the timer runs out; `routeLoadTask` gains `ROUTE_LOAD_STATE_EXIT` and `segmentReloadTask` `SEGMENT_RELOAD_STATE_HOLD` |
+| `RouteFreeQuadSheet`, `RouteRequestQuadSheet` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: free, and queue from `\SYSTEM`, a quad-texture sprite sheet (`QuadSheet`: texlist, names, entries `.bin`) |
 | `globals` | `NAOMI_CHANGE_RELINE_BUS`, `NAOMI_CHANGE_ATTRACT_GUIDE`, `NAOMI_CHANGE_SEGMENT_START_CARDS`/`NAOMI_CHANGE_HUD_OVERLAY` | B gains, last, `var_relineMode`, `var_8c1d8d20`, `var_8c1d8d60` (44 bytes, `ArcadeSettings`: only the free-play word is read) and `var_8c1d8d8c` |
 
 ## Rev A flags in NAOMI

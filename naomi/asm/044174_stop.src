@@ -43,7 +43,7 @@
           .EXPORT     _FUN_8c044174
           .EXPORT     _FUN_8c04419e
           .EXPORT     _StopUninstallGroup_8c02ca96
-          .EXPORT     _FUN_8c0443a4
+          .EXPORT     _StopSetup_8c02caba
           .EXPORT     _FUN_8c04455c
           .EXPORT     _FUN_8c044574
           .EXPORT     _FUN_8c044618
@@ -364,7 +364,7 @@ LAB_8c04439e:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0443a4:
+_StopSetup_8c02caba:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15

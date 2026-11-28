@@ -10,7 +10,7 @@
           .IMPORT     _FUN_8c0249b8
           .IMPORT     _FUN_8c024c26
           .IMPORT     _GameEnterDrive_8c01306e
-          .IMPORT     _FUN_8c0267d4
+          .IMPORT     _RouteInstallSegmentReload_8c01468e
           .IMPORT     _FUN_8c02ad5c
           .IMPORT     _ReplayMenuUninstallDrive_8c01614c
           .IMPORT     _ResultsShowRunEndScreen_8c034580
@@ -3384,7 +3384,7 @@ LP_8c044098:
 LP_8c04409c:
           .DATA.L     _FUN_8c044574
 LP_8c0440a0:
-          .DATA.L     _FUN_8c0267d4
+          .DATA.L     _RouteInstallSegmentReload_8c01468e
 LP_8c0440a4:
           .DATA.L     _var_runReportPending_8c1bb8b8
 LP_8c0440a8:

@@ -118,7 +118,7 @@ NAOMI_UNITS = [
     "core/012324_input",
     "naomi/023be8",
     "naomi/024eec_game",
-    "naomi/025bb4_route",
+    "core/013ae8_route",
     "core/0149b0_sbinit",
     "core/1ba1c8_globals",
     "core/014a9c_tasks",

@@ -32,8 +32,8 @@
           .IMPORT     _FUN_8c024c26
           .IMPORT     _FUN_8c024c7e
           .IMPORT     _GameStartCourse_8c013310
-          .IMPORT     _FUN_8c026a3c
-          .IMPORT     _FUN_8c026a7a
+          .IMPORT     _RouteFreeQuadSheet_8c026a3c
+          .IMPORT     _RouteRequestQuadSheet_8c026a7a
           .IMPORT     _SpriteGetQuadSize_8c027570
           .IMPORT     _FUN_8c0275ac
           .IMPORT     _FUN_8c027660
@@ -1387,7 +1387,7 @@ LP_8c0294c4:
 LP_8c0294c8:
           .DATA.L     _init_8c062044
 LP_8c0294cc:
-          .DATA.L     _FUN_8c026a3c
+          .DATA.L     _RouteFreeQuadSheet_8c026a3c
 LP_8c0294d0:
           .DATA.L     _ReplayMenuFreeSessionAssets_8c016182
 LP_8c0294d4:
@@ -3406,7 +3406,7 @@ LP_8c02a394:
 LP_8c02a398:
           .DATA.L     _var_8c1d912c
 LP_8c02a39c:
-          .DATA.L     _FUN_8c026a7a
+          .DATA.L     _RouteRequestQuadSheet_8c026a7a
 LP_8c02a3a0:
           .DATA.L     _RouteSetLatch_8c014330
 LP_8c02a3a4:

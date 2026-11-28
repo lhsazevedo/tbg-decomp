@@ -118,4 +118,12 @@ void FUN_8c02bcdc(int arg);
 extern int var_8c1d9128;
 #endif
 
+#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+/* NAOMI's own; set by the attract demo's loading screen on the start switch. */
+extern int var_8c1d90a4;
+/* NAOMI's own; the attract demo's loading screen calls them with 2 and 1. */
+void FUN_8c02b8d4(int arg);
+void FUN_8c02baec(int arg);
+#endif
+
 #endif /* _TITLE_H_ */

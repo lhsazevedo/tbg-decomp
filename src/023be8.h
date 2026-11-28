@@ -74,4 +74,25 @@ void FUN_8c0246ea(int delta);
 Sint16 FUN_8c0249ac(void);
 #endif
 
+#if NAOMI_CHANGE_ARCADE_COURSES
+/* NAOMI's own operator settings (var_8c1742d0), returned by copy. */
+typedef struct {
+    /* index into CourseConfig.schedules_0x68 */
+    int schedule_0x00;
+    Sint8 field_0x04[4];
+} OperatorSettings;
+
+OperatorSettings FUN_8c0249be(void);
+#endif
+
+#if NAOMI_CHANGE_SEGMENT_REFUND_SETTING
+/* The driver points a segment boundary refunds (OperatorSettings' byte 4). */
+int FUN_8c0249b8(void);
+#endif
+
+#if NAOMI_CHANGE_ARCADE_MAC_FILES
+/* Unpacks the entries registered with it (the course's mac files). */
+void FUN_8c024012(void);
+#endif
+
 #endif /* _023BE8_H */

@@ -10,6 +10,51 @@ return [
     ],
     'groups' => [
         [
+            // The arcade loading screen and its hold (NAOMI_CHANGE_ARCADE_LOADING_SCREEN)
+            // change the load tasks and installs; no interior texture cache
+            // (NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE); the refund is a setting
+            // (NAOMI_CHANGE_SEGMENT_REFUND_SETTING); the demo requests the guide's
+            // assets (NAOMI_CHANGE_ATTRACT_GUIDE). requestCourseAssets is left
+            // untested: FUN_8c0249be returns a struct through @(0,R15), which
+            // sh4objtest cannot mock.
+            "tests" => [
+                "tests/013ae8_route/8c013ae8_requestVehicleAssets.php",
+                "tests/013ae8_route/8c013b5a_RouteFreeVehicleAssets.php",
+                "../tests/013ae8_route/8c013bbc_RouteClearModelSlots.php",
+                "../tests/013ae8_route/8c013c34_syncRouteModelAssets.php",
+                "../tests/013ae8_route/8c013d42_finishAssetLoad.php",
+                "../tests/013ae8_route/8c013d78_RouteStartModelLoadPass.php",
+                "../tests/013ae8_route/8c013dae_RouteFreeAllModels.php",
+                "../tests/013ae8_route/8c013df6_syncPedestrianAssets.php",
+                "../tests/013ae8_route/8c013ee4_RouteFreePedestrianAssets.php",
+                "../tests/013ae8_route/8c013f22_freeSegmentAssets.php",
+                "../tests/013ae8_route/8c013f78_syncSegmentAssets.php",
+                "../tests/013ae8_route/8c014322_RouteClearLatch.php",
+                "../tests/013ae8_route/8c01432a_RouteGetLatch.php",
+                "../tests/013ae8_route/8c014330_RouteSetLatch.php",
+                "tests/013ae8_route/8c014338_routeLoadTask.php",
+                "tests/013ae8_route/8c0144fc_RouteInstallLoad.php",
+                "tests/013ae8_route/8c014550_segmentReloadTask.php",
+                "tests/013ae8_route/8c01468e_RouteInstallSegmentReload.php",
+                "tests/013ae8_route/8c014784_unusedLoadTask.php",
+                "tests/013ae8_route/8c026a3c_RouteFreeQuadSheet.php",
+                "tests/013ae8_route/8c026a7a_RouteRequestQuadSheet.php",
+                "tests/013ae8_route/8c026b54_RouteRequestLoadingScreen.php",
+                "tests/013ae8_route/8c026b98_loadingHoldDone.php",
+                "tests/013ae8_route/8c026baa_drawLoadingTimer.php",
+                "tests/013ae8_route/8c026c34_drawLoadingDots.php",
+                "tests/013ae8_route/8c026cf8_drawLoadingDemo.php",
+                "tests/013ae8_route/8c026d62_drawLoadingRoute.php",
+                "tests/013ae8_route/8c026dc0_endLoadingScreen.php",
+                "tests/013ae8_route/8c026dca_startLoadingScreen.php",
+                "tests/013ae8_route/8c026e2c_drawLoadingScreen.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/025bb4_route.obj",
+                "../build/output_test_naomi/src/core/013ae8_route.obj",
+            ]
+        ],
+        [
             // demoLoadTask frees the queues and AttractStart sizes them for the
             // overlay (NAOMI_CHANGE_DEMO_QUEUES); two demos from NAOMI's table
             // (NAOMI_CHANGE_ATTRACT_DEMOS); the overlay task and its phases
