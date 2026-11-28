@@ -7,6 +7,8 @@ output @OUTPUT@\tbg.elf
 input @DC_SDK@\Libraries\strt1.obj
 input @OUTPUT@\naomi\asm\10b5c4.obj
 @INPUTS@
+input @DC_SDK@\Libraries\sh4nlfzn.lib(_rnext)
+input @DC_SDK@\Libraries\sh4nlfzn.lib(_errno)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(__divls)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(__divlu)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(__modls)

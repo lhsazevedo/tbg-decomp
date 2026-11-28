@@ -27,7 +27,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
   These are build inputs, edited like `asm/decompiled/`.
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
-  then the game, then 606 R10.1 library members named one by one
+  then the game, then 608 R10.1 library members named one by one
   (`input lib(member)`) interleaved with the 100 library-side `naomi/asm`
   objects, in NAOMI's order. No `library` line: nothing is pulled in
   implicitly.
@@ -164,7 +164,12 @@ Cuts the code settled, against the draft map: `unused_load`'s code is in
 `bus_input` (its literal pool is past 8C03B818), and `drive_msg` and
 `grading` are one unit (`bra` across 8C042B40).
 
-Library side: 606 R10.1 members (ninja 355, sg_sd 114, sh4nlfzn 70, shinobi
+The scan only places objects with code, so data-only library members are
+invisible to it: `_rnext` (D) and `_errno` (B) had been folded into `049d8c`
+until check_naming flagged their names. Others may still hide in the game
+units' data under generated names.
+
+Library side: 608 R10.1 members (ninja 355, sg_sd 114, sh4nlfzn 72, shinobi
 44, cri_adxs 16, sofdecfx 3, sg_mw 2, kamui2 2) and 100 `naomi/asm` units
 for what they do not account for: 44 in PSG (0x1F474 bytes, the largest
 `0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 5 in the runtime's P

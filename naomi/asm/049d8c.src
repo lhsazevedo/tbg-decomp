@@ -43,8 +43,6 @@
           .EXPORT     _FUN_8c04a534
           .EXPORT     _FUN_8c04a608
           .EXPORT     _FUN_8c04a960
-          .EXPORT     __errno
-          .EXPORT     __rnext
           .EXPORT     _init_8c0701b8
           .EXPORT     _var_8c253600
           .EXPORT     _var_8c253604
@@ -2271,9 +2269,6 @@ _init_8c0701b8:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-__rnext:
-          .DATA.L     H'00000000
-          .DATA.L     H'00000000
           .SECTION    B, DATA, ALIGN=4
 _var_8c253600:
           .RES.B      4
@@ -2317,6 +2312,4 @@ _var_8c262100:
           .RES.B      4
 _var_8c262104:
           .RES.B      16
-__errno:
-          .RES.B      4
           .END
