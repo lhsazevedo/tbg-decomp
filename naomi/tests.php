@@ -10,6 +10,33 @@ return [
     ],
     'groups' => [
         [
+            // initEntryState's segment-advance test leaves the next opcode
+            // unset (NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END), and
+            // TrafficRunEntryScript's opcode-1 test var_8c173ca8
+            // (NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE).
+            "tests" => [
+                "../tests/026710_traffic/8c026710_TrafficResolvePathBlocks.php",
+                "tests/026710_traffic/8c026748_initEntryState.php",
+                "../tests/026710_traffic/8c026bc4_TrafficUpdateHeading.php",
+                "../tests/026710_traffic/8c026ca2_TrafficAdvanceOnPath.php",
+                "../tests/026710_traffic/8c026da4_TrafficRelocatePlacementTable.php",
+                "../tests/026710_traffic/8c026dcc_TrafficMarkSignalIdsInUse.php",
+                "../tests/026710_traffic/8c026eaa_TrafficComputeBlockedSpeed.php",
+                "../tests/026710_traffic/8c026f7e_TrafficBlinkTurnSignal.php",
+                "../tests/026710_traffic/8c026fb0_TrafficRemainingPathDistance.php",
+                "../tests/026710_traffic/8c026fcc_TrafficSeekPathRecord.php",
+                "tests/026710_traffic/8c027012_TrafficRunEntryScript.php",
+                "../tests/026710_traffic/8c0272b8_spawnEntry.php",
+                "../tests/026710_traffic/8c02756a_applyLighting.php",
+                "../tests/026710_traffic/8c0275d4_updateTask.php",
+                "../tests/026710_traffic/8c02769e_TrafficInit.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/03dc74_traffic.obj",
+                "../build/output_test_naomi/src/026710_traffic.obj",
+            ]
+        ],
+        [
             // AlbumEnter's test expects DC's resourceGroupA_0x00 free
             // (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT).
             "tests" => [

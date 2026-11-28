@@ -28,14 +28,13 @@
           .IMPORT     _njSin
           .IMPORT     _njSqrt
           .IMPORT     _var_8c173ca8
-          .IMPORT     _var_8c1d8608
+          .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_routeModelSlots_8c1bbddc
           .IMPORT     _var_trafficModels_8c1bc3f4
-          .IMPORT     _var_8c244744
+          .IMPORT     _var_mirrorLightDir_8c227dc4
           .IMPORT     _var_activeAttrGrid_8c228b3c
           .IMPORT     _var_activeGroundGrid_8c2264d4
           .IMPORT     _var_busSimpleLightDir_8c227db8
-          .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_currentCourse_8c1bb868
           .IMPORT     _var_currentSegment_8c228708
           .IMPORT     _var_nightLightColorOff_8c1bbdc4
@@ -55,10 +54,6 @@
           .IMPORT     _var_tasks_8c1bac28
           .IMPORT     _var_timeOfDay_8c18ad20
           .IMPORT     _var_trafficSignalFrames_8c227e24
-          .EXPORT     _FUN_8c03dcb8
-          .EXPORT     _FUN_8c03e864
-          .EXPORT     _FUN_8c03eb16
-          .EXPORT     _FUN_8c03eb80
           .EXPORT     _TrafficAdvanceOnPath_8c026ca2
           .EXPORT     _TrafficBlinkTurnSignal_8c026f7e
           .EXPORT     _TrafficComputeBlockedSpeed_8c026eaa
@@ -70,14 +65,20 @@
           .EXPORT     _TrafficRunEntryScript_8c027012
           .EXPORT     _TrafficSeekPathRecord_8c026fcc
           .EXPORT     _TrafficUpdateHeading_8c026bc4
-          .EXPORT     _init_8c06414c
-          .EXPORT     _init_8c064158
-          .EXPORT     _init_8c064258
-          .EXPORT     _init_8c064298
-          .EXPORT     _init_8c0642bc
-          .EXPORT     _var_8c244798
-          .EXPORT     _var_8c24479c
           .EXPORT     _var_activeTrafficPreset_8c227e14
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _initEntryState_8c026748
+          .EXPORT     _spawnEntry_8c0272b8
+          .EXPORT     _applyLighting_8c02756a
+          .EXPORT     _updateTask_8c0275d4
+          .EXPORT     _init_scriptOpWords_8c0460bc
+          .EXPORT     _init_variantDims_8c0460c8
+          .EXPORT     _init_variantAccel_8c0461c8
+          .EXPORT     _init_dayMasks_8c046208
+          .EXPORT     _init_variantBodyType_8c04622c
+          .EXPORT     _var_trafficPresetTable_8c227e18
+          .EXPORT     _var_cpuPathBlocks_8c227e1c
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
 _TrafficResolvePathBlocks_8c026710:
           MOV.W       LP_8c03dcac,R6
@@ -115,10 +116,10 @@ LP_8c03dcac:
           .DATA.W     H'0304
           .DATA.W     H'0000
 LP_8c03dcb0:
-          .DATA.L     _var_8c24479c
+          .DATA.L     _var_cpuPathBlocks_8c227e1c
 LP_8c03dcb4:
-          .DATA.L     _init_8c06414c
-_FUN_8c03dcb8:
+          .DATA.L     _init_scriptOpWords_8c0460bc
+_initEntryState_8c026748:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -319,7 +320,7 @@ LP_8c03de20:
 LP_8c03de22:
           .DATA.W     H'00E8
 LP_8c03de24:
-          .DATA.L     _init_8c06414c
+          .DATA.L     _init_scriptOpWords_8c0460bc
 LP_8c03de28:
           .DATA.L     _var_timeOfDay_8c18ad20
 LP_8c03de2c:
@@ -516,7 +517,7 @@ LP_8c03df7c:
 LP_8c03df80:
           .DATA.L     _GroundProbeInterpolateHeight_8c020f7e
 LP_8c03df84:
-          .DATA.L     _init_8c064158
+          .DATA.L     _init_variantDims_8c0460c8
 LAB_8c03df88:
           MOV.L       LP_8c03e10c,R2
           MOV.W       LP_8c03e0ec,R0
@@ -739,7 +740,7 @@ LP_8c03e110:
 LP_8c03e114:
           .DATA.L     H'47800000
 LP_8c03e118:
-          .DATA.L     _init_8c064258
+          .DATA.L     _init_variantAccel_8c0461c8
 LP_8c03e11c:
           .DATA.L     H'461C3C00
 LP_8c03e120:
@@ -1134,7 +1135,7 @@ LP_8c03e3d4:
 LP_8c03e3d8:
           .DATA.L     _var_currentCourse_8c1bb868
 LP_8c03e3dc:
-          .DATA.L     _init_8c06414c
+          .DATA.L     _init_scriptOpWords_8c0460bc
 LAB_8c03e3e0:
           CMP/EQ      #5,R0
           BF          LAB_8c03e3ee
@@ -1466,7 +1467,7 @@ LAB_8c03e61a:
           NOP
 LAB_8c03e61e:
           MOV         R15,R5
-          BSR         _FUN_8c03dcb8
+          BSR         _initEntryState_8c026748
           MOV         R14,R4
           MOV.W       LP_8c03e6d2,R0
           FLDI0       FR4
@@ -1732,7 +1733,7 @@ LAB_8c03e7bc:
           MOV         R15,R5
           ADD         R4,R3
           MOV.L       R3,@(R0,R12)
-          BSR         _FUN_8c03dcb8
+          BSR         _initEntryState_8c026748
           MOV         R14,R4
 LAB_8c03e80c:
           MOV         R11,R9
@@ -1797,12 +1798,12 @@ LP_8c03e854:
 LP_8c03e856:
           .DATA.W     H'02FC
 LP_8c03e858:
-          .DATA.L     _var_8c24479c
+          .DATA.L     _var_cpuPathBlocks_8c227e1c
 LP_8c03e85c:
           .DATA.L     H'41200000
 LP_8c03e860:
           .DATA.L     H'00008000
-_FUN_8c03e864:
+_spawnEntry_8c0272b8:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1932,7 +1933,7 @@ LP_8c03e944:
 LP_8c03e948:
           .DATA.L     _var_timeOfDay_8c18ad20
 LP_8c03e94c:
-          .DATA.L     _init_8c064298
+          .DATA.L     _init_dayMasks_8c046208
 LP_8c03e950:
           .DATA.L     _var_tasks_8c1bac28
 LP_8c03e954:
@@ -2178,7 +2179,7 @@ LAB_8c03eafc:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c03eb16:
+_applyLighting_8c02756a:
           MOV.L       R14,@-R15
           TST         R4,R4
           STS.L       PR,@-R15
@@ -2227,7 +2228,7 @@ LP_8c03eb5c:
 LP_8c03eb60:
           .DATA.L     _var_activeTrafficPreset_8c227e14
 LP_8c03eb64:
-          .DATA.L     _init_8c0642bc
+          .DATA.L     _init_variantBodyType_8c04622c
 LP_8c03eb68:
           .DATA.L     _var_trafficModels_8c1bc3f4
 LP_8c03eb6c:
@@ -2235,12 +2236,12 @@ LP_8c03eb6c:
 LP_8c03eb70:
           .DATA.L     _var_busSimpleLightDir_8c227db8
 LP_8c03eb74:
-          .DATA.L     _var_8c244744
+          .DATA.L     _var_mirrorLightDir_8c227dc4
 LP_8c03eb78:
           .DATA.L     _njCnkSetSimpleLight
 LP_8c03eb7c:
           .DATA.L     _njCnkSetEasyLight
-_FUN_8c03eb80:
+_updateTask_8c0275d4:
           MOV.L       LP_8c03ed98,R2
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -2317,7 +2318,7 @@ LAB_8c03ec0c:
           MOV         #8,R0
           MOV.L       @(4,R13),R5
           FMOV        @(R0,R13),FR4
-          BSR         _FUN_8c03e864
+          BSR         _spawnEntry_8c0272b8
           MOV.W       @R13,R4
           TST         R0,R0
           BT          LAB_8c03ec22
@@ -2537,13 +2538,13 @@ LP_8c03edac:
 LP_8c03edb0:
           .DATA.L     H'0000FF00
 LP_8c03edb4:
-          .DATA.L     _var_8c1d8608
+          .DATA.L     _var_busState_8c1bb9d0+H'3BC
 LP_8c03edb8:
           .DATA.L     _var_activeTrafficPreset_8c227e14
 LP_8c03edbc:
-          .DATA.L     _var_8c244798
+          .DATA.L     _var_trafficPresetTable_8c227e18
 LP_8c03edc0:
-          .DATA.L     _FUN_8c03eb16
+          .DATA.L     _applyLighting_8c02756a
 LP_8c03edc4:
           .DATA.L     _RenderQueueDraw_8c0223ea
 LP_8c03edc8:
@@ -2551,7 +2552,7 @@ LP_8c03edc8:
 LP_8c03edcc:
           .DATA.L     _TaskRunGroup_8c014b42
 LP_8c03edd0:
-          .DATA.L     _var_8c24479c
+          .DATA.L     _var_cpuPathBlocks_8c227e1c
 LP_8c03edd4:
           .DATA.L     _var_signalGroups_8c228b40
 LP_8c03edd8:
@@ -2581,17 +2582,17 @@ LP_8c03ee04:
 LP_8c03ee08:
           .DATA.L     _var_nightLightColorStep_8c1bbdb8
 LP_8c03ee0c:
-          .DATA.L     _FUN_8c03eb80
+          .DATA.L     _updateTask_8c0275d4
 LP_8c03ee10:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c03ee14:
           .DATA.L     _TaskInstall_8c014ae8
           .SECTION    D, DATA, ALIGN=4
-_init_8c06414c:
+_init_scriptOpWords_8c0460bc:
           .DATA.L     H'03030301
           .DATA.L     H'02030203
           .DATA.L     H'00040104
-_init_8c064158:
+_init_variantDims_8c0460c8:
           .DATA.L     H'401AE148
           .DATA.L     H'3FD5C28F
           .DATA.L     H'3F266666
@@ -2656,7 +2657,7 @@ _init_8c064158:
           .DATA.L     H'3FD70A3D
           .DATA.L     H'3F800000
           .DATA.L     H'40799999
-_init_8c064258:
+_init_variantAccel_8c0461c8:
           .DATA.L     H'3C23D70A
           .DATA.L     H'3C23D70A
           .DATA.L     H'3B83126F
@@ -2673,7 +2674,7 @@ _init_8c064258:
           .DATA.L     H'3A83126F
           .DATA.L     H'3C23D70A
           .DATA.L     H'3C23D70A
-_init_8c064298:
+_init_dayMasks_8c046208:
           .DATA.L     H'00000000
           .DATA.L     H'00008000
           .DATA.L     H'01000000
@@ -2683,7 +2684,7 @@ _init_8c064298:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000200
-_init_8c0642bc:
+_init_variantBodyType_8c04622c:
           .DATA.L     H'02010000
           .DATA.L     H'04030202
           .DATA.L     H'06060504
@@ -2691,8 +2692,8 @@ _init_8c0642bc:
           .SECTION    B, DATA, ALIGN=4
 _var_activeTrafficPreset_8c227e14:
           .RES.B      4
-_var_8c244798:
+_var_trafficPresetTable_8c227e18:
           .RES.B      4
-_var_8c24479c:
+_var_cpuPathBlocks_8c227e1c:
           .RES.B      4
           .END

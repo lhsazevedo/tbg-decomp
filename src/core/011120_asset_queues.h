@@ -6,6 +6,7 @@
 #include "serial_debug.h"
 #include "014a9c_tasks.h"
 #include "stdio.h"
+#include "version.h"
 
 
 /* =================
@@ -89,5 +90,10 @@ int AsqGetRandomB_8c0121a8();
 int AsqGetRandomInRangeB_8c0121be(unsigned int p1);
 
 void AsqApplyButtonConfig_8c0121e8();
+
+#if NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE
+/* NAOMI's own; 1 sets every traffic script's cruise speed to 100. */
+extern int var_8c173ca8;
+#endif
 
 #endif // _011120_ASSET_QUEUES_H

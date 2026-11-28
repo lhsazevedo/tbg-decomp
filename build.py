@@ -165,7 +165,7 @@ NAOMI_UNITS = [
     "naomi/03c0a4_bus_camera",
     "025870_cinematic",
     "025b98_traffic_drive",
-    "naomi/03dc74_traffic",
+    "026710_traffic",
     "02786c_bus_draw",
     "0281ac_signal_draw",
     "028258_signal",

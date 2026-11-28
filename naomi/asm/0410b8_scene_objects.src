@@ -25,7 +25,6 @@
           .IMPORT     _syFree
           .IMPORT     _var_8c1a75ec
           .IMPORT     _var_tasks_8c1bb448
-          .IMPORT     _var_8c1d8608
           .IMPORT     _var_routeModelSlots_8c1bbddc
           .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_busState_8c1bb9d0
@@ -989,7 +988,7 @@ LP_8c041740:
 LP_8c041744:
           .DATA.L     H'FF000000
 LP_8c041748:
-          .DATA.L     _var_8c1d8608
+          .DATA.L     _var_busState_8c1bb9d0+H'3BC
 LP_8c04174c:
           .DATA.L     _FUN_8c041640
 LP_8c041750:
@@ -1125,7 +1124,7 @@ LP_8c04183a:
 LP_8c04183c:
           .DATA.L     H'FF000000
 LP_8c041840:
-          .DATA.L     _var_8c1d8608
+          .DATA.L     _var_busState_8c1bb9d0+H'3BC
 LP_8c041844:
           .DATA.L     _FUN_8c0416ce
 LP_8c041848:
@@ -1625,7 +1624,7 @@ LP_8c041c58:
 LP_8c041c5c:
           .DATA.L     H'FF000000
 LP_8c041c60:
-          .DATA.L     _var_8c1d8608
+          .DATA.L     _var_busState_8c1bb9d0+H'3BC
 LP_8c041c64:
           .DATA.L     _var_trafficSignalFrames_8c227e24
 LP_8c041c68:

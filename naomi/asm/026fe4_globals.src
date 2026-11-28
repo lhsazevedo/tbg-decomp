@@ -88,7 +88,6 @@
           .EXPORT     _var_8c1d85d0
           .EXPORT     _var_8c1d85fc
           .EXPORT     _var_8c1d8600
-          .EXPORT     _var_8c1d8608
           .EXPORT     _var_routeModelSlots_8c1bbddc
           .EXPORT     _var_8c1d8860
           .EXPORT     _var_trafficModels_8c1bc3f4
@@ -267,9 +266,7 @@ _var_8c1d85d0:
 _var_8c1d85fc:
           .RES.B      4
 _var_8c1d8600:
-          .RES.B      8
-_var_8c1d8608:
-          .RES.B      16
+          .RES.B      24
 _var_playerBus_8c1bbd9c:
           .RES.B      4
 _var_nightLightIntensityStep_8c1bbda0:

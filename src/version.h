@@ -154,4 +154,16 @@
 #define NAOMI_CHANGE_FADE_OUT_HIDES_SCENE NAOMI_DEFAULT
 #endif
 
+/* initEntryState: a spawn's path seek that runs off the path's end, or into a
+   block the script does not enter with opcode 1, restarts at the first block. */
+#ifndef NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END
+#define NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END NAOMI_DEFAULT
+#endif
+
+/* TrafficRunEntryScript: while asset_queues' var_8c173ca8 is 1, opcode 1 sets
+   the cruise speed to 100. */
+#ifndef NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE
+#define NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

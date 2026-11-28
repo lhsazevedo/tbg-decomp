@@ -57,7 +57,7 @@
           .EXPORT     _var_cameraCueBusy_8c227dac
           .EXPORT     _var_8c244730
           .EXPORT     _var_busDoorLastFrame_8c227db4
-          .EXPORT     _var_8c244744
+          .EXPORT     _var_mirrorLightDir_8c227dc4
           .EXPORT     _var_8c244750
           .EXPORT     _var_demoShotId_8c227dd4
           .EXPORT     _var_8c244758
@@ -232,7 +232,7 @@ LP_8c03c1c8:
 LP_8c03c1cc:
           .DATA.L     _var_busSimpleLightDir_8c227db8
 LP_8c03c1d0:
-          .DATA.L     _var_8c244744
+          .DATA.L     _var_mirrorLightDir_8c227dc4
 LP_8c03c1d4:
           .DATA.L     _njCnkSetSimpleLight
 LP_8c03c1d8:
@@ -1914,7 +1914,7 @@ LP_8c03cdbc:
 LP_8c03cdc0:
           .DATA.L     _var_sceneParams_8c18ad24
 LP_8c03cdc4:
-          .DATA.L     _var_8c244744
+          .DATA.L     _var_mirrorLightDir_8c227dc4
 LP_8c03cdc8:
           .DATA.L     _njCalcVector
 LP_8c03cdcc:
@@ -1940,7 +1940,7 @@ _var_busDoorLastFrame_8c227db4:
           .RES.B      4
 _var_busSimpleLightDir_8c227db8:
           .RES.B      12
-_var_8c244744:
+_var_mirrorLightDir_8c227dc4:
           .RES.B      12
 _var_8c244750:
           .RES.B      4
