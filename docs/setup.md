@@ -41,6 +41,8 @@ anywhere, but don't call its folder something like `dc-sdk-155j`.
    export DC_SDK=/path/to/sdk          # Linux, macOS
    $env:DC_SDK = "C:\path\to\sdk"      # Windows (PowerShell)
    ```
+   The NAOMI build (`--version naomi`) uses Katana R10.1 instead, from
+   `DC_SDK_R10_1` (tools in `UtlDevHitachi/`, libraries in `Libraries/`).
 
 On Windows, run the scripts through `python` (`python build.py` instead of
 `./build.py`).

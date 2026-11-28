@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent
 BUILD = Path("build")
@@ -105,10 +106,128 @@ EXTRA_UNITS = {"scif", "serial_debug"}
 
 DECOMPILED_ASM_DIR = Path("asm/decompiled")
 
-# Game versions: the VERSION macro's value, and the matching build's SHA-1
+# NAOMI link order of the game objects (the libraries' is in
+# build/lnk_naomi.sub): the DC units it shares, and its own in naomi/asm
+# (naomi/<NAOMI address>_<the DC unit it replaces>)
+NAOMI_UNITS = [
+    "naomi/020000_header",
+    "naomi/021000_startup",
+    "core/010080_main",
+    "naomi/0211b8_sound",
+    "core/010e90_vibration",
+    "core/010fe8_heap",
+    "naomi/02219c_asset_queues",
+    "naomi/023468_input",
+    "naomi/023be8_game",
+    "naomi/024eec_route",
+    "naomi/025bb4",
+    "naomi/026ef8_sbinit",
+    "naomi/026fe4_globals",
+    "core/014a9c_tasks",
+    "core/014b8c_backup",
+    "naomi/02749c_sprite",
+    "naomi/0275ac",
+    "core/015034_text",
+    "naomi/027ff0_attract",
+    "naomi/028ce4_title",
+    "naomi/02c87c_resgrp_free",
+    "naomi/02c8b4_replay_menu",
+    "ui/01b19c_system_menu",
+    "ui/01bb48_vm_game",
+    "naomi/02ebc0_profile_file",
+    "naomi/02f4c8_album",
+    "ui/016c58_prompt",
+    "naomi/02fafc_course_menu",
+    "naomi/031410_file_select",
+    "naomi/031db0_vm_select",
+    "ui/019e98_main_menu",
+    "ui/01a148_option",
+    "naomi/033a6c_results",
+    "naomi/0345c4_practice_menu",
+    "naomi/0356fc_ending",
+    "naomi/035dac_hud",
+    "naomi/036dc0_drive_cue",
+    "020594_vehicle_model",
+    "0206f0_intersect",
+    "0207d4_vec_xz",
+    "02081c_geom",
+    "020914_ground_query",
+    "020b6c_ground_probe",
+    "02171c_tile_stream",
+    "021b9c_tile_draw",
+    "naomi/038f34_render_queue",
+    "naomi/039030_render",
+    "naomi/0397b8_bus",
+    "naomi/039f4c_bus_init",
+    "023938_bus_drive",
+    "02412c_bus_line",
+    "naomi/03aef8_bus_input",
+    "naomi/03c0a4_bus_camera",
+    "naomi/03cdd4_cinematic",
+    "025b98_traffic_drive",
+    "naomi/03dc74_traffic",
+    "02786c_bus_draw",
+    "0281ac_signal_draw",
+    "028258_signal",
+    "0289ac_pedestrians",
+    "029868_route_arrows",
+    "naomi/0410b8_scene_objects",
+    "naomi/041ff4_message_box",
+    "02af78_event",
+    "naomi/0429c0_drive_msg",
+    "naomi/044174_stop",
+    "02d06c_stop_draw",
+    "naomi/044b30_passenger",
+    "02df3c_traffic_lookahead",
+    "02e2dc_bus_collision",
+    "02e400_collision",
+    "02e51c_attr_query",
+    "02f0c8_traffic_path_scan",
+    "02f320_replay_codec",
+    "04ce10_line_nodes",
+    "235ca0_nj_buffers",
+    "naomi/0474b0",
+    "naomi/0475c4",
+    "naomi/049b60",
+    "naomi/049d8c",
+]
+
+
+class Sdk(NamedTuple):
+    """Where an SDK keeps its tools and headers, from its root ($env)."""
+    env: str
+    tools: str
+    elf2bin: str
+    includes: tuple
+
+
+SDKS = {
+    "1.55J": Sdk("DC_SDK", "shc/bin", "bin", ("shc/include", "shinobi/include")),
+    "R10.1": Sdk("DC_SDK_R10_1", "UtlDevHitachi", "UtlDevHitachi", ("Include/SHC", "Include")),
+}
+
+
+class Version(NamedTuple):
+    define: str                 # the VERSION macro's value
+    sha1: str                   # of the matching build's binary
+    sdk: str
+    load: int                   # the binary's load address
+    template: str               # the link subcommands, in build/
+    units: list                 # the game objects' link order
+    end: int = None             # the image's end, when past the linked data
+    asm: Path = None            # its own units' asm (units naomi/<name>); the ones not
+                                # in units are library objects the template places
+
+
 VERSIONS = {
-    "orig": ("VERSION_ORIG", "a6df9e0de39b2d11e9339aef915d20e35763ec81"),  # V1.003
-    "reva": ("VERSION_REVA", "f9794ad94564e78e35909bdde03221d3af3efd62"),  # V2.000
+    "orig": Version("VERSION_ORIG", "a6df9e0de39b2d11e9339aef915d20e35763ec81",  # V1.003
+                    "1.55J", 0x8C010000, "lnk_template.sub", UNITS),
+    "reva": Version("VERSION_REVA", "f9794ad94564e78e35909bdde03221d3af3efd62",  # V2.000
+                    "1.55J", 0x8C010000, "lnk_template.sub", UNITS),
+    # epr-23468a.ic22 0x0..0xF9B00, the main program
+    "naomi": Version("VERSION_NAOMI", "556049ceba78d793e463bfc77f5102244e701522",
+                     "R10.1", 0x8C020000, "lnk_naomi.sub", NAOMI_UNITS,
+                     end=0x8C119B00, asm=Path("naomi/asm")),
 }
 ASMSH_FLAGS = ["-debug", "-cpu=sh4", "-endian=little", "-sjis"]
 
@@ -159,10 +278,11 @@ PLATFORMS = {"Linux": Wibo, "Darwin": Wibo, "Windows": Windows}
 
 
 class Toolchain:
-    def __init__(self, host, verbose, listing):
-        dc_sdk = os.environ.get("DC_SDK")
+    def __init__(self, host, verbose, listing, sdk="1.55J"):
+        self.sdk = SDKS[sdk]
+        dc_sdk = os.environ.get(self.sdk.env)
         if not dc_sdk:
-            sys.exit("DC_SDK is not set; point it at the SDK")
+            sys.exit(f"{self.sdk.env} is not set; point it at the {sdk} SDK")
         # lnk rejects '-' in paths; relative to the repo, none above it count
         try:
             self.root = Path(os.path.relpath(dc_sdk))
@@ -178,14 +298,13 @@ class Toolchain:
         tmp = BUILD / "tmp"
         tmp.mkdir(parents=True, exist_ok=True)
         self.win_root, win_tmp = host.paths(self.root, tmp)
-        p = lambda sub: self.win_root + "\\" + sub
+        p = lambda sub: self.win_root + "\\" + backslashes(sub)
         self.env = dict(
             os.environ,
-            SHINOBI_DIR=p("shinobi"),
             KATANA_SDK_DIR=self.win_root,
-            SHC_BIN=p("shc\\bin"),
-            SHC_LIB=p("shc\\bin"),
-            SHC_INC=p("shc\\include") + "," + p("shinobi\\include"),
+            SHC_BIN=p(self.sdk.tools),
+            SHC_LIB=p(self.sdk.tools),
+            SHC_INC=",".join(map(p, self.sdk.includes)),
             SHC_TMP=win_tmp,
         )
 
@@ -226,30 +345,35 @@ class Toolchain:
 
     def asmsh(self, src, obj, defines=()):
         flags = [f"-define={d}=1" for d in defines] + ASMSH_FLAGS
-        self.run(f"asmsh {src}", "shc/bin/asmsh.exe", backslashes(src),
+        self.run(f"asmsh {src}", self.tool("asmsh"), backslashes(src),
                  f"-object={backslashes(obj)}", *flags)
 
     def shc(self, src, obj, sub, defines=()):
         flags = [f"-sub={sub}"]
         if defines:
             flags.append("-define=" + ",".join(defines))
-        self.run(f"shc {src}", "shc/bin/shc.exe", backslashes(src),
+        self.run(f"shc {src}", self.tool("shc"), backslashes(src),
                  f"-object={backslashes(obj)}", *flags)
         if self.listing:
-            self.run(None, "shc/bin/shc.exe", backslashes(src), "-code=asm",
+            self.run(None, self.tool("shc"), backslashes(src), "-code=asm",
                      f"-object={backslashes(obj)}.src", *flags)
 
-    def link(self, objs, out):
+    def tool(self, name):
+        return f"{self.sdk.tools}/{name}.exe"
+
+    def link(self, objs, out, template="lnk_template.sub"):
         sub = out / "lnk.sub"
         inputs = "".join(f"input {backslashes(o)}\n" for o in objs)
-        text = (BUILD / "lnk_template.sub").read_text()
+        text = (BUILD / template).read_text()
         text = text.replace("@DC_SDK@", self.win_root)
         text = text.replace("@OUTPUT@", backslashes(out))
         sub.write_text(text.replace("@INPUTS@\n", inputs))
-        self.run(f"lnk {sub}", "shc/bin/lnk.exe", f"-sub={backslashes(sub)}")
+        self.run(f"lnk {sub}", self.tool("lnk"), f"-sub={backslashes(sub)}")
 
-    def elf2bin(self, elf):
-        self.run(f"elf2bin {elf}", "bin/elf2bin.exe", "-s", "8c010000", backslashes(elf))
+    def elf2bin(self, elf, load=0x8C010000, end=None):
+        extent = ["-e", f"{end:x}"] if end else []
+        self.run(f"elf2bin {elf}", f"{self.sdk.elf2bin}/elf2bin.exe", "-s", f"{load:x}",
+                 *extent, backslashes(elf))
 
 
 def backslashes(p):
@@ -272,7 +396,21 @@ def output_dir(name, version):
 
 
 def version_define(version):
-    return f"VERSION={VERSIONS[version][0]}"
+    return f"VERSION={VERSIONS[version].define}"
+
+
+def c_source(unit):
+    return Path("src") / f"{unit}.c"
+
+
+def matching_source(unit, version):
+    """The asm a unit's matching build assembles, or None for its C."""
+    name = Path(unit).name
+    if unit.startswith("naomi/"):
+        return VERSIONS[version].asm / f"{name}.src"
+    if (DECOMPILED_ASM_DIR / f"{name}.src").exists():
+        return DECOMPILED_ASM_DIR / f"{name}.src"
+    return None
 
 
 def matching_defines(version):
@@ -295,7 +433,7 @@ def build_regular(sdk, args):
 
     objs = []
     for unit in UNITS:
-        src = Path("src") / f"{unit}.c"
+        src = c_source(unit)
         obj = obj_path(out, src)
         sdk.shc(src, obj, BUILD / "shc.sub", defines)
         objs.append(obj)
@@ -309,25 +447,30 @@ def build_matching(sdk, args):
     out = output_dir("output_matching", args.version)
     fresh(out)
     defines = matching_defines(args.version)
+    version = VERSIONS[args.version]
     objs = []
-    for unit in UNITS:
+    for unit in version.units:
         if unit in EXTRA_UNITS:
             continue
-        src = DECOMPILED_ASM_DIR / f"{Path(unit).name}.src"
-        if src.exists():
+        src = matching_source(unit, args.version)
+        if src:
             obj = obj_path(out, src)
             sdk.asmsh(src, obj, ["MATCHING"])
         else:
-            src = Path("src") / f"{unit}.c"
+            src = c_source(unit)
             obj = obj_path(out, src)
             sdk.shc(src, obj, BUILD / "shc_matching.sub", defines)
         objs.append(obj)
-    sdk.link(objs, out)
-    sdk.elf2bin(out / "tbg.elf")
+    if version.asm:
+        for src in sorted(version.asm.glob("*.src")):
+            if f"naomi/{src.stem}" not in version.units:
+                sdk.asmsh(src, obj_path(out, src), ["MATCHING"])
+    sdk.link(objs, out, version.template)
+    sdk.elf2bin(out / "tbg.elf", version.load, version.end)
     sdk.summary()
 
     sha1 = hashlib.sha1((out / "tbg.bin").read_bytes()).hexdigest()
-    if sha1 != VERSIONS[args.version][1]:
+    if sha1 != version.sha1:
         banner("Oops, build differs :/")
         sys.exit(1)
     banner("Yay! Build matches :)")
@@ -369,7 +512,8 @@ def main():
                         help="also write each C unit's compiled asm to <obj>.src")
     parser.add_argument("--version", choices=VERSIONS, default="orig",
                         help="game version for the regular and matching builds "
-                             "(default: orig, V1.003; reva is V2.000)")
+                             "(default: orig, V1.003; reva is V2.000; naomi is the "
+                             "arcade release, matching build only)")
     regular = parser.add_argument_group("regular build options")
     regular.add_argument("--serial-debug", action="store_true",
                        help="enable serial logging")
@@ -387,12 +531,15 @@ def main():
         parser.error("build options only apply to the regular build")
     if args.target == "test" and args.version != "orig":
         parser.error("the unit tests cover the original version only")
+    if args.target == "regular" and args.version == "naomi":
+        parser.error("naomi has only the matching build")
 
     os.chdir(ROOT)
     if args.target == "clean":
         clean()
         return
-    sdk = Toolchain(PLATFORMS[platform.system()](), args.verbose, args.listing)
+    sdk = Toolchain(PLATFORMS[platform.system()](), args.verbose, args.listing,
+                    VERSIONS[args.version].sdk)
     {"regular": build_regular, "matching": build_matching, "test": build_test}[args.target](sdk, args)
 
 

@@ -341,10 +341,10 @@ def main():
     a = ap.parse_args()
 
     target = a.binary.read_bytes()
-    if hashlib.sha1(target).hexdigest() != build.VERSIONS[a.version][1]:
+    if hashlib.sha1(target).hexdigest() != build.VERSIONS[a.version].sha1:
         sys.exit(f"{a.binary} is not {a.version}")
     orig = (OUT / "tbg.bin").read_bytes()
-    if hashlib.sha1(orig).hexdigest() != build.VERSIONS["orig"][1]:
+    if hashlib.sha1(orig).hexdigest() != build.VERSIONS["orig"].sha1:
         sys.exit("build/output_matching is not the original: run ./build.py matching")
     mods, map_syms = parse_map(OUT / "tbg.map")
     objs = unit_objects()

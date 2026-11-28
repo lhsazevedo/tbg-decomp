@@ -5,6 +5,7 @@
    compares greater. */
 #define VERSION_ORIG 0 /* V1.003, 1999-11-24 */
 #define VERSION_REVA 1 /* V2.000, 2000-01-06 */
+#define VERSION_NAOMI 2 /* epr-23468a, derived from Rev A */
 
 #ifndef VERSION
 #define VERSION VERSION_ORIG
