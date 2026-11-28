@@ -4,6 +4,7 @@
 
 #include "0129cc_game.h"
 #include "version.h"
+#include "023be8.h"
 
 /* The two PDS_PERIPHERAL.support values the game accepts, masked with
  * BT_CONTROLLER: the standard pad and the racing controller. */

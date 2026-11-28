@@ -21,7 +21,7 @@ return new class extends TestCase {
 
         $this->call('_FUN_8c0365e4');
 
-        $this->shouldCall('_FUN_8c02507c');
+        $this->shouldCall('_GameEnterDrive_8c01306e');
         $this->shouldCall('_InputPollDrive_8c012970');
     }
 
@@ -31,7 +31,7 @@ return new class extends TestCase {
 
         $this->call('_FUN_8c0365e4');
 
-        $this->shouldCall('_FUN_8c02507c');
+        $this->shouldCall('_GameEnterDrive_8c01306e');
         $this->shouldCall('_InputPollDrive_8c012970');
     }
 

@@ -1,0 +1,77 @@
+/* 8c023be8: a NAOMI-only unit (the arcade I/O: switches, axes, lamps,
+   vibration, the motor board), still asm (naomi/asm/023be8.src). */
+#ifndef _023BE8_H
+#define _023BE8_H
+
+#include <shinobi.h>
+#include "version.h"
+
+#if NAOMI_CHANGE_GAME_VIB_PLAYER
+/* NAOMI's own vibration pattern player: start a pattern, step it each frame,
+   reset it. */
+void FUN_8c0242f4(int pattern);
+void FUN_8c024332(void);
+void FUN_8c0243a2(void);
+#endif
+
+#if NAOMI_CHANGE_DATA_EMPTY_IN_GAME
+extern char const_dataEmpty_8c04ef04[];
+#endif
+
+#if NAOMI_CHANGE_FORTY_FIVE_IN_GAME
+extern char const_fortyFive_8c04ef10[];
+#endif
+
+#if NAOMI_CHANGE_MOTOR_STATUS
+/* NAOMI's own motor board link: game's state machine, input's status checks. */
+typedef struct {
+    int field_0x00;
+    int phase_0x04;
+    Uint8 status_0x08;
+    Uint8 field_0x09;
+    Sint8 retries_0x0a;
+} MotorLink;
+
+extern Uint16 var_8c173d4e[4];
+extern Uint16 var_8c173d56[4];
+extern Uint8 var_8c174162;
+extern MotorLink var_8c1742d8;
+#endif
+
+#if NAOMI_CHANGE_ARCADE_VIEW_BUTTON || NAOMI_CHANGE_ARCADE_BUS_CONTROLS || NAOMI_CHANGE_HUD_OVERLAY
+/* NAOMI's own switch query: `mask` of the held (0) or pressed (1) switches. */
+int FUN_8c024c7e(int edge, int mask);
+#endif
+
+#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+/* A cabinet axis's raw readings at rest and fully pressed. */
+typedef struct {
+    Uint8 max_0x00;
+    Uint8 min_0x01;
+    Uint8 field_0x02;
+    Uint8 field_0x03;
+} AxisRange;
+
+/* NAOMI's own analog axes: 0 steering, 1 accelerator, 2 brake. */
+AxisRange FUN_8c0249e4(int axis);
+/* Past the axis's rest reading, rescaled. */
+int FUN_8c024c26(int axis);
+/* The steering axis, centred. */
+int FUN_8c024c14(void);
+#endif
+
+#if NAOMI_CHANGE_ATTRACT_GUIDE
+void FUN_8c02426a(void);
+void FUN_8c024294(Uint32 arg);
+void FUN_8c024514(void);
+void FUN_8c024976(void);
+#endif
+
+#if NAOMI_CHANGE_HUD_OVERLAY
+/* NAOMI's own cabinet lamps: mode 0 turns `bits` on, 1 keeps only `bits`. */
+void FUN_8c024560(int bits, int mode);
+void FUN_8c0246ea(int delta);
+Sint16 FUN_8c0249ac(void);
+#endif
+
+#endif /* _023BE8_H */

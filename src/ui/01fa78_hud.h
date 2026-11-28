@@ -54,7 +54,7 @@ extern HudState var_hudState_8c22643c;
 void HudInstall_8c02018c(void);
 
 #if NAOMI_CHANGE_SEGMENT_START_CARDS
-/* Start the drive (route's FUN_8c02507c, then InputPollDrive_8c012970), on
+/* Start the drive (GameEnterDrive_8c01306e, then InputPollDrive_8c012970), on
  * the first segment of a day or night course only after a card. */
 void FUN_8c0365e4(void);
 /* The same on the second segment, which then starts 450 frames before its

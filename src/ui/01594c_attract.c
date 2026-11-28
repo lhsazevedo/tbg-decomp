@@ -27,6 +27,7 @@
 #include "02c884_stop.h"
 #include "049b60.h"
 #include "strings.h"
+#include "023be8.h"
 #endif
 
 /* ====================

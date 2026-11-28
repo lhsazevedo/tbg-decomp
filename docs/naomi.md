@@ -111,9 +111,9 @@ estimates.
 | 8C022064-8C02219C | `010fe8_heap` | src (C) | same |
 | 8C02219C-8C023468 | `011120_asset_queues` | src (C, NAOMI flags) | same |
 | 8C023468-8C023BE8 | `012324_input` | src (C, NAOMI flags) | same |
-| 8C023BE8-8C024EEC | `023be8_game` | naomi/asm (C D B) | `0129cc_game` |
-| 8C024EEC-8C025BB4 | `024eec_route` | naomi/asm (C D B) | `013ae8_route` |
-| 8C025BB4-8C026EF8 | `025bb4` | naomi/asm (C D B) | - |
+| 8C023BE8-8C024EEC | `023be8` | naomi/asm (C D B) | - |
+| 8C024EEC-8C025BB4 | `024eec_game` | naomi/asm (C D B) | `0129cc_game` |
+| 8C025BB4-8C026EF8 | `025bb4_route` | naomi/asm (C D B) | `013ae8_route`, `014934_unused_load` |
 | 8C026EF8-8C026FE4 | `0149b0_sbinit` | src (C, NAOMI flags) | same |
 | - | `1ba1c8_globals` | src (C, NAOMI flags) | same |
 | 8C026FE4-8C0270D4 | `014a9c_tasks` | src (C) | same |
@@ -184,15 +184,21 @@ estimates.
 | 8C049B60-8C049D8C | `049b60` | naomi/asm (B) | - |
 | 8C049D8C-8C04AB7C | `049d8c` | naomi/asm (D B) | - |
 
-Cuts the code settled, against the draft map: `unused_load`'s code is in
-`025bb4` (a tail call crosses 8C026E2C), the stretch after `hud` belongs to
+Cuts the code settled, against the draft map: the bootstrap named the three
+units after `input` one off. `023be8` is NAOMI's own (the arcade I/O:
+switches, axes, lamps, the vibration player, the motor board; the `FUN_`
+functions earlier rows call `game`'s), `024eec_game` is DC `game` (its
+`GameInit`..`GameExit` by name) and `025bb4_route` DC `route` (`s_reline_bus.dat`,
+the course tables), with `unused_load`'s one function in it (a tail call
+crosses 8C026E2C); their D and B were recut at `init_8c058ae4` and
+`var_currentCourseConfig` (C was right). Also the stretch after `hud` belongs to
 `hud` (a `bsr` from it to 8C036AEE), the one after `bus_input` to
 `bus_input` (its literal pool is past 8C03B818), and `drive_msg` and
 `grading` are one unit (`bra` across 8C042B40). B: `sbinit`'s buffers start
-at 8C1A763C, so the bootstrap's `route` B ends there, and everything after them
-up to `globals`' own (DC `globals`' B, and `025bb4`'s one item) is
+at 8C1A763C, so `route`'s B ends there, and everything after them
+up to `globals`' own (DC `globals`' B, and `route`'s one item) is
 `globals`'. D: `init_bupGameName` (DC `route`'s last D item) had gone to `globals`;
-it ends `025bb4`'s D. C: the bootstrap gave `cinematic`'s strings
+it ends `route`'s D. C: the bootstrap gave `cinematic`'s strings
 (8C0565B0-8C056718) to `hud`, whose own C is the 8 bytes before them, and
 `ending`'s (8C054FE4-8C056578) to `practice_menu`, and `profile_file`'s
 (8C052E28-8C052F5C) and `album`'s (8C052F5C-8C052F84) to `course_menu`;
@@ -225,7 +231,7 @@ C and DSGLH.
 - No `.INCBIN`. Raw data left in `naomi/asm` for hand-fixing:
   - the cart header (`020000_header`, all `.DATA.L`);
   - code no function start reaches, emitted as `.DATA.W`: game units
-    `023be8_game`,
+    `023be8`,
     `0429c0_drive_msg`, `0475c4`, `021000_startup` (one halfword); library
     units `04b1ac`, `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
     `09b9a4`, `09cc00`, `09ff98`, `0a6344`, `0a75f4`, `0b5080`, `0b7238`,
@@ -328,8 +334,8 @@ with its copy where NAOMI inserts new ones:
 | `init_adxfPartitionInfo` | `NAOMI_CHANGE_VOICE_AFS_ONLY` | One ADXF partition, `voice.afs` with 50 files (DC: `bgm.afs`, 80, then `voice.afs`, 1326); `var_adxfWork` is 136 bytes (`MAX_NFILES` 56 or 57 both fit; 56 taken) |
 | `updateTask` | `NAOMI_CHANGE_RELINE_BUS` | A nonzero low byte of the map's `markAudioCue_0x3b8` is stored to `HudState.relinePoint_0x3c` (HudState grows to 0x40; `bus_init` reads it) |
 | `init_hudPanel` | `NAOMI_FIX_HUD_PANEL_SCREEN_EDGE` | The bottom panel reaches x 640 and y 480 (DC 639, 479) |
-| `FUN_8c0365e4`, `FUN_8c0366f4`, `FUN_8c036578`, `FUN_8c036648` | `NAOMI_CHANGE_SEGMENT_START_CARDS` | New: `025bb4`'s load task starts the drive (`route`'s `FUN_8c02507c`, then `InputPollDrive`) through `hud`: on the first segment, and on the second (whose run clock then starts 450 frames before the course config's `ukn_0x0c` time for it), of a day or night course, after 180 frames of card 14/13 of NAOMI's sprite sheet `var_8c1d8d8c` (`globals`) and a fade out |
-| `HudInstallOverlay` and 19 helpers, `updateTask` | `NAOMI_CHANGE_HUD_OVERLAY` | New: on the first segment (`route` installs it), a task draws guide prompts from two phase tables (`HudOverlayState.mode_0x10`; the phase is bits 8-11 of the map's cue, set by `updateTask`): doors, announce (blinking the cabinet lamp of that switch, `game`'s `FUN_8c024560`), lane, and sprite-only ones on translucent backdrops; blinking arrows at the signal mark, at each popup for its frames (`updateTask` passes them) and at a new drive instruction; an on-time sign; and once late, `game`'s drain (`FUN_8c0249ac`) off the driver points every 30 frames, with `drive_msg`'s `FUN_8c042c94` |
+| `FUN_8c0365e4`, `FUN_8c0366f4`, `FUN_8c036578`, `FUN_8c036648` | `NAOMI_CHANGE_SEGMENT_START_CARDS` | New: `route`'s load task starts the drive (`GameEnterDrive`, then `InputPollDrive`) through `hud`: on the first segment, and on the second (whose run clock then starts 450 frames before the course config's `ukn_0x0c` time for it), of a day or night course, after 180 frames of card 14/13 of NAOMI's sprite sheet `var_8c1d8d8c` (`globals`) and a fade out |
+| `HudInstallOverlay` and 19 helpers, `updateTask` | `NAOMI_CHANGE_HUD_OVERLAY` | New: on the first segment of a day course outside the attract demo (`game`'s `GameEnterDrive` installs it), a task draws guide prompts from two phase tables (`HudOverlayState.mode_0x10`; the phase is bits 8-11 of the map's cue, set by `updateTask`): doors, announce (blinking the cabinet lamp of that switch, `game`'s `FUN_8c024560`), lane, and sprite-only ones on translucent backdrops; blinking arrows at the signal mark, at each popup for its frames (`updateTask` passes them) and at a new drive instruction; an on-time sign; and once late, `game`'s drain (`FUN_8c0249ac`) off the driver points every 30 frames, with `drive_msg`'s `FUN_8c042c94` |
 | `CourseMenuRequestCommonResources` | `NAOMI_CHANGE_ARCADE_COMMON_RESOURCES` | Loads `arcade_common_parts.dat`, `arcade_common.dat` and `arcade_common.pvm` (DC: `common_*`); `course_menu`'s C grows by 0x16 |
 | `stopSceneTask`, `setCountUpStep` | `NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP` | The stop scene ends as soon as its last phase starts: the run clock no longer counts up to the schedule time (`setCountUpStep` is gone) |
 | `stopSceneTask` | `NAOMI_CHANGE_STOP_BGM_ADX` | The BGM after a stop is ADX time of day + 4/1 (Wangan/Shinjuku; DC 8/2/5); Ome's case sets no track (the call passes whatever r5 holds) |
@@ -337,7 +343,7 @@ with its copy where NAOMI inserts new ones:
 | `PassengerStopSceneInit` | `NAOMI_CHANGE_RELINE_BUS` | Reline mode 1 skips the stop scene (`skipStopTask`); DC: practice mode unless its rules ask for the scene |
 | `AttractStart` | `NAOMI_CHANGE_ATTRACT_DEMOS` | Two demos (index 1 then 0: `demo1`, `demo10`) from a 14-entry table of NAOMI's own (DC: 10 of 20) |
 | `demoLoadTask`, `AttractStart` | `NAOMI_CHANGE_DEMO_QUEUES` | `AttractStart` collects texture memory (`njGarbageTexture(var_tex, 0xc00)`) and inits the queues for 3 DATs and 1 PVM (DC 1 DAT); the load task frees them after unpacking |
-| `AttractRequestAssets`, `AttractInstallGuide` and 20 helpers | `NAOMI_CHANGE_ATTRACT_GUIDE` | New: `025bb4` requests `add_demo_parts.dat`/`.dat`/`.pvm` into `var_8c1d9094.res_0x04` (16 bytes: the demo bus camera word, then the resource group), and `route` installs a task over the demo player: demo 1 runs the cinematic tour, demo 0 a guide of twelve phases (scrolling prompts: close the doors, accelerate, drive safely, announce, signal, brake; bobbing arrows and blinking sprites, the demo paused while a prompt is up, `var_8c1d9094` giving it the bus camera). Either ends after its time (the tour's 1800 frames), on switch 0x80 (free play: `var_8c1d8d60` 1; else when `049b60`'s `FUN_8c0499c4` allows, starting a game through `game`'s `FUN_8c024976`/`FUN_8c024514`), or when `var_8c1d8d20`'s first two words pass their values at the start (to the title); one empty uncalled function (`FUN_8c0280f8`) |
+| `AttractRequestAssets`, `AttractInstallGuide` and 20 helpers | `NAOMI_CHANGE_ATTRACT_GUIDE` | New: `route` requests `add_demo_parts.dat`/`.dat`/`.pvm` into `var_8c1d9094.res_0x04` (16 bytes: the demo bus camera word, then the resource group), and `game`'s `GameEnterDrive` installs a task over the demo player (where DC installed `attractDemoTask`): demo 1 runs the cinematic tour, demo 0 a guide of twelve phases (scrolling prompts: close the doors, accelerate, drive safely, announce, signal, brake; bobbing arrows and blinking sprites, the demo paused while a prompt is up, `var_8c1d9094` giving it the bus camera). Either ends after its time (the tour's 1800 frames), on switch 0x80 (free play: `var_8c1d8d60` 1; else when `049b60`'s `FUN_8c0499c4` allows, starting a game through `game`'s `FUN_8c024976`/`FUN_8c024514`), or when `var_8c1d8d20`'s first two words pass their values at the start (to the title); one empty uncalled function (`FUN_8c0280f8`) |
 | `var_loadingResourceGroup` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | Gone from `globals`' B, and `game` no longer requests `loading.pvm`/`load_parts.dat`/`loading.dat`: NAOMI's `route` (still asm) draws a loading screen of its own (`load_arcade.pvr`/`.bin`, quad textures). `route`'s and `game`'s DC uses are under the flag, their NAOMI replacements not yet written |
 | `globals` | `NAOMI_CHANGE_RELINE_BUS`, `NAOMI_CHANGE_ATTRACT_GUIDE`, `NAOMI_CHANGE_SEGMENT_START_CARDS`/`NAOMI_CHANGE_HUD_OVERLAY` | B gains, last, `var_relineMode`, `var_8c1d8d20`, `var_8c1d8d60` (44 bytes, `ArcadeSettings`: only the free-play word is read) and `var_8c1d8d8c` |
 
@@ -345,22 +351,20 @@ with its copy where NAOMI inserts new ones:
 
 | Flag | Function | NAOMI |
 |---|---|---|
-| `REV_A_FIX_ROUTE_LOAD_STALE_POINTERS` | `RouteSpawnLoadTask`, `UnusedLoadSpawnTask` | unknown: `route`/`unused_load` not recognised |
+| `REV_A_FIX_ROUTE_LOAD_STALE_POINTERS` | `RouteSpawnLoadTask`, `UnusedLoadSpawnTask` | **Rev A**: both installs (`route`'s 8C026624 and 8C0269DC) clear `var_routeModelIndexes` and `var_viewParams` |
 | `REV_A_FIX_VMU_RUN_REPORT_GAME_MODE` | `SystemMenuWriteToVmu` | **Rev A**: exact at 8C02D4A0 (original: 221 bytes differ) |
 | `REV_A_CHANGE_FAR_MIRROR_NIGHT_LIGHT` | `drawMirror` | **Rev A**: `BusDrawUpdateModels` exact at 8C03EF04, 0x358 bytes (original 0x2E4) |
 | `REV_A_FIX_HUD_MARK_TIMER_INIT` | `HudSpawnTask` | **Rev A**: the extra `mov.l @(pc),r2` for `var_hudMark+8` is present (8C0364E8), rest identical bar PC displacements |
 | `REV_A_FIX_MIRROR_ODD_LANE` | `BusInputUpdate` | **Rev A**: 0x4B6 bytes at 8C03B362 (original 0x49A); two `mov #0/#1,r4` immediates differ, so it is not byte-identical |
 | `REV_A_CHANGE_LANE_STRADDLE_RULE` | `gradeLaneUse` | unknown: `grading` not recognised |
 | `REV_A_FIX_FAILED_RUN_DAY_GAME_MODE` | `onFadeRunFailed` | unknown: `grading` not recognised |
-| `REV_A_CHANGE_GAME_INIT_SKIP_UNUSED_VARS` | `GameInit` | unknown: `game` not recognised |
-| `REV_A_FIX_START_STOP_INDEX_RESET` | `GameStartSelectedCourse` | unknown: `game` not recognised |
+| `REV_A_CHANGE_GAME_INIT_SKIP_UNUSED_VARS` | `GameInit` | **Rev A**: no stores to `var_8c226434`/`var_8c226438` (`024eec_game`) |
+| `REV_A_FIX_START_STOP_INDEX_RESET` | `GameStartSelectedCourse` | **Rev A**: identical to Rev A's but for addresses |
 | `REV_A_CHANGE_SAVE_DAYS_CLAMP` | `FileSelectIsSaveValid` | **Rev A**: identical to Rev A (0x62 bytes at 8C0315D0, two PC displacements differ); original is 0x5E |
 | `REV_A_FIX_STOP_SETUP_SEGMENT_REREAD` | `StopSetup` | unknown: `stop` not recognised |
 | `REV_A_CHANGE_TRAFFIC_PITCH_SPEED_LIMIT` | `BusDrawPlaceEntity` | **Rev A**: exact at 8C03F25C |
 | `REV_A_CHANGE_TRIAL_VERSION_DIALOG` | `course_menu` data | **Rev A**: both trial-version lines are in NAOMI's C (8C054B44, 8C054B84), absent from the original |
 
-Seven of the thirteen are Rev A; none is the original form; six are in units
-NAOMI rewrote (no seed of 6 bytes or more finds `input`, `game`, `route`,
-`stop`, `grading`, `unused_load`), so they cannot be told apart without
-reading the code. The shared units build with `VERSION_NAOMI`, whose flag
+Ten of the thirteen are Rev A; none is the original form; three are in units
+not yet read (`stop`, `grading`), which no seed of 6 bytes or more finds. The shared units build with `VERSION_NAOMI`, whose flag
 defaults are Rev A's; of them only `system_menu` and `bus_draw` have flags.

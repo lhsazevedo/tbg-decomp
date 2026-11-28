@@ -47,7 +47,7 @@ return new class extends TestCase {
         [$task] = $this->runCard(1, 0, 0);
 
         $this->shouldCall('_TaskUninstall_8c014b66')->with($task);
-        $this->shouldCall('_FUN_8c02507c');
+        $this->shouldCall('_GameEnterDrive_8c01306e');
         $this->shouldCall('_InputPollDrive_8c012970');
     }
 };

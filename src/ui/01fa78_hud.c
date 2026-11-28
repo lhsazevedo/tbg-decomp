@@ -21,6 +21,7 @@
 #include "022464_render.h"
 #include "02b2f0_drive_msg.h"
 #include "02c884_stop.h"
+#include "023be8.h"
 #endif
 
 /* ====================
@@ -575,7 +576,7 @@ STATIC void FUN_8c036578(Task *task, void *state)
     case 1:
         if (!var_isFading_8c226568) {
             TaskUninstall_8c014b66(task);
-            FUN_8c02507c();
+            GameEnterDrive_8c01306e();
             InputPollDrive_8c012970();
         }
         break;
@@ -589,7 +590,7 @@ void FUN_8c0365e4(void)
 
     if (var_currentSegment_8c228708 >= 1
         || var_currentCourseConfig_8c18ad18->timeOfDay_0x04 == TIME_OF_DAY_EVENING) {
-        FUN_8c02507c();
+        GameEnterDrive_8c01306e();
         InputPollDrive_8c012970();
         return;
     }
@@ -615,7 +616,7 @@ STATIC void FUN_8c036648(Task *task, void *state)
     case 1:
         if (!var_isFading_8c226568) {
             TaskUninstall_8c014b66(task);
-            FUN_8c02507c();
+            GameEnterDrive_8c01306e();
             InputPollDrive_8c012970();
         }
         break;
@@ -629,7 +630,7 @@ void FUN_8c0366f4(void)
 
     if (var_currentSegment_8c228708 != 1
         || var_currentCourseConfig_8c18ad18->timeOfDay_0x04 == TIME_OF_DAY_EVENING) {
-        FUN_8c02507c();
+        GameEnterDrive_8c01306e();
         InputPollDrive_8c012970();
         return;
     }

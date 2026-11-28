@@ -9,7 +9,7 @@
           .IMPORT     _FUN_8c0249ac
           .IMPORT     _FUN_8c0249b8
           .IMPORT     _FUN_8c024c26
-          .IMPORT     _FUN_8c02507c
+          .IMPORT     _GameEnterDrive_8c01306e
           .IMPORT     _FUN_8c0267d4
           .IMPORT     _FUN_8c02ad5c
           .IMPORT     _ReplayMenuUninstallDrive_8c01614c
@@ -3489,7 +3489,7 @@ LP_8c044168:
 LP_8c04416c:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c044170:
-          .DATA.L     _FUN_8c02507c
+          .DATA.L     _GameEnterDrive_8c01306e
           .SECTION    D, DATA, ALIGN=4
 _init_8c069f80:
           .DATA.L     H'00000009

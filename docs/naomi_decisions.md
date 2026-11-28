@@ -196,8 +196,75 @@ Each one says what was done and how to undo it.
 39. **`globals.h`: `var_relineMode` moved before `attract`'s two variables**, the
     order of NAOMI's B (SHC lays B out in first-declaration order). No DC effect.
 
+40. **The three `naomi/asm` units after `input` renamed to what they are.**
+    `023be8_game` -> `023be8` (NAOMI's own: the arcade I/O; no DC function in it
+    but a 37-instruction fragment of `pauseUpdate`'s), `024eec_route` ->
+    `024eec_game` (DC `game`: `GameSoftResetTask`..`GameExit` by name, its
+    strings), `025bb4` -> `025bb4_route` (DC `route`: `s_reline_bus.dat`, the
+    course tables, and `unused_load`'s function). Their D and B were recut
+    (`route`'s D from `init_8c058ae4` and its B from `var_currentCourseConfig`
+    moved out of `024eec`; C was already cut right). Undo: `git mv` back and
+    `scripts/move_data.py` the blocks back.
+41. **Added `src/023be8.h`** with `023be8`'s declarations, moved from
+    `0129cc_game.h` (its NAOMI blocks); the nine C files that call them include
+    it. The flags keep their names (`NAOMI_CHANGE_GAME_VIB_PLAYER`,
+    `NAOMI_CHANGE_DATA_EMPTY_IN_GAME`, `NAOMI_CHANGE_FORTY_FIVE_IN_GAME`), though
+    the code is `023be8`'s, not `game`'s (see Open). Undo: move them back.
+42. **`hud`'s `FUN_8c02507c` is `GameEnterDrive_8c01306e`** (NAOMI's copy: 178
+    of 209 instructions align): renamed in `naomi/asm`, `hud`'s C, archive and
+    NAOMI tests; `route.h`'s declaration is gone. Undo: rename back.
+
 ## Open (yours)
 
+- **`route` blocked: NAOMI built `route` and `unused_load` as one object**, the
+  `drive_msg`/`grading` question again. `UnusedLoadInstall` (8C0269DC, its 0x400
+  queues) sits after `RouteUnusedTask`, and NAOMI-only functions after it that
+  `route`'s tasks `bsr`/`bra` into (8C026E2C draws the loading screen, 8C026DCA
+  and 8C026DC0 start and end it, 8C026B98). Otherwise flaggable:
+  - same: `RouteClearModelSlots`, `syncRouteModelAssets`, `finishAssetLoad`,
+    `RouteStartModelLoadPass`, `RouteFreeAllModels`, `syncPedestrianAssets`,
+    `RouteFreePedestrianAssets`, `freeSegmentAssets`, `syncSegmentAssets`, the
+    three latch functions;
+  - changed: `requestVehicleAssets` (a branch on a global), `RouteFreeVehicleAssets`
+    (its loop gone), `requestCourseAssets` (+44: `ukn_0x0c` from a
+    struct-returning call indexing the config's 0x68 table, the reline load,
+    the mac loads reordered), `routeLoadTask` (6 states, NAOMI's loading screen,
+    the done arm starts `hud`'s cards or the guide), `RouteInstallLoad` (no back
+    colour), `segmentReloadTask`, `RouteInstallSegmentReload` (the refund is
+    `023be8`'s `FUN_8c0249b8()`, not 30), `RouteUnusedTask`;
+  - NAOMI-only: 8C026A3C..8C026E2C, eleven functions (loading screen
+    `load_arcade.pvr`/`.bin`, its 24-byte state `var_8c1a7624`/`var_8c1a7630`),
+    and 0x474 bytes of D (pointers into the course tables) before
+    `init_bupGameName`.
+  Same answer as `drive_msg` needed (one NAOMI object from two shared sources).
+- **`game` blocked by one instruction.** Everything else matches: every function
+  of NAOMI's `game` compiles from the flagged C (`cc.py`) but `GameInit`, whose
+  end has one more `mov r12,r2` (after `njRandomSeed(FUN_8c048f4c())`, before
+  the two `var_8c173cac`/`var_8c173cb4` clears): a second zero whose users are
+  gone. The forcing oracle on the zero (`7:+1`, `-1`, `-3`) changes nothing, so a
+  value or statement is missing. Tried (all off by that copy or worse): the two
+  stores in both orders, chained, through a local, comma, typed zeros (`NULL`,
+  `0U`, casts: these make the second zero but store it), dead locals, `if (0)`,
+  `while (0)`, `switch (0)`, conditions on the zero, loops, and `#pragma inline`
+  helpers (a parameter gives the copy, in r4 and stored). Its data matches
+  (dcdiff: B and D by layout, C but the last string's pad, as `attract`'s
+  Taken 35). WIP: scratchpad `game_wip_b10_rest.patch` (applies to this
+  commit; not in the repo). It adds
+  `NAOMI_CHANGE_NO_PAUSE` (no pause menu, no Start freeze, no soft-reset return
+  in the root tasks), `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE`,
+  `NAOMI_CHANGE_GRAPHICS_MEMORY` (texture memory 0x2C0000, vertex buffers),
+  `NAOMI_CHANGE_INIT_PRINT`, `NAOMI_CHANGE_BOOT_ASSETS` (`\COMMON` door motion,
+  `warning.*` into `var_8c1d8d8c`, queue sizes 19/8/1/9) and
+  `NAOMI_CHANGE_ARCADE_SYSTEM` (calls into `023be8`, `049b60`, `0475c4`, `title`;
+  a catch-all until those are read), and reuses `ATTRACT_GUIDE` (the guide
+  replaces `attractDemoTask`), `RELINE_BUS`, `HUD_OVERLAY` (game installs it),
+  `SOUND_LOADS_OWN_FILES` (`bootTask` hands over at once), `GAME_VIB_PLAYER`,
+  `ARCADE_LOADING_SCREEN`, `COMMON_RESOURCES_RESIDENT` (loaded once at boot),
+  `CHECKSUM_FAIL_CORRUPTS_LOADS`. `GameMain` reserves 0xE0 bytes of frame that
+  nothing touches (an unused `char[0xe0]` matches: dead debug code?).
+- **Flags named for `game` are `023be8`'s**: `NAOMI_CHANGE_GAME_VIB_PLAYER`,
+  `NAOMI_CHANGE_DATA_EMPTY_IN_GAME`, `NAOMI_CHANGE_FORTY_FIVE_IN_GAME`, and the
+  docs' older "`game`'s `FUN_`" wording. Rename (one sed each)?
 - **sh4objtest struct returns.** The `SpriteGetQuadSize` test passes dummy
   arguments to reach @(0,R15). Functions that would need another such
   workaround are left untested and listed below.
@@ -287,3 +354,5 @@ Each one says what was done and how to undo it.
 - Batch 9: stop still blocked (oracle result under Open).
 - Batch 9: attract built from C (`NAOMI_CHANGE_ATTRACT_GUIDE`, `NAOMI_CHANGE_ATTRACT_DEMOS`, `NAOMI_CHANGE_DEMO_QUEUES`).
 - Batch 10: globals built from C (`NAOMI_CHANGE_ARCADE_LOADING_SCREEN`; DC `globals` now builds from C too, Taken 36).
+- Batch 10: route blocked (one object with `unused_load`, see Open); the bootstrap's game/route/023be8 names fixed (Taken 40).
+- Batch 10: game blocked by one instruction in `GameInit` (see Open; WIP in scratchpad).

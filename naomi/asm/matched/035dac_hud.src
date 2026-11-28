@@ -4,7 +4,7 @@
           .IMPORT     _FUN_8c0246ea
           .IMPORT     _FUN_8c0249ac
           .IMPORT     _FUN_8c024c7e
-          .IMPORT     _FUN_8c02507c
+          .IMPORT     _GameEnterDrive_8c01306e
           .IMPORT     _RenderQueueDrawAlt_8c038ff0
           .IMPORT     _FUN_8c042c94
           .IMPORT     _njSetBackColor
@@ -1307,7 +1307,7 @@ LP_8c036688:
 LP_8c03668c:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c036690:
-          .DATA.L     _FUN_8c02507c
+          .DATA.L     _GameEnterDrive_8c01306e
 LP_8c036694:
           .DATA.L     _InputPollDrive_8c012970
 LP_8c036698:
@@ -1465,7 +1465,7 @@ LP_8c0367b0:
 LP_8c0367b4:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c0367b8:
-          .DATA.L     _FUN_8c02507c
+          .DATA.L     _GameEnterDrive_8c01306e
 LP_8c0367bc:
           .DATA.L     _InputPollDrive_8c012970
 LP_8c0367c0:

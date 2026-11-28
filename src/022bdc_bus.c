@@ -23,6 +23,7 @@
 #include "0129cc_game.h" /* FUN_8c024c7e */
 #include "01594c_attract.h" /* var_8c1d9094 */
 #include "version.h"
+#include "023be8.h"
 
 /* =====================
  * Functions

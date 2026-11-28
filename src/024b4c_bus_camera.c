@@ -12,6 +12,7 @@
 #include "024b4c_bus_camera.h"
 #include "0129cc_game.h" /* FUN_8c024c7e */
 #include "version.h"
+#include "023be8.h"
 
 /* ====================
  * Non-initialized Globals

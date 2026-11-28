@@ -1,4 +1,4 @@
-; 023be8_game: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 023be8: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c023b74
           .IMPORT     _FUN_8c023b84
           .IMPORT     _SbExitSystem_8c014a24

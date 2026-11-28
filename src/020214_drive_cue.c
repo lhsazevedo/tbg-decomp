@@ -16,6 +16,7 @@
 #include "02b464_grading.h"
 #include "0129cc_game.h" /* FUN_8c0242f4, FUN_8c024332 */
 #include "version.h"
+#include "023be8.h"
 
 /* ====================
  * Non-initialized Globals

@@ -360,7 +360,7 @@
 #define NAOMI_CHANGE_DEMO_QUEUES NAOMI_DEFAULT
 #endif
 
-/* attract: an overlay task over the demo (route installs it): the tour, or
+/* attract: an overlay task over the demo (game installs it): the tour, or
    a guide of scrolling prompts and sprites that pauses the demo; either
    ends on a timeout, the start switch or a credit. */
 #ifndef NAOMI_CHANGE_ATTRACT_GUIDE
