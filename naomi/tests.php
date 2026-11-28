@@ -10,6 +10,37 @@ return [
     ],
     'groups' => [
         [
+            // drawLayer's type 7 test expects a skip (NAOMI_CHANGE_DRAW_CMD_CALL_ALT),
+            // fadeOutTask's no var_sceneVisible write (NAOMI_CHANGE_FADE_OUT_HIDES_SCENE).
+            "tests" => [
+                "../tests/022464_render/8c022464_drawLayer_multi.php",
+                "../tests/022464_render/8c022464_drawLayer_type0.php",
+                "../tests/022464_render/8c022464_drawLayer_types1to4.php",
+                "tests/022464_render/8c022464_drawLayer_types5to7.php",
+                "../tests/022464_render/8c022560_RenderDrawFrame_arrival_no_mirror.php",
+                "../tests/022464_render/8c022560_RenderDrawFrame_arrival_variants.php",
+                "../tests/022464_render/8c022560_RenderDrawFrame_edge_states.php",
+                "../tests/022464_render/8c022560_RenderDrawFrame_fade_complete.php",
+                "../tests/022464_render/8c022560_RenderDrawFrame_fade_out.php",
+                "../tests/022464_render/8c022560_RenderDrawFrame_fade_start.php",
+                "../tests/022464_render/8c022560_RenderDrawFrame_idle.php",
+                "../tests/022464_render/8c0228a2_RenderStartRunFade_fade_in_start.php",
+                "../tests/022464_render/8c022910_RenderDrawFrameMainOnly_edge_states.php",
+                "../tests/022464_render/8c022910_RenderDrawFrameMainOnly_fade_complete.php",
+                "../tests/022464_render/8c022910_RenderDrawFrameMainOnly_fade_start.php",
+                "../tests/022464_render/8c022910_RenderDrawFrameMainOnly_gate_draw.php",
+                "../tests/022464_render/8c022910_RenderDrawFrameMainOnly_idle.php",
+                "../tests/022464_render/8c022a54_fadeInTask.php",
+                "../tests/022464_render/8c022a9c_RenderStartFadeIn.php",
+                "tests/022464_render/8c022ad0_fadeOutTask.php",
+                "../tests/022464_render/8c022b60_RenderStartFadeOut.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/039030_render.obj",
+                "../build/output_test_naomi/src/022464_render.obj",
+            ]
+        ],
+        [
             // CourseMenuReturn's test expects DC's CourseMenuRequestCommonResources
             // call (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT), and
             // CourseMenuRequestCommonResources' DC's file names

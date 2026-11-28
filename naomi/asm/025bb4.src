@@ -126,7 +126,7 @@
           .IMPORT     _var_routeModelSlots_8c1bbddc
           .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _var_8c1d8c88
-          .IMPORT     _var_8c1d8c94
+          .IMPORT     _var_busStopTexlist_8c1bc424
           .IMPORT     _var_8c1d8ca0
           .IMPORT     _var_8c1d8ca4
           .IMPORT     _var_8c1d8ca8
@@ -1064,7 +1064,7 @@ LP_8c025cec:
 LP_8c025cf0:
           .DATA.L     _const_8c04f04c
 LP_8c025cf4:
-          .DATA.L     _var_8c1d8c94
+          .DATA.L     _var_busStopTexlist_8c1bc424
 LP_8c025cf8:
           .DATA.L     _const_8c04f058
 LP_8c025cfc:

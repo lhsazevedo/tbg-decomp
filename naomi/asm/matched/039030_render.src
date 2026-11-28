@@ -5,7 +5,7 @@
           .IMPORT     _TaskInstall_8c014ae8
           .IMPORT     _TaskUninstall_8c014b66
           .IMPORT     __divlu
-          .IMPORT     _init_8c058a7c
+          .IMPORT     _init_renderTexlist_8c03bf44
           .IMPORT     _njCnkDrawObject
           .IMPORT     _njCnkEasyDrawObject
           .IMPORT     _njCnkModDrawObject
@@ -21,45 +21,47 @@
           .IMPORT     _njSetTexture
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_cabinCamera_8c1bb984
-          .IMPORT     _var_8c1d84b4
-          .IMPORT     _var_8c1d8c94
+          .IMPORT     _var_busState_8c1bb9d0
+          .IMPORT     _var_busStopTexlist_8c1bc424
           .IMPORT     _var_practiceRules_8c226410
           .IMPORT     _var_camera_8c1bb904
           .IMPORT     _var_mirrorCamera_8c1bb944
           .IMPORT     _var_playMode_8c1bb8d0
-          .EXPORT     _FUN_8c039030
-          .EXPORT     _FUN_8c039134
-          .EXPORT     _FUN_8c0394e4
-          .EXPORT     _FUN_8c039628
-          .EXPORT     _FUN_8c0396a4
+          .EXPORT     _RenderDrawFrame_8c022560
+          .EXPORT     _RenderDrawFrameMainOnly_8c022910
           .EXPORT     _RenderStartFadeIn_8c022a9c
           .EXPORT     _RenderStartFadeOut_8c022b60
           .EXPORT     _RenderStartRunFade_8c0228a2
-          .EXPORT     _init_8c0634c8
-          .EXPORT     _init_8c063528
-          .EXPORT     _init_8c063588
-          .EXPORT     _init_8c0635e8
-          .EXPORT     _init_8c0635f8
-          .EXPORT     _init_8c063608
-          .EXPORT     _init_8c063618
-          .EXPORT     _init_8c063628
-          .EXPORT     _init_8c063638
-          .EXPORT     _init_8c063678
-          .EXPORT     _init_8c06368c
-          .EXPORT     _init_8c0636a0
-          .EXPORT     _init_8c0636b4
-          .EXPORT     _var_8c242edc
+          .EXPORT     _var_viewLayout_8c22655c
           .EXPORT     _var_sceneVisible_8c226560
           .EXPORT     _var_fadeRequest_8c226564
-          .EXPORT     _var_8c242eec
+          .EXPORT     _var_fadeCompleteCallback_8c22656c
           .EXPORT     _var_drawCommandCount_8c226570
           .EXPORT     _var_drawCommands_8c22657c
-          .EXPORT     _var_8c2446fc
-          .EXPORT     _var_8c244700
           .EXPORT     _var_drawCamera_8c226558
           .EXPORT     _var_isFading_8c226568
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _drawLayer_8c022464
+          .EXPORT     _fadeInTask_8c022a54
+          .EXPORT     _fadeOutTask_8c022ad0
+          .EXPORT     _init_mirrorQuadLeft_8c045438
+          .EXPORT     _init_mirrorQuadRight_8c045498
+          .EXPORT     _init_mirrorQuadTall_8c0454f8
+          .EXPORT     _init_clipMirrorLeft_8c045558
+          .EXPORT     _init_clipMirrorRight_8c045568
+          .EXPORT     _init_clipMirrorView_8c045578
+          .EXPORT     _init_clipMirrorViewTall_8c045588
+          .EXPORT     _init_clipCabin_8c045598
+          .EXPORT     _init_fadeQuad_8c0455a8
+          .EXPORT     _init_screenFull_8c0455e8
+          .EXPORT     _init_screenMirror_8c0455fc
+          .EXPORT     _init_screenMirrorTall_8c045610
+          .EXPORT     _init_screenCabin_8c045624
+          .EXPORT     _var_fadePhase_8c227d7c
+          .EXPORT     _var_fadeProgress_8c227d80
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c039030:
+_drawLayer_8c022464:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -204,7 +206,7 @@ LP_8c03912c:
           .DATA.L     _njCnkEasyDrawObject
 LP_8c039130:
           .DATA.L     _njCnkSimpleDrawObject
-_FUN_8c039134:
+_RenderDrawFrame_8c022560:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -265,7 +267,7 @@ LAB_8c039184:
           NOP
           MOV.L       LP_8c039260,R3
           MOV.L       R3,@R11
-          BSR         _FUN_8c039030
+          BSR         _drawLayer_8c022464
           MOV         #1,R4
           MOV.L       LP_8c039268,R3
           MOV.L       LP_8c039264,R4
@@ -341,7 +343,7 @@ LP_8c039228:
 LP_8c03922a:
           .DATA.W     H'0100
 LP_8c03922c:
-          .DATA.L     _init_8c063628
+          .DATA.L     _init_clipCabin_8c045598
 LP_8c039230:
           .DATA.L     _njUserClipping
 LP_8c039234:
@@ -357,35 +359,35 @@ LP_8c039244:
 LP_8c039248:
           .DATA.L     _njSetScreen
 LP_8c03924c:
-          .DATA.L     _var_8c242edc
+          .DATA.L     _var_viewLayout_8c22655c
 LP_8c039250:
           .DATA.L     _njControl3D
 LP_8c039254:
-          .DATA.L     _init_8c063608
+          .DATA.L     _init_clipMirrorView_8c045578
 LP_8c039258:
-          .DATA.L     _var_8c1d84b4
+          .DATA.L     _var_busState_8c1bb9d0+H'268
 LP_8c03925c:
-          .DATA.L     _init_8c06368c
+          .DATA.L     _init_screenMirror_8c0455fc
 LP_8c039260:
           .DATA.L     _var_mirrorCamera_8c1bb944
 LP_8c039264:
-          .DATA.L     _init_8c058a7c
+          .DATA.L     _init_renderTexlist_8c03bf44
 LP_8c039268:
           .DATA.L     _njSetTexture
 LP_8c03926c:
           .DATA.L     _njRenderTextureNumG
 LP_8c039270:
-          .DATA.L     _init_8c0635e8
+          .DATA.L     _init_clipMirrorLeft_8c045558
 LP_8c039274:
-          .DATA.L     _init_8c0634c8
+          .DATA.L     _init_mirrorQuadLeft_8c045438
 LP_8c039278:
-          .DATA.L     _var_8c1d8c94
+          .DATA.L     _var_busStopTexlist_8c1bc424
 LP_8c03927c:
-          .DATA.L     _init_8c0635f8
+          .DATA.L     _init_clipMirrorRight_8c045568
 LP_8c039280:
-          .DATA.L     _init_8c063528
+          .DATA.L     _init_mirrorQuadRight_8c045498
 LP_8c039284:
-          .DATA.L     _init_8c063678
+          .DATA.L     _init_screenFull_8c0455e8
 LAB_8c039288:
           MOV.L       LP_8c039378,R1
           MOV.W       LP_8c039374,R4
@@ -399,7 +401,7 @@ LAB_8c039288:
           NOP
           MOV.L       LP_8c039384,R3
           MOV.L       R3,@R11
-          BSR         _FUN_8c039030
+          BSR         _drawLayer_8c022464
           MOV         #1,R4
           MOV.L       LP_8c03938c,R3
           MOV.L       LP_8c039388,R4
@@ -416,7 +418,7 @@ LAB_8c039288:
           NOP
           MOV.L       LP_8c039398,R3
           MOV.L       R3,@R11
-          BSR         _FUN_8c039030
+          BSR         _drawLayer_8c022464
           MOV         #2,R4
           MOV         R9,R5
           JSR         @R14
@@ -431,7 +433,7 @@ LAB_8c039288:
           MOV         #4,R5
           MOV.L       LP_8c0393a4,R3
           MOV.L       R3,@R11
-          BSR         _FUN_8c039030
+          BSR         _drawLayer_8c022464
           MOV         #0,R4
           MOV         R9,R5
           JSR         @R14
@@ -457,7 +459,7 @@ LAB_8c0392fa:
           NOP
           MOV.L       LP_8c039384,R3
           MOV.L       R3,@R11
-          BSR         _FUN_8c039030
+          BSR         _drawLayer_8c022464
           MOV         #1,R4
           MOV.L       LP_8c03938c,R3
           MOV.L       LP_8c039388,R4
@@ -486,7 +488,7 @@ LAB_8c0392fa:
 LAB_8c039346:
           MOV.L       LP_8c0393a4,R3
           MOV.L       R3,@R11
-          BSR         _FUN_8c039030
+          BSR         _drawLayer_8c022464
           MOV         #0,R4
 LAB_8c03934e:
           MOV         R9,R5
@@ -514,37 +516,37 @@ LP_8c039374:
 LP_8c039378:
           .DATA.L     _njControl3D
 LP_8c03937c:
-          .DATA.L     _init_8c063618
+          .DATA.L     _init_clipMirrorViewTall_8c045588
 LP_8c039380:
-          .DATA.L     _init_8c0636a0
+          .DATA.L     _init_screenMirrorTall_8c045610
 LP_8c039384:
           .DATA.L     _var_mirrorCamera_8c1bb944
 LP_8c039388:
-          .DATA.L     _init_8c058a7c
+          .DATA.L     _init_renderTexlist_8c03bf44
 LP_8c03938c:
           .DATA.L     _njSetTexture
 LP_8c039390:
           .DATA.L     _njRenderTextureNumG
 LP_8c039394:
-          .DATA.L     _init_8c0636b4
+          .DATA.L     _init_screenCabin_8c045624
 LP_8c039398:
           .DATA.L     _var_cabinCamera_8c1bb984
 LP_8c03939c:
-          .DATA.L     _init_8c063678
+          .DATA.L     _init_screenFull_8c0455e8
 LP_8c0393a0:
-          .DATA.L     _init_8c063588
+          .DATA.L     _init_mirrorQuadTall_8c0454f8
 LP_8c0393a4:
           .DATA.L     _var_camera_8c1bb904
 LP_8c0393a8:
-          .DATA.L     _var_8c1d8c94
+          .DATA.L     _var_busStopTexlist_8c1bc424
 LP_8c0393ac:
           .DATA.L     _var_isFading_8c226568
 LP_8c0393b0:
           .DATA.L     H'FF000000
 LP_8c0393b4:
-          .DATA.L     _var_8c2446fc
+          .DATA.L     _var_fadePhase_8c227d7c
 LP_8c0393b8:
-          .DATA.L     _var_8c244700
+          .DATA.L     _var_fadeProgress_8c227d80
 LAB_8c0393bc:
           MOV.L       LP_8c0394ac,R2
           MOV.L       @R2,R0
@@ -691,22 +693,22 @@ LP_8c0394bc:
 LP_8c0394c0:
           .DATA.L     H'00FF0000
 LP_8c0394c4:
-          .DATA.L     _init_8c063638
+          .DATA.L     _init_fadeQuad_8c0455a8
 LP_8c0394c8:
           .DATA.L     _njDrawPolygon
 LP_8c0394cc:
-          .DATA.L     _var_8c242eec
+          .DATA.L     _var_fadeCompleteCallback_8c22656c
 LP_8c0394d0:
-          .DATA.L     _var_8c242edc
+          .DATA.L     _var_viewLayout_8c22655c
 LP_8c0394d4:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c0394d8:
           .DATA.L     _var_practiceRules_8c226410
 LP_8c0394dc:
-          .DATA.L     _var_8c2446fc
+          .DATA.L     _var_fadePhase_8c227d7c
 LP_8c0394e0:
           .DATA.L     _var_isFading_8c226568
-_FUN_8c0394e4:
+_RenderDrawFrameMainOnly_8c022910:
           MOV.L       R14,@-R15
           MOV.L       LP_8c039584,R2
           MOV.L       R13,@-R15
@@ -731,7 +733,7 @@ _FUN_8c0394e4:
           MOV.L       LP_8c0395a0,R3
           MOV.L       LP_8c03959c,R2
           MOV.L       R2,@R3
-          BSR         _FUN_8c039030
+          BSR         _drawLayer_8c022464
           MOV         #0,R4
 LAB_8c039518:
           MOV.L       LP_8c0395ac,R5
@@ -792,17 +794,17 @@ LP_8c03957c:
           .DATA.W     H'0100
           .DATA.W     H'0000
 LP_8c039580:
-          .DATA.L     _var_8c242eec
+          .DATA.L     _var_fadeCompleteCallback_8c22656c
 LP_8c039584:
           .DATA.L     _var_sceneVisible_8c226560
 LP_8c039588:
           .DATA.L     _njControl3D
 LP_8c03958c:
-          .DATA.L     _init_8c063608
+          .DATA.L     _init_clipMirrorView_8c045578
 LP_8c039590:
           .DATA.L     _njUserClipping
 LP_8c039594:
-          .DATA.L     _init_8c063678
+          .DATA.L     _init_screenFull_8c0455e8
 LP_8c039598:
           .DATA.L     _njSetScreen
 LP_8c03959c:
@@ -814,9 +816,9 @@ LP_8c0395a4:
 LP_8c0395a8:
           .DATA.L     _var_isFading_8c226568
 LP_8c0395ac:
-          .DATA.L     _var_8c2446fc
+          .DATA.L     _var_fadePhase_8c227d7c
 LP_8c0395b0:
-          .DATA.L     _var_8c244700
+          .DATA.L     _var_fadeProgress_8c227d80
 LP_8c0395b4:
           .DATA.L     _var_fadeRequest_8c226564
 LP_8c0395b8:
@@ -881,7 +883,7 @@ LAB_8c03961e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c039628:
+_fadeInTask_8c022a54:
           MOV.L       R14,@-R15
           MOV.L       LP_8c039794,R7
           STS.L       PR,@-R15
@@ -946,7 +948,7 @@ _RenderStartFadeIn_8c022a9c:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0396a4:
+_fadeOutTask_8c022ad0:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -1067,7 +1069,7 @@ LP_8c039780:
 LP_8c039784:
           .DATA.L     H'00FF0000
 LP_8c039788:
-          .DATA.L     _init_8c063638
+          .DATA.L     _init_fadeQuad_8c0455a8
 LP_8c03978c:
           .DATA.L     _njDrawPolygon
 LP_8c039790:
@@ -1075,13 +1077,13 @@ LP_8c039790:
 LP_8c039794:
           .DATA.L     H'FF000000
 LP_8c039798:
-          .DATA.L     _var_8c244700
+          .DATA.L     _var_fadeProgress_8c227d80
 LP_8c03979c:
           .DATA.L     __divlu
 LP_8c0397a0:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c0397a4:
-          .DATA.L     _FUN_8c039628
+          .DATA.L     _fadeInTask_8c022a54
 LP_8c0397a8:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0397ac:
@@ -1089,9 +1091,9 @@ LP_8c0397ac:
 LP_8c0397b0:
           .DATA.L     _njSetBackColor
 LP_8c0397b4:
-          .DATA.L     _FUN_8c0396a4
+          .DATA.L     _fadeOutTask_8c022ad0
           .SECTION    D, DATA, ALIGN=4
-_init_8c0634c8:
+_init_mirrorQuadLeft_8c045438:
           .DATA.L     H'42000000
           .DATA.L     H'42000000
           .DATA.L     H'3F572044
@@ -1116,7 +1118,7 @@ _init_8c0634c8:
           .DATA.L     H'3B800000
           .DATA.L     H'3EFF0000
           .DATA.L     H'FFFFFFFF
-_init_8c063528:
+_init_mirrorQuadRight_8c045498:
           .DATA.L     H'43E00000
           .DATA.L     H'42000000
           .DATA.L     H'3F572044
@@ -1141,7 +1143,7 @@ _init_8c063528:
           .DATA.L     H'3B800000
           .DATA.L     H'3EFF0000
           .DATA.L     H'FFFFFFFF
-_init_8c063588:
+_init_mirrorQuadTall_8c0454f8:
           .DATA.L     H'42000000
           .DATA.L     H'42000000
           .DATA.L     H'3F572044
@@ -1166,32 +1168,32 @@ _init_8c063588:
           .DATA.L     H'3B800000
           .DATA.L     H'3F2F8000
           .DATA.L     H'FFFFFFFF
-_init_8c0635e8:
+_init_clipMirrorLeft_8c045558:
           .DATA.L     H'3F800000
           .DATA.L     H'3F800000
           .DATA.L     H'40A00000
           .DATA.L     H'41000000
-_init_8c0635f8:
+_init_clipMirrorRight_8c045568:
           .DATA.L     H'41600000
           .DATA.L     H'3F800000
           .DATA.L     H'41900000
           .DATA.L     H'41000000
-_init_8c063608:
+_init_clipMirrorView_8c045578:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'40800000
           .DATA.L     H'40E00000
-_init_8c063618:
+_init_clipMirrorViewTall_8c045588:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'40800000
           .DATA.L     H'41200000
-_init_8c063628:
+_init_clipCabin_8c045598:
           .DATA.L     H'40C00000
           .DATA.L     H'40000000
           .DATA.L     H'41900000
           .DATA.L     H'41100000
-_init_8c063638:
+_init_fadeQuad_8c0455a8:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'3F800000
@@ -1208,25 +1210,25 @@ _init_8c063638:
           .DATA.L     H'43F00000
           .DATA.L     H'3F800000
           .DATA.L     H'00000000
-_init_8c063678:
+_init_screenFull_8c0455e8:
           .DATA.L     H'43FA0000
           .DATA.L     H'44200000
           .DATA.L     H'43F00000
           .DATA.L     H'43A00000
           .DATA.L     H'43700000
-_init_8c06368c:
+_init_screenMirror_8c0455fc:
           .DATA.L     H'43FA0000
           .DATA.L     H'43200000
           .DATA.L     H'43800000
           .DATA.L     H'42A00000
           .DATA.L     H'43000000
-_init_8c0636a0:
+_init_screenMirrorTall_8c045610:
           .DATA.L     H'43FA0000
           .DATA.L     H'43200000
           .DATA.L     H'43B00000
           .DATA.L     H'42A00000
           .DATA.L     H'43300000
-_init_8c0636b4:
+_init_screenCabin_8c045624:
           .DATA.L     H'43FA0000
           .DATA.L     H'44200000
           .DATA.L     H'43F00000
@@ -1235,7 +1237,7 @@ _init_8c0636b4:
           .SECTION    B, DATA, ALIGN=4
 _var_drawCamera_8c226558:
           .RES.B      4
-_var_8c242edc:
+_var_viewLayout_8c22655c:
           .RES.B      4
 _var_sceneVisible_8c226560:
           .RES.B      4
@@ -1243,14 +1245,14 @@ _var_fadeRequest_8c226564:
           .RES.B      4
 _var_isFading_8c226568:
           .RES.B      4
-_var_8c242eec:
+_var_fadeCompleteCallback_8c22656c:
           .RES.B      4
 _var_drawCommandCount_8c226570:
           .RES.B      12
 _var_drawCommands_8c22657c:
           .RES.B      6144
-_var_8c2446fc:
+_var_fadePhase_8c227d7c:
           .RES.B      4
-_var_8c244700:
+_var_fadeProgress_8c227d80:
           .RES.B      4
           .END

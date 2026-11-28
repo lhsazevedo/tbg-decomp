@@ -36,7 +36,7 @@
           .IMPORT     _var_8c1d8ca8
           .IMPORT     _var_8c1d8cac
           .IMPORT     _var_relineMode_8c1d8d1c
-          .IMPORT     _var_8c242edc
+          .IMPORT     _var_viewLayout_8c22655c
           .IMPORT     _var_sceneVisible_8c226560
           .IMPORT     _var_fadeRequest_8c226564
           .IMPORT     _var_cameraMode_8c227d9c
@@ -1091,7 +1091,7 @@ LP_8c04526c:
 LP_8c045270:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c045274:
-          .DATA.L     _var_8c242edc
+          .DATA.L     _var_viewLayout_8c22655c
 LP_8c045278:
           .DATA.L     _var_timeOfDay_8c18ad20
 LP_8c04527c:

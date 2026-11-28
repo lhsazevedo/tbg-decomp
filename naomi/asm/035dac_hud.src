@@ -32,7 +32,7 @@
           .IMPORT     _var_8c1d85fc
           .IMPORT     _var_8c1d8600
           .IMPORT     _var_8c1d8c88
-          .IMPORT     _var_8c1d8c94
+          .IMPORT     _var_busStopTexlist_8c1bc424
           .IMPORT     _var_8c1d8d8c
           .IMPORT     _var_8c242e40
           .IMPORT     _var_8c244f94
@@ -237,7 +237,7 @@ LP_8c035ebc:
 LP_8c035ec0:
           .DATA.L     _SpriteDraw_8c014f54
 LP_8c035ec4:
-          .DATA.L     _var_8c1d8c94
+          .DATA.L     _var_busStopTexlist_8c1bc424
 LP_8c035ec8:
           .DATA.L     H'43E00000
 LP_8c035ecc:
@@ -384,7 +384,7 @@ LP_8c035fd0:
 LP_8c035fd4:
           .DATA.L     H'BF99999A
 LP_8c035fd8:
-          .DATA.L     _var_8c1d8c94
+          .DATA.L     _var_busStopTexlist_8c1bc424
 LAB_8c035fdc:
           CMP/GT      R4,R9
           BT          LAB_8c035fe6
@@ -517,7 +517,7 @@ LP_8c0360c8:
 LP_8c0360ca:
           .DATA.W     H'02E0
 LP_8c0360cc:
-          .DATA.L     _var_8c1d8c94
+          .DATA.L     _var_busStopTexlist_8c1bc424
 LP_8c0360d0:
           .DATA.L     H'42180000
 LP_8c0360d4:
@@ -735,7 +735,7 @@ LP_8c036260:
 LP_8c036264:
           .DATA.L     __modls
 LP_8c036268:
-          .DATA.L     _var_8c1d8c94
+          .DATA.L     _var_busStopTexlist_8c1bc424
 LP_8c03626c:
           .DATA.L     H'439A0000
 LP_8c036270:

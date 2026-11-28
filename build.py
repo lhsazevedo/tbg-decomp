@@ -156,7 +156,7 @@ NAOMI_UNITS = [
     "02171c_tile_stream",
     "021b9c_tile_draw",
     "02239c_render_queue",
-    "naomi/039030_render",
+    "022464_render",
     "naomi/0397b8_bus",
     "023310_bus_init",
     "023938_bus_drive",

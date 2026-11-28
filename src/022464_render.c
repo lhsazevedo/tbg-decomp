@@ -9,6 +9,7 @@
 #include "01e27c_practice_menu.h"
 #include "0129cc_game.h"
 #include "022464_render.h"
+#include "version.h"
 
 /* ====================
  * Compiler Definitions
@@ -196,6 +197,11 @@ STATIC void drawLayer_8c022464(RenderLayer layer)
         case DRAW_CMD_CALL2:
           cmd->u.call2.fn(cmd->u.call2.arg0, cmd->u.call2.arg1);
           break;
+#if NAOMI_CHANGE_DRAW_CMD_CALL_ALT
+        case DRAW_CMD_CALL_ALT:
+          cmd->u.call.fn(cmd->u.call.arg0);
+          break;
+#endif
       }
     }
   }
@@ -480,6 +486,13 @@ STATIC void fadeOutTask_8c022ad0(FadeOutTask *task, void *state)
       if (var_fadeProgress_8c227d80 >= 0x1000000) {
         var_fadeProgress_8c227d80 = 0xff0000;
         njSetBackColor(0, 0, 0);
+#if NAOMI_CHANGE_FADE_OUT_HIDES_SCENE
+        /* NAOMI has dead code here (it shapes the code); the statement is a
+         * guess. */
+        if (0) {
+          task->frames_0x08 = 0;
+        }
+#endif
         task->frames_0x08 = 0; /* reused as the hold counter */
         task->phase_0x0c = FADE_OUT_PHASE_HOLD;
       }
@@ -489,6 +502,9 @@ STATIC void fadeOutTask_8c022ad0(FadeOutTask *task, void *state)
         var_isFading_8c226568 = 0;
         TaskUninstall_8c014b66((Task *)task);
         njSetBackColor(0, 0, 0);
+#if NAOMI_CHANGE_FADE_OUT_HIDES_SCENE
+        var_sceneVisible_8c226560 = 0;
+#endif
       }
       var_fadeProgress_8c227d80 = 0xff0000;
       break;

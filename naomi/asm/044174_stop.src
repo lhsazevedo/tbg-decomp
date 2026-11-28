@@ -33,7 +33,7 @@
           .IMPORT     _var_8c1d8cc0
           .IMPORT     _var_8c242da4
           .IMPORT     _var_8c242e40
-          .IMPORT     _var_8c242eec
+          .IMPORT     _var_fadeCompleteCallback_8c22656c
           .IMPORT     _var_8c244f9c
           .IMPORT     _var_activeGroundGrid_8c2264d4
           .IMPORT     _var_activePedPreset_8c22822c
@@ -1230,7 +1230,7 @@ LP_8c0449ec:
 LP_8c0449f0:
           .DATA.L     _FUN_8c043fc6
 LP_8c0449f4:
-          .DATA.L     _var_8c242eec
+          .DATA.L     _var_fadeCompleteCallback_8c22656c
 LP_8c0449f8:
           .DATA.L     _FUN_8c043de6
 LP_8c0449fc:

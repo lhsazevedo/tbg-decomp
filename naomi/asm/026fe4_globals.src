@@ -79,7 +79,6 @@
           .EXPORT     _var_cabinCamera_8c1bb984
           .EXPORT     _var_8c1d82d0
           .EXPORT     _var_8c1d84a8
-          .EXPORT     _var_8c1d84b4
           .EXPORT     _var_8c1d84c8
           .EXPORT     _var_8c1d8500
           .EXPORT     _var_8c1d8530
@@ -100,7 +99,7 @@
           .EXPORT     _var_8c1d8c88
           .EXPORT     _var_8c1d8c8c
           .EXPORT     _var_8c1d8c90
-          .EXPORT     _var_8c1d8c94
+          .EXPORT     _var_busStopTexlist_8c1bc424
           .EXPORT     _var_8c1d8c98
           .EXPORT     _var_8c1d8c9c
           .EXPORT     _var_8c1d8ca0
@@ -250,9 +249,7 @@ _var_busState_8c1bb9d0:
 _var_8c1d82d0:
           .RES.B      472
 _var_8c1d84a8:
-          .RES.B      12
-_var_8c1d84b4:
-          .RES.B      20
+          .RES.B      32
 _var_8c1d84c8:
           .RES.B      56
 _var_8c1d8500:
@@ -313,7 +310,7 @@ _var_8c1d8c8c:
           .RES.B      4
 _var_8c1d8c90:
           .RES.B      4
-_var_8c1d8c94:
+_var_busStopTexlist_8c1bc424:
           .RES.B      4
 _var_8c1d8c98:
           .RES.B      4

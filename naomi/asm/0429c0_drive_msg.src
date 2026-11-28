@@ -65,7 +65,7 @@
           .IMPORT     _var_relinePoint_8c242de0
           .IMPORT     _var_8c242e40
           .IMPORT     _var_fadeRequest_8c226564
-          .IMPORT     _var_8c242eec
+          .IMPORT     _var_fadeCompleteCallback_8c22656c
           .IMPORT     _var_messageBoxActive_8c22847c
           .IMPORT     _var_8c2450e8
           .IMPORT     _var_8c2450ec
@@ -2374,7 +2374,7 @@ LP_8c043942:
 LP_8c043944:
           .DATA.L     _var_vibport_8c1ba354
 LP_8c043948:
-          .DATA.L     _var_8c242eec
+          .DATA.L     _var_fadeCompleteCallback_8c22656c
 LP_8c04394c:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c043950:

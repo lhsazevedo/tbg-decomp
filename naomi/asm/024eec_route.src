@@ -38,8 +38,8 @@
           .IMPORT     _FUN_8c036d0e
           .IMPORT     _FUN_8c037078
           .IMPORT     _RenderQueueReset_8c02239c
-          .IMPORT     _FUN_8c039134
-          .IMPORT     _FUN_8c0394e4
+          .IMPORT     _RenderDrawFrame_8c022560
+          .IMPORT     _RenderDrawFrameMainOnly_8c022910
           .IMPORT     _BusInitStart_8c023610
           .IMPORT     _CinematicStartTour_8c025af4
           .IMPORT     _FUN_8c0410b8
@@ -665,7 +665,7 @@
           .IMPORT     _var_8c1d8d8c
           .IMPORT     _var_replayMenuCourseSel_8c1bc824
           .IMPORT     _var_currentSysResGroupInfo_8c225fb0
-          .IMPORT     _var_8c242edc
+          .IMPORT     _var_viewLayout_8c22655c
           .IMPORT     _var_8c244720
           .IMPORT     _var_8c244728
           .IMPORT     _var_demoShotId_8c227dd4
@@ -723,7 +723,7 @@
           .EXPORT     _const_8c04f004
           .EXPORT     _const_8c04f010
           .EXPORT     _const_8c04f018
-          .EXPORT     _init_8c058a7c
+          .EXPORT     _init_renderTexlist_8c03bf44
           .EXPORT     _init_8c058ac4
           .EXPORT     _init_8c058ae0
           .EXPORT     _init_8c058ae4
@@ -1368,11 +1368,11 @@ LP_8c024fc0:
 LP_8c024fc4:
           .DATA.L     _TaskRunGroup_8c014b42
 LP_8c024fc8:
-          .DATA.L     _FUN_8c039134
+          .DATA.L     _RenderDrawFrame_8c022560
 LP_8c024fcc:
           .DATA.L     _var_8c1d8148
 LP_8c024fd0:
-          .DATA.L     _FUN_8c0394e4
+          .DATA.L     _RenderDrawFrameMainOnly_8c022910
 LP_8c024fd4:
           .DATA.L     _var_8c173ca0
 LP_8c024fd8:
@@ -1402,7 +1402,7 @@ LP_8c025004:
 LP_8c025008:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c02500c:
-          .DATA.L     _var_8c242edc
+          .DATA.L     _var_viewLayout_8c22655c
 LP_8c025010:
           .DATA.L     _var_busState_8c1bb9d0
 LAB_8c025014:
@@ -2406,7 +2406,7 @@ LP_8c025778:
 LP_8c02577c:
           .DATA.L     _njSetRenderWidth
 LP_8c025780:
-          .DATA.L     _init_8c058a7c
+          .DATA.L     _init_renderTexlist_8c03bf44
 LP_8c025784:
           .DATA.L     _njLoadTexture
 LP_8c025788:
@@ -3046,7 +3046,7 @@ _const_8c04f010:
 _const_8c04f018:
           .DATA.L     H'00000000
           .SECTION    D, DATA, ALIGN=4
-_init_8c058a7c:
+_init_renderTexlist_8c03bf44:
           .DATA.L     _var_8c1a7558
           .DATA.L     H'00000001
           .DATA.L     H'00000000

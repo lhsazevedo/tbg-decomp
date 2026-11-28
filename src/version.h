@@ -148,4 +148,10 @@
 #define NAOMI_CHANGE_ARCADE_COMMON_RESOURCES NAOMI_DEFAULT
 #endif
 
+/* fadeOutTask also clears var_sceneVisible_8c226560 when its hold ends, as
+   RenderDrawFrame's own fade-out does. */
+#ifndef NAOMI_CHANGE_FADE_OUT_HIDES_SCENE
+#define NAOMI_CHANGE_FADE_OUT_HIDES_SCENE NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H
