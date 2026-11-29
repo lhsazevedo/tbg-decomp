@@ -3,7 +3,10 @@
 
 Symbols are read from the built objects (not source) via `sh4objtest inspect`,
 covering two object kinds so a name is checked wherever it is defined:
-  - a decompiled unit's C object (build/output/src/<unit>.obj),
+  - a decompiled unit's C object: a src/ unit's from the regular build
+    (build/output/src/<unit>.obj), a naomi/src unit's from the NAOMI matching
+    build (build/output_matching_naomi/naomi/src/<name>.obj, present once that
+    build compiles the unit from C; NAOMI has no regular build),
   - that unit's archived `.src` assembled by the matching build
     (build/output_matching/asm/decompiled/<unit>.obj) -- this is where a
     STATIC private, or a symbol SHC inlined away, still has a real label.
@@ -38,15 +41,22 @@ naomi/asm (not in NAOMI_UNITS) are SDK territory and skipped. NAOMI names carry
 NAOMI addresses (load base 8c020000) or a Rev A name's DC address; both fit
 `_8c<hex6>`.
 
+A naomi/src unit gets every rule below a src/ unit does, from its C object in
+the NAOMI matching build: `@unit` in its `.c`, header `naomi/src/<name>.h`,
+owners of its externs resolved among that build's objects. That build defines
+MATCHING, so an NM_STATIC function there is exported and checked as public; and
+its `.c` and in-progress `.src` are never in one build, so the two are not
+cross-checked (the tests run both objects under the same names instead).
+
 Cross-checks the C object and archived `.src` object of each decompiled unit: a
 rename keeps the `_8c<addr>` suffix, so at any address defined in both, the names
 must agree (symbols present in only one -- SHC inlined a static, compiler data
 layout -- are not drift).
 
-Also checks that every public function compiled from a `src/<unit>.c` file is
-declared in `src/<unit>.h` (the unit's header must exist).
+Also checks that every public function compiled from a unit's `.c` file is
+declared in the `.h` beside it (the unit's header must exist).
 
-Also checks that no `src/<unit>.c` file has a local top-level declaration of a
+Also checks that no unit's `.c` file has a local top-level declaration of a
 symbol defined elsewhere: every external symbol must come from an `#include`d
 header instead (see AGENTS.md "Key Conventions"), since C does not check a
 declaration against the real definition across translation units -- a
@@ -75,7 +85,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from build import UNITS, NAOMI_UNITS
+from build import UNITS, NAOMI_UNITS, c_source
 
 SH4OBJTEST = os.environ.get("SH4OBJTEST", "sh4objtest")
 
@@ -240,14 +250,23 @@ def naomi_shortunit(src_path):
     return m.group(1) if m and SHORTUNIT_RE.match(m.group(1)) else None
 
 
-def unit_shortunit(repo_root, unit_stem):
-    """Locate a unit's primary source file (its `.c`, else its undecompiled
-    `.src`) and return (source_rel_path_str_or_None, shortunit_or_None,
-    error_or_None). error is set when the `@unit` token is present but
-    malformed."""
-    cands = sorted((repo_root / "src").rglob(f"{unit_stem}.c"))
-    src = cands[0] if cands else None
-    if src is None:
+def c_units(repo_root):
+    """(unit, build output dir, C object) for every unit built from C: the
+    regular build's src/ units and the naomi/src units the NAOMI matching build
+    compiles."""
+    units = [(u, repo_root / "build" / "output") for u in UNITS]
+    units += [(u, repo_root / "build" / "output_matching_naomi")
+              for u in NAOMI_UNITS if u.startswith("naomi/")]
+    out = [(u, root, root / c_source(u).with_suffix(".obj")) for u, root in units]
+    return [(u, r, o) for u, r, o in out if o.is_file()]
+
+
+def unit_shortunit(repo_root, unit):
+    """Read a unit's `.c` and return (source_rel_path_str_or_None,
+    shortunit_or_None, error_or_None). error is set when the `@unit` token is
+    present but malformed."""
+    src = repo_root / c_source(unit)
+    if not src.is_file():
         return None, None, None
     m = UNIT_TAG_RE.search(src.read_text(encoding="shift_jis"))
     rel = str(src.relative_to(repo_root))
@@ -259,28 +278,28 @@ def unit_shortunit(repo_root, unit_stem):
     return rel, token, None
 
 
-def check_externs(repo_root, obj_root, units):
-    """Flags local top-level declarations of externally-defined symbols in
-    `src/<unit>.c` files (see module docstring): each one should instead come
+def check_externs(repo_root, units):
+    """Flags local top-level declarations of externally-defined symbols in a
+    unit's `.c` file (see module docstring): each one should instead come
     from an #include'd header. Also flags the literal `extern` keyword used on
     a same-file forward declaration -- misleading style, since no cross-unit
-    reference is actually involved there."""
-    # `*.obj.src` (an asm-listing dump from a second `shc -code=asm` pass, used
-    # by scripts/bnc.sh, not by this checker) is text, not an object -- skip it.
-    all_objs = sorted(obj_root.rglob("*.obj"))
-    symbol_owner = {}
-    for obj in all_objs:
-        for name, _kind in inspect_exports(str(obj)):
-            symbol_owner.setdefault(name, obj.stem)
+    reference is actually involved there. `units` is c_units()'s list; each
+    unit's symbols are owned among the objects of its own build."""
+    owners = {}   # build output dir -> {symbol: owning object's stem}
+
+    def symbol_owner(root):
+        if root not in owners:
+            # `*.obj.src` (an asm-listing dump from a second `shc -code=asm`
+            # pass, used by scripts/bnc.sh) is text, not an object -- skip it.
+            owners[root] = {}
+            for obj in sorted(root.rglob("*.obj")):
+                for name, _kind in inspect_exports(str(obj)):
+                    owners[root].setdefault(name, obj.stem)
+        return owners[root]
 
     violations = []
-    for unit in units:
-        c_path = repo_root / "src" / f"{unit}.c"
-        if not c_path.is_file():
-            continue
-        obj_path = obj_root / f"{unit}.obj"
-        if not obj_path.is_file():
-            continue
+    for unit, root, obj_path in units:
+        c_path = repo_root / c_source(unit)
         imported = inspect_imports(str(obj_path))
         bare_declared = inspect_bare_declarations(str(obj_path))
 
@@ -299,11 +318,11 @@ def check_externs(repo_root, obj_root, units):
             if name in NO_HEADER_ALLOWLIST:
                 continue
             bare = name.lstrip("_")
-            owner = symbol_owner.get(bare)
+            owner = symbol_owner(root).get(bare)
             has_extern_kw = name in extern_named
             label = f"local extern '{name}'" if has_extern_kw else f"local declaration of '{name}'"
 
-            if owner == unit:
+            if owner == obj_path.stem:
                 # Defined later in this same .c file -- a same-object call needs
                 # no external relocation, so this isn't a cross-unit extern at
                 # all. A plain forward declaration (no 'extern') is fine and
@@ -324,10 +343,8 @@ def check_externs(repo_root, obj_root, units):
                 violations.append(f"[{unit}] {label} is unused -- remove it")
             elif owner is None:
                 violations.append(f"[{unit}] {label} -- owning unit unknown")
-            elif owner == unit:
-                violations.append(f"[{unit}] {label} -- move to src/{unit}.h")
             else:
-                violations.append(f"[{unit}] {label} -- move to src/{owner}.h")
+                violations.append(f"[{unit}] {label} -- move to {owner}.h")
     return violations
 
 
@@ -369,36 +386,35 @@ def header_declares(header_text, name):
 def main():
     repo_root = Path(__file__).resolve().parent.parent
     obj_root = repo_root / "build" / "output" / "src"
+    units = c_units(repo_root)
     # Archived `.src` of decompiled units, assembled by the matching build. This is
     # where a unit's original disassembly symbols live (incl. STATIC privates and
     # SHC-inlined ones that never get a standalone symbol in the C object), so we
     # check symbol names here too, not just in the C object.
     src_root = repo_root / "build" / "output_matching" / "asm" / "decompiled"
-    objs = sorted(obj_root.rglob("*.obj")) if obj_root.is_dir() else []
-    if not objs:
+    if not obj_root.is_dir() or not any(obj_root.rglob("*.obj")):
         sys.exit(f"No objects found under {obj_root} -- run `./build.py` first")
+    objs = [o for _u, _r, o in units]
 
-    units = UNITS
     header_cache = {}
     violations = []
     naming_v = set()  # symbol/drift/tag violations, deduped across the .c and .src objects
 
     su_cache = {}
-    def shortunit(unit_stem):
-        if unit_stem not in su_cache:
-            _rel, su, err = unit_shortunit(repo_root, unit_stem)
+    def shortunit(unit):
+        if unit not in su_cache:
+            _rel, su, err = unit_shortunit(repo_root, unit)
             if err:
-                naming_v.add(f"[{unit_stem}] {err}")
-            su_cache[unit_stem] = su
-        return su_cache[unit_stem]
+                naming_v.add(f"[{Path(unit).name}] {err}")
+            su_cache[unit] = su
+        return su_cache[unit]
 
     # Naming rules, applied per defined symbol of every object:
     #  - decompiled C object + its archived `.src` object: full defined set (the
     #    object's own export state gives each symbol's public/private status).
     # deduped: a symbol wrong the same way in both the .c and .src objects (e.g. a
     # private in both) reports once.
-    def scan(obj, symbols):
-        su = shortunit(obj.stem)
+    def scan(obj, symbols, su):
         for name, kind, is_public in symbols:
             msg = check_symbol(name, kind, is_public, su)
             if msg:
@@ -414,10 +430,12 @@ def main():
     _progress["total"] = len(objs) + len(src_objs) + len(naomi_objs)
     naomi_checked = 0
 
-    for obj in objs:
-        scan(obj, inspect_defined(str(obj)))
+    stem_unit = {o.stem: u for u, _r, o in units}
+    for unit, _root, obj in units:
+        scan(obj, inspect_defined(str(obj)), shortunit(unit))
     for obj in src_objs:
-        scan(obj, inspect_defined(str(obj)))
+        scan(obj, inspect_defined(str(obj)),
+             shortunit(stem_unit[obj.stem]) if obj.stem in stem_unit else None)
 
     for obj, src in naomi_objs:
         su = naomi_shortunit(src)
@@ -452,24 +470,22 @@ def main():
                              f".c has '{c_map[addr]}', .src has '{s_map[addr]}' "
                              f"-- rename both")
 
-    for unit in units:
-        header_path = repo_root / "src" / f"{unit}.h"
-        obj_path = obj_root / f"{unit}.obj"
-        if not obj_path.is_file():
-            continue
+    for unit, _root, obj_path in units:
+        header_path = repo_root / c_source(unit).with_suffix(".h")
+        header_rel = header_path.relative_to(repo_root)
         funcs = [n for n, k in inspect_exports(str(obj_path))
                  if k == "func" and n not in NO_ADDR_ALLOWLIST]
         if not funcs:
             continue
         if not header_path.is_file():
-            violations.append(f"[{unit}] has public functions but no src/{unit}.h")
+            violations.append(f"[{unit}] has public functions but no {header_rel}")
             continue
         header_text = header_cache.setdefault(header_path, header_path.read_text(encoding="shift_jis"))
         for name in funcs:
             if not header_declares(header_text, name):
-                violations.append(f"[{unit}] public function '{name}' not declared in src/{unit}.h")
+                violations.append(f"[{unit}] public function '{name}' not declared in {header_rel}")
 
-    violations.extend(check_externs(repo_root, obj_root, units))
+    violations.extend(check_externs(repo_root, units))
     violations = sorted(naming_v) + violations
 
     if _progress["total"] and sys.stderr.isatty():

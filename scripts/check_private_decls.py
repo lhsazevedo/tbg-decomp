@@ -25,8 +25,16 @@ trusts for original symbol names) still holds a live `.IMPORT` of it; that
 `.IMPORT` is ground truth that the real game links it across units, whether or
 not our decompilation has reached the call site yet.
 
+NAOMI's naomi/src units are checked against the NAOMI matching build
+(build/output_matching_naomi), its only build: the owners are the naomi/src
+objects it compiled from C, the referrers every object it links. That link is
+complete (the asm units are full link inputs), so no archive is needed. It
+defines MATCHING, so an NM_STATIC symbol there reads as exported; whether it is
+private is still decided by its references, as here.
+
 A private symbol owned by a unit's `.c` is flagged only when its name is also
-declared in some `src/*.h` -- that header declaration is the thing to remove.
+declared in some `src/*.h` or `naomi/src/*.h` -- that header declaration is
+the thing to remove.
 Types/enums/macros/typedefs are never linker symbols, so they are inherently
 ignored; data owned by an undecompiled asm unit is ignored too (no `.c` to
 move it into).
@@ -148,6 +156,41 @@ def header_declares(header_text, name, kind):
     return False
 
 
+def references(objs, root, owner=None):
+    """Returns {symbol: {obj_id}} of the objects referencing each symbol, and
+    fills `owner`, if given, with {symbol: (obj_id, kind)} of their exports.
+    obj_id is the object's path relative to `root`."""
+    importers = {}
+    for obj in objs:
+        obj_id = str(obj.relative_to(root))
+        doc = inspect(str(obj))
+        for sec in doc.get("sections", []):
+            skind = "func" if sec.get("contents") == "code" else "data"
+            if owner is not None:
+                for e in sec.get("exports", []):
+                    owner.setdefault(e["name"].lstrip("_"), (obj_id, skind))
+            for r in sec.get("externalRelocations", []):
+                importers.setdefault(r["name"].lstrip("_"), set()).add(obj_id)
+    return importers
+
+
+def private_decls(owner, importers, headers, repo_root):
+    violations = []
+    for sym, (obj_id, skind) in sorted(owner.items()):
+        if sym in EXEMPT:
+            continue
+        if importers.get(sym, set()) - {obj_id}:
+            continue  # referenced elsewhere -> public
+        for hp, text in headers.items():
+            if header_declares(text, sym, skind):
+                unit = obj_id[:-len(".obj")]
+                violations.append(f"[{unit}] {skind} '{sym}' is private; make it "
+                                  f"STATIC (NM_STATIC if the unit is in a matching "
+                                  f"build) and remove from {hp.relative_to(repo_root)}")
+                break
+    return violations
+
+
 def main():
     repo_root = Path(__file__).resolve().parent.parent
     obj_root = repo_root / "build" / "output" / "src"
@@ -157,16 +200,7 @@ def main():
 
     # owner[symbol] = (obj_id, symbol_kind); importers[symbol] = {obj_id}
     owner = {}
-    importers = {}
-    for obj in objs:
-        obj_id = str(obj.relative_to(obj_root))
-        doc = inspect(str(obj))
-        for sec in doc.get("sections", []):
-            skind = "func" if sec.get("contents") == "code" else "data"
-            for e in sec.get("exports", []):
-                owner.setdefault(e["name"].lstrip("_"), (obj_id, skind))
-            for r in sec.get("externalRelocations", []):
-                importers.setdefault(r["name"].lstrip("_"), set()).add(obj_id)
+    importers = references(objs, obj_root, owner)
 
     # A symbol's only C-side caller may live in a not-yet-decompiled function,
     # making it look private even though the shipped game links it cross-unit.
@@ -183,21 +217,19 @@ def main():
             for r in sec.get("externalRelocations", []):
                 importers.setdefault(r["name"].lstrip("_"), set()).add(importer_id)
 
-    headers = {p: p.read_text(encoding="shift_jis") for p in sorted((repo_root / "src").rglob("*.h"))}
+    header_paths = sorted((repo_root / "src").rglob("*.h")) + sorted((repo_root / "naomi" / "src").glob("*.h"))
+    headers = {p: p.read_text(encoding="shift_jis") for p in header_paths}
 
-    violations = []
-    for sym, (obj_id, skind) in sorted(owner.items()):
-        if sym in EXEMPT:
-            continue
-        if importers.get(sym, set()) - {obj_id}:
-            continue  # referenced elsewhere -> public
-        for hp, text in headers.items():
-            if header_declares(text, sym, skind):
-                unit = obj_id[:-len(".obj")]
-                violations.append(f"[{unit}] {skind} '{sym}' is private; make it "
-                                  f"STATIC (NM_STATIC if the unit is in a matching "
-                                  f"build) and remove from {hp.relative_to(repo_root)}")
-                break
+    violations = private_decls(owner, importers, headers, repo_root)
+
+    naomi_root = repo_root / "build" / "output_matching_naomi"
+    naomi_c = sorted((naomi_root / "naomi" / "src").glob("*.obj"))
+    if naomi_c:
+        naomi_owner = {}
+        references(naomi_c, naomi_root, naomi_owner)
+        naomi_importers = references(sorted(naomi_root.rglob("*.obj")), naomi_root)
+        violations += private_decls(naomi_owner, naomi_importers, headers, repo_root)
+        objs += naomi_c
 
     if violations:
         print(f"{len(violations)} private-declaration violation(s):\n")

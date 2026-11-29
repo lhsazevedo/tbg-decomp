@@ -234,7 +234,9 @@ C and DSGLH.
 - Tooling: `scripts/check_naming.py` (via `scripts/lint.sh`, which runs the
   NAOMI matching build) checks the game units' symbols; function names
   only once a unit's `.src` carries `; @unit <ShortUnit>`. The library-side
-  units are skipped until the SDK work.
+  units are skipped until the SDK work. A `naomi/src` unit gets the `src/`
+  rules (check_naming, check_private_decls) from its C object in the NAOMI
+  matching build, once that build compiles it from C.
 - No `.INCBIN`. Raw data left in `naomi/asm` for hand-fixing:
   - the cart header (`020000_header`, all `.DATA.L`);
   - code no function start reaches, emitted as `.DATA.W`: game units

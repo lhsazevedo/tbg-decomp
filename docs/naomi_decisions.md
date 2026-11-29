@@ -358,6 +358,17 @@ Each one says what was done and how to undo it.
     comments on `023be8`'s `FUN_8c0246ea` (a tally of its own) and
     `FUN_8c0249ac` (the points a late drain takes). Undo: rename.
 
+64. **`naomi/src` C is name-checked from the NAOMI matching build.**
+    `check_naming.py` and `check_private_decls.py` give a `naomi/src` unit the
+    `src/` rules (`@unit` tag, public/private names, header `naomi/src/<name>.h`,
+    no local externs, no private declarations in headers) from its object in
+    `build/output_matching_naomi`, NAOMI's only non-test build. Gaps: a unit
+    is checked only once that build compiles it from C (its in-progress C is
+    in the test build alone, where `UNIT_TESTING` exports every `STATIC`);
+    `MATCHING` exports an `NM_STATIC` function, so one would be named as
+    public (none needs it yet); and the C and its archive are never in one
+    build, so they are not name-cross-checked (the tests run both under the
+    same names). Undo: revert the two scripts.
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -479,3 +490,4 @@ Each one says what was done and how to undo it.
 - Batch 12: stop built from C (`NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT`, `NAOMI_CHANGE_NO_EVENT_STOPS`, `NAOMI_CHANGE_STOP_SETUP_SCHEDULE`, `NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5`, `NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F`, reused `NAOMI_CHANGE_RELINE_BUS`; Taken 48-49, `StopSetup`'s shim).
 - Batch 13: game built from C (`NAOMI_CHANGE_ARCADE_SYSTEM` split into `NAOMI_CHANGE_ARCADE_IO`, `NAOMI_CHANGE_COIN_CREDITS`, `NAOMI_CHANGE_BOOT_RANDOM_SEED`, `NAOMI_CHANGE_TITLE_RESOURCE_SETS`, `NAOMI_CHANGE_TITLE_ROM_TEXTURE` and reused `NAOMI_CHANGE_MOTOR_STATUS`; added `NAOMI_CHANGE_NO_PAUSE`, `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE`, `NAOMI_CHANGE_GRAPHICS_MEMORY`, `NAOMI_CHANGE_INIT_PRINT`, `NAOMI_CHANGE_BOOT_ASSETS`; Taken 50-54).
 - Batch 14: grading built from C, one object with `drive_msg` (`NAOMI_CHANGE_ARCADE_PENALTIES`, `NAOMI_CHANGE_LATE_DRAIN`, `NAOMI_CHANGE_FIRST_SEGMENT_FREE`, `NAOMI_CHANGE_LOST_POINTS_TALLY`, `NAOMI_CHANGE_BUMP_COOLDOWN`, `NAOMI_CHANGE_NO_BLOCKING_PENALTIES`, `NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS`, `NAOMI_CHANGE_RUN_PASSED_SPRITE`, `NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR`, reused six; Taken 55-63, `runPhaseTask`'s shim).
+- naomi/src: `check_naming`/`check_private_decls` cover it (Taken 64).
