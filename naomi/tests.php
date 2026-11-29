@@ -10,6 +10,27 @@ return [
     ],
     'groups' => [
         [
+            // No pause (NAOMI_CHANGE_NO_PAUSE); the attract guide, reline mode and the HUD
+            // overlay change GameEnterDrive; GameInit, GameMain and bootTask run NAOMI's
+            // I/O, credits, motor, title and boot assets. Every DC test of game is
+            // changed: pauseUpdate and attractDemoTask are gone, the rest have NAOMI
+            // counterparts.
+            "tests" => [
+                "tests/0129cc_game/8c012cbc_pauseTask.php",
+                "tests/0129cc_game/8c012d06_pauseToggleTask.php",
+                "tests/0129cc_game/8c012f9c_runStartViewTask.php",
+                "tests/0129cc_game/8c01306e_GameEnterDrive.php",
+                "tests/0129cc_game/8c013310_GameStartCourse.php",
+                "tests/0129cc_game/8c013388_bootTask.php",
+                "tests/0129cc_game/8c0134ec_GameInit.php",
+                "tests/0129cc_game/8c01392e_GameMain.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/024eec_game.obj",
+                "../build/output_test_naomi/src/core/0129cc_game.obj",
+            ]
+        ],
+        [
             // Every candidate waits (NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT); StopSetup
             // has no event stops (NAOMI_CHANGE_NO_EVENT_STOPS) and takes the run clock
             // from the schedule (NAOMI_CHANGE_STOP_SETUP_SCHEDULE); the arrival radius is

@@ -158,7 +158,7 @@ int var_8c173ca8;
 #if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
 int var_8c173cac;
 int var_8c173cb0;
-int var_8c173cb4;
+void *var_8c173cb4;
 #endif
 
 /* ===================

@@ -101,8 +101,8 @@ extern int var_8c173ca8;
 extern int var_8c173cac;
 /* Unreferenced; declared here for its place in B. */
 extern int var_8c173cb0;
-/* Cleared with var_8c173cac; nothing reads it. */
-extern int var_8c173cb4;
+/* Title's checksum buffer; cleared with var_8c173cac. */
+extern void *var_8c173cb4;
 #endif
 
 #endif // _011120_ASSET_QUEUES_H

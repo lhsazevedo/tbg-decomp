@@ -99,6 +99,6 @@ int var_relineMode_8c1d8d1c;
 int var_8c1d8d20[16];
 ArcadeSettings var_8c1d8d60;
 #endif
-#if NAOMI_CHANGE_SEGMENT_START_CARDS || NAOMI_CHANGE_HUD_OVERLAY
+#if NAOMI_CHANGE_SEGMENT_START_CARDS || NAOMI_CHANGE_HUD_OVERLAY || NAOMI_CHANGE_BOOT_ASSETS
 ResourceGroup var_8c1d8d8c;
 #endif

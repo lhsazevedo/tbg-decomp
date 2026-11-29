@@ -305,8 +305,8 @@ typedef struct {
 extern ArcadeSettings var_8c1d8d60;
 #endif
 
-#if NAOMI_CHANGE_SEGMENT_START_CARDS || NAOMI_CHANGE_HUD_OVERLAY
-/* NAOMI's own sprite sheet: hud's cards and overlay. */
+#if NAOMI_CHANGE_SEGMENT_START_CARDS || NAOMI_CHANGE_HUD_OVERLAY || NAOMI_CHANGE_BOOT_ASSETS
+/* NAOMI's own sprite sheet (warning.pvm): hud's cards and overlay. */
 extern ResourceGroup var_8c1d8d8c;
 #endif
 

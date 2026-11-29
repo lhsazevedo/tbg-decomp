@@ -1,6 +1,6 @@
 ; 076fe4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c07376a
-          .IMPORT     _FUN_8c076ea4
+          .IMPORT     _syCblCheckCable
           .IMPORT     _FUN_8c0b768a
           .IMPORT     _FUN_8c0b789e
           .IMPORT     _FUN_8c0b7b8a
@@ -117,7 +117,7 @@
           .IMPORT     _var_8c343198
           .IMPORT     _var_8c37e120
           .IMPORT     _var_8c37e240
-          .EXPORT     _FUN_8c076fe4
+          .EXPORT     _njSetTextureMemorySize
           .EXPORT     _FUN_8c07701a
           .EXPORT     _FUN_8c07703c
           .EXPORT     _FUN_8c077044
@@ -131,7 +131,7 @@
           .EXPORT     _FUN_8c077588
           .EXPORT     _FUN_8c07787c
           .EXPORT     _FUN_8c077a44
-          .EXPORT     _FUN_8c077aaa
+          .EXPORT     _njInitVertexBuffer
           .EXPORT     _FUN_8c077cd0
           .EXPORT     _FUN_8c077d06
           .EXPORT     _FUN_8c077dd4
@@ -140,18 +140,18 @@
           .EXPORT     _FUN_8c077f5c
           .EXPORT     _njSetBackColor
           .EXPORT     _njExitSystem
-          .EXPORT     _FUN_8c078528
+          .EXPORT     _njSetCheapShadowMode
           .EXPORT     _njUserClipping
           .EXPORT     _FUN_8c0788ec
           .EXPORT     _FUN_8c07890c
           .EXPORT     _FUN_8c07893e
           .EXPORT     _FUN_8c078944
           .EXPORT     _FUN_8c07897e
-          .EXPORT     _FUN_8c0789a0
+          .EXPORT     _njSetBorderColor
           .EXPORT     _FUN_8c0789f4
           .EXPORT     _njWaitVSync
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c076fe4:
+_njSetTextureMemorySize:
           MOV.L       LP_8c0770f0,R3
           RTS
           MOV.L       R4,@R3
@@ -621,7 +621,7 @@ LP_8c077344:
 LP_8c077346:
           .DATA.W     H'0100
 LP_8c077348:
-          .DATA.L     _FUN_8c076ea4
+          .DATA.L     _syCblCheckCable
 LP_8c07734c:
           .DATA.L     H'00010000
 LAB_8c077350:
@@ -936,7 +936,7 @@ LP_8c077578:
 LP_8c07757c:
           .DATA.L     H'FFFF6600
 LP_8c077580:
-          .DATA.L     _FUN_8c0789a0
+          .DATA.L     _njSetBorderColor
 LP_8c077584:
           .DATA.L     _init_8c1131f4
 _FUN_8c077588:
@@ -1110,7 +1110,7 @@ LP_8c0776ac:
 LP_8c0776b0:
           .DATA.L     __nj_frame_size_h
 LP_8c0776b4:
-          .DATA.L     _FUN_8c076ea4
+          .DATA.L     _syCblCheckCable
 LP_8c0776b8:
           .DATA.L     H'00010000
 LAB_8c0776bc:
@@ -1660,7 +1660,7 @@ _FUN_8c077a44:
           FMOV        FR2,@(R0,R4)
           RTS
           ADD         #16,R15
-_FUN_8c077aaa:
+_njInitVertexBuffer:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2735,7 +2735,7 @@ LP_8c0780b0:
           .DATA.L     H'4F2664E2
           .DATA.L     H'64E2D312
           .DATA.L     H'6EF6432B
-_FUN_8c078528:
+_njSetCheapShadowMode:
           MOV.L       LP_8c078574,R3
           JMP         @R3
           NOP
@@ -3328,7 +3328,7 @@ _FUN_8c07897e:
           NOP
           .DATA.W     H'D314
           .DATA.L     H'0009432B
-_FUN_8c0789a0:
+_njSetBorderColor:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV         R15,R2

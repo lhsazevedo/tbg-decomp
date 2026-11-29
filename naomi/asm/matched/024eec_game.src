@@ -44,28 +44,28 @@
           .IMPORT     _CinematicStartTour_8c025af4
           .IMPORT     _SceneObjectsClearAssetRequestTable_8c029acc
           .IMPORT     _SceneObjectsInstall_8c02a6ac
-          .IMPORT     _FUN_8c043cba
+          .IMPORT     _GradeInstall_8c02c46a
           .IMPORT     _FUN_8c044042
           .IMPORT     _PassengerStopSceneInit_8c02d968
           .IMPORT     _FUN_8c048f4c
           .IMPORT     _FUN_8c049bf0
           .IMPORT     _FUN_8c049cec
-          .IMPORT     _FUN_8c076cba
-          .IMPORT     _FUN_8c076ce6
-          .IMPORT     _FUN_8c076cfc
-          .IMPORT     _FUN_8c076d14
+          .IMPORT     _gdFsGetSysHn
+          .IMPORT     _gdFsEntryErrFuncAll
+          .IMPORT     _gdFsGetDrvStat
+          .IMPORT     _gdFsReqDrvStat
           .IMPORT     _var_currentCourseConfig_8c18ad18
           .IMPORT     _var_route_8c18ad1c
           .IMPORT     _var_viewParams_8c18ad28
           .IMPORT     _syBtExit
-          .IMPORT     _FUN_8c076ea4
-          .IMPORT     _FUN_8c076fe4
-          .IMPORT     _FUN_8c077aaa
+          .IMPORT     _syCblCheckCable
+          .IMPORT     _njSetTextureMemorySize
+          .IMPORT     _njInitVertexBuffer
           .IMPORT     _njSetBackColor
-          .IMPORT     _FUN_8c078528
-          .IMPORT     _FUN_8c0789a0
-          .IMPORT     _FUN_8c09647c
-          .IMPORT     _FUN_8c096498
+          .IMPORT     _njSetCheapShadowMode
+          .IMPORT     _njSetBorderColor
+          .IMPORT     _njSetFogColor
+          .IMPORT     _njSetFogTable
           .IMPORT     _FileSelectResetNewGame_8c01895e
           .IMPORT     _MessageBoxClearAssets_8c02aa28
           .IMPORT     _PedestriansInstallGroups_8c0296d6
@@ -191,48 +191,34 @@
           .IMPORT     _var_trafficSignalTasks_8c227e20
           .IMPORT     _var_vbuf_8c255ca0
           .IMPORT     _var_vmBusy_8c157a7c
-          .EXPORT     _FUN_8c024eec
-          .EXPORT     _FUN_8c024f02
           .EXPORT     _GameSoftResetTask_8c012f44
-          .EXPORT     _FUN_8c024f78
           .EXPORT     _GameEnterDrive_8c01306e
           .EXPORT     _GameStartSelectedCourse_8c01328c
           .EXPORT     _GameStartCourse_8c013310
-          .EXPORT     _FUN_8c0253b0
-          .EXPORT     _FUN_8c0254ec
           .EXPORT     _GameExit_8c0139d4
           .EXPORT     _GameInit_8c0134ec
           .EXPORT     _GameMain_8c01392e
-          .EXPORT     _const_8c04ef1c
-          .EXPORT     _const_8c04ef24
-          .EXPORT     _const_8c04ef2c
-          .EXPORT     _const_8c04ef3c
-          .EXPORT     _const_8c04ef48
-          .EXPORT     _const_8c04ef5c
-          .EXPORT     _const_8c04ef68
-          .EXPORT     _const_8c04ef78
-          .EXPORT     _const_8c04ef84
-          .EXPORT     _const_8c04ef94
-          .EXPORT     _const_8c04efa4
-          .EXPORT     _const_8c04efac
-          .EXPORT     _const_8c04efb4
-          .EXPORT     _const_8c04efbc
-          .EXPORT     _const_8c04efc4
-          .EXPORT     _const_8c04efd4
-          .EXPORT     _const_8c04efe4
-          .EXPORT     _const_8c04eff8
-          .EXPORT     _const_8c04f004
-          .EXPORT     _const_8c04f010
-          .EXPORT     _const_8c04f018
           .EXPORT     _init_renderTexlist_8c03bf44
-          .EXPORT     _init_8c058ac4
-          .EXPORT     _init_8c058ae0
           .EXPORT     _var_tex_8c157af8
-          .EXPORT     _var_8c1a7358
-          .EXPORT     _var_8c1a7558
-          .EXPORT     _var_8c1a7574
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _pauseTask_8c012cbc
+          .EXPORT     _pauseToggleTask_8c012d06
+          .EXPORT     _runStartViewTask_8c012f9c
+          .EXPORT     _bootTask_8c013388
+          .EXPORT     _usrGdErrFunc_8c0134d6
+          .EXPORT     _init_8c03bf8c
+          .EXPORT     _init_drvStatPending_8c03bfa8
+          .EXPORT     _var_fogTable_8c18aaf8
+          .EXPORT     _var_renderTexname_8c18acf8
+          .EXPORT     _var_gdErr_8c18ad14
+          .EXPORT     _init_pauseDimQuad_8c03bf4c
+          .EXPORT     _var_pauseSettle_8c18ad04
+          .EXPORT     _var_retirePhase_8c18ad08
+          .EXPORT     _var_confirmChoice_8c18ad0c
+          .EXPORT     _var_onRetire_8c18ad10
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c024eec:
+_pauseTask_8c012cbc:
           STS.L       PR,@-R15
           MOV.L       LP_8c024fbc,R3
           JSR         @R3
@@ -244,7 +230,7 @@ _FUN_8c024eec:
           MOV.L       LP_8c024fc8,R3
           JMP         @R3
           LDS.L       @R15+,PR
-_FUN_8c024f02:
+_pauseToggleTask_8c012d06:
           MOV.L       LP_8c024fcc,R2
           STS.L       PR,@-R15
           MOV.L       @R2,R3
@@ -309,7 +295,7 @@ LAB_8c024f72:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c024f78:
+_runStartViewTask_8c012f9c:
           MOV.L       LP_8c025000,R3
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -604,17 +590,17 @@ LP_8c025198:
 LP_8c02519c:
           .DATA.L     _var_viewParams_8c18ad28
 LP_8c0251a0:
-          .DATA.L     _FUN_8c09647c
+          .DATA.L     _njSetFogColor
 LP_8c0251a4:
-          .DATA.L     _var_8c1a7358
+          .DATA.L     _var_fogTable_8c18aaf8
 LP_8c0251a8:
           .DATA.L     _njGenerateFogTable3
 LP_8c0251ac:
           .DATA.L     _njFogEnable
 LP_8c0251b0:
-          .DATA.L     _FUN_8c078528
+          .DATA.L     _njSetCheapShadowMode
 LP_8c0251b4:
-          .DATA.L     _FUN_8c096498
+          .DATA.L     _njSetFogTable
 LP_8c0251b8:
           .DATA.L     _TaskInitGroup_8c014a9c
 LP_8c0251bc:
@@ -642,13 +628,13 @@ LP_8c0251e4:
 LP_8c0251e8:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c0251ec:
-          .DATA.L     _FUN_8c024eec
+          .DATA.L     _pauseTask_8c012cbc
 LP_8c0251f0:
           .DATA.L     _ReplayMenuDemoRecordTask_8c01677e
 LP_8c0251f4:
           .DATA.L     _var_isAttractDemo_8c1bb8d4
 LP_8c0251f8:
-          .DATA.L     _FUN_8c024f02
+          .DATA.L     _pauseToggleTask_8c012d06
 LP_8c0251fc:
           .DATA.L     _ReplayMenuDemoPlayTask_8c016bf4
 LP_8c025200:
@@ -880,7 +866,7 @@ LAB_8c025382:
           MOV.L       @R15+,R13
           JMP         @R2
           MOV.L       @R15+,R14
-_FUN_8c0253b0:
+_bootTask_8c013388:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -947,7 +933,7 @@ LP_8c025424:
 LP_8c025428:
           .DATA.L     _SceneObjectsInstall_8c02a6ac
 LP_8c02542c:
-          .DATA.L     _FUN_8c043cba
+          .DATA.L     _GradeInstall_8c02c46a
 LP_8c025430:
           .DATA.L     _HudInstall_8c02018c
 LP_8c025434:
@@ -955,7 +941,7 @@ LP_8c025434:
 LP_8c025438:
           .DATA.L     _DriveCueInit_8c020528
 LP_8c02543c:
-          .DATA.L     _FUN_8c024f78
+          .DATA.L     _runStartViewTask_8c012f9c
 LP_8c025440:
           .DATA.L     _RenderStartRunFade_8c0228a2
 LP_8c025444:
@@ -1045,7 +1031,7 @@ LAB_8c0254e6:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0254ec:
+_usrGdErrFunc_8c0134d6:
           MOV         R5,R0
           CMP/EQ      #-23,R0
           BT          LAB_8c0254f8
@@ -1100,15 +1086,15 @@ LP_8c025548:
 LP_8c02554c:
           .DATA.L     _TitleStart_8c015fd6
 LP_8c025550:
-          .DATA.L     _var_8c1a7574
+          .DATA.L     _var_gdErr_8c18ad14
 LP_8c025554:
           .DATA.L     _FUN_8c024e8e
 LP_8c025558:
           .DATA.L     H'002C0000
 LP_8c02555c:
-          .DATA.L     _FUN_8c076fe4
+          .DATA.L     _njSetTextureMemorySize
 LP_8c025560:
-          .DATA.L     _FUN_8c076ea4
+          .DATA.L     _syCblCheckCable
 LP_8c025564:
           .DATA.L     _SbInitSystem_8c0149b0
 LAB_8c025568:
@@ -1201,7 +1187,7 @@ LP_8c025608:
 LP_8c02560c:
           .DATA.L     H'000EA600
 LP_8c025610:
-          .DATA.L     _FUN_8c077aaa
+          .DATA.L     _njInitVertexBuffer
 LP_8c025614:
           .DATA.L     H'00080800
 LP_8c025618:
@@ -1386,7 +1372,7 @@ LP_8c02576c:
 LP_8c025770:
           .DATA.L     H'40800000
 LP_8c025774:
-          .DATA.L     _var_8c1a7558
+          .DATA.L     _var_renderTexname_8c18acf8
 LP_8c025778:
           .DATA.L     _njSetTextureName
 LP_8c02577c:
@@ -1631,13 +1617,13 @@ LAB_8c025818:
           RTS
           MOV.L       @R15+,R14
 LP_8c02595c:
-          .DATA.L     _FUN_8c0789a0
+          .DATA.L     _njSetBorderColor
 LP_8c025960:
           .DATA.L     _VmGameSetLcdAnim_8c01c8fc
 LP_8c025964:
           .DATA.L     _VmGameUpdateLcd_8c01c910
 LP_8c025968:
-          .DATA.L     _FUN_8c0253b0
+          .DATA.L     _bootTask_8c013388
 LP_8c02596c:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c025970:
@@ -1729,11 +1715,11 @@ LP_8c025a18:
 LP_8c025a1c:
           .DATA.L     _AsqProcessQueues_8c011fe0
 LP_8c025a20:
-          .DATA.L     _var_8c1a7574
+          .DATA.L     _var_gdErr_8c18ad14
 LP_8c025a24:
-          .DATA.L     _FUN_8c0254ec
+          .DATA.L     _usrGdErrFunc_8c0134d6
 LP_8c025a28:
-          .DATA.L     _FUN_8c076ce6
+          .DATA.L     _gdFsEntryErrFuncAll
 LP_8c025a2c:
           .DATA.L     _FUN_8c024e4c
 LP_8c025a30:
@@ -1883,17 +1869,17 @@ LP_8c025b38:
 LP_8c025b3c:
           .DATA.L     _var_queuesAreInitialized_8c157a60
 LP_8c025b40:
-          .DATA.L     _init_8c058ae0
+          .DATA.L     _init_drvStatPending_8c03bfa8
 LP_8c025b44:
-          .DATA.L     _FUN_8c076d14
+          .DATA.L     _gdFsReqDrvStat
 LP_8c025b48:
-          .DATA.L     _FUN_8c076cba
+          .DATA.L     _gdFsGetSysHn
 LP_8c025b4c:
           .DATA.L     _gdFsGetStat
 LP_8c025b50:
-          .DATA.L     _FUN_8c076cfc
+          .DATA.L     _gdFsGetDrvStat
 LP_8c025b54:
-          .DATA.L     _var_8c1a7574
+          .DATA.L     _var_gdErr_8c18ad14
 LAB_8c025b58:
           MOV.L       LP_8c025b9c,R3
           MOV.L       LP_8c025b98,R4
@@ -2030,11 +2016,12 @@ _const_8c04f010:
           .DATA.L     H'4D4D5544
           .DATA.L     H'00000059
 _const_8c04f018:
-          .DATA.L     H'00000000
+          .DATA.B     H'00
           .SECTION    D, DATA, ALIGN=4
 _init_renderTexlist_8c03bf44:
-          .DATA.L     _var_8c1a7558
+          .DATA.L     _var_renderTexname_8c18acf8
           .DATA.L     H'00000001
+_init_pauseDimQuad_8c03bf4c:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'3F5E9BD4
@@ -2051,23 +2038,31 @@ _init_renderTexlist_8c03bf44:
           .DATA.L     H'43F00000
           .DATA.L     H'3F5E9BD4
           .DATA.L     H'7F000000
-_init_8c058ac4:
+_init_8c03bf8c:
           .DATA.L     H'00000000
           .DATA.L     _const_8c04f010
           .DATA.L     H'00000001
-          .DATA.L     _init_8c058ac4
+          .DATA.L     _init_8c03bf8c
           .DATA.L     _const_8c04f018
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-_init_8c058ae0:
+_init_drvStatPending_8c03bfa8:
           .DATA.L     H'00000000
           .SECTION    B, DATA, ALIGN=4
 _var_tex_8c157af8:
           .RES.B      208896
-_var_8c1a7358:
+_var_fogTable_8c18aaf8:
           .RES.B      512
-_var_8c1a7558:
-          .RES.B      28
-_var_8c1a7574:
+_var_renderTexname_8c18acf8:
+          .RES.B      12
+_var_pauseSettle_8c18ad04:
+          .RES.B      4
+_var_retirePhase_8c18ad08:
+          .RES.B      4
+_var_confirmChoice_8c18ad0c:
+          .RES.B      4
+_var_onRetire_8c18ad10:
+          .RES.B      4
+_var_gdErr_8c18ad14:
           .RES.B      4
           .END

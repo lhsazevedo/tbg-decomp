@@ -36,6 +36,11 @@ extern Uint16 var_8c173d4e[4];
 extern Uint16 var_8c173d56[4];
 extern Uint8 var_8c174162;
 extern MotorLink var_8c1742d8;
+
+/* An operator setting byte; below 3 GameMain steps the motor link. */
+Sint8 FUN_8c0249b2(void);
+/* Runs the motor link's current phase. */
+void FUN_8c023d34(void);
 #endif
 
 #if NAOMI_CHANGE_ARCADE_VIEW_BUTTON || NAOMI_CHANGE_ARCADE_BUS_CONTROLS || NAOMI_CHANGE_HUD_OVERLAY
@@ -93,6 +98,24 @@ int FUN_8c0249b8(void);
 #if NAOMI_CHANGE_ARCADE_MAC_FILES
 /* Unpacks the entries registered with it (the course's mac files). */
 void FUN_8c024012(void);
+#endif
+
+#if NAOMI_CHANGE_ARCADE_IO
+/* NAOMI's own JVS I/O. GameInit starts it and, last, brings it up (board
+   check, status clear, motor link reset); GameMain reads the switches (TEST
+   leaves for the test mode), checks the board every 1800 frames and sends
+   the outputs. */
+void FUN_8c024e8e(void);
+void FUN_8c024e4c(void);
+void FUN_8c024dd4(void);
+void FUN_8c023d52(void);
+void FUN_8c0245a0(void);
+#endif
+
+#if NAOMI_CHANGE_COIN_CREDITS
+/* Copies the credit state into var_8c1d8d20 and, unless free play, chimes on
+   a coin or a service credit. */
+void FUN_8c024ba0(void);
 #endif
 
 #endif /* _023BE8_H */

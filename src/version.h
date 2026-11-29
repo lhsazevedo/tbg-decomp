@@ -280,8 +280,8 @@
 #define NAOMI_CHANGE_INPUT_RAW_TASK NAOMI_DEFAULT
 #endif
 
-/* input: the motor board's status check and error prints, for game's motor
-   state machine. */
+/* input: the motor board's status check and error prints, for 023be8's motor
+   state machine, which GameMain steps. */
 #ifndef NAOMI_CHANGE_MOTOR_STATUS
 #define NAOMI_CHANGE_MOTOR_STATUS NAOMI_DEFAULT
 #endif
@@ -431,6 +431,61 @@
    headings from atan2f. */
 #ifndef NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F
 #define NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F NAOMI_DEFAULT
+#endif
+
+/* pauseTask and pauseToggleTask neither pause (no pause menu, no Start
+   freeze) nor return to the title on a soft reset. */
+#ifndef NAOMI_CHANGE_NO_PAUSE
+#define NAOMI_CHANGE_NO_PAUSE NAOMI_DEFAULT
+#endif
+
+/* GameStartCourse always starts in manual drive mode (DC: the saved
+   setting). */
+#ifndef NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE
+#define NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE NAOMI_DEFAULT
+#endif
+
+/* GameInit: 0x2c0000 bytes of texture memory and larger vertex buffers. */
+#ifndef NAOMI_CHANGE_GRAPHICS_MEMORY
+#define NAOMI_CHANGE_GRAPHICS_MEMORY NAOMI_DEFAULT
+#endif
+
+/* GameInit inits njPrint (size 16); DC only in the debug-menu build. */
+#ifndef NAOMI_CHANGE_INIT_PRINT
+#define NAOMI_CHANGE_INIT_PRINT NAOMI_DEFAULT
+#endif
+
+/* GameInit loads the door motion from \\COMMON and NAOMI's warning.* sprite
+   sheet (var_8c1d8d8c); its queues are sized for NAOMI's boot requests. */
+#ifndef NAOMI_CHANGE_BOOT_ASSETS
+#define NAOMI_CHANGE_BOOT_ASSETS NAOMI_DEFAULT
+#endif
+
+/* GameInit starts and brings up NAOMI's JVS I/O (023be8, 0475c4, 049b60);
+   GameMain runs it every frame. */
+#ifndef NAOMI_CHANGE_ARCADE_IO
+#define NAOMI_CHANGE_ARCADE_IO NAOMI_DEFAULT
+#endif
+
+/* GameMain, once sound is up, takes the credit state and chimes on a coin or
+   a service credit. */
+#ifndef NAOMI_CHANGE_COIN_CREDITS
+#define NAOMI_CHANGE_COIN_CREDITS NAOMI_DEFAULT
+#endif
+
+/* GameInit seeds the random numbers from a system word (0475c4). */
+#ifndef NAOMI_CHANGE_BOOT_RANDOM_SEED
+#define NAOMI_CHANGE_BOOT_RANDOM_SEED NAOMI_DEFAULT
+#endif
+
+/* GameInit marks none of title's resource sets loaded. */
+#ifndef NAOMI_CHANGE_TITLE_RESOURCE_SETS
+#define NAOMI_CHANGE_TITLE_RESOURCE_SETS NAOMI_DEFAULT
+#endif
+
+/* bootTask reads a texture of title's from cartridge ROM before TitleStart. */
+#ifndef NAOMI_CHANGE_TITLE_ROM_TEXTURE
+#define NAOMI_CHANGE_TITLE_ROM_TEXTURE NAOMI_DEFAULT
 #endif
 
 #endif // _VERSION_H

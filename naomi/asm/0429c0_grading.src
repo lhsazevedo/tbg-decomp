@@ -96,7 +96,7 @@
           .EXPORT     _FUN_8c043358
           .EXPORT     _FUN_8c0434ee
           .EXPORT     _FUN_8c04386c
-          .EXPORT     _FUN_8c043cba
+          .EXPORT     _GradeInstall_8c02c46a
           .EXPORT     _GradeRunComplete_8c02c586
           .EXPORT     _FUN_8c043e88
           .EXPORT     _FUN_8c043f00
@@ -2849,7 +2849,7 @@ LAB_8c043ca6:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c043cba:
+_GradeInstall_8c02c46a:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15

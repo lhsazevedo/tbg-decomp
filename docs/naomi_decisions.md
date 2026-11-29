@@ -55,7 +55,7 @@ Each one says what was done and how to undo it.
     match. Undo: back to `STATIC` (NAOMI then misses by its 4 bytes).
 13. **`game`'s `bootTask` skips its `manatee.drv`/`bus.mlt` requests under
     `NAOMI_CHANGE_SOUND_LOADS_OWN_FILES`**, so DC `game` still compiles for the
-    NAOMI test build. NAOMI's `game` (still asm) loads neither file.
+    NAOMI test build. NAOMI's `game` loads neither file.
 14. **`scripts/decode_raw.py` ignores loads that pool words seem to make** (a
     pool word decoded as `mov.w` had turned real code into pool). Undo: revert
     its pool loop.
@@ -256,6 +256,48 @@ Each one says what was done and how to undo it.
     too (one more rename through `asm/matched`, `asm/reva` and the DC tests).
     Undo: rename it `StopDrawMarker` and make it public everywhere.
 
+50. **`game`'s catch-all `NAOMI_CHANGE_ARCADE_SYSTEM` split by what each call
+    does** (names marked * are inferred from the asm):
+    - `GameInit`'s first and last `023be8` calls, and `GameMain`'s per-frame
+      `049b60`/`023be8` calls -> `NAOMI_CHANGE_ARCADE_IO`* (JVS I/O: board
+      check, switches, outputs; TEST jumps to a BIOS vector);
+    - `GameMain`'s `FUN_8c024ba0` while `var_midiHandles[0]` is set ->
+      `NAOMI_CHANGE_COIN_CREDITS`* (copies the credit state into
+      `var_8c1d8d20`, chimes on a coin or a service credit);
+    - `GameMain`'s `FUN_8c0249b2() < 3` -> `FUN_8c023d34()` after the tasks ->
+      `NAOMI_CHANGE_MOTOR_STATUS`, reused: it steps the motor link whose status
+      checks that flag added to `input`;
+    - `GameInit`'s `njRandomSeed(FUN_8c048f4c())` ->
+      `NAOMI_CHANGE_BOOT_RANDOM_SEED` (the seed's source is unidentified);
+    - `GameInit`'s `title` `FUN_8c02a2ce` -> `NAOMI_CHANGE_TITLE_RESOURCE_SETS`*;
+    - `bootTask`'s `title` `FUN_8c02b8a4` -> `NAOMI_CHANGE_TITLE_ROM_TEXTURE`
+      (cartridge ROM entry 15 into a 256x256 texture).
+    The declarations moved under the same flags. Undo: one flag again.
+51. **`var_8c173cb4` is `void *`** (NAOMI-only, under
+    `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS`; it is `title`'s 36-byte
+    checksum buffer), and `GameInit` stores `NULL` into it. A zero stored to a
+    pointer gets its own register copy: the dead `mov r12,r2` that blocked
+    `game` (Decided). The DC builds do not see it. Undo: back to `int`;
+    `GameInit` then misses by that instruction.
+52. **Dead-code guess: `GameMain`'s unused `char[0xe0]`**, inside
+    `NAOMI_CHANGE_ARCADE_IO`. NAOMI's `GameMain` reserves 0xE0 bytes of frame
+    that nothing touches; removed debug code is the likely source. Undo: delete
+    it; the frame then shrinks by 0xE0.
+53. **`game`'s archive ends its C 3 bytes earlier** (the last string's pad, as
+    `attract`'s Taken 35), and gained labels the bootstrap had folded into its
+    neighbours: `init_pauseDimQuad` inside `init_renderTexlist`'s block and the
+    four pause words inside `var_renderTexname`'s. NAOMI keeps `pauseUpdate`'s
+    data though `NAOMI_CHANGE_NO_PAUSE` drops the function. Undo: `git mv` it
+    back.
+54. **Names from `game`'s calls:** library members `njSetFogColor` (8C09647C)
+    and `njSetFogTable` (8C096498; the "identical stubs" under Status listed
+    both addresses), `njSetCheapShadowMode`, `njSetTextureMemorySize`,
+    `njInitVertexBuffer`, `njSetBorderColor`, `syCblCheckCable`,
+    `gdFsGetSysHn`, `gdFsGetDrvStat`, `gdFsReqDrvStat`, `gdFsEntryErrFuncAll`;
+    `grading`'s `FUN_8c043cba` is `GradeInstall_8c02c46a`. The WIP's
+    `FUN_8c026b54` declaration in `route.h` was dropped: it is
+    `RouteRequestLoadingScreen`. Undo: rename.sh back.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -275,35 +317,11 @@ Each one says what was done and how to undo it.
   NAOMI builds (which would mean adapting the tools). Superseded: the dead
   `if (0)` placeholder instead (Taken 48).
 - **`game`:** keep searching for `GameInit`'s dead `mov r12,r2`, probably with
-  better tooling. Deferred, since everything else matches.
+  better tooling. Deferred, since everything else matches. Resolved: the
+  pointer retype (Taken 51).
 
 ## Open (yours)
 
-- **`game` blocked by one instruction.** Everything else matches: every function
-  of NAOMI's `game` compiles from the flagged C (`cc.py`) but `GameInit`, whose
-  end has one more `mov r12,r2` (after `njRandomSeed(FUN_8c048f4c())`, before
-  the two `var_8c173cac`/`var_8c173cb4` clears): a second zero whose users are
-  gone. The forcing oracle on the zero (`7:+1`, `-1`, `-3`) changes nothing, so a
-  value or statement is missing. Tried (all off by that copy or worse): the two
-  stores in both orders, chained, through a local, comma, typed zeros (`NULL`,
-  `0U`, casts: these make the second zero but store it), dead locals, `if (0)`,
-  `while (0)`, `switch (0)`, conditions on the zero, loops, and `#pragma inline`
-  helpers (a parameter gives the copy, in r4 and stored). Its data matches
-  (dcdiff: B and D by layout, C but the last string's pad, as `attract`'s
-  Taken 35). WIP: scratchpad `game_wip_b10_rest.patch` (applies to this
-  commit; not in the repo). It adds
-  `NAOMI_CHANGE_NO_PAUSE` (no pause menu, no Start freeze, no soft-reset return
-  in the root tasks), `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE`,
-  `NAOMI_CHANGE_GRAPHICS_MEMORY` (texture memory 0x2C0000, vertex buffers),
-  `NAOMI_CHANGE_INIT_PRINT`, `NAOMI_CHANGE_BOOT_ASSETS` (`\COMMON` door motion,
-  `warning.*` into `var_8c1d8d8c`, queue sizes 19/8/1/9) and
-  `NAOMI_CHANGE_ARCADE_SYSTEM` (calls into `023be8`, `049b60`, `0475c4`, `title`;
-  a catch-all until those are read), and reuses `ATTRACT_GUIDE` (the guide
-  replaces `attractDemoTask`), `RELINE_BUS`, `HUD_OVERLAY` (game installs it),
-  `SOUND_LOADS_OWN_FILES` (`bootTask` hands over at once), `GAME_VIB_PLAYER`,
-  `ARCADE_LOADING_SCREEN`, `COMMON_RESOURCES_RESIDENT` (loaded once at boot),
-  `CHECKSUM_FAIL_CORRUPTS_LOADS`. `GameMain` reserves 0xE0 bytes of frame that
-  nothing touches (an unused `char[0xe0]` matches: dead debug code?).
 - **Flags named for `game` are `023be8`'s**: `NAOMI_CHANGE_GAME_VIB_PLAYER`,
   `NAOMI_CHANGE_DATA_EMPTY_IN_GAME`, `NAOMI_CHANGE_FORTY_FIVE_IN_GAME`, and the
   docs' older "`game`'s `FUN_`" wording. Rename (one sed each)?
@@ -404,3 +422,4 @@ Each one says what was done and how to undo it.
 - Batch 10: game blocked by one instruction in `GameInit` (see Open; WIP in scratchpad).
 - Batch 11: route built from C, one object with `unused_load` (`NAOMI_CHANGE_ARCADE_COURSES`, `NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE`, `NAOMI_CHANGE_COMMON_DIR`, `NAOMI_CHANGE_ARCADE_MAC_FILES`, `NAOMI_CHANGE_SEGMENT_REFUND_SETTING`, reused six; Taken 43-47); `requestCourseAssets` untested (struct return).
 - Batch 12: stop built from C (`NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT`, `NAOMI_CHANGE_NO_EVENT_STOPS`, `NAOMI_CHANGE_STOP_SETUP_SCHEDULE`, `NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5`, `NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F`, reused `NAOMI_CHANGE_RELINE_BUS`; Taken 48-49, `StopSetup`'s shim).
+- Batch 13: game built from C (`NAOMI_CHANGE_ARCADE_SYSTEM` split into `NAOMI_CHANGE_ARCADE_IO`, `NAOMI_CHANGE_COIN_CREDITS`, `NAOMI_CHANGE_BOOT_RANDOM_SEED`, `NAOMI_CHANGE_TITLE_RESOURCE_SETS`, `NAOMI_CHANGE_TITLE_ROM_TEXTURE` and reused `NAOMI_CHANGE_MOTOR_STATUS`; added `NAOMI_CHANGE_NO_PAUSE`, `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE`, `NAOMI_CHANGE_GRAPHICS_MEMORY`, `NAOMI_CHANGE_INIT_PRINT`, `NAOMI_CHANGE_BOOT_ASSETS`; Taken 50-54).

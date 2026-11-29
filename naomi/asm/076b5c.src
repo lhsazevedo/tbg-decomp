@@ -23,10 +23,10 @@
           .EXPORT     _FUN_8c076ba0
           .EXPORT     _FUN_8c076c48
           .EXPORT     _FUN_8c076c8c
-          .EXPORT     _FUN_8c076cba
-          .EXPORT     _FUN_8c076ce6
-          .EXPORT     _FUN_8c076cfc
-          .EXPORT     _FUN_8c076d14
+          .EXPORT     _gdFsGetSysHn
+          .EXPORT     _gdFsEntryErrFuncAll
+          .EXPORT     _gdFsGetDrvStat
+          .EXPORT     _gdFsReqDrvStat
           .EXPORT     _syHwInit
           .EXPORT     _syHwInit2
           .EXPORT     _syHwFinish
@@ -34,7 +34,7 @@
           .EXPORT     _FUN_8c076de6
           .EXPORT     _FUN_8c076e00
           .EXPORT     _syBtExit
-          .EXPORT     _FUN_8c076ea4
+          .EXPORT     _syCblCheckCable
           .EXPORT     _gdFsExecServer
           .EXPORT     _gdFsLoadDir
           .EXPORT     _gdFsOpen
@@ -174,7 +174,7 @@ LAB_8c076c9e:
           .DATA.L     H'6EF6402B
           .DATA.L     H'000BE000
           .DATA.W     H'6EF6
-_FUN_8c076cba:
+_gdFsGetSysHn:
           MOV.L       LP_8c076d44,R3
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
@@ -200,7 +200,7 @@ _gdFsExecServer:
 LAB_8c076ce2:
           RTS
           MOV.L       @R15+,R14
-_FUN_8c076ce6:
+_gdFsEntryErrFuncAll:
           MOV.L       LP_8c076d44,R3
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
@@ -213,7 +213,7 @@ _FUN_8c076ce6:
 LAB_8c076cf8:
           RTS
           MOV.L       @R15+,R14
-_FUN_8c076cfc:
+_gdFsGetDrvStat:
           MOV.L       LP_8c076d44,R3
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
@@ -227,7 +227,7 @@ LAB_8c076d0e:
           MOV         #0,R0
           RTS
           MOV.L       @R15+,R14
-_FUN_8c076d14:
+_gdFsReqDrvStat:
           MOV.L       LP_8c076d44,R3
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
@@ -435,7 +435,7 @@ LP_8c076e9c:
           .DATA.L     _FUN_8c04b1ac
 LP_8c076ea0:
           .DATA.L     _FUN_8c048076
-_FUN_8c076ea4:
+_syCblCheckCable:
           STS.L       PR,@-R15
           MOV.L       LP_8c076f10,R3
           JSR         @R3
