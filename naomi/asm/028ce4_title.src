@@ -38,8 +38,8 @@
           .IMPORT     _QuadSpriteDrawPadded_8c0275ac
           .IMPORT     _QuadSpriteDraw_8c027660
           .IMPORT     _AttractStart_8c0159ac
-          .IMPORT     _FUN_8c0474c4
-          .IMPORT     _FUN_8c047508
+          .IMPORT     _CartWriteRam_8c0474c4
+          .IMPORT     _CartReadDecrypted_8c047508
           .IMPORT     _FUN_8c048f4c
           .IMPORT     _FUN_8c0499c4
           .IMPORT     _njSetBackColor
@@ -3792,9 +3792,9 @@ LP_8c02a660:
 LP_8c02a664:
           .DATA.L     H'02000000
 LP_8c02a668:
-          .DATA.L     _FUN_8c0474c4
+          .DATA.L     _CartWriteRam_8c0474c4
 LP_8c02a66c:
-          .DATA.L     _FUN_8c047508
+          .DATA.L     _CartReadDecrypted_8c047508
 LP_8c02a670:
           .DATA.L     _SndMidiResetFxAndPlay_8c010846
 LP_8c02a674:
@@ -8345,9 +8345,9 @@ LP_8c02c868:
 LP_8c02c86c:
           .DATA.L     H'02000000
 LP_8c02c870:
-          .DATA.L     _FUN_8c0474c4
+          .DATA.L     _CartWriteRam_8c0474c4
 LP_8c02c874:
-          .DATA.L     _FUN_8c047508
+          .DATA.L     _CartReadDecrypted_8c047508
 LP_8c02c878:
           .DATA.L     _syFree
           .SECTION    C, DATA, ALIGN=4

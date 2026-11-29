@@ -186,7 +186,7 @@ estimates.
 | 8C046C80-8C0474B0 | `02f320_replay_codec` | src (C) | same |
 | - | `04ce10_line_nodes` | asm/decompiled | same |
 | - | `235ca0_nj_buffers` | src (C) | same |
-| 8C0474B0-8C0475C4 | `0474b0` | naomi/asm (B) | - |
+| 8C0474B0-8C0475C4 | `0474b0_cart` | naomi/asm (B), C in progress | - |
 | 8C0475C4-8C049B60 | `0475c4` | naomi/asm (C D B) | - |
 | 8C049B60-8C049D8C | `049b60` | naomi/asm (B) | - |
 | 8C049D8C-8C04AB7C | `049d8c` | naomi/asm (D B) | - |
@@ -236,6 +236,18 @@ Built from `naomi/src`:
   own size and with one of its UV sets: `QuadSpriteDraw` at a point (`route`'s
   loading screen, `title`), `QuadSpriteDrawPadded` from a `QuadSpritePadded`,
   grown on every side by its padding (`title`, with -10).
+
+In progress (C in `naomi/src`, still built from `naomi/asm`):
+
+- `0474b0_cart` (`Cart`): the cartridge's protection chip through the ROM port
+  at 0xa05f7000 (offset high half with flags in bits 15-12, low half, data).
+  `CartWriteRam` writes up to 0x10000 bytes at `addr` + 0x20000 with flags
+  0xc000; `CartReadDecrypted` sets an address (in halfwords) and a 16-bit key
+  at 0x1fff8-0x1fffc with flags 0x4000 and reads `size` bytes back from
+  0x1fffe, high byte first. `title` writes a block to 0x2000000 and reads it
+  back decrypted (its checksum buffer). `CartSetOffsetFlag` (uncalled) ORs
+  0x1000 into every high half. The chip is inferred (MAME's 315-5881 model
+  has registers at 0x1fff8-0x1fffe and RAM at bit 17).
 
 ## Status
 

@@ -378,6 +378,14 @@ Each one says what was done and how to undo it.
     Two shapes the match needs (measured): the UV sets through a local
     `Float (*)[4]`, and the quad filled x1, x2, y1, y2, u1, u2, v1, v2.
     Undo: rename.
+66. **`0474b0` is `cart`** (`Cart`): `CartSetOffsetFlag_8c0474b0`,
+    `CartWriteRam_8c0474c4`, `CartReadDecrypted_8c047508` (were `FUN_`),
+    `var_offsetFlag_8c252658` (STATIC: only the unit reads it). "Protection
+    chip", "RAM" and "decrypted" are inferences (MAME's 315-5881 model; `title`
+    writes a block and reads its checksum buffer back). `CartSetOffsetFlag` is
+    public: nothing calls it, and SHC drops it when `static` (measured); once
+    the unit builds from C it needs `KEEP_PUBLIC`. The unit stays in
+    `naomi/asm` (Open). Undo: rename.
 
 ## Decided (2026-11-28)
 
@@ -403,6 +411,26 @@ Each one says what was done and how to undo it.
   pointer retype (Taken 51).
 
 ## Open (yours)
+
+- **`cart`: two functions do not match** (`CartSetOffsetFlag` does), so the
+  unit is still built from `naomi/asm/0474b0_cart.src`. Both differ only in
+  registers: `CartWriteRam` in three scratch picks (`&var_offsetFlag` and
+  0xc000 swap r0/r1; the loop's index copy r1/r2), `CartReadDecrypted` in its
+  allocation (`&var_offsetFlag`, 0x4001 and the port's low-half address tie at
+  priori 4; NAOMI holds the address in r0, the low half in r13 and reads the
+  data into r13). Measured without effect: the `|` operand orders, `& 0xffff`
+  for the casts, `0x4000 | 1`, a 32-bit offset with the flags in bits 31-30,
+  locals for the offset, the count and the read word (and their types and
+  declaration order), the parameters' types, `volatile` and `Uint16` flags,
+  the flags' name, the early return as `if`/`else`. The forcing oracle runs on
+  `naomi/src` units after two local patches (`fleet2/oracle/m`: `paths.py`
+  lists them, `force.py` links `naomi/`); its scratch-pick listing is wrong
+  under R10.1.
+- **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
+  write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
+  counts the file as 0 files and still passes. Only `CartWriteRam`'s refusal
+  is tested; the port tests wait in `~/code/tweaking/naomi_wip/cart_register_tests`
+  for P1/P2 addresses to map to physical ones.
 
 - **Flags named for `game` are `023be8`'s**: `NAOMI_CHANGE_GAME_VIB_PLAYER`,
   `NAOMI_CHANGE_DATA_EMPTY_IN_GAME`, `NAOMI_CHANGE_FORTY_FIVE_IN_GAME`, and the
@@ -502,3 +530,4 @@ Each one says what was done and how to undo it.
 - Batch 14: grading built from C, one object with `drive_msg` (`NAOMI_CHANGE_ARCADE_PENALTIES`, `NAOMI_CHANGE_LATE_DRAIN`, `NAOMI_CHANGE_FIRST_SEGMENT_FREE`, `NAOMI_CHANGE_LOST_POINTS_TALLY`, `NAOMI_CHANGE_BUMP_COOLDOWN`, `NAOMI_CHANGE_NO_BLOCKING_PENALTIES`, `NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS`, `NAOMI_CHANGE_RUN_PASSED_SPRITE`, `NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR`, reused six; Taken 55-63, `runPhaseTask`'s shim).
 - naomi/src: `check_naming`/`check_private_decls` cover it (Taken 64).
 - naomi/src: `quad_sprite` (0275ac) built from C (Taken 65).
+- naomi/src: `cart` (0474b0) in C, not built from it (two functions unmatched, see Open; Taken 66).

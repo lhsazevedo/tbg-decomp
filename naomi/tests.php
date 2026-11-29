@@ -771,5 +771,15 @@ return [
                 "../build/output_test_naomi/naomi/src/0275ac_quad_sprite.obj",
             ]
         ],
+        [
+            "tests" => [
+                "tests/0474b0_cart/8c0474b0_CartSetOffsetFlag.php",
+                "tests/0474b0_cart/8c0474c4_CartWriteRam.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/0474b0_cart.obj",
+                "../build/output_test_naomi/naomi/src/0474b0_cart.obj",
+            ]
+        ],
     ],
 ];
