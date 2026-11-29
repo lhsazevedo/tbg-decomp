@@ -32,7 +32,7 @@ return new class extends TestCase {
     {
         foreach ([
             '_njSetTexture', '_njQuadTextureStart', '_njSetQuadTexture', '_njQuadTextureEnd',
-            '_FUN_8c027660', '_FUN_8c02b8d4', '_FUN_8c02baec', '_var_isAttractDemo_8c1bb8d4',
+            '_QuadSpriteDraw_8c027660', '_FUN_8c02b8d4', '_FUN_8c02baec', '_var_isAttractDemo_8c1bb8d4',
         ] as $sym) {
             $this->setSize($sym, 4);
         }
@@ -47,8 +47,8 @@ return new class extends TestCase {
         $this->shouldCall('_njSetTexture')->with(self::TEXLIST);
         $this->shouldCall('_njQuadTextureStart')->with(1);
         $this->shouldCall('_njSetQuadTexture')->with(0, 0xffffffff);
-        $this->shouldCall('_FUN_8c027660')->with(self::SHEET, 2, 0, 48.0, 32.0, 0.3);
-        $this->shouldCall('_FUN_8c027660')->with(self::SHEET, 3, 0, 246.0, 224.0, 0.3);
+        $this->shouldCall('_QuadSpriteDraw_8c027660')->with(self::SHEET, 2, 0, 48.0, 32.0, 0.3);
+        $this->shouldCall('_QuadSpriteDraw_8c027660')->with(self::SHEET, 3, 0, 246.0, 224.0, 0.3);
         $this->shouldCall('_drawLoadingTimer_8c026baa');
         $this->shouldCall('_drawLoadingDots_8c026c34');
     }

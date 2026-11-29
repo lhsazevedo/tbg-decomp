@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 71 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 7 NAOMI-only |
+| Units | 78 game objects: 71 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 7 NAOMI-only (1 built from `naomi/src`) |
 
 ## Building
 
@@ -57,7 +57,7 @@ assembled back to the ROM's bytes.
 `naomi/tests.php`. Each group runs against two objects: the C, compiled with
 `VERSION_NAOMI` and `UNIT_TESTING`, and the unit's `naomi/asm/matched/`
 archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
-`naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
+`naomi/tests/<unit>/` (the DC unit's name for a shared unit); the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
 does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
 `CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s, `BusInputUpdate`'s, `updateTask`'s, `HudInstall`'s, `stopSceneTask`'s, `skipStopTask`'s, `PassengerStopSceneInit`'s, `demoLoadTask`'s, `AttractStart`'s, seven of `route`'s, two of `stop`'s, all of `game`'s and all but five of `grading`'s, which have
@@ -126,7 +126,7 @@ estimates.
 | 8C026FE4-8C0270D4 | `014a9c_tasks` | src (C) | same |
 | 8C0270D4-8C02749C | `014b8c_backup` | src (C) | same |
 | 8C02749C-8C0275AC | `014f54_sprite` | src (C, NAOMI flags) | same |
-| 8C0275AC-8C0276D8 | `0275ac` | naomi/asm | - |
+| 8C0275AC-8C0276D8 | `0275ac_quad_sprite` | naomi/src (C) | - |
 | 8C0276D8-8C027FF0 | `015034_text` | src (C) | same |
 | 8C027FF0-8C028CE4 | `01594c_attract` | src (C, NAOMI flags) | same |
 | 8C028CE4-8C02C87C | `028ce4_title` | naomi/asm (C D B) | `015ab8_title` |
@@ -227,6 +227,16 @@ for what they do not account for: 44 in PSG (0x1F474 bytes, the largest
 (0xD9C), 15 in CSG, 15 in DSG, 1 in DSG32, 16 in BSG, 2 in BSG32, 1 each in
 C and DSGLH.
 
+## NAOMI-only units
+
+Built from `naomi/src`:
+
+- `0275ac_quad_sprite` (`QuadSprite`): draws an entry of a quad-texture sprite
+  sheet (`NAOMI_CHANGE_QUAD_SPRITE_SHEETS`) with `njDrawQuadTexture`, at its
+  own size and with one of its UV sets: `QuadSpriteDraw` at a point (`route`'s
+  loading screen, `title`), `QuadSpriteDrawPadded` from a `QuadSpritePadded`,
+  grown on every side by its padding (`title`, with -10).
+
 ## Status
 
 - Matches: SHA-1 above; `./build.py matching` (original) and
@@ -312,7 +322,7 @@ with its copy where NAOMI inserts new ones:
 | `ReplayMenuFreeSessionAssets`, `driveCueTask` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | Vibration goes through a pattern player of NAOMI's own in `game`: `FUN_8c0243a2` resets it where DC calls `VibClear`, `FUN_8c0242f4(0)` starts a pattern where `driveCueTask` called `VibStart(1/2)`, and `FUN_8c024332` steps it every frame where it called `VibUpdate` (no port or setting check) |
 | `driveCueTask` | `NAOMI_CHANGE_STOP_NAME_ADX` | The stop-name ADX is segment + 30/8/17 (Wangan/Shinjuku/Ome; DC 63/40/17), with no practice-lesson offset (the lesson tests are left, dead) |
 | `DriveCueStartReverseBeep`, `DriveCueStopReverseBeep`, `clearReverseBeep`, `DriveCueInit` | `NAOMI_CHANGE_REVERSE_BEEP` | New: `bus_input` starts a MIDI loop (`midiHandles[2]`, sequence 2) on shifting into reverse (gear 5) and stops it on shifting out; `DriveCueState` gains `reverseBeepOn_0x1c` (B 0x20), cleared by `DriveCueInit` |
-| `SpriteGetQuadSize` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: the width and height of an entry of a quad-texture sprite sheet (byte offsets to entries of size then UVs; `0275ac` draws them), for `title` |
+| `SpriteGetQuadSize` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: the width and height of an entry of a quad-texture sprite sheet (byte offsets to entries of size then UVs; `quad_sprite` draws them), for `title` |
 | `RenderQueueDrawAlt`, `drawLayer` | `NAOMI_CHANGE_DRAW_CMD_CALL_ALT` | New: queues `DRAW_CMD_CALL_ALT` (7), which `drawLayer` draws as `DRAW_CMD_CALL`; `hud` uses it |
 | `initEntryState` | `NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END` | A spawn's path seek that reaches the path's end (-1) or a block the script does not enter with opcode 1 restarts at the first block, distance 2.0 (DC reads past the end); a dead `if (0)` before the check (a guess) shapes the registers |
 | `TrafficRunEntryScript` | `NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE` | While `asset_queues`' `var_8c173ca8` (NAOMI's own, unnamed; `title` also reads it) is 1, opcode 1 sets the cruise speed to 100 |
@@ -363,7 +373,7 @@ with its copy where NAOMI inserts new ones:
 | `requestVehicleAssets`, `routeLoadTask` | `NAOMI_CHANGE_ATTRACT_GUIDE` | The attract demo also requests the guide's assets (`AttractRequestAssets`); when the start switch went down during its loading screen (`var_8c1d90a4`), the load task's end drops the demo (render queue, overlay, `game`'s `FUN_8c024976`/`FUN_8c024514`) instead of entering the drive |
 | `routeLoadTask`, `segmentReloadTask` | `NAOMI_CHANGE_SEGMENT_START_CARDS` | Outside the attract demo the tasks end in `hud`'s `FUN_8c0365e4`/`FUN_8c0366f4` instead of `GameEnterDrive`; the segment reload first sets `RunState.scheduleTime_0x14` from the course's `ukn_0x0c` for the next stop |
 | `routeLoadTask`, `segmentReloadTask` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | `game`'s `FUN_8c0243a2` after the first queue pass starts |
-| `RouteRequestLoadingScreen` and 8 helpers; the three load tasks, `RouteInstallLoad`, `RouteInstallSegmentReload` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | New: `load_arcade.pvr`/`.bin` (`var_loadingScreen`, `LoadingScreen`), drawn through `0275ac`'s `FUN_8c027660` on a 0xfff5b757 back color: a frame, a 90-frame timer bar blinking every 10, nine dots with a walking gap, then (table `init_8c061edc`) the route's map at the current segment or, in the attract demo, a panel whose start switch can begin a game (`var_8c1d90a4`). The tasks draw it every frame and hold in a new state until the timer runs out; `routeLoadTask` gains `ROUTE_LOAD_STATE_EXIT` and `segmentReloadTask` `SEGMENT_RELOAD_STATE_HOLD` |
+| `RouteRequestLoadingScreen` and 8 helpers; the three load tasks, `RouteInstallLoad`, `RouteInstallSegmentReload` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | New: `load_arcade.pvr`/`.bin` (`var_loadingScreen`, `LoadingScreen`), drawn through `quad_sprite`'s `QuadSpriteDraw` on a 0xfff5b757 back color: a frame, a 90-frame timer bar blinking every 10, nine dots with a walking gap, then (table `init_8c061edc`) the route's map at the current segment or, in the attract demo, a panel whose start switch can begin a game (`var_8c1d90a4`). The tasks draw it every frame and hold in a new state until the timer runs out; `routeLoadTask` gains `ROUTE_LOAD_STATE_EXIT` and `segmentReloadTask` `SEGMENT_RELOAD_STATE_HOLD` |
 | `RouteFreeQuadSheet`, `RouteRequestQuadSheet` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: free, and queue from `\SYSTEM`, a quad-texture sprite sheet (`QuadSheet`: texlist, names, entries `.bin`) |
 | `pickWaitingPassengers` | `NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT` | Every candidate spot gets a passenger (up to 16; DC: a random 1..candidates) |
 | `StopSetup` | `NAOMI_CHANGE_NO_EVENT_STOPS` | No `EventScanCandidates`: story-event segments no longer force a stop. Also holds the dead `if (0) { totalSegments = 1; }`, a shim for an unknown edit (`naomi_decisions.md`, Taken 48) |

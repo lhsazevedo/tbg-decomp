@@ -12,13 +12,13 @@ return new class extends TestCase {
     public function test_shinjuku_first_segment(): void
     {
         $this->runCase(0, 0, 3);
-        $this->shouldCall('_FUN_8c027660')->with(self::SHEET, 0, 0, 256.0, 144.0, 0.3);
+        $this->shouldCall('_QuadSpriteDraw_8c027660')->with(self::SHEET, 0, 0, 256.0, 144.0, 0.3);
     }
 
     public function test_wangan_current_segment(): void
     {
         $this->runCase(1, 1, 3);
-        $this->shouldCall('_FUN_8c027660')->with(self::SHEET, 1, 3, 256.0, 144.0, 0.3);
+        $this->shouldCall('_QuadSpriteDraw_8c027660')->with(self::SHEET, 1, 3, 256.0, 144.0, 0.3);
     }
 
     public function test_ome_draws_nothing(): void
@@ -28,7 +28,7 @@ return new class extends TestCase {
 
     private function runCase(int $route, int $arg, int $segment): void
     {
-        $this->setSize('_FUN_8c027660', 4);
+        $this->setSize('_QuadSpriteDraw_8c027660', 4);
         $this->setSize('_var_currentSegment_8c228708', 4);
         $this->setSize('_var_currentCourse_8c1bb868', 0x54);
 

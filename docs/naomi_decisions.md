@@ -357,7 +357,6 @@ Each one says what was done and how to undo it.
     `onFadeReline_8c044114`, `RelineSave`, `var_relineSave_8c245070`; and the
     comments on `023be8`'s `FUN_8c0246ea` (a tally of its own) and
     `FUN_8c0249ac` (the points a late drain takes). Undo: rename.
-
 64. **`naomi/src` C is name-checked from the NAOMI matching build.**
     `check_naming.py` and `check_private_decls.py` give a `naomi/src` unit the
     `src/` rules (`@unit` tag, public/private names, header `naomi/src/<name>.h`,
@@ -369,6 +368,17 @@ Each one says what was done and how to undo it.
     public (none needs it yet); and the C and its archive are never in one
     build, so they are not name-cross-checked (the tests run both under the
     same names). Undo: revert the two scripts.
+65. **`0275ac` is `quad_sprite`** (`QuadSprite`): `QuadSpriteDraw_8c027660`
+    (was `FUN_8c027660`), `QuadSpriteDrawPadded_8c0275ac` (was `FUN_8c0275ac`;
+    only `title` calls it, with a padding of -10), the types
+    `QuadSpriteEntry` (an entry of the sheet's `.bin`) and `QuadSpritePadded`
+    (its argument), all inferred from the code. The header is under
+    `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` (was `NAOMI_CHANGE_ARCADE_LOADING_SCREEN`)
+    and the sheet is `Uint32 *` (was `void *`), as `SpriteGetQuadSize` has it.
+    Two shapes the match needs (measured): the UV sets through a local
+    `Float (*)[4]`, and the quad filled x1, x2, y1, y2, u1, u2, v1, v2.
+    Undo: rename.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -491,3 +501,4 @@ Each one says what was done and how to undo it.
 - Batch 13: game built from C (`NAOMI_CHANGE_ARCADE_SYSTEM` split into `NAOMI_CHANGE_ARCADE_IO`, `NAOMI_CHANGE_COIN_CREDITS`, `NAOMI_CHANGE_BOOT_RANDOM_SEED`, `NAOMI_CHANGE_TITLE_RESOURCE_SETS`, `NAOMI_CHANGE_TITLE_ROM_TEXTURE` and reused `NAOMI_CHANGE_MOTOR_STATUS`; added `NAOMI_CHANGE_NO_PAUSE`, `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE`, `NAOMI_CHANGE_GRAPHICS_MEMORY`, `NAOMI_CHANGE_INIT_PRINT`, `NAOMI_CHANGE_BOOT_ASSETS`; Taken 50-54).
 - Batch 14: grading built from C, one object with `drive_msg` (`NAOMI_CHANGE_ARCADE_PENALTIES`, `NAOMI_CHANGE_LATE_DRAIN`, `NAOMI_CHANGE_FIRST_SEGMENT_FREE`, `NAOMI_CHANGE_LOST_POINTS_TALLY`, `NAOMI_CHANGE_BUMP_COOLDOWN`, `NAOMI_CHANGE_NO_BLOCKING_PENALTIES`, `NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS`, `NAOMI_CHANGE_RUN_PASSED_SPRITE`, `NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR`, reused six; Taken 55-63, `runPhaseTask`'s shim).
 - naomi/src: `check_naming`/`check_private_decls` cover it (Taken 64).
+- naomi/src: `quad_sprite` (0275ac) built from C (Taken 65).

@@ -54,12 +54,12 @@ return new class extends TestCase {
     private function expectBar(int $timer, int $uv): void
     {
         $x = 288.0 + $timer * 1.4888889;
-        $this->shouldCall('_FUN_8c027660')->with(self::SHEET, 5, $uv, $x, 232.0, 0.3);
+        $this->shouldCall('_QuadSpriteDraw_8c027660')->with(self::SHEET, 5, $uv, $x, 232.0, 0.3);
     }
 
     private function resolve(): int
     {
-        $this->setSize('_FUN_8c027660', 4);
+        $this->setSize('_QuadSpriteDraw_8c027660', 4);
         $this->setSize('__divls', 4);
         $screen = $this->addressOf('_var_loadingScreen_8c1a7624');
         $this->initUint32($screen, self::SHEET);

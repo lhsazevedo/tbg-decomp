@@ -35,8 +35,8 @@
           .IMPORT     _RouteFreeQuadSheet_8c026a3c
           .IMPORT     _RouteRequestQuadSheet_8c026a7a
           .IMPORT     _SpriteGetQuadSize_8c027570
-          .IMPORT     _FUN_8c0275ac
-          .IMPORT     _FUN_8c027660
+          .IMPORT     _QuadSpriteDrawPadded_8c0275ac
+          .IMPORT     _QuadSpriteDraw_8c027660
           .IMPORT     _AttractStart_8c0159ac
           .IMPORT     _FUN_8c0474c4
           .IMPORT     _FUN_8c047508
@@ -639,7 +639,7 @@ LP_8c028f38:
 LP_8c028f3c:
           .DATA.L     _var_8c1d912c
 LP_8c028f40:
-          .DATA.L     _FUN_8c027660
+          .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c028f44:
           .DATA.L     H'3ECCCCCD
 LP_8c028f48:
@@ -1064,7 +1064,7 @@ LP_8c029268:
 LP_8c02926c:
           .DATA.L     _njSetQuadTextureColor
 LP_8c029270:
-          .DATA.L     _FUN_8c027660
+          .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c029274:
           .DATA.L     _var_8c1d912c
 LP_8c029278:
@@ -1682,7 +1682,7 @@ LP_8c0296ec:
 LP_8c0296f0:
           .DATA.L     _var_8c1d912c
 LP_8c0296f4:
-          .DATA.L     _FUN_8c027660
+          .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c0296f8:
           .DATA.L     H'3E4CCCCD
 _FUN_8c0296fc:
@@ -1870,7 +1870,7 @@ LP_8c02984c:
 LP_8c029850:
           .DATA.L     __modls
 LP_8c029854:
-          .DATA.L     _FUN_8c027660
+          .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c029858:
           .DATA.L     _var_8c1d912c
 LP_8c02985c:
@@ -2220,7 +2220,7 @@ LP_8c029ad4:
 LP_8c029ad8:
           .DATA.L     _njSetQuadTextureColor
 LP_8c029adc:
-          .DATA.L     _FUN_8c0275ac
+          .DATA.L     _QuadSpriteDrawPadded_8c0275ac
 LP_8c029ae0:
           .DATA.L     H'00FFFFFF
 LP_8c029ae4:
@@ -2519,7 +2519,7 @@ LP_8c029d04:
 LP_8c029d08:
           .DATA.L     H'3E4CCCCD
 LP_8c029d0c:
-          .DATA.L     _FUN_8c0275ac
+          .DATA.L     _QuadSpriteDrawPadded_8c0275ac
 LP_8c029d10:
           .DATA.L     _init_8c062078
 LP_8c029d14:
@@ -2535,7 +2535,7 @@ LP_8c029d24:
 LP_8c029d28:
           .DATA.L     _njSetQuadTexture
 LP_8c029d2c:
-          .DATA.L     _FUN_8c027660
+          .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c029d30:
           .DATA.L     H'3DCCCCCD
 LP_8c029d34:
@@ -5189,7 +5189,7 @@ LP_8c02b0c8:
 LP_8c02b0cc:
           .DATA.L     _const_8c0521e4
 LP_8c02b0d0:
-          .DATA.L     _FUN_8c027660
+          .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c02b0d4:
           .DATA.L     H'3DCCCCCD
 LP_8c02b0d8:
@@ -5465,7 +5465,7 @@ LP_8c02b2dc:
 LP_8c02b2e0:
           .DATA.L     _njSetQuadTexture
 LP_8c02b2e4:
-          .DATA.L     _FUN_8c027660
+          .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c02b2e8:
           .DATA.L     _njQuadTextureEnd
 _FUN_8c02b2ec:
@@ -5829,7 +5829,7 @@ LP_8c02b594:
 LP_8c02b598:
           .DATA.L     H'3E4CCCCD
 LP_8c02b59c:
-          .DATA.L     _FUN_8c027660
+          .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c02b5a0:
           .DATA.L     _njQuadTextureEnd
 LP_8c02b5a4:

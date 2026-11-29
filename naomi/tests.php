@@ -761,5 +761,15 @@ return [
                 "../build/output_test_naomi/src/025870_cinematic.obj",
             ]
         ],
+        [
+            "tests" => [
+                "tests/0275ac_quad_sprite/8c0275ac_QuadSpriteDrawPadded.php",
+                "tests/0275ac_quad_sprite/8c027660_QuadSpriteDraw.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0275ac_quad_sprite.obj",
+                "../build/output_test_naomi/naomi/src/0275ac_quad_sprite.obj",
+            ]
+        ],
     ],
 ];

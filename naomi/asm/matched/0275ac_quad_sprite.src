@@ -1,9 +1,9 @@
-; 0275ac: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0275ac_quad_sprite: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _njDrawQuadTexture
-          .EXPORT     _FUN_8c0275ac
-          .EXPORT     _FUN_8c027660
+          .EXPORT     _QuadSpriteDrawPadded_8c0275ac
+          .EXPORT     _QuadSpriteDraw_8c027660
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c0275ac:
+_QuadSpriteDrawPadded_8c0275ac:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-32,R15
@@ -94,7 +94,7 @@ _FUN_8c0275ac:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c027660:
+_QuadSpriteDraw_8c027660:
           STS.L       PR,@-R15
           ADD         #-36,R15
           MOV         R5,R0

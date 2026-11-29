@@ -36,7 +36,7 @@ return new class extends TestCase {
 
     private function runCase(int $status, ?int $pressed, int $started): void
     {
-        $this->setSize('_FUN_8c027660', 4);
+        $this->setSize('_QuadSpriteDraw_8c027660', 4);
         $this->setSize('_FUN_8c024c7e', 4);
         $this->setSize('_FUN_8c024294', 4);
         $this->setSize('_FUN_8c0499c4', 4);
@@ -52,7 +52,7 @@ return new class extends TestCase {
 
         $this->call('_drawLoadingDemo_8c026cf8')->with(0);
 
-        $this->shouldCall('_FUN_8c027660')->with(self::SHEET, 6, 0, 256.0, 144.0, 0.3);
+        $this->shouldCall('_QuadSpriteDraw_8c027660')->with(self::SHEET, 6, 0, 256.0, 144.0, 0.3);
         if ($pressed !== null) {
             $this->shouldCall('_FUN_8c024c7e')->with(1, 0x80)->andReturn($pressed);
         }

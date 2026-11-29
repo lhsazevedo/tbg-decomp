@@ -26,7 +26,7 @@
 #include "01fa78_hud.h"
 #include "02239c_render_queue.h"
 #include "023be8.h"
-#include "0275ac.h"
+#include "0275ac_quad_sprite.h"
 #include "049b60.h"
 #include "includes.h" /* STATIC */
 #include "serial_debug.h"
@@ -1031,9 +1031,9 @@ STATIC void drawLoadingTimer_8c026baa(void)
     timer = var_loadingScreen_8c1a7624.timer_0x0c;
     blink = timer / 10;
     if (timer == 0 || blink % 2 != 0) {
-        FUN_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 5, 0, 288.0f + var_loadingScreen_8c1a7624.timer_0x0c * 1.4888889f, 232.0f, 0.3f);
+        QuadSpriteDraw_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 5, 0, 288.0f + var_loadingScreen_8c1a7624.timer_0x0c * 1.4888889f, 232.0f, 0.3f);
     } else {
-        FUN_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 5, 1, 288.0f + var_loadingScreen_8c1a7624.timer_0x0c * 1.4888889f, 232.0f, 0.3f);
+        QuadSpriteDraw_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 5, 1, 288.0f + var_loadingScreen_8c1a7624.timer_0x0c * 1.4888889f, 232.0f, 0.3f);
     }
 }
 
@@ -1049,7 +1049,7 @@ STATIC void drawLoadingDots_8c026c34(void)
     gap = var_loadingScreen_8c1a7624.frame_0x10 / 3;
     for (i = 0; i < 9; i++) {
         if (gap != i) {
-            FUN_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 4, 0, 512.0f - i * 32.0f, 304.0f, 0.3f);
+            QuadSpriteDraw_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 4, 0, 512.0f - i * 32.0f, 304.0f, 0.3f);
         }
     }
 }
@@ -1058,7 +1058,7 @@ STATIC void drawLoadingDemo_8c026cf8(int arg)
 {
     ArcadeStatus *status = (ArcadeStatus *) var_8c1d8d20;
 
-    FUN_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 6, 0, 256.0f, 144.0f, 0.3f);
+    QuadSpriteDraw_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 6, 0, 256.0f, 144.0f, 0.3f);
     if (status->field_0x0c == 2 && FUN_8c024c7e(1, 0x80) != 0 && var_8c1d90a4 == 0) {
         FUN_8c024294(1);
         sdMidiPlay(var_midiHandles_8c0fcd28[1], 1, 0, 0);
@@ -1080,10 +1080,10 @@ STATIC void drawLoadingRoute_8c026d62(int arg)
     }
     switch (config->route_0x00) {
         case ROUTE_SHINJUKU:
-            FUN_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 0, segment, 256.0f, 144.0f, 0.3f);
+            QuadSpriteDraw_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 0, segment, 256.0f, 144.0f, 0.3f);
             break;
         case ROUTE_WANGAN:
-            FUN_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 1, segment, 256.0f, 144.0f, 0.3f);
+            QuadSpriteDraw_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 1, segment, 256.0f, 144.0f, 0.3f);
             break;
     }
 }
@@ -1106,8 +1106,8 @@ STATIC void drawLoadingScreen_8c026e2c(int arg)
     njSetTexture(var_loadingScreen_8c1a7624.texlist_0x04);
     njQuadTextureStart(1);
     njSetQuadTexture(0, -1);
-    FUN_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 2, 0, 48.0f, 32.0f, 0.3f);
-    FUN_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 3, 0, 246.0f, 224.0f, 0.3f);
+    QuadSpriteDraw_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 2, 0, 48.0f, 32.0f, 0.3f);
+    QuadSpriteDraw_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 3, 0, 246.0f, 224.0f, 0.3f);
     drawLoadingTimer_8c026baa();
     drawLoadingDots_8c026c34();
     init_8c061edc[var_isAttractDemo_8c1bb8d4](arg);

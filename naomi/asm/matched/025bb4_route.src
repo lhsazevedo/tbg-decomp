@@ -23,7 +23,7 @@
           .IMPORT     _FUN_8c0249be
           .IMPORT     _FUN_8c024c7e
           .IMPORT     _GameEnterDrive_8c01306e
-          .IMPORT     _FUN_8c027660
+          .IMPORT     _QuadSpriteDraw_8c027660
           .IMPORT     _AttractRequestAssets_8c02817c
           .IMPORT     _FUN_8c02b8d4
           .IMPORT     _FUN_8c02baec
@@ -2994,7 +2994,7 @@ LP_8c026ce0:
 LP_8c026ce4:
           .DATA.L     H'43680000
 LP_8c026ce8:
-          .DATA.L     _FUN_8c027660
+          .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c026cec:
           .DATA.L     H'43980000
 LP_8c026cf0:
@@ -3144,7 +3144,7 @@ LP_8c026df4:
 LP_8c026df8:
           .DATA.L     _var_loadingScreen_8c1a7624
 LP_8c026dfc:
-          .DATA.L     _FUN_8c027660
+          .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c026e00:
           .DATA.L     _FUN_8c024c7e
 LP_8c026e04:
@@ -3256,7 +3256,7 @@ LP_8c026ed0:
 LP_8c026ed4:
           .DATA.L     H'42400000
 LP_8c026ed8:
-          .DATA.L     _FUN_8c027660
+          .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c026edc:
           .DATA.L     H'43600000
 LP_8c026ee0:

@@ -125,7 +125,7 @@ NAOMI_UNITS = [
     "core/014a9c_tasks",
     "core/014b8c_backup",
     "core/014f54_sprite",
-    "naomi/0275ac",
+    "naomi/0275ac_quad_sprite",
     "core/015034_text",
     "ui/01594c_attract",
     "naomi/028ce4_title",

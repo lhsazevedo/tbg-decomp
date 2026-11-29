@@ -49,14 +49,14 @@ return new class extends TestCase {
     {
         for ($i = 0; $i < 9; $i++) {
             if ($i !== $gap) {
-                $this->shouldCall('_FUN_8c027660')->with(self::SHEET, 4, 0, 512.0 - $i * 32.0, 304.0, 0.3);
+                $this->shouldCall('_QuadSpriteDraw_8c027660')->with(self::SHEET, 4, 0, 512.0 - $i * 32.0, 304.0, 0.3);
             }
         }
     }
 
     private function resolve(): int
     {
-        $this->setSize('_FUN_8c027660', 4);
+        $this->setSize('_QuadSpriteDraw_8c027660', 4);
         $this->setSize('__divls', 4);
         $screen = $this->addressOf('_var_loadingScreen_8c1a7624');
         $this->initUint32($screen, self::SHEET);
