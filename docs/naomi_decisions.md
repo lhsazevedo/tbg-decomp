@@ -299,6 +299,65 @@ Each one says what was done and how to undo it.
     `FUN_8c026b54` declaration in `route.h` was dropped: it is
     `RouteRequestLoadingScreen`. Undo: rename.sh back.
 
+55. **SHIM, accepted as an interim step (as the owner accepted Taken 48 for
+    `StopSetup`): `runPhaseTask`'s dead `if (0) { var_laneB_8c228678 = i; }`**
+    in case 2's equal-lane branch, after the `laneFlags_0x70` store, inside
+    `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN`. It stands in for an unknown NAOMI
+    reference to `&var_laneB`: laneA's and laneB's address constants tie
+    (priority 2, profit -5) in SHC's unstable sort, and NAOMI has laneB first.
+    Tracked under Open. Undo: delete the four lines; `grading` then misses by
+    that register swap.
+56. **For review: `gradeIntersection`'s two `junctionLatch_0x50` tests are
+    written `if (x & 0xf000000)` / `if (!(x & 0xf000000))`** (were `!= 0` /
+    `== 0`), in shared code. DC's output is the same either way; NAOMI's code
+    needs the truth-value form, so it is taken as the original spelling (a
+    reconstruction). Undo: back to the comparisons; NAOMI then misses there.
+57. **`grading`'s flags, one per behaviour:** `NAOMI_CHANGE_ARCADE_PENALTIES`
+    (the deltas and the glyph rows that print them), `NAOMI_CHANGE_LATE_DRAIN`
+    (the drain and the late blink), `NAOMI_CHANGE_FIRST_SEGMENT_FREE` and
+    `NAOMI_CHANGE_LOST_POINTS_TALLY` (`adjustPoints`' two changes, split),
+    `NAOMI_CHANGE_BUMP_COOLDOWN`, `NAOMI_CHANGE_NO_BLOCKING_PENALTIES` (both
+    `INSTR_BLOCK_INTERSECTION` sources), `NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS`,
+    and `driveMsgDraw`'s two, `NAOMI_CHANGE_RUN_PASSED_SPRITE` and
+    `NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR`. Undo: merge or rename (one sed each).
+58. **Reused flags in `grading`:** `NAOMI_CHANGE_GAME_VIB_PLAYER` (the
+    vibration patterns), `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` (full throttle on
+    the pedal axis), `NAOMI_CHANGE_SEGMENT_REFUND_SETTING` (the instruction
+    bonus is the same setting), `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN` (the run
+    end and `runPhaseTask` taking its `Task`), `NAOMI_CHANGE_RELINE_BUS` (the
+    off-course reline) and `NAOMI_CHANGE_NO_PAD_VIB_PORT` (the unconditional
+    vibration stop). `023be8.h`'s `FUN_8c0246ea`/`FUN_8c0249ac` are declared
+    under every flag that calls them. Undo: give each its own flag.
+59. **`FADE_NO_CALLBACK` moved from `022464_render.c` to `022464_render.h`**,
+    next to `var_fadeCompleteCallback`: `runPhaseTask` stores and tests it.
+    Undo: move it back and spell `-1` in `grading`.
+60. **For review: `ResultsShowRunEndScreen` has no prototype** (`()`):
+    `runPhaseTask` passes it a 0 that it ignores, and `driveEndFadeTask` calls
+    it without one; NAOMI's code does both. Undo: `(void)` and drop the
+    argument; `runPhaseTask` then misses by the `mov #0,r4`.
+61. **`grading`'s macros:** `PENALTY(dc, arcade)` picks a delta by
+    `NAOMI_CHANGE_ARCADE_PENALTIES`, so each call site keeps one line;
+    `FULL_THROTTLE()` is the pad's R or the pedal axis. Undo: an `#if` at each
+    site.
+62. **Shape choices inside the flags** (each matches; for review):
+    - `runPhaseTask`'s vibration stop is `if (port != -1) { } pdVibMxStop(port);`
+      (cases 4 and 7): NAOMI keeps the compare without a branch, and an
+      if/else with the call in both arms tail-merges and moves `runState`'s
+      load out of the loop's registers;
+    - case 3's out-of-points arm repeats case 2's block, as NAOMI's code
+      repeats its stores; its `runPhase_0x00 = 4` is written twice: the
+      second store is folded away but needed for the register choice.
+    Undo: delete; `runPhaseTask` then misses.
+63. **Names in `grading` (inferred from the code):** `GradeDrawLateBlink_8c042c94`
+    (was `FUN_8c042c94`; `hud` calls it), `resetLateBlink_8c042c86`,
+    `setLateBlink_8c042cf4`, `isLateBlinkOn_8c042cfc`, `clearLateBlink_8c042d02`
+    (a label inside the raw block), `var_lateBlinkOn_8c245028`,
+    `var_lateBlinkTimer_8c24502c`; `GradeRestoreReline_8c044042` (was
+    `FUN_8c044042`; `game` calls it), `saveReline_8c044058`,
+    `onFadeReline_8c044114`, `RelineSave`, `var_relineSave_8c245070`; and the
+    comments on `023be8`'s `FUN_8c0246ea` (a tally of its own) and
+    `FUN_8c0249ac` (the points a late drain takes). Undo: rename.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -369,26 +428,20 @@ Each one says what was done and how to undo it.
     orders), initialisers in the declarations, `while (extraStopCount)`,
     `extraStopCount = extraStopCount - 1`, merged pick `if`s, batch 6's loop
     forms.
-- **`drive_msg` blocked: NAOMI built `drive_msg` and `grading` as one object.**
-  Its `DriveMsgDraw` `bsr`s and tail-calls (`bra`) NAOMI-only functions that sit
-  after `grading`'s first function, `adjustPoints`, so the two DC sources were
-  one translation unit (an `#include`, or merged). The content itself looks
-  flaggable (by `scripts/fdiff`-style alignment, raw `.DATA` left undecoded):
-  - same: `drawMsgGlyphRow`, `armCooldowns`, `GradeRunComplete`,
-    `enterDriveEnd`, `GradeOnFadePracticeEnd`; within a few instructions:
-    `knockBackPlayer`, `handleBump`, `gradeWallHit`, `gradeOffCourseSevere`,
-    `gradeOffCourse`, `gradeSignals`, `gradeLaneUse`, `onFadeStopEnded`,
-    `driveEndFadeTask`;
-  - changed: `DriveMsgDraw` (+10 insns: a blinking message), `adjustPoints`
-    (114 -> 133), `gradeIntersection` (128 of 186 aligned), `gradeFrame` (298 of
-    387), `runPhaseTask` (320 of 397), `GradeInstall` (62 of 110);
-    `onFadeRunFailed` not found (raw?);
-  - NAOMI-only: 8C042C86/C94/CF4/CFC (a blink timer and flag: reset to 60,
-    draw a quad for 15 of 27 frames, set, get), 8C044042, 8C044058, 8C044114.
-  How should one NAOMI object build from two shared sources: a NAOMI-only C
-  file that `#include`s both (naomi/src, or build.py units made of several
-  sources)? Then the port is ordinary flag work.
-
+- **runPhaseTask: revisit the dead laneB store** (Taken 55). NAOMI wants
+  laneB's address constant before laneA's; they tie (priority 2, profit -5)
+  in SHC's unstable quicksort.
+  - The R10.1-patched forcing oracle: exactly one force, `laneB +1 priori`,
+    gives a full match, so NAOMI's source has one more counted reference to
+    `&var_laneB` than ours. Where is unknown.
+  - About 1,200 measured moves are catalogued in
+    `~/code/tweaking/naomi_wip/fleet2` (`README.md`, `ROUND1.md`). No real-code
+    move flips the lanes; every parameter form of `task` scores the baseline;
+    wins don't stack.
+  - A second winning form exists, four dead blocks
+    (`WIN_deadconst7_vib_task.patch`).
+  - SHC 5.1 R04 to R13 give identical output, so the compiler is not the
+    cause.
 - **`title` triaged: rewrite.** NAOMI's `title` is the arcade front end: 99
   functions, about 6430 instructions (DC: 2, about 650), with the export
   warning text, "FreePlay", name entry (`name_entry.bin`/`.pvr`), the course
@@ -425,3 +478,4 @@ Each one says what was done and how to undo it.
 - Batch 11: route built from C, one object with `unused_load` (`NAOMI_CHANGE_ARCADE_COURSES`, `NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE`, `NAOMI_CHANGE_COMMON_DIR`, `NAOMI_CHANGE_ARCADE_MAC_FILES`, `NAOMI_CHANGE_SEGMENT_REFUND_SETTING`, reused six; Taken 43-47); `requestCourseAssets` untested (struct return).
 - Batch 12: stop built from C (`NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT`, `NAOMI_CHANGE_NO_EVENT_STOPS`, `NAOMI_CHANGE_STOP_SETUP_SCHEDULE`, `NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5`, `NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F`, reused `NAOMI_CHANGE_RELINE_BUS`; Taken 48-49, `StopSetup`'s shim).
 - Batch 13: game built from C (`NAOMI_CHANGE_ARCADE_SYSTEM` split into `NAOMI_CHANGE_ARCADE_IO`, `NAOMI_CHANGE_COIN_CREDITS`, `NAOMI_CHANGE_BOOT_RANDOM_SEED`, `NAOMI_CHANGE_TITLE_RESOURCE_SETS`, `NAOMI_CHANGE_TITLE_ROM_TEXTURE` and reused `NAOMI_CHANGE_MOTOR_STATUS`; added `NAOMI_CHANGE_NO_PAUSE`, `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE`, `NAOMI_CHANGE_GRAPHICS_MEMORY`, `NAOMI_CHANGE_INIT_PRINT`, `NAOMI_CHANGE_BOOT_ASSETS`; Taken 50-54).
+- Batch 14: grading built from C, one object with `drive_msg` (`NAOMI_CHANGE_ARCADE_PENALTIES`, `NAOMI_CHANGE_LATE_DRAIN`, `NAOMI_CHANGE_FIRST_SEGMENT_FREE`, `NAOMI_CHANGE_LOST_POINTS_TALLY`, `NAOMI_CHANGE_BUMP_COOLDOWN`, `NAOMI_CHANGE_NO_BLOCKING_PENALTIES`, `NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS`, `NAOMI_CHANGE_RUN_PASSED_SPRITE`, `NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR`, reused six; Taken 55-63, `runPhaseTask`'s shim).

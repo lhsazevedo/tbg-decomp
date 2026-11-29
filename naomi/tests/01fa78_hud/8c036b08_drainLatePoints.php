@@ -31,7 +31,7 @@ return new class extends TestCase {
         $this->call('_drainLatePoints_8c036b08')->with($runState);
 
         $this->shouldCall('_FUN_8c0249ac')->andReturn(7);
-        $this->shouldCall('_FUN_8c042c94');
+        $this->shouldCall('_GradeDrawLateBlink_8c042c94');
         $this->shouldCall('__modls')->with(300, 30)->using(new RiroCallingConvention())->andReturn(0);
         $this->shouldWriteLong($runState + 0x0c, 43);
         $this->shouldCall('_FUN_8c0246ea')->with(-7 & 0xffffffff);
@@ -44,7 +44,7 @@ return new class extends TestCase {
         $this->call('_drainLatePoints_8c036b08')->with($runState);
 
         $this->shouldCall('_FUN_8c0249ac')->andReturn(7);
-        $this->shouldCall('_FUN_8c042c94');
+        $this->shouldCall('_GradeDrawLateBlink_8c042c94');
         $this->shouldCall('__modls')->with(301, 30)->using(new RiroCallingConvention())->andReturn(1);
         $this->shouldWriteLong($runState + 0x0c, 0);
     }

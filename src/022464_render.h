@@ -65,7 +65,8 @@ extern int var_viewLayout_8c22655c; // 0: main view + wing mirror; 1, 2: tall mi
 extern int var_sceneVisible_8c226560; // cleared once a fade-out reaches black
 extern FadeRequest var_fadeRequest_8c226564;
 extern Bool var_isFading_8c226568;
-extern void (*var_fadeCompleteCallback_8c22656c)(void); // -1 when unset
+extern void (*var_fadeCompleteCallback_8c22656c)(void);
+#define FADE_NO_CALLBACK ((void (*)(void))-1)
 extern int var_drawCommandCount_8c226570[RENDER_LAYER_COUNT];
 extern DrawCommand var_drawCommands_8c22657c[RENDER_LAYER_COUNT][128];
 

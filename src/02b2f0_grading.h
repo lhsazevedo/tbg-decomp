@@ -19,9 +19,9 @@ typedef struct {
 } DriveMsgSlot;
 extern DriveMsgSlot var_driveMsgQueue_8c228564[4];
 
-#if NAOMI_CHANGE_HUD_OVERLAY
-/* NAOMI's own; hud's overlay calls it every frame of a late run. */
-void FUN_8c042c94(void);
+#if NAOMI_CHANGE_LATE_DRAIN
+/* Blinks the late banner after a late drain; hud's overlay draws it too. */
+void GradeDrawLateBlink_8c042c94(void);
 #endif
 
 /* Per-run drive state. */
@@ -158,5 +158,11 @@ int GradeRunComplete_8c02c586(void);
 /* Reloads the segment while a stop is owed and points remain, otherwise
  * returns to the lesson list. */
 void GradeOnFadePracticeEnd_8c02c784(void);
+
+#if NAOMI_CHANGE_RELINE_BUS
+/* After a reline re-enters the drive: restores the drive mark, stop phase
+ * and announcement state from before it. */
+void GradeRestoreReline_8c044042(void);
+#endif
 
 #endif // _02B2F0_GRADING_H

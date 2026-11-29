@@ -173,7 +173,7 @@ NAOMI_UNITS = [
     "029acc_scene_objects",
     "02a9fc_message_box",
     "02af78_event",
-    "naomi/0429c0_grading",
+    "02b2f0_grading",
     "02c884_stop",
     "02d06c_stop_draw",
     "02d19c_passenger",

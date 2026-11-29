@@ -45,7 +45,7 @@
           .IMPORT     _SceneObjectsClearAssetRequestTable_8c029acc
           .IMPORT     _SceneObjectsInstall_8c02a6ac
           .IMPORT     _GradeInstall_8c02c46a
-          .IMPORT     _FUN_8c044042
+          .IMPORT     _GradeRestoreReline_8c044042
           .IMPORT     _PassengerStopSceneInit_8c02d968
           .IMPORT     _FUN_8c048f4c
           .IMPORT     _FUN_8c049bf0
@@ -947,7 +947,7 @@ LP_8c025440:
 LP_8c025444:
           .DATA.L     _var_relineMode_8c1d8d1c
 LP_8c025448:
-          .DATA.L     _FUN_8c044042
+          .DATA.L     _GradeRestoreReline_8c044042
 LP_8c02544c:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c025450:

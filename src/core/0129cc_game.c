@@ -575,7 +575,7 @@ void GameEnterDrive_8c01306e(void)
     RenderStartRunFade_8c0228a2();
 #if NAOMI_CHANGE_RELINE_BUS
     if (var_relineMode_8c1d8d1c != 0) {
-        FUN_8c044042();
+        GradeRestoreReline_8c044042();
     }
 #endif
 #if NAOMI_CHANGE_HUD_OVERLAY

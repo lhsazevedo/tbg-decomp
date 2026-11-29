@@ -75,7 +75,15 @@ void FUN_8c024976(void);
 #if NAOMI_CHANGE_HUD_OVERLAY
 /* NAOMI's own cabinet lamps: mode 0 turns `bits` on, 1 keeps only `bits`. */
 void FUN_8c024560(int bits, int mode);
+#endif
+
+#if NAOMI_CHANGE_HUD_OVERLAY || NAOMI_CHANGE_LOST_POINTS_TALLY || NAOMI_CHANGE_LATE_DRAIN || NAOMI_CHANGE_RELINE_BUS
+/* Subtracts delta from a tally of its own (var_8c253600). */
 void FUN_8c0246ea(int delta);
+#endif
+
+#if NAOMI_CHANGE_HUD_OVERLAY || NAOMI_CHANGE_LATE_DRAIN
+/* The points a late drain takes. */
 Sint16 FUN_8c0249ac(void);
 #endif
 

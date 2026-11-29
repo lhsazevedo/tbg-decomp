@@ -488,4 +488,58 @@
 #define NAOMI_CHANGE_TITLE_ROM_TEXTURE NAOMI_DEFAULT
 #endif
 
+/* grading: NAOMI's penalty points (most between -10 and -30; DC up to
+   -200), each banner printing its number. */
+#ifndef NAOMI_CHANGE_ARCADE_PENALTIES
+#define NAOMI_CHANGE_ARCADE_PENALTIES NAOMI_DEFAULT
+#endif
+
+/* grading: running late drains 023be8's FUN_8c0249ac() points every 30
+   frames (DC 1, and only with a drive mark up) and blinks msgSet 0x1d's
+   banner until the bus is back on time. */
+#ifndef NAOMI_CHANGE_LATE_DRAIN
+#define NAOMI_CHANGE_LATE_DRAIN NAOMI_DEFAULT
+#endif
+
+/* adjustPoints leaves the points alone on a day course's first segment
+   (the guided one). */
+#ifndef NAOMI_CHANGE_FIRST_SEGMENT_FREE
+#define NAOMI_CHANGE_FIRST_SEGMENT_FREE NAOMI_DEFAULT
+#endif
+
+/* adjustPoints also hands each penalty to 023be8's FUN_8c0246ea tally. */
+#ifndef NAOMI_CHANGE_LOST_POINTS_TALLY
+#define NAOMI_CHANGE_LOST_POINTS_TALLY NAOMI_DEFAULT
+#endif
+
+/* handleBump: a pedestrian near miss counts only once the collision
+   cooldown has run out, and arms the cooldowns (DC: every frame, and it
+   blocks collision penalties for good). */
+#ifndef NAOMI_CHANGE_BUMP_COOLDOWN
+#define NAOMI_CHANGE_BUMP_COOLDOWN NAOMI_DEFAULT
+#endif
+
+/* grading: no INSTR_BLOCK_INTERSECTION penalties, neither for stopping in a
+   junction nor for idling 60s before moving off. */
+#ifndef NAOMI_CHANGE_NO_BLOCKING_PENALTIES
+#define NAOMI_CHANGE_NO_BLOCKING_PENALTIES NAOMI_DEFAULT
+#endif
+
+/* gradeFrame docks a missed announcement in every play mode (DC: not in a
+   practice drill without rule bit 0). */
+#ifndef NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS
+#define NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS NAOMI_DEFAULT
+#endif
+
+/* driveMsgDraw: a passed run shows the common sprite 2 at (160, 160) (DC:
+   the mark sheet's 0x78 at the origin). */
+#ifndef NAOMI_CHANGE_RUN_PASSED_SPRITE
+#define NAOMI_CHANGE_RUN_PASSED_SPRITE NAOMI_DEFAULT
+#endif
+
+/* driveMsgDraw's banners use quad texture attribute 0x0a8f (DC 0x0a8d). */
+#ifndef NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR
+#define NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

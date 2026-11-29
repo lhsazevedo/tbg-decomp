@@ -6,7 +6,7 @@
           .IMPORT     _FUN_8c024c7e
           .IMPORT     _GameEnterDrive_8c01306e
           .IMPORT     _RenderQueueDrawAlt_8c038ff0
-          .IMPORT     _FUN_8c042c94
+          .IMPORT     _GradeDrawLateBlink_8c042c94
           .IMPORT     _njSetBackColor
           .IMPORT     _RenderQueueDraw_8c0223ea
           .IMPORT     _RenderStartFadeOut_8c022b60
@@ -2042,7 +2042,7 @@ LP_8c036be2:
 LP_8c036be4:
           .DATA.L     _FUN_8c0249ac
 LP_8c036be8:
-          .DATA.L     _FUN_8c042c94
+          .DATA.L     _GradeDrawLateBlink_8c042c94
 LP_8c036bec:
           .DATA.L     __modls
 LP_8c036bf0:

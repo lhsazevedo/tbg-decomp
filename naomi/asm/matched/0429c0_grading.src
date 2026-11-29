@@ -52,7 +52,6 @@
           .IMPORT     _var_penaltyCount_8c1bb8f4
           .IMPORT     _var_markTexlist_8c1bc418
           .IMPORT     _var_relineMode_8c1d8d1c
-          .IMPORT     _var_8c1d90e0
           .IMPORT     _var_practiceLesson_8c22640c
           .IMPORT     _var_practiceRules_8c226410
           .IMPORT     _var_hudState_8c22643c
@@ -78,102 +77,95 @@
           .IMPORT     _var_shouldShowFreeRunIntro_8c1bb8c0
           .IMPORT     _var_tasks_8c1ba5e8
           .IMPORT     _var_tasks_8c1bac28
-          .EXPORT     _FUN_8c0429c0
-          .EXPORT     _FUN_8c042a58
-          .EXPORT     _FUN_8c042b40
-          .EXPORT     _FUN_8c042c86
-          .EXPORT     _FUN_8c042c94
-          .EXPORT     _FUN_8c042cf4
-          .EXPORT     _FUN_8c042cfc
-          .EXPORT     _FUN_8c042d4c
-          .EXPORT     _FUN_8c042da4
-          .EXPORT     _FUN_8c042ea8
-          .EXPORT     _FUN_8c042fca
-          .EXPORT     _FUN_8c043044
-          .EXPORT     _FUN_8c043092
-          .EXPORT     _FUN_8c0430e8
-          .EXPORT     _FUN_8c043180
-          .EXPORT     _FUN_8c043358
-          .EXPORT     _FUN_8c0434ee
-          .EXPORT     _FUN_8c04386c
+          .EXPORT     _GradeDrawLateBlink_8c042c94
           .EXPORT     _GradeInstall_8c02c46a
           .EXPORT     _GradeRunComplete_8c02c586
-          .EXPORT     _FUN_8c043e88
-          .EXPORT     _FUN_8c043f00
-          .EXPORT     _FUN_8c043f94
           .EXPORT     _GradeOnFadePracticeEnd_8c02c784
-          .EXPORT     _FUN_8c044042
-          .EXPORT     _FUN_8c044058
-          .EXPORT     _FUN_8c044114
-          .EXPORT     _init_8c069f80
-          .EXPORT     _init_8c069fa8
-          .EXPORT     _init_8c069fd0
-          .EXPORT     _init_8c069ff8
-          .EXPORT     _init_8c06a018
-          .EXPORT     _init_8c06a038
-          .EXPORT     _init_8c06a058
-          .EXPORT     _init_8c06a07c
-          .EXPORT     _init_8c06a0a0
-          .EXPORT     _init_8c06a0c4
-          .EXPORT     _init_8c06a0ec
-          .EXPORT     _init_8c06a114
-          .EXPORT     _init_8c06a13c
-          .EXPORT     _init_8c06a164
-          .EXPORT     _init_8c06a18c
-          .EXPORT     _init_8c06a1b4
-          .EXPORT     _init_8c06a1d8
-          .EXPORT     _init_8c06a1f8
-          .EXPORT     _init_8c06a220
-          .EXPORT     _init_8c06a248
-          .EXPORT     _init_8c06a268
-          .EXPORT     _init_8c06a290
-          .EXPORT     _init_8c06a2b4
-          .EXPORT     _init_8c06a2cc
-          .EXPORT     _init_8c06a2e8
-          .EXPORT     _init_8c06a30c
-          .EXPORT     _init_8c06a330
-          .EXPORT     _init_8c06a354
-          .EXPORT     _init_8c06a374
-          .EXPORT     _init_8c06a394
-          .EXPORT     _init_8c06a3a8
-          .EXPORT     _init_8c06a3bc
-          .EXPORT     _init_8c06a3e0
-          .EXPORT     _init_8c06a40c
-          .EXPORT     _init_8c06a438
-          .EXPORT     _init_8c06a4ac
-          .EXPORT     _var_8c244f28
-          .EXPORT     _var_8c244f8c
-          .EXPORT     _var_8c244f94
-          .EXPORT     _var_8c244f9c
-          .EXPORT     _var_8c244fa0
-          .EXPORT     _var_8c244fa8
-          .EXPORT     _var_8c244fc0
-          .EXPORT     _var_8c244fe0
-          .EXPORT     _var_8c244ff8
-          .EXPORT     _var_8c245010
-          .EXPORT     _var_8c245028
-          .EXPORT     _var_8c24502c
-          .EXPORT     _var_8c245030
-          .EXPORT     _var_8c245034
-          .EXPORT     _var_8c245038
-          .EXPORT     _var_8c24503c
-          .EXPORT     _var_8c245040
-          .EXPORT     _var_8c245044
-          .EXPORT     _var_8c245048
-          .EXPORT     _var_8c24504c
-          .EXPORT     _var_8c245050
-          .EXPORT     _var_8c245054
-          .EXPORT     _var_8c245058
-          .EXPORT     _var_8c24505c
-          .EXPORT     _var_8c245060
-          .EXPORT     _var_8c245064
-          .EXPORT     _var_8c245068
-          .EXPORT     _var_8c24506c
-          .EXPORT     _var_8c245070
+          .EXPORT     _GradeRestoreReline_8c044042
+          .EXPORT     _var_driveMsgQueue_8c228564
           .EXPORT     _var_runState_8c2285c4
           .EXPORT     _var_wallHitBits_8c228660
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _drawMsgGlyphRow_8c02b2f0
+          .EXPORT     _driveMsgDraw_8c02b388
+          .EXPORT     _adjustPoints_8c02b464
+          .EXPORT     _resetLateBlink_8c042c86
+          .EXPORT     _setLateBlink_8c042cf4
+          .EXPORT     _isLateBlinkOn_8c042cfc
+          .EXPORT     _armCooldowns_8c02b578
+          .EXPORT     _knockBackPlayer_8c02b5d0
+          .EXPORT     _handleBump_8c02b6d4
+          .EXPORT     _gradeWallHit_8c02b7ea
+          .EXPORT     _gradeOffCourseSevere_8c02b864
+          .EXPORT     _gradeOffCourse_8c02b886
+          .EXPORT     _gradeSignals_8c02b8b8
+          .EXPORT     _gradeLaneUse_8c02b986
+          .EXPORT     _gradeIntersection_8c02bb1c
+          .EXPORT     _gradeFrame_8c02bcd8
+          .EXPORT     _runPhaseTask_8c02c072
+          .EXPORT     _onFadeStopEnded_8c02c624
+          .EXPORT     _driveEndFadeTask_8c02c69a
+          .EXPORT     _enterDriveEnd_8c02c738
+          .EXPORT     _saveReline_8c044058
+          .EXPORT     _onFadeReline_8c044114
+          .EXPORT     _init_8c04bef0
+          .EXPORT     _init_8c04bf0c
+          .EXPORT     _init_8c04bf34
+          .EXPORT     _init_8c04bf5c
+          .EXPORT     _init_8c04bf7c
+          .EXPORT     _init_8c04bf9c
+          .EXPORT     _init_8c04bfb0
+          .EXPORT     _init_8c04bfd4
+          .EXPORT     _init_8c04bff8
+          .EXPORT     _init_8c04c010
+          .EXPORT     _init_8c04c038
+          .EXPORT     _init_8c04c060
+          .EXPORT     _init_8c04c088
+          .EXPORT     _init_8c04c0b0
+          .EXPORT     _init_8c04c0d8
+          .EXPORT     _init_8c04c100
+          .EXPORT     _init_8c04c120
+          .EXPORT     _init_8c04c140
+          .EXPORT     _init_8c04c164
+          .EXPORT     _init_8c04c18c
+          .EXPORT     _init_8c04c1ac
+          .EXPORT     _init_8c04c1d4
+          .EXPORT     _init_8c04c1f8
+          .EXPORT     _init_8c04c210
+          .EXPORT     _init_8c04c228
+          .EXPORT     _init_8c04c248
+          .EXPORT     _init_8c04c268
+          .EXPORT     _init_8c04c28c
+          .EXPORT     _init_8c04c2a8
+          .EXPORT     _init_8c04c2c8
+          .EXPORT     _init_8c04c2dc
+          .EXPORT     _init_8c04c2f0
+          .EXPORT     _init_8c04c308
+          .EXPORT     _init_8c04c330
+          .EXPORT     _init_penaltyMsgGlyphs_8c04c35c
+          .EXPORT     _var_lateBlinkOn_8c245028
+          .EXPORT     _var_lateBlinkTimer_8c24502c
+          .EXPORT     _var_hitCandidate_8c228664
+          .EXPORT     _var_hitVehicle_8c228668
+          .EXPORT     _var_frameSpeed_8c22866c
+          .EXPORT     _var_bumpSpeed_8c228670
+          .EXPORT     _var_laneA_8c228674
+          .EXPORT     _var_laneB_8c228678
+          .EXPORT     _var_laneC_8c22867c
+          .EXPORT     _var_offCourseBits_8c228680
+          .EXPORT     _var_prevLane_8c228684
+          .EXPORT     _var_prevLaneFlags_8c228688
+          .EXPORT     _var_headingVsRoad_8c22868c
+          .EXPORT     _var_cooldownCollision_8c228690
+          .EXPORT     _var_cooldownOffCourse_8c228694
+          .EXPORT     _var_cooldownSignal_8c228698
+          .EXPORT     _var_cooldownLane_8c22869c
+          .EXPORT     _var_cooldownIntersection_8c2286a0
+          .EXPORT     _var_relineSave_8c245070
+          .EXPORT     _clearLateBlink_8c042d02
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c0429c0:
+_drawMsgGlyphRow_8c02b2f0:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -252,7 +244,7 @@ LAB_8c042a40:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c042a58:
+_driveMsgDraw_8c02b388:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -298,7 +290,7 @@ LAB_8c042a94:
           MOV         #8,R0
           MOV.L       @(12,R14),R5
           FMOV        FR15,FR5
-          BSR         _FUN_8c0429c0
+          BSR         _drawMsgGlyphRow_8c02b2f0
           FMOV        @(R0,R14),FR4
 LAB_8c042ab4:
           ADD         #1,R13
@@ -325,7 +317,7 @@ LP_8c042ad8:
 LP_8c042adc:
           .DATA.L     H'43800000
 LP_8c042ae0:
-          .DATA.L     _var_8c244f8c
+          .DATA.L     _var_runState_8c2285c4+H'4
 LP_8c042ae4:
           .DATA.L     _var_markTexlist_8c1bc418
 LP_8c042ae8:
@@ -335,7 +327,7 @@ LP_8c042aec:
 LP_8c042af0:
           .DATA.L     _njSetQuadTextureG
 LP_8c042af4:
-          .DATA.L     _var_8c244f28
+          .DATA.L     _var_driveMsgQueue_8c228564
 LP_8c042af8:
           .DATA.L     H'43400000
 LP_8c042afc:
@@ -352,7 +344,7 @@ LAB_8c042b00:
           JSR         @R3
           FMOV        FR15,FR4
 LAB_8c042b14:
-          BSR         _FUN_8c042cfc
+          BSR         _isLateBlinkOn_8c042cfc
           NOP
           TST         R0,R0
           BT          LAB_8c042b2e
@@ -363,7 +355,7 @@ LAB_8c042b14:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c042c94
+          BRA         _GradeDrawLateBlink_8c042c94
           MOV.L       @R15+,R14
 LAB_8c042b2e:
           ADD         #32,R15
@@ -375,7 +367,7 @@ LAB_8c042b2e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c042b40:
+_adjustPoints_8c02b464:
           MOV.L       R14,@-R15
           MOV         R5,R14
           MOV.L       R13,@-R15
@@ -473,7 +465,7 @@ LP_8c042be8:
 LP_8c042bec:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c042bf0:
-          .DATA.L     _var_8c244f28
+          .DATA.L     _var_driveMsgQueue_8c228564
 LP_8c042bf4:
           .DATA.L     _var_penaltyCount_8c1bb8f4
 LP_8c042bf8:
@@ -551,7 +543,7 @@ LAB_8c042c78:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c042c86:
+_resetLateBlink_8c042c86:
           MOV.L       LP_8c042d1c,R1
           MOV         #0,R3
           MOV.L       LP_8c042d20,R0
@@ -559,7 +551,7 @@ _FUN_8c042c86:
           MOV.L       R3,@R1
           RTS
           MOV.L       R2,@R0
-_FUN_8c042c94:
+_GradeDrawLateBlink_8c042c94:
           MOV.L       LP_8c042d20,R4
           STS.L       PR,@-R15
           MOV.L       @R4,R3
@@ -591,7 +583,7 @@ _FUN_8c042c94:
           MOVA        LP_8c042d40,R0
           MOV.L       @R4,R4
           MOV.L       @R4+,R5
-          BSR         _FUN_8c0429c0
+          BSR         _drawMsgGlyphRow_8c02b2f0
           FMOV        @R0,FR4
           MOV.L       LP_8c042d44,R2
           JMP         @R2
@@ -610,16 +602,16 @@ LAB_8c042cee:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c042cf4:
+_setLateBlink_8c042cf4:
           MOV.L       LP_8c042d1c,R1
           MOV         #1,R3
           RTS
           MOV.L       R3,@R1
-_FUN_8c042cfc:
+_isLateBlinkOn_8c042cfc:
           MOV.L       LP_8c042d1c,R2
           RTS
           MOV.L       @R2,R0
-LAB_8c042d02:
+_clearLateBlink_8c042d02:
           .DATA.W     H'D106
           .DATA.L     H'000BE300
           .DATA.W     H'2132
@@ -633,11 +625,11 @@ LP_8c042d10:
 LP_8c042d14:
           .DATA.L     __quick_evn_mvn
 LP_8c042d18:
-          .DATA.L     _init_8c06a438
+          .DATA.L     _init_penaltyMsgGlyphs_8c04c35c
 LP_8c042d1c:
-          .DATA.L     _var_8c245028
+          .DATA.L     _var_lateBlinkOn_8c245028
 LP_8c042d20:
-          .DATA.L     _var_8c24502c
+          .DATA.L     _var_lateBlinkTimer_8c24502c
 LP_8c042d24:
           .DATA.L     H'41700000
 LP_8c042d28:
@@ -649,7 +641,7 @@ LP_8c042d30:
 LP_8c042d34:
           .DATA.L     _njSetQuadTextureG
 LP_8c042d38:
-          .DATA.L     _init_8c06a4ac
+          .DATA.L     _init_penaltyMsgGlyphs_8c04c35c+H'74
 LP_8c042d3c:
           .DATA.L     H'43C80000
 LP_8c042d40:
@@ -658,7 +650,7 @@ LP_8c042d44:
           .DATA.L     _njQuadTextureEnd
 LP_8c042d48:
           .DATA.L     H'41D80000
-_FUN_8c042d4c:
+_armCooldowns_8c02b578:
           MOV.L       LP_8c042e34,R1
           MOV         #1,R5
           MOV.L       LP_8c042e2c,R3
@@ -710,7 +702,7 @@ LAB_8c042d9c:
 LAB_8c042da0:
           RTS
           NOP
-_FUN_8c042da4:
+_knockBackPlayer_8c02b5d0:
           MOV.L       R14,@-R15
           FMOV        FR15,@-R15
           FMOV        FR14,@-R15
@@ -780,17 +772,17 @@ LP_8c042e20:
           .DATA.W     H'027C
           .DATA.W     H'0000
 LP_8c042e24:
-          .DATA.L     _var_8c24505c
+          .DATA.L     _var_cooldownCollision_8c228690
 LP_8c042e28:
-          .DATA.L     _var_8c245060
+          .DATA.L     _var_cooldownOffCourse_8c228694
 LP_8c042e2c:
-          .DATA.L     _var_8c245064
+          .DATA.L     _var_cooldownSignal_8c228698
 LP_8c042e30:
-          .DATA.L     _var_8c245068
+          .DATA.L     _var_cooldownLane_8c22869c
 LP_8c042e34:
-          .DATA.L     _var_8c24506c
+          .DATA.L     _var_cooldownIntersection_8c2286a0
 LP_8c042e38:
-          .DATA.L     _var_8c244fc0
+          .DATA.L     _var_runState_8c2285c4+H'38
 LP_8c042e3c:
           .DATA.L     _BusDriveEnterKnockback_8c023bce
 LP_8c042e40:
@@ -798,9 +790,9 @@ LP_8c042e40:
 LP_8c042e44:
           .DATA.L     H'3E99999A
 LP_8c042e48:
-          .DATA.L     _var_8c24503c
+          .DATA.L     _var_bumpSpeed_8c228670
 LP_8c042e4c:
-          .DATA.L     _var_8c245034
+          .DATA.L     _var_hitVehicle_8c228668
 LP_8c042e50:
           .DATA.L     H'3E0E38E4
 LP_8c042e54:
@@ -808,7 +800,7 @@ LP_8c042e54:
 LP_8c042e58:
           .DATA.L     _FUN_8c0242f4
 LP_8c042e5c:
-          .DATA.L     _var_8c245038
+          .DATA.L     _var_frameSpeed_8c22866c
 LAB_8c042e60:
           MOV         #5,R4
 LAB_8c042e62:
@@ -832,20 +824,20 @@ LAB_8c042e7c:
           MOV         #2,R4
           MOV         #-25,R5
 LAB_8c042e84:
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           NOP
           BRA         LAB_8c042e92
           NOP
 LAB_8c042e8c:
           MOV         #-30,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #0,R4
 LAB_8c042e92:
           LDS.L       @R15+,PR
           MOV         #1,R4
           FMOV        @R15+,FR14
           FMOV        @R15+,FR15
-          BRA         _FUN_8c042d4c
+          BRA         _armCooldowns_8c02b578
           MOV.L       @R15+,R14
 LAB_8c042e9e:
           LDS.L       @R15+,PR
@@ -853,7 +845,7 @@ LAB_8c042e9e:
           FMOV        @R15+,FR15
           RTS
           MOV.L       @R15+,R14
-_FUN_8c042ea8:
+_handleBump_8c02b6d4:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -870,7 +862,7 @@ _FUN_8c042ea8:
           TST         R0,R0
           BT          LAB_8c042ee8
           MOV         #-30,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #31,R4
           LDS.L       @R15+,PR
           MOV         #1,R4
@@ -878,12 +870,12 @@ _FUN_8c042ea8:
           FMOV        @R15+,FR15
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c042d4c
+          BRA         _armCooldowns_8c02b578
           MOV.L       @R15+,R14
 LP_8c042edc:
-          .DATA.L     _var_8c24505c
+          .DATA.L     _var_cooldownCollision_8c228690
 LP_8c042ee0:
-          .DATA.L     _var_8c245038
+          .DATA.L     _var_frameSpeed_8c22866c
 LP_8c042ee4:
           .DATA.L     _CollisionQueueTest_8c02e4ac
 LAB_8c042ee8:
@@ -993,7 +985,7 @@ LAB_8c042fae:
           FMOV        @R15+,FR15
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c042da4
+          BRA         _knockBackPlayer_8c02b5d0
           MOV.L       @R15+,R14
 LAB_8c042fbc:
           LDS.L       @R15+,PR
@@ -1003,7 +995,7 @@ LAB_8c042fbc:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c042fca:
+_gradeWallHit_8c02b7ea:
           MOV.L       LP_8c04302c,R3
           STS.L       PR,@-R15
           MOV.L       @R3,R0
@@ -1022,7 +1014,7 @@ _FUN_8c042fca:
           NOP
 LAB_8c042fea:
           MOV         #-20,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #3,R4
           BRA         LAB_8c043038
           NOP
@@ -1043,7 +1035,7 @@ LP_8c043002:
 LP_8c043004:
           .DATA.L     _var_playerBus_8c1bbd9c
 LP_8c043008:
-          .DATA.L     _var_8c245030
+          .DATA.L     _var_hitCandidate_8c228664
 LP_8c04300c:
           .DATA.L     _BusCollisionFindHit_8c02e2dc
 LP_8c043010:
@@ -1051,13 +1043,13 @@ LP_8c043010:
 LP_8c043014:
           .DATA.L     _sdMidiPlay
 LP_8c043018:
-          .DATA.L     _var_8c245034
+          .DATA.L     _var_hitVehicle_8c228668
 LP_8c04301c:
-          .DATA.L     _var_8c24503c
+          .DATA.L     _var_bumpSpeed_8c228670
 LP_8c043020:
           .DATA.L     _njSqrt
 LP_8c043024:
-          .DATA.L     _var_8c245038
+          .DATA.L     _var_frameSpeed_8c22866c
 LP_8c043028:
           .DATA.L     H'3E99999A
 LP_8c04302c:
@@ -1066,17 +1058,17 @@ LAB_8c043030:
           MOV         #5,R4
           MOV         #-30,R5
 LAB_8c043034:
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           NOP
 LAB_8c043038:
           MOV         #1,R4
-          BRA         _FUN_8c042d4c
+          BRA         _armCooldowns_8c02b578
           LDS.L       @R15+,PR
 LAB_8c04303e:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c043044:
+_gradeOffCourseSevere_8c02b864:
           MOV.L       LP_8c0430cc,R1
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -1085,9 +1077,9 @@ _FUN_8c043044:
           CMP/EQ      R3,R2
           BF          LAB_8c04308c
           MOV         #-30,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #8,R4
-          BSR         _FUN_8c042d4c
+          BSR         _armCooldowns_8c02b578
           MOV         #2,R4
           MOV.L       LP_8c0430d4,R3
           MOV         #6,R2
@@ -1097,7 +1089,7 @@ _FUN_8c043044:
           CMP/EQ      #99,R0
           BF          LAB_8c04308c
           MOV         #-30,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #8,R4
           MOV.L       LP_8c0430d8,R3
           JSR         @R3
@@ -1109,7 +1101,7 @@ _FUN_8c043044:
           MOV         #0,R1
           MOV.L       R1,@(12,R14)
 LAB_8c043082:
-          BSR         _FUN_8c042d4c
+          BSR         _armCooldowns_8c02b578
           NOP
           MOV.L       LP_8c0430dc,R3
           MOV.W       LP_8c0430c4,R2
@@ -1118,7 +1110,7 @@ LAB_8c04308c:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c043092:
+_gradeOffCourse_8c02b886:
           MOV.L       LP_8c0430cc,R1
           STS.L       PR,@-R15
           MOV.L       @R1,R4
@@ -1138,10 +1130,10 @@ LAB_8c0430b0:
           MOV         #6,R4
           MOV         #-10,R5
 LAB_8c0430b4:
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           NOP
           MOV         #2,R4
-          BRA         _FUN_8c042d4c
+          BRA         _armCooldowns_8c02b578
           LDS.L       @R15+,PR
 LAB_8c0430be:
           LDS.L       @R15+,PR
@@ -1153,7 +1145,7 @@ LP_8c0430c4:
 LP_8c0430c8:
           .DATA.L     H'00030000
 LP_8c0430cc:
-          .DATA.L     _var_8c24504c
+          .DATA.L     _var_offCourseBits_8c228680
 LP_8c0430d0:
           .DATA.L     _var_runState_8c2285c4
 LP_8c0430d4:
@@ -1161,12 +1153,12 @@ LP_8c0430d4:
 LP_8c0430d8:
           .DATA.L     _FUN_8c0246ea
 LP_8c0430dc:
-          .DATA.L     _var_8c24505c
+          .DATA.L     _var_cooldownCollision_8c228690
 LP_8c0430e0:
-          .DATA.L     _var_8c245058
+          .DATA.L     _var_headingVsRoad_8c22868c
 LP_8c0430e4:
           .DATA.L     H'00020000
-_FUN_8c0430e8:
+_gradeSignals_8c02b8b8:
           MOV.L       LP_8c0431c4,R2
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -1183,9 +1175,9 @@ _FUN_8c0430e8:
           CMP/EQ      #2,R0
           BF          LAB_8c043110
           MOV         #-30,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #22,R4
-          BSR         _FUN_8c042d4c
+          BSR         _armCooldowns_8c02b578
           MOV         #3,R4
 LAB_8c043110:
           MOV.W       LP_8c0431be,R0
@@ -1214,7 +1206,7 @@ LAB_8c043110:
           TST         R0,R0
           BF          LAB_8c043178
           MOV         #-10,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #17,R4
           MOV         #1,R3
           BRA         LAB_8c043178
@@ -1234,10 +1226,10 @@ LAB_8c04314e:
           TST         R0,R0
           BF          LAB_8c04316e
           MOV         #-30,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #16,R4
 LAB_8c04316e:
-          BSR         _FUN_8c042d4c
+          BSR         _armCooldowns_8c02b578
           MOV         #3,R4
 LAB_8c043172:
           MOV         #0,R4
@@ -1248,7 +1240,7 @@ LAB_8c043178:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c043180:
+_gradeLaneUse_8c02b986:
           MOV.L       LP_8c0431cc,R2
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -1272,12 +1264,12 @@ LAB_8c0431a6:
           MOV         #12,R4
           MOV         #-20,R5
 LAB_8c0431aa:
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           NOP
           MOV.L       @(44,R14),R2
           ADD         #1,R2
           MOV.L       R2,@(44,R14)
-          BSR         _FUN_8c042d4c
+          BSR         _armCooldowns_8c02b578
           MOV         #4,R4
           BRA         LAB_8c0431ea
           NOP
@@ -1291,17 +1283,17 @@ LP_8c0431c0:
 LP_8c0431c4:
           .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c0431c8:
-          .DATA.L     _var_8c24504c
+          .DATA.L     _var_offCourseBits_8c228680
 LP_8c0431cc:
-          .DATA.L     _var_8c245058
+          .DATA.L     _var_headingVsRoad_8c22868c
 LP_8c0431d0:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c0431d4:
           .DATA.L     _var_runState_8c2285c4
 LP_8c0431d8:
-          .DATA.L     _var_8c245038
+          .DATA.L     _var_frameSpeed_8c22866c
 LP_8c0431dc:
-          .DATA.L     _var_8c244fc0
+          .DATA.L     _var_runState_8c2285c4+H'38
 LP_8c0431e0:
           .DATA.L     _SignalGetFrame_8c028900
 LP_8c0431e4:
@@ -1335,12 +1327,12 @@ LAB_8c0431ea:
           TST         R3,R1
           BT          LAB_8c04322c
           MOV         #-10,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #18,R4
           LDS.L       @R15+,PR
           MOV         #4,R4
           MOV.L       @R15+,R13
-          BRA         _FUN_8c042d4c
+          BRA         _armCooldowns_8c02b578
           MOV.L       @R15+,R14
 LAB_8c04322c:
           MOV.L       LP_8c0432b4,R3
@@ -1414,7 +1406,7 @@ LP_8c0432a0:
 LP_8c0432a2:
           .DATA.W     H'0368
 LP_8c0432a4:
-          .DATA.L     _var_8c245050
+          .DATA.L     _var_prevLane_8c228684
 LP_8c0432a8:
           .DATA.L     H'00040000
 LP_8c0432ac:
@@ -1428,11 +1420,11 @@ LP_8c0432b8:
 LP_8c0432bc:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c0432c0:
-          .DATA.L     _var_8c245040
+          .DATA.L     _var_laneA_8c228674
 LP_8c0432c4:
-          .DATA.L     _var_8c245044
+          .DATA.L     _var_laneB_8c228678
 LP_8c0432c8:
-          .DATA.L     _var_8c245048
+          .DATA.L     _var_laneC_8c22867c
 LP_8c0432cc:
           .DATA.L     H'F0000000
 LP_8c0432d0:
@@ -1488,7 +1480,7 @@ LAB_8c043324:
           MOV         #14,R4
           MOV         #-10,R5
 LAB_8c043328:
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           NOP
           MOV         #72,R0
           MOV.L       @(R0,R14),R2
@@ -1515,7 +1507,7 @@ LAB_8c043350:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c043358:
+_gradeIntersection_8c02bb1c:
           MOV.L       R14,@-R15
           MOV         #-20,R1
           MOV.L       R13,@-R15
@@ -1562,7 +1554,7 @@ _FUN_8c043358:
           FCMP/GT     FR1,FR4
           BF          LAB_8c0433f0
           MOV         #-10,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #9,R4
           BRA         LAB_8c0433fe
           NOP
@@ -1580,7 +1572,7 @@ LP_8c0433c8:
 LP_8c0433cc:
           .DATA.L     _var_busState_8c1bb9d0+H'25C
 LP_8c0433d0:
-          .DATA.L     _var_8c245038
+          .DATA.L     _var_frameSpeed_8c22866c
 LP_8c0433d4:
           .DATA.L     _var_busState_8c1bb9d0
 LP_8c0433d8:
@@ -1597,7 +1589,7 @@ LP_8c0433ec:
           .DATA.L     H'3E3DA12F
 LAB_8c0433f0:
           MOV         #-30,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #10,R4
           BRA         LAB_8c0433fe
           NOP
@@ -1652,7 +1644,7 @@ LAB_8c04343e:
           BT          LAB_8c04345c
 LAB_8c043456:
           MOV         #-10,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #15,R4
 LAB_8c04345c:
           MOV.W       LP_8c0434ac,R0
@@ -1706,15 +1698,15 @@ LP_8c0434ae:
 LP_8c0434b0:
           .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c0434b4:
-          .DATA.L     _var_8c245050
+          .DATA.L     _var_prevLane_8c228684
 LP_8c0434b8:
           .DATA.L     _var_playerBus_8c1bbd9c
 LP_8c0434bc:
           .DATA.L     H'0F000000
 LP_8c0434c0:
-          .DATA.L     _var_8c245054
+          .DATA.L     _var_prevLaneFlags_8c228688
 LP_8c0434c4:
-          .DATA.L     _var_8c244ff8
+          .DATA.L     _var_runState_8c2285c4+H'70
 LP_8c0434c8:
           .DATA.L     H'C0000000
 LP_8c0434cc:
@@ -1727,7 +1719,7 @@ LAB_8c0434d4:
           BT          LAB_8c0434e0
 LAB_8c0434da:
           MOV         #-10,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #15,R4
 LAB_8c0434e0:
           MOV         #80,R0
@@ -1738,7 +1730,7 @@ LAB_8c0434e6:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0434ee:
+_gradeFrame_8c02bcd8:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1841,7 +1833,7 @@ LAB_8c043592:
           MOV.L       R1,@(R0,R14)
 LAB_8c0435a8:
           MOV         #-30,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #20,R4
           BRA         LAB_8c0435e0
           NOP
@@ -1857,7 +1849,7 @@ LP_8c0435bc:
 LP_8c0435c0:
           .DATA.L     _FUN_8c0249ac
 LP_8c0435c4:
-          .DATA.L     _var_8c245050
+          .DATA.L     _var_prevLane_8c228684
 LP_8c0435c8:
           .DATA.L     _var_playerBus_8c1bbd9c
 LP_8c0435cc:
@@ -1867,7 +1859,7 @@ LP_8c0435d0:
 LP_8c0435d4:
           .DATA.L     H'10000000
 LP_8c0435d8:
-          .DATA.L     _var_8c245038
+          .DATA.L     _var_frameSpeed_8c22866c
 LAB_8c0435dc:
           CMP/EQ      R5,R4
           BT          LAB_8c0435e4
@@ -1902,7 +1894,7 @@ LAB_8c043606:
           MOV         #120,R2
           MOV         #-50,R5
           MOV.L       R2,@(R0,R14)
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #21,R4
           BRA         LAB_8c043624
           NOP
@@ -1954,7 +1946,7 @@ LAB_8c043656:
           MOV.W       LP_8c04367e,R0
           MOV         #-10,R5
           MOV.L       R13,@(R0,R14)
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #23,R4
           BRA         LAB_8c0436a4
           NOP
@@ -1968,7 +1960,7 @@ LP_8c043684:
           .DATA.W     H'008C
           .DATA.W     H'0000
 LP_8c043688:
-          .DATA.L     _var_8c245038
+          .DATA.L     _var_frameSpeed_8c22866c
 LP_8c04368c:
           .DATA.L     H'30000000
 LP_8c043690:
@@ -2002,7 +1994,7 @@ LAB_8c0436b2:
           TST         R2,R2
           BF          LAB_8c0436de
           MOV         #-10,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #24,R4
           MOV.W       LP_8c04376e,R0
           MOV         #60,R3
@@ -2045,7 +2037,7 @@ LAB_8c04370c:
           BT/S        LAB_8c04372c
           MOV.L       R3,@(R0,R14)
           MOV         #-10,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #25,R4
           MOV         #60,R2
           MOV         R2,R0
@@ -2084,7 +2076,7 @@ LAB_8c043748:
           TST         R3,R3
           BF          LAB_8c043794
           MOV         #-10,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #32,R4
           MOV.L       LP_8c043790,R2
           BRA         LAB_8c0437ac
@@ -2126,7 +2118,7 @@ LAB_8c043794:
           JSR         @R3
           NOP
           MOV         R0,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #30,R4
           MOV         #124,R0
           MOV.L       R13,@(R0,R14)
@@ -2141,7 +2133,7 @@ LAB_8c0437ac:
           FCMP/EQ     FR3,FR2
           BT          LAB_8c0437c8
           MOV         #-20,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #33,R4
           MOV.W       LP_8c043854,R0
           MOV.L       R11,@(R0,R12)
@@ -2169,12 +2161,12 @@ LAB_8c0437da:
           MOV         #30,R0
           TST         R0,R0
           BF          LAB_8c043842
-          BSR         _FUN_8c042cf4
+          BSR         _setLateBlink_8c042cf4
           NOP
           MOV.W       @(4,R15),R0
           NEG         R0,R5
           MOV.L       R5,@R15
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #-1,R4
           MOV.L       @R15,R4
           ADD         #8,R15
@@ -2191,7 +2183,7 @@ LAB_8c043814:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         LAB_8c042d02
+          BRA         _clearLateBlink_8c042d02
           MOV.L       @R15+,R14
 LAB_8c043822:
           MOV.L       @(24,R14),R3
@@ -2208,7 +2200,7 @@ LAB_8c043822:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c042b40
+          BRA         _adjustPoints_8c02b464
           MOV.L       @R15+,R14
 LAB_8c043842:
           ADD         #8,R15
@@ -2236,7 +2228,7 @@ LP_8c043864:
           .DATA.L     __modls
 LP_8c043868:
           .DATA.L     _FUN_8c0246ea
-_FUN_8c04386c:
+_runPhaseTask_8c02c072:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2373,13 +2365,13 @@ LP_8c04394c:
 LP_8c043950:
           .DATA.L     _var_runState_8c2285c4
 LP_8c043954:
-          .DATA.L     _var_8c245038
+          .DATA.L     _var_frameSpeed_8c22866c
 LP_8c043958:
           .DATA.L     H'00030000
 LP_8c04395c:
-          .DATA.L     _var_8c24504c
+          .DATA.L     _var_offCourseBits_8c228680
 LP_8c043960:
-          .DATA.L     _var_8c245058
+          .DATA.L     _var_headingVsRoad_8c22868c
 LP_8c043964:
           .DATA.L     H'00010000
 LP_8c043968:
@@ -2427,7 +2419,7 @@ LAB_8c043974:
           AND         R2,R1
           MOV.L       R1,@(R0,R14)
 LAB_8c0439bc:
-          BSR         _FUN_8c042ea8
+          BSR         _handleBump_8c02b6d4
           NOP
           MOV.L       LP_8c043a08,R2
           MOV.L       @R2,R0
@@ -2455,17 +2447,17 @@ LP_8c0439e8:
           .DATA.W     H'0358
           .DATA.W     H'0000
 LP_8c0439ec:
-          .DATA.L     _var_8c245050
+          .DATA.L     _var_prevLane_8c228684
 LP_8c0439f0:
-          .DATA.L     _var_8c245054
+          .DATA.L     _var_prevLaneFlags_8c228688
 LP_8c0439f4:
-          .DATA.L     _var_8c245040
+          .DATA.L     _var_laneA_8c228674
 LP_8c0439f8:
           .DATA.L     H'F0000001
 LP_8c0439fc:
-          .DATA.L     _var_8c245044
+          .DATA.L     _var_laneB_8c228678
 LP_8c043a00:
-          .DATA.L     _var_8c245048
+          .DATA.L     _var_laneC_8c22867c
 LP_8c043a04:
           .DATA.L     H'0F000000
 LP_8c043a08:
@@ -2478,7 +2470,7 @@ LAB_8c043a12:
           JSR         @R8
           NOP
 LAB_8c043a16:
-          BSR         _FUN_8c043044
+          BSR         _gradeOffCourseSevere_8c02b864
           NOP
           MOV.L       LP_8c043ab4,R4
           MOV.L       @R4,R2
@@ -2486,7 +2478,7 @@ LAB_8c043a16:
           CMP/PZ      R2
           BT/S        LAB_8c043a6a
           MOV.L       R2,@R4
-          BSR         _FUN_8c042fca
+          BSR         _gradeWallHit_8c02b7ea
           NOP
           MOV.L       LP_8c043ab8,R4
           MOV.L       @R4,R3
@@ -2494,7 +2486,7 @@ LAB_8c043a16:
           CMP/PZ      R3
           BT/S        LAB_8c043a6a
           MOV.L       R3,@R4
-          BSR         _FUN_8c043092
+          BSR         _gradeOffCourse_8c02b886
           NOP
           MOV.L       LP_8c043abc,R4
           MOV.L       @R4,R2
@@ -2502,7 +2494,7 @@ LAB_8c043a16:
           CMP/PZ      R2
           BT/S        LAB_8c043a6a
           MOV.L       R2,@R4
-          BSR         _FUN_8c0430e8
+          BSR         _gradeSignals_8c02b8b8
           NOP
           MOV.L       LP_8c043ac0,R4
           MOV.L       @R4,R3
@@ -2510,7 +2502,7 @@ LAB_8c043a16:
           CMP/PZ      R3
           BT/S        LAB_8c043a6a
           MOV.L       R3,@R4
-          BSR         _FUN_8c043180
+          BSR         _gradeLaneUse_8c02b986
           NOP
           MOV.L       LP_8c043ac4,R4
           MOV.L       @R4,R2
@@ -2518,10 +2510,10 @@ LAB_8c043a16:
           CMP/PZ      R2
           BT/S        LAB_8c043a6a
           MOV.L       R2,@R4
-          BSR         _FUN_8c043358
+          BSR         _gradeIntersection_8c02bb1c
           NOP
 LAB_8c043a6a:
-          BSR         _FUN_8c0434ee
+          BSR         _gradeFrame_8c02bcd8
           NOP
           MOV.W       LP_8c043aac,R0
           MOV.L       @(R0,R13),R2
@@ -2564,15 +2556,15 @@ LP_8c043ab0:
           .DATA.W     H'02B4
           .DATA.W     H'0000
 LP_8c043ab4:
-          .DATA.L     _var_8c24505c
+          .DATA.L     _var_cooldownCollision_8c228690
 LP_8c043ab8:
-          .DATA.L     _var_8c245060
+          .DATA.L     _var_cooldownOffCourse_8c228694
 LP_8c043abc:
-          .DATA.L     _var_8c245064
+          .DATA.L     _var_cooldownSignal_8c228698
 LP_8c043ac0:
-          .DATA.L     _var_8c245068
+          .DATA.L     _var_cooldownLane_8c22869c
 LP_8c043ac4:
-          .DATA.L     _var_8c24506c
+          .DATA.L     _var_cooldownIntersection_8c2286a0
 LP_8c043ac8:
           .DATA.L     _var_messageBoxActive_8c22847c
 LAB_8c043acc:
@@ -2600,7 +2592,7 @@ LAB_8c043aea:
           BT          LAB_8c043afc
 LAB_8c043af6:
           MOV         #-10,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #27,R4
 LAB_8c043afc:
           MOV.W       LP_8c043ba6,R0
@@ -2614,7 +2606,7 @@ LAB_8c043afc:
           BT          LAB_8c043b26
 LAB_8c043b0e:
           MOV         #-10,R5
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           MOV         #15,R4
           BRA         LAB_8c043b26
           NOP
@@ -2626,7 +2618,7 @@ LAB_8c043b1e:
           MOV         #26,R4
           MOV         #-20,R5
 LAB_8c043b22:
-          BSR         _FUN_8c042b40
+          BSR         _adjustPoints_8c02b464
           NOP
 LAB_8c043b26:
           MOV.L       LP_8c043bc0,R2
@@ -2713,11 +2705,11 @@ LP_8c043bb4:
 LP_8c043bb8:
           .DATA.L     H'0000F8E3
 LP_8c043bbc:
-          .DATA.L     _var_8c244fe0
+          .DATA.L     _var_runState_8c2285c4+H'58
 LP_8c043bc0:
           .DATA.L     _var_messageBoxActive_8c22847c
 LP_8c043bc4:
-          .DATA.L     _FUN_8c043e88
+          .DATA.L     _onFadeStopEnded_8c02c624
 LP_8c043bc8:
           .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c043bcc:
@@ -2898,17 +2890,17 @@ LP_8c043d0c:
 LP_8c043d10:
           .DATA.L     _var_relineMode_8c1d8d1c
 LP_8c043d14:
-          .DATA.L     _FUN_8c044114
+          .DATA.L     _onFadeReline_8c044114
 LP_8c043d18:
           .DATA.L     _SndUpdateAdxVolFade_8c010a40
 LP_8c043d1c:
-          .DATA.L     _var_8c244f28
+          .DATA.L     _var_driveMsgQueue_8c228564
 LP_8c043d20:
-          .DATA.L     _FUN_8c042a58
+          .DATA.L     _driveMsgDraw_8c02b388
 LP_8c043d24:
           .DATA.L     _RenderQueueDraw_8c0223ea
 LP_8c043d28:
-          .DATA.L     _FUN_8c04386c
+          .DATA.L     _runPhaseTask_8c02c072
 LP_8c043d2c:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c043d30:
@@ -3061,19 +3053,19 @@ LP_8c043e3c:
 LP_8c043e40:
           .DATA.L     H'0F000000
 LP_8c043e44:
-          .DATA.L     _var_8c24505c
+          .DATA.L     _var_cooldownCollision_8c228690
 LP_8c043e48:
-          .DATA.L     _var_8c245060
+          .DATA.L     _var_cooldownOffCourse_8c228694
 LP_8c043e4c:
-          .DATA.L     _var_8c245064
+          .DATA.L     _var_cooldownSignal_8c228698
 LP_8c043e50:
-          .DATA.L     _var_8c245068
+          .DATA.L     _var_cooldownLane_8c22869c
 LP_8c043e54:
-          .DATA.L     _var_8c24506c
+          .DATA.L     _var_cooldownIntersection_8c2286a0
 LP_8c043e58:
-          .DATA.L     _FUN_8c042c86
+          .DATA.L     _resetLateBlink_8c042c86
 LP_8c043e5c:
-          .DATA.L     _var_8c244f28
+          .DATA.L     _var_driveMsgQueue_8c228564
 LP_8c043e60:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c043e64:
@@ -3098,7 +3090,7 @@ LAB_8c043e82:
           MOV         #1,R0
           RTS
           NOP
-_FUN_8c043e88:
+_onFadeStopEnded_8c02c624:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           BSR         _GradeRunComplete_8c02c586
@@ -3162,7 +3154,7 @@ LAB_8c043efa:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c043f00:
+_driveEndFadeTask_8c02c69a:
           MOV.L       R14,@-R15
           FMOV        FR15,@-R15
           STS.L       PR,@-R15
@@ -3243,7 +3235,7 @@ LAB_8c043f7c:
           FMOV        @R0,FR6
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c043f94:
+_enterDriveEnd_8c02c738:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c0440e4,R3
@@ -3324,7 +3316,7 @@ LAB_8c04400e:
           MOV         #0,R2
           MOV.L       R2,@R5
           LDS.L       @R15+,PR
-          BRA         _FUN_8c043f94
+          BRA         _enterDriveEnd_8c02c738
           MOV.L       @R15+,R14
 LAB_8c044034:
           MOV.L       LP_8c0440ac,R2
@@ -3334,7 +3326,7 @@ LAB_8c044034:
           MOV.L       LP_8c0440d4,R3
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c044042:
+_GradeRestoreReline_8c044042:
           MOV.L       LP_8c044100,R4
           MOV.L       LP_8c044108,R0
           MOV.L       @R4,R3
@@ -3346,7 +3338,7 @@ _FUN_8c044042:
           MOV.L       @(8,R4),R3
           RTS
           MOV.L       R3,@R1
-_FUN_8c044058:
+_saveReline_8c044058:
           STS.L       PR,@-R15
           MOV.L       LP_8c044100,R4
           MOV         #12,R6
@@ -3420,34 +3412,34 @@ LP_8c0440e0:
 LP_8c0440e4:
           .DATA.L     _ReplayMenuUninstallDrive_8c01614c
 LP_8c0440e8:
-          .DATA.L     _FUN_8c043f00
+          .DATA.L     _driveEndFadeTask_8c02c69a
 LP_8c0440ec:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0440f0:
           .DATA.L     _RenderStartFadeIn_8c022a9c
 LP_8c0440f4:
-          .DATA.L     _var_8c244f94
+          .DATA.L     _var_runState_8c2285c4+H'C
 LP_8c0440f8:
           .DATA.L     _var_practiceLesson_8c22640c
 LP_8c0440fc:
-          .DATA.L     _var_8c1d90e0
+          .DATA.L     _var_menuState_8c1bc7a8+H'38
 LP_8c044100:
-          .DATA.L     _var_8c245070
+          .DATA.L     _var_relineSave_8c245070
 LP_8c044104:
           .DATA.L     _var_hudState_8c22643c+H'14
 LP_8c044108:
-          .DATA.L     _var_8c244fa8
+          .DATA.L     _var_runState_8c2285c4+H'20
 LP_8c04410c:
           .DATA.L     _var_driveCueState_8c2264b8+H'C
 LP_8c044110:
           .DATA.L     _memset
-_FUN_8c044114:
+_onFadeReline_8c044114:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_8c044150,R3
           JSR         @R3
           NOP
-          BSR         _FUN_8c044058
+          BSR         _saveReline_8c044058
           NOP
           MOV.L       LP_8c044154,R3
           JSR         @R3
@@ -3491,7 +3483,7 @@ LP_8c04416c:
 LP_8c044170:
           .DATA.L     _GameEnterDrive_8c01306e
           .SECTION    D, DATA, ALIGN=4
-_init_8c069f80:
+_init_8c04bef0:
           .DATA.L     H'00000009
           .DATA.L     H'00000020
           .DATA.L     H'00000021
@@ -3502,7 +3494,7 @@ _init_8c069f80:
           .DATA.L     H'0000001A
           .DATA.L     H'00000012
           .DATA.L     H'00000010
-_init_8c069fa8:
+_init_8c04bf0c:
           .DATA.L     H'00000009
           .DATA.L     H'00000020
           .DATA.L     H'00000021
@@ -3513,7 +3505,7 @@ _init_8c069fa8:
           .DATA.L     H'0000001A
           .DATA.L     H'00000012
           .DATA.L     H'00000015
-_init_8c069fd0:
+_init_8c04bf34:
           .DATA.L     H'00000009
           .DATA.L     H'00000020
           .DATA.L     H'00000021
@@ -3524,7 +3516,7 @@ _init_8c069fd0:
           .DATA.L     H'0000001A
           .DATA.L     H'00000013
           .DATA.L     H'00000010
-_init_8c069ff8:
+_init_8c04bf5c:
           .DATA.L     H'00000007
           .DATA.L     H'00000022
           .DATA.L     H'00000023
@@ -3533,7 +3525,7 @@ _init_8c069ff8:
           .DATA.L     H'0000001A
           .DATA.L     H'00000012
           .DATA.L     H'00000010
-_init_8c06a018:
+_init_8c04bf7c:
           .DATA.L     H'00000007
           .DATA.L     H'00000022
           .DATA.L     H'00000023
@@ -3542,7 +3534,7 @@ _init_8c06a018:
           .DATA.L     H'0000001A
           .DATA.L     H'00000012
           .DATA.L     H'00000015
-_init_8c06a038:
+_init_8c04bf9c:
           .DATA.L     H'00000007
           .DATA.L     H'00000022
           .DATA.L     H'00000023
@@ -3551,7 +3543,7 @@ _init_8c06a038:
           .DATA.L     H'0000001A
           .DATA.L     H'00000013
           .DATA.L     H'00000010
-_init_8c06a058:
+_init_8c04bfb0:
           .DATA.L     H'00000008
           .DATA.L     H'0000002B
           .DATA.L     H'00000032
@@ -3561,7 +3553,7 @@ _init_8c06a058:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a07c:
+_init_8c04bfd4:
           .DATA.L     H'00000008
           .DATA.L     H'0000002B
           .DATA.L     H'00000032
@@ -3571,7 +3563,7 @@ _init_8c06a07c:
           .DATA.L     H'0000001A
           .DATA.L     H'00000012
           .DATA.L     H'00000010
-_init_8c06a0a0:
+_init_8c04bff8:
           .DATA.L     H'00000008
           .DATA.L     H'0000002B
           .DATA.L     H'00000032
@@ -3581,7 +3573,7 @@ _init_8c06a0a0:
           .DATA.L     H'0000001A
           .DATA.L     H'00000013
           .DATA.L     H'00000010
-_init_8c06a0c4:
+_init_8c04c010:
           .DATA.L     H'00000009
           .DATA.L     H'00000030
           .DATA.L     H'00000031
@@ -3592,7 +3584,7 @@ _init_8c06a0c4:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a0ec:
+_init_8c04c038:
           .DATA.L     H'00000009
           .DATA.L     H'00000030
           .DATA.L     H'00000031
@@ -3603,7 +3595,7 @@ _init_8c06a0ec:
           .DATA.L     H'0000001A
           .DATA.L     H'00000013
           .DATA.L     H'00000010
-_init_8c06a114:
+_init_8c04c060:
           .DATA.L     H'00000009
           .DATA.L     H'0000002C
           .DATA.L     H'0000002D
@@ -3614,7 +3606,7 @@ _init_8c06a114:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a13c:
+_init_8c04c088:
           .DATA.L     H'00000009
           .DATA.L     H'0000002C
           .DATA.L     H'0000002D
@@ -3625,7 +3617,7 @@ _init_8c06a13c:
           .DATA.L     H'0000001A
           .DATA.L     H'00000012
           .DATA.L     H'00000010
-_init_8c06a164:
+_init_8c04c0b0:
           .DATA.L     H'00000009
           .DATA.L     H'0000003A
           .DATA.L     H'0000003B
@@ -3636,7 +3628,7 @@ _init_8c06a164:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a18c:
+_init_8c04c0d8:
           .DATA.L     H'00000009
           .DATA.L     H'0000003A
           .DATA.L     H'0000003B
@@ -3647,7 +3639,7 @@ _init_8c06a18c:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a1b4:
+_init_8c04c100:
           .DATA.L     H'00000008
           .DATA.L     H'00000036
           .DATA.L     H'00000037
@@ -3657,7 +3649,7 @@ _init_8c06a1b4:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a1d8:
+_init_8c04c120:
           .DATA.L     H'00000007
           .DATA.L     H'0000003C
           .DATA.L     H'0000003D
@@ -3666,7 +3658,7 @@ _init_8c06a1d8:
           .DATA.L     H'0000001A
           .DATA.L     H'00000013
           .DATA.L     H'00000010
-_init_8c06a1f8:
+_init_8c04c140:
           .DATA.L     H'00000009
           .DATA.L     H'00000040
           .DATA.L     H'00000041
@@ -3677,7 +3669,7 @@ _init_8c06a1f8:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a220:
+_init_8c04c164:
           .DATA.L     H'00000009
           .DATA.L     H'00000020
           .DATA.L     H'00000039
@@ -3688,7 +3680,7 @@ _init_8c06a220:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a248:
+_init_8c04c18c:
           .DATA.L     H'00000007
           .DATA.L     H'00000046
           .DATA.L     H'00000047
@@ -3697,7 +3689,7 @@ _init_8c06a248:
           .DATA.L     H'0000001A
           .DATA.L     H'00000018
           .DATA.L     H'00000010
-_init_8c06a268:
+_init_8c04c1ac:
           .DATA.L     H'00000009
           .DATA.L     H'00000048
           .DATA.L     H'00000049
@@ -3708,7 +3700,7 @@ _init_8c06a268:
           .DATA.L     H'0000001A
           .DATA.L     H'00000013
           .DATA.L     H'00000010
-_init_8c06a290:
+_init_8c04c1d4:
           .DATA.L     H'00000008
           .DATA.L     H'00000048
           .DATA.L     H'00000049
@@ -3718,14 +3710,14 @@ _init_8c06a290:
           .DATA.L     H'0000001A
           .DATA.L     H'00000015
           .DATA.L     H'00000010
-_init_8c06a2b4:
+_init_8c04c1f8:
           .DATA.L     H'00000005
           .DATA.L     H'0000004D
           .DATA.L     H'0000003A
           .DATA.L     H'0000001A
           .DATA.L     H'00000013
           .DATA.L     H'00000010
-_init_8c06a2cc:
+_init_8c04c210:
           .DATA.L     H'00000006
           .DATA.L     H'0000004E
           .DATA.L     H'0000004F
@@ -3733,7 +3725,7 @@ _init_8c06a2cc:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a2e8:
+_init_8c04c228:
           .DATA.L     H'00000008
           .DATA.L     H'0000004E
           .DATA.L     H'00000051
@@ -3743,7 +3735,7 @@ _init_8c06a2e8:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a30c:
+_init_8c04c248:
           .DATA.L     H'00000008
           .DATA.L     H'0000004E
           .DATA.L     H'00000054
@@ -3753,7 +3745,7 @@ _init_8c06a30c:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a330:
+_init_8c04c268:
           .DATA.L     H'00000008
           .DATA.L     H'00000057
           .DATA.L     H'00000030
@@ -3763,7 +3755,7 @@ _init_8c06a330:
           .DATA.L     H'0000001A
           .DATA.L     H'00000012
           .DATA.L     H'00000010
-_init_8c06a354:
+_init_8c04c28c:
           .DATA.L     H'00000007
           .DATA.L     H'00000059
           .DATA.L     H'0000005A
@@ -3772,7 +3764,7 @@ _init_8c06a354:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a374:
+_init_8c04c2a8:
           .DATA.L     H'00000007
           .DATA.L     H'00000059
           .DATA.L     H'0000005A
@@ -3781,19 +3773,19 @@ _init_8c06a374:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a394:
+_init_8c04c2c8:
           .DATA.L     H'00000004
           .DATA.L     H'0000005C
           .DATA.L     H'0000005D
           .DATA.L     H'0000005E
           .DATA.L     H'0000005F
-_init_8c06a3a8:
+_init_8c04c2dc:
           .DATA.L     H'00000004
           .DATA.L     H'0000000A
           .DATA.L     H'0000000B
           .DATA.L     H'0000000C
           .DATA.L     H'0000000D
-_init_8c06a3bc:
+_init_8c04c2f0:
           .DATA.L     H'00000008
           .DATA.L     H'00000026
           .DATA.L     H'00000027
@@ -3803,7 +3795,7 @@ _init_8c06a3bc:
           .DATA.L     H'0000001A
           .DATA.L     H'00000013
           .DATA.L     H'00000010
-_init_8c06a3e0:
+_init_8c04c308:
           .DATA.L     H'0000000A
           .DATA.L     H'0000001C
           .DATA.L     H'0000001D
@@ -3815,7 +3807,7 @@ _init_8c06a3e0:
           .DATA.L     H'0000001A
           .DATA.L     H'00000011
           .DATA.L     H'00000010
-_init_8c06a40c:
+_init_8c04c330:
           .DATA.L     H'0000000A
           .DATA.L     H'00000033
           .DATA.L     H'0000001C
@@ -3827,103 +3819,84 @@ _init_8c06a40c:
           .DATA.L     H'0000001A
           .DATA.L     H'00000012
           .DATA.L     H'00000010
-_init_8c06a438:
-          .DATA.L     _init_8c069f80
-          .DATA.L     _init_8c069fa8
-          .DATA.L     _init_8c069fd0
-          .DATA.L     _init_8c069ff8
-          .DATA.L     _init_8c06a018
-          .DATA.L     _init_8c06a038
-          .DATA.L     _init_8c06a058
-          .DATA.L     _init_8c06a07c
-          .DATA.L     _init_8c06a0a0
-          .DATA.L     _init_8c06a0c4
-          .DATA.L     _init_8c06a0ec
-          .DATA.L     _init_8c06a114
-          .DATA.L     _init_8c06a13c
-          .DATA.L     _init_8c06a164
-          .DATA.L     _init_8c06a18c
-          .DATA.L     _init_8c06a1b4
-          .DATA.L     _init_8c06a1d8
-          .DATA.L     _init_8c06a1f8
-          .DATA.L     _init_8c06a220
-          .DATA.L     _init_8c06a248
-          .DATA.L     _init_8c06a268
-          .DATA.L     _init_8c06a290
-          .DATA.L     _init_8c06a2b4
-          .DATA.L     _init_8c06a2cc
-          .DATA.L     _init_8c06a2e8
-          .DATA.L     _init_8c06a30c
-          .DATA.L     _init_8c06a330
-          .DATA.L     _init_8c06a354
-          .DATA.L     _init_8c06a374
-_init_8c06a4ac:
-          .DATA.L     _init_8c06a394
-          .DATA.L     _init_8c06a3a8
-          .DATA.L     _init_8c06a3bc
-          .DATA.L     _init_8c06a3e0
-          .DATA.L     _init_8c06a40c
+_init_penaltyMsgGlyphs_8c04c35c:
+          .DATA.L     _init_8c04bef0
+          .DATA.L     _init_8c04bf0c
+          .DATA.L     _init_8c04bf34
+          .DATA.L     _init_8c04bf5c
+          .DATA.L     _init_8c04bf7c
+          .DATA.L     _init_8c04bf9c
+          .DATA.L     _init_8c04bfb0
+          .DATA.L     _init_8c04bfd4
+          .DATA.L     _init_8c04bff8
+          .DATA.L     _init_8c04c010
+          .DATA.L     _init_8c04c038
+          .DATA.L     _init_8c04c060
+          .DATA.L     _init_8c04c088
+          .DATA.L     _init_8c04c0b0
+          .DATA.L     _init_8c04c0d8
+          .DATA.L     _init_8c04c100
+          .DATA.L     _init_8c04c120
+          .DATA.L     _init_8c04c140
+          .DATA.L     _init_8c04c164
+          .DATA.L     _init_8c04c18c
+          .DATA.L     _init_8c04c1ac
+          .DATA.L     _init_8c04c1d4
+          .DATA.L     _init_8c04c1f8
+          .DATA.L     _init_8c04c210
+          .DATA.L     _init_8c04c228
+          .DATA.L     _init_8c04c248
+          .DATA.L     _init_8c04c268
+          .DATA.L     _init_8c04c28c
+          .DATA.L     _init_8c04c2a8
+          .DATA.L     _init_8c04c2c8
+          .DATA.L     _init_8c04c2dc
+          .DATA.L     _init_8c04c2f0
+          .DATA.L     _init_8c04c308
+          .DATA.L     _init_8c04c330
           .SECTION    B, DATA, ALIGN=4
-_var_8c244f28:
+_var_driveMsgQueue_8c228564:
           .RES.B      96
 _var_runState_8c2285c4:
-          .RES.B      4
-_var_8c244f8c:
-          .RES.B      8
-_var_8c244f94:
-          .RES.B      8
-_var_8c244f9c:
-          .RES.B      4
-_var_8c244fa0:
-          .RES.B      8
-_var_8c244fa8:
-          .RES.B      24
-_var_8c244fc0:
-          .RES.B      32
-_var_8c244fe0:
-          .RES.B      24
-_var_8c244ff8:
-          .RES.B      24
-_var_8c245010:
-          .RES.B      20
+          .RES.B      156
 _var_wallHitBits_8c228660:
           .RES.B      4
-_var_8c245028:
+_var_lateBlinkOn_8c245028:
           .RES.B      4
-_var_8c24502c:
+_var_lateBlinkTimer_8c24502c:
           .RES.B      4
-_var_8c245030:
+_var_hitCandidate_8c228664:
           .RES.B      4
-_var_8c245034:
+_var_hitVehicle_8c228668:
           .RES.B      4
-_var_8c245038:
+_var_frameSpeed_8c22866c:
           .RES.B      4
-_var_8c24503c:
+_var_bumpSpeed_8c228670:
           .RES.B      4
-_var_8c245040:
+_var_laneA_8c228674:
           .RES.B      4
-_var_8c245044:
+_var_laneB_8c228678:
           .RES.B      4
-_var_8c245048:
+_var_laneC_8c22867c:
           .RES.B      4
-_var_8c24504c:
+_var_offCourseBits_8c228680:
           .RES.B      4
-_var_8c245050:
+_var_prevLane_8c228684:
           .RES.B      4
-_var_8c245054:
+_var_prevLaneFlags_8c228688:
           .RES.B      4
-_var_8c245058:
+_var_headingVsRoad_8c22868c:
           .RES.B      4
-_var_8c24505c:
+_var_cooldownCollision_8c228690:
           .RES.B      4
-_var_8c245060:
+_var_cooldownOffCourse_8c228694:
           .RES.B      4
-_var_8c245064:
+_var_cooldownSignal_8c228698:
           .RES.B      4
-_var_8c245068:
+_var_cooldownLane_8c22869c:
           .RES.B      4
-_var_8c24506c:
+_var_cooldownIntersection_8c2286a0:
           .RES.B      4
-_var_8c245070:
+_var_relineSave_8c245070:
           .RES.B      12
           .END

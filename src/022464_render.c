@@ -12,13 +12,6 @@
 #include "version.h"
 
 /* ====================
- * Compiler Definitions
- * ====================
- */
-
-#define FADE_NO_CALLBACK ((void (*)(void))-1)
-
-/* ====================
  * Non-initialized Globals
  * ====================
  */

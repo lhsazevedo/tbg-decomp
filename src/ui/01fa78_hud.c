@@ -802,7 +802,7 @@ STATIC void drainLatePoints_8c036b08(RunState *runState)
     Sint16 drain = FUN_8c0249ac();
 
     if (runState->runClock_0x18 >= runState->scheduleTime_0x14) {
-        FUN_8c042c94();
+        GradeDrawLateBlink_8c042c94();
         if (runState->runClock_0x18 % 30 == 0) {
             runState->driverPoints_0x0c -= drain;
             FUN_8c0246ea(-drain);

@@ -7,7 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 /*
  * NAOMI_CHANGE_ATTRACT_GUIDE: the attract demo installs the guide instead of
  * attractDemoTask, the tour and the demo player. NAOMI_CHANGE_RELINE_BUS: in
- * reline mode the drive also calls grading's FUN_8c044042.
+ * reline mode the drive also calls grading's GradeRestoreReline_8c044042.
  * NAOMI_CHANGE_HUD_OVERLAY: the first segment of a day course, outside the
  * attract demo, installs the HUD overlay.
  */
@@ -26,7 +26,7 @@ return new class extends TestCase {
             $this->addressOf('_var_tasks_8c1ba5e8'), $this->addressOf('_ReplayMenuDemoRecordTask_8c01677e'), 0xffffe4, 0xffffe8, 0
         );
         $this->shouldInstallTheDrive(routeArrows: true);
-        $this->shouldCall('_FUN_8c044042');
+        $this->shouldCall('_GradeRestoreReline_8c044042');
         $this->shouldCall('_HudInstallOverlay_8c036d0e')->with(1);
     }
 

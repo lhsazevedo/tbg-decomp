@@ -10,6 +10,48 @@ return [
     ],
     'groups' => [
         [
+            // drive_msg and grading are one unit. NAOMI's penalties
+            // (NAOMI_CHANGE_ARCADE_PENALTIES), lost-points tally, free first segment,
+            // late drain and blink, bump cooldown, no blocking penalties, announce rule,
+            // run-passed sprite, banner attribute, arcade run end screen and reline
+            // change most functions; the late-blink and reline functions are new.
+            // onFadeRunFailed is not in NAOMI's object (static and unreferenced).
+            "tests" => [
+                "../tests/02b2f0_grading/8c02b2f0_drawMsgGlyphRow.php",
+                "tests/02b2f0_grading/8c02b388_driveMsgDraw.php",
+                "tests/02b2f0_grading/8c02b464_adjustPoints.php",
+                "../tests/02b2f0_grading/8c02b578_armCooldowns.php",
+                "tests/02b2f0_grading/8c02b5d0_knockBackPlayer.php",
+                "tests/02b2f0_grading/8c02b6d4_handleBump.php",
+                "tests/02b2f0_grading/8c02b7ea_gradeWallHit.php",
+                "tests/02b2f0_grading/8c02b864_gradeOffCourseSevere.php",
+                "tests/02b2f0_grading/8c02b886_gradeOffCourse.php",
+                "tests/02b2f0_grading/8c02b8b8_gradeSignals.php",
+                "tests/02b2f0_grading/8c02b986_gradeLaneUse.php",
+                "tests/02b2f0_grading/8c02bb1c_gradeIntersection.php",
+                "tests/02b2f0_grading/8c02bcd8_gradeFrame.php",
+                "tests/02b2f0_grading/8c02c072_runPhaseTask.php",
+                "tests/02b2f0_grading/8c02c46a_GradeInstall.php",
+                "../tests/02b2f0_grading/8c02c586_GradeRunComplete.php",
+                "tests/02b2f0_grading/8c02c624_onFadeStopEnded.php",
+                "tests/02b2f0_grading/8c02c69a_driveEndFadeTask.php",
+                "../tests/02b2f0_grading/8c02c738_enterDriveEnd.php",
+                "../tests/02b2f0_grading/8c02c784_GradeOnFadePracticeEnd.php",
+                "tests/02b2f0_grading/8c042c86_resetLateBlink.php",
+                "tests/02b2f0_grading/8c042c94_GradeDrawLateBlink.php",
+                "tests/02b2f0_grading/8c042cf4_setLateBlink.php",
+                "tests/02b2f0_grading/8c042cfc_isLateBlinkOn.php",
+                "tests/02b2f0_grading/8c042d02_clearLateBlink.php",
+                "tests/02b2f0_grading/8c044042_GradeRestoreReline.php",
+                "tests/02b2f0_grading/8c044058_saveReline.php",
+                "tests/02b2f0_grading/8c044114_onFadeReline.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0429c0_grading.obj",
+                "../build/output_test_naomi/src/02b2f0_grading.obj",
+            ]
+        ],
+        [
             // No pause (NAOMI_CHANGE_NO_PAUSE); the attract guide, reline mode and the HUD
             // overlay change GameEnterDrive; GameInit, GameMain and bootTask run NAOMI's
             // I/O, credits, motor, title and boot assets. Every DC test of game is
