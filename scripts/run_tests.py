@@ -50,6 +50,10 @@ def main():
         if build.returncode:
             sys.exit(build.returncode)
         suite = subprocess.run([sh4objtest, "suite", "-s", SUITES[args.version], *rest])
+    if suite.returncode:
+        # A test file whose worker dies (PHP fatal) is left out of the
+        # summary, which can still read "N passed"; only the status tells.
+        print(f"FAIL: sh4objtest exited with status {suite.returncode}", file=sys.stderr)
     sys.exit(suite.returncode)
 
 
