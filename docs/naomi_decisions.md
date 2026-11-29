@@ -386,6 +386,15 @@ Each one says what was done and how to undo it.
     public: nothing calls it, and SHC drops it when `static` (measured); once
     the unit builds from C it needs `KEEP_PUBLIC`. The unit stays in
     `naomi/asm` (Open). Undo: rename.
+67. **`049b60` is `coin`** (`Coin`): `CoinInit_8c049b60`,
+    `pulseCounters_8c049b7e` (STATIC: only `CoinUpdate` calls it, by `bsr`),
+    `CoinUpdate_8c049bf0`, `CoinSave_8c049cec` (were `FUN_`), and the STATIC
+    B `var_counterPulses_8c2535e4`, `var_coinBits_8c2535f4`,
+    `var_coinBits2_8c2535f8`, `var_clockFrame_8c2535fc`; all inferred from the
+    code. `FUN_8c0499c4` was declared in `049b60.h` but is `0475c4`'s: moved to
+    `0475c4.h` (`route` and `attract` include it instead). New minimal headers
+    `naomi/src/049d8c.h` and `naomi/src/04b1ac.h` (a library-side unit) for
+    the symbols `coin` calls. Undo: rename, move back.
 
 ## Decided (2026-11-28)
 
@@ -426,9 +435,19 @@ Each one says what was done and how to undo it.
   `naomi/src` units after two local patches (`fleet2/oracle/m`: `paths.py`
   lists them, `force.py` links `naomi/`); its scratch-pick listing is wrong
   under R10.1.
+- **`coin`: `CoinUpdate` does not match** (the other three do), so the unit
+  is still built from `naomi/asm/049b60_coin.src`. Ours keeps 0 in r13 for
+  the whole function (priori 11: the two zeroing stores in the loop, the
+  stores after the mode-2 read); NAOMI keeps it in a scratch register, reloads
+  `#0` for `coins[2]`/`coins[3]` (with a dead `mov r3,r2`) and pops the mode-2
+  call's stack arguments in the delay slot of the branch out. Measured: the
+  `if` chain (not `switch`) and `coins` declared before `coins2` are needed;
+  chained zero stores in the loop or the tail move nothing; forcing 0's
+  priori down by 2 to 10 never reaches T4.
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
   write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
-  counts the file as 0 files and still passes. Only `CartWriteRam`'s refusal
+  counts the file as 0 files and still passes (as it does for a PHP fatal
+  error, e.g. a helper named like a `TestCase` method: check the file count). Only `CartWriteRam`'s refusal
   is tested; the port tests wait in `~/code/tweaking/naomi_wip/cart_register_tests`
   for P1/P2 addresses to map to physical ones.
 
@@ -531,3 +550,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `check_naming`/`check_private_decls` cover it (Taken 64).
 - naomi/src: `quad_sprite` (0275ac) built from C (Taken 65).
 - naomi/src: `cart` (0474b0) in C, not built from it (two functions unmatched, see Open; Taken 66).
+- naomi/src: `coin` (049b60) in C, not built from it (`CoinUpdate` unmatched, see Open; Taken 67).

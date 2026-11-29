@@ -48,8 +48,8 @@
           .IMPORT     _GradeRestoreReline_8c044042
           .IMPORT     _PassengerStopSceneInit_8c02d968
           .IMPORT     _FUN_8c048f4c
-          .IMPORT     _FUN_8c049bf0
-          .IMPORT     _FUN_8c049cec
+          .IMPORT     _CoinUpdate_8c049bf0
+          .IMPORT     _CoinSave_8c049cec
           .IMPORT     _gdFsGetSysHn
           .IMPORT     _gdFsEntryErrFuncAll
           .IMPORT     _gdFsGetDrvStat
@@ -1847,7 +1847,7 @@ LP_8c025b0c:
 LP_8c025b10:
           .DATA.L     _var_vibport_8c1ba354
 LP_8c025b14:
-          .DATA.L     _FUN_8c049bf0
+          .DATA.L     _CoinUpdate_8c049bf0
 LP_8c025b18:
           .DATA.L     _FUN_8c024dd4
 LP_8c025b1c:
@@ -1859,7 +1859,7 @@ LP_8c025b24:
 LP_8c025b28:
           .DATA.L     _FUN_8c0245a0
 LP_8c025b2c:
-          .DATA.L     _FUN_8c049cec
+          .DATA.L     _CoinSave_8c049cec
 LP_8c025b30:
           .DATA.L     _init_adxPlaying_8c03bd80
 LP_8c025b34:

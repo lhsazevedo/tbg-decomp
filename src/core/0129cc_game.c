@@ -42,7 +42,7 @@
 #include "022464_render.h"
 #include "023be8.h"
 #include "0475c4.h"
-#include "049b60.h"
+#include "049b60_coin.h"
 #include "01594c_attract.h"
 
 /* ====================
@@ -898,7 +898,7 @@ int GameMain_8c01392e(void) {
     /* Unused: the frame NAOMI's GameMain reserves (removed debug code?). */
     char unused[0xe0];
 
-    FUN_8c049bf0();
+    CoinUpdate_8c049bf0();
     FUN_8c024dd4();
 #endif
 #if NAOMI_CHANGE_COIN_CREDITS
@@ -909,7 +909,7 @@ int GameMain_8c01392e(void) {
 #if NAOMI_CHANGE_ARCADE_IO
     FUN_8c023d52();
     FUN_8c0245a0();
-    FUN_8c049cec();
+    CoinSave_8c049cec();
 #endif
 
     if (init_adxPlaying_8c03bd80 != 0) {

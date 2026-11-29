@@ -25,7 +25,7 @@
 #include "025870_cinematic.h"
 #include "02a9fc_message_box.h"
 #include "02c884_stop.h"
-#include "049b60.h"
+#include "0475c4.h"
 #include "strings.h"
 #include "023be8.h"
 #endif

@@ -17,7 +17,7 @@
           .IMPORT     _FUN_8c049870
           .IMPORT     _FUN_8c04988c
           .IMPORT     _FUN_8c049988
-          .IMPORT     _FUN_8c049b60
+          .IMPORT     _CoinInit_8c049b60
           .IMPORT     _FUN_8c04a504
           .IMPORT     _FUN_8c04a960
           .IMPORT     _SndSetAdxVol_8c010972
@@ -2824,7 +2824,7 @@ LP_8c024ec0:
 LP_8c024ec4:
           .DATA.L     _FUN_8c04a960
 LP_8c024ec8:
-          .DATA.L     _FUN_8c049b60
+          .DATA.L     _CoinInit_8c049b60
 LP_8c024ecc:
           .DATA.L     _FUN_8c023d9c
 LP_8c024ed0:

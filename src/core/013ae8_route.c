@@ -27,7 +27,7 @@
 #include "02239c_render_queue.h"
 #include "023be8.h"
 #include "0275ac_quad_sprite.h"
-#include "049b60.h"
+#include "0475c4.h"
 #include "includes.h" /* STATIC */
 #include "serial_debug.h"
 

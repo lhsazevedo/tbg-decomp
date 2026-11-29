@@ -781,5 +781,17 @@ return [
                 "../build/output_test_naomi/naomi/src/0474b0_cart.obj",
             ]
         ],
+        [
+            "tests" => [
+                "tests/049b60_coin/8c049b60_CoinInit.php",
+                "tests/049b60_coin/8c049b7e_pulseCounters.php",
+                "tests/049b60_coin/8c049bf0_CoinUpdate.php",
+                "tests/049b60_coin/8c049cec_CoinSave.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/049b60_coin.obj",
+                "../build/output_test_naomi/naomi/src/049b60_coin.obj",
+            ]
+        ],
     ],
 ];

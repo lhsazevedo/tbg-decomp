@@ -188,7 +188,7 @@ estimates.
 | - | `235ca0_nj_buffers` | src (C) | same |
 | 8C0474B0-8C0475C4 | `0474b0_cart` | naomi/asm (B), C in progress | - |
 | 8C0475C4-8C049B60 | `0475c4` | naomi/asm (C D B) | - |
-| 8C049B60-8C049D8C | `049b60` | naomi/asm (B) | - |
+| 8C049B60-8C049D8C | `049b60_coin` | naomi/asm (B), C in progress | - |
 | 8C049D8C-8C04AB7C | `049d8c` | naomi/asm (D B) | - |
 
 Cuts the code settled, against the draft map: the bootstrap named the three
@@ -248,6 +248,17 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   back decrypted (its checksum buffer). `CartSetOffsetFlag` (uncalled) ORs
   0x1000 into every high half. The chip is inferred (MAME's 315-5881 model
   has registers at 0x1fff8-0x1fffe and RAM at bit 17).
+- `049b60_coin` (`Coin`): the coin chutes and counters. `CoinUpdate` reads
+  the chutes through one of `049d8c`'s readers by coin mode (`var_8c253600`:
+  0, 1, 2 for two chutes, whose bit 4s become bits 4 and 5; else
+  `var_8c253604`), and unless `var_8c252670` is set adds `0475c4`'s count
+  of them to `var_8c2620fc` and steps the four counter pulses (12 frames on
+  a request: 6 on in `var_8c25266c`, 6 off, then the request is cleared).
+  `CoinSave` hands new coins to `0475c4`'s `FUN_8c049b22` with interrupts
+  masked, and every 16 frames calls its `FUN_8c049afe` (which reads the clock
+  at 0xa0710000); either waits while `FUN_8c048222` returns nonzero.
+  `CoinInit` clears the state (`023be8` calls it). What the counts, the
+  save and `var_8c252670` are is inferred.
 
 ## Status
 
@@ -374,7 +385,7 @@ with its copy where NAOMI inserts new ones:
 | `PassengerStopSceneInit` | `NAOMI_CHANGE_RELINE_BUS` | Reline mode 1 skips the stop scene (`skipStopTask`); DC: practice mode unless its rules ask for the scene |
 | `AttractStart` | `NAOMI_CHANGE_ATTRACT_DEMOS` | Two demos (index 1 then 0: `demo1`, `demo10`) from a 14-entry table of NAOMI's own (DC: 10 of 20) |
 | `demoLoadTask`, `AttractStart` | `NAOMI_CHANGE_DEMO_QUEUES` | `AttractStart` collects texture memory (`njGarbageTexture(var_tex, 0xc00)`) and inits the queues for 3 DATs and 1 PVM (DC 1 DAT); the load task frees them after unpacking |
-| `AttractRequestAssets`, `AttractInstallGuide` and 20 helpers | `NAOMI_CHANGE_ATTRACT_GUIDE` | New: `route` requests `add_demo_parts.dat`/`.dat`/`.pvm` into `var_8c1d9094.res_0x04` (16 bytes: the demo bus camera word, then the resource group), and `game`'s `GameEnterDrive` installs a task over the demo player (where DC installed `attractDemoTask`): demo 1 runs the cinematic tour, demo 0 a guide of twelve phases (scrolling prompts: close the doors, accelerate, drive safely, announce, signal, brake; bobbing arrows and blinking sprites, the demo paused while a prompt is up, `var_8c1d9094` giving it the bus camera). Either ends after its time (the tour's 1800 frames), on switch 0x80 (free play: `var_8c1d8d60` 1; else when `049b60`'s `FUN_8c0499c4` allows, starting a game through `game`'s `FUN_8c024976`/`FUN_8c024514`), or when `var_8c1d8d20`'s first two words pass their values at the start (to the title); one empty uncalled function (`FUN_8c0280f8`) |
+| `AttractRequestAssets`, `AttractInstallGuide` and 20 helpers | `NAOMI_CHANGE_ATTRACT_GUIDE` | New: `route` requests `add_demo_parts.dat`/`.dat`/`.pvm` into `var_8c1d9094.res_0x04` (16 bytes: the demo bus camera word, then the resource group), and `game`'s `GameEnterDrive` installs a task over the demo player (where DC installed `attractDemoTask`): demo 1 runs the cinematic tour, demo 0 a guide of twelve phases (scrolling prompts: close the doors, accelerate, drive safely, announce, signal, brake; bobbing arrows and blinking sprites, the demo paused while a prompt is up, `var_8c1d9094` giving it the bus camera). Either ends after its time (the tour's 1800 frames), on switch 0x80 (free play: `var_8c1d8d60` 1; else when `0475c4`'s `FUN_8c0499c4` allows, starting a game through `game`'s `FUN_8c024976`/`FUN_8c024514`), or when `var_8c1d8d20`'s first two words pass their values at the start (to the title); one empty uncalled function (`FUN_8c0280f8`) |
 | `var_loadingResourceGroup` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | Gone from `globals`' B, and `game` no longer requests `loading.pvm`/`load_parts.dat`/`loading.dat`: NAOMI's `route` draws a loading screen of its own (`load_arcade.pvr`/`.bin`, quad textures). `route`'s and `game`'s DC uses are under the flag; `GameInit` requests `route`'s instead (`RouteRequestLoadingScreen`) |
 | `route` data, `requestCourseAssets` | `NAOMI_CHANGE_ARCADE_COURSES` | NAOMI's course tables (segments, stop counts, scene objects, a 49th course); each `CourseConfig` gains `schedules_0x68`, three schedules, and `requestCourseAssets` stores to `ukn_0x0c` the one `023be8`'s operator setting picks (`FUN_8c0249be`, `OperatorSettings.schedule_0x00`) |
 | `requestCourseAssets` | `NAOMI_CHANGE_COMMON_DIR` | Shinjuku's and Wangan's courses load from `\COMMON` (DC `\SD_COMMON` etc.); the PVR directories and Ome's stay |
@@ -400,7 +411,7 @@ with its copy where NAOMI inserts new ones:
 | `GameStartCourse` | `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE` | A course starts in manual drive mode (DC: the saved `driveMode_0xc5`) |
 | `bootTask` | `NAOMI_CHANGE_SOUND_LOADS_OWN_FILES` | Once `GameInit`'s assets are in, it hands over to the title at once (DC: a second pass for `manatee.drv`/`bus.mlt`) |
 | `bootTask` | `NAOMI_CHANGE_TITLE_ROM_TEXTURE` | Before `TitleStart`, `title`'s `FUN_8c02b8a4` reads entry 15 of `023be8`'s cartridge ROM table (`init_8c0585e0`) into a 256x256 RGB565 texture of `title`'s (global index 200011) |
-| `GameInit`, `GameMain` | `NAOMI_CHANGE_ARCADE_IO` | `023be8`'s JVS I/O: `GameInit` starts it first (`FUN_8c024e8e`) and brings it up last (`FUN_8c024e4c`: the I/O board check, whose failure shows an error screen; `var_8c1d8d20` cleared; the motor link reset); every frame `GameMain` first runs `049b60`'s `FUN_8c049bf0`, reads the switches (`FUN_8c024dd4`; on TEST it exits the system and jumps through a BIOS vector, `0475c4`'s `FUN_8c048076`: the test mode, inferred), checks the board every 1800 frames (`FUN_8c023d52`), sends the outputs (`FUN_8c0245a0`) and runs `FUN_8c049cec`. `GameMain` also reserves 0xE0 bytes of frame nothing touches (an unused `char[0xe0]`, a guess) |
+| `GameInit`, `GameMain` | `NAOMI_CHANGE_ARCADE_IO` | `023be8`'s JVS I/O: `GameInit` starts it first (`FUN_8c024e8e`) and brings it up last (`FUN_8c024e4c`: the I/O board check, whose failure shows an error screen; `var_8c1d8d20` cleared; the motor link reset); every frame `GameMain` first runs `coin`'s `CoinUpdate`, reads the switches (`FUN_8c024dd4`; on TEST it exits the system and jumps through a BIOS vector, `0475c4`'s `FUN_8c048076`: the test mode, inferred), checks the board every 1800 frames (`FUN_8c023d52`), sends the outputs (`FUN_8c0245a0`) and runs `CoinSave`. `GameMain` also reserves 0xE0 bytes of frame nothing touches (an unused `char[0xe0]`, a guess) |
 | `GameMain` | `NAOMI_CHANGE_COIN_CREDITS` | Once sound is up (`var_midiHandles[0]`), `FUN_8c024ba0` copies the credit state into `var_8c1d8d20` and, unless free play, plays MIDI SFX 24 on a coin or a service credit (up to 9 credits) |
 | `GameMain` | `NAOMI_CHANGE_MOTOR_STATUS` | After the tasks, steps `023be8`'s motor link (`FUN_8c023d34`) unless operator setting byte `FUN_8c0249b2` is 3 or more |
 | `GameInit` | `NAOMI_CHANGE_GRAPHICS_MEMORY` | 0x2C0000 bytes of texture memory (DC 0x100000); vertex buffers 960000/320000/320000/480000/30000 (DC 800000/320000/320000/320000/20000) |
