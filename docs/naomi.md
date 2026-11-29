@@ -28,6 +28,12 @@ program; the test-mode program after it is ignored). It derives from Rev A
   from C, its `.src` moves to `naomi/asm/matched/` (as `asm/matched/` for the
   DC units): the matching build no longer assembles it, the tests do (see
   Testing).
+- NAOMI-only C lives in `naomi/src/<name>.c`, with the headers of the
+  NAOMI-only units. A `naomi/<name>` unit builds from its `naomi/asm` file
+  while that exists and from `naomi/src` once it moves to `naomi/asm/matched/`,
+  as a DC unit does with `asm/decompiled/`. The test build compiles every
+  `naomi/src` file and assembles the `naomi/asm` of those still in progress.
+  `naomi/src` is on every build's include path.
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
   then the game, then 608 R10.1 library members named one by one

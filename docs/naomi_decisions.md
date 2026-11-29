@@ -312,7 +312,8 @@ Each one says what was done and how to undo it.
   comes back. Done: `unused_load` is in `013ae8_route`, `drive_msg` in
   `02b2f0_grading` (NAOMI's `0429c0_grading`); all three builds still match.
 - **`naomi/src/`** holds NAOMI-only C: `title`'s rewrite, `023be8` and the
-  other NAOMI-only units.
+  other NAOMI-only units. Done: set up (docs/naomi.md), with empty
+  `023be8.c` and `028ce4_title.c` and the NAOMI-only headers moved there.
 - **`stop`:** duplicate `StopSetup` under a NAOMI flag for now. Later: look
   again for one shared source, or for a compiler change between the DC and
   NAOMI builds (which would mean adapting the tools). Superseded: the dead
@@ -397,7 +398,7 @@ Each one says what was done and how to undo it.
     replaced.
   - `TitleStart` (97): spread over five functions, at most 27 in
     `FUN_8c02ad5c` (57, the one `results` calls with 1); replaced.
-  So it goes to `naomi/src/`, which is not set up. Its 26-byte raw block
+  So it goes to `naomi/src/` (scaffolded as `028ce4_title.c`). Its 26-byte raw block
   (8C0297DA, an unreferenced function) is decoded.
 
 ## Log

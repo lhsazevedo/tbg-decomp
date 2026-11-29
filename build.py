@@ -103,6 +103,7 @@ UNITS = [
 EXTRA_UNITS = {"scif", "serial_debug"}
 
 DECOMPILED_ASM_DIR = Path("asm/decompiled")
+NAOMI_SRC_DIR = Path("naomi/src")
 
 # NAOMI link order of the game objects (the libraries' is in
 # build/lnk_naomi.sub): the DC units it shares, and its own in naomi/asm
@@ -401,16 +402,17 @@ def version_define(version):
 
 
 def c_source(unit):
+    if unit.startswith("naomi/"):
+        return NAOMI_SRC_DIR / f"{Path(unit).name}.c"
     return Path("src") / f"{unit}.c"
 
 
 def matching_source(unit, version):
     """The asm a unit's matching build assembles, or None for its C."""
     name = Path(unit).name
-    if unit.startswith("naomi/"):
-        return VERSIONS[version].asm / f"{name}.src"
-    if (DECOMPILED_ASM_DIR / f"{name}.src").exists():
-        return DECOMPILED_ASM_DIR / f"{name}.src"
+    asm = VERSIONS[version].asm if unit.startswith("naomi/") else DECOMPILED_ASM_DIR
+    if (asm / f"{name}.src").exists():
+        return asm / f"{name}.src"
     return None
 
 
@@ -480,12 +482,20 @@ def build_matching(sdk, args):
 def build_test(sdk, args):
     """The C, and the asm the tests also run it against: the original's
     asm/decompiled (a unit its matching build compiles from C is tested
-    against the C alone), NAOMI's naomi/asm/matched."""
+    against the C alone), NAOMI's naomi/asm/matched, plus the naomi/asm of a
+    naomi/src unit still being decompiled."""
+    version = VERSIONS[args.version]
     out = output_dir("output_test", args.version)
     fresh(out)
-    for src in sorted(VERSIONS[args.version].test_asm.glob("*.src")):
+    c_srcs = sorted(Path("src").rglob("*.c"))
+    asm_srcs = sorted(version.test_asm.glob("*.src"))
+    if version.asm:
+        naomi_c = sorted(NAOMI_SRC_DIR.glob("*.c"))
+        c_srcs += naomi_c
+        asm_srcs += [a for a in (version.asm / f"{c.stem}.src" for c in naomi_c) if a.exists()]
+    for src in asm_srcs:
         sdk.asmsh(src, obj_path(out, src), ["UNIT_TESTING"])
-    for src in sorted(Path("src").rglob("*.c")):
+    for src in c_srcs:
         sdk.shc(src, obj_path(out, src), BUILD / "shc_testing.sub",
                 ["__SHC__", "UNIT_TESTING", version_define(args.version)])
     sdk.summary()

@@ -1,4 +1,4 @@
--include=src,src/core,src/ui
+-include=src,src/core,src/ui,naomi/src
 -debug 
 -section=p=P,c=C,d=D,b=B 
 -fpu=single 

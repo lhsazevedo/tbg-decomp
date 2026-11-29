@@ -1,5 +1,5 @@
 /* 8c023be8: a NAOMI-only unit (the arcade I/O: switches, axes, lamps,
-   vibration, the motor board), still asm (naomi/asm/023be8.src). */
+   vibration, the motor board), decompiled in naomi/src/023be8.c; still asm in naomi/asm/023be8.src. */
 #ifndef _023BE8_H
 #define _023BE8_H
 
