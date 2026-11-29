@@ -45,6 +45,7 @@
           .IMPORT     _var_runState_8c2285c4
           .IMPORT     _var_scratchMatrix_8c1bc46c
           .EXPORT     _StopAdvance_8c02ccc6
+          .EXPORT     _StopDrawMarker_8c02cd92
           .EXPORT     _StopGetArea_8c02cd7a
           .EXPORT     _StopGetSegment_8c02cd6a
           .EXPORT     _StopSetup_8c02caba
@@ -63,7 +64,6 @@
           .EXPORT     _var_waitingPassengers_8c228798
           .AIFDEF UNIT_TESTING
           .EXPORT     _advanceStopSegment_8c02ccae
-          .EXPORT     _drawStopMarker_8c02cd92
           .EXPORT     _pickWaitingPassengers_8c02c8ae
           .EXPORT     _resetStopState_8c02c884
           .EXPORT     _var_currentStopHeading_8c2288fc
@@ -798,7 +798,7 @@ LP_8c02cea8:
           .DATA.L     H'FFFF0000
 LP_8c02ceac:
           .DATA.L     _var_currentCourse_8c1bb868+H'8
-_drawStopMarker_8c02cd92:
+_StopDrawMarker_8c02cd92:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_8c02cf90,R3
@@ -1084,7 +1084,7 @@ LP_8c02d0b8:
 LP_8c02d0bc:
           .DATA.L     _var_fuuLastFrame_8c1bc450
 LP_8c02d0c0:
-          .DATA.L     _drawStopMarker_8c02cd92
+          .DATA.L     _StopDrawMarker_8c02cd92
 LP_8c02d0c4:
           .DATA.L     _RenderQueueDraw_8c0223ea
 LP_8c02d0c8:

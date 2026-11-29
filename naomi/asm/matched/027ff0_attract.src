@@ -21,7 +21,7 @@
           .IMPORT     _MessageBoxScrollWrapped_8c042554
           .IMPORT     _MessageBoxScrollStart_8c04255a
           .IMPORT     _MessageBoxScroll_8c042592
-          .IMPORT     _drawStopMarker_8c02cd92
+          .IMPORT     _StopDrawMarker_8c02cd92
           .IMPORT     _FUN_8c0499c4
           .IMPORT     _MessageBoxDrawText_8c02af1c
           .IMPORT     _MessageBoxOpenTextbox_8c02ae3e
@@ -1609,7 +1609,7 @@ LP_8c028b0c:
 LP_8c028b10:
           .DATA.L     _var_fuuLastFrame_8c1bc450
 LP_8c028b14:
-          .DATA.L     _drawStopMarker_8c02cd92
+          .DATA.L     _StopDrawMarker_8c02cd92
 LP_8c028b18:
           .DATA.L     _MessageBoxDrawText_8c02af1c
 LP_8c028b1c:

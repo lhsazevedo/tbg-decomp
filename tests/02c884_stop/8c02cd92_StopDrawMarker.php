@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * _drawStopMarker_8c02cd92(int arg0): draws the "fuu" stop-marker model at
+ * _StopDrawMarker_8c02cd92(int arg0): draws the "fuu" stop-marker model at
  * the upcoming stop's position (var_nextStopPoint_8c228900),
  * facing its heading (var_nextStopHeading_8c228714) and animated by the frame counter
  * var_fuuFrame_8c1bc44c. Installed as a DrawFn; arg0 is unused.
@@ -46,7 +46,7 @@ return new class extends TestCase {
 
         $mat = $this->addressOf('_var_scratchMatrix_8c1bc46c');
 
-        $this->call('_drawStopMarker_8c02cd92')->with(0);
+        $this->call('_StopDrawMarker_8c02cd92')->with(0);
 
         $this->shouldCall('_njUnitMatrix')->with($mat);
         $this->shouldCall('_njTranslate')->with($mat, 11.0, 22.0, 33.0);

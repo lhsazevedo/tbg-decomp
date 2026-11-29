@@ -53,7 +53,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_njSqrt')->with(16.0)->andReturn(4.0);
         $this->shouldWriteFloat($this->addressOf('_var_fuuFrame_8c1bc44c'), 1.0);
-        $this->shouldCall('_RenderQueueDraw_8c0223ea')->with(0, $this->addressOf('_drawStopMarker_8c02cd92'), 0);
+        $this->shouldCall('_RenderQueueDraw_8c0223ea')->with(0, $this->addressOf('_StopDrawMarker_8c02cd92'), 0);
         $this->shouldWriteFloat($runState + 0x28, 4.0);
         $this->shouldWriteLong($bus + 0x2b4, 3);
         $this->shouldWriteLong($runState + 0x20, 3);

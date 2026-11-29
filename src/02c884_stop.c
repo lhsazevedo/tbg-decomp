@@ -369,11 +369,7 @@ PathRecord *StopGetRelineArea_8c0446de(int relinePoint)
 }
 #endif
 
-#if NAOMI_CHANGE_ATTRACT_GUIDE
-void drawStopMarker_8c02cd92(int arg0)
-#else
-STATIC void drawStopMarker_8c02cd92(int arg0)
-#endif
+void StopDrawMarker_8c02cd92(int arg0)
 {
     njUnitMatrix(&var_scratchMatrix_8c1bc46c);
     njTranslate(&var_scratchMatrix_8c1bc46c, var_nextStopPoint_8c228900.x, var_nextStopPoint_8c228900.y, var_nextStopPoint_8c228900.z);
@@ -426,7 +422,7 @@ void StopUpdateArrival_8c02ce48(void)
         if (var_fuuFrame_8c1bc44c >= var_fuuLastFrame_8c1bc450) {
             var_fuuFrame_8c1bc44c = 0.0f;
         }
-        RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, drawStopMarker_8c02cd92, 0);
+        RenderQueueDraw_8c0223ea(RENDER_LAYER_MAIN, StopDrawMarker_8c02cd92, 0);
         if (distance < var_runState_8c2285c4.stopMinDistance_0x28) {
             var_runState_8c2285c4.stopMinDistance_0x28 = distance;
         }

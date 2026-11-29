@@ -32,10 +32,8 @@ PathRecord *StopGetArea_8c02cd7a(int segmentIndex);
 PathRecord *StopGetRelineArea_8c0446de(int relinePoint);
 #endif
 
-#if NAOMI_CHANGE_ATTRACT_GUIDE
-/* NAOMI's attract draws the marker too. */
-void drawStopMarker_8c02cd92(int arg0);
-#endif
+/* NAOMI's attract draws it too. */
+void StopDrawMarker_8c02cd92(int arg0);
 
 /* Steps RunState.stopPhase_0x20 once per frame. */
 void StopUpdateArrival_8c02ce48(void);

@@ -70,6 +70,8 @@ KEEP_PUBLIC = {
     "RouteInstallUnusedLoad_8c014934",
     # unused debug-menu entry point
     "ReplayMenuOpen_8c01673a",
+    # only NAOMI's attract calls it
+    "StopDrawMarker_8c02cd92",
     # only caller is 01614c_replay_menu's unreferenced startReplaySave_8c016924,
     # which the plain build drops
     "ReplayCodecPack_8c02f934",

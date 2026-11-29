@@ -166,7 +166,7 @@ Each one says what was done and how to undo it.
     `nextPhase`, `AttractGuideState` (its `frozen_0x08` stops the demo's
     tasks); `init_demoModes_8c06202c` (1 guide, 0 tour). `game`'s, `title`'s
     and `049b60`'s callees keep `FUN_`/`var_` names; `stop`'s `FUN_8c04471a`
-    became `drawStopMarker_8c02cd92` with `stop`'s port (Taken 49).
+    became `StopDrawMarker_8c02cd92` with `stop`'s port (Taken 49).
     `var_8c1d8d60` is declared `int` (only its first word is read; the object
     is 44 bytes in `globals`). Undo: rename.sh.
 34. **Added `src/049b60.h`** for the NAOMI-only asm unit's `FUN_8c0499c4`
@@ -250,11 +250,12 @@ Each one says what was done and how to undo it.
     duplicate `StopSetup` under the flag. Tracked under Open. Undo: delete the
     four lines; `stop` then misses by that one register swap (back to
     `naomi/asm`, or the duplicate).
-49. **`drawStopMarker_8c02cd92` is public under `NAOMI_CHANGE_ATTRACT_GUIDE`**
-    (DC: `STATIC`), keeping its name: NAOMI's `attract` calls it (was
-    `FUN_8c04471a`). A PascalCase name would have to be public in the DC builds
-    too (one more rename through `asm/matched`, `asm/reva` and the DC tests).
-    Undo: rename it `StopDrawMarker` and make it public everywhere.
+49. **`StopDrawMarker_8c02cd92` is public in every build** (was `drawStopMarker`,
+    and `FUN_8c04471a` in NAOMI): NAOMI's `attract` calls it. On DC nothing else
+    does, so it is in `check_private_decls.py`'s `KEEP_PUBLIC`. Superseded the
+    first form, public only under `NAOMI_CHANGE_ATTRACT_GUIDE`, which switched
+    linkage per target. Undo: rename back and make it `STATIC` with a NAOMI
+    `#if` on the definition.
 
 50. **`game`'s catch-all `NAOMI_CHANGE_ARCADE_SYSTEM` split by what each call
     does** (names marked * are inferred from the asm):

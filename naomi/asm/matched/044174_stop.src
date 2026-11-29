@@ -46,7 +46,7 @@
           .EXPORT     _StopGetSegment_8c02cd6a
           .EXPORT     _StopGetArea_8c02cd7a
           .EXPORT     _StopGetRelineArea_8c0446de
-          .EXPORT     _drawStopMarker_8c02cd92
+          .EXPORT     _StopDrawMarker_8c02cd92
           .EXPORT     _StopUpdateArrival_8c02ce48
           .EXPORT     _var_segmentHasStop_8c2286a4
           .EXPORT     _var_startStopIndex_8c228704
@@ -835,7 +835,7 @@ LAB_8c044704:
           LDS.L       @R15+,PR
           RTS
           NOP
-_drawStopMarker_8c02cd92:
+_StopDrawMarker_8c02cd92:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_8c0447ac,R3
@@ -1210,7 +1210,7 @@ LP_8c0449cc:
 LP_8c0449d0:
           .DATA.L     _var_fuuLastFrame_8c1bc450
 LP_8c0449d4:
-          .DATA.L     _drawStopMarker_8c02cd92
+          .DATA.L     _StopDrawMarker_8c02cd92
 LP_8c0449d8:
           .DATA.L     _RenderQueueDraw_8c0223ea
 LP_8c0449dc:

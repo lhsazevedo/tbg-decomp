@@ -61,11 +61,11 @@
           .EXPORT     _var_waitingPassengers_8c228798 ; 02d06c, 02d968
           .EXPORT     _var_passengerSprite_8c2288d8 ; 02d06c, 02d19c
           .EXPORT     _var_stopTaskGroup_8c2288f8 ; 0129cc_game, 02d19c, 02d968
+          .EXPORT     _StopDrawMarker_8c02cd92
           .AIFDEF UNIT_TESTING
           .EXPORT     _resetStopState_8c02c884
           .EXPORT     _pickWaitingPassengers_8c02c8ae
           .EXPORT     _advanceStopSegment_8c02ccae
-          .EXPORT     _drawStopMarker_8c02cd92
           .EXPORT     _var_currentStopHeading_8c2288fc
           .EXPORT     _var_nextStopPoint_8c228900
           .EXPORT     _var_nextStopArea_8c22890c
@@ -721,7 +721,7 @@ _StopGetArea_8c02cd7a:
           SHLL        R0
           RTS
           MOV.L       @(R0,R3),R0
-_drawStopMarker_8c02cd92:
+_StopDrawMarker_8c02cd92:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_GEN_16762+66,R3
@@ -1050,7 +1050,7 @@ LP_GEN_27124:
           .DATA.L _var_nextStopPoint_8c228900+H'8 ; H'8C02D038 (.z)
           .DATA.L _njSqrt ; H'8C02D03C
           .DATA.L _var_fuuLastFrame_8c1bc450 ; H'8C02D040
-          .DATA.L _drawStopMarker_8c02cd92 ; H'8C02D044
+          .DATA.L _StopDrawMarker_8c02cd92 ; H'8C02D044
           .DATA.L _RenderQueueDraw_8c0223ea ; H'8C02D048
           .DATA.L H'40400000 ; H'8C02D04C
           .DATA.L _var_busState_8c1bb9d0+H'27C ; H'8C02D050 (speed_0x27c)

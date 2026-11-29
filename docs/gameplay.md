@@ -259,7 +259,7 @@ candidate for a live per-stop request flag; no reader or writer exists in
 decompiled code, and unlike `var_segmentHasStop_8c2286a4` (a per-run scratch array reset
 every course) it belongs to a table that reads as static per-route load
 data, so it does not fit the request role. Its purpose is still unconfirmed.
-- **World-space marker.** `drawStopMarker_8c02cd92`
+- **World-space marker.** `StopDrawMarker_8c02cd92`
   (`02c884_stop.c`) draws a `fuu.njd`/`fuu.pvm` model (its own animation
   loop) at the upcoming active stop's position/heading, but only while
   `StopUpdateArrival_8c02ce48`'s state machine is in its approach phase
