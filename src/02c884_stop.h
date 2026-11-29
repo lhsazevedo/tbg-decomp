@@ -16,6 +16,11 @@ void StopSetup_8c02caba(void);
 /* Makes the next stop's segment current and finds the stop after it. */
 void StopAdvance_8c02ccc6(void);
 
+#if NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F
+/* StopAdvance's headings through atan2f; nothing calls it. */
+void FUN_8c044618(void);
+#endif
+
 CourseSegment *StopGetSegment_8c02cd6a(int segmentIndex);
 
 /* The first record of the segment's stop line in lineBus_0x08: where the bus
@@ -28,8 +33,8 @@ PathRecord *StopGetRelineArea_8c0446de(int relinePoint);
 #endif
 
 #if NAOMI_CHANGE_ATTRACT_GUIDE
-/* drawStopMarker_8c02cd92, which NAOMI's stop exports. */
-void FUN_8c04471a(int arg0);
+/* NAOMI's attract draws the marker too. */
+void drawStopMarker_8c02cd92(int arg0);
 #endif
 
 /* Steps RunState.stopPhase_0x20 once per frame. */

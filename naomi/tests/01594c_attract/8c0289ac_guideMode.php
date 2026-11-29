@@ -30,7 +30,7 @@ return new class extends TestCase {
     private function frame(float $fuu): void
     {
         $this->shouldWriteFloat($this->addressOf('_var_fuuFrame_8c1bc44c'), $fuu);
-        $this->shouldCall('_FUN_8c04471a')->with(0);
+        $this->shouldCall('_drawStopMarker_8c02cd92')->with(0);
         $this->shouldCall('_MessageBoxDrawText_8c02af1c')->with(7);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -4.0, $this->res(), 0);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -5.0, $this->res(), 9);

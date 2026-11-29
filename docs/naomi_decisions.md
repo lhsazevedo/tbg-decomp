@@ -166,9 +166,9 @@ Each one says what was done and how to undo it.
     `nextPhase`, `AttractGuideState` (its `frozen_0x08` stops the demo's
     tasks); `init_demoModes_8c06202c` (1 guide, 0 tour). `game`'s, `title`'s
     and `049b60`'s callees keep `FUN_`/`var_` names; `stop`'s `FUN_8c04471a`
-    (its `drawStopMarker`, exported by NAOMI) keeps its NAOMI name until
-    `stop` is ported. `var_8c1d8d60` is declared `int` (only its first word
-    is read; the object is 44 bytes in `globals`). Undo: rename.sh.
+    became `drawStopMarker_8c02cd92` with `stop`'s port (Taken 49).
+    `var_8c1d8d60` is declared `int` (only its first word is read; the object
+    is 44 bytes in `globals`). Undo: rename.sh.
 34. **Added `src/049b60.h`** for the NAOMI-only asm unit's `FUN_8c0499c4`
     (no DC header exists; the no-local-extern rule needs one). Undo: move the
     declaration elsewhere.
@@ -241,6 +241,21 @@ Each one says what was done and how to undo it.
     registered with it", an inference). Added `src/0275ac.h` for the NAOMI-only
     asm unit's `FUN_8c027660`. Undo: rename.
 
+48. **SHIM, accepted by the owner as an interim step: `StopSetup`'s dead
+    `if (0) { totalSegments = 1; }`** after the `extraStopCount` statement,
+    inside `NAOMI_CHANGE_NO_EVENT_STOPS`. It stands in for an unknown NAOMI
+    edit. The extra reference to `totalSegments` breaks a priority tie (7 vs
+    7) between `totalSegments` and `&var_currentCourseConfig` for R10/R11, so
+    NAOMI's assignment wins (`totalSegments` in R11). The alternative was a
+    duplicate `StopSetup` under the flag. Tracked under Open. Undo: delete the
+    four lines; `stop` then misses by that one register swap (back to
+    `naomi/asm`, or the duplicate).
+49. **`drawStopMarker_8c02cd92` is public under `NAOMI_CHANGE_ATTRACT_GUIDE`**
+    (DC: `STATIC`), keeping its name: NAOMI's `attract` calls it (was
+    `FUN_8c04471a`). A PascalCase name would have to be public in the DC builds
+    too (one more rename through `asm/matched`, `asm/reva` and the DC tests).
+    Undo: rename it `StopDrawMarker` and make it public everywhere.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -257,7 +272,8 @@ Each one says what was done and how to undo it.
   other NAOMI-only units.
 - **`stop`:** duplicate `StopSetup` under a NAOMI flag for now. Later: look
   again for one shared source, or for a compiler change between the DC and
-  NAOMI builds (which would mean adapting the tools).
+  NAOMI builds (which would mean adapting the tools). Superseded: the dead
+  `if (0)` placeholder instead (Taken 48).
 - **`game`:** keep searching for `GameInit`'s dead `mov r12,r2`, probably with
   better tooling. Deferred, since everything else matches.
 
@@ -316,21 +332,23 @@ Each one says what was done and how to undo it.
   - `njSetPvmTextureList`/`njLoadTexturePvmMemory` in lib unit 078cb8;
   - `pdGetPeripheral` for lib unit 073374's `FUN_8c073870` (`input` calls it as
     DC calls the SDK's).
-- **`stop` blocked:** one R10/R11 swap in `StopSetup` (NAOMI keeps
-  `totalSegments` in R11, `&var_currentCourseConfig` in R10; ours the other
-  way: priori 7 each, profit 2 vs 1). Batch 9 ran the forcing oracle on it
-  (NAOMI reference): the single changes that match are `totalSegments` +1,
-  `extraStopCount`, `activeStopCount` or the `segmentHasStop[pick]` CSE temp
-  -1, or constant 44 -1. Forcing the same items on DC: every one breaks Rev A
-  but the 44 one, and 44 counts only as weight-4 loop occurrences, so no
-  source gives it -1. So no shared form keeps both DC objects; NAOMI may have
-  respelled a shared line (unknowable), which would need an `#if` around
-  shared code. Tried and negative: chained `activeStopCount = totalSegments = 0`
-  (both orders), initialisers in the declarations, `while (extraStopCount)`,
-  `extraStopCount = extraStopCount - 1`, merged pick `if`s, plus batch 6's
-  loop forms. WIP: scratchpad `stop_wip_b9.patch` (not in the repo). When it
-  ports, `drawStopMarker` must be public under NAOMI: `attract` calls it
-  (`FUN_8c04471a` in `stop.h`).
+- **StopSetup: revisit the dead `if (0)` placeholder** (Taken 48). NAOMI keeps
+  `totalSegments` in R11 and `&var_currentCourseConfig` in R10; without the
+  placeholder ours is the other way (priority 7 each, profit 2 vs 1).
+  - No DC-neutral respelling was found. The closest, an ungated dead call
+    `if (0) { AsqGetRandomInRangeA_8c012178(totalSegments); }`, kept orig
+    identical but swapped r4/r5 in Rev A's pick loop.
+  - Forcing oracle (batch 9, NAOMI reference): the single changes that match
+    are `totalSegments` +1, `extraStopCount`, `activeStopCount` or the
+    `segmentHasStop[pick]` CSE temp -1, or constant 44 -1. Forced on DC, each
+    breaks Rev A but the 44 one, and 44 counts only as weight-4 loop
+    occurrences, so no source gives it -1.
+  - SHC 5.1 releases R04 to R13 compile it identically, so the compiler is not
+    the cause.
+  - Also tried, negative: chained `activeStopCount = totalSegments = 0` (both
+    orders), initialisers in the declarations, `while (extraStopCount)`,
+    `extraStopCount = extraStopCount - 1`, merged pick `if`s, batch 6's loop
+    forms.
 - **`drive_msg` blocked: NAOMI built `drive_msg` and `grading` as one object.**
   Its `DriveMsgDraw` `bsr`s and tail-calls (`bra`) NAOMI-only functions that sit
   after `grading`'s first function, `adjustPoints`, so the two DC sources were
@@ -385,3 +403,4 @@ Each one says what was done and how to undo it.
 - Batch 10: route blocked (one object with `unused_load`, see Open); the bootstrap's game/route/023be8 names fixed (Taken 40).
 - Batch 10: game blocked by one instruction in `GameInit` (see Open; WIP in scratchpad).
 - Batch 11: route built from C, one object with `unused_load` (`NAOMI_CHANGE_ARCADE_COURSES`, `NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE`, `NAOMI_CHANGE_COMMON_DIR`, `NAOMI_CHANGE_ARCADE_MAC_FILES`, `NAOMI_CHANGE_SEGMENT_REFUND_SETTING`, reused six; Taken 43-47); `requestCourseAssets` untested (struct return).
+- Batch 12: stop built from C (`NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT`, `NAOMI_CHANGE_NO_EVENT_STOPS`, `NAOMI_CHANGE_STOP_SETUP_SCHEDULE`, `NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5`, `NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F`, reused `NAOMI_CHANGE_RELINE_BUS`; Taken 48-49, `StopSetup`'s shim).

@@ -1,7 +1,7 @@
 ; 044174_stop: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AsqGetRandomInRangeA_8c012178
-          .IMPORT     _FUN_8c043de6
-          .IMPORT     _FUN_8c043fc6
+          .IMPORT     _GradeRunComplete_8c02c586
+          .IMPORT     _GradeOnFadePracticeEnd_8c02c784
           .IMPORT     _GroundProbeInterpolateHeight_8c020f7e
           .IMPORT     _GroundQueryFindPolygon_8c020914
           .IMPORT     _RenderQueueDraw_8c0223ea
@@ -30,7 +30,7 @@
           .IMPORT     _var_hudState_8c22643c
           .IMPORT     _var_driveCueState_8c2264b8
           .IMPORT     _var_fadeCompleteCallback_8c22656c
-          .IMPORT     _var_8c244f9c
+          .IMPORT     _var_runState_8c2285c4
           .IMPORT     _var_activeGroundGrid_8c2264d4
           .IMPORT     _var_activePedPreset_8c22822c
           .IMPORT     _var_activeTrafficPreset_8c227e14
@@ -38,37 +38,37 @@
           .IMPORT     _var_currentCourse_8c1bb868
           .IMPORT     _var_playMode_8c1bb8d0
           .IMPORT     _var_route_8c18ad1c
-          .IMPORT     _var_runState_8c2285c4
           .IMPORT     _var_scratchMatrix_8c1bc46c
-          .EXPORT     _FUN_8c044174
-          .EXPORT     _FUN_8c04419e
           .EXPORT     _StopUninstallGroup_8c02ca96
           .EXPORT     _StopSetup_8c02caba
-          .EXPORT     _FUN_8c04455c
-          .EXPORT     _FUN_8c044574
+          .EXPORT     _StopAdvance_8c02ccc6
           .EXPORT     _FUN_8c044618
           .EXPORT     _StopGetSegment_8c02cd6a
           .EXPORT     _StopGetArea_8c02cd7a
           .EXPORT     _StopGetRelineArea_8c0446de
-          .EXPORT     _FUN_8c04471a
-          .EXPORT     _FUN_8c0447d4
-          .EXPORT     _var_8c24507c
-          .EXPORT     _var_8c2450dc
+          .EXPORT     _drawStopMarker_8c02cd92
+          .EXPORT     _StopUpdateArrival_8c02ce48
+          .EXPORT     _var_segmentHasStop_8c2286a4
+          .EXPORT     _var_startStopIndex_8c228704
           .EXPORT     _var_prevStopSegment_8c22870c
           .EXPORT     _var_nextStopSegment_8c228710
-          .EXPORT     _var_8c2450ec
+          .EXPORT     _var_nextStopHeading_8c228714
           .EXPORT     _var_seats_8c228718
           .EXPORT     _var_stopTaskGroup_8c2288f8
-          .EXPORT     _var_8c2452d4
-          .EXPORT     _var_8c2452d8
-          .EXPORT     _var_8c2452e0
-          .EXPORT     _var_8c2452e4
           .EXPORT     _var_currentSegment_8c228708
           .EXPORT     _var_passengerSprite_8c2288d8
           .EXPORT     _var_waitingPassengerCount_8c228794
           .EXPORT     _var_waitingPassengers_8c228798
+          .AIFDEF UNIT_TESTING
+          .EXPORT     _resetStopState_8c02c884
+          .EXPORT     _pickWaitingPassengers_8c02c8ae
+          .EXPORT     _advanceStopSegment_8c02ccae
+          .EXPORT     _var_currentStopHeading_8c2288fc
+          .EXPORT     _var_nextStopPoint_8c228900
+          .EXPORT     _var_nextStopArea_8c22890c
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c044174:
+_resetStopState_8c02c884:
           MOV.L       LP_8c0443d8,R7
           MOV         #-1,R5
           MOV         R7,R6
@@ -91,7 +91,7 @@ LAB_8c04417e:
           MOV.L       R3,@(20,R4)
           RTS
           MOV.L       R2,@(28,R4)
-_FUN_8c04419e:
+_pickWaitingPassengers_8c02c8ae:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -408,7 +408,7 @@ LP_8c0443ec:
 LP_8c0443f0:
           .DATA.L     _var_activeGroundGrid_8c2264d4
 LP_8c0443f4:
-          .DATA.L     _var_8c2452d8
+          .DATA.L     _var_nextStopPoint_8c228900
 LP_8c0443f8:
           .DATA.L     _GroundQueryFindPolygon_8c020914
 LP_8c0443fc:
@@ -418,9 +418,9 @@ LP_8c044400:
 LP_8c044404:
           .DATA.L     _syMalloc
 LP_8c044408:
-          .DATA.L     _var_8c24507c
+          .DATA.L     _var_segmentHasStop_8c2286a4
 LP_8c04440c:
-          .DATA.L     _var_8c2452e4
+          .DATA.L     _var_nextStopArea_8c22890c
 LP_8c044410:
           .DATA.L     _var_currentCourse_8c1bb868+H'2C
 LP_8c044414:
@@ -526,13 +526,13 @@ LAB_8c0444c4:
           MOV.L       @R4,R1
           MOV.L       LP_8c044550,R3
           ADD         #-1,R1
-          BSR         _FUN_8c044174
+          BSR         _resetStopState_8c02c884
           MOV.L       R1,@R3
-          BSR         _FUN_8c04419e
+          BSR         _pickWaitingPassengers_8c02c8ae
           NOP
-          BSR         _FUN_8c044574
+          BSR         _StopAdvance_8c02ccc6
           NOP
-          BSR         _FUN_8c04455c
+          BSR         _advanceStopSegment_8c02ccae
           NOP
           MOV.L       LP_8c044558,R3
           MOV.L       LP_8c044554,R4
@@ -590,7 +590,7 @@ LP_8c044540:
 LP_8c044544:
           .DATA.L     _var_activePedPreset_8c22822c
 LP_8c044548:
-          .DATA.L     _var_8c2450dc
+          .DATA.L     _var_startStopIndex_8c228704
 LP_8c04454c:
           .DATA.L     _var_nextStopSegment_8c228710
 LP_8c044550:
@@ -599,7 +599,7 @@ LP_8c044554:
           .DATA.L     _var_runState_8c2285c4
 LP_8c044558:
           .DATA.L     _var_progress_8c1ba1cc+H'C4
-_FUN_8c04455c:
+_advanceStopSegment_8c02ccae:
           MOV.L       LP_8c044768,R4
           MOV.L       LP_8c04476c,R3
           MOV.L       @R4,R2
@@ -612,7 +612,7 @@ _FUN_8c04455c:
           MOV.L       LP_8c044770,R2
           RTS
           MOV.L       R1,@R2
-_FUN_8c044574:
+_StopAdvance_8c02ccc6:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -835,7 +835,7 @@ LAB_8c044704:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c04471a:
+_drawStopMarker_8c02cd92:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_8c0447ac,R3
@@ -880,7 +880,7 @@ LP_8c044768:
 LP_8c04476c:
           .DATA.L     _var_currentCourseConfig_8c18ad18
 LP_8c044770:
-          .DATA.L     _var_8c244f9c
+          .DATA.L     _var_runState_8c2285c4+H'14
 LP_8c044774:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c044778:
@@ -894,13 +894,13 @@ LP_8c044784:
 LP_8c044788:
           .DATA.L     H'00008000
 LP_8c04478c:
-          .DATA.L     _var_8c2452d4
+          .DATA.L     _var_currentStopHeading_8c2288fc
 LP_8c044790:
-          .DATA.L     _var_8c24507c
+          .DATA.L     _var_segmentHasStop_8c2286a4
 LP_8c044794:
-          .DATA.L     _var_8c2452d8
+          .DATA.L     _var_nextStopPoint_8c228900
 LP_8c044798:
-          .DATA.L     _var_8c2450ec
+          .DATA.L     _var_nextStopHeading_8c228714
 LP_8c04479c:
           .DATA.L     H'FFFF0000
 LP_8c0447a0:
@@ -929,7 +929,7 @@ LP_8c0447cc:
           .DATA.L     _var_fuuNj_8c1bc444
 LP_8c0447d0:
           .DATA.L     _njCnkSimpleDrawMotion
-_FUN_8c0447d4:
+_StopUpdateArrival_8c02ce48:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -991,7 +991,7 @@ LAB_8c04482e:
           FMOV        @R0,FR3
           MOV         #40,R0
           FMOV        FR3,@(R0,R14)
-          BSR         _FUN_8c04419e
+          BSR         _pickWaitingPassengers_8c02c8ae
           MOV.L       R11,@(24,R6)
           BRA         LAB_8c0449a4
           FMOV        FR15,@R10
@@ -1032,7 +1032,7 @@ LAB_8c044876:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c04455c
+          BRA         _advanceStopSegment_8c02ccae
           MOV.L       @R15+,R14
 LP_8c044892:
           .DATA.W     H'03B4
@@ -1202,15 +1202,15 @@ LP_8c0449c0:
 LP_8c0449c2:
           .DATA.W     H'03B0
 LP_8c0449c4:
-          .DATA.L     _var_8c2452d8
+          .DATA.L     _var_nextStopPoint_8c228900
 LP_8c0449c8:
-          .DATA.L     _var_8c2452e0
+          .DATA.L     _var_nextStopPoint_8c228900+H'8
 LP_8c0449cc:
           .DATA.L     _njSqrt
 LP_8c0449d0:
           .DATA.L     _var_fuuLastFrame_8c1bc450
 LP_8c0449d4:
-          .DATA.L     _FUN_8c04471a
+          .DATA.L     _drawStopMarker_8c02cd92
 LP_8c0449d8:
           .DATA.L     _RenderQueueDraw_8c0223ea
 LP_8c0449dc:
@@ -1224,17 +1224,17 @@ LP_8c0449e8:
 LP_8c0449ec:
           .DATA.L     H'FF000000
 LP_8c0449f0:
-          .DATA.L     _FUN_8c043fc6
+          .DATA.L     _GradeOnFadePracticeEnd_8c02c784
 LP_8c0449f4:
           .DATA.L     _var_fadeCompleteCallback_8c22656c
 LP_8c0449f8:
-          .DATA.L     _FUN_8c043de6
+          .DATA.L     _GradeRunComplete_8c02c586
 LP_8c0449fc:
           .DATA.L     _SndStartAdxFadeOut_8c010bae
           .SECTION    B, DATA, ALIGN=4
-_var_8c24507c:
+_var_segmentHasStop_8c2286a4:
           .RES.B      96
-_var_8c2450dc:
+_var_startStopIndex_8c228704:
           .RES.B      4
 _var_currentSegment_8c228708:
           .RES.B      4
@@ -1242,7 +1242,7 @@ _var_prevStopSegment_8c22870c:
           .RES.B      4
 _var_nextStopSegment_8c228710:
           .RES.B      4
-_var_8c2450ec:
+_var_nextStopHeading_8c228714:
           .RES.B      4
 _var_seats_8c228718:
           .RES.B      124
@@ -1254,12 +1254,10 @@ _var_passengerSprite_8c2288d8:
           .RES.B      32
 _var_stopTaskGroup_8c2288f8:
           .RES.B      4
-_var_8c2452d4:
+_var_currentStopHeading_8c2288fc:
           .RES.B      4
-_var_8c2452d8:
-          .RES.B      8
-_var_8c2452e0:
-          .RES.B      4
-_var_8c2452e4:
+_var_nextStopPoint_8c228900:
+          .RES.B      12
+_var_nextStopArea_8c22890c:
           .RES.B      4
           .END

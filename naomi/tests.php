@@ -10,6 +10,33 @@ return [
     ],
     'groups' => [
         [
+            // Every candidate waits (NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT); StopSetup
+            // has no event stops (NAOMI_CHANGE_NO_EVENT_STOPS) and takes the run clock
+            // from the schedule (NAOMI_CHANGE_STOP_SETUP_SCHEDULE); the arrival radius is
+            // 5 (NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5); StopGetRelineArea
+            // (NAOMI_CHANGE_RELINE_BUS) and FUN_8c044618
+            // (NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F) are new.
+            "tests" => [
+                "../tests/02c884_stop/8c02c884_resetStopState.php",
+                "tests/02c884_stop/8c02c8ae_pickWaitingPassengers.php",
+                "../tests/02c884_stop/8c02ca96_StopUninstallGroup.php",
+                "tests/02c884_stop/8c02caba_StopSetup.php",
+                "../tests/02c884_stop/8c02ccae_advanceStopSegment.php",
+                "../tests/02c884_stop/8c02ccc6_StopAdvance.php",
+                "../tests/02c884_stop/8c02cd6a_StopGetSegment.php",
+                "../tests/02c884_stop/8c02cd7a_StopGetArea.php",
+                "../tests/02c884_stop/8c02cd92_drawStopMarker.php",
+                "../tests/02c884_stop/8c02ce48_StopUpdateArrival.php",
+                "tests/02c884_stop/8c02ce48_StopUpdateArrival.php",
+                "tests/02c884_stop/8c044618_FUN_8c044618.php",
+                "tests/02c884_stop/8c0446de_StopGetRelineArea.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/044174_stop.obj",
+                "../build/output_test_naomi/src/02c884_stop.obj",
+            ]
+        ],
+        [
             // The arcade loading screen and its hold (NAOMI_CHANGE_ARCADE_LOADING_SCREEN)
             // change the load tasks and installs; no interior texture cache
             // (NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE); the refund is a setting

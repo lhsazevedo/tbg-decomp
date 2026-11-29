@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 68 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 10 NAOMI-only |
+| Units | 78 game objects: 69 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 9 NAOMI-only |
 
 ## Building
 
@@ -54,7 +54,7 @@ archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `naomi/tests/<DC unit>/`; the suite also runs the shared units' DC tests from
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
 does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
-`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s, `BusInputUpdate`'s, `updateTask`'s, `HudInstall`'s, `stopSceneTask`'s, `skipStopTask`'s, `PassengerStopSceneInit`'s, `demoLoadTask`'s, `AttractStart`'s and seven of `route`'s, which have
+`CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s, `BusInputUpdate`'s, `updateTask`'s, `HudInstall`'s, `stopSceneTask`'s, `skipStopTask`'s, `PassengerStopSceneInit`'s, `demoLoadTask`'s, `AttractStart`'s, seven of `route`'s and two of `stop`'s, which have
 NAOMI counterparts; `requestCourseAssets`' has none: its `FUN_8c0249be` returns a
 struct through `@(0,R15)`, which sh4objtest cannot mock). Paths in `naomi/tests.php` are relative to it.
 
@@ -169,7 +169,7 @@ estimates.
 | 8C041FF4-8C042648 | `02a9fc_message_box` | src (C, NAOMI flags) | same |
 | 8C042648-8C0429C0 | `02af78_event` | src (C) | same |
 | 8C0429C0-8C044174 | `0429c0_grading` | naomi/asm (D B) | `02b2f0_grading` |
-| 8C044174-8C044A00 | `044174_stop` | naomi/asm (B) | `02c884_stop` |
+| 8C044174-8C044A00 | `02c884_stop` | src (C, NAOMI flags) | same |
 | 8C044A00-8C044B30 | `02d06c_stop_draw` | src (C) | same |
 | 8C044B30-8C04589C | `02d19c_passenger` | src (C, NAOMI flags) | same |
 | 8C04589C-8C045C3C | `02df3c_traffic_lookahead` | src (C) | same |
@@ -357,6 +357,12 @@ with its copy where NAOMI inserts new ones:
 | `routeLoadTask`, `segmentReloadTask` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | `game`'s `FUN_8c0243a2` after the first queue pass starts |
 | `RouteRequestLoadingScreen` and 8 helpers; the three load tasks, `RouteInstallLoad`, `RouteInstallSegmentReload` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | New: `load_arcade.pvr`/`.bin` (`var_loadingScreen`, `LoadingScreen`), drawn through `0275ac`'s `FUN_8c027660` on a 0xfff5b757 back color: a frame, a 90-frame timer bar blinking every 10, nine dots with a walking gap, then (table `init_8c061edc`) the route's map at the current segment or, in the attract demo, a panel whose start switch can begin a game (`var_8c1d90a4`). The tasks draw it every frame and hold in a new state until the timer runs out; `routeLoadTask` gains `ROUTE_LOAD_STATE_EXIT` and `segmentReloadTask` `SEGMENT_RELOAD_STATE_HOLD` |
 | `RouteFreeQuadSheet`, `RouteRequestQuadSheet` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: free, and queue from `\SYSTEM`, a quad-texture sprite sheet (`QuadSheet`: texlist, names, entries `.bin`) |
+| `pickWaitingPassengers` | `NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT` | Every candidate spot gets a passenger (up to 16; DC: a random 1..candidates) |
+| `StopSetup` | `NAOMI_CHANGE_NO_EVENT_STOPS` | No `EventScanCandidates`: story-event segments no longer force a stop. Also holds the dead `if (0) { totalSegments = 1; }`, a shim for an unknown edit (`naomi_decisions.md`, Taken 48) |
+| `StopSetup` | `NAOMI_CHANGE_STOP_SETUP_SCHEDULE` | The run clock starts 450 before the course schedule's (`ukn_0x0c`) entry for the previous stop segment, and the schedule time is entry 1; no practice-mode case |
+| `StopUpdateArrival` | `NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5` | Stopping within 5.0 of the stop arrives (DC 3.0; the running-minimum check stays 3.0) |
+| `FUN_8c044618` | `NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F` | New, uncalled: `StopAdvance` from the current segment, its headings from `atan2f` (scaled by 65536 / `TWO_PI`) instead of `njArcTan2` |
+| `StopGetRelineArea`, `drawStopMarker` | `NAOMI_CHANGE_RELINE_BUS`, `NAOMI_CHANGE_ATTRACT_GUIDE` | New: a reline point's `PathRecord` from `relineBus_0x50` (99: the first stop's area, from `lineBus_0x08`), for `bus_init`. `drawStopMarker` is public: `attract`'s guide draws the marker |
 | `globals` | `NAOMI_CHANGE_RELINE_BUS`, `NAOMI_CHANGE_ATTRACT_GUIDE`, `NAOMI_CHANGE_SEGMENT_START_CARDS`/`NAOMI_CHANGE_HUD_OVERLAY` | B gains, last, `var_relineMode`, `var_8c1d8d20`, `var_8c1d8d60` (44 bytes, `ArcadeSettings`: only the free-play word is read) and `var_8c1d8d8c` |
 
 ## Rev A flags in NAOMI
@@ -373,10 +379,10 @@ with its copy where NAOMI inserts new ones:
 | `REV_A_CHANGE_GAME_INIT_SKIP_UNUSED_VARS` | `GameInit` | **Rev A**: no stores to `var_8c226434`/`var_8c226438` (`024eec_game`) |
 | `REV_A_FIX_START_STOP_INDEX_RESET` | `GameStartSelectedCourse` | **Rev A**: identical to Rev A's but for addresses |
 | `REV_A_CHANGE_SAVE_DAYS_CLAMP` | `FileSelectIsSaveValid` | **Rev A**: identical to Rev A (0x62 bytes at 8C0315D0, two PC displacements differ); original is 0x5E |
-| `REV_A_FIX_STOP_SETUP_SEGMENT_REREAD` | `StopSetup` | unknown: `stop` not recognised |
+| `REV_A_FIX_STOP_SETUP_SEGMENT_REREAD` | `StopSetup` | **Rev A**: NAOMI's `stop` builds from the C with it (`StopSetup` rereads the segment table before the extra picks) |
 | `REV_A_CHANGE_TRAFFIC_PITCH_SPEED_LIMIT` | `BusDrawPlaceEntity` | **Rev A**: exact at 8C03F25C |
 | `REV_A_CHANGE_TRIAL_VERSION_DIALOG` | `course_menu` data | **Rev A**: both trial-version lines are in NAOMI's C (8C054B44, 8C054B84), absent from the original |
 
-Ten of the thirteen are Rev A; none is the original form; three are in units
-not yet read (`stop`, `grading`), which no seed of 6 bytes or more finds. The shared units build with `VERSION_NAOMI`, whose flag
+Eleven of the thirteen are Rev A; none is the original form; two are in
+`grading`, not yet read, which no seed of 6 bytes or more finds. The shared units build with `VERSION_NAOMI`, whose flag
 defaults are Rev A's; of them only `system_menu` and `bus_draw` have flags.

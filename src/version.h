@@ -405,4 +405,32 @@
 #define NAOMI_CHANGE_SEGMENT_REFUND_SETTING NAOMI_DEFAULT
 #endif
 
+/* pickWaitingPassengers: every candidate spot gets a passenger (up to 16;
+   DC: a random 1..candidates). */
+#ifndef NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT
+#define NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT NAOMI_DEFAULT
+#endif
+
+/* StopSetup: story-event segments no longer force a stop. */
+#ifndef NAOMI_CHANGE_NO_EVENT_STOPS
+#define NAOMI_CHANGE_NO_EVENT_STOPS NAOMI_DEFAULT
+#endif
+
+/* StopSetup: the run clock starts 450 before the current schedule entry and
+   the schedule time is entry 1, with no practice-mode case. */
+#ifndef NAOMI_CHANGE_STOP_SETUP_SCHEDULE
+#define NAOMI_CHANGE_STOP_SETUP_SCHEDULE NAOMI_DEFAULT
+#endif
+
+/* StopUpdateArrival: stopping within 5.0 of the stop arrives (DC 3.0). */
+#ifndef NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5
+#define NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5 NAOMI_DEFAULT
+#endif
+
+/* stop gains FUN_8c044618, an uncalled copy of StopAdvance that takes the
+   headings from atan2f. */
+#ifndef NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F
+#define NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F NAOMI_DEFAULT
+#endif
+
 #endif // _VERSION_H

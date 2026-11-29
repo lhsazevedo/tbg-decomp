@@ -132,7 +132,11 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
         if (candidateCount != 0) {
             var_nextStopArea_8c22890c = ((PedPathInfo *)var_currentCourse_8c1bb868.lineHum_0x2c)[seg->ukn_0x06].pFirst_0x00;
 
+#if NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT
+            var_waitingPassengerCount_8c228794 = candidateCount;
+#else
             var_waitingPassengerCount_8c228794 = AsqGetRandomInRangeA_8c012178(candidateCount) + 1;
+#endif
             if (var_waitingPassengerCount_8c228794 > MAX_WAITING) {
                 var_waitingPassengerCount_8c228794 = MAX_WAITING;
             }
@@ -198,11 +202,13 @@ void StopSetup_8c02caba(void)
         var_segmentHasStop_8c2286a4[i] = 0;
     }
 
+#if !NAOMI_CHANGE_NO_EVENT_STOPS
     EventScanCandidates_8c02b03c();
     candidate = var_eventCandidates_8c228520;
     for (i = 0; i < var_eventCandidateCount_8c228560; i++, candidate++) {
         var_segmentHasStop_8c2286a4[var_routeEvents_8c22851c[*candidate].segmentId_0x02] = 1;
     }
+#endif
 
     segments = var_currentCourseConfig_8c18ad18->segments_0x08;
     activeStopCount = 0;
@@ -223,6 +229,13 @@ void StopSetup_8c02caba(void)
                          var_currentCourseConfig_8c18ad18->randomStopCountMin_0x14) +
                      var_currentCourseConfig_8c18ad18->randomStopCountMin_0x14 -
                      activeStopCount;
+
+#if NAOMI_CHANGE_NO_EVENT_STOPS
+    /* Shim: a placeholder for an unknown NAOMI edit (docs/naomi_decisions.md). */
+    if (0) {
+        totalSegments = 1;
+    }
+#endif
 
     /* Original bug: segments is left at the terminator, so the type-3 check
      * below reads past the end of the table. Fixed in Rev A. */
@@ -263,12 +276,17 @@ void StopSetup_8c02caba(void)
     }
     var_runState_8c2285c4.driverPoints_0x0c = var_runState_8c2285c4.driverPointsMax_0x10;
 
+#if NAOMI_CHANGE_STOP_SETUP_SCHEDULE
+    var_runState_8c2285c4.runClock_0x18 = ((int *)var_currentCourseConfig_8c18ad18->ukn_0x0c)[var_prevStopSegment_8c22870c] - 0x1c2;
+    var_runState_8c2285c4.scheduleTime_0x14 = ((int *)var_currentCourseConfig_8c18ad18->ukn_0x0c)[1];
+#else
     if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 2) == 2) {
         var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.scheduleTime_0x14 - 0x1c2;
     } else {
         var_runState_8c2285c4.runClock_0x18 = var_runState_8c2285c4.scheduleTime_0x14;
         var_runState_8c2285c4.scheduleTime_0x14 = 0;
     }
+#endif
 }
 
 STATIC void advanceStopSegment_8c02ccae(void)
@@ -301,6 +319,32 @@ void StopAdvance_8c02ccc6(void)
     }
 }
 
+#if NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F
+void FUN_8c044618(void)
+{
+    PathRecord *rec;
+    int angle;
+
+    rec = StopGetArea_8c02cd7a(var_currentSegment_8c228708);
+    angle = (int)(atan2f(rec->dirX_0x0c, rec->dirZ_0x10) * 65536.0f / TWO_PI);
+    var_currentStopHeading_8c2288fc = (Uint16)(angle + 0x8000);
+
+    for (var_nextStopSegment_8c228710 = var_currentSegment_8c228708 + 1;
+         var_segmentHasStop_8c2286a4[var_nextStopSegment_8c228710] == 0;
+         var_nextStopSegment_8c228710++) {
+    }
+
+    rec = StopGetArea_8c02cd7a(var_nextStopSegment_8c228710);
+    var_nextStopPoint_8c228900.x = rec->x_0x04;
+    var_nextStopPoint_8c228900.z = rec->z_0x08;
+    angle = (int)(atan2f(rec->dirX_0x0c, rec->dirZ_0x10) * 65536.0f / TWO_PI);
+    var_nextStopHeading_8c228714 = angle + 0x8000;
+    if (var_nextStopHeading_8c228714 & 0x8000) {
+        var_nextStopHeading_8c228714 |= 0xffff0000;
+    }
+}
+#endif
+
 CourseSegment *StopGetSegment_8c02cd6a(int segmentIndex)
 {
     return &var_currentCourseConfig_8c18ad18->segments_0x08[segmentIndex];
@@ -312,7 +356,24 @@ PathRecord *StopGetArea_8c02cd7a(int segmentIndex)
     return *(PathRecord **)((char *)var_currentCourse_8c1bb868.lineBus_0x08 + seg->stopAreaId_0x02 * 8);
 }
 
+#if NAOMI_CHANGE_RELINE_BUS
+/* 99 is the course's first stop. */
+PathRecord *StopGetRelineArea_8c0446de(int relinePoint)
+{
+    CourseSegment *seg = StopGetSegment_8c02cd6a(0);
+
+    if (relinePoint == 99) {
+        return *(PathRecord **)((char *)var_currentCourse_8c1bb868.lineBus_0x08 + seg->stopAreaId_0x02 * 8);
+    }
+    return *(PathRecord **)((char *)var_currentCourse_8c1bb868.relineBus_0x50 + relinePoint * 8);
+}
+#endif
+
+#if NAOMI_CHANGE_ATTRACT_GUIDE
+void drawStopMarker_8c02cd92(int arg0)
+#else
 STATIC void drawStopMarker_8c02cd92(int arg0)
+#endif
 {
     njUnitMatrix(&var_scratchMatrix_8c1bc46c);
     njTranslate(&var_scratchMatrix_8c1bc46c, var_nextStopPoint_8c228900.x, var_nextStopPoint_8c228900.y, var_nextStopPoint_8c228900.z);
@@ -369,7 +430,11 @@ void StopUpdateArrival_8c02ce48(void)
         if (distance < var_runState_8c2285c4.stopMinDistance_0x28) {
             var_runState_8c2285c4.stopMinDistance_0x28 = distance;
         }
+#if NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5
+        if (distance < 5.0f && var_busState_8c1bb9d0.base.speed_0x27c == 0.0f) {
+#else
         if (distance < 3.0f && var_busState_8c1bb9d0.base.speed_0x27c == 0.0f) {
+#endif
             var_busState_8c1bb9d0.base.driveState_0x2b4 = 3;
             var_runState_8c2285c4.stopPhase_0x20 = 3;
             var_runState_8c2285c4.runPhase_0x00 = 3;

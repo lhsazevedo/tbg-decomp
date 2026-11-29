@@ -15,8 +15,8 @@
           .IMPORT     _ReplayMenuUninstallDrive_8c01614c
           .IMPORT     _ResultsShowRunEndScreen_8c034580
           .IMPORT     _PracticeMenuReturn_8c01f21c
-          .IMPORT     _FUN_8c044574
-          .IMPORT     _FUN_8c0447d4
+          .IMPORT     _StopAdvance_8c02ccc6
+          .IMPORT     _StopUpdateArrival_8c02ce48
           .IMPORT     _PedestriansUninstallGroups_8c0297da
           .IMPORT     _RenderQueueDraw_8c0223ea
           .IMPORT     _RenderStartFadeIn_8c022a9c
@@ -61,7 +61,7 @@
           .IMPORT     _var_fadeCompleteCallback_8c22656c
           .IMPORT     _var_messageBoxActive_8c22847c
           .IMPORT     _var_nextStopSegment_8c228710
-          .IMPORT     _var_8c2450ec
+          .IMPORT     _var_nextStopHeading_8c228714
           .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_currentSegment_8c228708
           .IMPORT     _var_gameMode_8c1bb8fc
@@ -97,11 +97,11 @@
           .EXPORT     _FUN_8c0434ee
           .EXPORT     _FUN_8c04386c
           .EXPORT     _FUN_8c043cba
-          .EXPORT     _FUN_8c043de6
+          .EXPORT     _GradeRunComplete_8c02c586
           .EXPORT     _FUN_8c043e88
           .EXPORT     _FUN_8c043f00
           .EXPORT     _FUN_8c043f94
-          .EXPORT     _FUN_8c043fc6
+          .EXPORT     _GradeOnFadePracticeEnd_8c02c784
           .EXPORT     _FUN_8c044042
           .EXPORT     _FUN_8c044058
           .EXPORT     _FUN_8c044114
@@ -2114,7 +2114,7 @@ LP_8c043784:
 LP_8c043788:
           .DATA.L     H'44FA0000
 LP_8c04378c:
-          .DATA.L     _FUN_8c0447d4
+          .DATA.L     _StopUpdateArrival_8c02ce48
 LP_8c043790:
           .DATA.L     _var_driveCueState_8c2264b8+H'C
 LAB_8c043794:
@@ -2650,7 +2650,7 @@ LAB_8c043b46:
           MOV.L       @(12,R14),R3
           CMP/PL      R3
           BF          LAB_8c043bee
-          BSR         _FUN_8c043de6
+          BSR         _GradeRunComplete_8c02c586
           NOP
           TST         R0,R0
           BT          LAB_8c043bee
@@ -2707,7 +2707,7 @@ LP_8c043ba8:
 LP_8c043bac:
           .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c043bb0:
-          .DATA.L     _var_8c2450ec
+          .DATA.L     _var_nextStopHeading_8c228714
 LP_8c043bb4:
           .DATA.L     H'FFFF071D
 LP_8c043bb8:
@@ -3005,7 +3005,7 @@ LAB_8c043dd6:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c043de6:
+_GradeRunComplete_8c02c586:
           MOV.L       LP_8c043e60,R3
           MOV.L       @R3,R0
           CMP/EQ      #1,R0
@@ -3101,7 +3101,7 @@ LAB_8c043e82:
 _FUN_8c043e88:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
-          BSR         _FUN_8c043de6
+          BSR         _GradeRunComplete_8c02c586
           NOP
           TST         R0,R0
           BF          LAB_8c043ec8
@@ -3269,10 +3269,10 @@ _FUN_8c043f94:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c043fc6:
+_GradeOnFadePracticeEnd_8c02c784:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
-          BSR         _FUN_8c043de6
+          BSR         _GradeRunComplete_8c02c586
           NOP
           TST         R0,R0
           BF          LAB_8c04400e
@@ -3382,7 +3382,7 @@ LP_8c044094:
 LP_8c044098:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c04409c:
-          .DATA.L     _FUN_8c044574
+          .DATA.L     _StopAdvance_8c02ccc6
 LP_8c0440a0:
           .DATA.L     _RouteInstallSegmentReload_8c01468e
 LP_8c0440a4:

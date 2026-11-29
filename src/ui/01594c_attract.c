@@ -594,7 +594,7 @@ STATIC int guideMode_8c0289ac(Task *task, AttractGuideState *state)
     if (var_fuuFrame_8c1bc44c >= var_fuuLastFrame_8c1bc450) {
         var_fuuFrame_8c1bc44c = 0.0f;
     }
-    FUN_8c04471a(0);
+    drawStopMarker_8c02cd92(0);
     MessageBoxDrawText_8c02af1c(state->textWidth_0x1c);
     SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_8c1d9094.res_0x04, 0);
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_8c1d9094.res_0x04, 9);

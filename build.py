@@ -173,7 +173,7 @@ NAOMI_UNITS = [
     "02a9fc_message_box",
     "02af78_event",
     "naomi/0429c0_grading",
-    "naomi/044174_stop",
+    "02c884_stop",
     "02d06c_stop_draw",
     "02d19c_passenger",
     "02df3c_traffic_lookahead",

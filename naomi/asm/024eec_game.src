@@ -171,7 +171,7 @@
           .IMPORT     _var_savedCameraCueState_8c227da8
           .IMPORT     _var_demoShotId_8c227dd4
           .IMPORT     _var_messageBoxActive_8c22847c
-          .IMPORT     _var_8c2450dc
+          .IMPORT     _var_startStopIndex_8c228704
           .IMPORT     _var_stopTaskGroup_8c2288f8
           .IMPORT     _var_cachebuf_8c235ca0
           .IMPORT     _var_currentSegment_8c228708
@@ -973,7 +973,7 @@ LP_8c025458:
 LP_8c02545c:
           .DATA.L     _HudInstallOverlay_8c036d0e
 LP_8c025460:
-          .DATA.L     _var_8c2450dc
+          .DATA.L     _var_startStopIndex_8c228704
 LP_8c025464:
           .DATA.L     _var_currentCourse_8c1bb868
 LP_8c025468:
