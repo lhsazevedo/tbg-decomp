@@ -164,8 +164,8 @@
           .EXPORT     _scaleQuadUvs_8c02aeec
           .EXPORT     _drawHeader_8c02af1e
           .EXPORT     _drawCourseSelect_8c02af8c
-          .EXPORT     _FUN_8c02b0e8
-          .EXPORT     _FUN_8c02b2ec
+          .EXPORT     _moveCursor_8c02b0e8
+          .EXPORT     _drawCursor_8c02b2ec
           .EXPORT     _FUN_8c02b404
           .EXPORT     _FUN_8c02b480
           .EXPORT     _FUN_8c02b510
@@ -5199,7 +5199,7 @@ LP_8c02b0e0:
           .DATA.L     H'43C00000
 LP_8c02b0e4:
           .DATA.L     H'43300000
-_FUN_8c02b0e8:
+_moveCursor_8c02b0e8:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -5467,7 +5467,7 @@ LP_8c02b2e4:
           .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c02b2e8:
           .DATA.L     _njQuadTextureEnd
-_FUN_8c02b2ec:
+_drawCursor_8c02b2ec:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -8902,8 +8902,8 @@ _init_stopMapModes_8c0620d4:
           .DATA.L     _init_stopMapReachedModes_8c0620bc
           .DATA.L     _init_stopMapClearedModes_8c0620c8
 _init_8c0620e0:
-          .DATA.L     _FUN_8c02b2ec
-          .DATA.L     _FUN_8c02b0e8
+          .DATA.L     _drawCursor_8c02b2ec
+          .DATA.L     _moveCursor_8c02b0e8
 _init_8c0620e8:
           .DATA.L     _FUN_8c02b674
           .DATA.L     _FUN_8c02b61c

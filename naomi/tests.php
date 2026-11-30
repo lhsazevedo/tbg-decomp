@@ -943,6 +943,8 @@ return [
                 "tests/028ce4_title/8c02aeec_scaleQuadUvs.php",
                 "tests/028ce4_title/8c02af1e_drawHeader.php",
                 "tests/028ce4_title/8c02af8c_drawCourseSelect.php",
+                "tests/028ce4_title/8c02b0e8_moveCursor.php",
+                "tests/028ce4_title/8c02b2ec_drawCursor.php",
             ],
             "objects" => [
                 "../build/output_test_naomi/naomi/asm/028ce4_title.obj",

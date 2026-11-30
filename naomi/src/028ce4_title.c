@@ -8,6 +8,7 @@
 #include "0129cc_game.h"
 #include "013ae8_route.h"
 #include "014a9c_tasks.h"
+#include "014f54_sprite.h"
 #include "015ab8_title.h"
 #include "01614c_replay_menu.h"
 #include "022464_render.h"
@@ -112,14 +113,25 @@ typedef struct {
     NJS_TEXNAME *texname_0x08;
 } CourseSheet;
 
+/* Moves between the course select's four panels over 12 frames. */
+typedef struct {
+    int course_0x00;
+    /* sprite 8's frame */
+    int anim_0x04;
+    /* 0 to the next course, 1 to the previous */
+    int dir_0x08;
+    int frame_0x0c;
+    int mode_0x10;
+    int blink_0x14;
+} CourseCursor;
+
 /* The course select. */
 typedef struct {
     CourseSheet sheet_0x00;
     int mode_0x0c;
     /* frames left to choose */
     int timer_0x10;
-    int course_0x14;
-    int field_0x18[5];
+    CourseCursor cursor_0x14;
     int steerLeft_0x2c;
     int steerRight_0x30;
     int accel_0x34;
@@ -1381,7 +1393,7 @@ STATIC void drawHeader_8c02af1e(CourseSelect *select) {
 }
 
 STATIC void drawCourseSelect_8c02af8c(CourseSelect *select) {
-    int course = select->course_0x14;
+    int course = select->cursor_0x14.course_0x00;
     void *sheet = select->sheet_0x00.data_0x00;
     NJS_POINT2 sprites1[4] = {{64.0f, 232.0f}, {120.0f, 88.0f}, {328.0f, 88.0f}, {384.0f, 232.0f}};
     NJS_POINT2 sprites4[2] = {{56.0f, 0.0f}, {496.0f, 0.0f}};
@@ -1400,6 +1412,99 @@ STATIC void drawCourseSelect_8c02af8c(CourseSelect *select) {
         QuadSpriteDraw_8c027660(select->sheet_0x00.data_0x00, 5, i, sprites5[i].x, sprites5[i].y, 0.2f);
     }
     QuadSpriteDraw_8c027660(select->sheet_0x00.data_0x00, 6, course, 176.0f, 384.0f, 0.2f);
+}
+
+STATIC void moveCursor_8c02b0e8(CourseSelect *select) {
+    QuadSpriteSize size;
+    CourseCursor *cursor = &select->cursor_0x14;
+    NJS_POINT2 panels[4] = {{64.0f, 232.0f}, {120.0f, 88.0f}, {328.0f, 88.0f}, {384.0f, 232.0f}};
+    /* a twelfth of the way to the next panel */
+    NJS_POINT2 steps[3] = {{4.6666665f, -12.0f}, {17.333334f, 0.0f}, {4.6666665f, 12.0f}};
+    NJS_POLYGON_VTX shade[4] = {
+        {0.0f, 0.0f, 1.0f, 0x80000000},
+        {0.0f, 0.0f, 1.0f, 0x80000000},
+        {0.0f, 0.0f, 1.0f, 0x80000000},
+        {0.0f, 0.0f, 1.0f, 0x80000000},
+    };
+    int i;
+
+    if (++cursor->frame_0x0c >= 12.0f) {
+        if (cursor->dir_0x08 == 0) {
+            cursor->course_0x00++;
+        } else if (cursor->dir_0x08 == 1) {
+            cursor->course_0x00--;
+        }
+        cursor->anim_0x04 = 0;
+        cursor->frame_0x0c = 0;
+        cursor->mode_0x10 = 3;
+    }
+    for (i = 0; i < 4; i++) {
+        size = SpriteGetQuadSize_8c027570(select->sheet_0x00.data_0x00, 1);
+        shade[0].x = panels[i].x;
+        shade[0].y = panels[i].y;
+        shade[1].x = panels[i].x;
+        shade[1].y = panels[i].y + 128.0f;
+        shade[2].x = panels[i].x + 192.0f;
+        shade[2].y = panels[i].y;
+        shade[3].x = panels[i].x + 192.0f;
+        shade[3].y = panels[i].y + 128.0f;
+        njDrawPolygon(shade, 4, 1);
+    }
+    njSetTexture(select->sheet_0x00.texlist_0x04);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0xffffffff);
+    if (cursor->dir_0x08 == 0) {
+        QuadSpriteDraw_8c027660(select->sheet_0x00.data_0x00, 8, 0,
+                                panels[cursor->course_0x00].x + steps[cursor->course_0x00].x * cursor->frame_0x0c,
+                                panels[cursor->course_0x00].y + steps[cursor->course_0x00].y * cursor->frame_0x0c,
+                                1.0f);
+    } else if (cursor->dir_0x08 == 1) {
+        /* the original multiplies by 1.0 (measured) */
+        QuadSpriteDraw_8c027660(
+            select->sheet_0x00.data_0x00, 8, 0,
+            panels[cursor->course_0x00].x - steps[cursor->course_0x00 - 1].x * cursor->frame_0x0c * 1.0f,
+            panels[cursor->course_0x00].y - steps[cursor->course_0x00 - 1].y * cursor->frame_0x0c * 1.0f, 1.0f);
+    }
+    njQuadTextureEnd();
+}
+
+/* Shades the other panels; the cursor blinks. */
+STATIC void drawCursor_8c02b2ec(CourseSelect *select) {
+    void *sheet = select->sheet_0x00.data_0x00;
+    CourseCursor *cursor = &select->cursor_0x14;
+    NJS_POLYGON_VTX shade[4] = {
+        {0.0f, 0.0f, 1.0f, 0x80000000},
+        {0.0f, 0.0f, 1.0f, 0x80000000},
+        {0.0f, 0.0f, 1.0f, 0x80000000},
+        {0.0f, 0.0f, 1.0f, 0x80000000},
+    };
+    NJS_POINT2 panels[4] = {{64.0f, 232.0f}, {120.0f, 88.0f}, {328.0f, 88.0f}, {384.0f, 232.0f}};
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        if (cursor->course_0x00 == i) {
+            continue;
+        }
+        shade[0].x = panels[i].x;
+        shade[0].y = panels[i].y;
+        shade[1].x = panels[i].x;
+        shade[1].y = panels[i].y + 128.0f;
+        shade[2].x = panels[i].x + 192.0f;
+        shade[2].y = panels[i].y;
+        shade[3].x = panels[i].x + 192.0f;
+        shade[3].y = panels[i].y + 128.0f;
+        njDrawPolygon(shade, 4, 1);
+    }
+    njSetTexture(select->sheet_0x00.texlist_0x04);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0xffffffff);
+    if (cursor->blink_0x14 < 2) {
+        QuadSpriteDraw_8c027660(sheet, 8, cursor->anim_0x04, panels[cursor->course_0x00].x,
+                                panels[cursor->course_0x00].y, 0.2f);
+    } else if (cursor->blink_0x14 > 1) {
+        cursor->blink_0x14 = 0;
+    }
+    njQuadTextureEnd();
 }
 
 /* Not yet decompiled; defined so the tests find it in both objects. */

@@ -575,6 +575,20 @@ Each one says what was done and how to undo it.
     `drawCourseSelect`, a `sheet` local for the first two draws and the
     first two loops, `select->sheet_0x00.data_0x00` for the rest (the
     original reuses the register). Undo: rename.
+75. **`title`'s course select cursor** (were `FUN_`, `STATIC`):
+    `moveCursor_8c02b0e8` and `drawCursor_8c02b2ec`; type `CourseCursor`
+    (`CourseSelect`'s 0x14-0x2b: course, sprite 8's frame, direction,
+    frame count, mode, blink). `moveCursor` slides sprite 8 a twelfth of
+    the way to the next (direction 0) or previous (1) panel each frame,
+    then steps the course and sets mode 3; both shade the panels with
+    half-black polygons (192x128), `drawCursor` all but the course's.
+    Shapes the match needs (measured): in `moveCursor`, the
+    `SpriteGetQuadSize(sheet, 1)` result goes to an unused
+    `QuadSpriteSize` declared first (the original keeps its return slot;
+    a bare call drops it), and the previous panel's step is multiplied by
+    `1.0f` (the original's `FMUL`s by 1.0); in `drawCursor`, `continue`
+    for the course's own panel (the loop then tests first).
+    `#include "014f54_sprite.h"` for `QuadSpriteSize`. Undo: rename.
 
 ## Decided (2026-11-28)
 
@@ -680,7 +694,7 @@ Each one says what was done and how to undo it.
     `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
     arrays (measured), and other units need their names. Ours end at 0x1c0.
-- **`title`: eleven functions do not match** (48 do);
+- **`title`: twelve functions do not match** (49 do);
   the unit is still built from `naomi/asm/028ce4_title.src`.
   - `drawRows`: the stack slots of the row's y and `&rows_0x34` swap (y at
     sp+4 in NAOMI). No effect: declaration order, splitting the
@@ -723,6 +737,12 @@ Each one says what was done and how to undo it.
     `showNameEntry` arguments' order); not kept, they are invented. No
     effect or worse: their declaration order, `!(x % 7)`, `> 1` vs `>= 2`,
     a `#pragma inline` helper.
+  - `drawCursor` (4 lines): NAOMI's frame is 112 bytes, ours 108; the
+    extra word sits above `shade` and nothing touches it (in `moveCursor`
+    the same spot is `SpriteGetQuadSize`'s return slot, but `drawCursor`
+    makes no such call). No effect or worse: an unused `QuadSpriteSize`,
+    a `NJS_POINT2` copy for the cursor, a panel pointer, the declarations
+    swapped, `Uint32 *sheet`.
 - **`NAOMI_CHANGE_TITLE_RESOURCE_SETS` is misnamed**: `GameInit`'s call
   resets the courses' object layouts (Taken 71), not resource sets. Rename
   (one sed)?
@@ -842,3 +862,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title` up to 8C02A7A4: the course intro's first part (Taken 72; three misses under Open).
 - naomi/src: `title` up to 8C02ADCE: the stop map, `TitleShowStopMap` (Taken 73; one miss under Open).
 - naomi/src: `title` up to 8C02B0E8: the course select's first part (Taken 74; no new misses).
+- naomi/src: `title` up to 8C02B404: the course select's cursor (Taken 75; one miss under Open).
