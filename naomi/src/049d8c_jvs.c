@@ -4,7 +4,8 @@
 #include "includes.h"
 #include "0475c4.h"
 #include "049d8c_jvs.h"
-#include "04b1ac.h"
+#include "04b1e4.h"
+#include "04b554.h"
 
 /* ====================
  * Non-initialized Globals
@@ -30,47 +31,6 @@ int var_coinResetting_8c261f0c[JVS_MAX_BOARDS][4];
 int var_newCoins_8c2620fc;
 int var_replyLen_8c262100;
 Uint8 var_dualRequest_8c262104[0x10];
-
-/* ====================
- * Initialized Globals
- * ====================
- */
-
-/* by command */
-STATIC int (*init_replyHandlers_8c0701b8[0x100])(JvsCursor *) = {
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    FUN_8c04b2e8, FUN_8c04b2b4, FUN_8c04b2b4, FUN_8c04b2b4, FUN_8c04b2e8, FUN_8c04b200, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    FUN_8c04b388, FUN_8c04b40c, FUN_8c04b40c, FUN_8c04b40c, FUN_8c04b2b4, FUN_8c04b462, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, FUN_8c04b4a8, NULL,
-    FUN_8c04b4ee, FUN_8c04b4ee, FUN_8c04b268, FUN_8c04b51a, FUN_8c04b268, FUN_8c04b4ee, FUN_8c04b4ee, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, FUN_8c04b54a, FUN_8c04b54e, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    FUN_8c04b1e4, FUN_8c04b248, FUN_8c04b238, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL
-};
 
 /* ====================
  * Functions

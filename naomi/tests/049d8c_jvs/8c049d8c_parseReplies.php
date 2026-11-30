@@ -8,11 +8,15 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function resolveSymbols(): void
     {
-        foreach (['_FUN_8c04b1e4', '_FUN_8c04b200', '_FUN_8c04b238', '_FUN_8c04b248', '_FUN_8c04b268',
-                  '_FUN_8c04b2b4', '_FUN_8c04b2e8', '_FUN_8c04b388', '_FUN_8c04b40c', '_FUN_8c04b462',
-                  '_FUN_8c04b4a8', '_FUN_8c04b4ee', '_FUN_8c04b51a', '_FUN_8c04b54a', '_FUN_8c04b54e'] as $fn) {
+        foreach (['_FUN_8c04b2b4', '_FUN_8c04b2e8', '_FUN_8c04b388'] as $fn) {
             $this->setSize($fn, 4);
         }
+        $this->setSize('_init_replyHandlers_8c0701b8', 0x400);
+    }
+
+    private function initHandler(int $cmd, string $fn): void
+    {
+        $this->initUint32($this->addressOf('_init_replyHandlers_8c0701b8') + $cmd * 4, $this->addressOf($fn));
     }
 
     private function offset(int $node, int $cmd): int
@@ -43,6 +47,8 @@ return new class extends TestCase {
         $this->initUint8($cmds + 0, 0x11);
         $this->initUint8($cmds + 1, 0x14);
         $this->initUint8($cmds + 2, 0);
+        $this->initHandler(0x11, '_FUN_8c04b2b4');
+        $this->initHandler(0x14, '_FUN_8c04b2e8');
 
         $this->call('_parseReplies_8c049d8c')->with(2, 3, $reply, $cmds);
 
@@ -62,6 +68,7 @@ return new class extends TestCase {
         $reply = $this->alloc(0x10);
         $cmds = $this->alloc(4);
         $this->initUint8($cmds + 0, 0x20);
+        $this->initHandler(0x20, '_FUN_8c04b388');
         $this->initUint32($this->addressOf('_var_parseErrors_8c2604e0'), 4);
 
         $this->call('_parseReplies_8c049d8c')->with(1, 3, $reply, $cmds);

@@ -5,7 +5,7 @@
 #include "0475c4.h"
 #include "049b60_coin.h"
 #include "049d8c_jvs.h"
-#include "04b1ac.h"
+#include "04b554.h"
 
 /* ====================
  * Non-initialized Globals

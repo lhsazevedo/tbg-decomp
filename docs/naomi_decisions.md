@@ -678,6 +678,20 @@ Each one says what was done and how to undo it.
     keeps a local `CreditData *` (direct access is 12 bytes shorter). The
     `.src` archives read free play as `_var_creditInfo_8c1d8d20+H'40`. Undo:
     split the struct back into the two globals.
+81. **`04b1ac` split along its source files** (Decided 2026-11-30):
+    `04b1ac` keeps `FUN_8c04b1ac` alone (not libjamma); `04b1e4` is
+    `nlajfunc.c` (8C04B1E4-8C04B554: its 16 reply handlers, `jammaResetFunc`
+    first, then the 2-byte pad); `04b554` is `nlajmold.c` (`FUN_8c04b554`,
+    `FUN_8c04b798`). `init_replyHandlers_8c0701b8` (`nlaJAMMAAckFunctionTable`)
+    moved from `jvs`' C (and its archived `.src`) into `04b1e4.src`; `jvs`
+    reaches it through `naomi/src/04b1e4.h`. `04b1ac.h` became `04b554.h`
+    (what `coin`/`jvs` call); the handlers' declarations are gone (only the
+    table uses them). `build/lnk_naomi.sub`: `_rnext`/`_errno` moved from
+    right after the game to after `04b554` (data-only, so their place was
+    only pinned by D/B; `_rnext` must follow the table in D, nothing between
+    has D or B). `parseReplies`' test seeds the table entries it uses. Undo:
+    concatenate the three `.src` back, the table back into `jvs.c` as
+    `STATIC`, and the two library inputs back after `@INPUTS@`.
 
 ## Decided (2026-11-28)
 
@@ -728,7 +742,7 @@ Each one says what was done and how to undo it.
   (c04c1537) and `~/code/tweaking/naomi_wip/libjamma_rcs/symmap.py`.
 - **`init_replyHandlers_8c0701b8`:** `nlajfunc.c`'s table. Split `04b1ac`
   (`FUN_8c04b1ac`; `nlajfunc.c` from `0x8c04b1e4`; `nlajmold.c` from
-  `0x8c04b554`) and move the table to the `nlajfunc` unit.
+  `0x8c04b554`) and move the table to the `nlajfunc` unit. Done (Taken 81).
 - **Unused locals:** allowed where they give the frame, marked as unused in
   the source, like `JvsInit`'s `char unused[256]`.
 
@@ -964,3 +978,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title` up to 8C02BCF4: the course select's task and init, `TitleShowCourseSelect`, the coin prompts and credits (Taken 77; two misses under Open).
 - naomi/src: `title`'s last functions: the title state machine and `TitleStart` (Taken 78; one miss under Open).
 - naomi/src: `coin` and `jvs` built from C, from the SDK reconstruction's shapes (Taken 79).
+- naomi/asm: `04b1ac` split into `04b1ac`, `04b1e4` (nlajfunc, with the reply-handler table) and `04b554` (nlajmold) (Taken 81).

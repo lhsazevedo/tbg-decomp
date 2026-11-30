@@ -7,8 +7,6 @@ output @OUTPUT@\tbg.elf
 input @DC_SDK@\Libraries\strt1.obj
 input @OUTPUT@\naomi\asm\10b5c4.obj
 @INPUTS@
-input @DC_SDK@\Libraries\sh4nlfzn.lib(_rnext)
-input @DC_SDK@\Libraries\sh4nlfzn.lib(_errno)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(__divls)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(__divlu)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(__modls)
@@ -27,6 +25,10 @@ input @DC_SDK@\Libraries\sh4nlfzn.lib(strcpy)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(strlen)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(strncmp)
 input @OUTPUT@\naomi\asm\04b1ac.obj
+input @OUTPUT@\naomi\asm\04b1e4.obj
+input @OUTPUT@\naomi\asm\04b554.obj
+input @DC_SDK@\Libraries\sh4nlfzn.lib(_rnext)
+input @DC_SDK@\Libraries\sh4nlfzn.lib(_errno)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(__modws)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(__q_mvn)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(__s_scpy)

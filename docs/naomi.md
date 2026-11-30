@@ -37,7 +37,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
   then the game, then 608 R10.1 library members named one by one
-  (`input lib(member)`) interleaved with the 100 library-side `naomi/asm`
+  (`input lib(member)`) interleaved with the 102 library-side `naomi/asm`
   objects, in NAOMI's order. No `library` line: nothing is pulled in
   implicitly.
 - elf2bin runs with `-e 8C119B00`: the ROM's main program ends 0x100 bytes
@@ -215,15 +215,16 @@ B: `hud`'s starts at 8C242D9C, the 8 bytes the bootstrap gave `ending` (DC
 
 The scan only places objects with code, so data-only library members are
 invisible to it: `_rnext` (D) and `_errno` (B) had been folded into `049d8c_jvs`
-until check_naming flagged their names, and `04c9ec` (NAOMI's `_i_atans`, 4
+until check_naming flagged their names (they now follow `04b554`: `_rnext`
+comes after `04b1e4`'s D), and `04c9ec` (NAOMI's `_i_atans`, 4
 bytes shorter than R10.1's) had its C constants in `0475c4` until the LIS
 data-ownership check found them. Others may still hide in the game
 units' data under generated names.
 
 Library side: 608 R10.1 members (ninja 355, sg_sd 114, sh4nlfzn 72, shinobi
-44, cri_adxs 16, sofdecfx 3, sg_mw 2, kamui2 2) and 100 `naomi/asm` units
+44, cri_adxs 16, sofdecfx 3, sg_mw 2, kamui2 2) and 102 `naomi/asm` units
 for what they do not account for: 44 in PSG (0x1F474 bytes, the largest
-`0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 5 in the runtime's P
+`0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 7 in the runtime's P
 (0xD9C), 15 in CSG, 15 in DSG, 1 in DSG32, 16 in BSG, 2 in BSG32, 1 each in
 C and DSGLH.
 
@@ -238,7 +239,7 @@ Built from `naomi/src`:
   grown on every side by its padding (`title`, with -10).
 - `049b60_coin` (`Coin`): the coin chutes and counters. `CoinUpdate` reads
   the chutes by `jvs`' board count (`var_boardCount_8c253600`): none through
-  `04b1ac`'s `FUN_8c04b554`, one or two boards through `jvs`' synchronous polls
+  `04b554`'s `FUN_8c04b554`, one or two boards through `jvs`' synchronous polls
   (with two, board 2's then board 1's, whose slot 0 and service bit become
   chute 1 and bit 5), more through `JvsPoll` of `var_pollBoard_8c253604`; and unless `var_8c252670` is set adds `0475c4`'s count
   of them to `var_newCoins_8c2620fc` and steps the four counter pulses (12 frames on
@@ -255,11 +256,11 @@ Built from `naomi/src`:
   identifies each board (ID, revisions, features, up to 10 tries) and builds
   its poll from the features (`var_pollCmds_8c260d20`: switches 0x20, coins
   0x21, analogs 0x22, rotaries 0x23, keycode 0x24, screen 0x25, hoppers
-  0x2e), then polls board 1 twice; with no boards it starts `04b1ac`'s reader
+  0x2e), then polls board 1 twice; with no boards it starts `04b554`'s reader
   instead. `JvsPoll` (reads the last reply, sends the next), `JvsPollSync`
   (sends and waits) and their two-board `Dual` forms send each board's queued
   commands (`var_queued_8c26117c`) with its poll, check the reply (bad ones
-  are counted by status and report), let `04b1ac`'s handlers (the D table,
+  are counted by status and report), let `04b1e4`'s handlers (its D table,
   by command) walk its reports, and read the coin slots (count changes into
   `coins`; a count over 0x1000 queues a decrement 0x30 of the whole count)
   and the first 4 players' service switches (bits 4-7). `cabinet` calls
@@ -368,7 +369,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   - code no function start reaches, emitted as `.DATA.W`: game units
     `023be8_cabinet`,
     `0475c4`, `021000_startup` (one halfword); library
-    units `04b1ac`, `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
+    units `04b1e4`, `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
     `09b9a4`, `09cc00`, `09ff98`, `0a6344`, `0a75f4`, `0b5080`, `0b7238`,
     `0b8ea0`, `0bd2e0`, `0bee00`, `0c3f50`, `0c525c`, `0f0320`, `0f6004`
     (unreferenced functions without a prologue, data in P, or jump-table
