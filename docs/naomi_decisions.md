@@ -710,6 +710,59 @@ Each one says what was done and how to undo it.
 
 ## Open (yours)
 
+- **`nla*` names collide with the naming rules.** `check_naming.py` wants a
+  public function to start with its unit's ShortUnit and end in `_8c<addr>`;
+  `nlaJAMMAInit` does neither. Options: (a) mark the SDK library units
+  (`coin`, `jvs`, `cart`, `0475c4`, the libjamma part of `04b1ac`) as library:
+  SDK names verbatim, exempt like the SDK-mirrored allowlist, ROM-only symbols
+  named in the same style (`nlaJAMMAReadNoWait`, as the reconstruction calls
+  `JvsPoll`); (b) hybrid `nlaJAMMAInit_8c04xxxx`; (c) keep ours, SDK names in
+  comments. Recommended: (a). The full ROM -> SDK name table is in
+  `~/code/tweaking/naomi_wip/libjamma_rcs/` (`symmap.py`) and in this session's
+  notes below.
+  - `coin`: `CoinInit` nlaJAMMACreditInit, `pulseCounters`
+    nlaOldJAMMACoinCounter, `CoinUpdate` nlaVblankFunction, `CoinSave`
+    nlaUpdateSystemBackup; B `counterPulses` meterCount, `coinBits`/`coinBits2`
+    nlaCoinSwitch1/2, `clockFrame` vblankTime.
+  - `jvs`: `parseReplies` nlaJAMMAMakeAcknowledgeIndex, `recordSent`/
+    `JvsRecordSentPollFirst` nlaJAMMAKeepCommandHead/Tail, `acceptReply`/
+    `checkReply` nlaJAMMAAcknowledgeCheckSub/Sub2, `readCoins`
+    nlaJAMMACheckCoinCount, `readServiceBits` nlaJAMMACheckServiceButton,
+    `JvsPoll`/`JvsPollDual` ROM-only NoWait reads, `JvsPollSync`/
+    `JvsPollDualSync` nlaJAMMARead/ReadDouble, `buildDualRequest`
+    nlaJAMMAMakeDoubleCommand, `JvsSetPollBoard` nlaJAMMASetPrimaryNode,
+    `waitTwoVSyncs` jammaAccessWait, `assignAddresses` nlaJAMMASearchNodes,
+    `identifyBoard` nlaJAMMAFunctionCheck, `JvsInit` nlaJAMMAInit; B
+    `boardCount` nlaJAMMANodes, `pollBoard` nlaJAMMAPrimaryNode, `boards`
+    nlaJAMMAInfo, `replies` nlaJAMMAInput, `replyOffsets`
+    nlaJAMMAAcknowledgeIndex, `badReplies` nlaJAMMAErrorAcknowledge,
+    `parseErrors` nlaJAMMAErrorReport, `statusErrors` nlaJAMMAAcknowError,
+    `reportErrors` nlaJAMMAStatusError, `pollCmds(Len)`
+    nlaJAMMAAutoCommand(Bytes), `queued(Len)` nlaJAMMAAddCommand(Bytes),
+    `sentCmds` nlaJAMMARecentAutoCommand, `coinCounts` nlaJAMMACoinOld,
+    `coinResetting` nlaJAMMACoinFlg, `newCoins` nlaSystemBackupUpdateFlag,
+    `replyLen` ROM-only (nlaJAMMAAckBytes), `dualRequest` addcmd.
+  - `0475c4` (libam): `FUN_8c049ad4` nlaGetCoinMeterCount, `FUN_8c049ada`
+    nlaCreditServiceRoutine, `FUN_8c049afe` nlaUpdateTotalTime, `FUN_8c049b22`
+    nlaUpdateCreditData, `FUN_8c048222` nlaGetROMDMAStatus, `FUN_8c04988c`
+    nlaGetCreditData, `FUN_8c048fb8` nlaJAMMAResetRequest, `FUN_8c049032`
+    nlaJAMMARequest, `FUN_8c0490c0` nlaJAMMAAcknowledgeRequest,
+    `FUN_8c0490f6`/`8c049128`/`8c0491e6` nlaJAMMAAcknowledge/2/2Double,
+    `FUN_8c0492be` nlaJAMMAAutoCommandEntry, `FUN_8c049326`
+    nlaJAMMAAutoCommandHeadRequest; `var_8c25266c` nlaOutput6149PortD,
+    `var_8c252670` nlaTestMode. `04b1ac`: `FUN_8c04b554` nlaJAMMAOldRead,
+    `FUN_8c04b798` nlaInitOldJAMMA.
+- **`init_replyHandlers_8c0701b8` is `nlajfunc.c`'s** (`nlaJAMMAAckFunctionTable`),
+  not `nlajamma.c`'s: `jvs` owning that D section is probably a
+  misattribution. `04b1ac` holds `nlajfunc.c` 1.11/1.12 from `0x8c04b1e4` and
+  `nlajmold.c` from `0x8c04b554`; its first function, `FUN_8c04b1ac` (copies
+  to `0xADFFF000` and jumps there), is not libjamma. Split `04b1ac` and move
+  the table?
+- **`CabinetRankInsert`'s 16 extra frame bytes, again.** `JvsInit`'s 276-byte
+  frame is an unused `char[256]` in Sega's own source (Taken 79), so unused
+  locals are real in this codebase's toolchain era. Revisit the rejected
+  `int keys[10]` (and DC `vmGameTask`'s `pad[3]`, matching catalogue frame.md 7)?
+
 - **`cart`: two functions do not match** (`CartSetOffsetFlag` does), so the
   unit is still built from `naomi/asm/0474b0_cart.src`. Both differ only in
   registers: `CartWriteRam` in three scratch picks (`&var_offsetFlag` and
