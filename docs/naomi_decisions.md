@@ -458,6 +458,33 @@ Each one says what was done and how to undo it.
     `0475c4.h` and the new `028ce4_title.h` declare what it calls;
     `init_8c058a04` (24 unreferenced bytes before `title`'s `init_8c058a1c`)
     gets a label. Undo: rename.
+70. **`028ce4` is `title`** (`Title`, the same ShortUnit as DC's `title`:
+    the names it keeps from DC, `TitleStart_8c015fd6` and the resource
+    groups, are `Title` names, and `check_naming.py` checks a ShortUnit per
+    unit, so the two cannot collide). Library check (`cmp_lib.py` against
+    every R10.1 NAOMI library member): no function scores above 0.70 except
+    `rowShown` (`rts; mov #1,r0`, 1.00 against any such stub), against 0.91+
+    for the library members found in `jvs`/`coin`/`04b1ac`: game code.
+    Functions so far (were `FUN_`): `rowSlideOut_8c028ce4`,
+    `rowSlideIn_8c028d60`, `rowShown_8c028e00`, `drawRows_8c028e04`,
+    `scrollBackground_8c029080`, `drawLabels_8c0290b8`,
+    `drawBackground_8c029148`, `rankingSlideOut_8c02920c`,
+    `rankingShown_8c0292d0`, `rankingSlideIn_8c029334`,
+    `rankingFadeIn_8c029398`, `rankingTask_8c0293dc`, `initRanking_8c029448`,
+    `showRanking_8c0294e4`, `filterName_8c02951e`, `finishNameEntry_8c02959c`
+    (all `STATIC`: only the unit calls them); D `init_rowFilters_8c062034`,
+    `init_rankingModes_8c062044`; B `var_rankingSheet_8c1d912c` (a
+    `QuadSheet`). Types `RankingScreen`, `NameEntry`, `NameInput` and
+    `Motion` (a 0x20-byte block the screens embed: `RankingScreen` at 0x14
+    and 0x34; the code addresses it through its own base). All inferred from
+    the code. `CabinetRankEntry.name_0x01` is read as `Sint8` (NAOMI
+    sign-extends the letters; -1 ends a name). Shapes the match needs
+    (measured): an `int` row x converted at each use, `NJS_POINT2` label
+    positions, `if ((v += d) > max)` in `scrollBackground`, an `else if`
+    chain in `filterName`, a typed local for the task state in
+    `showRanking`. `TitleStart_8c015fd6` has an empty stub at the end of the
+    C until it is decompiled (the tests mock it in both objects). Undo:
+    rename.
 
 ## Decided (2026-11-28)
 
@@ -563,6 +590,17 @@ Each one says what was done and how to undo it.
     `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
     arrays (measured), and other units need their names. Ours end at 0x1c0.
+- **`title`: three functions of the first chunk do not match** (13 do);
+  the unit is still built from `naomi/asm/028ce4_title.src`.
+  - `drawRows`: the stack slots of the row's y and `&rows_0x34` swap (y at
+    sp+4 in NAOMI). No effect: declaration order, splitting the
+    initialisers; worse: no `Motion` pointer.
+  - `rankingShown`: NAOMI computes `&rows_0x34` into r13 at entry; ours
+    only inside the timer's `if`. No effect: the pointer as a statement, a
+    copy of `screen`; worse: direct member access.
+  - `rankingTask`: NAOMI reloads `&var_8c1d8d20` for `TitleStart`'s
+    argument; ours keeps it in r12 across the calls. No effect: the
+    argument as `?:`; an `if`/`else` of two calls got the branch shape.
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
   write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
   counts the file as 0 files and still passes (as it does for a PHP fatal
@@ -672,3 +710,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `coin` (049b60) in C, not built from it (`CoinUpdate` unmatched, see Open; Taken 67).
 - naomi/src: `jvs` (049d8c) in C, not built from it (four functions unmatched, see Open; Taken 68).
 - naomi/src: `cabinet` (023be8) in C, not built from it (see Open; Taken 69).
+- naomi/src: `title` (028ce4) started in C, file order up to 8C0295F0 (Taken 70; misses under Open).

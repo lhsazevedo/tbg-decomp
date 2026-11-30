@@ -129,7 +129,7 @@ estimates.
 | 8C0275AC-8C0276D8 | `0275ac_quad_sprite` | naomi/src (C) | - |
 | 8C0276D8-8C027FF0 | `015034_text` | src (C) | same |
 | 8C027FF0-8C028CE4 | `01594c_attract` | src (C, NAOMI flags) | same |
-| 8C028CE4-8C02C87C | `028ce4_title` | naomi/asm (C D B) | `015ab8_title` |
+| 8C028CE4-8C02C87C | `028ce4_title` | naomi/asm (C D B), C in progress | `015ab8_title` |
 | 8C02C87C-8C02C8B4 | `016108_resgrp_free` | src (C, NAOMI flags) | same |
 | 8C02C8B4-8C02D3D0 | `01614c_replay_menu` | src (C, NAOMI flags) | same |
 | 8C02D3D0-8C02DD88 | `01b19c_system_menu` | src (C) | same |
@@ -238,6 +238,14 @@ Built from `naomi/src`:
   grown on every side by its padding (`title`, with -10).
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
+
+- `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
+  In C so far (file order, up to 8C0295F0): the rankings screen
+  (`showRanking` installs `rankingTask`, whose four modes fade in, slide the
+  10 rows in, show them for 300 frames and slide them out; a credit since the
+  start ends it, back to `TitleStart`), and the name entry's word filter and
+  finish (`CabinetSetRankName`, then the rankings). Its sprites are
+  `QuadSpriteDraw`s from one sheet, `var_rankingSheet_8c1d912c`.
 
 - `023be8_cabinet` (`Cabinet`): the cabinet. `CabinetInit` clears the
   settings, `CabinetStart` initialises `jvs` and `coin`, shows the I/O error

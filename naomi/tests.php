@@ -883,5 +883,29 @@ return [
                 "../build/output_test_naomi/naomi/src/023be8_cabinet.obj",
             ]
         ],
+        [
+            "tests" => [
+                "tests/028ce4_title/8c028ce4_rowSlideOut.php",
+                "tests/028ce4_title/8c028d60_rowSlideIn.php",
+                "tests/028ce4_title/8c028e00_rowShown.php",
+                "tests/028ce4_title/8c028e04_drawRows.php",
+                "tests/028ce4_title/8c029080_scrollBackground.php",
+                "tests/028ce4_title/8c0290b8_drawLabels.php",
+                "tests/028ce4_title/8c029148_drawBackground.php",
+                "tests/028ce4_title/8c02920c_rankingSlideOut.php",
+                "tests/028ce4_title/8c0292d0_rankingShown.php",
+                "tests/028ce4_title/8c029334_rankingSlideIn.php",
+                "tests/028ce4_title/8c029398_rankingFadeIn.php",
+                "tests/028ce4_title/8c0293dc_rankingTask.php",
+                "tests/028ce4_title/8c029448_initRanking.php",
+                "tests/028ce4_title/8c0294e4_showRanking.php",
+                "tests/028ce4_title/8c02951e_filterName.php",
+                "tests/028ce4_title/8c02959c_finishNameEntry.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/028ce4_title.obj",
+                "../build/output_test_naomi/naomi/src/028ce4_title.obj",
+            ]
+        ],
     ],
 ];
