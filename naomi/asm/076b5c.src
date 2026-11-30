@@ -1,7 +1,7 @@
 ; 076b5c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _nlaJumpTestMode
-          .IMPORT     _FUN_8c048f02
-          .IMPORT     _FUN_8c049706
+          .IMPORT     _nlaGetSystemFlag
+          .IMPORT     _nlaGetBootFlag
           .IMPORT     _FUN_8c04b1ac
           .IMPORT     _FUN_8c09ffac
           .IMPORT     _FUN_8c0a75f4
@@ -475,7 +475,7 @@ LAB_8c076ec0:
           .DATA.L     H'000B4F26
           .DATA.L     H'00000009
 LP_8c076f10:
-          .DATA.L     _FUN_8c049706
+          .DATA.L     _nlaGetBootFlag
 LP_8c076f14:
-          .DATA.L     _FUN_8c048f02
+          .DATA.L     _nlaGetSystemFlag
           .END

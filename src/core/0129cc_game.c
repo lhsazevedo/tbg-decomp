@@ -885,7 +885,7 @@ void GameInit_8c0134ec() {
     TitleResetCourseVariants_8c02a2ce();
 #endif
 #if NAOMI_CHANGE_BOOT_RANDOM_SEED
-    njRandomSeed(FUN_8c048f4c());
+    njRandomSeed(nlaGetTotalTime());
 #endif
 #if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
     var_8c173cac = 0;

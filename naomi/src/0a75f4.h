@@ -13,5 +13,6 @@ typedef struct {
 KdDevice *kdGetDevice(int port);
 int kdGetStatus(int port, int id);
 int mpdrv_setcmd(int port, int cmd, int arg2, int arg3, void *data, int len);
+void kdSetHandler(int n, void (*func)(void));
 
 #endif /* _0A75F4_H */

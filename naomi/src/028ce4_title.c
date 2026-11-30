@@ -2221,7 +2221,7 @@ void TitleStart_8c015fd6(Bool direct) {
     CourseMenuRequestSysResgrp_8c018568(&menu->resourceGroupB_0x0c, &init_titleResourceGroup_8c044254);
     RouteSetLatch_8c014330();
     AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
-    srand(FUN_8c048f4c());
+    srand(nlaGetTotalTime());
     /* the cart's checksummed block; a bad sum leaves it set */
     var_tampered_8c173ca8 = 1;
     block = syMalloc(52);

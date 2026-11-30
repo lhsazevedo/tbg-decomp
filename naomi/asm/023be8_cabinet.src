@@ -9,13 +9,13 @@
           .IMPORT     _nlaGetSerialID
           .IMPORT     _nlaReadROM
           .IMPORT     _FUN_8c0487f8
-          .IMPORT     _FUN_8c048f02
-          .IMPORT     _FUN_8c048f4c
+          .IMPORT     _nlaGetSystemFlag
+          .IMPORT     _nlaGetTotalTime
           .IMPORT     _nlaOldJAMMAAccess
           .IMPORT     _nlaInitSystem
           .IMPORT     _nlaInitUserBackup
           .IMPORT     _nlaUpdateUserBackup
-          .IMPORT     _FUN_8c049870
+          .IMPORT     _nlaCheckUserBackupArea
           .IMPORT     _nlaGetCreditData
           .IMPORT     _nlaGetCreditSound
           .IMPORT     _nlaJAMMACreditInit
@@ -1939,7 +1939,7 @@ LP_8c02488e:
 LP_8c024890:
           .DATA.L     _init_compareThird_8c0588c0
 LP_8c024894:
-          .DATA.L     _FUN_8c048f4c
+          .DATA.L     _nlaGetTotalTime
 LP_8c024898:
           .DATA.L     _var_settings_8c174164+H'2C ; rankings_0x2c
 LP_8c02489c:
@@ -2357,7 +2357,7 @@ LP_8c024b80:
 LP_8c024b84:
           .DATA.L     _init_defaultRanking1_8c058964
 LP_8c024b88:
-          .DATA.L     _FUN_8c049870
+          .DATA.L     _nlaCheckUserBackupArea
 LP_8c024b8c:
           .DATA.L     _nlaInitUserBackup
 LP_8c024b90:
@@ -2819,7 +2819,7 @@ LP_8c024ed0:
 LP_8c024ed4:
           .DATA.L     _memset
 LP_8c024ed8:
-          .DATA.L     _FUN_8c048f02
+          .DATA.L     _nlaGetSystemFlag
 LP_8c024edc:
           .DATA.L     _var_8c17433c
 LP_8c024ee0:

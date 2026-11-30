@@ -7,7 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function resolveSymbols(): void
     {
-        foreach (['_FUN_8c049870', '_nlaInitUserBackup', '_nlaUpdateUserBackup', '_nlaGetTestModeCount'] as $fn) {
+        foreach (['_nlaCheckUserBackupArea', '_nlaInitUserBackup', '_nlaUpdateUserBackup', '_nlaGetTestModeCount'] as $fn) {
             $this->setSize($fn, 4);
         }
     }
@@ -20,7 +20,7 @@ return new class extends TestCase {
 
         $this->call('_loadSettings_8c024aee');
 
-        $this->shouldCall('_FUN_8c049870');
+        $this->shouldCall('_nlaCheckUserBackupArea');
         $this->shouldCall('_nlaInitUserBackup')->with(0x174, $settings)->andReturn($result);
         return $settings;
     }

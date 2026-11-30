@@ -15,7 +15,7 @@ return new class extends TestCase {
             '_MessageBoxOpenTextbox_8c02ae3e', '_CabinetApplyVolume_8c024294', '_AsqInitQueues_8c011f36',
             '_AsqResetQueues_8c011f6c', '_var_currentSysResGroupInfo_8c225fb0',
             '_CourseMenuRequestSysResgrp_8c018568', '_RouteSetLatch_8c014330', '_RouteClearLatch_8c014322',
-            '_AsqNop_8c011120', '_AsqProcessQueues_8c011fe0', '_FUN_8c048f4c', '_srand', '_var_tampered_8c173ca8',
+            '_AsqNop_8c011120', '_AsqProcessQueues_8c011fe0', '_nlaGetTotalTime', '_srand', '_var_tampered_8c173ca8',
             '_syMalloc', '_init_8c058a44', '_nlaPFSBDecodeRequest', '_nlaPFSBDecodeRead',
             '_syFree'] as $symbol) {
             $this->setSize($symbol, 4);
@@ -64,7 +64,7 @@ return new class extends TestCase {
             0,
             $this->addressOf('_RouteClearLatch_8c014322'),
         );
-        $this->shouldCall('_FUN_8c048f4c')->andReturn(1234);
+        $this->shouldCall('_nlaGetTotalTime')->andReturn(1234);
         $this->shouldCall('_srand')->with(1234);
         $this->shouldWriteLong($this->addressOf('_var_tampered_8c173ca8'), 1);
         $this->shouldCall('_syMalloc')->with(52)->andReturn($this->block);

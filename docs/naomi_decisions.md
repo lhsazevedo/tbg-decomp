@@ -791,6 +791,53 @@ Each one says what was done and how to undo it.
     `nlaCheckWaitROMDMA`, `FUN_8c048492`, `FUN_8c0487f8`; `nlaROMTypeSet`
     only its refusals. Undo: revert the commit.
 
+85. **`0475c4`'s code all in C** (8C048C32 to the end: 53 functions, 49
+    match). Raw blocks decoded (`decode.py`) to twelve functions, labelled
+    and exported; their pool words and three older ones relocated
+    (`_var_8c252678`, `_FUN_8c04761a`, `_FUN_8c047678`, `_FUN_8c04799c`,
+    `_FUN_8c047dda`, `_nlaTestMode`). Batch 1's `LAB_8c047708`/`LAB_8c047710`
+    were 4 and 6 bytes off: now `LAB_8c047704`/`LAB_8c04770a`. Names, all
+    `libam.lib` `nlam.obj` exports with the same code (or the same callees)
+    next to the same neighbours: `nlaCreditConfForce` (`FUN_8c048de6`),
+    `nlaSetSystemFlagForce` (`FUN_8c048eb6`), `nlaGetSystemFlag`
+    (`FUN_8c048f02`), `nlaCheckReleaseBootROM` (decoded, after
+    `nlaGetSystemFlag` as in the library), `nlaGetTotalTime`
+    (`FUN_8c048f4c`: `**`, what `GameInit` and `title` seed `rand` with),
+    `nlaInitSystemBoot` (`FUN_8c0495be`, what `nlaInitSystem` and
+    `nlaInitSystemNoBoot` tail-call with `(flag.Country, 1)`),
+    `nlaInitSystemNoBoot` (`FUN_8c0496ea`), `nlaGetBootFlag`
+    (`FUN_8c049706`), `nlaGetBackupData`, `nlaBackupSystemDataClear`,
+    `nlaBackupClear`, `nlaUpdateUserBackupPart`, `nlaCheckUserBackupArea`
+    (`FUN_8c049870`), `nlaCheckUserEEPROMArea`, `nlaPutLED` (the library's
+    calls a static with the same body), `nlaGetCreditConf`,
+    `nlaGetCreditDataP`, `nlaChangeCreditSequence`, `nlaInTestMode`,
+    `nlaExitTestMode`. The statics between them keep `FUN_`. B: two aliases
+    folded (`var_8c2529c8` = `var_8c252964` + 0x64, the coin meters;
+    `var_8c252a98` = `var_8c252a58` + 0x40, the sequence counts). Types:
+    `SystemSettings` gets NLA_SYSTEM_FLAG's last three fields; `CreditConf`
+    (NLA_CREDIT_CONF), `CreditWork` (the boot ROM credit service's 0xdc
+    bytes: per-player sequence and credit, the coin meters, a 16-entry sound
+    ring), `BackupCredit` (NLA_BACKUP_CREDIT), `PlayerCredit`
+    (`var_8c252a40`, five 4-byte records); `var_8c252908` is `Uint8` (the
+    DIP switches), `var_8c252684` `Uint32 *`. The boot ROM thunks take the
+    arguments their callers pass (`nlaInitCreditData(conf, work, backup,
+    status)`, `nlaCreditProcess`'s six, ...). New in `0a75f4.h`:
+    `kdSetHandler`. Shapes that matched: a constant-bound index loop where
+    the ROM walks pointers with an end pointer and no guard
+    (`nlaOldJAMMAIOID`, `nlaInput6149`, the credit packing); `int i` against
+    a `sizeof` bound for the unsigned `cmp/hs` counters (`FUN_8c04954c`,
+    `FUN_8c049568`); the frame builders as `p = top = frame`, the length in
+    a local `n = (p - top) / 4 + 1` and `frame` passed to `mpdrv_setcmd`;
+    `ret = f(); return ret;` against a tail call; the max-credit table as an
+    initialized local (`const_8c057fac` is its template, the C global
+    dropped); `src = data; src += 4` before the copies. Tests: 42 files;
+    untested (hardware: 0xa05f7418, 0xa01ffd00, 0x0c01f130, 0xa0200000,
+    0xa05f7068, 0xa0710000): `FUN_8c048f08`, `nlaInitSystemBoot`,
+    `nlaInitSystem`, `nlaGetBackupData`, `nlaBackupSystemDataClear`,
+    `nlaBackupClear`, `nlaInitUserBackup`, `nlaUpdateUserBackup`,
+    `nlaCheckCreditEnough`, `nlaPutLED`, `nlaUpdateTotalTime`. Undo: revert
+    the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -847,7 +894,7 @@ Each one says what was done and how to undo it.
 
 ## Open (yours)
 
-- **`0475c4`: twelve functions do not match** (62 do); the unit is still built
+- **`0475c4`: sixteen functions do not match** (111 of 127 do); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   - `FUN_8c04761a` (14), `FUN_8c047678` (18), `FUN_8c047716` (34),
@@ -889,6 +936,32 @@ Each one says what was done and how to undo it.
       `volatile` global, loop forms.
     - `nlaVersionInfo` (4): r2 vs r3 for the address; the pick follows the
       functions before it.
+  - Batch 3 (Taken 85), four more:
+    - `nlaJAMMAAcknowledge2` (25) and `nlaJAMMAAcknowledge2Double` (17): the
+      ROM's send loop tests `r15 == -1` (the address of the frame slot that
+      holds `top` and later `nlaInput6149`), so it never retries. Ours keeps
+      that behaviour with `while ((int) &top == -1)` (commented), which costs
+      the shared slot (frame +4) and the copy loop's `bra` entry.
+      `while (mpdrv_setcmd(...) == -1)` is 16 but retries (a test shows it);
+      one plain call 59. Tried: a `ret` local's address (22), `top` reused as
+      the copy pointer (19), index and pointer copy loops.
+    - `nlaCheckCreditEnough` (55): the ROM zeroes the two coin slots of a
+      common chute through `work + 48` and `@(4)`, ours folds them to
+      `@(48)`/`@(52)` and shares one zero; `&var_8c252a40` takes r11 there,
+      r10 here. Tried: `[chute + 1]`/`[chute]`, a pointer local, a chained
+      assignment, a 2-trip loop (71), both `if` orders for the chute.
+    - `nlaUpdateTotalTime` (6): `&var_8c2535e0` loaded before the `or` and
+      `p[1]` read after the subtraction. Tried: `int`/`Uint32` for the time,
+      `-=` first, operand orders, the global typed `Uint32 *` (kept: 10 -> 6).
+  - `FUN_8c048492` now 257 (was 439): `(addr & 0xff) << 24` in the frame
+    header (the ROM keeps `addr & 0xff` in a frame slot for the checksum)
+    and the checksum loop as `do {} while (--i)`. The `__divls` is not the
+    pointer types: SHC hoists the constant divisor 4 of
+    `var_8c253348 - var_8c253344` into a callee-saved register (r9), and a
+    register divisor is a call; the ROM has no register left for it (r8 holds
+    the checksum, which ours spills). `((int) p - (int) q) / 4` and
+    `(Uint8 *)` casts hoist it the same way; goto loops, `register`,
+    `char`/`Uint8` sums made it worse. Stopped there.
 - **`cart`: two functions do not match** (`nlaPFSBAccessBank` does), so the
   unit is still built from `naomi/asm/0474b0_cart.src`. Both differ only in
   registers: `nlaPFSBDecodeRequest` in three scratch picks (`&nlaPFSBBank` and
@@ -1123,3 +1196,4 @@ Each one says what was done and how to undo it.
 - naomi: the SDK library units marked `@library` and renamed to the SDK's `nla*` names (Taken 82).
 - naomi/src: `0475c4` (libam `nlam`, one object) started in C up to 8C047F20: the CRC, system and user backup, EEPROM records and user EEPROM (Taken 83; six misses under Open).
 - naomi/src: `0475c4` up to 8C048C32: the boot ROM services, the cartridge ROM, the MIE firmware upload, the Maple EEPROM and `nlaVersionInfo` (Taken 84; six misses under Open).
+- naomi/src: `0475c4`'s code all in C: the system flags and credit settings, the old JAMMA link, the system init, the backups' and credits' API; 24 SDK names, two B aliases folded (Taken 85; four misses under Open, the unit still built from asm).

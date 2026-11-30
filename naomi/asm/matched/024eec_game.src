@@ -47,7 +47,7 @@
           .IMPORT     _GradeInstall_8c02c46a
           .IMPORT     _GradeRestoreReline_8c044042
           .IMPORT     _PassengerStopSceneInit_8c02d968
-          .IMPORT     _FUN_8c048f4c
+          .IMPORT     _nlaGetTotalTime
           .IMPORT     _nlaVblankFunction
           .IMPORT     _nlaUpdateSystemBackup
           .IMPORT     _gdFsGetSysHn
@@ -1727,7 +1727,7 @@ LP_8c025a30:
 LP_8c025a34:
           .DATA.L     _TitleResetCourseVariants_8c02a2ce
 LP_8c025a38:
-          .DATA.L     _FUN_8c048f4c
+          .DATA.L     _nlaGetTotalTime
 LP_8c025a3c:
           .DATA.L     _srand
 LP_8c025a40:

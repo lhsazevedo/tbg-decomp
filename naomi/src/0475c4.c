@@ -39,6 +39,56 @@ typedef struct {
     Uint8 data_0x02[16];
 } EepromRecord;
 
+/* NLA_CREDIT_CONF (nlam.h) */
+typedef struct {
+    Uint32 maxCredit_0x00;
+    int cabinetType_0x04;
+    int chuteType_0x08;
+    int coinFlag_0x0c;
+    int coinSetting_0x10;
+    int sequence_0x14[8];
+    int coinRate_0x34[2];
+    int bonusAdd_0x3c;
+    int creditRate_0x40;
+} CreditConf;
+
+/* The boot ROM credit service's work area. */
+typedef struct {
+    int sequence_0x00[4];
+    int credit_0x10[4];
+    Uint8 unk_0x20[0x10];
+    int field_0x30[4];
+    Uint8 unk_0x40[0x24];
+    /* nlaGetCoinMeterCount's */
+    Uint32 coinMeter_0x64[4];
+    /* a ring of the credit sounds to play */
+    int sound_0x74[16];
+    int soundWrite_0xb4;
+    int soundRead_0xb8;
+    Uint8 unk_0xbc[0x20];
+} CreditWork;
+
+/* Each player's credit, remain, base rate and status, as CreditData's. */
+typedef struct {
+    Uint8 credit_0x00;
+    Uint8 remain_0x01;
+    Uint8 baseRate_0x02;
+    Uint8 status_0x03;
+} PlayerCredit;
+
+/* NLA_BACKUP_CREDIT (nlam.h), backed up in SystemBackup's data_0x08 */
+typedef struct {
+    Uint32 credit_0x00[4];
+    Uint32 creditAll_0x10[4];
+    Uint32 coinChute_0x20[4];
+    Uint32 totalCoin_0x30;
+    Uint32 coinCredit_0x34;
+    Uint32 serviceCredit_0x38;
+    Uint32 totalCredit_0x3c;
+    Uint32 sequenceCount_0x40[4][8];
+    Uint32 reserved_0xc0[8];
+} BackupCredit;
+
 /* The user EEPROM's header, as UserBackupHeader. */
 typedef struct {
     Uint16 crc_0x00;
@@ -61,7 +111,7 @@ STATIC int var_8c252674;
 STATIC SystemBackup *var_8c252678;
 STATIC SystemBackup *var_8c25267c;
 STATIC SystemBackup *var_8c252680;
-STATIC int var_8c252684;
+STATIC Uint32 *var_8c252684;
 STATIC int var_8c252688;
 STATIC UserBackupHeader var_8c25268c;
 STATIC UserBackupHeader var_8c25269c;
@@ -84,15 +134,15 @@ STATIC Uint32 var_8c2528f8;
 STATIC Uint32 *var_8c2528fc;
 STATIC Uint32 var_8c252900;
 STATIC int var_8c252904;
-STATIC int var_8c252908;
-STATIC Uint8 var_8c25290c[20];
-STATIC Uint8 var_8c252920[68];
-STATIC Uint8 var_8c252964[100];
-STATIC Uint8 var_8c2529c8[120];
-STATIC Uint8 var_8c252a40[20];
+/* the DIP switches (nlaInput6149[5]'s low nibble) */
+STATIC Uint8 var_8c252908;
+STATIC SystemSettings var_8c25290c;
+STATIC CreditConf var_8c252920;
+STATIC CreditWork var_8c252964;
+/* each player's, and a fifth record */
+STATIC PlayerCredit var_8c252a40[5];
 STATIC int var_8c252a54;
-STATIC Uint8 var_8c252a58[64];
-STATIC Uint8 var_8c252a98[160];
+STATIC BackupCredit var_8c252a58;
 STATIC Uint8 var_8c252b38[1024];
 STATIC Uint8 var_8c252f38[1024];
 /* The Maple DMA: the reply buffer (physical, and uncached), the frame
@@ -117,10 +167,6 @@ STATIC int var_8c2535e0;
  * Initialized Globals
  * ====================
  */
-
-STATIC const int const_8c057fac[8] = {
-    9, 24, 9, 9, 9, 9, 9, 9,
-};
 
 char nlamVersionInfo[60] = "nlam/Version 1.232840/Thu Jul 1 1999/NAOMI LIBRARY FOR AM ";
 
@@ -988,7 +1034,7 @@ STATIC int FUN_8c04778c(void) {
     int ret;
 
     var_8c252674 = 0;
-    var_8c252684 = 0xa0200000;
+    var_8c252684 = (Uint32 *) 0xa0200000;
     var_8c252678 = (SystemBackup *) 0xa0200008;
     var_8c25267c = (SystemBackup *) 0xa0200008;
     var_8c252680 = b;
@@ -1500,61 +1546,62 @@ void nlaLoadBootServiceDebug(Uint32 *src) {
     copyBoot((Uint32 *) 0xac018000, src, 0x1c00);
 }
 
-STATIC int FUN_8c047f74(void) {
-    int (*func)(void) = (int (*)(void)) var_8c2528fc[4];
+STATIC int FUN_8c047f74(void *p) {
+    int (*func)(void *) = (int (*)(void *)) var_8c2528fc[4];
 
-    return func();
+    return func(p);
 }
 
-STATIC int FUN_8c047f84(void) {
-    int (*func)(void) = (int (*)(void)) var_8c2528fc[5];
+STATIC Uint8 *FUN_8c047f84(int setting) {
+    Uint8 *(*func)(int) = (Uint8 *(*)(int)) var_8c2528fc[5];
 
-    return func();
+    return func(setting);
 }
 
-void nlaInitCreditData(void) {
-    void (*func)(void) = (void (*)(void)) var_8c2528fc[6];
+void nlaInitCreditData(void *conf, void *work, void *backup, void *status) {
+    void (*func)(void *, void *, void *, void *) = (void (*)(void *, void *, void *, void *)) var_8c2528fc[6];
 
-    func();
+    func(conf, work, backup, status);
 }
 
-int nlaCredirServiceModeChange(void) {
-    int (*func)(void) = (int (*)(void)) var_8c2528fc[13];
+int nlaCredirServiceModeChange(int mode) {
+    int (*func)(int) = (int (*)(int)) var_8c2528fc[13];
 
     if (func == NULL) {
         return 0;
     }
-    return func();
+    return func(mode);
 }
 
-STATIC int FUN_8c047fc2(void) {
-    int (*func)(void) = (int (*)(void)) var_8c2528fc[7];
+STATIC int FUN_8c047fc2(Uint32 maxCredit, void *backup) {
+    int (*func)(Uint32, void *) = (int (*)(Uint32, void *)) var_8c2528fc[7];
 
-    return func();
+    return func(maxCredit, backup);
 }
 
-STATIC void FUN_8c047fd2(void) {
-    void (*func)(void) = (void (*)(void)) var_8c2528fc[8];
+STATIC void FUN_8c047fd2(void *conf, void *work, void *status) {
+    void (*func)(void *, void *, void *) = (void (*)(void *, void *, void *)) var_8c2528fc[8];
 
-    func();
+    func(conf, work, status);
 }
 
-int nlaCreditProcess(int a, int b, int c, int d, int e, int f) {
-    int (*func)(int, int, int, int, int, int) = (int (*)(int, int, int, int, int, int)) var_8c2528fc[9];
+int nlaCreditProcess(void *conf, void *work, void *status, Uint32 bits, Uint32 *coins, void *backup) {
+    int (*func)(void *, void *, void *, Uint32, Uint32 *, void *) =
+        (int (*)(void *, void *, void *, Uint32, Uint32 *, void *)) var_8c2528fc[9];
 
-    return func(a, b, c, d, e, f);
+    return func(conf, work, status, bits, coins, backup);
 }
 
-STATIC void FUN_8c048000(void) {
-    void (*func)(void) = (void (*)(void)) var_8c2528fc[10];
+STATIC void FUN_8c048000(void *flag) {
+    void (*func)(void *) = (void (*)(void *)) var_8c2528fc[10];
 
-    func();
+    func(flag);
 }
 
-STATIC void FUN_8c04800e(void) {
-    void (*func)(void) = (void (*)(void)) var_8c2528fc[11];
+STATIC void FUN_8c04800e(void *conf) {
+    void (*func)(void *) = (void (*)(void *)) var_8c2528fc[11];
 
-    func();
+    func(conf);
 }
 
 int nlaGetTestModeCount(void) {
@@ -1868,7 +1915,7 @@ STATIC int FUN_8c048492(void) {
         while (delay--) {
         }
         MAPLE_BEGIN(0x80000000, 0x2080);
-        MAPLE_PUT(((addr >> 8) & 0xff) * 0x10000 + addr * 0x1000000);
+        MAPLE_PUT((((addr >> 8) & 0xff) << 16) + ((addr & 0xff) << 24));
         MAPLE_PUT(*data++);
         MAPLE_PUT(*data++);
         MAPLE_PUT(*data++);
@@ -1877,9 +1924,10 @@ STATIC int FUN_8c048492(void) {
         MAPLE_PUT(*data++);
         MAPLE_SEND();
         sum = 0;
-        for (i = 24; i != 0; i--) {
+        i = 24;
+        do {
             sum += *bytes++;
-        }
+        } while (--i);
         sum += (addr & 0xff) + ((addr & 0xff00) >> 8);
         addr += 24;
         if (*var_8c25333c == 0xffffffff) {
@@ -2074,4 +2122,756 @@ STATIC void FUN_8c048b1c(void) {
 
 float nlaVersionInfo(void) {
     return nlamVersions[0].version;
+}
+
+/* Resets the flags to the defaults when the sound flag or the monitor type
+   is out of range; returns how many were. */
+STATIC int FUN_8c048c32(SystemSettings *flag) {
+    int bad;
+
+    bad = 0;
+    if (flag->field_0x04 >= 2) {
+        bad++;
+    }
+    if (flag->field_0x08 >= 2) {
+        bad++;
+    }
+    if (bad) {
+        flag->field_0x00 = 0;
+        flag->field_0x04 = 1;
+        flag->field_0x08 = 0;
+        flag->field_0x0c = 1;
+    }
+    return bad;
+}
+
+/* Packs the credit settings into their EEPROM bytes. */
+STATIC void FUN_8c048c74(CreditConf *conf, Uint8 *dst) {
+    int i;
+
+    dst[1] = (conf->cabinetType_0x04 << 4) + conf->chuteType_0x08;
+    dst[0] = conf->maxCredit_0x00;
+    dst[2] = conf->coinSetting_0x10;
+    dst[3] = conf->creditRate_0x40;
+    dst[4] = conf->coinRate_0x34[0];
+    dst[5] = conf->coinRate_0x34[1];
+    dst[6] = conf->bonusAdd_0x3c;
+    for (i = 0; i < 4; i++) {
+        dst[i + 7] = (conf->sequence_0x14[i * 2] << 4) + conf->sequence_0x14[i * 2 + 1];
+    }
+}
+
+/* Unpacks the credit settings from their EEPROM bytes. */
+STATIC int FUN_8c048cc2(Uint8 *src, CreditConf *conf, int country) {
+    int seq[8];
+    int maxCredit[8] = { 9, 24, 9, 9, 9, 9, 9, 9 };
+    int i;
+
+    conf->cabinetType_0x04 = (src[1] >> 4) & 15;
+    conf->chuteType_0x08 = src[1] & 15;
+    conf->maxCredit_0x00 = maxCredit[country];
+    conf->coinSetting_0x10 = src[2];
+    conf->creditRate_0x40 = src[3];
+    conf->coinRate_0x34[0] = src[4];
+    conf->coinRate_0x34[1] = src[5];
+    conf->bonusAdd_0x3c = src[6];
+    for (i = 0; i < 4; i++) {
+        seq[i * 2] = (src[i + 7] >> 4) & 15;
+        seq[i * 2 + 1] = src[i + 7] & 15;
+    }
+    for (i = 0; i < 8; i++) {
+        conf->sequence_0x14[i] = seq[i];
+    }
+    return FUN_8c047f74(conf);
+}
+
+/* Unpacks the system flags from their EEPROM bytes. */
+STATIC int FUN_8c048d64(Uint8 *src, SystemSettings *flag, int country) {
+    int ret;
+
+    flag->field_0x00 = country;
+    flag->field_0x0c = 1;
+    if (!(var_8c252908 & 1)) {
+        flag->field_0x0c = 0;
+    }
+    flag->field_0x04 = (src[0] >> 4) & 15;
+    flag->field_0x08 = src[0] & 15;
+    flag->gameId_0x10[0] = src[1];
+    flag->gameId_0x10[1] = src[2];
+    flag->gameId_0x10[2] = src[3];
+    flag->gameId_0x10[3] = src[4];
+    ret = FUN_8c048c32(flag);
+    return ret;
+}
+
+/* Packs the system flags into their EEPROM bytes. */
+STATIC void FUN_8c048dbe(SystemSettings *flag, Uint8 *dst) {
+    dst[0] = (flag->field_0x04 << 4) + flag->field_0x08;
+    dst[1] = flag->gameId_0x10[0];
+    dst[2] = flag->gameId_0x10[1];
+    dst[3] = flag->gameId_0x10[2];
+    dst[4] = flag->gameId_0x10[3];
+}
+
+int nlaCreditConfForce(int max, int cabi, int type, int num, int coinrate1, int coinrate2, int bonusadd,
+                       int creditrate, int start, int conti) {
+    Uint8 *rates;
+    int i;
+    int ret;
+
+    var_8c252920.maxCredit_0x00 = max;
+    var_8c252920.cabinetType_0x04 = cabi;
+    var_8c252920.chuteType_0x08 = type;
+    var_8c252920.coinSetting_0x10 = num;
+    var_8c252920.sequence_0x14[0] = start;
+    var_8c252920.sequence_0x14[1] = conti;
+    for (i = 2; i < 8; i++) {
+        var_8c252920.sequence_0x14[i] = 1;
+    }
+    if (num != 27) {
+        rates = FUN_8c047f84(num);
+        var_8c252920.creditRate_0x40 = *rates++;
+        var_8c252920.coinRate_0x34[0] = *rates++;
+        var_8c252920.coinRate_0x34[1] = *rates++;
+        var_8c252920.bonusAdd_0x3c = *rates;
+    } else {
+        var_8c252920.creditRate_0x40 = creditrate;
+        var_8c252920.coinRate_0x34[0] = coinrate1;
+        var_8c252920.coinRate_0x34[1] = coinrate2;
+        var_8c252920.bonusAdd_0x3c = bonusadd;
+    }
+    ret = FUN_8c047f74(&var_8c252920);
+    if (ret != 0) {
+        return ret;
+    }
+    var_8c252920.maxCredit_0x00 = max;
+    if (var_8c252920.maxCredit_0x00 > 999 || var_8c252920.maxCredit_0x00 < 1) {
+        return 1;
+    }
+    FUN_8c048c74(&var_8c252920, var_8c2526bc);
+    FUN_8c047ca0();
+    nlaInitCreditData(&var_8c252920, &var_8c252964, &var_8c252a58, var_8c252a40);
+    nlaCredirServiceModeChange(var_8c25355c);
+    return 0;
+}
+
+int nlaSetSystemFlagForce(int country, int soundflag, int monitor, int display) {
+    SystemSettings flag;
+    int ret;
+
+    flag.field_0x00 = country;
+    flag.field_0x04 = soundflag;
+    flag.field_0x08 = monitor;
+    flag.field_0x0c = display;
+    ret = FUN_8c048c32(&flag);
+    if (ret == 0) {
+        var_8c25290c.field_0x00 = country;
+        var_8c25290c.field_0x04 = soundflag;
+        var_8c25290c.field_0x08 = monitor;
+        var_8c25290c.field_0x0c = display;
+        return 0;
+    }
+    return ret;
+}
+
+SystemSettings *nlaGetSystemFlag(void) {
+    return &var_8c25290c;
+}
+
+/* Sets var_8c252904 when the boot ROM's copyright text at 0xa01ffd00 is
+   init_8c06fb39's, decoded. */
+STATIC void FUN_8c048f08(void) {
+    char *a;
+    char *b;
+    int i;
+
+    var_8c252904 = 0;
+    a = (char *) init_8c06fb39;
+    b = (char *) 0xa01ffd00;
+    for (i = 0; i < 112; i++) {
+        if (*a - i % 8 != *b) {
+            return;
+        }
+        a++;
+        b++;
+    }
+    var_8c252904 = 1;
+}
+
+int nlaCheckReleaseBootROM(void) {
+    return var_8c252904;
+}
+
+Uint32 nlaGetTotalTime(void) {
+    return *var_8c252684;
+}
+
+STATIC void FUN_8c048f54(void) {
+    /* unused */
+    char unused[32];
+
+    njWaitVSync();
+    var_8c253450 = 0;
+    kdSetHandler(31, FUN_8c048996);
+    njWaitVSync();
+}
+
+void nlaJAMMAResetRequest(void) {
+    Uint8 *top;
+    Uint8 frame[64];
+    Uint8 *p;
+    int n;
+
+    top = frame;
+    p = top;
+    *p++ = 0x17;
+    *p++ = nlaOutput6149DirC;
+    *p++ = nlaOutput6149PortD;
+    *p++ = nlaOutput6149PortE;
+    *p++ = nlaOutput6149PortF;
+    *p++ = 0;
+    *p++ = 0xff;
+    *p++ = 2;
+    *p++ = 0xf0;
+    *p++ = 0xd9;
+    *p++ = 0;
+    n = (p - top) / 4 + 1;
+    mpdrv_setcmd(0, 0x86, 0, 0, &frame[0], n);
+}
+
+int nlaJAMMARequest(int id, int node, int bytes, char *command) {
+    Uint8 *top;
+    Uint8 frame[64];
+    Uint8 *p;
+    int n;
+
+    if (bytes < 0 || bytes > 12) {
+        return -1;
+    }
+    p = top = frame;
+    *p++ = 0x17;
+    *p++ = nlaOutput6149DirC;
+    *p++ = nlaOutput6149PortD;
+    *p++ = nlaOutput6149PortE;
+    *p++ = nlaOutput6149PortF;
+    *p++ = id;
+    *p++ = node;
+    *p++ = bytes;
+    while (bytes--) {
+        *p++ = *command++;
+    }
+    n = (p - top) / 4 + 1;
+    return mpdrv_setcmd(0, 0x86, 0, 0, frame, n);
+}
+
+void nlaJAMMAAcknowledgeRequest(int id) {
+    Uint8 frame[64];
+    Uint8 *p;
+
+    p = frame;
+    *p++ = 0x15;
+    *p++ = id;
+    *p++ = 0;
+    *p = 0;
+    mpdrv_setcmd(0, 0x86, 0, 0, frame, 1);
+}
+
+void *nlaJAMMAAcknowledge(int id) {
+    KdDevice *device;
+
+    device = kdGetDevice(0);
+    return device->data_0x08 + 21;
+}
+
+void *nlaJAMMAAcknowledge2(int id, int node, int bytes, char *command) {
+    Uint8 *top;
+    Uint8 frame[64];
+    Uint8 *p;
+    Uint8 *src;
+    int i;
+    int n;
+    KdDevice *device;
+
+    if (bytes < 0 || bytes > 12) {
+        return (void *) -1;
+    }
+    p = top = frame;
+    *p++ = 0x33;
+    *p++ = nlaOutput6149DirC;
+    *p++ = nlaOutput6149PortD;
+    *p++ = nlaOutput6149PortE;
+    *p++ = nlaOutput6149PortF;
+    *p++ = id;
+    *p++ = node;
+    *p++ = bytes;
+    while (bytes--) {
+        *p++ = *command++;
+    }
+    n = (p - top) / 4 + 1;
+    /* The ROM compares a frame slot's address, not the result: it never
+       retries. */
+    do {
+        mpdrv_setcmd(0, 0x86, 0, 0, frame, n);
+    } while ((int) &top == -1);
+    device = kdGetDevice(0);
+    src = device->data_0x08;
+    src += 5;
+    for (i = 0; i < 16; i++) {
+        nlaInput6149[i] = *src++;
+    }
+    return device->data_0x08 + 21;
+}
+
+void *nlaJAMMAAcknowledge2Double(int id, int nodes, int bytes, char *command) {
+    Uint8 *top;
+    Uint8 frame[64];
+    Uint8 *p;
+    Uint8 *src;
+    int i;
+    int n;
+    KdDevice *device;
+
+    if (bytes < 0 || bytes > 12) {
+        return (void *) -1;
+    }
+    p = top = frame;
+    *p++ = 0x35;
+    *p++ = nlaOutput6149DirC;
+    *p++ = nlaOutput6149PortD;
+    *p++ = nlaOutput6149PortE;
+    *p++ = nlaOutput6149PortF;
+    *p++ = id;
+    *p++ = nodes;
+    while (bytes--) {
+        *p++ = *command++;
+    }
+    n = (p - top) / 4 + 1;
+    /* The ROM compares a frame slot's address, not the result: it never
+       retries. */
+    do {
+        mpdrv_setcmd(0, 0x86, 0, 0, frame, n);
+    } while ((int) &top == -1);
+    device = kdGetDevice(0);
+    src = device->data_0x08;
+    src += 5;
+    for (i = 0; i < 16; i++) {
+        nlaInput6149[i] = *src++;
+    }
+    return device->data_0x08 + 21;
+}
+
+int nlaJAMMAAutoCommandEntry(int node, int bytes, char *command) {
+    Uint8 *top;
+    Uint8 frame[64];
+    Uint8 *p;
+    int n;
+    int i;
+
+    p = top = frame;
+    i = 32;
+    while (i != 0) {
+        *p++ = 0;
+        i--;
+    }
+    p = top;
+    *p++ = 0x13;
+    *p++ = node;
+    *p++ = bytes;
+    for (i = 0; i < bytes; i++) {
+        *p++ = *command++;
+    }
+    n = (p - top) / 4 + 1;
+    return mpdrv_setcmd(0, 0x86, 0, 0, frame, n);
+}
+
+int nlaJAMMAAutoCommandHeadRequest(int id, int node, int bytes, char *command) {
+    Uint8 *top;
+    Uint8 frame[64];
+    Uint8 *p;
+    int n;
+    int i;
+
+    if (bytes < 0 || bytes > 12) {
+        return -1;
+    }
+    p = top = frame;
+    *p++ = 0x21;
+    *p++ = nlaOutput6149DirC;
+    *p++ = nlaOutput6149PortD;
+    *p++ = nlaOutput6149PortE;
+    *p++ = nlaOutput6149PortF;
+    *p++ = id;
+    *p++ = node;
+    *p++ = bytes;
+    for (i = 0; i < bytes; i++) {
+        *p++ = *command++;
+    }
+    n = (p - top) / 4 + 1;
+    return mpdrv_setcmd(0, 0x86, 0, 0, frame, n);
+}
+
+int nlaOldJAMMAAccess(void) {
+    Uint8 frame[64];
+    Uint8 *p;
+    Uint8 *src;
+    KdDevice *device;
+    int i;
+
+    device = kdGetDevice(0);
+    src = device->data_0x08;
+    src += 5;
+    for (i = 0; i < 16; i++) {
+        nlaInput6149[i] = *src++;
+    }
+    p = frame;
+    *p++ = 0x31;
+    *p++ = nlaOutput6149DirC;
+    *p++ = nlaOutput6149PortD;
+    *p++ = nlaOutput6149PortE;
+    *p++ = nlaOutput6149PortF;
+    *p++ = 0;
+    *p++ = 0;
+    *p = 0;
+    mpdrv_setcmd(0, 0x86, 0, 0, frame, 2);
+    return 1;
+}
+
+/* Reads the I/O board's two 28-byte ID strings into dst. */
+STATIC int FUN_8c049460(Uint8 *dst) {
+    KdDevice *device;
+    Uint8 *src;
+    Uint8 *p;
+    int id;
+    int i;
+
+    do {
+        njWaitVSync();
+        id = mpdrv_setcmd(0, 0x82, 0, 0, 0, 0);
+    } while (id == -1);
+    njWaitVSync();
+    njWaitVSync();
+    device = kdGetDevice(0);
+    src = device->data_0x08;
+    src += 4;
+    p = dst;
+    for (i = 0; i < 28; i++) {
+        *p++ = *src++;
+    }
+    src += 4;
+    for (i = 0; i < 28; i++) {
+        *p++ = *src++;
+    }
+    return 0;
+}
+
+/* Resets the 6149's outputs and keeps the I/O board's ID in
+   nlaOldJAMMAIOID. */
+STATIC void FUN_8c0494d6(void) {
+    Uint8 id[144];
+    int i;
+
+    nlaOutput6149PortD = 0;
+    nlaOutput6149PortE = 0;
+    nlaOutput6149PortF = 0;
+    nlaOutput6149DirC = 0x77;
+    FUN_8c048484();
+    nlaOldJAMMAAccess();
+    FUN_8c048484();
+    nlaOldJAMMAAccess();
+    FUN_8c048484();
+    FUN_8c049460(id);
+    for (i = 0; i < 128; i++) {
+        nlaOldJAMMAIOID[i] = 0;
+    }
+    for (i = 0; i < 128; i++) {
+        nlaOldJAMMAIOID[i] = id[i];
+        if (id[i] == 0) {
+            break;
+        }
+    }
+}
+
+/* Backs up the credit counts into the system backup. */
+STATIC void FUN_8c04954c(void) {
+    Uint32 *src;
+    Uint32 *dst;
+    int i;
+
+    dst = (Uint32 *) var_8c252678->data_0x08;
+    src = (Uint32 *) &var_8c252a58;
+    for (i = 0; i < sizeof(BackupCredit) / 4; i++) {
+        *dst++ = *src++;
+    }
+}
+
+/* Restores the credit counts from the system backup. */
+STATIC void FUN_8c049568(void) {
+    Uint32 *src;
+    Uint32 *dst;
+    int i;
+
+    src = (Uint32 *) var_8c252678->data_0x08;
+    dst = (Uint32 *) &var_8c252a58;
+    for (i = 0; i < sizeof(BackupCredit) / 4; i++) {
+        *dst++ = *src++;
+    }
+}
+
+STATIC void FUN_8c0495b8(void) {
+    nlaLoadBootService();
+}
+
+void nlaInitSystemBoot(int country, int boot) {
+    int err;
+    int ret;
+
+    nlaTestMode = 0;
+    var_8c252908 = 0;
+    var_8c252a54 = 0x04444444;
+    FUN_8c048f08();
+    FUN_8c048f54();
+    FUN_8c0494d6();
+    var_8c252908 = nlaInput6149[5] & 15;
+    if (var_8c252904 == 0) {
+        nlaROMWaitInit(0);
+        country = (~var_8c252908 & 15) >> 1;
+    }
+    var_8c252688 = 0;
+    var_8c2528e4 = 0;
+    FUN_8c04778c();
+    var_8c25355c = FUN_8c04785a();
+    err = FUN_8c047c10();
+    if (err == 3) {
+        *var_8c2526b8 = 16;
+    } else {
+        err = 0;
+    }
+    err += FUN_8c048d64(var_8c2526b8, &var_8c25290c, country);
+    err += FUN_8c048cc2(var_8c2526bc, &var_8c252920, country);
+    FUN_8c049568();
+    ret = FUN_8c047fc2(var_8c252920.maxCredit_0x00, &var_8c252a58);
+    if (ret != 0) {
+        while (*(volatile Uint32 *) 0xa05f7418 != 0) {
+        }
+        FUN_8c04954c();
+        FUN_8c047716();
+    }
+    nlaInitCreditData(&var_8c252920, &var_8c252964, &var_8c252a58, var_8c252a40);
+    nlaCredirServiceModeChange(var_8c25355c);
+    FUN_8c047fd2(&var_8c252920, &var_8c252964, var_8c252a40);
+    if (err != 0) {
+        FUN_8c048dbe(&var_8c25290c, var_8c2526b8);
+        FUN_8c048c74(&var_8c252920, var_8c2526bc);
+        FUN_8c047ca0();
+    }
+}
+
+void nlaInitSystem(void) {
+    var_8c2535e0 = *(Uint32 *) 0x0c01f130;
+    *(Uint32 *) 0xa0200004 = *(Uint32 *) 0xa0200000;
+    FUN_8c0495b8();
+    FUN_8c048000(&var_8c25290c);
+    FUN_8c04800e(&var_8c252920);
+    nlaInitSystemBoot(var_8c25290c.field_0x00, 1);
+}
+
+void nlaInitSystemNoBoot(void) {
+    FUN_8c048000(&var_8c25290c);
+    FUN_8c04800e(&var_8c252920);
+    nlaInitSystemBoot(var_8c25290c.field_0x00, 1);
+}
+
+void nlaGetBootFlag(void) {
+    FUN_8c048f08();
+    FUN_8c0495b8();
+    FUN_8c048000(&var_8c25290c);
+    FUN_8c04800e(&var_8c252920);
+}
+
+void nlaGetBackupData(void *buffer) {
+    Uint32 *src;
+    Uint32 *dst;
+    int n;
+
+    while (*(volatile Uint32 *) 0xa05f7418 != 0) {
+    }
+    src = (Uint32 *) var_8c252678;
+    dst = buffer;
+    n = 62;
+    while (n--) {
+        *dst++ = *src++;
+    }
+}
+
+void nlaBackupSystemDataClear(void) {
+    while (*(volatile Uint32 *) 0xa05f7418 != 0) {
+    }
+    FUN_8c04761a();
+    FUN_8c049568();
+    nlaInitCreditData(&var_8c252920, &var_8c252964, &var_8c252a58, var_8c252a40);
+    nlaCredirServiceModeChange(var_8c25355c);
+}
+
+void nlaBackupClear(void) {
+    while (*(volatile Uint32 *) 0xa05f7418 != 0) {
+    }
+    FUN_8c047678();
+    FUN_8c049568();
+    nlaInitCreditData(&var_8c252920, &var_8c252964, &var_8c252a58, var_8c252a40);
+    nlaCredirServiceModeChange(var_8c25355c);
+}
+
+int nlaInitUserBackup(int size, void *sdram) {
+    while (*(volatile Uint32 *) 0xa05f7418 != 0) {
+    }
+    return FUN_8c047a3a(size, sdram);
+}
+
+int nlaInitUserEEPROM(int size, void *sdram) {
+    return FUN_8c047dde(size, sdram);
+}
+
+void nlaUpdateUserBackup(void) {
+    while (*(volatile Uint32 *) 0xa05f7418 != 0) {
+    }
+    FUN_8c047962();
+}
+
+void nlaUpdateUserEEPROM(void) {
+    FUN_8c047d78();
+    FUN_8c047ca0();
+}
+
+void nlaUpdateUserBackupPart(Uint32 offset, Uint32 size) {
+    FUN_8c04799c(offset, size);
+}
+
+int nlaCheckUserBackupArea(void) {
+    return FUN_8c047a34();
+}
+
+int nlaCheckUserEEPROMArea(void) {
+    return FUN_8c047dda();
+}
+
+void nlaPutLED(Uint8 led) {
+    *(volatile Uint32 *) 0xa05f7068 = ~led;
+}
+
+void *nlaGetCreditConf(void) {
+    return &var_8c252920;
+}
+
+void nlaGetCreditData(CreditInfo *info) {
+    Uint8 *src;
+    Uint32 i;
+
+    src = (Uint8 *) var_8c252a40;
+    for (i = 0; i < 4; i++) {
+        info->player_0x00[i].credit_0x00 = *src++;
+        info->player_0x00[i].remain_0x04 = *src++;
+        info->player_0x00[i].baseRate_0x08 = *src++;
+        info->player_0x00[i].status_0x0c = *src++;
+    }
+    info->coinFlag_0x40 = var_8c252920.coinFlag_0x0c;
+    info->chuteType_0x44 = var_8c252920.chuteType_0x08;
+    info->chute_0x48 = var_8c252920.cabinetType_0x04;
+    for (i = 0; i < 8; i++) {
+        info->sequence_0x4c[i] = var_8c252920.sequence_0x14[i];
+    }
+}
+
+void nlaGetCreditDataP(CreditInfo *info) {
+    Uint8 *src;
+    Uint32 i;
+
+    src = (Uint8 *) var_8c252a40;
+    for (i = 0; i < 4; i++) {
+        info->player_0x00[i].credit_0x00 = *src++;
+        info->player_0x00[i].remain_0x04 = *src++;
+        info->player_0x00[i].baseRate_0x08 = *src++;
+        info->player_0x00[i].status_0x0c = *src++;
+    }
+    info->coinFlag_0x40 = var_8c252920.coinFlag_0x0c;
+    info->chuteType_0x44 = var_8c252920.chuteType_0x08;
+    info->chute_0x48 = var_8c252920.cabinetType_0x04;
+    for (i = 0; i < 8; i++) {
+        info->sequence_0x4c[i] = var_8c252920.sequence_0x14[i];
+    }
+}
+
+int nlaGetCreditSound(void) {
+    int i;
+
+    i = var_8c252964.soundRead_0xb8;
+    if (i == var_8c252964.soundWrite_0xb4) {
+        return 0;
+    }
+    var_8c252964.soundRead_0xb8 = (i + 1) & 15;
+    return var_8c252964.sound_0x74[i];
+}
+
+void nlaChangeCreditSequence(int pl, int sequence) {
+    var_8c252964.sequence_0x00[pl] = sequence;
+    FUN_8c047fd2(&var_8c252920, &var_8c252964, var_8c252a40);
+}
+
+int nlaCheckCreditEnough(int pl, int sequence) {
+    int chute;
+
+    var_8c252964.sequence_0x00[pl] = sequence;
+    FUN_8c047fd2(&var_8c252920, &var_8c252964, var_8c252a40);
+    if (var_8c252a40[pl].status_0x03 != 2) {
+        return 0;
+    }
+    if (var_8c252920.chuteType_0x08 == 0) {
+        chute = 0;
+    } else {
+        chute = pl;
+    }
+    if (var_8c252920.coinFlag_0x0c != 1) {
+        if (var_8c252920.chuteType_0x08 == 0) {
+            var_8c252964.field_0x30[1] = 0;
+            var_8c252964.field_0x30[0] = 0;
+        } else {
+            var_8c252964.field_0x30[chute] = 0;
+        }
+        var_8c252964.credit_0x10[chute] -= var_8c252920.sequence_0x14[sequence];
+    }
+    FUN_8c047fd2(&var_8c252920, &var_8c252964, var_8c252a40);
+    FUN_8c047844((int *) &var_8c252a58.sequenceCount_0x40[pl][sequence]);
+    var_8c252a58.credit_0x00[chute] = var_8c252964.credit_0x10[chute];
+    while (*(volatile Uint32 *) 0xa05f7418 != 0) {
+    }
+    FUN_8c04954c();
+    FUN_8c047716();
+    return 1;
+}
+
+void nlaInTestMode(void) {
+    nlaTestMode = 1;
+}
+
+void nlaExitTestMode(void) {
+    nlaTestMode = 0;
+}
+
+Uint32 *nlaGetCoinMeterCount(void) {
+    return var_8c252964.coinMeter_0x64;
+}
+
+int nlaCreditServiceRoutine(Uint32 bits, Uint32 *coins) {
+    return nlaCreditProcess(&var_8c252920, &var_8c252964, var_8c252a40, bits, coins, &var_8c252a58);
+}
+
+void nlaUpdateTotalTime(void) {
+    int now;
+
+    now = (((*(volatile Uint32 *) 0xa0710000 & 0xffff) << 16) | (*(volatile Uint32 *) 0xa0710004 & 0xffff));
+    var_8c252684[0] = now - var_8c2535e0 + var_8c252684[1];
+}
+
+void nlaUpdateCreditData(void) {
+    FUN_8c04954c();
+    FUN_8c047716();
 }

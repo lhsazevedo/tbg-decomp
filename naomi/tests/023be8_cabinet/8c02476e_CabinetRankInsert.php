@@ -15,7 +15,7 @@ return new class extends TestCase {
 
     private function seed(): void
     {
-        $this->setSize('_FUN_8c048f4c', 4);
+        $this->setSize('_nlaGetTotalTime', 4);
         $this->initUint32($this->addressOf('_var_playStart_8c174354'), 1000);
         $this->initUint32($this->addressOf('_var_tally_8c174350'), 77);
         for ($i = 0; $i < 10; $i++) {
@@ -50,7 +50,7 @@ return new class extends TestCase {
 
         $this->call('_CabinetRankInsert_8c02476e')->with(1, 9);
 
-        $this->shouldCall('_FUN_8c048f4c')->andReturn(1234);
+        $this->shouldCall('_nlaGetTotalTime')->andReturn(1234);
         $this->shouldCompare(0, 0);
         $this->shouldCompare(1, 0);
         $this->shouldCompare(2, 1);
@@ -83,7 +83,7 @@ return new class extends TestCase {
 
         $this->call('_CabinetRankInsert_8c02476e')->with(1, 9);
 
-        $this->shouldCall('_FUN_8c048f4c')->andReturn(1234);
+        $this->shouldCall('_nlaGetTotalTime')->andReturn(1234);
         for ($i = 0; $i < 10; $i++) {
             $this->shouldCompare($i, 0);
         }

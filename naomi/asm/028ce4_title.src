@@ -40,7 +40,7 @@
           .IMPORT     _AttractStart_8c0159ac
           .IMPORT     _nlaPFSBDecodeRequest
           .IMPORT     _nlaPFSBDecodeRead
-          .IMPORT     _FUN_8c048f4c
+          .IMPORT     _nlaGetTotalTime
           .IMPORT     _nlaCheckCreditEnough
           .IMPORT     _njSetBackColor
           .IMPORT     _MessageBoxOpenTextbox_8c02ae3e
@@ -8323,7 +8323,7 @@ LP_8c02c850:
 LP_8c02c854:
           .DATA.L     _AsqProcessQueues_8c011fe0
 LP_8c02c858:
-          .DATA.L     _FUN_8c048f4c
+          .DATA.L     _nlaGetTotalTime
 LP_8c02c85c:
           .DATA.L     _srand
 LP_8c02c860:

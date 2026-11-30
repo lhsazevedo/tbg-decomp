@@ -897,7 +897,7 @@ STATIC int compareTime_8c024758(RankKeys *keys) {
 
 int CabinetRankInsert_8c02476e(int table, int stage) {
     RankKeys keys;
-    int now = FUN_8c048f4c();
+    int now = nlaGetTotalTime();
     CabinetRankEntry *entries = var_settings_8c174164.rankings_0x2c[table];
     int time = now - var_playStart_8c174354;
     CabinetRankEntry *entry;
@@ -1058,7 +1058,7 @@ STATIC void defaultSettings_8c024a68(CabinetSettings *settings) {
 STATIC int loadSettings_8c024aee(void) {
     int result;
 
-    FUN_8c049870();
+    nlaCheckUserBackupArea();
     result = nlaInitUserBackup(sizeof(CabinetSettings), &var_settings_8c174164);
     if (result == 3 || var_settings_8c174164.magic_0x00 != 0x01010102) {
         defaultSettings_8c024a68(&var_settings_8c174164);
@@ -1203,7 +1203,7 @@ void CabinetStart_8c024e4c(void) {
     showIoError_8c023d9c(checkBoard_8c023f1a());
     readReplies_8c024ce6();
     memset(&var_creditInfo_8c1d8d20, 0, sizeof(CreditInfo));
-    var_8c17433c = FUN_8c048f02();
+    var_8c17433c = nlaGetSystemFlag();
     loadSettings_8c024aee();
     resetOutputs_8c0246b0();
     motorLinkReset_8c023d42();

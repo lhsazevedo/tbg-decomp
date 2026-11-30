@@ -274,7 +274,8 @@ Built from `naomi/src`:
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
-- `0475c4` (library, libam's `nlam`; in C up to 8C048C32): one object,
+- `0475c4` (library, libam's `nlam`; all its code in C, 16 of 127 functions
+  not matching yet): one object,
   `nlam.c` with the files its version table lists (`backup.c`, `eeprom.c`,
   `userbkup.c`, `usereep.c`, ...). So far: a CRC-16 (`FUN_8c0475c4`, 0x1021
   kept in the top half, seed 0xdebdeb00); the system backup, two copies in the
@@ -290,7 +291,13 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   cartridge ROM (wait states, `nlaReadROM`/`nlaReadROMDMA`, a CRC over it),
   the MIE's firmware (`FUN_8c0487f8` sets up Maple DMA and `FUN_8c048492`
   sends `init_8c06db48`, Z80 code), the EEPROM over the Maple driver
-  (`FUN_8c048a20` reads, `FUN_8c048b1c` writes) and `nlaVersionInfo`.
+  (`FUN_8c048a20` reads, `FUN_8c048b1c` writes) and `nlaVersionInfo`. Then
+  the system flags and credit settings (packed into the EEPROM image,
+  `nlaSetSystemFlagForce`/`nlaCreditConfForce`), the old JAMMA link over
+  Maple (`nlaJAMMA*`, `nlaOldJAMMAAccess`, the I/O board's ID), the system
+  init (`nlaInitSystemBoot`: DIP switches, backups, EEPROM, the boot ROM's
+  credit service) and the backups' and credits' API (`nlaGetCreditData`,
+  `nlaCheckCreditEnough`, `nlaUpdateTotalTime`, ...).
 - `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
   Every function is in C: the rankings screen
   (`showRanking` installs `rankingTask`, whose four modes fade in, slide the
@@ -538,7 +545,7 @@ with its copy where NAOMI inserts new ones:
 | `GameInit` | `NAOMI_CHANGE_BOOT_ASSETS` | Queues 19/8/1/9 (DC 16/8/0/8); the door motion from `\COMMON` (DC `\SD_COMMON`); `warning_parts.dat`/`warning.dat`/`warning.pvm` into `var_8c1d8d8c` |
 | `GameInit` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | Requests the common menu resources once, at boot (`CourseMenuRequestCommonResources`) |
 | `GameInit` | `NAOMI_CHANGE_COURSE_VARIANTS` | Last, `title`'s `TitleResetCourseVariants_8c02a2ce` starts every course over from its first object layout (`var_courseVariants_8c1d9138`: the layout bytes 0, the last course -1) |
-| `GameInit` | `NAOMI_CHANGE_BOOT_RANDOM_SEED` | `njRandomSeed` from `0475c4`'s `FUN_8c048f4c` (a word of the system's, unidentified) |
+| `GameInit` | `NAOMI_CHANGE_BOOT_RANDOM_SEED` | `njRandomSeed` from `0475c4`'s `nlaGetTotalTime` (the cabinet's running time, from the backup RAM) |
 | `GameInit` | `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` | Clears `var_8c173cac` and `var_8c173cb4` (a pointer: `title`'s checksum buffer) |
 | `adjustPoints`, the graders, `runPhaseTask`, the glyph rows (D) | `NAOMI_CHANGE_ARCADE_PENALTIES` | `grading`'s penalties are -10 to -30 (DC up to -200): collisions -20/-25/-30, off course -10/-20/-30, wrong way, signal violation and near miss -30, door and a repeated wrong lane -20, the rest -10; each banner row gains the number's glyphs |
 | `adjustPoints` | `NAOMI_CHANGE_LOST_POINTS_TALLY` | Each penalty also goes to `cabinet`'s `CabinetSubtractTally_8c0246ea` (a tally of its own) |
