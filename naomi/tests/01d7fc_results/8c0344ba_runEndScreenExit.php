@@ -24,6 +24,6 @@ return new class extends TestCase {
 
         $this->shouldCall('_TaskUninstall_8c014b66')->with($task);
         $this->shouldCall('_ReplayMenuFreeSessionAssets_8c016182');
-        $this->shouldCall('_FUN_8c02ad5c')->with(1);
+        $this->shouldCall('_TitleShowStopMap_8c02ad5c')->with(1);
     }
 };

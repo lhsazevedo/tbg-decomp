@@ -11,7 +11,7 @@
           .IMPORT     _SndMidiResetFxAndPlay_8c010846
           .IMPORT     _InputInstall_8c0128cc
           .IMPORT     _GameSoftResetTask_8c012f44
-          .IMPORT     _FUN_8c02ad5c
+          .IMPORT     _TitleShowStopMap_8c02ad5c
           .IMPORT     _CourseMenuApplyUnlocks_8c0173e6
           .IMPORT     _CourseMenuReturn_8c017ef2
           .IMPORT     _EndingStart_8c01f954
@@ -1609,7 +1609,7 @@ LP_8c03455c:
 LP_8c034560:
           .DATA.L     _ReplayMenuFreeSessionAssets_8c016182
 LP_8c034564:
-          .DATA.L     _FUN_8c02ad5c
+          .DATA.L     _TitleShowStopMap_8c02ad5c
 LP_8c034568:
           .DATA.L     H'43200000
 LP_8c03456c:

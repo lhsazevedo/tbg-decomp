@@ -25,6 +25,7 @@
 #include "01e27c_practice_menu.h"
 #include "013ae8_route.h"
 #include "015ab8_title.h"
+#include "028ce4_title.h"
 #include "024b4c_bus_camera.h"
 #include "023be8_cabinet.h"
 #include "0129cc_game.h"
@@ -1566,7 +1567,7 @@ STATIC void onFadeStopEnded_8c02c624(void) {
 #endif
         } else {
 #if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
-            FUN_8c02ad5c(2);
+            TitleShowStopMap_8c02ad5c(2);
 #else
             CourseMenuReturn_8c017ef2();
 #endif

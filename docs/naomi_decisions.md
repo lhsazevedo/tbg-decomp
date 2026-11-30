@@ -29,7 +29,7 @@ Each one says what was done and how to undo it.
 6. **Named `results`' NAOMI-only code for what it does:** `ResultsShowRunEndScreen`,
    `runEndScreenTask`/`Hold`/`Exit`, `var_runEndScreen`, `init_runEndScreenPhases`
    (flag `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN`). What the sprite shows (game over?
-   time up?) is not known; `title`'s `FUN_8c02ad5c` stays unnamed. Undo: a rename.
+   time up?) is not known; `title`'s `FUN_8c02ad5c` stayed unnamed (now `TitleShowStopMap`, Taken 73). Undo: a rename.
 7. **`input`: one flag, `NAOMI_CHANGE_NO_PAD_VIB_PORT`, for both tail changes** (no
    vibration lookup, no clearing without a controller): NAOMI rewrote the same few
    lines. The auto task keeps an empty `else` (the shape that matches; the manual
@@ -535,6 +535,31 @@ Each one says what was done and how to undo it.
     match needs (measured): `course >= 2 ? 1 : 0` in `drawMap` (the bare
     comparison picks r0 for `MOVT`; `drawIntro0` matches with it), a float
     negation `-(float) mapY + 144.0f`. Undo: rename.
+73. **`title`'s stop map** (were `FUN_`; Taken 72's intro names renamed):
+    `CourseIntro` is `StopMap`, `introLoading`/`drawIntro0`/`intro0` are
+    `stopMapLoading`/`drawStopMapStart`/`stopMapStart`; new:
+    `drawStopMapReached_8c02a7a4`, `stopMapReached_8c02a934`,
+    `drawStopMapCleared_8c02a984`, `stopMapCleared_8c02aad4`,
+    `stopMapFadeOut_8c02ab1e`, `stopMapTask_8c02ab44`,
+    `initStopMap_8c02ad18` (all `STATIC`) and the public
+    `TitleShowStopMap_8c02ad5c` (was `FUN_8c02ad5c`, declared in
+    `015ab8_title.h`; now in `028ce4_title.h`, which `results` and
+    `grading` include). D: `init_stopMapOverlays_8c0620a8`,
+    `init_stopMap{Start,Reached,Cleared}Modes_8c0620{b0,bc,c8}`,
+    `init_stopMapModes_8c0620d4`. Why "stops": kinds 1 and 2 draw sprite
+    pairs counted up per stop (Shinjuku's names from 47 and marks from 24,
+    23 stops; Wangan's from 33 and 17, 16 stops) linked by sprites from 1,
+    and the count is `var_prevStopSegment`'s; kind 0 draws stop 0's pair.
+    Kind 1 follows `results`' run-end screen and ranks
+    `var_prevStopSegment - 1` stops, kind 2 follows an arcade run's last
+    stop (`grading`) and ranks `var_prevStopSegment`; both then
+    `showNameEntry`. Kind 0 starts the course
+    (`GameStartCourse(base + layout)`, bases 12/9/0/3 for courses 0-3).
+    While `var_8c173ca8` is 1, kinds 1 and 2 `syMalloc(0x1400)` and drop
+    it, one time in seven (`rand`). Shapes the match needs (measured):
+    `if (!var_isFading) return 1; return 0;` in `stopMapFadeOut` (`return
+    !var_isFading` moves `MOVT` out of the delay slot), a `StopMap *` local
+    in `TitleShowStopMap`. Undo: rename.
 
 ## Decided (2026-11-28)
 
@@ -640,7 +665,7 @@ Each one says what was done and how to undo it.
     `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
     arrays (measured), and other units need their names. Ours end at 0x1c0.
-- **`title`: ten functions do not match** (35 do);
+- **`title`: eleven functions do not match** (42 do);
   the unit is still built from `naomi/asm/028ce4_title.src`.
   - `drawRows`: the stack slots of the row's y and `&rows_0x34` swap (y at
     sp+4 in NAOMI). No effect: declaration order, splitting the
@@ -674,6 +699,15 @@ Each one says what was done and how to undo it.
     returns 0 after the `LDS`. No effect or worse: `for (sum = 0, i = 0;`,
     the declarations swapped, a `Uint8 *` local, `[i / 4]`, `&p[32]`;
     `*(int *) &p[i]` gives the `ADD` (as `ADD R5`), not kept.
+  - `stopMapTask` (121 lines of diff): NAOMI loads 10.0, 32768.0 and 1 into
+    callee-saved registers, and `var_8c173ca8` into R4, before the switch;
+    `rand()`'s quotient goes through FR4 and the int through R4. Locals
+    for all of them, assigned after `TaskUninstall`
+    (`ten`/`randMax`/`one`/`flag`, `f = rand(); f /= randMax; flag = f *
+    ten;`), bring it to 44 (map and the variants pointer swap R12/R13, the
+    `showNameEntry` arguments' order); not kept, they are invented. No
+    effect or worse: their declaration order, `!(x % 7)`, `> 1` vs `>= 2`,
+    a `#pragma inline` helper.
 - **`NAOMI_CHANGE_TITLE_RESOURCE_SETS` is misnamed**: `GameInit`'s call
   resets the courses' object layouts (Taken 71), not resource sets. Rename
   (one sed)?
@@ -753,7 +787,7 @@ Each one says what was done and how to undo it.
   - `titleTask` (555 instructions): 36 align, all in `FUN_8c028e04` (281);
     replaced.
   - `TitleStart` (97): spread over five functions, at most 27 in
-    `FUN_8c02ad5c` (57, the one `results` calls with 1); replaced.
+    `TitleShowStopMap_8c02ad5c` (57, the one `results` calls with 1); replaced.
   So it goes to `naomi/src/` (scaffolded as `028ce4_title.c`). Its 26-byte raw block
   (8C0297DA, an unreferenced function) is decoded.
 
@@ -791,3 +825,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title` (028ce4) started in C, file order up to 8C029D40 (Taken 70; misses under Open).
 - naomi/src: `title` up to 8C02A490: the name entry's modes and the course layouts (Taken 71; two misses under Open).
 - naomi/src: `title` up to 8C02A7A4: the course intro's first part (Taken 72; three misses under Open).
+- naomi/src: `title` up to 8C02ADCE: the stop map, `TitleShowStopMap` (Taken 73; one miss under Open).

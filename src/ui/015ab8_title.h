@@ -107,11 +107,6 @@ extern ResourceGroupInfo init_practice02ResourceGroup_8c044284;
 /* direct: skip the logo sequence and fade straight into the title. */
 void TitleStart_8c015fd6(Bool direct);
 
-#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
-/* NAOMI's own; the run-end screen calls it with 1. */
-void FUN_8c02ad5c(int arg);
-#endif
-
 #if NAOMI_CHANGE_ATTRACT_GUIDE
 /* NAOMI's own; the attract's overlay calls it every frame with 1. */
 void FUN_8c02bcdc(int arg);

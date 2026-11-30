@@ -12,6 +12,7 @@
 #include "01614c_replay_menu.h"
 #include "022464_render.h"
 #include "023be8_cabinet.h"
+#include "02c884_stop.h"
 #include "0275ac_quad_sprite.h"
 #include "1ba1c8_globals.h"
 
@@ -90,7 +91,9 @@ typedef struct {
     int course_0x04;
 } CourseVariants;
 
-/* The screen before a course: kind_0x0c 0-2 picks its modes. */
+/* The course's stops on its route map. kind_0x0c: 0 before the run (the
+ * first stop blinking), 1 after a run that ended partway (the stops reached,
+ * the next blinking), 2 after an arcade run's last stop. */
 typedef struct {
     ResourceGroup group_0x00;
     int kind_0x0c;
@@ -100,12 +103,14 @@ typedef struct {
     int field_0x1c;
     /* the route map slides up to its place */
     int mapY_0x20;
-} CourseIntro;
+} StopMap;
 
 typedef int (*RowFilter)(RankingScreen *screen, int row);
 typedef int (*RankingMode)(RankingScreen *screen);
 typedef void (*WheelMode)(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha);
 typedef int (*NameEntryMode)(NameEntry *entry);
+typedef int (*StopMapMode)(StopMap *map);
+typedef void (*StopMapOverlay)(StopMap *map);
 
 /* ====================
  * Non-initialized Globals
@@ -136,6 +141,12 @@ STATIC int nameEntryConfirm_8c029d40(NameEntry *entry);
 STATIC int nameEntryInput_8c029e5c(NameEntry *entry);
 STATIC int nameEntryFadeIn_8c02a02a(NameEntry *entry);
 STATIC int nameEntryLoading_8c02a070(NameEntry *entry);
+STATIC void drawMap_8c02a4e6(StopMap *map);
+STATIC int stopMapLoading_8c02a588(StopMap *map);
+STATIC int stopMapStart_8c02a732(StopMap *map);
+STATIC int stopMapReached_8c02a934(StopMap *map);
+STATIC int stopMapCleared_8c02aad4(StopMap *map);
+STATIC int stopMapFadeOut_8c02ab1e(StopMap *map);
 
 /* ====================
  * Initialized Globals
@@ -180,6 +191,31 @@ STATIC NameEntryMode init_nameEntryModes_8c06208c[5] = {
 };
 
 STATIC char *init_nameEntryTextures_8c0620a0[2] = {"name_entry.pvr", "name_entry2.pvr"};
+
+/* Drawn over StopMap kinds 1 and 2 for their last 120 frames. */
+STATIC StopMapOverlay init_stopMapOverlays_8c0620a8[2] = {drawMap_8c02a4e6, NULL};
+
+/* A frame of each StopMap mode, by kind; nonzero when done. */
+STATIC StopMapMode init_stopMapStartModes_8c0620b0[3] = {
+    stopMapLoading_8c02a588,
+    stopMapStart_8c02a732,
+    stopMapFadeOut_8c02ab1e,
+};
+STATIC StopMapMode init_stopMapReachedModes_8c0620bc[3] = {
+    stopMapLoading_8c02a588,
+    stopMapReached_8c02a934,
+    stopMapFadeOut_8c02ab1e,
+};
+STATIC StopMapMode init_stopMapClearedModes_8c0620c8[3] = {
+    stopMapLoading_8c02a588,
+    stopMapCleared_8c02aad4,
+    stopMapFadeOut_8c02ab1e,
+};
+STATIC StopMapMode *init_stopMapModes_8c0620d4[3] = {
+    init_stopMapStartModes_8c0620b0,
+    init_stopMapReachedModes_8c0620bc,
+    init_stopMapClearedModes_8c0620c8,
+};
 
 /* ====================
  * Functions
@@ -1026,27 +1062,27 @@ STATIC void requestMap_8c02a4a8(ResourceGroup *group) {
     CourseMenuRequestSysResgrp_8c018568(group, &groups[wangan]);
 }
 
-STATIC void drawMap_8c02a4e6(CourseIntro *intro) {
+STATIC void drawMap_8c02a4e6(StopMap *map) {
     int wangan = var_courseVariants_8c1d9138.course_0x04 >= 2 ? 1 : 0;
     int sprites[2] = {23, 16};
 
-    if ((intro->mapY_0x20 -= 10) < 0) {
-        intro->mapY_0x20 = 0;
+    if ((map->mapY_0x20 -= 10) < 0) {
+        map->mapY_0x20 = 0;
     }
-    SpriteDraw_8c014f54(104.0f, -(float) intro->mapY_0x20 + 144.0f, -3.0f, &intro->group_0x00, sprites[wangan]);
+    SpriteDraw_8c014f54(104.0f, -(float) map->mapY_0x20 + 144.0f, -3.0f, &map->group_0x00, sprites[wangan]);
 }
 
 /* Kind 1 reads a checksummed block from the cartridge for kind 0 to check. */
-STATIC int introLoading_8c02a588(CourseIntro *intro) {
+STATIC int stopMapLoading_8c02a588(StopMap *map) {
     int sum;
     Uint32 i;
 
     if (!RouteGetLatch_8c01432a()) {
         AsqFreeQueues_8c011f7e();
-        intro->mode_0x10++;
-        intro->blink_0x14 = 0;
-        intro->timer_0x18 = 210;
-        switch (intro->kind_0x0c) {
+        map->mode_0x10++;
+        map->blink_0x14 = 0;
+        map->timer_0x18 = 210;
+        switch (map->kind_0x0c) {
             case 1:
                 if (var_8c173cb4) {
                     syFree(var_8c173cb4);
@@ -1056,11 +1092,11 @@ STATIC int introLoading_8c02a588(CourseIntro *intro) {
                 CartWriteRam_8c0474c4(0x2000000, (Sint16 *) init_8c058a1c, 40);
                 CartReadDecrypted_8c047508(0x2000000, var_8c173cb4, 36, 0x4891);
                 SndMidiResetFxAndPlay_8c010846(0, 6);
-                intro->timer_0x18 = 300;
+                map->timer_0x18 = 300;
                 break;
             case 2:
                 SndMidiResetFxAndPlay_8c010846(0, 5);
-                intro->timer_0x18 = 600;
+                map->timer_0x18 = 600;
                 break;
             case 0:
                 if (var_8c173cb4) {
@@ -1080,30 +1116,180 @@ STATIC int introLoading_8c02a588(CourseIntro *intro) {
     return 0;
 }
 
-STATIC void drawIntro0_8c02a678(CourseIntro *intro) {
+STATIC void drawStopMapStart_8c02a678(StopMap *map) {
     int wangan = var_courseVariants_8c1d9138.course_0x04 >= 2;
     int backs[2] = {0, 0};
-    int texts[2] = {47, 33};
-    int prompts[2] = {24, 17};
+    int names[2] = {47, 33};
+    int marks[2] = {24, 17};
 
-    if (++intro->blink_0x14 < 21.0f) {
-        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &intro->group_0x00, texts[wangan]);
-        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &intro->group_0x00, prompts[wangan]);
-    } else if (intro->blink_0x14 > 36.0f) {
-        intro->blink_0x14 = 0;
+    if (++map->blink_0x14 < 21.0f) {
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &map->group_0x00, names[wangan]);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &map->group_0x00, marks[wangan]);
+    } else if (map->blink_0x14 > 36.0f) {
+        map->blink_0x14 = 0;
     }
-    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &intro->group_0x00, backs[wangan]);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &map->group_0x00, backs[wangan]);
 }
 
 /* Ends after its time or on the start switch. */
-STATIC int intro0_8c02a732(CourseIntro *intro) {
-    if (--intro->timer_0x18 < 0 || CabinetGetSwitches_8c024c7e(1, 0x80)) {
-        intro->mode_0x10++;
+STATIC int stopMapStart_8c02a732(StopMap *map) {
+    if (--map->timer_0x18 < 0 || CabinetGetSwitches_8c024c7e(1, 0x80)) {
+        map->mode_0x10++;
         RenderStartFadeOut_8c022b60(5);
         SndStopAllAdx_8c010c7c();
     }
-    drawIntro0_8c02a678(intro);
+    drawStopMapStart_8c02a678(map);
     return 0;
+}
+
+/* The stops reached, then the next one blinking. */
+STATIC void drawStopMapReached_8c02a7a4(StopMap *map, int reached) {
+    int wangan = var_courseVariants_8c1d9138.course_0x04 >= 2;
+    int backs[2] = {0, 0};
+    int names[2] = {47, 33};
+    int marks[2] = {24, 17};
+    int links[2] = {1, 1};
+    int maps[2] = {23, 16};
+    int i;
+
+    for (i = 0; i < reached + 1; i++) {
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &map->group_0x00, names[wangan] + i);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &map->group_0x00, marks[wangan] + i);
+        if (i == reached) {
+            break;
+        }
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.5f, &map->group_0x00, links[wangan] + i);
+    }
+    if (++map->blink_0x14 < 21.0f) {
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &map->group_0x00, names[wangan] + reached + 1);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &map->group_0x00, marks[wangan] + reached + 1);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.5f, &map->group_0x00, links[wangan] + reached);
+    } else if (map->blink_0x14 > 36.0f) {
+        map->blink_0x14 = 0;
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &map->group_0x00, backs[wangan]);
+}
+
+STATIC int stopMapReached_8c02a934(StopMap *map) {
+    if (--map->timer_0x18 < 0 || CabinetGetSwitches_8c024c7e(1, 0x80)) {
+        map->mode_0x10++;
+        RenderStartFadeOut_8c022b60(5);
+        sdMidiStopAll();
+    }
+    drawStopMapReached_8c02a7a4(map, var_prevStopSegment_8c22870c - 1);
+    if (map->timer_0x18 < 120) {
+        init_stopMapOverlays_8c0620a8[0](map);
+    }
+    return 0;
+}
+
+STATIC void drawStopMapCleared_8c02a984(StopMap *map) {
+    int wangan = var_courseVariants_8c1d9138.course_0x04 >= 2;
+    int backs[2] = {0, 0};
+    int names[2] = {47, 33};
+    int marks[2] = {24, 17};
+    int links[2] = {1, 1};
+    int maps[2] = {23, 16};
+    int counts[2] = {23, 16};
+    int i;
+
+    for (i = 0; i < counts[wangan]; i++) {
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &map->group_0x00, names[wangan] + i);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &map->group_0x00, marks[wangan] + i);
+        if (i == counts[wangan] - 1) {
+            break;
+        }
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.5f, &map->group_0x00, links[wangan] + i);
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &map->group_0x00, backs[wangan]);
+}
+
+STATIC int stopMapCleared_8c02aad4(StopMap *map) {
+    if (--map->timer_0x18 < 0 || CabinetGetSwitches_8c024c7e(1, 0x80)) {
+        map->mode_0x10++;
+        RenderStartFadeOut_8c022b60(5);
+        sdMidiStopAll();
+    }
+    drawStopMapCleared_8c02a984(map);
+    if (map->timer_0x18 < 120) {
+        init_stopMapOverlays_8c0620a8[0](map);
+    }
+    return 0;
+}
+
+STATIC int stopMapFadeOut_8c02ab1e(StopMap *map) {
+    if (!var_isFading_8c226568) {
+        return 1;
+    }
+    return 0;
+}
+
+/* Kind 0 starts the course, the others go on to the name entry. */
+STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
+    int bases[4] = {12, 9, 0, 3};
+    int shifts[4] = {8, 0, 16, 24};
+    int masks[4] = {0xff00, 0xff, 0xff0000, 0xff000000};
+    StopMap *map = state;
+    CourseVariants *variants;
+
+    SndUpdateAdxVolFade_8c010a40();
+    if (init_stopMapModes_8c0620d4[map->kind_0x0c][map->mode_0x10](map)) {
+        freeGroup_8c02a490(&map->group_0x00);
+        TaskUninstall_8c014b66(task);
+        variants = &var_courseVariants_8c1d9138;
+        switch (map->kind_0x0c) {
+            case 0:
+                var_gameMode_8c1bb8fc = 1;
+                var_playMode_8c1bb8d0 = 0;
+                var_isAttractDemo_8c1bb8d4 = 0;
+                GameStartCourse_8c013310(
+                    bases[variants->course_0x04]
+                    + ((variants->variants_0x00 & masks[variants->course_0x04]) >> shifts[variants->course_0x04]));
+                break;
+            case 1:
+                if (var_8c173ca8 == 1 && (int) (rand() / 32768.0f * 10.0f) % 7 == 0) {
+                    syMalloc(0x1400);
+                }
+                showNameEntry_8c02a260(
+                    variants->course_0x04 > 1 ? 1 : 0,
+                    CabinetRankInsert_8c02476e(variants->course_0x04 > 1 ? 1 : 0, var_prevStopSegment_8c22870c - 1),
+                    0);
+                break;
+            case 2:
+                if (var_8c173ca8 == 1 && (int) (rand() / 32768.0f * 10.0f) % 7 == 0) {
+                    syMalloc(0x1400);
+                }
+                showNameEntry_8c02a260(
+                    variants->course_0x04 > 1 ? 1 : 0,
+                    CabinetRankInsert_8c02476e(variants->course_0x04 > 1 ? 1 : 0, var_prevStopSegment_8c22870c),
+                    1);
+                break;
+        }
+    }
+}
+
+STATIC void initStopMap_8c02ad18(StopMap *map, int kind) {
+    memset(map, 0, sizeof(StopMap));
+    map->group_0x00.tlist_0x00 = (NJS_TEXLIST *) -1;
+    map->kind_0x0c = kind;
+    map->mapY_0x20 = 144;
+}
+
+void TitleShowStopMap_8c02ad5c(int kind) {
+    Task *task;
+    void *state;
+    StopMap *map;
+
+    TaskInstall_8c014ae8(var_tasks_8c1ba3c8, stopMapTask_8c02ab44, &task, &state, sizeof(StopMap));
+    map = state;
+    initStopMap_8c02ad18(map, kind);
+    njSetBackColor(0xff000000, 0xff000000, 0xff000000);
+    njGarbageTexture(var_tex_8c157af8, 3072);
+    AsqInitQueues_8c011f36(2, 0, 0, 1);
+    AsqResetQueues_8c011f6c();
+    requestMap_8c02a4a8(&map->group_0x00);
+    RouteSetLatch_8c014330();
+    AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
 }
 
 /* Not yet decompiled; defined so the tests find it in both objects. */

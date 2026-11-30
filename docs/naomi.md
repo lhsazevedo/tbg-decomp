@@ -240,7 +240,7 @@ Built from `naomi/src`:
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
 - `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
-  In C so far (file order, up to 8C02A7A4): the rankings screen
+  In C so far (file order, up to 8C02ADCE): the rankings screen
   (`showRanking` installs `rankingTask`, whose four modes fade in, slide the
   10 rows in, show them for 300 frames and slide them out; a credit since the
   start ends it, back to `TitleStart`), and the name entry (`showNameEntry`
@@ -255,12 +255,17 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   `queueCourseMacFiles`: each course rotates through three object layouts
   (`cabinet` ROM files 0-11), one byte of `var_courseVariants_8c1d9138` per
   course, which `GameInit`'s `TitleResetCourseVariants` resets.
-  The screen before a course (`CourseIntro`, three kinds) has begun: its
-  loading mode (kind 1 reads a checksummed 36-byte block from the
-  cartridge, which kind 0 checks and frees, setting `var_8c173cac` on a bad
-  sum; kinds 1 and 2 play MIDI 6 and 5), kind 0's blinking prompt, ended by
-  its time or the start switch, and the route map sliding in (Shinjuku's for
-  courses 0-1, Wangan's for 2-3).
+  The stop map (`TitleShowStopMap`, `StopMap`): the course's stops on its
+  route map, in three kinds. Kind 0 comes before a run, blinks the first
+  stop and starts the course; kind 1 follows `results`' run-end screen and
+  shows the stops reached, the next one blinking; kind 2 follows an arcade
+  run's last stop (`grading`) and shows them all. Kinds 1 and 2 slide the
+  route map in (Shinjuku's for courses 0-1, Wangan's for 2-3) over their
+  last 120 frames, then go to the name entry with the stops as the rank. A
+  timer or the start switch ends each. Its loading mode: kind 1 reads a
+  checksummed 36-byte block from the cartridge, which kind 0 checks and
+  frees, setting `var_8c173cac` on a bad sum; kinds 1 and 2 play MIDI 6
+  and 5.
 
 - `023be8_cabinet` (`Cabinet`): the cabinet. `CabinetInit` clears the
   settings, `CabinetStart` initialises `jvs` and `coin`, shows the I/O error
@@ -430,7 +435,7 @@ with its copy where NAOMI inserts new ones:
 | `BusInputUpdate` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | Starting the engine plays `game`'s pattern 1 (DC `VibStart(0)`) |
 | `BusTask` | `NAOMI_CHANGE_DEMO_BUS_CAMERA` | The demo play mode also takes the bus camera while `attract`'s `var_8c1d9094` (NAOMI's own) is 1 |
 | `SceneObjectsStartAssetRequests`, `SceneObjectsInstall` | `NAOMI_CHANGE_SCENE_OBJECT_START_PHASE` | Type-2/3 rows carry a fifth flag byte that their slot keeps (`AssetRequestSlot` grows to 0x1c, `startPhase_0x18`) and their task starts in (DC: phase 0); an empty `default:` first in `SceneObjectsInstall`'s switch (a guess) shapes the scratch registers |
-| `ResultsShowRunEndScreen`, `runEndScreenTask`, `runEndScreenHold`, `runEndScreenExit` | `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN` | New: `drive_msg` (`grading`) installs a task that draws the common sprite 0 at (160, 160) for 60 frames, fades out over 20, frees the session assets and calls `title`'s `FUN_8c02ad5c(1)`. Its phase table is D after `init_finishBonusTable`, its 8-byte state B after `var_runFailed`. NAOMI never calls `ResultsShowPassedRun` (the bootstrap left it raw) |
+| `ResultsShowRunEndScreen`, `runEndScreenTask`, `runEndScreenHold`, `runEndScreenExit` | `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN` | New: `drive_msg` (`grading`) installs a task that draws the common sprite 0 at (160, 160) for 60 frames, fades out over 20, frees the session assets and calls `title`'s `TitleShowStopMap_8c02ad5c(1)`. Its phase table is D after `init_finishBonusTable`, its 8-byte state B after `var_runFailed`. NAOMI never calls `ResultsShowPassedRun` (the bootstrap left it raw) |
 | `fadeOutTask` | `NAOMI_CHANGE_FADE_OUT_HIDES_SCENE` | Ending the hold also clears `var_sceneVisible`, as `RenderDrawFrame`'s fade-out does; a dead `if (0)` in the ramp arm (a guess) shapes the registers |
 | `ResGroupFreeAll`, `EndingStart`, `PracticeMenuReturn`, `ProfileFileEnter`, `AlbumEnter`, `CourseMenuReturn`, `installResults` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | The common menu resources (`var_menuState.resourceGroupA_0x00`) stay loaded: `ResGroupFreeAll`, `ProfileFileEnter` and `AlbumEnter` no longer free them, and the menus no longer request them (`CourseMenuRequestCommonResources`) |
 | `loadSoundFile`, `initSoundDriver`, `downloadSoundBank`, `SndInit` | `NAOMI_CHANGE_SOUND_LOADS_OWN_FILES` | New: `sound` reads `manatee.drv` and `bus.mlt` itself (`loadSoundFile`: open, sector-align, read, then `sdDrvInit` or `sdMultiUnitDownload`); `game` no longer queues them, so `var_sndDrvData`/`var_sndBankData` are gone from B. `downloadSoundBank` is left empty and uncalled |
@@ -497,7 +502,7 @@ with its copy where NAOMI inserts new ones:
 | `knockBackPlayer`, `gradeFrame`, `runPhaseTask` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | Collisions and wall hits play `game`'s patterns 3/4/5, hard braking 2 (DC `VibStart(4/5/6)`, `VibStart(3)`) |
 | `driveMsgDraw` | `NAOMI_CHANGE_RUN_PASSED_SPRITE` | A passed run draws the common sprite 2 at (160, 160) (DC: the mark sheet's 0x78 at the origin) |
 | `driveMsgDraw` | `NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR` | The banners' quad texture attribute is 0x0a8f (DC 0x0a8d) |
-| `runPhaseTask`, `onFadeStopEnded`, `driveEndFadeTask` | `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN` | Running out of points in phase 2 sets `FADE_NO_CALLBACK` (in phase 3 it stores no callback, repeating phase 2's stores), a stop ends in `onFadeStopEnded` in every play mode (no practice or failed-run callbacks; `onFadeRunFailed` is gone), and phase 4 uninstalls the task and, with no callback, shows `ResultsShowRunEndScreen`; the drive end fade shows it too (DC: passed-run results or the course menu), and a passed run outside game mode 0 goes to `title`'s `FUN_8c02ad5c(2)`. `runPhaseTask` also holds a dead laneB store, a shim for an unknown reference (`naomi_decisions.md`, Taken 55) |
+| `runPhaseTask`, `onFadeStopEnded`, `driveEndFadeTask` | `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN` | Running out of points in phase 2 sets `FADE_NO_CALLBACK` (in phase 3 it stores no callback, repeating phase 2's stores), a stop ends in `onFadeStopEnded` in every play mode (no practice or failed-run callbacks; `onFadeRunFailed` is gone), and phase 4 uninstalls the task and, with no callback, shows `ResultsShowRunEndScreen`; the drive end fade shows it too (DC: passed-run results or the course menu), and a passed run outside game mode 0 goes to `title`'s `TitleShowStopMap_8c02ad5c(2)`. `runPhaseTask` also holds a dead laneB store, a shim for an unknown reference (`naomi_decisions.md`, Taken 55) |
 | `runPhaseTask` | `NAOMI_CHANGE_NO_PAD_VIB_PORT` | The vibration stop is unconditional (an empty `if` on the port is left) |
 | `gradeOffCourseSevere`, `runPhaseTask`, `GradeRestoreReline`, `saveReline`, `onFadeReline` | `NAOMI_CHANGE_RELINE_BUS` | New: running fully off course relines the bus: phase 6 fades out, phase 7 sets `var_relineMode` and `onFadeReline` saves the drive mark, stop phase and announcement state (`RelineSave`, B last), tears the drive down and re-enters it; `GameEnterDrive` restores them (`GradeRestoreReline`). Relining to the first stop (99) costs another 30 |
 | `globals` | `NAOMI_CHANGE_RELINE_BUS`, `NAOMI_CHANGE_ATTRACT_GUIDE`, `NAOMI_CHANGE_SEGMENT_START_CARDS`/`NAOMI_CHANGE_HUD_OVERLAY` | B gains, last, `var_relineMode`, `var_8c1d8d20`, `var_8c1d8d60` (44 bytes, `ArcadeSettings`: only the free-play word is read) and `var_8c1d8d8c` |

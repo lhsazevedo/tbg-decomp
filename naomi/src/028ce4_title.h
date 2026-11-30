@@ -15,5 +15,8 @@
 void FUN_8c02b7ba(void);
 /* Every course starts over from its first object layout. */
 void TitleResetCourseVariants_8c02a2ce(void);
+/* kind: 0 before a run, 1 after one that ended partway (results' run-end
+ * screen), 2 after an arcade run's last stop (grading). */
+void TitleShowStopMap_8c02ad5c(int kind);
 
 #endif /* _028CE4_TITLE_H */

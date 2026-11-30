@@ -11,6 +11,7 @@
 #include "014f54_sprite.h"
 #include "01614c_replay_menu.h"
 #include "015ab8_title.h"
+#include "028ce4_title.h"
 #include "016c58_prompt.h"
 #include "016d2c_course_menu.h"
 #include "018644_file_select.h"
@@ -506,7 +507,7 @@ STATIC void runEndScreenExit_8c0344ba(Task *task, void *state)
     if (var_isFading_8c226568 == 0) {
         TaskUninstall_8c014b66(task);
         ReplayMenuFreeSessionAssets_8c016182();
-        FUN_8c02ad5c(1);
+        TitleShowStopMap_8c02ad5c(1);
     } else {
         SpriteDraw_8c014f54(160.0f, 160.0f, 1.0f, &var_menuState_8c1bc7a8.resourceGroupA_0x00, 0);
     }

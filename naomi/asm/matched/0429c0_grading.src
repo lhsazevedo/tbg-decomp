@@ -11,7 +11,7 @@
           .IMPORT     _CabinetGetAxis_8c024c26
           .IMPORT     _GameEnterDrive_8c01306e
           .IMPORT     _RouteInstallSegmentReload_8c01468e
-          .IMPORT     _FUN_8c02ad5c
+          .IMPORT     _TitleShowStopMap_8c02ad5c
           .IMPORT     _ReplayMenuUninstallDrive_8c01614c
           .IMPORT     _ResultsShowRunEndScreen_8c034580
           .IMPORT     _PracticeMenuReturn_8c01f21c
@@ -3390,7 +3390,7 @@ LP_8c0440b4:
 LP_8c0440b8:
           .DATA.L     _var_runSucceeded_8c1bb8dc
 LP_8c0440bc:
-          .DATA.L     _FUN_8c02ad5c
+          .DATA.L     _TitleShowStopMap_8c02ad5c
 LP_8c0440c0:
           .DATA.L     _var_isFading_8c226568
 LP_8c0440c4:

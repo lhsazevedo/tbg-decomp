@@ -6,7 +6,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
  * NAOMI_CHANGE_ARCADE_RUN_END_SCREEN: a passed run shows no results screen,
- * and outside game mode 0 it goes to title's FUN_8c02ad5c(2) (DC: the course
+ * and outside game mode 0 it goes to title's TitleShowStopMap_8c02ad5c(2) (DC: the course
  * menu).
  */
 return new class extends TestCase {
@@ -71,7 +71,7 @@ return new class extends TestCase {
     public function test_threshold_met_other_game_mode_goes_to_the_title(): void
     {
         $this->resolveSymbols();
-        $this->setSize('_FUN_8c02ad5c', 4);
+        $this->setSize('_TitleShowStopMap_8c02ad5c', 4);
         $this->initUint32($this->addressOf('_var_gameMode_8c1bb8fc'), 1);
 
         $this->call('_onFadeStopEnded_8c02c624');
@@ -81,6 +81,6 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_runReportPending_8c1bb8b8'), 1);
         $this->shouldWriteLong($this->addressOf('_var_runWasPractice_8c1bb8bc'), 0);
         $this->shouldCall('_ReplayMenuFreeSessionAssets_8c016182');
-        $this->shouldCall('_FUN_8c02ad5c')->with(2);
+        $this->shouldCall('_TitleShowStopMap_8c02ad5c')->with(2);
     }
 };

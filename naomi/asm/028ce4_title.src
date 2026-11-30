@@ -147,17 +147,17 @@
           .EXPORT     _freeGroup_8c02a490
           .EXPORT     _requestMap_8c02a4a8
           .EXPORT     _drawMap_8c02a4e6
-          .EXPORT     _introLoading_8c02a588
-          .EXPORT     _drawIntro0_8c02a678
-          .EXPORT     _intro0_8c02a732
-          .EXPORT     _FUN_8c02a7a4
-          .EXPORT     _FUN_8c02a934
-          .EXPORT     _FUN_8c02a984
-          .EXPORT     _FUN_8c02aad4
-          .EXPORT     _FUN_8c02ab1e
-          .EXPORT     _FUN_8c02ab44
-          .EXPORT     _FUN_8c02ad18
-          .EXPORT     _FUN_8c02ad5c
+          .EXPORT     _stopMapLoading_8c02a588
+          .EXPORT     _drawStopMapStart_8c02a678
+          .EXPORT     _stopMapStart_8c02a732
+          .EXPORT     _drawStopMapReached_8c02a7a4
+          .EXPORT     _stopMapReached_8c02a934
+          .EXPORT     _drawStopMapCleared_8c02a984
+          .EXPORT     _stopMapCleared_8c02aad4
+          .EXPORT     _stopMapFadeOut_8c02ab1e
+          .EXPORT     _stopMapTask_8c02ab44
+          .EXPORT     _initStopMap_8c02ad18
+          .EXPORT     _TitleShowStopMap_8c02ad5c
           .EXPORT     _FUN_8c02adce
           .EXPORT     _FUN_8c02ae10
           .EXPORT     _FUN_8c02aeb0
@@ -289,11 +289,11 @@
           .EXPORT     _init_wheelModes_8c062078
           .EXPORT     _init_nameEntryModes_8c06208c
           .EXPORT     _init_nameEntryTextures_8c0620a0
-          .EXPORT     _init_8c0620a8
-          .EXPORT     _init_8c0620b0
-          .EXPORT     _init_8c0620bc
-          .EXPORT     _init_8c0620c8
-          .EXPORT     _init_8c0620d4
+          .EXPORT     _init_stopMapOverlays_8c0620a8
+          .EXPORT     _init_stopMapStartModes_8c0620b0
+          .EXPORT     _init_stopMapReachedModes_8c0620bc
+          .EXPORT     _init_stopMapClearedModes_8c0620c8
+          .EXPORT     _init_stopMapModes_8c0620d4
           .EXPORT     _init_8c0620e0
           .EXPORT     _init_8c0620e8
           .EXPORT     _init_8c0620f8
@@ -3665,7 +3665,7 @@ LP_8c02a580:
           .DATA.L     H'42D00000
 LP_8c02a584:
           .DATA.L     _SpriteDraw_8c014f54
-_introLoading_8c02a588:
+_stopMapLoading_8c02a588:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3798,7 +3798,7 @@ LP_8c02a670:
           .DATA.L     _SndMidiResetFxAndPlay_8c010846
 LP_8c02a674:
           .DATA.L     _var_8c173cac
-_drawIntro0_8c02a678:
+_drawStopMapStart_8c02a678:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3894,7 +3894,7 @@ LAB_8c02a70c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_intro0_8c02a732:
+_stopMapStart_8c02a732:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -3920,7 +3920,7 @@ LAB_8c02a74e:
           JSR         @R3
           NOP
 LAB_8c02a760:
-          BSR         _drawIntro0_8c02a678
+          BSR         _drawStopMapStart_8c02a678
           MOV         R14,R4
           LDS.L       @R15+,PR
           MOV         #0,R0
@@ -3955,7 +3955,7 @@ LP_8c02a79c:
           .DATA.L     _RenderStartFadeOut_8c022b60
 LP_8c02a7a0:
           .DATA.L     _SndStopAllAdx_8c010c7c
-_FUN_8c02a7a4:
+_drawStopMapReached_8c02a7a4:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -4160,7 +4160,7 @@ LP_8c02a92c:
           .DATA.L     H'42100000
 LP_8c02a930:
           .DATA.L     H'C0A00000
-_FUN_8c02a934:
+_stopMapReached_8c02a934:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -4189,7 +4189,7 @@ LAB_8c02a962:
           MOV.L       LP_8c02aa2c,R2
           MOV.L       @R2,R5
           ADD         #-1,R5
-          BSR         _FUN_8c02a7a4
+          BSR         _drawStopMapReached_8c02a7a4
           MOV         R14,R4
           MOV.L       @(24,R14),R3
           MOV         #120,R2
@@ -4204,7 +4204,7 @@ LAB_8c02a97c:
           MOV         #0,R0
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02a984:
+_drawStopMapCleared_8c02a984:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -4293,7 +4293,7 @@ LP_8c02aa28:
 LP_8c02aa2c:
           .DATA.L     _var_prevStopSegment_8c22870c
 LP_8c02aa30:
-          .DATA.L     _init_8c0620a8
+          .DATA.L     _init_stopMapOverlays_8c0620a8
 LP_8c02aa34:
           .DATA.L     _var_courseVariants_8c1d9138+H'4
 LP_8c02aa38:
@@ -4377,7 +4377,7 @@ LAB_8c02aaa4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02aad4:
+_stopMapCleared_8c02aad4:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -4403,7 +4403,7 @@ LAB_8c02aaf0:
           JSR         @R3
           NOP
 LAB_8c02ab02:
-          BSR         _FUN_8c02a984
+          BSR         _drawStopMapCleared_8c02a984
           MOV         R14,R4
           MOV.L       @(24,R14),R2
           MOV         #120,R3
@@ -4418,7 +4418,7 @@ LAB_8c02ab16:
           MOV         #0,R0
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02ab1e:
+_stopMapFadeOut_8c02ab1e:
           MOV.L       LP_8c02ab40,R2
           MOV.L       @R2,R3
           TST         R3,R3
@@ -4436,10 +4436,10 @@ LP_8c02ab34:
 LP_8c02ab38:
           .DATA.L     _sdMidiStopAll
 LP_8c02ab3c:
-          .DATA.L     _init_8c0620a8
+          .DATA.L     _init_stopMapOverlays_8c0620a8
 LP_8c02ab40:
           .DATA.L     _var_isFading_8c226568
-_FUN_8c02ab44:
+_stopMapTask_8c02ab44:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -4586,7 +4586,7 @@ LP_8c02ac54:
 LP_8c02ac58:
           .DATA.L     _SndUpdateAdxVolFade_8c010a40
 LP_8c02ac5c:
-          .DATA.L     _init_8c0620d4
+          .DATA.L     _init_stopMapModes_8c0620d4
 LP_8c02ac60:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c02ac64:
@@ -4689,7 +4689,7 @@ LAB_8c02ad08:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02ad18:
+_initStopMap_8c02ad18:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -4726,7 +4726,7 @@ LP_8c02ad54:
           .DATA.L     _var_prevStopSegment_8c22870c
 LP_8c02ad58:
           .DATA.L     _memset
-_FUN_8c02ad5c:
+_TitleShowStopMap_8c02ad5c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -4744,7 +4744,7 @@ _FUN_8c02ad5c:
           ADD         #8,R6
           MOV.L       @(12,R15),R5
           MOV.L       @(4,R15),R14
-          BSR         _FUN_8c02ad18
+          BSR         _initStopMap_8c02ad18
           MOV         R14,R4
           MOV.L       LP_8c02ae64,R13
           MOV.L       LP_8c02ae68,R2
@@ -4860,7 +4860,7 @@ LP_8c02ae54:
           .DATA.W     H'0C00
           .DATA.W     H'0000
 LP_8c02ae58:
-          .DATA.L     _FUN_8c02ab44
+          .DATA.L     _stopMapTask_8c02ab44
 LP_8c02ae5c:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02ae60:
@@ -5984,7 +5984,7 @@ _FUN_8c02b6a4:
           MOV.L       LP_8c02b718,R3
           JSR         @R3
           MOV.L       @(20,R14),R4
-          BSR         _FUN_8c02ad5c
+          BSR         _TitleShowStopMap_8c02ad5c
           MOV         #0,R4
           BSR         _FUN_8c02adce
           MOV         R14,R4
@@ -8882,25 +8882,25 @@ _init_nameEntryModes_8c06208c:
 _init_nameEntryTextures_8c0620a0:
           .DATA.L     _const_8c0524ac
           .DATA.L     _const_8c0524bc
-_init_8c0620a8:
+_init_stopMapOverlays_8c0620a8:
           .DATA.L     _drawMap_8c02a4e6
           .DATA.L     H'00000000
-_init_8c0620b0:
-          .DATA.L     _introLoading_8c02a588
-          .DATA.L     _intro0_8c02a732
-          .DATA.L     _FUN_8c02ab1e
-_init_8c0620bc:
-          .DATA.L     _introLoading_8c02a588
-          .DATA.L     _FUN_8c02a934
-          .DATA.L     _FUN_8c02ab1e
-_init_8c0620c8:
-          .DATA.L     _introLoading_8c02a588
-          .DATA.L     _FUN_8c02aad4
-          .DATA.L     _FUN_8c02ab1e
-_init_8c0620d4:
-          .DATA.L     _init_8c0620b0
-          .DATA.L     _init_8c0620bc
-          .DATA.L     _init_8c0620c8
+_init_stopMapStartModes_8c0620b0:
+          .DATA.L     _stopMapLoading_8c02a588
+          .DATA.L     _stopMapStart_8c02a732
+          .DATA.L     _stopMapFadeOut_8c02ab1e
+_init_stopMapReachedModes_8c0620bc:
+          .DATA.L     _stopMapLoading_8c02a588
+          .DATA.L     _stopMapReached_8c02a934
+          .DATA.L     _stopMapFadeOut_8c02ab1e
+_init_stopMapClearedModes_8c0620c8:
+          .DATA.L     _stopMapLoading_8c02a588
+          .DATA.L     _stopMapCleared_8c02aad4
+          .DATA.L     _stopMapFadeOut_8c02ab1e
+_init_stopMapModes_8c0620d4:
+          .DATA.L     _init_stopMapStartModes_8c0620b0
+          .DATA.L     _init_stopMapReachedModes_8c0620bc
+          .DATA.L     _init_stopMapClearedModes_8c0620c8
 _init_8c0620e0:
           .DATA.L     _FUN_8c02b2ec
           .DATA.L     _FUN_8c02b0e8
