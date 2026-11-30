@@ -3,6 +3,9 @@
 #include <shinobi.h>
 #include "028ce4_title.h"
 #include "includes.h"
+#include "0100bc_sound.h"
+#include "011120_asset_queues.h"
+#include "0129cc_game.h"
 #include "013ae8_route.h"
 #include "014a9c_tasks.h"
 #include "015ab8_title.h"
@@ -47,20 +50,26 @@ typedef struct {
 } RankingScreen;
 
 typedef struct {
-    int field_0x00;
+    int count_0x00;
     /* 0-25 A-Z, -1 none */
-    Sint8 letters_0x04[4];
+    Sint8 letters_0x04[3];
+    /* the pedal is still down since it last acted */
+    Uint8 accelHeld_0x07;
+    Uint8 brakeHeld_0x08;
 } NameInput;
 
 /* The steering past them turns the name entry wheel. */
 typedef struct {
     Uint8 left_0x00;
     Uint8 right_0x01;
-    Uint8 field_0x02[2];
+    Uint8 accel_0x02;
+    Uint8 brake_0x03;
 } WheelThresholds;
 
 /* The name entry screen. */
 typedef struct {
+    /* init_nameEntryModes_8c06208c's: 0 loading, 1 fade in, 2 input,
+       3 confirm, 4 fade out */
     int mode_0x00;
     int table_0x04;
     int place_0x08;
@@ -74,9 +83,17 @@ typedef struct {
     NameInput input_0xb8;
 } NameEntry;
 
+/* Which of three object layouts each course loads next. */
+typedef struct {
+    /* a byte each, low to high: courses 1, 0, 2, 3 */
+    Uint32 variants_0x00;
+    int course_0x04;
+} CourseVariants;
+
 typedef int (*RowFilter)(RankingScreen *screen, int row);
 typedef int (*RankingMode)(RankingScreen *screen);
 typedef void (*WheelMode)(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha);
+typedef int (*NameEntryMode)(NameEntry *entry);
 
 /* ====================
  * Non-initialized Globals
@@ -84,6 +101,7 @@ typedef void (*WheelMode)(ScreenMotion *wheel, WheelThresholds *thresholds, int 
  */
 
 STATIC QuadSheet var_rankingSheet_8c1d912c;
+STATIC CourseVariants var_courseVariants_8c1d9138;
 
 /* ====================
  * Forward Declarations
@@ -101,6 +119,11 @@ STATIC void wheelScrollLeft_8c029966(ScreenMotion *wheel, WheelThresholds *thres
 STATIC void wheelScrollRight_8c0299de(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha);
 STATIC void wheelIdle_8c029a56(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha);
 STATIC void wheelSettle_8c029b72(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha);
+STATIC int nameEntryFadeOut_8c029caa(NameEntry *entry);
+STATIC int nameEntryConfirm_8c029d40(NameEntry *entry);
+STATIC int nameEntryInput_8c029e5c(NameEntry *entry);
+STATIC int nameEntryFadeIn_8c02a02a(NameEntry *entry);
+STATIC int nameEntryLoading_8c02a070(NameEntry *entry);
 
 /* ====================
  * Initialized Globals
@@ -134,6 +157,17 @@ STATIC WheelMode init_wheelModes_8c062078[5] = {
     wheelIdle_8c029a56,
     NULL,
 };
+
+/* A frame of each NameEntry mode; nonzero when done. */
+STATIC NameEntryMode init_nameEntryModes_8c06208c[5] = {
+    nameEntryLoading_8c02a070,
+    nameEntryFadeIn_8c02a02a,
+    nameEntryInput_8c029e5c,
+    nameEntryConfirm_8c029d40,
+    nameEntryFadeOut_8c029caa,
+};
+
+STATIC char *init_nameEntryTextures_8c0620a0[2] = {"name_entry.pvr", "name_entry2.pvr"};
 
 /* ====================
  * Functions
@@ -697,6 +731,269 @@ STATIC int nameEntryFadeOut_8c029caa(NameEntry *entry) {
         return 1;
     }
     return 0;
+}
+
+/* The name is full: the accelerator or the start switch accepts it, the brake
+   takes its last letter back. */
+STATIC int nameEntryConfirm_8c029d40(NameEntry *entry) {
+    WheelThresholds *thresholds = &entry->thresholds_0x14;
+    NameInput *input = &entry->input_0xb8;
+
+    njSetTexture(var_rankingSheet_8c1d912c.texlist_0x00);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0xffffffff);
+    drawFrame_8c029c1a(entry);
+    drawWheel_8c029c02(entry);
+    drawTimer_8c0296fc(entry);
+    drawName_8c0295f0(entry);
+    njQuadTextureEnd();
+    if (entry->wheel_0x18.kind_0x00 == 3) {
+        if (thresholds->accel_0x02 < CabinetGetAxis_8c024c26(1) || CabinetGetSwitches_8c024c7e(1, 2)) {
+            if (!input->accelHeld_0x07) {
+                filterName_8c02951e(&entry->input_0xb8);
+                entry->mode_0x00 = 4;
+                CabinetSetRankName_8c0246c2(entry->table_0x04, entry->place_0x08, (Uint8 *) input->letters_0x04);
+                showRanking_8c0294e4(entry->playMode_0x10, entry->place_0x08, entry->table_0x04);
+            }
+        } else if (thresholds->brake_0x03 < CabinetGetAxis_8c024c26(2) && !input->brakeHeld_0x08) {
+            entry->mode_0x00 = 2;
+            input->letters_0x04[input->count_0x00 - 1] = -1;
+            input->brakeHeld_0x08 = 1;
+            if (--input->count_0x00 < 0) {
+                input->count_0x00 = 0;
+            }
+        }
+    }
+    if (thresholds->accel_0x02 > CabinetGetAxis_8c024c26(1)) {
+        input->accelHeld_0x07 = 0;
+    }
+    if (thresholds->brake_0x03 > CabinetGetAxis_8c024c26(2)) {
+        input->brakeHeld_0x08 = 0;
+    }
+    finishNameEntry_8c02959c(entry);
+    return 0;
+}
+
+/* The steering turns the wheel, the accelerator or the start switch takes the
+   middle letter (26, END, accepts the name), the brake takes one back. */
+STATIC int nameEntryInput_8c029e5c(NameEntry *entry) {
+    WheelThresholds *thresholds = &entry->thresholds_0x14;
+    NameInput *input = &entry->input_0xb8;
+    int steering;
+
+    njSetTexture(var_rankingSheet_8c1d912c.texlist_0x00);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0xffffffff);
+    drawFrame_8c029c1a(entry);
+    drawWheel_8c029c02(entry);
+    drawTimer_8c0296fc(entry);
+    drawName_8c0295f0(entry);
+    njQuadTextureEnd();
+    if (entry->wheel_0x18.kind_0x00 == 3) {
+        steering = CabinetGetAxis_8c024c26(0);
+        if (thresholds->right_0x01 > steering) {
+            wheelStart_8c029818(&entry->wheel_0x18, 1, stepFrames_8c0297f4(thresholds->right_0x01, steering, 1));
+        } else if (thresholds->left_0x00 < steering) {
+            wheelStart_8c029818(&entry->wheel_0x18, 0, stepFrames_8c0297f4(thresholds->right_0x01, steering, 0));
+        }
+        if (thresholds->accel_0x02 < CabinetGetAxis_8c024c26(1) || CabinetGetSwitches_8c024c7e(1, 2)) {
+            if (!input->accelHeld_0x07) {
+                input->accelHeld_0x07 = 1;
+                if (entry->wheel_0x18.first_0x08 == 26) {
+                    filterName_8c02951e(&entry->input_0xb8);
+                    entry->mode_0x00 = 4;
+                    CabinetSetRankName_8c0246c2(entry->table_0x04, entry->place_0x08,
+                                                (Uint8 *) input->letters_0x04);
+                    showRanking_8c0294e4(entry->playMode_0x10, entry->place_0x08, entry->table_0x04);
+                    return 0;
+                }
+                input->letters_0x04[input->count_0x00] = entry->wheel_0x18.first_0x08 + 4 >= 31
+                                                              ? entry->wheel_0x18.first_0x08 - 27
+                                                              : entry->wheel_0x18.first_0x08 + 4;
+                if (++input->count_0x00 >= 3) {
+                    entry->mode_0x00 = 3;
+                    if (entry->wheel_0x18.first_0x08 >= 10 && entry->wheel_0x18.first_0x08 <= 25) {
+                        entry->wheel_0x18.dir_0x04 = 0;
+                    } else {
+                        entry->wheel_0x18.dir_0x04 = 1;
+                    }
+                    wheelStart_8c029818(&entry->wheel_0x18, 2, 5.0f);
+                }
+            }
+        } else if (thresholds->brake_0x03 < CabinetGetAxis_8c024c26(2) && !input->brakeHeld_0x08
+                   && input->count_0x00 - 1 >= 0) {
+            input->letters_0x04[input->count_0x00 - 1] = -1;
+            input->brakeHeld_0x08 = 1;
+            if (--input->count_0x00 < 0) {
+                input->count_0x00 = 0;
+            }
+        }
+    }
+    if (thresholds->accel_0x02 > CabinetGetAxis_8c024c26(1)) {
+        input->accelHeld_0x07 = 0;
+    }
+    if (thresholds->brake_0x03 > CabinetGetAxis_8c024c26(2)) {
+        input->brakeHeld_0x08 = 0;
+    }
+    finishNameEntry_8c02959c(entry);
+    return 0;
+}
+
+STATIC int nameEntryFadeIn_8c02a02a(NameEntry *entry) {
+    if (!var_isFading_8c226568) {
+        entry->mode_0x00 = 2;
+    }
+    njSetTexture(var_rankingSheet_8c1d912c.texlist_0x00);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0xffffffff);
+    drawFrame_8c029c1a(entry);
+    drawWheel_8c029c02(entry);
+    drawTimer_8c0296fc(entry);
+    drawName_8c0295f0(entry);
+    njQuadTextureEnd();
+    return 0;
+}
+
+/* Without a place, straight to the ranking. */
+STATIC int nameEntryLoading_8c02a070(NameEntry *entry) {
+    if (!RouteGetLatch_8c01432a()) {
+        AsqFreeQueues_8c011f7e();
+        RenderStartFadeIn_8c022a9c(10);
+        if (entry->place_0x08 != -1) {
+            SndPlayAdx_8c010cd6(0, 7);
+            entry->mode_0x00 = 1;
+            njSetBackColor(0xff131c46, 0xff131c46, 0xff131c46);
+        } else {
+            SndPlayAdx_8c010cd6(0, 7);
+            showRanking_8c0294e4(entry->playMode_0x10, entry->place_0x08, entry->table_0x04);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+STATIC void nameEntryTask_8c02a0cc(Task *task, void *state) {
+    NameEntry *entry = state;
+
+    if (init_nameEntryModes_8c06208c[entry->mode_0x00](entry)) {
+        TaskUninstall_8c014b66(task);
+    }
+}
+
+STATIC void initNameEntry_8c02a138(NameEntry *entry, int table, int place, int playMode) {
+    ScreenMotion *wheel = &entry->wheel_0x18;
+    ScreenMotion *timer = &entry->timer_0x58;
+    NameInput *input = &entry->input_0xb8;
+    WheelThresholds *thresholds = &entry->thresholds_0x14;
+    AxisRange steering;
+    AxisRange accel;
+    AxisRange brake;
+
+    steering = CabinetGetAxisRange_8c0249e4(0);
+    accel = CabinetGetAxisRange_8c0249e4(1);
+    brake = CabinetGetAxisRange_8c0249e4(2);
+    memset(entry, 0, sizeof(NameEntry));
+    entry->mode_0x00 = 0;
+    entry->table_0x04 = table;
+    entry->place_0x08 = place;
+    wheel->value_0x14 = 0.0f;
+    wheel->kind_0x00 = 3;
+    wheel->first_0x08 = 27;
+    /* 31 seconds */
+    timer->counter_0x0c = 930;
+    input->letters_0x04[0] = -1;
+    input->letters_0x04[1] = -1;
+    input->letters_0x04[2] = -1;
+    thresholds->left_0x00 = steering.center_0x02 + (steering.max_0x00 - steering.min_0x01) * 5 / 100;
+    thresholds->right_0x01 = steering.center_0x02 - (steering.max_0x00 - steering.min_0x01) * 5 / 100;
+    thresholds->accel_0x02 = (accel.max_0x00 - accel.min_0x01) * 80 / 100;
+    thresholds->brake_0x03 = (brake.max_0x00 - brake.min_0x01) * 80 / 100;
+    entry->alpha_0x0c = 0xff;
+    entry->playMode_0x10 = playMode;
+}
+
+STATIC void showNameEntry_8c02a260(int table, int place, int playMode) {
+    Task *task;
+    void *state;
+    NameEntry *entry;
+
+    TaskInstall_8c014ae8(var_tasks_8c1ba3c8, nameEntryTask_8c02a0cc, &task, &state, sizeof(NameEntry));
+    entry = state;
+    initNameEntry_8c02a138(entry, table, place, playMode);
+    njGarbageTexture(var_tex_8c157af8, 3072);
+    AsqInitQueues_8c011f36(1, 0, 2, 0);
+    AsqResetQueues_8c011f6c();
+    RouteRequestQuadSheet_8c026a7a(&var_rankingSheet_8c1d912c, init_nameEntryTextures_8c0620a0, "name_entry.bin", 2);
+    RouteSetLatch_8c014330();
+    AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
+}
+
+void TitleResetCourseVariants_8c02a2ce(void) {
+    CourseVariants *variants = &var_courseVariants_8c1d9138;
+
+    variants->variants_0x00 = 0;
+    variants->course_0x04 = -1;
+}
+
+/* Queues the course's object files, the next of its three layouts. */
+STATIC void queueCourseMacFiles_8c02a2da(int course) {
+    Uint32 *variants = &var_courseVariants_8c1d9138.variants_0x00;
+    Uint32 next;
+
+    switch (course) {
+        case 0:
+            var_courseVariants_8c1d9138.course_0x04 = 0;
+            next = ((*variants & 0xff00) >> 8) + 1;
+            if (next > 2) {
+                *variants &= 0xffff00ff;
+            } else {
+                *variants += 0x100;
+            }
+            CabinetQueueMacFile_8c0240a0(((*variants & 0xff00) >> 8) + 3, &var_currentCourse_8c1bb868.macCpu1_0x24);
+            CabinetQueueMacFile_8c0240a0(13, &var_currentCourse_8c1bb868.macSignal_0x38);
+            CabinetQueueMacFile_8c0240a0(18, &var_currentCourse_8c1bb868.macHumG0_0x30);
+            CabinetQueueMacFile_8c0240a0(19, &var_currentCourse_8c1bb868.macHumM0_0x34);
+            break;
+        case 1:
+            var_courseVariants_8c1d9138.course_0x04 = 1;
+            next = (*variants & 0xff) + 1;
+            if (next > 2) {
+                *variants &= 0xffffff00;
+            } else {
+                *variants += 1;
+            }
+            CabinetQueueMacFile_8c0240a0((*variants & 0xff), &var_currentCourse_8c1bb868.macCpu1_0x24);
+            CabinetQueueMacFile_8c0240a0(13, &var_currentCourse_8c1bb868.macSignal_0x38);
+            CabinetQueueMacFile_8c0240a0(16, &var_currentCourse_8c1bb868.macHumG0_0x30);
+            CabinetQueueMacFile_8c0240a0(17, &var_currentCourse_8c1bb868.macHumM0_0x34);
+            break;
+        case 2:
+            var_courseVariants_8c1d9138.course_0x04 = 2;
+            next = ((*variants & 0xff0000) >> 16) + 1;
+            if (next > 2) {
+                *variants &= 0xff00ffff;
+            } else {
+                *variants += 0x10000;
+            }
+            CabinetQueueMacFile_8c0240a0(((*variants & 0xff0000) >> 16) + 6, &var_currentCourse_8c1bb868.macCpu1_0x24);
+            CabinetQueueMacFile_8c0240a0(14, &var_currentCourse_8c1bb868.macSignal_0x38);
+            CabinetQueueMacFile_8c0240a0(20, &var_currentCourse_8c1bb868.macHumG0_0x30);
+            CabinetQueueMacFile_8c0240a0(21, &var_currentCourse_8c1bb868.macHumM0_0x34);
+            break;
+        case 3:
+            var_courseVariants_8c1d9138.course_0x04 = 3;
+            next = ((*variants & 0xff000000) >> 24) + 1;
+            if (next > 2) {
+                *variants &= 0x00ffffff;
+            } else {
+                *variants += 0x1000000;
+            }
+            CabinetQueueMacFile_8c0240a0(((*variants & 0xff000000) >> 24) + 9, &var_currentCourse_8c1bb868.macCpu1_0x24);
+            CabinetQueueMacFile_8c0240a0(14, &var_currentCourse_8c1bb868.macSignal_0x38);
+            CabinetQueueMacFile_8c0240a0(22, &var_currentCourse_8c1bb868.macHumG0_0x30);
+            CabinetQueueMacFile_8c0240a0(23, &var_currentCourse_8c1bb868.macHumM0_0x34);
+            break;
+    }
 }
 
 /* Not yet decompiled; defined so the tests find it in both objects. */

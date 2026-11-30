@@ -501,6 +501,31 @@ Each one says what was done and how to undo it.
     `setupLetter`. `TitleStart_8c015fd6` has an empty stub at the end of the
     C until it is decompiled (the tests mock it in both objects). Undo:
     rename.
+71. **`title`'s name entry modes and course layouts** (were `FUN_`):
+    `nameEntryConfirm_8c029d40`, `nameEntryInput_8c029e5c`,
+    `nameEntryFadeIn_8c02a02a`, `nameEntryLoading_8c02a070`,
+    `nameEntryTask_8c02a0cc`, `initNameEntry_8c02a138`,
+    `showNameEntry_8c02a260`, `queueCourseMacFiles_8c02a2da` (`STATIC`),
+    and `TitleResetCourseVariants_8c02a2ce` (`GameInit` calls it; declared in
+    `028ce4_title.h`, no longer in `015ab8_title.h`). D
+    `init_nameEntryModes_8c06208c`, `init_nameEntryTextures_8c0620a0`; B
+    `var_courseVariants_8c1d9138` (a `CourseVariants`: the layout word, then
+    the last course; `var_8c1d913c` was its `course_0x04`, folded).
+    `NameInput` is 12 bytes (`count_0x00`, three letters, `accelHeld_0x07`,
+    `brakeHeld_0x08`; `NameEntry` is 0xc4), `WheelThresholds`' last two
+    bytes are the pedals' (80% of their range; the steering's are the centre
+    plus and minus 5%). `nameEntryInput` passes the right threshold to
+    `stepFrames` for both directions (NAOMI's). The layout bytes are
+    hand-packed in one `Uint32` (masks and `+= 0x100`; 8-bit bitfields
+    compile to byte accesses, measured), low to high courses 1, 0, 2, 3.
+    Shapes the match needs (measured): a `Uint32 next` and a `Uint32 *`
+    to the word in `queueCourseMacFiles` (the last course stored through the
+    global), a typed local in `showNameEntry`, an `if`/`else` under an
+    `if (!RouteGetLatch())` in `nameEntryLoading`, the pointer locals'
+    order in `initNameEntry` (wheel, timer, input, thresholds), and
+    `filterName(&entry->input_0xb8)` rather than the `input` local. The
+    flag `NAOMI_CHANGE_TITLE_RESOURCE_SETS` keeps its name (see Open).
+    Undo: rename.
 
 ## Decided (2026-11-28)
 
@@ -606,7 +631,7 @@ Each one says what was done and how to undo it.
     `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
     arrays (measured), and other units need their names. Ours end at 0x1c0.
-- **`title`: five functions do not match** (25 do);
+- **`title`: seven functions do not match** (32 do);
   the unit is still built from `naomi/asm/028ce4_title.src`.
   - `drawRows`: the stack slots of the row's y and `&rows_0x34` swap (y at
     sp+4 in NAOMI). No effect: declaration order, splitting the
@@ -624,6 +649,15 @@ Each one says what was done and how to undo it.
     for the sprite's address). No effect: a `while`, a `switch (i)`.
   - `wheelSettle`: two scratch picks (r3/r2, r3/r1); after `wheelIdle`, so
     possibly its miss.
+  - `nameEntryConfirm`, `nameEntryInput`: the scratch pair r2/r3 swaps in
+    one or two blocks each (the brake's `letters[count - 1] = -1`, and
+    `CabinetSetRankName`'s call in `nameEntryConfirm`), opposite ways in the
+    two. No effect or worse: the locals' order, no locals, nested `if`s,
+    pointer arithmetic for the index, the call's argument spelled four ways,
+    the function moved to the top of the file (26 -> 30).
+- **`NAOMI_CHANGE_TITLE_RESOURCE_SETS` is misnamed**: `GameInit`'s call
+  resets the courses' object layouts (Taken 71), not resource sets. Rename
+  (one sed)?
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
   write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
   counts the file as 0 files and still passes (as it does for a PHP fatal
@@ -642,6 +676,8 @@ Each one says what was done and how to undo it.
     same dummy arguments.
   - `requestCourseAssets` (`route`): `023be8`'s `CabinetGetOperatorSettings_8c0249be` returns
     `OperatorSettings` through @(0,R15).
+  - `initNameEntry_8c02a138` (`title`): three `CabinetGetAxisRange_8c0249e4`
+    calls.
 - **Left untested: `passenger`'s Ome BGM case** (`stopSceneTask`'s end and
   `skipStopTask`): NAOMI's Ome arm sets no track, so the call passes whatever
   r5 holds; nothing real to assert.
@@ -734,3 +770,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `jvs` (049d8c) in C, not built from it (four functions unmatched, see Open; Taken 68).
 - naomi/src: `cabinet` (023be8) in C, not built from it (see Open; Taken 69).
 - naomi/src: `title` (028ce4) started in C, file order up to 8C029D40 (Taken 70; misses under Open).
+- naomi/src: `title` up to 8C02A490: the name entry's modes and the course layouts (Taken 71; two misses under Open).

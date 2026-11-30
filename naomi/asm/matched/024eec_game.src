@@ -31,7 +31,7 @@
           .IMPORT     _SbExitSystem_8c014a24
           .IMPORT     _AttractClearBusCamera_8c0281ba
           .IMPORT     _AttractInstallGuide_8c028bd0
-          .IMPORT     _FUN_8c02a2ce
+          .IMPORT     _TitleResetCourseVariants_8c02a2ce
           .IMPORT     _FUN_8c02b8a4
           .IMPORT     _FileSelectResetOptionDefaults_8c0189d2
           .IMPORT     _HudInstall_8c02018c
@@ -1725,7 +1725,7 @@ LP_8c025a2c:
 LP_8c025a30:
           .DATA.L     _AttractClearBusCamera_8c0281ba
 LP_8c025a34:
-          .DATA.L     _FUN_8c02a2ce
+          .DATA.L     _TitleResetCourseVariants_8c02a2ce
 LP_8c025a38:
           .DATA.L     _FUN_8c048f4c
 LP_8c025a3c:

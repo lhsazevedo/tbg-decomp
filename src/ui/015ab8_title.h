@@ -131,9 +131,4 @@ void FUN_8c02baec(int arg);
 void FUN_8c02b8a4(void);
 #endif
 
-#if NAOMI_CHANGE_TITLE_RESOURCE_SETS
-/* Marks none of title's resource sets loaded. */
-void FUN_8c02a2ce(void);
-#endif
-
 #endif /* _TITLE_H_ */

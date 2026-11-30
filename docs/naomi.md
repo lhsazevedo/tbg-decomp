@@ -240,14 +240,21 @@ Built from `naomi/src`:
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
 - `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
-  In C so far (file order, up to 8C029D40): the rankings screen
+  In C so far (file order, up to 8C02A490): the rankings screen
   (`showRanking` installs `rankingTask`, whose four modes fade in, slide the
   10 rows in, show them for 300 frames and slide them out; a credit since the
-  start ends it, back to `TitleStart`), and most of the name entry: a wheel
-  of 31 letters the steering turns, the three-letter name with a blinking
-  slot, a seconds timer, the word filter and the finish
+  start ends it, back to `TitleStart`), and the name entry (`showNameEntry`
+  loads `name_entry.bin` and installs `nameEntryTask`, whose five modes wait
+  for the load, fade in, take letters, confirm and fade out; without a place
+  it goes straight to the rankings): a wheel of 31 letters the steering
+  turns, the accelerator or the start switch taking the middle letter (END
+  accepts the name) and the brake taking one back, the three-letter name
+  with a blinking slot, a 31-second timer, the word filter and the finish
   (`CabinetSetRankName`, then the rankings). Its sprites are
-  `QuadSpriteDraw`s from one sheet, `var_rankingSheet_8c1d912c`.
+  `QuadSpriteDraw`s from one sheet, `var_rankingSheet_8c1d912c`. Also
+  `queueCourseMacFiles`: each course rotates through three object layouts
+  (`cabinet` ROM files 0-11), one byte of `var_courseVariants_8c1d9138` per
+  course, which `GameInit`'s `TitleResetCourseVariants` resets.
 
 - `023be8_cabinet` (`Cabinet`): the cabinet. `CabinetInit` clears the
   settings, `CabinetStart` initialises `jvs` and `coin`, shows the I/O error
@@ -469,7 +476,7 @@ with its copy where NAOMI inserts new ones:
 | `GameInit` | `NAOMI_CHANGE_INIT_PRINT` | `njInitPrint(NULL, 0x80, 0)` and `njPrintSize(16)` (DC: only the debug-menu build inits njPrint) |
 | `GameInit` | `NAOMI_CHANGE_BOOT_ASSETS` | Queues 19/8/1/9 (DC 16/8/0/8); the door motion from `\COMMON` (DC `\SD_COMMON`); `warning_parts.dat`/`warning.dat`/`warning.pvm` into `var_8c1d8d8c` |
 | `GameInit` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | Requests the common menu resources once, at boot (`CourseMenuRequestCommonResources`) |
-| `GameInit` | `NAOMI_CHANGE_TITLE_RESOURCE_SETS` | Last, `title`'s `FUN_8c02a2ce` marks none of its resource sets loaded (`var_8c1d9138` 0, `var_8c1d913c` -1) |
+| `GameInit` | `NAOMI_CHANGE_TITLE_RESOURCE_SETS` | Last, `title`'s `TitleResetCourseVariants_8c02a2ce` starts every course over from its first object layout (`var_courseVariants_8c1d9138`: the layout bytes 0, the last course -1) |
 | `GameInit` | `NAOMI_CHANGE_BOOT_RANDOM_SEED` | `njRandomSeed` from `0475c4`'s `FUN_8c048f4c` (a word of the system's, unidentified) |
 | `GameInit` | `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` | Clears `var_8c173cac` and `var_8c173cb4` (a pointer: `title`'s checksum buffer) |
 | `adjustPoints`, the graders, `runPhaseTask`, the glyph rows (D) | `NAOMI_CHANGE_ARCADE_PENALTIES` | `grading`'s penalties are -10 to -30 (DC up to -200): collisions -20/-25/-30, off course -10/-20/-30, wrong way, signal violation and near miss -30, door and a repeated wrong lane -20, the rest -10; each banner row gains the number's glyphs |

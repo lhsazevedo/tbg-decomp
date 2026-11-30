@@ -194,7 +194,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_CabinetStart_8c024e4c');
         $this->shouldCall('_AttractClearBusCamera_8c0281ba');
-        $this->shouldCall('_FUN_8c02a2ce');
+        $this->shouldCall('_TitleResetCourseVariants_8c02a2ce');
         $this->shouldCall('_FUN_8c048f4c')->andReturn(0xcafe0001);
         $this->shouldCall('_srand')->with(0xcafe0001); // njRandomSeed
         $this->shouldWriteTo('_var_8c173cac', 0);

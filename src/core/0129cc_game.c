@@ -41,6 +41,7 @@
 #include "02239c_render_queue.h"
 #include "022464_render.h"
 #include "023be8_cabinet.h"
+#include "028ce4_title.h"
 #include "0475c4.h"
 #include "049b60_coin.h"
 #include "01594c_attract.h"
@@ -881,7 +882,7 @@ void GameInit_8c0134ec() {
     AttractClearBusCamera_8c0281ba();
 #endif
 #if NAOMI_CHANGE_TITLE_RESOURCE_SETS
-    FUN_8c02a2ce();
+    TitleResetCourseVariants_8c02a2ce();
 #endif
 #if NAOMI_CHANGE_BOOT_RANDOM_SEED
     njRandomSeed(FUN_8c048f4c());

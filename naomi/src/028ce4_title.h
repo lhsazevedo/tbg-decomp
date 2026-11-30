@@ -13,5 +13,7 @@
 
 /* cabinet's */
 void FUN_8c02b7ba(void);
+/* Every course starts over from its first object layout. */
+void TitleResetCourseVariants_8c02a2ce(void);
 
 #endif /* _028CE4_TITLE_H */

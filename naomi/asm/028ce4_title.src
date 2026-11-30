@@ -135,15 +135,15 @@
           .EXPORT     _drawWheel_8c029c02
           .EXPORT     _drawFrame_8c029c1a
           .EXPORT     _nameEntryFadeOut_8c029caa
-          .EXPORT     _FUN_8c029d40
-          .EXPORT     _FUN_8c029e5c
-          .EXPORT     _FUN_8c02a02a
-          .EXPORT     _FUN_8c02a070
-          .EXPORT     _FUN_8c02a0cc
-          .EXPORT     _FUN_8c02a138
-          .EXPORT     _FUN_8c02a260
-          .EXPORT     _FUN_8c02a2ce
-          .EXPORT     _FUN_8c02a2da
+          .EXPORT     _nameEntryConfirm_8c029d40
+          .EXPORT     _nameEntryInput_8c029e5c
+          .EXPORT     _nameEntryFadeIn_8c02a02a
+          .EXPORT     _nameEntryLoading_8c02a070
+          .EXPORT     _nameEntryTask_8c02a0cc
+          .EXPORT     _initNameEntry_8c02a138
+          .EXPORT     _showNameEntry_8c02a260
+          .EXPORT     _TitleResetCourseVariants_8c02a2ce
+          .EXPORT     _queueCourseMacFiles_8c02a2da
           .EXPORT     _FUN_8c02a490
           .EXPORT     _FUN_8c02a4a8
           .EXPORT     _FUN_8c02a4e6
@@ -287,8 +287,8 @@
           .EXPORT     _init_rankingModes_8c062044
           .EXPORT     _init_letterX_8c062054
           .EXPORT     _init_wheelModes_8c062078
-          .EXPORT     _init_8c06208c
-          .EXPORT     _init_8c0620a0
+          .EXPORT     _init_nameEntryModes_8c06208c
+          .EXPORT     _init_nameEntryTextures_8c0620a0
           .EXPORT     _init_8c0620a8
           .EXPORT     _init_8c0620b0
           .EXPORT     _init_8c0620bc
@@ -313,8 +313,7 @@
           .EXPORT     _var_8c1d9108
           .EXPORT     _var_8c1d9128
           .EXPORT     _var_rankingSheet_8c1d912c
-          .EXPORT     _var_8c1d9138
-          .EXPORT     _var_8c1d913c
+          .EXPORT     _var_courseVariants_8c1d9138
           .EXPORT     _var_8c1d9140
           .EXPORT     _var_8c1d9178
           .EXPORT     _var_8c1d9180
@@ -2544,7 +2543,7 @@ LP_8c029d38:
           .DATA.L     _njQuadTextureStart
 LP_8c029d3c:
           .DATA.L     _njQuadTextureEnd
-_FUN_8c029d40:
+_nameEntryConfirm_8c029d40:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -2693,7 +2692,7 @@ LP_8c029e54:
           .DATA.L     _CabinetGetSwitches_8c024c7e
 LP_8c029e58:
           .DATA.L     _CabinetSetRankName_8c0246c2
-_FUN_8c029e5c:
+_nameEntryInput_8c029e5c:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -2940,7 +2939,7 @@ LAB_8c02a016:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02a02a:
+_nameEntryFadeIn_8c02a02a:
           MOV.L       LP_8c02a100,R2
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -2977,7 +2976,7 @@ LAB_8c02a03c:
           MOV         #0,R0
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02a070:
+_nameEntryLoading_8c02a070:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_8c02a118,R3
@@ -3026,7 +3025,7 @@ LAB_8c02a0c4:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02a0cc:
+_nameEntryTask_8c02a0cc:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -3079,10 +3078,10 @@ LP_8c02a128:
 LP_8c02a12c:
           .DATA.L     _njSetBackColor
 LP_8c02a130:
-          .DATA.L     _init_8c06208c
+          .DATA.L     _init_nameEntryModes_8c06208c
 LP_8c02a134:
           .DATA.L     _TaskUninstall_8c014b66
-_FUN_8c02a138:
+_initNameEntry_8c02a138:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3235,7 +3234,7 @@ LP_8c02a258:
           .DATA.L     _memset
 LP_8c02a25c:
           .DATA.L     __divls
-_FUN_8c02a260:
+_showNameEntry_8c02a260:
           STS.L       PR,@-R15
           ADD         #-20,R15
           MOV.W       LP_8c02a36c,R3
@@ -3254,7 +3253,7 @@ _FUN_8c02a260:
           MOV.L       @(12,R15),R6
           MOV.L       @(20,R15),R7
           MOV.L       @(4,R15),R4
-          BSR         _FUN_8c02a138
+          BSR         _initNameEntry_8c02a138
           MOV.L       @(16,R15),R5
           MOV.L       LP_8c02a384,R2
           MOV.L       LP_8c02a380,R4
@@ -3291,14 +3290,14 @@ _FUN_8c02a260:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c02a2ce:
+_TitleResetCourseVariants_8c02a2ce:
           MOV.L       LP_8c02a3b0,R4
           MOV         #0,R3
           MOV         #-1,R2
           MOV.L       R3,@R4
           RTS
           MOV.L       R2,@(4,R4)
-_FUN_8c02a2da:
+_queueCourseMacFiles_8c02a2da:
           MOV.L       R14,@-R15
           MOV         R4,R0
           MOV.L       R13,@-R15
@@ -3386,7 +3385,7 @@ LP_8c02a370:
 LP_8c02a372:
           .DATA.W     H'FF00
 LP_8c02a374:
-          .DATA.L     _FUN_8c02a0cc
+          .DATA.L     _nameEntryTask_8c02a0cc
 LP_8c02a378:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02a37c:
@@ -3402,7 +3401,7 @@ LP_8c02a38c:
 LP_8c02a390:
           .DATA.L     _const_8c05207c
 LP_8c02a394:
-          .DATA.L     _init_8c0620a0
+          .DATA.L     _init_nameEntryTextures_8c0620a0
 LP_8c02a398:
           .DATA.L     _var_rankingSheet_8c1d912c
 LP_8c02a39c:
@@ -3416,7 +3415,7 @@ LP_8c02a3a8:
 LP_8c02a3ac:
           .DATA.L     _AsqProcessQueues_8c011fe0
 LP_8c02a3b0:
-          .DATA.L     _var_8c1d9138
+          .DATA.L     _var_courseVariants_8c1d9138
 LP_8c02a3b4:
           .DATA.L     _var_currentCourse_8c1bb868
 LP_8c02a3b8:
@@ -3649,7 +3648,7 @@ LP_8c02a55c:
 LP_8c02a560:
           .DATA.L     _CourseMenuFreeResourceGroup_8c0185c4
 LP_8c02a564:
-          .DATA.L     _var_8c1d913c
+          .DATA.L     _var_courseVariants_8c1d9138+H'4
 LP_8c02a568:
           .DATA.L     _const_8c05208c
 LP_8c02a56c:
@@ -3931,7 +3930,7 @@ LP_8c02a76c:
           .DATA.W     H'0080
           .DATA.W     H'0000
 LP_8c02a770:
-          .DATA.L     _var_8c1d913c
+          .DATA.L     _var_courseVariants_8c1d9138+H'4
 LP_8c02a774:
           .DATA.L     _const_8c0520b4
 LP_8c02a778:
@@ -4136,7 +4135,7 @@ LAB_8c02a8d0:
           RTS
           MOV.L       @R15+,R14
 LP_8c02a900:
-          .DATA.L     _var_8c1d913c
+          .DATA.L     _var_courseVariants_8c1d9138+H'4
 LP_8c02a904:
           .DATA.L     _const_8c0520cc
 LP_8c02a908:
@@ -4296,7 +4295,7 @@ LP_8c02aa2c:
 LP_8c02aa30:
           .DATA.L     _init_8c0620a8
 LP_8c02aa34:
-          .DATA.L     _var_8c1d913c
+          .DATA.L     _var_courseVariants_8c1d9138+H'4
 LP_8c02aa38:
           .DATA.L     _const_8c0520f4
 LP_8c02aa3c:
@@ -4595,7 +4594,7 @@ LP_8c02ac64:
 LP_8c02ac68:
           .DATA.L     H'47000000
 LP_8c02ac6c:
-          .DATA.L     _var_8c1d9138
+          .DATA.L     _var_courseVariants_8c1d9138
 LP_8c02ac70:
           .DATA.L     _var_8c173ca8
 LP_8c02ac74:
@@ -4679,7 +4678,7 @@ LAB_8c02acee:
 LAB_8c02ad02:
           MOV         #0,R4
 LAB_8c02ad04:
-          BSR         _FUN_8c02a260
+          BSR         _showNameEntry_8c02a260
           NOP
 LAB_8c02ad08:
           ADD         #52,R15
@@ -6026,7 +6025,7 @@ LP_8c02b710:
 LP_8c02b714:
           .DATA.L     _CabinetClearMacFiles_8c0240c8
 LP_8c02b718:
-          .DATA.L     _FUN_8c02a2da
+          .DATA.L     _queueCourseMacFiles_8c02a2da
 LP_8c02b71c:
           .DATA.L     _TaskUninstall_8c014b66
 _FUN_8c02b720:
@@ -8874,13 +8873,13 @@ _init_wheelModes_8c062078:
           .DATA.L     _wheelSettle_8c029b72
           .DATA.L     _wheelIdle_8c029a56
           .DATA.L     H'00000000
-_init_8c06208c:
-          .DATA.L     _FUN_8c02a070
-          .DATA.L     _FUN_8c02a02a
-          .DATA.L     _FUN_8c029e5c
-          .DATA.L     _FUN_8c029d40
+_init_nameEntryModes_8c06208c:
+          .DATA.L     _nameEntryLoading_8c02a070
+          .DATA.L     _nameEntryFadeIn_8c02a02a
+          .DATA.L     _nameEntryInput_8c029e5c
+          .DATA.L     _nameEntryConfirm_8c029d40
           .DATA.L     _nameEntryFadeOut_8c029caa
-_init_8c0620a0:
+_init_nameEntryTextures_8c0620a0:
           .DATA.L     _const_8c0524ac
           .DATA.L     _const_8c0524bc
 _init_8c0620a8:
@@ -8987,10 +8986,8 @@ _var_8c1d9128:
           .RES.B      4
 _var_rankingSheet_8c1d912c:
           .RES.B      12
-_var_8c1d9138:
-          .RES.B      4
-_var_8c1d913c:
-          .RES.B      4
+_var_courseVariants_8c1d9138:
+          .RES.B      8
 _var_8c1d9140:
           .RES.B      56
 _var_8c1d9178:
