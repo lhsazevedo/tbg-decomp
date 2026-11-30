@@ -29,7 +29,7 @@ return new class extends TestCase {
         $this->shouldCall('_drawOverlayBackdrop_8c03681e')->with(0);
         $this->shouldCall('_drawOverlaySprite_8c03676c')->with(self::REF, 0, 0.0, 0.0);
         $this->shouldCall('_blinkLamp_8c03684c')->with($overlay + 0x1c, 4);
-        $this->shouldCall('_FUN_8c024c7e')->with(1, 4)->andReturn(0);
+        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 4)->andReturn(0);
     }
 
     public function test_doors_shut_before_moving(): void
@@ -38,11 +38,11 @@ return new class extends TestCase {
 
         $this->call('_phaseDoors_8c03688a')->with($overlay);
 
-        $this->shouldCall('_FUN_8c024560')->with(0, 1);
+        $this->shouldCall('_CabinetSetLamps_8c024560')->with(0, 1);
         $this->shouldCall('_drawOverlayBackdrop_8c03681e')->with(1);
         $this->shouldCall('_drawOverlaySprite_8c03676c')->with(self::REF, 1, 0.0, 0.0);
-        $this->shouldCall('_FUN_8c024c7e')->with(1, 4)->andReturn(1);
-        $this->shouldCall('_FUN_8c024560')->with(0, 1);
+        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 4)->andReturn(1);
+        $this->shouldCall('_CabinetSetLamps_8c024560')->with(0, 1);
     }
 
     public function test_moving_marks_the_bus_moved(): void
@@ -52,6 +52,6 @@ return new class extends TestCase {
         $this->call('_phaseDoors_8c03688a')->with($overlay);
 
         $this->shouldWriteLong($overlay + 0x04, 1);
-        $this->shouldCall('_FUN_8c024c7e')->with(1, 4)->andReturn(0);
+        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 4)->andReturn(0);
     }
 };

@@ -1,9 +1,9 @@
 ; 035dac_hud: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _InputPollDrive_8c012970
-          .IMPORT     _FUN_8c024560
-          .IMPORT     _FUN_8c0246ea
-          .IMPORT     _FUN_8c0249ac
-          .IMPORT     _FUN_8c024c7e
+          .IMPORT     _CabinetSetLamps_8c024560
+          .IMPORT     _CabinetSubtractTally_8c0246ea
+          .IMPORT     _CabinetGetLateDrain_8c0249ac
+          .IMPORT     _CabinetGetSwitches_8c024c7e
           .IMPORT     _GameEnterDrive_8c01306e
           .IMPORT     _RenderQueueDrawAlt_8c038ff0
           .IMPORT     _GradeDrawLateBlink_8c042c94
@@ -1630,7 +1630,7 @@ LP_8c0368e4:
 LP_8c0368e8:
           .DATA.L     H'41D80000
 LP_8c0368ec:
-          .DATA.L     _FUN_8c024560
+          .DATA.L     _CabinetSetLamps_8c024560
 LP_8c0368f0:
           .DATA.L     _var_busState_8c1bb9d0
 LAB_8c0368f4:
@@ -1773,9 +1773,9 @@ LP_8c0369ec:
 LP_8c0369f0:
           .DATA.L     _var_busState_8c1bb9d0+H'27C
 LP_8c0369f4:
-          .DATA.L     _FUN_8c024560
+          .DATA.L     _CabinetSetLamps_8c024560
 LP_8c0369f8:
-          .DATA.L     _FUN_8c024c7e
+          .DATA.L     _CabinetGetSwitches_8c024c7e
 LP_8c0369fc:
           .DATA.L     _var_driveCueState_8c2264b8+H'C
 LP_8c036a00:
@@ -1916,7 +1916,7 @@ LP_8c036af4:
 LP_8c036af8:
           .DATA.L     _var_busState_8c1bb9d0+H'25C
 LP_8c036afc:
-          .DATA.L     _FUN_8c024560
+          .DATA.L     _CabinetSetLamps_8c024560
 LP_8c036b00:
           .DATA.L     _var_phase_8c242e2c
 LP_8c036b04:
@@ -2040,13 +2040,13 @@ LAB_8c036bc8:
 LP_8c036be2:
           .DATA.W     H'0096
 LP_8c036be4:
-          .DATA.L     _FUN_8c0249ac
+          .DATA.L     _CabinetGetLateDrain_8c0249ac
 LP_8c036be8:
           .DATA.L     _GradeDrawLateBlink_8c042c94
 LP_8c036bec:
           .DATA.L     __modls
 LP_8c036bf0:
-          .DATA.L     _FUN_8c0246ea
+          .DATA.L     _CabinetSubtractTally_8c0246ea
 LP_8c036bf4:
           .DATA.L     _SpriteDraw_8c014f54
 LP_8c036bf8:

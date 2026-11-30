@@ -117,7 +117,7 @@ NAOMI_UNITS = [
     "core/010fe8_heap",
     "core/011120_asset_queues",
     "core/012324_input",
-    "naomi/023be8",
+    "naomi/023be8_cabinet",
     "core/0129cc_game",
     "core/013ae8_route",
     "core/0149b0_sbinit",

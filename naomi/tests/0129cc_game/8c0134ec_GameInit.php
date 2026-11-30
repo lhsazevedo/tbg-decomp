@@ -26,7 +26,7 @@ return new class extends TestCase {
 
         $this->call('_GameInit_8c0134ec');
 
-        $this->shouldCall('_FUN_8c024e8e');
+        $this->shouldCall('_CabinetInit_8c024e8e');
         $this->shouldCall('_njSetTextureMemorySize')->with(0x2c0000);
         $this->shouldCall('_syCblCheckCable')->andReturn(0); // SYE_CBL_CABLE_VGA
         $this->shouldCall('_SbInitSystem_8c0149b0')->with(0x31, 0, 2); // NJD_RESOLUTION_VGA, RGB565
@@ -43,7 +43,7 @@ return new class extends TestCase {
 
         $this->call('_GameInit_8c0134ec');
 
-        $this->shouldCall('_FUN_8c024e8e');
+        $this->shouldCall('_CabinetInit_8c024e8e');
         $this->shouldCall('_njSetTextureMemorySize')->with(0x2c0000);
         $this->shouldCall('_syCblCheckCable')->andReturn(3);
         $this->shouldCall('_SbInitSystem_8c0149b0')->with(0x38, 0, 2); // NJD_RESOLUTION_640x480_NTSCNI, RGB565
@@ -85,7 +85,7 @@ return new class extends TestCase {
     {
         $info = 0xffffbc;
 
-        $this->shouldCall('_FUN_8c0243a2');
+        $this->shouldCall('_CabinetVibReset_8c0243a2');
         $this->shouldCall('_BupInit_8c014b8c');
         $this->shouldCall('_njInitPrint')->with(0, 0x80, 0);
         $this->shouldCall('_njPrintSize')->with(16);
@@ -192,7 +192,7 @@ return new class extends TestCase {
         $this->shouldWriteTo('_var_gdErr_8c18ad14', 0);
         $this->shouldCall('_gdFsEntryErrFuncAll')->with($this->addressOf('_usrGdErrFunc_8c0134d6'), 0);
 
-        $this->shouldCall('_FUN_8c024e4c');
+        $this->shouldCall('_CabinetStart_8c024e4c');
         $this->shouldCall('_AttractClearBusCamera_8c0281ba');
         $this->shouldCall('_FUN_8c02a2ce');
         $this->shouldCall('_FUN_8c048f4c')->andReturn(0xcafe0001);

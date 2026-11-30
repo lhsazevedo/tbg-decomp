@@ -25,7 +25,7 @@ return new class extends TestCase {
         $this->setSize('_var_vibport_8c1ba354', 4);
         $this->setSize('_var_fadeRequest_8c226564', 4);
         $this->setSize('_var_relineMode_8c1d8d1c', 4);
-        $this->setSize('_FUN_8c0242f4', 4);
+        $this->setSize('_CabinetVibStart_8c0242f4', 4);
 
         return $base;
     }
@@ -212,7 +212,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_laneB_8c228678'), 1);
         $this->shouldWriteLong($this->addressOf('_var_laneC_8c22867c'), 0);
         $this->shouldCall('_handleBump_8c02b6d4');
-        $this->shouldCall('_FUN_8c0242f4')->with(5);
+        $this->shouldCall('_CabinetVibStart_8c0242f4')->with(5);
         $this->shouldCall('_gradeOffCourseSevere_8c02b864');
         $this->shouldWriteLong($this->addressOf('_var_cooldownCollision_8c228690'), 4);
         $this->shouldCall('_gradeFrame_8c02bcd8');

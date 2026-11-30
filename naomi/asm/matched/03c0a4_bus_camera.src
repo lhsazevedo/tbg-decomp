@@ -1,6 +1,6 @@
 ; 03c0a4_bus_camera: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _BusDrawUpdateModels_8c027958
-          .IMPORT     _FUN_8c024c7e
+          .IMPORT     _CabinetGetSwitches_8c024c7e
           .IMPORT     _RenderQueueDraw_8c0223ea
           .IMPORT     __divls
           .IMPORT     _acosf
@@ -1150,7 +1150,7 @@ LP_8c03c84c:
 LP_8c03c84e:
           .DATA.W     H'00C8
 LP_8c03c850:
-          .DATA.L     _FUN_8c024c7e
+          .DATA.L     _CabinetGetSwitches_8c024c7e
 LP_8c03c854:
           .DATA.L     _var_busState_8c1bb9d0+H'2B4
 LP_8c03c858:

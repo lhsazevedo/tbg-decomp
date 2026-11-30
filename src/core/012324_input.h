@@ -4,7 +4,7 @@
 
 #include "0129cc_game.h"
 #include "version.h"
-#include "023be8.h"
+#include "023be8_cabinet.h"
 
 /* The two PDS_PERIPHERAL.support values the game accepts, masked with
  * BT_CONTROLLER: the standard pad and the racing controller. */
@@ -26,7 +26,7 @@ int InputCheckColdBoot_8c012984(void);
 #if NAOMI_CHANGE_MOTOR_STATUS
 /* NAOMI's own: game's motor state machine runs them. */
 void FUN_8c023b74(void);
-void FUN_8c023b84(MotorLink *link);
+void FUN_8c023b84(MotorLink *link, Uint8 status);
 #endif
 
 #endif // _INPUT_H

@@ -40,7 +40,7 @@
 #include "01e27c_practice_menu.h"
 #include "02239c_render_queue.h"
 #include "022464_render.h"
-#include "023be8.h"
+#include "023be8_cabinet.h"
 #include "0475c4.h"
 #include "049b60_coin.h"
 #include "01594c_attract.h"
@@ -712,7 +712,7 @@ void GameInit_8c0134ec() {
 #endif
 
 #if NAOMI_CHANGE_ARCADE_IO
-    FUN_8c024e8e();
+    CabinetInit_8c024e8e();
 #endif
 
 #if NAOMI_CHANGE_GRAPHICS_MEMORY
@@ -753,7 +753,7 @@ void GameInit_8c0134ec() {
     }
 
 #if NAOMI_CHANGE_GAME_VIB_PLAYER
-    FUN_8c0243a2();
+    CabinetVibReset_8c0243a2();
 #else
     VibClear_8c010fbe();
 #endif
@@ -875,7 +875,7 @@ void GameInit_8c0134ec() {
     var_gdErr_8c18ad14 = 0;
     gdFsEntryErrFuncAll(&usrGdErrFunc_8c0134d6, (void *) 0);
 #if NAOMI_CHANGE_ARCADE_IO
-    FUN_8c024e4c();
+    CabinetStart_8c024e4c();
 #endif
 #if NAOMI_CHANGE_ATTRACT_GUIDE
     AttractClearBusCamera_8c0281ba();
@@ -899,16 +899,16 @@ int GameMain_8c01392e(void) {
     char unused[0xe0];
 
     CoinUpdate_8c049bf0();
-    FUN_8c024dd4();
+    CabinetReadSwitches_8c024dd4();
 #endif
 #if NAOMI_CHANGE_COIN_CREDITS
     if (var_midiHandles_8c0fcd28[0] != NULL) {
-        FUN_8c024ba0();
+        CabinetUpdateCredits_8c024ba0();
     }
 #endif
 #if NAOMI_CHANGE_ARCADE_IO
-    FUN_8c023d52();
-    FUN_8c0245a0();
+    CabinetCheckLink_8c023d52();
+    CabinetSendOutputs_8c0245a0();
     CoinSave_8c049cec();
 #endif
 
@@ -916,8 +916,8 @@ int GameMain_8c01392e(void) {
         if (init_soundOk_8c03bd84 != 0) {
             TaskRunGroup_8c014b42(var_tasks_8c1ba3c8);
 #if NAOMI_CHANGE_MOTOR_STATUS
-            if (FUN_8c0249b2() < 3) {
-                FUN_8c023d34();
+            if (CabinetGetMotorType_8c0249b2() < 3) {
+                CabinetMotorUpdate_8c023d34();
             }
 #endif
             return 0;
@@ -963,8 +963,8 @@ int GameMain_8c01392e(void) {
 
     TaskRunGroup_8c014b42(var_tasks_8c1ba3c8);
 #if NAOMI_CHANGE_MOTOR_STATUS
-    if (FUN_8c0249b2() < 3) {
-        FUN_8c023d34();
+    if (CabinetGetMotorType_8c0249b2() < 3) {
+        CabinetMotorUpdate_8c023d34();
     }
 #endif
     return 0;

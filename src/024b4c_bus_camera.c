@@ -10,9 +10,9 @@
 #include "02239c_render_queue.h"
 #include "022464_render.h"
 #include "024b4c_bus_camera.h"
-#include "0129cc_game.h" /* FUN_8c024c7e */
+#include "0129cc_game.h" /* CabinetGetSwitches_8c024c7e */
 #include "version.h"
-#include "023be8.h"
+#include "023be8_cabinet.h"
 
 /* ====================
  * Non-initialized Globals
@@ -351,7 +351,7 @@ void BusCameraUpdate_8c025078(void)
     }
 
 #if NAOMI_CHANGE_ARCADE_VIEW_BUTTON
-    if (FUN_8c024c7e(1, 0x10) && var_busState_8c1bb9d0.base.driveState_0x2b4 == 1 && !var_isAttractDemo_8c1bb8d4) {
+    if (CabinetGetSwitches_8c024c7e(1, 0x10) && var_busState_8c1bb9d0.base.driveState_0x2b4 == 1 && !var_isAttractDemo_8c1bb8d4) {
 #else
     if ((var_peripherals_8c1ba35c.press & PDD_DGT_TY) && var_busState_8c1bb9d0.base.driveState_0x2b4 == 1) {
 #endif

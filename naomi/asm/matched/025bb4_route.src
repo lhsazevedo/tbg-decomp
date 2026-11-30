@@ -14,14 +14,14 @@
           .IMPORT     _AsqRequestModels_8c012030
           .IMPORT     _AsqFreeModels_8c0120fe
           .IMPORT     _InputPollDrive_8c012970
-          .IMPORT     _FUN_8c024012
-          .IMPORT     _FUN_8c024294
-          .IMPORT     _FUN_8c0243a2
-          .IMPORT     _FUN_8c024514
-          .IMPORT     _FUN_8c024976
-          .IMPORT     _FUN_8c0249b8
-          .IMPORT     _FUN_8c0249be
-          .IMPORT     _FUN_8c024c7e
+          .IMPORT     _CabinetLoadMacFiles_8c024012
+          .IMPORT     _CabinetApplyVolume_8c024294
+          .IMPORT     _CabinetVibReset_8c0243a2
+          .IMPORT     _CabinetInstallMotorSetup_8c024514
+          .IMPORT     _CabinetStartPlay_8c024976
+          .IMPORT     _CabinetGetSegmentRefund_8c0249b8
+          .IMPORT     _CabinetGetOperatorSettings_8c0249be
+          .IMPORT     _CabinetGetSwitches_8c024c7e
           .IMPORT     _GameEnterDrive_8c01306e
           .IMPORT     _QuadSpriteDraw_8c027660
           .IMPORT     _AttractRequestAssets_8c02817c
@@ -1632,7 +1632,7 @@ LP_8c0262d4:
 LP_8c0262d8:
           .DATA.L     _var_sceneParams_8c18ad24
 LP_8c0262dc:
-          .DATA.L     _FUN_8c0249be
+          .DATA.L     _CabinetGetOperatorSettings_8c0249be
 LP_8c0262e0:
           .DATA.L     _const_8c04f064
 LP_8c0262e4:
@@ -1995,9 +1995,9 @@ LP_8c026588:
 LP_8c02658c:
           .DATA.L     _AsqProcessQueues_8c011fe0
 LP_8c026590:
-          .DATA.L     _FUN_8c0243a2
+          .DATA.L     _CabinetVibReset_8c0243a2
 LP_8c026594:
-          .DATA.L     _FUN_8c024012
+          .DATA.L     _CabinetLoadMacFiles_8c024012
 LP_8c026598:
           .DATA.L     _TileStreamInit_8c02175a
 LP_8c02659c:
@@ -2148,9 +2148,9 @@ LP_8c0266a8:
 LP_8c0266ac:
           .DATA.L     _CourseMenuFreeResourceGroup_8c0185c4
 LP_8c0266b0:
-          .DATA.L     _FUN_8c024976
+          .DATA.L     _CabinetStartPlay_8c024976
 LP_8c0266b4:
-          .DATA.L     _FUN_8c024514
+          .DATA.L     _CabinetInstallMotorSetup_8c024514
 LP_8c0266b8:
           .DATA.L     _GameEnterDrive_8c01306e
 LP_8c0266bc:
@@ -2281,7 +2281,7 @@ LP_8c0267a0:
 LP_8c0267a4:
           .DATA.L     _AsqProcessQueues_8c011fe0
 LP_8c0267a8:
-          .DATA.L     _FUN_8c0243a2
+          .DATA.L     _CabinetVibReset_8c0243a2
 LP_8c0267ac:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c0267b0:
@@ -2414,7 +2414,7 @@ LP_8c02689c:
 LP_8c0268a0:
           .DATA.L     _var_runState_8c2285c4
 LP_8c0268a4:
-          .DATA.L     _FUN_8c0249b8
+          .DATA.L     _CabinetGetSegmentRefund_8c0249b8
 LP_8c0268a8:
           .DATA.L     _var_loadScreenActive_8c157a6c
 LP_8c0268ac:
@@ -3146,11 +3146,11 @@ LP_8c026df8:
 LP_8c026dfc:
           .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c026e00:
-          .DATA.L     _FUN_8c024c7e
+          .DATA.L     _CabinetGetSwitches_8c024c7e
 LP_8c026e04:
           .DATA.L     _var_8c1d90a4
 LP_8c026e08:
-          .DATA.L     _FUN_8c024294
+          .DATA.L     _CabinetApplyVolume_8c024294
 LP_8c026e0c:
           .DATA.L     _var_midiHandles_8c0fcd28+H'4
 LP_8c026e10:

@@ -8,8 +8,8 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
  * _driveCueTask_8c020214(Task*, void*): ambient driving-cue task, see
  * 020214_drive_cue.h.
  *
- * NAOMI: vibration goes through game's pattern player (FUN_8c0242f4 starts
- * pattern 0 after the moving chime, FUN_8c024332 steps it every frame;
+ * NAOMI: vibration goes through game's pattern player (CabinetVibStart_8c0242f4 starts
+ * pattern 0 after the moving chime, CabinetVibStep_8c024332 steps it every frame;
  * NAOMI_CHANGE_GAME_VIB_PLAYER), and the stop-name ADX is 30/8/17 +
  * segment with no practice-lesson offset (NAOMI_CHANGE_STOP_NAME_ADX).
  */
@@ -20,8 +20,8 @@ return new class extends TestCase {
         $this->setSize('_sdMidiPlay', 4);
         $this->setSize('_AsqGetRandomInRangeB_8c0121be', 4);
         $this->setSize('_AsqGetRandomB_8c0121a8', 4);
-        $this->setSize('_FUN_8c0242f4', 4);
-        $this->setSize('_FUN_8c024332', 4);
+        $this->setSize('_CabinetVibStart_8c0242f4', 4);
+        $this->setSize('_CabinetVibStep_8c024332', 4);
         $this->setSize('_SndPlayAdx_8c010cd6', 4);
         $this->setSize('_var_runState_8c2285c4', 0x9c);
         $this->setSize('_var_midiHandles_8c0fcd28', 0x20);
@@ -119,7 +119,7 @@ return new class extends TestCase {
 
         // var_cameraMode_8c227d9c stays 0 (< 2): segmentChimeLatch_0x14 gets reset to 0.
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_state0_idles_below_speed_threshold(): void
@@ -134,7 +134,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($this->struct() + 0x18, 0);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_state0_idles_while_countdown_still_positive(): void
@@ -152,7 +152,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($this->struct() + 0x18, 0);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_state0_countdown_expires_even_random(): void
@@ -170,13 +170,13 @@ return new class extends TestCase {
 
         $this->shouldCall('_AsqGetRandomB_8c0121a8')->andReturn(4); // even
         $this->shouldCall('_sdMidiPlay')->with(0, 1, 0x3c, 0);
-        $this->shouldCall('_FUN_8c0242f4')->with(0);
+        $this->shouldCall('_CabinetVibStart_8c0242f4')->with(0);
         $this->shouldWriteLong($this->struct() + 0x04, 60);
         $this->shouldWriteLong($this->struct() + 0x00, 1);
 
         $this->shouldWriteLong($this->struct() + 0x18, 0);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_state0_countdown_expires_odd_random(): void
@@ -194,13 +194,13 @@ return new class extends TestCase {
 
         $this->shouldCall('_AsqGetRandomB_8c0121a8')->andReturn(5); // odd
         $this->shouldCall('_sdMidiPlay')->with(0, 1, 0x3b, 0);
-        $this->shouldCall('_FUN_8c0242f4')->with(0);
+        $this->shouldCall('_CabinetVibStart_8c0242f4')->with(0);
         $this->shouldWriteLong($this->struct() + 0x04, 60);
         $this->shouldWriteLong($this->struct() + 0x00, 1);
 
         $this->shouldWriteLong($this->struct() + 0x18, 0);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     // ------------------------------------------------------------------
@@ -220,7 +220,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($this->struct() + 0x18, 0);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_state1_expires_and_resets(): void
@@ -242,7 +242,7 @@ return new class extends TestCase {
         // segmentChimeLatch_0x14 was just reset to 0 above by this very case, and stays
         // 0 (var_cameraMode_8c227d9c still 0 by default).
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     // ------------------------------------------------------------------
@@ -262,7 +262,7 @@ return new class extends TestCase {
         // nearFlag took on announceRequested_0x0c's value (0) here, and var_cameraMode_8c227d9c<2
         // resets it to 0 too either way.
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_switch2_state0_plays_shinjuku_jingle(): void
@@ -284,7 +284,7 @@ return new class extends TestCase {
         // resets it to 0 either way, so this doesn't distinguish the two,
         // but confirms the segmentChimeLatch_0x14 write still happens.
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_switch2_state0_plays_wangan_jingle(): void
@@ -302,7 +302,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->struct() + 0x08, 1);
         $this->shouldWriteLong($this->struct() + 0x10, 0);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_switch2_state0_skips_inner_in_practice_mode(): void
@@ -321,7 +321,7 @@ return new class extends TestCase {
         // stays announceRequested_0x0c's value (1), so var_cameraMode_8c227d9c<2 still forces the
         // final flag to 0 for this test.
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     // ------------------------------------------------------------------
@@ -346,7 +346,7 @@ return new class extends TestCase {
         $this->shouldCall('_SndPlayAdx_8c010cd6')->with(1, 5 + 8); // ROUTE_SHINJUKU
         $this->shouldWriteLong($this->struct() + 0x08, 3);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_switch2_state1_waits_for_timer(): void
@@ -361,7 +361,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->struct() + 0x18, 0);
         $this->shouldWriteLong($this->struct() + 0x10, 11);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_switch2_state1_fires_wangan_and_reaches_stop(): void
@@ -383,7 +383,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->struct() + 0x08, 2);
         $this->shouldWriteLong($this->struct() + 0x10, 30);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_switch2_state1_reaches_stop_with_mirror_active(): void
@@ -406,7 +406,7 @@ return new class extends TestCase {
         $this->shouldCall('_AsqGetRandomInRangeB_8c0121be')->with(60)->andReturn(9);
         $this->shouldWriteLong($this->struct() + 0x10, 9 + 120);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_switch2_state1_fires_shinjuku_and_continues(): void
@@ -426,7 +426,7 @@ return new class extends TestCase {
         $this->shouldCall('_SndPlayAdx_8c010cd6')->with(1, 5 + 8);
         $this->shouldWriteLong($this->struct() + 0x08, 3);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_switch2_state1_ome_practice_special_course_9(): void
@@ -448,7 +448,7 @@ return new class extends TestCase {
         $this->shouldCall('_SndPlayAdx_8c010cd6')->with(1, 5 + 17); // no lesson offset
         $this->shouldWriteLong($this->struct() + 0x08, 3);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_switch2_state1_ome_practice_special_course_8(): void
@@ -470,7 +470,7 @@ return new class extends TestCase {
         $this->shouldCall('_SndPlayAdx_8c010cd6')->with(1, 5 + 17); // no lesson offset
         $this->shouldWriteLong($this->struct() + 0x08, 3);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     // ------------------------------------------------------------------
@@ -489,7 +489,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->struct() + 0x18, 0);
         $this->shouldWriteLong($this->struct() + 0x10, 4);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_switch2_state2_expires_and_advances(): void
@@ -506,7 +506,7 @@ return new class extends TestCase {
         $this->shouldCall('_sdMidiPlay')->with(0, 1, 0x1a, 0);
         $this->shouldWriteLong($this->struct() + 0x08, 3);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     // ------------------------------------------------------------------
@@ -527,7 +527,7 @@ return new class extends TestCase {
         // stopAnnounceState_0x08 stays 3 (no write). Marker chime gate forced to 0
         // (var_cameraMode_8c227d9c < 2).
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_switch2_state3_restarts_when_unlatched(): void
@@ -542,7 +542,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->struct() + 0x18, 0);
         $this->shouldWriteLong($this->struct() + 0x08, 0);
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     // ------------------------------------------------------------------
@@ -565,7 +565,7 @@ return new class extends TestCase {
         $this->shouldCall('_AsqGetRandomB_8c0121a8')->andReturn(4); // even
         $this->shouldCall('_sdMidiPlay')->with(0, 1, 0x12, 0);
         $this->shouldWriteLong($this->struct() + 0x14, 1);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_marker_chime_stays_latched(): void
@@ -582,7 +582,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->struct() + 0x18, 0);
         // No sdMidiPlay -- segmentChimeLatch_0x14 already 1 and nearFlag matched, so
         // it's left alone (no re-write either way).
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_marker_chime_fires_on_wangan_match(): void
@@ -601,7 +601,7 @@ return new class extends TestCase {
         $this->shouldCall('_AsqGetRandomB_8c0121a8')->andReturn(5); // odd
         $this->shouldCall('_sdMidiPlay')->with(0, 1, 0x11, 0);
         $this->shouldWriteLong($this->struct() + 0x14, 1);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     public function test_marker_chime_resets_latch_when_not_near(): void
@@ -618,7 +618,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->struct() + 0x18, 0);
         // Not near any listed segment: latch resets to 0, no chime.
         $this->shouldWriteLong($this->struct() + 0x14, 0);
-        $this->shouldCall('_FUN_8c024332');
+        $this->shouldCall('_CabinetVibStep_8c024332');
     }
 
     /** PHP double -> SH4 float32 round-trip. */

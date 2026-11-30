@@ -1,8 +1,8 @@
 ; 036dc0_drive_cue: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _AsqGetRandomInRangeB_8c0121be
           .IMPORT     _AsqGetRandomB_8c0121a8
-          .IMPORT     _FUN_8c0242f4
-          .IMPORT     _FUN_8c024332
+          .IMPORT     _CabinetVibStart_8c0242f4
+          .IMPORT     _CabinetVibStep_8c024332
           .IMPORT     _SndPlayAdx_8c010cd6
           .IMPORT     _TaskInstall_8c014ae8
           .IMPORT     _TaskUninstall_8c014b66
@@ -186,7 +186,7 @@ LP_8c036ed8:
 LP_8c036edc:
           .DATA.L     _AsqGetRandomB_8c0121a8
 LP_8c036ee0:
-          .DATA.L     _FUN_8c0242f4
+          .DATA.L     _CabinetVibStart_8c0242f4
 LP_8c036ee4:
           .DATA.L     _var_playMode_8c1bb8d0
 LAB_8c036ee8:
@@ -414,7 +414,7 @@ LP_8c03706c:
 LP_8c037070:
           .DATA.L     _AsqGetRandomB_8c0121a8
 LP_8c037074:
-          .DATA.L     _FUN_8c024332
+          .DATA.L     _CabinetVibStep_8c024332
 _DriveCueInit_8c020528:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15

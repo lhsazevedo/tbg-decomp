@@ -15,10 +15,9 @@
           .IMPORT     _strcpy
           .IMPORT     _var_pushedTask_8c157a74
           .IMPORT     _var_resetRequested_8c157a78
-          .IMPORT     _var_8c173d4e
-          .IMPORT     _var_8c173d56
-          .IMPORT     _var_8c174162
-          .IMPORT     _var_8c1742d8
+          .IMPORT     _var_switches_8c173d4e
+          .IMPORT     _var_outputs_8c174160
+          .IMPORT     _var_motorLink_8c1742d8
           .IMPORT     _var_vibport_8c1ba354
           .IMPORT     _var_peripheral_8c1ba358
           .IMPORT     _var_tasks_8c1ba3c8
@@ -931,7 +930,7 @@ LP_8c023aa0:
 LP_8c023aa4:
           .DATA.L     _strcpy
 LP_8c023aa8:
-          .DATA.L     _var_8c1742d8+H'8
+          .DATA.L     _var_motorLink_8c1742d8+H'8
 LP_8c023aac:
           .DATA.L     _const_8c04ed1c
 LP_8c023ab0:
@@ -1089,19 +1088,19 @@ LP_8c023bbc:
           .DATA.W     H'00EA
           .DATA.W     H'0000
 LP_8c023bc0:
-          .DATA.L     _var_8c174162
+          .DATA.L     _var_outputs_8c174160+H'2 ; pending_0x02
 LP_8c023bc4:
-          .DATA.L     _var_8c1742d8
+          .DATA.L     _var_motorLink_8c1742d8
 LP_8c023bc8:
-          .DATA.L     _var_8c173d4e
+          .DATA.L     _var_switches_8c173d4e
 LP_8c023bcc:
           .DATA.L     H'00008000
 LP_8c023bd0:
-          .DATA.L     _var_8c173d56
+          .DATA.L     _var_switches_8c173d4e+H'8 ; [1]
 LP_8c023bd4:
           .DATA.L     _init_8c0585bc
 LP_8c023bd8:
-          .DATA.L     _var_8c1742d8+H'4
+          .DATA.L     _var_motorLink_8c1742d8+H'4
 LP_8c023bdc:
           .DATA.L     _const_8c04ed34
 LP_8c023be0:

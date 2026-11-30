@@ -16,15 +16,15 @@
           .IMPORT     _AsqSetSeedB_8c0121a2
           .IMPORT     _AsqApplyButtonConfig_8c0121e8
           .IMPORT     _InputInstall_8c0128cc
-          .IMPORT     _FUN_8c023d34
-          .IMPORT     _FUN_8c023d52
-          .IMPORT     _FUN_8c0243a2
-          .IMPORT     _FUN_8c0245a0
-          .IMPORT     _FUN_8c0249b2
-          .IMPORT     _FUN_8c024ba0
-          .IMPORT     _FUN_8c024dd4
-          .IMPORT     _FUN_8c024e4c
-          .IMPORT     _FUN_8c024e8e
+          .IMPORT     _CabinetMotorUpdate_8c023d34
+          .IMPORT     _CabinetCheckLink_8c023d52
+          .IMPORT     _CabinetVibReset_8c0243a2
+          .IMPORT     _CabinetSendOutputs_8c0245a0
+          .IMPORT     _CabinetGetMotorType_8c0249b2
+          .IMPORT     _CabinetUpdateCredits_8c024ba0
+          .IMPORT     _CabinetReadSwitches_8c024dd4
+          .IMPORT     _CabinetStart_8c024e4c
+          .IMPORT     _CabinetInit_8c024e8e
           .IMPORT     _RouteClearModelSlots_8c013bbc
           .IMPORT     _RouteInstallLoad_8c0144fc
           .IMPORT     _RouteRequestLoadingScreen_8c026b54
@@ -1088,7 +1088,7 @@ LP_8c02554c:
 LP_8c025550:
           .DATA.L     _var_gdErr_8c18ad14
 LP_8c025554:
-          .DATA.L     _FUN_8c024e8e
+          .DATA.L     _CabinetInit_8c024e8e
 LP_8c025558:
           .DATA.L     H'002C0000
 LP_8c02555c:
@@ -1358,7 +1358,7 @@ LP_8c025752:
 LP_8c025754:
           .DATA.L     _SndSetSoundMode_8c0108c0
 LP_8c025758:
-          .DATA.L     _FUN_8c0243a2
+          .DATA.L     _CabinetVibReset_8c0243a2
 LP_8c02575c:
           .DATA.L     _BupInit_8c014b8c
 LP_8c025760:
@@ -1721,7 +1721,7 @@ LP_8c025a24:
 LP_8c025a28:
           .DATA.L     _gdFsEntryErrFuncAll
 LP_8c025a2c:
-          .DATA.L     _FUN_8c024e4c
+          .DATA.L     _CabinetStart_8c024e4c
 LP_8c025a30:
           .DATA.L     _AttractClearBusCamera_8c0281ba
 LP_8c025a34:
@@ -1849,15 +1849,15 @@ LP_8c025b10:
 LP_8c025b14:
           .DATA.L     _CoinUpdate_8c049bf0
 LP_8c025b18:
-          .DATA.L     _FUN_8c024dd4
+          .DATA.L     _CabinetReadSwitches_8c024dd4
 LP_8c025b1c:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c025b20:
-          .DATA.L     _FUN_8c024ba0
+          .DATA.L     _CabinetUpdateCredits_8c024ba0
 LP_8c025b24:
-          .DATA.L     _FUN_8c023d52
+          .DATA.L     _CabinetCheckLink_8c023d52
 LP_8c025b28:
-          .DATA.L     _FUN_8c0245a0
+          .DATA.L     _CabinetSendOutputs_8c0245a0
 LP_8c025b2c:
           .DATA.L     _CoinSave_8c049cec
 LP_8c025b30:
@@ -1922,9 +1922,9 @@ LP_8c025b98:
 LP_8c025b9c:
           .DATA.L     _TaskRunGroup_8c014b42
 LP_8c025ba0:
-          .DATA.L     _FUN_8c0249b2
+          .DATA.L     _CabinetGetMotorType_8c0249b2
 LP_8c025ba4:
-          .DATA.L     _FUN_8c023d34
+          .DATA.L     _CabinetMotorUpdate_8c023d34
 LP_8c025ba8:
           .DATA.L     _njExitTexture
 LP_8c025bac:

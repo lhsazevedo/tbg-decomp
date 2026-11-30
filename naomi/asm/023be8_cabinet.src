@@ -1,4 +1,4 @@
-; 023be8: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 023be8_cabinet: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c023b74
           .IMPORT     _FUN_8c023b84
           .IMPORT     _SbExitSystem_8c014a24
@@ -56,63 +56,63 @@
           .IMPORT     _var_queuedLen_8c261100
           .IMPORT     _var_queued_8c26117c
           .IMPORT     _var_midiHandles_8c0fcd28
-          .EXPORT     _FUN_8c023be8
-          .EXPORT     _FUN_8c023c26
-          .EXPORT     _FUN_8c023c5e
-          .EXPORT     _FUN_8c023c88
-          .EXPORT     _FUN_8c023ca0
-          .EXPORT     _FUN_8c023d34
-          .EXPORT     _FUN_8c023d42
-          .EXPORT     _FUN_8c023d52
-          .EXPORT     _FUN_8c023d9c
-          .EXPORT     _FUN_8c023f1a
-          .EXPORT     _FUN_8c023f7e
-          .EXPORT     _FUN_8c023fd4
-          .EXPORT     _FUN_8c024012
-          .EXPORT     _FUN_8c0240a0
-          .EXPORT     _FUN_8c0240c8
-          .EXPORT     _FUN_8c024110
-          .EXPORT     _FUN_8c02416c
-          .EXPORT     _FUN_8c024258
-          .EXPORT     _FUN_8c02426a
-          .EXPORT     _FUN_8c024294
-          .EXPORT     _FUN_8c0242f4
-          .EXPORT     _FUN_8c024332
-          .EXPORT     _FUN_8c0243a2
-          .EXPORT     _FUN_8c0243e0
-          .EXPORT     _FUN_8c0244f4
-          .EXPORT     _FUN_8c024514
-          .EXPORT     _FUN_8c024554
-          .EXPORT     _FUN_8c024560
-          .EXPORT     _FUN_8c0245a0
-          .EXPORT     _FUN_8c0246b0
-          .EXPORT     _FUN_8c0246c2
-          .EXPORT     _FUN_8c0246ea
-          .EXPORT     _FUN_8c0246f4
-          .EXPORT     _FUN_8c024714
-          .EXPORT     _FUN_8c024758
-          .EXPORT     _FUN_8c02476e
-          .EXPORT     _FUN_8c0248d8
-          .EXPORT     _FUN_8c024976
-          .EXPORT     _FUN_8c024996
-          .EXPORT     _FUN_8c0249a0
-          .EXPORT     _FUN_8c0249ac
-          .EXPORT     _FUN_8c0249b2
-          .EXPORT     _FUN_8c0249b8
-          .EXPORT     _FUN_8c0249be
-          .EXPORT     _FUN_8c0249d0
-          .EXPORT     _FUN_8c0249e4
-          .EXPORT     _FUN_8c024a68
-          .EXPORT     _FUN_8c024aee
-          .EXPORT     _FUN_8c024b44
-          .EXPORT     _FUN_8c024ba0
-          .EXPORT     _FUN_8c024c14
-          .EXPORT     _FUN_8c024c26
-          .EXPORT     _FUN_8c024c7e
-          .EXPORT     _FUN_8c024ce6
-          .EXPORT     _FUN_8c024dd4
-          .EXPORT     _FUN_8c024e4c
-          .EXPORT     _FUN_8c024e8e
+          .EXPORT     _motorPhaseStart_8c023be8
+          .EXPORT     _motorPhaseSync_8c023c26
+          .EXPORT     _motorPhaseAwaitReset_8c023c5e
+          .EXPORT     _motorPhaseReset_8c023c88
+          .EXPORT     _motorHandshake_8c023ca0
+          .EXPORT     _CabinetMotorUpdate_8c023d34
+          .EXPORT     _motorLinkReset_8c023d42
+          .EXPORT     _CabinetCheckLink_8c023d52
+          .EXPORT     _showIoError_8c023d9c
+          .EXPORT     _checkBoard_8c023f1a
+          .EXPORT     _CabinetReleaseTexture_8c023f7e
+          .EXPORT     _CabinetLoadTexture_8c023fd4
+          .EXPORT     _CabinetLoadMacFiles_8c024012
+          .EXPORT     _CabinetQueueMacFile_8c0240a0
+          .EXPORT     _CabinetClearMacFiles_8c0240c8
+          .EXPORT     _idShowStep_8c024110
+          .EXPORT     _idCodeStep_8c02416c
+          .EXPORT     _idCheckTask_8c024258
+          .EXPORT     _CabinetInstallIdCheck_8c02426a
+          .EXPORT     _CabinetApplyVolume_8c024294
+          .EXPORT     _CabinetVibStart_8c0242f4
+          .EXPORT     _CabinetVibStep_8c024332
+          .EXPORT     _CabinetVibReset_8c0243a2
+          .EXPORT     _motorSetupStep_8c0243e0
+          .EXPORT     _motorSetupTask_8c0244f4
+          .EXPORT     _CabinetInstallMotorSetup_8c024514
+          .EXPORT     _CabinetMotorSend_8c024554
+          .EXPORT     _CabinetSetLamps_8c024560
+          .EXPORT     _CabinetSendOutputs_8c0245a0
+          .EXPORT     _resetOutputs_8c0246b0
+          .EXPORT     _CabinetSetRankName_8c0246c2
+          .EXPORT     _CabinetSubtractTally_8c0246ea
+          .EXPORT     _compareStage_8c0246f4
+          .EXPORT     _compareScore_8c024714
+          .EXPORT     _compareTime_8c024758
+          .EXPORT     _CabinetRankInsert_8c02476e
+          .EXPORT     _CabinetRecordPlay_8c0248d8
+          .EXPORT     _CabinetStartPlay_8c024976
+          .EXPORT     _CabinetFUN_8c024996
+          .EXPORT     _CabinetFUN_8c0249a0
+          .EXPORT     _CabinetGetLateDrain_8c0249ac
+          .EXPORT     _CabinetGetMotorType_8c0249b2
+          .EXPORT     _CabinetGetSegmentRefund_8c0249b8
+          .EXPORT     _CabinetGetOperatorSettings_8c0249be
+          .EXPORT     _CabinetGetRanking_8c0249d0
+          .EXPORT     _CabinetGetAxisRange_8c0249e4
+          .EXPORT     _defaultSettings_8c024a68
+          .EXPORT     _loadSettings_8c024aee
+          .EXPORT     _coinInserted_8c024b44
+          .EXPORT     _CabinetUpdateCredits_8c024ba0
+          .EXPORT     _CabinetGetSteering_8c024c14
+          .EXPORT     _CabinetGetAxis_8c024c26
+          .EXPORT     _CabinetGetSwitches_8c024c7e
+          .EXPORT     _readReplies_8c024ce6
+          .EXPORT     _CabinetReadSwitches_8c024dd4
+          .EXPORT     _CabinetStart_8c024e4c
+          .EXPORT     _CabinetInit_8c024e8e
           .EXPORT     _const_8c04ed58
           .EXPORT     _const_8c04ed64
           .EXPORT     _const_8c04ed8c
@@ -133,67 +133,56 @@
           .EXPORT     _const_8c04ef00
           .EXPORT     _const_dataEmpty_8c04ef04
           .EXPORT     _const_fortyFive_8c04ef10
-          .EXPORT     _init_8c0585c4
-          .EXPORT     _init_8c0585d8
-          .EXPORT     _init_8c0585e0
-          .EXPORT     _init_8c0586a0
+          .EXPORT     _init_motorPhases_8c0585c4
+          .EXPORT     _init_motorModes_8c0585d8
+          .EXPORT     _init_macFiles_8c0585e0
+          .EXPORT     _init_idCheckSteps_8c0586a0
           .EXPORT     _init_8c0586a8
           .EXPORT     _init_8c0586b4
           .EXPORT     _init_8c0586c8
           .EXPORT     _init_8c0586d8
           .EXPORT     _init_8c0586f4
           .EXPORT     _init_8c058714
-          .EXPORT     _init_8c05873c
+          .EXPORT     _init_vibPatternsD_8c05873c
           .EXPORT     _init_8c058754
           .EXPORT     _init_8c058760
           .EXPORT     _init_8c058774
           .EXPORT     _init_8c058784
           .EXPORT     _init_8c0587a0
           .EXPORT     _init_8c0587c0
-          .EXPORT     _init_8c0587e8
+          .EXPORT     _init_vibPatternsG_8c0587e8
           .EXPORT     _init_8c058800
           .EXPORT     _init_8c05880c
           .EXPORT     _init_8c058820
           .EXPORT     _init_8c058830
           .EXPORT     _init_8c05884c
           .EXPORT     _init_8c05886c
-          .EXPORT     _init_8c058894
-          .EXPORT     _init_8c0588ac
-          .EXPORT     _init_8c0588b8
-          .EXPORT     _init_8c0588bc
-          .EXPORT     _init_8c0588c0
-          .EXPORT     _init_8c0588c4
-          .EXPORT     _init_8c058964
+          .EXPORT     _init_vibPatternsJ_8c058894
+          .EXPORT     _init_vibPatterns_8c0588ac
+          .EXPORT     _init_compareFirst_8c0588b8
+          .EXPORT     _init_compareSecond_8c0588bc
+          .EXPORT     _init_compareThird_8c0588c0
+          .EXPORT     _init_defaultRanking0_8c0588c4
+          .EXPORT     _init_defaultRanking1_8c058964
+          .EXPORT     _init_8c058a04
           .EXPORT     _init_8c058a1c
           .EXPORT     _init_8c058a44
           .EXPORT     _var_8c173d2c
-          .EXPORT     _var_8c173d2e
-          .EXPORT     _var_8c173d4e
-          .EXPORT     _var_8c173d56
-          .EXPORT     _var_8c173d5e
-          .EXPORT     _var_8c173f60
-          .EXPORT     _var_8c174160
-          .EXPORT     _var_8c174162
-          .EXPORT     _var_8c174164
-          .EXPORT     _var_8c174168
-          .EXPORT     _var_8c174182
-          .EXPORT     _var_8c17418c
-          .EXPORT     _var_8c174190
-          .EXPORT     _var_8c1742d0
-          .EXPORT     _var_8c1742d4
-          .EXPORT     _var_8c1742d5
-          .EXPORT     _var_8c1742d6
-          .EXPORT     _var_8c1742d8
-          .EXPORT     _var_8c1742dc
-          .EXPORT     _var_8c1742e0
-          .EXPORT     _var_8c1742e4
-          .EXPORT     _var_8c1742e8
+          .EXPORT     _var_switchBytes_8c173d2e
+          .EXPORT     _var_switches_8c173d4e
+          .EXPORT     _var_systemSwitches_8c173d5e
+          .EXPORT     _var_analogs_8c173f60
+          .EXPORT     _var_outputs_8c174160
+          .EXPORT     _var_settings_8c174164
+          .EXPORT     _var_motorLink_8c1742d8
+          .EXPORT     _var_linkCheckTimer_8c1742e4
+          .EXPORT     _var_macFiles_8c1742e8
           .EXPORT     _var_8c17433c
-          .EXPORT     _var_8c174340
-          .EXPORT     _var_8c174350
-          .EXPORT     _var_8c174354
+          .EXPORT     _var_vibPlayer_8c174340
+          .EXPORT     _var_tally_8c174350
+          .EXPORT     _var_playStart_8c174354
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c023be8:
+_motorPhaseStart_8c023be8:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -207,7 +196,7 @@ _FUN_8c023be8:
           EXTU.B      R5,R0
           CMP/EQ      #63,R0
           BF          LAB_8c023c0c
-          BSR         _FUN_8c023d42
+          BSR         _motorLinkReset_8c023d42
           NOP
           MOV         #1,R3
           BRA         LAB_8c023c20
@@ -215,7 +204,7 @@ _FUN_8c023be8:
 LAB_8c023c0c:
           LDS.L       @R15+,PR
           MOV         #63,R4
-          BRA         _FUN_8c024554
+          BRA         _CabinetMotorSend_8c024554
           MOV.L       @R15+,R14
 LAB_8c023c14:
           MOV         R5,R0
@@ -228,7 +217,7 @@ LAB_8c023c20:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c023c26:
+_motorPhaseSync_8c023c26:
           MOV.B       @(10,R4),R0
           MOV         #30,R3
           MOV.W       LP_8c023d10,R6
@@ -249,7 +238,7 @@ _FUN_8c023c26:
 LAB_8c023c48:
           MOV         #-16,R4
 LAB_8c023c4a:
-          BRA         _FUN_8c024554
+          BRA         _CabinetMotorSend_8c024554
           NOP
 LAB_8c023c4e:
           MOV         R5,R0
@@ -260,7 +249,7 @@ LAB_8c023c4e:
           MOV.L       R2,@(4,R4)
           RTS
           NOP
-_FUN_8c023c5e:
+_motorPhaseAwaitReset_8c023c5e:
           MOV.W       LP_8c023d12,R3
           EXTU.B      R5,R6
           CMP/EQ      R3,R6
@@ -280,16 +269,16 @@ LAB_8c023c76:
           BRA         LAB_8c023c84
           MOV.L       R3,@(4,R4)
 LAB_8c023c80:
-          BRA         _FUN_8c024554
+          BRA         _CabinetMotorSend_8c024554
           MOV         #-15,R4
 LAB_8c023c84:
           RTS
           NOP
-_FUN_8c023c88:
+_motorPhaseReset_8c023c88:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       R4,@R15
-          BSR         _FUN_8c024554
+          BSR         _CabinetMotorSend_8c024554
           MOV         #-15,R4
           MOV.L       @R15,R2
           MOV         #1,R3
@@ -298,7 +287,7 @@ _FUN_8c023c88:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c023ca0:
+_motorHandshake_8c023ca0:
           MOV.L       LP_8c023d1c,R4
           MOV         #-15,R2
           MOV.L       LP_8c023d20,R3
@@ -367,18 +356,18 @@ LP_8c023d18:
           .DATA.W     H'4000
           .DATA.W     H'0000
 LP_8c023d1c:
-          .DATA.L     _var_8c173d4e
+          .DATA.L     _var_switches_8c173d4e
 LP_8c023d20:
           .DATA.L     H'00008000
 LP_8c023d24:
-          .DATA.L     _var_8c173d56
+          .DATA.L     _var_switches_8c173d4e+H'8 ; [1]
 LP_8c023d28:
-          .DATA.L     _init_8c0585c4
+          .DATA.L     _init_motorPhases_8c0585c4
 LP_8c023d2c:
-          .DATA.L     _var_8c1742dc
+          .DATA.L     _var_motorLink_8c1742d8+H'4 ; phase_0x04
 LP_8c023d30:
-          .DATA.L     _var_8c1742d8
-_FUN_8c023d34:
+          .DATA.L     _var_motorLink_8c1742d8
+_CabinetMotorUpdate_8c023d34:
           MOV.L       LP_8c023e38,R2
           MOV.L       LP_8c023e34,R0
           MOV.L       @R2,R3
@@ -386,7 +375,7 @@ _FUN_8c023d34:
           MOV.L       @(R0,R3),R3
           JMP         @R3
           NOP
-_FUN_8c023d42:
+_motorLinkReset_8c023d42:
           MOV         #0,R4
           MOV.L       LP_8c023e38,R5
           MOV         R4,R0
@@ -395,7 +384,7 @@ _FUN_8c023d42:
           MOV.B       R0,@(8,R5)
           RTS
           MOV.B       R0,@(10,R5)
-_FUN_8c023d52:
+_CabinetCheckLink_8c023d52:
           ADD         #-4,R15
           MOV.L       LP_8c023e3c,R2
           MOV.L       LP_8c023e40,R4
@@ -431,12 +420,12 @@ LAB_8c023d88:
           TST         R7,R7
           BT          LAB_8c023d98
           MOV         #3,R4
-          BRA         _FUN_8c023d9c
+          BRA         _showIoError_8c023d9c
           ADD         #4,R15
 LAB_8c023d98:
           RTS
           ADD         #4,R15
-_FUN_8c023d9c:
+_showIoError_8c023d9c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -521,13 +510,13 @@ LP_8c023e30:
           .DATA.W     H'00AC
           .DATA.W     H'0000
 LP_8c023e34:
-          .DATA.L     _init_8c0585d8
+          .DATA.L     _init_motorModes_8c0585d8
 LP_8c023e38:
-          .DATA.L     _var_8c1742d8
+          .DATA.L     _var_motorLink_8c1742d8
 LP_8c023e3c:
           .DATA.L     _var_boardCount_8c253600
 LP_8c023e40:
-          .DATA.L     _var_8c1742e4
+          .DATA.L     _var_linkCheckTimer_8c1742e4
 LP_8c023e44:
           .DATA.L     _var_statusErrors_8c2604e4
 LP_8c023e48:
@@ -641,7 +630,7 @@ LAB_8c023f06:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c023f1a:
+_checkBoard_8c023f1a:
           MOV.L       LP_8c023fc4,R3
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -695,7 +684,7 @@ LAB_8c023f76:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c023f7e:
+_CabinetReleaseTexture_8c023f7e:
           MOV.L       LP_8c023fd0,R3
           MOV.L       R4,@-R15
           ADD         #56,R4
@@ -745,7 +734,7 @@ LP_8c023fcc:
           .DATA.L     _var_boards_8c253608
 LP_8c023fd0:
           .DATA.L     _njReleaseTexture
-_FUN_8c023fd4:
+_CabinetLoadTexture_8c023fd4:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -777,7 +766,7 @@ _FUN_8c023fd4:
           MOV.L       LP_8c0240fc,R3
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c024012:
+_CabinetLoadMacFiles_8c024012:
           MOV.L       R14,@-R15
           MOV         #0,R4
           MOV.L       R13,@-R15
@@ -851,9 +840,9 @@ LAB_8c02408e:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c0240c8
+          BRA         _CabinetClearMacFiles_8c0240c8
           MOV.L       @R15+,R14
-_FUN_8c0240a0:
+_CabinetQueueMacFile_8c0240a0:
           MOV.L       LP_8c024104,R6
           MOV         #80,R0
           MOV         #10,R3
@@ -875,7 +864,7 @@ _FUN_8c0240a0:
 LAB_8c0240c4:
           RTS
           NOP
-_FUN_8c0240c8:
+_CabinetClearMacFiles_8c0240c8:
           MOV.L       LP_8c024104,R4
           MOV         #80,R0
           MOV         #0,R3
@@ -908,14 +897,14 @@ LP_8c0240f8:
 LP_8c0240fc:
           .DATA.L     _syFree
 LP_8c024100:
-          .DATA.L     _init_8c0585e0
+          .DATA.L     _init_macFiles_8c0585e0
 LP_8c024104:
-          .DATA.L     _var_8c1742e8
+          .DATA.L     _var_macFiles_8c1742e8
 LP_8c024108:
           .DATA.L     _syMalloc
 LP_8c02410c:
           .DATA.L     _FUN_8c04826e
-_FUN_8c024110:
+_idShowStep_8c024110:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-64,R15
@@ -964,7 +953,7 @@ LAB_8c024164:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02416c:
+_idCodeStep_8c02416c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1006,7 +995,7 @@ LAB_8c0241a2:
 LAB_8c0241b6:
           NOT         R10,R5
 LAB_8c0241b8:
-          BSR         _FUN_8c024c7e
+          BSR         _CabinetGetSwitches_8c024c7e
           NOP
           TST         R0,R0
           BF          LAB_8c0241da
@@ -1021,7 +1010,7 @@ LAB_8c0241b8:
 LAB_8c0241d0:
           MOV.L       LP_8c024250,R5
 LAB_8c0241d2:
-          BSR         _FUN_8c024c7e
+          BSR         _CabinetGetSwitches_8c024c7e
           NOP
           TST         R0,R0
           BT          LAB_8c0241e0
@@ -1033,7 +1022,7 @@ LAB_8c0241e0:
           MOV.L       @(4,R14),R0
           SHLL2       R0
           MOV.L       @(R0,R12),R5
-          BSR         _FUN_8c024c7e
+          BSR         _CabinetGetSwitches_8c024c7e
           MOV         #1,R4
           TST         R0,R0
           BT          LAB_8c024212
@@ -1095,7 +1084,7 @@ LP_8c024250:
           .DATA.L     H'0000FF00
 LP_8c024254:
           .DATA.L     _FUN_8c0480d6
-_FUN_8c024258:
+_idCheckTask_8c024258:
           MOV.L       R14,@-R15
           MOV         R5,R14
           MOV.L       @R14,R3
@@ -1105,7 +1094,7 @@ _FUN_8c024258:
           MOV.L       @(R0,R3),R2
           JMP         @R2
           MOV.L       @R15+,R14
-_FUN_8c02426a:
+_CabinetInstallIdCheck_8c02426a:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV         #48,R3
@@ -1127,7 +1116,7 @@ _FUN_8c02426a:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c024294:
+_CabinetApplyVolume_8c024294:
           MOV.L       R14,@-R15
           MOV         R4,R0
           MOV.L       R13,@-R15
@@ -1180,7 +1169,7 @@ LAB_8c0242ec:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0242f4:
+_CabinetVibStart_8c0242f4:
           MOV.L       R14,@-R15
           MOV         #6,R3
           MOV.L       R13,@-R15
@@ -1206,7 +1195,7 @@ _FUN_8c0242f4:
           NOP
 LAB_8c024322:
           BF          LAB_8c02432a
-          BSR         _FUN_8c0243a2
+          BSR         _CabinetVibReset_8c0243a2
           NOP
 LAB_8c024328:
           MOV.L       R14,@R13
@@ -1215,7 +1204,7 @@ LAB_8c02432a:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c024332:
+_CabinetVibStep_8c024332:
           MOV.L       LP_8c0243d4,R3
           MOV.L       R14,@-R15
           MOV.L       LP_8c0243dc,R0
@@ -1240,7 +1229,7 @@ _FUN_8c024332:
           MOV.L       @(4,R14),R4
           SHLL2       R4
           ADD         R13,R4
-          BSR         _FUN_8c024554
+          BSR         _CabinetMotorSend_8c024554
           MOV.B       @R4,R4
           MOV         #1,R3
           BRA         LAB_8c02439a
@@ -1267,14 +1256,14 @@ LAB_8c02436c:
           BF          LAB_8c02439a
           LDS.L       @R15+,PR
           MOV.L       @R15+,R13
-          BRA         _FUN_8c0243a2
+          BRA         _CabinetVibReset_8c0243a2
           MOV.L       @R15+,R14
 LAB_8c02439a:
           LDS.L       @R15+,PR
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0243a2:
+_CabinetVibReset_8c0243a2:
           MOV.L       LP_8c0243d8,R4
           MOV         #0,R5
           MOV         #6,R3
@@ -1285,9 +1274,9 @@ _FUN_8c0243a2:
           MOV.L       R5,@(12,R4)
           .DATA.W     H'0000
 LP_8c0243b4:
-          .DATA.L     _init_8c0586a0
+          .DATA.L     _init_idCheckSteps_8c0586a0
 LP_8c0243b8:
-          .DATA.L     _FUN_8c024258
+          .DATA.L     _idCheckTask_8c024258
 LP_8c0243bc:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c0243c0:
@@ -1295,18 +1284,18 @@ LP_8c0243c0:
 LP_8c0243c4:
           .DATA.L     _SndSetAdxVol_8c010972
 LP_8c0243c8:
-          .DATA.L     _var_8c17418c
+          .DATA.L     _var_settings_8c174164+H'28 ; volumes_0x28
 LP_8c0243cc:
           .DATA.L     _var_8c17433c
 LP_8c0243d0:
           .DATA.L     _SndSetMidiVol_8c0109f4
 LP_8c0243d4:
-          .DATA.L     _var_8c1742d5
+          .DATA.L     _var_settings_8c174164+H'171 ; motorType_0x05
 LP_8c0243d8:
-          .DATA.L     _var_8c174340
+          .DATA.L     _var_vibPlayer_8c174340
 LP_8c0243dc:
-          .DATA.L     _init_8c0588ac
-_FUN_8c0243e0:
+          .DATA.L     _init_vibPatterns_8c0588ac
+_motorSetupStep_8c0243e0:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -1342,12 +1331,12 @@ _FUN_8c0243e0:
           BRA         LAB_8c0244e8
           NOP
 LAB_8c024424:
-          BSR         _FUN_8c024554
+          BSR         _CabinetMotorSend_8c024554
           MOV         #-2,R4
           BRA         LAB_8c024444
           NOP
 LAB_8c02442c:
-          BSR         _FUN_8c024554
+          BSR         _CabinetMotorSend_8c024554
           MOV.B       @R15,R4
           MOV.L       @R14,R2
           ADD         #1,R2
@@ -1365,7 +1354,7 @@ LAB_8c024444:
           BRA         LAB_8c0244e8
           MOV.L       R2,@R14
 LAB_8c02444c:
-          BSR         _FUN_8c024554
+          BSR         _CabinetMotorSend_8c024554
           MOV         #-10,R4
           MOV.L       @R14,R3
           ADD         #1,R3
@@ -1387,7 +1376,7 @@ LAB_8c024464:
           EXTU.B      R0,R0
           AND         R0,R4
           SHAD        R3,R4
-          BSR         _FUN_8c024554
+          BSR         _CabinetMotorSend_8c024554
           ADD         #-48,R4
           MOV.L       @R14,R3
           ADD         #1,R3
@@ -1407,7 +1396,7 @@ LAB_8c02448e:
           MOV.B       @(R0,R1),R0
           AND         #15,R0
           MOV         R0,R4
-          BSR         _FUN_8c024554
+          BSR         _CabinetMotorSend_8c024554
           ADD         #-64,R4
           MOV.L       @R14,R2
           ADD         #1,R2
@@ -1446,7 +1435,7 @@ LP_8c0244d8:
 LP_8c0244dc:
           .DATA.L     __slow_mvn
 LP_8c0244e0:
-          .DATA.L     _var_8c174164
+          .DATA.L     _var_settings_8c174164
 LP_8c0244e4:
           .DATA.L     _FUN_8c02b7ba
 LAB_8c0244e8:
@@ -1457,11 +1446,11 @@ LAB_8c0244ea:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0244f4:
+_motorSetupTask_8c0244f4:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       R4,@R15
-          BSR         _FUN_8c0243e0
+          BSR         _motorSetupStep_8c0243e0
           MOV         R5,R4
           TST         R0,R0
           BT          LAB_8c02450c
@@ -1475,7 +1464,7 @@ LAB_8c02450c:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c024514:
+_CabinetInstallMotorSetup_8c024514:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c024588,R3
@@ -1509,14 +1498,14 @@ LAB_8c02452e:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c024554:
+_CabinetMotorSend_8c024554:
           MOV.L       LP_8c02459c,R5
           MOV         R4,R0
           MOV.B       R0,@(1,R5)
           MOV         #1,R0
           RTS
           MOV.B       R0,@(2,R5)
-_FUN_8c024560:
+_CabinetSetLamps_8c024560:
           MOV         R5,R0
           MOV.L       LP_8c02459c,R6
           CMP/EQ      #0,R0
@@ -1541,18 +1530,18 @@ LAB_8c02457e:
 LP_8c024584:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c024588:
-          .DATA.L     _var_8c1742d5
+          .DATA.L     _var_settings_8c174164+H'171 ; motorType_0x05
 LP_8c02458c:
           .DATA.L     _FUN_8c02b7ba
 LP_8c024590:
-          .DATA.L     _FUN_8c0244f4
+          .DATA.L     _motorSetupTask_8c0244f4
 LP_8c024594:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c024598:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c02459c:
-          .DATA.L     _var_8c174160
-_FUN_8c0245a0:
+          .DATA.L     _var_outputs_8c174160
+_CabinetSendOutputs_8c0245a0:
           ADD         #-4,R15
           MOV.L       LP_8c024728,R3
           MOV.L       LP_8c02472c,R2
@@ -1689,7 +1678,7 @@ _FUN_8c0245a0:
           MOV.B       R0,@R5
           RTS
           ADD         #4,R15
-_FUN_8c0246b0:
+_resetOutputs_8c0246b0:
           MOV.W       LP_8c024724,R0
           MOV         #0,R5
           MOV.L       LP_8c024734,R4
@@ -1699,7 +1688,7 @@ _FUN_8c0246b0:
           MOV.B       R0,@(2,R4)
           RTS
           MOV.B       R0,@(3,R4)
-_FUN_8c0246c2:
+_CabinetSetRankName_8c0246c2:
           MOV         R4,R7
           SHLL2       R7
           MOV         R4,R3
@@ -1720,13 +1709,13 @@ _FUN_8c0246c2:
           MOV.B       @(2,R6),R0
           RTS
           MOV.B       R0,@(3,R4)
-_FUN_8c0246ea:
+_CabinetSubtractTally_8c0246ea:
           MOV.L       LP_8c02473c,R5
           MOV.L       @R5,R3
           SUB         R4,R3
           RTS
           MOV.L       R3,@R5
-_FUN_8c0246f4:
+_compareStage_8c0246f4:
           MOV.L       @R4,R6
           MOV.L       @(4,R4),R5
           CMP/GT      R6,R5
@@ -1744,7 +1733,7 @@ LAB_8c024708:
           JMP         @R0
           NOP
           .DATA.L     H'0009000B
-_FUN_8c024714:
+_compareScore_8c024714:
           MOV.L       @(8,R4),R6
           MOV.L       @(12,R4),R5
           CMP/GE      R6,R5
@@ -1765,13 +1754,13 @@ LP_8c02472c:
 LP_8c024730:
           .DATA.L     _var_queued_8c26117c
 LP_8c024734:
-          .DATA.L     _var_8c174160
+          .DATA.L     _var_outputs_8c174160
 LP_8c024738:
-          .DATA.L     _var_8c174190
+          .DATA.L     _var_settings_8c174164+H'2C ; rankings_0x2c
 LP_8c02473c:
-          .DATA.L     _var_8c174350
+          .DATA.L     _var_tally_8c174350
 LP_8c024740:
-          .DATA.L     _init_8c0588bc
+          .DATA.L     _init_compareSecond_8c0588bc
 LAB_8c024744:
           CMP/GT      R6,R5
           BF          LAB_8c02474c
@@ -1783,7 +1772,7 @@ LAB_8c02474c:
           JMP         @R0
           NOP
           .DATA.L     H'0009000B
-_FUN_8c024758:
+_compareTime_8c024758:
           MOV.L       @(20,R4),R5
           MOV.L       @(16,R4),R4
           CMP/GT      R4,R5
@@ -1796,7 +1785,7 @@ LAB_8c024768:
           MOV         #1,R0
           RTS
           NOP
-_FUN_8c02476e:
+_CabinetRankInsert_8c02476e:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1949,17 +1938,17 @@ LP_8c02488c:
 LP_8c02488e:
           .DATA.W     H'0090
 LP_8c024890:
-          .DATA.L     _init_8c0588c0
+          .DATA.L     _init_compareThird_8c0588c0
 LP_8c024894:
           .DATA.L     _FUN_8c048f4c
 LP_8c024898:
-          .DATA.L     _var_8c174190
+          .DATA.L     _var_settings_8c174164+H'2C ; rankings_0x2c
 LP_8c02489c:
-          .DATA.L     _var_8c174354
+          .DATA.L     _var_playStart_8c174354
 LP_8c0248a0:
-          .DATA.L     _init_8c0588b8
+          .DATA.L     _init_compareFirst_8c0588b8
 LP_8c0248a4:
-          .DATA.L     _var_8c174350
+          .DATA.L     _var_tally_8c174350
 LAB_8c0248a8:
           MOV.B       R7,@R6
 LAB_8c0248aa:
@@ -1989,7 +1978,7 @@ LAB_8c0248c4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0248d8:
+_CabinetRecordPlay_8c0248d8:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -2078,7 +2067,7 @@ LAB_8c024966:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c024976:
+_CabinetStartPlay_8c024976:
           STS.L       PR,@-R15
           ADD         #-12,R15
           MOV.L       LP_8c024a34,R3
@@ -2095,32 +2084,32 @@ _FUN_8c024976:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c024996:
+_CabinetFUN_8c024996:
           MOV.L       LP_8c024a40,R3
           MOV         #1,R1
           MOV.L       LP_8c024a48,R0
           JMP         @R3
           MOV.L       R1,@R0
-_FUN_8c0249a0:
+_CabinetFUN_8c0249a0:
           MOV.L       LP_8c024a48,R2
           MOV.L       @R2,R3
           TST         R3,R3
           MOVT        R0
           RTS
           NOP
-_FUN_8c0249ac:
+_CabinetGetLateDrain_8c0249ac:
           MOV.L       LP_8c024a4c,R3
           RTS
           MOV.W       @R3,R0
-_FUN_8c0249b2:
+_CabinetGetMotorType_8c0249b2:
           MOV.L       LP_8c024a50,R2
           RTS
           MOV.B       @R2,R0
-_FUN_8c0249b8:
+_CabinetGetSegmentRefund_8c0249b8:
           MOV.L       LP_8c024a54,R3
           RTS
           MOV.B       @R3,R0
-_FUN_8c0249be:
+_CabinetGetOperatorSettings_8c0249be:
           STS.L       PR,@-R15
           MOV.L       LP_8c024a5c,R3
           MOV.L       LP_8c024a58,R2
@@ -2130,7 +2119,7 @@ _FUN_8c0249be:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0249d0:
+_CabinetGetRanking_8c0249d0:
           MOV         R4,R0
           SHLL2       R0
           MOV         R4,R3
@@ -2141,7 +2130,7 @@ _FUN_8c0249d0:
           SHLL        R0
           RTS
           ADD         R2,R0
-_FUN_8c0249e4:
+_CabinetGetAxisRange_8c0249e4:
           STS.L       PR,@-R15
           MOV         R4,R0
           MOV.L       LP_8c024a30,R5
@@ -2185,34 +2174,34 @@ LAB_8c024a2a:
           RTS
           NOP
 LP_8c024a30:
-          .DATA.L     _var_8c174164
+          .DATA.L     _var_settings_8c174164
 LP_8c024a34:
           .DATA.L     _syRtcGetDate
 LP_8c024a38:
           .DATA.L     _syRtcDateToCount
 LP_8c024a3c:
-          .DATA.L     _var_8c174354
+          .DATA.L     _var_playStart_8c174354
 LP_8c024a40:
           .DATA.L     _FUN_8c04984e
 LP_8c024a44:
-          .DATA.L     _var_8c174350
+          .DATA.L     _var_tally_8c174350
 LP_8c024a48:
-          .DATA.L     _var_8c174168
+          .DATA.L     _var_settings_8c174164+H'4 ; field_0x04
 LP_8c024a4c:
-          .DATA.L     _var_8c1742d6
+          .DATA.L     _var_settings_8c174164+H'172 ; lateDrain_0x06
 LP_8c024a50:
-          .DATA.L     _var_8c1742d5
+          .DATA.L     _var_settings_8c174164+H'171 ; motorType_0x05
 LP_8c024a54:
-          .DATA.L     _var_8c1742d4
+          .DATA.L     _var_settings_8c174164+H'170 ; segmentRefund_0x04
 LP_8c024a58:
-          .DATA.L     _var_8c1742d0
+          .DATA.L     _var_settings_8c174164+H'16C ; operator_0x16c
 LP_8c024a5c:
           .DATA.L     __quick_evn_mvn
 LP_8c024a60:
-          .DATA.L     _var_8c174190
+          .DATA.L     _var_settings_8c174164+H'2C ; rankings_0x2c
 LP_8c024a64:
           .DATA.L     __slow_mvn
-_FUN_8c024a68:
+_defaultSettings_8c024a68:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -2280,7 +2269,7 @@ _FUN_8c024a68:
           MOV.L       @R15+,R13
           JMP         @R2
           MOV.L       @R15+,R14
-_FUN_8c024aee:
+_loadSettings_8c024aee:
           STS.L       PR,@-R15
           MOV.L       LP_8c024b88,R3
           JSR         @R3
@@ -2300,7 +2289,7 @@ _FUN_8c024aee:
           BT          LAB_8c024b22
 LAB_8c024b10:
           MOV.L       LP_8c024b74,R4
-          BSR         _FUN_8c024a68
+          BSR         _defaultSettings_8c024a68
           NOP
           MOV.L       LP_8c024b90,R2
           JSR         @R2
@@ -2327,7 +2316,7 @@ LAB_8c024b3c:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c024b44:
+_coinInserted_8c024b44:
           STS.L       PR,@-R15
           MOV.L       LP_8c024b9c,R3
           JSR         @R3
@@ -2359,15 +2348,15 @@ LP_8c024b6c:
 LP_8c024b70:
           .DATA.L     _memset
 LP_8c024b74:
-          .DATA.L     _var_8c174164
+          .DATA.L     _var_settings_8c174164
 LP_8c024b78:
           .DATA.L     H'01010102
 LP_8c024b7c:
-          .DATA.L     _init_8c0588c4
+          .DATA.L     _init_defaultRanking0_8c0588c4
 LP_8c024b80:
           .DATA.L     _njMemCopy
 LP_8c024b84:
-          .DATA.L     _init_8c058964
+          .DATA.L     _init_defaultRanking1_8c058964
 LP_8c024b88:
           .DATA.L     _FUN_8c049870
 LP_8c024b8c:
@@ -2377,10 +2366,10 @@ LP_8c024b90:
 LP_8c024b94:
           .DATA.L     _FUN_8c04801c
 LP_8c024b98:
-          .DATA.L     _var_8c174168
+          .DATA.L     _var_settings_8c174164+H'4 ; field_0x04
 LP_8c024b9c:
           .DATA.L     _FUN_8c049988
-_FUN_8c024ba0:
+_CabinetUpdateCredits_8c024ba0:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c024cb4,R3
@@ -2391,7 +2380,7 @@ _FUN_8c024ba0:
           MOV.L       @R2,R0
           CMP/EQ      #1,R0
           BT          LAB_8c024c0c
-          BSR         _FUN_8c024b44
+          BSR         _coinInserted_8c024b44
           NOP
           TST         R0,R0
           BT          LAB_8c024bd8
@@ -2441,9 +2430,9 @@ LAB_8c024c0c:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c024c14:
+_CabinetGetSteering_8c024c14:
           STS.L       PR,@-R15
-          BSR         _FUN_8c024c26
+          BSR         _CabinetGetAxis_8c024c26
           MOV         #0,R4
           MOV.L       LP_8c024ccc,R3
           LDS.L       @R15+,PR
@@ -2451,7 +2440,7 @@ _FUN_8c024c14:
           EXTU.B      R2,R2
           RTS
           SUB         R2,R0
-_FUN_8c024c26:
+_CabinetGetAxis_8c024c26:
           MOV.L       LP_8c024cd0,R0
           MOV         R4,R7
           SHLL        R7
@@ -2501,7 +2490,7 @@ LAB_8c024c76:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c024c7e:
+_CabinetGetSwitches_8c024c7e:
           MOV.W       LP_8c024cae,R3
           CMP/HI      R3,R5
           BF/S        LAB_8c024c8a
@@ -2545,22 +2534,22 @@ LP_8c024cc0:
 LP_8c024cc4:
           .DATA.L     _sdMidiPlay
 LP_8c024cc8:
-          .DATA.L     _var_8c173d5e
+          .DATA.L     _var_systemSwitches_8c173d5e
 LP_8c024ccc:
-          .DATA.L     _var_8c174182
+          .DATA.L     _var_settings_8c174164+H'1E ; steering_0x1c.center_0x02
 LP_8c024cd0:
-          .DATA.L     _var_8c173f60
+          .DATA.L     _var_analogs_8c173f60
 LP_8c024cd4:
-          .DATA.L     _var_8c174164
+          .DATA.L     _var_settings_8c174164
 LP_8c024cd8:
           .DATA.L     __divls
 LP_8c024cdc:
-          .DATA.L     _var_8c173d4e
+          .DATA.L     _var_switches_8c173d4e
 LAB_8c024ce0:
           MOV         #0,R0
           RTS
           NOP
-_FUN_8c024ce6:
+_readReplies_8c024ce6:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R11,@-R15
@@ -2686,16 +2675,16 @@ LP_8c024dbc:
 LP_8c024dc0:
           .DATA.L     _var_replyOffsets_8c2588dc+H'80 ; [0][32]
 LP_8c024dc4:
-          .DATA.L     _var_8c173d5e
+          .DATA.L     _var_systemSwitches_8c173d5e
 LP_8c024dc8:
-          .DATA.L     _var_8c173d2e
+          .DATA.L     _var_switchBytes_8c173d2e
 LP_8c024dcc:
           .DATA.L     _var_replyOffsets_8c2588dc
 LP_8c024dd0:
-          .DATA.L     _var_8c173f60
-_FUN_8c024dd4:
+          .DATA.L     _var_analogs_8c173f60
+_CabinetReadSwitches_8c024dd4:
           STS.L       PR,@-R15
-          BSR         _FUN_8c024ce6
+          BSR         _readReplies_8c024ce6
           NOP
           MOV.L       LP_8c024ea8,R1
           MOV         #0,R5
@@ -2757,7 +2746,7 @@ LAB_8c024e46:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c024e4c:
+_CabinetStart_8c024e4c:
           STS.L       PR,@-R15
           MOV.L       LP_8c024ec0,R3
           JSR         @R3
@@ -2768,12 +2757,12 @@ _FUN_8c024e4c:
           MOV.L       LP_8c024ec8,R3
           JSR         @R3
           NOP
-          BSR         _FUN_8c023f1a
+          BSR         _checkBoard_8c023f1a
           NOP
           MOV.L       LP_8c024ecc,R3
           JSR         @R3
           MOV         R0,R4
-          BSR         _FUN_8c024ce6
+          BSR         _readReplies_8c024ce6
           NOP
           MOV.L       LP_8c024ed4,R3
           MOV         #108,R6
@@ -2784,14 +2773,14 @@ _FUN_8c024e4c:
           JSR         @R2
           NOP
           MOV.L       LP_8c024edc,R3
-          BSR         _FUN_8c024aee
+          BSR         _loadSettings_8c024aee
           MOV.L       R0,@R3
-          BSR         _FUN_8c0246b0
+          BSR         _resetOutputs_8c0246b0
           NOP
           MOV.L       LP_8c024ee0,R2
           JMP         @R2
           LDS.L       @R15+,PR
-_FUN_8c024e8e:
+_CabinetInit_8c024e8e:
           STS.L       PR,@-R15
           MOV.L       LP_8c024ee4,R2
           JSR         @R2
@@ -2805,13 +2794,13 @@ _FUN_8c024e8e:
 LP_8c024ea2:
           .DATA.W     H'0174
 LP_8c024ea4:
-          .DATA.L     _var_8c173d4e
+          .DATA.L     _var_switches_8c173d4e
 LP_8c024ea8:
-          .DATA.L     _var_8c173d2e
+          .DATA.L     _var_switchBytes_8c173d2e
 LP_8c024eac:
           .DATA.L     _var_8c252661
 LP_8c024eb0:
-          .DATA.L     _var_8c173d5e
+          .DATA.L     _var_systemSwitches_8c173d5e
 LP_8c024eb4:
           .DATA.L     _SbExitSystem_8c014a24
 LP_8c024eb8:
@@ -2825,7 +2814,7 @@ LP_8c024ec4:
 LP_8c024ec8:
           .DATA.L     _CoinInit_8c049b60
 LP_8c024ecc:
-          .DATA.L     _FUN_8c023d9c
+          .DATA.L     _showIoError_8c023d9c
 LP_8c024ed0:
           .DATA.L     _var_8c1d8d20
 LP_8c024ed4:
@@ -2835,11 +2824,11 @@ LP_8c024ed8:
 LP_8c024edc:
           .DATA.L     _var_8c17433c
 LP_8c024ee0:
-          .DATA.L     _FUN_8c023d42
+          .DATA.L     _motorLinkReset_8c023d42
 LP_8c024ee4:
           .DATA.L     _FUN_8c0487f8
 LP_8c024ee8:
-          .DATA.L     _var_8c174164
+          .DATA.L     _var_settings_8c174164
           .SECTION    C, DATA, ALIGN=4
 _const_8c04ed58:
           .DATA.L     H'4F525245
@@ -2975,16 +2964,16 @@ _const_fortyFive_8c04ef10:
           .DATA.L     H'76694679
           .DATA.L     H'00000065
           .SECTION    D, DATA, ALIGN=4
-_init_8c0585c4:
-          .DATA.L     _FUN_8c023c88
-          .DATA.L     _FUN_8c023c5e
-          .DATA.L     _FUN_8c023c26
-          .DATA.L     _FUN_8c023be8
+_init_motorPhases_8c0585c4:
+          .DATA.L     _motorPhaseReset_8c023c88
+          .DATA.L     _motorPhaseAwaitReset_8c023c5e
+          .DATA.L     _motorPhaseSync_8c023c26
+          .DATA.L     _motorPhaseStart_8c023be8
           .DATA.L     _FUN_8c023b84
-_init_8c0585d8:
-          .DATA.L     _FUN_8c023ca0
+_init_motorModes_8c0585d8:
+          .DATA.L     _motorHandshake_8c023ca0
           .DATA.L     _FUN_8c023b74
-_init_8c0585e0:
+_init_macFiles_8c0585e0:
           .DATA.L     H'00200000
           .DATA.L     H'0000C8EC
           .DATA.L     H'0020C8EC
@@ -3033,9 +3022,9 @@ _init_8c0585e0:
           .DATA.L     H'00000834
           .DATA.L     H'002D103C
           .DATA.L     H'00000234
-_init_8c0586a0:
-          .DATA.L     _FUN_8c02416c
-          .DATA.L     _FUN_8c024110
+_init_idCheckSteps_8c0586a0:
+          .DATA.L     _idCodeStep_8c02416c
+          .DATA.L     _idShowStep_8c024110
 _init_8c0586a8:
           .DATA.L     H'000003B9
           .DATA.L     H'000003B8
@@ -3079,7 +3068,7 @@ _init_8c058714:
           .DATA.L     H'0000039C
           .DATA.L     H'0000039B
           .DATA.L     H'00000000
-_init_8c05873c:
+_init_vibPatternsD_8c05873c:
           .DATA.L     _init_8c0586a8
           .DATA.L     _init_8c0586b4
           .DATA.L     _init_8c0586c8
@@ -3129,7 +3118,7 @@ _init_8c0587c0:
           .DATA.L     H'0000039C
           .DATA.L     H'0000039B
           .DATA.L     H'00000000
-_init_8c0587e8:
+_init_vibPatternsG_8c0587e8:
           .DATA.L     _init_8c058754
           .DATA.L     _init_8c058760
           .DATA.L     _init_8c058774
@@ -3179,24 +3168,24 @@ _init_8c05886c:
           .DATA.L     H'0000039C
           .DATA.L     H'0000039B
           .DATA.L     H'00000000
-_init_8c058894:
+_init_vibPatternsJ_8c058894:
           .DATA.L     _init_8c058800
           .DATA.L     _init_8c05880c
           .DATA.L     _init_8c058820
           .DATA.L     _init_8c058830
           .DATA.L     _init_8c05884c
           .DATA.L     _init_8c05886c
-_init_8c0588ac:
-          .DATA.L     _init_8c05873c
-          .DATA.L     _init_8c0587e8
-          .DATA.L     _init_8c058894
-_init_8c0588b8:
-          .DATA.L     _FUN_8c0246f4
-_init_8c0588bc:
-          .DATA.L     _FUN_8c024714
-_init_8c0588c0:
-          .DATA.L     _FUN_8c024758
-_init_8c0588c4:
+_init_vibPatterns_8c0588ac:
+          .DATA.L     _init_vibPatternsD_8c05873c
+          .DATA.L     _init_vibPatternsG_8c0587e8
+          .DATA.L     _init_vibPatternsJ_8c058894
+_init_compareFirst_8c0588b8:
+          .DATA.L     _compareStage_8c0246f4
+_init_compareSecond_8c0588bc:
+          .DATA.L     _compareScore_8c024714
+_init_compareThird_8c0588c0:
+          .DATA.L     _compareTime_8c024758
+_init_defaultRanking0_8c0588c4:
           .DATA.L     H'000C0801
           .DATA.L     H'00000016
           .DATA.L     H'0000014A
@@ -3237,7 +3226,7 @@ _init_8c0588c4:
           .DATA.L     H'00000003
           .DATA.L     H'0000008C
           .DATA.L     H'00000000
-_init_8c058964:
+_init_defaultRanking1_8c058964:
           .DATA.L     H'000C0801
           .DATA.L     H'0000000F
           .DATA.L     H'00000104
@@ -3278,6 +3267,7 @@ _init_8c058964:
           .DATA.L     H'00000003
           .DATA.L     H'0000008C
           .DATA.L     H'00000000
+_init_8c058a04:
           .DATA.L     H'235101E4
           .DATA.L     H'3D3FBA8B
           .DATA.L     H'60FCEEDC
@@ -3313,54 +3303,30 @@ _init_8c058a44:
           .SECTION    B, DATA, ALIGN=4
 _var_8c173d2c:
           .RES.B      2
-_var_8c173d2e:
+_var_switchBytes_8c173d2e:
           .RES.B      32
-_var_8c173d4e:
-          .RES.B      8
-_var_8c173d56:
-          .RES.B      8
-_var_8c173d5e:
+_var_switches_8c173d4e:
+          .RES.B      16
+_var_systemSwitches_8c173d5e:
           .RES.B      514
-_var_8c173f60:
+_var_analogs_8c173f60:
           .RES.B      512
-_var_8c174160:
-          .RES.B      2
-_var_8c174162:
-          .RES.B      2
-_var_8c174164:
+_var_outputs_8c174160:
           .RES.B      4
-_var_8c174168:
-          .RES.B      26
-_var_8c174182:
-          .RES.B      10
-_var_8c17418c:
+_var_settings_8c174164:
+          .RES.B      372
+_var_motorLink_8c1742d8:
+          .RES.B      12
+_var_linkCheckTimer_8c1742e4:
           .RES.B      4
-_var_8c174190:
-          .RES.B      320
-_var_8c1742d0:
-          .RES.B      4
-_var_8c1742d4:
-          .RES.B      1
-_var_8c1742d5:
-          .RES.B      1
-_var_8c1742d6:
-          .RES.B      2
-_var_8c1742d8:
-          .RES.B      4
-_var_8c1742dc:
-          .RES.B      4
-_var_8c1742e0:
-          .RES.B      4
-_var_8c1742e4:
-          .RES.B      4
-_var_8c1742e8:
+_var_macFiles_8c1742e8:
           .RES.B      84
 _var_8c17433c:
           .RES.B      4
-_var_8c174340:
+_var_vibPlayer_8c174340:
           .RES.B      16
-_var_8c174350:
+_var_tally_8c174350:
           .RES.B      4
-_var_8c174354:
+_var_playStart_8c174354:
           .RES.B      4
           .END

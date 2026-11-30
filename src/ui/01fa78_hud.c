@@ -20,7 +20,7 @@
 #include "020214_drive_cue.h"
 #include "022464_render.h"
 #include "02c884_stop.h"
-#include "023be8.h"
+#include "023be8_cabinet.h"
 #endif
 
 /* ====================
@@ -676,9 +676,9 @@ STATIC void drawOverlayBackdrop_8c03681e(int i)
 STATIC void blinkLamp_8c03684c(int *frames, int lamp)
 {
     if (++*frames < 18.0f) {
-        FUN_8c024560(lamp, 0);
+        CabinetSetLamps_8c024560(lamp, 0);
     } else if (*frames < 27.0f) {
-        FUN_8c024560(~lamp, 1);
+        CabinetSetLamps_8c024560(~lamp, 1);
     } else {
         *frames = 0;
     }
@@ -696,7 +696,7 @@ STATIC void phaseDoors_8c03688a(int arg)
         blinkLamp_8c03684c(&overlay->lampBlink_0x1c, 4);
     } else if (var_busState_8c1bb9d0.doorState_0x3c0 == 0 && var_busState_8c1bb9d0.base.speed_0x27c == 0.0f
                && !(overlay->flags_0x04 & 1)) {
-        FUN_8c024560(0, 1);
+        CabinetSetLamps_8c024560(0, 1);
         drawOverlayBackdrop_8c03681e(1);
         drawOverlaySprite_8c03676c(&overlay, 1, 0.0f, 0.0f);
     }
@@ -704,8 +704,8 @@ STATIC void phaseDoors_8c03688a(int arg)
     if (var_busState_8c1bb9d0.base.speed_0x27c > 0.0f) {
         overlay->flags_0x04 |= 1;
     }
-    if (FUN_8c024c7e(1, 4)) {
-        FUN_8c024560(0, 1);
+    if (CabinetGetSwitches_8c024c7e(1, 4)) {
+        CabinetSetLamps_8c024560(0, 1);
     }
 }
 
@@ -719,7 +719,7 @@ STATIC void phaseAnnounce_8c036950(int arg)
         drawOverlaySprite_8c03676c(&overlay, 2, 0.0f, 0.0f);
         blinkLamp_8c03684c(&overlay->lampBlink_0x1c, 8);
     } else if (var_driveCueState_8c2264b8.announceRequested_0x0c == 1 && !(overlay->flags_0x00 & 1)) {
-        FUN_8c024560(0, 1);
+        CabinetSetLamps_8c024560(0, 1);
         overlay->flags_0x00 |= 1;
     }
 }
@@ -786,7 +786,7 @@ STATIC void setPhaseFromCue_8c036ace(int cue)
     unsigned int phase = cue & 0xf00;
 
     if (phase != 0) {
-        FUN_8c024560(0, 1);
+        CabinetSetLamps_8c024560(0, 1);
         var_phase_8c242e2c = phase >> 8;
     }
 }
@@ -799,13 +799,13 @@ STATIC void setMarkArrowFrames_8c036aee(int frames)
 /* Late: game's drain off the points every 30 frames. */
 STATIC void drainLatePoints_8c036b08(RunState *runState)
 {
-    Sint16 drain = FUN_8c0249ac();
+    Sint16 drain = CabinetGetLateDrain_8c0249ac();
 
     if (runState->runClock_0x18 >= runState->scheduleTime_0x14) {
         GradeDrawLateBlink_8c042c94();
         if (runState->runClock_0x18 % 30 == 0) {
             runState->driverPoints_0x0c -= drain;
-            FUN_8c0246ea(-drain);
+            CabinetSubtractTally_8c0246ea(-drain);
         }
         if (runState->driverPoints_0x0c < 0) {
             runState->driverPoints_0x0c = 0;

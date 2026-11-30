@@ -425,6 +425,39 @@ Each one says what was done and how to undo it.
     `0475c4.h` and `04b1ac.h` declare what it calls; `023be8.h`'s
     `FUN_8c0246ea` comment named `var_8c253600` for its tally, which is
     `var_8c174350`. Undo: rename.
+69. **`023be8` is `cabinet`** (`Cabinet`), the arcade cabinet: 57 functions
+    (were `FUN_`), named from what they do; `CabinetFUN_8c024996` and
+    `CabinetFUN_8c0249a0` (set and test `CabinetSettings.field_0x04`, which a
+    failed `0475c4` check at boot clears) stay partly named. Public: what
+    other units call, `title`'s asm included (`CabinetMotorSend`,
+    `CabinetClearMacFiles`, the texture pair, the rankings, ...). Data:
+    `var_8c173d56`, `var_8c174162`, `var_8c174168`..`var_8c1742d6` and
+    `var_8c1742dc`/`var_8c1742e0` were addresses inside
+    `var_switches_8c173d4e[2]` (`CabinetSwitches`), `var_outputs_8c174160`
+    (`CabinetOutputs`), `var_settings_8c174164` (`CabinetSettings`, the 0x174
+    bytes the backup holds) and `var_motorLink_8c1742d8`: folded, in `input`
+    and its archive too. Types: `OperatorSettings`' bytes are
+    `segmentRefund_0x04`, `motorType_0x05`, `lateDrain_0x06`; `AxisRange`'s
+    third byte is `center_0x02`; `MotorLink`'s `ready_0x00`, `sent_0x09`; new
+    `CabinetVolumes`, `CabinetPlayCounts`, `CabinetPlayTimes`,
+    `CabinetRankEntry`, `CabinetTexture`, `SystemSettings` (`0475c4`'s
+    `FUN_8c048f02`). `input`'s `FUN_8c023b84` takes the status the phase table
+    passes. Header: `023be8.h` -> `023be8_cabinet.h`, ungated (the flags stay
+    on the callers); every B symbol before `var_motorLink` is declared in it
+    in address order (dcdiff: B matches), and the five only `cabinet` uses
+    will need `KEEP_PUBLIC` once it builds from C. `CabinetGetSwitches` takes
+    `int mask` and compares it unsigned (callers built with a `Uint32`
+    parameter differ: `attract`'s `0x80` becomes `1 + 127`);
+    `CabinetApplyVolume` takes `Uint32` (with `int`, `attract`'s `guideMode`
+    differs). Shapes the match needs (measured): a `Uint8 *` to
+    `JvsBoard.players_0x94` for the switch feature bytes (`checkBoard`,
+    `readReplies`; as `jvs`' `readServiceBits`), a local `Uint8 *` to
+    `var_8c252661` in `showIoError`, `void *` task states copied to a typed
+    local, `continue` in `CabinetLoadMacFiles`' loop, named `AxisRange` and
+    `CabinetVolumes` members, an `if` for `CabinetFUN_8c0249a0`'s result.
+    `0475c4.h` and the new `028ce4_title.h` declare what it calls;
+    `init_8c058a04` (24 unreferenced bytes before `title`'s `init_8c058a1c`)
+    gets a label. Undo: rename.
 
 ## Decided (2026-11-28)
 
@@ -498,6 +531,38 @@ Each one says what was done and how to undo it.
     `default`, the features reply in a variable of its own. No effect:
     `*src++`, `src[0]`, a block; worse: the command store first.
   The forcing oracle did not run on it (`force.py`: "no allocator run").
+- **`cabinet`: 15 functions do not match** (42 do), so the unit is still
+  built from `naomi/asm/023be8_cabinet.src`; its D and B match, its C does
+  not (below). Measured: SHC's scratch-register and pool-load picks in a
+  function depend on the functions compiled before it in the file (the three
+  one-load getters `CabinetGetLateDrain`..`CabinetGetSegmentRefund` pick r3,
+  r2, r3 alone or after two other functions, r2, r3, r2 after one; they
+  matched once the functions above them did), so a miss can shift the picks
+  of every function after it, and `ClearMacFiles`, which matches compiled
+  alone, misses in the file by one store's slot. The rest:
+  - scratch picks only: `CabinetApplyVolume` (also the order of two hoisted
+    pool loads), `CabinetVibStart`, `CabinetVibStep`, `CabinetUpdateCredits`,
+    `CabinetReadSwitches`; `compareStage`/`compareScore` load the next
+    comparator's address into r0, ours r3 (no effect: `if`/`else` chains, the
+    call without `(*)`);
+  - allocation: `motorSetupStep` (NAOMI spills the model letter and an
+    `AxisRange *` to one stack slot; ours keeps them in registers),
+    `defaultSettings` (NAOMI keeps 0 in r13), `CabinetRecordPlay` (the two
+    `CabinetSettings` pointers swap r13/r14; declaration order has no
+    effect), `CabinetGetAxis` (NAOMI computes the range into a third
+    register; the per-case `return` the layout needs is kept),
+    `readReplies` (the two row offsets' order);
+  - `CabinetSendOutputs`: NAOMI adds each index to the queue's row
+    separately (`len + 2`, then the row); ours folds row + `len` once. A
+    local `len` or `Uint8 *` row, 2D indexing: no effect;
+  - `CabinetRankInsert`: NAOMI's frame is 16 bytes larger than the keys
+    (`RankKeys`) need, and it keeps `time` in r9 and the comparator's
+    address on the stack. An `int keys[10]` gives the frame (not kept:
+    padding); explicit `src`/`dst` pointers for the shift: worse.
+  - C section: NAOMI 4-aligns `const_dataEmpty_8c04ef04` and
+    `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
+    "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
+    arrays (measured), and other units need their names. Ours end at 0x1c0.
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
   write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
   counts the file as 0 files and still passes (as it does for a PHP fatal
@@ -511,10 +576,10 @@ Each one says what was done and how to undo it.
 - **sh4objtest struct returns.** The `SpriteGetQuadSize` test passes dummy
   arguments to reach @(0,R15). Functions that would need another such
   workaround are left untested and listed below.
-  - `BusInputUpdateCabinet` (`bus_input`): mocking `game`'s `FUN_8c0249e4`,
+  - `BusInputUpdateCabinet` (`bus_input`): mocking `game`'s `CabinetGetAxisRange_8c0249e4`,
     which returns a 4-byte struct through a pointer at @(0,R15), would need the
     same dummy arguments.
-  - `requestCourseAssets` (`route`): `023be8`'s `FUN_8c0249be` returns
+  - `requestCourseAssets` (`route`): `023be8`'s `CabinetGetOperatorSettings_8c0249be` returns
     `OperatorSettings` through @(0,R15).
 - **Left untested: `passenger`'s Ome BGM case** (`stopSceneTask`'s end and
   `skipStopTask`): NAOMI's Ome arm sets no track, so the call passes whatever
@@ -528,7 +593,7 @@ Each one says what was done and how to undo it.
   inside its flag.
 - **Inferred names to confirm:**
   - `var_relineMode` and "reverse beep";
-  - the parameters of `FUN_8c0242f4`/`FUN_8c024c7e`;
+  - the parameters of `CabinetVibStart_8c0242f4`/`CabinetGetSwitches_8c024c7e`;
   - `var_8c173cac` (checksum-fail flag) and `const_dataEmpty_8c04ef04`;
   - `njSetPvmTextureList`/`njLoadTexturePvmMemory` in lib unit 078cb8;
   - `pdGetPeripheral` for lib unit 073374's `FUN_8c073870` (`input` calls it as
@@ -606,3 +671,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `cart` (0474b0) in C, not built from it (two functions unmatched, see Open; Taken 66).
 - naomi/src: `coin` (049b60) in C, not built from it (`CoinUpdate` unmatched, see Open; Taken 67).
 - naomi/src: `jvs` (049d8c) in C, not built from it (four functions unmatched, see Open; Taken 68).
+- naomi/src: `cabinet` (023be8) in C, not built from it (see Open; Taken 69).

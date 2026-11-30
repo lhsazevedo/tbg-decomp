@@ -8,11 +8,11 @@
           .IMPORT     _CourseMenuFreeResourceGroup_8c0185c4
           .IMPORT     _SndUpdateAdxVolFade_8c010a40
           .IMPORT     _AsqRequestPvm_8c011ac0
-          .IMPORT     _FUN_8c02426a
-          .IMPORT     _FUN_8c024294
-          .IMPORT     _FUN_8c024514
-          .IMPORT     _FUN_8c024976
-          .IMPORT     _FUN_8c024c7e
+          .IMPORT     _CabinetInstallIdCheck_8c02426a
+          .IMPORT     _CabinetApplyVolume_8c024294
+          .IMPORT     _CabinetInstallMotorSetup_8c024514
+          .IMPORT     _CabinetStartPlay_8c024976
+          .IMPORT     _CabinetGetSwitches_8c024c7e
           .IMPORT     _GameStartSelectedCourse_8c01328c
           .IMPORT     _FUN_8c02bcdc
           .IMPORT     _RenderQueueReset_8c02239c
@@ -458,11 +458,11 @@ LP_8c028290:
 LP_8c028294:
           .DATA.L     _var_8c1d8d60
 LP_8c028298:
-          .DATA.L     _FUN_8c024c7e
+          .DATA.L     _CabinetGetSwitches_8c024c7e
 LP_8c02829c:
           .DATA.L     _FUN_8c0499c4
 LP_8c0282a0:
-          .DATA.L     _FUN_8c024294
+          .DATA.L     _CabinetApplyVolume_8c024294
 LP_8c0282a4:
           .DATA.L     _var_8c1d9128
 LP_8c0282a8:
@@ -1595,9 +1595,9 @@ LP_8c028af2:
 LP_8c028af4:
           .DATA.L     _var_8c1d8d60
 LP_8c028af8:
-          .DATA.L     _FUN_8c024c7e
+          .DATA.L     _CabinetGetSwitches_8c024c7e
 LP_8c028afc:
-          .DATA.L     _FUN_8c024294
+          .DATA.L     _CabinetApplyVolume_8c024294
 LP_8c028b00:
           .DATA.L     _FUN_8c0499c4
 LP_8c028b04:
@@ -1792,9 +1792,9 @@ LP_8c028c68:
 LP_8c028c6c:
           .DATA.L     _TitleStart_8c015fd6
 LP_8c028c70:
-          .DATA.L     _FUN_8c024976
+          .DATA.L     _CabinetStartPlay_8c024976
 LP_8c028c74:
-          .DATA.L     _FUN_8c024514
+          .DATA.L     _CabinetInstallMotorSetup_8c024514
 LP_8c028c78:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c028c7c:
@@ -1822,7 +1822,7 @@ LP_8c028ca4:
 LP_8c028ca8:
           .DATA.L     _ReplayMenuDemoPlayTask_8c016bf4
 LP_8c028cac:
-          .DATA.L     _FUN_8c02426a
+          .DATA.L     _CabinetInstallIdCheck_8c02426a
 LP_8c028cb0:
           .DATA.L     _CinematicStartTour_8c025af4
 LAB_8c028cb4:

@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 // NAOMI_CHANGE_ARCADE_BUS_CONTROLS: applyThrottle_8c024320 on the cabinet's
-// accelerator (FUN_8c024c26(1)), read twice, against (max, min). With max 255
+// accelerator (CabinetGetAxis_8c024c26(1)), read twice, against (max, min). With max 255
 // and min the DC deadzone it is the DC function, so these are its cases.
 return new class extends TestCase {
     private int $trigger;
@@ -57,8 +57,8 @@ return new class extends TestCase {
         $bus = $this->setup(0, 0, 1, 0.2, 999);
 
         $this->call('_applyThrottleCabinet_8c03b816')->with(255, $this->deadzone);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
 
         $this->shouldWriteFloat($bus + 0x27c, 0.19975000619888306);
         $this->shouldWriteFloat($bus + 0x2e8, 4622.7861328125);
@@ -73,8 +73,8 @@ return new class extends TestCase {
         $bus = $this->setup(200, 50, 1, 0.2, 99999);
 
         $this->call('_applyThrottleCabinet_8c03b816')->with(255, $this->deadzone);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
 
         $this->shouldWriteFloat($bus + 0x27c, 0.19975000619888306);
         $this->shouldWriteFloat($bus + 0x2e8, 4622.7861328125);
@@ -89,8 +89,8 @@ return new class extends TestCase {
         $bus = $this->setup(0, 0, 2, 0.05, 999, 0);
 
         $this->call('_applyThrottleCabinet_8c03b816')->with(255, $this->deadzone);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
 
         $this->shouldWriteFloat($bus + 0x27c, 0.04975000023841858);
         $this->shouldCall('_sdMidiPlay')->with(0xcafe0900, 1, 0x26, 0);
@@ -105,8 +105,8 @@ return new class extends TestCase {
         $bus = $this->setup(0, 0, 2, 0.05, 999, 2);
 
         $this->call('_applyThrottleCabinet_8c03b816')->with(255, $this->deadzone);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
 
         $this->shouldWriteFloat($bus + 0x27c, 0.04975000023841858);
         $this->shouldCall('_sdMidiPlay')->with(0xcafe0900, 1, 0x25, 0);
@@ -122,8 +122,8 @@ return new class extends TestCase {
         $bus = $this->setup(200, 50, 1, 0.0, 100);
 
         $this->call('_applyThrottleCabinet_8c03b816')->with(255, $this->deadzone);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
 
         $this->shouldWriteLong($bus + 0x2e4, 236);
         $this->shouldCall('_njSin')->with(236)->andReturn(0.5);
@@ -138,8 +138,8 @@ return new class extends TestCase {
         $bus = $this->setup(200, 50, 1, 0.0, 100);
 
         $this->call('_applyThrottleCabinet_8c03b816')->with(255, $this->deadzone);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
 
         $this->shouldWriteLong($bus + 0x2e4, 236);
         $this->shouldCall('_njSin')->with(236)->andReturn(0.9);
@@ -158,8 +158,8 @@ return new class extends TestCase {
         $bus = $this->setup(200, 50, 0, 0.0, 0);
 
         $this->call('_applyThrottleCabinet_8c03b816')->with(255, $this->deadzone);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
 
         $this->shouldWriteLong($bus + 0x2e4, 546);
         $this->shouldCall('_njSin')->with(546)->andReturn(0.9);
@@ -180,8 +180,8 @@ return new class extends TestCase {
         $bus = $this->setup(255, 0, 4, 0.0, 5000);
 
         $this->call('_applyThrottleCabinet_8c03b816')->with(255, $this->deadzone);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
-        $this->shouldCall('_FUN_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
+        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($this->trigger);
 
         $this->shouldWriteLong($bus + 0x2e4, 5034);
         $this->shouldCall('_njSin')->with(5034)->andReturn(1.05);

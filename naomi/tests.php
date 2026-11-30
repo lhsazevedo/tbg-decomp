@@ -105,7 +105,7 @@ return [
             // (NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE); the refund is a setting
             // (NAOMI_CHANGE_SEGMENT_REFUND_SETTING); the demo requests the guide's
             // assets (NAOMI_CHANGE_ATTRACT_GUIDE). requestCourseAssets is left
-            // untested: FUN_8c0249be returns a struct through @(0,R15), which
+            // untested: CabinetGetOperatorSettings_8c0249be returns a struct through @(0,R15), which
             // sh4objtest cannot mock.
             "tests" => [
                 "tests/013ae8_route/8c013ae8_requestVehicleAssets.php",
@@ -244,7 +244,7 @@ return [
             // The cabinet's gear lever and its copies of the pedal functions
             // (NAOMI_CHANGE_ARCADE_BUS_CONTROLS); BusInputUpdate starts game's
             // vibration pattern (NAOMI_CHANGE_GAME_VIB_PLAYER).
-            // BusInputUpdateCabinet is untested: its FUN_8c0249e4 returns a
+            // BusInputUpdateCabinet is untested: its CabinetGetAxisRange_8c0249e4 returns a
             // struct, which sh4objtest cannot mock.
             "tests" => [
                 "../tests/024280_bus_input/8c024280_BusInputCapMirrorTraffic.php",
@@ -816,6 +816,71 @@ return [
             "objects" => [
                 "../build/output_test_naomi/naomi/asm/049d8c_jvs.obj",
                 "../build/output_test_naomi/naomi/src/049d8c_jvs.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/023be8_cabinet/8c023be8_motorPhaseStart.php",
+                "tests/023be8_cabinet/8c023c26_motorPhaseSync.php",
+                "tests/023be8_cabinet/8c023c5e_motorPhaseAwaitReset.php",
+                "tests/023be8_cabinet/8c023c88_motorPhaseReset.php",
+                "tests/023be8_cabinet/8c023ca0_motorHandshake.php",
+                "tests/023be8_cabinet/8c023d34_CabinetMotorUpdate.php",
+                "tests/023be8_cabinet/8c023d42_motorLinkReset.php",
+                "tests/023be8_cabinet/8c023d52_CabinetCheckLink.php",
+                "tests/023be8_cabinet/8c023d9c_showIoError.php",
+                "tests/023be8_cabinet/8c023f1a_checkBoard.php",
+                "tests/023be8_cabinet/8c023f7e_CabinetReleaseTexture.php",
+                "tests/023be8_cabinet/8c023fd4_CabinetLoadTexture.php",
+                "tests/023be8_cabinet/8c024012_CabinetLoadMacFiles.php",
+                "tests/023be8_cabinet/8c0240a0_CabinetQueueMacFile.php",
+                "tests/023be8_cabinet/8c0240c8_CabinetClearMacFiles.php",
+                "tests/023be8_cabinet/8c024110_idShowStep.php",
+                "tests/023be8_cabinet/8c02416c_idCodeStep.php",
+                "tests/023be8_cabinet/8c024258_idCheckTask.php",
+                "tests/023be8_cabinet/8c02426a_CabinetInstallIdCheck.php",
+                "tests/023be8_cabinet/8c024294_CabinetApplyVolume.php",
+                "tests/023be8_cabinet/8c0242f4_CabinetVibStart.php",
+                "tests/023be8_cabinet/8c024332_CabinetVibStep.php",
+                "tests/023be8_cabinet/8c0243a2_CabinetVibReset.php",
+                "tests/023be8_cabinet/8c0243e0_motorSetupStep.php",
+                "tests/023be8_cabinet/8c0244f4_motorSetupTask.php",
+                "tests/023be8_cabinet/8c024514_CabinetInstallMotorSetup.php",
+                "tests/023be8_cabinet/8c024554_CabinetMotorSend.php",
+                "tests/023be8_cabinet/8c024560_CabinetSetLamps.php",
+                "tests/023be8_cabinet/8c0245a0_CabinetSendOutputs.php",
+                "tests/023be8_cabinet/8c0246b0_resetOutputs.php",
+                "tests/023be8_cabinet/8c0246c2_CabinetSetRankName.php",
+                "tests/023be8_cabinet/8c0246ea_CabinetSubtractTally.php",
+                "tests/023be8_cabinet/8c0246f4_compareStage.php",
+                "tests/023be8_cabinet/8c024714_compareScore.php",
+                "tests/023be8_cabinet/8c024758_compareTime.php",
+                "tests/023be8_cabinet/8c02476e_CabinetRankInsert.php",
+                "tests/023be8_cabinet/8c0248d8_CabinetRecordPlay.php",
+                "tests/023be8_cabinet/8c024976_CabinetStartPlay.php",
+                "tests/023be8_cabinet/8c024996_CabinetFUN_8c024996.php",
+                "tests/023be8_cabinet/8c0249a0_CabinetFUN_8c0249a0.php",
+                "tests/023be8_cabinet/8c0249ac_CabinetGetLateDrain.php",
+                "tests/023be8_cabinet/8c0249b2_CabinetGetMotorType.php",
+                "tests/023be8_cabinet/8c0249b8_CabinetGetSegmentRefund.php",
+                "tests/023be8_cabinet/8c0249be_CabinetGetOperatorSettings.php",
+                "tests/023be8_cabinet/8c0249d0_CabinetGetRanking.php",
+                "tests/023be8_cabinet/8c0249e4_CabinetGetAxisRange.php",
+                "tests/023be8_cabinet/8c024a68_defaultSettings.php",
+                "tests/023be8_cabinet/8c024aee_loadSettings.php",
+                "tests/023be8_cabinet/8c024b44_coinInserted.php",
+                "tests/023be8_cabinet/8c024ba0_CabinetUpdateCredits.php",
+                "tests/023be8_cabinet/8c024c14_CabinetGetSteering.php",
+                "tests/023be8_cabinet/8c024c26_CabinetGetAxis.php",
+                "tests/023be8_cabinet/8c024c7e_CabinetGetSwitches.php",
+                "tests/023be8_cabinet/8c024ce6_readReplies.php",
+                "tests/023be8_cabinet/8c024dd4_CabinetReadSwitches.php",
+                "tests/023be8_cabinet/8c024e4c_CabinetStart.php",
+                "tests/023be8_cabinet/8c024e8e_CabinetInit.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/023be8_cabinet.obj",
+                "../build/output_test_naomi/naomi/src/023be8_cabinet.obj",
             ]
         ],
     ],

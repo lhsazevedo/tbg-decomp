@@ -4,11 +4,11 @@
           .IMPORT     _BusDriveEnterKnockback_8c023bce
           .IMPORT     _CollisionQueueTest_8c02e4ac
           .IMPORT     _SndUpdateAdxVolFade_8c010a40
-          .IMPORT     _FUN_8c0242f4
-          .IMPORT     _FUN_8c0246ea
-          .IMPORT     _FUN_8c0249ac
-          .IMPORT     _FUN_8c0249b8
-          .IMPORT     _FUN_8c024c26
+          .IMPORT     _CabinetVibStart_8c0242f4
+          .IMPORT     _CabinetSubtractTally_8c0246ea
+          .IMPORT     _CabinetGetLateDrain_8c0249ac
+          .IMPORT     _CabinetGetSegmentRefund_8c0249b8
+          .IMPORT     _CabinetGetAxis_8c024c26
           .IMPORT     _GameEnterDrive_8c01306e
           .IMPORT     _RouteInstallSegmentReload_8c01468e
           .IMPORT     _FUN_8c02ad5c
@@ -477,7 +477,7 @@ LP_8c042c00:
 LP_8c042c04:
           .DATA.L     _var_currentCourseConfig_8c18ad18
 LP_8c042c08:
-          .DATA.L     _FUN_8c0246ea
+          .DATA.L     _CabinetSubtractTally_8c0246ea
 LP_8c042c0c:
           .DATA.L     _var_worstPenaltyDelta_8c1bb8f0
 LP_8c042c10:
@@ -798,7 +798,7 @@ LP_8c042e50:
 LP_8c042e54:
           .DATA.L     H'3E8E38E4
 LP_8c042e58:
-          .DATA.L     _FUN_8c0242f4
+          .DATA.L     _CabinetVibStart_8c0242f4
 LP_8c042e5c:
           .DATA.L     _var_frameSpeed_8c22866c
 LAB_8c042e60:
@@ -1151,7 +1151,7 @@ LP_8c0430d0:
 LP_8c0430d4:
           .DATA.L     _var_hudState_8c22643c+H'3C
 LP_8c0430d8:
-          .DATA.L     _FUN_8c0246ea
+          .DATA.L     _CabinetSubtractTally_8c0246ea
 LP_8c0430dc:
           .DATA.L     _var_cooldownCollision_8c228690
 LP_8c0430e0:
@@ -1847,7 +1847,7 @@ LP_8c0435b8:
 LP_8c0435bc:
           .DATA.L     _var_runState_8c2285c4
 LP_8c0435c0:
-          .DATA.L     _FUN_8c0249ac
+          .DATA.L     _CabinetGetLateDrain_8c0249ac
 LP_8c0435c4:
           .DATA.L     _var_prevLane_8c228684
 LP_8c0435c8:
@@ -1970,7 +1970,7 @@ LP_8c043694:
 LP_8c043698:
           .DATA.L     _var_busState_8c1bb9d0+H'384
 LP_8c04369c:
-          .DATA.L     _FUN_8c024c26
+          .DATA.L     _CabinetGetAxis_8c024c26
 LAB_8c0436a0:
           MOV.W       LP_8c04376a,R0
           MOV.L       R13,@(R0,R14)
@@ -2098,7 +2098,7 @@ LP_8c043776:
 LP_8c043778:
           .DATA.L     H'3C23D70A
 LP_8c04377c:
-          .DATA.L     _FUN_8c0242f4
+          .DATA.L     _CabinetVibStart_8c0242f4
 LP_8c043780:
           .DATA.L     _var_driveMode_8c1bb8c8
 LP_8c043784:
@@ -2219,7 +2219,7 @@ LP_8c043854:
 LP_8c043856:
           .DATA.W     H'FF38
 LP_8c043858:
-          .DATA.L     _FUN_8c0249b8
+          .DATA.L     _CabinetGetSegmentRefund_8c0249b8
 LP_8c04385c:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c043860:
@@ -2227,7 +2227,7 @@ LP_8c043860:
 LP_8c043864:
           .DATA.L     __modls
 LP_8c043868:
-          .DATA.L     _FUN_8c0246ea
+          .DATA.L     _CabinetSubtractTally_8c0246ea
 _runPhaseTask_8c02c072:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -2463,7 +2463,7 @@ LP_8c043a04:
 LP_8c043a08:
           .DATA.L     _var_wallHitBits_8c228660
 LP_8c043a0c:
-          .DATA.L     _FUN_8c0242f4
+          .DATA.L     _CabinetVibStart_8c0242f4
 LAB_8c043a10:
           MOV         #5,R4
 LAB_8c043a12:

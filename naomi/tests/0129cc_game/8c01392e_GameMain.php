@@ -28,7 +28,7 @@ return new class extends TestCase {
         $this->shouldCall('_gdFsGetDrvStat')->andReturn(0);
         $this->shouldCall('_gdFsReqDrvStat');
         $this->shouldCall('_TaskRunGroup_8c014b42')->with($this->addressOf('_var_tasks_8c1ba3c8'));
-        $this->shouldCall('_FUN_8c0249b2')->andReturn(3);
+        $this->shouldCall('_CabinetGetMotorType_8c0249b2')->andReturn(3);
         $this->shouldReturn(0);
     }
 
@@ -40,8 +40,8 @@ return new class extends TestCase {
 
         $this->shouldRunTheIo(coins: true);
         $this->shouldCall('_TaskRunGroup_8c014b42')->with($this->addressOf('_var_tasks_8c1ba3c8'));
-        $this->shouldCall('_FUN_8c0249b2')->andReturn(2);
-        $this->shouldCall('_FUN_8c023d34');
+        $this->shouldCall('_CabinetGetMotorType_8c0249b2')->andReturn(2);
+        $this->shouldCall('_CabinetMotorUpdate_8c023d34');
         $this->shouldReturn(0);
     }
 
@@ -84,12 +84,12 @@ return new class extends TestCase {
     private function shouldRunTheIo(bool $coins): void
     {
         $this->shouldCall('_CoinUpdate_8c049bf0');
-        $this->shouldCall('_FUN_8c024dd4');
+        $this->shouldCall('_CabinetReadSwitches_8c024dd4');
         if ($coins) {
-            $this->shouldCall('_FUN_8c024ba0');
+            $this->shouldCall('_CabinetUpdateCredits_8c024ba0');
         }
-        $this->shouldCall('_FUN_8c023d52');
-        $this->shouldCall('_FUN_8c0245a0');
+        $this->shouldCall('_CabinetCheckLink_8c023d52');
+        $this->shouldCall('_CabinetSendOutputs_8c0245a0');
         $this->shouldCall('_CoinSave_8c049cec');
     }
 };

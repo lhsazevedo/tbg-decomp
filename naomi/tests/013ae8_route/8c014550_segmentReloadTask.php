@@ -8,7 +8,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 // a hold state that waits out its timer. NAOMI_CHANGE_SEGMENT_START_CARDS: the
 // teardown sets the segment's schedule time and, in a run, shows its start
 // card. NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE: no interior texture to bind.
-// NAOMI_CHANGE_GAME_VIB_PLAYER: FUN_8c0243a2 after the pass starts.
+// NAOMI_CHANGE_GAME_VIB_PLAYER: CabinetVibReset_8c0243a2 after the pass starts.
 return new class extends TestCase {
     /** State 0: start the screen, arm the segment's cutscene, sync its assets, start the pass, draw. */
     public function test_state0_starts_pass(): void
@@ -30,7 +30,7 @@ return new class extends TestCase {
             0,
             $this->addressOf('_RouteSetLatch_8c014330'),
         );
-        $this->shouldCall('_FUN_8c0243a2');
+        $this->shouldCall('_CabinetVibReset_8c0243a2');
         $this->shouldWriteLong($task + 0x08, 1);
         $this->shouldCall('_drawLoadingScreen_8c026e2c')->with(1);
     }
@@ -177,7 +177,7 @@ return new class extends TestCase {
             '_EventPickForSegment_8c02b170' => 4,
             '_TileStreamLoad_8c021810' => 4,
             '_TileStreamRequestUpload_8c02190a' => 4,
-            '_FUN_8c0243a2' => 4,
+            '_CabinetVibReset_8c0243a2' => 4,
             '_FUN_8c0366f4' => 4,
         ] as $sym => $size) {
             $this->setSize($sym, $size);

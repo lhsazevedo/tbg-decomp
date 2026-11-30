@@ -61,7 +61,7 @@ archive, assembled with `UNIT_TESTING`. NAOMI-only tests live in
 `tests/` where NAOMI does not change what they check (`CinematicStartTour`'s
 does, so it is left out, as are `PracticeMenuReturn`'s, `ProfileFileEnter`'s, `AlbumEnter`'s, `CourseMenuReturn`'s,
 `CourseMenuRequestCommonResources`', `bus_init`'s, two of `render`'s, two of `traffic`'s, `drive_cue`'s, `BusCameraUpdate`'s, ten of `asset_queues`', three of `vm_select`'s, three of `file_select`'s, three of `scene_objects`', `installResults`', four of `input`'s, `updateGearSelector`'s, `BusInputUpdate`'s, `updateTask`'s, `HudInstall`'s, `stopSceneTask`'s, `skipStopTask`'s, `PassengerStopSceneInit`'s, `demoLoadTask`'s, `AttractStart`'s, seven of `route`'s, two of `stop`'s, all of `game`'s and all but five of `grading`'s, which have
-NAOMI counterparts but `pauseUpdate`'s, `attractDemoTask`'s and `onFadeRunFailed`'s, whose functions NAOMI drops; `requestCourseAssets`' has none: its `FUN_8c0249be` returns a
+NAOMI counterparts but `pauseUpdate`'s, `attractDemoTask`'s and `onFadeRunFailed`'s, whose functions NAOMI drops; `requestCourseAssets`' has none: its `CabinetGetOperatorSettings_8c0249be` returns a
 struct through `@(0,R15)`, which sh4objtest cannot mock). Paths in `naomi/tests.php` are relative to it.
 
 An archive must carry the C's names, so a test finds the same symbols in both
@@ -118,7 +118,7 @@ estimates.
 | 8C022064-8C02219C | `010fe8_heap` | src (C) | same |
 | 8C02219C-8C023468 | `011120_asset_queues` | src (C, NAOMI flags) | same |
 | 8C023468-8C023BE8 | `012324_input` | src (C, NAOMI flags) | same |
-| 8C023BE8-8C024EEC | `023be8` | naomi/asm (C D B) | - |
+| 8C023BE8-8C024EEC | `023be8_cabinet` | naomi/asm (C D B), C in progress | - |
 | 8C024EEC-8C025BB4 | `0129cc_game` | src (C, NAOMI flags) | same |
 | 8C025BB4-8C026EF8 | `013ae8_route` | src (C, NAOMI flags) | same |
 | 8C026EF8-8C026FE4 | `0149b0_sbinit` | src (C, NAOMI flags) | same |
@@ -192,9 +192,9 @@ estimates.
 | 8C049D8C-8C04AB7C | `049d8c_jvs` | naomi/asm (D B), C in progress | - |
 
 Cuts the code settled, against the draft map: the bootstrap named the three
-units after `input` one off. `023be8` is NAOMI's own (the arcade I/O:
-switches, axes, lamps, the vibration player, the motor board; the `FUN_`
-functions earlier rows call `game`'s), `024eec_game` is DC `game` (its
+units after `input` one off. `023be8_cabinet` is NAOMI's own (the arcade I/O:
+switches, axes, lamps, the vibration player, the motor board; the functions
+earlier rows call `game`'s), `024eec_game` is DC `game` (its
 `GameInit`..`GameExit` by name) and `025bb4_route` DC `route` (`s_reline_bus.dat`,
 the course tables), with `unused_load`'s one function in it (a tail call
 crosses 8C026E2C); their D and B were recut at `init_8c058ae4` and
@@ -239,6 +239,28 @@ Built from `naomi/src`:
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
+- `023be8_cabinet` (`Cabinet`): the cabinet. `CabinetInit` clears the
+  settings, `CabinetStart` initialises `jvs` and `coin`, shows the I/O error
+  screen if the board falls short (two players, 12 switches, 3 axes, a coin
+  chute), loads the backed-up `CabinetSettings` (defaults on a failed read or
+  a bad magic) and resets the outputs and the motor link.
+  `CabinetReadSwitches` turns board 1's switch and analog reports into each
+  player's held/pressed/released words (`CabinetGetSwitches`) and the axes
+  (`CabinetGetAxis`, rescaled by `CabinetSettings`' ranges); TEST, or bit 4 of `0475c4`'s `var_8c252661` clear, leaves for the
+  test mode. `CabinetSendOutputs` queues
+  a general purpose output command (0x32) on the last board: the lamps
+  (`CabinetSetLamps`) and the motor command (`CabinetMotorSend`),
+  bit-reversed and inverted. The motor link handshakes (0xf1 reset, 0xf0
+  sync, 0x3f start, each until echoed, 30 tries) through the two players'
+  switch bits 15-12, then hands over to `input`'s status check;
+  `CabinetVibStart`/`Step` play a motor type's command patterns, and
+  `CabinetInstallMotorSetup` sends the model letter and the steering centre
+  before calling `title`. Also: two ranking tables of 10
+  (`CabinetRankInsert`), play statistics (`CabinetRecordPlay`), the operator
+  settings, the credits chime (`CabinetUpdateCredits`), a switch code that
+  shows the board IDs, the queue of cart files `CabinetLoadMacFiles` loads,
+  and a texture loader for `title`. The command meanings, the settings'
+  fields and the rankings' keys are inferred from the code.
 - `0474b0_cart` (`Cart`): the cartridge's protection chip through the ROM port
   at 0xa05f7000 (offset high half with flags in bits 15-12, low half, data).
   `CartWriteRam` writes up to 0x10000 bytes at `addr` + 0x20000 with flags
@@ -258,7 +280,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   `CoinSave` hands new coins to `0475c4`'s `FUN_8c049b22` with interrupts
   masked, and every 16 frames calls its `FUN_8c049afe` (which reads the clock
   at 0xa0710000); either waits while `FUN_8c048222` returns nonzero.
-  `CoinInit` clears the state (`023be8` calls it). What the counts, the
+  `CoinInit` clears the state (`cabinet` calls it). What the counts, the
   save and `var_8c252670` are is inferred.
 - `049d8c_jvs` (`Jvs`): the JVS I/O boards, through `0475c4`'s link
   functions (port, node, length, data). `JvsInit` clears the state, addresses
@@ -274,7 +296,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   are counted by status and report), let `04b1ac`'s handlers (the D table,
   by command) walk its reports, and read the coin slots (count changes into
   `coins`; a count over 0x1000 queues a decrement 0x30 of the whole count)
-  and the first 4 players' service switches (bits 4-7). `023be8` calls
+  and the first 4 players' service switches (bits 4-7). `cabinet` calls
   `JvsInit` and `JvsSetPollBoard`, and reads the boards' state. The names are
   the JVS protocol's; the frame header's fields (`JvsFrame`) are inferred.
 
@@ -291,7 +313,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
 - No `.INCBIN`. Raw data left in `naomi/asm` for hand-fixing:
   - the cart header (`020000_header`, all `.DATA.L`);
   - code no function start reaches, emitted as `.DATA.W`: game units
-    `023be8`,
+    `023be8_cabinet`,
     `0475c4`, `021000_startup` (one halfword); library
     units `04b1ac`, `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
     `09b9a4`, `09cc00`, `09ff98`, `0a6344`, `0a75f4`, `0b5080`, `0b7238`,
@@ -360,7 +382,7 @@ with its copy where NAOMI inserts new ones:
 | `CinematicStartTour` | `NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE` | The caption textbox is 0x20 tall (one line; DC 0x40) |
 | `ReplayMenuFreeSessionAssets` | `NAOMI_CHANGE_RELINE_BUS` | `CurrentCourse` gains `relineBus_0x50` (`s_`/`w_reline_bus.dat`, loaded by `route` outside the attract demo), freed here unless `var_isAttractDemo` |
 | `placeBus`, `BusInitStart` | `NAOMI_CHANGE_RELINE_BUS` | While `var_relineMode` is set, the bus starts at reline point `var_hudState.relinePoint_0x3c` (`stop`'s `StopGetRelineArea`; 99 = the first stop) instead of the segment's stop, and its camera state is restored; mode 1 also keeps the doors shut |
-| `ReplayMenuFreeSessionAssets`, `driveCueTask` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | Vibration goes through a pattern player of NAOMI's own in `game`: `FUN_8c0243a2` resets it where DC calls `VibClear`, `FUN_8c0242f4(0)` starts a pattern where `driveCueTask` called `VibStart(1/2)`, and `FUN_8c024332` steps it every frame where it called `VibUpdate` (no port or setting check) |
+| `ReplayMenuFreeSessionAssets`, `driveCueTask` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | Vibration goes through a pattern player of NAOMI's own in `game`: `CabinetVibReset_8c0243a2` resets it where DC calls `VibClear`, `CabinetVibStart_8c0242f4(0)` starts a pattern where `driveCueTask` called `VibStart(1/2)`, and `CabinetVibStep_8c024332` steps it every frame where it called `VibUpdate` (no port or setting check) |
 | `driveCueTask` | `NAOMI_CHANGE_STOP_NAME_ADX` | The stop-name ADX is segment + 30/8/17 (Wangan/Shinjuku/Ome; DC 63/40/17), with no practice-lesson offset (the lesson tests are left, dead) |
 | `DriveCueStartReverseBeep`, `DriveCueStopReverseBeep`, `clearReverseBeep`, `DriveCueInit` | `NAOMI_CHANGE_REVERSE_BEEP` | New: `bus_input` starts a MIDI loop (`midiHandles[2]`, sequence 2) on shifting into reverse (gear 5) and stops it on shifting out; `DriveCueState` gains `reverseBeepOn_0x1c` (B 0x20), cleared by `DriveCueInit` |
 | `SpriteGetQuadSize` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: the width and height of an entry of a quad-texture sprite sheet (byte offsets to entries of size then UVs; `quad_sprite` draws them), for `title` |
@@ -376,12 +398,12 @@ with its copy where NAOMI inserts new ones:
 | `var_bootSentinel` | `NAOMI_CHANGE_BOOT_SENTINEL_8_BYTES` | 8 bytes (DC 12): `InputCheckColdBoot`'s `strcpy` of "FortyFive" runs 2 bytes into `game`'s B (`var_8c173d2c`, which nothing reads) |
 | `inputManualTask`, `inputAutoTask` | `NAOMI_CHANGE_NO_PAD_VIB_PORT` | No vibration pack lookup on ports 1/2, and no clearing of the pad state when port 0 has no controller; the manual task sets `var_vibport` to -1 every frame, the auto task leaves it (its `else` is empty) |
 | `InputInstall`, `inputRawTask` | `NAOMI_CHANGE_INPUT_RAW_TASK` | New: mode 2 installs a task that copies port 0's held buttons as they are (`pdGetPeripheral` is lib unit `073374`'s, an inferred name) |
-| `FUN_8c023a4e`, `FUN_8c023ab8`, `FUN_8c023b74`, `FUN_8c023b84` | `NAOMI_CHANGE_MOTOR_STATUS` | New: the motor board's status check (`~` of bits 15-12 of `game`'s two I/O words; 0xff 31 times in a row moves `game`'s link to phase 2, codes E0-E3/E6-E9/EA to phase 1) and its "MOTOR TROUBLE CODE" / "MOTOR NETWORK ERROR" prints; `game`'s motor state machine (`init_8c0585c4`/`init_8c0585d8`) calls them. The I/O words are `Uint16[4]`s, the form that matches |
+| `FUN_8c023a4e`, `FUN_8c023ab8`, `FUN_8c023b74`, `FUN_8c023b84` | `NAOMI_CHANGE_MOTOR_STATUS` | New: the motor board's status check (`~` of bits 15-12 of `game`'s two I/O words; 0xff 31 times in a row moves `game`'s link to phase 2, codes E0-E3/E6-E9/EA to phase 1) and its "MOTOR TROUBLE CODE" / "MOTOR NETWORK ERROR" prints; `game`'s motor state machine (`init_motorPhases_8c0585c4`/`init_motorModes_8c0585d8`) calls them. The I/O words are `Uint16[4]`s, the form that matches |
 | `init_dataEmpty` | `NAOMI_CHANGE_DATA_EMPTY_IN_GAME` | Points at `game`'s `const_dataEmpty` (8C04EF04, between its "DJG" and `input`'s "FortyFive"); `asset_queues` has no C section |
-| `BusCameraUpdate` | `NAOMI_CHANGE_ARCADE_VIEW_BUTTON` | The view changes on the cabinet's switch 0x10 (`game`'s `FUN_8c024c7e(1, mask)`, pressed switches) instead of the pad's Y, and never in the attract demo |
+| `BusCameraUpdate` | `NAOMI_CHANGE_ARCADE_VIEW_BUTTON` | The view changes on the cabinet's switch 0x10 (`game`'s `CabinetGetSwitches_8c024c7e(1, mask)`, pressed switches) instead of the pad's Y, and never in the attract demo |
 | `BusCameraUpdate` | `NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME` | The cockpit camera is (0, 2 + pitch offset, 0) through the bus's world matrix (`njCalcPoint`), not its position raised by that height; a dead `if (0)` before `njInitCamera` (a guess) shapes the registers |
 | `BusTask` | `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` | Outside the attract demo the cabinet drives the bus: `bus_input`'s `BusInputUpdateCabinet` (NAOMI's own) runs instead of `BusInputUpdate`, switch 4 closes the doors and 8 requests the stop announcement (DC: the pad's A for both; the demo keeps A for the doors), and 2 plays SFX 25. The input call re-reads `var_isAttractDemo` in its else arm |
-| `updateGearSelector`, `applyThrottleCabinet`, `applyBrakingCabinet`, `applyBrakingSfxCabinet`, `BusInputUpdateCabinet` | `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` | `bus_input`: the gear selector is a reverse lever (held switch 0x2000 takes gear 5 to 0, 0x1000 gear 0 to 5, starting or stopping the reverse beep; not in the attract demo), for both input paths. New: copies of the pedal functions and `BusInputUpdate` on the cabinet's axes (`game`'s `FUN_8c0249e4` range, `FUN_8c024c26` reading; deadzone = rest + 16, the peak rescaled to the axis's own maximum), signal switches 0x100/0x200 (toward the side already on does nothing) and wheel (`FUN_8c024c14`, deadzone 4; DC 8) |
+| `updateGearSelector`, `applyThrottleCabinet`, `applyBrakingCabinet`, `applyBrakingSfxCabinet`, `BusInputUpdateCabinet` | `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` | `bus_input`: the gear selector is a reverse lever (held switch 0x2000 takes gear 5 to 0, 0x1000 gear 0 to 5, starting or stopping the reverse beep; not in the attract demo), for both input paths. New: copies of the pedal functions and `BusInputUpdate` on the cabinet's axes (`game`'s `CabinetGetAxisRange_8c0249e4` range, `CabinetGetAxis_8c024c26` reading; deadzone = rest + 16, the peak rescaled to the axis's own maximum), signal switches 0x100/0x200 (toward the side already on does nothing) and wheel (`CabinetGetSteering_8c024c14`, deadzone 4; DC 8) |
 | `BusInputUpdate` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | Starting the engine plays `game`'s pattern 1 (DC `VibStart(0)`) |
 | `BusTask` | `NAOMI_CHANGE_DEMO_BUS_CAMERA` | The demo play mode also takes the bus camera while `attract`'s `var_8c1d9094` (NAOMI's own) is 1 |
 | `SceneObjectsStartAssetRequests`, `SceneObjectsInstall` | `NAOMI_CHANGE_SCENE_OBJECT_START_PHASE` | Type-2/3 rows carry a fifth flag byte that their slot keeps (`AssetRequestSlot` grows to 0x1c, `startPhase_0x18`) and their task starts in (DC: phase 0); an empty `default:` first in `SceneObjectsInstall`'s switch (a guess) shapes the scratch registers |
@@ -395,7 +417,7 @@ with its copy where NAOMI inserts new ones:
 | `updateTask` | `NAOMI_CHANGE_RELINE_BUS` | A nonzero low byte of the map's `markAudioCue_0x3b8` is stored to `HudState.relinePoint_0x3c` (HudState grows to 0x40; `bus_init` reads it) |
 | `init_hudPanel` | `NAOMI_FIX_HUD_PANEL_SCREEN_EDGE` | The bottom panel reaches x 640 and y 480 (DC 639, 479) |
 | `FUN_8c0365e4`, `FUN_8c0366f4`, `FUN_8c036578`, `FUN_8c036648` | `NAOMI_CHANGE_SEGMENT_START_CARDS` | New: `route`'s load task starts the drive (`GameEnterDrive`, then `InputPollDrive`) through `hud`: on the first segment, and on the second (whose run clock then starts 450 frames before the course config's `ukn_0x0c` time for it), of a day or night course, after 180 frames of card 14/13 of NAOMI's sprite sheet `var_8c1d8d8c` (`globals`) and a fade out |
-| `HudInstallOverlay` and 19 helpers, `updateTask` | `NAOMI_CHANGE_HUD_OVERLAY` | New: on the first segment of a day course outside the attract demo (`game`'s `GameEnterDrive` installs it), a task draws guide prompts from two phase tables (`HudOverlayState.mode_0x10`; the phase is bits 8-11 of the map's cue, set by `updateTask`): doors, announce (blinking the cabinet lamp of that switch, `game`'s `FUN_8c024560`), lane, and sprite-only ones on translucent backdrops; blinking arrows at the signal mark, at each popup for its frames (`updateTask` passes them) and at a new drive instruction; an on-time sign; and once late, `game`'s drain (`FUN_8c0249ac`) off the driver points every 30 frames, with `grading`'s `GradeDrawLateBlink_8c042c94` |
+| `HudInstallOverlay` and 19 helpers, `updateTask` | `NAOMI_CHANGE_HUD_OVERLAY` | New: on the first segment of a day course outside the attract demo (`game`'s `GameEnterDrive` installs it), a task draws guide prompts from two phase tables (`HudOverlayState.mode_0x10`; the phase is bits 8-11 of the map's cue, set by `updateTask`): doors, announce (blinking the cabinet lamp of that switch, `game`'s `CabinetSetLamps_8c024560`), lane, and sprite-only ones on translucent backdrops; blinking arrows at the signal mark, at each popup for its frames (`updateTask` passes them) and at a new drive instruction; an on-time sign; and once late, `game`'s drain (`CabinetGetLateDrain_8c0249ac`) off the driver points every 30 frames, with `grading`'s `GradeDrawLateBlink_8c042c94` |
 | `CourseMenuRequestCommonResources` | `NAOMI_CHANGE_ARCADE_COMMON_RESOURCES` | Loads `arcade_common_parts.dat`, `arcade_common.dat` and `arcade_common.pvm` (DC: `common_*`); `course_menu`'s C grows by 0x16 |
 | `stopSceneTask`, `setCountUpStep` | `NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP` | The stop scene ends as soon as its last phase starts: the run clock no longer counts up to the schedule time (`setCountUpStep` is gone) |
 | `stopSceneTask` | `NAOMI_CHANGE_STOP_BGM_ADX` | The BGM after a stop is ADX time of day + 4/1 (Wangan/Shinjuku; DC 8/2/5); Ome's case sets no track (the call passes whatever r5 holds) |
@@ -403,17 +425,17 @@ with its copy where NAOMI inserts new ones:
 | `PassengerStopSceneInit` | `NAOMI_CHANGE_RELINE_BUS` | Reline mode 1 skips the stop scene (`skipStopTask`); DC: practice mode unless its rules ask for the scene |
 | `AttractStart` | `NAOMI_CHANGE_ATTRACT_DEMOS` | Two demos (index 1 then 0: `demo1`, `demo10`) from a 14-entry table of NAOMI's own (DC: 10 of 20) |
 | `demoLoadTask`, `AttractStart` | `NAOMI_CHANGE_DEMO_QUEUES` | `AttractStart` collects texture memory (`njGarbageTexture(var_tex, 0xc00)`) and inits the queues for 3 DATs and 1 PVM (DC 1 DAT); the load task frees them after unpacking |
-| `AttractRequestAssets`, `AttractInstallGuide` and 20 helpers | `NAOMI_CHANGE_ATTRACT_GUIDE` | New: `route` requests `add_demo_parts.dat`/`.dat`/`.pvm` into `var_8c1d9094.res_0x04` (16 bytes: the demo bus camera word, then the resource group), and `game`'s `GameEnterDrive` installs a task over the demo player (where DC installed `attractDemoTask`): demo 1 runs the cinematic tour, demo 0 a guide of twelve phases (scrolling prompts: close the doors, accelerate, drive safely, announce, signal, brake; bobbing arrows and blinking sprites, the demo paused while a prompt is up, `var_8c1d9094` giving it the bus camera). Either ends after its time (the tour's 1800 frames), on switch 0x80 (free play: `var_8c1d8d60` 1; else when `0475c4`'s `FUN_8c0499c4` allows, starting a game through `game`'s `FUN_8c024976`/`FUN_8c024514`), or when `var_8c1d8d20`'s first two words pass their values at the start (to the title); one empty uncalled function (`FUN_8c0280f8`) |
+| `AttractRequestAssets`, `AttractInstallGuide` and 20 helpers | `NAOMI_CHANGE_ATTRACT_GUIDE` | New: `route` requests `add_demo_parts.dat`/`.dat`/`.pvm` into `var_8c1d9094.res_0x04` (16 bytes: the demo bus camera word, then the resource group), and `game`'s `GameEnterDrive` installs a task over the demo player (where DC installed `attractDemoTask`): demo 1 runs the cinematic tour, demo 0 a guide of twelve phases (scrolling prompts: close the doors, accelerate, drive safely, announce, signal, brake; bobbing arrows and blinking sprites, the demo paused while a prompt is up, `var_8c1d9094` giving it the bus camera). Either ends after its time (the tour's 1800 frames), on switch 0x80 (free play: `var_8c1d8d60` 1; else when `0475c4`'s `FUN_8c0499c4` allows, starting a game through `game`'s `CabinetStartPlay_8c024976`/`CabinetInstallMotorSetup_8c024514`), or when `var_8c1d8d20`'s first two words pass their values at the start (to the title); one empty uncalled function (`FUN_8c0280f8`) |
 | `var_loadingResourceGroup` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | Gone from `globals`' B, and `game` no longer requests `loading.pvm`/`load_parts.dat`/`loading.dat`: NAOMI's `route` draws a loading screen of its own (`load_arcade.pvr`/`.bin`, quad textures). `route`'s and `game`'s DC uses are under the flag; `GameInit` requests `route`'s instead (`RouteRequestLoadingScreen`) |
-| `route` data, `requestCourseAssets` | `NAOMI_CHANGE_ARCADE_COURSES` | NAOMI's course tables (segments, stop counts, scene objects, a 49th course); each `CourseConfig` gains `schedules_0x68`, three schedules, and `requestCourseAssets` stores to `ukn_0x0c` the one `023be8`'s operator setting picks (`FUN_8c0249be`, `OperatorSettings.schedule_0x00`) |
+| `route` data, `requestCourseAssets` | `NAOMI_CHANGE_ARCADE_COURSES` | NAOMI's course tables (segments, stop counts, scene objects, a 49th course); each `CourseConfig` gains `schedules_0x68`, three schedules, and `requestCourseAssets` stores to `ukn_0x0c` the one `cabinet`'s operator setting picks (`CabinetGetOperatorSettings_8c0249be`, `OperatorSettings.schedule_0x00`) |
 | `requestCourseAssets` | `NAOMI_CHANGE_COMMON_DIR` | Shinjuku's and Wangan's courses load from `\COMMON` (DC `\SD_COMMON` etc.); the PVR directories and Ome's stay |
-| `requestCourseAssets`, `routeLoadTask` | `NAOMI_CHANGE_ARCADE_MAC_FILES` | The four mac files are queued only in the attract demo; the load task calls `023be8`'s `FUN_8c024012` (unpacks the entries registered with it) before relocating them |
+| `requestCourseAssets`, `routeLoadTask` | `NAOMI_CHANGE_ARCADE_MAC_FILES` | The four mac files are queued only in the attract demo; the load task calls `cabinet`'s `CabinetLoadMacFiles_8c024012` (unpacks the entries registered with it) before relocating them |
 | `requestCourseAssets`, `routeLoadTask` | `NAOMI_CHANGE_RELINE_BUS` | Outside the attract demo, `s_`/`w_reline_bus.dat` into `relineBus_0x50` (Shinjuku/Wangan); the load task's end clears `HudState.relinePoint_0x3c` |
 | `RouteFreeVehicleAssets`, `segmentReloadTask` | `NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE` | The interior's textures are neither released from nor loaded into the texture cache |
-| `RouteInstallSegmentReload` | `NAOMI_CHANGE_SEGMENT_REFUND_SETTING` | A segment boundary refunds `023be8`'s `FUN_8c0249b8()` driver points (an operator setting; DC 30) |
-| `requestVehicleAssets`, `routeLoadTask` | `NAOMI_CHANGE_ATTRACT_GUIDE` | The attract demo also requests the guide's assets (`AttractRequestAssets`); when the start switch went down during its loading screen (`var_8c1d90a4`), the load task's end drops the demo (render queue, overlay, `game`'s `FUN_8c024976`/`FUN_8c024514`) instead of entering the drive |
+| `RouteInstallSegmentReload` | `NAOMI_CHANGE_SEGMENT_REFUND_SETTING` | A segment boundary refunds `cabinet`'s `CabinetGetSegmentRefund_8c0249b8()` driver points (an operator setting; DC 30) |
+| `requestVehicleAssets`, `routeLoadTask` | `NAOMI_CHANGE_ATTRACT_GUIDE` | The attract demo also requests the guide's assets (`AttractRequestAssets`); when the start switch went down during its loading screen (`var_8c1d90a4`), the load task's end drops the demo (render queue, overlay, `game`'s `CabinetStartPlay_8c024976`/`CabinetInstallMotorSetup_8c024514`) instead of entering the drive |
 | `routeLoadTask`, `segmentReloadTask` | `NAOMI_CHANGE_SEGMENT_START_CARDS` | Outside the attract demo the tasks end in `hud`'s `FUN_8c0365e4`/`FUN_8c0366f4` instead of `GameEnterDrive`; the segment reload first sets `RunState.scheduleTime_0x14` from the course's `ukn_0x0c` for the next stop |
-| `routeLoadTask`, `segmentReloadTask` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | `game`'s `FUN_8c0243a2` after the first queue pass starts |
+| `routeLoadTask`, `segmentReloadTask` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | `game`'s `CabinetVibReset_8c0243a2` after the first queue pass starts |
 | `RouteRequestLoadingScreen` and 8 helpers; the three load tasks, `RouteInstallLoad`, `RouteInstallSegmentReload` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | New: `load_arcade.pvr`/`.bin` (`var_loadingScreen`, `LoadingScreen`), drawn through `quad_sprite`'s `QuadSpriteDraw` on a 0xfff5b757 back color: a frame, a 90-frame timer bar blinking every 10, nine dots with a walking gap, then (table `init_8c061edc`) the route's map at the current segment or, in the attract demo, a panel whose start switch can begin a game (`var_8c1d90a4`). The tasks draw it every frame and hold in a new state until the timer runs out; `routeLoadTask` gains `ROUTE_LOAD_STATE_EXIT` and `segmentReloadTask` `SEGMENT_RELOAD_STATE_HOLD` |
 | `RouteFreeQuadSheet`, `RouteRequestQuadSheet` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: free, and queue from `\SYSTEM`, a quad-texture sprite sheet (`QuadSheet`: texlist, names, entries `.bin`) |
 | `pickWaitingPassengers` | `NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT` | Every candidate spot gets a passenger (up to 16; DC: a random 1..candidates) |
@@ -428,12 +450,12 @@ with its copy where NAOMI inserts new ones:
 | `GameEnterDrive` | `NAOMI_CHANGE_HUD_OVERLAY` | The first segment of a day course, outside the attract demo, installs the overlay (`HudInstallOverlay(var_route)`) |
 | `GameStartCourse` | `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE` | A course starts in manual drive mode (DC: the saved `driveMode_0xc5`) |
 | `bootTask` | `NAOMI_CHANGE_SOUND_LOADS_OWN_FILES` | Once `GameInit`'s assets are in, it hands over to the title at once (DC: a second pass for `manatee.drv`/`bus.mlt`) |
-| `bootTask` | `NAOMI_CHANGE_TITLE_ROM_TEXTURE` | Before `TitleStart`, `title`'s `FUN_8c02b8a4` reads entry 15 of `023be8`'s cartridge ROM table (`init_8c0585e0`) into a 256x256 RGB565 texture of `title`'s (global index 200011) |
-| `GameInit`, `GameMain` | `NAOMI_CHANGE_ARCADE_IO` | `023be8`'s JVS I/O: `GameInit` starts it first (`FUN_8c024e8e`) and brings it up last (`FUN_8c024e4c`: the I/O board check, whose failure shows an error screen; `var_8c1d8d20` cleared; the motor link reset); every frame `GameMain` first runs `coin`'s `CoinUpdate`, reads the switches (`FUN_8c024dd4`; on TEST it exits the system and jumps through a BIOS vector, `0475c4`'s `FUN_8c048076`: the test mode, inferred), checks the board every 1800 frames (`FUN_8c023d52`), sends the outputs (`FUN_8c0245a0`) and runs `CoinSave`. `GameMain` also reserves 0xE0 bytes of frame nothing touches (an unused `char[0xe0]`, a guess) |
-| `GameMain` | `NAOMI_CHANGE_COIN_CREDITS` | Once sound is up (`var_midiHandles[0]`), `FUN_8c024ba0` copies the credit state into `var_8c1d8d20` and, unless free play, plays MIDI SFX 24 on a coin or a service credit (up to 9 credits) |
-| `GameMain` | `NAOMI_CHANGE_MOTOR_STATUS` | After the tasks, steps `023be8`'s motor link (`FUN_8c023d34`) unless operator setting byte `FUN_8c0249b2` is 3 or more |
+| `bootTask` | `NAOMI_CHANGE_TITLE_ROM_TEXTURE` | Before `TitleStart`, `title`'s `FUN_8c02b8a4` reads entry 15 of `cabinet`'s cartridge ROM table (`init_macFiles_8c0585e0`) into a 256x256 RGB565 texture of `title`'s (global index 200011) |
+| `GameInit`, `GameMain` | `NAOMI_CHANGE_ARCADE_IO` | `cabinet`'s JVS I/O: `GameInit` starts it first (`CabinetInit_8c024e8e`) and brings it up last (`CabinetStart_8c024e4c`: the I/O board check, whose failure shows an error screen; `var_8c1d8d20` cleared; the motor link reset); every frame `GameMain` first runs `coin`'s `CoinUpdate`, reads the switches (`CabinetReadSwitches_8c024dd4`; on TEST it exits the system and jumps through a BIOS vector, `0475c4`'s `FUN_8c048076`: the test mode, inferred), checks the board every 1800 frames (`CabinetCheckLink_8c023d52`), sends the outputs (`CabinetSendOutputs_8c0245a0`) and runs `CoinSave`. `GameMain` also reserves 0xE0 bytes of frame nothing touches (an unused `char[0xe0]`, a guess) |
+| `GameMain` | `NAOMI_CHANGE_COIN_CREDITS` | Once sound is up (`var_midiHandles[0]`), `CabinetUpdateCredits_8c024ba0` copies the credit state into `var_8c1d8d20` and, unless free play, plays MIDI SFX 24 on a coin or a service credit (up to 9 credits) |
+| `GameMain` | `NAOMI_CHANGE_MOTOR_STATUS` | After the tasks, steps `cabinet`'s motor link (`CabinetMotorUpdate_8c023d34`) unless operator setting byte `CabinetGetMotorType_8c0249b2` is 3 or more |
 | `GameInit` | `NAOMI_CHANGE_GRAPHICS_MEMORY` | 0x2C0000 bytes of texture memory (DC 0x100000); vertex buffers 960000/320000/320000/480000/30000 (DC 800000/320000/320000/320000/20000) |
-| `GameInit` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | `023be8`'s `FUN_8c0243a2` where DC calls `VibClear` |
+| `GameInit` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | `cabinet`'s `CabinetVibReset_8c0243a2` where DC calls `VibClear` |
 | `GameInit` | `NAOMI_CHANGE_INIT_PRINT` | `njInitPrint(NULL, 0x80, 0)` and `njPrintSize(16)` (DC: only the debug-menu build inits njPrint) |
 | `GameInit` | `NAOMI_CHANGE_BOOT_ASSETS` | Queues 19/8/1/9 (DC 16/8/0/8); the door motion from `\COMMON` (DC `\SD_COMMON`); `warning_parts.dat`/`warning.dat`/`warning.pvm` into `var_8c1d8d8c` |
 | `GameInit` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | Requests the common menu resources once, at boot (`CourseMenuRequestCommonResources`) |
@@ -441,14 +463,14 @@ with its copy where NAOMI inserts new ones:
 | `GameInit` | `NAOMI_CHANGE_BOOT_RANDOM_SEED` | `njRandomSeed` from `0475c4`'s `FUN_8c048f4c` (a word of the system's, unidentified) |
 | `GameInit` | `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` | Clears `var_8c173cac` and `var_8c173cb4` (a pointer: `title`'s checksum buffer) |
 | `adjustPoints`, the graders, `runPhaseTask`, the glyph rows (D) | `NAOMI_CHANGE_ARCADE_PENALTIES` | `grading`'s penalties are -10 to -30 (DC up to -200): collisions -20/-25/-30, off course -10/-20/-30, wrong way, signal violation and near miss -30, door and a repeated wrong lane -20, the rest -10; each banner row gains the number's glyphs |
-| `adjustPoints` | `NAOMI_CHANGE_LOST_POINTS_TALLY` | Each penalty also goes to `023be8`'s `FUN_8c0246ea` (a tally of its own) |
+| `adjustPoints` | `NAOMI_CHANGE_LOST_POINTS_TALLY` | Each penalty also goes to `cabinet`'s `CabinetSubtractTally_8c0246ea` (a tally of its own) |
 | `adjustPoints` | `NAOMI_CHANGE_FIRST_SEGMENT_FREE` | The points stay put on a day course's first segment (the guided one); the penalty is still counted and shown |
-| `gradeFrame`, `driveMsgDraw`, `GradeInstall`, `GradeDrawLateBlink` and 4 helpers | `NAOMI_CHANGE_LATE_DRAIN` | Running late drains `023be8`'s `FUN_8c0249ac()` points every 30 frames (DC 1, only with a drive mark up), into the tally too, and blinks msgSet 0x1d's banner (14 of every 28 frames, `var_lateBlinkOn`/`var_lateBlinkTimer`, B after `var_wallHitBits`) until the bus is on time; `hud`'s overlay also calls `GradeDrawLateBlink` |
+| `gradeFrame`, `driveMsgDraw`, `GradeInstall`, `GradeDrawLateBlink` and 4 helpers | `NAOMI_CHANGE_LATE_DRAIN` | Running late drains `cabinet`'s `CabinetGetLateDrain_8c0249ac()` points every 30 frames (DC 1, only with a drive mark up), into the tally too, and blinks msgSet 0x1d's banner (14 of every 28 frames, `var_lateBlinkOn`/`var_lateBlinkTimer`, B after `var_wallHitBits`) until the bus is on time; `hud`'s overlay also calls `GradeDrawLateBlink` |
 | `handleBump` | `NAOMI_CHANGE_BUMP_COOLDOWN` | A pedestrian near miss counts only once the collision cooldown has run out, and arms the cooldowns (DC: every frame, and it locks collision penalties out) |
 | `gradeIntersection`, `gradeFrame` | `NAOMI_CHANGE_NO_BLOCKING_PENALTIES` | No `INSTR_BLOCK_INTERSECTION`: neither the stale-signal check nor the 60 s idle start (`hasMoved_0x5c` is set every frame) |
 | `gradeFrame` | `NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS` | A missed announcement is docked in practice drills too (DC: only with rule bit 0) |
-| `gradeFrame` | `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` | Full throttle is `game`'s pedal axis (`FUN_8c024c26(1)`) at 0xfa or more (DC: the pad's R at 0xff) |
-| `gradeFrame` | `NAOMI_CHANGE_SEGMENT_REFUND_SETTING` | The instruction bonus is `023be8`'s `FUN_8c0249b8()` (DC 20) |
+| `gradeFrame` | `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` | Full throttle is `game`'s pedal axis (`CabinetGetAxis_8c024c26(1)`) at 0xfa or more (DC: the pad's R at 0xff) |
+| `gradeFrame` | `NAOMI_CHANGE_SEGMENT_REFUND_SETTING` | The instruction bonus is `cabinet`'s `CabinetGetSegmentRefund_8c0249b8()` (DC 20) |
 | `knockBackPlayer`, `gradeFrame`, `runPhaseTask` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | Collisions and wall hits play `game`'s patterns 3/4/5, hard braking 2 (DC `VibStart(4/5/6)`, `VibStart(3)`) |
 | `driveMsgDraw` | `NAOMI_CHANGE_RUN_PASSED_SPRITE` | A passed run draws the common sprite 2 at (160, 160) (DC: the mark sheet's 0x78 at the origin) |
 | `driveMsgDraw` | `NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR` | The banners' quad texture attribute is 0x0a8f (DC 0x0a8d) |

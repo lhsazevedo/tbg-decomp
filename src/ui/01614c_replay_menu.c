@@ -24,7 +24,7 @@
 #include "1ba1c8_globals.h"
 #include "includes.h" /* STATIC, NM_STATIC */
 #include "serial_debug.h"
-#include "023be8.h"
+#include "023be8_cabinet.h"
 
 /* ====================
  * Type Declarations
@@ -143,7 +143,7 @@ void ReplayMenuFreeSessionAssets_8c016182(void)
         pdVibMxStop(var_vibport_8c1ba354);
     }
 #if NAOMI_CHANGE_GAME_VIB_PLAYER
-    FUN_8c0243a2();
+    CabinetVibReset_8c0243a2();
 #else
     VibClear_8c010fbe();
 #endif

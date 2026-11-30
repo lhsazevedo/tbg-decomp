@@ -14,9 +14,9 @@
 #include "020214_drive_cue.h"
 #include "02c884_stop.h"
 #include "02b2f0_grading.h"
-#include "0129cc_game.h" /* FUN_8c0242f4, FUN_8c024332 */
+#include "0129cc_game.h" /* CabinetVibStart_8c0242f4, CabinetVibStep_8c024332 */
 #include "version.h"
-#include "023be8.h"
+#include "023be8_cabinet.h"
 
 /* ====================
  * Non-initialized Globals
@@ -65,14 +65,14 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
             if (AsqGetRandomB_8c0121a8() & 1) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x3b, 0);
 #if NAOMI_CHANGE_GAME_VIB_PLAYER
-                FUN_8c0242f4(0);
+                CabinetVibStart_8c0242f4(0);
 #else
                 VibStart_8c010f7a(1);
 #endif
             } else {
                 sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x3c, 0);
 #if NAOMI_CHANGE_GAME_VIB_PLAYER
-                FUN_8c0242f4(0);
+                CabinetVibStart_8c0242f4(0);
 #else
                 VibStart_8c010f7a(2);
 #endif
@@ -248,7 +248,7 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
     }
 
 #if NAOMI_CHANGE_GAME_VIB_PLAYER
-    FUN_8c024332();
+    CabinetVibStep_8c024332();
 #else
     if (var_vibport_8c1ba354 != (Uint32)-1 && var_progress_8c1ba1cc.vibration_0xc7 == 0) {
         VibUpdate_8c010fae(var_vibport_8c1ba354);

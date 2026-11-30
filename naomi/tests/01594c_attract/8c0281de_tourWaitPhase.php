@@ -26,7 +26,7 @@ return new class extends TestCase {
         $this->call('_tourWaitPhase_8c0281de')->with($state);
 
         $this->shouldWriteLong($state + 0x0c, 11);
-        $this->shouldCall('_FUN_8c024c7e')->with(1, 0x80)->andReturn(1);
+        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(1);
         $this->shouldWriteLong($state + 0x28, 2);
         $this->shouldCall('_startExit_8c0281c2')->with($state);
         $this->shouldReturn(0);
@@ -39,7 +39,7 @@ return new class extends TestCase {
         $this->call('_tourWaitPhase_8c0281de')->with($state);
 
         $this->shouldWriteLong($state + 0x0c, 11);
-        $this->shouldCall('_FUN_8c024c7e')->with(1, 0x80)->andReturn(0);
+        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
         $this->shouldReturn(0);
     }
 
@@ -50,9 +50,9 @@ return new class extends TestCase {
         $this->call('_tourWaitPhase_8c0281de')->with($state);
 
         $this->shouldWriteLong($state + 0x0c, 11);
-        $this->shouldCall('_FUN_8c024c7e')->with(1, 0x80)->andReturn(1);
+        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(1);
         $this->shouldCall('_FUN_8c0499c4')->with(0, 0)->andReturn(1);
-        $this->shouldCall('_FUN_8c024294')->with(1);
+        $this->shouldCall('_CabinetApplyVolume_8c024294')->with(1);
         $this->shouldWriteLongTo('_var_8c1d9128', 1);
         $this->shouldWriteLong($state + 0x28, 2);
         $this->shouldCall('_startExit_8c0281c2')->with($state);
@@ -66,7 +66,7 @@ return new class extends TestCase {
         $this->call('_tourWaitPhase_8c0281de')->with($state);
 
         $this->shouldWriteLong($state + 0x0c, 11);
-        $this->shouldCall('_FUN_8c024c7e')->with(1, 0x80)->andReturn(0);
+        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
         $this->shouldWriteLong($state + 0x28, 1);
         $this->shouldReturn(0);
     }
@@ -79,7 +79,7 @@ return new class extends TestCase {
         $this->call('_tourWaitPhase_8c0281de')->with($state);
 
         $this->shouldWriteLong($state + 0x0c, 11);
-        $this->shouldCall('_FUN_8c024c7e')->with(1, 0x80)->andReturn(0);
+        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
         $this->shouldWriteLong($state + 0x28, 1);
         $this->shouldCall('_startExit_8c0281c2')->with($state);
         $this->shouldReturn(0);
@@ -93,7 +93,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($state + 0x0c, 1801);
         $this->shouldCall('_startExit_8c0281c2')->with($state);
-        $this->shouldCall('_FUN_8c024c7e')->with(1, 0x80)->andReturn(0);
+        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
         $this->shouldReturn(0);
     }
 };

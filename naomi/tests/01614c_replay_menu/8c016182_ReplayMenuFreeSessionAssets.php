@@ -37,7 +37,7 @@ return new class extends TestCase {
     {
         $this->shouldCall('_SndStopAllAdx_8c010c7c');
         $this->shouldCall('_sdMidiStopAll');
-        $this->shouldCall('_FUN_8c0243a2');
+        $this->shouldCall('_CabinetVibReset_8c0243a2');
         $this->shouldCall('_ReplayMenuUninstallDrive_8c01614c');
         $this->shouldCall('_TaskUninstallGroup_8c014ab4')->with($this->addressOf('_var_tasks_8c1ba3c8'));
         $this->shouldCall('_MessageBoxFreeAssets_8c02adee');

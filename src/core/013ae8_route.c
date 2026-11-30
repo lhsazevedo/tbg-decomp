@@ -25,7 +25,7 @@
 #include "016d2c_course_menu.h"
 #include "01fa78_hud.h"
 #include "02239c_render_queue.h"
-#include "023be8.h"
+#include "023be8_cabinet.h"
 #include "0275ac_quad_sprite.h"
 #include "0475c4.h"
 #include "includes.h" /* STATIC */
@@ -450,7 +450,7 @@ STATIC void requestCourseAssets_8c014088(void)
     var_timeOfDay_8c18ad20 = var_currentCourseConfig_8c18ad18->timeOfDay_0x04;
     var_sceneParams_8c18ad24 = var_currentCourseConfig_8c18ad18->sceneParams_0x10;
 #if NAOMI_CHANGE_ARCADE_COURSES
-    settings = FUN_8c0249be();
+    settings = CabinetGetOperatorSettings_8c0249be();
     var_currentCourseConfig_8c18ad18->ukn_0x0c = var_currentCourseConfig_8c18ad18->schedules_0x68[settings.schedule_0x00];
 #endif
 
@@ -609,7 +609,7 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteSetLatch_8c014330);
 #if NAOMI_CHANGE_GAME_VIB_PLAYER
-            FUN_8c0243a2();
+            CabinetVibReset_8c0243a2();
 #endif
             task->stage_0x08++;
             LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]))
@@ -618,7 +618,7 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
         case ROUTE_LOAD_STATE_POST_LOAD:
             if (RouteGetLatch_8c01432a() != 0) {
 #if NAOMI_CHANGE_ARCADE_MAC_FILES
-                FUN_8c024012();
+                CabinetLoadMacFiles_8c024012();
 #endif
                 TileStreamInit_8c02175a();
                 TrafficRelocatePlacementTable_8c026da4(var_currentCourse_8c1bb868.macCpu1_0x24);
@@ -685,8 +685,8 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
                 var_8c1d9094.busCamera_0x00 = 0;
                 ReplayMenuFreeSessionAssets_8c016182();
                 CourseMenuFreeResourceGroup_8c0185c4(&var_8c1d9094.res_0x04);
-                FUN_8c024976();
-                FUN_8c024514();
+                CabinetStartPlay_8c024976();
+                CabinetInstallMotorSetup_8c024514();
             } else
 #endif
             {
@@ -747,7 +747,7 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, TileStreamLoad_8c021810, TileStreamRequestUpload_8c02190a, 0, RouteSetLatch_8c014330);
 #if NAOMI_CHANGE_GAME_VIB_PLAYER
-            FUN_8c0243a2();
+            CabinetVibReset_8c0243a2();
 #endif
             task->stage_0x08++;
             LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[task->stage_0x08]))
@@ -826,7 +826,7 @@ void RouteInstallSegmentReload_8c01468e(void)
      * points. */
     if (var_progress_8c1ba1cc.difficulty_0xc4 < 2 || var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE) {
 #if NAOMI_CHANGE_SEGMENT_REFUND_SETTING
-        var_runState_8c2285c4.driverPoints_0x0c += FUN_8c0249b8();
+        var_runState_8c2285c4.driverPoints_0x0c += CabinetGetSegmentRefund_8c0249b8();
 #else
         var_runState_8c2285c4.driverPoints_0x0c += 0x1e;
 #endif
@@ -1059,8 +1059,8 @@ STATIC void drawLoadingDemo_8c026cf8(int arg)
     ArcadeStatus *status = (ArcadeStatus *) var_8c1d8d20;
 
     QuadSpriteDraw_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 6, 0, 256.0f, 144.0f, 0.3f);
-    if (status->field_0x0c == 2 && FUN_8c024c7e(1, 0x80) != 0 && var_8c1d90a4 == 0) {
-        FUN_8c024294(1);
+    if (status->field_0x0c == 2 && CabinetGetSwitches_8c024c7e(1, 0x80) != 0 && var_8c1d90a4 == 0) {
+        CabinetApplyVolume_8c024294(1);
         sdMidiPlay(var_midiHandles_8c0fcd28[1], 1, 0, 0);
         var_8c1d90a4 = 1;
         FUN_8c0499c4(0, 0);

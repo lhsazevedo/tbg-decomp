@@ -119,8 +119,8 @@
 #endif
 
 /* Vibration goes through a pattern player of NAOMI's own in game: VibClear's
-   callers call FUN_8c0243a2 instead, driveCueTask starts pattern 0
-   (FUN_8c0242f4) where it called VibStart and steps it (FUN_8c024332) where
+   callers call CabinetVibReset_8c0243a2 instead, driveCueTask starts pattern 0
+   (CabinetVibStart_8c0242f4) where it called VibStart and steps it (CabinetVibStep_8c024332) where
    it called VibUpdate, and BusInputUpdate starts pattern 1 where it called
    VibStart(0). */
 #ifndef NAOMI_CHANGE_GAME_VIB_PLAYER
@@ -183,7 +183,7 @@
 #endif
 
 /* BusCameraUpdate: the view changes on the cabinet's switch 0x10 (game's
-   FUN_8c024c7e), not the pad's Y, and never in the attract demo. */
+   CabinetGetSwitches_8c024c7e), not the pad's Y, and never in the attract demo. */
 #ifndef NAOMI_CHANGE_ARCADE_VIEW_BUTTON
 #define NAOMI_CHANGE_ARCADE_VIEW_BUTTON NAOMI_DEFAULT
 #endif
@@ -394,12 +394,12 @@
 #endif
 
 /* route queues the course's four mac files only in the attract demo;
-   otherwise routeLoadTask has 023be8's FUN_8c024012 provide them. */
+   otherwise routeLoadTask has 023be8's CabinetLoadMacFiles_8c024012 provide them. */
 #ifndef NAOMI_CHANGE_ARCADE_MAC_FILES
 #define NAOMI_CHANGE_ARCADE_MAC_FILES NAOMI_DEFAULT
 #endif
 
-/* RouteInstallSegmentReload refunds 023be8's FUN_8c0249b8() driver points
+/* RouteInstallSegmentReload refunds 023be8's CabinetGetSegmentRefund_8c0249b8() driver points
    (an operator setting; DC 30). */
 #ifndef NAOMI_CHANGE_SEGMENT_REFUND_SETTING
 #define NAOMI_CHANGE_SEGMENT_REFUND_SETTING NAOMI_DEFAULT
@@ -494,7 +494,7 @@
 #define NAOMI_CHANGE_ARCADE_PENALTIES NAOMI_DEFAULT
 #endif
 
-/* grading: running late drains 023be8's FUN_8c0249ac() points every 30
+/* grading: running late drains 023be8's CabinetGetLateDrain_8c0249ac() points every 30
    frames (DC 1, and only with a drive mark up) and blinks msgSet 0x1d's
    banner until the bus is back on time. */
 #ifndef NAOMI_CHANGE_LATE_DRAIN
@@ -507,7 +507,7 @@
 #define NAOMI_CHANGE_FIRST_SEGMENT_FREE NAOMI_DEFAULT
 #endif
 
-/* adjustPoints also hands each penalty to 023be8's FUN_8c0246ea tally. */
+/* adjustPoints also hands each penalty to 023be8's CabinetSubtractTally_8c0246ea tally. */
 #ifndef NAOMI_CHANGE_LOST_POINTS_TALLY
 #define NAOMI_CHANGE_LOST_POINTS_TALLY NAOMI_DEFAULT
 #endif

@@ -71,7 +71,7 @@ STATIC const char *init_fortyFive_8c03bf40 = "FortyFive";
 STATIC void FUN_8c023ab8(MotorLink *link);
 STATIC void FUN_8c023a4e(MotorLink *link);
 
-/* By var_8c1742d8.phase_0x04; game's FUN_8c023ca0 takes phase 2 on. */
+/* By var_motorLink_8c1742d8.phase_0x04; game's motorHandshake_8c023ca0 takes phase 2 on. */
 STATIC void (*init_8c0585bc[])(MotorLink *link) = {
     FUN_8c023ab8,
     FUN_8c023a4e,
@@ -464,24 +464,25 @@ int InputCheckColdBoot_8c012984(void)
 #if NAOMI_CHANGE_MOTOR_STATUS
 STATIC void FUN_8c023a4e(MotorLink *link)
 {
-    njPrint(NJM_LOCATION(15, 28), "MOTOR TROUBLE CODE:%x", var_8c1742d8.status_0x08);
+    njPrint(NJM_LOCATION(15, 28), "MOTOR TROUBLE CODE:%x", var_motorLink_8c1742d8.status_0x08);
 }
 
 STATIC void FUN_8c023ab8(MotorLink *link)
 {
-    if (var_8c174162 == 0) {
-        var_8c1742d8.status_0x08 = ~(((var_8c173d4e[0] & 0x8000) >> 15) + ((var_8c173d4e[0] & 0x4000) >> 13) +
-                                     ((var_8c173d4e[0] & 0x2000) >> 11) + ((var_8c173d4e[0] & 0x1000) >> 9) +
-                                     ((var_8c173d56[0] & 0x8000) >> 11) + ((var_8c173d56[0] & 0x4000) >> 9) +
-                                     ((var_8c173d56[0] & 0x2000) >> 7) + ((var_8c173d56[0] & 0x1000) >> 5));
-        if (var_8c1742d8.status_0x08 == 0xff) {
+    if (var_outputs_8c174160.pending_0x02 == 0) {
+        var_motorLink_8c1742d8.status_0x08 =
+            ~(((var_switches_8c173d4e[0].held_0x00 & 0x8000) >> 15) + ((var_switches_8c173d4e[0].held_0x00 & 0x4000) >> 13) +
+              ((var_switches_8c173d4e[0].held_0x00 & 0x2000) >> 11) + ((var_switches_8c173d4e[0].held_0x00 & 0x1000) >> 9) +
+              ((var_switches_8c173d4e[1].held_0x00 & 0x8000) >> 11) + ((var_switches_8c173d4e[1].held_0x00 & 0x4000) >> 9) +
+              ((var_switches_8c173d4e[1].held_0x00 & 0x2000) >> 7) + ((var_switches_8c173d4e[1].held_0x00 & 0x1000) >> 5));
+        if (var_motorLink_8c1742d8.status_0x08 == 0xff) {
             if (++link->retries_0x0a > 30) {
-                var_8c1742d8.field_0x00 = 0;
-                var_8c1742d8.phase_0x04 = 2;
+                var_motorLink_8c1742d8.ready_0x00 = 0;
+                var_motorLink_8c1742d8.phase_0x04 = 2;
             }
-        } else if ((var_8c1742d8.status_0x08 >= 0xe0 && var_8c1742d8.status_0x08 <= 0xe3) ||
-                   (var_8c1742d8.status_0x08 >= 0xe6 && var_8c1742d8.status_0x08 <= 0xe9) ||
-                   var_8c1742d8.status_0x08 == 0xea) {
+        } else if ((var_motorLink_8c1742d8.status_0x08 >= 0xe0 && var_motorLink_8c1742d8.status_0x08 <= 0xe3) ||
+                   (var_motorLink_8c1742d8.status_0x08 >= 0xe6 && var_motorLink_8c1742d8.status_0x08 <= 0xe9) ||
+                   var_motorLink_8c1742d8.status_0x08 == 0xea) {
             link->phase_0x04++;
         } else {
             link->retries_0x0a = 0;
@@ -491,11 +492,11 @@ STATIC void FUN_8c023ab8(MotorLink *link)
 
 void FUN_8c023b74(void)
 {
-    init_8c0585bc[var_8c1742d8.phase_0x04](&var_8c1742d8);
+    init_8c0585bc[var_motorLink_8c1742d8.phase_0x04](&var_motorLink_8c1742d8);
 }
 
-void FUN_8c023b84(MotorLink *link)
+void FUN_8c023b84(MotorLink *link, Uint8 status)
 {
-    njPrint(NJM_LOCATION(4, 28), "MOTOR NETWORK ERROR IN:%x OUT:%x", link->field_0x09, link->status_0x08);
+    njPrint(NJM_LOCATION(4, 28), "MOTOR NETWORK ERROR IN:%x OUT:%x", link->sent_0x09, link->status_0x08);
 }
 #endif
