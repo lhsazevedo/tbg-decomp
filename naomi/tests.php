@@ -945,6 +945,12 @@ return [
                 "tests/028ce4_title/8c02af8c_drawCourseSelect.php",
                 "tests/028ce4_title/8c02b0e8_moveCursor.php",
                 "tests/028ce4_title/8c02b2ec_drawCursor.php",
+                "tests/028ce4_title/8c02b404_steerCursor.php",
+                "tests/028ce4_title/8c02b480_drawTimer.php",
+                "tests/028ce4_title/8c02b510_courseSelectFadeOut.php",
+                "tests/028ce4_title/8c02b5c8_courseSelectInput.php",
+                "tests/028ce4_title/8c02b61c_courseSelectFadeIn.php",
+                "tests/028ce4_title/8c02b674_courseSelectLoading.php",
             ],
             "objects" => [
                 "../build/output_test_naomi/naomi/asm/028ce4_title.obj",

@@ -589,6 +589,19 @@ Each one says what was done and how to undo it.
     `1.0f` (the original's `FMUL`s by 1.0); in `drawCursor`, `continue`
     for the course's own panel (the loop then tests first).
     `#include "014f54_sprite.h"` for `QuadSpriteSize`. Undo: rename.
+76. **`title`'s course select modes** (were `FUN_`/`init_`, `STATIC`):
+    `steerCursor_8c02b404`, `drawTimer_8c02b480`,
+    `courseSelectFadeOut_8c02b510`, `courseSelectInput_8c02b5c8`,
+    `courseSelectFadeIn_8c02b61c`, `courseSelectLoading_8c02b674`; D
+    `init_cursorOverlays_8c0620e0` (by `moving_0x04`: `drawCursor`,
+    `moveCursor`) and `init_courseSelectModes_8c0620e8`; types
+    `CourseSelectMode`, `CursorOverlay`. `CourseCursor`'s fields renamed
+    from what `steerCursor` shows: `anim_0x04` is `moving_0x04` (also sprite
+    8's frame), `mode_0x10` is `cooldown_0x10` (3 frames after each move,
+    counted down before the steering is read). The steering past
+    `steerRight_0x30`/`steerLeft_0x2c` moves the cursor with MIDI 22.
+    `drawTimer_8c02b480` shares a name stem with the name entry's
+    `drawTimer_8c0296fc`; the address tells them apart. Undo: rename.
 
 ## Decided (2026-11-28)
 
@@ -694,7 +707,7 @@ Each one says what was done and how to undo it.
     `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
     arrays (measured), and other units need their names. Ours end at 0x1c0.
-- **`title`: twelve functions do not match** (49 do);
+- **`title`: twelve functions do not match** (55 do);
   the unit is still built from `naomi/asm/028ce4_title.src`.
   - `drawRows`: the stack slots of the row's y and `&rows_0x34` swap (y at
     sp+4 in NAOMI). No effect: declaration order, splitting the
@@ -863,3 +876,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title` up to 8C02ADCE: the stop map, `TitleShowStopMap` (Taken 73; one miss under Open).
 - naomi/src: `title` up to 8C02B0E8: the course select's first part (Taken 74; no new misses).
 - naomi/src: `title` up to 8C02B404: the course select's cursor (Taken 75; one miss under Open).
+- naomi/src: `title` up to 8C02B6A4: the course select's modes (Taken 76; no new misses).

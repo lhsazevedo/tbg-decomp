@@ -116,12 +116,13 @@ typedef struct {
 /* Moves between the course select's four panels over 12 frames. */
 typedef struct {
     int course_0x00;
-    /* sprite 8's frame */
-    int anim_0x04;
+    /* also sprite 8's frame */
+    int moving_0x04;
     /* 0 to the next course, 1 to the previous */
     int dir_0x08;
     int frame_0x0c;
-    int mode_0x10;
+    /* frames before the steering moves it again */
+    int cooldown_0x10;
     int blink_0x14;
 } CourseCursor;
 
@@ -146,6 +147,8 @@ typedef void (*WheelMode)(ScreenMotion *wheel, WheelThresholds *thresholds, int 
 typedef int (*NameEntryMode)(NameEntry *entry);
 typedef int (*StopMapMode)(StopMap *map);
 typedef void (*StopMapOverlay)(StopMap *map);
+typedef int (*CourseSelectMode)(CourseSelect *select);
+typedef void (*CursorOverlay)(CourseSelect *select);
 
 /* ====================
  * Non-initialized Globals
@@ -182,6 +185,12 @@ STATIC int stopMapStart_8c02a732(StopMap *map);
 STATIC int stopMapReached_8c02a934(StopMap *map);
 STATIC int stopMapCleared_8c02aad4(StopMap *map);
 STATIC int stopMapFadeOut_8c02ab1e(StopMap *map);
+STATIC void moveCursor_8c02b0e8(CourseSelect *select);
+STATIC void drawCursor_8c02b2ec(CourseSelect *select);
+STATIC int courseSelectFadeOut_8c02b510(CourseSelect *select);
+STATIC int courseSelectInput_8c02b5c8(CourseSelect *select);
+STATIC int courseSelectFadeIn_8c02b61c(CourseSelect *select);
+STATIC int courseSelectLoading_8c02b674(CourseSelect *select);
 
 /* ====================
  * Initialized Globals
@@ -250,6 +259,17 @@ STATIC StopMapMode *init_stopMapModes_8c0620d4[3] = {
     init_stopMapStartModes_8c0620b0,
     init_stopMapReachedModes_8c0620bc,
     init_stopMapClearedModes_8c0620c8,
+};
+
+/* By CourseCursor's moving_0x04. */
+STATIC CursorOverlay init_cursorOverlays_8c0620e0[2] = {drawCursor_8c02b2ec, moveCursor_8c02b0e8};
+
+/* A frame of each CourseSelect mode; nonzero when done. */
+STATIC CourseSelectMode init_courseSelectModes_8c0620e8[4] = {
+    courseSelectLoading_8c02b674,
+    courseSelectFadeIn_8c02b61c,
+    courseSelectInput_8c02b5c8,
+    courseSelectFadeOut_8c02b510,
 };
 
 /* ====================
@@ -1434,9 +1454,9 @@ STATIC void moveCursor_8c02b0e8(CourseSelect *select) {
         } else if (cursor->dir_0x08 == 1) {
             cursor->course_0x00--;
         }
-        cursor->anim_0x04 = 0;
+        cursor->moving_0x04 = 0;
         cursor->frame_0x0c = 0;
-        cursor->mode_0x10 = 3;
+        cursor->cooldown_0x10 = 3;
     }
     for (i = 0; i < 4; i++) {
         size = SpriteGetQuadSize_8c027570(select->sheet_0x00.data_0x00, 1);
@@ -1499,12 +1519,111 @@ STATIC void drawCursor_8c02b2ec(CourseSelect *select) {
     njQuadTextureStart(1);
     njSetQuadTexture(0, 0xffffffff);
     if (cursor->blink_0x14 < 2) {
-        QuadSpriteDraw_8c027660(sheet, 8, cursor->anim_0x04, panels[cursor->course_0x00].x,
+        QuadSpriteDraw_8c027660(sheet, 8, cursor->moving_0x04, panels[cursor->course_0x00].x,
                                 panels[cursor->course_0x00].y, 0.2f);
     } else if (cursor->blink_0x14 > 1) {
         cursor->blink_0x14 = 0;
     }
     njQuadTextureEnd();
+}
+
+STATIC void steerCursor_8c02b404(CourseSelect *select) {
+    CourseCursor *cursor = &select->cursor_0x14;
+    int steer = CabinetGetAxis_8c024c26(0);
+
+    if (--cursor->cooldown_0x10 < 0) {
+        if (steer > select->steerRight_0x30) {
+            if (cursor->moving_0x04 != 1 && cursor->course_0x00 < 3) {
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 22, 0);
+                cursor->moving_0x04 = 1;
+                cursor->dir_0x08 = 0;
+            }
+        } else if (steer < select->steerLeft_0x2c) {
+            if (cursor->moving_0x04 != 1 && cursor->course_0x00 > 0) {
+                sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 22, 0);
+                cursor->moving_0x04 = 1;
+                cursor->dir_0x08 = 1;
+            }
+        }
+    }
+}
+
+/* Counts the time down, in seconds. */
+STATIC void drawTimer_8c02b480(CourseSelect *select) {
+    int digits[2];
+    NJS_POINT2 positions[2] = {{272.0f, 264.0f}, {320.0f, 264.0f}};
+    int i;
+
+    if (--select->timer_0x10 < 0) {
+        select->timer_0x10 = 0;
+    }
+    digits[0] = select->timer_0x10 / 30 / 10;
+    digits[1] = select->timer_0x10 / 30 % 10;
+    for (i = 0; i < 2; i++) {
+        QuadSpriteDraw_8c027660(select->sheet_0x00.data_0x00, 7, digits[i], positions[i].x, positions[i].y, 0.2f);
+    }
+}
+
+STATIC int courseSelectFadeOut_8c02b510(CourseSelect *select) {
+    CourseCursor *cursor = &select->cursor_0x14;
+
+    if (!var_isFading_8c226568) {
+        CabinetReleaseTexture_8c023f7e(&select->tex_0x38);
+        return 1;
+    }
+    cursor->blink_0x14++;
+    njSetTexture(select->sheet_0x00.texlist_0x04);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0xffffffff);
+    drawCourseSelect_8c02af8c(select);
+    drawTimer_8c02b480(select);
+    njQuadTextureEnd();
+    drawHeader_8c02af1e(select);
+    init_cursorOverlays_8c0620e0[cursor->moving_0x04](select);
+    return 0;
+}
+
+STATIC int courseSelectInput_8c02b5c8(CourseSelect *select) {
+    CourseCursor *cursor = &select->cursor_0x14;
+
+    njSetTexture(select->sheet_0x00.texlist_0x04);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0xffffffff);
+    drawCourseSelect_8c02af8c(select);
+    drawTimer_8c02b480(select);
+    njQuadTextureEnd();
+    drawHeader_8c02af1e(select);
+    steerCursor_8c02b404(select);
+    init_cursorOverlays_8c0620e0[cursor->moving_0x04](select);
+    confirmCourse_8c02aeb0(select);
+    return 0;
+}
+
+STATIC int courseSelectFadeIn_8c02b61c(CourseSelect *select) {
+    CourseCursor *cursor = &select->cursor_0x14;
+
+    if (!var_isFading_8c226568) {
+        select->mode_0x0c = 2;
+    }
+    njSetTexture(select->sheet_0x00.texlist_0x04);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0xffffffff);
+    drawCourseSelect_8c02af8c(select);
+    drawTimer_8c02b480(select);
+    njQuadTextureEnd();
+    drawHeader_8c02af1e(select);
+    init_cursorOverlays_8c0620e0[cursor->moving_0x04](select);
+    return 0;
+}
+
+STATIC int courseSelectLoading_8c02b674(CourseSelect *select) {
+    if (!RouteGetLatch_8c01432a()) {
+        AsqFreeQueues_8c011f7e();
+        SndPlayAdx_8c010cd6(0, 8);
+        select->mode_0x0c = 1;
+        RenderStartFadeIn_8c022a9c(10);
+    }
+    return 0;
 }
 
 /* Not yet decompiled; defined so the tests find it in both objects. */

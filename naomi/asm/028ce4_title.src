@@ -166,12 +166,12 @@
           .EXPORT     _drawCourseSelect_8c02af8c
           .EXPORT     _moveCursor_8c02b0e8
           .EXPORT     _drawCursor_8c02b2ec
-          .EXPORT     _FUN_8c02b404
-          .EXPORT     _FUN_8c02b480
-          .EXPORT     _FUN_8c02b510
-          .EXPORT     _FUN_8c02b5c8
-          .EXPORT     _FUN_8c02b61c
-          .EXPORT     _FUN_8c02b674
+          .EXPORT     _steerCursor_8c02b404
+          .EXPORT     _drawTimer_8c02b480
+          .EXPORT     _courseSelectFadeOut_8c02b510
+          .EXPORT     _courseSelectInput_8c02b5c8
+          .EXPORT     _courseSelectFadeIn_8c02b61c
+          .EXPORT     _courseSelectLoading_8c02b674
           .EXPORT     _FUN_8c02b6a4
           .EXPORT     _FUN_8c02b720
           .EXPORT     _FUN_8c02b7ba
@@ -294,8 +294,8 @@
           .EXPORT     _init_stopMapReachedModes_8c0620bc
           .EXPORT     _init_stopMapClearedModes_8c0620c8
           .EXPORT     _init_stopMapModes_8c0620d4
-          .EXPORT     _init_8c0620e0
-          .EXPORT     _init_8c0620e8
+          .EXPORT     _init_cursorOverlays_8c0620e0
+          .EXPORT     _init_courseSelectModes_8c0620e8
           .EXPORT     _init_8c0620f8
           .EXPORT     _init_titleResourceGroup_8c044254
           .EXPORT     _init_practice01ResourceGroup_8c044274
@@ -5613,7 +5613,7 @@ LAB_8c02b3e6:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02b404:
+_steerCursor_8c02b404:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -5678,7 +5678,7 @@ LAB_8c02b474:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02b480:
+_drawTimer_8c02b480:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -5754,7 +5754,7 @@ LAB_8c02b4fa:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02b510:
+_courseSelectFadeOut_8c02b510:
           MOV.L       LP_8c02b5bc,R2
           MOV.L       R14,@-R15
           MOV         R4,R14
@@ -5787,7 +5787,7 @@ LAB_8c02b530:
           MOV         #0,R4
           BSR         _drawCourseSelect_8c02af8c
           MOV         R14,R4
-          BSR         _FUN_8c02b480
+          BSR         _drawTimer_8c02b480
           MOV         R14,R4
           MOV.L       LP_8c02b5a0,R2
           JSR         @R2
@@ -5848,8 +5848,8 @@ LP_8c02b5bc:
 LP_8c02b5c0:
           .DATA.L     _CabinetReleaseTexture_8c023f7e
 LP_8c02b5c4:
-          .DATA.L     _init_8c0620e0
-_FUN_8c02b5c8:
+          .DATA.L     _init_cursorOverlays_8c0620e0
+_courseSelectInput_8c02b5c8:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -5869,14 +5869,14 @@ _FUN_8c02b5c8:
           MOV         #0,R4
           BSR         _drawCourseSelect_8c02af8c
           MOV         R14,R4
-          BSR         _FUN_8c02b480
+          BSR         _drawTimer_8c02b480
           MOV         R14,R4
           MOV.L       LP_8c02b6f4,R2
           JSR         @R2
           NOP
           BSR         _drawHeader_8c02af1e
           MOV         R14,R4
-          BSR         _FUN_8c02b404
+          BSR         _steerCursor_8c02b404
           MOV         R14,R4
           MOV.L       @R15,R3
           MOV.L       LP_8c02b6f8,R0
@@ -5892,7 +5892,7 @@ _FUN_8c02b5c8:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02b61c:
+_courseSelectFadeIn_8c02b61c:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -5919,7 +5919,7 @@ LAB_8c02b636:
           MOV         #0,R4
           BSR         _drawCourseSelect_8c02af8c
           MOV         R14,R4
-          BSR         _FUN_8c02b480
+          BSR         _drawTimer_8c02b480
           MOV         R14,R4
           MOV.L       LP_8c02b6f4,R2
           JSR         @R2
@@ -5938,7 +5938,7 @@ LAB_8c02b636:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02b674:
+_courseSelectLoading_8c02b674:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c02b700,R3
@@ -6009,7 +6009,7 @@ LP_8c02b6f0:
 LP_8c02b6f4:
           .DATA.L     _njQuadTextureEnd
 LP_8c02b6f8:
-          .DATA.L     _init_8c0620e0
+          .DATA.L     _init_cursorOverlays_8c0620e0
 LP_8c02b6fc:
           .DATA.L     _var_isFading_8c226568
 LP_8c02b700:
@@ -6021,7 +6021,7 @@ LP_8c02b708:
 LP_8c02b70c:
           .DATA.L     _RenderStartFadeIn_8c022a9c
 LP_8c02b710:
-          .DATA.L     _init_8c0620e8
+          .DATA.L     _init_courseSelectModes_8c0620e8
 LP_8c02b714:
           .DATA.L     _CabinetClearMacFiles_8c0240c8
 LP_8c02b718:
@@ -8901,14 +8901,14 @@ _init_stopMapModes_8c0620d4:
           .DATA.L     _init_stopMapStartModes_8c0620b0
           .DATA.L     _init_stopMapReachedModes_8c0620bc
           .DATA.L     _init_stopMapClearedModes_8c0620c8
-_init_8c0620e0:
+_init_cursorOverlays_8c0620e0:
           .DATA.L     _drawCursor_8c02b2ec
           .DATA.L     _moveCursor_8c02b0e8
-_init_8c0620e8:
-          .DATA.L     _FUN_8c02b674
-          .DATA.L     _FUN_8c02b61c
-          .DATA.L     _FUN_8c02b5c8
-          .DATA.L     _FUN_8c02b510
+_init_courseSelectModes_8c0620e8:
+          .DATA.L     _courseSelectLoading_8c02b674
+          .DATA.L     _courseSelectFadeIn_8c02b61c
+          .DATA.L     _courseSelectInput_8c02b5c8
+          .DATA.L     _courseSelectFadeOut_8c02b510
 _init_8c0620f8:
           .DATA.L     H'08070605
           .DATA.L     H'0C0B0A09

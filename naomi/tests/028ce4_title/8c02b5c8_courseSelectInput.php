@@ -1,0 +1,56 @@
+<?php
+
+declare(strict_types=1);
+
+use Lhsazevedo\Sh4ObjTest\TestCase;
+
+return new class extends TestCase {
+    private int $texlist = 0x00c0ffd0;
+
+    private function select(int $moving): int
+    {
+        $this->setSize('_var_isFading_8c226568', 4);
+        $select = $this->alloc(0x7c);
+        $this->initUint32($select + 0x04, $this->texlist);
+        $this->initUint32($select + 0x18, $moving);
+        $this->initUint32($select + 0x28, 4);
+        return $select;
+    }
+
+    private function shouldDraw(int $select): void
+    {
+        $this->shouldCall('_njSetTexture')->with($this->texlist);
+        $this->shouldCall('_njQuadTextureStart')->with(1);
+        $this->shouldCall('_njSetQuadTexture')->with(0, 0xffffffff);
+        $this->shouldCall('_drawCourseSelect_8c02af8c')->with($select);
+        $this->shouldCall('_drawTimer_8c02b480')->with($select);
+        $this->shouldCall('_njQuadTextureEnd');
+        $this->shouldCall('_drawHeader_8c02af1e')->with($select);
+    }
+
+    public function test_draws_and_takes_input(): void
+    {
+        $select = $this->select(0);
+
+        $this->call('_courseSelectInput_8c02b5c8')->with($select);
+
+        $this->shouldDraw($select);
+        $this->shouldCall('_steerCursor_8c02b404')->with($select);
+        $this->shouldCall('_drawCursor_8c02b2ec')->with($select);
+        $this->shouldCall('_confirmCourse_8c02aeb0')->with($select);
+        $this->shouldReturn(0);
+    }
+
+    public function test_moving_cursor(): void
+    {
+        $select = $this->select(1);
+
+        $this->call('_courseSelectInput_8c02b5c8')->with($select);
+
+        $this->shouldDraw($select);
+        $this->shouldCall('_steerCursor_8c02b404')->with($select);
+        $this->shouldCall('_moveCursor_8c02b0e8')->with($select);
+        $this->shouldCall('_confirmCourse_8c02aeb0')->with($select);
+        $this->shouldReturn(0);
+    }
+};
