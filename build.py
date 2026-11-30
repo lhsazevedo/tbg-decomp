@@ -188,7 +188,7 @@ NAOMI_UNITS = [
     "naomi/0474b0_cart",
     "naomi/0475c4",
     "naomi/049b60_coin",
-    "naomi/049d8c",
+    "naomi/049d8c_jvs",
 ]
 
 

@@ -8,12 +8,12 @@ return new class extends TestCase {
     private function resolveSymbols(int $disabled, int $coins, int $frame): void
     {
         $this->setSize('_var_8c252670', 4);
-        $this->setSize('_var_8c2620fc', 4);
+        $this->setSize('_var_newCoins_8c2620fc', 4);
         $this->setSize('_FUN_8c048222', 4);
         $this->setSize('_FUN_8c049b22', 4);
         $this->setSize('_FUN_8c049afe', 4);
         $this->initUint32($this->addressOf('_var_8c252670'), $disabled);
-        $this->initUint32($this->addressOf('_var_8c2620fc'), $coins);
+        $this->initUint32($this->addressOf('_var_newCoins_8c2620fc'), $coins);
         $this->initUint32($this->addressOf('_var_clockFrame_8c2535fc'), $frame);
     }
 
@@ -32,7 +32,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_FUN_8c048222')->andReturn(0);
         $this->shouldCall('_FUN_8c049b22');
-        $this->shouldWriteLong($this->addressOf('_var_8c2620fc'), 0);
+        $this->shouldWriteLong($this->addressOf('_var_newCoins_8c2620fc'), 0);
         $this->shouldWriteLong($this->addressOf('_var_clockFrame_8c2535fc'), 1);
     }
 

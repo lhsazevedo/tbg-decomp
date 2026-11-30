@@ -11,16 +11,16 @@ return new class extends TestCase {
     private function resolveSymbols(int $mode, int $disabled): void
     {
         $this->coins = new \ArrayObject();
-        foreach (['_var_8c253600', '_var_8c253604', '_var_8c252670', '_var_8c2620fc'] as $var) {
+        foreach (['_var_boardCount_8c253600', '_var_pollBoard_8c253604', '_var_8c252670', '_var_newCoins_8c2620fc'] as $var) {
             $this->setSize($var, 4);
         }
-        foreach (['_FUN_8c04b554', '_FUN_8c04a27a', '_FUN_8c04a45c', '_FUN_8c04a200', '_FUN_8c049ada'] as $fn) {
+        foreach (['_FUN_8c04b554', '_JvsPollSync_8c04a27a', '_JvsPollDualSync_8c04a45c', '_JvsPoll_8c04a200', '_FUN_8c049ada'] as $fn) {
             $this->setSize($fn, 4);
         }
-        $this->initUint32($this->addressOf('_var_8c253600'), $mode);
-        $this->initUint32($this->addressOf('_var_8c253604'), 7);
+        $this->initUint32($this->addressOf('_var_boardCount_8c253600'), $mode);
+        $this->initUint32($this->addressOf('_var_pollBoard_8c253604'), 7);
         $this->initUint32($this->addressOf('_var_8c252670'), $disabled);
-        $this->initUint32($this->addressOf('_var_8c2620fc'), 5);
+        $this->initUint32($this->addressOf('_var_newCoins_8c2620fc'), 5);
     }
 
     /* The reader gets the coin bits and the (zeroed) per-chute coins. */
@@ -49,7 +49,7 @@ return new class extends TestCase {
                 throw new \Exception('count arguments');
             }
         })->andReturn(2);
-        $this->shouldWriteLong($this->addressOf('_var_8c2620fc'), 7);
+        $this->shouldWriteLong($this->addressOf('_var_newCoins_8c2620fc'), 7);
         $this->shouldCall('_pulseCounters_8c049b7e');
     }
 
@@ -71,7 +71,7 @@ return new class extends TestCase {
 
         $this->call('_CoinUpdate_8c049bf0');
 
-        $this->shouldReadChutes('_FUN_8c04a27a', 1);
+        $this->shouldReadChutes('_JvsPollSync_8c04a27a', 1);
         $this->shouldCount(0x13);
     }
 
@@ -82,7 +82,7 @@ return new class extends TestCase {
 
         $this->call('_CoinUpdate_8c049bf0');
 
-        $this->shouldReadChutes('_FUN_8c04a200', 7);
+        $this->shouldReadChutes('_JvsPoll_8c04a200', 7);
         $this->shouldCount(0x13);
     }
 
@@ -97,7 +97,7 @@ return new class extends TestCase {
 
         $this->call('_CoinUpdate_8c049bf0');
 
-        $this->shouldCall('_FUN_8c04a45c')->do(function () use ($bits, $bits2, $coins) {
+        $this->shouldCall('_JvsPollDualSync_8c04a45c')->do(function () use ($bits, $bits2, $coins) {
             $sp = $this->registers[15]->value;
             $coins[0] = $this->registers[6]->value;
             $coins2 = $this->memory->readUInt32($sp + 4)->value;
@@ -122,7 +122,7 @@ return new class extends TestCase {
                 throw new \Exception('count bits');
             }
         })->andReturn(2);
-        $this->shouldWriteLong($this->addressOf('_var_8c2620fc'), 7);
+        $this->shouldWriteLong($this->addressOf('_var_newCoins_8c2620fc'), 7);
         $this->shouldCall('_pulseCounters_8c049b7e');
     }
 

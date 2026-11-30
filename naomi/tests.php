@@ -793,5 +793,30 @@ return [
                 "../build/output_test_naomi/naomi/src/049b60_coin.obj",
             ]
         ],
+        [
+            "tests" => [
+                "tests/049d8c_jvs/8c049d8c_parseReplies.php",
+                "tests/049d8c_jvs/8c049e02_JvsRecordSentPollFirst.php",
+                "tests/049d8c_jvs/8c049e52_recordSent.php",
+                "tests/049d8c_jvs/8c049eb8_acceptReply.php",
+                "tests/049d8c_jvs/8c049f98_checkReply.php",
+                "tests/049d8c_jvs/8c04a034_readCoins.php",
+                "tests/049d8c_jvs/8c04a188_readServiceBits.php",
+                "tests/049d8c_jvs/8c04a200_JvsPoll.php",
+                "tests/049d8c_jvs/8c04a27a_JvsPollSync.php",
+                "tests/049d8c_jvs/8c04a2ee_buildDualRequest.php",
+                "tests/049d8c_jvs/8c04a3b0_JvsPollDual.php",
+                "tests/049d8c_jvs/8c04a45c_JvsPollDualSync.php",
+                "tests/049d8c_jvs/8c04a504_JvsSetPollBoard.php",
+                "tests/049d8c_jvs/8c04a50a_waitTwoVSyncs.php",
+                "tests/049d8c_jvs/8c04a534_assignAddresses.php",
+                "tests/049d8c_jvs/8c04a608_identifyBoard.php",
+                "tests/049d8c_jvs/8c04a960_JvsInit.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/049d8c_jvs.obj",
+                "../build/output_test_naomi/naomi/src/049d8c_jvs.obj",
+            ]
+        ],
     ],
 ];

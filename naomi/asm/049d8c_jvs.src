@@ -1,4 +1,4 @@
-; 049d8c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 049d8c_jvs: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c048fb8
           .IMPORT     _FUN_8c049032
           .IMPORT     _FUN_8c0490c0
@@ -26,47 +26,45 @@
           .IMPORT     _FUN_8c04b798
           .IMPORT     __divls
           .IMPORT     _njWaitVSync
-          .EXPORT     _FUN_8c049d8c
-          .EXPORT     _FUN_8c049e02
-          .EXPORT     _FUN_8c049e52
-          .EXPORT     _FUN_8c049eb8
-          .EXPORT     _FUN_8c049f98
-          .EXPORT     _FUN_8c04a034
-          .EXPORT     _FUN_8c04a188
-          .EXPORT     _FUN_8c04a200
-          .EXPORT     _FUN_8c04a27a
-          .EXPORT     _FUN_8c04a2ee
-          .EXPORT     _FUN_8c04a3b0
-          .EXPORT     _FUN_8c04a45c
-          .EXPORT     _FUN_8c04a504
-          .EXPORT     _FUN_8c04a50a
-          .EXPORT     _FUN_8c04a534
-          .EXPORT     _FUN_8c04a608
-          .EXPORT     _FUN_8c04a960
-          .EXPORT     _init_8c0701b8
-          .EXPORT     _var_8c253600
-          .EXPORT     _var_8c253604
-          .EXPORT     _var_8c253608
-          .EXPORT     _var_8c254adc
-          .EXPORT     _var_8c2588dc
-          .EXPORT     _var_8c25895c
-          .EXPORT     _var_8c258960
-          .EXPORT     _var_8c2604dc
-          .EXPORT     _var_8c2604e0
-          .EXPORT     _var_8c2604e4
-          .EXPORT     _var_8c2608c4
-          .EXPORT     _var_8c260ca4
-          .EXPORT     _var_8c260d20
-          .EXPORT     _var_8c261100
-          .EXPORT     _var_8c26117c
-          .EXPORT     _var_8c26155c
-          .EXPORT     _var_8c261d1c
-          .EXPORT     _var_8c261f0c
-          .EXPORT     _var_8c2620fc
-          .EXPORT     _var_8c262100
-          .EXPORT     _var_8c262104
+          .EXPORT     _parseReplies_8c049d8c
+          .EXPORT     _JvsRecordSentPollFirst_8c049e02
+          .EXPORT     _recordSent_8c049e52
+          .EXPORT     _acceptReply_8c049eb8
+          .EXPORT     _checkReply_8c049f98
+          .EXPORT     _readCoins_8c04a034
+          .EXPORT     _readServiceBits_8c04a188
+          .EXPORT     _JvsPoll_8c04a200
+          .EXPORT     _JvsPollSync_8c04a27a
+          .EXPORT     _buildDualRequest_8c04a2ee
+          .EXPORT     _JvsPollDual_8c04a3b0
+          .EXPORT     _JvsPollDualSync_8c04a45c
+          .EXPORT     _JvsSetPollBoard_8c04a504
+          .EXPORT     _waitTwoVSyncs_8c04a50a
+          .EXPORT     _assignAddresses_8c04a534
+          .EXPORT     _identifyBoard_8c04a608
+          .EXPORT     _JvsInit_8c04a960
+          .EXPORT     _init_replyHandlers_8c0701b8
+          .EXPORT     _var_boardCount_8c253600
+          .EXPORT     _var_pollBoard_8c253604
+          .EXPORT     _var_boards_8c253608
+          .EXPORT     _var_replies_8c254adc
+          .EXPORT     _var_replyOffsets_8c2588dc
+          .EXPORT     _var_badReplies_8c2604dc
+          .EXPORT     _var_parseErrors_8c2604e0
+          .EXPORT     _var_statusErrors_8c2604e4
+          .EXPORT     _var_reportErrors_8c2608c4
+          .EXPORT     _var_pollCmdsLen_8c260ca4
+          .EXPORT     _var_pollCmds_8c260d20
+          .EXPORT     _var_queuedLen_8c261100
+          .EXPORT     _var_queued_8c26117c
+          .EXPORT     _var_sentCmds_8c26155c
+          .EXPORT     _var_coinCounts_8c261d1c
+          .EXPORT     _var_coinResetting_8c261f0c
+          .EXPORT     _var_newCoins_8c2620fc
+          .EXPORT     _var_replyLen_8c262100
+          .EXPORT     _var_dualRequest_8c262104
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c049d8c:
+_parseReplies_8c049d8c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -131,7 +129,7 @@ LAB_8c049df2:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c049e02:
+_JvsRecordSentPollFirst_8c049e02:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -176,7 +174,7 @@ LAB_8c049e4c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c049e52:
+_recordSent_8c049e52:
           MOV         R4,R7
           SHLL2       R7
           MOV.L       LP_8c049eac,R3
@@ -219,20 +217,20 @@ LAB_8c049e92:
           RTS
           NOP
 LP_8c049e9c:
-          .DATA.L     _var_8c262100
+          .DATA.L     _var_replyLen_8c262100
 LP_8c049ea0:
-          .DATA.L     _var_8c2588dc
+          .DATA.L     _var_replyOffsets_8c2588dc
 LP_8c049ea4:
-          .DATA.L     _init_8c0701b8
+          .DATA.L     _init_replyHandlers_8c0701b8
 LP_8c049ea8:
-          .DATA.L     _var_8c2604e0
+          .DATA.L     _var_parseErrors_8c2604e0
 LP_8c049eac:
-          .DATA.L     _var_8c26155c
+          .DATA.L     _var_sentCmds_8c26155c
 LP_8c049eb0:
-          .DATA.L     _var_8c260d20
+          .DATA.L     _var_pollCmds_8c260d20
 LP_8c049eb4:
-          .DATA.L     _var_8c260ca4
-_FUN_8c049eb8:
+          .DATA.L     _var_pollCmdsLen_8c260ca4
+_acceptReply_8c049eb8:
           MOV.L       R14,@-R15
           MOV         R6,R14
           MOV.L       R13,@-R15
@@ -335,7 +333,7 @@ LAB_8c049f56:
           ADD         #-2,R5
           ADD         R2,R6
           ADD         R3,R7
-          BSR         _FUN_8c049d8c
+          BSR         _parseReplies_8c049d8c
           MOV         R13,R4
           CMP/EQ      #1,R0
           BT/S        LAB_8c049f8a
@@ -354,7 +352,7 @@ LAB_8c049f8c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c049f98:
+_checkReply_8c049f98:
           MOV.L       R14,@-R15
           TST         R6,R6
           MOV.L       LP_8c049fb8,R14
@@ -374,15 +372,15 @@ LP_8c049fb4:
           .DATA.W     H'008C
           .DATA.W     H'0000
 LP_8c049fb8:
-          .DATA.L     _var_8c2604dc
+          .DATA.L     _var_badReplies_8c2604dc
 LP_8c049fbc:
-          .DATA.L     _var_8c2604e4
+          .DATA.L     _var_statusErrors_8c2604e4
 LP_8c049fc0:
-          .DATA.L     _var_8c2608c4
+          .DATA.L     _var_reportErrors_8c2608c4
 LP_8c049fc4:
-          .DATA.L     _var_8c254adc
+          .DATA.L     _var_replies_8c254adc
 LP_8c049fc8:
-          .DATA.L     _var_8c26155c
+          .DATA.L     _var_sentCmds_8c26155c
 LAB_8c049fcc:
           MOV.B       @(3,R6),R0
           TST         R0,R0
@@ -441,7 +439,7 @@ LAB_8c04a02e:
           MOV         #1,R0
           RTS
           MOV.L       @R15+,R14
-_FUN_8c04a034:
+_readCoins_8c04a034:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -537,21 +535,21 @@ LP_8c04a0dc:
           .DATA.W     H'0090
           .DATA.W     H'0000
 LP_8c04a0e0:
-          .DATA.L     _var_8c2604e4
+          .DATA.L     _var_statusErrors_8c2604e4
 LP_8c04a0e4:
-          .DATA.L     _var_8c2608c4
+          .DATA.L     _var_reportErrors_8c2608c4
 LP_8c04a0e8:
-          .DATA.L     _var_8c258960
+          .DATA.L     _var_replyOffsets_8c2588dc+H'84 ; [0][33]
 LP_8c04a0ec:
-          .DATA.L     _var_8c254adc
+          .DATA.L     _var_replies_8c254adc
 LP_8c04a0f0:
-          .DATA.L     _var_8c261f0c
+          .DATA.L     _var_coinResetting_8c261f0c
 LP_8c04a0f4:
-          .DATA.L     _var_8c261d1c
+          .DATA.L     _var_coinCounts_8c261d1c
 LP_8c04a0f8:
-          .DATA.L     _var_8c261100
+          .DATA.L     _var_queuedLen_8c261100
 LP_8c04a0fc:
-          .DATA.L     _var_8c26117c
+          .DATA.L     _var_queued_8c26117c
 LP_8c04a100:
           .DATA.L     H'0000C000
 LAB_8c04a104:
@@ -626,7 +624,7 @@ LAB_8c04a176:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c04a188:
+_readServiceBits_8c04a188:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       LP_8c04a1f8,R0
@@ -690,10 +688,10 @@ LP_8c04a1f4:
 LP_8c04a1f6:
           .DATA.W     H'0094
 LP_8c04a1f8:
-          .DATA.L     _var_8c25895c
+          .DATA.L     _var_replyOffsets_8c2588dc+H'80 ; [0][32]
 LP_8c04a1fc:
-          .DATA.L     _var_8c254adc
-_FUN_8c04a200:
+          .DATA.L     _var_replies_8c254adc
+_JvsPoll_8c04a200:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -713,7 +711,7 @@ _FUN_8c04a200:
           STS         MACL,R13
           ADD         R3,R13
           MOV         R13,R5
-          BSR         _FUN_8c049eb8
+          BSR         _acceptReply_8c049eb8
           MOV         R14,R4
           MOV         R14,R12
           SHLL2       R12
@@ -726,11 +724,11 @@ _FUN_8c04a200:
           SHLL2       R11
           MOV.L       @(4,R15),R6
           MOV         R13,R5
-          BSR         _FUN_8c04a034
+          BSR         _readCoins_8c04a034
           MOV         R14,R4
           MOV.L       @R15,R6
           MOV         R13,R5
-          BSR         _FUN_8c04a188
+          BSR         _readServiceBits_8c04a188
           MOV         R14,R4
 LAB_8c04a24c:
           MOV.L       LP_8c04a340,R13
@@ -739,7 +737,7 @@ LAB_8c04a24c:
           ADD         R12,R6
           MOV.L       R6,@R15
           MOV.L       @R13,R5
-          BSR         _FUN_8c049e52
+          BSR         _recordSent_8c049e52
           MOV         R14,R4
           MOV.L       LP_8c04a344,R3
           MOV         R14,R5
@@ -756,7 +754,7 @@ LAB_8c04a24c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c04a27a:
+_JvsPollSync_8c04a27a:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -776,7 +774,7 @@ _FUN_8c04a27a:
           ADD         R3,R6
           MOV.L       R6,@(8,R15)
           MOV.L       @R13,R5
-          BSR         _FUN_8c049e52
+          BSR         _recordSent_8c049e52
           MOV         R14,R4
           MOV.L       LP_8c04a348,R3
           MOV         R14,R5
@@ -793,14 +791,14 @@ _FUN_8c04a27a:
           STS         MACL,R13
           ADD         R3,R13
           MOV         R13,R5
-          BSR         _FUN_8c049eb8
+          BSR         _acceptReply_8c049eb8
           MOV         R14,R4
           MOV         R0,R4
           TST         R4,R4
           BT          LAB_8c04a2e4
           MOV.L       @(4,R15),R6
           MOV         R13,R5
-          BSR         _FUN_8c04a034
+          BSR         _readCoins_8c04a034
           MOV         R14,R4
           MOV.L       @R15,R6
           MOV         R14,R4
@@ -808,7 +806,7 @@ _FUN_8c04a27a:
           ADD         #12,R15
           LDS.L       @R15+,PR
           MOV.L       @R15+,R13
-          BRA         _FUN_8c04a188
+          BRA         _readServiceBits_8c04a188
           MOV.L       @R15+,R14
 LAB_8c04a2e4:
           ADD         #12,R15
@@ -816,7 +814,7 @@ LAB_8c04a2e4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c04a2ee:
+_buildDualRequest_8c04a2ee:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -841,7 +839,7 @@ _FUN_8c04a2ee:
           MOV.L       @R10,R5
           MOV         R11,R6
           MOV.L       LP_8c04a34c,R14
-          BSR         _FUN_8c049e52
+          BSR         _recordSent_8c049e52
           MOV         R13,R4
           MOV.B       R13,@R14
           ADD         #1,R14
@@ -856,17 +854,17 @@ LP_8c04a330:
 LP_8c04a334:
           .DATA.L     _FUN_8c0490f6
 LP_8c04a338:
-          .DATA.L     _var_8c253608
+          .DATA.L     _var_boards_8c253608
 LP_8c04a33c:
-          .DATA.L     _var_8c26117c
+          .DATA.L     _var_queued_8c26117c
 LP_8c04a340:
-          .DATA.L     _var_8c261100
+          .DATA.L     _var_queuedLen_8c261100
 LP_8c04a344:
           .DATA.L     _FUN_8c049326
 LP_8c04a348:
           .DATA.L     _FUN_8c049128
 LP_8c04a34c:
-          .DATA.L     _var_8c262104
+          .DATA.L     _var_dualRequest_8c262104
 LAB_8c04a350:
           MOV.B       @(R0,R11),R2
           ADD         #1,R0
@@ -890,7 +888,7 @@ LAB_8c04a358:
           ADD         R2,R13
           MOV.L       @R13,R5
           MOV         R11,R6
-          BSR         _FUN_8c049e52
+          BSR         _recordSent_8c049e52
           MOV         R12,R4
           MOV.B       R12,@R14
           ADD         #1,R14
@@ -919,7 +917,7 @@ LAB_8c04a394:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c04a3b0:
+_JvsPollDual_8c04a3b0:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -941,18 +939,18 @@ _FUN_8c04a3b0:
           STS         MACL,R11
           ADD         R3,R11
           MOV         R11,R5
-          BSR         _FUN_8c049eb8
+          BSR         _acceptReply_8c049eb8
           MOV         R14,R4
           MOV         R0,R4
           TST         R4,R4
           BT          LAB_8c04a422
           MOV.L       @(4,R15),R6
           MOV         R11,R5
-          BSR         _FUN_8c04a034
+          BSR         _readCoins_8c04a034
           MOV         R14,R4
           MOV.L       @R15,R6
           MOV         R11,R5
-          BSR         _FUN_8c04a188
+          BSR         _readServiceBits_8c04a188
           MOV         R14,R4
           MOV         R12,R6
           MOV.B       @(4,R12),R0
@@ -964,22 +962,22 @@ _FUN_8c04a3b0:
           STS         MACL,R12
           ADD         R3,R12
           MOV         R12,R5
-          BSR         _FUN_8c049eb8
+          BSR         _acceptReply_8c049eb8
           MOV         R13,R4
           MOV         R0,R4
           TST         R4,R4
           BT          LAB_8c04a422
           MOV.L       @(32,R15),R6
           MOV         R12,R5
-          BSR         _FUN_8c04a034
+          BSR         _readCoins_8c04a034
           MOV         R13,R4
           MOV.L       @(28,R15),R6
           MOV         R12,R5
-          BSR         _FUN_8c04a188
+          BSR         _readServiceBits_8c04a188
           MOV         R13,R4
 LAB_8c04a422:
           MOV         R13,R5
-          BSR         _FUN_8c04a2ee
+          BSR         _buildDualRequest_8c04a2ee
           MOV         R14,R4
           MOV         R14,R0
           MOV.L       LP_8c04a44c,R5
@@ -999,16 +997,16 @@ LAB_8c04a422:
 LP_8c04a446:
           .DATA.W     H'00AC
 LP_8c04a448:
-          .DATA.L     _var_8c26117c
+          .DATA.L     _var_queued_8c26117c
 LP_8c04a44c:
-          .DATA.L     _var_8c261100
+          .DATA.L     _var_queuedLen_8c261100
 LP_8c04a450:
-          .DATA.L     _var_8c262104
+          .DATA.L     _var_dualRequest_8c262104
 LP_8c04a454:
           .DATA.L     _FUN_8c0490f6
 LP_8c04a458:
-          .DATA.L     _var_8c253608
-_FUN_8c04a45c:
+          .DATA.L     _var_boards_8c253608
+_JvsPollDualSync_8c04a45c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1020,7 +1018,7 @@ _FUN_8c04a45c:
           MOV         R7,R5
           MOV         R4,R13
           MOV.L       R6,@R15
-          BSR         _FUN_8c04a2ee
+          BSR         _buildDualRequest_8c04a2ee
           MOV         R13,R4
           MOV.L       LP_8c04a520,R2
           MOV         R0,R6
@@ -1044,18 +1042,18 @@ _FUN_8c04a45c:
           MOV.L       LP_8c04a528,R3
           ADD         R3,R11
           MOV         R11,R5
-          BSR         _FUN_8c049eb8
+          BSR         _acceptReply_8c049eb8
           MOV         R13,R4
           MOV         R0,R4
           TST         R4,R4
           BT          LAB_8c04a4f6
           MOV.L       @R15,R6
           MOV         R11,R5
-          BSR         _FUN_8c04a034
+          BSR         _readCoins_8c04a034
           MOV         R13,R4
           MOV.L       @(4,R15),R6
           MOV         R11,R5
-          BSR         _FUN_8c04a188
+          BSR         _readServiceBits_8c04a188
           MOV         R13,R4
           MOV.W       LP_8c04a518,R13
           MOV         R12,R6
@@ -1067,14 +1065,14 @@ _FUN_8c04a45c:
           STS         MACL,R13
           ADD         R3,R13
           MOV         R13,R5
-          BSR         _FUN_8c049eb8
+          BSR         _acceptReply_8c049eb8
           MOV         R14,R4
           MOV         R0,R4
           TST         R4,R4
           BT          LAB_8c04a4f6
           MOV.L       @(32,R15),R6
           MOV         R13,R5
-          BSR         _FUN_8c04a034
+          BSR         _readCoins_8c04a034
           MOV         R14,R4
           MOV.L       @(28,R15),R6
           MOV         R14,R4
@@ -1084,7 +1082,7 @@ _FUN_8c04a45c:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c04a188
+          BRA         _readServiceBits_8c04a188
           MOV.L       @R15+,R14
 LAB_8c04a4f6:
           ADD         #8,R15
@@ -1094,11 +1092,11 @@ LAB_8c04a4f6:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c04a504:
+_JvsSetPollBoard_8c04a504:
           MOV.L       LP_8c04a52c,R3
           RTS
           MOV.L       R4,@R3
-_FUN_8c04a50a:
+_waitTwoVSyncs_8c04a50a:
           STS.L       PR,@-R15
           MOV.L       LP_8c04a530,R2
           JSR         @R2
@@ -1110,18 +1108,18 @@ LP_8c04a518:
           .DATA.W     H'00AC
           .DATA.W     H'0000
 LP_8c04a51c:
-          .DATA.L     _var_8c262104
+          .DATA.L     _var_dualRequest_8c262104
 LP_8c04a520:
           .DATA.L     _FUN_8c0491e6
 LP_8c04a524:
-          .DATA.L     _var_8c261100
+          .DATA.L     _var_queuedLen_8c261100
 LP_8c04a528:
-          .DATA.L     _var_8c253608
+          .DATA.L     _var_boards_8c253608
 LP_8c04a52c:
-          .DATA.L     _var_8c253604
+          .DATA.L     _var_pollBoard_8c253604
 LP_8c04a530:
           .DATA.L     _njWaitVSync
-_FUN_8c04a534:
+_assignAddresses_8c04a534:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1131,12 +1129,12 @@ _FUN_8c04a534:
           MOV.L       R8,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV.L       LP_8c04a5f4,R1
           JSR         @R1
           NOP
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV.L       LP_8c04a5f4,R1
           JSR         @R1
@@ -1165,19 +1163,19 @@ LAB_8c04a55e:
 LAB_8c04a582:
           MOV.L       @R15,R2
           MOV.B       R12,@R2
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           MOV.B       R14,@R9
           MOV         R11,R5
           MOV         #2,R6
           MOV         R13,R7
           JSR         @R8
           MOV         #0,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV.L       LP_8c04a600,R3
           JSR         @R3
           MOV         #0,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV.L       LP_8c04a604,R3
           JSR         @R3
@@ -1236,7 +1234,7 @@ LP_8c04a600:
           .DATA.L     _FUN_8c0490c0
 LP_8c04a604:
           .DATA.L     _FUN_8c0490f6
-_FUN_8c04a608:
+_identifyBoard_8c04a608:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1259,7 +1257,7 @@ _FUN_8c04a608:
           MOV         #0,R13
           MOV.L       R14,@(4,R15)
           ADD         R3,R14
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           MOV.B       R2,@R9
           MOV.L       LP_8c04a680,R3
           MOV         R12,R5
@@ -1267,12 +1265,12 @@ _FUN_8c04a608:
           MOV         #1,R6
           JSR         @R3
           MOV         R13,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV.L       LP_8c04a684,R3
           JSR         @R3
           MOV         R13,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV.L       LP_8c04a688,R8
           JSR         @R8
@@ -1280,7 +1278,7 @@ _FUN_8c04a608:
           MOV         R14,R5
           MOV         R0,R6
           MOV.L       R0,@R15
-          BSR         _FUN_8c049f98
+          BSR         _checkReply_8c049f98
           MOV         R12,R4
           MOV         R0,R4
           TST         R4,R4
@@ -1298,7 +1296,7 @@ LAB_8c04a66c:
 LP_8c04a67a:
           .DATA.W     H'00AC
 LP_8c04a67c:
-          .DATA.L     _var_8c253608
+          .DATA.L     _var_boards_8c253608
 LP_8c04a680:
           .DATA.L     _FUN_8c049032
 LP_8c04a684:
@@ -1319,7 +1317,7 @@ LAB_8c04a698:
           CMP/GE      R0,R4
           BF          LAB_8c04a68c
           MOV         #17,R2
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           MOV.B       R2,@R9
           MOV.L       LP_8c04a7bc,R2
           MOV         R12,R5
@@ -1327,19 +1325,19 @@ LAB_8c04a698:
           MOV         #1,R6
           JSR         @R2
           MOV         #0,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV.L       LP_8c04a7c0,R2
           JSR         @R2
           MOV         #0,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           JSR         @R8
           MOV         #0,R4
           MOV         R14,R5
           MOV         R0,R6
           MOV.L       R0,@R15
-          BSR         _FUN_8c049f98
+          BSR         _checkReply_8c049f98
           MOV         R12,R4
           MOV         R0,R4
           TST         R4,R4
@@ -1353,7 +1351,7 @@ LAB_8c04a698:
           ADD         R3,R2
           MOV         #18,R3
           MOV.B       R1,@(R0,R2)
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           MOV.B       R3,@R9
           MOV.L       LP_8c04a7bc,R3
           MOV         R12,R5
@@ -1361,19 +1359,19 @@ LAB_8c04a698:
           MOV         #1,R6
           JSR         @R3
           MOV         #0,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV.L       LP_8c04a7c0,R3
           JSR         @R3
           MOV         #0,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           JSR         @R8
           MOV         #0,R4
           MOV         R14,R5
           MOV         R0,R6
           MOV.L       R0,@R15
-          BSR         _FUN_8c049f98
+          BSR         _checkReply_8c049f98
           MOV         R12,R4
           MOV         R0,R4
           TST         R4,R4
@@ -1387,7 +1385,7 @@ LAB_8c04a698:
           ADD         R3,R2
           MOV         #19,R3
           MOV.B       R1,@(R0,R2)
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           MOV.B       R3,@R9
           MOV.L       LP_8c04a7bc,R3
           MOV         R12,R5
@@ -1395,19 +1393,19 @@ LAB_8c04a698:
           MOV         #1,R6
           JSR         @R3
           MOV         #0,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV.L       LP_8c04a7c0,R3
           JSR         @R3
           MOV         #0,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           JSR         @R8
           MOV         #0,R4
           MOV         R14,R5
           MOV         R0,R6
           MOV.L       R0,@R15
-          BSR         _FUN_8c049f98
+          BSR         _checkReply_8c049f98
           MOV         R12,R4
           MOV         R0,R4
           TST         R4,R4
@@ -1421,7 +1419,7 @@ LAB_8c04a698:
           ADD         R3,R2
           MOV         #20,R3
           MOV.B       R1,@(R0,R2)
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           MOV.B       R3,@R9
           MOV.L       LP_8c04a7bc,R3
           MOV         R12,R5
@@ -1429,19 +1427,19 @@ LAB_8c04a698:
           MOV         #1,R6
           JSR         @R3
           MOV         #0,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV.L       LP_8c04a7c0,R3
           JSR         @R3
           MOV         #0,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           JSR         @R8
           MOV         #0,R4
           MOV         R14,R5
           MOV         R0,R6
           MOV         R0,R10
-          BSR         _FUN_8c049f98
+          BSR         _checkReply_8c049f98
           MOV         R12,R4
           MOV         R0,R4
           TST         R4,R4
@@ -1469,9 +1467,9 @@ LP_8c04a7bc:
 LP_8c04a7c0:
           .DATA.L     _FUN_8c0490c0
 LP_8c04a7c4:
-          .DATA.L     _var_8c253608
+          .DATA.L     _var_boards_8c253608
 LP_8c04a7c8:
-          .DATA.L     _var_8c260d20
+          .DATA.L     _var_pollCmds_8c260d20
 LAB_8c04a7cc:
           MOV.B       R13,@R5
           ADD         #-1,R4
@@ -1591,9 +1589,9 @@ LP_8c04a894:
 LP_8c04a896:
           .DATA.W     H'0098
 LP_8c04a898:
-          .DATA.L     _var_8c260d20
+          .DATA.L     _var_pollCmds_8c260d20
 LP_8c04a89c:
-          .DATA.L     _var_8c253608
+          .DATA.L     _var_boards_8c253608
 LP_8c04a8a0:
           .DATA.L     __divls
 LAB_8c04a8a4:
@@ -1708,10 +1706,10 @@ LP_8c04a954:
 LP_8c04a956:
           .DATA.W     H'00A4
 LP_8c04a958:
-          .DATA.L     _var_8c260ca4
+          .DATA.L     _var_pollCmdsLen_8c260ca4
 LP_8c04a95c:
-          .DATA.L     _var_8c260d20
-_FUN_8c04a960:
+          .DATA.L     _var_pollCmds_8c260d20
+_JvsInit_8c04a960:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1840,31 +1838,31 @@ LP_8c04aa40:
 LP_8c04aa42:
           .DATA.W     H'3E00
 LP_8c04aa44:
-          .DATA.L     _var_8c2620fc
+          .DATA.L     _var_newCoins_8c2620fc
 LP_8c04aa48:
-          .DATA.L     _var_8c2604dc
+          .DATA.L     _var_badReplies_8c2604dc
 LP_8c04aa4c:
-          .DATA.L     _var_8c2604e0
+          .DATA.L     _var_parseErrors_8c2604e0
 LP_8c04aa50:
-          .DATA.L     _var_8c2604e4
+          .DATA.L     _var_statusErrors_8c2604e4
 LP_8c04aa54:
-          .DATA.L     _var_8c2608c4
+          .DATA.L     _var_reportErrors_8c2608c4
 LP_8c04aa58:
-          .DATA.L     _var_8c261d1c
+          .DATA.L     _var_coinCounts_8c261d1c
 LP_8c04aa5c:
-          .DATA.L     _var_8c261f0c
+          .DATA.L     _var_coinResetting_8c261f0c
 LP_8c04aa60:
-          .DATA.L     _var_8c253604
+          .DATA.L     _var_pollBoard_8c253604
 LP_8c04aa64:
-          .DATA.L     _var_8c2588dc
+          .DATA.L     _var_replyOffsets_8c2588dc
 LP_8c04aa68:
-          .DATA.L     _var_8c253608
+          .DATA.L     _var_boards_8c253608
 LP_8c04aa6c:
-          .DATA.L     _var_8c260ca4
+          .DATA.L     _var_pollCmdsLen_8c260ca4
 LP_8c04aa70:
-          .DATA.L     _var_8c261100
+          .DATA.L     _var_queuedLen_8c261100
 LP_8c04aa74:
-          .DATA.L     _var_8c254adc
+          .DATA.L     _var_replies_8c254adc
 LAB_8c04aa78:
           MOV.B       R14,@R6
           ADD         #1,R6
@@ -1879,7 +1877,7 @@ LAB_8c04aa7c:
           MOV         R14,R11
           MOV         #3,R9
 LAB_8c04aa8e:
-          BSR         _FUN_8c04a534
+          BSR         _assignAddresses_8c04a534
           NOP
           MOV         R0,R13
           CMP/GE      R10,R13
@@ -1902,7 +1900,7 @@ LAB_8c04aaac:
 LAB_8c04aab0:
           MOV         R14,R11
 LAB_8c04aab2:
-          BSR         _FUN_8c04a608
+          BSR         _identifyBoard_8c04a608
           MOV         R9,R4
           CMP/EQ      #1,R0
           BT/S        LAB_8c04aac2
@@ -1926,7 +1924,7 @@ LAB_8c04aad0:
           MOV.L       @(R0,R12),R3
           TST         R3,R3
           BT          LAB_8c04ab0a
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV         R14,R6
           SHLL2       R6
@@ -1937,11 +1935,11 @@ LAB_8c04aad0:
           ADD         R8,R6
           JSR         @R9
           MOV         R14,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV         #0,R6
           MOV         R6,R5
-          BSR         _FUN_8c049e52
+          BSR         _recordSent_8c049e52
           MOV         R14,R4
           MOV.L       LP_8c04ab70,R3
           MOV         #0,R7
@@ -1961,7 +1959,7 @@ LAB_8c04ab0c:
           MOV.L       LP_8c04ab74,R2
           JSR         @R2
           NOP
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV.L       LP_8c04ab78,R2
           MOV         R15,R5
@@ -1971,19 +1969,19 @@ LAB_8c04ab0c:
           BRA         LAB_8c04ab4c
           NOP
 LAB_8c04ab30:
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV         R15,R5
           MOV         R14,R6
-          BSR         _FUN_8c04a27a
+          BSR         _JvsPollSync_8c04a27a
           MOV         #1,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
           MOV         R15,R5
           MOV         R14,R6
-          BSR         _FUN_8c04a27a
+          BSR         _JvsPollSync_8c04a27a
           MOV         #1,R4
-          BSR         _FUN_8c04a50a
+          BSR         _waitTwoVSyncs_8c04a50a
           NOP
 LAB_8c04ab4c:
           MOV.W       LP_8c04ab62,R1
@@ -2000,9 +1998,9 @@ LAB_8c04ab4c:
 LP_8c04ab62:
           .DATA.W     H'0114
 LP_8c04ab64:
-          .DATA.L     _var_8c253600
+          .DATA.L     _var_boardCount_8c253600
 LP_8c04ab68:
-          .DATA.L     _var_8c260d20
+          .DATA.L     _var_pollCmds_8c260d20
 LP_8c04ab6c:
           .DATA.L     _FUN_8c0492be
 LP_8c04ab70:
@@ -2012,7 +2010,7 @@ LP_8c04ab74:
 LP_8c04ab78:
           .DATA.L     _FUN_8c04b554
           .SECTION    D, DATA, ALIGN=4
-_init_8c0701b8:
+_init_replyHandlers_8c0701b8:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -2270,46 +2268,42 @@ _init_8c0701b8:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .SECTION    B, DATA, ALIGN=4
-_var_8c253600:
+_var_boardCount_8c253600:
           .RES.B      4
-_var_8c253604:
+_var_pollBoard_8c253604:
           .RES.B      4
-_var_8c253608:
+_var_boards_8c253608:
           .RES.B      5332
-_var_8c254adc:
+_var_replies_8c254adc:
           .RES.B      15872
-_var_8c2588dc:
-          .RES.B      128
-_var_8c25895c:
+_var_replyOffsets_8c2588dc:
+          .RES.B      31744
+_var_badReplies_8c2604dc:
           .RES.B      4
-_var_8c258960:
-          .RES.B      31612
-_var_8c2604dc:
+_var_parseErrors_8c2604e0:
           .RES.B      4
-_var_8c2604e0:
-          .RES.B      4
-_var_8c2604e4:
+_var_statusErrors_8c2604e4:
           .RES.B      992
-_var_8c2608c4:
+_var_reportErrors_8c2608c4:
           .RES.B      992
-_var_8c260ca4:
+_var_pollCmdsLen_8c260ca4:
           .RES.B      124
-_var_8c260d20:
+_var_pollCmds_8c260d20:
           .RES.B      992
-_var_8c261100:
+_var_queuedLen_8c261100:
           .RES.B      124
-_var_8c26117c:
+_var_queued_8c26117c:
           .RES.B      992
-_var_8c26155c:
+_var_sentCmds_8c26155c:
           .RES.B      1984
-_var_8c261d1c:
+_var_coinCounts_8c261d1c:
           .RES.B      496
-_var_8c261f0c:
+_var_coinResetting_8c261f0c:
           .RES.B      496
-_var_8c2620fc:
+_var_newCoins_8c2620fc:
           .RES.B      4
-_var_8c262100:
+_var_replyLen_8c262100:
           .RES.B      4
-_var_8c262104:
+_var_dualRequest_8c262104:
           .RES.B      16
           .END

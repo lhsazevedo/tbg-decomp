@@ -4,7 +4,7 @@
 #include "includes.h"
 #include "0475c4.h"
 #include "049b60_coin.h"
-#include "049d8c.h"
+#include "049d8c_jvs.h"
 #include "04b1ac.h"
 
 /* ====================
@@ -60,12 +60,12 @@ void CoinUpdate_8c049bf0(void) {
         coins[i] = 0;
         coins2[i] = 0;
     }
-    if (var_8c253600 == 0) {
+    if (var_boardCount_8c253600 == 0) {
         FUN_8c04b554(0, &var_coinBits_8c2535f4, coins);
-    } else if (var_8c253600 == 1) {
-        FUN_8c04a27a(1, &var_coinBits_8c2535f4, coins);
-    } else if (var_8c253600 == 2) {
-        FUN_8c04a45c(2, &var_coinBits_8c2535f4, coins, 1, &var_coinBits2_8c2535f8, coins2);
+    } else if (var_boardCount_8c253600 == 1) {
+        JvsPollSync_8c04a27a(1, &var_coinBits_8c2535f4, coins);
+    } else if (var_boardCount_8c253600 == 2) {
+        JvsPollDualSync_8c04a45c(2, &var_coinBits_8c2535f4, coins, 1, &var_coinBits2_8c2535f8, coins2);
         var_coinBits_8c2535f4 &= 0x10;
         var_coinBits2_8c2535f8 &= 0x10;
         var_coinBits_8c2535f4 |= var_coinBits2_8c2535f8 << 1;
@@ -73,10 +73,10 @@ void CoinUpdate_8c049bf0(void) {
         coins[2] = 0;
         coins[3] = 0;
     } else {
-        FUN_8c04a200(var_8c253604, &var_coinBits_8c2535f4, coins);
+        JvsPoll_8c04a200(var_pollBoard_8c253604, &var_coinBits_8c2535f4, coins);
     }
     if (var_8c252670 == 0) {
-        var_8c2620fc += FUN_8c049ada(var_coinBits_8c2535f4, coins);
+        var_newCoins_8c2620fc += FUN_8c049ada(var_coinBits_8c2535f4, coins);
         pulseCounters_8c049b7e();
     }
 }
@@ -87,11 +87,11 @@ void CoinSave_8c049cec(void) {
     if (var_8c252670 != 0) {
         return;
     }
-    if (var_8c2620fc != 0 && FUN_8c048222() == 0) {
+    if (var_newCoins_8c2620fc != 0 && FUN_8c048222() == 0) {
         imask = get_imask();
         set_imask(15);
         FUN_8c049b22();
-        var_8c2620fc = 0;
+        var_newCoins_8c2620fc = 0;
         set_imask(imask);
     }
     if ((++var_clockFrame_8c2535fc & 15) == 0) {

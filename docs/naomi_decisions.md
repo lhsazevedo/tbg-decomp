@@ -395,6 +395,36 @@ Each one says what was done and how to undo it.
     `0475c4.h` (`route` and `attract` include it instead). New minimal headers
     `naomi/src/049d8c.h` and `naomi/src/04b1ac.h` (a library-side unit) for
     the symbols `coin` calls. Undo: rename, move back.
+68. **`049d8c` is `jvs`** (`Jvs`), the JVS I/O boards; game code, no library
+    member: one object (`bsr`s connect all 17 functions), calling `0475c4`'s
+    link functions, with a D table of `04b1ac`'s reply handlers (which read
+    its B). Functions (were `FUN_`): `parseReplies_8c049d8c`,
+    `JvsRecordSentPollFirst_8c049e02`, `recordSent_8c049e52`,
+    `acceptReply_8c049eb8`, `checkReply_8c049f98`, `readCoins_8c04a034`,
+    `readServiceBits_8c04a188`, `JvsPoll_8c04a200`, `JvsPollSync_8c04a27a`,
+    `buildDualRequest_8c04a2ee`, `JvsPollDual_8c04a3b0`,
+    `JvsPollDualSync_8c04a45c`, `JvsSetPollBoard_8c04a504`,
+    `waitTwoVSyncs_8c04a50a`, `assignAddresses_8c04a534`,
+    `identifyBoard_8c04a608`, `JvsInit_8c04a960`
+    (`JvsRecordSentPollFirst` and `JvsPollDual` are uncalled, so public);
+    D `init_replyHandlers_8c0701b8`; B `var_boardCount_8c253600`,
+    `var_pollBoard_8c253604`, `var_boards_8c253608`, `var_replies_8c254adc`,
+    `var_replyOffsets_8c2588dc`, `var_badReplies_8c2604dc`,
+    `var_parseErrors_8c2604e0`, `var_statusErrors_8c2604e4`,
+    `var_reportErrors_8c2608c4`, `var_pollCmdsLen_8c260ca4`,
+    `var_pollCmds_8c260d20`, `var_queuedLen_8c261100`, `var_queued_8c26117c`,
+    `var_sentCmds_8c26155c`, `var_coinCounts_8c261d1c`,
+    `var_coinResetting_8c261f0c`, `var_newCoins_8c2620fc`,
+    `var_replyLen_8c262100`, `var_dualRequest_8c262104`; types `JvsBoard`,
+    `JvsFrame`, `JvsCursor`. The commands and features are the JVS
+    protocol's; the frame header's fields are inferred. The B aliases
+    `var_8c25895c` and `var_8c258960` are `var_replyOffsets_8c2588dc[0][32]`
+    and `[0][33]` (folded, `023be8.src` too). The B layout needs every B
+    symbol declared in the header in address order (dcdiff: B matches); the
+    10 only `jvs` uses will need `KEEP_PUBLIC` once it builds from C.
+    `0475c4.h` and `04b1ac.h` declare what it calls; `023be8.h`'s
+    `FUN_8c0246ea` comment named `var_8c253600` for its tally, which is
+    `var_8c174350`. Undo: rename.
 
 ## Decided (2026-11-28)
 
@@ -444,6 +474,30 @@ Each one says what was done and how to undo it.
   `if` chain (not `switch`) and `coins` declared before `coins2` are needed;
   chained zero stores in the loop or the tail move nothing; forcing 0's
   priori down by 2 to 10 never reaches T4.
+- **`jvs`: four functions do not match** (13 do), so the unit is still
+  built from `naomi/asm/049d8c_jvs.src`; its D and B match.
+  - `JvsInit`: the frame is 276 bytes, 256 more than its locals (`bits`,
+    `coins[4]`); an unused `char[256]` gives it (not kept: padding). Then
+    registers: in the boards' clear loop the pointer and the count swap; the
+    replies' clear loop shares 0x200 between count and stride and steps at
+    the bottom (only a pointer-stepped outer loop comes close); the identify
+    loop's index and tries swap; another link function's address stays in a
+    register in the poll-start loop. Measured without effect: loop variables
+    reused or not, `Uint32`/`sizeof` counts, statement and declaration orders.
+  - `JvsPoll`: NAOMI computes `node * 4` and `node * 32` (the queue) before
+    the reply test, in r11/r12, and spills the queue's row; ours after.
+    Measured: `ok` forms, declaration orders (no effect); locals for the
+    queue, the send tail in both arms (worse).
+  - `readServiceBits`: NAOMI reads the players and switch bytes through
+    `&board->players` and keeps 4 in a callee-saved register for the clamp
+    and the `i < 4` test; a `Uint8 *` local plus an `int max = 4` set before
+    `*bits = 0` leave only scratch picks (not kept: no reason to write them).
+  - `identifyBoard`: three scratch picks (the command bytes 0x12-0x14 in r3
+    right after the revision stores; ours r2). Kept, as the listing asks: the
+    revisions read through `src`, `int` feature bytes, `case 0` and
+    `default`, the features reply in a variable of its own. No effect:
+    `*src++`, `src[0]`, a block; worse: the command store first.
+  The forcing oracle did not run on it (`force.py`: "no allocator run").
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
   write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
   counts the file as 0 files and still passes (as it does for a PHP fatal
@@ -551,3 +605,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `quad_sprite` (0275ac) built from C (Taken 65).
 - naomi/src: `cart` (0474b0) in C, not built from it (two functions unmatched, see Open; Taken 66).
 - naomi/src: `coin` (049b60) in C, not built from it (`CoinUpdate` unmatched, see Open; Taken 67).
+- naomi/src: `jvs` (049d8c) in C, not built from it (four functions unmatched, see Open; Taken 68).

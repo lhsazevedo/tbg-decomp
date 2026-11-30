@@ -4,15 +4,15 @@
           .IMPORT     _FUN_8c049ada
           .IMPORT     _FUN_8c049afe
           .IMPORT     _FUN_8c049b22
-          .IMPORT     _FUN_8c04a200
-          .IMPORT     _FUN_8c04a27a
-          .IMPORT     _FUN_8c04a45c
+          .IMPORT     _JvsPoll_8c04a200
+          .IMPORT     _JvsPollSync_8c04a27a
+          .IMPORT     _JvsPollDualSync_8c04a45c
           .IMPORT     _FUN_8c04b554
           .IMPORT     _var_8c25266c
           .IMPORT     _var_8c252670
-          .IMPORT     _var_8c253600
-          .IMPORT     _var_8c253604
-          .IMPORT     _var_8c2620fc
+          .IMPORT     _var_boardCount_8c253600
+          .IMPORT     _var_pollBoard_8c253604
+          .IMPORT     _var_newCoins_8c2620fc
           .EXPORT     _CoinInit_8c049b60
           .EXPORT     _pulseCounters_8c049b7e
           .EXPORT     _CoinUpdate_8c049bf0
@@ -217,23 +217,23 @@ LP_8c049cc0:
 LP_8c049cc4:
           .DATA.L     _var_8c25266c
 LP_8c049cc8:
-          .DATA.L     _var_8c253600
+          .DATA.L     _var_boardCount_8c253600
 LP_8c049ccc:
           .DATA.L     _FUN_8c04b554
 LP_8c049cd0:
-          .DATA.L     _FUN_8c04a27a
+          .DATA.L     _JvsPollSync_8c04a27a
 LP_8c049cd4:
-          .DATA.L     _FUN_8c04a45c
+          .DATA.L     _JvsPollDualSync_8c04a45c
 LP_8c049cd8:
-          .DATA.L     _var_8c253604
+          .DATA.L     _var_pollBoard_8c253604
 LP_8c049cdc:
-          .DATA.L     _FUN_8c04a200
+          .DATA.L     _JvsPoll_8c04a200
 LP_8c049ce0:
           .DATA.L     _var_8c252670
 LP_8c049ce4:
           .DATA.L     _FUN_8c049ada
 LP_8c049ce8:
-          .DATA.L     _var_8c2620fc
+          .DATA.L     _var_newCoins_8c2620fc
 _CoinSave_8c049cec:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -310,7 +310,7 @@ LP_8c049d70:
 LP_8c049d74:
           .DATA.L     _var_8c252670
 LP_8c049d78:
-          .DATA.L     _var_8c2620fc
+          .DATA.L     _var_newCoins_8c2620fc
 LP_8c049d7c:
           .DATA.L     _FUN_8c048222
 LP_8c049d80:
