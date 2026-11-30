@@ -93,7 +93,7 @@ void AsqApplyButtonConfig_8c0121e8();
 
 #if NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE
 /* NAOMI's own; 1 sets every traffic script's cruise speed to 100. */
-extern int var_8c173ca8;
+extern int var_tampered_8c173ca8;
 #endif
 
 #if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS

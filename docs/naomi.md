@@ -280,7 +280,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   START.
   The title (`TitleStart`, `titleTask`): one handler per `MenuState`
   state (`init_titleStates_8c062168`, 19): the load; the export warning
-  (`njPrint`, 300 frames, once: `cabinet`'s `CabinetFUN_8c024996` marks it
+  (`njPrint`, 300 frames, once: `cabinet`'s `CabinetMarkWarningShown_8c024996` marks it
   shown); three logos of the title sheet (sprites 1, 5, 0), each faded in,
   held and faded out; the title fading in on a 0xdcdcdc back colour, the
   bus sliding in and the flag rising (a credit or a coin skips to PRESS
@@ -289,7 +289,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   motor setup) or after 750 frames goes to the attract. On free play start
   works from the first logo on. `TitleStart` (direct: straight to the
   title) also reads a checksummed 52-byte block from the cartridge and
-  clears `var_8c173ca8` only on a good sum; while it is set, PRESS START
+  clears `var_tampered_8c173ca8` only on a good sum; while it is set, PRESS START
   leaks `syMalloc(0x1400)` on about one frame in seven.
 
 - `023be8_cabinet` (`Cabinet`): the cabinet. `CabinetInit` clears the
@@ -441,7 +441,7 @@ with its copy where NAOMI inserts new ones:
 | `SpriteGetQuadSize` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: the width and height of an entry of a quad-texture sprite sheet (byte offsets to entries of size then UVs; `quad_sprite` draws them), for `title` |
 | `RenderQueueDrawAlt`, `drawLayer` | `NAOMI_CHANGE_DRAW_CMD_CALL_ALT` | New: queues `DRAW_CMD_CALL_ALT` (7), which `drawLayer` draws as `DRAW_CMD_CALL`; `hud` uses it |
 | `initEntryState` | `NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END` | A spawn's path seek that reaches the path's end (-1) or a block the script does not enter with opcode 1 restarts at the first block, distance 2.0 (DC reads past the end); a dead `if (0)` before the check (a guess) shapes the registers |
-| `TrafficRunEntryScript` | `NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE` | While `asset_queues`' `var_8c173ca8` (NAOMI's own, unnamed; `title`'s `TitleStart` sets it on a bad cartridge checksum, a tamper flag) is 1, opcode 1 sets the cruise speed to 100 |
+| `TrafficRunEntryScript` | `NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE` | While `asset_queues`' `var_tampered_8c173ca8` (NAOMI's own, unnamed; `title`'s `TitleStart` sets it on a bad cartridge checksum, a tamper flag) is 1, opcode 1 sets the cruise speed to 100 |
 | `taskLoadQueuedPvms`, `taskLoadQueuedTexlists` | `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` | While `var_8c173cac` is 1 (`title` sets it when a 32-byte block's checksum does not match; `game`'s `GameInit` clears it and `var_8c173cb4`, `title`'s checksum buffer), a failed PVM read zeroes two bytes of the buffer at `rand() / 32768 * 50` unless that is a multiple of 10; the texlist loader draws a random number per texture and drops it (the store through `&r` is a guess). Three B words of NAOMI's own after `var_vmBusy` (`var_8c173cb0` unreferenced) |
 | `drawVmMenu`, `drawVmWarning`, `fileSelectTask` | `NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING` | `vm_select`'s draw functions are empty; `file_select`'s (`drawNumber`, `drawFileCard`, `drawFileSelect`) are gone, and `fileSelectTask` no longer calls them. NAOMI's `title` never enters VM select, so neither screen is reachable |
 | `FileSelectResetSettingDefaults` | `NAOMI_CHANGE_DEFAULT_VIEW_COCKPIT` | The default view is the cockpit (0; DC 2, third person near) |
@@ -512,7 +512,7 @@ with its copy where NAOMI inserts new ones:
 | `GameInit` | `NAOMI_CHANGE_INIT_PRINT` | `njInitPrint(NULL, 0x80, 0)` and `njPrintSize(16)` (DC: only the debug-menu build inits njPrint) |
 | `GameInit` | `NAOMI_CHANGE_BOOT_ASSETS` | Queues 19/8/1/9 (DC 16/8/0/8); the door motion from `\COMMON` (DC `\SD_COMMON`); `warning_parts.dat`/`warning.dat`/`warning.pvm` into `var_8c1d8d8c` |
 | `GameInit` | `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT` | Requests the common menu resources once, at boot (`CourseMenuRequestCommonResources`) |
-| `GameInit` | `NAOMI_CHANGE_TITLE_RESOURCE_SETS` | Last, `title`'s `TitleResetCourseVariants_8c02a2ce` starts every course over from its first object layout (`var_courseVariants_8c1d9138`: the layout bytes 0, the last course -1) |
+| `GameInit` | `NAOMI_CHANGE_COURSE_VARIANTS` | Last, `title`'s `TitleResetCourseVariants_8c02a2ce` starts every course over from its first object layout (`var_courseVariants_8c1d9138`: the layout bytes 0, the last course -1) |
 | `GameInit` | `NAOMI_CHANGE_BOOT_RANDOM_SEED` | `njRandomSeed` from `0475c4`'s `FUN_8c048f4c` (a word of the system's, unidentified) |
 | `GameInit` | `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` | Clears `var_8c173cac` and `var_8c173cb4` (a pointer: `title`'s checksum buffer) |
 | `adjustPoints`, the graders, `runPhaseTask`, the glyph rows (D) | `NAOMI_CHANGE_ARCADE_PENALTIES` | `grading`'s penalties are -10 to -30 (DC up to -200): collisions -20/-25/-30, off course -10/-20/-30, wrong way, signal violation and near miss -30, door and a repeated wrong lane -20, the rest -10; each banner row gains the number's glyphs |

@@ -881,7 +881,7 @@ void GameInit_8c0134ec() {
 #if NAOMI_CHANGE_ATTRACT_GUIDE
     AttractClearBusCamera_8c0281ba();
 #endif
-#if NAOMI_CHANGE_TITLE_RESOURCE_SETS
+#if NAOMI_CHANGE_COURSE_VARIANTS
     TitleResetCourseVariants_8c02a2ce();
 #endif
 #if NAOMI_CHANGE_BOOT_RANDOM_SEED

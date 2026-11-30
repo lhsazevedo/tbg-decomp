@@ -15,7 +15,7 @@ return new class extends TestCase {
             '_MessageBoxOpenTextbox_8c02ae3e', '_CabinetApplyVolume_8c024294', '_AsqInitQueues_8c011f36',
             '_AsqResetQueues_8c011f6c', '_var_currentSysResGroupInfo_8c225fb0',
             '_CourseMenuRequestSysResgrp_8c018568', '_RouteSetLatch_8c014330', '_RouteClearLatch_8c014322',
-            '_AsqNop_8c011120', '_AsqProcessQueues_8c011fe0', '_FUN_8c048f4c', '_srand', '_var_8c173ca8',
+            '_AsqNop_8c011120', '_AsqProcessQueues_8c011fe0', '_FUN_8c048f4c', '_srand', '_var_tampered_8c173ca8',
             '_syMalloc', '_init_8c058a44', '_CartWriteRam_8c0474c4', '_CartReadDecrypted_8c047508',
             '_syFree'] as $symbol) {
             $this->setSize($symbol, 4);
@@ -66,7 +66,7 @@ return new class extends TestCase {
         );
         $this->shouldCall('_FUN_8c048f4c')->andReturn(1234);
         $this->shouldCall('_srand')->with(1234);
-        $this->shouldWriteLong($this->addressOf('_var_8c173ca8'), 1);
+        $this->shouldWriteLong($this->addressOf('_var_tampered_8c173ca8'), 1);
         $this->shouldCall('_syMalloc')->with(52)->andReturn($this->block);
         $this->shouldCall('_CartWriteRam_8c0474c4')->with(0x2000000, $this->addressOf('_init_8c058a44'), 56);
         $this->shouldCall('_CartReadDecrypted_8c047508')->with(0x2000000, $this->block, 52, 0x1593);
@@ -77,7 +77,7 @@ return new class extends TestCase {
         // 5 * (0 + 1 + ... + 47)
         $this->start(5640);
 
-        $this->shouldWriteLong($this->addressOf('_var_8c173ca8'), 0);
+        $this->shouldWriteLong($this->addressOf('_var_tampered_8c173ca8'), 0);
         $this->shouldCall('_syFree')->with($this->block);
     }
 
@@ -85,7 +85,7 @@ return new class extends TestCase {
     {
         $this->start(5641);
 
-        $this->shouldWriteLong($this->addressOf('_var_8c173ca8'), 1);
+        $this->shouldWriteLong($this->addressOf('_var_tampered_8c173ca8'), 1);
         $this->shouldCall('_syFree')->with($this->block);
     }
 };

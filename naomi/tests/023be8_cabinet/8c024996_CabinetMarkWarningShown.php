@@ -9,7 +9,7 @@ return new class extends TestCase {
     {
         $this->setSize('_FUN_8c04984e', 4);
 
-        $this->call('_CabinetFUN_8c024996');
+        $this->call('_CabinetMarkWarningShown_8c024996');
 
         $this->shouldWriteLong($this->addressOf('_var_settings_8c174164') + 4, 1);
         $this->shouldCall('_FUN_8c04984e');

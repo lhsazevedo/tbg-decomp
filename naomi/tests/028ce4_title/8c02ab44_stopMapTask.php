@@ -22,7 +22,7 @@ return new class extends TestCase {
     private function map(int $kind, int $mode, int $course): int
     {
         foreach (['__quick_evn_mvn', '__modls', '_SndUpdateAdxVolFade_8c010a40', '_TaskUninstall_8c014b66',
-            '_var_8c173ca8', '_var_gameMode_8c1bb8fc', '_var_playMode_8c1bb8d0', '_var_isAttractDemo_8c1bb8d4',
+            '_var_tampered_8c173ca8', '_var_gameMode_8c1bb8fc', '_var_playMode_8c1bb8d0', '_var_isAttractDemo_8c1bb8d4',
             '_GameStartCourse_8c013310', '_rand', '_syMalloc', '_var_prevStopSegment_8c22870c',
             '_CabinetRankInsert_8c02476e'] as $symbol) {
             $this->setSize($symbol, 4);
@@ -87,7 +87,7 @@ return new class extends TestCase {
     public function test_kind_1_ranks_the_stops_reached(): void
     {
         $map = $this->map(1, 1, 3);
-        $this->initUint32($this->addressOf('_var_8c173ca8'), 0);
+        $this->initUint32($this->addressOf('_var_tampered_8c173ca8'), 0);
 
         $this->call('_stopMapTask_8c02ab44')->with($this->task, $map);
 
@@ -99,7 +99,7 @@ return new class extends TestCase {
     public function test_kind_1_leaks_one_in_seven(): void
     {
         $map = $this->map(1, 1, 1);
-        $this->initUint32($this->addressOf('_var_8c173ca8'), 1);
+        $this->initUint32($this->addressOf('_var_tampered_8c173ca8'), 1);
 
         $this->call('_stopMapTask_8c02ab44')->with($this->task, $map);
 
@@ -113,7 +113,7 @@ return new class extends TestCase {
     public function test_kind_2_ranks_every_stop(): void
     {
         $map = $this->map(2, 2, 2);
-        $this->initUint32($this->addressOf('_var_8c173ca8'), 1);
+        $this->initUint32($this->addressOf('_var_tampered_8c173ca8'), 1);
 
         $this->call('_stopMapTask_8c02ab44')->with($this->task, $map);
 

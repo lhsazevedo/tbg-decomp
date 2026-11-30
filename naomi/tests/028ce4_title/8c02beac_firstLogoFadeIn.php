@@ -7,7 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function menu(int $timer): int
     {
-        foreach (['_var_isFading_8c226568', '_SpriteDraw_8c014f54', '_CabinetFUN_8c024996'] as $symbol) {
+        foreach (['_var_isFading_8c226568', '_SpriteDraw_8c014f54', '_CabinetMarkWarningShown_8c024996'] as $symbol) {
             $this->setSize($symbol, 4);
         }
         $menu = $this->addressOf('_var_menuState_8c1bc7a8');
@@ -34,7 +34,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($menu + 0x18, 3);
         $this->shouldWriteLong($menu + 0x68, 90);
-        $this->shouldCall('_CabinetFUN_8c024996');
+        $this->shouldCall('_CabinetMarkWarningShown_8c024996');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -5.0, $menu + 0x0c, 1);
     }
 };

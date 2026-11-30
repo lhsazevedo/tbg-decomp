@@ -152,7 +152,7 @@ STATIC int var_seed_8c157acc;
 STATIC int var_seed_8c157ad0;
 
 #if NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE
-int var_8c173ca8;
+int var_tampered_8c173ca8;
 #endif
 
 #if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS

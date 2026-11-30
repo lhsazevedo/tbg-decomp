@@ -94,8 +94,8 @@
           .EXPORT     _CabinetRankInsert_8c02476e
           .EXPORT     _CabinetRecordPlay_8c0248d8
           .EXPORT     _CabinetStartPlay_8c024976
-          .EXPORT     _CabinetFUN_8c024996
-          .EXPORT     _CabinetFUN_8c0249a0
+          .EXPORT     _CabinetMarkWarningShown_8c024996
+          .EXPORT     _CabinetShouldShowWarning_8c0249a0
           .EXPORT     _CabinetGetLateDrain_8c0249ac
           .EXPORT     _CabinetGetMotorType_8c0249b2
           .EXPORT     _CabinetGetSegmentRefund_8c0249b8
@@ -2084,13 +2084,13 @@ _CabinetStartPlay_8c024976:
           LDS.L       @R15+,PR
           RTS
           NOP
-_CabinetFUN_8c024996:
+_CabinetMarkWarningShown_8c024996:
           MOV.L       LP_8c024a40,R3
           MOV         #1,R1
           MOV.L       LP_8c024a48,R0
           JMP         @R3
           MOV.L       R1,@R0
-_CabinetFUN_8c0249a0:
+_CabinetShouldShowWarning_8c0249a0:
           MOV.L       LP_8c024a48,R2
           MOV.L       @R2,R3
           TST         R3,R3
@@ -2186,7 +2186,7 @@ LP_8c024a40:
 LP_8c024a44:
           .DATA.L     _var_tally_8c174350
 LP_8c024a48:
-          .DATA.L     _var_settings_8c174164+H'4 ; field_0x04
+          .DATA.L     _var_settings_8c174164+H'4 ; warningShown_0x04
 LP_8c024a4c:
           .DATA.L     _var_settings_8c174164+H'172 ; lateDrain_0x06
 LP_8c024a50:
@@ -2366,7 +2366,7 @@ LP_8c024b90:
 LP_8c024b94:
           .DATA.L     _FUN_8c04801c
 LP_8c024b98:
-          .DATA.L     _var_settings_8c174164+H'4 ; field_0x04
+          .DATA.L     _var_settings_8c174164+H'4 ; warningShown_0x04
 LP_8c024b9c:
           .DATA.L     _FUN_8c049988
 _CabinetUpdateCredits_8c024ba0:

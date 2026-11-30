@@ -27,7 +27,7 @@
           .IMPORT     _njCos
           .IMPORT     _njSin
           .IMPORT     _njSqrt
-          .IMPORT     _var_8c173ca8
+          .IMPORT     _var_tampered_8c173ca8
           .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_routeModelSlots_8c1bbddc
           .IMPORT     _var_trafficModels_8c1bc3f4
@@ -1580,7 +1580,7 @@ LP_8c03e6de:
 LP_8c03e6e0:
           .DATA.L     H'47800000
 LP_8c03e6e4:
-          .DATA.L     _var_8c173ca8
+          .DATA.L     _var_tampered_8c173ca8
 LP_8c03e6e8:
           .DATA.L     H'42C80000
 LAB_8c03e6ec:

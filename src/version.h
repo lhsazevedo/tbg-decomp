@@ -164,7 +164,7 @@
 #define NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END NAOMI_DEFAULT
 #endif
 
-/* TrafficRunEntryScript: while asset_queues' var_8c173ca8 is 1, opcode 1 sets
+/* TrafficRunEntryScript: while asset_queues' var_tampered_8c173ca8 is 1, opcode 1 sets
    the cruise speed to 100. */
 #ifndef NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE
 #define NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE NAOMI_DEFAULT
@@ -478,9 +478,9 @@
 #define NAOMI_CHANGE_BOOT_RANDOM_SEED NAOMI_DEFAULT
 #endif
 
-/* GameInit marks none of title's resource sets loaded. */
-#ifndef NAOMI_CHANGE_TITLE_RESOURCE_SETS
-#define NAOMI_CHANGE_TITLE_RESOURCE_SETS NAOMI_DEFAULT
+/* GameInit starts every course over from its first object layout. */
+#ifndef NAOMI_CHANGE_COURSE_VARIANTS
+#define NAOMI_CHANGE_COURSE_VARIANTS NAOMI_DEFAULT
 #endif
 
 /* bootTask reads a texture of title's from cartridge ROM before TitleStart. */

@@ -557,7 +557,7 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *e)
             speed = *ip++;
             e->cruiseSpeed_0x414 = speed / 65536.0f;
 #if NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE
-            if (var_8c173ca8 == 1) {
+            if (var_tampered_8c173ca8 == 1) {
                 e->cruiseSpeed_0x414 = 100.0f;
             }
 #endif

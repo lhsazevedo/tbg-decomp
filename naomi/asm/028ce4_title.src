@@ -25,8 +25,8 @@
           .IMPORT     _CabinetRankInsert_8c02476e
           .IMPORT     _CabinetRecordPlay_8c0248d8
           .IMPORT     _CabinetStartPlay_8c024976
-          .IMPORT     _CabinetFUN_8c024996
-          .IMPORT     _CabinetFUN_8c0249a0
+          .IMPORT     _CabinetMarkWarningShown_8c024996
+          .IMPORT     _CabinetShouldShowWarning_8c0249a0
           .IMPORT     _CabinetGetRanking_8c0249d0
           .IMPORT     _CabinetGetAxisRange_8c0249e4
           .IMPORT     _CabinetGetAxis_8c024c26
@@ -88,7 +88,7 @@
           .IMPORT     _srand
           .IMPORT     _syFree
           .IMPORT     _syMalloc
-          .IMPORT     _var_8c173ca8
+          .IMPORT     _var_tampered_8c173ca8
           .IMPORT     _var_8c173cac
           .IMPORT     _var_8c173cb4
           .IMPORT     _var_tex_8c157af8
@@ -4588,7 +4588,7 @@ LP_8c02ac68:
 LP_8c02ac6c:
           .DATA.L     _var_courseVariants_8c1d9138
 LP_8c02ac70:
-          .DATA.L     _var_8c173ca8
+          .DATA.L     _var_tampered_8c173ca8
 LP_8c02ac74:
           .DATA.L     _var_gameMode_8c1bb8fc
 LP_8c02ac78:
@@ -7002,7 +7002,7 @@ LP_8c02be6c:
 LP_8c02be70:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c02be74:
-          .DATA.L     _CabinetFUN_8c0249a0
+          .DATA.L     _CabinetShouldShowWarning_8c0249a0
 LP_8c02be78:
           .DATA.L     _RenderStartFadeIn_8c022a9c
 LP_8c02be7c:
@@ -7350,7 +7350,7 @@ LP_8c02c0fc:
 LP_8c02c100:
           .DATA.L     _var_isFading_8c226568
 LP_8c02c104:
-          .DATA.L     _CabinetFUN_8c024996
+          .DATA.L     _CabinetMarkWarningShown_8c024996
 LP_8c02c108:
           .DATA.L     H'C0A00000
 LP_8c02c10c:
@@ -7751,7 +7751,7 @@ LP_8c02c404:
 LP_8c02c406:
           .DATA.W     H'02EE
 LP_8c02c408:
-          .DATA.L     _var_8c173ca8
+          .DATA.L     _var_tampered_8c173ca8
 LP_8c02c40c:
           .DATA.L     _rand
 LP_8c02c410:
@@ -8328,7 +8328,7 @@ LP_8c02c858:
 LP_8c02c85c:
           .DATA.L     _srand
 LP_8c02c860:
-          .DATA.L     _var_8c173ca8
+          .DATA.L     _var_tampered_8c173ca8
 LP_8c02c864:
           .DATA.L     _syMalloc
 LP_8c02c868:

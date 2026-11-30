@@ -13,8 +13,8 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
  * (NAOMI_CHANGE_BOOT_ASSETS); the arcade loading screen instead of DC's
  * (NAOMI_CHANGE_ARCADE_LOADING_SCREEN); the common menu resources
  * (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT); the guide's bus camera word
- * (NAOMI_CHANGE_ATTRACT_GUIDE); title's resource sets
- * (NAOMI_CHANGE_TITLE_RESOURCE_SETS); a random seed from the system
+ * (NAOMI_CHANGE_ATTRACT_GUIDE); title's course variants
+ * (NAOMI_CHANGE_COURSE_VARIANTS); a random seed from the system
  * (NAOMI_CHANGE_BOOT_RANDOM_SEED); and the checksum-fail state
  * (NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS). No stores to var_8c226434/438
  * (Rev A).

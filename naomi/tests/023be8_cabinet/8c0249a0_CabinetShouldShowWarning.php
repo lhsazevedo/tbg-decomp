@@ -9,7 +9,7 @@ return new class extends TestCase {
     {
         $this->initUint32($this->addressOf('_var_settings_8c174164') + 4, 0);
 
-        $this->call('_CabinetFUN_8c0249a0');
+        $this->call('_CabinetShouldShowWarning_8c0249a0');
 
         $this->shouldReturn(1);
     }
@@ -18,7 +18,7 @@ return new class extends TestCase {
     {
         $this->initUint32($this->addressOf('_var_settings_8c174164') + 4, 1);
 
-        $this->call('_CabinetFUN_8c0249a0');
+        $this->call('_CabinetShouldShowWarning_8c0249a0');
 
         $this->shouldReturn(0);
     }

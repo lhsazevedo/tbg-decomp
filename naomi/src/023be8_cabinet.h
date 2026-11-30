@@ -90,7 +90,7 @@ typedef struct {
 /* The backed-up settings and records. */
 typedef struct {
     Uint32 magic_0x00;
-    int field_0x04;
+    int warningShown_0x04;
     CabinetPlayCounts counts_0x08;
     CabinetPlayTimes times_0x10;
     AxisRange steering_0x1c;
@@ -168,8 +168,8 @@ int CabinetRankInsert_8c02476e(int table, int stage);
 /* Adds the run's time to the play statistics and saves them. */
 void CabinetRecordPlay_8c0248d8(int mode);
 void CabinetStartPlay_8c024976(void);
-void CabinetFUN_8c024996(void);
-int CabinetFUN_8c0249a0(void);
+void CabinetMarkWarningShown_8c024996(void);
+int CabinetShouldShowWarning_8c0249a0(void);
 Sint16 CabinetGetLateDrain_8c0249ac(void);
 Sint8 CabinetGetMotorType_8c0249b2(void);
 int CabinetGetSegmentRefund_8c0249b8(void);

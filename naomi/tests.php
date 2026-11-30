@@ -519,7 +519,7 @@ return [
         [
             // initEntryState's segment-advance test leaves the next opcode
             // unset (NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END), and
-            // TrafficRunEntryScript's opcode-1 test var_8c173ca8
+            // TrafficRunEntryScript's opcode-1 test var_tampered_8c173ca8
             // (NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE).
             "tests" => [
                 "../tests/026710_traffic/8c026710_TrafficResolvePathBlocks.php",
@@ -858,8 +858,8 @@ return [
                 "tests/023be8_cabinet/8c02476e_CabinetRankInsert.php",
                 "tests/023be8_cabinet/8c0248d8_CabinetRecordPlay.php",
                 "tests/023be8_cabinet/8c024976_CabinetStartPlay.php",
-                "tests/023be8_cabinet/8c024996_CabinetFUN_8c024996.php",
-                "tests/023be8_cabinet/8c0249a0_CabinetFUN_8c0249a0.php",
+                "tests/023be8_cabinet/8c024996_CabinetMarkWarningShown.php",
+                "tests/023be8_cabinet/8c0249a0_CabinetShouldShowWarning.php",
                 "tests/023be8_cabinet/8c0249ac_CabinetGetLateDrain.php",
                 "tests/023be8_cabinet/8c0249b2_CabinetGetMotorType.php",
                 "tests/023be8_cabinet/8c0249b8_CabinetGetSegmentRefund.php",

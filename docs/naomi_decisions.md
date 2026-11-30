@@ -270,7 +270,7 @@ Each one says what was done and how to undo it.
       checks that flag added to `input`;
     - `GameInit`'s `njRandomSeed(FUN_8c048f4c())` ->
       `NAOMI_CHANGE_BOOT_RANDOM_SEED` (the seed's source is unidentified);
-    - `GameInit`'s `title` `FUN_8c02a2ce` -> `NAOMI_CHANGE_TITLE_RESOURCE_SETS`*;
+    - `GameInit`'s `title` `FUN_8c02a2ce` -> `NAOMI_CHANGE_COURSE_VARIANTS`*;
     - `bootTask`'s `title` `TitleLoadPromptTexture_8c02b8a4` -> `NAOMI_CHANGE_TITLE_ROM_TEXTURE`
       (cartridge ROM entry 15 into a 256x256 texture).
     The declarations moved under the same flags. Undo: one flag again.
@@ -426,8 +426,8 @@ Each one says what was done and how to undo it.
     `FUN_8c0246ea` comment named `var_8c253600` for its tally, which is
     `var_8c174350`. Undo: rename.
 69. **`023be8` is `cabinet`** (`Cabinet`), the arcade cabinet: 57 functions
-    (were `FUN_`), named from what they do; `CabinetFUN_8c024996` and
-    `CabinetFUN_8c0249a0` (set and test `CabinetSettings.field_0x04`, which a
+    (were `FUN_`), named from what they do; `CabinetMarkWarningShown_8c024996` and
+    `CabinetShouldShowWarning_8c0249a0` (set and test `CabinetSettings.field_0x04`, which a
     failed `0475c4` check at boot clears) stay partly named. Public: what
     other units call, `title`'s asm included (`CabinetMotorSend`,
     `CabinetClearMacFiles`, the texture pair, the rankings, ...). Data:
@@ -454,7 +454,7 @@ Each one says what was done and how to undo it.
     `readReplies`; as `jvs`' `readServiceBits`), a local `Uint8 *` to
     `var_8c252661` in `showIoError`, `void *` task states copied to a typed
     local, `continue` in `CabinetLoadMacFiles`' loop, named `AxisRange` and
-    `CabinetVolumes` members, an `if` for `CabinetFUN_8c0249a0`'s result.
+    `CabinetVolumes` members, an `if` for `CabinetShouldShowWarning_8c0249a0`'s result.
     `0475c4.h` and the new `028ce4_title.h` declare what it calls;
     `init_8c058a04` (24 unreferenced bytes before `title`'s `init_8c058a1c`)
     gets a label. Undo: rename.
@@ -524,7 +524,7 @@ Each one says what was done and how to undo it.
     `if (!RouteGetLatch())` in `nameEntryLoading`, the pointer locals'
     order in `initNameEntry` (wheel, timer, input, thresholds), and
     `filterName(&entry->input_0xb8)` rather than the `input` local. The
-    flag `NAOMI_CHANGE_TITLE_RESOURCE_SETS` keeps its name (see Open).
+    flag `NAOMI_CHANGE_COURSE_VARIANTS` keeps its name (see Open).
     Undo: rename.
 72. **`title`'s course intro, first part** (were `FUN_`, all `STATIC`):
     `freeGroup_8c02a490`, `requestMap_8c02a4a8`, `drawMap_8c02a4e6`,
@@ -555,7 +555,7 @@ Each one says what was done and how to undo it.
     stop (`grading`) and ranks `var_prevStopSegment`; both then
     `showNameEntry`. Kind 0 starts the course
     (`GameStartCourse(base + layout)`, bases 12/9/0/3 for courses 0-3).
-    While `var_8c173ca8` is 1, kinds 1 and 2 `syMalloc(0x1400)` and drop
+    While `var_tampered_8c173ca8` is 1, kinds 1 and 2 `syMalloc(0x1400)` and drop
     it, one time in seven (`rand`). Shapes the match needs (measured):
     `if (!var_isFading) return 1; return 0;` in `stopMapFadeOut` (`return
     !var_isFading` moves `MOVT` out of the delay slot), a `StopMap *` local
@@ -808,7 +808,7 @@ Each one says what was done and how to undo it.
     the declarations swapped, a `Uint8 *` local, `[i / 4]`, `&p[32]`;
     `*(int *) &p[i]` gives the `ADD` (as `ADD R5`), not kept.
   - `stopMapTask` (121 lines of diff): NAOMI loads 10.0, 32768.0 and 1 into
-    callee-saved registers, and `var_8c173ca8` into R4, before the switch;
+    callee-saved registers, and `var_tampered_8c173ca8` into R4, before the switch;
     `rand()`'s quotient goes through FR4 and the int through R4. Locals
     for all of them, assigned after `TaskUninstall`
     (`ten`/`randMax`/`one`/`flag`, `f = rand(); f /= randMax; flag = f *
@@ -841,7 +841,7 @@ Each one says what was done and how to undo it.
     effect: chained assignments, the two stores swapped, `NULL`s. An `int *`
     to the stored sum (`block + 48`) and `for (i = 0, sum = 0; ...)` fixed
     the rest.
-- **`NAOMI_CHANGE_TITLE_RESOURCE_SETS` is misnamed**: `GameInit`'s call
+- **`NAOMI_CHANGE_COURSE_VARIANTS` is misnamed**: `GameInit`'s call
   resets the courses' object layouts (Taken 71), not resource sets. Rename
   (one sed)?
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
@@ -941,7 +941,7 @@ Each one says what was done and how to undo it.
 - Batch 10: game blocked by one instruction in `GameInit` (see Open; WIP in scratchpad).
 - Batch 11: route built from C, one object with `unused_load` (`NAOMI_CHANGE_ARCADE_COURSES`, `NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE`, `NAOMI_CHANGE_COMMON_DIR`, `NAOMI_CHANGE_ARCADE_MAC_FILES`, `NAOMI_CHANGE_SEGMENT_REFUND_SETTING`, reused six; Taken 43-47); `requestCourseAssets` untested (struct return).
 - Batch 12: stop built from C (`NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT`, `NAOMI_CHANGE_NO_EVENT_STOPS`, `NAOMI_CHANGE_STOP_SETUP_SCHEDULE`, `NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5`, `NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F`, reused `NAOMI_CHANGE_RELINE_BUS`; Taken 48-49, `StopSetup`'s shim).
-- Batch 13: game built from C (`NAOMI_CHANGE_ARCADE_SYSTEM` split into `NAOMI_CHANGE_ARCADE_IO`, `NAOMI_CHANGE_COIN_CREDITS`, `NAOMI_CHANGE_BOOT_RANDOM_SEED`, `NAOMI_CHANGE_TITLE_RESOURCE_SETS`, `NAOMI_CHANGE_TITLE_ROM_TEXTURE` and reused `NAOMI_CHANGE_MOTOR_STATUS`; added `NAOMI_CHANGE_NO_PAUSE`, `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE`, `NAOMI_CHANGE_GRAPHICS_MEMORY`, `NAOMI_CHANGE_INIT_PRINT`, `NAOMI_CHANGE_BOOT_ASSETS`; Taken 50-54).
+- Batch 13: game built from C (`NAOMI_CHANGE_ARCADE_SYSTEM` split into `NAOMI_CHANGE_ARCADE_IO`, `NAOMI_CHANGE_COIN_CREDITS`, `NAOMI_CHANGE_BOOT_RANDOM_SEED`, `NAOMI_CHANGE_COURSE_VARIANTS`, `NAOMI_CHANGE_TITLE_ROM_TEXTURE` and reused `NAOMI_CHANGE_MOTOR_STATUS`; added `NAOMI_CHANGE_NO_PAUSE`, `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE`, `NAOMI_CHANGE_GRAPHICS_MEMORY`, `NAOMI_CHANGE_INIT_PRINT`, `NAOMI_CHANGE_BOOT_ASSETS`; Taken 50-54).
 - Batch 14: grading built from C, one object with `drive_msg` (`NAOMI_CHANGE_ARCADE_PENALTIES`, `NAOMI_CHANGE_LATE_DRAIN`, `NAOMI_CHANGE_FIRST_SEGMENT_FREE`, `NAOMI_CHANGE_LOST_POINTS_TALLY`, `NAOMI_CHANGE_BUMP_COOLDOWN`, `NAOMI_CHANGE_NO_BLOCKING_PENALTIES`, `NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS`, `NAOMI_CHANGE_RUN_PASSED_SPRITE`, `NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR`, reused six; Taken 55-63, `runPhaseTask`'s shim).
 - naomi/src: `check_naming`/`check_private_decls` cover it (Taken 64).
 - naomi/src: `quad_sprite` (0275ac) built from C (Taken 65).

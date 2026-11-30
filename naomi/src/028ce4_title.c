@@ -1367,7 +1367,7 @@ STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
                     + ((variants->variants_0x00 & masks[variants->course_0x04]) >> shifts[variants->course_0x04]));
                 break;
             case 1:
-                if (var_8c173ca8 == 1 && (int) (rand() / 32768.0f * 10.0f) % 7 == 0) {
+                if (var_tampered_8c173ca8 == 1 && (int) (rand() / 32768.0f * 10.0f) % 7 == 0) {
                     syMalloc(0x1400);
                 }
                 showNameEntry_8c02a260(
@@ -1376,7 +1376,7 @@ STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
                     0);
                 break;
             case 2:
-                if (var_8c173ca8 == 1 && (int) (rand() / 32768.0f * 10.0f) % 7 == 0) {
+                if (var_tampered_8c173ca8 == 1 && (int) (rand() / 32768.0f * 10.0f) % 7 == 0) {
                     syMalloc(0x1400);
                 }
                 showNameEntry_8c02a260(
@@ -1889,7 +1889,7 @@ STATIC void titleLoading_8c02bd74(Task *task, void *state) {
         VmSelectMountAll_8c01940e();
         menu = &var_menuState_8c1bc7a8;
         if (!task->field_0x08) {
-            if (CabinetFUN_8c0249a0()) {
+            if (CabinetShouldShowWarning_8c0249a0()) {
                 menu->state_0x18 = 1;
                 menu->timer_0x68 = 300;
                 RenderStartFadeIn_8c022a9c(10);
@@ -1934,7 +1934,7 @@ STATIC void firstLogoFadeIn_8c02beac(Task *task, void *state) {
     if (!var_isFading_8c226568) {
         menu->state_0x18 = 3;
         menu->timer_0x68 = 90;
-        CabinetFUN_8c024996();
+        CabinetMarkWarningShown_8c024996();
     }
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 1);
 }
@@ -2103,7 +2103,7 @@ STATIC void pressStart_8c02c320(Task *task, void *state) {
     float r;
     int n;
 
-    if (var_8c173ca8 == 1) {
+    if (var_tampered_8c173ca8 == 1) {
         r = rand() / 32768.0f;
         n = r * 10.0f;
         if (!(n % 7)) {
@@ -2223,7 +2223,7 @@ void TitleStart_8c015fd6(Bool direct) {
     AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
     srand(FUN_8c048f4c());
     /* the cart's checksummed block; a bad sum leaves it set */
-    var_8c173ca8 = 1;
+    var_tampered_8c173ca8 = 1;
     block = syMalloc(52);
     CartWriteRam_8c0474c4(0x2000000, (Sint16 *) init_8c058a44, 56);
     CartReadDecrypted_8c047508(0x2000000, block, 52, 0x1593);
@@ -2232,9 +2232,9 @@ void TitleStart_8c015fd6(Bool direct) {
     }
     stored = (int *) (block + 48);
     if (*stored == sum) {
-        var_8c173ca8 = 0;
+        var_tampered_8c173ca8 = 0;
     } else {
-        var_8c173ca8 = 1;
+        var_tampered_8c173ca8 = 1;
     }
     syFree(block);
 }

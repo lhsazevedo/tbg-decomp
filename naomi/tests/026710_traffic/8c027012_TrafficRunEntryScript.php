@@ -94,8 +94,8 @@ return new class extends TestCase {
         $this->initUint32($this->entry + 0x300, 0); // current block index
         $this->initUint32($this->entry + 0x304, 0); // block 0 (unused here)
         $this->initUint32($this->entry + 0x308, $block1); // block 1
-        $this->setSize('_var_8c173ca8', 4);
-        $this->initUint32($this->addressOf('_var_8c173ca8'), 0);
+        $this->setSize('_var_tampered_8c173ca8', 4);
+        $this->initUint32($this->addressOf('_var_tampered_8c173ca8'), 0);
 
         $this->call('_TrafficRunEntryScript_8c027012')->with($this->entry);
 
@@ -107,7 +107,7 @@ return new class extends TestCase {
         $this->shouldReturn(1);
     }
 
-    // NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE: while var_8c173ca8 is 1, opcode 1
+    // NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE: while var_tampered_8c173ca8 is 1, opcode 1
     // sets the cruise speed to 100.
     public function test_opcode1SpeedOverride(): void {
         $this->allocEntry();
@@ -119,8 +119,8 @@ return new class extends TestCase {
         $this->initUint32($this->entry + 0x300, 0); // current block index
         $this->initUint32($this->entry + 0x304, 0); // block 0 (unused here)
         $this->initUint32($this->entry + 0x308, $block1); // block 1
-        $this->setSize('_var_8c173ca8', 4);
-        $this->initUint32($this->addressOf('_var_8c173ca8'), 1);
+        $this->setSize('_var_tampered_8c173ca8', 4);
+        $this->initUint32($this->addressOf('_var_tampered_8c173ca8'), 1);
 
         $this->call('_TrafficRunEntryScript_8c027012')->with($this->entry);
 

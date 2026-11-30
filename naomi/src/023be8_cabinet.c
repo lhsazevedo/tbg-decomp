@@ -983,13 +983,13 @@ void CabinetStartPlay_8c024976(void) {
     var_tally_8c174350 = 0;
 }
 
-void CabinetFUN_8c024996(void) {
-    var_settings_8c174164.field_0x04 = 1;
+void CabinetMarkWarningShown_8c024996(void) {
+    var_settings_8c174164.warningShown_0x04 = 1;
     FUN_8c04984e();
 }
 
-int CabinetFUN_8c0249a0(void) {
-    if (var_settings_8c174164.field_0x04 == 0) {
+int CabinetShouldShowWarning_8c0249a0(void) {
+    if (var_settings_8c174164.warningShown_0x04 == 0) {
         return 1;
     }
     return 0;
@@ -1033,7 +1033,7 @@ STATIC void defaultSettings_8c024a68(CabinetSettings *settings) {
 
     memset(settings, 0, sizeof(CabinetSettings));
     var_settings_8c174164.magic_0x00 = 0x01010102;
-    var_settings_8c174164.field_0x04 = 0;
+    var_settings_8c174164.warningShown_0x04 = 0;
     steering = &settings->steering_0x1c;
     accel = &settings->accel_0x20;
     brake = &settings->brake_0x24;
@@ -1068,7 +1068,7 @@ STATIC int loadSettings_8c024aee(void) {
     }
     FUN_8c04801c();
     if (FUN_8c04801c() == 0) {
-        var_settings_8c174164.field_0x04 = 0;
+        var_settings_8c174164.warningShown_0x04 = 0;
         FUN_8c04984e();
     }
     return 1;

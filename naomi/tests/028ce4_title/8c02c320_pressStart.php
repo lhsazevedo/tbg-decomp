@@ -8,12 +8,12 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function menu(int $tampered, int $counter): int
     {
-        foreach (['_var_8c173ca8', '_rand', '_syMalloc', '_CabinetGetSwitches_8c024c7e', '_FUN_8c0499c4',
+        foreach (['_var_tampered_8c173ca8', '_rand', '_syMalloc', '_CabinetGetSwitches_8c024c7e', '_FUN_8c0499c4',
             '_SndStartAdxFadeOut_8c010bae', '_RenderStartFadeOut_8c022b60', '_SpriteDraw_8c014f54',
             '__modls'] as $symbol) {
             $this->setSize($symbol, 4);
         }
-        $this->initUint32($this->addressOf('_var_8c173ca8'), $tampered);
+        $this->initUint32($this->addressOf('_var_tampered_8c173ca8'), $tampered);
         $menu = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->initUint32($menu + 0x64, $counter);
         return $menu;

@@ -8,7 +8,7 @@ return new class extends TestCase {
     private function task(int $direct): int
     {
         foreach (['_RouteGetLatch_8c01432a', '_AsqFreeQueues_8c011f7e', '_VmSelectMountAll_8c01940e',
-            '_CabinetFUN_8c0249a0', '_RenderStartFadeIn_8c022a9c', '_njSetBackColor'] as $symbol) {
+            '_CabinetShouldShowWarning_8c0249a0', '_RenderStartFadeIn_8c022a9c', '_njSetBackColor'] as $symbol) {
             $this->setSize($symbol, 4);
         }
         $task = $this->alloc(0x10);
@@ -40,7 +40,7 @@ return new class extends TestCase {
         $this->call('_titleLoading_8c02bd74')->with($task, 0);
 
         $menu = $this->shouldLoad();
-        $this->shouldCall('_CabinetFUN_8c0249a0')->andReturn(1);
+        $this->shouldCall('_CabinetShouldShowWarning_8c0249a0')->andReturn(1);
         $this->shouldWriteLong($menu + 0x18, 1);
         $this->shouldWriteLong($menu + 0x68, 300);
         $this->shouldCall('_RenderStartFadeIn_8c022a9c')->with(10);
@@ -54,7 +54,7 @@ return new class extends TestCase {
         $this->call('_titleLoading_8c02bd74')->with($task, 0);
 
         $menu = $this->shouldLoad();
-        $this->shouldCall('_CabinetFUN_8c0249a0')->andReturn(0);
+        $this->shouldCall('_CabinetShouldShowWarning_8c0249a0')->andReturn(0);
         $this->shouldWriteLong($menu + 0x18, 2);
         $this->shouldCall('_RenderStartFadeIn_8c022a9c')->with(10);
         $this->shouldCall('_njSetBackColor')->with(0xffffffff, 0xffffffff, 0xffffffff);
