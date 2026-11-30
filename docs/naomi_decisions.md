@@ -883,7 +883,9 @@ Each one says what was done and how to undo it.
     `layout` and `positions` in registers and recomputes
     `&positions[layout]` for each draw; ours keeps the pointer. Reading
     `credits[16]` brings it to 96; a `digits` pointer, `menu` set after the
-    check, the declaration orders: no effect or worse.
+    check, the declaration orders: no effect or worse. With `CreditInfo`
+    (Taken 80): every read through one `CreditInfo *` local, 101 (from 103);
+    a `&positions[layout]` pointer local set after the check, 128.
   - `TitleStart` (20 lines): NAOMI stores `var_loadingStarted` and passes
     `AsqInitQueues`' two zeros through copies of the zero it keeps in r14,
     and loads `&var_menuState` before the 1 for `var_titleActive`. No
