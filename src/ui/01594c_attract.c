@@ -28,6 +28,7 @@
 #include "0475c4.h"
 #include "strings.h"
 #include "023be8_cabinet.h"
+#include "028ce4_title.h"
 #endif
 
 /* ====================
@@ -635,7 +636,7 @@ STATIC void guideTask_8c028b30(Task *task, void *state)
         TaskRunGroup_8c014b42(var_tasks_8c1ba5e8);
     }
     RenderDrawFrameMainOnly_8c022910();
-    FUN_8c02bcdc(1);
+    TitleDrawCoinStatus_8c02bcdc(1);
 }
 
 /* Starts the demo's overlay: the tour (CinematicStartTour_8c025af4) or the

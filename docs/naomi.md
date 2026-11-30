@@ -240,7 +240,7 @@ Built from `naomi/src`:
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
 - `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
-  In C so far (file order, up to 8C02B6A4): the rankings screen
+  In C so far (file order, up to 8C02BCF4): the rankings screen
   (`showRanking` installs `rankingTask`, whose four modes fade in, slide the
   10 rows in, show them for 300 frames and slide them out; a credit since the
   start ends it, back to `TitleStart`), and the name entry (`showNameEntry`
@@ -266,11 +266,18 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   checksummed 36-byte block from the cartridge, which kind 0 checks and
   frees, setting `var_8c173cac` on a bad sum; kinds 1 and 2 play MIDI 6
   and 5.
-  The course select (`CourseSelect`) has begun: its `course.pvr` sheet,
+  The course select (`TitleShowCourseSelect`, `CourseSelect`), after
+  `cabinet`'s motor setup: its `course.pvr` sheet and the cart's file 12,
   its four modes (loading, fade in, input, fade out) drawing the panels,
-  a seconds countdown and the cart texture's header, the cursor (steered
+  a 16-second countdown and the cart texture's header, the cursor (steered
   between four panels, sliding over 12 frames, the others shaded) and
-  `confirmCourse`, which ends it on its timer, the accelerator or start.
+  `confirmCourse`, which ends it on its timer, the accelerator or start;
+  then the course's cart files are queued and its stop map (kind 0) shown.
+  The coin prompts the attract and `route`'s loading screen draw
+  (`TitleDrawCoinStatus`): with coins, `TitleDrawPrompt` (INSERT COIN,
+  the cart's file 15 texture, or PRESS START with the start lamp,
+  blinking) and `TitleDrawCredits`; on free play, "FreePlay" and PRESS
+  START.
 
 - `023be8_cabinet` (`Cabinet`): the cabinet. `CabinetInit` clears the
   settings, `CabinetStart` initialises `jvs` and `coin`, shows the I/O error
@@ -483,7 +490,7 @@ with its copy where NAOMI inserts new ones:
 | `GameEnterDrive` | `NAOMI_CHANGE_HUD_OVERLAY` | The first segment of a day course, outside the attract demo, installs the overlay (`HudInstallOverlay(var_route)`) |
 | `GameStartCourse` | `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE` | A course starts in manual drive mode (DC: the saved `driveMode_0xc5`) |
 | `bootTask` | `NAOMI_CHANGE_SOUND_LOADS_OWN_FILES` | Once `GameInit`'s assets are in, it hands over to the title at once (DC: a second pass for `manatee.drv`/`bus.mlt`) |
-| `bootTask` | `NAOMI_CHANGE_TITLE_ROM_TEXTURE` | Before `TitleStart`, `title`'s `FUN_8c02b8a4` reads entry 15 of `cabinet`'s cartridge ROM table (`init_macFiles_8c0585e0`) into a 256x256 RGB565 texture of `title`'s (global index 200011) |
+| `bootTask` | `NAOMI_CHANGE_TITLE_ROM_TEXTURE` | Before `TitleStart`, `title`'s `TitleLoadPromptTexture_8c02b8a4` reads entry 15 of `cabinet`'s cartridge ROM table (`init_macFiles_8c0585e0`) into a 256x256 RGB565 texture of `title`'s (global index 200011) |
 | `GameInit`, `GameMain` | `NAOMI_CHANGE_ARCADE_IO` | `cabinet`'s JVS I/O: `GameInit` starts it first (`CabinetInit_8c024e8e`) and brings it up last (`CabinetStart_8c024e4c`: the I/O board check, whose failure shows an error screen; `var_8c1d8d20` cleared; the motor link reset); every frame `GameMain` first runs `coin`'s `CoinUpdate`, reads the switches (`CabinetReadSwitches_8c024dd4`; on TEST it exits the system and jumps through a BIOS vector, `0475c4`'s `FUN_8c048076`: the test mode, inferred), checks the board every 1800 frames (`CabinetCheckLink_8c023d52`), sends the outputs (`CabinetSendOutputs_8c0245a0`) and runs `CoinSave`. `GameMain` also reserves 0xE0 bytes of frame nothing touches (an unused `char[0xe0]`, a guess) |
 | `GameMain` | `NAOMI_CHANGE_COIN_CREDITS` | Once sound is up (`var_midiHandles[0]`), `CabinetUpdateCredits_8c024ba0` copies the credit state into `var_8c1d8d20` and, unless free play, plays MIDI SFX 24 on a coin or a service credit (up to 9 credits) |
 | `GameMain` | `NAOMI_CHANGE_MOTOR_STATUS` | After the tasks, steps `cabinet`'s motor link (`CabinetMotorUpdate_8c023d34`) unless operator setting byte `CabinetGetMotorType_8c0249b2` is 3 or more |

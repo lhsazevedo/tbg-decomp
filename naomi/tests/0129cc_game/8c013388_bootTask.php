@@ -32,7 +32,7 @@ return new class extends TestCase {
         $this->shouldCall('_RouteGetLatch_8c01432a')->andReturn(1);
         $this->shouldWrite($task + 8, 1);
         $this->shouldWriteFloat($this->addressOf('_var_fuuLastFrame_8c1bc450'), 41.0);
-        $this->shouldCall('_FUN_8c02b8a4');
+        $this->shouldCall('_TitleLoadPromptTexture_8c02b8a4');
         $this->shouldCall('_TaskUninstall_8c014b66')->with($task);
         $this->shouldCall('_SndInit_8c010e18')->with("\\SOUND");
         $this->shouldWriteTo('_var_lcdAnimActive_8c2260a8', 1);

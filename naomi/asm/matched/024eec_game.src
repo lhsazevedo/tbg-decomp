@@ -32,7 +32,7 @@
           .IMPORT     _AttractClearBusCamera_8c0281ba
           .IMPORT     _AttractInstallGuide_8c028bd0
           .IMPORT     _TitleResetCourseVariants_8c02a2ce
-          .IMPORT     _FUN_8c02b8a4
+          .IMPORT     _TitleLoadPromptTexture_8c02b8a4
           .IMPORT     _FileSelectResetOptionDefaults_8c0189d2
           .IMPORT     _HudInstall_8c02018c
           .IMPORT     _HudInstallOverlay_8c036d0e
@@ -1001,7 +1001,7 @@ LP_8c0254ac:
 LP_8c0254b0:
           .DATA.L     _var_fuuLastFrame_8c1bc450
 LP_8c0254b4:
-          .DATA.L     _FUN_8c02b8a4
+          .DATA.L     _TitleLoadPromptTexture_8c02b8a4
 LAB_8c0254b8:
           MOV.L       LP_8c025534,R1
           JSR         @R1

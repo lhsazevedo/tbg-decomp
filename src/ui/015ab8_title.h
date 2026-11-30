@@ -108,22 +108,12 @@ extern ResourceGroupInfo init_practice02ResourceGroup_8c044284;
 void TitleStart_8c015fd6(Bool direct);
 
 #if NAOMI_CHANGE_ATTRACT_GUIDE
-/* NAOMI's own; the attract's overlay calls it every frame with 1. */
-void FUN_8c02bcdc(int arg);
 extern int var_8c1d9128;
 #endif
 
 #if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
 /* NAOMI's own; set by the attract demo's loading screen on the start switch. */
 extern int var_8c1d90a4;
-/* NAOMI's own; the attract demo's loading screen calls them with 2 and 1. */
-void FUN_8c02b8d4(int arg);
-void FUN_8c02baec(int arg);
-#endif
-
-#if NAOMI_CHANGE_TITLE_ROM_TEXTURE
-/* Reads cartridge ROM entry 15 into a 256x256 texture of title's. */
-void FUN_8c02b8a4(void);
 #endif
 
 #endif /* _TITLE_H_ */

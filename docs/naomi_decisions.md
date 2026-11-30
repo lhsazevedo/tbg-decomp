@@ -271,7 +271,7 @@ Each one says what was done and how to undo it.
     - `GameInit`'s `njRandomSeed(FUN_8c048f4c())` ->
       `NAOMI_CHANGE_BOOT_RANDOM_SEED` (the seed's source is unidentified);
     - `GameInit`'s `title` `FUN_8c02a2ce` -> `NAOMI_CHANGE_TITLE_RESOURCE_SETS`*;
-    - `bootTask`'s `title` `FUN_8c02b8a4` -> `NAOMI_CHANGE_TITLE_ROM_TEXTURE`
+    - `bootTask`'s `title` `TitleLoadPromptTexture_8c02b8a4` -> `NAOMI_CHANGE_TITLE_ROM_TEXTURE`
       (cartridge ROM entry 15 into a 256x256 texture).
     The declarations moved under the same flags. Undo: one flag again.
 51. **`var_8c173cb4` is `void *`** (NAOMI-only, under
@@ -602,6 +602,30 @@ Each one says what was done and how to undo it.
     `steerRight_0x30`/`steerLeft_0x2c` moves the cursor with MIDI 22.
     `drawTimer_8c02b480` shares a name stem with the name entry's
     `drawTimer_8c0296fc`; the address tells them apart. Undo: rename.
+77. **`title`'s course select task and the coin prompts** (were `FUN_`/
+    `init_`/`var_`): `courseSelectTask_8c02b6a4`,
+    `initCourseSelect_8c02b720`, `drawFreePlay_8c02bbfc`,
+    `drawCoinPlay_8c02bcce` (`STATIC`); public, moved from
+    `015ab8_title.h`'s NAOMI blocks to `028ce4_title.h` (`route` and
+    `attract` now include it): `TitleShowCourseSelect_8c02b7ba` (after
+    `cabinet`'s motor setup), `TitleLoadPromptTexture_8c02b8a4` (cart file
+    15), `TitleDrawPrompt_8c02b8d4` (sprite 3 with no credit, the cart
+    texture on coin status 1, PRESS START (sprites 17 and 18) and the start
+    lamp on status 2 or after `var_8c1d9128`), `TitleDrawCredits_8c02baec`
+    (sprite 4, the count, and the coins toward the next as "a/b", sprite
+    15 the slash) and `TitleDrawCoinStatus_8c02bcdc`; D
+    `init_digitSprites_8c0620f8`, `init_coinStatusDraws_8c062160` (by free
+    play); B `var_promptTexture_8c1d9140` (a `CabinetTexture`; its
+    `list_0x38` alias `var_8c1d9178` folded) and `var_promptTexData_8c1d9180`.
+    `var_8c1d90a4` and `var_8c1d9128` are now defined in C (still
+    unnamed, declared in `015ab8_title.h`). `initCourseSelect` sets the
+    steering thresholds at 5% of the range around the centre and the
+    accelerator's at 80%, the timer to 480 frames and the course to 1.
+    Shapes the match needs (measured): an `NJS_TEXLIST *` then an
+    `NJS_TEXNAME *` local in `TitleLoadPromptTexture`; in `drawFreePlay`,
+    `menu` assigned after the prints and the timer read into a local for
+    the lamp; an `if` setting a local 0/1 for the table index. Undo:
+    rename.
 
 ## Decided (2026-11-28)
 
@@ -707,7 +731,7 @@ Each one says what was done and how to undo it.
     `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
     arrays (measured), and other units need their names. Ours end at 0x1c0.
-- **`title`: twelve functions do not match** (55 do);
+- **`title`: fourteen functions do not match** (62 do);
   the unit is still built from `naomi/asm/028ce4_title.src`.
   - `drawRows`: the stack slots of the row's y and `&rows_0x34` swap (y at
     sp+4 in NAOMI). No effect: declaration order, splitting the
@@ -756,6 +780,19 @@ Each one says what was done and how to undo it.
     makes no such call). No effect or worse: an unused `QuadSpriteSize`,
     a `NJS_POINT2` copy for the cursor, a panel pointer, the declarations
     swapped, `Uint32 *sheet`.
+  - `TitleDrawPrompt` (44 lines): NAOMI sets `&anim`, `var_8c1d8d20`, 0
+    and the blink flag in registers before the array copies; SHC emits a
+    block's aggregate copies before its scalar initialisers, whatever the
+    order. Closest (34): `int *status` and `NJS_TEXANIM *tanim` locals; an
+    inner block for the arrays puts them between the copies (42). Not kept:
+    invented.
+  - `TitleDrawCredits` (104 lines): NAOMI reads free play as
+    `var_8c1d8d20`'s word 16 (the coin library's state probably runs on
+    into `var_8c1d8d60`; the test allocates them adjacently), keeps
+    `layout` and `positions` in registers and recomputes
+    `&positions[layout]` for each draw; ours keeps the pointer. Reading
+    `credits[16]` brings it to 96; a `digits` pointer, `menu` set after the
+    check, the declaration orders: no effect or worse.
 - **`NAOMI_CHANGE_TITLE_RESOURCE_SETS` is misnamed**: `GameInit`'s call
   resets the courses' object layouts (Taken 71), not resource sets. Rename
   (one sed)?
@@ -779,6 +816,7 @@ Each one says what was done and how to undo it.
     `OperatorSettings` through @(0,R15).
   - `initNameEntry_8c02a138` (`title`): three `CabinetGetAxisRange_8c0249e4`
     calls.
+  - `initCourseSelect_8c02b720` (`title`): two.
 - **Left untested: `passenger`'s Ome BGM case** (`stopSceneTask`'s end and
   `skipStopTask`): NAOMI's Ome arm sets no track, so the call passes whatever
   r5 holds; nothing real to assert.
@@ -877,3 +915,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title` up to 8C02B0E8: the course select's first part (Taken 74; no new misses).
 - naomi/src: `title` up to 8C02B404: the course select's cursor (Taken 75; one miss under Open).
 - naomi/src: `title` up to 8C02B6A4: the course select's modes (Taken 76; no new misses).
+- naomi/src: `title` up to 8C02BCF4: the course select's task and init, `TitleShowCourseSelect`, the coin prompts and credits (Taken 77; two misses under Open).

@@ -9,7 +9,7 @@ return new class extends TestCase {
     {
         $this->setSize('_var_tasks_8c1ba3c8', 4);
         $this->setSize('_TaskInstall_8c014ae8', 4);
-        $this->setSize('_FUN_8c02b7ba', 4);
+        $this->setSize('_TitleShowCourseSelect_8c02b7ba', 4);
         $this->initUint8($this->addressOf('_var_settings_8c174164') + 0x171, 0);
         $state = $this->alloc(0x0c);
         $this->initUint32(0xfffff0, $state);
@@ -29,11 +29,11 @@ return new class extends TestCase {
 
     public function test_without_a_motor_calls_title_at_once(): void
     {
-        $this->setSize('_FUN_8c02b7ba', 4);
+        $this->setSize('_TitleShowCourseSelect_8c02b7ba', 4);
         $this->initUint8($this->addressOf('_var_settings_8c174164') + 0x171, 3);
 
         $this->call('_CabinetInstallMotorSetup_8c024514');
 
-        $this->shouldCall('_FUN_8c02b7ba');
+        $this->shouldCall('_TitleShowCourseSelect_8c02b7ba');
     }
 };

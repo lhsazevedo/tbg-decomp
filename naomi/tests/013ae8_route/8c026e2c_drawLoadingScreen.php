@@ -24,15 +24,15 @@ return new class extends TestCase {
 
         $this->shouldCall('_drawLoadingDemo_8c026cf8')->with(0);
         $this->shouldCall('_njQuadTextureEnd');
-        $this->shouldCall('_FUN_8c02b8d4')->with(2);
-        $this->shouldCall('_FUN_8c02baec')->with(1);
+        $this->shouldCall('_TitleDrawPrompt_8c02b8d4')->with(2);
+        $this->shouldCall('_TitleDrawCredits_8c02baec')->with(1);
     }
 
     private function runCase(int $attractDemo, int $arg): void
     {
         foreach ([
             '_njSetTexture', '_njQuadTextureStart', '_njSetQuadTexture', '_njQuadTextureEnd',
-            '_QuadSpriteDraw_8c027660', '_FUN_8c02b8d4', '_FUN_8c02baec', '_var_isAttractDemo_8c1bb8d4',
+            '_QuadSpriteDraw_8c027660', '_TitleDrawPrompt_8c02b8d4', '_TitleDrawCredits_8c02baec', '_var_isAttractDemo_8c1bb8d4',
         ] as $sym) {
             $this->setSize($sym, 4);
         }

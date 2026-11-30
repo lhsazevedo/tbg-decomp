@@ -172,15 +172,15 @@
           .EXPORT     _courseSelectInput_8c02b5c8
           .EXPORT     _courseSelectFadeIn_8c02b61c
           .EXPORT     _courseSelectLoading_8c02b674
-          .EXPORT     _FUN_8c02b6a4
-          .EXPORT     _FUN_8c02b720
-          .EXPORT     _FUN_8c02b7ba
-          .EXPORT     _FUN_8c02b8a4
-          .EXPORT     _FUN_8c02b8d4
-          .EXPORT     _FUN_8c02baec
-          .EXPORT     _FUN_8c02bbfc
-          .EXPORT     _FUN_8c02bcce
-          .EXPORT     _FUN_8c02bcdc
+          .EXPORT     _courseSelectTask_8c02b6a4
+          .EXPORT     _initCourseSelect_8c02b720
+          .EXPORT     _TitleShowCourseSelect_8c02b7ba
+          .EXPORT     _TitleLoadPromptTexture_8c02b8a4
+          .EXPORT     _TitleDrawPrompt_8c02b8d4
+          .EXPORT     _TitleDrawCredits_8c02baec
+          .EXPORT     _drawFreePlay_8c02bbfc
+          .EXPORT     _drawCoinPlay_8c02bcce
+          .EXPORT     _TitleDrawCoinStatus_8c02bcdc
           .EXPORT     _FUN_8c02bcf4
           .EXPORT     _FUN_8c02bd74
           .EXPORT     _FUN_8c02bdf4
@@ -296,11 +296,11 @@
           .EXPORT     _init_stopMapModes_8c0620d4
           .EXPORT     _init_cursorOverlays_8c0620e0
           .EXPORT     _init_courseSelectModes_8c0620e8
-          .EXPORT     _init_8c0620f8
+          .EXPORT     _init_digitSprites_8c0620f8
           .EXPORT     _init_titleResourceGroup_8c044254
           .EXPORT     _init_practice01ResourceGroup_8c044274
           .EXPORT     _init_practice02ResourceGroup_8c044284
-          .EXPORT     _init_8c062160
+          .EXPORT     _init_coinStatusDraws_8c062160
           .EXPORT     _init_8c062168
           .EXPORT     _init_mainMenuResourceGroup_8c044264
           .EXPORT     _var_8c1d90a4
@@ -314,9 +314,8 @@
           .EXPORT     _var_8c1d9128
           .EXPORT     _var_rankingSheet_8c1d912c
           .EXPORT     _var_courseVariants_8c1d9138
-          .EXPORT     _var_8c1d9140
-          .EXPORT     _var_8c1d9178
-          .EXPORT     _var_8c1d9180
+          .EXPORT     _var_promptTexture_8c1d9140
+          .EXPORT     _var_promptTexData_8c1d9180
           .EXPORT     _var_menuState_8c1bc7a8
           .SECTION    P, CODE, ALIGN=4
 _rowSlideOut_8c028ce4:
@@ -5964,7 +5963,7 @@ LAB_8c02b69c:
           LDS.L       @R15+,PR
           RTS
           MOV         #0,R0
-_FUN_8c02b6a4:
+_courseSelectTask_8c02b6a4:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -6028,7 +6027,7 @@ LP_8c02b718:
           .DATA.L     _queueCourseMacFiles_8c02a2da
 LP_8c02b71c:
           .DATA.L     _TaskUninstall_8c014b66
-_FUN_8c02b720:
+_initCourseSelect_8c02b720:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -6106,7 +6105,7 @@ _FUN_8c02b720:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02b7ba:
+_TitleShowCourseSelect_8c02b7ba:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -6126,7 +6125,7 @@ _FUN_8c02b7ba:
           MOV         #124,R6
           JSR         @R3
           MOV         R14,R4
-          BSR         _FUN_8c02b720
+          BSR         _initCourseSelect_8c02b720
           MOV         R14,R4
           MOV.L       LP_8c02b874,R3
           MOV.L       LP_8c02b870,R4
@@ -6193,7 +6192,7 @@ LP_8c02b858:
 LP_8c02b85c:
           .DATA.L     __divls
 LP_8c02b860:
-          .DATA.L     _FUN_8c02b6a4
+          .DATA.L     _courseSelectTask_8c02b6a4
 LP_8c02b864:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02b868:
@@ -6226,7 +6225,7 @@ LP_8c02b89c:
           .DATA.L     _AsqNop_8c011120
 LP_8c02b8a0:
           .DATA.L     _AsqProcessQueues_8c011fe0
-_FUN_8c02b8a4:
+_TitleLoadPromptTexture_8c02b8a4:
           MOV.L       LP_8c02ba84,R5
           MOV         #1,R3
           STS.L       PR,@-R15
@@ -6251,7 +6250,7 @@ _FUN_8c02b8a4:
           MOV.L       LP_8c02ba98,R6
           JMP         @R2
           LDS.L       @R15+,PR
-_FUN_8c02b8d4:
+_TitleDrawPrompt_8c02b8d4:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -6481,11 +6480,11 @@ LAB_8c02ba6a:
           RTS
           MOV.L       @R15+,R14
 LP_8c02ba84:
-          .DATA.L     _var_8c1d9140
+          .DATA.L     _var_promptTexture_8c1d9140
 LP_8c02ba88:
           .DATA.L     _CabinetClearMacFiles_8c0240c8
 LP_8c02ba8c:
-          .DATA.L     _var_8c1d9180
+          .DATA.L     _var_promptTexData_8c1d9180
 LP_8c02ba90:
           .DATA.L     _CabinetQueueMacFile_8c0240a0
 LP_8c02ba94:
@@ -6527,12 +6526,12 @@ LP_8c02bad8:
 LP_8c02badc:
           .DATA.L     H'43440000
 LP_8c02bae0:
-          .DATA.L     _var_8c1d9178
+          .DATA.L     _var_promptTexture_8c1d9140+H'38 ; (list_0x38)
 LP_8c02bae4:
           .DATA.L     _njDrawSprite2D
 LP_8c02bae8:
           .DATA.L     _CabinetSetLamps_8c024560
-_FUN_8c02baec:
+_TitleDrawCredits_8c02baec:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -6672,7 +6671,7 @@ LAB_8c02bbe4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02bbfc:
+_drawFreePlay_8c02bbfc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           FMOV        FR15,@-R15
@@ -6782,15 +6781,15 @@ LAB_8c02bca0:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02bcce:
+_drawCoinPlay_8c02bcce:
           STS.L       PR,@-R15
-          BSR         _FUN_8c02b8d4
+          BSR         _TitleDrawPrompt_8c02b8d4
           MOV.L       R4,@-R15
           MOV.L       @R15,R4
           ADD         #4,R15
-          BRA         _FUN_8c02baec
+          BRA         _TitleDrawCredits_8c02baec
           LDS.L       @R15+,PR
-_FUN_8c02bcdc:
+_TitleDrawCoinStatus_8c02bcdc:
           MOV.L       LP_8c02bd6c,R3
           MOV.L       R14,@-R15
           MOV.L       @R3,R0
@@ -6841,7 +6840,7 @@ LP_8c02bd2c:
 LP_8c02bd30:
           .DATA.L     H'42800000
 LP_8c02bd34:
-          .DATA.L     _init_8c0620f8
+          .DATA.L     _init_digitSprites_8c0620f8
 LP_8c02bd38:
           .DATA.L     H'42C00000
 LP_8c02bd3c:
@@ -6871,7 +6870,7 @@ LP_8c02bd68:
 LP_8c02bd6c:
           .DATA.L     _var_8c1d8d60
 LP_8c02bd70:
-          .DATA.L     _init_8c062160
+          .DATA.L     _init_coinStatusDraws_8c062160
 _FUN_8c02bd74:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -7350,7 +7349,7 @@ LAB_8c02c0e0:
           FMOV        FR15,FR4
           LDS.L       @R15+,PR
           MOV         #0,R4
-          BRA         _FUN_8c02bcdc
+          BRA         _TitleDrawCoinStatus_8c02bcdc
           FMOV        @R15+,FR15
           .DATA.W     H'0000
 LP_8c02c0fc:
@@ -7442,7 +7441,7 @@ LAB_8c02c1a0:
           ADD         #8,R15
           LDS.L       @R15+,PR
           FMOV        @R15+,FR15
-          BRA         _FUN_8c02bcdc
+          BRA         _TitleDrawCoinStatus_8c02bcdc
           MOV.L       @R15+,R14
 _FUN_8c02c1ac:
           MOV.L       LP_8c02c2f4,R1
@@ -7502,7 +7501,7 @@ LAB_8c02c1da:
           MOV         #0,R4
           FMOV        @R15+,FR15
           MOV.L       @R15+,R13
-          BRA         _FUN_8c02bcdc
+          BRA         _TitleDrawCoinStatus_8c02bcdc
           MOV.L       @R15+,R14
 _FUN_8c02c220:
           MOV.L       R14,@-R15
@@ -7560,7 +7559,7 @@ LAB_8c02c238:
           FMOV        @R15+,FR14
           FMOV        @R15+,FR15
           MOV.L       @R15+,R13
-          BRA         _FUN_8c02bcdc
+          BRA         _TitleDrawCoinStatus_8c02bcdc
           MOV.L       @R15+,R14
 _FUN_8c02c290:
           MOV.L       R14,@-R15
@@ -7750,7 +7749,7 @@ LAB_8c02c3aa:
           FMOV        @R15+,FR14
           FMOV        @R15+,FR15
           MOV.L       @R15+,R13
-          BRA         _FUN_8c02bcdc
+          BRA         _TitleDrawCoinStatus_8c02bcdc
           MOV.L       @R15+,R14
 LP_8c02c402:
           .DATA.W     H'1400
@@ -7825,7 +7824,7 @@ LAB_8c02c474:
           FMOV        FR15,FR5
           JSR         @R13
           FMOV        FR15,FR4
-          BSR         _FUN_8c02bcdc
+          BSR         _TitleDrawCoinStatus_8c02bcdc
           MOV         #0,R4
           MOVA        LP_8c02c62c,R0
           MOV         R14,R4
@@ -7941,7 +7940,7 @@ LAB_8c02c516:
           FMOV        @R15+,FR14
           FMOV        @R15+,FR15
           MOV.L       @R15+,R13
-          BRA         _FUN_8c02bcdc
+          BRA         _TitleDrawCoinStatus_8c02bcdc
           MOV.L       @R15+,R14
 LAB_8c02c572:
           ADD         #4,R15
@@ -8022,7 +8021,7 @@ LAB_8c02c5b4:
           FMOV        @R15+,FR14
           FMOV        @R15+,FR15
           MOV.L       @R15+,R13
-          BRA         _FUN_8c02bcdc
+          BRA         _TitleDrawCoinStatus_8c02bcdc
           MOV.L       @R15+,R14
 LAB_8c02c60e:
           LDS.L       @R15+,PR
@@ -8909,7 +8908,7 @@ _init_courseSelectModes_8c0620e8:
           .DATA.L     _courseSelectFadeIn_8c02b61c
           .DATA.L     _courseSelectInput_8c02b5c8
           .DATA.L     _courseSelectFadeOut_8c02b510
-_init_8c0620f8:
+_init_digitSprites_8c0620f8:
           .DATA.L     H'08070605
           .DATA.L     H'0C0B0A09
           .DATA.L     H'00000E0D
@@ -8940,9 +8939,9 @@ _init_practice02ResourceGroup_8c044284:
           .DATA.L     H'08070605
           .DATA.L     H'0C0B0A09
           .DATA.L     H'00000E0D
-_init_8c062160:
-          .DATA.L     _FUN_8c02bcce
-          .DATA.L     _FUN_8c02bbfc
+_init_coinStatusDraws_8c062160:
+          .DATA.L     _drawCoinPlay_8c02bcce
+          .DATA.L     _drawFreePlay_8c02bbfc
 _init_8c062168:
           .DATA.L     _FUN_8c02bd74
           .DATA.L     _FUN_8c02bdf4
@@ -8988,10 +8987,8 @@ _var_rankingSheet_8c1d912c:
           .RES.B      12
 _var_courseVariants_8c1d9138:
           .RES.B      8
-_var_8c1d9140:
-          .RES.B      56
-_var_8c1d9178:
-          .RES.B      8
-_var_8c1d9180:
+_var_promptTexture_8c1d9140:
+          .RES.B      64
+_var_promptTexData_8c1d9180:
           .RES.B      4
           .END

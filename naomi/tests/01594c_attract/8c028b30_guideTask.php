@@ -36,7 +36,7 @@ return new class extends TestCase {
         $this->shouldCall('_RenderQueueReset_8c02239c');
         $this->shouldCall('_TaskRunGroup_8c014b42')->with($this->addressOf('_var_tasks_8c1ba5e8'));
         $this->shouldCall('_RenderDrawFrameMainOnly_8c022910');
-        $this->shouldCall('_FUN_8c02bcdc')->with(1);
+        $this->shouldCall('_TitleDrawCoinStatus_8c02bcdc')->with(1);
     }
 
     public function test_frozen_demo_only_draws(): void
@@ -48,7 +48,7 @@ return new class extends TestCase {
         $this->shouldCall('_SndUpdateAdxVolFade_8c010a40');
         $this->shouldCall('_tourMode_8c0282b0')->with(0xbeba1337, $state)->andReturn(0);
         $this->shouldCall('_RenderDrawFrameMainOnly_8c022910');
-        $this->shouldCall('_FUN_8c02bcdc')->with(1);
+        $this->shouldCall('_TitleDrawCoinStatus_8c02bcdc')->with(1);
     }
 
     public function test_exit_0(): void

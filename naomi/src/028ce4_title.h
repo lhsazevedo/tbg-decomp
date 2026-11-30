@@ -11,12 +11,21 @@
  * ====================
  */
 
-/* cabinet's */
-void FUN_8c02b7ba(void);
 /* Every course starts over from its first object layout. */
 void TitleResetCourseVariants_8c02a2ce(void);
 /* kind: 0 before a run, 1 after one that ended partway (results' run-end
  * screen), 2 after an arcade run's last stop (grading). */
 void TitleShowStopMap_8c02ad5c(int kind);
+/* After the cabinet's motor setup; the course chosen goes on to its stop map. */
+void TitleShowCourseSelect_8c02b7ba(void);
+/* The cart's file 15, a texture for TitleDrawPrompt_8c02b8d4. */
+void TitleLoadPromptTexture_8c02b8a4(void);
+/* INSERT COIN or PRESS START, blinking, with the start lamp. layout: 0-2, by
+ * screen. */
+void TitleDrawPrompt_8c02b8d4(int layout);
+/* layout: 0-1, by screen. */
+void TitleDrawCredits_8c02baec(int layout);
+/* The prompt and credits, or FreePlay. */
+void TitleDrawCoinStatus_8c02bcdc(int layout);
 
 #endif /* _028CE4_TITLE_H */

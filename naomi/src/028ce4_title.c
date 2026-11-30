@@ -149,14 +149,20 @@ typedef int (*StopMapMode)(StopMap *map);
 typedef void (*StopMapOverlay)(StopMap *map);
 typedef int (*CourseSelectMode)(CourseSelect *select);
 typedef void (*CursorOverlay)(CourseSelect *select);
+typedef void (*CoinStatusDraw)(int layout);
 
 /* ====================
  * Non-initialized Globals
  * ====================
  */
 
+int var_8c1d90a4;
+int var_8c1d9128;
 STATIC QuadSheet var_rankingSheet_8c1d912c;
 STATIC CourseVariants var_courseVariants_8c1d9138;
+/* the cart's file 15 */
+STATIC CabinetTexture var_promptTexture_8c1d9140;
+STATIC void *var_promptTexData_8c1d9180;
 
 /* ====================
  * Forward Declarations
@@ -191,6 +197,8 @@ STATIC int courseSelectFadeOut_8c02b510(CourseSelect *select);
 STATIC int courseSelectInput_8c02b5c8(CourseSelect *select);
 STATIC int courseSelectFadeIn_8c02b61c(CourseSelect *select);
 STATIC int courseSelectLoading_8c02b674(CourseSelect *select);
+STATIC void drawFreePlay_8c02bbfc(int layout);
+STATIC void drawCoinPlay_8c02bcce(int layout);
 
 /* ====================
  * Initialized Globals
@@ -271,6 +279,12 @@ STATIC CourseSelectMode init_courseSelectModes_8c0620e8[4] = {
     courseSelectInput_8c02b5c8,
     courseSelectFadeOut_8c02b510,
 };
+
+/* Digits 0-9 on the title sheet. */
+STATIC Sint8 init_digitSprites_8c0620f8[12] = {5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
+
+/* By whether free play is set. */
+STATIC CoinStatusDraw init_coinStatusDraws_8c062160[2] = {drawCoinPlay_8c02bcce, drawFreePlay_8c02bbfc};
 
 /* ====================
  * Functions
@@ -1624,6 +1638,184 @@ STATIC int courseSelectLoading_8c02b674(CourseSelect *select) {
         RenderStartFadeIn_8c022a9c(10);
     }
     return 0;
+}
+
+/* The course chosen, its cart files queued and its stop map shown. */
+STATIC void courseSelectTask_8c02b6a4(Task *task, void *state) {
+    CourseSelect *select = state;
+
+    if (init_courseSelectModes_8c0620e8[select->mode_0x0c](select)) {
+        CabinetClearMacFiles_8c0240c8();
+        queueCourseMacFiles_8c02a2da(select->cursor_0x14.course_0x00);
+        TitleShowStopMap_8c02ad5c(0);
+        freeCourseSheet_8c02adce(&select->sheet_0x00);
+        TaskUninstall_8c014b66(task);
+    }
+}
+
+STATIC void initCourseSelect_8c02b720(CourseSelect *select) {
+    AxisRange steering;
+    AxisRange accel;
+
+    steering = CabinetGetAxisRange_8c0249e4(0);
+    accel = CabinetGetAxisRange_8c0249e4(1);
+    select->mode_0x0c = 0;
+    /* 16 seconds */
+    select->timer_0x10 = 480;
+    select->steerLeft_0x2c = steering.center_0x02 - (steering.max_0x00 - steering.min_0x01) * 5 / 100;
+    select->steerRight_0x30 = steering.center_0x02 + (steering.max_0x00 - steering.min_0x01) * 5 / 100;
+    select->accel_0x34 = (accel.max_0x00 - accel.min_0x01) * 80 / 100;
+    select->cursor_0x14.course_0x00 = 1;
+}
+
+void TitleShowCourseSelect_8c02b7ba(void) {
+    Task *task;
+    void *state;
+    CourseSelect *select;
+
+    TaskInstall_8c014ae8(var_tasks_8c1ba3c8, courseSelectTask_8c02b6a4, &task, &state, sizeof(CourseSelect));
+    select = state;
+    memset(select, 0, sizeof(CourseSelect));
+    initCourseSelect_8c02b720(select);
+    njGarbageTexture(var_tex_8c157af8, 3072);
+    select->tex_0x38.list_0x38.textures = &select->tex_0x38.name_0x2c;
+    select->tex_0x38.list_0x38.nbTexture = 1;
+    CabinetClearMacFiles_8c0240c8();
+    CabinetQueueMacFile_8c0240a0(12, &select->texData_0x78);
+    CabinetLoadMacFiles_8c024012();
+    CabinetLoadTexture_8c023fd4(select->texData_0x78, &select->tex_0x38, 0x30d4a);
+    AsqInitQueues_8c011f36(1, 0, 1, 0);
+    AsqResetQueues_8c011f6c();
+    requestCourseSheet_8c02ae10(&select->sheet_0x00);
+    RouteSetLatch_8c014330();
+    AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
+}
+
+void TitleLoadPromptTexture_8c02b8a4(void) {
+    NJS_TEXLIST *list = &var_promptTexture_8c1d9140.list_0x38;
+    NJS_TEXNAME *name = &var_promptTexture_8c1d9140.name_0x2c;
+
+    list->textures = name;
+    list->nbTexture = 1;
+    CabinetClearMacFiles_8c0240c8();
+    CabinetQueueMacFile_8c0240a0(15, &var_promptTexData_8c1d9180);
+    CabinetLoadMacFiles_8c024012();
+    CabinetLoadTexture_8c023fd4(var_promptTexData_8c1d9180, &var_promptTexture_8c1d9140, 0x30d4b);
+}
+
+void TitleDrawPrompt_8c02b8d4(int layout) {
+    NJS_SPRITE sprite;
+    NJS_TEXANIM anim = {248, 32, 0, 0, 0, 0, 247, 31, 0, 0};
+    NJS_POINT2 coinPos[3] = {{240.0f, 330.0f}, {240.0f, 204.0f}, {240.0f, 352.0f}};
+    NJS_POINT2 startPos[3] = {{288.0f, 320.0f}, {288.0f, 170.0f}, {288.0f, 352.0f}};
+    MenuState *menu = &var_menuState_8c1bc7a8;
+    int blink = 0;
+
+    if (++menu->timer_0x68 < 21.0f) {
+        blink = 1;
+    } else if (menu->timer_0x68 > 30.0f) {
+        menu->timer_0x68 = 0;
+    }
+    if (var_8c1d9128) {
+        SpriteDraw_8c014f54(238.0f, startPos[layout].y + 27.0f, -1.1f, &menu->resourceGroupA_0x00, 17);
+        if (menu->timer_0x68 % 2) {
+            SpriteDraw_8c014f54(startPos[layout].x, startPos[layout].y, -1.1f, &menu->resourceGroupA_0x00, 18);
+        }
+        CabinetSetLamps_8c024560(-128, 0);
+    } else if (!var_8c1d90a4) {
+        switch (var_8c1d8d20[3]) {
+            case 0:
+                if (blink) {
+                    SpriteDraw_8c014f54(coinPos[layout].x, coinPos[layout].y, -1.1f, &menu->resourceGroupA_0x00, 3);
+                }
+                break;
+            case 1:
+                if (blink) {
+                    sprite.p.x = 196.0f;
+                    sprite.p.y = coinPos[layout].y;
+                    sprite.p.z = 0.0f;
+                    sprite.sx = 1.0f;
+                    sprite.sy = 1.0f;
+                    sprite.ang = 0;
+                    sprite.tlist = &var_promptTexture_8c1d9140.list_0x38;
+                    sprite.tanim = &anim;
+                    njDrawSprite2D(&sprite, 0, -1.1f, NJD_SPRITE_ALPHA);
+                }
+                break;
+            case 2:
+                SpriteDraw_8c014f54(238.0f, startPos[layout].y + 27.0f, -1.1f, &menu->resourceGroupA_0x00, 17);
+                if (blink) {
+                    SpriteDraw_8c014f54(startPos[layout].x, startPos[layout].y, -1.1f, &menu->resourceGroupA_0x00, 18);
+                    CabinetSetLamps_8c024560(-128, 0);
+                } else {
+                    CabinetSetLamps_8c024560(127, 1);
+                }
+                break;
+        }
+    }
+}
+
+/* The credits, as "n" or "n a/b" with the coins toward the next; nothing on free play. */
+void TitleDrawCredits_8c02baec(int layout) {
+    NJS_POINT2 positions[2] = {{448.0f, 400.0f}, {480.0f, 24.0f}};
+    int *credits = var_8c1d8d20;
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (var_8c1d8d60.freePlay_0x00 == 1) {
+        return;
+    }
+    SpriteDraw_8c014f54(positions[layout].x, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00, 4);
+    if ((Uint32) credits[0] <= 9 && (Uint32) credits[0] >= 1) {
+        SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00,
+                            init_digitSprites_8c0620f8[credits[0]]);
+    }
+    if (credits[1]) {
+        SpriteDraw_8c014f54(positions[layout].x + 96.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00,
+                            init_digitSprites_8c0620f8[credits[1]]);
+        SpriteDraw_8c014f54(positions[layout].x + 112.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00, 15);
+        SpriteDraw_8c014f54(positions[layout].x + 128.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00,
+                            init_digitSprites_8c0620f8[credits[2]]);
+    } else if (credits[0] == 0) {
+        SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00,
+                            init_digitSprites_8c0620f8[credits[0]]);
+    }
+}
+
+STATIC void drawFreePlay_8c02bbfc(int layout) {
+    NJS_POINT2 positions[2] = {{288.0f, 320.0f}, {288.0f, 170.0f}};
+    MenuState *menu;
+    int timer;
+
+    njPrintColor(0xff808000);
+    njPrint(NJM_LOCATION(30, 28), "FreePlay");
+    njPrintColor(0xffffffff);
+    menu = &var_menuState_8c1bc7a8;
+    if (++menu->timer_0x68 < 21.0f) {
+        SpriteDraw_8c014f54(positions[layout].x, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00, 18);
+    } else if (menu->timer_0x68 >= 30) {
+        menu->timer_0x68 = 0;
+    }
+    timer = menu->timer_0x68;
+    if (timer < 21.0f) {
+        CabinetSetLamps_8c024560(-128, 0);
+    } else if (timer < 30) {
+        CabinetSetLamps_8c024560(127, 1);
+    }
+    SpriteDraw_8c014f54(238.0f, positions[layout].y + 27.0f, -1.1f, &menu->resourceGroupA_0x00, 17);
+}
+
+STATIC void drawCoinPlay_8c02bcce(int layout) {
+    TitleDrawPrompt_8c02b8d4(layout);
+    TitleDrawCredits_8c02baec(layout);
+}
+
+void TitleDrawCoinStatus_8c02bcdc(int layout) {
+    int freePlay = 0;
+
+    if (var_8c1d8d60.freePlay_0x00 == 1) {
+        freePlay = 1;
+    }
+    init_coinStatusDraws_8c062160[freePlay](layout);
 }
 
 /* Not yet decompiled; defined so the tests find it in both objects. */

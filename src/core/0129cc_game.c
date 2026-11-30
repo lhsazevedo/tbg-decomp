@@ -659,7 +659,7 @@ STATIC void bootTask_8c013388(Task *task, void *state) {
 #if NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
                 /* Nothing more to load: hand over now. */
 #if NAOMI_CHANGE_TITLE_ROM_TEXTURE
-                FUN_8c02b8a4();
+                TitleLoadPromptTexture_8c02b8a4();
 #endif
                 TaskUninstall_8c014b66(task);
                 SndInit_8c010e18("\\SOUND");

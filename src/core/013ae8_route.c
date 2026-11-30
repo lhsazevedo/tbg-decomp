@@ -26,6 +26,7 @@
 #include "01fa78_hud.h"
 #include "02239c_render_queue.h"
 #include "023be8_cabinet.h"
+#include "028ce4_title.h"
 #include "0275ac_quad_sprite.h"
 #include "0475c4.h"
 #include "includes.h" /* STATIC */
@@ -1113,8 +1114,8 @@ STATIC void drawLoadingScreen_8c026e2c(int arg)
     init_8c061edc[var_isAttractDemo_8c1bb8d4](arg);
     njQuadTextureEnd();
     if (var_isAttractDemo_8c1bb8d4 != 0) {
-        FUN_8c02b8d4(2);
-        FUN_8c02baec(1);
+        TitleDrawPrompt_8c02b8d4(2);
+        TitleDrawCredits_8c02baec(1);
     }
 }
 #endif

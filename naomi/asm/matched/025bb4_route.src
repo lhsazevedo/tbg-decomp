@@ -25,8 +25,8 @@
           .IMPORT     _GameEnterDrive_8c01306e
           .IMPORT     _QuadSpriteDraw_8c027660
           .IMPORT     _AttractRequestAssets_8c02817c
-          .IMPORT     _FUN_8c02b8d4
-          .IMPORT     _FUN_8c02baec
+          .IMPORT     _TitleDrawPrompt_8c02b8d4
+          .IMPORT     _TitleDrawCredits_8c02baec
           .IMPORT     _FUN_8c0365e4
           .IMPORT     _FUN_8c0366f4
           .IMPORT     _RenderQueueReset_8c02239c
@@ -3268,9 +3268,9 @@ LP_8c026ee8:
 LP_8c026eec:
           .DATA.L     _njQuadTextureEnd
 LP_8c026ef0:
-          .DATA.L     _FUN_8c02b8d4
+          .DATA.L     _TitleDrawPrompt_8c02b8d4
 LP_8c026ef4:
-          .DATA.L     _FUN_8c02baec
+          .DATA.L     _TitleDrawCredits_8c02baec
           .SECTION    C, DATA, ALIGN=4
 _const_8c04f01c:
           .DATA.L     H'6E6F7266

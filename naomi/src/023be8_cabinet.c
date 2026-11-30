@@ -773,7 +773,7 @@ STATIC int motorSetupStep_8c0243e0(MotorSetupState *state) {
         break;
     case 5:
         if (++state->count_0x08 > 30) {
-            FUN_8c02b7ba();
+            TitleShowCourseSelect_8c02b7ba();
             return 1;
         }
         break;
@@ -795,7 +795,7 @@ void CabinetInstallMotorSetup_8c024514(void) {
     MotorSetupState *setup;
 
     if (var_settings_8c174164.operator_0x16c.motorType_0x05 == 3) {
-        FUN_8c02b7ba();
+        TitleShowCourseSelect_8c02b7ba();
         return;
     }
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, motorSetupTask_8c0244f4, &task, &state, sizeof(MotorSetupState));

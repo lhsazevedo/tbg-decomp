@@ -14,7 +14,7 @@
           .IMPORT     _CabinetStartPlay_8c024976
           .IMPORT     _CabinetGetSwitches_8c024c7e
           .IMPORT     _GameStartSelectedCourse_8c01328c
-          .IMPORT     _FUN_8c02bcdc
+          .IMPORT     _TitleDrawCoinStatus_8c02bcdc
           .IMPORT     _RenderQueueReset_8c02239c
           .IMPORT     _RenderDrawFrameMainOnly_8c022910
           .IMPORT     _CinematicStartTour_8c025af4
@@ -1802,7 +1802,7 @@ LP_8c028c7c:
 LP_8c028c80:
           .DATA.L     _RenderDrawFrameMainOnly_8c022910
 LP_8c028c84:
-          .DATA.L     _FUN_8c02bcdc
+          .DATA.L     _TitleDrawCoinStatus_8c02bcdc
 LP_8c028c88:
           .DATA.L     _guideTask_8c028b30
 LP_8c028c8c:

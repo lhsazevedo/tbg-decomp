@@ -2,7 +2,7 @@
           .IMPORT     _FUN_8c023b74
           .IMPORT     _FUN_8c023b84
           .IMPORT     _SbExitSystem_8c014a24
-          .IMPORT     _FUN_8c02b7ba
+          .IMPORT     _TitleShowCourseSelect_8c02b7ba
           .IMPORT     _FUN_8c04801c
           .IMPORT     _FUN_8c048076
           .IMPORT     _FUN_8c0480d6
@@ -1437,7 +1437,7 @@ LP_8c0244dc:
 LP_8c0244e0:
           .DATA.L     _var_settings_8c174164
 LP_8c0244e4:
-          .DATA.L     _FUN_8c02b7ba
+          .DATA.L     _TitleShowCourseSelect_8c02b7ba
 LAB_8c0244e8:
           MOV         #0,R0
 LAB_8c0244ea:
@@ -1532,7 +1532,7 @@ LP_8c024584:
 LP_8c024588:
           .DATA.L     _var_settings_8c174164+H'171 ; motorType_0x05
 LP_8c02458c:
-          .DATA.L     _FUN_8c02b7ba
+          .DATA.L     _TitleShowCourseSelect_8c02b7ba
 LP_8c024590:
           .DATA.L     _motorSetupTask_8c0244f4
 LP_8c024594:

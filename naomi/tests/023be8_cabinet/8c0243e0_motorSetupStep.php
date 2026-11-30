@@ -20,7 +20,7 @@ return new class extends TestCase {
     private function start(int $step, int $count): int
     {
         $this->setSize('__slow_mvn', 4);
-        $this->setSize('_FUN_8c02b7ba', 4);
+        $this->setSize('_TitleShowCourseSelect_8c02b7ba', 4);
         $settings = $this->addressOf('_var_settings_8c174164');
         $this->initUint8($settings + 0x171, 2);
         $this->initUint8($settings + 0x1c + 2, 0x7c);
@@ -92,7 +92,7 @@ return new class extends TestCase {
     {
         $state = $this->start(5, 30);
         $this->shouldWriteLong($state + 8, 31);
-        $this->shouldCall('_FUN_8c02b7ba');
+        $this->shouldCall('_TitleShowCourseSelect_8c02b7ba');
         $this->shouldReturn(1);
     }
 };
