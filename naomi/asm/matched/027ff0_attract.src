@@ -52,8 +52,7 @@
           .IMPORT     _var_demoIndex_8c1bb8d8
           .IMPORT     _var_fuuFrame_8c1bc44c
           .IMPORT     _var_fuuLastFrame_8c1bc450
-          .IMPORT     _var_8c1d8d20
-          .IMPORT     _var_8c1d8d60
+          .IMPORT     _var_creditInfo_8c1d8d20
           .IMPORT     _var_gameStarted_8c1d9128
           .IMPORT     _var_demoBuffer_8c1bc828
           .IMPORT     _var_cameraMode_8c227d9c
@@ -456,7 +455,7 @@ LP_8c02828c:
 LP_8c028290:
           .DATA.L     _RenderStartFadeOut_8c022b60
 LP_8c028294:
-          .DATA.L     _var_8c1d8d60
+          .DATA.L     _var_creditInfo_8c1d8d20+H'40 ; coinFlag_0x40
 LP_8c028298:
           .DATA.L     _CabinetGetSwitches_8c024c7e
 LP_8c02829c:
@@ -466,7 +465,7 @@ LP_8c0282a0:
 LP_8c0282a4:
           .DATA.L     _var_gameStarted_8c1d9128
 LP_8c0282a8:
-          .DATA.L     _var_8c1d8d20
+          .DATA.L     _var_creditInfo_8c1d8d20
 LP_8c0282ac:
           .DATA.L     _var_isFading_8c226568
 _tourMode_8c0282b0:
@@ -1593,7 +1592,7 @@ LAB_8c028ae4:
 LP_8c028af2:
           .DATA.W     H'0080
 LP_8c028af4:
-          .DATA.L     _var_8c1d8d60
+          .DATA.L     _var_creditInfo_8c1d8d20+H'40 ; coinFlag_0x40
 LP_8c028af8:
           .DATA.L     _CabinetGetSwitches_8c024c7e
 LP_8c028afc:
@@ -1603,7 +1602,7 @@ LP_8c028b00:
 LP_8c028b04:
           .DATA.L     _var_gameStarted_8c1d9128
 LP_8c028b08:
-          .DATA.L     _var_8c1d8d20
+          .DATA.L     _var_creditInfo_8c1d8d20
 LP_8c028b0c:
           .DATA.L     _var_fuuFrame_8c1bc44c
 LP_8c028b10:
@@ -1816,7 +1815,7 @@ LP_8c028c98:
 LP_8c028c9c:
           .DATA.L     _init_demoModes_8c06202c
 LP_8c028ca0:
-          .DATA.L     _var_8c1d8d20
+          .DATA.L     _var_creditInfo_8c1d8d20
 LP_8c028ca4:
           .DATA.L     _var_gameStarted_8c1d9128
 LP_8c028ca8:

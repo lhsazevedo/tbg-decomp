@@ -12,6 +12,7 @@
 #include "02e51c_attr_query.h" /* AttrQueryResult */
 #include "022464_render.h" /* MirrorSelect */
 #include "026710_traffic.h" /* Vehicle */
+#include "0475c4.h" /* CreditInfo */
 #include "version.h"
 
 /* =================
@@ -294,15 +295,8 @@ extern int var_relineMode_8c1d8d1c;
 #endif
 
 #if NAOMI_CHANGE_ATTRACT_GUIDE
-/* NAOMI's own; the attract's overlay compares the first two words. */
-extern int var_8c1d8d20[16];
-/* NAOMI's own; only freePlay_0x00 is read. */
-typedef struct {
-    int freePlay_0x00; /* 1: free play */
-    int field_0x04[10];
-} ArcadeSettings;
-
-extern ArcadeSettings var_8c1d8d60;
+/* NAOMI's own; cabinet refreshes it each frame. */
+extern CreditInfo var_creditInfo_8c1d8d20;
 #endif
 
 #if NAOMI_CHANGE_SEGMENT_START_CARDS || NAOMI_CHANGE_HUD_OVERLAY || NAOMI_CHANGE_BOOT_ASSETS

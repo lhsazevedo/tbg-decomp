@@ -193,6 +193,7 @@ Each one says what was done and how to undo it.
     object is 44 bytes and only its first word is read. `int [11]` changes
     `attract`'s register choice in `tourWaitPhase`; the struct does not. The name
     is a guess. Undo: rename (or back to `int` with a 40-byte neighbour).
+    Superseded: both objects are one `CreditInfo` (Taken 80).
 39. **`globals.h`: `var_relineMode` moved before `attract`'s two variables**, the
     order of NAOMI's B (SHC lays B out in first-declaration order). No DC effect.
 
@@ -227,7 +228,7 @@ Each one says what was done and how to undo it.
     into the load); `drawLoadingDots`/`drawLoadingTimer` use the global
     directly, no local pointer; `drawLoadingDemo` reads `var_8c1d8d20` through
     a local `ArcadeStatus *` cast (retyping the global breaks `attract`'s
-    `guideMode`). Undo: rewrite them.
+    `guideMode`; now a `CreditData *`, Taken 80). Undo: rewrite them.
 46. **For review: `drawLoadingScreen` has no prototype**, so `unusedLoadTask`
     calls it without the argument, as NAOMI does (r4 is whatever it held; its
     test does not assert it). Undo: give it a prototype and pass an argument
@@ -665,6 +666,18 @@ Each one says what was done and how to undo it.
     and points at `&var_replies_8c254adc[i][0]`. `JvsRecordSentPollFirst`,
     `JvsPollDual` and the ten B symbols only `jvs` uses are `KEEP_PUBLIC`.
     Undo: move the archives back.
+80. **`var_8c1d8d20` and `var_8c1d8d60` are one `var_creditInfo_8c1d8d20`**,
+    `CreditInfo` (108 bytes, in `0475c4.h`): libam's `NLA_CREDIT_INFO`, which
+    `nlaGetCreditData` (`FUN_8c04988c`) fills and `CabinetStart` clears.
+    `player_0x00[4]` of `CreditData` (`credit`, `remain`: coins toward the
+    next credit, `baseRate`, `status`: 2 enough to start), `coinFlag_0x40`
+    (1 free play), `chuteType_0x44`, `chute_0x48`, `sequence_0x4c[8]`. The
+    fields are `int`, not the SDK's `unsigned int`: `attract` compares the
+    counts signed (`CMP/GT`). `title`'s words 0/1 are player 0's credit and
+    remain (`RankingScreen`'s `credit_0x80`/`remain_0x7c`). `drawLoadingDemo`
+    keeps a local `CreditData *` (direct access is 12 bytes shorter). The
+    `.src` archives read free play as `_var_creditInfo_8c1d8d20+H'40`. Undo:
+    split the struct back into the two globals.
 
 ## Decided (2026-11-28)
 
@@ -695,7 +708,8 @@ Each one says what was done and how to undo it.
   (`libjamma`) are SDK library code, not game code; the shared headers'
   symbols take the SDK's `nla*` names. For `coin`/`jvs`, first build the 1999
   RCS revisions of `nlacred.c`/`nlajamma.c` against NAOMI's bytes (also
-  settles the `var_8c1d8d20`/`8d60` coin-state fold).
+  settles the `var_8c1d8d20`/`8d60` coin-state fold). Fold done from
+  `nlam.h` instead (Taken 80).
 - **`title`'s data layout:** the ~16 private D tables go public in address
   order with KEEP_PUBLIC entries, once `title`'s misses are fixed.
 - **Names:** `NAOMI_CHANGE_TITLE_RESOURCE_SETS` -> `NAOMI_CHANGE_COURSE_VARIANTS`;
@@ -817,7 +831,7 @@ Each one says what was done and how to undo it.
   - `rankingShown`: NAOMI computes `&rows_0x34` into r13 at entry; ours
     only inside the timer's `if`. No effect: the pointer as a statement, a
     copy of `screen`; worse: direct member access.
-  - `rankingTask`: NAOMI reloads `&var_8c1d8d20` for `TitleStart`'s
+  - `rankingTask`: NAOMI reloads `&var_creditInfo_8c1d8d20` for `TitleStart`'s
     argument; ours keeps it in r12 across the calls. No effect: the
     argument as `?:`; an `if`/`else` of two calls got the branch shape.
   - `wheelIdle`: NAOMI's loop is not loop-optimised: it branches to the
@@ -858,15 +872,14 @@ Each one says what was done and how to undo it.
     makes no such call). No effect or worse: an unused `QuadSpriteSize`,
     a `NJS_POINT2` copy for the cursor, a panel pointer, the declarations
     swapped, `Uint32 *sheet`.
-  - `TitleDrawPrompt` (44 lines): NAOMI sets `&anim`, `var_8c1d8d20`, 0
+  - `TitleDrawPrompt` (44 lines): NAOMI sets `&anim`, `var_creditInfo_8c1d8d20`, 0
     and the blink flag in registers before the array copies; SHC emits a
     block's aggregate copies before its scalar initialisers, whatever the
     order. Closest (34): `int *status` and `NJS_TEXANIM *tanim` locals; an
     inner block for the arrays puts them between the copies (42). Not kept:
     invented.
-  - `TitleDrawCredits` (104 lines): NAOMI reads free play as
-    `var_8c1d8d20`'s word 16 (the coin library's state probably runs on
-    into `var_8c1d8d60`; the test allocates them adjacently), keeps
+  - `TitleDrawCredits` (104 lines): NAOMI reads free play
+    (`coinFlag_0x40`) through the `credits` pointer's base, keeps
     `layout` and `positions` in registers and recomputes
     `&positions[layout]` for each draw; ours keeps the pointer. Reading
     `credits[16]` brings it to 96; a `digits` pointer, `menu` set after the

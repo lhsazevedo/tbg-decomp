@@ -7,12 +7,12 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function screen(int $mode, int $credits0, int $credits1): int
     {
-        $this->setSize('_var_8c1d8d20', 64);
+        $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
         foreach (['_RouteFreeQuadSheet_8c026a3c', '_ReplayMenuFreeSessionAssets_8c016182'] as $fn) {
             $this->setSize($fn, 4);
         }
-        $this->initUint32($this->addressOf('_var_8c1d8d20'), $credits0);
-        $this->initUint32($this->addressOf('_var_8c1d8d20') + 4, $credits1);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20'), $credits0);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 4, $credits1);
         $screen = $this->alloc(0x84);
         $this->initUint32($screen + 0x00, $mode);
         $this->initUint32($screen + 0x7c, 2);

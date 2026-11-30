@@ -7,8 +7,8 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function draws(int $freePlay, string $draw): void
     {
-        $this->setSize('_var_8c1d8d60', 4);
-        $this->initUint32($this->addressOf('_var_8c1d8d60'), $freePlay);
+        $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 0x40, $freePlay);
 
         $this->call('_TitleDrawCoinStatus_8c02bcdc')->with(1);
 

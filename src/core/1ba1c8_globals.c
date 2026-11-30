@@ -96,8 +96,7 @@ NJS_MATRIX var_scratchMatrix_8c1bc46c;
 int var_relineMode_8c1d8d1c;
 #endif
 #if NAOMI_CHANGE_ATTRACT_GUIDE
-int var_8c1d8d20[16];
-ArcadeSettings var_8c1d8d60;
+CreditInfo var_creditInfo_8c1d8d20;
 #endif
 #if NAOMI_CHANGE_SEGMENT_START_CARDS || NAOMI_CHANGE_HUD_OVERLAY || NAOMI_CHANGE_BOOT_ASSETS
 ResourceGroup var_8c1d8d8c;

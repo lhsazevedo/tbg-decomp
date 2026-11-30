@@ -7,9 +7,9 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function menu(int $credits, int $coins): int
     {
-        $this->setSize('_var_8c1d8d20', 0x40);
-        $this->initUint32($this->addressOf('_var_8c1d8d20'), $credits);
-        $this->initUint32($this->addressOf('_var_8c1d8d20') + 4, $coins);
+        $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20'), $credits);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 4, $coins);
         return $this->addressOf('_var_menuState_8c1bc7a8');
     }
 

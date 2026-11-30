@@ -11,12 +11,12 @@ return new class extends TestCase {
         return $this->addressOf('_var_8c1d9094') + 4;
     }
 
-    private function state(int $phase, int $mode8d60): int
+    private function state(int $phase, int $freePlay): int
     {
-        $this->setSize('_var_8c1d8d20', 64);
-        $this->initUint32($this->addressOf('_var_8c1d8d60'), $mode8d60);
-        $this->initUint32($this->addressOf('_var_8c1d8d20'), 3);
-        $this->initUint32($this->addressOf('_var_8c1d8d20') + 4, 5);
+        $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 0x40, $freePlay);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20'), 3);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 4, 5);
         $this->initUint32($this->addressOf('_var_fuuFrame_8c1bc44c'), unpack('L', pack('f', 4.0))[1]);
         $this->initUint32($this->addressOf('_var_fuuLastFrame_8c1bc450'), unpack('L', pack('f', 10.0))[1]);
         $state = $this->alloc(0x2c);
@@ -82,7 +82,7 @@ return new class extends TestCase {
     public function test_new_credit_ends_the_guide(): void
     {
         $state = $this->state(3, 0);
-        $this->initUint32($this->addressOf('_var_8c1d8d20'), 4);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20'), 4);
         $this->initUint32($this->addressOf('_var_fuuFrame_8c1bc44c'), unpack('L', pack('f', 9.0))[1]);
 
         $this->call('_guideMode_8c0289ac')->with(0xbeba1337, $state);

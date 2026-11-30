@@ -96,8 +96,7 @@
           .IMPORT     _var_titleActive_8c1bb8c4
           .IMPORT     _var_isAttractDemo_8c1bb8d4
           .IMPORT     _var_relineMode_8c1d8d1c
-          .IMPORT     _var_8c1d8d20
-          .IMPORT     _var_8c1d8d60
+          .IMPORT     _var_creditInfo_8c1d8d20
           .IMPORT     _var_currentSysResGroupInfo_8c225fb0
           .IMPORT     _var_prevStopSegment_8c22870c
           .IMPORT     _var_currentCourse_8c1bb868
@@ -1374,7 +1373,7 @@ LP_8c0294bc:
 LP_8c0294c0:
           .DATA.L     _njQuadTextureEnd
 LP_8c0294c4:
-          .DATA.L     _var_8c1d8d20
+          .DATA.L     _var_creditInfo_8c1d8d20
 LP_8c0294c8:
           .DATA.L     _init_rankingModes_8c062044
 LP_8c0294cc:
@@ -6487,7 +6486,7 @@ LP_8c02ba98:
 LP_8c02ba9c:
           .DATA.L     _CabinetLoadTexture_8c023fd4
 LP_8c02baa0:
-          .DATA.L     _var_8c1d8d20
+          .DATA.L     _var_creditInfo_8c1d8d20
 LP_8c02baa4:
           .DATA.L     _const_8c0522dc
 LP_8c02baa8:
@@ -6819,7 +6818,7 @@ LAB_8c02bd12:
           NOP
           .DATA.W     H'0000
 LP_8c02bd18:
-          .DATA.L     _var_8c1d8d20
+          .DATA.L     _var_creditInfo_8c1d8d20
 LP_8c02bd1c:
           .DATA.L     _const_8c052320
 LP_8c02bd20:
@@ -6861,7 +6860,7 @@ LP_8c02bd64:
 LP_8c02bd68:
           .DATA.L     H'436E0000
 LP_8c02bd6c:
-          .DATA.L     _var_8c1d8d60
+          .DATA.L     _var_creditInfo_8c1d8d20+H'40 ; coinFlag_0x40
 LP_8c02bd70:
           .DATA.L     _init_coinStatusDraws_8c062160
 _titleLoading_8c02bd74:
@@ -8114,7 +8113,7 @@ LP_8c02c6bc:
 LP_8c02c6c0:
           .DATA.L     _CabinetGetSwitches_8c024c7e
 LP_8c02c6c4:
-          .DATA.L     _var_8c1d8d60
+          .DATA.L     _var_creditInfo_8c1d8d20+H'40 ; coinFlag_0x40
 LP_8c02c6c8:
           .DATA.L     _init_titleStates_8c062168
 _TitleStart_8c015fd6:

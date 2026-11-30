@@ -11,14 +11,12 @@ return new class extends TestCase {
     {
         $this->setSize('__quick_evn_mvn', 4);
         $this->setSize('_SpriteDraw_8c014f54', 4);
-        /* adjacent: the original reads free play as var_8c1d8d20's word 16 */
-        $this->setSize('_var_8c1d8d20', 0x40);
-        $this->setSize('_var_8c1d8d60', 4);
+        $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
         $this->menu = $this->addressOf('_var_menuState_8c1bc7a8');
-        $this->initUint32($this->addressOf('_var_8c1d8d60'), $freePlay);
-        $this->initUint32($this->addressOf('_var_8c1d8d20'), $credits);
-        $this->initUint32($this->addressOf('_var_8c1d8d20') + 4, $coins);
-        $this->initUint32($this->addressOf('_var_8c1d8d20') + 8, $coinsPerCredit);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 0x40, $freePlay);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20'), $credits);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 4, $coins);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 8, $coinsPerCredit);
 
         $this->call('_TitleDrawCredits_8c02baec')->with(1);
 

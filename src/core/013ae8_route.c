@@ -120,12 +120,6 @@ typedef struct {
 } LoadingScreen;
 
 typedef void (*LoadScreenDrawFn)(int arg);
-
-/* globals' var_8c1d8d20, as the attract demo's loading screen reads it. */
-typedef struct {
-    int field_0x00[3];
-    int field_0x0c;
-} ArcadeStatus;
 #endif
 
 /* ==========================
@@ -1057,10 +1051,10 @@ STATIC void drawLoadingDots_8c026c34(void)
 
 STATIC void drawLoadingDemo_8c026cf8(int arg)
 {
-    ArcadeStatus *status = (ArcadeStatus *) var_8c1d8d20;
+    CreditData *credit = &var_creditInfo_8c1d8d20.player_0x00[0];
 
     QuadSpriteDraw_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 6, 0, 256.0f, 144.0f, 0.3f);
-    if (status->field_0x0c == 2 && CabinetGetSwitches_8c024c7e(1, 0x80) != 0 && var_loadingStarted_8c1d90a4 == 0) {
+    if (credit->status_0x0c == 2 && CabinetGetSwitches_8c024c7e(1, 0x80) != 0 && var_loadingStarted_8c1d90a4 == 0) {
         CabinetApplyVolume_8c024294(1);
         sdMidiPlay(var_midiHandles_8c0fcd28[1], 1, 0, 0);
         var_loadingStarted_8c1d90a4 = 1;

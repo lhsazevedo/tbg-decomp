@@ -8,10 +8,10 @@ use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 return new class extends TestCase {
     private function install(int $demo, int $mode): int
     {
-        $this->setSize('_var_8c1d8d20', 64);
+        $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
         $this->initUint32($this->addressOf('_var_demoIndex_8c1bb8d8'), $demo);
-        $this->initUint32($this->addressOf('_var_8c1d8d20'), 3);
-        $this->initUint32($this->addressOf('_var_8c1d8d20') + 4, 5);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20'), 3);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 4, 5);
         $state = $this->alloc(0x2c);
 
         $this->call('_AttractInstallGuide_8c028bd0');

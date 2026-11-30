@@ -3,15 +3,15 @@
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 // NAOMI_CHANGE_ATTRACT_GUIDE: the tour ends after 1800 frames, on switch 0x80
-// (with var_8c1d8d60 1; else only if FUN_8c0499c4 agrees, starting a game),
-// or when var_8c1d8d20's first two words grow past the task's start.
+// (on free play; else only if FUN_8c0499c4 agrees, starting a game),
+// or when player 0's credit or remain grows past the task's start.
 return new class extends TestCase {
-    private function state(int $timer, int $mode8d60): int
+    private function state(int $timer, int $freePlay): int
     {
-        $this->setSize('_var_8c1d8d20', 64);
-        $this->initUint32($this->addressOf('_var_8c1d8d60'), $mode8d60);
-        $this->initUint32($this->addressOf('_var_8c1d8d20'), 3);
-        $this->initUint32($this->addressOf('_var_8c1d8d20') + 4, 5);
+        $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 0x40, $freePlay);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20'), 3);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 4, 5);
         $state = $this->alloc(0x2c);
         $this->initUint32($state + 0x0c, $timer);
         $this->initUint32($state + 0x20, 3);
@@ -74,7 +74,7 @@ return new class extends TestCase {
     public function test_new_credit_ends_the_tour(): void
     {
         $state = $this->state(10, 0);
-        $this->initUint32($this->addressOf('_var_8c1d8d20') + 4, 6);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 4, 6);
 
         $this->call('_tourWaitPhase_8c0281de')->with($state);
 

@@ -10,17 +10,16 @@ return new class extends TestCase {
         foreach (['_FUN_8c04988c', '_sdMidiSetVol', '_sdMidiPlay'] as $fn) {
             $this->setSize($fn, 4);
         }
-        $this->setSize('_var_8c1d8d20', 0x40);
-        $this->setSize('_var_8c1d8d60', 0x2c);
+        $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
         $this->setSize('_var_midiHandles_8c0fcd28', 0x20);
         $this->initUint32($this->addressOf('_var_midiHandles_8c0fcd28'), 0x8c300000);
-        $this->initUint32($this->addressOf('_var_8c1d8d60'), $freePlay);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 0x40, $freePlay);
         $this->initUint8($this->addressOf('_var_systemSwitches_8c173d5e'), $system);
-        $this->initUint32($this->addressOf('_var_8c1d8d20'), $credits);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20'), $credits);
 
         $this->call('_CabinetUpdateCredits_8c024ba0');
 
-        $this->shouldCall('_FUN_8c04988c')->with($this->addressOf('_var_8c1d8d20'));
+        $this->shouldCall('_FUN_8c04988c')->with($this->addressOf('_var_creditInfo_8c1d8d20'));
     }
 
     private function shouldChime(): void

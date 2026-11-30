@@ -50,7 +50,26 @@ void FUN_8c0496bc(void);
 int FUN_8c049830(int size, void *dst);
 void FUN_8c04984e(void);
 void FUN_8c049870(void);
-void FUN_8c04988c(int *credits);
+/* NLA_CREDIT_INFO (nlam.h), the coin library's credit state. The SDK types
+   the counts unsigned; the game compares them signed. */
+typedef struct {
+    int credit_0x00;
+    /* coins toward the next credit, of baseRate_0x08 */
+    int remain_0x04;
+    int baseRate_0x08;
+    /* 0 none, 1 some, 2 enough to start */
+    int status_0x0c;
+} CreditData;
+
+typedef struct {
+    CreditData player_0x00[4];
+    int coinFlag_0x40; /* 1: free play */
+    int chuteType_0x44;
+    int chute_0x48;
+    int sequence_0x4c[8];
+} CreditInfo;
+
+void FUN_8c04988c(CreditInfo *info);
 int FUN_8c049988(void);
 
 #endif /* _0475C4_H */

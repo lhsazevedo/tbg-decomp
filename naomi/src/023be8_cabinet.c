@@ -1083,15 +1083,15 @@ STATIC int coinInserted_8c024b44(void) {
 }
 
 void CabinetUpdateCredits_8c024ba0(void) {
-    FUN_8c04988c(var_8c1d8d20);
-    if (var_8c1d8d60.freePlay_0x00 == 1) {
+    FUN_8c04988c(&var_creditInfo_8c1d8d20);
+    if (var_creditInfo_8c1d8d20.coinFlag_0x40 == 1) {
         return;
     }
     if (coinInserted_8c024b44()) {
         sdMidiSetVol(var_midiHandles_8c0fcd28[0], 0, 0);
         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 24, 0);
     }
-    if ((var_systemSwitches_8c173d5e[0] & 0x40) && (Uint32)var_8c1d8d20[0] <= 9) {
+    if ((var_systemSwitches_8c173d5e[0] & 0x40) && (Uint32)var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 <= 9) {
         sdMidiSetVol(var_midiHandles_8c0fcd28[0], 0, 0);
         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 24, 0);
     }
@@ -1202,7 +1202,7 @@ void CabinetStart_8c024e4c(void) {
     CoinInit_8c049b60();
     showIoError_8c023d9c(checkBoard_8c023f1a());
     readReplies_8c024ce6();
-    memset(var_8c1d8d20, 0, 108);
+    memset(&var_creditInfo_8c1d8d20, 0, sizeof(CreditInfo));
     var_8c17433c = FUN_8c048f02();
     loadSettings_8c024aee();
     resetOutputs_8c0246b0();

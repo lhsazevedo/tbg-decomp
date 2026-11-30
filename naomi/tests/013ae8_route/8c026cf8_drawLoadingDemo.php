@@ -41,12 +41,12 @@ return new class extends TestCase {
         $this->setSize('_CabinetApplyVolume_8c024294', 4);
         $this->setSize('_FUN_8c0499c4', 4);
         $this->setSize('_sdMidiPlay', 4);
-        $this->setSize('_var_8c1d8d20', 0x10);
+        $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
         $this->setSize('_var_loadingStarted_8c1d90a4', 4);
         $this->setSize('_var_midiHandles_8c0fcd28', 4 * 8);
 
         $this->initUint32($this->addressOf('_var_loadingScreen_8c1a7624'), self::SHEET);
-        $this->initUint32($this->addressOf('_var_8c1d8d20') + 0x0c, $status);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 0x0c, $status);
         $this->initUint32($this->addressOf('_var_loadingStarted_8c1d90a4'), $started);
         $this->initUint32($this->addressOf('_var_midiHandles_8c0fcd28') + 4, 0xcafe0900);
 

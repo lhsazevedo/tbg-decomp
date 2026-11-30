@@ -48,7 +48,7 @@
           .IMPORT     _TileStreamReleaseAll_8c021a24
           .IMPORT     _TileStreamRequestUpload_8c02190a
           .IMPORT     _TrafficRelocatePlacementTable_8c026da4
-          .IMPORT     _var_8c1d8d20
+          .IMPORT     _var_creditInfo_8c1d8d20
           .IMPORT     __divls
           .IMPORT     _njGarbageTexture
           .IMPORT     _njLoadCacheTexture
@@ -3134,7 +3134,7 @@ LP_8c026de4:
           .DATA.W     H'0080
           .DATA.W     H'0000
 LP_8c026de8:
-          .DATA.L     _var_8c1d8d20
+          .DATA.L     _var_creditInfo_8c1d8d20
 LP_8c026dec:
           .DATA.L     H'3E99999A
 LP_8c026df0:

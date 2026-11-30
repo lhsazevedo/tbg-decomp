@@ -82,8 +82,7 @@
           .EXPORT     _var_groundQueryPoint_8c1bc460
           .EXPORT     _var_scratchMatrix_8c1bc46c
           .EXPORT     _var_relineMode_8c1d8d1c
-          .EXPORT     _var_8c1d8d20
-          .EXPORT     _var_8c1d8d60
+          .EXPORT     _var_creditInfo_8c1d8d20
           .EXPORT     _var_8c1d8d8c
           .SECTION    B, DATA, ALIGN=4
 _var_busFont_8c1ba1c8:
@@ -252,10 +251,8 @@ _var_scratchMatrix_8c1bc46c:
           .RES.B      64
 _var_relineMode_8c1d8d1c:
           .RES.B      4
-_var_8c1d8d20:
-          .RES.B      64
-_var_8c1d8d60:
-          .RES.B      44
+_var_creditInfo_8c1d8d20:
+          .RES.B      108
 _var_8c1d8d8c:
           .RES.B      12
           .END

@@ -45,8 +45,7 @@
           .IMPORT     _syRtcDateToCount
           .IMPORT     _syRtcGetDate
           .IMPORT     _var_tasks_8c1ba3c8
-          .IMPORT     _var_8c1d8d20
-          .IMPORT     _var_8c1d8d60
+          .IMPORT     _var_creditInfo_8c1d8d20
           .IMPORT     _var_8c252661
           .IMPORT     _var_boardCount_8c253600
           .IMPORT     _var_boards_8c253608
@@ -2522,11 +2521,11 @@ LAB_8c024ca8:
 LP_8c024cae:
           .DATA.W     H'00FF
 LP_8c024cb0:
-          .DATA.L     _var_8c1d8d20
+          .DATA.L     _var_creditInfo_8c1d8d20
 LP_8c024cb4:
           .DATA.L     _FUN_8c04988c
 LP_8c024cb8:
-          .DATA.L     _var_8c1d8d60
+          .DATA.L     _var_creditInfo_8c1d8d20+H'40 ; coinFlag_0x40
 LP_8c024cbc:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c024cc0:
@@ -2816,7 +2815,7 @@ LP_8c024ec8:
 LP_8c024ecc:
           .DATA.L     _showIoError_8c023d9c
 LP_8c024ed0:
-          .DATA.L     _var_8c1d8d20
+          .DATA.L     _var_creditInfo_8c1d8d20
 LP_8c024ed4:
           .DATA.L     _memset
 LP_8c024ed8:

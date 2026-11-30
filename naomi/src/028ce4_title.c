@@ -53,9 +53,9 @@ typedef struct {
     ScreenMotion bg_0x14;
     ScreenMotion rows_0x34;
     float rowX_0x54[10];
-    /* var_8c1d8d20's first two words at the start: a credit since ends it */
-    int credits1_0x7c;
-    int credits0_0x80;
+    /* player 0's at the start: a credit or coin since ends it */
+    int remain_0x7c;
+    int credit_0x80;
 } RankingScreen;
 
 typedef struct {
@@ -550,13 +550,13 @@ STATIC void rankingTask_8c0293dc(Task *task, void *state) {
     RankingScreen *screen = state;
     int credited = 0;
 
-    if (var_8c1d8d20[1] > screen->credits1_0x7c || var_8c1d8d20[0] > screen->credits0_0x80) {
+    if (var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04 > screen->remain_0x7c || var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 > screen->credit_0x80) {
         credited = 1;
     }
     if (init_rankingModes_8c062044[screen->mode_0x00](screen) || credited) {
         RouteFreeQuadSheet_8c026a3c(&var_rankingSheet_8c1d912c);
         ReplayMenuFreeSessionAssets_8c016182();
-        if ((Uint32) var_8c1d8d20[0] > 0 || (Uint32) var_8c1d8d20[1] > 0) {
+        if ((Uint32) var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 > 0 || (Uint32) var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04 > 0) {
             TitleStart_8c015fd6(1);
         } else {
             TitleStart_8c015fd6(0);
@@ -577,8 +577,8 @@ STATIC void initRanking_8c029448(RankingScreen *screen, int highlight, int table
     screen->rows_0x34.value_0x18 = 0.0f;
     screen->highlight_0x10 = highlight;
     screen->table_0x0c = table;
-    screen->credits1_0x7c = var_8c1d8d20[1];
-    screen->credits0_0x80 = var_8c1d8d20[0];
+    screen->remain_0x7c = var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04;
+    screen->credit_0x80 = var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00;
 }
 
 STATIC void showRanking_8c0294e4(int mode, int highlight, int table) {
@@ -1774,7 +1774,7 @@ void TitleDrawPrompt_8c02b8d4(int layout) {
         }
         CabinetSetLamps_8c024560(-128, 0);
     } else if (!var_loadingStarted_8c1d90a4) {
-        switch (var_8c1d8d20[3]) {
+        switch (var_creditInfo_8c1d8d20.player_0x00[0].status_0x0c) {
             case 0:
                 if (blink) {
                     SpriteDraw_8c014f54(coinPos[layout].x, coinPos[layout].y, -1.1f, &menu->resourceGroupA_0x00, 3);
@@ -1809,26 +1809,26 @@ void TitleDrawPrompt_8c02b8d4(int layout) {
 /* The credits, as "n" or "n a/b" with the coins toward the next; nothing on free play. */
 void TitleDrawCredits_8c02baec(int layout) {
     NJS_POINT2 positions[2] = {{448.0f, 400.0f}, {480.0f, 24.0f}};
-    int *credits = var_8c1d8d20;
+    CreditData *credits = &var_creditInfo_8c1d8d20.player_0x00[0];
     MenuState *menu = &var_menuState_8c1bc7a8;
 
-    if (var_8c1d8d60.freePlay_0x00 == 1) {
+    if (var_creditInfo_8c1d8d20.coinFlag_0x40 == 1) {
         return;
     }
     SpriteDraw_8c014f54(positions[layout].x, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00, 4);
-    if ((Uint32) credits[0] <= 9 && (Uint32) credits[0] >= 1) {
+    if ((Uint32) credits->credit_0x00 <= 9 && (Uint32) credits->credit_0x00 >= 1) {
         SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00,
-                            init_digitSprites_8c0620f8[credits[0]]);
+                            init_digitSprites_8c0620f8[credits->credit_0x00]);
     }
-    if (credits[1]) {
+    if (credits->remain_0x04) {
         SpriteDraw_8c014f54(positions[layout].x + 96.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00,
-                            init_digitSprites_8c0620f8[credits[1]]);
+                            init_digitSprites_8c0620f8[credits->remain_0x04]);
         SpriteDraw_8c014f54(positions[layout].x + 112.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00, 15);
         SpriteDraw_8c014f54(positions[layout].x + 128.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00,
-                            init_digitSprites_8c0620f8[credits[2]]);
-    } else if (credits[0] == 0) {
+                            init_digitSprites_8c0620f8[credits->baseRate_0x08]);
+    } else if (credits->credit_0x00 == 0) {
         SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00,
-                            init_digitSprites_8c0620f8[credits[0]]);
+                            init_digitSprites_8c0620f8[credits->credit_0x00]);
     }
 }
 
@@ -1863,7 +1863,7 @@ STATIC void drawCoinPlay_8c02bcce(int layout) {
 void TitleDrawCoinStatus_8c02bcdc(int layout) {
     int freePlay = 0;
 
-    if (var_8c1d8d60.freePlay_0x00 == 1) {
+    if (var_creditInfo_8c1d8d20.coinFlag_0x40 == 1) {
         freePlay = 1;
     }
     init_coinStatusDraws_8c062160[freePlay](layout);
@@ -1874,7 +1874,7 @@ void TitleDrawCoinStatus_8c02bcdc(int layout) {
 STATIC void setStateByCredit_8c02bcf4(int next, int noCredit) {
     MenuState *menu = &var_menuState_8c1bc7a8;
 
-    if (var_8c1d8d20[0] || (Uint32) var_8c1d8d20[1] >= 1) {
+    if (var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 || (Uint32) var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04 >= 1) {
         menu->state_0x18 = next;
     } else if (noCredit != -1) {
         menu->state_0x18 = noCredit;
@@ -2185,7 +2185,7 @@ STATIC void freePlayStart_8c02c668(void) {
 }
 
 STATIC void titleTask_8c02c690(Task *task, void *state) {
-    if (var_8c1d8d60.freePlay_0x00 == 1) {
+    if (var_creditInfo_8c1d8d20.coinFlag_0x40 == 1) {
         freePlayStart_8c02c668();
     }
     init_titleStates_8c062168[var_menuState_8c1bc7a8.state_0x18](task, state);

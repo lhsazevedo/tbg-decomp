@@ -8,9 +8,9 @@ return new class extends TestCase {
     public function test_starts_offscreen(): void
     {
         $this->setSize('_memset', 4);
-        $this->setSize('_var_8c1d8d20', 64);
-        $this->initUint32($this->addressOf('_var_8c1d8d20'), 5);
-        $this->initUint32($this->addressOf('_var_8c1d8d20') + 4, 6);
+        $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20'), 5);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 4, 6);
         $screen = $this->alloc(0x84);
 
         $this->call('_initRanking_8c029448')->with($screen, 7, 1);

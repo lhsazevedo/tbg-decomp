@@ -177,7 +177,7 @@ OperatorSettings CabinetGetOperatorSettings_8c0249be(void);
 CabinetRankEntry *CabinetGetRanking_8c0249d0(int table);
 /* 0 steering, 1 accelerator, 2 brake. */
 AxisRange CabinetGetAxisRange_8c0249e4(int axis);
-/* Copies the credit state into var_8c1d8d20 and, unless free play, chimes on
+/* Copies the credit state into var_creditInfo_8c1d8d20 and, unless free play, chimes on
    a coin or a service credit. */
 void CabinetUpdateCredits_8c024ba0(void);
 /* The steering axis, centred. */

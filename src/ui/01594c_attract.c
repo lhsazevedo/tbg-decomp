@@ -66,7 +66,7 @@ typedef struct {
     float bobOffset_0x18;
     /* MessageBoxSetText_8c02aefc's result for the current text. */
     int textWidth_0x1c;
-    /* var_8c1d8d20's two words when the task started. */
+    /* Player 0's credit and remain when the task started. */
     int start_0x20;
     int start_0x24;
     /* 0 or 1: TitleStart_8c015fd6's argument; 2: a game starts. */
@@ -301,7 +301,7 @@ STATIC int tourWaitPhase_8c0281de(AttractGuideState *state)
         startExit_8c0281c2(state);
     }
 
-    if (var_8c1d8d60.freePlay_0x00 == 1) {
+    if (var_creditInfo_8c1d8d20.coinFlag_0x40 == 1) {
         if (CabinetGetSwitches_8c024c7e(1, 0x80)) {
             state->exit_0x28 = 2;
             startExit_8c0281c2(state);
@@ -315,7 +315,7 @@ STATIC int tourWaitPhase_8c0281de(AttractGuideState *state)
         } else {
             state->exit_0x28 = 1;
         }
-        if (state->start_0x20 < var_8c1d8d20[0] || state->start_0x24 < var_8c1d8d20[1]) {
+        if (state->start_0x20 < var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 || state->start_0x24 < var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04) {
             startExit_8c0281c2(state);
         }
     }
@@ -566,7 +566,7 @@ STATIC int guideMode_8c0289ac(Task *task, AttractGuideState *state)
         return 1;
     }
 
-    if (var_8c1d8d60.freePlay_0x00 == 1) {
+    if (var_creditInfo_8c1d8d20.coinFlag_0x40 == 1) {
         if (CabinetGetSwitches_8c024c7e(1, 0x80)) {
             CabinetApplyVolume_8c024294(1);
             state->exit_0x28 = 2;
@@ -583,7 +583,7 @@ STATIC int guideMode_8c0289ac(Task *task, AttractGuideState *state)
         } else if (state->phase_0x04 < 11) {
             state->exit_0x28 = 1;
         }
-        if (state->start_0x20 < var_8c1d8d20[0] || state->start_0x24 < var_8c1d8d20[1]) {
+        if (state->start_0x20 < var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 || state->start_0x24 < var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04) {
             if (state->phase_0x04 < 11) {
                 state->phase_0x04 = 11;
                 state->exit_0x28 = 1;
@@ -652,8 +652,8 @@ void AttractInstallGuide_8c028bd0(void)
     memset(state, 0, sizeof(AttractGuideState));
     state->mode_0x00 = init_demoModes_8c06202c[var_demoIndex_8c1bb8d8];
     state->frozen_0x08 = 0;
-    state->start_0x20 = var_8c1d8d20[0];
-    state->start_0x24 = var_8c1d8d20[1];
+    state->start_0x20 = var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00;
+    state->start_0x24 = var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04;
     var_gameStarted_8c1d9128 = 0;
     TaskInstall_8c014ae8(var_tasks_8c1ba5e8, ReplayMenuDemoPlayTask_8c016bf4, &task, &rawState, 0);
     CabinetInstallIdCheck_8c02426a();

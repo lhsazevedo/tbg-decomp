@@ -10,8 +10,8 @@ return new class extends TestCase {
 
     private function state(int $freePlay, int $state): void
     {
-        $this->setSize('_var_8c1d8d60', 4);
-        $this->initUint32($this->addressOf('_var_8c1d8d60'), $freePlay);
+        $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
+        $this->initUint32($this->addressOf('_var_creditInfo_8c1d8d20') + 0x40, $freePlay);
         $this->initUint32($this->addressOf('_var_menuState_8c1bc7a8') + 0x18, $state);
     }
 
