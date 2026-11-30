@@ -41,14 +41,15 @@
           .EXPORT     _FUN_8c047dc0
           .EXPORT     _FUN_8c047dda
           .EXPORT     _FUN_8c047dde
-          .EXPORT     _FUN_8c047f20
+          .EXPORT     _nlaLoadBootService
+          .EXPORT     _nlaLoadBootServiceDebug
           .EXPORT     _FUN_8c047f74
           .EXPORT     _FUN_8c047f84
           .EXPORT     _nlaInitCreditData
-          .EXPORT     _FUN_8c047fa2
+          .EXPORT     _nlaCredirServiceModeChange
           .EXPORT     _FUN_8c047fc2
           .EXPORT     _FUN_8c047fd2
-          .EXPORT     _FUN_8c047fe0
+          .EXPORT     _nlaCreditProcess
           .EXPORT     _FUN_8c048000
           .EXPORT     _FUN_8c04800e
           .EXPORT     _nlaGetTestModeCount
@@ -56,17 +57,27 @@
           .EXPORT     _nlaJumpGameMode
           .EXPORT     _nlaJumpTestMode
           .EXPORT     _nlaJumpGameTestMode
+          .EXPORT     _nlaGetBootFuncitonAddress
+          .EXPORT     _nlaJumpMultiGame
+          .EXPORT     _nlaLoadProgramMultiSlave
           .EXPORT     _nlaGetSerialID
-          .EXPORT     _FUN_8c048114
+          .EXPORT     _nlaROMWaitInit
           .EXPORT     _nlaGetROMDMAStatus
+          .EXPORT     _nlaROMTypeSet
           .EXPORT     _nlaReadROM
-          .EXPORT     _FUN_8c0482c8
+          .EXPORT     _nlaReadROMDMA
+          .EXPORT     _nlaCheckWaitROMDMA
+          .EXPORT     _FUN_8c04835e
+          .EXPORT     _FUN_8c048364
+          .EXPORT     _nlaGetROMCRC
           .EXPORT     _FUN_8c048484
           .EXPORT     _FUN_8c048492
           .EXPORT     _FUN_8c0487f8
           .EXPORT     _FUN_8c048996
+          .EXPORT     _FUN_8c0489e2
           .EXPORT     _FUN_8c048a20
           .EXPORT     _FUN_8c048b1c
+          .EXPORT     _nlaVersionInfo
           .EXPORT     _FUN_8c048c32
           .EXPORT     _FUN_8c048c74
           .EXPORT     _FUN_8c048cc2
@@ -110,6 +121,8 @@
           .EXPORT     _nlaUpdateCreditData
           .EXPORT     _const_8c057fac
           .EXPORT     _const_8c057fcc
+          .EXPORT     _nlamVersionInfo
+          .EXPORT     _nlamVersions
           .EXPORT     _init_8c06db48
           .EXPORT     _init_8c06fb38
           .EXPORT     _init_8c06fb39
@@ -1510,7 +1523,7 @@ LP_8c047f18:
           .DATA.L     _var_8c2528e8
 LP_8c047f1c:
           .DATA.L     _var_8c2528ec
-_FUN_8c047f20:
+_nlaLoadBootService:
           MOV.L       LP_8c04804c,R2
           MOV         #8,R7
           MOV.L       LP_8c048048,R3
@@ -1543,13 +1556,23 @@ LAB_8c047f4e:
 LAB_8c047f54:
           RTS
           NOP
-          .DATA.L     H'D73BD33C
-          .DATA.L     H'23729572
-          .DATA.L     H'6673A003
-          .DATA.L     H'26226246
-          .DATA.L     H'25587604
-          .DATA.L     H'75FF8FFA
-          .DATA.L     H'0009000B
+_nlaLoadBootServiceDebug:
+          MOV.L       LP_8c04804c,R3
+          MOV.L       LP_8c048048,R7
+          MOV.W       LP_8c048044,R5
+          MOV.L       R7,@R3
+          BRA         LAB_8c047f6a
+          MOV         R7,R6
+LAB_8c047f64:
+          MOV.L       @R4+,R2
+          MOV.L       R2,@R6
+          ADD         #4,R6
+LAB_8c047f6a:
+          TST         R5,R5
+          BF/S        LAB_8c047f64
+          ADD         #-1,R5
+          RTS
+          NOP
 _FUN_8c047f74:
           ADD         #-4,R15
           MOV.L       LP_8c04804c,R1
@@ -1576,7 +1599,7 @@ _nlaInitCreditData:
           MOV.L       R1,@R15
           JMP         @R1
           ADD         #4,R15
-_FUN_8c047fa2:
+_nlaCredirServiceModeChange:
           MOV.L       LP_8c04804c,R2
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -1611,7 +1634,7 @@ _FUN_8c047fd2:
           MOV.L       R1,@R15
           JMP         @R1
           ADD         #4,R15
-_FUN_8c047fe0:
+_nlaCreditProcess:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c04804c,R2
@@ -1717,20 +1740,35 @@ _nlaJumpGameTestMode:
           MOV.L       R4,@R15
           JMP         @R3
           ADD         #4,R15
-          .DATA.W     H'D318
-          .DATA.L     H'60324408
-          .DATA.L     H'004E000B
-          .DATA.L     H'D2157FFC
-          .DATA.L     H'D115E04C
-          .DATA.L     H'043E6322
-          .DATA.L     H'6343341C
-          .DATA.L     H'432B2F42
-          .DATA.L     H'7FFC7F04
-          .DATA.L     H'D310D10F
-          .DATA.L     H'542C6212
-          .DATA.L     H'6243343C
-          .DATA.L     H'422B2F42
-          .DATA.W     H'7F04
+_nlaGetBootFuncitonAddress:
+          MOV.L       LP_8c048104,R3
+          SHLL2       R4
+          MOV.L       @R3,R0
+          RTS
+          MOV.L       @(R0,R4),R0
+_nlaJumpMultiGame:
+          ADD         #-4,R15
+          MOV.L       LP_8c048104,R2
+          MOV         #76,R0
+          MOV.L       LP_8c048108,R1
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R4
+          ADD         R1,R4
+          MOV         R4,R3
+          MOV.L       R4,@R15
+          JMP         @R3
+          ADD         #4,R15
+_nlaLoadProgramMultiSlave:
+          ADD         #-4,R15
+          MOV.L       LP_8c048104,R1
+          MOV.L       LP_8c048108,R3
+          MOV.L       @R1,R2
+          MOV.L       @(48,R2),R4
+          ADD         R3,R4
+          MOV         R4,R2
+          MOV.L       R4,@R15
+          JMP         @R2
+          ADD         #4,R15
 _nlaGetSerialID:
           MOV         R4,R6
           MOV.L       LP_8c04810c,R7
@@ -1765,7 +1803,7 @@ LP_8c04810c:
           .DATA.L     H'0C01F200
 LP_8c048110:
           .DATA.L     H'0C01F220
-_FUN_8c048114:
+_nlaROMWaitInit:
           MOV.L       LP_8c0481f4,R1
           MOV.L       LP_8c0481f0,R3
           MOV.L       R3,@R1
@@ -1938,22 +1976,43 @@ _nlaGetROMDMAStatus:
           MOV.L       @R15,R0
           RTS
           ADD         #4,R15
-          .DATA.L     H'D61F6043
-          .DATA.L     H'89038800
-          .DATA.L     H'89048801
-          .DATA.L     H'0009A00F
-          .DATA.L     H'A002E300
-          .DATA.L     H'912E2632
-          .DATA.L     H'60532612
-          .DATA.L     H'89088800
-          .DATA.L     H'8B048801
-          .DATA.L     H'93276262
-          .DATA.L     H'A002223B
-          .DATA.L     H'000B2622
-          .DATA.L     H'D214E000
-          .DATA.L     H'22326362
-          .DATA.L     H'000BE001
-          .DATA.W     H'0009
+_nlaROMTypeSet:
+          MOV         R4,R0
+          MOV.L       LP_8c0482b0,R6
+          CMP/EQ      #0,R0
+          BT          LAB_8c048240
+          CMP/EQ      #1,R0
+          BT          LAB_8c048246
+          BRA         LAB_8c04825e
+          NOP
+LAB_8c048240:
+          MOV         #0,R3
+          BRA         LAB_8c04824a
+          MOV.L       R3,@R6
+LAB_8c048246:
+          MOV.W       LP_8c0482a6,R1
+          MOV.L       R1,@R6
+LAB_8c04824a:
+          MOV         R5,R0
+          CMP/EQ      #0,R0
+          BT          LAB_8c048262
+          CMP/EQ      #1,R0
+          BF          LAB_8c04825e
+          MOV.L       @R6,R2
+          MOV.W       LP_8c0482a8,R3
+          OR          R3,R2
+          BRA         LAB_8c048262
+          MOV.L       R2,@R6
+LAB_8c04825e:
+          RTS
+          MOV         #0,R0
+LAB_8c048262:
+          MOV.L       LP_8c0482b4,R2
+          MOV.L       @R6,R3
+          MOV.L       R3,@R2
+          MOV         #1,R0
+          RTS
+          NOP
 _nlaReadROM:
           MOV.L       LP_8c0482b8,R2
           EXTU.W      R4,R3
@@ -1989,8 +2048,11 @@ LP_8c0482a2:
           .DATA.W     H'0511
 LP_8c0482a4:
           .DATA.W     H'1006
+LP_8c0482a6:
           .DATA.W     H'2000
-          .DATA.L     H'00001000
+LP_8c0482a8:
+          .DATA.W     H'1000
+          .DATA.W     H'0000
 LP_8c0482ac:
           .DATA.L     H'A05F7418
 LP_8c0482b0:
@@ -2005,7 +2067,7 @@ LP_8c0482c0:
           .DATA.L     H'00008000
 LP_8c0482c4:
           .DATA.L     H'A05F7008
-_FUN_8c0482c8:
+_nlaReadROMDMA:
           MOV.L       R14,@-R15
           ADD         #-4,R15
           TST         R6,R6
@@ -2071,30 +2133,59 @@ LAB_8c04833c:
           ADD         #4,R15
           RTS
           MOV.L       @R15+,R14
-          .DATA.W     H'D216
-          .DATA.L     H'23386322
-          .DATA.L     H'D1208B04
-          .DATA.L     H'62129324
-          .DATA.L     H'89012238
-          .DATA.L     H'E000000B
-          .DATA.L     H'000BE001
-          .DATA.L     H'D31C0009
-          .DATA.L     H'2432000B
-          .DATA.L     H'2FC62FD6
-          .DATA.L     H'EB082FB6
-          .DATA.L     H'D71A2FA6
-          .DATA.L     H'DD189A13
-          .DATA.L     H'EC00A039
-          .DATA.L     H'60B36242
-          .DATA.L     H'22A96354
-          .DATA.L     H'2422323C
-          .DATA.L     H'32726242
-          .DATA.L     H'63428B28
-          .DATA.L     H'313C6133
-          .DATA.L     H'32DC6213
-          .DATA.L     H'2422A026
+_nlaCheckWaitROMDMA:
+          MOV.L       LP_8c04839c,R2
+          MOV.L       @R2,R3
+          TST         R3,R3
+          BF          LAB_8c048354
+          MOV.L       LP_8c0483cc,R1
+          MOV.W       LP_8c048398,R3
+          MOV.L       @R1,R2
+          TST         R3,R2
+          BT          LAB_8c048358
+LAB_8c048354:
+          RTS
+          MOV         #0,R0
+LAB_8c048358:
+          MOV         #1,R0
+          RTS
+          NOP
+_FUN_8c04835e:
+          MOV.L       LP_8c0483d0,R3
+          RTS
+          MOV.L       R3,@R4
+_FUN_8c048364:
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV         #8,R11
+          MOV.L       R10,@-R15
+          MOV.L       LP_8c0483d8,R7
+          MOV.W       LP_8c04839a,R10
+          MOV.L       LP_8c0483d4,R13
+          BRA         LAB_8c0483ea
+          MOV         #0,R12
+LAB_8c048378:
+          MOV.L       @R4,R2
+          MOV         R11,R0
+          MOV.B       @R5+,R3
+          AND         R10,R2
+          ADD         R3,R2
+          MOV.L       R2,@R4
+LAB_8c048384:
+          MOV.L       @R4,R2
+          CMP/HS      R7,R2
+          BF          LAB_8c0483dc
+          MOV.L       @R4,R3
+          MOV         R3,R1
+          ADD         R3,R1
+          MOV         R1,R2
+          ADD         R13,R2
+          BRA         LAB_8c0483e4
+          MOV.L       R2,@R4
 LP_8c048398:
           .DATA.W     H'4000
+LP_8c04839a:
           .DATA.W     H'FF00
 LP_8c04839c:
           .DATA.L     H'A05F7418
@@ -2122,51 +2213,107 @@ LP_8c0483c8:
           .DATA.L     H'A05F740C
 LP_8c0483cc:
           .DATA.L     H'A05F6900
+LP_8c0483d0:
           .DATA.L     H'DEBDEB00
+LP_8c0483d4:
           .DATA.L     H'10210000
+LP_8c0483d8:
           .DATA.L     H'80000000
-          .DATA.L     H'61336342
-          .DATA.L     H'2412313C
-          .DATA.L     H'8BCD4010
-          .DATA.L     H'3C627C01
-          .DATA.L     H'65B38BC4
-          .DATA.L     H'33726342
-          .DATA.L     H'63428B06
-          .DATA.L     H'323C6233
-          .DATA.L     H'31DC6123
-          .DATA.L     H'2412A003
-          .DATA.L     H'323C6233
-          .DATA.L     H'45102422
-          .DATA.L     H'6AF68BF0
-          .DATA.L     H'6CF66BF6
-          .DATA.L     H'6DF6000B
-          .DATA.L     H'2FD62FE6
-          .DATA.L     H'2FB62FC6
-          .DATA.L     H'4F222FA6
-          .DATA.L     H'6D637FF8
-          .DATA.L     H'6E436C73
-          .DATA.L     H'BF961F51
-          .DATA.L     H'5AF164F3
-          .DATA.L     H'3EA23AEC
-          .DATA.L     H'6BA3891A
-          .DATA.L     H'3BC23BE8
-          .DATA.L     H'65D3890A
-          .DATA.L     H'E70166B3
-          .DATA.L     H'64E3BF3E
-          .DATA.L     H'66B365D3
-          .DATA.L     H'64F3BF88
-          .DATA.L     H'3EBCA00A
-          .DATA.L     H'66C365D3
-          .DATA.L     H'BF33E701
-          .DATA.L     H'65D364E3
-          .DATA.L     H'BF7D66C3
-          .DATA.L     H'3ECC64F3
-          .DATA.L     H'8BE43EA2
-          .DATA.L     H'402960F2
-          .DATA.L     H'4F267F08
-          .DATA.L     H'6BF66AF6
-          .DATA.L     H'6DF66CF6
-          .DATA.L     H'6EF6000B
+LAB_8c0483dc:
+          MOV.L       @R4,R3
+          MOV         R3,R1
+          ADD         R3,R1
+          MOV.L       R1,@R4
+LAB_8c0483e4:
+          DT          R0
+          BF          LAB_8c048384
+          ADD         #1,R12
+LAB_8c0483ea:
+          CMP/HS      R6,R12
+          BF          LAB_8c048378
+          MOV         R11,R5
+LAB_8c0483f0:
+          MOV.L       @R4,R3
+          CMP/HS      R7,R3
+          BF          LAB_8c048404
+          MOV.L       @R4,R3
+          MOV         R3,R2
+          ADD         R3,R2
+          MOV         R2,R1
+          ADD         R13,R1
+          BRA         LAB_8c04840a
+          MOV.L       R1,@R4
+LAB_8c048404:
+          MOV         R3,R2
+          ADD         R3,R2
+          MOV.L       R2,@R4
+LAB_8c04840a:
+          DT          R5
+          BF          LAB_8c0483f0
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          RTS
+          MOV.L       @R15+,R13
+_nlaGetROMCRC:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV         R6,R13
+          MOV         R7,R12
+          MOV         R4,R14
+          MOV.L       R5,@(4,R15)
+          BSR         _FUN_8c04835e
+          MOV         R15,R4
+          MOV.L       @(4,R15),R10
+          ADD         R14,R10
+          CMP/HS      R10,R14
+          BT          LAB_8c048470
+LAB_8c04843a:
+          MOV         R10,R11
+          SUB         R14,R11
+          CMP/HS      R12,R11
+          BT          LAB_8c048458
+          MOV         R13,R5
+          MOV         R11,R6
+          MOV         #1,R7
+          BSR         _nlaReadROMDMA
+          MOV         R14,R4
+          MOV         R13,R5
+          MOV         R11,R6
+          BSR         _FUN_8c048364
+          MOV         R15,R4
+          BRA         LAB_8c04846c
+          ADD         R11,R14
+LAB_8c048458:
+          MOV         R13,R5
+          MOV         R12,R6
+          MOV         #1,R7
+          BSR         _nlaReadROMDMA
+          MOV         R14,R4
+          MOV         R13,R5
+          MOV         R12,R6
+          BSR         _FUN_8c048364
+          MOV         R15,R4
+          ADD         R12,R14
+LAB_8c04846c:
+          CMP/HS      R10,R14
+          BF          LAB_8c04843a
+LAB_8c048470:
+          MOV.L       @R15,R0
+          SHLR16      R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
 _FUN_8c048484:
           STS.L       PR,@-R15
           MOV.L       LP_8c0484c8,R2
@@ -2903,16 +3050,28 @@ LAB_8c0489d0:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-          .DATA.W     H'D70A
-          .DATA.L     H'22286272
-          .DATA.L     H'D70C8BFC
-          .DATA.L     H'6063A003
-          .DATA.L     H'27306304
-          .DATA.L     H'25587701
-          .DATA.L     H'75FF8FFA
-          .DATA.L     H'D304D105
-          .DATA.L     H'000B2152
-          .DATA.W     H'2340
+_FUN_8c0489e2:
+          MOV.L       LP_8c048a0c,R7
+LAB_8c0489e4:
+          MOV.L       @R7,R2
+          TST         R2,R2
+          BF          LAB_8c0489e4
+          MOV.L       LP_8c048a1c,R7
+          BRA         LAB_8c0489f6
+          MOV         R6,R0
+LAB_8c0489f0:
+          MOV.B       @R0+,R3
+          MOV.B       R3,@R7
+          ADD         #1,R7
+LAB_8c0489f6:
+          TST         R5,R5
+          BF/S        LAB_8c0489f0
+          ADD         #-1,R5
+          MOV.L       LP_8c048a14,R1
+          MOV.L       LP_8c048a10,R3
+          MOV.L       R5,@R1
+          RTS
+          MOV.B       R4,@R3
 LP_8c048a06:
           .DATA.W     H'FF0F
 LP_8c048a08:
@@ -3212,8 +3371,10 @@ LAB_8c048be4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-          .DATA.L     H'000BD310
-          .DATA.W     H'F038
+_nlaVersionInfo:
+          MOV.L       LP_8c048c70,R3
+          RTS
+          FMOV        @R3,FR0
 _FUN_8c048c32:
           MOV.L       @(4,R4),R3
           MOV         #2,R7
@@ -3250,7 +3411,8 @@ LP_8c048c68:
           .DATA.L     _mpdrv_setcmd
 LP_8c048c6c:
           .DATA.L     _kdGetStatus
-          .DATA.L     H'8C06D7C0
+LP_8c048c70:
+          .DATA.L     _nlamVersions
 _FUN_8c048c74:
           MOV.L       @(4,R4),R0
           MOV         #0,R6
@@ -3547,7 +3709,7 @@ LAB_8c048e8a:
           BSR         _nlaInitCreditData
           NOP
           MOV.L       LP_8c048f90,R3
-          BSR         _FUN_8c047fa2
+          BSR         _nlaCredirServiceModeChange
           MOV.L       @R3,R4
           MOV         #0,R0
 LAB_8c048eac:
@@ -4752,7 +4914,7 @@ _FUN_8c049706:
           .DATA.L     H'432B6422
           .DATA.L     H'00004F26
 LP_8c04979c:
-          .DATA.L     _FUN_8c047f20
+          .DATA.L     _nlaLoadBootService
 LP_8c0497a0:
           .DATA.L     _nlaTestMode
 LP_8c0497a4:
@@ -4766,7 +4928,7 @@ LP_8c0497b0:
 LP_8c0497b4:
           .DATA.L     _var_8c252904
 LP_8c0497b8:
-          .DATA.L     _FUN_8c048114
+          .DATA.L     _nlaROMWaitInit
 LP_8c0497bc:
           .DATA.L     _var_8c252688
 LP_8c0497c0:
@@ -4802,7 +4964,7 @@ LP_8c0497f8:
 LP_8c0497fc:
           .DATA.L     _nlaInitCreditData
 LP_8c049800:
-          .DATA.L     _FUN_8c047fa2
+          .DATA.L     _nlaCredirServiceModeChange
 LP_8c049804:
           .DATA.L     _FUN_8c047fd2
 LP_8c049808:
@@ -5202,7 +5364,7 @@ LP_8c049b40:
 LP_8c049b44:
           .DATA.L     _var_8c252920
 LP_8c049b48:
-          .DATA.L     _FUN_8c047fe0
+          .DATA.L     _nlaCreditProcess
 LP_8c049b4c:
           .DATA.L     H'A0710000
 LP_8c049b50:
@@ -5236,7 +5398,7 @@ _const_8c057fcc:
           .DATA.L     H'353A3934
           .DATA.L     H'00000A39
           .SECTION    D, DATA, ALIGN=4
-LD_8c06d784:
+_nlamVersionInfo:
           .DATA.L     H'6D616C6E
           .DATA.L     H'7265562F
           .DATA.L     H'6E6F6973
@@ -5252,6 +5414,7 @@ LD_8c06d784:
           .DATA.L     H'46205952
           .DATA.L     H'4120524F
           .DATA.L     H'0000204D
+_nlamVersions:
           .DATA.L     H'3F9DCDB3
           .DATA.L     H'20756854
           .DATA.L     H'206C754A

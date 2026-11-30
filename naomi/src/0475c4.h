@@ -42,8 +42,31 @@ void nlaJAMMAAutoCommandHeadRequest(int port, int node, int len, void *data);
 int nlaGetTestModeCount(void);
 void nlaJumpTestMode(void);
 void nlaGetSerialID(char *mainId, char *romId);
-void nlaReadROM(int offset, void *dst, int size);
+void nlaReadROM(Uint32 src, Uint16 *dst, Uint32 size);
+/* Loads the MIE's firmware over Maple. */
 void FUN_8c0487f8(void);
+
+/* the boot ROM's services, through the table nlaLoadBootService sets */
+void nlaLoadBootService(void);
+void nlaLoadBootServiceDebug(Uint32 *src);
+void nlaInitCreditData(void);
+int nlaCredirServiceModeChange(void);
+int nlaCreditProcess(int a, int b, int c, int d, int e, int f);
+void nlaSetTestModeCount(int count);
+void nlaJumpGameMode(void);
+void nlaJumpGameTestMode(void);
+Uint32 nlaGetBootFuncitonAddress(int i);
+void nlaJumpMultiGame(void);
+void nlaLoadProgramMultiSlave(void);
+
+/* the cartridge ROM */
+void nlaROMWaitInit(int speed);
+int nlaROMTypeSet(int type, int bank);
+void nlaReadROMDMA(Uint32 src, void *dst, Uint32 size, int flag);
+int nlaCheckWaitROMDMA(void);
+Uint32 nlaGetROMCRC(Uint32 src, Uint32 size, char *buf, Uint32 bufSize);
+
+float nlaVersionInfo(void);
 /* The system's settings; field_0x04 is a sound mode (cabinet's volumes). */
 typedef struct {
     int field_0x00;

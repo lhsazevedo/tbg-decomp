@@ -274,7 +274,7 @@ Built from `naomi/src`:
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
-- `0475c4` (library, libam's `nlam`; in C up to 8C047F20): one object,
+- `0475c4` (library, libam's `nlam`; in C up to 8C048C32): one object,
   `nlam.c` with the files its version table lists (`backup.c`, `eeprom.c`,
   `userbkup.c`, `usereep.c`, ...). So far: a CRC-16 (`FUN_8c0475c4`, 0x1021
   kept in the top half, seed 0xdebdeb00); the system backup, two copies in the
@@ -284,7 +284,13 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   a word, up to 0x3ef4 bytes) after two headers at 0xa02001f8; the EEPROM's
   two 18-byte system records and the user EEPROM (two copies of up to 42 bytes
   in the image's 0x2c..0x80), each checked the same way. The backup RAM
-  functions are untested: sh4objtest cannot map 0xa0200000.
+  functions are untested: sh4objtest cannot map 0xa0200000. Then the boot
+  ROM's services (`nlaLoadBootService` copies them to 0xac018000 and points
+  `var_8c2528fc` at their table; the `nla*` thunks jump through it), the
+  cartridge ROM (wait states, `nlaReadROM`/`nlaReadROMDMA`, a CRC over it),
+  the MIE's firmware (`FUN_8c0487f8` sets up Maple DMA and `FUN_8c048492`
+  sends `init_8c06db48`, Z80 code), the EEPROM over the Maple driver
+  (`FUN_8c048a20` reads, `FUN_8c048b1c` writes) and `nlaVersionInfo`.
 - `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
   Every function is in C: the rankings screen
   (`showRanking` installs `rankingTask`, whose four modes fade in, slide the

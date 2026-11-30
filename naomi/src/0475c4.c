@@ -4,6 +4,7 @@
 #include <shinobi.h>
 #include "includes.h"
 #include "0475c4.h"
+#include "0a75f4.h"
 
 /* ====================
  * Type Declarations
@@ -80,8 +81,8 @@ STATIC UserEepromHeader var_8c2528ec;
 STATIC Uint8 *var_8c2528f0;
 STATIC Uint32 var_8c2528f4;
 STATIC Uint32 var_8c2528f8;
-STATIC int var_8c2528fc;
-STATIC int var_8c252900;
+STATIC Uint32 *var_8c2528fc;
+STATIC Uint32 var_8c252900;
 STATIC int var_8c252904;
 STATIC int var_8c252908;
 STATIC Uint8 var_8c25290c[20];
@@ -94,17 +95,19 @@ STATIC Uint8 var_8c252a58[64];
 STATIC Uint8 var_8c252a98[160];
 STATIC Uint8 var_8c252b38[1024];
 STATIC Uint8 var_8c252f38[1024];
-STATIC int var_8c253338;
-STATIC int var_8c25333c;
-STATIC int var_8c253340;
-STATIC int var_8c253344;
-STATIC int var_8c253348;
+/* The Maple DMA: the reply buffer (physical, and uncached), the frame
+   (physical, uncached start, uncached write pointer). */
+STATIC Uint32 var_8c253338;
+STATIC Uint32 *var_8c25333c;
+STATIC Uint32 var_8c253340;
+STATIC Uint32 *var_8c253344;
+STATIC Uint32 *var_8c253348;
 STATIC int var_8c25334c;
-STATIC int var_8c253350;
-STATIC Uint8 var_8c253354[252];
+STATIC Uint32 var_8c253350;
+STATIC Uint32 var_8c253354[63];
 STATIC int var_8c253450;
 STATIC int var_8c253454;
-STATIC Uint8 var_8c253458;
+STATIC char var_8c253458;
 STATIC Uint8 var_8c253459[259];
 STATIC int var_8c25355c;
 Uint8 nlaOldJAMMAIOID[128];
@@ -1469,9 +1472,606 @@ STATIC int FUN_8c047dde(Uint32 size, Uint8 *data) {
     return ret;
 }
 
-/* Not decompiled yet: the tests mock them. */
+#pragma inline(copyBoot)
+static void copyBoot(Uint32 *dst, Uint32 *src, int n) {
+    while (n--) {
+        *dst++ = *src++;
+    }
+}
+
+void nlaLoadBootService(void) {
+    Uint32 *p;
+    Uint32 v;
+    int i;
+
+    var_8c2528fc = (Uint32 *) 0xac018000;
+    p = (Uint32 *) 0xa0060000;
+    for (i = 0; i < 8; i++) {
+        v = *p++;
+        if ((v & 0x0fff0000) != 0x0c010000) {
+            return;
+        }
+    }
+    copyBoot((Uint32 *) 0xac018000, (Uint32 *) 0xa0060000, 0x1c00);
+}
+
+void nlaLoadBootServiceDebug(Uint32 *src) {
+    var_8c2528fc = (Uint32 *) 0xac018000;
+    copyBoot((Uint32 *) 0xac018000, src, 0x1c00);
+}
+
+STATIC int FUN_8c047f74(void) {
+    int (*func)(void) = (int (*)(void)) var_8c2528fc[4];
+
+    return func();
+}
+
+STATIC int FUN_8c047f84(void) {
+    int (*func)(void) = (int (*)(void)) var_8c2528fc[5];
+
+    return func();
+}
+
+void nlaInitCreditData(void) {
+    void (*func)(void) = (void (*)(void)) var_8c2528fc[6];
+
+    func();
+}
+
+int nlaCredirServiceModeChange(void) {
+    int (*func)(void) = (int (*)(void)) var_8c2528fc[13];
+
+    if (func == NULL) {
+        return 0;
+    }
+    return func();
+}
+
+STATIC int FUN_8c047fc2(void) {
+    int (*func)(void) = (int (*)(void)) var_8c2528fc[7];
+
+    return func();
+}
+
+STATIC void FUN_8c047fd2(void) {
+    void (*func)(void) = (void (*)(void)) var_8c2528fc[8];
+
+    func();
+}
+
+int nlaCreditProcess(int a, int b, int c, int d, int e, int f) {
+    int (*func)(int, int, int, int, int, int) = (int (*)(int, int, int, int, int, int)) var_8c2528fc[9];
+
+    return func(a, b, c, d, e, f);
+}
+
+STATIC void FUN_8c048000(void) {
+    void (*func)(void) = (void (*)(void)) var_8c2528fc[10];
+
+    func();
+}
+
+STATIC void FUN_8c04800e(void) {
+    void (*func)(void) = (void (*)(void)) var_8c2528fc[11];
+
+    func();
+}
+
+int nlaGetTestModeCount(void) {
+    Uint32 addr = var_8c2528fc[2] + 0xa0000000;
+    int (*func)(void) = (int (*)(void)) addr;
+
+    /* no return: the count is what the boot ROM leaves in r0 */
+    func();
+}
+
+void nlaSetTestModeCount(int count) {
+    Uint32 addr = var_8c2528fc[3] + 0xa0000000;
+    void (*func)(int) = (void (*)(int)) addr;
+
+    func(count);
+}
+
+void nlaJumpGameMode(void) {
+    Uint32 addr = var_8c2528fc[16] + 0xa0000000;
+    void (*func)(void) = (void (*)(void)) addr;
+
+    func();
+}
+
+void nlaJumpTestMode(void) {
+    Uint32 addr = var_8c2528fc[17] + 0xa0000000;
+    void (*func)(void) = (void (*)(void)) addr;
+
+    func();
+}
+
+void nlaJumpGameTestMode(void) {
+    Uint32 addr = var_8c2528fc[18] + 0xa0000000;
+    void (*func)(void) = (void (*)(void)) addr;
+
+    func();
+}
+
+Uint32 nlaGetBootFuncitonAddress(int i) {
+    i <<= 2;
+    return *(Uint32 *) ((Uint32) var_8c2528fc + i);
+}
+
+void nlaJumpMultiGame(void) {
+    Uint32 addr = var_8c2528fc[19] + 0xa0000000;
+    void (*func)(void) = (void (*)(void)) addr;
+
+    func();
+}
+
+void nlaLoadProgramMultiSlave(void) {
+    Uint32 addr = var_8c2528fc[12] + 0xa0000000;
+    void (*func)(void) = (void (*)(void)) addr;
+
+    func();
+}
+
+void nlaGetSerialID(char *mainId, char *romId) {
+    char *src;
+    char *dst;
+    int i;
+
+    src = (char *) 0x0c01f200;
+    dst = mainId;
+    for (i = 0; i < 16; i++) {
+        *dst++ = *src++;
+    }
+    *dst = 0;
+    src = (char *) 0x0c01f220;
+    dst = romId;
+    for (i = 0; i < 16; i++) {
+        *dst++ = *src++;
+    }
+    *dst = 0;
+}
+
+void nlaROMWaitInit(int speed) {
+    *(volatile Uint32 *) 0xa05f74b8 = 0x8843007f;
+    *(volatile Uint32 *) 0xa05f7480 = 0x600;
+    *(volatile Uint32 *) 0xa05f7484 = 0x600;
+    *(volatile Uint32 *) 0xa05f7488 = 0x200;
+    *(volatile Uint32 *) 0xa05f748c = 0x200;
+    switch (speed) {
+    case 80:
+    case 90:
+        *(Uint32 *) 0xa05f7490 = 0x211;
+        *(Uint32 *) 0xa05f7494 = 0x211;
+        *(Uint32 *) 0xa05f74a4 = 0x1003;
+        *(Uint32 *) 0xa05f74a0 = 0x1003;
+        break;
+    case 100:
+    case 110:
+        *(Uint32 *) 0xa05f7490 = 0x311;
+        *(Uint32 *) 0xa05f7494 = 0x311;
+        *(Uint32 *) 0xa05f74a4 = 0x1004;
+        *(Uint32 *) 0xa05f74a0 = 0x1004;
+        break;
+    case 120:
+    case 130:
+        *(Uint32 *) 0xa05f7490 = 0x411;
+        *(Uint32 *) 0xa05f7494 = 0x411;
+        *(Uint32 *) 0xa05f74a4 = 0x1005;
+        *(Uint32 *) 0xa05f74a0 = 0x1005;
+        break;
+    case 160:
+    case 170:
+        *(Uint32 *) 0xa05f7490 = 0x611;
+        *(Uint32 *) 0xa05f7494 = 0x611;
+        *(Uint32 *) 0xa05f74a4 = 0x1007;
+        *(Uint32 *) 0xa05f74a0 = 0x1007;
+        break;
+    case 180:
+    case 190:
+        *(Uint32 *) 0xa05f7490 = 0x711;
+        *(Uint32 *) 0xa05f7494 = 0x711;
+        *(Uint32 *) 0xa05f74a4 = 0x1008;
+        *(Uint32 *) 0xa05f74a0 = 0x1008;
+        break;
+    case 200:
+    case 210:
+        *(Uint32 *) 0xa05f7490 = 0x811;
+        *(Uint32 *) 0xa05f7494 = 0x811;
+        *(Uint32 *) 0xa05f74a4 = 0x1009;
+        *(Uint32 *) 0xa05f74a0 = 0x1009;
+        break;
+    case 140:
+    case 150:
+    default:
+        *(Uint32 *) 0xa05f7490 = 0x511;
+        *(Uint32 *) 0xa05f7494 = 0x511;
+        *(Uint32 *) 0xa05f74a4 = 0x1006;
+        *(Uint32 *) 0xa05f74a0 = 0x1006;
+        break;
+    }
+}
+
+int nlaGetROMDMAStatus(void) {
+    volatile int status = *(Uint32 *) 0xa05f7418;
+
+    return status;
+}
+
+int nlaROMTypeSet(int type, int bank) {
+    switch (type) {
+    case 0:
+        var_8c252900 = 0;
+        break;
+    case 1:
+        var_8c252900 = 0x2000;
+        break;
+    default:
+        return 0;
+    }
+    switch (bank) {
+    case 0:
+        break;
+    case 1:
+        var_8c252900 |= 0x1000;
+        break;
+    default:
+        return 0;
+    }
+    *(volatile Uint32 *) 0xa05f7000 = var_8c252900;
+    return 1;
+}
+
+void nlaReadROM(Uint32 src, Uint16 *dst, Uint32 size) {
+    *(volatile Uint32 *) 0xa05f7004 = src & 0xffff;
+    *(volatile Uint32 *) 0xa05f7000 = ((src & 0xffff0000) >> 16) | var_8c252900 | 0x8000;
+    size >>= 1;
+    while (size--) {
+        *dst++ = *(volatile Uint32 *) 0xa05f7008;
+    }
+}
+
+void nlaReadROMDMA(Uint32 src, void *dst, Uint32 size, int flag) {
+    volatile Uint32 status;
+
+    src &= ~0x1f;
+    if (size != 0) {
+        while (*(volatile Uint32 *) 0xa05f7418 != 0) {
+        }
+        *(volatile Uint32 *) 0xa05f7004 = 0;
+        *(volatile Uint32 *) 0xa05f7000 = var_8c252900;
+        *(volatile Uint32 *) 0xa05f7014 = size >> 5;
+        *(volatile Uint32 *) 0xa05f7010 = src & 0xffff;
+        *(volatile Uint32 *) 0xa05f700c = ((src & 0xffff0000) >> 16) | var_8c252900 | 0xa000;
+        *(void *volatile *) 0xa05f7404 = dst;
+        *(volatile Uint32 *) 0xa05f7408 = size;
+        *(volatile Uint32 *) 0xa05f740c = 1;
+        *(volatile Uint32 *) 0xa05f7414 = 1;
+        *(volatile Uint32 *) 0xa05f7418 = 1;
+        if (flag == 0) {
+            while ((status = *(volatile Uint32 *) 0xa05f7418) != 0) {
+            }
+            while ((*(volatile Uint32 *) 0xa05f6900 & 0x4000) == 0) {
+            }
+            *(volatile Uint32 *) 0xa05f6900 = 0x4000;
+        }
+    }
+}
+
+int nlaCheckWaitROMDMA(void) {
+    if (*(volatile Uint32 *) 0xa05f7418 != 0) {
+        return 0;
+    }
+    if ((*(volatile Uint32 *) 0xa05f6900 & 0x4000) != 0) {
+        return 0;
+    }
+    return 1;
+}
+
+STATIC void FUN_8c04835e(Uint32 *crc) {
+    *crc = 0xdebdeb00;
+}
+
+STATIC void FUN_8c048364(Uint32 *crc, char *data, Uint32 size) {
+    Uint32 poly = 0x10210000;
+    Uint32 i;
+    int j;
+
+    for (i = 0; i < size; i++) {
+        *crc = (*crc & 0xffffff00) + *data++;
+        for (j = 0; j < 8; j++) {
+            if (*crc >= 0x80000000) {
+                *crc += *crc;
+                *crc += poly;
+            } else {
+                *crc += *crc;
+            }
+        }
+    }
+    for (j = 0; j < 8; j++) {
+        if (*crc >= 0x80000000) {
+            *crc += *crc;
+                *crc += poly;
+        } else {
+            *crc += *crc;
+        }
+    }
+}
+
+Uint32 nlaGetROMCRC(Uint32 src, Uint32 size, char *buf, Uint32 bufSize) {
+    Uint32 crc;
+    Uint32 end;
+    Uint32 n;
+
+    FUN_8c04835e(&crc);
+    end = src + size;
+    while (src < end) {
+        n = end - src;
+        if (n < bufSize) {
+            nlaReadROMDMA(src, buf, n, 1);
+            FUN_8c048364(&crc, buf, n);
+            src += n;
+        } else {
+            nlaReadROMDMA(src, buf, bufSize, 1);
+            FUN_8c048364(&crc, buf, bufSize);
+            src += bufSize;
+        }
+    }
+    return crc >> 16;
+}
+
+STATIC void FUN_8c048484(void) {
+    njWaitVSync();
+    njWaitVSync();
+}
+
+/* Maple DMA frames: start one (reply word cleared), add words, then send
+   it and wait. */
+#define MAPLE_WAIT() \
+    while (*(volatile Uint32 *) 0xa05f6c18 != 0) { \
+    }
+#define MAPLE_BEGIN(hdr, cmd) \
+    MAPLE_WAIT(); \
+    *var_8c25333c = 0xffffffff; \
+    var_8c253348 = var_8c253344; \
+    *var_8c253348++ = (hdr); \
+    *var_8c253348++ = var_8c253338; \
+    *var_8c253348++ = (cmd)
+#define MAPLE_PUT(x) *var_8c253348++ = (x)
+#define MAPLE_SEND() \
+    *var_8c253344 |= (var_8c253348 - var_8c253344) - 3; \
+    var_8c253344[2] |= (var_8c253344[0] & 0xff) << 24; \
+    MAPLE_WAIT(); \
+    *(volatile Uint32 *) 0xa05f6c04 = var_8c253340; \
+    *(volatile Uint32 *) 0xa05f6c14 = 1; \
+    *(volatile Uint32 *) 0xa05f6c18 = 1; \
+    MAPLE_WAIT(); \
+    *(volatile Uint32 *) 0xa05f6c14 = 0
+
+/* Sends init_8c06db48 (Z80 code) to address 0x8010 of the Maple device, 24
+   bytes a frame; 3: no reply, 4: a bad checksum, -1: sent. */
+STATIC int FUN_8c048492(void) {
+    Uint32 *data;
+    char *bytes;
+    int remaining;
+    int addr;
+    int sum;
+    int i;
+    int done;
+    volatile int delay;
+
+    remaining = init_8c06fb38 - init_8c06db48;
+    addr = 0x8010;
+    bytes = (char *) init_8c06db48;
+    data = (Uint32 *) init_8c06db48;
+    while (remaining > 0) {
+        delay = 10000;
+        while (delay--) {
+        }
+        MAPLE_BEGIN(0x80000000, 0x2080);
+        MAPLE_PUT(((addr >> 8) & 0xff) * 0x10000 + addr * 0x1000000);
+        MAPLE_PUT(*data++);
+        MAPLE_PUT(*data++);
+        MAPLE_PUT(*data++);
+        MAPLE_PUT(*data++);
+        MAPLE_PUT(*data++);
+        MAPLE_PUT(*data++);
+        MAPLE_SEND();
+        sum = 0;
+        for (i = 24; i != 0; i--) {
+            sum += *bytes++;
+        }
+        sum += (addr & 0xff) + ((addr & 0xff00) >> 8);
+        addr += 24;
+        if (*var_8c25333c == 0xffffffff) {
+            return 3;
+        }
+        if ((var_8c25333c[1] & 0xff) != (sum & 0xff)) {
+            return 4;
+        }
+        remaining -= 24;
+    }
+    MAPLE_BEGIN(0x80000000, 0x2080);
+    MAPLE_PUT(0xffffffff);
+    MAPLE_SEND();
+    done = 0;
+    while (!done) {
+        delay = 10000;
+        while (delay--) {
+        }
+        MAPLE_BEGIN(0x80000000, 0x2001);
+        MAPLE_SEND();
+        if (*var_8c25333c != 0xffffffff) {
+            done = 1;
+        }
+    }
+    var_8c253350 = *var_8c25333c;
+    MAPLE_BEGIN(0x80000000, 0x2086);
+    MAPLE_SEND();
+    var_8c253354[0] = *var_8c25333c;
+    return -1;
+}
+
+void FUN_8c0487f8(void) {
+    int imask;
+    volatile int delay;
+
+    var_8c25334c = 0;
+    imask = get_imask();
+    set_imask(14);
+    var_8c253338 = ((Uint32) var_8c252b38 & 0x0fffffe0) + 0x20;
+    var_8c253340 = ((Uint32) var_8c252f38 & 0x0fffffe0) + 0x20;
+    var_8c25333c = (Uint32 *) (var_8c253338 | 0xa0000000);
+    var_8c253344 = (Uint32 *) (var_8c253340 | 0xa0000000);
+    var_8c253348 = var_8c253344;
+    if (*(volatile Uint32 *) 0xffa00040 != 0x8201) {
+        *(volatile Uint32 *) 0xffa00040 = 0x8201;
+    }
+    *(volatile Uint32 *) 0xffa00020 = 0;
+    *(volatile Uint32 *) 0xffa0002c = 0x12c0;
+    *(volatile Uint32 *) 0xa05f6c14 = 0;
+    *(volatile Uint32 *) 0xa05f6c8c = 0x6155407f;
+    *(volatile Uint32 *) 0xa05f6c80 = 0x3a980000;
+    *(volatile Uint32 *) 0xa05f6c10 = 0;
+    *(volatile Uint32 *) 0xa05f6c04 = var_8c253340;
+    *(volatile Uint32 *) 0xa05f6c18 = 0;
+    MAPLE_WAIT();
+    MAPLE_BEGIN(0x80000300, 0x2001);
+    MAPLE_SEND();
+    delay = 1000000;
+    while (delay--) {
+    }
+    var_8c25334c = FUN_8c048492();
+    set_imask(imask);
+}
+
+STATIC void FUN_8c048996(void) {
+    int id;
+
+    var_8c253450 = 1;
+    if (var_8c253458 != 0) {
+        do {
+            id = mpdrv_setcmd(0, var_8c253458, 0, 0, &var_8c253459[0], var_8c253454);
+        } while (id == -1);
+        var_8c253458 = 0;
+    }
+    var_8c253450 = 0;
+}
+
+STATIC void FUN_8c0489e2(Uint8 cmd, int size, Uint8 *data) {
+    Uint8 *dst;
+
+    while (*(volatile int *) &var_8c253450 != 0) {
+    }
+    dst = var_8c253459;
+    while (size--) {
+        *dst++ = *data++;
+    }
+    var_8c253454 = size;
+    var_8c253458 = cmd;
+}
+
 STATIC void FUN_8c048a20(void) {
+    Uint8 frame[64];
+    Uint8 *p;
+    Uint8 *src;
+    Uint8 *dst;
+    KdDevice *device;
+    int id;
+    int n;
+
+    njWaitVSync();
+    p = &frame[0];
+    *p++ = 1;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    do {
+        njWaitVSync();
+        id = mpdrv_setcmd(0, 0x86, 0, 0, frame, 1);
+    } while (id == -1);
+    do {
+        njWaitVSync();
+    } while (kdGetStatus(0, id) != 1);
+    p = &frame[0];
+    *p++ = 3;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    do {
+        njWaitVSync();
+        id = mpdrv_setcmd(0, 0x86, 0, 0, frame, 1);
+    } while (id == -1);
+    do {
+        njWaitVSync();
+    } while (kdGetStatus(0, id) != 1);
+    device = kdGetDevice(0);
+    src = device->data_0x08 + 4;
+    dst = var_8c2526e4;
+    for (n = 0x80; n != 0; n--) {
+        *dst++ = *src++;
+    }
+    src = var_8c2526e4;
+    dst = (Uint8 *) &var_8c2526c0;
+    n = 18;
+    while (n--) {
+        *dst++ = *src++;
+    }
+    src = var_8c2526e4 + 18;
+    dst = (Uint8 *) &var_8c2526d2;
+    n = 18;
+    while (n--) {
+        *dst++ = *src++;
+    }
+    FUN_8c048484();
 }
 
 STATIC void FUN_8c048b1c(void) {
+    Uint8 *src;
+    Uint8 *dst;
+    Uint8 frame[64];
+    int id;
+    int i;
+    int n;
+
+    src = (Uint8 *) &var_8c2526c0;
+    dst = var_8c2526e4;
+    n = 18;
+    while (n--) {
+        *dst++ = *src++;
+    }
+    src = (Uint8 *) &var_8c2526d2;
+    dst = var_8c2526e4 + 18;
+    n = 18;
+    while (n--) {
+        *dst++ = *src++;
+    }
+    src = var_8c2526e4;
+    for (i = 0; i < 8; i++) {
+        dst = frame;
+        *dst++ = 0x0b;
+        *dst++ = i << 4;
+        *dst++ = 0x10;
+        *dst++ = 0;
+        for (n = 16; n != 0; n--) {
+            *dst++ = *src++;
+        }
+        do {
+            njWaitVSync();
+            id = mpdrv_setcmd(0, 0x86, 0, 0, frame, (dst - frame) / 4 + 1);
+        } while (id == -1);
+        do {
+            njWaitVSync();
+        } while (kdGetStatus(0, id) != 1);
+        njWaitVSync();
+        njWaitVSync();
+        njWaitVSync();
+        njWaitVSync();
+        njWaitVSync();
+        njWaitVSync();
+        njWaitVSync();
+    }
+}
+
+float nlaVersionInfo(void) {
+    return nlamVersions[0].version;
 }

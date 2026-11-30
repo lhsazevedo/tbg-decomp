@@ -752,6 +752,44 @@ Each one says what was done and how to undo it.
     `FUN_8c047926`, `FUN_8c0479e2`, `FUN_8c0479f8`) are untested (0xa0200000,
     see the sh4objtest entry under Open). Undo: drop the `.c`, the tests and
     the group; move `init_8c06fbac` back; unfold the two aliases.
+84. **`0475c4` up to 8C048C32 in C** (37 functions, 31 match). Six raw
+    blocks decoded to eleven functions (`decode.py`, labels added); the ROM
+    calls none of them from outside the blocks (`FUN_8c0489e2` not at all),
+    but the exported ones are `libam.lib` `nlam.obj`'s exports at the same
+    place in the same order, so they take its names:
+    `nlaLoadBootServiceDebug` (after `nlaLoadBootService`),
+    `nlaGetBootFuncitonAddress` (sic), `nlaJumpMultiGame`,
+    `nlaLoadProgramMultiSlave` (after `nlaJumpGameTestMode`), `nlaROMTypeSet`
+    (before `nlaReadROM`), `nlaCheckWaitROMDMA` and `nlaGetROMCRC` (the CRC's
+    two statics between them, as in the library), `nlaVersionInfo`
+    (8C048C2C: returns `nlamVersions[0].version`, so Taken 83's "nothing in
+    the ROM reads it" is wrong; `.src` labels `_nlamVersionInfo`/
+    `_nlamVersions` in D, its pool entry is now `_nlamVersions`). Renamed by
+    the same evidence: `FUN_8c047f20` `nlaLoadBootService`, `FUN_8c047fa2`
+    `nlaCredirServiceModeChange` (sic), `FUN_8c047fe0` `nlaCreditProcess`,
+    `FUN_8c048114` `nlaROMWaitInit`, `FUN_8c0482c8` `nlaReadROMDMA`
+    (`nlaGetROMCRC` calls it as the library's does). The library's statics
+    at the same boot-table slots (0x10, 0x14, 0x1c, 0x20, 0x28, 0x2c) keep
+    `FUN_`. Types: `var_8c2528fc` is `Uint32 *` (the boot table),
+    `var_8c252900` `Uint32` (the ROM type bits), the Maple DMA pointers
+    `Uint32 *`, `var_8c253354` `Uint32[63]` (one word used, the 252 bytes
+    kept), `var_8c253458` `char` (sign-extended). New `naomi/src/0a75f4.h`
+    declares the Maple driver's `kdGetDevice`, `kdGetStatus` and
+    `mpdrv_setcmd` (six arguments, two on the stack). Shapes that matched:
+    the `+ 0xa0000000` thunks keep the address in a `Uint32` local and the
+    function pointer in another; `nlaGetTestModeCount` has no `return` (the
+    boot ROM's r0 is the count); the plain thunks returning a value
+    `return func()`; the hardware registers through `volatile` pointers;
+    a `#pragma inline` copy helper (`copyBoot`) for the boot service copy;
+    the frame's pointer writes `*p++` from `&frame[0]`; `i <<= 2` in
+    `nlaGetBootFuncitonAddress`; `&var_8c253459[0]`; the Maple frame code
+    as macros (`MAPLE_BEGIN`/`MAPLE_PUT`/`MAPLE_SEND`, `& 0xff` before the
+    `<< 24`). Tests: 27 files; untested (hardware: 0xac018000, 0xa0060000,
+    0x0c01f200, 0xa05f7xxx, 0xa05f6cxx, 0xffa000xx): `nlaLoadBootService`,
+    `nlaLoadBootServiceDebug`, `nlaGetSerialID`, `nlaROMWaitInit`,
+    `nlaGetROMDMAStatus`, `nlaReadROM`, `nlaReadROMDMA`,
+    `nlaCheckWaitROMDMA`, `FUN_8c048492`, `FUN_8c0487f8`; `nlaROMTypeSet`
+    only its refusals. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -809,7 +847,7 @@ Each one says what was done and how to undo it.
 
 ## Open (yours)
 
-- **`0475c4`: six functions do not match** (31 do); the unit is still built
+- **`0475c4`: twelve functions do not match** (62 do); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   - `FUN_8c04761a` (14), `FUN_8c047678` (18), `FUN_8c047716` (34),
@@ -830,6 +868,27 @@ Each one says what was done and how to undo it.
   - `FUN_8c0478ec` (22): NAOMI reads `var_8c2526b4` twice for the second
     copy (destination and count); ours CSEs it. All 36 orders of the six
     assignments: no match (best 15).
+  - Batch 2 (Taken 84), six more:
+    - `nlaLoadBootService` (16): register picks in the check loop (NAOMI: the
+      word in r4, the count r5, 0x0c010000 r0). Tried: `p[i]`, the word in
+      a local (best, kept), declaration orders (all six), an inline
+      `isBoot` helper, the copy written out (36).
+    - `FUN_8c048492` (439): ours calls `__divls` for the frame length's
+      pointer difference (NAOMI shifts), so it saves PR and the frame is
+      allocated differently; NAOMI also keeps the address's low byte in a
+      stack slot for the checksum. Not pursued further.
+    - `FUN_8c048a20` (20): NAOMI spills the frame pointer to a stack slot
+      once more and swaps the last copy's two registers. Tried: a second
+      pointer to the frame (83), statement orders of the last copy.
+    - `FUN_8c048b1c` (88): NAOMI keeps the EEPROM source pointer in a stack
+      slot (read and written back each byte) and computes `i << 4` each
+      block; ours keeps it in a register and strength-reduces. Tried: the
+      copies' assignment orders, a `0..16` loop, `i += 16`.
+    - `FUN_8c0489e2` (10): NAOMI's wait loop uses r7/r2 and copies `data`
+      to r0; ours r0/r3. Tried: a source local, `&var_8c253459[0]`, a
+      `volatile` global, loop forms.
+    - `nlaVersionInfo` (4): r2 vs r3 for the address; the pick follows the
+      functions before it.
 - **`cart`: two functions do not match** (`nlaPFSBAccessBank` does), so the
   unit is still built from `naomi/asm/0474b0_cart.src`. Both differ only in
   registers: `nlaPFSBDecodeRequest` in three scratch picks (`&nlaPFSBBank` and
@@ -1063,3 +1122,4 @@ Each one says what was done and how to undo it.
 - naomi/asm: `04b1ac` split into `04b1ac`, `04b1e4` (nlajfunc, with the reply-handler table) and `04b554` (nlajmold) (Taken 81).
 - naomi: the SDK library units marked `@library` and renamed to the SDK's `nla*` names (Taken 82).
 - naomi/src: `0475c4` (libam `nlam`, one object) started in C up to 8C047F20: the CRC, system and user backup, EEPROM records and user EEPROM (Taken 83; six misses under Open).
+- naomi/src: `0475c4` up to 8C048C32: the boot ROM services, the cartridge ROM, the MIE firmware upload, the Maple EEPROM and `nlaVersionInfo` (Taken 84; six misses under Open).
