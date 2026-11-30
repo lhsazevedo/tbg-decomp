@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 78 game objects: 71 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 7 NAOMI-only (1 built from `naomi/src`) |
+| Units | 78 game objects: 71 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags), 7 NAOMI-only (3 built from `naomi/src`) |
 
 ## Building
 
@@ -188,8 +188,8 @@ estimates.
 | - | `235ca0_nj_buffers` | src (C) | same |
 | 8C0474B0-8C0475C4 | `0474b0_cart` | naomi/asm (B), C in progress | - |
 | 8C0475C4-8C049B60 | `0475c4` | naomi/asm (C D B) | - |
-| 8C049B60-8C049D8C | `049b60_coin` | naomi/asm (B), C in progress | - |
-| 8C049D8C-8C04AB7C | `049d8c_jvs` | naomi/asm (D B), C in progress | - |
+| 8C049B60-8C049D8C | `049b60_coin` | naomi/src (C) | - |
+| 8C049D8C-8C04AB7C | `049d8c_jvs` | naomi/src (C) | - |
 
 Cuts the code settled, against the draft map: the bootstrap named the three
 units after `input` one off. `023be8_cabinet` is NAOMI's own (the arcade I/O:
@@ -236,6 +236,35 @@ Built from `naomi/src`:
   own size and with one of its UV sets: `QuadSpriteDraw` at a point (`route`'s
   loading screen, `title`), `QuadSpriteDrawPadded` from a `QuadSpritePadded`,
   grown on every side by its padding (`title`, with -10).
+- `049b60_coin` (`Coin`): the coin chutes and counters. `CoinUpdate` reads
+  the chutes by `jvs`' board count (`var_boardCount_8c253600`): none through
+  `04b1ac`'s `FUN_8c04b554`, one or two boards through `jvs`' synchronous polls
+  (with two, board 2's then board 1's, whose slot 0 and service bit become
+  chute 1 and bit 5), more through `JvsPoll` of `var_pollBoard_8c253604`; and unless `var_8c252670` is set adds `0475c4`'s count
+  of them to `var_newCoins_8c2620fc` and steps the four counter pulses (12 frames on
+  a request: 6 on in `var_8c25266c`, 6 off, then the request is cleared).
+  `CoinSave` hands new coins to `0475c4`'s `FUN_8c049b22` with interrupts
+  masked, and every 16 frames calls its `FUN_8c049afe` (which reads the clock
+  at 0xa0710000); either waits while `FUN_8c048222` returns nonzero.
+  `CoinInit` clears the state (`cabinet` calls it). What the counts, the
+  save and `var_8c252670` are is inferred.
+- `049d8c_jvs` (`Jvs`): the JVS I/O boards, through `0475c4`'s link
+  functions (port, node, length, data). `JvsInit` clears the state, addresses
+  the boards (reset, then broadcast 0xf1 until the sense line reads 0x8e, up
+  to 31; three passes while they succeed), sets `var_boardCount_8c253600`,
+  identifies each board (ID, revisions, features, up to 10 tries) and builds
+  its poll from the features (`var_pollCmds_8c260d20`: switches 0x20, coins
+  0x21, analogs 0x22, rotaries 0x23, keycode 0x24, screen 0x25, hoppers
+  0x2e), then polls board 1 twice; with no boards it starts `04b1ac`'s reader
+  instead. `JvsPoll` (reads the last reply, sends the next), `JvsPollSync`
+  (sends and waits) and their two-board `Dual` forms send each board's queued
+  commands (`var_queued_8c26117c`) with its poll, check the reply (bad ones
+  are counted by status and report), let `04b1ac`'s handlers (the D table,
+  by command) walk its reports, and read the coin slots (count changes into
+  `coins`; a count over 0x1000 queues a decrement 0x30 of the whole count)
+  and the first 4 players' service switches (bits 4-7). `cabinet` calls
+  `JvsInit` and `JvsSetPollBoard`, and reads the boards' state. The names are
+  the JVS protocol's; the frame header's fields (`JvsFrame`) are inferred.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
@@ -323,35 +352,6 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   back decrypted (its checksum buffer). `CartSetOffsetFlag` (uncalled) ORs
   0x1000 into every high half. The chip is inferred (MAME's 315-5881 model
   has registers at 0x1fff8-0x1fffe and RAM at bit 17).
-- `049b60_coin` (`Coin`): the coin chutes and counters. `CoinUpdate` reads
-  the chutes by `jvs`' board count (`var_boardCount_8c253600`): none through
-  `04b1ac`'s `FUN_8c04b554`, one or two boards through `jvs`' synchronous polls
-  (with two, board 2's then board 1's, whose slot 0 and service bit become
-  chute 1 and bit 5), more through `JvsPoll` of `var_pollBoard_8c253604`; and unless `var_8c252670` is set adds `0475c4`'s count
-  of them to `var_newCoins_8c2620fc` and steps the four counter pulses (12 frames on
-  a request: 6 on in `var_8c25266c`, 6 off, then the request is cleared).
-  `CoinSave` hands new coins to `0475c4`'s `FUN_8c049b22` with interrupts
-  masked, and every 16 frames calls its `FUN_8c049afe` (which reads the clock
-  at 0xa0710000); either waits while `FUN_8c048222` returns nonzero.
-  `CoinInit` clears the state (`cabinet` calls it). What the counts, the
-  save and `var_8c252670` are is inferred.
-- `049d8c_jvs` (`Jvs`): the JVS I/O boards, through `0475c4`'s link
-  functions (port, node, length, data). `JvsInit` clears the state, addresses
-  the boards (reset, then broadcast 0xf1 until the sense line reads 0x8e, up
-  to 31; three passes while they succeed), sets `var_boardCount_8c253600`,
-  identifies each board (ID, revisions, features, up to 10 tries) and builds
-  its poll from the features (`var_pollCmds_8c260d20`: switches 0x20, coins
-  0x21, analogs 0x22, rotaries 0x23, keycode 0x24, screen 0x25, hoppers
-  0x2e), then polls board 1 twice; with no boards it starts `04b1ac`'s reader
-  instead. `JvsPoll` (reads the last reply, sends the next), `JvsPollSync`
-  (sends and waits) and their two-board `Dual` forms send each board's queued
-  commands (`var_queued_8c26117c`) with its poll, check the reply (bad ones
-  are counted by status and report), let `04b1ac`'s handlers (the D table,
-  by command) walk its reports, and read the coin slots (count changes into
-  `coins`; a count over 0x1000 queues a decrement 0x30 of the whole count)
-  and the first 4 players' service switches (bits 4-7). `cabinet` calls
-  `JvsInit` and `JvsSetPollBoard`, and reads the boards' state. The names are
-  the JVS protocol's; the frame header's fields (`JvsFrame`) are inferred.
 
 ## Status
 

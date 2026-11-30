@@ -198,7 +198,7 @@ STATIC int checkReply_8c049f98(int node, JvsBoard *board, JvsFrame *reply) {
     return 1;
 }
 
-STATIC int readCoins_8c04a034(int node, JvsBoard *board, int *coins) {
+STATIC int readCoins_8c04a034(int node, JvsBoard *board, Uint32 *coins) {
     int off = var_replyOffsets_8c2588dc[node][0x21];
     Uint8 *p = &var_replies_8c254adc[node][off];
     int len;
@@ -254,42 +254,49 @@ STATIC void readServiceBits_8c04a188(int node, JvsBoard *board, int *bits) {
     int bytes;
     int i;
 
-    if (off == -1 || *p != 1) {
-        return;
-    }
-    *bits = 0;
-    players = board->players_0x94;
-    bytes = board->switchBytes_0x96;
-    if (players > 4) {
-        players = 4;
-    }
-    /* past the status and the system byte */
-    p += 2;
-    for (i = 0; i < players; i++) {
-        if ((*p & 0x40) && i < 4) {
-            *bits |= 0x10 << i;
+    if (off != -1) {
+        if (*p == 1) {
+            *bits = 0;
+            bytes = board->switchInfo_0x94[2];
+            players = board->switchInfo_0x94[0];
+            if (players > 4) {
+                players = 4;
+            }
+            /* past the status and the system byte */
+            p += 2;
+            for (i = 0; i < players; i++) {
+                if ((*p & 0x40) != 0) {
+                    if (i < 4) {
+                        *bits |= 0x10 << i;
+                    }
+                }
+                p += bytes;
+            }
         }
-        p += bytes;
     }
 }
 
 /* Reads the reply to the last poll, then sends the next. */
-void JvsPoll_8c04a200(int node, int *bits, int *coins) {
+void JvsPoll_8c04a200(int node, int *bits, Uint32 *coins) {
     JvsFrame *reply = FUN_8c0490f6(0);
     JvsBoard *board = &var_boards_8c253608[node];
     int ok;
 
     ok = acceptReply_8c049eb8(node, board, reply);
-    if (ok) {
-        readCoins_8c04a034(node, board, coins);
-        readServiceBits_8c04a188(node, board, bits);
+    if (!ok) {
+        recordSent_8c049e52(node, var_queuedLen_8c261100[node], var_queued_8c26117c[node]);
+        FUN_8c049326(0, node, var_queuedLen_8c261100[node], var_queued_8c26117c[node]);
+        var_queuedLen_8c261100[node] = 0;
+        return;
     }
+    readCoins_8c04a034(node, board, coins);
+    readServiceBits_8c04a188(node, board, bits);
     recordSent_8c049e52(node, var_queuedLen_8c261100[node], var_queued_8c26117c[node]);
     FUN_8c049326(0, node, var_queuedLen_8c261100[node], var_queued_8c26117c[node]);
     var_queuedLen_8c261100[node] = 0;
 }
 
-void JvsPollSync_8c04a27a(int node, int *bits, int *coins) {
+void JvsPollSync_8c04a27a(int node, int *bits, Uint32 *coins) {
     JvsFrame *reply;
     JvsBoard *board;
     int ok;
@@ -324,7 +331,7 @@ STATIC int buildDualRequest_8c04a2ee(int node, int node2) {
     return p - var_dualRequest_8c262104;
 }
 
-void JvsPollDual_8c04a3b0(int node, int *bits, int *coins, int node2, int *bits2, int *coins2) {
+void JvsPollDual_8c04a3b0(int node, int *bits, Uint32 *coins, int node2, int *bits2, Uint32 *coins2) {
     JvsFrame *reply = FUN_8c0490f6(0);
     JvsBoard *board = &var_boards_8c253608[node];
     int ok;
@@ -347,7 +354,7 @@ void JvsPollDual_8c04a3b0(int node, int *bits, int *coins, int node2, int *bits2
     var_queuedLen_8c261100[node2] = 0;
 }
 
-void JvsPollDualSync_8c04a45c(int node, int *bits, int *coins, int node2, int *bits2, int *coins2) {
+void JvsPollDualSync_8c04a45c(int node, int *bits, Uint32 *coins, int node2, int *bits2, Uint32 *coins2) {
     int len = buildDualRequest_8c04a2ee(node, node2);
     JvsFrame *reply = FUN_8c0491e6(0, 2, len, var_dualRequest_8c262104);
     JvsBoard *board;
@@ -425,7 +432,6 @@ STATIC int assignAddresses_8c04a534(void) {
    from which it builds the board's poll commands. */
 STATIC int identifyBoard_8c04a608(int node) {
     JvsFrame *reply;
-    JvsFrame *features;
     Uint8 cmd[16];
     JvsBoard *board = &var_boards_8c253608[node];
     Sint8 *src;
@@ -436,7 +442,6 @@ STATIC int identifyBoard_8c04a608(int node) {
     int a;
     int b;
     int c;
-    int n;
 
     cmd[0] = 0x10;
     waitTwoVSyncs_8c04a50a();
@@ -448,10 +453,11 @@ STATIC int identifyBoard_8c04a608(int node) {
     ok = checkReply_8c049f98(node, board, reply);
     if (!ok) {
         return ok;
-    }
-    src = &reply->payload_0x09[1];
-    for (i = 0; i < reply->length_0x07 - 3; i++) {
-        var_boards_8c253608[node].name_0x04[i] = *src++;
+    } else {
+        src = &reply->payload_0x09[1];
+        for (i = 0; i < reply->length_0x07 - 3; i++) {
+            var_boards_8c253608[node].name_0x04[i] = *src++;
+        }
     }
     cmd[0] = 0x11;
     waitTwoVSyncs_8c04a50a();
@@ -463,9 +469,10 @@ STATIC int identifyBoard_8c04a608(int node) {
     ok = checkReply_8c049f98(node, board, reply);
     if (!ok) {
         return ok;
+    } else {
+        src = &reply->payload_0x09[1];
+        var_boards_8c253608[node].cmdRev_0x84 = *src;
     }
-    src = &reply->payload_0x09[1];
-    var_boards_8c253608[node].cmdRev_0x84 = *src;
     cmd[0] = 0x12;
     waitTwoVSyncs_8c04a50a();
     FUN_8c049032(0, node, 1, cmd);
@@ -476,9 +483,10 @@ STATIC int identifyBoard_8c04a608(int node) {
     ok = checkReply_8c049f98(node, board, reply);
     if (!ok) {
         return ok;
+    } else {
+        src = &reply->payload_0x09[1];
+        var_boards_8c253608[node].jvsRev_0x85 = *src;
     }
-    src = &reply->payload_0x09[1];
-    var_boards_8c253608[node].jvsRev_0x85 = *src;
     cmd[0] = 0x13;
     waitTwoVSyncs_8c04a50a();
     FUN_8c049032(0, node, 1, cmd);
@@ -489,49 +497,49 @@ STATIC int identifyBoard_8c04a608(int node) {
     ok = checkReply_8c049f98(node, board, reply);
     if (!ok) {
         return ok;
+    } else {
+        src = &reply->payload_0x09[1];
+        var_boards_8c253608[node].commRev_0x86 = *src;
     }
-    src = &reply->payload_0x09[1];
-    var_boards_8c253608[node].commRev_0x86 = *src;
     cmd[0] = 0x14;
     waitTwoVSyncs_8c04a50a();
     FUN_8c049032(0, node, 1, cmd);
     waitTwoVSyncs_8c04a50a();
     FUN_8c0490c0(0);
     waitTwoVSyncs_8c04a50a();
-    features = FUN_8c0490f6(0);
-    ok = checkReply_8c049f98(node, board, features);
+    reply = FUN_8c0490f6(0);
+    ok = checkReply_8c049f98(node, board, reply);
     if (!ok) {
         return ok;
     }
 
     poll = var_pollCmds_8c260d20[node];
-    for (i = 0x20; i != 0; i--) {
+    for (i = 0; i < 0x20; i++) {
         *poll++ = 0;
     }
     poll = var_pollCmds_8c260d20[node];
-    src = &features->payload_0x09[1];
+    src = &reply->payload_0x09[1];
     while (*src != 0) {
         code = *src++;
         a = *src++;
         b = *src++;
         c = *src++;
-        n = 1;
         switch (code) {
         case 0:
             break;
         case 1:
-            var_boards_8c253608[node].players_0x94 = a;
-            var_boards_8c253608[node].switches_0x95 = b;
+            var_boards_8c253608[node].switchInfo_0x94[0] = a;
+            var_boards_8c253608[node].switchInfo_0x94[1] = b;
             if (b == 0) {
-                n = 0;
+                b = 0;
             } else {
-                n = (b - 1) / 8 + 1;
+                b = (b - 1) / 8 + 1;
             }
-            var_boards_8c253608[node].switchBytes_0x96 = n;
+            var_boards_8c253608[node].switchInfo_0x94[2] = b;
             if (a != 0) {
                 *poll++ = 0x20;
                 *poll++ = a;
-                *poll++ = n;
+                *poll++ = b;
             } else {
                 *poll++ = 0x20;
                 *poll++ = 0;
@@ -560,7 +568,7 @@ STATIC int identifyBoard_8c04a608(int node) {
             }
             break;
         case 5:
-            var_boards_8c253608[node].keycode_0x9a = n;
+            var_boards_8c253608[node].keycode_0x9a = 1;
             *poll++ = 0x24;
             break;
         case 6:
@@ -569,7 +577,7 @@ STATIC int identifyBoard_8c04a608(int node) {
             var_boards_8c253608[node].screenChannels_0x9d = c;
             if (a != 0 && b != 0 && c != 0) {
                 *poll++ = 0x25;
-                *poll++ = n;
+                *poll++ = 1;
             }
             break;
         case 0x10:
@@ -590,7 +598,7 @@ STATIC int identifyBoard_8c04a608(int node) {
             var_boards_8c253608[node].displayLines_0xa3 = b;
             break;
         case 0x15:
-            var_boards_8c253608[node].backup_0xa4 = n;
+            var_boards_8c253608[node].backup_0xa4 = 1;
             break;
         default:
             break;
@@ -601,14 +609,15 @@ STATIC int identifyBoard_8c04a608(int node) {
 }
 
 void JvsInit_8c04a960(void) {
-    int bits;
-    int coins[4];
     Uint8 *p;
+    /* the SDK source declares it, unused */
+    char unused[256];
     int n;
     int i;
     int j;
     int boards;
-    int try;
+    int bits;
+    Uint32 coins[4];
     int ok;
 
     var_newCoins_8c2620fc = 0;
@@ -628,8 +637,8 @@ void JvsInit_8c04a960(void) {
     }
     var_pollBoard_8c253604 = 0;
     for (i = 0; i < JVS_MAX_BOARDS; i++) {
-        p = (Uint8 *) &var_boards_8c253608[i];
         n = sizeof(JvsBoard);
+        p = (Uint8 *) &var_boards_8c253608[i];
         while (n--) {
             *p++ = 0;
         }
@@ -641,15 +650,15 @@ void JvsInit_8c04a960(void) {
         }
     }
     for (i = 0; i < JVS_MAX_BOARDS; i++) {
-        p = var_replies_8c254adc[i];
         n = 0x200;
+        p = &var_replies_8c254adc[i][0];
         while (n--) {
             *p++ = 0;
         }
     }
 
     /* up to 3 times while it succeeds */
-    for (try = 0; try < 3; try++) {
+    for (i = 0; i < 3; i++) {
         boards = assignAddresses_8c04a534();
         if (boards < 1) {
             break;
@@ -661,7 +670,7 @@ void JvsInit_8c04a960(void) {
         var_boardCount_8c253600 = boards;
     }
     for (i = 1; i <= boards; i++) {
-        for (try = 0; try < 10; try++) {
+        for (j = 0; j < 10; j++) {
             ok = identifyBoard_8c04a608(i);
             if (ok == 1) {
                 break;

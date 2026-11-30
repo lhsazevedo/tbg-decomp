@@ -4,7 +4,7 @@
 
 #include "049d8c_jvs.h"
 
-void FUN_8c04b554(int mode, int *bits, int *coins);
+void FUN_8c04b554(int mode, int *bits, Uint32 *coins);
 void FUN_8c04b798(void);
 
 /* jvs's reply handlers */

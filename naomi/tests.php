@@ -787,7 +787,7 @@ return [
                 "tests/049b60_coin/8c049cec_CoinSave.php",
             ],
             "objects" => [
-                "../build/output_test_naomi/naomi/asm/049b60_coin.obj",
+                "../build/output_test_naomi/naomi/asm/matched/049b60_coin.obj",
                 "../build/output_test_naomi/naomi/src/049b60_coin.obj",
             ]
         ],
@@ -812,7 +812,7 @@ return [
                 "tests/049d8c_jvs/8c04a960_JvsInit.php",
             ],
             "objects" => [
-                "../build/output_test_naomi/naomi/asm/049d8c_jvs.obj",
+                "../build/output_test_naomi/naomi/asm/matched/049d8c_jvs.obj",
                 "../build/output_test_naomi/naomi/src/049d8c_jvs.obj",
             ]
         ],

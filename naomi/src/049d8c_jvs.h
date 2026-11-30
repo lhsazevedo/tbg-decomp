@@ -20,10 +20,8 @@ typedef struct {
     int parseError_0x8c;
     /* the coin conditions seen (bits 15-14 of a slot) */
     int coinCondition_0x90;
-    Uint8 players_0x94;
-    Uint8 switches_0x95;
-    /* per player */
-    Uint8 switchBytes_0x96;
+    /* players, then switches and bytes per player */
+    Uint8 switchInfo_0x94[3];
     Uint8 coinSlots_0x97;
     Uint8 analogs_0x98;
     Uint8 rotaries_0x99;
@@ -89,10 +87,10 @@ extern int var_replyLen_8c262100;
 extern Uint8 var_dualRequest_8c262104[0x10];
 
 void JvsRecordSentPollFirst_8c049e02(int node, int len, Uint8 *cmds);
-void JvsPoll_8c04a200(int node, int *bits, int *coins);
-void JvsPollSync_8c04a27a(int node, int *bits, int *coins);
-void JvsPollDual_8c04a3b0(int node, int *bits, int *coins, int node2, int *bits2, int *coins2);
-void JvsPollDualSync_8c04a45c(int node, int *bits, int *coins, int node2, int *bits2, int *coins2);
+void JvsPoll_8c04a200(int node, int *bits, Uint32 *coins);
+void JvsPollSync_8c04a27a(int node, int *bits, Uint32 *coins);
+void JvsPollDual_8c04a3b0(int node, int *bits, Uint32 *coins, int node2, int *bits2, Uint32 *coins2);
+void JvsPollDualSync_8c04a45c(int node, int *bits, Uint32 *coins, int node2, int *bits2, Uint32 *coins2);
 void JvsSetPollBoard_8c04a504(int node);
 void JvsInit_8c04a960(void);
 

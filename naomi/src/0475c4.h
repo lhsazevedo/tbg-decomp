@@ -16,8 +16,8 @@ int FUN_8c048f4c(void);
 extern Uint8 var_8c25266c;
 extern int var_8c252670;
 int FUN_8c048222(void);
-int *FUN_8c049ad4(void);
-int FUN_8c049ada(int bits, int *coins);
+Uint32 *FUN_8c049ad4(void);
+int FUN_8c049ada(Uint32 bits, Uint32 *coins);
 void FUN_8c049afe(void);
 void FUN_8c049b22(void);
 

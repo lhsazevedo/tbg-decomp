@@ -649,6 +649,22 @@ Each one says what was done and how to undo it.
     `state = 2` in `titleLoading`; nested `if`s in `freePlayStart`; a float
     then an int local for `pressStart`'s random roll; the global rather
     than a `menu` pointer in `startPressedFadeOut`/`timeOut`. Undo: rename.
+79. **`coin` and `jvs` build from C**, their statement shapes taken from a
+    reconstruction of the SDK sources (`nlacred.c`, `nlajamma.c`) that
+    compiles to the ROM's bytes; names kept (the `nla*` rename is still
+    yours). Types: the chute counts are `Uint32` (`CoinUpdate`'s arrays,
+    `JvsPoll*`'s and `FUN_8c04b554`'s `coins`, `0475c4`'s `FUN_8c049ad4`/
+    `FUN_8c049ada`); the SDK passes `unsigned int` arrays to `int *`
+    parameters, and a cast at the call breaks the match. `JvsBoard`'s
+    `players_0x94`/`switches_0x95`/`switchBytes_0x96` are one array,
+    `switchInfo_0x94[3]` (as the SDK's; `cabinet` follows). Shapes:
+    `CoinSave` reads the DMA status into a local; `readServiceBits` nests its
+    tests and reads the bytes before the players; `JvsPoll` repeats the send
+    in its early return; `identifyBoard` stores the revisions in `else`
+    arms; `JvsInit` keeps the SDK's unused `char[256]` (its 276-byte frame)
+    and points at `&var_replies_8c254adc[i][0]`. `JvsRecordSentPollFirst`,
+    `JvsPollDual` and the ten B symbols only `jvs` uses are `KEEP_PUBLIC`.
+    Undo: move the archives back.
 
 ## Decided (2026-11-28)
 
@@ -708,39 +724,6 @@ Each one says what was done and how to undo it.
   `naomi/src` units after two local patches (`fleet2/oracle/m`: `paths.py`
   lists them, `force.py` links `naomi/`); its scratch-pick listing is wrong
   under R10.1.
-- **`coin`: `CoinUpdate` does not match** (the other three do), so the unit
-  is still built from `naomi/asm/049b60_coin.src`. Ours keeps 0 in r13 for
-  the whole function (priori 11: the two zeroing stores in the loop, the
-  stores after the mode-2 read); NAOMI keeps it in a scratch register, reloads
-  `#0` for `coins[2]`/`coins[3]` (with a dead `mov r3,r2`) and pops the mode-2
-  call's stack arguments in the delay slot of the branch out. Measured: the
-  `if` chain (not `switch`) and `coins` declared before `coins2` are needed;
-  chained zero stores in the loop or the tail move nothing; forcing 0's
-  priori down by 2 to 10 never reaches T4.
-- **`jvs`: four functions do not match** (13 do), so the unit is still
-  built from `naomi/asm/049d8c_jvs.src`; its D and B match.
-  - `JvsInit`: the frame is 276 bytes, 256 more than its locals (`bits`,
-    `coins[4]`); an unused `char[256]` gives it (not kept: padding). Then
-    registers: in the boards' clear loop the pointer and the count swap; the
-    replies' clear loop shares 0x200 between count and stride and steps at
-    the bottom (only a pointer-stepped outer loop comes close); the identify
-    loop's index and tries swap; another link function's address stays in a
-    register in the poll-start loop. Measured without effect: loop variables
-    reused or not, `Uint32`/`sizeof` counts, statement and declaration orders.
-  - `JvsPoll`: NAOMI computes `node * 4` and `node * 32` (the queue) before
-    the reply test, in r11/r12, and spills the queue's row; ours after.
-    Measured: `ok` forms, declaration orders (no effect); locals for the
-    queue, the send tail in both arms (worse).
-  - `readServiceBits`: NAOMI reads the players and switch bytes through
-    `&board->players` and keeps 4 in a callee-saved register for the clamp
-    and the `i < 4` test; a `Uint8 *` local plus an `int max = 4` set before
-    `*bits = 0` leave only scratch picks (not kept: no reason to write them).
-  - `identifyBoard`: three scratch picks (the command bytes 0x12-0x14 in r3
-    right after the revision stores; ours r2). Kept, as the listing asks: the
-    revisions read through `src`, `int` feature bytes, `case 0` and
-    `default`, the features reply in a variable of its own. No effect:
-    `*src++`, `src[0]`, a block; worse: the command store first.
-  The forcing oracle did not run on it (`force.py`: "no allocator run").
 - **`cabinet`: 15 functions do not match** (42 do), so the unit is still
   built from `naomi/asm/023be8_cabinet.src`; its D and B match, its C does
   not (below). Measured: SHC's scratch-register and pool-load picks in a
@@ -951,3 +934,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title` up to 8C02B6A4: the course select's modes (Taken 76; no new misses).
 - naomi/src: `title` up to 8C02BCF4: the course select's task and init, `TitleShowCourseSelect`, the coin prompts and credits (Taken 77; two misses under Open).
 - naomi/src: `title`'s last functions: the title state machine and `TitleStart` (Taken 78; one miss under Open).
+- naomi/src: `coin` and `jvs` built from C, from the SDK reconstruction's shapes (Taken 79).

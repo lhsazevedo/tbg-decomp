@@ -34,7 +34,7 @@ void CoinInit_8c049b60(void) {
 }
 
 STATIC void pulseCounters_8c049b7e(void) {
-    int *requests = FUN_8c049ad4();
+    Uint32 *requests = FUN_8c049ad4();
     int i;
 
     var_8c25266c = 0;
@@ -52,9 +52,9 @@ STATIC void pulseCounters_8c049b7e(void) {
 }
 
 void CoinUpdate_8c049bf0(void) {
-    int coins[4];
-    int coins2[4];
     int i;
+    Uint32 coins[4];
+    Uint32 coins2[4];
 
     for (i = 0; i < 4; i++) {
         coins[i] = 0;
@@ -83,19 +83,25 @@ void CoinUpdate_8c049bf0(void) {
 
 void CoinSave_8c049cec(void) {
     int imask;
+    int busy;
 
     if (var_8c252670 != 0) {
         return;
     }
-    if (var_newCoins_8c2620fc != 0 && FUN_8c048222() == 0) {
-        imask = get_imask();
-        set_imask(15);
-        FUN_8c049b22();
-        var_newCoins_8c2620fc = 0;
-        set_imask(imask);
+    if (var_newCoins_8c2620fc != 0) {
+        busy = FUN_8c048222();
+        if (busy == 0) {
+            imask = get_imask();
+            set_imask(15);
+            FUN_8c049b22();
+            var_newCoins_8c2620fc = 0;
+            set_imask(imask);
+        }
     }
-    if ((++var_clockFrame_8c2535fc & 15) == 0) {
-        if (FUN_8c048222() == 0) {
+    var_clockFrame_8c2535fc++;
+    if ((var_clockFrame_8c2535fc & 15) == 0) {
+        busy = FUN_8c048222();
+        if (busy == 0) {
             FUN_8c049afe();
         } else {
             var_clockFrame_8c2535fc = 15;

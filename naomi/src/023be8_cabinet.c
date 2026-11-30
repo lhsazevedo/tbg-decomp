@@ -515,9 +515,9 @@ STATIC void showIoError_8c023d9c(int error) {
         case 2:
             njPrint(NJM_LOCATION(0, 6), "I/O BOARD SPECIFICATION");
             njPrint(NJM_LOCATION(0, 7), "~~~~~~~~~~~~~~~~~~~~~~~");
-            njPrint(NJM_LOCATION(0, 8), "PLAYERS       %d", var_boards_8c253608[node].players_0x94);
-            njPrint(NJM_LOCATION(0, 9), "   BITS       %d", var_boards_8c253608[node].switches_0x95);
-            njPrint(NJM_LOCATION(0, 10), "   BYTES      %d", var_boards_8c253608[node].switchBytes_0x96);
+            njPrint(NJM_LOCATION(0, 8), "PLAYERS       %d", var_boards_8c253608[node].switchInfo_0x94[0]);
+            njPrint(NJM_LOCATION(0, 9), "   BITS       %d", var_boards_8c253608[node].switchInfo_0x94[1]);
+            njPrint(NJM_LOCATION(0, 10), "   BYTES      %d", var_boards_8c253608[node].switchInfo_0x94[2]);
             njPrint(NJM_LOCATION(0, 11), "COIN CHUTES   %d", var_boards_8c253608[node].coinSlots_0x97);
             njPrint(NJM_LOCATION(0, 12), "A/D CHANNELS  %d", var_boards_8c253608[node].analogs_0x98);
             njPrint(NJM_LOCATION(0, 14), "I/O BD CONNECTED TO NAOMI BD DOES,");
@@ -542,8 +542,7 @@ STATIC int checkBoard_8c023f1a(void) {
     }
     JvsSetPollBoard_8c04a504(1);
     board = &var_boards_8c253608[node];
-    /* the switch feature: players, then switches per player */
-    switches = &board->players_0x94;
+    switches = board->switchInfo_0x94;
     if (switches[0] < 2 || switches[1] < 12 || board->analogs_0x98 < 3 || board->coinSlots_0x97 < 1) {
         return 2;
     }
@@ -1149,8 +1148,7 @@ int CabinetGetSwitches_8c024c7e(int edge, int mask) {
 STATIC void readReplies_8c024ce6(void) {
     int node = var_boardCount_8c253600 ? 1 : 0;
     JvsBoard *board = &var_boards_8c253608[node];
-    /* the switch feature: players, switches per player, then bytes per player */
-    Uint8 *switches = &board->players_0x94;
+    Uint8 *switches = board->switchInfo_0x94;
     int players = switches[0];
     int bytes = switches[2];
     int analogs = board->analogs_0x98;
