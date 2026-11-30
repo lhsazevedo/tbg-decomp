@@ -1,9 +1,18 @@
-/* 8c0475c4: libam (NAOMI SDK), still asm (naomi/asm/0475c4.src). */
+/* 8c0475c4: libam's nlam (NAOMI SDK). */
 #ifndef _0475C4_H
 #define _0475C4_H
 
 #include <shinobi.h>
 #include "version.h"
+
+/* B, in address order (the unit's B layout follows it) */
+/* the 6149 I/O chip's input ports */
+extern Uint8 nlaInput6149[16];
+extern Uint8 nlaOutput6149PortD;
+extern Uint8 nlaOutput6149PortE;
+extern Uint8 nlaOutput6149PortF;
+extern Uint8 nlaOutput6149DirC;
+extern int nlaTestMode;
 
 #if NAOMI_CHANGE_ATTRACT_GUIDE
 int nlaCheckCreditEnough(int arg0, int arg1);
@@ -13,8 +22,6 @@ int nlaCheckCreditEnough(int arg0, int arg1);
 int FUN_8c048f4c(void);
 
 /* coin's */
-extern Uint8 nlaOutput6149PortD;
-extern int nlaTestMode;
 int nlaGetROMDMAStatus(void);
 Uint32 *nlaGetCoinMeterCount(void);
 int nlaCreditServiceRoutine(Uint32 bits, Uint32 *coins);
@@ -32,8 +39,6 @@ void nlaJAMMAAutoCommandEntry(int node, int len, void *data);
 void nlaJAMMAAutoCommandHeadRequest(int port, int node, int len, void *data);
 
 /* cabinet's */
-/* nlaInput6149[5] */
-extern Uint8 var_8c252661;
 int nlaGetTestModeCount(void);
 void nlaJumpTestMode(void);
 void nlaGetSerialID(char *mainId, char *romId);

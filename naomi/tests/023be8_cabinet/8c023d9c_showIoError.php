@@ -11,7 +11,7 @@ return new class extends TestCase {
                   '_nlaJumpTestMode', '_njPrint'] as $fn) {
             $this->setSize($fn, 4);
         }
-        $this->setSize('_var_8c252661', 1);
+        $this->setSize('_nlaInput6149', 16);
         $this->setSize('_nlaJAMMANodes', 4);
         $this->setSize('_nlaJAMMAInfo', 31 * 0xac);
         $this->initUint32($this->addressOf('_nlaJAMMANodes'), 0);
@@ -34,7 +34,7 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
         $this->initUint32($this->addressOf('_nlaJAMMANodes'), 0);
-        $this->initUint8($this->addressOf('_var_8c252661'), 0x10);
+        $this->initUint8($this->addressOf('_nlaInput6149') + 5, 0x10);
 
         $this->call('_showIoError_8c023d9c')->with(1);
 
@@ -49,7 +49,7 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
         $this->initUint32($this->addressOf('_nlaJAMMANodes'), 1);
-        $this->initUint8($this->addressOf('_var_8c252661'), 0x10);
+        $this->initUint8($this->addressOf('_nlaInput6149') + 5, 0x10);
         $board = $this->addressOf('_nlaJAMMAInfo') + 0xac;
         $this->initUint8($board + 0x94, 2);
         $this->initUint8($board + 0x95, 12);
@@ -73,7 +73,7 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
         $this->initUint32($this->addressOf('_nlaJAMMANodes'), 1);
-        $this->initUint8($this->addressOf('_var_8c252661'), 0);
+        $this->initUint8($this->addressOf('_nlaInput6149') + 5, 0);
 
         $this->call('_showIoError_8c023d9c')->with(3);
 
@@ -92,7 +92,7 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
         $this->initUint32($this->addressOf('_nlaJAMMANodes'), 1);
-        $this->initUint8($this->addressOf('_var_8c252661'), 0x10);
+        $this->initUint8($this->addressOf('_nlaInput6149') + 5, 0x10);
 
         $this->call('_showIoError_8c023d9c')->with(3);
 

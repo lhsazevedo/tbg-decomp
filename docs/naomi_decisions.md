@@ -718,6 +718,41 @@ Each one says what was done and how to undo it.
     ...) keep our names. 23 test files renamed. Undo: reverse the rename
     table (this commit's diff) and restore the `@unit` tags.
 
+83. **`0475c4` is one object, libam's `nlam`; started in C** (8C0475C4-8C047F20,
+    37 functions, 31 match). Map: `libam.lib` (a later build) has `nla422`,
+    `nlaintt`, `nlam`, `nlamv` and `nlasrvdt`; its `nlam` is one 14 KB object
+    whose P ends with the same four functions as the ROM's
+    (`nlaGetCoinMeterCount`..`nlaUpdateCreditData`). The ROM's 0475c4 calls
+    itself by `bsr` across its range (`FUN_8c047bb8` to `FUN_8c048b1c`,
+    `FUN_8c0495be` to `FUN_8c048c74`..`FUN_8c049568`) and its B is one
+    block: one object. Its D starts with `nlamv`'s data (0x3c0 bytes, the
+    later member's layout: `nlamVersionInfo`, then `nlamVersions`, 25
+    `{float, char[32]}` entries naming `nlam`'s source files); not split
+    off: nothing in the ROM reads it (the later `nlaVersionInfo` does), so a
+    library pull would have dropped it. Kept in `0475c4.c` under the SDK's
+    names. Data moved: `init_8c06fbac` (0x60c bytes of SH4 code,
+    `FUN_8c04b1ac` copies and runs it; its only referrer, nothing between
+    has D) to `04b1ac.src`; `var_8c252661` folded into `nlaInput6149[16]`
+    (`cabinet`'s C, archive and two tests read `nlaInput6149[5]`);
+    `var_8c252708`/`70c`/`710` folded into `var_8c2526e4[0x200]` (+0x24,
+    +0x28, +0x2c). Four raw blocks decoded to functions, each reached by a
+    tail `bra`: `FUN_8c0476f8`, `FUN_8c0478ec`, `FUN_8c047926`,
+    `FUN_8c047d40`. No new names: these are static in the later build too
+    (its `nlaUpdateUserBackup`/`nlaUpdateUserBackupPart` jump to them).
+    `0475c4.h` declares the unit's first B symbols in address order. Types:
+    `SystemBackup`, `UserBackupHeader`, `EepromRecord`, `UserEepromHeader`.
+    Shapes: the CRC's polynomial in a local; the byte copies take `void *`
+    or a struct pointer and copy through a local; the EEPROM functions keep
+    the two records in pointer locals; the image clear is `for (i = 0; i <
+    0x80; i++)`; the checks read each CRC into a `Uint16` local.
+    `FUN_8c048a20` and `FUN_8c048b1c` are empty in C until decompiled (the
+    tests mock them). Tests: 25 files; the 10 functions that touch the
+    backup RAM (`FUN_8c04761a`, `FUN_8c047678`, `FUN_8c04778c`,
+    `FUN_8c04785a`, `FUN_8c047890`, `FUN_8c0478be`, `FUN_8c0478ec`,
+    `FUN_8c047926`, `FUN_8c0479e2`, `FUN_8c0479f8`) are untested (0xa0200000,
+    see the sh4objtest entry under Open). Undo: drop the `.c`, the tests and
+    the group; move `init_8c06fbac` back; unfold the two aliases.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -774,6 +809,27 @@ Each one says what was done and how to undo it.
 
 ## Open (yours)
 
+- **`0475c4`: six functions do not match** (31 do); the unit is still built
+  from `naomi/asm/0475c4.src`. Diff lines from
+  `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
+  - `FUN_8c04761a` (14), `FUN_8c047678` (18), `FUN_8c047716` (34),
+    `FUN_8c047750` (18): NAOMI computes the CRC's length as
+    `(a + 8) - base`, negated, plus 0xf8, and stores it to a stack slot
+    nothing reads (`FUN_8c047716`: a second slot holds `b`); ours folds it
+    to `-(a + 8) + base + 0xf8` with no slot. A `#pragma inline` helper
+    (`backupSize`) gives the slot in all four and is kept as a hypothesis:
+    with the expression written out instead they are 30, 28, 34 and 32
+    (`FUN_8c04778c` 53); what remains is the loads' order. No effect or
+    worse: `&a->data_0x08`, `(a + 1)`, `Uint8 *`/`int` differences,
+    `(Uint32) var + 0xf8 - ...`, a local for the offset, a second `base`
+    parameter, `volatile`, a `Uint16` return.
+  - `FUN_8c04778c` (49): NAOMI reloads `var_8c252678` after storing
+    0xa0200008 into it; ours propagates the constant (the sum's length
+    becomes 0xa0200100 - (a + 8), CSE'd with `b`). `volatile` on the
+    pointer reloads it (47) but costs a second pool load.
+  - `FUN_8c0478ec` (22): NAOMI reads `var_8c2526b4` twice for the second
+    copy (destination and count); ours CSEs it. All 36 orders of the six
+    assignments: no match (best 15).
 - **`cart`: two functions do not match** (`nlaPFSBAccessBank` does), so the
   unit is still built from `naomi/asm/0474b0_cart.src`. Both differ only in
   registers: `nlaPFSBDecodeRequest` in three scratch picks (`&nlaPFSBBank` and
@@ -1006,3 +1062,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `coin` and `jvs` built from C, from the SDK reconstruction's shapes (Taken 79).
 - naomi/asm: `04b1ac` split into `04b1ac`, `04b1e4` (nlajfunc, with the reply-handler table) and `04b554` (nlajmold) (Taken 81).
 - naomi: the SDK library units marked `@library` and renamed to the SDK's `nla*` names (Taken 82).
+- naomi/src: `0475c4` (libam `nlam`, one object) started in C up to 8C047F20: the CRC, system and user backup, EEPROM records and user EEPROM (Taken 83; six misses under Open).

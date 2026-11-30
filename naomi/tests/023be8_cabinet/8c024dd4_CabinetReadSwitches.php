@@ -10,8 +10,8 @@ return new class extends TestCase {
         foreach (['_SbExitSystem_8c014a24', '_njWaitVSync', '_nlaJumpTestMode'] as $fn) {
             $this->setSize($fn, 4);
         }
-        $this->setSize('_var_8c252661', 1);
-        $this->initUint8($this->addressOf('_var_8c252661'), $test);
+        $this->setSize('_nlaInput6149', 16);
+        $this->initUint8($this->addressOf('_nlaInput6149') + 5, $test);
         $this->initUint8($this->addressOf('_var_systemSwitches_8c173d5e'), $system);
         $bytes = $this->addressOf('_var_switchBytes_8c173d2e');
         $this->initUint8($bytes, 0x0f);

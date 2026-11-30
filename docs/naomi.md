@@ -187,7 +187,7 @@ estimates.
 | - | `04ce10_line_nodes` | asm/decompiled | same |
 | - | `235ca0_nj_buffers` | src (C) | same |
 | 8C0474B0-8C0475C4 | `0474b0_cart` | naomi/asm (B), C in progress | - |
-| 8C0475C4-8C049B60 | `0475c4` | naomi/asm (C D B) | - |
+| 8C0475C4-8C049B60 | `0475c4` | naomi/asm (C D B), C in progress | - |
 | 8C049B60-8C049D8C | `049b60_coin` | naomi/src (C) | - |
 | 8C049D8C-8C04AB7C | `049d8c_jvs` | naomi/src (C) | - |
 
@@ -218,7 +218,9 @@ invisible to it: `_rnext` (D) and `_errno` (B) had been folded into `049d8c_jvs`
 until check_naming flagged their names (they now follow `04b554`: `_rnext`
 comes after `04b1e4`'s D), and `04c9ec` (NAOMI's `_i_atans`, 4
 bytes shorter than R10.1's) had its C constants in `0475c4` until the LIS
-data-ownership check found them. Others may still hide in the game
+data-ownership check found them; `0475c4`'s last D item (`init_8c06fbac`, a
+0x60c-byte SH4 routine `04b1ac` copies to 0xadfff000 and runs) is `04b1ac`'s,
+its only referrer (nothing between them has D). Others may still hide in the game
 units' data under generated names.
 
 Library side: 608 R10.1 members (ninja 355, sg_sd 114, sh4nlfzn 72, shinobi
@@ -272,6 +274,17 @@ Built from `naomi/src`:
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
+- `0475c4` (library, libam's `nlam`; in C up to 8C047F20): one object,
+  `nlam.c` with the files its version table lists (`backup.c`, `eeprom.c`,
+  `userbkup.c`, `usereep.c`, ...). So far: a CRC-16 (`FUN_8c0475c4`, 0x1021
+  kept in the top half, seed 0xdebdeb00); the system backup, two copies in the
+  backup RAM (0xa0200008 and 0xa0200100, each a CRC over 0xf0 bytes) checked
+  at start (`FUN_8c04778c`: 0 both good, 1 or 2 one rewritten from the other, 3
+  both cleared); the user backup, two copies of the caller's data (rounded to
+  a word, up to 0x3ef4 bytes) after two headers at 0xa02001f8; the EEPROM's
+  two 18-byte system records and the user EEPROM (two copies of up to 42 bytes
+  in the image's 0x2c..0x80), each checked the same way. The backup RAM
+  functions are untested: sh4objtest cannot map 0xa0200000.
 - `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
   Every function is in C: the rankings screen
   (`showRanking` installs `rankingTask`, whose four modes fade in, slide the
@@ -332,7 +345,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   a bad magic) and resets the outputs and the motor link.
   `CabinetReadSwitches` turns board 1's switch and analog reports into each
   player's held/pressed/released words (`CabinetGetSwitches`) and the axes
-  (`CabinetGetAxis`, rescaled by `CabinetSettings`' ranges); TEST, or bit 4 of `0475c4`'s `var_8c252661` clear, leaves for the
+  (`CabinetGetAxis`, rescaled by `CabinetSettings`' ranges); TEST, or bit 4 of `nlaInput6149[5]` clear, leaves for the
   test mode. `CabinetSendOutputs` queues
   a general purpose output command (0x32) on the last board: the lamps
   (`CabinetSetLamps`) and the motor command (`CabinetMotorSend`),

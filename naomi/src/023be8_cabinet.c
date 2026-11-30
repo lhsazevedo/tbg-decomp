@@ -495,7 +495,7 @@ STATIC void showIoError_8c023d9c(int error) {
         return;
     }
     njPrintSize(16);
-    system = &var_8c252661;
+    system = &nlaInput6149[5];
     for (frame = 0;; frame++) {
         njWaitVSync();
         nlaOldJAMMAAccess();
@@ -1188,7 +1188,7 @@ void CabinetReadSwitches_8c024dd4(void) {
         switches->pressed_0x04 = ~switches->prev_0x02 & switches->held_0x00;
         switches->released_0x06 = ~switches->held_0x00 & switches->prev_0x02;
     }
-    if (!(var_8c252661 & 0x10) || (var_systemSwitches_8c173d5e[0] & 0x80)) {
+    if (!(nlaInput6149[5] & 0x10) || (var_systemSwitches_8c173d5e[0] & 0x80)) {
         SbExitSystem_8c014a24();
         njWaitVSync();
         njWaitVSync();

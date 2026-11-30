@@ -3,6 +3,7 @@
           .IMPORT     _FUN_8c023b84
           .IMPORT     _SbExitSystem_8c014a24
           .IMPORT     _TitleShowCourseSelect_8c02b7ba
+          .IMPORT     _nlaInput6149
           .IMPORT     _nlaGetTestModeCount
           .IMPORT     _nlaJumpTestMode
           .IMPORT     _nlaGetSerialID
@@ -46,7 +47,6 @@
           .IMPORT     _syRtcGetDate
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_creditInfo_8c1d8d20
-          .IMPORT     _var_8c252661
           .IMPORT     _nlaJAMMANodes
           .IMPORT     _nlaJAMMAInfo
           .IMPORT     _nlaJAMMAInput
@@ -521,7 +521,7 @@ LP_8c023e44:
 LP_8c023e48:
           .DATA.L     _njPrintSize
 LP_8c023e4c:
-          .DATA.L     _var_8c252661
+          .DATA.L     _nlaInput6149+H'5
 LP_8c023e50:
           .DATA.L     H'000F0012
 LP_8c023e54:
@@ -2797,7 +2797,7 @@ LP_8c024ea4:
 LP_8c024ea8:
           .DATA.L     _var_switchBytes_8c173d2e
 LP_8c024eac:
-          .DATA.L     _var_8c252661
+          .DATA.L     _nlaInput6149+H'5
 LP_8c024eb0:
           .DATA.L     _var_systemSwitches_8c173d5e
 LP_8c024eb4:
