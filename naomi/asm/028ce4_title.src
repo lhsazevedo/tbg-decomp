@@ -144,12 +144,12 @@
           .EXPORT     _showNameEntry_8c02a260
           .EXPORT     _TitleResetCourseVariants_8c02a2ce
           .EXPORT     _queueCourseMacFiles_8c02a2da
-          .EXPORT     _FUN_8c02a490
-          .EXPORT     _FUN_8c02a4a8
-          .EXPORT     _FUN_8c02a4e6
-          .EXPORT     _FUN_8c02a588
-          .EXPORT     _FUN_8c02a678
-          .EXPORT     _FUN_8c02a732
+          .EXPORT     _freeGroup_8c02a490
+          .EXPORT     _requestMap_8c02a4a8
+          .EXPORT     _drawMap_8c02a4e6
+          .EXPORT     _introLoading_8c02a588
+          .EXPORT     _drawIntro0_8c02a678
+          .EXPORT     _intro0_8c02a732
           .EXPORT     _FUN_8c02a7a4
           .EXPORT     _FUN_8c02a934
           .EXPORT     _FUN_8c02a984
@@ -3536,7 +3536,7 @@ LAB_8c02a486:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02a490:
+_freeGroup_8c02a490:
           ADD         #-4,R15
           MOV         R4,R0
           MOV.L       R4,@R15
@@ -3550,7 +3550,7 @@ _FUN_8c02a490:
 LAB_8c02a4a4:
           RTS
           ADD         #4,R15
-_FUN_8c02a4a8:
+_requestMap_8c02a4a8:
           STS.L       PR,@-R15
           ADD         #-40,R15
           MOV.L       LP_8c02a564,R1
@@ -3582,7 +3582,7 @@ _FUN_8c02a4a8:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c02a4e6:
+_drawMap_8c02a4e6:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-12,R15
@@ -3665,7 +3665,7 @@ LP_8c02a580:
           .DATA.L     H'42D00000
 LP_8c02a584:
           .DATA.L     _SpriteDraw_8c014f54
-_FUN_8c02a588:
+_introLoading_8c02a588:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3798,7 +3798,7 @@ LP_8c02a670:
           .DATA.L     _SndMidiResetFxAndPlay_8c010846
 LP_8c02a674:
           .DATA.L     _var_8c173cac
-_FUN_8c02a678:
+_drawIntro0_8c02a678:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3894,7 +3894,7 @@ LAB_8c02a70c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02a732:
+_intro0_8c02a732:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -3920,7 +3920,7 @@ LAB_8c02a74e:
           JSR         @R3
           NOP
 LAB_8c02a760:
-          BSR         _FUN_8c02a678
+          BSR         _drawIntro0_8c02a678
           MOV         R14,R4
           LDS.L       @R15+,PR
           MOV         #0,R0
@@ -4484,7 +4484,7 @@ _FUN_8c02ab44:
           BRA         LAB_8c02ad08
           NOP
 LAB_8c02ab9a:
-          BSR         _FUN_8c02a490
+          BSR         _freeGroup_8c02a490
           MOV         R13,R4
           MOV.L       LP_8c02ac60,R3
           JSR         @R3
@@ -4766,7 +4766,7 @@ _FUN_8c02ad5c:
           MOV.L       LP_8c02ae78,R3
           JSR         @R3
           NOP
-          BSR         _FUN_8c02a4a8
+          BSR         _requestMap_8c02a4a8
           MOV         R14,R4
           MOV.L       LP_8c02ae7c,R3
           JSR         @R3
@@ -8883,18 +8883,18 @@ _init_nameEntryTextures_8c0620a0:
           .DATA.L     _const_8c0524ac
           .DATA.L     _const_8c0524bc
 _init_8c0620a8:
-          .DATA.L     _FUN_8c02a4e6
+          .DATA.L     _drawMap_8c02a4e6
           .DATA.L     H'00000000
 _init_8c0620b0:
-          .DATA.L     _FUN_8c02a588
-          .DATA.L     _FUN_8c02a732
+          .DATA.L     _introLoading_8c02a588
+          .DATA.L     _intro0_8c02a732
           .DATA.L     _FUN_8c02ab1e
 _init_8c0620bc:
-          .DATA.L     _FUN_8c02a588
+          .DATA.L     _introLoading_8c02a588
           .DATA.L     _FUN_8c02a934
           .DATA.L     _FUN_8c02ab1e
 _init_8c0620c8:
-          .DATA.L     _FUN_8c02a588
+          .DATA.L     _introLoading_8c02a588
           .DATA.L     _FUN_8c02aad4
           .DATA.L     _FUN_8c02ab1e
 _init_8c0620d4:

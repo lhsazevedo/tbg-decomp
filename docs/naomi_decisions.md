@@ -526,6 +526,15 @@ Each one says what was done and how to undo it.
     `filterName(&entry->input_0xb8)` rather than the `input` local. The
     flag `NAOMI_CHANGE_TITLE_RESOURCE_SETS` keeps its name (see Open).
     Undo: rename.
+72. **`title`'s course intro, first part** (were `FUN_`, all `STATIC`):
+    `freeGroup_8c02a490`, `requestMap_8c02a4a8`, `drawMap_8c02a4e6`,
+    `introLoading_8c02a588`, `drawIntro0_8c02a678`, `intro0_8c02a732`.
+    Type `CourseIntro` (a `ResourceGroup`, then `kind_0x0c`, `mode_0x10`,
+    `blink_0x14`, `timer_0x18`, `mapY_0x20`); "intro" is inferred from the
+    timers, the prompt and the map (the sprites are not seen). Shapes the
+    match needs (measured): `course >= 2 ? 1 : 0` in `drawMap` (the bare
+    comparison picks r0 for `MOVT`; `drawIntro0` matches with it), a float
+    negation `-(float) mapY + 144.0f`. Undo: rename.
 
 ## Decided (2026-11-28)
 
@@ -631,7 +640,7 @@ Each one says what was done and how to undo it.
     `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
     arrays (measured), and other units need their names. Ours end at 0x1c0.
-- **`title`: seven functions do not match** (32 do);
+- **`title`: ten functions do not match** (35 do);
   the unit is still built from `naomi/asm/028ce4_title.src`.
   - `drawRows`: the stack slots of the row's y and `&rows_0x34` swap (y at
     sp+4 in NAOMI). No effect: declaration order, splitting the
@@ -655,6 +664,16 @@ Each one says what was done and how to undo it.
     two. No effect or worse: the locals' order, no locals, nested `if`s,
     pointer arithmetic for the index, the call's argument spelled four ways,
     the function moved to the top of the file (26 -> 30).
+  - `freeGroup`, `requestMap`: NAOMI keeps the `ResourceGroup *` parameter
+    in a stack slot (frame +4) and reloads it for the call. An
+    address-taken parameter (`(*&group)`) gives the slot but loses
+    `freeGroup`'s tail call; `volatile`, a K&R definition, an `int` compare
+    and a dead `if (0)` call do not give it.
+  - `introLoading`: kind 0's checksum loop clears the sum before the index,
+    reads the stored sum through `ADD #32` rather than `@(32,R4)`, and
+    returns 0 after the `LDS`. No effect or worse: `for (sum = 0, i = 0;`,
+    the declarations swapped, a `Uint8 *` local, `[i / 4]`, `&p[32]`;
+    `*(int *) &p[i]` gives the `ADD` (as `ADD R5`), not kept.
 - **`NAOMI_CHANGE_TITLE_RESOURCE_SETS` is misnamed**: `GameInit`'s call
   resets the courses' object layouts (Taken 71), not resource sets. Rename
   (one sed)?
@@ -771,3 +790,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `cabinet` (023be8) in C, not built from it (see Open; Taken 69).
 - naomi/src: `title` (028ce4) started in C, file order up to 8C029D40 (Taken 70; misses under Open).
 - naomi/src: `title` up to 8C02A490: the name entry's modes and the course layouts (Taken 71; two misses under Open).
+- naomi/src: `title` up to 8C02A7A4: the course intro's first part (Taken 72; three misses under Open).

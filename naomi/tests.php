@@ -923,6 +923,12 @@ return [
                 "tests/028ce4_title/8c02a260_showNameEntry.php",
                 "tests/028ce4_title/8c02a2ce_TitleResetCourseVariants.php",
                 "tests/028ce4_title/8c02a2da_queueCourseMacFiles.php",
+                "tests/028ce4_title/8c02a490_freeGroup.php",
+                "tests/028ce4_title/8c02a4a8_requestMap.php",
+                "tests/028ce4_title/8c02a4e6_drawMap.php",
+                "tests/028ce4_title/8c02a588_introLoading.php",
+                "tests/028ce4_title/8c02a678_drawIntro0.php",
+                "tests/028ce4_title/8c02a732_intro0.php",
             ],
             "objects" => [
                 "../build/output_test_naomi/naomi/asm/028ce4_title.obj",

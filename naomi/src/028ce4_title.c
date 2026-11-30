@@ -90,6 +90,18 @@ typedef struct {
     int course_0x04;
 } CourseVariants;
 
+/* The screen before a course: kind_0x0c 0-2 picks its modes. */
+typedef struct {
+    ResourceGroup group_0x00;
+    int kind_0x0c;
+    int mode_0x10;
+    int blink_0x14;
+    int timer_0x18;
+    int field_0x1c;
+    /* the route map slides up to its place */
+    int mapY_0x20;
+} CourseIntro;
+
 typedef int (*RowFilter)(RankingScreen *screen, int row);
 typedef int (*RankingMode)(RankingScreen *screen);
 typedef void (*WheelMode)(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha);
@@ -994,6 +1006,104 @@ STATIC void queueCourseMacFiles_8c02a2da(int course) {
             CabinetQueueMacFile_8c0240a0(23, &var_currentCourse_8c1bb868.macHumM0_0x34);
             break;
     }
+}
+
+STATIC void freeGroup_8c02a490(ResourceGroup *group) {
+    if (group->tlist_0x00 != (NJS_TEXLIST *) -1) {
+        CourseMenuFreeResourceGroup_8c0185c4(group);
+    }
+}
+
+/* The route map: Shinjuku's for courses 0 and 1, Wangan's for 2 and 3. */
+STATIC void requestMap_8c02a4a8(ResourceGroup *group) {
+    int wangan = var_courseVariants_8c1d9138.course_0x04 >= 2 ? 1 : 0;
+    ResourceGroupInfo groups[2] = {
+        {"all_map_parts_si.dat", "all_map_si.dat", "all_map_si.pvm", 1},
+        {"all_map_parts_wa.dat", "all_map_wa.dat", "all_map_wa.pvm", 1},
+    };
+
+    group->tlist_0x00 = (NJS_TEXLIST *) -1;
+    CourseMenuRequestSysResgrp_8c018568(group, &groups[wangan]);
+}
+
+STATIC void drawMap_8c02a4e6(CourseIntro *intro) {
+    int wangan = var_courseVariants_8c1d9138.course_0x04 >= 2 ? 1 : 0;
+    int sprites[2] = {23, 16};
+
+    if ((intro->mapY_0x20 -= 10) < 0) {
+        intro->mapY_0x20 = 0;
+    }
+    SpriteDraw_8c014f54(104.0f, -(float) intro->mapY_0x20 + 144.0f, -3.0f, &intro->group_0x00, sprites[wangan]);
+}
+
+/* Kind 1 reads a checksummed block from the cartridge for kind 0 to check. */
+STATIC int introLoading_8c02a588(CourseIntro *intro) {
+    int sum;
+    Uint32 i;
+
+    if (!RouteGetLatch_8c01432a()) {
+        AsqFreeQueues_8c011f7e();
+        intro->mode_0x10++;
+        intro->blink_0x14 = 0;
+        intro->timer_0x18 = 210;
+        switch (intro->kind_0x0c) {
+            case 1:
+                if (var_8c173cb4) {
+                    syFree(var_8c173cb4);
+                    var_8c173cb4 = NULL;
+                }
+                var_8c173cb4 = syMalloc(36);
+                CartWriteRam_8c0474c4(0x2000000, (Sint16 *) init_8c058a1c, 40);
+                CartReadDecrypted_8c047508(0x2000000, var_8c173cb4, 36, 0x4891);
+                SndMidiResetFxAndPlay_8c010846(0, 6);
+                intro->timer_0x18 = 300;
+                break;
+            case 2:
+                SndMidiResetFxAndPlay_8c010846(0, 5);
+                intro->timer_0x18 = 600;
+                break;
+            case 0:
+                if (var_8c173cb4) {
+                    sum = 0;
+                    for (i = 0; i < 32; i++) {
+                        sum += ((Uint8 *) var_8c173cb4)[i];
+                    }
+                    if (((int *) var_8c173cb4)[8] != sum) {
+                        var_8c173cac = 1;
+                    }
+                    syFree(var_8c173cb4);
+                    var_8c173cb4 = NULL;
+                }
+                break;
+        }
+    }
+    return 0;
+}
+
+STATIC void drawIntro0_8c02a678(CourseIntro *intro) {
+    int wangan = var_courseVariants_8c1d9138.course_0x04 >= 2;
+    int backs[2] = {0, 0};
+    int texts[2] = {47, 33};
+    int prompts[2] = {24, 17};
+
+    if (++intro->blink_0x14 < 21.0f) {
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &intro->group_0x00, texts[wangan]);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &intro->group_0x00, prompts[wangan]);
+    } else if (intro->blink_0x14 > 36.0f) {
+        intro->blink_0x14 = 0;
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &intro->group_0x00, backs[wangan]);
+}
+
+/* Ends after its time or on the start switch. */
+STATIC int intro0_8c02a732(CourseIntro *intro) {
+    if (--intro->timer_0x18 < 0 || CabinetGetSwitches_8c024c7e(1, 0x80)) {
+        intro->mode_0x10++;
+        RenderStartFadeOut_8c022b60(5);
+        SndStopAllAdx_8c010c7c();
+    }
+    drawIntro0_8c02a678(intro);
+    return 0;
 }
 
 /* Not yet decompiled; defined so the tests find it in both objects. */

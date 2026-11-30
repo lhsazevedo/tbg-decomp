@@ -240,7 +240,7 @@ Built from `naomi/src`:
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
 - `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
-  In C so far (file order, up to 8C02A490): the rankings screen
+  In C so far (file order, up to 8C02A7A4): the rankings screen
   (`showRanking` installs `rankingTask`, whose four modes fade in, slide the
   10 rows in, show them for 300 frames and slide them out; a credit since the
   start ends it, back to `TitleStart`), and the name entry (`showNameEntry`
@@ -255,6 +255,12 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   `queueCourseMacFiles`: each course rotates through three object layouts
   (`cabinet` ROM files 0-11), one byte of `var_courseVariants_8c1d9138` per
   course, which `GameInit`'s `TitleResetCourseVariants` resets.
+  The screen before a course (`CourseIntro`, three kinds) has begun: its
+  loading mode (kind 1 reads a checksummed 36-byte block from the
+  cartridge, which kind 0 checks and frees, setting `var_8c173cac` on a bad
+  sum; kinds 1 and 2 play MIDI 6 and 5), kind 0's blinking prompt, ended by
+  its time or the start switch, and the route map sliding in (Shinjuku's for
+  courses 0-1, Wangan's for 2-3).
 
 - `023be8_cabinet` (`Cabinet`): the cabinet. `CabinetInit` clears the
   settings, `CabinetStart` initialises `jvs` and `coin`, shows the I/O error
