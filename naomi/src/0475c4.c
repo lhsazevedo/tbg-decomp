@@ -1534,7 +1534,8 @@ void nlaLoadBootService(void) {
     p = (Uint32 *) 0xa0060000;
     for (i = 0; i < 8; i++) {
         v = *p++;
-        if ((v & 0x0fff0000) != 0x0c010000) {
+        v &= 0x0fff0000;
+        if (v != 0x0c010000) {
             return;
         }
     }
@@ -2005,14 +2006,18 @@ STATIC void FUN_8c048996(void) {
     var_8c253450 = 0;
 }
 
-STATIC void FUN_8c0489e2(Uint8 cmd, int size, Uint8 *data) {
+/* Nothing calls it: NM_STATIC keeps it in the matching build. The wait
+   reads a plain int, which SHC reloads each pass. */
+NM_STATIC void FUN_8c0489e2(Uint8 cmd, int size, Uint8 *data) {
     Uint8 *dst;
+    Uint8 *src;
 
-    while (*(volatile int *) &var_8c253450 != 0) {
+    while (var_8c253450 != 0) {
     }
     dst = var_8c253459;
+    src = data;
     while (size--) {
-        *dst++ = *data++;
+        *dst++ = *src++;
     }
     var_8c253454 = size;
     var_8c253458 = cmd;
@@ -2818,6 +2823,7 @@ void nlaChangeCreditSequence(int pl, int sequence) {
 
 int nlaCheckCreditEnough(int pl, int sequence) {
     int chute;
+    Uint32 *coin;
 
     var_8c252964.sequence_0x00[pl] = sequence;
     FUN_8c047fd2(&var_8c252920, &var_8c252964, var_8c252a40);
@@ -2831,10 +2837,11 @@ int nlaCheckCreditEnough(int pl, int sequence) {
     }
     if (var_8c252920.coinFlag_0x0c != 1) {
         if (var_8c252920.chuteType_0x08 == 0) {
-            var_8c252964.field_0x30[1] = 0;
-            var_8c252964.field_0x30[0] = 0;
+            coin = var_8c252964.field_0x30;
+            coin[0] = coin[1] = 0;
         } else {
-            var_8c252964.field_0x30[chute] = 0;
+            coin = &var_8c252964.field_0x30[chute];
+            *coin = 0;
         }
         var_8c252964.credit_0x10[chute] -= var_8c252920.sequence_0x14[sequence];
     }
