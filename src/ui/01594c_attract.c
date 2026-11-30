@@ -307,7 +307,7 @@ STATIC int tourWaitPhase_8c0281de(AttractGuideState *state)
             startExit_8c0281c2(state);
         }
     } else {
-        if (CabinetGetSwitches_8c024c7e(1, 0x80) && FUN_8c0499c4(0, 0)) {
+        if (CabinetGetSwitches_8c024c7e(1, 0x80) && nlaCheckCreditEnough(0, 0)) {
             CabinetApplyVolume_8c024294(1);
             var_gameStarted_8c1d9128 = 1;
             state->exit_0x28 = 2;
@@ -573,7 +573,7 @@ STATIC int guideMode_8c0289ac(Task *task, AttractGuideState *state)
             state->phase_0x04 = 11;
         }
     } else {
-        if (CabinetGetSwitches_8c024c7e(1, 0x80) && FUN_8c0499c4(0, 0)) {
+        if (CabinetGetSwitches_8c024c7e(1, 0x80) && nlaCheckCreditEnough(0, 0)) {
             CabinetApplyVolume_8c024294(1);
             var_gameStarted_8c1d9128 = 1;
             if (state->phase_0x04 < 11) {

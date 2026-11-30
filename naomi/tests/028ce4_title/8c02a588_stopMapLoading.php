@@ -10,7 +10,7 @@ return new class extends TestCase {
     private function map(int $kind, int $buffer): int
     {
         foreach (['_RouteGetLatch_8c01432a', '_AsqFreeQueues_8c011f7e', '_var_8c173cb4', '_var_8c173cac',
-            '_syFree', '_syMalloc', '_CartWriteRam_8c0474c4', '_CartReadDecrypted_8c047508',
+            '_syFree', '_syMalloc', '_nlaPFSBDecodeRequest', '_nlaPFSBDecodeRead',
             '_SndMidiResetFxAndPlay_8c010846', '_init_8c058a1c'] as $symbol) {
             $this->setSize($symbol, 4);
         }
@@ -60,8 +60,8 @@ return new class extends TestCase {
         $this->shouldWriteLong($buffer, 0);
         $this->shouldCall('_syMalloc')->with(36)->andReturn($this->buffer);
         $this->shouldWriteLong($buffer, $this->buffer);
-        $this->shouldCall('_CartWriteRam_8c0474c4')->with(0x2000000, $this->addressOf('_init_8c058a1c'), 40);
-        $this->shouldCall('_CartReadDecrypted_8c047508')->with(0x2000000, $this->buffer, 36, 0x4891);
+        $this->shouldCall('_nlaPFSBDecodeRequest')->with(0x2000000, $this->addressOf('_init_8c058a1c'), 40);
+        $this->shouldCall('_nlaPFSBDecodeRead')->with(0x2000000, $this->buffer, 36, 0x4891);
         $this->shouldCall('_SndMidiResetFxAndPlay_8c010846')->with(0, 6);
         $this->shouldWriteLong($map + 0x18, 300);
         $this->shouldReturn(0);
@@ -77,8 +77,8 @@ return new class extends TestCase {
         $this->shouldStart($map);
         $this->shouldCall('_syMalloc')->with(36)->andReturn($this->buffer);
         $this->shouldWriteLong($buffer, $this->buffer);
-        $this->shouldCall('_CartWriteRam_8c0474c4')->with(0x2000000, $this->addressOf('_init_8c058a1c'), 40);
-        $this->shouldCall('_CartReadDecrypted_8c047508')->with(0x2000000, $this->buffer, 36, 0x4891);
+        $this->shouldCall('_nlaPFSBDecodeRequest')->with(0x2000000, $this->addressOf('_init_8c058a1c'), 40);
+        $this->shouldCall('_nlaPFSBDecodeRead')->with(0x2000000, $this->buffer, 36, 0x4891);
         $this->shouldCall('_SndMidiResetFxAndPlay_8c010846')->with(0, 6);
         $this->shouldWriteLong($map + 0x18, 300);
         $this->shouldReturn(0);

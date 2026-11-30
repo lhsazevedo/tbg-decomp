@@ -3,23 +3,23 @@
           .IMPORT     _FUN_8c023b84
           .IMPORT     _SbExitSystem_8c014a24
           .IMPORT     _TitleShowCourseSelect_8c02b7ba
-          .IMPORT     _FUN_8c04801c
-          .IMPORT     _FUN_8c048076
-          .IMPORT     _FUN_8c0480d6
-          .IMPORT     _FUN_8c04826e
+          .IMPORT     _nlaGetTestModeCount
+          .IMPORT     _nlaJumpTestMode
+          .IMPORT     _nlaGetSerialID
+          .IMPORT     _nlaReadROM
           .IMPORT     _FUN_8c0487f8
           .IMPORT     _FUN_8c048f02
           .IMPORT     _FUN_8c048f4c
-          .IMPORT     _FUN_8c0493ca
-          .IMPORT     _FUN_8c0496bc
-          .IMPORT     _FUN_8c049830
-          .IMPORT     _FUN_8c04984e
+          .IMPORT     _nlaOldJAMMAAccess
+          .IMPORT     _nlaInitSystem
+          .IMPORT     _nlaInitUserBackup
+          .IMPORT     _nlaUpdateUserBackup
           .IMPORT     _FUN_8c049870
-          .IMPORT     _FUN_8c04988c
-          .IMPORT     _FUN_8c049988
-          .IMPORT     _CoinInit_8c049b60
-          .IMPORT     _JvsSetPollBoard_8c04a504
-          .IMPORT     _JvsInit_8c04a960
+          .IMPORT     _nlaGetCreditData
+          .IMPORT     _nlaGetCreditSound
+          .IMPORT     _nlaJAMMACreditInit
+          .IMPORT     _nlaJAMMASetPrimaryNode
+          .IMPORT     _nlaJAMMAInit
           .IMPORT     _SndSetAdxVol_8c010972
           .IMPORT     _SndSetMidiVol_8c0109f4
           .IMPORT     _TaskInstall_8c014ae8
@@ -47,13 +47,13 @@
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_creditInfo_8c1d8d20
           .IMPORT     _var_8c252661
-          .IMPORT     _var_boardCount_8c253600
-          .IMPORT     _var_boards_8c253608
-          .IMPORT     _var_replies_8c254adc
-          .IMPORT     _var_replyOffsets_8c2588dc
-          .IMPORT     _var_statusErrors_8c2604e4
-          .IMPORT     _var_queuedLen_8c261100
-          .IMPORT     _var_queued_8c26117c
+          .IMPORT     _nlaJAMMANodes
+          .IMPORT     _nlaJAMMAInfo
+          .IMPORT     _nlaJAMMAInput
+          .IMPORT     _nlaJAMMAAcknowledgeIndex
+          .IMPORT     _nlaJAMMAAcknowError
+          .IMPORT     _nlaJAMMAAddCommandBytes
+          .IMPORT     _nlaJAMMAAddCommand
           .IMPORT     _var_midiHandles_8c0fcd28
           .EXPORT     _motorPhaseStart_8c023be8
           .EXPORT     _motorPhaseSync_8c023c26
@@ -513,11 +513,11 @@ LP_8c023e34:
 LP_8c023e38:
           .DATA.L     _var_motorLink_8c1742d8
 LP_8c023e3c:
-          .DATA.L     _var_boardCount_8c253600
+          .DATA.L     _nlaJAMMANodes
 LP_8c023e40:
           .DATA.L     _var_linkCheckTimer_8c1742e4
 LP_8c023e44:
-          .DATA.L     _var_statusErrors_8c2604e4
+          .DATA.L     _nlaJAMMAAcknowError
 LP_8c023e48:
           .DATA.L     _njPrintSize
 LP_8c023e4c:
@@ -531,13 +531,13 @@ LP_8c023e58:
 LP_8c023e5c:
           .DATA.L     _njPrint
 LP_8c023e60:
-          .DATA.L     _var_boards_8c253608
+          .DATA.L     _nlaJAMMAInfo
 LP_8c023e64:
-          .DATA.L     _FUN_8c0493ca
+          .DATA.L     _nlaOldJAMMAAccess
 LP_8c023e68:
           .DATA.L     _SbExitSystem_8c014a24
 LP_8c023e6c:
-          .DATA.L     _FUN_8c048076
+          .DATA.L     _nlaJumpTestMode
 LP_8c023e70:
           .DATA.L     _const_8c04ed58
 LAB_8c023e74:
@@ -726,11 +726,11 @@ LP_8c023fbc:
 LP_8c023fc0:
           .DATA.L     _const_8c04ee60
 LP_8c023fc4:
-          .DATA.L     _var_boardCount_8c253600
+          .DATA.L     _nlaJAMMANodes
 LP_8c023fc8:
-          .DATA.L     _JvsSetPollBoard_8c04a504
+          .DATA.L     _nlaJAMMASetPrimaryNode
 LP_8c023fcc:
-          .DATA.L     _var_boards_8c253608
+          .DATA.L     _nlaJAMMAInfo
 LP_8c023fd0:
           .DATA.L     _njReleaseTexture
 _CabinetLoadTexture_8c023fd4:
@@ -902,7 +902,7 @@ LP_8c024104:
 LP_8c024108:
           .DATA.L     _syMalloc
 LP_8c02410c:
-          .DATA.L     _FUN_8c04826e
+          .DATA.L     _nlaReadROM
 _idShowStep_8c024110:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -1082,7 +1082,7 @@ LP_8c02424c:
 LP_8c024250:
           .DATA.L     H'0000FF00
 LP_8c024254:
-          .DATA.L     _FUN_8c0480d6
+          .DATA.L     _nlaGetSerialID
 _idCheckTask_8c024258:
           MOV.L       R14,@-R15
           MOV         R5,R14
@@ -1747,11 +1747,11 @@ LP_8c024724:
           .DATA.W     H'00FF
           .DATA.W     H'0000
 LP_8c024728:
-          .DATA.L     _var_boardCount_8c253600
+          .DATA.L     _nlaJAMMANodes
 LP_8c02472c:
-          .DATA.L     _var_queuedLen_8c261100
+          .DATA.L     _nlaJAMMAAddCommandBytes
 LP_8c024730:
-          .DATA.L     _var_queued_8c26117c
+          .DATA.L     _nlaJAMMAAddCommand
 LP_8c024734:
           .DATA.L     _var_outputs_8c174160
 LP_8c024738:
@@ -2181,7 +2181,7 @@ LP_8c024a38:
 LP_8c024a3c:
           .DATA.L     _var_playStart_8c174354
 LP_8c024a40:
-          .DATA.L     _FUN_8c04984e
+          .DATA.L     _nlaUpdateUserBackup
 LP_8c024a44:
           .DATA.L     _var_tally_8c174350
 LP_8c024a48:
@@ -2359,15 +2359,15 @@ LP_8c024b84:
 LP_8c024b88:
           .DATA.L     _FUN_8c049870
 LP_8c024b8c:
-          .DATA.L     _FUN_8c049830
+          .DATA.L     _nlaInitUserBackup
 LP_8c024b90:
-          .DATA.L     _FUN_8c04984e
+          .DATA.L     _nlaUpdateUserBackup
 LP_8c024b94:
-          .DATA.L     _FUN_8c04801c
+          .DATA.L     _nlaGetTestModeCount
 LP_8c024b98:
           .DATA.L     _var_settings_8c174164+H'4 ; warningShown_0x04
 LP_8c024b9c:
-          .DATA.L     _FUN_8c049988
+          .DATA.L     _nlaGetCreditSound
 _CabinetUpdateCredits_8c024ba0:
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -2523,7 +2523,7 @@ LP_8c024cae:
 LP_8c024cb0:
           .DATA.L     _var_creditInfo_8c1d8d20
 LP_8c024cb4:
-          .DATA.L     _FUN_8c04988c
+          .DATA.L     _nlaGetCreditData
 LP_8c024cb8:
           .DATA.L     _var_creditInfo_8c1d8d20+H'40 ; coinFlag_0x40
 LP_8c024cbc:
@@ -2666,19 +2666,19 @@ LP_8c024db0:
           .DATA.W     H'0088
           .DATA.W     H'0000
 LP_8c024db4:
-          .DATA.L     _var_boardCount_8c253600
+          .DATA.L     _nlaJAMMANodes
 LP_8c024db8:
-          .DATA.L     _var_boards_8c253608
+          .DATA.L     _nlaJAMMAInfo
 LP_8c024dbc:
-          .DATA.L     _var_replies_8c254adc
+          .DATA.L     _nlaJAMMAInput
 LP_8c024dc0:
-          .DATA.L     _var_replyOffsets_8c2588dc+H'80 ; [0][32]
+          .DATA.L     _nlaJAMMAAcknowledgeIndex+H'80 ; [0][32]
 LP_8c024dc4:
           .DATA.L     _var_systemSwitches_8c173d5e
 LP_8c024dc8:
           .DATA.L     _var_switchBytes_8c173d2e
 LP_8c024dcc:
-          .DATA.L     _var_replyOffsets_8c2588dc
+          .DATA.L     _nlaJAMMAAcknowledgeIndex
 LP_8c024dd0:
           .DATA.L     _var_analogs_8c173f60
 _CabinetReadSwitches_8c024dd4:
@@ -2805,13 +2805,13 @@ LP_8c024eb4:
 LP_8c024eb8:
           .DATA.L     _njWaitVSync
 LP_8c024ebc:
-          .DATA.L     _FUN_8c048076
+          .DATA.L     _nlaJumpTestMode
 LP_8c024ec0:
-          .DATA.L     _FUN_8c0496bc
+          .DATA.L     _nlaInitSystem
 LP_8c024ec4:
-          .DATA.L     _JvsInit_8c04a960
+          .DATA.L     _nlaJAMMAInit
 LP_8c024ec8:
-          .DATA.L     _CoinInit_8c049b60
+          .DATA.L     _nlaJAMMACreditInit
 LP_8c024ecc:
           .DATA.L     _showIoError_8c023d9c
 LP_8c024ed0:

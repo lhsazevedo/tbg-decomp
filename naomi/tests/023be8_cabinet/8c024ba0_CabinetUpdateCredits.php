@@ -7,7 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function start(int $freePlay, int $system, int $credits): void
     {
-        foreach (['_FUN_8c04988c', '_sdMidiSetVol', '_sdMidiPlay'] as $fn) {
+        foreach (['_nlaGetCreditData', '_sdMidiSetVol', '_sdMidiPlay'] as $fn) {
             $this->setSize($fn, 4);
         }
         $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
@@ -19,7 +19,7 @@ return new class extends TestCase {
 
         $this->call('_CabinetUpdateCredits_8c024ba0');
 
-        $this->shouldCall('_FUN_8c04988c')->with($this->addressOf('_var_creditInfo_8c1d8d20'));
+        $this->shouldCall('_nlaGetCreditData')->with($this->addressOf('_var_creditInfo_8c1d8d20'));
     }
 
     private function shouldChime(): void

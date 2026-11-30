@@ -1058,7 +1058,7 @@ STATIC void drawLoadingDemo_8c026cf8(int arg)
         CabinetApplyVolume_8c024294(1);
         sdMidiPlay(var_midiHandles_8c0fcd28[1], 1, 0, 0);
         var_loadingStarted_8c1d90a4 = 1;
-        FUN_8c0499c4(0, 0);
+        nlaCheckCreditEnough(0, 0);
     }
 }
 

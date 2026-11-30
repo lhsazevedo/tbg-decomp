@@ -1,22 +1,23 @@
 ; 04b1e4: split from 04b1ac (bootstrapped from epr-23468a.ic22, commit 59a6c41e)
-          .EXPORT     _FUN_8c04b1e4
-          .EXPORT     _FUN_8c04b200
-          .EXPORT     _FUN_8c04b238
-          .EXPORT     _FUN_8c04b248
-          .EXPORT     _FUN_8c04b268
-          .EXPORT     _FUN_8c04b2b4
-          .EXPORT     _FUN_8c04b2e8
-          .EXPORT     _FUN_8c04b388
-          .EXPORT     _FUN_8c04b40c
-          .EXPORT     _FUN_8c04b462
-          .EXPORT     _FUN_8c04b4a8
-          .EXPORT     _FUN_8c04b4ee
-          .EXPORT     _FUN_8c04b51a
-          .EXPORT     _FUN_8c04b54a
-          .EXPORT     _FUN_8c04b54e
-          .EXPORT     _init_replyHandlers_8c0701b8
+; @library
+          .EXPORT     _jammaResetFunc
+          .EXPORT     _jammaMainIDFunc
+          .EXPORT     _jamma1Req0AckFunc
+          .EXPORT     _jamma1ReqReportOnlyAckFunc
+          .EXPORT     _jammaAnyReqReportOnlyAckFunc
+          .EXPORT     _jamma1Req1DataAckFunc
+          .EXPORT     _jammaStringAckFunc
+          .EXPORT     _jammaPlayerSwitchAckFunc
+          .EXPORT     _jammaChannelAckFunc
+          .EXPORT     _jammaScreenAckFunc
+          .EXPORT     _jammaHopperAckFunc
+          .EXPORT     _jammaCoinSlotFunc
+          .EXPORT     _jammaAnalogOutFunc
+          .EXPORT     _jammaPrinterOutputFunc
+          .EXPORT     _jammaPrinterControlFunc
+          .EXPORT     _nlaJAMMAAckFunctionTable
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c04b1e4:
+_jammaResetFunc:
           MOV.L       @(8,R4),R3
           ADD         #1,R3
           MOV.L       R3,@(8,R4)
@@ -31,7 +32,7 @@ _FUN_8c04b1e4:
           MOV.L       R2,@(4,R4)
           RTS
           MOV         #1,R0
-_FUN_8c04b200:
+_jammaMainIDFunc:
           MOV.L       @(12,R4),R3
           MOV.L       @(12,R4),R5
           ADD         #1,R3
@@ -62,7 +63,7 @@ LAB_8c04b22c:
           BF          LAB_8c04b220
           RTS
           MOV         R5,R0
-_FUN_8c04b238:
+_jamma1Req0AckFunc:
           MOV.L       @(8,R4),R3
           ADD         #1,R3
           MOV.L       R3,@(8,R4)
@@ -71,7 +72,7 @@ _FUN_8c04b238:
           MOV.L       R2,@(4,R4)
           RTS
           MOV         #1,R0
-_FUN_8c04b248:
+_jamma1ReqReportOnlyAckFunc:
           MOV.L       @(12,R4),R3
           MOV.L       @(12,R4),R5
           ADD         #1,R3
@@ -88,7 +89,7 @@ _FUN_8c04b248:
           ADD         #-1,R2
           RTS
           MOV.L       R2,@(4,R4)
-_FUN_8c04b268:
+_jammaAnyReqReportOnlyAckFunc:
           MOV.L       @(12,R4),R3
           MOV.L       @(12,R4),R7
           ADD         #1,R3
@@ -129,7 +130,7 @@ LAB_8c04b29e:
 LAB_8c04b2b0:
           RTS
           MOV         R7,R0
-_FUN_8c04b2b4:
+_jamma1Req1DataAckFunc:
           MOV.L       @(12,R4),R3
           MOV.L       @(12,R4),R5
           ADD         #1,R3
@@ -157,7 +158,7 @@ _FUN_8c04b2b4:
 LAB_8c04b2e4:
           RTS
           MOV         R5,R0
-_FUN_8c04b2e8:
+_jammaStringAckFunc:
           MOV.L       @(12,R4),R3
           MOV.L       @(12,R4),R5
           ADD         #1,R3
@@ -218,7 +219,7 @@ LAB_8c04b328:
           .DATA.L     H'63421423
           .DATA.L     H'243273FF
           .DATA.L     H'0009000B
-_FUN_8c04b388:
+_jammaPlayerSwitchAckFunc:
           MOV.L       R12,@-R15
           MOV.L       @(12,R4),R3
           MOV.L       @(12,R4),R12
@@ -290,7 +291,7 @@ LAB_8c04b406:
           MOV         R12,R0
           RTS
           MOV.L       @R15+,R12
-_FUN_8c04b40c:
+_jammaChannelAckFunc:
           MOV.L       @(12,R4),R3
           MOV.L       @(12,R4),R6
           ADD         #1,R3
@@ -337,7 +338,7 @@ LAB_8c04b458:
 LAB_8c04b45e:
           RTS
           MOV         R6,R0
-_FUN_8c04b462:
+_jammaScreenAckFunc:
           MOV.L       @(12,R4),R3
           MOV.L       @(12,R4),R6
           ADD         #1,R3
@@ -375,7 +376,7 @@ LAB_8c04b494:
 LAB_8c04b4a4:
           RTS
           MOV         R6,R0
-_FUN_8c04b4a8:
+_jammaHopperAckFunc:
           MOV.L       @(12,R4),R3
           MOV.L       @(12,R4),R6
           ADD         #1,R3
@@ -413,7 +414,7 @@ LAB_8c04b4da:
 LAB_8c04b4ea:
           RTS
           MOV         R6,R0
-_FUN_8c04b4ee:
+_jammaCoinSlotFunc:
           MOV.L       @(12,R4),R3
           MOV.L       @(12,R4),R5
           ADD         #1,R3
@@ -436,7 +437,7 @@ _FUN_8c04b4ee:
           ADD         #-3,R2
           RTS
           MOV.L       R2,@(4,R4)
-_FUN_8c04b51a:
+_jammaAnalogOutFunc:
           MOV.L       @(12,R4),R3
           ADD         #1,R3
           MOV.L       R3,@(12,R4)
@@ -461,15 +462,15 @@ _FUN_8c04b51a:
           MOV.L       R2,@(4,R4)
           RTS
           MOV         #1,R0
-_FUN_8c04b54a:
+_jammaPrinterOutputFunc:
           BRA         LAB_8c04b328
           NOP
-_FUN_8c04b54e:
-          BRA         _FUN_8c04b268
+_jammaPrinterControlFunc:
+          BRA         _jammaAnyReqReportOnlyAckFunc
           NOP
           .DATA.W     H'0000
           .SECTION    D, DATA, ALIGN=4
-_init_replyHandlers_8c0701b8:
+_nlaJAMMAAckFunctionTable:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -486,12 +487,12 @@ _init_replyHandlers_8c0701b8:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c04b2e8
-          .DATA.L     _FUN_8c04b2b4
-          .DATA.L     _FUN_8c04b2b4
-          .DATA.L     _FUN_8c04b2b4
-          .DATA.L     _FUN_8c04b2e8
-          .DATA.L     _FUN_8c04b200
+          .DATA.L     _jammaStringAckFunc
+          .DATA.L     _jamma1Req1DataAckFunc
+          .DATA.L     _jamma1Req1DataAckFunc
+          .DATA.L     _jamma1Req1DataAckFunc
+          .DATA.L     _jammaStringAckFunc
+          .DATA.L     _jammaMainIDFunc
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -502,12 +503,12 @@ _init_replyHandlers_8c0701b8:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c04b388
-          .DATA.L     _FUN_8c04b40c
-          .DATA.L     _FUN_8c04b40c
-          .DATA.L     _FUN_8c04b40c
-          .DATA.L     _FUN_8c04b2b4
-          .DATA.L     _FUN_8c04b462
+          .DATA.L     _jammaPlayerSwitchAckFunc
+          .DATA.L     _jammaChannelAckFunc
+          .DATA.L     _jammaChannelAckFunc
+          .DATA.L     _jammaChannelAckFunc
+          .DATA.L     _jamma1Req1DataAckFunc
+          .DATA.L     _jammaScreenAckFunc
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -516,15 +517,15 @@ _init_replyHandlers_8c0701b8:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c04b4a8
+          .DATA.L     _jammaHopperAckFunc
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c04b4ee
-          .DATA.L     _FUN_8c04b4ee
-          .DATA.L     _FUN_8c04b268
-          .DATA.L     _FUN_8c04b51a
-          .DATA.L     _FUN_8c04b268
-          .DATA.L     _FUN_8c04b4ee
-          .DATA.L     _FUN_8c04b4ee
+          .DATA.L     _jammaCoinSlotFunc
+          .DATA.L     _jammaCoinSlotFunc
+          .DATA.L     _jammaAnyReqReportOnlyAckFunc
+          .DATA.L     _jammaAnalogOutFunc
+          .DATA.L     _jammaAnyReqReportOnlyAckFunc
+          .DATA.L     _jammaCoinSlotFunc
+          .DATA.L     _jammaCoinSlotFunc
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -586,8 +587,8 @@ _init_replyHandlers_8c0701b8:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c04b54a
-          .DATA.L     _FUN_8c04b54e
+          .DATA.L     _jammaPrinterOutputFunc
+          .DATA.L     _jammaPrinterControlFunc
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -710,9 +711,9 @@ _init_replyHandlers_8c0701b8:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c04b1e4
-          .DATA.L     _FUN_8c04b248
-          .DATA.L     _FUN_8c04b238
+          .DATA.L     _jammaResetFunc
+          .DATA.L     _jamma1ReqReportOnlyAckFunc
+          .DATA.L     _jamma1Req0AckFunc
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000

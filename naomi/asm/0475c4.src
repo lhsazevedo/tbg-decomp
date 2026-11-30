@@ -1,4 +1,5 @@
 ; 0475c4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     __quick_evn_mvn
           .IMPORT     _kdGetDevice
           .IMPORT     _kdGetStatus
@@ -39,22 +40,22 @@
           .EXPORT     _FUN_8c047f20
           .EXPORT     _FUN_8c047f74
           .EXPORT     _FUN_8c047f84
-          .EXPORT     _FUN_8c047f94
+          .EXPORT     _nlaInitCreditData
           .EXPORT     _FUN_8c047fa2
           .EXPORT     _FUN_8c047fc2
           .EXPORT     _FUN_8c047fd2
           .EXPORT     _FUN_8c047fe0
           .EXPORT     _FUN_8c048000
           .EXPORT     _FUN_8c04800e
-          .EXPORT     _FUN_8c04801c
-          .EXPORT     _FUN_8c048030
-          .EXPORT     _FUN_8c048060
-          .EXPORT     _FUN_8c048076
-          .EXPORT     _FUN_8c04808c
-          .EXPORT     _FUN_8c0480d6
+          .EXPORT     _nlaGetTestModeCount
+          .EXPORT     _nlaSetTestModeCount
+          .EXPORT     _nlaJumpGameMode
+          .EXPORT     _nlaJumpTestMode
+          .EXPORT     _nlaJumpGameTestMode
+          .EXPORT     _nlaGetSerialID
           .EXPORT     _FUN_8c048114
-          .EXPORT     _FUN_8c048222
-          .EXPORT     _FUN_8c04826e
+          .EXPORT     _nlaGetROMDMAStatus
+          .EXPORT     _nlaReadROM
           .EXPORT     _FUN_8c0482c8
           .EXPORT     _FUN_8c048484
           .EXPORT     _FUN_8c048492
@@ -73,49 +74,49 @@
           .EXPORT     _FUN_8c048f08
           .EXPORT     _FUN_8c048f4c
           .EXPORT     _FUN_8c048f54
-          .EXPORT     _FUN_8c048fb8
-          .EXPORT     _FUN_8c049032
-          .EXPORT     _FUN_8c0490c0
-          .EXPORT     _FUN_8c0490f6
-          .EXPORT     _FUN_8c049128
-          .EXPORT     _FUN_8c0491e6
-          .EXPORT     _FUN_8c0492be
-          .EXPORT     _FUN_8c049326
-          .EXPORT     _FUN_8c0493ca
+          .EXPORT     _nlaJAMMAResetRequest
+          .EXPORT     _nlaJAMMARequest
+          .EXPORT     _nlaJAMMAAcknowledgeRequest
+          .EXPORT     _nlaJAMMAAcknowledge
+          .EXPORT     _nlaJAMMAAcknowledge2
+          .EXPORT     _nlaJAMMAAcknowledge2Double
+          .EXPORT     _nlaJAMMAAutoCommandEntry
+          .EXPORT     _nlaJAMMAAutoCommandHeadRequest
+          .EXPORT     _nlaOldJAMMAAccess
           .EXPORT     _FUN_8c049460
           .EXPORT     _FUN_8c0494d6
           .EXPORT     _FUN_8c04954c
           .EXPORT     _FUN_8c049568
           .EXPORT     _FUN_8c0495b8
           .EXPORT     _FUN_8c0495be
-          .EXPORT     _FUN_8c0496bc
+          .EXPORT     _nlaInitSystem
           .EXPORT     _FUN_8c0496ea
           .EXPORT     _FUN_8c049706
-          .EXPORT     _FUN_8c049830
-          .EXPORT     _FUN_8c049844
-          .EXPORT     _FUN_8c04984e
-          .EXPORT     _FUN_8c04985c
+          .EXPORT     _nlaInitUserBackup
+          .EXPORT     _nlaInitUserEEPROM
+          .EXPORT     _nlaUpdateUserBackup
+          .EXPORT     _nlaUpdateUserEEPROM
           .EXPORT     _FUN_8c049870
-          .EXPORT     _FUN_8c04988c
-          .EXPORT     _FUN_8c049988
-          .EXPORT     _FUN_8c0499c4
-          .EXPORT     _FUN_8c049ad4
-          .EXPORT     _FUN_8c049ada
-          .EXPORT     _FUN_8c049afe
-          .EXPORT     _FUN_8c049b22
+          .EXPORT     _nlaGetCreditData
+          .EXPORT     _nlaGetCreditSound
+          .EXPORT     _nlaCheckCreditEnough
+          .EXPORT     _nlaGetCoinMeterCount
+          .EXPORT     _nlaCreditServiceRoutine
+          .EXPORT     _nlaUpdateTotalTime
+          .EXPORT     _nlaUpdateCreditData
           .EXPORT     _const_8c057fac
           .EXPORT     _const_8c057fcc
           .EXPORT     _init_8c06db48
           .EXPORT     _init_8c06fb38
           .EXPORT     _init_8c06fb39
           .EXPORT     _init_8c06fbac
-          .EXPORT     _var_8c25265c
+          .EXPORT     _nlaInput6149
           .EXPORT     _var_8c252661
-          .EXPORT     _var_8c25266c
-          .EXPORT     _var_8c25266d
-          .EXPORT     _var_8c25266e
-          .EXPORT     _var_8c25266f
-          .EXPORT     _var_8c252670
+          .EXPORT     _nlaOutput6149PortD
+          .EXPORT     _nlaOutput6149PortE
+          .EXPORT     _nlaOutput6149PortF
+          .EXPORT     _nlaOutput6149DirC
+          .EXPORT     _nlaTestMode
           .EXPORT     _var_8c252674
           .EXPORT     _var_8c252678
           .EXPORT     _var_8c25267c
@@ -168,7 +169,7 @@
           .EXPORT     _var_8c253458
           .EXPORT     _var_8c253459
           .EXPORT     _var_8c25355c
-          .EXPORT     _var_8c253560
+          .EXPORT     _nlaOldJAMMAIOID
           .EXPORT     _var_8c2535e0
           .SECTION    P, CODE, ALIGN=4
 _FUN_8c0475c4:
@@ -1505,7 +1506,7 @@ _FUN_8c047f84:
           MOV.L       R1,@R15
           JMP         @R0
           ADD         #4,R15
-_FUN_8c047f94:
+_nlaInitCreditData:
           ADD         #-4,R15
           MOV.L       LP_8c04804c,R2
           MOV.L       @R2,R3
@@ -1581,7 +1582,7 @@ _FUN_8c04800e:
           MOV.L       R1,@R15
           JMP         @R1
           ADD         #4,R15
-_FUN_8c04801c:
+_nlaGetTestModeCount:
           ADD         #-4,R15
           MOV.L       LP_8c04804c,R2
           MOV.L       LP_8c04805c,R1
@@ -1592,7 +1593,7 @@ _FUN_8c04801c:
           MOV.L       R4,@R15
           JMP         @R3
           ADD         #4,R15
-_FUN_8c048030:
+_nlaSetTestModeCount:
           ADD         #-4,R15
           MOV.L       LP_8c04804c,R1
           MOV.L       LP_8c04805c,R3
@@ -1618,7 +1619,7 @@ LP_8c048058:
           .DATA.L     H'0FFF0000
 LP_8c04805c:
           .DATA.L     H'A0000000
-_FUN_8c048060:
+_nlaJumpGameMode:
           ADD         #-4,R15
           MOV.L       LP_8c048104,R2
           MOV         #64,R0
@@ -1630,7 +1631,7 @@ _FUN_8c048060:
           MOV.L       R4,@R15
           JMP         @R3
           ADD         #4,R15
-_FUN_8c048076:
+_nlaJumpTestMode:
           ADD         #-4,R15
           MOV.L       LP_8c048104,R1
           MOV         #68,R0
@@ -1642,7 +1643,7 @@ _FUN_8c048076:
           MOV.L       R4,@R15
           JMP         @R2
           ADD         #4,R15
-_FUN_8c04808c:
+_nlaJumpGameTestMode:
           ADD         #-4,R15
           MOV.L       LP_8c048104,R1
           MOV         #72,R0
@@ -1668,7 +1669,7 @@ _FUN_8c04808c:
           .DATA.L     H'6243343C
           .DATA.L     H'422B2F42
           .DATA.W     H'7F04
-_FUN_8c0480d6:
+_nlaGetSerialID:
           MOV         R4,R6
           MOV.L       LP_8c04810c,R7
           MOV         #16,R4
@@ -1867,7 +1868,7 @@ LAB_8c04821c:
           MOV.L       R4,@R5
           RTS
           MOV.L       R4,@R6
-_FUN_8c048222:
+_nlaGetROMDMAStatus:
           ADD         #-4,R15
           MOV.L       LP_8c0482ac,R2
           MOV.L       @R2,R3
@@ -1891,7 +1892,7 @@ _FUN_8c048222:
           .DATA.L     H'22326362
           .DATA.L     H'000BE001
           .DATA.W     H'0009
-_FUN_8c04826e:
+_nlaReadROM:
           MOV.L       LP_8c0482b8,R2
           EXTU.W      R4,R3
           MOV.L       R3,@R2
@@ -3481,7 +3482,7 @@ LAB_8c048e8a:
           MOV.L       LP_8c048f7c,R4
           MOV.L       LP_8c048f84,R7
           MOV.L       LP_8c048f88,R6
-          BSR         _FUN_8c047f94
+          BSR         _nlaInitCreditData
           NOP
           MOV.L       LP_8c048f90,R3
           BSR         _FUN_8c047fa2
@@ -3632,7 +3633,7 @@ LP_8c048fb0:
           .DATA.L     _FUN_8c048996
 LP_8c048fb4:
           .DATA.L     _kdSetHandler
-_FUN_8c048fb8:
+_nlaJAMMAResetRequest:
           STS.L       PR,@-R15
           ADD         #-64,R15
           MOV         R15,R5
@@ -3695,7 +3696,7 @@ LAB_8c049010:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c049032:
+_nlaJAMMARequest:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-68,R15
@@ -3772,7 +3773,7 @@ LAB_8c04909a:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0490c0:
+_nlaJAMMAAcknowledgeRequest:
           STS.L       PR,@-R15
           ADD         #-64,R15
           MOV         #21,R2
@@ -3800,7 +3801,7 @@ _FUN_8c0490c0:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0490f6:
+_nlaJAMMAAcknowledge:
           STS.L       PR,@-R15
           MOV.L       LP_8c049124,R3
           JSR         @R3
@@ -3818,18 +3819,18 @@ LP_8c04910c:
           .DATA.W     H'0086
           .DATA.W     H'0000
 LP_8c049110:
-          .DATA.L     _var_8c25266f
+          .DATA.L     _nlaOutput6149DirC
 LP_8c049114:
-          .DATA.L     _var_8c25266c
+          .DATA.L     _nlaOutput6149PortD
 LP_8c049118:
-          .DATA.L     _var_8c25266d
+          .DATA.L     _nlaOutput6149PortE
 LP_8c04911c:
-          .DATA.L     _var_8c25266e
+          .DATA.L     _nlaOutput6149PortF
 LP_8c049120:
           .DATA.L     _mpdrv_setcmd
 LP_8c049124:
           .DATA.L     _kdGetDevice
-_FUN_8c049128:
+_nlaJAMMAAcknowledge2:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3934,7 +3935,7 @@ LAB_8c0491d8:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0491e6:
+_nlaJAMMAAcknowledge2Double:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3980,19 +3981,19 @@ LAB_8c049200:
 LP_8c049236:
           .DATA.W     H'0086
 LP_8c049238:
-          .DATA.L     _var_8c25266f
+          .DATA.L     _nlaOutput6149DirC
 LP_8c04923c:
-          .DATA.L     _var_8c25266c
+          .DATA.L     _nlaOutput6149PortD
 LP_8c049240:
-          .DATA.L     _var_8c25266d
+          .DATA.L     _nlaOutput6149PortE
 LP_8c049244:
-          .DATA.L     _var_8c25266e
+          .DATA.L     _nlaOutput6149PortF
 LP_8c049248:
           .DATA.L     _mpdrv_setcmd
 LP_8c04924c:
           .DATA.L     _kdGetDevice
 LP_8c049250:
-          .DATA.L     _var_8c25265c
+          .DATA.L     _nlaInput6149
 LAB_8c049254:
           MOV.B       @R7+,R3
           MOV.B       R3,@R14
@@ -4053,7 +4054,7 @@ LAB_8c0492b0:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0492be:
+_nlaJAMMAAutoCommandEntry:
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
           ADD         #-64,R15
@@ -4111,7 +4112,7 @@ LAB_8c049302:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R13
-_FUN_8c049326:
+_nlaJAMMAAutoCommandHeadRequest:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-68,R15
@@ -4134,7 +4135,7 @@ LP_8c049344:
 LP_8c049348:
           .DATA.L     _kdGetDevice
 LP_8c04934c:
-          .DATA.L     _var_8c25265c
+          .DATA.L     _nlaInput6149
 LAB_8c049350:
           MOV         R15,R14
           MOV         #33,R2
@@ -4200,7 +4201,7 @@ LAB_8c0493a4:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0493ca:
+_nlaOldJAMMAAccess:
           STS.L       PR,@-R15
           ADD         #-64,R15
           MOV.L       LP_8c049458,R3
@@ -4265,19 +4266,19 @@ LP_8c049440:
           .DATA.W     H'0086
           .DATA.W     H'0000
 LP_8c049444:
-          .DATA.L     _var_8c25266f
+          .DATA.L     _nlaOutput6149DirC
 LP_8c049448:
-          .DATA.L     _var_8c25266c
+          .DATA.L     _nlaOutput6149PortD
 LP_8c04944c:
-          .DATA.L     _var_8c25266d
+          .DATA.L     _nlaOutput6149PortE
 LP_8c049450:
-          .DATA.L     _var_8c25266e
+          .DATA.L     _nlaOutput6149PortF
 LP_8c049454:
           .DATA.L     _mpdrv_setcmd
 LP_8c049458:
           .DATA.L     _kdGetDevice
 LP_8c04945c:
-          .DATA.L     _var_8c25265c
+          .DATA.L     _nlaInput6149
 _FUN_8c049460:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -4358,12 +4359,12 @@ _FUN_8c0494d6:
           MOV.B       R14,@R1
           JSR         @R2
           MOV.B       R3,@R0
-          BSR         _FUN_8c0493ca
+          BSR         _nlaOldJAMMAAccess
           NOP
           MOV.L       LP_8c0495a8,R2
           JSR         @R2
           NOP
-          BSR         _FUN_8c0493ca
+          BSR         _nlaOldJAMMAAccess
           NOP
           MOV.L       LP_8c0495a8,R2
           JSR         @R2
@@ -4451,17 +4452,17 @@ LP_8c049590:
 LP_8c049594:
           .DATA.L     _kdGetDevice
 LP_8c049598:
-          .DATA.L     _var_8c25266c
+          .DATA.L     _nlaOutput6149PortD
 LP_8c04959c:
-          .DATA.L     _var_8c25266d
+          .DATA.L     _nlaOutput6149PortE
 LP_8c0495a0:
-          .DATA.L     _var_8c25266e
+          .DATA.L     _nlaOutput6149PortF
 LP_8c0495a4:
-          .DATA.L     _var_8c25266f
+          .DATA.L     _nlaOutput6149DirC
 LP_8c0495a8:
           .DATA.L     _FUN_8c048484
 LP_8c0495ac:
-          .DATA.L     _var_8c253560
+          .DATA.L     _nlaOldJAMMAIOID
 LP_8c0495b0:
           .DATA.L     _var_8c252a58
 LP_8c0495b4:
@@ -4604,7 +4605,7 @@ LAB_8c0496b0:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0496bc:
+_nlaInitSystem:
           MOV.L       LP_8c04980c,R2
           MOV.L       LP_8c049810,R1
           STS.L       PR,@-R15
@@ -4691,7 +4692,7 @@ _FUN_8c049706:
 LP_8c04979c:
           .DATA.L     _FUN_8c047f20
 LP_8c0497a0:
-          .DATA.L     _var_8c252670
+          .DATA.L     _nlaTestMode
 LP_8c0497a4:
           .DATA.L     _var_8c252908
 LP_8c0497a8:
@@ -4737,7 +4738,7 @@ LP_8c0497f4:
 LP_8c0497f8:
           .DATA.L     _var_8c252964
 LP_8c0497fc:
-          .DATA.L     _FUN_8c047f94
+          .DATA.L     _nlaInitCreditData
 LP_8c049800:
           .DATA.L     _FUN_8c047fa2
 LP_8c049804:
@@ -4759,7 +4760,7 @@ LP_8c049820:
           .DATA.L     H'8C252678
           .DATA.L     H'8C04761A
           .DATA.L     H'8C047678
-_FUN_8c049830:
+_nlaInitUserBackup:
           ADD         #-4,R15
           MOV.L       R4,@R15
           MOV.L       LP_8c049958,R4
@@ -4771,13 +4772,13 @@ LAB_8c049836:
           MOV.L       @R15,R4
           JMP         @R3
           ADD         #4,R15
-_FUN_8c049844:
+_nlaInitUserEEPROM:
           ADD         #-4,R15
           MOV.L       LP_8c049960,R3
           MOV.L       R4,@R15
           JMP         @R3
           ADD         #4,R15
-_FUN_8c04984e:
+_nlaUpdateUserBackup:
           MOV.L       LP_8c049958,R4
 LAB_8c049850:
           MOV.L       @R4,R2
@@ -4786,7 +4787,7 @@ LAB_8c049850:
           MOV.L       LP_8c049964,R3
           JMP         @R3
           NOP
-_FUN_8c04985c:
+_nlaUpdateUserEEPROM:
           STS.L       PR,@-R15
           MOV.L       LP_8c049968,R3
           JSR         @R3
@@ -4806,7 +4807,7 @@ _FUN_8c049870:
           .DATA.L     H'000B6447
           .DATA.L     H'D03E2342
           .DATA.L     H'0009000B
-_FUN_8c04988c:
+_nlaGetCreditData:
           MOV.L       LP_8c049984,R6
           MOV         #0,R5
           MOV         #64,R7
@@ -4907,7 +4908,7 @@ LP_8c049980:
           .DATA.L     _var_8c252920
 LP_8c049984:
           .DATA.L     _var_8c252a40
-_FUN_8c049988:
+_nlaGetCreditSound:
           MOV.W       LP_8c049aa2,R0
           MOV.L       LP_8c049aa4,R5
           MOV.L       @(R0,R5),R4
@@ -4935,7 +4936,7 @@ LAB_8c04999a:
           .DATA.L     H'0456D33D
           .DATA.L     H'D63AD43B
           .DATA.L     H'6503432B
-_FUN_8c0499c4:
+_nlaCheckCreditEnough:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -5077,11 +5078,11 @@ LP_8c049ac4:
           .DATA.L     H'8C252670
           .DATA.L     H'E100D018
           .DATA.L     H'2012000B
-_FUN_8c049ad4:
+_nlaGetCoinMeterCount:
           MOV.L       LP_8c049b34,R0
           RTS
           NOP
-_FUN_8c049ada:
+_nlaCreditServiceRoutine:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c049b38,R3
@@ -5100,7 +5101,7 @@ _FUN_8c049ada:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c049afe:
+_nlaUpdateTotalTime:
           MOV.L       LP_8c049b4c,R3
           MOV.L       @R3,R4
           MOV.L       LP_8c049b50,R1
@@ -5119,7 +5120,7 @@ _FUN_8c049afe:
           ADD         R0,R4
           RTS
           MOV.L       R4,@R2
-_FUN_8c049b22:
+_nlaUpdateCreditData:
           STS.L       PR,@-R15
           BSR         _FUN_8c04954c
           NOP
@@ -7881,19 +7882,19 @@ _init_8c06fbac:
           .DATA.L     H'3A38343A
           .DATA.L     H'000A3831
           .SECTION    B, DATA, ALIGN=4
-_var_8c25265c:
+_nlaInput6149:
           .RES.B      5
 _var_8c252661:
           .RES.B      11
-_var_8c25266c:
+_nlaOutput6149PortD:
           .RES.B      1
-_var_8c25266d:
+_nlaOutput6149PortE:
           .RES.B      1
-_var_8c25266e:
+_nlaOutput6149PortF:
           .RES.B      1
-_var_8c25266f:
+_nlaOutput6149DirC:
           .RES.B      1
-_var_8c252670:
+_nlaTestMode:
           .RES.B      4
 _var_8c252674:
           .RES.B      4
@@ -7999,7 +8000,7 @@ _var_8c253459:
           .RES.B      259
 _var_8c25355c:
           .RES.B      4
-_var_8c253560:
+_nlaOldJAMMAIOID:
           .RES.B      128
 _var_8c2535e0:
           .RES.B      4

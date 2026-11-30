@@ -23,26 +23,26 @@ return new class extends TestCase {
     {
         $this->shouldWriteLong($board + 0x88, 1);
         $this->shouldWriteLong($board + 0x8c, 1);
-        $this->shouldWriteLongTo('_var_badReplies_8c2604dc', 8);
+        $this->shouldWriteLongTo('_nlaJAMMAErrorAcknowledge', 8);
     }
 
     private function shouldCopyAndParse(int $node, array $payload, int $length, int $result): void
     {
-        $replies = $this->addressOf('_var_replies_8c254adc') + $node * 0x200;
+        $replies = $this->addressOf('_nlaJAMMAInput') + $node * 0x200;
         foreach ($payload as $i => $byte) {
             $this->shouldWriteByte($replies + $i, $byte);
         }
-        $this->shouldCall('_parseReplies_8c049d8c')
-            ->with($node, $length - 2, $replies, $this->addressOf('_var_sentCmds_8c26155c') + $node * 0x40)
+        $this->shouldCall('_nlaJAMMAMakeAcknowledgeIndex')
+            ->with($node, $length - 2, $replies, $this->addressOf('_nlaJAMMARecentAutoCommand') + $node * 0x40)
             ->andReturn($result);
     }
 
     public function test_no_reply(): void
     {
         $board = $this->alloc(0xac);
-        $this->initUint32($this->addressOf('_var_badReplies_8c2604dc'), 7);
+        $this->initUint32($this->addressOf('_nlaJAMMAErrorAcknowledge'), 7);
 
-        $this->call('_acceptReply_8c049eb8')->with(2, $board, 0);
+        $this->call('_nlaJAMMAAcknowledgeCheckSub')->with(2, $board, 0);
 
         $this->shouldFlagBadReply($board);
         $this->shouldReturn(0);
@@ -51,13 +51,13 @@ return new class extends TestCase {
     public function test_counts_the_error_and_the_status(): void
     {
         $board = $this->alloc(0xac);
-        $this->initUint32($this->addressOf('_var_badReplies_8c2604dc'), 7);
-        $status = $this->addressOf('_var_statusErrors_8c2604e4') + 2 * 0x20 + 1 * 4;
-        $report = $this->addressOf('_var_reportErrors_8c2608c4') + 2 * 0x20 + 4 * 4;
+        $this->initUint32($this->addressOf('_nlaJAMMAErrorAcknowledge'), 7);
+        $status = $this->addressOf('_nlaJAMMAAcknowError') + 2 * 0x20 + 1 * 4;
+        $report = $this->addressOf('_nlaJAMMAStatusError') + 2 * 0x20 + 4 * 4;
         $this->initUint32($status, 4);
         $this->initUint32($report, 9);
 
-        $this->call('_acceptReply_8c049eb8')->with(2, $board, $this->frame(2, 1, [1], 4, 3));
+        $this->call('_nlaJAMMAAcknowledgeCheckSub')->with(2, $board, $this->frame(2, 1, [1], 4, 3));
 
         $this->shouldFlagBadReply($board);
         $this->shouldWriteLong($status, 5);
@@ -67,14 +67,14 @@ return new class extends TestCase {
 
     public function test_another_boards_reply(): void
     {
-        $this->call('_acceptReply_8c049eb8')->with(2, $this->alloc(0xac), $this->frame(3, 0, [1], 1, 3));
+        $this->call('_nlaJAMMAAcknowledgeCheckSub')->with(2, $this->alloc(0xac), $this->frame(3, 0, [1], 1, 3));
 
         $this->shouldReturn(0);
     }
 
     public function test_copies_and_parses_the_payload(): void
     {
-        $this->call('_acceptReply_8c049eb8')->with(2, $this->alloc(0xac), $this->frame(2, 0, [1, 0x12, 0x34], 1, 5));
+        $this->call('_nlaJAMMAAcknowledgeCheckSub')->with(2, $this->alloc(0xac), $this->frame(2, 0, [1, 0x12, 0x34], 1, 5));
 
         $this->shouldCopyAndParse(2, [1, 0x12, 0x34], 5, 1);
         $this->shouldReturn(1);
@@ -84,7 +84,7 @@ return new class extends TestCase {
     {
         $board = $this->alloc(0xac);
 
-        $this->call('_acceptReply_8c049eb8')->with(2, $board, $this->frame(2, 0, [1, 0x12], 1, 4));
+        $this->call('_nlaJAMMAAcknowledgeCheckSub')->with(2, $board, $this->frame(2, 0, [1, 0x12], 1, 4));
 
         $this->shouldCopyAndParse(2, [1, 0x12], 4, 0);
         $this->shouldWriteLong($board + 0x8c, 1);

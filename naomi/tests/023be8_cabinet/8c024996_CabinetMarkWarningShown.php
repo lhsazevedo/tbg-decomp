@@ -7,11 +7,11 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     public function test_sets_the_flag_and_saves(): void
     {
-        $this->setSize('_FUN_8c04984e', 4);
+        $this->setSize('_nlaUpdateUserBackup', 4);
 
         $this->call('_CabinetMarkWarningShown_8c024996');
 
         $this->shouldWriteLong($this->addressOf('_var_settings_8c174164') + 4, 1);
-        $this->shouldCall('_FUN_8c04984e');
+        $this->shouldCall('_nlaUpdateUserBackup');
     }
 };

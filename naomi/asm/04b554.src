@@ -1,18 +1,19 @@
 ; 04b554: split from 04b1ac (bootstrapped from epr-23468a.ic22, commit 59a6c41e)
-          .IMPORT     _FUN_8c0493ca
-          .IMPORT     _var_8c25265c
-          .IMPORT     _var_8c25266c
-          .IMPORT     _var_8c25266d
-          .IMPORT     _var_8c25266e
-          .IMPORT     _var_8c25266f
-          .IMPORT     _var_8c253560
-          .IMPORT     _var_boards_8c253608
-          .IMPORT     _var_replies_8c254adc
-          .IMPORT     _var_replyOffsets_8c2588dc
-          .EXPORT     _FUN_8c04b554
-          .EXPORT     _FUN_8c04b798
+; @library
+          .IMPORT     _nlaOldJAMMAAccess
+          .IMPORT     _nlaInput6149
+          .IMPORT     _nlaOutput6149PortD
+          .IMPORT     _nlaOutput6149PortE
+          .IMPORT     _nlaOutput6149PortF
+          .IMPORT     _nlaOutput6149DirC
+          .IMPORT     _nlaOldJAMMAIOID
+          .IMPORT     _nlaJAMMAInfo
+          .IMPORT     _nlaJAMMAInput
+          .IMPORT     _nlaJAMMAAcknowledgeIndex
+          .EXPORT     _nlaJAMMAOldRead
+          .EXPORT     _nlaInitOldJAMMA
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c04b554:
+_nlaJAMMAOldRead:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -238,13 +239,13 @@ LP_8c04b70c:
           .DATA.W     H'0084
           .DATA.W     H'0000
 LP_8c04b710:
-          .DATA.L     _FUN_8c0493ca
+          .DATA.L     _nlaOldJAMMAAccess
 LP_8c04b714:
-          .DATA.L     _var_8c25265c
+          .DATA.L     _nlaInput6149
 LP_8c04b718:
-          .DATA.L     _var_replyOffsets_8c2588dc
+          .DATA.L     _nlaJAMMAAcknowledgeIndex
 LP_8c04b71c:
-          .DATA.L     _var_replies_8c254adc
+          .DATA.L     _nlaJAMMAInput
 LAB_8c04b720:
           MOV.B       R0,@(12,R4)
           MOV         R5,R0
@@ -306,7 +307,7 @@ LAB_8c04b720:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c04b798:
+_nlaInitOldJAMMA:
           MOV.L       LP_8c04b7f8,R3
           MOV         #0,R7
           MOV.L       LP_8c04b804,R0
@@ -361,15 +362,15 @@ LP_8c04b7f4:
           .DATA.W     H'0094
           .DATA.W     H'0000
 LP_8c04b7f8:
-          .DATA.L     _var_8c25266c
+          .DATA.L     _nlaOutput6149PortD
 LP_8c04b7fc:
-          .DATA.L     _var_8c25266d
+          .DATA.L     _nlaOutput6149PortE
 LP_8c04b800:
-          .DATA.L     _var_8c25266e
+          .DATA.L     _nlaOutput6149PortF
 LP_8c04b804:
-          .DATA.L     _var_8c25266f
+          .DATA.L     _nlaOutput6149DirC
 LP_8c04b808:
-          .DATA.L     _var_8c253560
+          .DATA.L     _nlaOldJAMMAIOID
 LP_8c04b80c:
-          .DATA.L     _var_boards_8c253608
+          .DATA.L     _nlaJAMMAInfo
           .END

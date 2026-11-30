@@ -11,7 +11,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     public function test_too_large_writes_nothing(): void
     {
-        $this->call('_CartWriteRam_8c0474c4')->with(0x2000000, $this->alloc(4), 0x10001);
+        $this->call('_nlaPFSBDecodeRequest')->with(0x2000000, $this->alloc(4), 0x10001);
 
         $this->shouldReturn(0);
     }

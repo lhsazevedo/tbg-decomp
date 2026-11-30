@@ -90,6 +90,11 @@ every shared address. Two kinds of names are exempt from the address suffix:
   functions whose name must match an official SDK header verbatim (e.g. `BupInit`,
   `main`, `scif_flush`) — the compiler/linker already enforces these are correct, so
   the address suffix would be redundant.
+- **Library units**: SDK library code linked into the game (NAOMI's `coin`, `jvs`,
+  `cart`, `0475c4`), tagged `@library` in place of `@unit`. Their symbols take the
+  SDK's names verbatim (`nlaJAMMAInit`), exempt from every naming rule here; a
+  symbol the SDK revision lacks gets a name in the same style, or keeps its
+  placeholder.
 - Everything else must have the address suffix; there is no other exemption.
 
 `scripts/check_test_naming.py` checks (informationally -- it never fails the build)

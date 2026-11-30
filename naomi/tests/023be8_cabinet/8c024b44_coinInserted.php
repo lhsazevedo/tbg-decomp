@@ -7,11 +7,11 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function coin(int $coin, int $result): void
     {
-        $this->setSize('_FUN_8c049988', 4);
+        $this->setSize('_nlaGetCreditSound', 4);
 
         $this->call('_coinInserted_8c024b44');
 
-        $this->shouldCall('_FUN_8c049988')->andReturn($coin);
+        $this->shouldCall('_nlaGetCreditSound')->andReturn($coin);
         $this->shouldReturn($result);
     }
 

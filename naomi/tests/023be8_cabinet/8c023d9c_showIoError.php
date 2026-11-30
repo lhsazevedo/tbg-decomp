@@ -7,20 +7,20 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function resolveSymbols(): void
     {
-        foreach (['_njPrintSize', '_njWaitVSync', '_FUN_8c0493ca', '_SbExitSystem_8c014a24',
-                  '_FUN_8c048076', '_njPrint'] as $fn) {
+        foreach (['_njPrintSize', '_njWaitVSync', '_nlaOldJAMMAAccess', '_SbExitSystem_8c014a24',
+                  '_nlaJumpTestMode', '_njPrint'] as $fn) {
             $this->setSize($fn, 4);
         }
         $this->setSize('_var_8c252661', 1);
-        $this->setSize('_var_boardCount_8c253600', 4);
-        $this->setSize('_var_boards_8c253608', 31 * 0xac);
-        $this->initUint32($this->addressOf('_var_boardCount_8c253600'), 0);
+        $this->setSize('_nlaJAMMANodes', 4);
+        $this->setSize('_nlaJAMMAInfo', 31 * 0xac);
+        $this->initUint32($this->addressOf('_nlaJAMMANodes'), 0);
     }
 
     private function shouldStartFrame(): void
     {
         $this->shouldCall('_njWaitVSync');
-        $this->shouldCall('_FUN_8c0493ca');
+        $this->shouldCall('_nlaOldJAMMAAccess');
     }
 
     public function test_0_is_no_error(): void
@@ -33,7 +33,7 @@ return new class extends TestCase {
     public function test_1_no_board_forever(): void
     {
         $this->resolveSymbols();
-        $this->initUint32($this->addressOf('_var_boardCount_8c253600'), 0);
+        $this->initUint32($this->addressOf('_nlaJAMMANodes'), 0);
         $this->initUint8($this->addressOf('_var_8c252661'), 0x10);
 
         $this->call('_showIoError_8c023d9c')->with(1);
@@ -48,9 +48,9 @@ return new class extends TestCase {
     public function test_2_shows_the_boards_specification(): void
     {
         $this->resolveSymbols();
-        $this->initUint32($this->addressOf('_var_boardCount_8c253600'), 1);
+        $this->initUint32($this->addressOf('_nlaJAMMANodes'), 1);
         $this->initUint8($this->addressOf('_var_8c252661'), 0x10);
-        $board = $this->addressOf('_var_boards_8c253608') + 0xac;
+        $board = $this->addressOf('_nlaJAMMAInfo') + 0xac;
         $this->initUint8($board + 0x94, 2);
         $this->initUint8($board + 0x95, 12);
         $this->initUint8($board + 0x96, 2);
@@ -72,7 +72,7 @@ return new class extends TestCase {
     public function test_3_link_errors_and_the_test_switch(): void
     {
         $this->resolveSymbols();
-        $this->initUint32($this->addressOf('_var_boardCount_8c253600'), 1);
+        $this->initUint32($this->addressOf('_nlaJAMMANodes'), 1);
         $this->initUint8($this->addressOf('_var_8c252661'), 0);
 
         $this->call('_showIoError_8c023d9c')->with(3);
@@ -82,7 +82,7 @@ return new class extends TestCase {
         $this->shouldCall('_SbExitSystem_8c014a24');
         $this->shouldCall('_njWaitVSync');
         $this->shouldCall('_njWaitVSync');
-        $this->shouldCall('_FUN_8c048076');
+        $this->shouldCall('_nlaJumpTestMode');
         $this->shouldCall('_njPrint')->with(0x00000015);
         $this->shouldStartFrame();
         $this->forceStop();
@@ -91,7 +91,7 @@ return new class extends TestCase {
     public function test_error_blinks_32_frames_of_64(): void
     {
         $this->resolveSymbols();
-        $this->initUint32($this->addressOf('_var_boardCount_8c253600'), 1);
+        $this->initUint32($this->addressOf('_nlaJAMMANodes'), 1);
         $this->initUint8($this->addressOf('_var_8c252661'), 0x10);
 
         $this->call('_showIoError_8c023d9c')->with(3);

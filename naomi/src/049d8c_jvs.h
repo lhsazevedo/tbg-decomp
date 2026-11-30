@@ -1,5 +1,5 @@
-/* 8c049d8c: NAOMI-only, the JVS I/O boards: addressing, identification and
-   the switch and coin polls. */
+/* 8c049d8c: libjamma's nlajamma.c (NAOMI SDK), the JVS I/O boards:
+   addressing, identification and the switch and coin polls. */
 #ifndef _049D8C_JVS_H
 #define _049D8C_JVS_H
 
@@ -65,33 +65,33 @@ typedef struct {
     Uint8 *reply_0x0c;
 } JvsCursor;
 
-extern int var_boardCount_8c253600;
-extern int var_pollBoard_8c253604;
-extern JvsBoard var_boards_8c253608[JVS_MAX_BOARDS];
-extern Uint8 var_replies_8c254adc[JVS_MAX_BOARDS][0x200];
-/* each command's report in var_replies, or -1 */
-extern int var_replyOffsets_8c2588dc[JVS_MAX_BOARDS][0x100];
-extern int var_badReplies_8c2604dc;
-extern int var_parseErrors_8c2604e0;
-extern int var_statusErrors_8c2604e4[JVS_MAX_BOARDS][8];
-extern int var_reportErrors_8c2608c4[JVS_MAX_BOARDS][8];
-extern int var_pollCmdsLen_8c260ca4[JVS_MAX_BOARDS];
-extern Uint8 var_pollCmds_8c260d20[JVS_MAX_BOARDS][0x20];
-extern int var_queuedLen_8c261100[JVS_MAX_BOARDS];
-extern Uint8 var_queued_8c26117c[JVS_MAX_BOARDS][0x20];
-extern Uint8 var_sentCmds_8c26155c[JVS_MAX_BOARDS][0x40];
-extern int var_coinCounts_8c261d1c[JVS_MAX_BOARDS][4];
-extern int var_coinResetting_8c261f0c[JVS_MAX_BOARDS][4];
-extern int var_newCoins_8c2620fc;
-extern int var_replyLen_8c262100;
-extern Uint8 var_dualRequest_8c262104[0x10];
+extern int nlaJAMMANodes;
+extern int nlaJAMMAPrimaryNode;
+extern JvsBoard nlaJAMMAInfo[JVS_MAX_BOARDS];
+extern Uint8 nlaJAMMAInput[JVS_MAX_BOARDS][0x200];
+/* each command's report in nlaJAMMAInput, or -1 */
+extern int nlaJAMMAAcknowledgeIndex[JVS_MAX_BOARDS][0x100];
+extern int nlaJAMMAErrorAcknowledge;
+extern int nlaJAMMAErrorReport;
+extern int nlaJAMMAAcknowError[JVS_MAX_BOARDS][8];
+extern int nlaJAMMAStatusError[JVS_MAX_BOARDS][8];
+extern int nlaJAMMAAutoCommandBytes[JVS_MAX_BOARDS];
+extern Uint8 nlaJAMMAAutoCommand[JVS_MAX_BOARDS][0x20];
+extern int nlaJAMMAAddCommandBytes[JVS_MAX_BOARDS];
+extern Uint8 nlaJAMMAAddCommand[JVS_MAX_BOARDS][0x20];
+extern Uint8 nlaJAMMARecentAutoCommand[JVS_MAX_BOARDS][0x40];
+extern int nlaJAMMACoinOld[JVS_MAX_BOARDS][4];
+extern int nlaJAMMACoinFlg[JVS_MAX_BOARDS][4];
+extern int nlaSystemBackupUpdateFlag;
+extern int nlaJAMMAAckBytes;
+extern Uint8 addcmd[0x10];
 
-void JvsRecordSentPollFirst_8c049e02(int node, int len, Uint8 *cmds);
-void JvsPoll_8c04a200(int node, int *bits, Uint32 *coins);
-void JvsPollSync_8c04a27a(int node, int *bits, Uint32 *coins);
-void JvsPollDual_8c04a3b0(int node, int *bits, Uint32 *coins, int node2, int *bits2, Uint32 *coins2);
-void JvsPollDualSync_8c04a45c(int node, int *bits, Uint32 *coins, int node2, int *bits2, Uint32 *coins2);
-void JvsSetPollBoard_8c04a504(int node);
-void JvsInit_8c04a960(void);
+void nlaJAMMAKeepCommandTail(int node, int len, Uint8 *cmds);
+void nlaJAMMAReadNoWait(int node, int *bits, Uint32 *coins);
+void nlaJAMMARead(int node, int *bits, Uint32 *coins);
+void nlaJAMMAReadDoubleNoWait(int node, int *bits, Uint32 *coins, int node2, int *bits2, Uint32 *coins2);
+void nlaJAMMAReadDouble(int node, int *bits, Uint32 *coins, int node2, int *bits2, Uint32 *coins2);
+void nlaJAMMASetPrimaryNode(int node);
+void nlaJAMMAInit(void);
 
 #endif /* _049D8C_JVS_H */

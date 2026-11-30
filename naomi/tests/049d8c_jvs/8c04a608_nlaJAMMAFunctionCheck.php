@@ -8,7 +8,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function resolveSymbols(): void
     {
-        foreach (['_FUN_8c049032', '_FUN_8c0490c0', '_FUN_8c0490f6', '__divls'] as $fn) {
+        foreach (['_nlaJAMMARequest', '_nlaJAMMAAcknowledgeRequest', '_nlaJAMMAAcknowledge', '__divls'] as $fn) {
             $this->setSize($fn, 4);
         }
     }
@@ -26,32 +26,32 @@ return new class extends TestCase {
 
     private function board(int $node): int
     {
-        return $this->addressOf('_var_boards_8c253608') + $node * 0xac;
+        return $this->addressOf('_nlaJAMMAInfo') + $node * 0xac;
     }
 
     /* Sends the one-byte command `cmd` to `node` and checks its reply. */
     private function shouldAsk(int $node, int $cmd, int $reply, int $ok): void
     {
-        $this->shouldCall('_waitTwoVSyncs_8c04a50a');
-        $this->shouldCall('_FUN_8c049032')->do(function () use ($node, $cmd) {
+        $this->shouldCall('_jammaAccessWait');
+        $this->shouldCall('_nlaJAMMARequest')->do(function () use ($node, $cmd) {
             if ($this->registers[4]->value !== 0 || $this->registers[5]->value !== $node
                 || $this->registers[6]->value !== 1
                 || $this->memory->readUInt8($this->registers[7]->value)->value !== $cmd) {
                 throw new \Exception("command $cmd");
             }
         });
-        $this->shouldCall('_waitTwoVSyncs_8c04a50a');
-        $this->shouldCall('_FUN_8c0490c0')->with(0);
-        $this->shouldCall('_waitTwoVSyncs_8c04a50a');
-        $this->shouldCall('_FUN_8c0490f6')->with(0)->andReturn($reply);
-        $this->shouldCall('_checkReply_8c049f98')->with($node, $this->board($node), $reply)->andReturn($ok);
+        $this->shouldCall('_jammaAccessWait');
+        $this->shouldCall('_nlaJAMMAAcknowledgeRequest')->with(0);
+        $this->shouldCall('_jammaAccessWait');
+        $this->shouldCall('_nlaJAMMAAcknowledge')->with(0)->andReturn($reply);
+        $this->shouldCall('_nlaJAMMAAcknowledgeCheckSub2')->with($node, $this->board($node), $reply)->andReturn($ok);
     }
 
     public function test_reads_the_identity_and_builds_the_poll(): void
     {
         $this->resolveSymbols();
         $board = $this->board(2);
-        $poll = $this->addressOf('_var_pollCmds_8c260d20') + 2 * 0x20;
+        $poll = $this->addressOf('_nlaJAMMAAutoCommand') + 2 * 0x20;
         $features = [
             0x01, 0x02, 0x0d, 0x00,
             0x02, 0x02, 0x00, 0x00,
@@ -62,7 +62,7 @@ return new class extends TestCase {
             0x00,
         ];
 
-        $this->call('_identifyBoard_8c04a608')->with(2);
+        $this->call('_nlaJAMMAFunctionCheck')->with(2);
 
         $this->shouldAsk(2, 0x10, $this->frame(6, [0x41, 0x42, 0x00]), 1);
         foreach ([0x41, 0x42, 0x00] as $i => $byte) {
@@ -105,7 +105,7 @@ return new class extends TestCase {
         $this->shouldWriteByte($poll + 9, 1);
         // outputs
         $this->shouldWriteByte($board + 0xa0, 6);
-        $this->shouldWriteLong($this->addressOf('_var_pollCmdsLen_8c260ca4') + 2 * 4, 10);
+        $this->shouldWriteLong($this->addressOf('_nlaJAMMAAutoCommandBytes') + 2 * 4, 10);
         $this->shouldReturn(1);
     }
 
@@ -113,9 +113,9 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
         $board = $this->board(1);
-        $poll = $this->addressOf('_var_pollCmds_8c260d20') + 1 * 0x20;
+        $poll = $this->addressOf('_nlaJAMMAAutoCommand') + 1 * 0x20;
 
-        $this->call('_identifyBoard_8c04a608')->with(1);
+        $this->call('_nlaJAMMAFunctionCheck')->with(1);
 
         $this->shouldAsk(1, 0x10, $this->frame(3, []), 1);
         $this->shouldAsk(1, 0x11, $this->frame(3, [0x13]), 1);
@@ -136,7 +136,7 @@ return new class extends TestCase {
         $this->shouldWriteByte($poll + 2, 0);
         // backup
         $this->shouldWriteByte($board + 0xa4, 1);
-        $this->shouldWriteLong($this->addressOf('_var_pollCmdsLen_8c260ca4') + 1 * 4, 3);
+        $this->shouldWriteLong($this->addressOf('_nlaJAMMAAutoCommandBytes') + 1 * 4, 3);
         $this->shouldReturn(1);
     }
 
@@ -144,7 +144,7 @@ return new class extends TestCase {
     {
         $this->resolveSymbols();
 
-        $this->call('_identifyBoard_8c04a608')->with(2);
+        $this->call('_nlaJAMMAFunctionCheck')->with(2);
 
         $this->shouldAsk(2, 0x10, 0, 0);
         $this->shouldReturn(0);

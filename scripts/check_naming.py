@@ -31,13 +31,16 @@ Naming rules (see AGENTS.md "Naming Conventions"):
   - a small allowlist of names with no address suffix (SDK-mirrored `main`,
     `scif_*`, ...; infra `serialprintf`; SDK inline `intArrayChecksum`) and
     `DEBUG_<Name>` (SERIAL_DEBUG string tables, compile-time only).
+  - a library unit (SDK library code, `@library` in place of `@unit`) is
+    exempt from all of the above: its symbols take the SDK's names verbatim.
 
 The NAOMI game units (`naomi/<name>` entries of build.py's NAOMI_UNITS, built from
 naomi/asm/<name>.src by `./build.py matching --version naomi` into
 build/output_matching_naomi/naomi/asm/<name>.obj) are checked too, under the
 raw-asm rule: function names are enforced only once the unit's `.src` declares
 `; @unit <ShortUnit>`; data names always. The library-side gap units of
-naomi/asm (not in NAOMI_UNITS) are SDK territory and skipped. NAOMI names carry
+naomi/asm (not in NAOMI_UNITS) are SDK territory and skipped; the SDK units
+NAOMI_UNITS does list are `@library`. NAOMI names carry
 NAOMI addresses (load base 8c020000) or a Rev A name's DC address; both fit
 `_8c<hex6>`.
 
@@ -107,6 +110,9 @@ DEBUG_NAMES_RE = re.compile(r"^DEBUG_[A-Za-z][A-Za-z0-9]*$")
 
 # `/* @unit Pause */` (in a .c) or `; @unit Pause` (in a .src): the unit's ShortUnit.
 UNIT_TAG_RE = re.compile(r"@unit\s+(\S+)")
+# `/* @library */` or `; @library`, in place of `@unit`: SDK library code.
+LIBRARY_TAG_RE = re.compile(r"@library\b")
+LIBRARY = "@library"   # a library unit's "ShortUnit": no naming rule applies
 SHORTUNIT_RE = re.compile(r"^[A-Z][A-Za-z0-9]*$")
 ADDR_SUFFIX_RE = re.compile(r"_8c([0-9a-f]{6})$")
 
@@ -245,8 +251,12 @@ def inspect_defined(obj):
 
 
 def naomi_shortunit(src_path):
-    """The ShortUnit from a `; @unit <Token>` line in a naomi/asm `.src`, or None."""
-    m = UNIT_TAG_RE.search(src_path.read_text(encoding="shift_jis"))
+    """The ShortUnit from a `; @unit <Token>` line in a naomi/asm `.src`,
+    LIBRARY for `; @library`, or None."""
+    text = src_path.read_text(encoding="shift_jis")
+    if LIBRARY_TAG_RE.search(text):
+        return LIBRARY
+    m = UNIT_TAG_RE.search(text)
     return m.group(1) if m and SHORTUNIT_RE.match(m.group(1)) else None
 
 
@@ -263,13 +273,16 @@ def c_units(repo_root):
 
 def unit_shortunit(repo_root, unit):
     """Read a unit's `.c` and return (source_rel_path_str_or_None,
-    shortunit_or_None, error_or_None). error is set when the `@unit` token is
-    present but malformed."""
+    shortunit_or_None, error_or_None). shortunit is LIBRARY for an `@library`
+    unit; error is set when the `@unit` token is present but malformed."""
     src = repo_root / c_source(unit)
     if not src.is_file():
         return None, None, None
-    m = UNIT_TAG_RE.search(src.read_text(encoding="shift_jis"))
+    text = src.read_text(encoding="shift_jis")
     rel = str(src.relative_to(repo_root))
+    if LIBRARY_TAG_RE.search(text):
+        return rel, LIBRARY, None
+    m = UNIT_TAG_RE.search(text)
     if not m:
         return rel, None, None
     token = m.group(1)
@@ -350,7 +363,9 @@ def check_externs(repo_root, units):
 
 def check_symbol(name, kind, is_public, shortunit):
     """Returns a violation message for one defined symbol, or None if it conforms.
-    `shortunit` is the owning unit's ShortUnit (or None if untagged)."""
+    `shortunit` is the owning unit's ShortUnit (LIBRARY, or None if untagged)."""
+    if shortunit == LIBRARY:
+        return None
     if kind == "data":
         # Only public (exported) data is in scope. A unit's private data includes
         # intentionally address-less sub-arrays owned by a parent struct (e.g.

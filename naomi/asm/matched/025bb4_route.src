@@ -32,7 +32,7 @@
           .IMPORT     _RenderQueueReset_8c02239c
           .IMPORT     _SceneObjectsStartAssetRequests_8c029ad4
           .IMPORT     _StopSetup_8c02caba
-          .IMPORT     _FUN_8c0499c4
+          .IMPORT     _nlaCheckCreditEnough
           .IMPORT     _init_lineNodesShinjuku_8c04ce10
           .IMPORT     _init_lineNodesOme_8c04df38
           .IMPORT     _init_lineNodesWangan_8c04e988
@@ -3156,7 +3156,7 @@ LP_8c026e0c:
 LP_8c026e10:
           .DATA.L     _sdMidiPlay
 LP_8c026e14:
-          .DATA.L     _FUN_8c0499c4
+          .DATA.L     _nlaCheckCreditEnough
 LP_8c026e18:
           .DATA.L     _init_courseTable_8c043ca4
 LP_8c026e1c:

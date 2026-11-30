@@ -20,7 +20,7 @@ return new class extends TestCase {
     private function start(int $step, int $timer): int
     {
         $this->setSize('__quick_odd_mvn', 4);
-        $this->setSize('_FUN_8c0480d6', 4);
+        $this->setSize('_nlaGetSerialID', 4);
         $state = $this->alloc(0x30);
         $this->initUint32($state, 0);
         $this->initUint32($state + 4, $step);
@@ -67,7 +67,7 @@ return new class extends TestCase {
         $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 4)->andReturn(4);
         $this->shouldWriteLong($state, 1);
         $this->shouldWriteLong($state + 8, 0);
-        $this->shouldCall('_FUN_8c0480d6')->with($state + 0x0c, $state + 0x1d);
+        $this->shouldCall('_nlaGetSerialID')->with($state + 0x0c, $state + 0x1d);
     }
 
     public function test_150_frames_starts_over(): void

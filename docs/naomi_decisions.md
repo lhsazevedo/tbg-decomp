@@ -692,6 +692,31 @@ Each one says what was done and how to undo it.
     has D or B). `parseReplies`' test seeds the table entries it uses. Undo:
     concatenate the three `.src` back, the table back into `jvs.c` as
     `STATIC`, and the two library inputs back after `@INPUTS@`.
+82. **The SDK library units are `@library`, with the SDK's names** (Decided
+    2026-11-30, option (a)). `coin`, `jvs`, `cart` (`.c`; `cart`'s `.src`
+    too), `0475c4`, `04b1e4` and `04b554` (`.src`) carry `@library` in place
+    of `@unit`; `check_naming.py` exempts such a unit's symbols from every
+    naming rule (the header and extern checks still apply); AGENTS.md says
+    so. 103 symbols renamed, visibility unchanged: `coin` 8 (`nlacred.c`:
+    `nlaVblankFunction`, `meterCount`, ...), `jvs` 36 (`nlajamma.c`, the
+    ROM-only ones as the reconstruction names them: `nlaJAMMAReadNoWait`,
+    `nlaJAMMAReadDoubleNoWait`, `nlaJAMMAAckBytes`, `addcmd`), `04b1e4` 16
+    (`nlajfunc.c`'s handlers by their table slots, and
+    `nlaJAMMAAckFunctionTable`), `04b554` 2, `cart` 4 (`nlasec.h`'s
+    `nlaPFSBAccessBank`/`DecodeRequest`/`DecodeRead`, same signatures;
+    `nlaPFSBBank` from `nlasec.lib`), `0475c4` 37: the c04c1537 table, the
+    `nlajmold.c` names (`nlaOldJAMMAAccess`, `nlaInput6149`, the 6149 ports,
+    `nlaOldJAMMAIOID`), 12 functions whose code is `libam.lib` `nlam.obj`'s
+    (`nlaGetTestModeCount`, `nlaJumpTestMode` by its boot-table slot 68,
+    `nlaGetSerialID`, `nlaReadROM`, the user backup/EEPROM four, ...), and
+    three close to it with the header's signature and neighbours
+    (`nlaInitSystem`, `nlaGetCreditSound`, `nlaCheckCreditEnough`). The other
+    `0475c4` symbols keep their placeholders (no SDK evidence), among them
+    `FUN_8c048f4c`, `FUN_8c048f02`, `FUN_8c0487f8`, `FUN_8c049870` (one of
+    the three one-`JMP` user-backup functions) and `var_8c252661`
+    (`nlaInput6149[5]`, left unfolded). Types (`JvsBoard`, `CreditInfo`,
+    ...) keep our names. 23 test files renamed. Undo: reverse the rename
+    table (this commit's diff) and restore the `@unit` tags.
 
 ## Decided (2026-11-28)
 
@@ -739,7 +764,8 @@ Each one says what was done and how to undo it.
   `0475c4`, the libjamma part of `04b1ac`) are marked as library: SDK names
   verbatim, exempt from the ShortUnit and address-suffix rules; ROM-only
   symbols named in the same style. The ROM -> SDK table is in git history
-  (c04c1537) and `~/code/tweaking/naomi_wip/libjamma_rcs/symmap.py`.
+  (c04c1537) and `~/code/tweaking/naomi_wip/libjamma_rcs/symmap.py`. Done
+  (Taken 82).
 - **`init_replyHandlers_8c0701b8`:** `nlajfunc.c`'s table. Split `04b1ac`
   (`FUN_8c04b1ac`; `nlajfunc.c` from `0x8c04b1e4`; `nlajmold.c` from
   `0x8c04b554`) and move the table to the `nlajfunc` unit. Done (Taken 81).
@@ -748,11 +774,11 @@ Each one says what was done and how to undo it.
 
 ## Open (yours)
 
-- **`cart`: two functions do not match** (`CartSetOffsetFlag` does), so the
+- **`cart`: two functions do not match** (`nlaPFSBAccessBank` does), so the
   unit is still built from `naomi/asm/0474b0_cart.src`. Both differ only in
-  registers: `CartWriteRam` in three scratch picks (`&var_offsetFlag` and
-  0xc000 swap r0/r1; the loop's index copy r1/r2), `CartReadDecrypted` in its
-  allocation (`&var_offsetFlag`, 0x4001 and the port's low-half address tie at
+  registers: `nlaPFSBDecodeRequest` in three scratch picks (`&nlaPFSBBank` and
+  0xc000 swap r0/r1; the loop's index copy r1/r2), `nlaPFSBDecodeRead` in its
+  allocation (`&nlaPFSBBank`, 0x4001 and the port's low-half address tie at
   priori 4; NAOMI holds the address in r0, the low half in r13 and reads the
   data into r13). Measured without effect: the `|` operand orders, `& 0xffff`
   for the casts, `0x4000 | 1`, a 32-bit offset with the flags in bits 31-30,
@@ -870,7 +896,7 @@ Each one says what was done and how to undo it.
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
   write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
   counts the file as 0 files and still passes (as it does for a PHP fatal
-  error, e.g. a helper named like a `TestCase` method: check the file count). Only `CartWriteRam`'s refusal
+  error, e.g. a helper named like a `TestCase` method: check the file count). Only `nlaPFSBDecodeRequest`'s refusal
   is tested; the port tests wait in `~/code/tweaking/naomi_wip/cart_register_tests`
   for P1/P2 addresses to map to physical ones.
 
@@ -979,3 +1005,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title`'s last functions: the title state machine and `TitleStart` (Taken 78; one miss under Open).
 - naomi/src: `coin` and `jvs` built from C, from the SDK reconstruction's shapes (Taken 79).
 - naomi/asm: `04b1ac` split into `04b1ac`, `04b1e4` (nlajfunc, with the reply-handler table) and `04b554` (nlajmold) (Taken 81).
+- naomi: the SDK library units marked `@library` and renamed to the SDK's `nla*` names (Taken 82).

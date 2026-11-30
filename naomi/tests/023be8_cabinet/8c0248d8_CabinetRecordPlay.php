@@ -12,7 +12,7 @@ return new class extends TestCase {
     {
         $this->setSize('_syRtcGetDate', 4);
         $this->setSize('_syRtcDateToCount', 4);
-        $this->setSize('_FUN_8c04984e', 4);
+        $this->setSize('_nlaUpdateUserBackup', 4);
         $this->initUint32($this->addressOf('_var_playStart_8c174354'), 1000);
 
         $this->call('_CabinetRecordPlay_8c0248d8')->with($mode);
@@ -49,7 +49,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($settings + 0x18, 50);
         $this->shouldWriteLong($settings + 0x08, 6);
         $this->shouldWriteLong($settings + 0x0c, 8);
-        $this->shouldCall('_FUN_8c04984e');
+        $this->shouldCall('_nlaUpdateUserBackup');
     }
 
     public function test_a_shorter_run_is_the_minimum(): void
@@ -60,7 +60,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($settings + 0x10, 150);
         $this->shouldWriteLong($settings + 0x14, 50);
         $this->shouldWriteLong($settings + 0x08, 6);
-        $this->shouldCall('_FUN_8c04984e');
+        $this->shouldCall('_nlaUpdateUserBackup');
     }
 
     public function test_the_totals_saturate(): void
@@ -71,6 +71,6 @@ return new class extends TestCase {
         $this->shouldWriteLong($settings + 0x10, 0xffffffff);
         $this->shouldWriteLong($settings + 0x08, 0xffffffff);
         $this->shouldWriteLong($settings + 0x0c, 0xffffffff);
-        $this->shouldCall('_FUN_8c04984e');
+        $this->shouldCall('_nlaUpdateUserBackup');
     }
 };

@@ -3,7 +3,7 @@
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 // NAOMI_CHANGE_ATTRACT_GUIDE: the tour ends after 1800 frames, on switch 0x80
-// (on free play; else only if FUN_8c0499c4 agrees, starting a game),
+// (on free play; else only if nlaCheckCreditEnough agrees, starting a game),
 // or when player 0's credit or remain grows past the task's start.
 return new class extends TestCase {
     private function state(int $timer, int $freePlay): int
@@ -51,7 +51,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($state + 0x0c, 11);
         $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(1);
-        $this->shouldCall('_FUN_8c0499c4')->with(0, 0)->andReturn(1);
+        $this->shouldCall('_nlaCheckCreditEnough')->with(0, 0)->andReturn(1);
         $this->shouldCall('_CabinetApplyVolume_8c024294')->with(1);
         $this->shouldWriteLongTo('_var_gameStarted_8c1d9128', 1);
         $this->shouldWriteLong($state + 0x28, 2);

@@ -26,7 +26,7 @@ return new class extends TestCase {
         $this->shouldCall('_CabinetApplyVolume_8c024294')->with(1);
         $this->shouldCall('_sdMidiPlay')->with(0xcafe0900, 1, 0, 0);
         $this->shouldWriteLong($this->addressOf('_var_loadingStarted_8c1d90a4'), 1);
-        $this->shouldCall('_FUN_8c0499c4')->with(0, 0);
+        $this->shouldCall('_nlaCheckCreditEnough')->with(0, 0);
     }
 
     public function test_start_switch_only_once(): void
@@ -39,7 +39,7 @@ return new class extends TestCase {
         $this->setSize('_QuadSpriteDraw_8c027660', 4);
         $this->setSize('_CabinetGetSwitches_8c024c7e', 4);
         $this->setSize('_CabinetApplyVolume_8c024294', 4);
-        $this->setSize('_FUN_8c0499c4', 4);
+        $this->setSize('_nlaCheckCreditEnough', 4);
         $this->setSize('_sdMidiPlay', 4);
         $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
         $this->setSize('_var_loadingStarted_8c1d90a4', 4);

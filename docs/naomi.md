@@ -237,35 +237,38 @@ Built from `naomi/src`:
   own size and with one of its UV sets: `QuadSpriteDraw` at a point (`route`'s
   loading screen, `title`), `QuadSpriteDrawPadded` from a `QuadSpritePadded`,
   grown on every side by its padding (`title`, with -10).
-- `049b60_coin` (`Coin`): the coin chutes and counters. `CoinUpdate` reads
-  the chutes by `jvs`' board count (`var_boardCount_8c253600`): none through
-  `04b554`'s `FUN_8c04b554`, one or two boards through `jvs`' synchronous polls
+- `049b60_coin` (library, libjamma's `nlacred.c`): the coin chutes and
+  counters. `nlaVblankFunction` reads
+  the chutes by `jvs`' board count (`nlaJAMMANodes`): none through
+  `04b554`'s `nlaJAMMAOldRead`, one or two boards through `jvs`' synchronous polls
   (with two, board 2's then board 1's, whose slot 0 and service bit become
-  chute 1 and bit 5), more through `JvsPoll` of `var_pollBoard_8c253604`; and unless `var_8c252670` is set adds `0475c4`'s count
-  of them to `var_newCoins_8c2620fc` and steps the four counter pulses (12 frames on
-  a request: 6 on in `var_8c25266c`, 6 off, then the request is cleared).
-  `CoinSave` hands new coins to `0475c4`'s `FUN_8c049b22` with interrupts
-  masked, and every 16 frames calls its `FUN_8c049afe` (which reads the clock
-  at 0xa0710000); either waits while `FUN_8c048222` returns nonzero.
-  `CoinInit` clears the state (`cabinet` calls it). What the counts, the
-  save and `var_8c252670` are is inferred.
-- `049d8c_jvs` (`Jvs`): the JVS I/O boards, through `0475c4`'s link
-  functions (port, node, length, data). `JvsInit` clears the state, addresses
+  chute 1 and bit 5), more through `nlaJAMMAReadNoWait` of `nlaJAMMAPrimaryNode`; and unless
+  `nlaTestMode` is set adds `0475c4`'s count of them to
+  `nlaSystemBackupUpdateFlag` and steps the four counter pulses (12 frames on
+  a request: 6 on in `nlaOutput6149PortD`, 6 off, then the request is cleared).
+  `nlaUpdateSystemBackup` hands new coins to `0475c4`'s `nlaUpdateCreditData` with interrupts
+  masked, and every 16 frames calls its `nlaUpdateTotalTime` (which reads the clock
+  at 0xa0710000); either waits while `nlaGetROMDMAStatus` returns nonzero.
+  `nlaJAMMACreditInit` clears the state (`cabinet` calls it). What the counts, the
+  save and `nlaTestMode` are is inferred.
+- `049d8c_jvs` (library, libjamma's `nlajamma.c`): the JVS I/O boards, through `0475c4`'s link
+  functions (port, node, length, data). `nlaJAMMAInit` clears the state, addresses
   the boards (reset, then broadcast 0xf1 until the sense line reads 0x8e, up
-  to 31; three passes while they succeed), sets `var_boardCount_8c253600`,
+  to 31; three passes while they succeed), sets `nlaJAMMANodes`,
   identifies each board (ID, revisions, features, up to 10 tries) and builds
-  its poll from the features (`var_pollCmds_8c260d20`: switches 0x20, coins
+  its poll from the features (`nlaJAMMAAutoCommand`: switches 0x20, coins
   0x21, analogs 0x22, rotaries 0x23, keycode 0x24, screen 0x25, hoppers
   0x2e), then polls board 1 twice; with no boards it starts `04b554`'s reader
-  instead. `JvsPoll` (reads the last reply, sends the next), `JvsPollSync`
-  (sends and waits) and their two-board `Dual` forms send each board's queued
-  commands (`var_queued_8c26117c`) with its poll, check the reply (bad ones
-  are counted by status and report), let `04b1e4`'s handlers (its D table,
-  by command) walk its reports, and read the coin slots (count changes into
+  instead. `nlaJAMMAReadNoWait` (reads the last reply, sends the next),
+  `nlaJAMMARead` (sends and waits) and their two-board `Double` forms send each board's queued
+  commands (`nlaJAMMAAddCommand`) with its poll, check the reply (bad ones
+  are counted by status and report), let `04b1e4`'s handlers (`nlajfunc.c`'s
+  `nlaJAMMAAckFunctionTable`, by command) walk its reports, and read the coin slots (count changes into
   `coins`; a count over 0x1000 queues a decrement 0x30 of the whole count)
   and the first 4 players' service switches (bits 4-7). `cabinet` calls
-  `JvsInit` and `JvsSetPollBoard`, and reads the boards' state. The names are
-  the JVS protocol's; the frame header's fields (`JvsFrame`) are inferred.
+  `nlaJAMMAInit` and `nlaJAMMASetPrimaryNode`, and reads the boards' state.
+  The types' names are the JVS protocol's; the frame header's fields
+  (`JvsFrame`) are inferred.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
@@ -314,7 +317,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   shown); three logos of the title sheet (sprites 1, 5, 0), each faded in,
   held and faded out; the title fading in on a 0xdcdcdc back colour, the
   bus sliding in and the flag rising (a credit or a coin skips to PRESS
-  START); PRESS START, which takes a credit (`coin`'s `FUN_8c0499c4`) and
+  START); PRESS START, which takes a credit (`coin`'s `nlaCheckCreditEnough`) and
   starts the game (`acceptStart`: `CabinetStartPlay`, then `cabinet`'s
   motor setup) or after 750 frames goes to the attract. On free play start
   works from the first logo on. `TitleStart` (direct: straight to the
@@ -344,14 +347,14 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   shows the board IDs, the queue of cart files `CabinetLoadMacFiles` loads,
   and a texture loader for `title`. The command meanings, the settings'
   fields and the rankings' keys are inferred from the code.
-- `0474b0_cart` (`Cart`): the cartridge's protection chip through the ROM port
+- `0474b0_cart` (library, the SDK's `nlasec`): the cartridge's protection chip through the ROM port
   at 0xa05f7000 (offset high half with flags in bits 15-12, low half, data).
-  `CartWriteRam` writes up to 0x10000 bytes at `addr` + 0x20000 with flags
-  0xc000; `CartReadDecrypted` sets an address (in halfwords) and a 16-bit key
+  `nlaPFSBDecodeRequest` writes up to 0x10000 bytes at `addr` + 0x20000 with flags
+  0xc000; `nlaPFSBDecodeRead` sets an address (in halfwords) and a 16-bit key
   at 0x1fff8-0x1fffc with flags 0x4000 and reads `size` bytes back from
   0x1fffe, high byte first. `title` writes a block to 0x2000000 and reads it
-  back decrypted (its checksum buffer). `CartSetOffsetFlag` (uncalled) ORs
-  0x1000 into every high half. The chip is inferred (MAME's 315-5881 model
+  back decrypted (its checksum buffer). `nlaPFSBAccessBank` (uncalled) ORs
+  0x1000 into every high half (`nlaPFSBBank`). The chip is inferred (MAME's 315-5881 model
   has registers at 0x1fff8-0x1fffe and RAM at bit 17).
 
 ## Status
@@ -360,8 +363,10 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   `--version reva` still match, and `asm/reva` is unchanged.
 - Tooling: `scripts/check_naming.py` (via `scripts/lint.sh`, which runs the
   NAOMI matching build) checks the game units' symbols; function names
-  only once a unit's `.src` carries `; @unit <ShortUnit>`. The library-side
-  units are skipped until the SDK work. A `naomi/src` unit gets the `src/`
+  only once a unit's `.src` carries `; @unit <ShortUnit>`. The SDK library
+  units in NAOMI_UNITS (`cart`, `0475c4`, `coin`, `jvs`) carry `@library`
+  and keep the SDK's names, unchecked; the library-side gap units are
+  skipped. A `naomi/src` unit gets the `src/`
   rules (check_naming, check_private_decls) from its C object in the NAOMI
   matching build, once that build compiles it from C.
 - No `.INCBIN`. Raw data left in `naomi/asm` for hand-fixing:
@@ -479,7 +484,7 @@ with its copy where NAOMI inserts new ones:
 | `PassengerStopSceneInit` | `NAOMI_CHANGE_RELINE_BUS` | Reline mode 1 skips the stop scene (`skipStopTask`); DC: practice mode unless its rules ask for the scene |
 | `AttractStart` | `NAOMI_CHANGE_ATTRACT_DEMOS` | Two demos (index 1 then 0: `demo1`, `demo10`) from a 14-entry table of NAOMI's own (DC: 10 of 20) |
 | `demoLoadTask`, `AttractStart` | `NAOMI_CHANGE_DEMO_QUEUES` | `AttractStart` collects texture memory (`njGarbageTexture(var_tex, 0xc00)`) and inits the queues for 3 DATs and 1 PVM (DC 1 DAT); the load task frees them after unpacking |
-| `AttractRequestAssets`, `AttractInstallGuide` and 20 helpers | `NAOMI_CHANGE_ATTRACT_GUIDE` | New: `route` requests `add_demo_parts.dat`/`.dat`/`.pvm` into `var_8c1d9094.res_0x04` (16 bytes: the demo bus camera word, then the resource group), and `game`'s `GameEnterDrive` installs a task over the demo player (where DC installed `attractDemoTask`): demo 1 runs the cinematic tour, demo 0 a guide of twelve phases (scrolling prompts: close the doors, accelerate, drive safely, announce, signal, brake; bobbing arrows and blinking sprites, the demo paused while a prompt is up, `var_8c1d9094` giving it the bus camera). Either ends after its time (the tour's 1800 frames), on switch 0x80 (free play: `var_8c1d8d60` 1; else when `0475c4`'s `FUN_8c0499c4` allows, starting a game through `game`'s `CabinetStartPlay_8c024976`/`CabinetInstallMotorSetup_8c024514`), or when player 0's credit or remain (`var_creditInfo_8c1d8d20`) passes its value at the start (to the title); one empty uncalled function (`FUN_8c0280f8`) |
+| `AttractRequestAssets`, `AttractInstallGuide` and 20 helpers | `NAOMI_CHANGE_ATTRACT_GUIDE` | New: `route` requests `add_demo_parts.dat`/`.dat`/`.pvm` into `var_8c1d9094.res_0x04` (16 bytes: the demo bus camera word, then the resource group), and `game`'s `GameEnterDrive` installs a task over the demo player (where DC installed `attractDemoTask`): demo 1 runs the cinematic tour, demo 0 a guide of twelve phases (scrolling prompts: close the doors, accelerate, drive safely, announce, signal, brake; bobbing arrows and blinking sprites, the demo paused while a prompt is up, `var_8c1d9094` giving it the bus camera). Either ends after its time (the tour's 1800 frames), on switch 0x80 (free play: `var_8c1d8d60` 1; else when `0475c4`'s `nlaCheckCreditEnough` allows, starting a game through `game`'s `CabinetStartPlay_8c024976`/`CabinetInstallMotorSetup_8c024514`), or when player 0's credit or remain (`var_creditInfo_8c1d8d20`) passes its value at the start (to the title); one empty uncalled function (`FUN_8c0280f8`) |
 | `var_loadingResourceGroup` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | Gone from `globals`' B, and `game` no longer requests `loading.pvm`/`load_parts.dat`/`loading.dat`: NAOMI's `route` draws a loading screen of its own (`load_arcade.pvr`/`.bin`, quad textures). `route`'s and `game`'s DC uses are under the flag; `GameInit` requests `route`'s instead (`RouteRequestLoadingScreen`) |
 | `route` data, `requestCourseAssets` | `NAOMI_CHANGE_ARCADE_COURSES` | NAOMI's course tables (segments, stop counts, scene objects, a 49th course); each `CourseConfig` gains `schedules_0x68`, three schedules, and `requestCourseAssets` stores to `ukn_0x0c` the one `cabinet`'s operator setting picks (`CabinetGetOperatorSettings_8c0249be`, `OperatorSettings.schedule_0x00`) |
 | `requestCourseAssets` | `NAOMI_CHANGE_COMMON_DIR` | Shinjuku's and Wangan's courses load from `\COMMON` (DC `\SD_COMMON` etc.); the PVR directories and Ome's stay |
@@ -505,7 +510,7 @@ with its copy where NAOMI inserts new ones:
 | `GameStartCourse` | `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE` | A course starts in manual drive mode (DC: the saved `driveMode_0xc5`) |
 | `bootTask` | `NAOMI_CHANGE_SOUND_LOADS_OWN_FILES` | Once `GameInit`'s assets are in, it hands over to the title at once (DC: a second pass for `manatee.drv`/`bus.mlt`) |
 | `bootTask` | `NAOMI_CHANGE_TITLE_ROM_TEXTURE` | Before `TitleStart`, `title`'s `TitleLoadPromptTexture_8c02b8a4` reads entry 15 of `cabinet`'s cartridge ROM table (`init_macFiles_8c0585e0`) into a 256x256 RGB565 texture of `title`'s (global index 200011) |
-| `GameInit`, `GameMain` | `NAOMI_CHANGE_ARCADE_IO` | `cabinet`'s JVS I/O: `GameInit` starts it first (`CabinetInit_8c024e8e`) and brings it up last (`CabinetStart_8c024e4c`: the I/O board check, whose failure shows an error screen; `var_creditInfo_8c1d8d20` cleared; the motor link reset); every frame `GameMain` first runs `coin`'s `CoinUpdate`, reads the switches (`CabinetReadSwitches_8c024dd4`; on TEST it exits the system and jumps through a BIOS vector, `0475c4`'s `FUN_8c048076`: the test mode, inferred), checks the board every 1800 frames (`CabinetCheckLink_8c023d52`), sends the outputs (`CabinetSendOutputs_8c0245a0`) and runs `CoinSave`. `GameMain` also reserves 0xE0 bytes of frame nothing touches (an unused `char[0xe0]`, a guess) |
+| `GameInit`, `GameMain` | `NAOMI_CHANGE_ARCADE_IO` | `cabinet`'s JVS I/O: `GameInit` starts it first (`CabinetInit_8c024e8e`) and brings it up last (`CabinetStart_8c024e4c`: the I/O board check, whose failure shows an error screen; `var_creditInfo_8c1d8d20` cleared; the motor link reset); every frame `GameMain` first runs `coin`'s `nlaVblankFunction`, reads the switches (`CabinetReadSwitches_8c024dd4`; on TEST it exits the system and jumps through a BIOS vector, `0475c4`'s `nlaJumpTestMode`: the test mode, inferred), checks the board every 1800 frames (`CabinetCheckLink_8c023d52`), sends the outputs (`CabinetSendOutputs_8c0245a0`) and runs `nlaUpdateSystemBackup`. `GameMain` also reserves 0xE0 bytes of frame nothing touches (an unused `char[0xe0]`, a guess) |
 | `GameMain` | `NAOMI_CHANGE_COIN_CREDITS` | Once sound is up (`var_midiHandles[0]`), `CabinetUpdateCredits_8c024ba0` copies the credit state into `var_creditInfo_8c1d8d20` and, unless free play, plays MIDI SFX 24 on a coin or a service credit (up to 9 credits) |
 | `GameMain` | `NAOMI_CHANGE_MOTOR_STATUS` | After the tasks, steps `cabinet`'s motor link (`CabinetMotorUpdate_8c023d34`) unless operator setting byte `CabinetGetMotorType_8c0249b2` is 3 or more |
 | `GameInit` | `NAOMI_CHANGE_GRAPHICS_MEMORY` | 0x2C0000 bytes of texture memory (DC 0x100000); vertex buffers 960000/320000/320000/480000/30000 (DC 800000/320000/320000/320000/20000) |

@@ -7,10 +7,10 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     public function test_queues_the_lamps_and_the_motor_command(): void
     {
-        $this->initUint32($this->addressOf('_var_boardCount_8c253600'), 2);
-        $len = $this->addressOf('_var_queuedLen_8c261100') + 2 * 4;
+        $this->initUint32($this->addressOf('_nlaJAMMANodes'), 2);
+        $len = $this->addressOf('_nlaJAMMAAddCommandBytes') + 2 * 4;
         $this->initUint32($len, 3);
-        $queued = $this->addressOf('_var_queued_8c26117c') + 2 * 0x20 + 3;
+        $queued = $this->addressOf('_nlaJAMMAAddCommand') + 2 * 0x20 + 3;
         $outputs = $this->addressOf('_var_outputs_8c174160');
         $this->initUint8($outputs, 0x5a);
         // bit-reversed 0xcb: its top two bits inverted, then the rest shifted up

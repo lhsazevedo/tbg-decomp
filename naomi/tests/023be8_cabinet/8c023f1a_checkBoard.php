@@ -7,9 +7,9 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function board(int $players, int $switches, int $analogs, int $coins): void
     {
-        $this->setSize('_JvsSetPollBoard_8c04a504', 4);
-        $this->initUint32($this->addressOf('_var_boardCount_8c253600'), 1);
-        $board = $this->addressOf('_var_boards_8c253608') + 0xac;
+        $this->setSize('_nlaJAMMASetPrimaryNode', 4);
+        $this->initUint32($this->addressOf('_nlaJAMMANodes'), 1);
+        $board = $this->addressOf('_nlaJAMMAInfo') + 0xac;
         $this->initUint8($board + 0x94, $players);
         $this->initUint8($board + 0x95, $switches);
         $this->initUint8($board + 0x97, $coins);
@@ -18,7 +18,7 @@ return new class extends TestCase {
 
     public function test_no_board_is_1(): void
     {
-        $this->initUint32($this->addressOf('_var_boardCount_8c253600'), 0);
+        $this->initUint32($this->addressOf('_nlaJAMMANodes'), 0);
 
         $this->call('_checkBoard_8c023f1a');
 
@@ -31,7 +31,7 @@ return new class extends TestCase {
 
         $this->call('_checkBoard_8c023f1a');
 
-        $this->shouldCall('_JvsSetPollBoard_8c04a504')->with(1);
+        $this->shouldCall('_nlaJAMMASetPrimaryNode')->with(1);
         $this->shouldReturn(0);
     }
 
@@ -41,7 +41,7 @@ return new class extends TestCase {
 
         $this->call('_checkBoard_8c023f1a');
 
-        $this->shouldCall('_JvsSetPollBoard_8c04a504')->with(1);
+        $this->shouldCall('_nlaJAMMASetPrimaryNode')->with(1);
         $this->shouldReturn(2);
     }
 

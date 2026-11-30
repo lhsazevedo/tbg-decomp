@@ -1209,8 +1209,8 @@ STATIC int stopMapLoading_8c02a588(StopMap *map) {
                     var_8c173cb4 = NULL;
                 }
                 var_8c173cb4 = syMalloc(36);
-                CartWriteRam_8c0474c4(0x2000000, (Sint16 *) init_8c058a1c, 40);
-                CartReadDecrypted_8c047508(0x2000000, var_8c173cb4, 36, 0x4891);
+                nlaPFSBDecodeRequest(0x2000000, (Sint16 *) init_8c058a1c, 40);
+                nlaPFSBDecodeRead(0x2000000, var_8c173cb4, 36, 0x4891);
                 SndMidiResetFxAndPlay_8c010846(0, 6);
                 map->timer_0x18 = 300;
                 break;
@@ -2111,7 +2111,7 @@ STATIC void pressStart_8c02c320(Task *task, void *state) {
         }
     }
     menu = &var_menuState_8c1bc7a8;
-    if (CabinetGetSwitches_8c024c7e(1, 0x80) && FUN_8c0499c4(0, 0)) {
+    if (CabinetGetSwitches_8c024c7e(1, 0x80) && nlaCheckCreditEnough(0, 0)) {
         acceptStart_8c02c290();
     } else if (++menu->counter_0x64 > 750) {
         menu->state_0x18 = 18;
@@ -2225,8 +2225,8 @@ void TitleStart_8c015fd6(Bool direct) {
     /* the cart's checksummed block; a bad sum leaves it set */
     var_tampered_8c173ca8 = 1;
     block = syMalloc(52);
-    CartWriteRam_8c0474c4(0x2000000, (Sint16 *) init_8c058a44, 56);
-    CartReadDecrypted_8c047508(0x2000000, block, 52, 0x1593);
+    nlaPFSBDecodeRequest(0x2000000, (Sint16 *) init_8c058a44, 56);
+    nlaPFSBDecodeRead(0x2000000, block, 52, 0x1593);
     for (i = 0, sum = 0; i < 48; i++) {
         sum += block[i];
     }

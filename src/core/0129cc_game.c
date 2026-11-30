@@ -899,7 +899,7 @@ int GameMain_8c01392e(void) {
     /* Unused: the frame NAOMI's GameMain reserves (removed debug code?). */
     char unused[0xe0];
 
-    CoinUpdate_8c049bf0();
+    nlaVblankFunction();
     CabinetReadSwitches_8c024dd4();
 #endif
 #if NAOMI_CHANGE_COIN_CREDITS
@@ -910,7 +910,7 @@ int GameMain_8c01392e(void) {
 #if NAOMI_CHANGE_ARCADE_IO
     CabinetCheckLink_8c023d52();
     CabinetSendOutputs_8c0245a0();
-    CoinSave_8c049cec();
+    nlaUpdateSystemBackup();
 #endif
 
     if (init_adxPlaying_8c03bd80 != 0) {

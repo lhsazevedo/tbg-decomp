@@ -22,7 +22,7 @@
           .IMPORT     _MessageBoxScrollStart_8c04255a
           .IMPORT     _MessageBoxScroll_8c042592
           .IMPORT     _StopDrawMarker_8c02cd92
-          .IMPORT     _FUN_8c0499c4
+          .IMPORT     _nlaCheckCreditEnough
           .IMPORT     _MessageBoxDrawText_8c02af1c
           .IMPORT     _MessageBoxOpenTextbox_8c02ae3e
           .IMPORT     _MessageBoxSetText_8c02aefc
@@ -459,7 +459,7 @@ LP_8c028294:
 LP_8c028298:
           .DATA.L     _CabinetGetSwitches_8c024c7e
 LP_8c02829c:
-          .DATA.L     _FUN_8c0499c4
+          .DATA.L     _nlaCheckCreditEnough
 LP_8c0282a0:
           .DATA.L     _CabinetApplyVolume_8c024294
 LP_8c0282a4:
@@ -1598,7 +1598,7 @@ LP_8c028af8:
 LP_8c028afc:
           .DATA.L     _CabinetApplyVolume_8c024294
 LP_8c028b00:
-          .DATA.L     _FUN_8c0499c4
+          .DATA.L     _nlaCheckCreditEnough
 LP_8c028b04:
           .DATA.L     _var_gameStarted_8c1d9128
 LP_8c028b08:

@@ -7,7 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function resolveSymbols(): void
     {
-        foreach (['_FUN_8c049870', '_FUN_8c049830', '_FUN_8c04984e', '_FUN_8c04801c'] as $fn) {
+        foreach (['_FUN_8c049870', '_nlaInitUserBackup', '_nlaUpdateUserBackup', '_nlaGetTestModeCount'] as $fn) {
             $this->setSize($fn, 4);
         }
     }
@@ -21,25 +21,25 @@ return new class extends TestCase {
         $this->call('_loadSettings_8c024aee');
 
         $this->shouldCall('_FUN_8c049870');
-        $this->shouldCall('_FUN_8c049830')->with(0x174, $settings)->andReturn($result);
+        $this->shouldCall('_nlaInitUserBackup')->with(0x174, $settings)->andReturn($result);
         return $settings;
     }
 
     public function test_a_good_backup_is_kept(): void
     {
         $this->load(0, 0x01010102);
-        $this->shouldCall('_FUN_8c04801c')->andReturn(1);
-        $this->shouldCall('_FUN_8c04801c')->andReturn(1);
+        $this->shouldCall('_nlaGetTestModeCount')->andReturn(1);
+        $this->shouldCall('_nlaGetTestModeCount')->andReturn(1);
         $this->shouldReturn(1);
     }
 
     public function test_the_second_check_clears_the_flag(): void
     {
         $settings = $this->load(0, 0x01010102);
-        $this->shouldCall('_FUN_8c04801c')->andReturn(1);
-        $this->shouldCall('_FUN_8c04801c')->andReturn(0);
+        $this->shouldCall('_nlaGetTestModeCount')->andReturn(1);
+        $this->shouldCall('_nlaGetTestModeCount')->andReturn(0);
         $this->shouldWriteLong($settings + 4, 0);
-        $this->shouldCall('_FUN_8c04984e');
+        $this->shouldCall('_nlaUpdateUserBackup');
         $this->shouldReturn(1);
     }
 
@@ -47,7 +47,7 @@ return new class extends TestCase {
     {
         $settings = $this->load(3, 0x01010102);
         $this->shouldCall('_defaultSettings_8c024a68')->with($settings);
-        $this->shouldCall('_FUN_8c04984e');
+        $this->shouldCall('_nlaUpdateUserBackup');
         $this->shouldReturn(0);
     }
 
@@ -55,7 +55,7 @@ return new class extends TestCase {
     {
         $settings = $this->load(0, 0x01010101);
         $this->shouldCall('_defaultSettings_8c024a68')->with($settings);
-        $this->shouldCall('_FUN_8c04984e');
+        $this->shouldCall('_nlaUpdateUserBackup');
         $this->shouldReturn(0);
     }
 };

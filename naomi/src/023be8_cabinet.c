@@ -467,7 +467,7 @@ STATIC void motorLinkReset_8c023d42(void) {
 }
 
 void CabinetCheckLink_8c023d52(void) {
-    int node = var_boardCount_8c253600;
+    int node = nlaJAMMANodes;
     int i;
     int errors;
 
@@ -475,7 +475,7 @@ void CabinetCheckLink_8c023d52(void) {
         var_linkCheckTimer_8c1742e4 = 0;
         errors = 0;
         for (i = 0; i < 8; i++) {
-            if (var_statusErrors_8c2604e4[node][i] > 360) {
+            if (nlaJAMMAAcknowError[node][i] > 360) {
                 errors++;
             }
         }
@@ -487,7 +487,7 @@ void CabinetCheckLink_8c023d52(void) {
 
 /* Never returns: 1 no board, 2 the board falls short, 3 link errors. */
 STATIC void showIoError_8c023d9c(int error) {
-    int node = var_boardCount_8c253600;
+    int node = nlaJAMMANodes;
     Uint8 *system;
     int frame;
 
@@ -498,12 +498,12 @@ STATIC void showIoError_8c023d9c(int error) {
     system = &var_8c252661;
     for (frame = 0;; frame++) {
         njWaitVSync();
-        FUN_8c0493ca();
+        nlaOldJAMMAAccess();
         if (!(*system & 0x10)) {
             SbExitSystem_8c014a24();
             njWaitVSync();
             njWaitVSync();
-            FUN_8c048076();
+            nlaJumpTestMode();
         }
         if (frame & 32) {
             njPrint(NJM_LOCATION(15, 18), "ERROR !!");
@@ -515,11 +515,11 @@ STATIC void showIoError_8c023d9c(int error) {
         case 2:
             njPrint(NJM_LOCATION(0, 6), "I/O BOARD SPECIFICATION");
             njPrint(NJM_LOCATION(0, 7), "~~~~~~~~~~~~~~~~~~~~~~~");
-            njPrint(NJM_LOCATION(0, 8), "PLAYERS       %d", var_boards_8c253608[node].switchInfo_0x94[0]);
-            njPrint(NJM_LOCATION(0, 9), "   BITS       %d", var_boards_8c253608[node].switchInfo_0x94[1]);
-            njPrint(NJM_LOCATION(0, 10), "   BYTES      %d", var_boards_8c253608[node].switchInfo_0x94[2]);
-            njPrint(NJM_LOCATION(0, 11), "COIN CHUTES   %d", var_boards_8c253608[node].coinSlots_0x97);
-            njPrint(NJM_LOCATION(0, 12), "A/D CHANNELS  %d", var_boards_8c253608[node].analogs_0x98);
+            njPrint(NJM_LOCATION(0, 8), "PLAYERS       %d", nlaJAMMAInfo[node].switchInfo_0x94[0]);
+            njPrint(NJM_LOCATION(0, 9), "   BITS       %d", nlaJAMMAInfo[node].switchInfo_0x94[1]);
+            njPrint(NJM_LOCATION(0, 10), "   BYTES      %d", nlaJAMMAInfo[node].switchInfo_0x94[2]);
+            njPrint(NJM_LOCATION(0, 11), "COIN CHUTES   %d", nlaJAMMAInfo[node].coinSlots_0x97);
+            njPrint(NJM_LOCATION(0, 12), "A/D CHANNELS  %d", nlaJAMMAInfo[node].analogs_0x98);
             njPrint(NJM_LOCATION(0, 14), "I/O BD CONNECTED TO NAOMI BD DOES,");
             njPrint(NJM_LOCATION(0, 15), "NOT FULFILL");
             njPrint(NJM_LOCATION(0, 16), "THE GAME SPECS.");
@@ -533,15 +533,15 @@ STATIC void showIoError_8c023d9c(int error) {
 
 /* 0 if the board has two players, 12 switches, 3 axes and a coin chute. */
 STATIC int checkBoard_8c023f1a(void) {
-    int node = var_boardCount_8c253600;
+    int node = nlaJAMMANodes;
     JvsBoard *board;
     Uint8 *switches;
 
     if (node == 0) {
         return 1;
     }
-    JvsSetPollBoard_8c04a504(1);
-    board = &var_boards_8c253608[node];
+    nlaJAMMASetPrimaryNode(1);
+    board = &nlaJAMMAInfo[node];
     switches = board->switchInfo_0x94;
     if (switches[0] < 2 || switches[1] < 12 || board->analogs_0x98 < 3 || board->coinSlots_0x97 < 1) {
         return 2;
@@ -571,7 +571,7 @@ void CabinetLoadMacFiles_8c024012(void) {
             continue;
         }
         *var_macFiles_8c1742e8.dst_0x28[i] = syMalloc(init_macFiles_8c0585e0[var_macFiles_8c1742e8.file_0x00[i]].size_0x04);
-        FUN_8c04826e(init_macFiles_8c0585e0[var_macFiles_8c1742e8.file_0x00[i]].offset_0x00, *var_macFiles_8c1742e8.dst_0x28[i],
+        nlaReadROM(init_macFiles_8c0585e0[var_macFiles_8c1742e8.file_0x00[i]].offset_0x00, *var_macFiles_8c1742e8.dst_0x28[i],
                      init_macFiles_8c0585e0[var_macFiles_8c1742e8.file_0x00[i]].size_0x04);
     }
     CabinetClearMacFiles_8c0240c8();
@@ -633,7 +633,7 @@ STATIC void idCodeStep_8c02416c(IdCheckState *state) {
         if (state->step_0x04 == 4) {
             state->mode_0x00++;
             state->timer_0x08 = 0;
-            FUN_8c0480d6(state->mainId_0x0c, state->romId_0x1d);
+            nlaGetSerialID(state->mainId_0x0c, state->romId_0x1d);
         } else {
             state->step_0x04++;
         }
@@ -822,15 +822,15 @@ void CabinetSetLamps_8c024560(int bits, int mode) {
 /* Queues the general purpose output command (0x32) on the last board: the
    lamps, then the motor command bit-reversed and inverted. */
 void CabinetSendOutputs_8c0245a0(void) {
-    int node = var_boardCount_8c253600;
-    int len = var_queuedLen_8c261100[node];
+    int node = nlaJAMMANodes;
+    int len = nlaJAMMAAddCommandBytes[node];
 
-    var_queued_8c26117c[node][len] = 0x32;
-    var_queued_8c26117c[node][len + 2] = var_outputs_8c174160.lamps_0x00;
-    var_queued_8c26117c[node][len + 1] = 3;
-    var_queued_8c26117c[node][len + 3] = ~((REVERSE_BITS(var_outputs_8c174160.motorCmd_0x01) & 0xc0) >> 6);
-    var_queued_8c26117c[node][len + 4] = ~(REVERSE_BITS(var_outputs_8c174160.motorCmd_0x01) << 2);
-    var_queuedLen_8c261100[node] += 5;
+    nlaJAMMAAddCommand[node][len] = 0x32;
+    nlaJAMMAAddCommand[node][len + 2] = var_outputs_8c174160.lamps_0x00;
+    nlaJAMMAAddCommand[node][len + 1] = 3;
+    nlaJAMMAAddCommand[node][len + 3] = ~((REVERSE_BITS(var_outputs_8c174160.motorCmd_0x01) & 0xc0) >> 6);
+    nlaJAMMAAddCommand[node][len + 4] = ~(REVERSE_BITS(var_outputs_8c174160.motorCmd_0x01) << 2);
+    nlaJAMMAAddCommandBytes[node] += 5;
     var_outputs_8c174160.motorCmd_0x01 = 0xf7;
     var_outputs_8c174160.pending_0x02 = 0;
     var_outputs_8c174160.lamps_0x00 = 0;
@@ -971,7 +971,7 @@ void CabinetRecordPlay_8c0248d8(int mode) {
             counts->field_0x04++;
         }
     }
-    FUN_8c04984e();
+    nlaUpdateUserBackup();
 }
 
 void CabinetStartPlay_8c024976(void) {
@@ -984,7 +984,7 @@ void CabinetStartPlay_8c024976(void) {
 
 void CabinetMarkWarningShown_8c024996(void) {
     var_settings_8c174164.warningShown_0x04 = 1;
-    FUN_8c04984e();
+    nlaUpdateUserBackup();
 }
 
 int CabinetShouldShowWarning_8c0249a0(void) {
@@ -1059,22 +1059,22 @@ STATIC int loadSettings_8c024aee(void) {
     int result;
 
     FUN_8c049870();
-    result = FUN_8c049830(sizeof(CabinetSettings), &var_settings_8c174164);
+    result = nlaInitUserBackup(sizeof(CabinetSettings), &var_settings_8c174164);
     if (result == 3 || var_settings_8c174164.magic_0x00 != 0x01010102) {
         defaultSettings_8c024a68(&var_settings_8c174164);
-        FUN_8c04984e();
+        nlaUpdateUserBackup();
         return 0;
     }
-    FUN_8c04801c();
-    if (FUN_8c04801c() == 0) {
+    nlaGetTestModeCount();
+    if (nlaGetTestModeCount() == 0) {
         var_settings_8c174164.warningShown_0x04 = 0;
-        FUN_8c04984e();
+        nlaUpdateUserBackup();
     }
     return 1;
 }
 
 STATIC int coinInserted_8c024b44(void) {
-    int coin = FUN_8c049988();
+    int coin = nlaGetCreditSound();
 
     if (coin == 1 || coin == 2) {
         return 1;
@@ -1083,7 +1083,7 @@ STATIC int coinInserted_8c024b44(void) {
 }
 
 void CabinetUpdateCredits_8c024ba0(void) {
-    FUN_8c04988c(&var_creditInfo_8c1d8d20);
+    nlaGetCreditData(&var_creditInfo_8c1d8d20);
     if (var_creditInfo_8c1d8d20.coinFlag_0x40 == 1) {
         return;
     }
@@ -1146,13 +1146,13 @@ int CabinetGetSwitches_8c024c7e(int edge, int mask) {
 
 /* From the switch (0x20) and analog (0x22) reports of board 1, or 0 if none. */
 STATIC void readReplies_8c024ce6(void) {
-    int node = var_boardCount_8c253600 ? 1 : 0;
-    JvsBoard *board = &var_boards_8c253608[node];
+    int node = nlaJAMMANodes ? 1 : 0;
+    JvsBoard *board = &nlaJAMMAInfo[node];
     Uint8 *switches = board->switchInfo_0x94;
     int players = switches[0];
     int bytes = switches[2];
     int analogs = board->analogs_0x98;
-    Sint8 *reply = (Sint8 *)&var_replies_8c254adc[node][var_replyOffsets_8c2588dc[node][0x20]];
+    Sint8 *reply = (Sint8 *)&nlaJAMMAInput[node][nlaJAMMAAcknowledgeIndex[node][0x20]];
     int i;
     int j;
 
@@ -1166,7 +1166,7 @@ STATIC void readReplies_8c024ce6(void) {
         }
     }
     if (analogs >= 1) {
-        reply = (Sint8 *)&var_replies_8c254adc[node][var_replyOffsets_8c2588dc[node][0x22]];
+        reply = (Sint8 *)&nlaJAMMAInput[node][nlaJAMMAAcknowledgeIndex[node][0x22]];
         if (*reply == 1) {
             reply++;
             for (i = 0; i < analogs; i++) {
@@ -1192,14 +1192,14 @@ void CabinetReadSwitches_8c024dd4(void) {
         SbExitSystem_8c014a24();
         njWaitVSync();
         njWaitVSync();
-        FUN_8c048076();
+        nlaJumpTestMode();
     }
 }
 
 void CabinetStart_8c024e4c(void) {
-    FUN_8c0496bc();
-    JvsInit_8c04a960();
-    CoinInit_8c049b60();
+    nlaInitSystem();
+    nlaJAMMAInit();
+    nlaJAMMACreditInit();
     showIoError_8c023d9c(checkBoard_8c023f1a());
     readReplies_8c024ce6();
     memset(&var_creditInfo_8c1d8d20, 0, sizeof(CreditInfo));

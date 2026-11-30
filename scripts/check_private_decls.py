@@ -119,13 +119,13 @@ KEEP_PUBLIC = {
     "var_8c1ba390",
     # NAOMI jvs (libjamma): uncalled library functions, which SHC drops when
     # static
-    "JvsRecordSentPollFirst_8c049e02", "JvsPollDual_8c04a3b0",
+    "nlaJAMMAKeepCommandTail", "nlaJAMMAReadDoubleNoWait",
     # NAOMI jvs: B only it uses; SHC changes the data layout otherwise
-    "var_badReplies_8c2604dc", "var_parseErrors_8c2604e0",
-    "var_reportErrors_8c2608c4", "var_pollCmdsLen_8c260ca4",
-    "var_pollCmds_8c260d20", "var_sentCmds_8c26155c",
-    "var_coinCounts_8c261d1c", "var_coinResetting_8c261f0c",
-    "var_replyLen_8c262100", "var_dualRequest_8c262104",
+    "nlaJAMMAErrorAcknowledge", "nlaJAMMAErrorReport",
+    "nlaJAMMAStatusError", "nlaJAMMAAutoCommandBytes",
+    "nlaJAMMAAutoCommand", "nlaJAMMARecentAutoCommand",
+    "nlaJAMMACoinOld", "nlaJAMMACoinFlg",
+    "nlaJAMMAAckBytes", "addcmd",
 }
 
 # SDK-mirrored / infra names (scif_*, BupExit, main, serialprintf, ...) whose

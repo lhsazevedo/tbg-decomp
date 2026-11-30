@@ -9,7 +9,7 @@ return new class extends TestCase {
     {
         $this->setSize('_njWaitVSync', 4);
 
-        $this->call('_waitTwoVSyncs_8c04a50a');
+        $this->call('_jammaAccessWait');
 
         $this->shouldCall('_njWaitVSync');
         $this->shouldCall('_njWaitVSync');

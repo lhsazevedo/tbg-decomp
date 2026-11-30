@@ -1,5 +1,5 @@
-/* @unit Coin */
-/* 8c049b60: NAOMI-only. */
+/* @library */
+/* 8c049b60: libjamma's nlacred.c. */
 #include <shinobi.h>
 #include "includes.h"
 #include "0475c4.h"
@@ -13,45 +13,45 @@
  */
 
 /* frames left of each counter's pulse: on above 6, then off */
-STATIC int var_counterPulses_8c2535e4[4];
-STATIC int var_coinBits_8c2535f4;
-STATIC int var_coinBits2_8c2535f8;
-STATIC int var_clockFrame_8c2535fc;
+STATIC int meterCount[4];
+STATIC int nlaCoinSwitch1;
+STATIC int nlaCoinSwitch2;
+STATIC int vblankTime;
 
 /* ====================
  * Functions
  * ====================
  */
 
-void CoinInit_8c049b60(void) {
+void nlaJAMMACreditInit(void) {
     int i;
 
-    var_coinBits_8c2535f4 = 0;
-    var_coinBits2_8c2535f8 = 0;
+    nlaCoinSwitch1 = 0;
+    nlaCoinSwitch2 = 0;
     for (i = 0; i < 4; i++) {
-        var_counterPulses_8c2535e4[i] = 0;
+        meterCount[i] = 0;
     }
 }
 
-STATIC void pulseCounters_8c049b7e(void) {
-    Uint32 *requests = FUN_8c049ad4();
+STATIC void nlaOldJAMMACoinCounter(void) {
+    Uint32 *requests = nlaGetCoinMeterCount();
     int i;
 
-    var_8c25266c = 0;
+    nlaOutput6149PortD = 0;
     for (i = 0; i < 4; i++) {
-        if (var_counterPulses_8c2535e4[i] > 6) {
-            var_8c25266c |= 1 << i;
-            var_counterPulses_8c2535e4[i]--;
-        } else if (var_counterPulses_8c2535e4[i] > 0) {
-            var_counterPulses_8c2535e4[i]--;
+        if (meterCount[i] > 6) {
+            nlaOutput6149PortD |= 1 << i;
+            meterCount[i]--;
+        } else if (meterCount[i] > 0) {
+            meterCount[i]--;
             requests[i] = 0;
         } else if (requests[i] != 0) {
-            var_counterPulses_8c2535e4[i] = 12;
+            meterCount[i] = 12;
         }
     }
 }
 
-void CoinUpdate_8c049bf0(void) {
+void nlaVblankFunction(void) {
     int i;
     Uint32 coins[4];
     Uint32 coins2[4];
@@ -60,51 +60,51 @@ void CoinUpdate_8c049bf0(void) {
         coins[i] = 0;
         coins2[i] = 0;
     }
-    if (var_boardCount_8c253600 == 0) {
-        FUN_8c04b554(0, &var_coinBits_8c2535f4, coins);
-    } else if (var_boardCount_8c253600 == 1) {
-        JvsPollSync_8c04a27a(1, &var_coinBits_8c2535f4, coins);
-    } else if (var_boardCount_8c253600 == 2) {
-        JvsPollDualSync_8c04a45c(2, &var_coinBits_8c2535f4, coins, 1, &var_coinBits2_8c2535f8, coins2);
-        var_coinBits_8c2535f4 &= 0x10;
-        var_coinBits2_8c2535f8 &= 0x10;
-        var_coinBits_8c2535f4 |= var_coinBits2_8c2535f8 << 1;
+    if (nlaJAMMANodes == 0) {
+        nlaJAMMAOldRead(0, &nlaCoinSwitch1, coins);
+    } else if (nlaJAMMANodes == 1) {
+        nlaJAMMARead(1, &nlaCoinSwitch1, coins);
+    } else if (nlaJAMMANodes == 2) {
+        nlaJAMMAReadDouble(2, &nlaCoinSwitch1, coins, 1, &nlaCoinSwitch2, coins2);
+        nlaCoinSwitch1 &= 0x10;
+        nlaCoinSwitch2 &= 0x10;
+        nlaCoinSwitch1 |= nlaCoinSwitch2 << 1;
         coins[1] = coins2[0];
         coins[2] = 0;
         coins[3] = 0;
     } else {
-        JvsPoll_8c04a200(var_pollBoard_8c253604, &var_coinBits_8c2535f4, coins);
+        nlaJAMMAReadNoWait(nlaJAMMAPrimaryNode, &nlaCoinSwitch1, coins);
     }
-    if (var_8c252670 == 0) {
-        var_newCoins_8c2620fc += FUN_8c049ada(var_coinBits_8c2535f4, coins);
-        pulseCounters_8c049b7e();
+    if (nlaTestMode == 0) {
+        nlaSystemBackupUpdateFlag += nlaCreditServiceRoutine(nlaCoinSwitch1, coins);
+        nlaOldJAMMACoinCounter();
     }
 }
 
-void CoinSave_8c049cec(void) {
+void nlaUpdateSystemBackup(void) {
     int imask;
     int busy;
 
-    if (var_8c252670 != 0) {
+    if (nlaTestMode != 0) {
         return;
     }
-    if (var_newCoins_8c2620fc != 0) {
-        busy = FUN_8c048222();
+    if (nlaSystemBackupUpdateFlag != 0) {
+        busy = nlaGetROMDMAStatus();
         if (busy == 0) {
             imask = get_imask();
             set_imask(15);
-            FUN_8c049b22();
-            var_newCoins_8c2620fc = 0;
+            nlaUpdateCreditData();
+            nlaSystemBackupUpdateFlag = 0;
             set_imask(imask);
         }
     }
-    var_clockFrame_8c2535fc++;
-    if ((var_clockFrame_8c2535fc & 15) == 0) {
-        busy = FUN_8c048222();
+    vblankTime++;
+    if ((vblankTime & 15) == 0) {
+        busy = nlaGetROMDMAStatus();
         if (busy == 0) {
-            FUN_8c049afe();
+            nlaUpdateTotalTime();
         } else {
-            var_clockFrame_8c2535fc = 15;
+            vblankTime = 15;
         }
     }
 }

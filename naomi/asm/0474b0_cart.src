@@ -1,10 +1,11 @@
 ; 0474b0_cart: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .EXPORT     _CartSetOffsetFlag_8c0474b0
-          .EXPORT     _CartWriteRam_8c0474c4
-          .EXPORT     _CartReadDecrypted_8c047508
-          .EXPORT     _var_offsetFlag_8c252658
+; @library
+          .EXPORT     _nlaPFSBAccessBank
+          .EXPORT     _nlaPFSBDecodeRequest
+          .EXPORT     _nlaPFSBDecodeRead
+          .EXPORT     _nlaPFSBBank
           .SECTION    P, CODE, ALIGN=4
-_CartSetOffsetFlag_8c0474b0:
+_nlaPFSBAccessBank:
           MOV.L       LP_8c047594,R5
           TST         R4,R4
           BF          LAB_8c0474bc
@@ -17,7 +18,7 @@ LAB_8c0474bc:
 LAB_8c0474c0:
           RTS
           NOP
-_CartWriteRam_8c0474c4:
+_nlaPFSBDecodeRequest:
           MOV.L       LP_8c047598,R3
           CMP/HI      R3,R6
           BF          LAB_8c0474ce
@@ -55,7 +56,7 @@ LAB_8c047502:
           MOV         #1,R0
           RTS
           NOP
-_CartReadDecrypted_8c047508:
+_nlaPFSBDecodeRead:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R11,@-R15
@@ -131,7 +132,7 @@ LP_8c047590:
           .DATA.W     H'4001
           .DATA.W     H'0000
 LP_8c047594:
-          .DATA.L     _var_offsetFlag_8c252658
+          .DATA.L     _nlaPFSBBank
 LP_8c047598:
           .DATA.L     H'00010000
 LP_8c04759c:
@@ -155,6 +156,6 @@ LP_8c0475bc:
 LP_8c0475c0:
           .DATA.L     H'0000FFFC
           .SECTION    B, DATA, ALIGN=4
-_var_offsetFlag_8c252658:
+_nlaPFSBBank:
           .RES.B      4
           .END

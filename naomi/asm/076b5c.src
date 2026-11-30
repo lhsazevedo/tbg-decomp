@@ -1,5 +1,5 @@
 ; 076b5c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c048076
+          .IMPORT     _nlaJumpTestMode
           .IMPORT     _FUN_8c048f02
           .IMPORT     _FUN_8c049706
           .IMPORT     _FUN_8c04b1ac
@@ -434,7 +434,7 @@ _syBtExit:
 LP_8c076e9c:
           .DATA.L     _FUN_8c04b1ac
 LP_8c076ea0:
-          .DATA.L     _FUN_8c048076
+          .DATA.L     _nlaJumpTestMode
 _syCblCheckCable:
           STS.L       PR,@-R15
           MOV.L       LP_8c076f10,R3

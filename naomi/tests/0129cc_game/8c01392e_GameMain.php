@@ -83,13 +83,13 @@ return new class extends TestCase {
 
     private function shouldRunTheIo(bool $coins): void
     {
-        $this->shouldCall('_CoinUpdate_8c049bf0');
+        $this->shouldCall('_nlaVblankFunction');
         $this->shouldCall('_CabinetReadSwitches_8c024dd4');
         if ($coins) {
             $this->shouldCall('_CabinetUpdateCredits_8c024ba0');
         }
         $this->shouldCall('_CabinetCheckLink_8c023d52');
         $this->shouldCall('_CabinetSendOutputs_8c0245a0');
-        $this->shouldCall('_CoinSave_8c049cec');
+        $this->shouldCall('_nlaUpdateSystemBackup');
     }
 };

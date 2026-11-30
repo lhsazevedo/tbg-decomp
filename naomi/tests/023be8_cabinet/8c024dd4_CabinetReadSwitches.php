@@ -7,7 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function start(int $test, int $system): void
     {
-        foreach (['_SbExitSystem_8c014a24', '_njWaitVSync', '_FUN_8c048076'] as $fn) {
+        foreach (['_SbExitSystem_8c014a24', '_njWaitVSync', '_nlaJumpTestMode'] as $fn) {
             $this->setSize($fn, 4);
         }
         $this->setSize('_var_8c252661', 1);
@@ -40,7 +40,7 @@ return new class extends TestCase {
         $this->shouldCall('_SbExitSystem_8c014a24');
         $this->shouldCall('_njWaitVSync');
         $this->shouldCall('_njWaitVSync');
-        $this->shouldCall('_FUN_8c048076');
+        $this->shouldCall('_nlaJumpTestMode');
     }
 
     public function test_updates_both_players(): void

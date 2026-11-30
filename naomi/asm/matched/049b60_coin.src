@@ -1,28 +1,28 @@
 ; 049b60_coin: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c048222
-          .IMPORT     _FUN_8c049ad4
-          .IMPORT     _FUN_8c049ada
-          .IMPORT     _FUN_8c049afe
-          .IMPORT     _FUN_8c049b22
-          .IMPORT     _JvsPoll_8c04a200
-          .IMPORT     _JvsPollSync_8c04a27a
-          .IMPORT     _JvsPollDualSync_8c04a45c
-          .IMPORT     _FUN_8c04b554
-          .IMPORT     _var_8c25266c
-          .IMPORT     _var_8c252670
-          .IMPORT     _var_boardCount_8c253600
-          .IMPORT     _var_pollBoard_8c253604
-          .IMPORT     _var_newCoins_8c2620fc
-          .EXPORT     _CoinInit_8c049b60
-          .EXPORT     _pulseCounters_8c049b7e
-          .EXPORT     _CoinUpdate_8c049bf0
-          .EXPORT     _CoinSave_8c049cec
-          .EXPORT     _var_counterPulses_8c2535e4
-          .EXPORT     _var_coinBits_8c2535f4
-          .EXPORT     _var_coinBits2_8c2535f8
-          .EXPORT     _var_clockFrame_8c2535fc
+          .IMPORT     _nlaGetROMDMAStatus
+          .IMPORT     _nlaGetCoinMeterCount
+          .IMPORT     _nlaCreditServiceRoutine
+          .IMPORT     _nlaUpdateTotalTime
+          .IMPORT     _nlaUpdateCreditData
+          .IMPORT     _nlaJAMMAReadNoWait
+          .IMPORT     _nlaJAMMARead
+          .IMPORT     _nlaJAMMAReadDouble
+          .IMPORT     _nlaJAMMAOldRead
+          .IMPORT     _nlaOutput6149PortD
+          .IMPORT     _nlaTestMode
+          .IMPORT     _nlaJAMMANodes
+          .IMPORT     _nlaJAMMAPrimaryNode
+          .IMPORT     _nlaSystemBackupUpdateFlag
+          .EXPORT     _nlaJAMMACreditInit
+          .EXPORT     _nlaOldJAMMACoinCounter
+          .EXPORT     _nlaVblankFunction
+          .EXPORT     _nlaUpdateSystemBackup
+          .EXPORT     _meterCount
+          .EXPORT     _nlaCoinSwitch1
+          .EXPORT     _nlaCoinSwitch2
+          .EXPORT     _vblankTime
           .SECTION    P, CODE, ALIGN=4
-_CoinInit_8c049b60:
+_nlaJAMMACreditInit:
           MOV.L       LP_8c049cbc,R7
           MOV         #0,R5
           MOV.L       LP_8c049cb8,R2
@@ -39,7 +39,7 @@ LAB_8c049b72:
           BF          LAB_8c049b72
           RTS
           NOP
-_pulseCounters_8c049b7e:
+_nlaOldJAMMACoinCounter:
           MOV.L       R12,@-R15
           MOV.L       R11,@-R15
           MOV.L       R10,@-R15
@@ -101,7 +101,7 @@ LAB_8c049bdc:
           MOV.L       @R15+,R11
           RTS
           MOV.L       @R15+,R12
-_CoinUpdate_8c049bf0:
+_nlaVblankFunction:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -196,7 +196,7 @@ LAB_8c049c8a:
           MOV.L       @R3,R2
           ADD         R0,R2
           MOV.L       R2,@R3
-          BSR         _pulseCounters_8c049b7e
+          BSR         _nlaOldJAMMACoinCounter
           NOP
 LAB_8c049ca6:
           ADD         #32,R15
@@ -207,34 +207,34 @@ LAB_8c049ca6:
           RTS
           MOV.L       @R15+,R14
 LP_8c049cb4:
-          .DATA.L     _var_coinBits_8c2535f4
+          .DATA.L     _nlaCoinSwitch1
 LP_8c049cb8:
-          .DATA.L     _var_coinBits2_8c2535f8
+          .DATA.L     _nlaCoinSwitch2
 LP_8c049cbc:
-          .DATA.L     _var_counterPulses_8c2535e4
+          .DATA.L     _meterCount
 LP_8c049cc0:
-          .DATA.L     _FUN_8c049ad4
+          .DATA.L     _nlaGetCoinMeterCount
 LP_8c049cc4:
-          .DATA.L     _var_8c25266c
+          .DATA.L     _nlaOutput6149PortD
 LP_8c049cc8:
-          .DATA.L     _var_boardCount_8c253600
+          .DATA.L     _nlaJAMMANodes
 LP_8c049ccc:
-          .DATA.L     _FUN_8c04b554
+          .DATA.L     _nlaJAMMAOldRead
 LP_8c049cd0:
-          .DATA.L     _JvsPollSync_8c04a27a
+          .DATA.L     _nlaJAMMARead
 LP_8c049cd4:
-          .DATA.L     _JvsPollDualSync_8c04a45c
+          .DATA.L     _nlaJAMMAReadDouble
 LP_8c049cd8:
-          .DATA.L     _var_pollBoard_8c253604
+          .DATA.L     _nlaJAMMAPrimaryNode
 LP_8c049cdc:
-          .DATA.L     _JvsPoll_8c04a200
+          .DATA.L     _nlaJAMMAReadNoWait
 LP_8c049ce0:
-          .DATA.L     _var_8c252670
+          .DATA.L     _nlaTestMode
 LP_8c049ce4:
-          .DATA.L     _FUN_8c049ada
+          .DATA.L     _nlaCreditServiceRoutine
 LP_8c049ce8:
-          .DATA.L     _var_newCoins_8c2620fc
-_CoinSave_8c049cec:
+          .DATA.L     _nlaSystemBackupUpdateFlag
+_nlaUpdateSystemBackup:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -308,24 +308,24 @@ LP_8c049d70:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
 LP_8c049d74:
-          .DATA.L     _var_8c252670
+          .DATA.L     _nlaTestMode
 LP_8c049d78:
-          .DATA.L     _var_newCoins_8c2620fc
+          .DATA.L     _nlaSystemBackupUpdateFlag
 LP_8c049d7c:
-          .DATA.L     _FUN_8c048222
+          .DATA.L     _nlaGetROMDMAStatus
 LP_8c049d80:
-          .DATA.L     _FUN_8c049b22
+          .DATA.L     _nlaUpdateCreditData
 LP_8c049d84:
-          .DATA.L     _var_clockFrame_8c2535fc
+          .DATA.L     _vblankTime
 LP_8c049d88:
-          .DATA.L     _FUN_8c049afe
+          .DATA.L     _nlaUpdateTotalTime
           .SECTION    B, DATA, ALIGN=4
-_var_counterPulses_8c2535e4:
+_meterCount:
           .RES.B      16
-_var_coinBits_8c2535f4:
+_nlaCoinSwitch1:
           .RES.B      4
-_var_coinBits2_8c2535f8:
+_nlaCoinSwitch2:
           .RES.B      4
-_var_clockFrame_8c2535fc:
+_vblankTime:
           .RES.B      4
           .END
