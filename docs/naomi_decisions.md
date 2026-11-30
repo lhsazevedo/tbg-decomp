@@ -673,6 +673,25 @@ Each one says what was done and how to undo it.
   better tooling. Deferred, since everything else matches. Resolved: the
   pointer retype (Taken 51).
 
+## Decided (2026-11-30)
+
+- **Library code:** `0475c4` (`libam`), `cart` (`nlasec`) and `coin`/`jvs`
+  (`libjamma`) are SDK library code, not game code; the shared headers'
+  symbols take the SDK's `nla*` names. For `coin`/`jvs`, first build the 1999
+  RCS revisions of `nlacred.c`/`nlajamma.c` against NAOMI's bytes (also
+  settles the `var_8c1d8d20`/`8d60` coin-state fold).
+- **`title`'s data layout:** the ~16 private D tables go public in address
+  order with KEEP_PUBLIC entries, once `title`'s misses are fixed.
+- **Names:** `NAOMI_CHANGE_TITLE_RESOURCE_SETS` -> `NAOMI_CHANGE_COURSE_VARIANTS`;
+  "stop map" stays; `var_8c173ca8` -> `var_tampered_8c173ca8`; settings
+  `field_0x04` -> `warningShown`, `CabinetFUN_8c024996` ->
+  `CabinetMarkWarningShown_8c024996`, `CabinetFUN_8c0249a0` ->
+  `CabinetShouldShowWarning_8c0249a0`.
+- **Struct returns:** sh4objtest v0.1.56 has a `Struct` type (`allocStruct()`)
+  for struct arguments and returns. Done: the dummy-argument tests
+  (`SpriteGetQuadSize`, `CabinetGetAxisRange`, `CabinetGetOperatorSettings`)
+  use it.
+
 ## Open (yours)
 
 - **`cart`: two functions do not match** (`CartSetOffsetFlag` does), so the
@@ -835,17 +854,10 @@ Each one says what was done and how to undo it.
 - **Flags named for `game` are `023be8`'s**: `NAOMI_CHANGE_GAME_VIB_PLAYER`,
   `NAOMI_CHANGE_DATA_EMPTY_IN_GAME`, `NAOMI_CHANGE_FORTY_FIVE_IN_GAME`, and the
   docs' older "`game`'s `FUN_`" wording. Rename (one sed each)?
-- **sh4objtest struct returns.** The `SpriteGetQuadSize` test passes dummy
-  arguments to reach @(0,R15). Functions that would need another such
-  workaround are left untested and listed below.
-  - `BusInputUpdateCabinet` (`bus_input`): mocking `game`'s `CabinetGetAxisRange_8c0249e4`,
-    which returns a 4-byte struct through a pointer at @(0,R15), would need the
-    same dummy arguments.
-  - `requestCourseAssets` (`route`): `023be8`'s `CabinetGetOperatorSettings_8c0249be` returns
-    `OperatorSettings` through @(0,R15).
-  - `initNameEntry_8c02a138` (`title`): three `CabinetGetAxisRange_8c0249e4`
-    calls.
-  - `initCourseSelect_8c02b720` (`title`): two.
+- **Untested struct-return callers**, now testable with `Struct`
+  (Decided 2026-11-30): `BusInputUpdateCabinet` (`bus_input`),
+  `requestCourseAssets` (`route`), `initNameEntry_8c02a138` and
+  `initCourseSelect_8c02b720` (`title`).
 - **Left untested: `passenger`'s Ome BGM case** (`stopSceneTask`'s end and
   `skipStopTask`): NAOMI's Ome arm sets no track, so the call passes whatever
   r5 holds; nothing real to assert.

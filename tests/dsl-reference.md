@@ -97,7 +97,7 @@ $this->shouldReadLongFrom('_var_name_8c225fb8', $value);
 ## Control
 
 ```php
-$this->shouldReturn($value);    // Assert return value (R0)
+$this->shouldReturn($value);    // Assert return value (R0, FR0, or a Struct)
 $this->forceStop();             // Stop execution when all prior expectations are met
 ```
 
@@ -109,6 +109,26 @@ $task = $this->alloc(0x20);
 $this->initUint32($task + 0x08, 0);
 $this->call('_MyTask_8c017718')->with($task);
 ```
+
+### Struct by value (arguments and returns)
+SHC passes a struct argument as a copy on the stack, and returns a struct
+through an area whose address the caller pushes at @(0,R15). A `Struct` (an
+address and a size, from `allocStruct()`) stands for those bytes in all four
+places; they are read when the run uses them.
+```php
+$range = $this->allocStruct(4);
+$this->initUint8($range->address + 0, 0xff);
+
+$this->call('_Fn')->with(1, $range, 2);                  // copied to the stack; 2 still goes in r5
+$this->shouldReturn($range);                             // the returned struct's bytes
+$this->shouldCall('_Callee')->with($range);              // the stack copy's bytes
+$this->shouldCall('_Getter')->with(0)->andReturn($range); // written to the caller's area
+```
+A function returning a struct copies it with `__slow_mvn`/`__quick_evn_mvn`/
+`__quick_odd_mvn` (R0 bytes from @R2 to @R1); give that an `onCall()` that
+copies, or `shouldReturn()` has nothing to compare. A mock of a
+struct-returning function needs its `andReturn(Struct)`: it is what shifts
+the stack arguments past the address slot.
 
 ### Loop assertions
 ```php
