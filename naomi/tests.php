@@ -104,9 +104,7 @@ return [
             // change the load tasks and installs; no interior texture cache
             // (NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE); the refund is a setting
             // (NAOMI_CHANGE_SEGMENT_REFUND_SETTING); the demo requests the guide's
-            // assets (NAOMI_CHANGE_ATTRACT_GUIDE). requestCourseAssets is left
-            // untested: CabinetGetOperatorSettings_8c0249be returns a struct through @(0,R15), which
-            // sh4objtest cannot mock.
+            // assets (NAOMI_CHANGE_ATTRACT_GUIDE).
             "tests" => [
                 "tests/013ae8_route/8c013ae8_requestVehicleAssets.php",
                 "tests/013ae8_route/8c013b5a_RouteFreeVehicleAssets.php",
@@ -119,6 +117,7 @@ return [
                 "../tests/013ae8_route/8c013ee4_RouteFreePedestrianAssets.php",
                 "../tests/013ae8_route/8c013f22_freeSegmentAssets.php",
                 "../tests/013ae8_route/8c013f78_syncSegmentAssets.php",
+                "tests/013ae8_route/8c014088_requestCourseAssets.php",
                 "../tests/013ae8_route/8c014322_RouteClearLatch.php",
                 "../tests/013ae8_route/8c01432a_RouteGetLatch.php",
                 "../tests/013ae8_route/8c014330_RouteSetLatch.php",
@@ -244,8 +243,6 @@ return [
             // The cabinet's gear lever and its copies of the pedal functions
             // (NAOMI_CHANGE_ARCADE_BUS_CONTROLS); BusInputUpdate starts game's
             // vibration pattern (NAOMI_CHANGE_GAME_VIB_PLAYER).
-            // BusInputUpdateCabinet is untested: its CabinetGetAxisRange_8c0249e4 returns a
-            // struct, which sh4objtest cannot mock.
             "tests" => [
                 "../tests/024280_bus_input/8c024280_BusInputCapMirrorTraffic.php",
                 "tests/024280_bus_input/8c0242ce_updateGearSelector.php",
@@ -256,6 +253,7 @@ return [
                 "tests/024280_bus_input/8c03b816_applyThrottleCabinet.php",
                 "tests/024280_bus_input/8c03ba24_applyBrakingCabinet.php",
                 "tests/024280_bus_input/8c03bafc_applyBrakingSfxCabinet.php",
+                "tests/024280_bus_input/8c03bbaa_BusInputUpdateCabinet.php",
             ],
             "objects" => [
                 "../build/output_test_naomi/naomi/asm/matched/03aef8_bus_input.obj",
@@ -920,6 +918,7 @@ return [
                 "tests/028ce4_title/8c02a02a_nameEntryFadeIn.php",
                 "tests/028ce4_title/8c02a070_nameEntryLoading.php",
                 "tests/028ce4_title/8c02a0cc_nameEntryTask.php",
+                "tests/028ce4_title/8c02a138_initNameEntry.php",
                 "tests/028ce4_title/8c02a260_showNameEntry.php",
                 "tests/028ce4_title/8c02a2ce_TitleResetCourseVariants.php",
                 "tests/028ce4_title/8c02a2da_queueCourseMacFiles.php",
@@ -952,6 +951,7 @@ return [
                 "tests/028ce4_title/8c02b61c_courseSelectFadeIn.php",
                 "tests/028ce4_title/8c02b674_courseSelectLoading.php",
                 "tests/028ce4_title/8c02b6a4_courseSelectTask.php",
+                "tests/028ce4_title/8c02b720_initCourseSelect.php",
                 "tests/028ce4_title/8c02b7ba_TitleShowCourseSelect.php",
                 "tests/028ce4_title/8c02b8a4_TitleLoadPromptTexture.php",
                 "tests/028ce4_title/8c02b8d4_TitleDrawPrompt.php",

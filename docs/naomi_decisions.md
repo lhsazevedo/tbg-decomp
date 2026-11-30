@@ -854,10 +854,6 @@ Each one says what was done and how to undo it.
 - **Flags named for `game` are `023be8`'s**: `NAOMI_CHANGE_GAME_VIB_PLAYER`,
   `NAOMI_CHANGE_DATA_EMPTY_IN_GAME`, `NAOMI_CHANGE_FORTY_FIVE_IN_GAME`, and the
   docs' older "`game`'s `FUN_`" wording. Rename (one sed each)?
-- **Untested struct-return callers**, now testable with `Struct`
-  (Decided 2026-11-30): `BusInputUpdateCabinet` (`bus_input`),
-  `requestCourseAssets` (`route`), `initNameEntry_8c02a138` and
-  `initCourseSelect_8c02b720` (`title`).
 - **Left untested: `passenger`'s Ome BGM case** (`stopSceneTask`'s end and
   `skipStopTask`): NAOMI's Ome arm sets no track, so the call passes whatever
   r5 holds; nothing real to assert.
