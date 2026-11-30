@@ -841,9 +841,6 @@ Each one says what was done and how to undo it.
     effect: chained assignments, the two stores swapped, `NULL`s. An `int *`
     to the stored sum (`block + 48`) and `for (i = 0, sum = 0; ...)` fixed
     the rest.
-- **`NAOMI_CHANGE_COURSE_VARIANTS` is misnamed**: `GameInit`'s call
-  resets the courses' object layouts (Taken 71), not resource sets. Rename
-  (one sed)?
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
   write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
   counts the file as 0 files and still passes (as it does for a PHP fatal
