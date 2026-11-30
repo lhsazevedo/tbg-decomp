@@ -937,6 +937,12 @@ return [
                 "tests/028ce4_title/8c02ab44_stopMapTask.php",
                 "tests/028ce4_title/8c02ad18_initStopMap.php",
                 "tests/028ce4_title/8c02ad5c_TitleShowStopMap.php",
+                "tests/028ce4_title/8c02adce_freeCourseSheet.php",
+                "tests/028ce4_title/8c02ae10_requestCourseSheet.php",
+                "tests/028ce4_title/8c02aeb0_confirmCourse.php",
+                "tests/028ce4_title/8c02aeec_scaleQuadUvs.php",
+                "tests/028ce4_title/8c02af1e_drawHeader.php",
+                "tests/028ce4_title/8c02af8c_drawCourseSelect.php",
             ],
             "objects" => [
                 "../build/output_test_naomi/naomi/asm/028ce4_title.obj",

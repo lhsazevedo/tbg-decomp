@@ -560,6 +560,21 @@ Each one says what was done and how to undo it.
     `if (!var_isFading) return 1; return 0;` in `stopMapFadeOut` (`return
     !var_isFading` moves `MOVT` out of the delay slot), a `StopMap *` local
     in `TitleShowStopMap`. Undo: rename.
+74. **`title`'s course select, first part** (were `FUN_`, all `STATIC`):
+    `freeCourseSheet_8c02adce`, `requestCourseSheet_8c02ae10`,
+    `confirmCourse_8c02aeb0`, `scaleQuadUvs_8c02aeec`,
+    `drawHeader_8c02af1e`, `drawCourseSelect_8c02af8c`; types `CourseSheet`
+    (`course.pvr` and its `course.bin`, the shape of `route`'s
+    `LoadingScreen`) and `CourseSelect` (0x7c, the state `TitleStart`'s
+    task frees with `freeCourseSheet`). Why "course select": its task ends
+    by queueing `course_0x14`'s cart files and `TitleShowStopMap(0)`, and
+    `confirmCourse` ends it on a 480-frame timer, the accelerator past 80%
+    of its range or start. `drawHeader` draws the cart's file 12
+    (`CabinetTexture` at 0x38) in two halves across the top; what it shows
+    is not known. The shape the match needs (measured): in
+    `drawCourseSelect`, a `sheet` local for the first two draws and the
+    first two loops, `select->sheet_0x00.data_0x00` for the rest (the
+    original reuses the register). Undo: rename.
 
 ## Decided (2026-11-28)
 
@@ -665,7 +680,7 @@ Each one says what was done and how to undo it.
     `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
     arrays (measured), and other units need their names. Ours end at 0x1c0.
-- **`title`: eleven functions do not match** (42 do);
+- **`title`: eleven functions do not match** (48 do);
   the unit is still built from `naomi/asm/028ce4_title.src`.
   - `drawRows`: the stack slots of the row's y and `&rows_0x34` swap (y at
     sp+4 in NAOMI). No effect: declaration order, splitting the
@@ -826,3 +841,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title` up to 8C02A490: the name entry's modes and the course layouts (Taken 71; two misses under Open).
 - naomi/src: `title` up to 8C02A7A4: the course intro's first part (Taken 72; three misses under Open).
 - naomi/src: `title` up to 8C02ADCE: the stop map, `TitleShowStopMap` (Taken 73; one miss under Open).
+- naomi/src: `title` up to 8C02B0E8: the course select's first part (Taken 74; no new misses).

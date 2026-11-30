@@ -240,7 +240,7 @@ Built from `naomi/src`:
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
 - `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
-  In C so far (file order, up to 8C02ADCE): the rankings screen
+  In C so far (file order, up to 8C02B0E8): the rankings screen
   (`showRanking` installs `rankingTask`, whose four modes fade in, slide the
   10 rows in, show them for 300 frames and slide them out; a credit since the
   start ends it, back to `TitleStart`), and the name entry (`showNameEntry`
@@ -266,6 +266,9 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   checksummed 36-byte block from the cartridge, which kind 0 checks and
   frees, setting `var_8c173cac` on a bad sum; kinds 1 and 2 play MIDI 6
   and 5.
+  The course select (`CourseSelect`) has begun: its `course.pvr` sheet,
+  drawing, and `confirmCourse`, which ends it on its timer, the accelerator
+  or start.
 
 - `023be8_cabinet` (`Cabinet`): the cabinet. `CabinetInit` clears the
   settings, `CabinetStart` initialises `jvs` and `coin`, shows the I/O error

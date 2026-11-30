@@ -158,12 +158,12 @@
           .EXPORT     _stopMapTask_8c02ab44
           .EXPORT     _initStopMap_8c02ad18
           .EXPORT     _TitleShowStopMap_8c02ad5c
-          .EXPORT     _FUN_8c02adce
-          .EXPORT     _FUN_8c02ae10
-          .EXPORT     _FUN_8c02aeb0
-          .EXPORT     _FUN_8c02aeec
-          .EXPORT     _FUN_8c02af1e
-          .EXPORT     _FUN_8c02af8c
+          .EXPORT     _freeCourseSheet_8c02adce
+          .EXPORT     _requestCourseSheet_8c02ae10
+          .EXPORT     _confirmCourse_8c02aeb0
+          .EXPORT     _scaleQuadUvs_8c02aeec
+          .EXPORT     _drawHeader_8c02af1e
+          .EXPORT     _drawCourseSelect_8c02af8c
           .EXPORT     _FUN_8c02b0e8
           .EXPORT     _FUN_8c02b2ec
           .EXPORT     _FUN_8c02b404
@@ -4784,7 +4784,7 @@ _TitleShowStopMap_8c02ad5c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02adce:
+_freeCourseSheet_8c02adce:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -4821,7 +4821,7 @@ LAB_8c02ae06:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02ae10:
+_requestCourseSheet_8c02ae10:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -4903,7 +4903,7 @@ LP_8c02aea8:
           .DATA.L     _const_8c052168
 LP_8c02aeac:
           .DATA.L     _AsqRequestDat_8c011182
-_FUN_8c02aeb0:
+_confirmCourse_8c02aeb0:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -4936,7 +4936,7 @@ LAB_8c02aee6:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02aeec:
+_scaleQuadUvs_8c02aeec:
           CMP/PL      R5
           BF/S        LAB_8c02af1a
           MOV         #0,R6
@@ -4964,7 +4964,7 @@ LAB_8c02aef2:
 LAB_8c02af1a:
           RTS
           NOP
-_FUN_8c02af1e:
+_drawHeader_8c02af1e:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -4984,7 +4984,7 @@ _FUN_8c02af1e:
           MOVA        LP_8c02b0a8,R0
           FMOV        @R0,FR4
           MOV         #2,R5
-          BSR         _FUN_8c02aeec
+          BSR         _scaleQuadUvs_8c02aeec
           MOV         R13,R4
           MOV.L       LP_8c02b0ac,R3
           MOV.L       @R15,R4
@@ -5021,7 +5021,7 @@ LAB_8c02af6a:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02af8c:
+_drawCourseSelect_8c02af8c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -5785,14 +5785,14 @@ LAB_8c02b530:
           MOV         #-1,R5
           JSR         @R3
           MOV         #0,R4
-          BSR         _FUN_8c02af8c
+          BSR         _drawCourseSelect_8c02af8c
           MOV         R14,R4
           BSR         _FUN_8c02b480
           MOV         R14,R4
           MOV.L       LP_8c02b5a0,R2
           JSR         @R2
           NOP
-          BSR         _FUN_8c02af1e
+          BSR         _drawHeader_8c02af1e
           MOV         R14,R4
           MOV.L       @(4,R13),R2
           MOV.L       LP_8c02b5c4,R0
@@ -5867,14 +5867,14 @@ _FUN_8c02b5c8:
           MOV         #-1,R5
           JSR         @R3
           MOV         #0,R4
-          BSR         _FUN_8c02af8c
+          BSR         _drawCourseSelect_8c02af8c
           MOV         R14,R4
           BSR         _FUN_8c02b480
           MOV         R14,R4
           MOV.L       LP_8c02b6f4,R2
           JSR         @R2
           NOP
-          BSR         _FUN_8c02af1e
+          BSR         _drawHeader_8c02af1e
           MOV         R14,R4
           BSR         _FUN_8c02b404
           MOV         R14,R4
@@ -5885,7 +5885,7 @@ _FUN_8c02b5c8:
           MOV.L       @(R0,R2),R3
           JSR         @R3
           MOV         R14,R4
-          BSR         _FUN_8c02aeb0
+          BSR         _confirmCourse_8c02aeb0
           MOV         R14,R4
           MOV         #0,R0
           ADD         #4,R15
@@ -5917,14 +5917,14 @@ LAB_8c02b636:
           MOV         #-1,R5
           JSR         @R3
           MOV         #0,R4
-          BSR         _FUN_8c02af8c
+          BSR         _drawCourseSelect_8c02af8c
           MOV         R14,R4
           BSR         _FUN_8c02b480
           MOV         R14,R4
           MOV.L       LP_8c02b6f4,R2
           JSR         @R2
           NOP
-          BSR         _FUN_8c02af1e
+          BSR         _drawHeader_8c02af1e
           MOV         R14,R4
           MOV.L       @R15,R2
           MOV.L       LP_8c02b6f8,R0
@@ -5986,7 +5986,7 @@ _FUN_8c02b6a4:
           MOV.L       @(20,R14),R4
           BSR         _TitleShowStopMap_8c02ad5c
           MOV         #0,R4
-          BSR         _FUN_8c02adce
+          BSR         _freeCourseSheet_8c02adce
           MOV         R14,R4
           MOV.L       @R15,R4
           ADD         #4,R15
@@ -6166,7 +6166,7 @@ _FUN_8c02b7ba:
           MOV.L       LP_8c02b890,R3
           JSR         @R3
           NOP
-          BSR         _FUN_8c02ae10
+          BSR         _requestCourseSheet_8c02ae10
           MOV         R14,R4
           MOV.L       LP_8c02b894,R3
           JSR         @R3

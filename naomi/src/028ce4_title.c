@@ -12,8 +12,8 @@
 #include "01614c_replay_menu.h"
 #include "022464_render.h"
 #include "023be8_cabinet.h"
-#include "02c884_stop.h"
 #include "0275ac_quad_sprite.h"
+#include "02c884_stop.h"
 #include "1ba1c8_globals.h"
 
 /* ====================
@@ -104,6 +104,29 @@ typedef struct {
     /* the route map slides up to its place */
     int mapY_0x20;
 } StopMap;
+
+/* course.pvr and its course.bin of quad sprites. */
+typedef struct {
+    void *data_0x00;
+    NJS_TEXLIST *texlist_0x04;
+    NJS_TEXNAME *texname_0x08;
+} CourseSheet;
+
+/* The course select. */
+typedef struct {
+    CourseSheet sheet_0x00;
+    int mode_0x0c;
+    /* frames left to choose */
+    int timer_0x10;
+    int course_0x14;
+    int field_0x18[5];
+    int steerLeft_0x2c;
+    int steerRight_0x30;
+    int accel_0x34;
+    CabinetTexture tex_0x38;
+    /* the cart's file 12 */
+    void *texData_0x78;
+} CourseSelect;
 
 typedef int (*RowFilter)(RankingScreen *screen, int row);
 typedef int (*RankingMode)(RankingScreen *screen);
@@ -1290,6 +1313,93 @@ void TitleShowStopMap_8c02ad5c(int kind) {
     requestMap_8c02a4a8(&map->group_0x00);
     RouteSetLatch_8c014330();
     AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
+}
+
+STATIC void freeCourseSheet_8c02adce(CourseSheet *sheet) {
+    njReleaseTexture(sheet->texlist_0x04);
+    if (sheet->texlist_0x04 != NULL) {
+        syFree(sheet->texlist_0x04);
+        sheet->texlist_0x04 = NULL;
+    }
+    if (sheet->texname_0x08 != NULL) {
+        syFree(sheet->texname_0x08);
+        sheet->texname_0x08 = NULL;
+    }
+    if (sheet->data_0x00 != NULL) {
+        syFree(sheet->data_0x00);
+        sheet->data_0x00 = NULL;
+    }
+}
+
+STATIC void requestCourseSheet_8c02ae10(CourseSheet *sheet) {
+    sheet->texlist_0x04 = syMalloc(sizeof(NJS_TEXLIST));
+    sheet->texname_0x08 = syMalloc(sizeof(NJS_TEXNAME));
+    sheet->texlist_0x04->textures = sheet->texname_0x08;
+    sheet->texlist_0x04->nbTexture = 1;
+    njSetTextureName(sheet->texname_0x08, "course.pvr", 0, 0);
+    AsqRequestTexlist_8c01181c("\\SYSTEM", sheet->texlist_0x04);
+    AsqRequestDat_8c011182("\\SYSTEM", "course.bin", &sheet->data_0x00);
+}
+
+/* The time running out, the accelerator or start chooses the course. */
+STATIC void confirmCourse_8c02aeb0(CourseSelect *select) {
+    if (select->timer_0x10 <= 0 || select->accel_0x34 < CabinetGetAxis_8c024c26(1) ||
+        CabinetGetSwitches_8c024c7e(1, 2)) {
+        SndMidiResetFxAndPlay_8c010846(0, 8);
+        RenderStartFadeOut_8c022b60(30);
+        select->mode_0x0c = 3;
+    }
+}
+
+STATIC void scaleQuadUvs_8c02aeec(NJS_QUAD_TEXTURE *quads, int count, float size) {
+    int i;
+
+    for (i = 0; i < count; i++) {
+        quads[i].u1 /= size;
+        quads[i].v1 /= size;
+        quads[i].u2 /= size;
+        quads[i].v2 /= size;
+    }
+}
+
+/* The cart texture's two halves side by side across the top. */
+STATIC void drawHeader_8c02af1e(CourseSelect *select) {
+    NJS_QUAD_TEXTURE quads[2] = {
+        {152.0f, 16.0f, 324.0f, 72.0f, 0.0f, 0.0f, 172.0f, 56.0f},
+        {324.0f, 16.0f, 496.0f, 72.0f, 0.0f, 56.0f, 172.0f, 112.0f},
+    };
+    int i;
+
+    scaleQuadUvs_8c02aeec(quads, 2, 256.0f);
+    njSetTexture(&select->tex_0x38.list_0x38);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0xffffffff);
+    for (i = 0; i < 2; i++) {
+        njDrawQuadTexture(&quads[i], 0.2f);
+    }
+    njQuadTextureEnd();
+}
+
+STATIC void drawCourseSelect_8c02af8c(CourseSelect *select) {
+    int course = select->course_0x14;
+    void *sheet = select->sheet_0x00.data_0x00;
+    NJS_POINT2 sprites1[4] = {{64.0f, 232.0f}, {120.0f, 88.0f}, {328.0f, 88.0f}, {384.0f, 232.0f}};
+    NJS_POINT2 sprites4[2] = {{56.0f, 0.0f}, {496.0f, 0.0f}};
+    NJS_POINT2 sprites5[2] = {{48.0f, 144.0f}, {544.0f, 144.0f}};
+    int i;
+
+    QuadSpriteDraw_8c027660(sheet, 0, 0, 0.0f, 0.0f, 0.1f);
+    QuadSpriteDraw_8c027660(sheet, 2, 0, 160.0f, 376.0f, 0.2f);
+    for (i = 0; i < 2; i++) {
+        QuadSpriteDraw_8c027660(sheet, 4, i, sprites4[i].x, sprites4[i].y, 0.2f);
+    }
+    for (i = 0; i < 4; i++) {
+        QuadSpriteDraw_8c027660(sheet, 1, i, sprites1[i].x, sprites1[i].y, 0.2f);
+    }
+    for (i = 0; i < 2; i++) {
+        QuadSpriteDraw_8c027660(select->sheet_0x00.data_0x00, 5, i, sprites5[i].x, sprites5[i].y, 0.2f);
+    }
+    QuadSpriteDraw_8c027660(select->sheet_0x00.data_0x00, 6, course, 176.0f, 384.0f, 0.2f);
 }
 
 /* Not yet decompiled; defined so the tests find it in both objects. */
