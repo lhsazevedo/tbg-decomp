@@ -309,7 +309,7 @@ STATIC int tourWaitPhase_8c0281de(AttractGuideState *state)
     } else {
         if (CabinetGetSwitches_8c024c7e(1, 0x80) && FUN_8c0499c4(0, 0)) {
             CabinetApplyVolume_8c024294(1);
-            var_8c1d9128 = 1;
+            var_gameStarted_8c1d9128 = 1;
             state->exit_0x28 = 2;
             startExit_8c0281c2(state);
         } else {
@@ -575,7 +575,7 @@ STATIC int guideMode_8c0289ac(Task *task, AttractGuideState *state)
     } else {
         if (CabinetGetSwitches_8c024c7e(1, 0x80) && FUN_8c0499c4(0, 0)) {
             CabinetApplyVolume_8c024294(1);
-            var_8c1d9128 = 1;
+            var_gameStarted_8c1d9128 = 1;
             if (state->phase_0x04 < 11) {
                 state->exit_0x28 = 2;
                 state->phase_0x04 = 11;
@@ -654,7 +654,7 @@ void AttractInstallGuide_8c028bd0(void)
     state->frozen_0x08 = 0;
     state->start_0x20 = var_8c1d8d20[0];
     state->start_0x24 = var_8c1d8d20[1];
-    var_8c1d9128 = 0;
+    var_gameStarted_8c1d9128 = 0;
     TaskInstall_8c014ae8(var_tasks_8c1ba5e8, ReplayMenuDemoPlayTask_8c016bf4, &task, &rawState, 0);
     CabinetInstallIdCheck_8c02426a();
 

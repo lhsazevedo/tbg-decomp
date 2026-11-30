@@ -73,7 +73,7 @@ return new class extends TestCase {
         $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(1);
         $this->shouldCall('_FUN_8c0499c4')->with(0, 0)->andReturn(1);
         $this->shouldCall('_CabinetApplyVolume_8c024294')->with(1);
-        $this->shouldWriteLongTo('_var_8c1d9128', 1);
+        $this->shouldWriteLongTo('_var_gameStarted_8c1d9128', 1);
         $this->shouldWriteLong($state + 0x28, 2);
         $this->shouldWriteLong($state + 0x04, 11);
         $this->frame(5.0);

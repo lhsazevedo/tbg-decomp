@@ -2,19 +2,26 @@
 /* 8c028ce4: NAOMI-only, replaces DC's title (015ab8). */
 #include <shinobi.h>
 #include "028ce4_title.h"
+#include <stdlib.h>
 #include "includes.h"
 #include "0100bc_sound.h"
 #include "011120_asset_queues.h"
+#include "012324_input.h"
 #include "0129cc_game.h"
 #include "013ae8_route.h"
 #include "014a9c_tasks.h"
 #include "014f54_sprite.h"
 #include "015ab8_title.h"
+#include "01594c_attract.h"
 #include "01614c_replay_menu.h"
+#include "016d2c_course_menu.h"
+#include "0193c8_vm_select.h"
 #include "022464_render.h"
 #include "023be8_cabinet.h"
 #include "0275ac_quad_sprite.h"
+#include "02a9fc_message_box.h"
 #include "02c884_stop.h"
+#include "0475c4.h"
 #include "1ba1c8_globals.h"
 
 /* ====================
@@ -150,14 +157,16 @@ typedef void (*StopMapOverlay)(StopMap *map);
 typedef int (*CourseSelectMode)(CourseSelect *select);
 typedef void (*CursorOverlay)(CourseSelect *select);
 typedef void (*CoinStatusDraw)(int layout);
+typedef void (*TitleState)(Task *task, void *state);
 
 /* ====================
  * Non-initialized Globals
  * ====================
  */
 
-int var_8c1d90a4;
-int var_8c1d9128;
+int var_loadingStarted_8c1d90a4;
+MenuState var_menuState_8c1bc7a8;
+int var_gameStarted_8c1d9128;
 STATIC QuadSheet var_rankingSheet_8c1d912c;
 STATIC CourseVariants var_courseVariants_8c1d9138;
 /* the cart's file 15 */
@@ -199,6 +208,25 @@ STATIC int courseSelectFadeIn_8c02b61c(CourseSelect *select);
 STATIC int courseSelectLoading_8c02b674(CourseSelect *select);
 STATIC void drawFreePlay_8c02bbfc(int layout);
 STATIC void drawCoinPlay_8c02bcce(int layout);
+STATIC void titleLoading_8c02bd74(Task *task, void *state);
+STATIC void exportWarning_8c02bdf4(Task *task, void *state);
+STATIC void firstLogoFadeIn_8c02beac(Task *task, void *state);
+STATIC void firstLogoShown_8c02bee4(Task *task, void *state);
+STATIC void firstLogoFadeOut_8c02bf20(Task *task, void *state);
+STATIC void secondLogoFadeIn_8c02bf5a(Task *task, void *state);
+STATIC void secondLogoShown_8c02bf8a(Task *task, void *state);
+STATIC void secondLogoFadeOut_8c02bfc6(Task *task, void *state);
+STATIC void thirdLogoFadeIn_8c02c000(Task *task, void *state);
+STATIC void thirdLogoShown_8c02c030(Task *task, void *state);
+STATIC void thirdLogoFadeOut_8c02c06c(Task *task, void *state);
+STATIC void titleFadeIn_8c02c0b8(Task *task, void *state);
+STATIC void busSlide_8c02c134(Task *task, void *state);
+STATIC void flagReveal_8c02c1ac(Task *task, void *state);
+STATIC void titleFadeInDirect_8c02c220(Task *task, void *state);
+STATIC void pressStart_8c02c320(Task *task, void *state);
+STATIC void startPressed_8c02c450(Task *task, void *state);
+STATIC void startPressedFadeOut_8c02c4ce(Task *task, void *state);
+STATIC void timeOut_8c02c580(Task *task, void *state);
 
 /* ====================
  * Initialized Globals
@@ -285,6 +313,29 @@ STATIC Sint8 init_digitSprites_8c0620f8[12] = {5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 
 /* By whether free play is set. */
 STATIC CoinStatusDraw init_coinStatusDraws_8c062160[2] = {drawCoinPlay_8c02bcce, drawFreePlay_8c02bbfc};
+
+/* A frame of each title state, by MenuState's state_0x18. */
+STATIC TitleState init_titleStates_8c062168[19] = {
+    titleLoading_8c02bd74,
+    exportWarning_8c02bdf4,
+    firstLogoFadeIn_8c02beac,
+    firstLogoShown_8c02bee4,
+    firstLogoFadeOut_8c02bf20,
+    secondLogoFadeIn_8c02bf5a,
+    secondLogoShown_8c02bf8a,
+    secondLogoFadeOut_8c02bfc6,
+    thirdLogoFadeIn_8c02c000,
+    thirdLogoShown_8c02c030,
+    thirdLogoFadeOut_8c02c06c,
+    titleFadeIn_8c02c0b8,
+    busSlide_8c02c134,
+    flagReveal_8c02c1ac,
+    titleFadeInDirect_8c02c220,
+    pressStart_8c02c320,
+    startPressed_8c02c450,
+    startPressedFadeOut_8c02c4ce,
+    timeOut_8c02c580,
+};
 
 /* ====================
  * Functions
@@ -1716,13 +1767,13 @@ void TitleDrawPrompt_8c02b8d4(int layout) {
     } else if (menu->timer_0x68 > 30.0f) {
         menu->timer_0x68 = 0;
     }
-    if (var_8c1d9128) {
+    if (var_gameStarted_8c1d9128) {
         SpriteDraw_8c014f54(238.0f, startPos[layout].y + 27.0f, -1.1f, &menu->resourceGroupA_0x00, 17);
         if (menu->timer_0x68 % 2) {
             SpriteDraw_8c014f54(startPos[layout].x, startPos[layout].y, -1.1f, &menu->resourceGroupA_0x00, 18);
         }
         CabinetSetLamps_8c024560(-128, 0);
-    } else if (!var_8c1d90a4) {
+    } else if (!var_loadingStarted_8c1d90a4) {
         switch (var_8c1d8d20[3]) {
             case 0:
                 if (blink) {
@@ -1818,6 +1869,372 @@ void TitleDrawCoinStatus_8c02bcdc(int layout) {
     init_coinStatusDraws_8c062160[freePlay](layout);
 }
 
-/* Not yet decompiled; defined so the tests find it in both objects. */
+/* With a credit or a coin in, the state moves to next; without, to noCredit
+ * unless it is -1. */
+STATIC void setStateByCredit_8c02bcf4(int next, int noCredit) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (var_8c1d8d20[0] || (Uint32) var_8c1d8d20[1] >= 1) {
+        menu->state_0x18 = next;
+    } else if (noCredit != -1) {
+        menu->state_0x18 = noCredit;
+    }
+}
+
+STATIC void titleLoading_8c02bd74(Task *task, void *state) {
+    MenuState *menu;
+
+    if (!RouteGetLatch_8c01432a()) {
+        AsqFreeQueues_8c011f7e();
+        VmSelectMountAll_8c01940e();
+        menu = &var_menuState_8c1bc7a8;
+        if (!task->field_0x08) {
+            if (CabinetFUN_8c0249a0()) {
+                menu->state_0x18 = 1;
+                menu->timer_0x68 = 300;
+                RenderStartFadeIn_8c022a9c(10);
+                njSetBackColor(0xff000000, 0xff000000, 0xff000000);
+                return;
+            } else {
+                menu->state_0x18 = 2;
+            }
+        } else {
+            task->field_0x08 = 1;
+            menu->state_0x18 = 11;
+        }
+        RenderStartFadeIn_8c022a9c(10);
+        njSetBackColor(0xffffffff, 0xffffffff, 0xffffffff);
+    }
+}
+
+STATIC void exportWarning_8c02bdf4(Task *task, void *state) {
+    MenuState *menu;
+
+    if (!var_isFading_8c226568) {
+        menu = &var_menuState_8c1bc7a8;
+        if (--menu->timer_0x68 > 0) {
+            njPrint(NJM_LOCATION(0, 4), "              WARNING                    ");
+            njPrint(NJM_LOCATION(0, 7), "THIS GAME IS TO BE USED ONLY IN JAPAN.   ");
+            njPrint(NJM_LOCATION(0, 9), "OPERATION OUTSIDE THIS AREA MAY          ");
+            njPrint(NJM_LOCATION(0, 11), "CONSTITUTE A VIOLATION OF INTERNATIONAL  ");
+            njPrint(NJM_LOCATION(0, 13), "LAWS ON COPYRIGHTS AND/OR INDUSTRIAL     ");
+            njPrint(NJM_LOCATION(0, 15), "PROPERTY RIGHTS AND SUBJECT THE          ");
+            njPrint(NJM_LOCATION(0, 17), "VIOLATING PARTY TO LEGAL PROCEEDINGS.    ");
+            njPrint(NJM_LOCATION(0, 19), "                 SEGA ENTERPRISES,LTD.   ");
+        } else {
+            menu->timer_0x68 = 90;
+            menu->state_0x18 = 2;
+        }
+    }
+}
+
+STATIC void firstLogoFadeIn_8c02beac(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (!var_isFading_8c226568) {
+        menu->state_0x18 = 3;
+        menu->timer_0x68 = 90;
+        CabinetFUN_8c024996();
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 1);
+}
+
+STATIC void firstLogoShown_8c02bee4(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (--menu->timer_0x68 < 0) {
+        menu->state_0x18 = 4;
+        menu->timer_0x68 = 0;
+        RenderStartFadeOut_8c022b60(20);
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 1);
+}
+
+STATIC void firstLogoFadeOut_8c02bf20(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (!var_isFading_8c226568) {
+        menu->state_0x18 = 5;
+        menu->timer_0x68 = 0;
+        RenderStartFadeIn_8c022a9c(10);
+        return;
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 1);
+}
+
+STATIC void secondLogoFadeIn_8c02bf5a(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (!var_isFading_8c226568) {
+        menu->state_0x18 = 6;
+        menu->timer_0x68 = 30;
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 5);
+}
+
+STATIC void secondLogoShown_8c02bf8a(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (--menu->timer_0x68 < 0) {
+        menu->state_0x18 = 7;
+        menu->timer_0x68 = 0;
+        RenderStartFadeOut_8c022b60(20);
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 5);
+}
+
+STATIC void secondLogoFadeOut_8c02bfc6(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (!var_isFading_8c226568) {
+        menu->state_0x18 = 8;
+        menu->timer_0x68 = 0;
+        RenderStartFadeIn_8c022a9c(10);
+        return;
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 5);
+}
+
+STATIC void thirdLogoFadeIn_8c02c000(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (!var_isFading_8c226568) {
+        menu->state_0x18 = 9;
+        menu->timer_0x68 = 30;
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 0);
+}
+
+STATIC void thirdLogoShown_8c02c030(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (--menu->timer_0x68 < 0) {
+        menu->state_0x18 = 10;
+        menu->timer_0x68 = 0;
+        RenderStartFadeOut_8c022b60(20);
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 0);
+}
+
+STATIC void thirdLogoFadeOut_8c02c06c(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (!var_isFading_8c226568) {
+        menu->state_0x18 = 11;
+        menu->timer_0x68 = 0;
+        njSetBackColor(0x00dcdcdc, 0x00dcdcdc, 0x00dcdcdc);
+        RenderStartFadeIn_8c022a9c(10);
+        return;
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 0);
+}
+
+STATIC void titleFadeIn_8c02c0b8(Task *task, void *state) {
+    if (!var_isFading_8c226568) {
+        setStateByCredit_8c02bcf4(15, 12);
+        var_menuState_8c1bc7a8.pos.title.busX_0x20 = 640.0f;
+        SndPlayAdx_8c010cd6(0, 0);
+        CabinetInstallIdCheck_8c02426a();
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 3);
+    TitleDrawCoinStatus_8c02bcdc(0);
+}
+
+STATIC void busSlide_8c02c134(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    menu->pos.title.busX_0x20 -= 5.111111f;
+    setStateByCredit_8c02bcf4(15, -1);
+    if (menu->pos.title.busX_0x20 <= 180.0f) {
+        menu->state_0x18 = 13;
+        menu->pos.title.flagY_0x24 = 167.0f;
+        /* the flag already steps on the frame the bus lands */
+        flagReveal_8c02c1ac(task, state);
+    } else {
+        SpriteDraw_8c014f54(menu->pos.title.busX_0x20, 0.0f, -4.0f, &menu->resourceGroupB_0x0c, 2);
+        SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 3);
+    }
+    TitleDrawCoinStatus_8c02bcdc(0);
+}
+
+STATIC void flagReveal_8c02c1ac(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    menu->pos.title.flagY_0x24 -= 2.3333333f;
+    setStateByCredit_8c02bcf4(15, -1);
+    if (menu->pos.title.flagY_0x24 <= 97.0f) {
+        menu->state_0x18 = 15;
+    }
+    SpriteDraw_8c014f54(302.0f, menu->pos.title.flagY_0x24, -4.5f, &menu->resourceGroupB_0x0c, 4);
+    SpriteDraw_8c014f54(180.0f, 0.0f, -4.0f, &menu->resourceGroupB_0x0c, 2);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 3);
+    TitleDrawCoinStatus_8c02bcdc(0);
+}
+
+STATIC void titleFadeInDirect_8c02c220(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (!var_isFading_8c226568) {
+        menu->state_0x18 = 15;
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &menu->resourceGroupB_0x0c, 6);
+    SpriteDraw_8c014f54(302.0f, 97.0f, -4.5f, &menu->resourceGroupB_0x0c, 4);
+    SpriteDraw_8c014f54(180.0f, 0.0f, -4.0f, &menu->resourceGroupB_0x0c, 2);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 3);
+    TitleDrawCoinStatus_8c02bcdc(0);
+}
+
+STATIC void acceptStart_8c02c290(void) {
+    MenuState *menu;
+
+    SND_FADE_OUT_ADX();
+    sdMidiPlay(var_midiHandles_8c0fcd28[1], 1, 0, 0);
+    menu = &var_menuState_8c1bc7a8;
+    menu->state_0x18 = 16;
+    menu->timer_0x68 = 0;
+    CabinetApplyVolume_8c024294(1);
+    menu->naomiField_0x78 = 1;
+    CabinetStartPlay_8c024976();
+    var_gameStarted_8c1d9128 = 1;
+}
+
+STATIC void pressStart_8c02c320(Task *task, void *state) {
+    MenuState *menu;
+    float r;
+    int n;
+
+    if (var_8c173ca8 == 1) {
+        r = rand() / 32768.0f;
+        n = r * 10.0f;
+        if (!(n % 7)) {
+            syMalloc(0x1400);
+        }
+    }
+    menu = &var_menuState_8c1bc7a8;
+    if (CabinetGetSwitches_8c024c7e(1, 0x80) && FUN_8c0499c4(0, 0)) {
+        acceptStart_8c02c290();
+    } else if (++menu->counter_0x64 > 750) {
+        menu->state_0x18 = 18;
+        SND_FADE_OUT_ADX();
+        RenderStartFadeOut_8c022b60(60);
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &menu->resourceGroupB_0x0c, 6);
+    SpriteDraw_8c014f54(302.0f, 97.0f, -4.5f, &menu->resourceGroupB_0x0c, 4);
+    SpriteDraw_8c014f54(180.0f, 0.0f, -4.0f, &menu->resourceGroupB_0x0c, 2);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 3);
+    TitleDrawCoinStatus_8c02bcdc(0);
+}
+
+STATIC void startPressed_8c02c450(Task *task, void *state) {
+    MenuState *menu = &var_menuState_8c1bc7a8;
+
+    if (++menu->timer_0x68 > 10) {
+        menu->state_0x18 = 17;
+        RenderStartFadeOut_8c022b60(10);
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &menu->resourceGroupB_0x0c, 6);
+    TitleDrawCoinStatus_8c02bcdc(0);
+    SpriteDraw_8c014f54(302.0f, 97.0f, -4.5f, &menu->resourceGroupB_0x0c, 4);
+    SpriteDraw_8c014f54(180.0f, 0.0f, -4.0f, &menu->resourceGroupB_0x0c, 2);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 3);
+}
+
+STATIC void startPressedFadeOut_8c02c4ce(Task *task, void *state) {
+    VmSelectUpdateAllStatus_8c019550(init_saveNames_8c044d50, 3);
+    if (!var_isFading_8c226568) {
+        if (!init_adxPlaying_8c03bd80) {
+            var_titleActive_8c1bb8c4 = 0;
+            TaskUninstall_8c014b66(task);
+            ReplayMenuFreeSessionAssets_8c016182();
+            CabinetInstallMotorSetup_8c024514();
+        }
+        return;
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 6);
+    SpriteDraw_8c014f54(302.0f, 97.0f, -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4);
+    SpriteDraw_8c014f54(180.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 3);
+    TitleDrawCoinStatus_8c02bcdc(0);
+}
+
+STATIC void timeOut_8c02c580(Task *task, void *state) {
+    if (!var_isFading_8c226568) {
+        if (!init_adxPlaying_8c03bd80) {
+            CabinetApplyVolume_8c024294(2);
+            ReplayMenuFreeSessionAssets_8c016182();
+            AttractStart_8c0159ac();
+        }
+        return;
+    }
+    SpriteDraw_8c014f54(0.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 6);
+    SpriteDraw_8c014f54(302.0f, 97.0f, -4.5f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 4);
+    SpriteDraw_8c014f54(180.0f, 0.0f, -4.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 2);
+    SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 3);
+    TitleDrawCoinStatus_8c02bcdc(0);
+}
+
+/* On free play the start switch skips to the game from the first logo on. */
+STATIC void freePlayStart_8c02c668(void) {
+    int state = var_menuState_8c1bc7a8.state_0x18;
+
+    if (state >= 2 && state < 16) {
+        if (CabinetGetSwitches_8c024c7e(1, 0x80)) {
+            acceptStart_8c02c290();
+        }
+    }
+}
+
+STATIC void titleTask_8c02c690(Task *task, void *state) {
+    if (var_8c1d8d60.freePlay_0x00 == 1) {
+        freePlayStart_8c02c668();
+    }
+    init_titleStates_8c062168[var_menuState_8c1bc7a8.state_0x18](task, state);
+}
+
 void TitleStart_8c015fd6(Bool direct) {
+    Task *task;
+    void *state;
+    MenuState *menu;
+    Uint8 *block;
+    int *stored;
+    int sum;
+    Uint32 i;
+
+    var_relineMode_8c1d8d1c = 0;
+    InputInstall_8c0128cc(0);
+    njSetBackColor(0, 0, 0);
+    TaskInstall_8c014ae8(var_tasks_8c1ba3c8, titleTask_8c02c690, &task, &state, 0);
+    menu = &var_menuState_8c1bc7a8;
+    menu->state_0x18 = 0;
+    menu->counter_0x64 = 0;
+    task->field_0x08 = direct;
+    var_titleActive_8c1bb8c4 = 1;
+    var_gameStarted_8c1d9128 = 0;
+    var_loadingStarted_8c1d90a4 = 0;
+    njGarbageTexture(var_tex_8c157af8, 3072);
+    MessageBoxOpenTextbox_8c02ae3e(0x20, 0x178, -2.0f, 0x240, 0x40, 0, 0, -1);
+    CabinetApplyVolume_8c024294(0);
+    menu->naomiField_0x78 = 0;
+    AsqInitQueues_8c011f36(8, 0, 0, 8);
+    AsqResetQueues_8c011f6c();
+    var_currentSysResGroupInfo_8c225fb0 = (void *) -1;
+    CourseMenuRequestSysResgrp_8c018568(&menu->resourceGroupB_0x0c, &init_titleResourceGroup_8c044254);
+    RouteSetLatch_8c014330();
+    AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
+    srand(FUN_8c048f4c());
+    /* the cart's checksummed block; a bad sum leaves it set */
+    var_8c173ca8 = 1;
+    block = syMalloc(52);
+    CartWriteRam_8c0474c4(0x2000000, (Sint16 *) init_8c058a44, 56);
+    CartReadDecrypted_8c047508(0x2000000, block, 52, 0x1593);
+    for (i = 0, sum = 0; i < 48; i++) {
+        sum += block[i];
+    }
+    stored = (int *) (block + 48);
+    if (*stored == sum) {
+        var_8c173ca8 = 0;
+    } else {
+        var_8c173ca8 = 1;
+    }
+    syFree(block);
 }

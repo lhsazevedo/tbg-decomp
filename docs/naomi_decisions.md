@@ -151,7 +151,7 @@ Each one says what was done and how to undo it.
     `strings_ja_jp.sjis.h` (placeholders in `strings_en_us.h`).
 30. **`game`'s `FUN_8c024294` takes `Uint32`.** With `int`, `guideMode`'s
     constant 1 is not kept in R12 (the call argument heads its chain); an
-    unsigned parameter, or an unsigned `var_8c1d9128`, both match. The
+    unsigned parameter, or an unsigned `var_gameStarted_8c1d9128`, both match. The
     parameter was picked. Undo: `int`; `guideMode` then misses.
 31. **`tourMode`: a dead `if (0) { state->exit_0x28 = 1; }` after the call**
     (inside the flag, a guess at `guideMode`'s checks). The oracle gives
@@ -611,13 +611,13 @@ Each one says what was done and how to undo it.
     `cabinet`'s motor setup), `TitleLoadPromptTexture_8c02b8a4` (cart file
     15), `TitleDrawPrompt_8c02b8d4` (sprite 3 with no credit, the cart
     texture on coin status 1, PRESS START (sprites 17 and 18) and the start
-    lamp on status 2 or after `var_8c1d9128`), `TitleDrawCredits_8c02baec`
+    lamp on status 2 or after `var_gameStarted_8c1d9128`), `TitleDrawCredits_8c02baec`
     (sprite 4, the count, and the coins toward the next as "a/b", sprite
     15 the slash) and `TitleDrawCoinStatus_8c02bcdc`; D
     `init_digitSprites_8c0620f8`, `init_coinStatusDraws_8c062160` (by free
     play); B `var_promptTexture_8c1d9140` (a `CabinetTexture`; its
     `list_0x38` alias `var_8c1d9178` folded) and `var_promptTexData_8c1d9180`.
-    `var_8c1d90a4` and `var_8c1d9128` are now defined in C (still
+    `var_loadingStarted_8c1d90a4` and `var_gameStarted_8c1d9128` are now defined in C (still
     unnamed, declared in `015ab8_title.h`). `initCourseSelect` sets the
     steering thresholds at 5% of the range around the centre and the
     accelerator's at 80%, the timer to 480 frames and the course to 1.
@@ -626,6 +626,29 @@ Each one says what was done and how to undo it.
     `menu` assigned after the prints and the timer read into a local for
     the lamp; an `if` setting a local 0/1 for the table index. Undo:
     rename.
+
+78. **`title`'s state machine and `TitleStart`** (were `FUN_`/`init_`/
+    `var_`): `setStateByCredit_8c02bcf4`, the 19 handlers of
+    `init_titleStates_8c062168` (`titleLoading_8c02bd74`,
+    `exportWarning_8c02bdf4`, `first`/`second`/`thirdLogoFadeIn`/`Shown`/
+    `FadeOut` (8C02BEAC-8C02C06C; sprites 1, 5, 0, unidentified),
+    `titleFadeIn_8c02c0b8`, `busSlide_8c02c134`, `flagReveal_8c02c1ac`,
+    `titleFadeInDirect_8c02c220`, `pressStart_8c02c320`,
+    `startPressed_8c02c450`, `startPressedFadeOut_8c02c4ce`,
+    `timeOut_8c02c580`), `acceptStart_8c02c290`, `freePlayStart_8c02c668`,
+    `titleTask_8c02c690` (`STATIC`). The state names follow DC's
+    `TITLE_STATE`s where NAOMI kept them. B: `var_menuState_8c1bc7a8` is
+    defined in C, DC's `MenuState` (NAOMI's 0x80 bytes are DC's with
+    `NAOMI_CHANGE_MENU_STATE_WORD_0X78`, and every field `title` touches
+    sits where DC has it); its aliases `var_8c1d90b4`..`var_8c1d9108` are
+    folded (`+H'n` in the `.src`). `acceptStart` sets `naomiField_0x78` to 1
+    and `TitleStart` clears it. Renamed and moved to `028ce4_title.h`:
+    `var_loadingStarted_8c1d90a4` (the start switch on the demo's loading
+    screen), `var_gameStarted_8c1d9128` (start took a game, at the title or
+    in the attract). Shapes the match needs (measured): `else` around the
+    `state = 2` in `titleLoading`; nested `if`s in `freePlayStart`; a float
+    then an int local for `pressStart`'s random roll; the global rather
+    than a `menu` pointer in `startPressedFadeOut`/`timeOut`. Undo: rename.
 
 ## Decided (2026-11-28)
 
@@ -731,7 +754,7 @@ Each one says what was done and how to undo it.
     `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
     arrays (measured), and other units need their names. Ours end at 0x1c0.
-- **`title`: fourteen functions do not match** (62 do);
+- **`title`: fifteen functions do not match** (85 do);
   the unit is still built from `naomi/asm/028ce4_title.src`.
   - `drawRows`: the stack slots of the row's y and `&rows_0x34` swap (y at
     sp+4 in NAOMI). No effect: declaration order, splitting the
@@ -793,6 +816,12 @@ Each one says what was done and how to undo it.
     `&positions[layout]` for each draw; ours keeps the pointer. Reading
     `credits[16]` brings it to 96; a `digits` pointer, `menu` set after the
     check, the declaration orders: no effect or worse.
+  - `TitleStart` (20 lines): NAOMI stores `var_loadingStarted` and passes
+    `AsqInitQueues`' two zeros through copies of the zero it keeps in r14,
+    and loads `&var_menuState` before the 1 for `var_titleActive`. No
+    effect: chained assignments, the two stores swapped, `NULL`s. An `int *`
+    to the stored sum (`block + 48`) and `for (i = 0, sum = 0; ...)` fixed
+    the rest.
 - **`NAOMI_CHANGE_TITLE_RESOURCE_SETS` is misnamed**: `GameInit`'s call
   resets the courses' object layouts (Taken 71), not resource sets. Rename
   (one sed)?
@@ -916,3 +945,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title` up to 8C02B404: the course select's cursor (Taken 75; one miss under Open).
 - naomi/src: `title` up to 8C02B6A4: the course select's modes (Taken 76; no new misses).
 - naomi/src: `title` up to 8C02BCF4: the course select's task and init, `TitleShowCourseSelect`, the coin prompts and credits (Taken 77; two misses under Open).
+- naomi/src: `title`'s last functions: the title state machine and `TitleStart` (Taken 78; one miss under Open).

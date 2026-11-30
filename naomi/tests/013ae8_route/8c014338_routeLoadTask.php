@@ -188,7 +188,7 @@ return new class extends TestCase {
     {
         $this->resolveSizes();
         $this->initUint32($this->addressOf('_var_isAttractDemo_8c1bb8d4'), $attractDemo);
-        $this->initUint32($this->addressOf('_var_8c1d90a4'), $started);
+        $this->initUint32($this->addressOf('_var_loadingStarted_8c1d90a4'), $started);
         $task = $this->makeTask(5);
 
         $this->call('_routeLoadTask_8c014338')->with($task, 0);
@@ -218,7 +218,7 @@ return new class extends TestCase {
             '_var_loadScreenActive_8c157a6c' => 4,
             '_var_currentCourse_8c1bb868' => 0x54,
             '_var_isAttractDemo_8c1bb8d4' => 4,
-            '_var_8c1d90a4' => 4,
+            '_var_loadingStarted_8c1d90a4' => 4,
             '_var_8c1d9094' => 0x10,
             '_var_hudState_8c22643c' => 0x40,
             '_AsqResetQueues_8c011f6c' => 4,

@@ -240,7 +240,7 @@ Built from `naomi/src`:
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
 - `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
-  In C so far (file order, up to 8C02BCF4): the rankings screen
+  Every function is in C: the rankings screen
   (`showRanking` installs `rankingTask`, whose four modes fade in, slide the
   10 rows in, show them for 300 frames and slide them out; a credit since the
   start ends it, back to `TitleStart`), and the name entry (`showNameEntry`
@@ -278,6 +278,19 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   the cart's file 15 texture, or PRESS START with the start lamp,
   blinking) and `TitleDrawCredits`; on free play, "FreePlay" and PRESS
   START.
+  The title (`TitleStart`, `titleTask`): one handler per `MenuState`
+  state (`init_titleStates_8c062168`, 19): the load; the export warning
+  (`njPrint`, 300 frames, once: `cabinet`'s `CabinetFUN_8c024996` marks it
+  shown); three logos of the title sheet (sprites 1, 5, 0), each faded in,
+  held and faded out; the title fading in on a 0xdcdcdc back colour, the
+  bus sliding in and the flag rising (a credit or a coin skips to PRESS
+  START); PRESS START, which takes a credit (`coin`'s `FUN_8c0499c4`) and
+  starts the game (`acceptStart`: `CabinetStartPlay`, then `cabinet`'s
+  motor setup) or after 750 frames goes to the attract. On free play start
+  works from the first logo on. `TitleStart` (direct: straight to the
+  title) also reads a checksummed 52-byte block from the cartridge and
+  clears `var_8c173ca8` only on a good sum; while it is set, PRESS START
+  leaks `syMalloc(0x1400)` on about one frame in seven.
 
 - `023be8_cabinet` (`Cabinet`): the cabinet. `CabinetInit` clears the
   settings, `CabinetStart` initialises `jvs` and `coin`, shows the I/O error
@@ -428,7 +441,7 @@ with its copy where NAOMI inserts new ones:
 | `SpriteGetQuadSize` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: the width and height of an entry of a quad-texture sprite sheet (byte offsets to entries of size then UVs; `quad_sprite` draws them), for `title` |
 | `RenderQueueDrawAlt`, `drawLayer` | `NAOMI_CHANGE_DRAW_CMD_CALL_ALT` | New: queues `DRAW_CMD_CALL_ALT` (7), which `drawLayer` draws as `DRAW_CMD_CALL`; `hud` uses it |
 | `initEntryState` | `NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END` | A spawn's path seek that reaches the path's end (-1) or a block the script does not enter with opcode 1 restarts at the first block, distance 2.0 (DC reads past the end); a dead `if (0)` before the check (a guess) shapes the registers |
-| `TrafficRunEntryScript` | `NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE` | While `asset_queues`' `var_8c173ca8` (NAOMI's own, unnamed; `title` also reads it) is 1, opcode 1 sets the cruise speed to 100 |
+| `TrafficRunEntryScript` | `NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE` | While `asset_queues`' `var_8c173ca8` (NAOMI's own, unnamed; `title`'s `TitleStart` sets it on a bad cartridge checksum, a tamper flag) is 1, opcode 1 sets the cruise speed to 100 |
 | `taskLoadQueuedPvms`, `taskLoadQueuedTexlists` | `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` | While `var_8c173cac` is 1 (`title` sets it when a 32-byte block's checksum does not match; `game`'s `GameInit` clears it and `var_8c173cb4`, `title`'s checksum buffer), a failed PVM read zeroes two bytes of the buffer at `rand() / 32768 * 50` unless that is a multiple of 10; the texlist loader draws a random number per texture and drops it (the store through `&r` is a guess). Three B words of NAOMI's own after `var_vmBusy` (`var_8c173cb0` unreferenced) |
 | `drawVmMenu`, `drawVmWarning`, `fileSelectTask` | `NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING` | `vm_select`'s draw functions are empty; `file_select`'s (`drawNumber`, `drawFileCard`, `drawFileSelect`) are gone, and `fileSelectTask` no longer calls them. NAOMI's `title` never enters VM select, so neither screen is reachable |
 | `FileSelectResetSettingDefaults` | `NAOMI_CHANGE_DEFAULT_VIEW_COCKPIT` | The default view is the cockpit (0; DC 2, third person near) |
@@ -473,10 +486,10 @@ with its copy where NAOMI inserts new ones:
 | `requestCourseAssets`, `routeLoadTask` | `NAOMI_CHANGE_RELINE_BUS` | Outside the attract demo, `s_`/`w_reline_bus.dat` into `relineBus_0x50` (Shinjuku/Wangan); the load task's end clears `HudState.relinePoint_0x3c` |
 | `RouteFreeVehicleAssets`, `segmentReloadTask` | `NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE` | The interior's textures are neither released from nor loaded into the texture cache |
 | `RouteInstallSegmentReload` | `NAOMI_CHANGE_SEGMENT_REFUND_SETTING` | A segment boundary refunds `cabinet`'s `CabinetGetSegmentRefund_8c0249b8()` driver points (an operator setting; DC 30) |
-| `requestVehicleAssets`, `routeLoadTask` | `NAOMI_CHANGE_ATTRACT_GUIDE` | The attract demo also requests the guide's assets (`AttractRequestAssets`); when the start switch went down during its loading screen (`var_8c1d90a4`), the load task's end drops the demo (render queue, overlay, `game`'s `CabinetStartPlay_8c024976`/`CabinetInstallMotorSetup_8c024514`) instead of entering the drive |
+| `requestVehicleAssets`, `routeLoadTask` | `NAOMI_CHANGE_ATTRACT_GUIDE` | The attract demo also requests the guide's assets (`AttractRequestAssets`); when the start switch went down during its loading screen (`var_loadingStarted_8c1d90a4`), the load task's end drops the demo (render queue, overlay, `game`'s `CabinetStartPlay_8c024976`/`CabinetInstallMotorSetup_8c024514`) instead of entering the drive |
 | `routeLoadTask`, `segmentReloadTask` | `NAOMI_CHANGE_SEGMENT_START_CARDS` | Outside the attract demo the tasks end in `hud`'s `FUN_8c0365e4`/`FUN_8c0366f4` instead of `GameEnterDrive`; the segment reload first sets `RunState.scheduleTime_0x14` from the course's `ukn_0x0c` for the next stop |
 | `routeLoadTask`, `segmentReloadTask` | `NAOMI_CHANGE_GAME_VIB_PLAYER` | `game`'s `CabinetVibReset_8c0243a2` after the first queue pass starts |
-| `RouteRequestLoadingScreen` and 8 helpers; the three load tasks, `RouteInstallLoad`, `RouteInstallSegmentReload` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | New: `load_arcade.pvr`/`.bin` (`var_loadingScreen`, `LoadingScreen`), drawn through `quad_sprite`'s `QuadSpriteDraw` on a 0xfff5b757 back color: a frame, a 90-frame timer bar blinking every 10, nine dots with a walking gap, then (table `init_8c061edc`) the route's map at the current segment or, in the attract demo, a panel whose start switch can begin a game (`var_8c1d90a4`). The tasks draw it every frame and hold in a new state until the timer runs out; `routeLoadTask` gains `ROUTE_LOAD_STATE_EXIT` and `segmentReloadTask` `SEGMENT_RELOAD_STATE_HOLD` |
+| `RouteRequestLoadingScreen` and 8 helpers; the three load tasks, `RouteInstallLoad`, `RouteInstallSegmentReload` | `NAOMI_CHANGE_ARCADE_LOADING_SCREEN` | New: `load_arcade.pvr`/`.bin` (`var_loadingScreen`, `LoadingScreen`), drawn through `quad_sprite`'s `QuadSpriteDraw` on a 0xfff5b757 back color: a frame, a 90-frame timer bar blinking every 10, nine dots with a walking gap, then (table `init_8c061edc`) the route's map at the current segment or, in the attract demo, a panel whose start switch can begin a game (`var_loadingStarted_8c1d90a4`). The tasks draw it every frame and hold in a new state until the timer runs out; `routeLoadTask` gains `ROUTE_LOAD_STATE_EXIT` and `segmentReloadTask` `SEGMENT_RELOAD_STATE_HOLD` |
 | `RouteFreeQuadSheet`, `RouteRequestQuadSheet` | `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` | New: free, and queue from `\SYSTEM`, a quad-texture sprite sheet (`QuadSheet`: texlist, names, entries `.bin`) |
 | `pickWaitingPassengers` | `NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT` | Every candidate spot gets a passenger (up to 16; DC: a random 1..candidates) |
 | `StopSetup` | `NAOMI_CHANGE_NO_EVENT_STOPS` | No `EventScanCandidates`: story-event segments no longer force a stop. Also holds the dead `if (0) { totalSegments = 1; }`, a shim for an unknown edit (`naomi_decisions.md`, Taken 48) |

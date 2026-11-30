@@ -181,29 +181,29 @@
           .EXPORT     _drawFreePlay_8c02bbfc
           .EXPORT     _drawCoinPlay_8c02bcce
           .EXPORT     _TitleDrawCoinStatus_8c02bcdc
-          .EXPORT     _FUN_8c02bcf4
-          .EXPORT     _FUN_8c02bd74
-          .EXPORT     _FUN_8c02bdf4
-          .EXPORT     _FUN_8c02beac
-          .EXPORT     _FUN_8c02bee4
-          .EXPORT     _FUN_8c02bf20
-          .EXPORT     _FUN_8c02bf5a
-          .EXPORT     _FUN_8c02bf8a
-          .EXPORT     _FUN_8c02bfc6
-          .EXPORT     _FUN_8c02c000
-          .EXPORT     _FUN_8c02c030
-          .EXPORT     _FUN_8c02c06c
-          .EXPORT     _FUN_8c02c0b8
-          .EXPORT     _FUN_8c02c134
-          .EXPORT     _FUN_8c02c1ac
-          .EXPORT     _FUN_8c02c220
-          .EXPORT     _FUN_8c02c290
-          .EXPORT     _FUN_8c02c320
-          .EXPORT     _FUN_8c02c450
-          .EXPORT     _FUN_8c02c4ce
-          .EXPORT     _FUN_8c02c580
-          .EXPORT     _FUN_8c02c668
-          .EXPORT     _FUN_8c02c690
+          .EXPORT     _setStateByCredit_8c02bcf4
+          .EXPORT     _titleLoading_8c02bd74
+          .EXPORT     _exportWarning_8c02bdf4
+          .EXPORT     _firstLogoFadeIn_8c02beac
+          .EXPORT     _firstLogoShown_8c02bee4
+          .EXPORT     _firstLogoFadeOut_8c02bf20
+          .EXPORT     _secondLogoFadeIn_8c02bf5a
+          .EXPORT     _secondLogoShown_8c02bf8a
+          .EXPORT     _secondLogoFadeOut_8c02bfc6
+          .EXPORT     _thirdLogoFadeIn_8c02c000
+          .EXPORT     _thirdLogoShown_8c02c030
+          .EXPORT     _thirdLogoFadeOut_8c02c06c
+          .EXPORT     _titleFadeIn_8c02c0b8
+          .EXPORT     _busSlide_8c02c134
+          .EXPORT     _flagReveal_8c02c1ac
+          .EXPORT     _titleFadeInDirect_8c02c220
+          .EXPORT     _acceptStart_8c02c290
+          .EXPORT     _pressStart_8c02c320
+          .EXPORT     _startPressed_8c02c450
+          .EXPORT     _startPressedFadeOut_8c02c4ce
+          .EXPORT     _timeOut_8c02c580
+          .EXPORT     _freePlayStart_8c02c668
+          .EXPORT     _titleTask_8c02c690
           .EXPORT     _TitleStart_8c015fd6
           .EXPORT     _const_8c051fbc
           .EXPORT     _const_8c051fc4
@@ -301,17 +301,10 @@
           .EXPORT     _init_practice01ResourceGroup_8c044274
           .EXPORT     _init_practice02ResourceGroup_8c044284
           .EXPORT     _init_coinStatusDraws_8c062160
-          .EXPORT     _init_8c062168
+          .EXPORT     _init_titleStates_8c062168
           .EXPORT     _init_mainMenuResourceGroup_8c044264
-          .EXPORT     _var_8c1d90a4
-          .EXPORT     _var_8c1d90b4
-          .EXPORT     _var_8c1d90c0
-          .EXPORT     _var_8c1d90c8
-          .EXPORT     _var_8c1d90cc
-          .EXPORT     _var_8c1d90d4
-          .EXPORT     _var_8c1d90e0
-          .EXPORT     _var_8c1d9108
-          .EXPORT     _var_8c1d9128
+          .EXPORT     _var_loadingStarted_8c1d90a4
+          .EXPORT     _var_gameStarted_8c1d9128
           .EXPORT     _var_rankingSheet_8c1d912c
           .EXPORT     _var_courseVariants_8c1d9138
           .EXPORT     _var_promptTexture_8c1d9140
@@ -6520,9 +6513,9 @@ LP_8c02bacc:
 LP_8c02bad0:
           .DATA.L     H'BF8CCCCD
 LP_8c02bad4:
-          .DATA.L     _var_8c1d9128
+          .DATA.L     _var_gameStarted_8c1d9128
 LP_8c02bad8:
-          .DATA.L     _var_8c1d90a4
+          .DATA.L     _var_loadingStarted_8c1d90a4
 LP_8c02badc:
           .DATA.L     H'43440000
 LP_8c02bae0:
@@ -6803,7 +6796,7 @@ LAB_8c02bcea:
           MOV.L       @(R0,R14),R3
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c02bcf4:
+_setStateByCredit_8c02bcf4:
           MOV.L       LP_8c02bd18,R6
           MOV.L       LP_8c02bd24,R7
           MOV.L       @R6,R3
@@ -6871,7 +6864,7 @@ LP_8c02bd6c:
           .DATA.L     _var_8c1d8d60
 LP_8c02bd70:
           .DATA.L     _init_coinStatusDraws_8c062160
-_FUN_8c02bd74:
+_titleLoading_8c02bd74:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -6940,7 +6933,7 @@ LAB_8c02bdec:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02bdf4:
+_exportWarning_8c02bdf4:
           MOV.L       LP_8c02be84,R2
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -7036,7 +7029,7 @@ LP_8c02bea4:
           .DATA.L     _const_8c052454
 LP_8c02bea8:
           .DATA.L     _const_8c052480
-_FUN_8c02beac:
+_firstLogoFadeIn_8c02beac:
           MOV.L       LP_8c02c100,R2
           MOV.L       R14,@-R15
           FMOV        FR15,@-R15
@@ -7066,7 +7059,7 @@ LAB_8c02beca:
           FMOV        @R0,FR6
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c02bee4:
+_firstLogoShown_8c02bee4:
           MOV.L       R14,@-R15
           MOV         #104,R0
           MOV.L       LP_8c02c0fc,R14
@@ -7098,7 +7091,7 @@ LAB_8c02bf06:
           FMOV        @R0,FR6
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c02bf20:
+_firstLogoFadeOut_8c02bf20:
           MOV.L       LP_8c02c100,R2
           MOV.L       R14,@-R15
           MOV.L       LP_8c02c0fc,R14
@@ -7129,7 +7122,7 @@ LAB_8c02bf42:
           FMOV        @R0,FR6
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c02bf5a:
+_secondLogoFadeIn_8c02bf5a:
           MOV.L       LP_8c02c100,R2
           MOV.L       R14,@-R15
           MOV.L       LP_8c02c0fc,R14
@@ -7155,7 +7148,7 @@ LAB_8c02bf74:
           FMOV        @R0,FR6
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c02bf8a:
+_secondLogoShown_8c02bf8a:
           MOV.L       R14,@-R15
           MOV         #104,R0
           MOV.L       LP_8c02c0fc,R14
@@ -7187,7 +7180,7 @@ LAB_8c02bfac:
           FMOV        @R0,FR6
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c02bfc6:
+_secondLogoFadeOut_8c02bfc6:
           MOV.L       LP_8c02c100,R2
           MOV.L       R14,@-R15
           MOV.L       LP_8c02c0fc,R14
@@ -7218,7 +7211,7 @@ LAB_8c02bfe8:
           FMOV        @R0,FR6
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c02c000:
+_thirdLogoFadeIn_8c02c000:
           MOV.L       LP_8c02c100,R2
           MOV.L       R14,@-R15
           MOV.L       LP_8c02c0fc,R14
@@ -7244,7 +7237,7 @@ LAB_8c02c01a:
           FMOV        @R0,FR6
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c02c030:
+_thirdLogoShown_8c02c030:
           MOV.L       R14,@-R15
           MOV         #104,R0
           MOV.L       LP_8c02c0fc,R14
@@ -7276,7 +7269,7 @@ LAB_8c02c052:
           FMOV        @R0,FR6
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c02c06c:
+_thirdLogoFadeOut_8c02c06c:
           MOV.L       LP_8c02c100,R2
           MOV.L       R14,@-R15
           FMOV        FR15,@-R15
@@ -7316,7 +7309,7 @@ LAB_8c02c09e:
           FMOV        @R0,FR6
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c02c0b8:
+_titleFadeIn_8c02c0b8:
           MOV.L       LP_8c02c100,R2
           FMOV        FR15,@-R15
           STS.L       PR,@-R15
@@ -7324,7 +7317,7 @@ _FUN_8c02c0b8:
           TST         R3,R3
           BF          LAB_8c02c0e0
           MOV         #12,R5
-          BSR         _FUN_8c02bcf4
+          BSR         _setStateByCredit_8c02bcf4
           MOV         #15,R4
           MOVA        LP_8c02c120,R0
           MOV.L       LP_8c02c124,R3
@@ -7373,14 +7366,14 @@ LP_8c02c11c:
 LP_8c02c120:
           .DATA.L     H'44200000
 LP_8c02c124:
-          .DATA.L     _var_8c1d90c8
+          .DATA.L     _var_menuState_8c1bc7a8+H'20 ; (pos.title.busX_0x20)
 LP_8c02c128:
           .DATA.L     _SndPlayAdx_8c010cd6
 LP_8c02c12c:
           .DATA.L     _CabinetInstallIdCheck_8c02426a
 LP_8c02c130:
-          .DATA.L     _var_8c1d90b4
-_FUN_8c02c134:
+          .DATA.L     _var_menuState_8c1bc7a8+H'C ; (resourceGroupB_0x0c)
+_busSlide_8c02c134:
           MOV.L       R14,@-R15
           FMOV        FR15,@-R15
           STS.L       PR,@-R15
@@ -7396,7 +7389,7 @@ _FUN_8c02c134:
           FSTS        FPUL,FR3
           FSUB        FR3,FR2
           FMOV        FR2,@(R0,R14)
-          BSR         _FUN_8c02bcf4
+          BSR         _setStateByCredit_8c02bcf4
           MOV         #15,R4
           MOVA        LP_8c02c2e0,R0
           FMOV        @R0,FR3
@@ -7411,7 +7404,7 @@ _FUN_8c02c134:
           MOV         #36,R0
           FMOV        FR2,@(R0,R14)
           MOV.L       @(4,R15),R5
-          BSR         _FUN_8c02c1ac
+          BSR         _flagReveal_8c02c1ac
           MOV.L       @R15,R4
           BRA         LAB_8c02c1a0
           NOP
@@ -7443,7 +7436,7 @@ LAB_8c02c1a0:
           FMOV        @R15+,FR15
           BRA         _TitleDrawCoinStatus_8c02bcdc
           MOV.L       @R15+,R14
-_FUN_8c02c1ac:
+_flagReveal_8c02c1ac:
           MOV.L       LP_8c02c2f4,R1
           MOV         #36,R0
           MOV.L       R14,@-R15
@@ -7457,7 +7450,7 @@ _FUN_8c02c1ac:
           FMOV        @(R0,R14),FR2
           FSUB        FR3,FR2
           FMOV        FR2,@(R0,R14)
-          BSR         _FUN_8c02bcf4
+          BSR         _setStateByCredit_8c02bcf4
           MOV         #15,R4
           MOVA        LP_8c02c2f8,R0
           FMOV        @R0,FR3
@@ -7503,7 +7496,7 @@ LAB_8c02c1da:
           MOV.L       @R15+,R13
           BRA         _TitleDrawCoinStatus_8c02bcdc
           MOV.L       @R15+,R14
-_FUN_8c02c220:
+_titleFadeInDirect_8c02c220:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       LP_8c02c304,R2
@@ -7561,7 +7554,7 @@ LAB_8c02c238:
           MOV.L       @R15+,R13
           BRA         _TitleDrawCoinStatus_8c02bcdc
           MOV.L       @R15+,R14
-_FUN_8c02c290:
+_acceptStart_8c02c290:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_8c02c308,R3
@@ -7633,8 +7626,8 @@ LP_8c02c314:
 LP_8c02c318:
           .DATA.L     _CabinetStartPlay_8c024976
 LP_8c02c31c:
-          .DATA.L     _var_8c1d9128
-_FUN_8c02c320:
+          .DATA.L     _var_gameStarted_8c1d9128
+_pressStart_8c02c320:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       LP_8c02c408,R2
@@ -7683,7 +7676,7 @@ LAB_8c02c364:
           MOV         R5,R4
           TST         R0,R0
           BT          LAB_8c02c386
-          BSR         _FUN_8c02c290
+          BSR         _acceptStart_8c02c290
           NOP
           BRA         LAB_8c02c3aa
           NOP
@@ -7793,7 +7786,7 @@ LP_8c02c448:
           .DATA.L     H'43340000
 LP_8c02c44c:
           .DATA.L     H'C0A00000
-_FUN_8c02c450:
+_startPressed_8c02c450:
           MOV.L       R14,@-R15
           MOV         #104,R0
           MOV.L       LP_8c02c61c,R14
@@ -7858,7 +7851,7 @@ LAB_8c02c474:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02c4ce:
+_startPressedFadeOut_8c02c4ce:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           FMOV        FR15,@-R15
@@ -7950,7 +7943,7 @@ LAB_8c02c572:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c02c580:
+_timeOut_8c02c580:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       LP_8c02c648,R2
@@ -8069,7 +8062,7 @@ LP_8c02c660:
           .DATA.L     _CabinetApplyVolume_8c024294
 LP_8c02c664:
           .DATA.L     _AttractStart_8c0159ac
-_FUN_8c02c668:
+_freePlayStart_8c02c668:
           MOV.L       LP_8c02c6bc,R3
           MOV         #2,R2
           STS.L       PR,@-R15
@@ -8085,13 +8078,13 @@ _FUN_8c02c668:
           MOV         #1,R4
           TST         R0,R0
           BT          LAB_8c02c68a
-          BRA         _FUN_8c02c290
+          BRA         _acceptStart_8c02c290
           LDS.L       @R15+,PR
 LAB_8c02c68a:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c02c690:
+_titleTask_8c02c690:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c02c6c4,R3
@@ -8100,7 +8093,7 @@ _FUN_8c02c690:
           MOV.L       @R3,R0
           CMP/EQ      #1,R0
           BF          LAB_8c02c6a4
-          BSR         _FUN_8c02c668
+          BSR         _freePlayStart_8c02c668
           NOP
 LAB_8c02c6a4:
           MOV.L       LP_8c02c6bc,R1
@@ -8117,13 +8110,13 @@ LP_8c02c6b8:
           .DATA.W     H'0080
           .DATA.W     H'0000
 LP_8c02c6bc:
-          .DATA.L     _var_8c1d90c0
+          .DATA.L     _var_menuState_8c1bc7a8+H'18 ; (state_0x18)
 LP_8c02c6c0:
           .DATA.L     _CabinetGetSwitches_8c024c7e
 LP_8c02c6c4:
           .DATA.L     _var_8c1d8d60
 LP_8c02c6c8:
-          .DATA.L     _init_8c062168
+          .DATA.L     _init_titleStates_8c062168
 _TitleStart_8c015fd6:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -8289,7 +8282,7 @@ LP_8c02c7fc:
 LP_8c02c800:
           .DATA.L     _njSetBackColor
 LP_8c02c804:
-          .DATA.L     _FUN_8c02c690
+          .DATA.L     _titleTask_8c02c690
 LP_8c02c808:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02c80c:
@@ -8299,9 +8292,9 @@ LP_8c02c810:
 LP_8c02c814:
           .DATA.L     _var_titleActive_8c1bb8c4
 LP_8c02c818:
-          .DATA.L     _var_8c1d9128
+          .DATA.L     _var_gameStarted_8c1d9128
 LP_8c02c81c:
-          .DATA.L     _var_8c1d90a4
+          .DATA.L     _var_loadingStarted_8c1d90a4
 LP_8c02c820:
           .DATA.L     _var_tex_8c157af8
 LP_8c02c824:
@@ -8942,46 +8935,32 @@ _init_practice02ResourceGroup_8c044284:
 _init_coinStatusDraws_8c062160:
           .DATA.L     _drawCoinPlay_8c02bcce
           .DATA.L     _drawFreePlay_8c02bbfc
-_init_8c062168:
-          .DATA.L     _FUN_8c02bd74
-          .DATA.L     _FUN_8c02bdf4
-          .DATA.L     _FUN_8c02beac
-          .DATA.L     _FUN_8c02bee4
-          .DATA.L     _FUN_8c02bf20
-          .DATA.L     _FUN_8c02bf5a
-          .DATA.L     _FUN_8c02bf8a
-          .DATA.L     _FUN_8c02bfc6
-          .DATA.L     _FUN_8c02c000
-          .DATA.L     _FUN_8c02c030
-          .DATA.L     _FUN_8c02c06c
-          .DATA.L     _FUN_8c02c0b8
-          .DATA.L     _FUN_8c02c134
-          .DATA.L     _FUN_8c02c1ac
-          .DATA.L     _FUN_8c02c220
-          .DATA.L     _FUN_8c02c320
-          .DATA.L     _FUN_8c02c450
-          .DATA.L     _FUN_8c02c4ce
-          .DATA.L     _FUN_8c02c580
+_init_titleStates_8c062168:
+          .DATA.L     _titleLoading_8c02bd74
+          .DATA.L     _exportWarning_8c02bdf4
+          .DATA.L     _firstLogoFadeIn_8c02beac
+          .DATA.L     _firstLogoShown_8c02bee4
+          .DATA.L     _firstLogoFadeOut_8c02bf20
+          .DATA.L     _secondLogoFadeIn_8c02bf5a
+          .DATA.L     _secondLogoShown_8c02bf8a
+          .DATA.L     _secondLogoFadeOut_8c02bfc6
+          .DATA.L     _thirdLogoFadeIn_8c02c000
+          .DATA.L     _thirdLogoShown_8c02c030
+          .DATA.L     _thirdLogoFadeOut_8c02c06c
+          .DATA.L     _titleFadeIn_8c02c0b8
+          .DATA.L     _busSlide_8c02c134
+          .DATA.L     _flagReveal_8c02c1ac
+          .DATA.L     _titleFadeInDirect_8c02c220
+          .DATA.L     _pressStart_8c02c320
+          .DATA.L     _startPressed_8c02c450
+          .DATA.L     _startPressedFadeOut_8c02c4ce
+          .DATA.L     _timeOut_8c02c580
           .SECTION    B, DATA, ALIGN=4
-_var_8c1d90a4:
+_var_loadingStarted_8c1d90a4:
           .RES.B      4
 _var_menuState_8c1bc7a8:
-          .RES.B      12
-_var_8c1d90b4:
-          .RES.B      12
-_var_8c1d90c0:
-          .RES.B      8
-_var_8c1d90c8:
-          .RES.B      4
-_var_8c1d90cc:
-          .RES.B      8
-_var_8c1d90d4:
-          .RES.B      12
-_var_8c1d90e0:
-          .RES.B      40
-_var_8c1d9108:
-          .RES.B      32
-_var_8c1d9128:
+          .RES.B      128
+_var_gameStarted_8c1d9128:
           .RES.B      4
 _var_rankingSheet_8c1d912c:
           .RES.B      12

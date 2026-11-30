@@ -54,7 +54,7 @@
           .IMPORT     _var_fuuLastFrame_8c1bc450
           .IMPORT     _var_8c1d8d20
           .IMPORT     _var_8c1d8d60
-          .IMPORT     _var_8c1d9128
+          .IMPORT     _var_gameStarted_8c1d9128
           .IMPORT     _var_demoBuffer_8c1bc828
           .IMPORT     _var_cameraMode_8c227d9c
           .IMPORT     _var_activePedPreset_8c22822c
@@ -464,7 +464,7 @@ LP_8c02829c:
 LP_8c0282a0:
           .DATA.L     _CabinetApplyVolume_8c024294
 LP_8c0282a4:
-          .DATA.L     _var_8c1d9128
+          .DATA.L     _var_gameStarted_8c1d9128
 LP_8c0282a8:
           .DATA.L     _var_8c1d8d20
 LP_8c0282ac:
@@ -1601,7 +1601,7 @@ LP_8c028afc:
 LP_8c028b00:
           .DATA.L     _FUN_8c0499c4
 LP_8c028b04:
-          .DATA.L     _var_8c1d9128
+          .DATA.L     _var_gameStarted_8c1d9128
 LP_8c028b08:
           .DATA.L     _var_8c1d8d20
 LP_8c028b0c:
@@ -1818,7 +1818,7 @@ LP_8c028c9c:
 LP_8c028ca0:
           .DATA.L     _var_8c1d8d20
 LP_8c028ca4:
-          .DATA.L     _var_8c1d9128
+          .DATA.L     _var_gameStarted_8c1d9128
 LP_8c028ca8:
           .DATA.L     _ReplayMenuDemoPlayTask_8c016bf4
 LP_8c028cac:

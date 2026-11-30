@@ -16,8 +16,8 @@ return new class extends TestCase {
         $this->setSize('_var_8c1d8d20', 0x40);
         $this->menu = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->initUint32($this->menu + 0x68, $timer);
-        $this->initUint32($this->addressOf('_var_8c1d9128'), $started);
-        $this->initUint32($this->addressOf('_var_8c1d90a4'), $loadingStarted);
+        $this->initUint32($this->addressOf('_var_gameStarted_8c1d9128'), $started);
+        $this->initUint32($this->addressOf('_var_loadingStarted_8c1d90a4'), $loadingStarted);
         $this->initUint32($this->addressOf('_var_8c1d8d20') + 0x0c, $status);
 
         $this->call('_TitleDrawPrompt_8c02b8d4')->with(1);

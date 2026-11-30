@@ -107,13 +107,4 @@ extern ResourceGroupInfo init_practice02ResourceGroup_8c044284;
 /* direct: skip the logo sequence and fade straight into the title. */
 void TitleStart_8c015fd6(Bool direct);
 
-#if NAOMI_CHANGE_ATTRACT_GUIDE
-extern int var_8c1d9128;
-#endif
-
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
-/* NAOMI's own; set by the attract demo's loading screen on the start switch. */
-extern int var_8c1d90a4;
-#endif
-
 #endif /* _TITLE_H_ */

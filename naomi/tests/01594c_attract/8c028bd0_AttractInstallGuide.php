@@ -31,7 +31,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($state + 0x08, 0);
         $this->shouldWriteLong($state + 0x20, 3);
         $this->shouldWriteLong($state + 0x24, 5);
-        $this->shouldWriteLongTo('_var_8c1d9128', 0);
+        $this->shouldWriteLongTo('_var_gameStarted_8c1d9128', 0);
         $this->shouldCall('_TaskInstall_8c014ae8')->with(
             $this->addressOf('_var_tasks_8c1ba5e8'),
             $this->addressOf('_ReplayMenuDemoPlayTask_8c016bf4'),

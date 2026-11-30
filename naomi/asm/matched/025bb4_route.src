@@ -77,7 +77,7 @@
           .IMPORT     _var_interiorTexlist_8c1bc438
           .IMPORT     _var_interiorNj_8c1bc43c
           .IMPORT     _var_8c1d9094
-          .IMPORT     _var_8c1d90a4
+          .IMPORT     _var_loadingStarted_8c1d90a4
           .IMPORT     _var_hudState_8c22643c
           .IMPORT     _var_farClipDepth_8c227dd0
           .IMPORT     _var_runState_8c2285c4
@@ -2136,7 +2136,7 @@ LP_8c026694:
 LP_8c026696:
           .DATA.W     H'0800
 LP_8c026698:
-          .DATA.L     _var_8c1d90a4
+          .DATA.L     _var_loadingStarted_8c1d90a4
 LP_8c02669c:
           .DATA.L     _RenderQueueReset_8c02239c
 LP_8c0266a0:
@@ -3148,7 +3148,7 @@ LP_8c026dfc:
 LP_8c026e00:
           .DATA.L     _CabinetGetSwitches_8c024c7e
 LP_8c026e04:
-          .DATA.L     _var_8c1d90a4
+          .DATA.L     _var_loadingStarted_8c1d90a4
 LP_8c026e08:
           .DATA.L     _CabinetApplyVolume_8c024294
 LP_8c026e0c:

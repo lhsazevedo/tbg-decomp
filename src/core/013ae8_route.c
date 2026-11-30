@@ -681,7 +681,7 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
 #endif
 #if NAOMI_CHANGE_ATTRACT_GUIDE
             /* The start switch went down during the demo's loading screen. */
-            if (var_8c1d90a4 != 0) {
+            if (var_loadingStarted_8c1d90a4 != 0) {
                 RenderQueueReset_8c02239c();
                 var_8c1d9094.busCamera_0x00 = 0;
                 ReplayMenuFreeSessionAssets_8c016182();
@@ -1060,10 +1060,10 @@ STATIC void drawLoadingDemo_8c026cf8(int arg)
     ArcadeStatus *status = (ArcadeStatus *) var_8c1d8d20;
 
     QuadSpriteDraw_8c027660(var_loadingScreen_8c1a7624.sheet_0x00, 6, 0, 256.0f, 144.0f, 0.3f);
-    if (status->field_0x0c == 2 && CabinetGetSwitches_8c024c7e(1, 0x80) != 0 && var_8c1d90a4 == 0) {
+    if (status->field_0x0c == 2 && CabinetGetSwitches_8c024c7e(1, 0x80) != 0 && var_loadingStarted_8c1d90a4 == 0) {
         CabinetApplyVolume_8c024294(1);
         sdMidiPlay(var_midiHandles_8c0fcd28[1], 1, 0, 0);
-        var_8c1d90a4 = 1;
+        var_loadingStarted_8c1d90a4 = 1;
         FUN_8c0499c4(0, 0);
     }
 }
