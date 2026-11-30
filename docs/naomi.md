@@ -240,11 +240,13 @@ Built from `naomi/src`:
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
 - `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
-  In C so far (file order, up to 8C0295F0): the rankings screen
+  In C so far (file order, up to 8C029D40): the rankings screen
   (`showRanking` installs `rankingTask`, whose four modes fade in, slide the
   10 rows in, show them for 300 frames and slide them out; a credit since the
-  start ends it, back to `TitleStart`), and the name entry's word filter and
-  finish (`CabinetSetRankName`, then the rankings). Its sprites are
+  start ends it, back to `TitleStart`), and most of the name entry: a wheel
+  of 31 letters the steering turns, the three-letter name with a blinking
+  slot, a seconds timer, the word filter and the finish
+  (`CabinetSetRankName`, then the rankings). Its sprites are
   `QuadSpriteDraw`s from one sheet, `var_rankingSheet_8c1d912c`.
 
 - `023be8_cabinet` (`Cabinet`): the cabinet. `CabinetInit` clears the

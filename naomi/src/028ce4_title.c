@@ -17,15 +17,18 @@
  * ====================
  */
 
+/* Embedded by the screens; each uses its own fields. */
 typedef struct {
-    int field_0x00[3];
-    int blink_0x0c;
-    int field_0x10;
-    float speed_0x14;
-    /* the background's y and x; the rows' slide clock */
+    int kind_0x00;
+    int dir_0x04;
+    /* the name entry wheel's first letter, 0-30 */
+    int first_0x08;
+    int counter_0x0c;
+    int duration_0x10;
+    float value_0x14;
     float value_0x18;
     float value_0x1c;
-} RankingMotion;
+} ScreenMotion;
 
 typedef struct {
     /* init_rankingModes_8c062044's: 0 fade in, 1 rows slide in, 2 shown,
@@ -35,8 +38,8 @@ typedef struct {
     int timer_0x08;
     int table_0x0c;
     int highlight_0x10;
-    RankingMotion bg_0x14;
-    RankingMotion rows_0x34;
+    ScreenMotion bg_0x14;
+    ScreenMotion rows_0x34;
     float rowX_0x54[10];
     /* var_8c1d8d20's first two words at the start: a credit since ends it */
     int credits1_0x7c;
@@ -49,21 +52,31 @@ typedef struct {
     Sint8 letters_0x04[4];
 } NameInput;
 
+/* The steering past them turns the name entry wheel. */
+typedef struct {
+    Uint8 left_0x00;
+    Uint8 right_0x01;
+    Uint8 field_0x02[2];
+} WheelThresholds;
+
 /* The name entry screen. */
 typedef struct {
     int mode_0x00;
     int table_0x04;
     int place_0x08;
-    int field_0x0c;
+    int alpha_0x0c;
     int playMode_0x10;
-    int field_0x14[20];
-    int timer_0x64;
-    int field_0x68[20];
+    WheelThresholds thresholds_0x14;
+    ScreenMotion wheel_0x18;
+    ScreenMotion blink_0x38;
+    ScreenMotion timer_0x58;
+    int field_0x78[16];
     NameInput input_0xb8;
 } NameEntry;
 
 typedef int (*RowFilter)(RankingScreen *screen, int row);
 typedef int (*RankingMode)(RankingScreen *screen);
+typedef void (*WheelMode)(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha);
 
 /* ====================
  * Non-initialized Globals
@@ -84,6 +97,10 @@ STATIC int rankingFadeIn_8c029398(RankingScreen *screen);
 STATIC int rankingSlideIn_8c029334(RankingScreen *screen);
 STATIC int rankingShown_8c0292d0(RankingScreen *screen);
 STATIC int rankingSlideOut_8c02920c(RankingScreen *screen);
+STATIC void wheelScrollLeft_8c029966(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha);
+STATIC void wheelScrollRight_8c0299de(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha);
+STATIC void wheelIdle_8c029a56(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha);
+STATIC void wheelSettle_8c029b72(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha);
 
 /* ====================
  * Initialized Globals
@@ -106,13 +123,25 @@ STATIC RankingMode init_rankingModes_8c062044[4] = {
     rankingSlideOut_8c02920c,
 };
 
+/* The name entry wheel's nine letters. */
+STATIC float init_letterX_8c062054[9] = {-64.0f, 16.0f, 96.0f, 176.0f, 280.0f, 384.0f, 464.0f, 544.0f, 624.0f};
+
+/* A frame of each wheel kind. */
+STATIC WheelMode init_wheelModes_8c062078[5] = {
+    wheelScrollLeft_8c029966,
+    wheelScrollRight_8c0299de,
+    wheelSettle_8c029b72,
+    wheelIdle_8c029a56,
+    NULL,
+};
+
 /* ====================
  * Functions
  * ====================
  */
 
 STATIC int rowSlideOut_8c028ce4(RankingScreen *screen, int row) {
-    RankingMotion *rows = &screen->rows_0x34;
+    ScreenMotion *rows = &screen->rows_0x34;
     float t;
 
     if (row == 0) {
@@ -123,13 +152,13 @@ STATIC int rowSlideOut_8c028ce4(RankingScreen *screen, int row) {
         t = 80.0f;
     }
     if (t >= 0.0f) {
-        screen->rowX_0x54[row] -= rows->speed_0x14 * njCos((int) (t * 65536.0f / 360.0f));
+        screen->rowX_0x54[row] -= rows->value_0x14 * njCos((int) (t * 65536.0f / 360.0f));
     }
     return 1;
 }
 
 STATIC int rowSlideIn_8c028d60(RankingScreen *screen, int row) {
-    RankingMotion *rows = &screen->rows_0x34;
+    ScreenMotion *rows = &screen->rows_0x34;
     float t;
 
     if (row == 0) {
@@ -142,7 +171,7 @@ STATIC int rowSlideIn_8c028d60(RankingScreen *screen, int row) {
     if (t > 80.0f) {
         t = 80.0f;
     }
-    screen->rowX_0x54[row] -= rows->speed_0x14 * njCos((int) (t * 65536.0f / 360.0f));
+    screen->rowX_0x54[row] -= rows->value_0x14 * njCos((int) (t * 65536.0f / 360.0f));
     if (screen->rowX_0x54[row] < 0.0f) {
         screen->rowX_0x54[row] = 0.0f;
     }
@@ -154,7 +183,7 @@ STATIC int rowShown_8c028e00(RankingScreen *screen, int row) {
 }
 
 STATIC void drawRows_8c028e04(RankingScreen *screen) {
-    RankingMotion *rows = &screen->rows_0x34;
+    ScreenMotion *rows = &screen->rows_0x34;
     int stageSprites[2] = {9, 4};
     int stageSprite = stageSprites[screen->table_0x0c];
     CabinetRankEntry *entry = CabinetGetRanking_8c0249d0(screen->table_0x0c);
@@ -171,11 +200,11 @@ STATIC void drawRows_8c028e04(RankingScreen *screen) {
         x = (int) screen->rowX_0x54[row];
         rowY = y + 112.0f;
         if (screen->highlight_0x10 == row && screen->mode_0x00 == 2) {
-            if (++rows->blink_0x0c < 10) {
+            if (++rows->counter_0x0c < 10) {
                 QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 15, 0, 32.0f, rowY, 0.4f);
                 QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 15, 0, 576.0f, rowY, 0.4f);
-            } else if (rows->blink_0x0c > 15) {
-                rows->blink_0x0c = 0;
+            } else if (rows->counter_0x0c > 15) {
+                rows->counter_0x0c = 0;
             }
         }
         if (entry->rank_0x00 >= 10) {
@@ -210,7 +239,7 @@ STATIC void drawRows_8c028e04(RankingScreen *screen) {
 }
 
 STATIC void scrollBackground_8c029080(RankingScreen *screen) {
-    RankingMotion *bg = &screen->bg_0x14;
+    ScreenMotion *bg = &screen->bg_0x14;
     if ((bg->value_0x18 += 1.0f) > 288.0f) {
         bg->value_0x18 = 0.0f;
     }
@@ -236,7 +265,7 @@ STATIC void drawLabels_8c0290b8(RankingScreen *screen) {
 }
 
 STATIC void drawBackground_8c029148(RankingScreen *screen) {
-    RankingMotion *bg = &screen->bg_0x14;
+    ScreenMotion *bg = &screen->bg_0x14;
     njSetQuadTexture(1, (screen->alpha_0x04 << 24) | 0xffffff);
     QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 8, 0, bg->value_0x1c, bg->value_0x18, 0.3f);
     if (screen->mode_0x00 < 1) {
@@ -268,7 +297,7 @@ STATIC int rankingSlideOut_8c02920c(RankingScreen *screen) {
 }
 
 STATIC int rankingShown_8c0292d0(RankingScreen *screen) {
-    RankingMotion *rows = &screen->rows_0x34;
+    ScreenMotion *rows = &screen->rows_0x34;
     njSetTexture(var_rankingSheet_8c1d912c.texlist_0x00);
     njQuadTextureStart(1);
     njSetQuadTexture(0, 0xffffffff);
@@ -281,7 +310,7 @@ STATIC int rankingShown_8c0292d0(RankingScreen *screen) {
         RenderStartFadeOut_8c022b60(90);
         screen->mode_0x00 = 3;
         rows->value_0x18 = 0.0f;
-        rows->speed_0x14 = 13.0f;
+        rows->value_0x14 = 13.0f;
     }
     return 0;
 }
@@ -342,7 +371,7 @@ STATIC void initRanking_8c029448(RankingScreen *screen, int highlight, int table
     for (i = 0; i < 10; i++) {
         screen->rowX_0x54[i] = 640.0f;
     }
-    screen->rows_0x34.speed_0x14 = 13.0f;
+    screen->rows_0x34.value_0x14 = 13.0f;
     screen->rows_0x34.value_0x18 = 0.0f;
     screen->highlight_0x10 = highlight;
     screen->table_0x0c = table;
@@ -392,13 +421,282 @@ STATIC void filterName_8c02951e(NameInput *input) {
 }
 
 STATIC void finishNameEntry_8c02959c(NameEntry *entry) {
-    if (entry->timer_0x64 > 0) {
+    if (entry->timer_0x58.counter_0x0c > 0) {
         return;
     }
     filterName_8c02951e(&entry->input_0xb8);
     entry->mode_0x00 = 4;
     CabinetSetRankName_8c0246c2(entry->table_0x04, entry->place_0x08, (Uint8 *) entry->input_0xb8.letters_0x04);
     showRanking_8c0294e4(entry->playMode_0x10, entry->place_0x08, entry->table_0x04);
+}
+
+STATIC void drawName_8c0295f0(NameEntry *entry) {
+    ScreenMotion *blink = &entry->blink_0x38;
+    NameInput *input = &entry->input_0xb8;
+    NJS_POINT2 slots[3] = {{192.0f, 400.0f}, {280.0f, 400.0f}, {368.0f, 400.0f}};
+    NJS_POINT2 letters[3] = {{192.0f, 304.0f}, {280.0f, 304.0f}, {360.0f, 304.0f}};
+    int i;
+
+    njSetQuadTexture(0, (entry->alpha_0x0c << 24) | 0xffffff);
+    for (i = 0; i < 3; i++) {
+        if (input->letters_0x04[i] == -1) {
+            if (++blink->counter_0x0c < 5) {
+                QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 5, 0, slots[i].x, slots[i].y, 0.2f);
+            } else if (blink->counter_0x0c > 12) {
+                blink->counter_0x0c = 0;
+            }
+            break;
+        }
+        QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 5, 0, slots[i].x, slots[i].y, 0.2f);
+        QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 3, input->letters_0x04[i], letters[i].x,
+                                letters[i].y, 0.2f);
+    }
+}
+
+STATIC void drawTimer_8c0296fc(NameEntry *entry) {
+    ScreenMotion *timer = &entry->timer_0x58;
+    int digits[2];
+    NJS_POINT2 positions[2] = {{544.0f, 320.0f}, {496.0f, 320.0f}};
+    int i;
+
+    if (--timer->counter_0x0c < 0) {
+        timer->counter_0x0c = 0;
+    }
+    njSetQuadTexture(0, (entry->alpha_0x0c << 24) | 0xffffff);
+    digits[0] = timer->counter_0x0c / 30 % 10;
+    digits[1] = timer->counter_0x0c / 30 / 10;
+    for (i = 0; i < 2; i++) {
+        if (timer->counter_0x0c < 300) {
+            i = 1;
+            QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 0, digits[0], positions[i].x,
+                                    positions[i].y, 0.2f);
+        } else {
+            QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 0, digits[i], positions[i].x,
+                                    positions[i].y, 0.2f);
+        }
+    }
+}
+
+STATIC void wheelStop_8c0297da(ScreenMotion *wheel) {
+    wheel->kind_0x00 = 3;
+    wheel->counter_0x0c = 0;
+    wheel->duration_0x10 = 0;
+    wheel->value_0x18 = 0.0f;
+    wheel->value_0x1c = 0.0f;
+    wheel->value_0x14 = 0.0f;
+}
+
+/* Frames for the next letter: 8 with the steering more than 15 past
+   `threshold` in `dir`, else 16. */
+STATIC int stepFrames_8c0297f4(int threshold, int steering, int dir) {
+    int past;
+
+    if (dir == 0) {
+        past = steering - threshold;
+    } else if (dir == 1) {
+        past = threshold - steering;
+    }
+    if (past > 15) {
+        return 8;
+    }
+    return 16;
+}
+
+STATIC void wheelStart_8c029818(ScreenMotion *wheel, int kind, float frames) {
+    wheel->kind_0x00 = kind;
+    wheel->counter_0x0c = 0;
+    wheel->duration_0x10 = frames;
+    wheel->value_0x1c = 80.0f / frames;
+    wheel->value_0x18 = 104.0f / frames;
+}
+
+/* At the end of a step, the next letter while the steering stays past the
+   threshold, else stop. */
+STATIC void wheelStep_8c029868(ScreenMotion *wheel, WheelThresholds *thresholds, int dir) {
+    int steering = CabinetGetAxis_8c024c26(0);
+
+    if (++wheel->counter_0x0c < wheel->duration_0x10) {
+        return;
+    }
+    switch (dir) {
+        case 0:
+            wheel->first_0x08 = wheel->first_0x08 + 1 >= 31 ? wheel->first_0x08 - 30 : wheel->first_0x08 + 1;
+            if (thresholds->left_0x00 < steering) {
+                wheelStart_8c029818(wheel, 0, stepFrames_8c0297f4(thresholds->left_0x00, steering, 0) - 5);
+            } else {
+                wheelStop_8c0297da(wheel);
+            }
+            break;
+        case 1:
+            if (--wheel->first_0x08 < 0) {
+                wheel->first_0x08 = 30;
+            }
+            if (thresholds->right_0x01 > steering) {
+                wheelStart_8c029818(wheel, 1, stepFrames_8c0297f4(thresholds->right_0x01, steering, 1) - 5);
+            } else {
+                wheelStop_8c0297da(wheel);
+            }
+            break;
+    }
+}
+
+STATIC void setupLetter_8c029920(QuadSpritePadded *sprite, ScreenMotion *wheel, int i) {
+    sprite->sheet_0x00 = var_rankingSheet_8c1d912c.data_0x08;
+    sprite->sprite_0x04 = 3;
+    sprite->uv_0x08 = wheel->first_0x08 + i >= 31 ? wheel->first_0x08 + i - 31 : wheel->first_0x08 + i;
+    sprite->x_0x0c = init_letterX_8c062054[i];
+    sprite->y_0x10 = 112.0f;
+    sprite->z_0x14 = 0.2f;
+    sprite->padX_0x18 = -10.0f;
+    sprite->padY_0x1c = -10.0f;
+}
+
+STATIC void wheelScrollLeft_8c029966(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha) {
+    QuadSpritePadded sprite;
+    float dx;
+    int i;
+
+    njSetQuadTextureColor(0x80808080);
+    for (i = 0; i < 9; i++) {
+        setupLetter_8c029920(&sprite, wheel, i);
+        switch (i) {
+            case 4:
+            case 3:
+                dx = wheel->counter_0x0c * wheel->value_0x18;
+                break;
+            default:
+                dx = wheel->counter_0x0c * wheel->value_0x1c;
+                break;
+        }
+        sprite.x_0x0c -= dx;
+        QuadSpriteDrawPadded_8c0275ac(&sprite);
+    }
+    wheelStep_8c029868(wheel, thresholds, 0);
+}
+
+STATIC void wheelScrollRight_8c0299de(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha) {
+    QuadSpritePadded sprite;
+    float dx;
+    int i;
+
+    njSetQuadTextureColor(0x80808080);
+    for (i = 0; i < 9; i++) {
+        setupLetter_8c029920(&sprite, wheel, i);
+        switch (i) {
+            case 4:
+            case 5:
+                dx = wheel->counter_0x0c * wheel->value_0x18;
+                break;
+            default:
+                dx = wheel->counter_0x0c * wheel->value_0x1c;
+                break;
+        }
+        sprite.x_0x0c += dx;
+        QuadSpriteDrawPadded_8c0275ac(&sprite);
+    }
+    wheelStep_8c029868(wheel, thresholds, 1);
+}
+
+/* The middle letter pulses. */
+STATIC void wheelIdle_8c029a56(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha) {
+    QuadSpritePadded sprite;
+    int dim = alpha - 127;
+    int a;
+    int i;
+
+    for (i = 0; i < 9; i++) {
+        if (i == 4) {
+            if (++wheel->counter_0x0c < 10) {
+                wheel->value_0x14 += 1.0f;
+            } else if (wheel->counter_0x0c < 19) {
+                wheel->value_0x14 -= 1.0f;
+            } else {
+                wheel->counter_0x0c = 0;
+            }
+            njSetQuadTexture(0, (alpha << 24) | 0xffffff);
+            sprite.sheet_0x00 = var_rankingSheet_8c1d912c.data_0x08;
+            sprite.sprite_0x04 = 3;
+            sprite.uv_0x08 = wheel->first_0x08 + i >= 31 ? wheel->first_0x08 + i - 31 : wheel->first_0x08 + i;
+            sprite.x_0x0c = init_letterX_8c062054[i];
+            sprite.y_0x10 = 112.0f;
+            sprite.z_0x14 = 0.2f;
+            sprite.padX_0x18 = wheel->value_0x14;
+            sprite.padY_0x1c = wheel->value_0x14;
+        } else {
+            a = dim;
+            if (a < 0) {
+                a = 0;
+            }
+            njSetQuadTexture(0, (a << 24) | 0x808080);
+            setupLetter_8c029920(&sprite, wheel, i);
+        }
+        QuadSpriteDrawPadded_8c0275ac(&sprite);
+    }
+}
+
+/* Lets a scroll finish its letter, then idles; dir_0x04 26 stops it. */
+STATIC void wheelSettle_8c029b72(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha) {
+    int counter;
+
+    switch (wheel->dir_0x04) {
+        case 0:
+            if (wheel->first_0x08 == 26) {
+                break;
+            }
+            counter = wheel->counter_0x0c;
+            wheelStart_8c029818(wheel, 2, 2.0f);
+            wheel->counter_0x0c = counter;
+            wheelScrollLeft_8c029966(wheel, thresholds, alpha);
+            wheel->kind_0x00 = 2;
+            return;
+        case 1:
+            if (wheel->first_0x08 == 26) {
+                break;
+            }
+            counter = wheel->counter_0x0c;
+            wheelStart_8c029818(wheel, 2, 2.0f);
+            wheel->counter_0x0c = counter;
+            wheelScrollRight_8c0299de(wheel, thresholds, alpha);
+            wheel->kind_0x00 = 2;
+            return;
+        default:
+            return;
+    }
+    wheel->kind_0x00 = 3;
+    wheelIdle_8c029a56(wheel, thresholds, alpha);
+}
+
+STATIC void drawWheel_8c029c02(NameEntry *entry) {
+    init_wheelModes_8c062078[entry->wheel_0x18.kind_0x00](&entry->wheel_0x18, &entry->thresholds_0x14,
+                                                         entry->alpha_0x0c);
+}
+
+STATIC void drawFrame_8c029c1a(NameEntry *entry) {
+    int sprites[3] = {6, 1, 7};
+    NJS_POINT2I positions[3] = {{120, 16}, {64, 320}, {0, 96}};
+    int i;
+
+    njSetQuadTexture(0, (entry->alpha_0x0c << 24) | 0xffffff);
+    for (i = 0; i < 3; i++) {
+        QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, sprites[i], 0, positions[i].x,
+                                positions[i].y, 0.1f);
+    }
+}
+
+STATIC int nameEntryFadeOut_8c029caa(NameEntry *entry) {
+    njSetTexture(var_rankingSheet_8c1d912c.texlist_0x00);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0xffffffff);
+    drawFrame_8c029c1a(entry);
+    drawWheel_8c029c02(entry);
+    drawTimer_8c0296fc(entry);
+    drawName_8c0295f0(entry);
+    njQuadTextureEnd();
+    if ((entry->alpha_0x0c -= 5) < 0) {
+        entry->alpha_0x0c = 0;
+        return 1;
+    }
+    return 0;
 }
 
 /* Not yet decompiled; defined so the tests find it in both objects. */

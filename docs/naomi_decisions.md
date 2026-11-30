@@ -471,18 +471,34 @@ Each one says what was done and how to undo it.
     `drawBackground_8c029148`, `rankingSlideOut_8c02920c`,
     `rankingShown_8c0292d0`, `rankingSlideIn_8c029334`,
     `rankingFadeIn_8c029398`, `rankingTask_8c0293dc`, `initRanking_8c029448`,
-    `showRanking_8c0294e4`, `filterName_8c02951e`, `finishNameEntry_8c02959c`
-    (all `STATIC`: only the unit calls them); D `init_rowFilters_8c062034`,
-    `init_rankingModes_8c062044`; B `var_rankingSheet_8c1d912c` (a
-    `QuadSheet`). Types `RankingScreen`, `NameEntry`, `NameInput` and
-    `Motion` (a 0x20-byte block the screens embed: `RankingScreen` at 0x14
-    and 0x34; the code addresses it through its own base). All inferred from
-    the code. `CabinetRankEntry.name_0x01` is read as `Sint8` (NAOMI
+    `showRanking_8c0294e4`, `filterName_8c02951e`, `finishNameEntry_8c02959c`,
+    `drawName_8c0295f0`, `drawTimer_8c0296fc`, `wheelStop_8c0297da` (the
+    bootstrap's raw block: `wheelStep` reaches it by `bra`),
+    `stepFrames_8c0297f4`, `wheelStart_8c029818`, `wheelStep_8c029868`,
+    `setupLetter_8c029920`, `wheelScrollLeft_8c029966`,
+    `wheelScrollRight_8c0299de`, `wheelIdle_8c029a56`,
+    `wheelSettle_8c029b72`, `drawWheel_8c029c02`, `drawFrame_8c029c1a`,
+    `nameEntryFadeOut_8c029caa` (all `STATIC`: only the unit calls them); D
+    `init_rowFilters_8c062034`, `init_rankingModes_8c062044`,
+    `init_letterX_8c062054`, `init_wheelModes_8c062078`; B
+    `var_rankingSheet_8c1d912c` (a `QuadSheet`; `var_8c1d9134` was its
+    `data_0x08`, folded). Types `RankingScreen`, `NameEntry`, `NameInput`,
+    `WheelThresholds` and `ScreenMotion` (a 0x20-byte block the screens
+    embed: `RankingScreen` at 0x14 and 0x34, `NameEntry` at 0x18, 0x38 and
+    0x58; the code addresses it through its own base; `Motion` is taken by
+    the SDK). The name entry: a wheel of 31 letters turned by the steering
+    past `WheelThresholds`, 8 or 16 frames a letter, a blinking slot and a
+    seconds timer. All inferred from the code. `CabinetRankEntry.name_0x01` is read as `Sint8` (NAOMI
     sign-extends the letters; -1 ends a name). Shapes the match needs
     (measured): an `int` row x converted at each use, `NJS_POINT2` label
     positions, `if ((v += d) > max)` in `scrollBackground`, an `else if`
     chain in `filterName`, a typed local for the task state in
-    `showRanking`. `TitleStart_8c015fd6` has an empty stub at the end of the
+    `showRanking`, `break` out of `drawName`'s loop, the `blink` pointer
+    declared before `input` and `digits` before the positions (stack
+    order), `if`/`else if` in `stepFrames`, `WheelThresholds` as a struct
+    (`[1]` of a `Uint8 *` makes a pointer), a `switch` and a `dx` local in
+    the scrolls, `NJS_POINT2I` frame positions, separate pad stores in
+    `setupLetter`. `TitleStart_8c015fd6` has an empty stub at the end of the
     C until it is decompiled (the tests mock it in both objects). Undo:
     rename.
 
@@ -590,7 +606,7 @@ Each one says what was done and how to undo it.
     `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
     arrays (measured), and other units need their names. Ours end at 0x1c0.
-- **`title`: three functions of the first chunk do not match** (13 do);
+- **`title`: five functions do not match** (25 do);
   the unit is still built from `naomi/asm/028ce4_title.src`.
   - `drawRows`: the stack slots of the row's y and `&rows_0x34` swap (y at
     sp+4 in NAOMI). No effect: declaration order, splitting the
@@ -601,6 +617,13 @@ Each one says what was done and how to undo it.
   - `rankingTask`: NAOMI reloads `&var_8c1d8d20` for `TitleStart`'s
     argument; ours keeps it in r12 across the calls. No effect: the
     argument as `?:`; an `if`/`else` of two calls got the branch shape.
+  - `wheelIdle`: NAOMI's loop is not loop-optimised: it branches to the
+    test first, reloads `njSetQuadTexture` and `QuadSpriteDrawPadded` each
+    pass and hoists no float constants (ours hoists 112, 0.2 and 1 into
+    fr13-fr15, so the frame differs and the test branches on the object
+    for the sprite's address). No effect: a `while`, a `switch (i)`.
+  - `wheelSettle`: two scratch picks (r3/r2, r3/r1); after `wheelIdle`, so
+    possibly its miss.
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
   write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
   counts the file as 0 files and still passes (as it does for a PHP fatal
@@ -710,4 +733,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `coin` (049b60) in C, not built from it (`CoinUpdate` unmatched, see Open; Taken 67).
 - naomi/src: `jvs` (049d8c) in C, not built from it (four functions unmatched, see Open; Taken 68).
 - naomi/src: `cabinet` (023be8) in C, not built from it (see Open; Taken 69).
-- naomi/src: `title` (028ce4) started in C, file order up to 8C0295F0 (Taken 70; misses under Open).
+- naomi/src: `title` (028ce4) started in C, file order up to 8C029D40 (Taken 70; misses under Open).

@@ -121,19 +121,20 @@
           .EXPORT     _showRanking_8c0294e4
           .EXPORT     _filterName_8c02951e
           .EXPORT     _finishNameEntry_8c02959c
-          .EXPORT     _FUN_8c0295f0
-          .EXPORT     _FUN_8c0296fc
-          .EXPORT     _FUN_8c0297f4
-          .EXPORT     _FUN_8c029818
-          .EXPORT     _FUN_8c029868
-          .EXPORT     _FUN_8c029920
-          .EXPORT     _FUN_8c029966
-          .EXPORT     _FUN_8c0299de
-          .EXPORT     _FUN_8c029a56
-          .EXPORT     _FUN_8c029b72
-          .EXPORT     _FUN_8c029c02
-          .EXPORT     _FUN_8c029c1a
-          .EXPORT     _FUN_8c029caa
+          .EXPORT     _drawName_8c0295f0
+          .EXPORT     _drawTimer_8c0296fc
+          .EXPORT     _wheelStop_8c0297da
+          .EXPORT     _stepFrames_8c0297f4
+          .EXPORT     _wheelStart_8c029818
+          .EXPORT     _wheelStep_8c029868
+          .EXPORT     _setupLetter_8c029920
+          .EXPORT     _wheelScrollLeft_8c029966
+          .EXPORT     _wheelScrollRight_8c0299de
+          .EXPORT     _wheelIdle_8c029a56
+          .EXPORT     _wheelSettle_8c029b72
+          .EXPORT     _drawWheel_8c029c02
+          .EXPORT     _drawFrame_8c029c1a
+          .EXPORT     _nameEntryFadeOut_8c029caa
           .EXPORT     _FUN_8c029d40
           .EXPORT     _FUN_8c029e5c
           .EXPORT     _FUN_8c02a02a
@@ -284,8 +285,8 @@
           .EXPORT     _const_8c052634
           .EXPORT     _init_rowFilters_8c062034
           .EXPORT     _init_rankingModes_8c062044
-          .EXPORT     _init_8c062054
-          .EXPORT     _init_8c062078
+          .EXPORT     _init_letterX_8c062054
+          .EXPORT     _init_wheelModes_8c062078
           .EXPORT     _init_8c06208c
           .EXPORT     _init_8c0620a0
           .EXPORT     _init_8c0620a8
@@ -312,7 +313,6 @@
           .EXPORT     _var_8c1d9108
           .EXPORT     _var_8c1d9128
           .EXPORT     _var_rankingSheet_8c1d912c
-          .EXPORT     _var_8c1d9134
           .EXPORT     _var_8c1d9138
           .EXPORT     _var_8c1d913c
           .EXPORT     _var_8c1d9140
@@ -1545,7 +1545,7 @@ LP_8c0295e8:
           .DATA.L     _CabinetRecordPlay_8c0248d8
 LP_8c0295ec:
           .DATA.L     _CabinetSetRankName_8c0246c2
-_FUN_8c0295f0:
+_drawName_8c0295f0:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1685,7 +1685,7 @@ LP_8c0296f4:
           .DATA.L     _QuadSpriteDraw_8c027660
 LP_8c0296f8:
           .DATA.L     H'3E4CCCCD
-_FUN_8c0296fc:
+_drawTimer_8c0296fc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1801,7 +1801,7 @@ LAB_8c0297b8:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-LAB_8c0297da:
+_wheelStop_8c0297da:
           FLDI0       FR4
           MOV         #24,R0
           MOV         #3,R2
@@ -1815,7 +1815,7 @@ LAB_8c0297da:
           MOV         #20,R0
           RTS
           FMOV        FR4,@(R0,R4)
-_FUN_8c0297f4:
+_stepFrames_8c0297f4:
           TST         R6,R6
           BF          LAB_8c0297fe
           MOV         R5,R6
@@ -1837,7 +1837,7 @@ LAB_8c029812:
           MOV         #16,R0
           RTS
           NOP
-_FUN_8c029818:
+_wheelStart_8c029818:
           MOVA        LP_8c029860,R0
           FTRC        FR4,FPUL
           MOV         #0,R3
@@ -1879,7 +1879,7 @@ LP_8c029860:
           .DATA.L     H'42A00000
 LP_8c029864:
           .DATA.L     H'42D00000
-_FUN_8c029868:
+_wheelStep_8c029868:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1926,7 +1926,7 @@ LAB_8c0298ae:
           MOV.B       @R12,R4
           MOV         R13,R5
           MOV         #0,R6
-          BSR         _FUN_8c0297f4
+          BSR         _stepFrames_8c0297f4
           EXTU.B      R4,R4
           ADD         #-5,R0
           LDS         R0,FPUL
@@ -1950,7 +1950,7 @@ LAB_8c0298dc:
           MOV.B       @(1,R12),R0
           MOV         R13,R5
           MOV         #1,R6
-          BSR         _FUN_8c0297f4
+          BSR         _stepFrames_8c0297f4
           EXTU.B      R0,R4
           ADD         #-5,R0
           LDS         R0,FPUL
@@ -1963,7 +1963,7 @@ LAB_8c0298f8:
           LDS.L       @R15+,PR
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c029818
+          BRA         _wheelStart_8c029818
           MOV.L       @R15+,R14
 LAB_8c029906:
           MOV         R14,R4
@@ -1971,7 +1971,7 @@ LAB_8c029906:
           LDS.L       @R15+,PR
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         LAB_8c0297da
+          BRA         _wheelStop_8c0297da
           MOV.L       @R15+,R14
 LAB_8c029914:
           ADD         #4,R15
@@ -1980,7 +1980,7 @@ LAB_8c029914:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c029920:
+_setupLetter_8c029920:
           MOV.L       LP_8c029ac0,R2
           MOV         #3,R1
           MOV.L       @R2,R3
@@ -2018,7 +2018,7 @@ LAB_8c02993c:
           MOV         #28,R0
           RTS
           FMOV        FR4,@(R0,R4)
-_FUN_8c029966:
+_wheelScrollLeft_8c029966:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2037,7 +2037,7 @@ LAB_8c029982:
           MOV         R15,R4
           MOV         R14,R5
           MOV         R13,R6
-          BSR         _FUN_8c029920
+          BSR         _setupLetter_8c029920
           ADD         #4,R4
           MOV         R13,R0
           CMP/EQ      #4,R0
@@ -2074,7 +2074,7 @@ LAB_8c0299ac:
           BF          LAB_8c029982
           MOV.L       @R15,R5
           MOV         #0,R6
-          BSR         _FUN_8c029868
+          BSR         _wheelStep_8c029868
           MOV         R14,R4
           ADD         #36,R15
           LDS.L       @R15+,PR
@@ -2083,7 +2083,7 @@ LAB_8c0299ac:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0299de:
+_wheelScrollRight_8c0299de:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2102,7 +2102,7 @@ LAB_8c0299fa:
           MOV         R15,R4
           MOV         R14,R5
           MOV         R13,R6
-          BSR         _FUN_8c029920
+          BSR         _setupLetter_8c029920
           ADD         #4,R4
           MOV         R13,R0
           CMP/EQ      #4,R0
@@ -2139,7 +2139,7 @@ LAB_8c029a24:
           BF          LAB_8c0299fa
           MOV.L       @R15,R5
           MOV         #1,R6
-          BSR         _FUN_8c029868
+          BSR         _wheelStep_8c029868
           MOV         R14,R4
           ADD         #36,R15
           LDS.L       @R15+,PR
@@ -2148,7 +2148,7 @@ LAB_8c029a24:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c029a56:
+_wheelIdle_8c029a56:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2186,7 +2186,7 @@ LAB_8c029a8c:
           MOV         #0,R4
           MOV         R14,R5
           MOV         R13,R6
-          BSR         _FUN_8c029920
+          BSR         _setupLetter_8c029920
           MOV         R15,R4
           BRA         LAB_8c029b50
           NOP
@@ -2206,9 +2206,9 @@ LAB_8c029aa4:
 LP_8c029abc:
           .DATA.L     _CabinetGetAxis_8c024c26
 LP_8c029ac0:
-          .DATA.L     _var_8c1d9134
+          .DATA.L     _var_rankingSheet_8c1d912c+H'8
 LP_8c029ac4:
-          .DATA.L     _init_8c062054
+          .DATA.L     _init_letterX_8c062054
 LP_8c029ac8:
           .DATA.L     H'42E00000
 LP_8c029acc:
@@ -2302,7 +2302,7 @@ LAB_8c029b58:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c029b72:
+_wheelSettle_8c029b72:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2329,13 +2329,13 @@ LAB_8c029b96:
           MOV         #2,R5
           FMOV        FR15,FR4
           MOV.L       R2,@R15
-          BSR         _FUN_8c029818
+          BSR         _wheelStart_8c029818
           MOV         R14,R4
           MOV.L       @R15,R2
           MOV         R13,R5
           MOV         R12,R6
           MOV.L       R2,@(12,R14)
-          BSR         _FUN_8c029966
+          BSR         _wheelScrollLeft_8c029966
           MOV         R14,R4
           BRA         LAB_8c029bd6
           NOP
@@ -2347,13 +2347,13 @@ LAB_8c029bb8:
           MOV         #2,R5
           FMOV        FR15,FR4
           MOV.L       R3,@R15
-          BSR         _FUN_8c029818
+          BSR         _wheelStart_8c029818
           MOV         R14,R4
           MOV.L       @R15,R2
           MOV         R13,R5
           MOV         R12,R6
           MOV.L       R2,@(12,R14)
-          BSR         _FUN_8c0299de
+          BSR         _wheelScrollRight_8c0299de
           MOV         R14,R4
 LAB_8c029bd6:
           MOV         #2,R2
@@ -2370,7 +2370,7 @@ LAB_8c029bdc:
           FMOV        @R15+,FR15
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c029a56
+          BRA         _wheelIdle_8c029a56
           MOV.L       @R15+,R14
 LAB_8c029bf4:
           ADD         #4,R15
@@ -2380,7 +2380,7 @@ LAB_8c029bf4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c029c02:
+_drawWheel_8c029c02:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       @(24,R14),R3
@@ -2393,7 +2393,7 @@ _FUN_8c029c02:
           ADD         #20,R5
           JMP         @R2
           MOV.L       @R15+,R14
-_FUN_8c029c1a:
+_drawFrame_8c029c1a:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2467,7 +2467,7 @@ LAB_8c029c6e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c029caa:
+_nameEntryFadeOut_8c029caa:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -2482,13 +2482,13 @@ _FUN_8c029caa:
           MOV         #-1,R5
           JSR         @R2
           MOV         #0,R4
-          BSR         _FUN_8c029c1a
+          BSR         _drawFrame_8c029c1a
           MOV         R14,R4
-          BSR         _FUN_8c029c02
+          BSR         _drawWheel_8c029c02
           MOV         R14,R4
-          BSR         _FUN_8c0296fc
+          BSR         _drawTimer_8c0296fc
           MOV         R14,R4
-          BSR         _FUN_8c0295f0
+          BSR         _drawName_8c0295f0
           MOV         R14,R4
           MOV.L       LP_8c029d3c,R3
           JSR         @R3
@@ -2513,7 +2513,7 @@ LAB_8c029cf2:
 LP_8c029cfc:
           .DATA.L     _var_rankingSheet_8c1d912c
 LP_8c029d00:
-          .DATA.L     _init_8c062054
+          .DATA.L     _init_letterX_8c062054
 LP_8c029d04:
           .DATA.L     H'42E00000
 LP_8c029d08:
@@ -2521,7 +2521,7 @@ LP_8c029d08:
 LP_8c029d0c:
           .DATA.L     _QuadSpriteDrawPadded_8c0275ac
 LP_8c029d10:
-          .DATA.L     _init_8c062078
+          .DATA.L     _init_wheelModes_8c062078
 LP_8c029d14:
           .DATA.L     _const_8c052064
 LP_8c029d18:
@@ -2568,13 +2568,13 @@ _FUN_8c029d40:
           MOV         #-1,R5
           JSR         @R2
           MOV         #0,R4
-          BSR         _FUN_8c029c1a
+          BSR         _drawFrame_8c029c1a
           MOV         R14,R4
-          BSR         _FUN_8c029c02
+          BSR         _drawWheel_8c029c02
           MOV         R14,R4
-          BSR         _FUN_8c0296fc
+          BSR         _drawTimer_8c0296fc
           MOV         R14,R4
-          BSR         _FUN_8c0295f0
+          BSR         _drawName_8c0295f0
           MOV         R14,R4
           MOV.L       LP_8c029e4c,R3
           JSR         @R3
@@ -2718,13 +2718,13 @@ _FUN_8c029e5c:
           MOV         #-1,R5
           JSR         @R2
           MOV         #0,R4
-          BSR         _FUN_8c029c1a
+          BSR         _drawFrame_8c029c1a
           MOV         R14,R4
-          BSR         _FUN_8c029c02
+          BSR         _drawWheel_8c029c02
           MOV         R14,R4
-          BSR         _FUN_8c0296fc
+          BSR         _drawTimer_8c0296fc
           MOV         R14,R4
-          BSR         _FUN_8c0295f0
+          BSR         _drawName_8c0295f0
           MOV         R14,R4
           MOV.L       LP_8c029f58,R3
           JSR         @R3
@@ -2747,14 +2747,14 @@ LAB_8c029eb0:
           MOV.B       @(1,R12),R0
           MOV         R9,R5
           MOV         #1,R6
-          BSR         _FUN_8c0297f4
+          BSR         _stepFrames_8c0297f4
           EXTU.B      R0,R4
           LDS         R0,FPUL
           MOV         R14,R4
           MOV         #1,R5
           FLOAT       FPUL,FR3
           FMOV        FR3,FR4
-          BSR         _FUN_8c029818
+          BSR         _wheelStart_8c029818
           ADD         #24,R4
           BRA         LAB_8c029efa
           NOP
@@ -2766,14 +2766,14 @@ LAB_8c029eda:
           MOV.B       @(1,R12),R0
           MOV         R9,R5
           MOV         #0,R6
-          BSR         _FUN_8c0297f4
+          BSR         _stepFrames_8c0297f4
           EXTU.B      R0,R4
           LDS         R0,FPUL
           MOV         R14,R4
           MOV         #0,R5
           FLOAT       FPUL,FR3
           FMOV        FR3,FR4
-          BSR         _FUN_8c029818
+          BSR         _wheelStart_8c029818
           ADD         #24,R4
 LAB_8c029efa:
           MOV.B       @(2,R12),R0
@@ -2874,7 +2874,7 @@ LAB_8c029fa8:
           MOV         R14,R4
           FMOV        @R0,FR4
           MOV         #2,R5
-          BSR         _FUN_8c029818
+          BSR         _wheelStart_8c029818
           ADD         #24,R4
           BRA         LAB_8c029ff0
           NOP
@@ -2962,13 +2962,13 @@ LAB_8c02a03c:
           MOV         #-1,R5
           JSR         @R3
           MOV         #0,R4
-          BSR         _FUN_8c029c1a
+          BSR         _drawFrame_8c029c1a
           MOV         R14,R4
-          BSR         _FUN_8c029c02
+          BSR         _drawWheel_8c029c02
           MOV         R14,R4
-          BSR         _FUN_8c0296fc
+          BSR         _drawTimer_8c0296fc
           MOV         R14,R4
-          BSR         _FUN_8c0295f0
+          BSR         _drawName_8c0295f0
           MOV         R14,R4
           MOV.L       LP_8c02a114,R2
           JSR         @R2
@@ -8858,7 +8858,7 @@ _init_rankingModes_8c062044:
           .DATA.L     _rankingSlideIn_8c029334
           .DATA.L     _rankingShown_8c0292d0
           .DATA.L     _rankingSlideOut_8c02920c
-_init_8c062054:
+_init_letterX_8c062054:
           .DATA.L     H'C2800000
           .DATA.L     H'41800000
           .DATA.L     H'42C00000
@@ -8868,18 +8868,18 @@ _init_8c062054:
           .DATA.L     H'43E80000
           .DATA.L     H'44080000
           .DATA.L     H'441C0000
-_init_8c062078:
-          .DATA.L     _FUN_8c029966
-          .DATA.L     _FUN_8c0299de
-          .DATA.L     _FUN_8c029b72
-          .DATA.L     _FUN_8c029a56
+_init_wheelModes_8c062078:
+          .DATA.L     _wheelScrollLeft_8c029966
+          .DATA.L     _wheelScrollRight_8c0299de
+          .DATA.L     _wheelSettle_8c029b72
+          .DATA.L     _wheelIdle_8c029a56
           .DATA.L     H'00000000
 _init_8c06208c:
           .DATA.L     _FUN_8c02a070
           .DATA.L     _FUN_8c02a02a
           .DATA.L     _FUN_8c029e5c
           .DATA.L     _FUN_8c029d40
-          .DATA.L     _FUN_8c029caa
+          .DATA.L     _nameEntryFadeOut_8c029caa
 _init_8c0620a0:
           .DATA.L     _const_8c0524ac
           .DATA.L     _const_8c0524bc
@@ -8986,9 +8986,7 @@ _var_8c1d9108:
 _var_8c1d9128:
           .RES.B      4
 _var_rankingSheet_8c1d912c:
-          .RES.B      8
-_var_8c1d9134:
-          .RES.B      4
+          .RES.B      12
 _var_8c1d9138:
           .RES.B      4
 _var_8c1d913c:
