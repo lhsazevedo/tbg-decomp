@@ -1425,6 +1425,35 @@ Each one says what was done and how to undo it.
   - Request: a `bank` local 28; `(Uint16) nlaPFSBBank` 12; four more `|`
     orders 12. Its picks fit `0xc000` being picked before `&nlaPFSBBank`
     (r1, then r0); the ROM picks the bank first.
+  Pass 3 (2026-12-01, no change kept):
+  - **The ROM's nlasec was built with an older SHC.** The unit as it stands,
+    compiled with `dc_sdk/100j`'s SHC 5.0r28 (also 120j's 5.0r32, 130j's
+    5.1r01; matching options, the headers inlined since those SDKs choke on
+    `includes.h`): `nlaPFSBDecodeRequest` matches (12 -> 0, `AccessBank`
+    still does), and Read's push order and prologue scratch picks become the
+    ROM's (71 -> 55; 57 with 5.0r32/5.1r01). 142j's 5.1r04 and 155j/R10.1's
+    5.1r08 give 12/71. So Request's picks are a compiler difference, not
+    source; building `cart` with SHC 5.0 is yours to decide (per-unit
+    compiler in `build.py`; `0475c4`, also `libam`, may be the same case).
+    Script: `naomi_wip/matching/out/cart/vers/cc.sh VER FILE.c`.
+  - Read, under 5.0r28, what is left is allocation only: LOW must be the
+    rank-2 lreg (r13), the bank r12 (renamed to r0) and 0x4001 r11, with the
+    loop's read in its own lreg sharing r13. R10.1 oracle: `order:1,4,3,2`
+    gives that rank order; the late pass then renames LOW's r13 to r0, unless
+    the read is a separate local forced to r13 (`order:1,4,3,5,2 reg:10=r13`
+    on the `data` variant leaves only scratch picks).
+  - Read, measured (R10.1 / 5.0r28): the loop counter as the dead `addr`
+    parameter, `for (addr = 0; addr < size / 2; addr++)`, 58 / 38 (the ROM's
+    loop: `size / 2` copied to r7, the counter in r4); that spelling is yours
+    to judge. Also `key` reused as the word 65 / 49, `key` as the raw read
+    62 / 42, a `data` local 70-77 / 48-65, `Uint16 word` 42 (5.0r28), `&
+    0xffff` 38, the assignment inside the store 54, `nlasec.h`'s
+    prototype types (`char *`, `unsigned short passcode`) 71, `int`/`long`/
+    `unsigned int` bank 71 (`short` 73), `0x1fff8`-style register offsets
+    with `>> 16` and `| 0x4000`, a `#pragma inline` helper, port macros as
+    `base[n]` or `base + n`, `int i`, `i` declared second, `size >> 1`,
+    `size /= 2`, a `while` loop: 71. Request (R10.1): `addr += 0x20000` 41,
+    `src[i]` 25, `0x20000 + addr`, `0x8000 | 0x4000` 12.
 - **`cabinet`: 7 functions do not match** (50 do), so the unit is still
   built from `naomi/asm/023be8_cabinet.src`; its D and B match, its C does
   not (below). Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
@@ -1833,3 +1862,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4` third misses pass: `FUN_8c048b1c` and `nlaVersionInfo` match (`i * 16` for the block byte, a counted copy loop), `nlaCheckCreditEnough` 18 -> 16; thirteen misses left, the unit still built from asm (Taken 96).
 - naomi/src: `cabinet` third misses pass: `CabinetGetAxis` matches (a `max` local, `if ((range = max - min) <= 0)`), `readReplies` 55 -> 53 (the reply read as nlajamma.c reads one); seven misses left, the unit still built from asm (Taken 97).
 - naomi/src: `title` third misses pass: `TitleDrawCredits` 77 -> 21 (the free-play test wraps the body; `credits` declared first), `stopMapTask` 121 -> 116; eight misses left, the unit still built from asm (Taken 98).
+- naomi/src: `cart` third misses pass: no source change; Request matches when built with SHC 5.0 (`dc_sdk/100j`), Read 71 -> 55 with it; the compiler choice and the `addr` loop counter (Read 58 / 38) are under Open.
