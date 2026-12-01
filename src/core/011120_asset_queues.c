@@ -10,7 +10,6 @@
 #include "1ba1c8_globals.h"
 #include "stdio.h"
 #include <stdlib.h> /* rand */
-#include "0129cc_game.h" /* const_dataEmpty_8c04ef04 */
 #include "023be8_cabinet.h"
 
 /* ====================

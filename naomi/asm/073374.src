@@ -1,4 +1,5 @@
 ; 073374: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _FUN_8c0a7958
           .IMPORT     _FUN_8c0a79b2
           .IMPORT     _FUN_8c0a7e7a
@@ -29,13 +30,13 @@
           .IMPORT     _var_8c329c88
           .IMPORT     _var_8c329c8c
           .EXPORT     _pdInitPeripheral
-          .EXPORT     _FUN_8c07344c
+          .EXPORT     _pdInitPeripheralEx
           .EXPORT     _FUN_8c0734f2
           .EXPORT     _FUN_8c073530
           .EXPORT     _FUN_8c0736c4
           .EXPORT     _FUN_8c0736e6
           .EXPORT     _FUN_8c073736
-          .EXPORT     _FUN_8c07376a
+          .EXPORT     _pdExecPeripheralServer
           .EXPORT     _pdGetPeripheral
           .EXPORT     _pdExitPeripheral
           .EXPORT     _syMallocInit
@@ -165,7 +166,7 @@ LP_8c073444:
           .DATA.L     _var_8c329c28
 LP_8c073448:
           .DATA.L     _var_8c329c29
-_FUN_8c07344c:
+_pdInitPeripheralEx:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -606,7 +607,7 @@ LAB_8c073764:
           MOV.L       LP_8c073794,R0
           RTS
           NOP
-_FUN_8c07376a:
+_pdExecPeripheralServer:
           MOV.L       LP_8c073798,R2
           MOV.L       @R2,R3
           TST         R3,R3

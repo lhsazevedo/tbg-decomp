@@ -892,6 +892,25 @@ Each one says what was done and how to undo it.
     `NAOMI_CHANGE_FORTY_FIVE_IN_GAME` -> `NAOMI_CHANGE_FORTY_FIVE_IN_CABINET`;
     docs/naomi.md and version.h's comments say `cabinet`'s where they meant
     023be8 (earlier entries here keep the old wording). Undo: reverse sed.
+90. **`078cb8` and `073374` are `@library`, with the SDK's names where the
+    code is R10.1's byte for byte** (relocations masked, at the member's
+    position). `078cb8` (`ninja.lib` `njLoadTexturePvmFile_`, another
+    revision): `njMemOpen` 8C078CB8, `njMemRead` 8C078CC4, `njMemFseek`
+    8C078CE6, `get_w` 8C078D0A, `get_l` 8C078D16, `njCalcPvmStatusSize`
+    8C078D2E, `njSearchEntryCount` 8C078F7C, `njSearchPvrChunkM` 8C079EA4,
+    `njSetInfo` 8C079FDC, `njCheckFileInfoPVMM` 8C07A048. Not identical,
+    left `FUN_`: `njSetTexListToPvm` (8C078D56, 0xE8 vs 0x102 bytes),
+    `njSearchPvrChunk` (8C078E3E), `njCheckFileInfoPVM` (8C078FD4, 0x6A vs
+    0x84), `njLoadTexturePvmFile` (8C07903E), `njSetTexListToPvmM`
+    (8C079DB0, 0xF4 vs 0xF8). `073374` (`shinobi.lib` `pdmain_`, all 0x6C4
+    bytes identical): `pdInitPeripheralEx` 8C07344C,
+    `pdExecPeripheralServer` 8C07376A. Its labels at 8C0734F2, 8C073530,
+    8C0736C4, 8C0736E6 and 8C073736 are `pdmain_` statics, which the
+    object leaves unnamed; its other 17 exports (`pdExecPeripheralServerUser`,
+    `pdGetPeripheralError`, ..., `pdGunSetCallback`) have no label in the
+    unit (nothing calls them). The rest of `073374` (from 8C073A38) is a
+    `syMalloc_` other than R10.1's and is unchanged. Undo: reverse the
+    rename and drop the two tags.
 
 ## Decided (2026-11-28)
 
@@ -1254,14 +1273,11 @@ Each one says what was done and how to undo it.
     `njLoadTexturePvmMemory` at 8C07A0C8 the same length (0x608) and the
     same bytes but one in-module `bsr` displacement (shifted by 2: the
     revision's `njSetTexListToPvm` is shorter). The other byte-identical
-    ones (`njMemOpen`, `njMemRead`, `njMemFseek`, `get_w`, `get_l`,
-    `njCalcPvmStatusSize`, `njSearchEntryCount`, `njSearchPvrChunkM`,
-    `njSetInfo`, `njCheckFileInfoPVMM`) are still `FUN_`.
+    ones got their names too (Taken 90).
   - `pdGetPeripheral` (`073374`, 8C073870): confirmed. `073374` starts
     with R10.1 `shinobi.lib`'s whole `pdmain_` object (0x6C4 bytes, masked
     relocations, one hit); dcmatch's scan of the ROM labels it the same.
-    Its other 20 exports (`pdInitPeripheralEx` = `FUN_8c07344c`, ...) can
-    take their names the same way.
+    Its other exports with a label in the unit got their names (Taken 90).
 - **StopSetup: revisit the dead `if (0)` placeholder** (Taken 48). NAOMI keeps
   `totalSegments` in R11 and `&var_currentCourseConfig` in R10; without the
   placeholder ours is the other way (priority 7 each, profit 2 vs 1).
@@ -1355,3 +1371,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `cabinet` misses pass: seven more match (`ClearMacFiles`, `VibStart`, `VibStep`, `motorSetupStep`, `RecordPlay`, `compareStage`, `compareScore`), `RankInsert` 182 -> 151, `readReplies` 83 -> 55, `GetAxis` 21 -> 9; eight misses left, the unit still built from asm (Taken 87).
 - naomi/src: `title` misses pass: seven more match (`drawCursor`, `rankingShown`, `wheelSettle`, `freeGroup`, `requestMap`, `setStateByCredit`, `wheelIdle`), `stopMapLoading` 7 -> 2, `TitleDrawCredits` 103 -> 77; eight misses left, the unit still built from asm (Taken 88).
 - Flags named for `game` renamed for `cabinet` (Taken 89).
+- naomi/asm: `078cb8` and `073374` marked `@library`; 12 functions named from R10.1's `njLoadTexturePvmFile_` and `pdmain_` (Taken 90).

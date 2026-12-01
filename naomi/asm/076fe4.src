@@ -1,5 +1,5 @@
 ; 076fe4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c07376a
+          .IMPORT     _pdExecPeripheralServer
           .IMPORT     _syCblCheckCable
           .IMPORT     _FUN_8c0b768a
           .IMPORT     _FUN_8c0b789e
@@ -2274,7 +2274,7 @@ LP_8c077f34:
 LP_8c077f38:
           .DATA.L     _FUN_8c0b91e0
 LP_8c077f3c:
-          .DATA.L     _FUN_8c07376a
+          .DATA.L     _pdExecPeripheralServer
 LP_8c077f40:
           .DATA.L     _var_8c342d7c
 LP_8c077f44:

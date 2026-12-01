@@ -1,4 +1,5 @@
 ; 078cb8: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     __nj_texerr_
           .IMPORT     __nj_texmemlist
           .IMPORT     __nj_texmemsize
@@ -29,32 +30,32 @@
           .IMPORT     _var_8c332314
           .IMPORT     _var_8c342704
           .IMPORT     _var_8c342708
-          .EXPORT     _FUN_8c078cb8
-          .EXPORT     _FUN_8c078cc4
-          .EXPORT     _FUN_8c078ce6
-          .EXPORT     _FUN_8c078d0a
-          .EXPORT     _FUN_8c078d16
-          .EXPORT     _FUN_8c078d2e
+          .EXPORT     _njMemOpen
+          .EXPORT     _njMemRead
+          .EXPORT     _njMemFseek
+          .EXPORT     _get_w
+          .EXPORT     _get_l
+          .EXPORT     _njCalcPvmStatusSize
           .EXPORT     _FUN_8c078d56
           .EXPORT     _FUN_8c078e3e
-          .EXPORT     _FUN_8c078f7c
+          .EXPORT     _njSearchEntryCount
           .EXPORT     _njSetPvmTextureList
           .EXPORT     _FUN_8c078fd4
           .EXPORT     _FUN_8c07903e
           .EXPORT     _FUN_8c079db0
-          .EXPORT     _FUN_8c079ea4
-          .EXPORT     _FUN_8c079fdc
-          .EXPORT     _FUN_8c07a048
+          .EXPORT     _njSearchPvrChunkM
+          .EXPORT     _njSetInfo
+          .EXPORT     _njCheckFileInfoPVMM
           .EXPORT     _njLoadTexturePvmMemory
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c078cb8:
+_njMemOpen:
           MOV.L       LP_8c078da0,R5
           MOV         R4,R3
           MOV.L       LP_8c078da4,R2
           MOV.L       R4,@R5
           RTS
           MOV.L       R4,@R2
-_FUN_8c078cc4:
+_njMemRead:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -72,7 +73,7 @@ _FUN_8c078cc4:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c078ce6:
+_njMemFseek:
           MOV         R5,R0
           MOV.L       LP_8c078da4,R6
           CMP/EQ      #1,R0
@@ -94,14 +95,14 @@ LAB_8c078cfe:
 LAB_8c078d06:
           RTS
           NOP
-_FUN_8c078d0a:
+_get_w:
           MOV.B       @R5+,R2
           MOV.B       R2,@R4
           ADD         #1,R4
           MOV.B       @R5,R3
           RTS
           MOV.B       R3,@R4
-_FUN_8c078d16:
+_get_l:
           MOV.B       @R5+,R3
           MOV.B       R3,@R4
           ADD         #1,R4
@@ -114,7 +115,7 @@ _FUN_8c078d16:
           MOV.B       @R5,R2
           RTS
           MOV.B       R2,@R4
-_FUN_8c078d2e:
+_njCalcPvmStatusSize:
           MOV         #1,R3
           EXTU.W      R4,R6
           TST         R6,R3
@@ -189,7 +190,7 @@ LP_8c078dac:
 LAB_8c078db0:
           MOV         R12,R5
           MOV         R9,R14
-          BSR         _FUN_8c078d0a
+          BSR         _get_w
           MOV         R15,R4
           MOV.W       @R15,R1
           MOV.L       @(4,R14),R2
@@ -233,7 +234,7 @@ LAB_8c078df6:
           TST         R10,R13
           BT          LAB_8c078e1e
           MOV         R14,R4
-          BSR         _FUN_8c078d16
+          BSR         _get_l
           ADD         #8,R4
           MOV.L       @(4,R14),R2
           MOV.L       LP_8c078ea0,R3
@@ -244,7 +245,7 @@ LAB_8c078e14:
           TST         R10,R13
           BT          LAB_8c078e1e
           MOV         R14,R4
-          BSR         _FUN_8c078d16
+          BSR         _get_l
           ADD         #8,R4
 LAB_8c078e1e:
           MOV.L       @(8,R15),R3
@@ -440,7 +441,7 @@ LAB_8c078f6c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c078f7c:
+_njSearchEntryCount:
           MOV         #0,R6
 LAB_8c078f7e:
           MOV         R6,R2
@@ -667,7 +668,7 @@ LAB_8c0790f0:
           MOV.W       @(R0,R15),R2
           MOV         #116,R0
           MOV.L       R2,@(4,R3)
-          BSR         _FUN_8c078d2e
+          BSR         _njCalcPvmStatusSize
           MOV.W       @(R0,R15),R4
           MOV         R15,R1
           ADD         #64,R1
@@ -721,7 +722,7 @@ LAB_8c07916a:
           MOV         #72,R0
           MOV.L       @(R0,R15),R5
           MOV.W       LP_8c0791c4,R0
-          BSR         _FUN_8c078f7c
+          BSR         _njSearchEntryCount
           MOV.L       @(R0,R15),R4
           MOV         R15,R1
           ADD         #68,R1
@@ -2478,9 +2479,9 @@ LAB_8c079e72:
 LP_8c079e86:
           .DATA.W     H'0400
 LP_8c079e88:
-          .DATA.L     _FUN_8c078cc4
+          .DATA.L     _njMemRead
 LP_8c079e8c:
-          .DATA.L     _FUN_8c078d0a
+          .DATA.L     _get_w
 LP_8c079e90:
           .DATA.L     H'FFFF0000
 LP_8c079e94:
@@ -2488,10 +2489,10 @@ LP_8c079e94:
 LP_8c079e98:
           .DATA.L     _njMemCopy
 LP_8c079e9c:
-          .DATA.L     _FUN_8c078d16
+          .DATA.L     _get_l
 LP_8c079ea0:
           .DATA.L     H'01000000
-_FUN_8c079ea4:
+_njSearchPvrChunkM:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -2617,7 +2618,7 @@ LP_8c079f80:
           .DATA.W     H'1010
           .DATA.W     H'0000
 LP_8c079f84:
-          .DATA.L     _FUN_8c078cc4
+          .DATA.L     _njMemRead
 LP_8c079f88:
           .DATA.L     H'4E4C444D
 LP_8c079f8c:
@@ -2635,7 +2636,7 @@ LP_8c079fa0:
 LP_8c079fa4:
           .DATA.L     _njSetPaletteBank
 LP_8c079fa8:
-          .DATA.L     _FUN_8c078ce6
+          .DATA.L     _njMemFseek
 LP_8c079fac:
           .DATA.L     _njSetPaletteMode
 LP_8c079fb0:
@@ -2664,7 +2665,7 @@ LAB_8c079fd0:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c079fdc:
+_njSetInfo:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -2722,7 +2723,7 @@ LAB_8c07a028:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c07a048:
+_njCheckFileInfoPVMM:
           STS.L       PR,@-R15
           ADD         #-16,R15
           MOV.L       LP_8c07a0b4,R3
@@ -2786,9 +2787,9 @@ LP_8c07a0b0:
 LP_8c07a0b2:
           .DATA.W     H'0800
 LP_8c07a0b4:
-          .DATA.L     _FUN_8c078cc4
+          .DATA.L     _njMemRead
 LP_8c07a0b8:
-          .DATA.L     _FUN_8c078ce6
+          .DATA.L     _njMemFseek
 LP_8c07a0bc:
           .DATA.L     H'54525650
 LP_8c07a0c0:
@@ -2864,7 +2865,7 @@ LAB_8c07a144:
           BRA         LAB_8c07a656
           MOV.L       R1,@R2
 LAB_8c07a14c:
-          BSR         _FUN_8c079ea4
+          BSR         _njSearchPvrChunkM
           NOP
           MOV.L       @R15,R3
           MOV.L       @(4,R15),R2
@@ -2897,7 +2898,7 @@ LAB_8c07a162:
           TST         R5,R3
           BF/S        LAB_8c07a1ea
           ADD         #8,R12
-          BSR         _FUN_8c07a048
+          BSR         _njCheckFileInfoPVMM
           NOP
           CMP/EQ      #1,R0
           BF/S        LAB_8c07a1ce
@@ -3014,7 +3015,7 @@ LAB_8c07a258:
           MOV         R15,R4
           MOV.L       @R2,R3
           ADD         R3,R14
-          BSR         _FUN_8c079fdc
+          BSR         _njSetInfo
           ADD         #28,R4
           MOV.L       @(16,R14),R0
           TST         #2,R0
@@ -3093,19 +3094,19 @@ LAB_8c07a2d4:
 LP_8c07a2f0:
           .DATA.L     _njInitTextureErrStat
 LP_8c07a2f4:
-          .DATA.L     _FUN_8c078cb8
+          .DATA.L     _njMemOpen
 LP_8c07a2f8:
-          .DATA.L     _FUN_8c078cc4
+          .DATA.L     _njMemRead
 LP_8c07a2fc:
           .DATA.L     H'484D5650
 LP_8c07a300:
-          .DATA.L     _FUN_8c078d2e
+          .DATA.L     _njCalcPvmStatusSize
 LP_8c07a304:
-          .DATA.L     _FUN_8c078ce6
+          .DATA.L     _njMemFseek
 LP_8c07a308:
           .DATA.L     _var_8c342708
 LP_8c07a30c:
-          .DATA.L     _FUN_8c078f7c
+          .DATA.L     _njSearchEntryCount
 LP_8c07a310:
           .DATA.L     H'01000000
 LP_8c07a314:
@@ -3254,7 +3255,7 @@ LAB_8c07a40e:
           ADD         #4,R15
 LAB_8c07a422:
           MOV         R15,R4
-          BSR         _FUN_8c079fdc
+          BSR         _njSetInfo
           ADD         #28,R4
           MOV.L       LP_8c07a548,R2
           MOV.L       @R2,R3
@@ -3438,7 +3439,7 @@ LAB_8c07a560:
           MOV.W       R3,@(R0,R14)
 LAB_8c07a56a:
           MOV         R15,R4
-          BSR         _FUN_8c079fdc
+          BSR         _njSetInfo
           ADD         #28,R4
           MOV.L       LP_8c07a6a8,R14
           JSR         @R14
