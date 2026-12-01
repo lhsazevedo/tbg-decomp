@@ -1192,13 +1192,45 @@ Each one says what was done and how to undo it.
   that NAOMI inherits (as `FileSelectIsSaveValid` did).
 - **Dead-code `if (0)` guesses** in `render`, `traffic` and `bus_camera`, each
   inside its flag.
-- **Inferred names to confirm:**
-  - `var_relineMode` and "reverse beep";
-  - the parameters of `CabinetVibStart_8c0242f4`/`CabinetGetSwitches_8c024c7e`;
-  - `var_8c173cac` (checksum-fail flag) and `const_dataEmpty_8c04ef04`;
-  - `njSetPvmTextureList`/`njLoadTexturePvmMemory` in lib unit 078cb8;
-  - `pdGetPeripheral` for lib unit 073374's `FUN_8c073870` (`input` calls it as
-    DC calls the SDK's).
+- **Inferred names to confirm** (evidence gathered 2026-11-30; nothing renamed):
+  - `var_relineMode`: "reline" confirmed, from the ROM's own asset names
+    `s_`/`w_reline_bus.dat` (`route`). Only 0 (`title`, `game`'s
+    `runStartViewTask`) and 1 (`runPhaseTask`'s off-course phase 7) are ever stored,
+    so it is a flag; `Mode` is ours (`var_relining` would fit as well).
+    "Reverse beep" confirmed: NAOMI's `BUS.MLT` gains a MIDI bank 2 (one
+    program, one 0x60-byte sequence) whose sample is a steady full-scale tone
+    (181 cycles per 2000 samples, ~2 kHz at 22 kHz); `bus_input` plays it
+    looped on shifting into gear 5 (reverse, docs/gameplay.md) and stops it
+    on shifting out.
+  - `CabinetGetSwitches_8c024c7e(edge, mask)`: confirmed; `edge` 0 reads
+    `held_0x00`, 1 `pressed_0x04`, and a `mask` above 0xff is player 2's
+    byte. `CabinetVibStart_8c0242f4(pattern)`: confirmed, it indexes
+    `init_vibPatterns[motorType]` and a higher one overrides a running one.
+    Its asm only accepts 3 to 6 (6 = idle), so the callers' 0, 1 and 2
+    (`drive_cue`, `bus_input`, `grading`'s hard brake) do nothing in NAOMI;
+    only the knock-back and wall-hit 3 to 5 play.
+  - `var_8c173cac`: checksum-fail flag confirmed; only `stopMapLoading`
+    sets it (1, when the sum of the 32 bytes read from the cartridge with
+    `nlaPFSBDecodeRead` key 0x4891 differs from the stored word) and
+    `GameInit` clears it; a name: `var_checksumFailed_8c173cac`.
+    `const_dataEmpty_8c04ef04`: confirmed, it is the string "DATA EMPTY"
+    (DC's `asset_queues` literal).
+  - `njSetPvmTextureList`/`njLoadTexturePvmMemory` (`078cb8`): confirmed.
+    `078cb8` is R10.1 `ninja.lib`'s `njLoadTexturePvmFile_` in another
+    revision: its 17 exports in the same order, 11 byte-identical with
+    relocations masked (`njSetPvmTextureList` at 8C078F9C exactly; its
+    twin `Njutil`'s `nuSetPvmTextureList` is ruled out by the neighbours),
+    `njLoadTexturePvmMemory` at 8C07A0C8 the same length (0x608) and the
+    same bytes but one in-module `bsr` displacement (shifted by 2: the
+    revision's `njSetTexListToPvm` is shorter). The other byte-identical
+    ones (`njMemOpen`, `njMemRead`, `njMemFseek`, `get_w`, `get_l`,
+    `njCalcPvmStatusSize`, `njSearchEntryCount`, `njSearchPvrChunkM`,
+    `njSetInfo`, `njCheckFileInfoPVMM`) are still `FUN_`.
+  - `pdGetPeripheral` (`073374`, 8C073870): confirmed. `073374` starts
+    with R10.1 `shinobi.lib`'s whole `pdmain_` object (0x6C4 bytes, masked
+    relocations, one hit); dcmatch's scan of the ROM labels it the same.
+    Its other 20 exports (`pdInitPeripheralEx` = `FUN_8c07344c`, ...) can
+    take their names the same way.
 - **StopSetup: revisit the dead `if (0)` placeholder** (Taken 48). NAOMI keeps
   `totalSegments` in R11 and `&var_currentCourseConfig` in R10; without the
   placeholder ours is the other way (priority 7 each, profit 2 vs 1).
