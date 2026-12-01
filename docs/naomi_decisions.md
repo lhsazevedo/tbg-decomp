@@ -1203,6 +1203,15 @@ Each one says what was done and how to undo it.
     (`chute = ... == 0 ? 0 : pl;`, the ROM's `bra` with `mov #0` in its
     slot). The rest are under Open with what was measured. Undo: revert the
     commit.
+97. **`cabinet`'s misses, a third pass** (50 of 57 match; still built
+    from asm). `CabinetGetAxis` matches: a `max` local again, and the
+    clamp tests the assignment, `if ((range = max - min) <= 0)` (one
+    reference of `range` fewer: the oracle's `range` priori -1 gave the
+    ROM's `mov r6,r5`; 9 -> 0). Closer: `readReplies` 55 -> 53, the reply
+    read as nlajamma.c reads one, `(int)&nlaJAMMAInput[node][0] +
+    nlaJAMMAAcknowledgeIndex[node][cmd]` (the input row's offset is now
+    computed first and takes the ROM's frame slot). The rest are under
+    Open with what was measured. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1409,9 +1418,10 @@ Each one says what was done and how to undo it.
   - Request: a `bank` local 28; `(Uint16) nlaPFSBBank` 12; four more `|`
     orders 12. Its picks fit `0xc000` being picked before `&nlaPFSBBank`
     (r1, then r0); the ROM picks the bank first.
-- **`cabinet`: 8 functions do not match** (49 do), so the unit is still
+- **`cabinet`: 7 functions do not match** (50 do), so the unit is still
   built from `naomi/asm/023be8_cabinet.src`; its D and B match, its C does
-  not (below). Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`).
+  not (below). Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
+  `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle).
   The earlier note that `ClearMacFiles` matches compiled alone was wrong (it
   misses alone too; its fix was source). A function added at the top of the
   file moves no later pick. The rest, with what was measured:
@@ -1419,12 +1429,20 @@ Each one says what was done and how to undo it.
     r13/r14. No effect: the condition inverted (`== 0` arm first), a
     `SystemSettings *` local; worse: no `volumes` local (17), `if`/`else if`
     for the switch (32), case 1 as a `break` guard (13), a settings pointer.
+    Third pass: the registers are the ROM's; what differs is the order of
+    the two entry pool loads (`&SndSetAdxVol` first in NAOMI) and the
+    zero arm's scratch pick (r3, ours r2). No oracle priori/order change
+    moves it (T1 at best). No effect or worse: `volumes` assigned after
+    its declaration (6), `case 2: case 0:` (10), case 1 first (39).
+    Permuter 5 min: nothing (48 compiles).
   - `CabinetSendOutputs` 136: NAOMI adds each index to the row separately
     (`len + 2`, then the row); ours folds row + `len` once. Sega's own
     `nlajamma.c` writes the same shape (`j = Bytes[node]; Cmd[node][j + 0]`)
     and its compile folds. No effect: `Uint32`/`Uint8`/`Sint16` `len`, `j +
     0`, `2 + len`, `char` rows, `*(row + (len + k))`, an `int *` to the count
     (with `len` or read each time: 145), the count read at each index (139).
+    The ROM keeps `&nlaJAMMAAddCommandBytes[node]` in a frame slot for the
+    final `+= 5`. Not retried this pass.
   - `CabinetRankInsert` 151 (was 182): keys are now an `int[10]` (frame 72
     as NAOMI's) and the rank loop runs `j = 1..9` over `[j - 1]`/`[j]`. Left:
     NAOMI keeps `time` in r9 and `&init_compares` in a slot (ours the other
@@ -1432,23 +1450,41 @@ Each one says what was done and how to undo it.
     IVs (`j + 1` not folded into `j`'s). `j = 9; j > i` over `[j - 1]` gives
     the two IVs but the count 9 (170); a `k = j + 1` local 154; `src`/`dst`
     pointers 191; the rankings indexed through `table` 206-239. Permuter 5
-    min: only temporaries.
+    min: only temporaries. Third pass: the rank loop in NAOMI is `j =
+    0..8` over `[j]`/`[j + 1]`, `rank = j + 2`, with `[j + 1]` computed
+    from `j + 1` (not folded into `[j]`'s address) and the rank read and
+    `else` store through strength-reduced pointers. Ours folds `[j + 1]`
+    as `[j] + 16` in both loops: `j = 8; j >= i` shift loop 170, `j =
+    0..8` rank loop 170, both 174, a `k = j + 1` local 153, `a`/`b`
+    entry pointers 170. Oracle: `time` priori +1/+2 or first in the
+    order puts it in a register but breaks the rest (d3 90-92).
   - `defaultSettings` 37: NAOMI keeps 0 in r13 and the size 0xa0 in r12;
     ours keeps 0xff in r13 and derives 0xa0 from it. No effect or worse:
     chained mins/maxes, `FALSE`, the pointers set before the `memset` or
     next to their stores, one `range` pointer, direct member access,
     `settings->` for the warning store. `midi = adx = 9` chained gives the
     fresh 0xa0 load (35, not kept). Permuter 5 min: nothing better.
+    Third pass (oracle): NAOMI's one 0 web (r13) covers the warning store
+    and all three `min` stores; ours splits it (r3 for the first two, a
+    copy for the rest). `160` priori +1 swaps 0/255 into the ROM's r13/r7
+    (d3 25 -> 20); with 160 forced to r12, d3 16: the split 0 stays.
   - `CabinetUpdateCredits` 12, `CabinetReadSwitches` 12: the
     `var_systemSwitches_8c173d5e[0]` test loads its address into r3 in
     NAOMI, r0 in ours (and the next picks follow). No effect: nested `if`s,
     the early return wrapped, `!= 0`, `*var`, `< 10`, `9U`; worse: the
-    test split into two `if`s (37), a signed range check (15).
-  - `CabinetGetAxis` 9 (was 21): no `max` local; left: NAOMI subtracts into
-    a third register (`mov r6,r5; sub r4,r5`). No effect or worse: the
-    declarations swapped, `range = max; range -= min;`, the clamp as a
-    ternary (17) or an `if`/`else` (11), the assignment in the test (39).
-  - `readReplies` 55 (was 83): `bytes`, `players`, `analogs` in that order
+    test split into two `if`s (37), a signed range check (15). Third pass:
+    a scratch pick, which the oracle cannot force under R10.1. No effect:
+    the array defined in another unit (extern only), the test through a
+    byte struct; worse: a bitfield struct (20).
+  - `readReplies` 53 (was 83, then 55): the reply as nlajamma.c reads one
+    (Taken 97). Left (oracle): the reply and the switch-row pointer swap
+    r6/r7 (they tie; forced, d3 33 -> 20), and NAOMI computes the
+    acknowledge row's offset last, in `node`'s register. No effect or
+    worse: the sum's operands swapped (55), `(int)nlaJAMMAInput[node]`
+    without `&[0]` (55), an `offset` local as nlajamma.c has (91),
+    `reply` assigned after the declarations (53). Permuter 5 min: one d3
+    step (33 -> 32), not identified (the run was cut at its timeout).
+    Before: `bytes`, `players`, `analogs` in that order
     (permuter; 24 orders measured with `reply`). Left: NAOMI computes the
     input row's offset first and spills it to the first slot; ours the
     acknowledge row's. No effect: the reply as `Input[node] + Ack[..]` in
@@ -1765,3 +1801,4 @@ Each one says what was done and how to undo it.
 - naomi/asm: library-side SDK-name sweep, batch 4 (data-only units): 40 labels in eleven CSG/DSG units named from SDK members' data (`pdmain_`, `syMalloc_`, `gdfs_`, `pdvib_`, `kdapi_`, `syMmu_`, `njSystem_`, `adx_stms`, `sj_mem`/`sj_rbf`/`sj_uni`, `njGlobal_`, NAOMI kamui's `internal_`/`kmsurfac_`/`fballoc_`/`tactrl_`), eleven units `@library`; two items left under Open (Taken 94).
 - naomi/asm: library-side SDK-name sweep, batch 5 (bss-only units): 61 labels in seven BSG/BSG32 units named from the SDK members that own them (`pdmain_`, `syMalloc_`, `adx_stms`, `sj_mem`/`sj_rbf`/`sj_uni`, `pdvib_`, `kdapi_`, `njGlobal_`, NAOMI kamui's `internal_`/`kmsurfac_`/`kmvtxbuf_`), seven units `@library`; label merges left under Open (Taken 95).
 - naomi/src: `0475c4` third misses pass: `FUN_8c048b1c` and `nlaVersionInfo` match (`i * 16` for the block byte, a counted copy loop), `nlaCheckCreditEnough` 18 -> 16; thirteen misses left, the unit still built from asm (Taken 96).
+- naomi/src: `cabinet` third misses pass: `CabinetGetAxis` matches (a `max` local, `if ((range = max - min) <= 0)`), `readReplies` 55 -> 53 (the reply read as nlajamma.c reads one); seven misses left, the unit still built from asm (Taken 97).

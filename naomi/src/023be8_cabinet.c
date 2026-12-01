@@ -1105,20 +1105,21 @@ int CabinetGetSteering_8c024c14(void) {
 int CabinetGetAxis_8c024c26(int axis) {
     int raw = var_analogs_8c173f60[axis] >> 8;
     int min;
+    int max;
     int range;
 
     switch (axis) {
     case 1:
         min = var_settings_8c174164.accel_0x20.min_0x01;
-        range = var_settings_8c174164.accel_0x20.max_0x00 - min;
-        if (range <= 0) {
+        max = var_settings_8c174164.accel_0x20.max_0x00;
+        if ((range = max - min) <= 0) {
             range = 1;
         }
         return (raw - min) * (0xff / range);
     case 2:
         min = var_settings_8c174164.brake_0x24.min_0x01;
-        range = var_settings_8c174164.brake_0x24.max_0x00 - min;
-        if (range <= 0) {
+        max = var_settings_8c174164.brake_0x24.max_0x00;
+        if ((range = max - min) <= 0) {
             range = 1;
         }
         return (raw - min) * (0xff / range);
@@ -1150,7 +1151,8 @@ STATIC void readReplies_8c024ce6(void) {
     int bytes = switches[2];
     int players = switches[0];
     int analogs = board->analogs_0x98;
-    Sint8 *reply = (Sint8 *)&nlaJAMMAInput[node][nlaJAMMAAcknowledgeIndex[node][0x20]];
+    /* As nlajamma.c reads a reply: the row's address plus the offset. */
+    Sint8 *reply = (Sint8 *)((int)&nlaJAMMAInput[node][0] + nlaJAMMAAcknowledgeIndex[node][0x20]);
     int i;
     int j;
 
@@ -1164,7 +1166,7 @@ STATIC void readReplies_8c024ce6(void) {
         }
     }
     if (analogs >= 1) {
-        reply = (Sint8 *)&nlaJAMMAInput[node][nlaJAMMAAcknowledgeIndex[node][0x22]];
+        reply = (Sint8 *)((int)&nlaJAMMAInput[node][0] + nlaJAMMAAcknowledgeIndex[node][0x22]);
         if (*reply == 1) {
             reply++;
             for (i = 0; i < analogs; i++) {
