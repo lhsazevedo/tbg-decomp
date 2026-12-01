@@ -2,23 +2,23 @@
 ; @library
           .IMPORT     _kmiInitRenderer
           .IMPORT     _kmiDiscardRenderPipeline
-          .IMPORT     _FUN_8c0f03e0
-          .IMPORT     _FUN_8c0f2aa0
-          .IMPORT     _FUN_8c0f2ac2
-          .IMPORT     _FUN_8c0f2de0
-          .IMPORT     _FUN_8c0f2e34
-          .IMPORT     _FUN_8c0f2e60
-          .IMPORT     _FUN_8c0f2f40
-          .IMPORT     _FUN_8c0f6340
-          .IMPORT     _FUN_8c0f6376
-          .IMPORT     _FUN_8c0f6ec0
-          .IMPORT     _FUN_8c0f6f06
-          .IMPORT     _FUN_8c0f73a0
-          .IMPORT     _FUN_8c0f7b60
-          .IMPORT     _FUN_8c0f7da4
-          .IMPORT     _FUN_8c0f8080
-          .IMPORT     _FUN_8c0f81c0
-          .IMPORT     _FUN_8c0f81c4
+          .IMPORT     _kmiFBinit
+          .IMPORT     _kmiResetBoard
+          .IMPORT     _kmiInitializeDevice
+          .IMPORT     _kmiInitializeFog
+          .IMPORT     _kmiUnloadDevice
+          .IMPORT     _kmiGetProfileInt
+          .IMPORT     _kmiInitInterrupt
+          .IMPORT     _kmiModuleInitialize
+          .IMPORT     _kmiReadRegister
+          .IMPORT     _kmiInitializeTA
+          .IMPORT     _kmiSetTAEnvironment
+          .IMPORT     _kmiFBControl
+          .IMPORT     _kmiInitPAL
+          .IMPORT     _kmiInitNTSC
+          .IMPORT     _kmiInitVGA
+          .IMPORT     _kmiEnableVSyncInterrupt
+          .IMPORT     _kmiEnableHSyncInterrupt
           .IMPORT     _const_8c10d1d4
           .IMPORT     _const_8c10d1dc
           .IMPORT     _const_8c10d1e8
@@ -381,7 +381,7 @@ LP_8c0b73ac:
 LP_8c0b73b0:
           .DATA.L     _const_8c10d1d4
 LP_8c0b73b4:
-          .DATA.L     _FUN_8c0f2e60
+          .DATA.L     _kmiGetProfileInt
 LP_8c0b73b8:
           .DATA.L     _const_8c10d1dc
 LP_8c0b73bc:
@@ -709,19 +709,19 @@ LP_8c0b7630:
 LP_8c0b7634:
           .DATA.L     _init_8c1192c8
 LP_8c0b7638:
-          .DATA.L     _FUN_8c0f2e34
+          .DATA.L     _kmiUnloadDevice
 LP_8c0b763c:
-          .DATA.L     _FUN_8c0f6340
+          .DATA.L     _kmiModuleInitialize
 LP_8c0b7640:
-          .DATA.L     _FUN_8c0f2ac2
+          .DATA.L     _kmiInitializeDevice
 LP_8c0b7644:
-          .DATA.L     _FUN_8c0f6ec0
+          .DATA.L     _kmiInitializeTA
 LP_8c0b7648:
-          .DATA.L     _FUN_8c0f03e0
+          .DATA.L     _kmiFBinit
 LP_8c0b764c:
-          .DATA.L     _FUN_8c0f2f40
+          .DATA.L     _kmiInitInterrupt
 LP_8c0b7650:
-          .DATA.L     _FUN_8c0f2de0
+          .DATA.L     _kmiInitializeFog
 LP_8c0b7654:
           .DATA.L     H'00100000
 LP_8c0b7658:
@@ -733,7 +733,7 @@ LP_8c0b7660:
 LP_8c0b7664:
           .DATA.L     _var_8c3438ec
 LP_8c0b7668:
-          .DATA.L     _FUN_8c0f6f06
+          .DATA.L     _kmiSetTAEnvironment
 LP_8c0b766c:
           .DATA.L     _kmiWriteRegister
 LP_8c0b7670:
@@ -1084,9 +1084,9 @@ LP_8c0b7920:
 LP_8c0b7924:
           .DATA.L     _init_8c1192c8
 LP_8c0b7928:
-          .DATA.L     _FUN_8c0f81c0
+          .DATA.L     _kmiEnableVSyncInterrupt
 LP_8c0b792c:
-          .DATA.L     _FUN_8c0f81c4
+          .DATA.L     _kmiEnableHSyncInterrupt
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -1252,7 +1252,7 @@ LP_8c0b7a70:
 LP_8c0b7a74:
           .DATA.L     _var_8c343488
 LP_8c0b7a78:
-          .DATA.L     _FUN_8c0f6376
+          .DATA.L     _kmiReadRegister
 LP_8c0b7a7c:
           .DATA.L     _var_8c3434d8
 LP_8c0b7a80:
@@ -1733,7 +1733,7 @@ LP_8c0b7e40:
 LP_8c0b7e44:
           .DATA.L     _const_8c10d2b8
 LP_8c0b7e48:
-          .DATA.L     _FUN_8c0f2e60
+          .DATA.L     _kmiGetProfileInt
 LP_8c0b7e4c:
           .DATA.L     _var_8c3434a0
 LP_8c0b7e50:
@@ -1871,9 +1871,9 @@ LP_8c0b7f48:
 LP_8c0b7f4c:
           .DATA.L     _var_8c3434a0
 LP_8c0b7f50:
-          .DATA.L     _FUN_8c0f8080
+          .DATA.L     _kmiInitVGA
 LP_8c0b7f54:
-          .DATA.L     _FUN_8c0f7da4
+          .DATA.L     _kmiInitNTSC
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LAB_8c0b7f60:
@@ -1951,9 +1951,9 @@ LP_8c0b7fe0:
           .DATA.W     H'00E8
           .DATA.W     H'0000
 LP_8c0b7fe4:
-          .DATA.L     _FUN_8c0f7b60
+          .DATA.L     _kmiInitPAL
 LP_8c0b7fe8:
-          .DATA.L     _FUN_8c0f73a0
+          .DATA.L     _kmiFBControl
 LP_8c0b7fec:
           .DATA.L     _kmiWriteRegister
 LP_8c0b7ff0:
@@ -2175,7 +2175,7 @@ LP_8c0b81a4:
 LP_8c0b81a8:
           .DATA.L     _var_8c3434a8
 LP_8c0b81ac:
-          .DATA.L     _FUN_8c0f73a0
+          .DATA.L     _kmiFBControl
 LP_8c0b81b0:
           .DATA.L     _kmiWriteRegister
 LP_8c0b81b4:
@@ -2183,13 +2183,13 @@ LP_8c0b81b4:
 LP_8c0b81b8:
           .DATA.L     _var_8c343788
 LP_8c0b81bc:
-          .DATA.L     _FUN_8c0f2aa0
+          .DATA.L     _kmiResetBoard
 LP_8c0b81c0:
           .DATA.L     _var_8c3434ec
 LP_8c0b81c4:
           .DATA.L     _var_8c3434f0
 LP_8c0b81c8:
-          .DATA.L     _FUN_8c0f6f06
+          .DATA.L     _kmiSetTAEnvironment
 LP_8c0b81cc:
           .DATA.L     _var_8c34372c
           .DATA.L     H'00090009
@@ -2257,7 +2257,7 @@ LP_8c0b824c:
 LP_8c0b8250:
           .DATA.L     _kmiDiscardRenderPipeline
 LP_8c0b8254:
-          .DATA.L     _FUN_8c0f2aa0
+          .DATA.L     _kmiResetBoard
 LP_8c0b8258:
           .DATA.L     _var_8c3437f8
 LP_8c0b825c:
@@ -3300,7 +3300,7 @@ LP_8c0b8ac2:
 LP_8c0b8ad0:
           .DATA.L     _var_8c343668
 LP_8c0b8ad4:
-          .DATA.L     _FUN_8c0f6376
+          .DATA.L     _kmiReadRegister
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 _kmQueryFinishLastTextureDMA:

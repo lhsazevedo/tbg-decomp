@@ -3,34 +3,34 @@
           .IMPORT     _FUN_8c0c45e4
           .IMPORT     _FUN_8c0c4700
           .IMPORT     _FUN_8c0c4a12
-          .IMPORT     _FUN_8c0c4be2
-          .IMPORT     _FUN_8c0c4c24
-          .IMPORT     _FUN_8c0c4c3a
-          .IMPORT     _FUN_8c0c4cdc
-          .IMPORT     _FUN_8c0c4dd8
-          .IMPORT     _FUN_8c0c4dea
-          .IMPORT     _FUN_8c0c4e2c
-          .IMPORT     _FUN_8c0c4e46
-          .IMPORT     _FUN_8c0c4e56
-          .IMPORT     _FUN_8c0c4e66
-          .IMPORT     _FUN_8c0c4e72
-          .IMPORT     _FUN_8c0c4e90
-          .IMPORT     _FUN_8c0c4e9a
-          .IMPORT     _FUN_8c0c4ea4
-          .IMPORT     _FUN_8c0c4eae
-          .IMPORT     _FUN_8c0c4eb8
-          .IMPORT     _FUN_8c0c4eda
-          .IMPORT     _FUN_8c0c4ee4
-          .IMPORT     _FUN_8c0c4eee
-          .IMPORT     _FUN_8c0c4ef8
-          .IMPORT     _FUN_8c0c4f02
-          .IMPORT     _FUN_8c0c4f12
-          .IMPORT     _FUN_8c0c4f26
-          .IMPORT     _FUN_8c0c4f30
-          .IMPORT     _FUN_8c0c4f3a
-          .IMPORT     _FUN_8c0c4f44
-          .IMPORT     _FUN_8c0c4f74
-          .IMPORT     _FUN_8c0c4f7e
+          .IMPORT     _mpdrv_frame_recv_pre
+          .IMPORT     _mpdrv_frame_recv_post
+          .IMPORT     _mpdrv_frame_recv_main
+          .IMPORT     _mpdrv_exit
+          .IMPORT     _mpdrv_get_deviceinfo
+          .IMPORT     _mpdrv_get_portstatus
+          .IMPORT     _mpdrv_stat
+          .IMPORT     _mpdrv_ischanged
+          .IMPORT     _mpdrv_recognize
+          .IMPORT     _mpdrv_timeout
+          .IMPORT     _mpdrv_get_timeout
+          .IMPORT     _mpdrv_get_swapmode
+          .IMPORT     _mpdrv_nopcount
+          .IMPORT     _mpdrv_get_nopcount
+          .IMPORT     _mpdrv_speed
+          .IMPORT     _mpdrv_get_speed
+          .IMPORT     _mpdrv_debugmode
+          .IMPORT     _mpdrv_get_debugmode
+          .IMPORT     _mpdrv_dreqcount
+          .IMPORT     _mpdrv_get_dreqcount
+          .IMPORT     _mpdrv_optimize
+          .IMPORT     _mpdrv_get_optimize
+          .IMPORT     _mpdrv_rootplay
+          .IMPORT     _mpdrv_get_rootplay
+          .IMPORT     _mpdrv_gunmode
+          .IMPORT     _mpdrv_get_gunmode
+          .IMPORT     _mpdrv_autoflash
+          .IMPORT     _mpdrv_get_autoflash
           .IMPORT     __mp
           .IMPORT     __mp_SemaphoreAddress
           .IMPORT     _const_8c10d0e0
@@ -1221,9 +1221,9 @@ LP_8c0a7dac:
 LP_8c0a7db0:
           .DATA.L     _var_8c3421fc
 LP_8c0a7db4:
-          .DATA.L     _FUN_8c0c4be2
+          .DATA.L     _mpdrv_frame_recv_pre
 LP_8c0a7db8:
-          .DATA.L     _FUN_8c0c4c3a
+          .DATA.L     _mpdrv_frame_recv_main
 LP_8c0a7dbc:
           .DATA.L     _var_8c342480
 LP_8c0a7dc0:
@@ -1231,9 +1231,9 @@ LP_8c0a7dc0:
 LP_8c0a7dc4:
           .DATA.L     H'A05F80DC
 LP_8c0a7dc8:
-          .DATA.L     _FUN_8c0c4c24
+          .DATA.L     _mpdrv_frame_recv_post
 LP_8c0a7dcc:
-          .DATA.L     _FUN_8c0c4f44
+          .DATA.L     _mpdrv_get_gunmode
 LP_8c0a7dd0:
           .DATA.L     _var_8c342238
 LP_8c0a7dd4:
@@ -1425,17 +1425,17 @@ LP_8c0a7f28:
 LP_8c0a7f2c:
           .DATA.L     _var_8c341f2c
 LP_8c0a7f30:
-          .DATA.L     _FUN_8c0c4cdc
+          .DATA.L     _mpdrv_exit
 LP_8c0a7f34:
           .DATA.L     _var_8c341fbc
 LP_8c0a7f38:
           .DATA.L     _memset
 LP_8c0a7f3c:
-          .DATA.L     _FUN_8c0c4dd8
+          .DATA.L     _mpdrv_get_deviceinfo
 LP_8c0a7f40:
-          .DATA.L     _FUN_8c0c4dea
+          .DATA.L     _mpdrv_get_portstatus
 LP_8c0a7f44:
-          .DATA.L     _FUN_8c0c4e2c
+          .DATA.L     _mpdrv_stat
 _kdSetDeviceRequest:
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -1916,9 +1916,9 @@ LP_8c0a82b0:
           .DATA.L     _mpdrv_set_hreset
           .DATA.L     H'8C0C4EC2
 LP_8c0a82b8:
-          .DATA.L     _FUN_8c0c4e46
+          .DATA.L     _mpdrv_ischanged
 LP_8c0a82bc:
-          .DATA.L     _FUN_8c0c4e56
+          .DATA.L     _mpdrv_recognize
 LP_8c0a82c0:
           .DATA.L     H'80000000
 _kdDevGetSIPInfo:
@@ -2315,45 +2315,45 @@ LAB_8c0a857e:
           NOP
           .DATA.W     H'0000
 LP_8c0a8584:
-          .DATA.L     _FUN_8c0c4e9a
+          .DATA.L     _mpdrv_nopcount
 LP_8c0a8588:
-          .DATA.L     _FUN_8c0c4e66
+          .DATA.L     _mpdrv_timeout
 LP_8c0a858c:
-          .DATA.L     _FUN_8c0c4eee
+          .DATA.L     _mpdrv_dreqcount
 LP_8c0a8590:
-          .DATA.L     _FUN_8c0c4eae
+          .DATA.L     _mpdrv_speed
 LP_8c0a8594:
-          .DATA.L     _FUN_8c0c4eda
+          .DATA.L     _mpdrv_debugmode
 LP_8c0a8598:
           .DATA.L     _mpdrv_swapmode
 LP_8c0a859c:
-          .DATA.L     _FUN_8c0c4f02
+          .DATA.L     _mpdrv_optimize
 LP_8c0a85a0:
-          .DATA.L     _FUN_8c0c4f26
+          .DATA.L     _mpdrv_rootplay
 LP_8c0a85a4:
-          .DATA.L     _FUN_8c0c4f3a
+          .DATA.L     _mpdrv_gunmode
 LP_8c0a85a8:
-          .DATA.L     _FUN_8c0c4f74
+          .DATA.L     _mpdrv_autoflash
 LP_8c0a85ac:
-          .DATA.L     _FUN_8c0c4ea4
+          .DATA.L     _mpdrv_get_nopcount
 LP_8c0a85b0:
-          .DATA.L     _FUN_8c0c4e72
+          .DATA.L     _mpdrv_get_timeout
 LP_8c0a85b4:
-          .DATA.L     _FUN_8c0c4ef8
+          .DATA.L     _mpdrv_get_dreqcount
 LP_8c0a85b8:
-          .DATA.L     _FUN_8c0c4eb8
+          .DATA.L     _mpdrv_get_speed
 LP_8c0a85bc:
-          .DATA.L     _FUN_8c0c4ee4
+          .DATA.L     _mpdrv_get_debugmode
 LP_8c0a85c0:
-          .DATA.L     _FUN_8c0c4e90
+          .DATA.L     _mpdrv_get_swapmode
 LP_8c0a85c4:
-          .DATA.L     _FUN_8c0c4f12
+          .DATA.L     _mpdrv_get_optimize
 LP_8c0a85c8:
-          .DATA.L     _FUN_8c0c4f30
+          .DATA.L     _mpdrv_get_rootplay
 LP_8c0a85cc:
-          .DATA.L     _FUN_8c0c4f44
+          .DATA.L     _mpdrv_get_gunmode
 LP_8c0a85d0:
-          .DATA.L     _FUN_8c0c4f7e
+          .DATA.L     _mpdrv_get_autoflash
           .DATA.L     H'8C3421FC
 LP_8c0a85d8:
           .DATA.L     _var_8c342498

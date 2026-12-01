@@ -1,9 +1,10 @@
 ; 0f6004: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _kmiVerifyWriteRegister
           .IMPORT     _kmiAddSysConfigFlag
           .IMPORT     _kmiGetSysConfigFlag
-          .IMPORT     _FUN_8c0f05ec
-          .IMPORT     _FUN_8c0f3f6e
+          .IMPORT     _kmiFBalloc
+          .IMPORT     _kmiPurgeCache
           .IMPORT     __divls
           .IMPORT     __divlu
           .IMPORT     __modlu
@@ -17,7 +18,7 @@
           .IMPORT     _kmiDMAtoTARequest
           .IMPORT     _kmiInitializeDMA
           .IMPORT     _kmiWaitForFinishDMA
-          .IMPORT     _memcpy4
+          .IMPORT     _kmiMemCopy4
           .IMPORT     _var_8c343484
           .IMPORT     _var_8c343488
           .IMPORT     _var_8c3434a0
@@ -90,31 +91,31 @@
           .IMPORT     _var_8c343974
           .IMPORT     _var_8c343a18
           .EXPORT     _FUN_8c0f6004
-          .EXPORT     _FUN_8c0f6020
-          .EXPORT     _FUN_8c0f6200
-          .EXPORT     _FUN_8c0f6340
-          .EXPORT     _FUN_8c0f634e
-          .EXPORT     _FUN_8c0f6376
-          .EXPORT     _FUN_8c0f637c
-          .EXPORT     _FUN_8c0f6392
-          .EXPORT     _FUN_8c0f64c2
-          .EXPORT     _FUN_8c0f6540
+          .EXPORT     _kmCreateFrameBufferSurface
+          .EXPORT     _kmiGetDisplayData
+          .EXPORT     _kmiModuleInitialize
+          .EXPORT     _kmiPurgeMemory
+          .EXPORT     _kmiReadRegister
+          .EXPORT     _kmiCopyToPVRMemory
+          .EXPORT     _kmiCopyFromPVRMemory
+          .EXPORT     _kmiCopyFromFrameBuffer
+          .EXPORT     _kmiRegisterPhIntHandler
           .EXPORT     _FUN_8c0f65c0
           .EXPORT     _FUN_8c0f65fc
-          .EXPORT     _FUN_8c0f6702
-          .EXPORT     _FUN_8c0f6768
-          .EXPORT     _FUN_8c0f67e0
-          .EXPORT     _FUN_8c0f6ec0
-          .EXPORT     _FUN_8c0f6f06
-          .EXPORT     _FUN_8c0f718c
+          .EXPORT     _kmiCreateDummyTranslucentObject
+          .EXPORT     _kmiCreateDummyRegionforAvoidCacheBug
+          .EXPORT     _kmiCreateRegionArray
+          .EXPORT     _kmiInitializeTA
+          .EXPORT     _kmiSetTAEnvironment
+          .EXPORT     _kmiResetTA
           .EXPORT     _FUN_8c0f7200
-          .EXPORT     _FUN_8c0f73a0
+          .EXPORT     _kmiFBControl
           .EXPORT     _FUN_8c0f7880
-          .EXPORT     _FUN_8c0f7b60
-          .EXPORT     _FUN_8c0f7da4
-          .EXPORT     _FUN_8c0f8080
-          .EXPORT     _FUN_8c0f81c0
-          .EXPORT     _FUN_8c0f81c4
+          .EXPORT     _kmiInitPAL
+          .EXPORT     _kmiInitNTSC
+          .EXPORT     _kmiInitVGA
+          .EXPORT     _kmiEnableVSyncInterrupt
+          .EXPORT     _kmiEnableHSyncInterrupt
           .EXPORT     _kmiCopyToFrameBuffer
           .EXPORT     _kmiWriteRegister
           .SECTION    PSG, CODE, ALIGN=4
@@ -133,7 +134,7 @@ _FUN_8c0f6004:
           .DATA.W     H'0000
           .DATA.W     H'0000
           .DATA.W     H'0000
-_FUN_8c0f6020:
+_kmCreateFrameBufferSurface:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -206,7 +207,7 @@ _FUN_8c0f6020:
           BT          LAB_8c0f60b4
           MOV.W       LP_8c0f6124,R4
           MOV.L       @R15,R6
-          BSR         _FUN_8c0f6200
+          BSR         _kmiGetDisplayData
           MOV         R12,R5
 LAB_8c0f60b4:
           MOV.L       LP_8c0f6138,R2
@@ -278,7 +279,7 @@ LP_8c0f6138:
 LP_8c0f613c:
           .DATA.L     H'80000000
 LP_8c0f6140:
-          .DATA.L     _FUN_8c0f05ec
+          .DATA.L     _kmiFBalloc
 LP_8c0f6144:
           .DATA.L     _var_8c3434a8
           .DATA.L     H'00090009
@@ -361,14 +362,14 @@ LP_8c0f61e4:
 LP_8c0f61e6:
           .DATA.W     H'0A1C
 LP_8c0f61e8:
-          .DATA.L     _FUN_8c0f637c
+          .DATA.L     _kmiCopyToPVRMemory
 LP_8c0f61ec:
           .DATA.L     _kmiAddSysConfigFlag
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0f6200:
+_kmiGetDisplayData:
           MOV.L       R14,@-R15
           ADD         #-24,R15
           MOV.L       LP_8c0f62a8,R3
@@ -534,7 +535,7 @@ LP_8c0f6330:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-_FUN_8c0f6340:
+_kmiModuleInitialize:
           RTS
           NOP
 _kmiWriteRegister:
@@ -543,7 +544,7 @@ _kmiWriteRegister:
           MOV.L       R5,@R4
           RTS
           MOV         #1,R0
-_FUN_8c0f634e:
+_kmiPurgeMemory:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       R13,@-R15
@@ -566,11 +567,11 @@ LAB_8c0f636c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f6376:
+_kmiReadRegister:
           MOV.L       LP_8c0f63c0,R0
           RTS
           MOV.L       @(R0,R4),R0
-_FUN_8c0f637c:
+_kmiCopyToPVRMemory:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c0f63cc,R2
@@ -582,7 +583,7 @@ _FUN_8c0f637c:
           LDS.L       @R15+,PR
           RTS
           MOV         #1,R0
-_FUN_8c0f6392:
+_kmiCopyFromPVRMemory:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c0f63cc,R2
@@ -603,11 +604,11 @@ _FUN_8c0f6392:
 LP_8c0f63c0:
           .DATA.L     H'A05F8000
 LP_8c0f63c4:
-          .DATA.L     _FUN_8c0f3f6e
+          .DATA.L     _kmiPurgeCache
 LP_8c0f63c8:
           .DATA.L     H'A5000000
 LP_8c0f63cc:
-          .DATA.L     _memcpy4
+          .DATA.L     _kmiMemCopy4
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -640,7 +641,7 @@ _kmiCopyToFrameBuffer:
           TST         R4,R4
           BF          LAB_8c0f64a0
           MOV         R11,R5
-          BSR         _FUN_8c0f634e
+          BSR         _kmiPurgeMemory
           MOV         R14,R4
           MOV         #-32,R13
           AND         R11,R13
@@ -707,7 +708,7 @@ LP_8c0f648c:
 LP_8c0f6490:
           .DATA.L     H'A4000000
 LP_8c0f6494:
-          .DATA.L     _memcpy4
+          .DATA.L     _kmiMemCopy4
 LP_8c0f6498:
           .DATA.L     _var_8c3438b8
 LP_8c0f649c:
@@ -731,7 +732,7 @@ LAB_8c0f64ac:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f64c2:
+_kmiCopyFromFrameBuffer:
           STS.L       PR,@-R15
           ADD         #-12,R15
           MOV.L       LP_8c0f6520,R3
@@ -744,7 +745,7 @@ _FUN_8c0f64c2:
           JSR         @R2
           MOV.L       @R15,R4
           MOV.L       @(4,R15),R5
-          BSR         _FUN_8c0f634e
+          BSR         _kmiPurgeMemory
           MOV.L       @R15,R4
           ADD         #12,R15
           LDS.L       @R15+,PR
@@ -768,14 +769,14 @@ _FUN_8c0f64c2:
 LP_8c0f6520:
           .DATA.L     H'A4000000
 LP_8c0f6524:
-          .DATA.L     _memcpy4
+          .DATA.L     _kmiMemCopy4
           .DATA.L     H'A05F8000
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0f6540:
+_kmiRegisterPhIntHandler:
           STC         sr,R0
           MOV.W       LP_8c0f65a0,R3
           SHLR2       R0
@@ -1002,7 +1003,7 @@ LAB_8c0f66ea:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f6702:
+_kmiCreateDummyTranslucentObject:
           MOV         R4,R3
           SUB         R5,R3
           SHLR2       R3
@@ -1054,7 +1055,7 @@ _FUN_8c0f6702:
           MOV.L       R3,@(56,R6)
           RTS
           MOV         R4,R0
-_FUN_8c0f6768:
+_kmiCreateDummyRegionforAvoidCacheBug:
           STS.L       PR,@-R15
           ADD         #-24,R15
           MOV.L       LP_8c0f67d8,R3
@@ -1111,8 +1112,8 @@ LP_8c0f67d4:
 LP_8c0f67d8:
           .DATA.L     H'10000000
 LP_8c0f67dc:
-          .DATA.L     _FUN_8c0f637c
-_FUN_8c0f67e0:
+          .DATA.L     _kmiCopyToPVRMemory
+_kmiCreateRegionArray:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1185,7 +1186,7 @@ LAB_8c0f6820:
           SHLL2       R14
           ADD         R13,R4
           MOV.L       @(4,R4),R4
-          BSR         _FUN_8c0f6702
+          BSR         _kmiCreateDummyTranslucentObject
           ADD         R14,R4
           MOV.L       LP_8c0f68bc,R2
           MOV.L       R0,@(20,R15)
@@ -1243,7 +1244,7 @@ LAB_8c0f68e6:
           MOV.L       @R3,R0
           TST         #128,R0
           BT          LAB_8c0f68f8
-          BSR         _FUN_8c0f6768
+          BSR         _kmiCreateDummyRegionforAvoidCacheBug
           MOV.L       @(8,R15),R4
           MOV.L       @(8,R15),R3
           ADD         #24,R3
@@ -1467,7 +1468,7 @@ LP_8c0f6a9c:
 LP_8c0f6aa0:
           .DATA.L     H'7FFFFFFF
 LP_8c0f6aa4:
-          .DATA.L     _FUN_8c0f637c
+          .DATA.L     _kmiCopyToPVRMemory
 LP_8c0f6aa8:
           .DATA.L     _var_8c3438e8
 LP_8c0f6aac:
@@ -2013,7 +2014,7 @@ LP_8c0f6eb4:
           .DATA.L     H'EFFFFFFF
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0f6ec0:
+_kmiInitializeTA:
           STS.L       PR,@-R15
           MOV.L       LP_8c0f6f40,R3
           MOV         #1,R5
@@ -2049,7 +2050,7 @@ _FUN_8c0f6ec0:
           MOV         #1,R2
           RTS
           MOV.L       R2,@R3
-_FUN_8c0f6f06:
+_kmiSetTAEnvironment:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2352,7 +2353,7 @@ LAB_8c0f7152:
           MOV.L       R10,@-R15
           MOV.L       @R3,R5
           MOV.L       LP_8c0f71c4,R2
-          BSR         _FUN_8c0f67e0
+          BSR         _kmiCreateRegionArray
           MOV.L       @R2,R4
           MOV.L       LP_8c0f71dc,R2
           MOV         #1,R3
@@ -2362,7 +2363,7 @@ LAB_8c0f7152:
           MOV         R3,R7
           MOV.L       @R2,R5
           MOV.L       LP_8c0f71c4,R1
-          BSR         _FUN_8c0f67e0
+          BSR         _kmiCreateRegionArray
           MOV.L       @R1,R4
           ADD         #16,R15
           LDS.L       @R15+,PR
@@ -2374,7 +2375,7 @@ LAB_8c0f7152:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f718c:
+_kmiResetTA:
           STS.L       PR,@-R15
           MOV.L       LP_8c0f71e0,R3
           MOV         #1,R5
@@ -2627,7 +2628,7 @@ LP_8c0f7394:
           .DATA.L     _var_8c34374c
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0f73a0:
+_kmiFBControl:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3595,7 +3596,7 @@ LP_8c0f7b14:
           .DATA.W     H'00C8
           .DATA.W     H'0000
 LP_8c0f7b18:
-          .DATA.L     _FUN_8c0f6376
+          .DATA.L     _kmiReadRegister
 LP_8c0f7b1c:
           .DATA.L     _kmiVerifyWriteRegister
 LP_8c0f7b20:
@@ -3626,7 +3627,7 @@ LP_8c0f7b4c:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0f7b60:
+_kmiInitPAL:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.W       LP_8c0f7c00,R0
@@ -3919,7 +3920,7 @@ LAB_8c0f7d64:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f7da4:
+_kmiInitNTSC:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.W       LP_8c0f7e04,R0
@@ -4293,7 +4294,7 @@ LP_8c0f8074:
           .DATA.L     __quick_mvn
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0f8080:
+_kmiInitVGA:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.W       LP_8c0f8180,R0
@@ -4454,10 +4455,10 @@ LP_8c0f81a4:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0f81c0:
+_kmiEnableVSyncInterrupt:
           RTS
           MOV         #1,R0
-_FUN_8c0f81c4:
+_kmiEnableHSyncInterrupt:
           RTS
           MOV         #1,R0
           .END

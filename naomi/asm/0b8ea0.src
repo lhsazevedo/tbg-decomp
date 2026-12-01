@@ -7,16 +7,16 @@
           .IMPORT     _kmiAddSysConfigFlag
           .IMPORT     _kmiSetSysConfigFlag
           .IMPORT     _kmiGetSysConfigFlag
-          .IMPORT     _FUN_8c0f0904
-          .IMPORT     _FUN_8c0f0ba0
-          .IMPORT     _FUN_8c0f0c80
-          .IMPORT     _FUN_8c0f0da0
-          .IMPORT     _FUN_8c0f104e
-          .IMPORT     _FUN_8c0f108e
-          .IMPORT     _FUN_8c0f3f6e
-          .IMPORT     _FUN_8c0f6376
-          .IMPORT     _FUN_8c0f6392
-          .IMPORT     _FUN_8c0f64c2
+          .IMPORT     _kmiABSalloc
+          .IMPORT     _kmiFBfree
+          .IMPORT     _kmiVQFBfree
+          .IMPORT     _kmiFBgetfreemem
+          .IMPORT     _kmiFBSortQueue
+          .IMPORT     _kmiFBGarbageCollect
+          .IMPORT     _kmiPurgeCache
+          .IMPORT     _kmiReadRegister
+          .IMPORT     _kmiCopyFromPVRMemory
+          .IMPORT     _kmiCopyFromFrameBuffer
           .IMPORT     _const_8c10d304
           .IMPORT     _const_8c10d30c
           .IMPORT     _const_8c10d32c
@@ -46,7 +46,7 @@
           .IMPORT     _kmiVQalloc
           .IMPORT     _kmiWaitForFinishDMA
           .IMPORT     _kmiWriteRegister
-          .IMPORT     _memcpy4
+          .IMPORT     _kmiMemCopy4
           .IMPORT     _var_8c343488
           .IMPORT     _var_8c3434b8
           .IMPORT     _var_8c3434cc
@@ -682,7 +682,7 @@ LP_8c0b92bc:
 LP_8c0b92c0:
           .DATA.L     H'E0000000
 LP_8c0b92c4:
-          .DATA.L     _memcpy4
+          .DATA.L     _kmiMemCopy4
 LP_8c0b92c8:
           .DATA.L     _var_8c3438ac
           .DATA.L     H'00090009
@@ -971,7 +971,7 @@ LP_8c0b94f8:
 LP_8c0b94fc:
           .DATA.L     H'80000000
 LP_8c0b9500:
-          .DATA.L     _FUN_8c0f6376
+          .DATA.L     _kmiReadRegister
 LP_8c0b9504:
           .DATA.L     _var_8c3437f4
 LP_8c0b9508:
@@ -1563,7 +1563,7 @@ LP_8c0b9984:
 LP_8c0b9988:
           .DATA.L     _kmiCurrentVertexBuff
 LP_8c0b998c:
-          .DATA.L     _memcpy4
+          .DATA.L     _kmiMemCopy4
 LP_8c0b9990:
           .DATA.L     _var_8c3437cc
 LP_8c0b9994:
@@ -2209,7 +2209,7 @@ LAB_8c0b9e72:
 LP_8c0b9ea0:
           .DATA.L     _const_8c10d330
 LP_8c0b9ea4:
-          .DATA.L     _memcpy4
+          .DATA.L     _kmiMemCopy4
 LP_8c0b9ea8:
           .DATA.L     _var_8c3437cc
 LP_8c0b9eac:
@@ -2558,7 +2558,7 @@ LP_8c0ba13c:
 LP_8c0ba140:
           .DATA.L     H'80000000
 LP_8c0ba144:
-          .DATA.L     _FUN_8c0f6376
+          .DATA.L     _kmiReadRegister
 LP_8c0ba148:
           .DATA.L     _var_8c3437f8
 LP_8c0ba14c:
@@ -2900,7 +2900,7 @@ LP_8c0ba3e0:
 LP_8c0ba3e4:
           .DATA.L     H'80000000
 LP_8c0ba3e8:
-          .DATA.L     _FUN_8c0f6376
+          .DATA.L     _kmiReadRegister
 LP_8c0ba3ec:
           .DATA.L     _init_8c1192d4
 LP_8c0ba3f0:
@@ -3212,7 +3212,7 @@ LP_8c0ba628:
 LP_8c0ba62c:
           .DATA.L     H'80000000
 LP_8c0ba630:
-          .DATA.L     _FUN_8c0f6376
+          .DATA.L     _kmiReadRegister
 LP_8c0ba634:
           .DATA.L     _var_8c3437f4
 LP_8c0ba638:
@@ -3619,11 +3619,11 @@ LP_8c0baa40:
 LP_8c0baa44:
           .DATA.L     _kmiVQalloc
 LP_8c0baa48:
-          .DATA.L     _FUN_8c0f0c80
+          .DATA.L     _kmiVQFBfree
 LP_8c0baa4c:
           .DATA.L     _kmiTXalloc
 LP_8c0baa50:
-          .DATA.L     _FUN_8c0f0ba0
+          .DATA.L     _kmiFBfree
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -3766,9 +3766,9 @@ _kmLoadTextureBlock:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0bab60:
-          .DATA.L     _FUN_8c0f0ba0
+          .DATA.L     _kmiFBfree
 LP_8c0bab64:
-          .DATA.L     _FUN_8c0f0904
+          .DATA.L     _kmiABSalloc
 LP_8c0bab68:
           .DATA.L     _kmiDefaultInterruptHandler
 LP_8c0bab6c:
@@ -4291,9 +4291,9 @@ LP_8c0baf44:
 LP_8c0baf48:
           .DATA.L     _kmiCopyToFrameBuffer
 LP_8c0baf4c:
-          .DATA.L     _FUN_8c0f0c80
+          .DATA.L     _kmiVQFBfree
 LP_8c0baf50:
-          .DATA.L     _FUN_8c0f0ba0
+          .DATA.L     _kmiFBfree
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -4383,11 +4383,11 @@ LAB_8c0bb01c:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0bb040:
-          .DATA.L     _FUN_8c0f0da0
+          .DATA.L     _kmiFBgetfreemem
           .DATA.L     H'28000000
           .DATA.L     H'30000000
 LP_8c0bb04c:
-          .DATA.L     _FUN_8c0f6392
+          .DATA.L     _kmiCopyFromPVRMemory
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -4464,11 +4464,11 @@ LP_8c0bb0e0:
 LP_8c0bb0e2:
           .DATA.W     H'1100
 LP_8c0bb0e4:
-          .DATA.L     _FUN_8c0f64c2
+          .DATA.L     _kmiCopyFromFrameBuffer
 LP_8c0bb0e8:
-          .DATA.L     _FUN_8c0f104e
+          .DATA.L     _kmiFBSortQueue
 LP_8c0bb0ec:
-          .DATA.L     _FUN_8c0f108e
+          .DATA.L     _kmiFBGarbageCollect
 LP_8c0bb0f0:
           .DATA.L     H'0000FF00
           .DATA.L     H'00090009
@@ -5283,7 +5283,7 @@ LP_8c0bb6ac:
 LP_8c0bb6b0:
           .DATA.L     _kmiCopyToFrameBuffer
 LP_8c0bb6b4:
-          .DATA.L     _FUN_8c0f64c2
+          .DATA.L     _kmiCopyFromFrameBuffer
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 _FUN_8c0bb6c0:
@@ -5473,11 +5473,11 @@ LP_8c0bb824:
 LP_8c0bb828:
           .DATA.L     _const_8c10d438
 LP_8c0bb82c:
-          .DATA.L     _FUN_8c0f64c2
+          .DATA.L     _kmiCopyFromFrameBuffer
 LP_8c0bb830:
           .DATA.L     _kmiCopyToFrameBuffer
 LP_8c0bb834:
-          .DATA.L     _FUN_8c0f3f6e
+          .DATA.L     _kmiPurgeCache
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LAB_8c0bb840:
@@ -5715,11 +5715,11 @@ LAB_8c0bb9d2:
 LP_8c0bba00:
           .DATA.L     _const_8c10d4e8
 LP_8c0bba04:
-          .DATA.L     _FUN_8c0f64c2
+          .DATA.L     _kmiCopyFromFrameBuffer
 LP_8c0bba08:
           .DATA.L     _const_8c10d514
 LP_8c0bba0c:
-          .DATA.L     _FUN_8c0f3f6e
+          .DATA.L     _kmiPurgeCache
 LP_8c0bba10:
           .DATA.L     _const_8c10d4bc
 LP_8c0bba14:
@@ -5825,9 +5825,9 @@ LAB_8c0bbab2:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0bbae0:
-          .DATA.L     _FUN_8c0f64c2
+          .DATA.L     _kmiCopyFromFrameBuffer
 LP_8c0bbae4:
-          .DATA.L     _FUN_8c0f3f6e
+          .DATA.L     _kmiPurgeCache
 LP_8c0bbae8:
           .DATA.L     _const_8c10d3b4
 LP_8c0bbaec:
@@ -5907,9 +5907,9 @@ LP_8c0bbb80:
           .DATA.W     H'0800
           .DATA.W     H'0000
 LP_8c0bbb84:
-          .DATA.L     _FUN_8c0f3f6e
+          .DATA.L     _kmiPurgeCache
 LP_8c0bbb88:
-          .DATA.L     _FUN_8c0f64c2
+          .DATA.L     _kmiCopyFromFrameBuffer
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -6053,7 +6053,7 @@ LP_8c0bbca2:
 LP_8c0bbca8:
           .DATA.L     _const_8c10d464
 LP_8c0bbcac:
-          .DATA.L     _FUN_8c0f64c2
+          .DATA.L     _kmiCopyFromFrameBuffer
 LP_8c0bbcb0:
           .DATA.L     _kmiCopyToFrameBuffer
 LP_8c0bbcb4:

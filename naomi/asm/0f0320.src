@@ -1,10 +1,11 @@
 ; 0f0320: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _kmiVerifyWriteRegister
           .IMPORT     _kmiFatalErrorEntry
-          .IMPORT     _FUN_8c0f6376
-          .IMPORT     _FUN_8c0f64c2
-          .IMPORT     _FUN_8c0f6540
-          .IMPORT     _FUN_8c0f67e0
+          .IMPORT     _kmiReadRegister
+          .IMPORT     _kmiCopyFromFrameBuffer
+          .IMPORT     _kmiRegisterPhIntHandler
+          .IMPORT     _kmiCreateRegionArray
           .IMPORT     __divlu
           .IMPORT     __modls
           .IMPORT     _const_8c112110
@@ -102,21 +103,21 @@
           .IMPORT     _var_8c37bdfc
           .IMPORT     _var_8c37be00
           .IMPORT     _var_8c37be04
-          .EXPORT     _FUN_8c0f0320
-          .EXPORT     _FUN_8c0f03e0
-          .EXPORT     _FUN_8c0f05ec
-          .EXPORT     _FUN_8c0f069a
-          .EXPORT     _FUN_8c0f0770
-          .EXPORT     _FUN_8c0f0898
-          .EXPORT     _FUN_8c0f0904
-          .EXPORT     _FUN_8c0f0942
-          .EXPORT     _FUN_8c0f0ba0
-          .EXPORT     _FUN_8c0f0c30
-          .EXPORT     _FUN_8c0f0c80
-          .EXPORT     _FUN_8c0f0da0
-          .EXPORT     _FUN_8c0f0fc6
-          .EXPORT     _FUN_8c0f104e
-          .EXPORT     _FUN_8c0f108e
+          .EXPORT     _kmiFBreset
+          .EXPORT     _kmiFBinit
+          .EXPORT     _kmiFBalloc
+          .EXPORT     _kmiFBallocEx
+          .EXPORT     _kmiTAallocEx
+          .EXPORT     _kmiCBalloc
+          .EXPORT     _kmiABSalloc
+          .EXPORT     _kmiMIPalloc
+          .EXPORT     _kmiFBfree
+          .EXPORT     _kmiFBfreeEx
+          .EXPORT     _kmiVQFBfree
+          .EXPORT     _kmiFBgetfreemem
+          .EXPORT     _kmiFBgetfreememEx
+          .EXPORT     _kmiFBSortQueue
+          .EXPORT     _kmiFBGarbageCollect
           .EXPORT     _FUN_8c0f1100
           .EXPORT     _FUN_8c0f11a2
           .EXPORT     _FUN_8c0f132c
@@ -145,31 +146,31 @@
           .EXPORT     _FUN_8c0f29a0
           .EXPORT     _FUN_8c0f2a1e
           .EXPORT     _FUN_8c0f2a40
-          .EXPORT     _FUN_8c0f2aa0
-          .EXPORT     _FUN_8c0f2ac2
-          .EXPORT     _FUN_8c0f2de0
-          .EXPORT     _FUN_8c0f2e34
-          .EXPORT     _FUN_8c0f2e60
-          .EXPORT     _FUN_8c0f2f40
+          .EXPORT     _kmiResetBoard
+          .EXPORT     _kmiInitializeDevice
+          .EXPORT     _kmiInitializeFog
+          .EXPORT     _kmiUnloadDevice
+          .EXPORT     _kmiGetProfileInt
+          .EXPORT     _kmiInitInterrupt
           .EXPORT     _FUN_8c0f2f90
           .EXPORT     _FUN_8c0f30c0
           .EXPORT     _FUN_8c0f336a
           .EXPORT     _FUN_8c0f35e0
-          .EXPORT     _FUN_8c0f393e
+          .EXPORT     _kmiFinalizeRender
           .EXPORT     _FUN_8c0f3a54
           .EXPORT     _FUN_8c0f3bb6
           .EXPORT     _FUN_8c0f3bea
           .EXPORT     _FUN_8c0f3c12
-          .EXPORT     _FUN_8c0f3c30
-          .EXPORT     _FUN_8c0f3c40
-          .EXPORT     _FUN_8c0f3f6e
+          .EXPORT     _kmiMasterISR
+          .EXPORT     _kmiInterruptHandlerSH
+          .EXPORT     _kmiPurgeCache
           .EXPORT     _kmiDefaultInterruptHandler
           .EXPORT     _kmiMemCopy8
           .EXPORT     _kmiTXalloc
           .EXPORT     _kmiVQalloc
-          .EXPORT     _memcpy4
+          .EXPORT     _kmiMemCopy4
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c0f0320:
+_kmiFBreset:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       LP_8c0f03c0,R13
@@ -275,7 +276,7 @@ LP_8c0f03d4:
           .DATA.L     _FUN_8c0f2820
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0f03e0:
+_kmiFBinit:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -338,7 +339,7 @@ LAB_8c0f043a:
           JSR         @R3
           MOV.L       @R2,R5
 LAB_8c0f0458:
-          BSR         _FUN_8c0f0320
+          BSR         _kmiFBreset
           NOP
           MOV.L       @R12,R3
           MOV.L       R3,@(16,R11)
@@ -381,7 +382,7 @@ LP_8c0f04a0:
 LP_8c0f04a4:
           .DATA.L     _const_8c112110
 LP_8c0f04a8:
-          .DATA.L     _FUN_8c0f2e60
+          .DATA.L     _kmiGetProfileInt
 LP_8c0f04ac:
           .DATA.L     H'01000000
 LP_8c0f04b0:
@@ -445,7 +446,7 @@ LAB_8c0f0512:
           JSR         @R3
           MOV.L       @R2,R5
 LAB_8c0f0532:
-          BSR         _FUN_8c0f0320
+          BSR         _kmiFBreset
           NOP
           MOV.L       @R12,R3
           MOV.L       R3,@(16,R11)
@@ -488,7 +489,7 @@ LP_8c0f0584:
 LP_8c0f0588:
           .DATA.L     _const_8c112110
 LP_8c0f058c:
-          .DATA.L     _FUN_8c0f2e60
+          .DATA.L     _kmiGetProfileInt
 LP_8c0f0590:
           .DATA.L     H'01000000
 LP_8c0f0594:
@@ -533,7 +534,7 @@ LAB_8c0f05da:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f05ec:
+_kmiFBalloc:
           MOV.L       R14,@-R15
           MOV         R4,R0
           MOV.L       R13,@-R15
@@ -631,7 +632,7 @@ LAB_8c0f068c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f069a:
+_kmiFBallocEx:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -740,7 +741,7 @@ LAB_8c0f075e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f0770:
+_kmiTAallocEx:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -827,7 +828,7 @@ _kmiTXalloc:
           MOV         R5,R14
           MOV         R15,R5
           ADD         #4,R5
-          BSR         _FUN_8c0f0fc6
+          BSR         _kmiFBgetfreememEx
           MOV         R15,R4
           MOV.L       @R15,R2
           MOV.L       @(4,R15),R3
@@ -880,7 +881,7 @@ LAB_8c0f088c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f0898:
+_kmiCBalloc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -927,7 +928,7 @@ LAB_8c0f08d6:
           TST         R14,R14
           BT/S        LAB_8c0f08f4
           ADD         #8,R15
-          BSR         _FUN_8c0f0ba0
+          BSR         _kmiFBfree
           MOV.L       @(28,R12),R4
 LAB_8c0f08f4:
           MOV         R14,R0
@@ -939,7 +940,7 @@ LAB_8c0f08f6:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f0904:
+_kmiABSalloc:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -973,7 +974,7 @@ LAB_8c0f0936:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f0942:
+_kmiMIPalloc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1181,7 +1182,7 @@ LAB_8c0f0aaa:
           BT          LAB_8c0f0afa
           MOV         R15,R5
           ADD         #4,R5
-          BSR         _FUN_8c0f0fc6
+          BSR         _kmiFBgetfreememEx
           MOV         R15,R4
           MOV.L       @R15,R2
           MOV.L       @(4,R15),R3
@@ -1275,7 +1276,7 @@ LP_8c0f0b80:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0f0ba0:
+_kmiFBfree:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -1356,7 +1357,7 @@ LAB_8c0f0c26:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f0c30:
+_kmiFBfreeEx:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c0f0c70,R3
@@ -1365,7 +1366,7 @@ _FUN_8c0f0c30:
           JSR         @R3
           MOV.L       @R15,R4
           MOV.L       R0,@R15
-          BSR         _FUN_8c0f0ba0
+          BSR         _kmiFBfree
           MOV         R0,R4
           MOV         R0,R4
           TST         R4,R4
@@ -1374,7 +1375,7 @@ _FUN_8c0f0c30:
           JSR         @R3
           MOV.L       @(4,R15),R4
           MOV.L       R0,@R15
-          BSR         _FUN_8c0f0ba0
+          BSR         _kmiFBfree
           MOV         R0,R4
           MOV         R0,R4
 LAB_8c0f0c58:
@@ -1395,7 +1396,7 @@ LP_8c0f0c70:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0f0c80:
+_kmiVQFBfree:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1493,7 +1494,7 @@ LAB_8c0f0d28:
 LAB_8c0f0d2c:
           TST         R13,R13
           BF          LAB_8c0f0d4c
-          BSR         _FUN_8c0f0ba0
+          BSR         _kmiFBfree
           MOV.L       @(8,R14),R4
           MOV         R0,R4
           TST         R4,R4
@@ -1543,7 +1544,7 @@ LP_8c0f0d90:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0f0da0:
+_kmiFBgetfreemem:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1847,7 +1848,7 @@ LAB_8c0f0fb2:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f0fc6:
+_kmiFBgetfreememEx:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1928,7 +1929,7 @@ LAB_8c0f103e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f104e:
+_kmiFBSortQueue:
           MOV.L       R14,@-R15
           MOV.L       LP_8c0f10e0,R14
           MOV.L       R13,@-R15
@@ -1961,7 +1962,7 @@ _FUN_8c0f104e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f108e:
+_kmiFBGarbageCollect:
           MOV.L       R14,@-R15
           MOV.L       LP_8c0f10e0,R14
           STS.L       PR,@-R15
@@ -3988,9 +3989,9 @@ LP_8c0f2000:
 LP_8c0f2002:
           .DATA.W     H'0800
 LP_8c0f2004:
-          .DATA.L     _FUN_8c0f3f6e
+          .DATA.L     _kmiPurgeCache
 LP_8c0f2008:
-          .DATA.L     _FUN_8c0f64c2
+          .DATA.L     _kmiCopyFromFrameBuffer
 LP_8c0f200c:
           .DATA.L     _kmiCopyToFrameBuffer
           .DATA.L     H'00090009
@@ -5401,7 +5402,7 @@ LP_8c0f2a94:
 LP_8c0f2a98:
           .DATA.L     H'FF800000
           .DATA.L     H'00000000
-_FUN_8c0f2aa0:
+_kmiResetBoard:
           MOV.L       R14,@-R15
           MOV         #3,R5
           STS.L       PR,@-R15
@@ -5419,7 +5420,7 @@ _FUN_8c0f2aa0:
           MOV.L       @R15+,R14
           .DATA.W     H'000B
           .DATA.W     H'0009
-_FUN_8c0f2ac2:
+_kmiInitializeDevice:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -5469,7 +5470,7 @@ LP_8c0f2b24:
 LP_8c0f2b28:
           .DATA.L     _var_8c343798
 LP_8c0f2b2c:
-          .DATA.L     _FUN_8c0f6376
+          .DATA.L     _kmiReadRegister
 LP_8c0f2b30:
           .DATA.L     _var_8c343484
 LP_8c0f2b34:
@@ -5818,12 +5819,12 @@ LP_8c0f2dcc:
 LP_8c0f2dd0:
           .DATA.L     H'0007DF77
 LP_8c0f2dd4:
-          .DATA.L     _memcpy4
+          .DATA.L     _kmiMemCopy4
 LP_8c0f2dd8:
           .DATA.L     H'00200000
 LP_8c0f2ddc:
           .DATA.L     H'A5000000
-_FUN_8c0f2de0:
+_kmiInitializeFog:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -5867,7 +5868,7 @@ LAB_8c0f2e0e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f2e34:
+_kmiUnloadDevice:
           RTS
           NOP
           .DATA.L     H'00090009
@@ -5892,7 +5893,7 @@ LP_8c0f2e54:
           .DATA.L     H'007F7F7F
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-_FUN_8c0f2e60:
+_kmiGetProfileInt:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-16,R15
@@ -5999,7 +6000,7 @@ LP_8c0f2f28:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-_FUN_8c0f2f40:
+_kmiInitInterrupt:
           STS.L       PR,@-R15
           MOV.L       LP_8c0f3064,R3
           MOV.L       LP_8c0f3060,R4
@@ -6150,9 +6151,9 @@ LAB_8c0f3048:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0f3060:
-          .DATA.L     _FUN_8c0f3c30
+          .DATA.L     _kmiMasterISR
 LP_8c0f3064:
-          .DATA.L     _FUN_8c0f6540
+          .DATA.L     _kmiRegisterPhIntHandler
 LP_8c0f3068:
           .DATA.L     _var_8c343670
 LP_8c0f306c:
@@ -6700,7 +6701,7 @@ LP_8c0f3498:
 LP_8c0f349c:
           .DATA.L     _var_8c3438e4
 LP_8c0f34a0:
-          .DATA.L     _FUN_8c0f67e0
+          .DATA.L     _kmiCreateRegionArray
 LP_8c0f34a4:
           .DATA.L     _var_8c343488
 LP_8c0f34a8:
@@ -7298,7 +7299,7 @@ LAB_8c0f392a:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0f393e:
+_kmiFinalizeRender:
           MOV.L       LP_8c0f39b8,R3
           MOV.L       LP_8c0f3980,R1
           MOV.L       @R3,R0
@@ -7347,7 +7348,7 @@ LP_8c0f3990:
 LP_8c0f3994:
           .DATA.L     _var_8c3438e4
 LP_8c0f3998:
-          .DATA.L     _FUN_8c0f67e0
+          .DATA.L     _kmiCreateRegionArray
 LP_8c0f399c:
           .DATA.L     _var_8c34368c
 LP_8c0f39a0:
@@ -7691,7 +7692,7 @@ LAB_8c0f3c2a:
           MOV.L       R4,@R5
           RTS
           MOV         R4,R0
-_FUN_8c0f3c30:
+_kmiMasterISR:
           STS.L       PR,@-R15
           MOV.L       LP_8c0f3d00,R3
           MOV.L       LP_8c0f3cfc,R4
@@ -7700,7 +7701,7 @@ _FUN_8c0f3c30:
           LDS.L       @R15+,PR
           RTS
           MOV         #0,R0
-_FUN_8c0f3c40:
+_kmiInterruptHandlerSH:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -7795,7 +7796,7 @@ LP_8c0f3cf4:
 LP_8c0f3cf8:
           .DATA.L     _var_8c343734
 LP_8c0f3cfc:
-          .DATA.L     _FUN_8c0f3c40
+          .DATA.L     _kmiInterruptHandlerSH
 LP_8c0f3d00:
           .DATA.L     _kmiExCallBackFunc
 LP_8c0f3d04:
@@ -7878,7 +7879,7 @@ LAB_8c0f3d84:
           MOV.L       @R2,R1
           CMP/EQ      R3,R1
           BF          LAB_8c0f3da6
-          BSR         _FUN_8c0f393e
+          BSR         _kmiFinalizeRender
           NOP
 LAB_8c0f3da6:
           MOV.W       LP_8c0f3e42,R4
@@ -7896,7 +7897,7 @@ LAB_8c0f3da6:
           MOV.L       @R0,R3
           CMP/EQ      R2,R3
           BF          LAB_8c0f3dc8
-          BSR         _FUN_8c0f393e
+          BSR         _kmiFinalizeRender
           NOP
 LAB_8c0f3dc8:
           MOV.W       LP_8c0f3e44,R4
@@ -7914,7 +7915,7 @@ LAB_8c0f3dc8:
           MOV.L       @R2,R1
           CMP/EQ      R3,R1
           BF          LAB_8c0f3dea
-          BSR         _FUN_8c0f393e
+          BSR         _kmiFinalizeRender
           NOP
 LAB_8c0f3dea:
           MOV.W       LP_8c0f3e46,R4
@@ -7932,7 +7933,7 @@ LAB_8c0f3dea:
           MOV.L       @R2,R1
           CMP/EQ      R3,R1
           BF          LAB_8c0f3e0c
-          BSR         _FUN_8c0f393e
+          BSR         _kmiFinalizeRender
           NOP
 LAB_8c0f3e0c:
           MOV.L       LP_8c0f3e68,R4
@@ -7949,7 +7950,7 @@ LAB_8c0f3e0c:
           MOV.L       @R0,R3
           CMP/EQ      R2,R3
           BF          LAB_8c0f3e2c
-          BSR         _FUN_8c0f393e
+          BSR         _kmiFinalizeRender
           NOP
 LAB_8c0f3e2c:
           MOV.L       LP_8c0f3e6c,R3
@@ -8092,7 +8093,7 @@ _kmiMemCopy8:
           OR          R5,R0
           OR          R6,R0
           TST         #7,R0
-          BF          _memcpy4
+          BF          _kmiMemCopy4
           FSCHG
           SHLR2       R6
           SHLR        R6
@@ -8104,7 +8105,7 @@ LAB_8c0f3f50:
           ADD         #8,R4
           RTS
           FSCHG
-_memcpy4:
+_kmiMemCopy4:
           SHLR2       R6
 LAB_8c0f3f60:
           MOV.L       @R5+,R0
@@ -8114,7 +8115,7 @@ LAB_8c0f3f60:
           ADD         #4,R4
           RTS
           NOP
-_FUN_8c0f3f6e:
+_kmiPurgeCache:
           OCBWB       @R4
           RTS
           NOP

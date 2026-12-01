@@ -1018,6 +1018,53 @@ Each one says what was done and how to undo it.
     exact; the unmatched spans' nearest candidates are hundreds of bytes
     off. Undo: reverse the rename table (this commit's diff) and drop the
     seven tags.
+93. **Library-side SDK-name sweep, batch 3: 78 labels in four `naomi/asm`
+    units take the SDK's names where the code is a member's byte for byte**
+    (Taken 91's method). The four get `@library`.
+    - `0f0320`: NAOMI `libkamui.lib`'s whole `fballoc_` (`kmiFBreset` to
+      `kmiFBGarbageCollect`, 15 new), `hwinit_` (`kmiResetBoard`,
+      `kmiInitializeDevice`, `kmiInitializeFog`, `kmiUnloadDevice`),
+      `inifile_` (`kmiGetProfileInt`), `interupt_` (`kmiInitInterrupt`,
+      `kmiFinalizeRender`, `kmiMasterISR`, `kmiInterruptHandlerSH`), and from
+      8C0F3F40 `kmasm_`'s `kmiMemCopy4` (was `_memcpy4`, `memcpy8_`'s name
+      for the same bytes) and `kmiPurgeCache`.
+    - `0f6004` from 8C0F6020: NAOMI `libkamui.lib`'s whole `kmframe_`
+      (`kmCreateFrameBufferSurface`, `kmiGetDisplayData`), `kmimem_` (also
+      R9/R10.1 `ninja.lib`'s; 7 new, `kmiModuleInitialize` to
+      `kmiRegisterPhIntHandler`), `tactrl_` (also R10.1's; 6,
+      `kmiCreateDummyTranslucentObject` to `kmiResetTA`) and `video_` (6,
+      `kmiFBControl` to `kmiEnableHSyncInterrupt`), to the unit's end.
+    - `0c3f50` from 8C0C4BE2: 1.42J, 1.55J and R9-R11b `shinobi.lib`
+      `mpapi_`'s last 33 exports, 30 new (`mpdrv_frame_recv_pre` to `mpdrv_get_autoflash`; the
+      0xA-byte setters and getters differ by their PC-relative
+      displacements). `kdapi_` (`0a75f4`) imports them. Its head differs
+      from every revision (under Open).
+    - `0c4fa4`: `mpsmp_` (every revision since 1.00J): `FUN_8c0c4fa8` ->
+      `__mp_Semaphore`, which `__mp_SemaphoreAddress` points at.
+
+    The `FUN_` labels left inside these objects (`FUN_8c0f1100`-`FUN_8c0f2a40`,
+    `FUN_8c0f2f90`-`FUN_8c0f35e0`, `FUN_8c0f3a54`-`FUN_8c0f3c12`,
+    `FUN_8c0f65c0`, `FUN_8c0f65fc`, `FUN_8c0f7200`, `FUN_8c0f7880`) are
+    statics. Exports with no label of their own (`kmiCheckRenderer`,
+    `kmiExCallBackFunc`, `kmiWriteRegisters`, `kmiCopyTextureToTexture`,
+    `kmiFastTA`, `kmiFastTADirect`, `kmiVertexTransferTADirect`,
+    `kmiDACControl`, `mpdrv_get_lastsendaddr`) stay unlabelled. Nothing
+    new: `0f9f74` (1.55J `sd_drv_midi_set_speed_`, already named),
+    `0fa0b8` (2.00J `sd_drv_pstm_set_pitch_`, already named), `1099f0`
+    (only `sdPstmGetStat` and `sdPstmSetUseSlotNum` exact, already named),
+    `0c525c`, `0f9d20`, `0fa268`, `0fb420`, `10a94c` (no exact member).
+    Rejected as coincidences: `0ede50` and the padding at 8C0F2F2C,
+    8C0F3F28, 8C0F6004, 8C0F71E4 (zeros, libnaomi's `nl_inv_camera_vec`).
+    Near-misses, left as they are (length, bytes off): `mpapi_`
+    `mpdrv_init` at `FUN_8c0c45e4` (0x11C, 1: pool word 0x615540FF, the
+    SDKs' 0x6155404F), `mpdrv_frame_send` at `FUN_8c0c4a12` (0x1D0, 44);
+    1.55J `sg_sd`'s `sdPstm*` (2 each, the pool halfword 0x02A0, 1.55J's
+    0x0350): `sdPstmGetCurAdr` (0xFC), `sdPstmGetFlg` (0x120),
+    `sdPstmSetBasePrm` (0x114), `sdPstmSetDrctLev`, `sdPstmSetFxLev` (0xC0),
+    `sdPstmSetPan`, `sdPstmSetVol` (0x158), `sdPstmSetPitch` (0x15C), and
+    `10a94c`'s seven (under Open); R10.1 `njTexLow_` over `0c525c` (0x1C0
+    vs 0x1A8, 92). Undo: reverse the rename table (this commit's diff) and
+    drop the four tags.
 
 ## Decided (2026-11-28)
 
@@ -1444,6 +1491,24 @@ Each one says what was done and how to undo it.
     last export, `kmfSetNoWaitVSyncAtDisplayModeChange`, which would sit
     right there after the rest of `kmsrvice_` (8C0B8B40-8C0B8E60, exact).
     Likely `0b7238`'s, not an R10.1 member.
+- **Library-side SDK-name sweep, batch 3: names left for you** (Taken 93).
+  - `10a94c`'s seven functions are 1.55J (and R9) `sg_sd`'s
+    `sdPstmGetDrctLev`, `sdPstmGetErr`, `sdPstmGetFxLev`, `sdPstmGetPan`,
+    `sdPstmGetPitch`, `sdPstmGetTotalSmpFrame`, `sdPstmGetVol`, in that
+    order and at their lengths, each 2 bytes off: a pool halfword 0x02A0
+    where 1.55J has 0x0350. The same word is the only difference in the
+    already-named `sdPstmGetFlg`, `sdPstmSetBasePrm`, ... (Taken 93), so it
+    looks like a revision we lack with one work-struct offset moved.
+  - `0c3f50` before 8C0C4BE2: `FUN_8c0c45e4` is `mpdrv_init` but for its
+    last pool word (0x615540FF vs 0x6155404F, likely a version stamp);
+    `FUN_8c0c4700`+`FUN_8c0c490e` (0x312) against `mpdrv_init_ex` (0x30E,
+    133 off); `FUN_8c0c4a12` `mpdrv_frame_send` (44 off). 8C0C3F50-8C0C45E4
+    (`FUN_8c0c3f50`, `FUN_8c0c4312`, `FUN_8c0c433a`) matches nothing.
+  - The layout's R10.1 `kamui2` `kmiAsmcallback_kmybase_lib_`
+    (8C0F3F80-8C0F6004) is byte for byte NAOMI `libkamui`'s `kmasm_` after
+    its first 0x40 bytes, which are `0f0320`'s last (`kmiMemCopy8`,
+    `kmiMemCopy4`, `kmiPurgeCache`): likely one NAOMI `kmasm_`, not an
+    R10.1 member. `kmiExCallBackFunc` is at 8C0F5F88 either way.
 
 ## Log
 
@@ -1498,3 +1563,4 @@ Each one says what was done and how to undo it.
 - naomi/asm: `078cb8` and `073374` marked `@library`; 12 functions named from R10.1's `njLoadTexturePvmFile_` and `pdmain_` (Taken 90).
 - naomi/asm: library-side SDK-name sweep, batch 1: 130 labels in nine units named from byte-identical SDK members (`njSystem_`, `syMalloc_`, `syCache_`, `sj_mem`/`sj_rbf`/`sj_uni`, `mw_rna`, `adx_stms`, `gdfs_`, ...), eight more units `@library` (Taken 91).
 - naomi/asm: library-side SDK-name sweep, batch 2: 128 labels in seven units named from byte-identical SDK members (`pdvib_`, `kdapi_`, `njCnkShapeS_`, NAOMI kamui's `internal_`/`kmcalbac_`/`kmdevice_`/`kmglobal_`/`kmsurfac_`/`kmtex_`/`kmvtxbuf_`, `kmutil_`), seven units `@library`; four names left under Open (Taken 92).
+- naomi/asm: library-side SDK-name sweep, batch 3: 78 labels in four units named from byte-identical SDK members (NAOMI kamui's `fballoc_`/`hwinit_`/`inifile_`/`interupt_`/`kmasm_`/`kmframe_`/`kmimem_`/`tactrl_`/`video_`, `mpapi_`, `mpsmp_`), four units `@library`; three items left under Open (Taken 93).

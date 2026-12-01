@@ -1,11 +1,12 @@
 ; 0c4fa4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .EXPORT     _FUN_8c0c4fa8
+; @library
+          .EXPORT     __mp_Semaphore
           .EXPORT     __mp_SemaphoreAddress
           .SECTION    PSG, CODE, ALIGN=4
 __mp_SemaphoreAddress:
           .DATA.W     H'4FA8
           .DATA.W     H'8C0C
-_FUN_8c0c4fa8:
+__mp_Semaphore:
           .DATA.W     H'0000
           .DATA.W     H'0000
           .END

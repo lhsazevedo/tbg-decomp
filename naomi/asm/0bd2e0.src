@@ -1,14 +1,14 @@
 ; 0bd2e0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
           .IMPORT     _kmActivateFrameBuffer
-          .IMPORT     _FUN_8c0f03e0
-          .IMPORT     _FUN_8c0f0770
-          .IMPORT     _FUN_8c0f0c30
-          .IMPORT     _FUN_8c0f2e60
-          .IMPORT     _FUN_8c0f6020
-          .IMPORT     _FUN_8c0f6200
-          .IMPORT     _FUN_8c0f6376
-          .IMPORT     _FUN_8c0f6f06
+          .IMPORT     _kmiFBinit
+          .IMPORT     _kmiTAallocEx
+          .IMPORT     _kmiFBfreeEx
+          .IMPORT     _kmiGetProfileInt
+          .IMPORT     _kmCreateFrameBufferSurface
+          .IMPORT     _kmiGetDisplayData
+          .IMPORT     _kmiReadRegister
+          .IMPORT     _kmiSetTAEnvironment
           .IMPORT     _const_8c10d560
           .IMPORT     _const_8c10d570
           .IMPORT     _const_8c10d57c
@@ -24,7 +24,7 @@
           .IMPORT     _kmiGlobalWork
           .IMPORT     _kmiQueryFinishDMA
           .IMPORT     _kmiWriteRegister
-          .IMPORT     _memcpy4
+          .IMPORT     _kmiMemCopy4
           .IMPORT     _var_8c343488
           .IMPORT     _var_8c343498
           .IMPORT     _var_8c3434b8
@@ -432,7 +432,7 @@ LP_8c0bd580:
           .DATA.W     H'00FF
           .DATA.W     H'0000
 LP_8c0bd584:
-          .DATA.L     _FUN_8c0f6200
+          .DATA.L     _kmiGetDisplayData
 LP_8c0bd588:
           .DATA.L     H'00010000
 LP_8c0bd58c:
@@ -440,13 +440,13 @@ LP_8c0bd58c:
 LP_8c0bd590:
           .DATA.L     _var_8c343afc
 LP_8c0bd594:
-          .DATA.L     _FUN_8c0f0770
+          .DATA.L     _kmiTAallocEx
 LP_8c0bd598:
           .DATA.L     _var_8c3438e0
 LP_8c0bd59c:
           .DATA.L     _var_8c3434f0
 LP_8c0bd5a0:
-          .DATA.L     _FUN_8c0f6f06
+          .DATA.L     _kmiSetTAEnvironment
 LP_8c0bd5a4:
           .DATA.L     _var_8c343aa4
 LP_8c0bd5a8:
@@ -918,19 +918,19 @@ LP_8c0bd938:
 LP_8c0bd93c:
           .DATA.L     _var_8c343690
 LP_8c0bd940:
-          .DATA.L     _FUN_8c0f6200
+          .DATA.L     _kmiGetDisplayData
 LP_8c0bd944:
           .DATA.L     H'00200000
 LP_8c0bd948:
           .DATA.L     _var_8c343afc
 LP_8c0bd94c:
-          .DATA.L     _FUN_8c0f0770
+          .DATA.L     _kmiTAallocEx
 LP_8c0bd950:
           .DATA.L     _var_8c3438e0
 LP_8c0bd954:
           .DATA.L     _var_8c3434f0
 LP_8c0bd958:
-          .DATA.L     _FUN_8c0f6f06
+          .DATA.L     _kmiSetTAEnvironment
           .DATA.L     H'00090009
 LAB_8c0bd960:
           MOV.L       @R5,R3
@@ -1007,7 +1007,7 @@ LP_8c0bd9e8:
 LP_8c0bd9ec:
           .DATA.L     _var_8c343af8
 LP_8c0bd9f0:
-          .DATA.L     _FUN_8c0f0c30
+          .DATA.L     _kmiFBfreeEx
 LP_8c0bd9f4:
           .DATA.L     _var_8c343b00
           .DATA.L     H'00090009
@@ -1182,7 +1182,7 @@ LP_8c0bdb64:
           .DATA.L     H'8C343A98
           .DATA.L     H'8C0F3F40
 LP_8c0bdb70:
-          .DATA.L     _FUN_8c0f03e0
+          .DATA.L     _kmiFBinit
 LP_8c0bdb74:
           .DATA.L     _kmiDiscardRenderPipeline
 LP_8c0bdb78:
@@ -1281,7 +1281,7 @@ LP_8c0bdc24:
 LP_8c0bdc28:
           .DATA.L     _var_8c3438b8
 LP_8c0bdc2c:
-          .DATA.L     _FUN_8c0f6200
+          .DATA.L     _kmiGetDisplayData
 LP_8c0bdc30:
           .DATA.L     _init_8c1194a4
 LP_8c0bdc34:
@@ -1939,19 +1939,19 @@ LP_8c0be134:
 LP_8c0be138:
           .DATA.L     _const_8c10d570
 LP_8c0be13c:
-          .DATA.L     _FUN_8c0f2e60
+          .DATA.L     _kmiGetProfileInt
 LP_8c0be140:
           .DATA.L     H'00400000
 LP_8c0be144:
           .DATA.L     H'00200000
 LP_8c0be148:
-          .DATA.L     _FUN_8c0f0770
+          .DATA.L     _kmiTAallocEx
 LP_8c0be14c:
           .DATA.L     _var_8c3438e0
 LP_8c0be150:
           .DATA.L     _var_8c3434f0
 LP_8c0be154:
-          .DATA.L     _FUN_8c0f6f06
+          .DATA.L     _kmiSetTAEnvironment
 LP_8c0be158:
           .DATA.L     H'00010000
 LP_8c0be15c:
@@ -2564,7 +2564,7 @@ LP_8c0be5e0:
 LP_8c0be5e4:
           .DATA.L     _var_8c343b00
 LP_8c0be5e8:
-          .DATA.L     _memcpy4
+          .DATA.L     _kmiMemCopy4
 LP_8c0be5ec:
           .DATA.L     _var_8c3438f0
 LP_8c0be5f0:
@@ -3050,7 +3050,7 @@ LP_8c0be9a4:
 LP_8c0be9a8:
           .DATA.L     _kmCreateTABuffer
 LP_8c0be9ac:
-          .DATA.L     _FUN_8c0f6020
+          .DATA.L     _kmCreateFrameBufferSurface
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -3207,7 +3207,7 @@ LP_8c0bead8:
 LP_8c0beadc:
           .DATA.L     H'80000000
 LP_8c0beae0:
-          .DATA.L     _FUN_8c0f6376
+          .DATA.L     _kmiReadRegister
 LP_8c0beae4:
           .DATA.L     _var_8c3437f4
 LP_8c0beae8:

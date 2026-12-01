@@ -1,4 +1,5 @@
 ; 0c3f50: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _FUN_8c0a7624
           .IMPORT     _FUN_8c0a7668
           .IMPORT     __divls
@@ -33,36 +34,36 @@
           .EXPORT     _FUN_8c0c4700
           .EXPORT     _FUN_8c0c490e
           .EXPORT     _FUN_8c0c4a12
-          .EXPORT     _FUN_8c0c4be2
-          .EXPORT     _FUN_8c0c4c24
-          .EXPORT     _FUN_8c0c4c3a
-          .EXPORT     _FUN_8c0c4cdc
-          .EXPORT     _FUN_8c0c4dc8
-          .EXPORT     _FUN_8c0c4dd8
-          .EXPORT     _FUN_8c0c4dea
-          .EXPORT     _FUN_8c0c4e2c
-          .EXPORT     _FUN_8c0c4e46
-          .EXPORT     _FUN_8c0c4e56
-          .EXPORT     _FUN_8c0c4e66
-          .EXPORT     _FUN_8c0c4e72
-          .EXPORT     _FUN_8c0c4e90
-          .EXPORT     _FUN_8c0c4e9a
-          .EXPORT     _FUN_8c0c4ea4
-          .EXPORT     _FUN_8c0c4eae
-          .EXPORT     _FUN_8c0c4eb8
-          .EXPORT     _FUN_8c0c4ec2
-          .EXPORT     _FUN_8c0c4eda
-          .EXPORT     _FUN_8c0c4ee4
-          .EXPORT     _FUN_8c0c4eee
-          .EXPORT     _FUN_8c0c4ef8
-          .EXPORT     _FUN_8c0c4f02
-          .EXPORT     _FUN_8c0c4f12
-          .EXPORT     _FUN_8c0c4f26
-          .EXPORT     _FUN_8c0c4f30
-          .EXPORT     _FUN_8c0c4f3a
-          .EXPORT     _FUN_8c0c4f44
-          .EXPORT     _FUN_8c0c4f74
-          .EXPORT     _FUN_8c0c4f7e
+          .EXPORT     _mpdrv_frame_recv_pre
+          .EXPORT     _mpdrv_frame_recv_post
+          .EXPORT     _mpdrv_frame_recv_main
+          .EXPORT     _mpdrv_exit
+          .EXPORT     _mpdrv_get_device
+          .EXPORT     _mpdrv_get_deviceinfo
+          .EXPORT     _mpdrv_get_portstatus
+          .EXPORT     _mpdrv_stat
+          .EXPORT     _mpdrv_ischanged
+          .EXPORT     _mpdrv_recognize
+          .EXPORT     _mpdrv_timeout
+          .EXPORT     _mpdrv_get_timeout
+          .EXPORT     _mpdrv_get_swapmode
+          .EXPORT     _mpdrv_nopcount
+          .EXPORT     _mpdrv_get_nopcount
+          .EXPORT     _mpdrv_speed
+          .EXPORT     _mpdrv_get_speed
+          .EXPORT     _mpdrv_get_version
+          .EXPORT     _mpdrv_debugmode
+          .EXPORT     _mpdrv_get_debugmode
+          .EXPORT     _mpdrv_dreqcount
+          .EXPORT     _mpdrv_get_dreqcount
+          .EXPORT     _mpdrv_optimize
+          .EXPORT     _mpdrv_get_optimize
+          .EXPORT     _mpdrv_rootplay
+          .EXPORT     _mpdrv_get_rootplay
+          .EXPORT     _mpdrv_gunmode
+          .EXPORT     _mpdrv_get_gunmode
+          .EXPORT     _mpdrv_autoflash
+          .EXPORT     _mpdrv_get_autoflash
           .EXPORT     _mpdrv_dpf
           .EXPORT     _mpdrv_swapmode
           .SECTION    PSG, CODE, ALIGN=4
@@ -1408,7 +1409,7 @@ LAB_8c0c4bd6:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0c4be2:
+_mpdrv_frame_recv_pre:
           MOV.L       LP_8c0c4cc8,R3
           MOV.W       LP_8c0c4cbe,R0
           STS.L       PR,@-R15
@@ -1445,7 +1446,7 @@ LAB_8c0c4c1c:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0c4c24:
+_mpdrv_frame_recv_post:
           MOV.L       LP_8c0c4cc8,R2
           MOV         #1,R1
           MOV.W       LP_8c0c4cbe,R0
@@ -1457,7 +1458,7 @@ _FUN_8c0c4c24:
           MOV.B       R2,@R3
           RTS
           MOV         R2,R0
-_FUN_8c0c4c3a:
+_mpdrv_frame_recv_main:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1547,7 +1548,7 @@ LP_8c0c4cd4:
           .DATA.L     _mpdrv_check_port
 LP_8c0c4cd8:
           .DATA.L     _mpdrv_make_devicedata
-_FUN_8c0c4cdc:
+_mpdrv_exit:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1676,7 +1677,7 @@ LAB_8c0c4dc2:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0c4dc8:
+_mpdrv_get_device:
           MOV         #44,R2
           MOV.L       LP_8c0c4e10,R3
           MUL.L       R2,R4
@@ -1685,7 +1686,7 @@ _FUN_8c0c4dc8:
           STS         MACL,R4
           RTS
           ADD         R4,R0
-_FUN_8c0c4dd8:
+_mpdrv_get_deviceinfo:
           MOV         #120,R2
           MOV.L       LP_8c0c4e10,R3
           MUL.L       R2,R4
@@ -1695,7 +1696,7 @@ _FUN_8c0c4dd8:
           ADD         R1,R0
           RTS
           ADD         R4,R0
-_FUN_8c0c4dea:
+_mpdrv_get_portstatus:
           MOV.L       LP_8c0c4e10,R3
           SHLL2       R4
           SHLL        R4
@@ -1735,10 +1736,10 @@ LP_8c0c4e24:
           .DATA.L     _vsprintf
 LP_8c0c4e28:
           .DATA.L     _init_8c1195c0
-_FUN_8c0c4e2c:
+_mpdrv_stat:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          BSR         _FUN_8c0c4dc8
+          BSR         _mpdrv_get_device
           MOV.L       R5,@R15
           MOV         R0,R4
           MOV.L       @(32,R4),R3
@@ -1749,32 +1750,32 @@ _FUN_8c0c4e2c:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0c4e46:
+_mpdrv_ischanged:
           STS.L       PR,@-R15
-          BSR         _FUN_8c0c4dc8
+          BSR         _mpdrv_get_device
           NOP
           LDS.L       @R15+,PR
           MOV         R0,R4
           MOV.B       @(12,R4),R0
           RTS
           EXTU.B      R0,R0
-_FUN_8c0c4e56:
+_mpdrv_recognize:
           STS.L       PR,@-R15
-          BSR         _FUN_8c0c4dc8
+          BSR         _mpdrv_get_device
           NOP
           LDS.L       @R15+,PR
           MOV         R0,R4
           MOV         #1,R0
           RTS
           MOV.B       R0,@(13,R4)
-_FUN_8c0c4e66:
+_mpdrv_timeout:
           MOV.L       LP_8c0c4f68,R2
           SHLL16      R4
           MOV.W       LP_8c0c4f4e,R0
           MOV.L       @R2,R3
           RTS
           MOV.L       R4,@(R0,R3)
-_FUN_8c0c4e72:
+_mpdrv_get_timeout:
           MOV.L       LP_8c0c4f68,R3
           MOV.W       LP_8c0c4f4e,R1
           MOV.L       @R3,R0
@@ -1791,37 +1792,37 @@ _mpdrv_swapmode:
           MOV.L       @R2,R3
           RTS
           MOV.L       R4,@(R0,R3)
-_FUN_8c0c4e90:
+_mpdrv_get_swapmode:
           MOV.L       LP_8c0c4f68,R3
           MOV.W       LP_8c0c4f50,R1
           MOV.L       @R3,R0
           RTS
           MOV.L       @(R0,R1),R0
-_FUN_8c0c4e9a:
+_mpdrv_nopcount:
           MOV.L       LP_8c0c4f68,R2
           MOV.W       LP_8c0c4f52,R0
           MOV.L       @R2,R3
           RTS
           MOV.L       R4,@(R0,R3)
-_FUN_8c0c4ea4:
+_mpdrv_get_nopcount:
           MOV.L       LP_8c0c4f68,R3
           MOV.W       LP_8c0c4f52,R1
           MOV.L       @R3,R0
           RTS
           MOV.L       @(R0,R1),R0
-_FUN_8c0c4eae:
+_mpdrv_speed:
           MOV.L       LP_8c0c4f68,R2
           MOV.W       LP_8c0c4f54,R0
           MOV.L       @R2,R3
           RTS
           MOV.L       R4,@(R0,R3)
-_FUN_8c0c4eb8:
+_mpdrv_get_speed:
           MOV.L       LP_8c0c4f68,R3
           MOV.W       LP_8c0c4f54,R1
           MOV.L       @R3,R0
           RTS
           MOV.L       @(R0,R1),R0
-_FUN_8c0c4ec2:
+_mpdrv_get_version:
           TST         R4,R4
           BT          LAB_8c0c4ecc
           MOV.L       LP_8c0c4f6c,R3
@@ -1836,31 +1837,31 @@ LAB_8c0c4ecc:
 LAB_8c0c4ed6:
           RTS
           NOP
-_FUN_8c0c4eda:
+_mpdrv_debugmode:
           MOV.L       LP_8c0c4f68,R2
           MOV.W       LP_8c0c4f56,R0
           MOV.L       @R2,R3
           RTS
           MOV.L       R4,@(R0,R3)
-_FUN_8c0c4ee4:
+_mpdrv_get_debugmode:
           MOV.L       LP_8c0c4f68,R3
           MOV.W       LP_8c0c4f56,R1
           MOV.L       @R3,R0
           RTS
           MOV.L       @(R0,R1),R0
-_FUN_8c0c4eee:
+_mpdrv_dreqcount:
           MOV.L       LP_8c0c4f68,R2
           MOV.W       LP_8c0c4f58,R0
           MOV.L       @R2,R3
           RTS
           MOV.L       R4,@(R0,R3)
-_FUN_8c0c4ef8:
+_mpdrv_get_dreqcount:
           MOV.L       LP_8c0c4f68,R3
           MOV.W       LP_8c0c4f58,R1
           MOV.L       @R3,R0
           RTS
           MOV.L       @(R0,R1),R0
-_FUN_8c0c4f02:
+_mpdrv_optimize:
           MOV.L       LP_8c0c4f68,R5
           MOV.W       LP_8c0c4f5a,R0
           MOV.L       @R5,R3
@@ -1869,7 +1870,7 @@ _FUN_8c0c4f02:
           MOV.L       @R5,R3
           RTS
           MOV.L       R4,@(R0,R3)
-_FUN_8c0c4f12:
+_mpdrv_get_optimize:
           MOV.L       LP_8c0c4f68,R3
           MOV.W       LP_8c0c4f5c,R1
           MOV.L       @R3,R0
@@ -1878,25 +1879,25 @@ _FUN_8c0c4f12:
           .DATA.L     H'911ED312
           .DATA.L     H'000B6032
           .DATA.W     H'001E
-_FUN_8c0c4f26:
+_mpdrv_rootplay:
           MOV.L       LP_8c0c4f68,R2
           MOV.W       LP_8c0c4f60,R0
           MOV.L       @R2,R3
           RTS
           MOV.L       R4,@(R0,R3)
-_FUN_8c0c4f30:
+_mpdrv_get_rootplay:
           MOV.L       LP_8c0c4f68,R3
           MOV.W       LP_8c0c4f60,R1
           MOV.L       @R3,R0
           RTS
           MOV.L       @(R0,R1),R0
-_FUN_8c0c4f3a:
+_mpdrv_gunmode:
           MOV.L       LP_8c0c4f68,R2
           MOV.W       LP_8c0c4f62,R0
           MOV.L       @R2,R3
           RTS
           MOV.L       R4,@(R0,R3)
-_FUN_8c0c4f44:
+_mpdrv_get_gunmode:
           MOV.L       LP_8c0c4f68,R3
           MOV.W       LP_8c0c4f64,R1
           MOV.L       @R3,R0
@@ -1932,13 +1933,13 @@ LP_8c0c4f6c:
           .DATA.L     __mp_MajorVersion
 LP_8c0c4f70:
           .DATA.L     __mp_MinorVersion
-_FUN_8c0c4f74:
+_mpdrv_autoflash:
           MOV.L       LP_8c0c4f8c,R2
           MOV.W       LP_8c0c4f88,R0
           MOV.L       @R2,R3
           RTS
           MOV.L       R4,@(R0,R3)
-_FUN_8c0c4f7e:
+_mpdrv_get_autoflash:
           MOV.L       LP_8c0c4f8c,R3
           MOV.W       LP_8c0c4f88,R1
           MOV.L       @R3,R0

@@ -228,7 +228,7 @@ for what they do not account for: 44 in PSG (0x1F474 bytes, the largest
 `0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 7 in the runtime's P
 (0xD9C), 15 in CSG, 15 in DSG, 1 in DSG32, 16 in BSG, 2 in BSG32, 1 each in
 C and DSGLH. The units with labels named from a byte-identical SDK
-member carry `@library` (Taken 90 to 92).
+member carry `@library` (Taken 90 to 93).
 
 ## NAOMI-only units
 
