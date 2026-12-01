@@ -1045,7 +1045,30 @@ Each one says what was done and how to undo it.
   the flags' name, the early return as `if`/`else`. The forcing oracle runs on
   `naomi/src` units after two local patches (`fleet2/oracle/m`: `paths.py`
   lists them, `force.py` links `naomi/`); its scratch-pick listing is wrong
-  under R10.1.
+  under R10.1. Counts (`naomi_wip/helpers_cart/tcc.sh`): Request 12, Read 71.
+  Pass 2 (2026-11-30, no change kept):
+  - `nlasec.lib` (rev 1.4, Jan 2000; `nlasec.h` rev 1.3 added
+    `nlaNRSDecodeRead`, the ROM's is older): its `DecodeRequest` is byte for
+    byte our compile, picks included, so the ROM's rev differs in source (or
+    compiler) there. Its `DecodeRead` has the ROM's prologue allocation (LOW
+    r13, 0x4001 r11, `&nlaPFSBBank` r0) and reads into r13, but shifts the
+    size in place (word in r7); ours differs from both.
+  - Read, oracle: LOW, `&nlaPFSBBank`, 0x4001 and HIGH all tie at pr=4, so
+    their rank order follows the lreg set (any loop-local change reshuffles
+    it). The ROM's order is LOW > bank > 0x4001 > HIGH; the rank-2 callee-saved
+    lreg is renamed to r0 by a later pass unless its register is reused (the
+    ROM keeps r13 because the loop's read shares it, and renames bank's r12).
+    `reg:` forcing with a separate read local (`Uint32 data; int word`) gives
+    the ROM's loop (copied `size / 2` in r7, word r6, i r4, read r13); the
+    prologue then renames HIGH instead. Not reached from source.
+  - Read, measured: `Uint32 data` + `int word = (Uint16) data` 77;
+    `Uint16 word` 73 (`shlr8`, the ROM shifts with `shad`); `(Uint16) data`
+    at the uses 73; `& 0xffff` 71-77; `dst[0]`/`dst[1]`, `dst += 2` 81;
+    `Uint16 data` 77; `Sint32` 77. Permuter 5 min: only the last three port
+    stores moved into the `for` init (T1, not a source form).
+  - Request: a `bank` local 28; `(Uint16) nlaPFSBBank` 12; four more `|`
+    orders 12. Its picks fit `0xc000` being picked before `&nlaPFSBBank`
+    (r1, then r0); the ROM picks the bank first.
 - **`cabinet`: 8 functions do not match** (49 do), so the unit is still
   built from `naomi/asm/023be8_cabinet.src`; its D and B match, its C does
   not (below). Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`).
