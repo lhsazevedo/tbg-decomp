@@ -1192,6 +1192,18 @@ Each one says what was done and how to undo it.
     1.55J's `sdPstmSetDrctLev`/`SetFxLev`, 2 bytes off, Taken 93). Undo:
     reverse the rename table (this commit's diff) and drop the seven tags.
 
+96. **`0475c4`'s misses, a third pass** (114 of 127 match; still built from
+    asm). `FUN_8c048b1c` matches: the frame's block byte is `i * 16`, not
+    `i << 4` (SHC strength-reduces the shift into a second counter stepping
+    by 16; the multiply stays on `i`, as in the ROM), and the 16-byte copy
+    is `for (n = 0; n < 16; n++)` (a `dt` loop); the registers this frees
+    leave `src` in the ROM's frame slot (88 -> 0; each change alone 18 and
+    85). `nlaVersionInfo` matches with it (its pick followed
+    `FUN_8c048b1c`, 4 -> 0). Closer: `nlaCheckCreditEnough` 18 -> 16
+    (`chute = ... == 0 ? 0 : pl;`, the ROM's `bra` with `mov #0` in its
+    slot). The rest are under Open with what was measured. Undo: revert the
+    commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1248,7 +1260,7 @@ Each one says what was done and how to undo it.
 
 ## Open (yours)
 
-- **`0475c4`: fifteen functions do not match** (112 of 127 do); the unit is still built
+- **`0475c4`: thirteen functions do not match** (114 of 127 do); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   - `FUN_8c04761a` (14), `FUN_8c047678` (18), `FUN_8c047716` (34),
@@ -1264,15 +1276,28 @@ Each one says what was done and how to undo it.
     parameter, `volatile`, a `Uint16` return; the helper's difference in a
     local (31), a `Uint8 *` pointer difference (16), two assignments (38);
     the permuter on `FUN_8c04761a` (5 min): nothing.
+    Third pass (Taken 96), the helper's body: the difference in a local
+    (31), `-(..) + 0xf8` (15), a `Uint8 *` difference (16), an `(int)`
+    cast (20), `size = 0xf8; size -= ..` (27); the helper taking the
+    offset (`0xf8 - off`, 31) or `a->data_0x08` (27). None keeps the ROM's
+    `sub; neg` grouping.
   - `FUN_8c04778c` (49): NAOMI reloads `var_8c252678` after storing
     0xa0200008 into it; ours propagates the constant (the sum's length
     becomes 0xa0200100 - (a + 8), CSE'd with `b`). `volatile` on the
     pointer reloads it (47) but costs a second pool load. The ROM reloads
     `var_8c25267c` too; the five stores in an inline helper: 50 and 62.
+    Third pass: `var_8c25267c = var_8c252678;` (52); the chain
+    `var_8c25267c = var_8c252678 = ...` (47, the base still folds: not
+    kept); the permuter (5 min, 4042 compiles): d3 32 -> 30 by swapping
+    the `sum` reads, the base still folded.
   - `FUN_8c0478ec` (22): NAOMI reads `var_8c2526b4` twice for the second
     copy (destination and count); ours CSEs it. All 36 orders of the six
     assignments: no match (best 15). An inline word-copy helper for one or
     both copies: 21, 25.
+    Third pass: `var_8c2526b4` `volatile` (13, but the unit +32); an
+    inline `copyOut(size, dst)` mirroring `FUN_8c0479f8` (33), one taking
+    only `dst` (23); `dst += size >> 2` (40); the permuter (5 min, 880
+    compiles): nothing.
   - Batch 2 (Taken 84), six more:
     - `nlaLoadBootService` (8, was 16): `v &= 0x0fff0000;` as its own
       statement gives the word r4 (the oracle's `v +2`). Left: 0x0c010000 and
@@ -1280,6 +1305,9 @@ Each one says what was done and how to undo it.
       the mask and 8 +1), a tie of two bucket-0 numbers the statement order
       does not move. No effect: `v = *p++ & mask`, the test without `v`,
       operand orders, `v = v & mask`, `(v &= mask) != ..`, declaration orders.
+      Third pass: `p[i]` (12), `if (v == ..) continue; return;` (15),
+      `break` and a test of `i` after the loop (19, 20), a `do`/`while`
+      (8), the constant first (8).
     - `FUN_8c048492` (439): ours calls `__divls` for the frame length's
       pointer difference (NAOMI shifts), so it saves PR and the frame is
       allocated differently; NAOMI also keeps the address's low byte in a
@@ -1290,16 +1318,10 @@ Each one says what was done and how to undo it.
       the last copy's `src` +1 halves it (d3 13 -> 7); `src = var_8c2526e4;
       src += 18` (34), `p = frame` for either reset (71), `&frame[0]` in the
       calls (89), an inline byte-copy helper for the last two copies (36).
-    - `FUN_8c048b1c` (88): NAOMI keeps the EEPROM source pointer in a stack
-      slot (read and written back each byte) and computes `i << 4` each
-      block; ours keeps it in a register and strength-reduces. Tried: the
-      copies' assignment orders, a `0..16` loop, `i += 16`. Oracle (one
-      run): `src` -1 gives d3 64 -> 50, forcing it to a slot 65; no single
-      count, so a shape (the per-byte slot looks like an address-taken or
-      memory `src`).
-    - `nlaVersionInfo` (4): r2 vs r3 for the address; the pick follows the
-      function before it (`libam.lib`'s copy, after other neighbours, picks
-      r3 like ours), so it waits on `FUN_8c048b1c`.
+      Third pass: the copies as counted `for (n = 0; n < N; n++)` loops
+      (the 0x80 one: 20; the 18s: 32-36); the permuter (5 min, 3427
+      compiles): nothing.
+    - `FUN_8c048b1c` and `nlaVersionInfo`: match (Taken 96).
   - Batch 3 (Taken 85), four more:
     - `nlaJAMMAAcknowledge2` (25) and `nlaJAMMAAcknowledge2Double` (17): the
       ROM's send loop tests `r15 == -1` (the address of the frame slot that
@@ -1309,7 +1331,9 @@ Each one says what was done and how to undo it.
       `while (mpdrv_setcmd(...) == -1)` is 16 but retries (a test shows it);
       one plain call 59. Tried: a `ret` local's address (22), `top` reused as
       the copy pointer (19), index and pointer copy loops.
-    - `nlaCheckCreditEnough` (18, was 55): a `coin` pointer local set in
+      Third pass: the permuter on `nlaJAMMAAcknowledge2Double` (5 min, 4077
+      compiles): nothing.
+    - `nlaCheckCreditEnough` (16, was 55; 18 before Taken 96): a `coin` pointer local set in
       each arm (`coin = field_0x30; coin[0] = coin[1] = 0;` /
       `coin = &field_0x30[chute]; *coin = 0;`) gives the ROM's `work + 48`
       and `@(4)`. Left: ours keeps 0 in r6 for `chute = 0` and both arms and
@@ -1317,6 +1341,13 @@ Each one says what was done and how to undo it.
       drop 0's candidacy (0 -1: worse). No effect or worse: the pointer set
       once before the `if` (37), only in the first arm (57), `coin += chute`
       (52), separate zero stores (43), the arms swapped (37).
+      Third pass: `chute` as `== 0 ? 0 : pl` (16, kept: the ROM's `bra`
+      with `mov #0` in its slot); `chute ? pl : 0` (43), the `if` negated
+      (18), `chute = 0; if (..) chute = pl;` (19). With it: the second arm
+      as a plain indexed store (33), both arms plain (47), `coin =
+      field_0x30; coin[chute] = 0;` (17), separate stores (110), the arms
+      swapped (16). Left: both arms' zero still shares r6 and the last
+      store merges. The permuter (5 min, before the ternary): nothing.
     - `nlaUpdateTotalTime` (6): `&var_8c2535e0` loaded before the `or` and
       `p[1]` read after the subtraction. Tried: `int`/`Uint32` for the time,
       `-=` first, operand orders, the global typed `Uint32 *` (kept: 10 -> 6).
@@ -1326,6 +1357,9 @@ Each one says what was done and how to undo it.
       found nothing. Oracle: only two lregs, the miss is a scratch pick (the
       second word read into r0 after the `sub`); its scratch forcing does
       not run under R10.1.
+      Third pass: `(Uint16)` casts for the masks (6), `volatile Uint16`
+      reads (10), `* 0x10000` (6), `+` for the `|` (6). `libam.lib`'s later
+      `nlam` has the ROM's bytes for this function.
   - `FUN_8c048492` now 257 (was 439): `(addr & 0xff) << 24` in the frame
     header (the ROM keeps `addr & 0xff` in a frame slot for the checksum)
     and the checksum loop as `do {} while (--i)`. The `__divls` is not the
@@ -1337,6 +1371,7 @@ Each one says what was done and how to undo it.
     `char`/`Uint8` sums made it worse. Stopped there. Oracle (one run): 4 is
     a candidate (priori 10, r9) and forcing cannot drop a candidate, so the
     ROM's source must have fewer uses of 4 per block.
+    Third pass: the checksum as `for (i = 0; i < 24; i++)` (269).
 - **`cart`: two functions do not match** (`nlaPFSBAccessBank` does), so the
   unit is still built from `naomi/asm/0474b0_cart.src`. Both differ only in
   registers: `nlaPFSBDecodeRequest` in three scratch picks (`&nlaPFSBBank` and
@@ -1729,3 +1764,4 @@ Each one says what was done and how to undo it.
 - naomi/asm: library-side SDK-name sweep, batch 3: 78 labels in four units named from byte-identical SDK members (NAOMI kamui's `fballoc_`/`hwinit_`/`inifile_`/`interupt_`/`kmasm_`/`kmframe_`/`kmimem_`/`tactrl_`/`video_`, `mpapi_`, `mpsmp_`), four units `@library`; three items left under Open (Taken 93).
 - naomi/asm: library-side SDK-name sweep, batch 4 (data-only units): 40 labels in eleven CSG/DSG units named from SDK members' data (`pdmain_`, `syMalloc_`, `gdfs_`, `pdvib_`, `kdapi_`, `syMmu_`, `njSystem_`, `adx_stms`, `sj_mem`/`sj_rbf`/`sj_uni`, `njGlobal_`, NAOMI kamui's `internal_`/`kmsurfac_`/`fballoc_`/`tactrl_`), eleven units `@library`; two items left under Open (Taken 94).
 - naomi/asm: library-side SDK-name sweep, batch 5 (bss-only units): 61 labels in seven BSG/BSG32 units named from the SDK members that own them (`pdmain_`, `syMalloc_`, `adx_stms`, `sj_mem`/`sj_rbf`/`sj_uni`, `pdvib_`, `kdapi_`, `njGlobal_`, NAOMI kamui's `internal_`/`kmsurfac_`/`kmvtxbuf_`), seven units `@library`; label merges left under Open (Taken 95).
+- naomi/src: `0475c4` third misses pass: `FUN_8c048b1c` and `nlaVersionInfo` match (`i * 16` for the block byte, a counted copy loop), `nlaCheckCreditEnough` 18 -> 16; thirteen misses left, the unit still built from asm (Taken 96).

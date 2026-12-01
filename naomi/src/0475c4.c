@@ -2102,10 +2102,10 @@ STATIC void FUN_8c048b1c(void) {
     for (i = 0; i < 8; i++) {
         dst = frame;
         *dst++ = 0x0b;
-        *dst++ = i << 4;
+        *dst++ = i * 16;
         *dst++ = 0x10;
         *dst++ = 0;
-        for (n = 16; n != 0; n--) {
+        for (n = 0; n < 16; n++) {
             *dst++ = *src++;
         }
         do {
@@ -2830,11 +2830,7 @@ int nlaCheckCreditEnough(int pl, int sequence) {
     if (var_8c252a40[pl].status_0x03 != 2) {
         return 0;
     }
-    if (var_8c252920.chuteType_0x08 == 0) {
-        chute = 0;
-    } else {
-        chute = pl;
-    }
+    chute = var_8c252920.chuteType_0x08 == 0 ? 0 : pl;
     if (var_8c252920.coinFlag_0x0c != 1) {
         if (var_8c252920.chuteType_0x08 == 0) {
             coin = var_8c252964.field_0x30;
