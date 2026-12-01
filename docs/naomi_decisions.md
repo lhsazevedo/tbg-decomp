@@ -886,6 +886,12 @@ Each one says what was done and how to undo it.
     (no `menu` local). The `drawCursor`/`wheelIdle` tests lost their
     per-object stack addresses. The data layout switch waits for the
     last eight (see Open).
+89. **Flags named for `game` renamed for `cabinet` (023be8), whose code they
+    use:** `NAOMI_CHANGE_GAME_VIB_PLAYER` -> `NAOMI_CHANGE_CABINET_VIB_PLAYER`,
+    `NAOMI_CHANGE_DATA_EMPTY_IN_GAME` -> `NAOMI_CHANGE_DATA_EMPTY_IN_CABINET`,
+    `NAOMI_CHANGE_FORTY_FIVE_IN_GAME` -> `NAOMI_CHANGE_FORTY_FIVE_IN_CABINET`;
+    docs/naomi.md and version.h's comments say `cabinet`'s where they meant
+    023be8 (earlier entries here keep the old wording). Undo: reverse sed.
 
 ## Decided (2026-11-28)
 
@@ -1176,9 +1182,6 @@ Each one says what was done and how to undo it.
   is tested; the port tests wait in `~/code/tweaking/naomi_wip/cart_register_tests`
   for P1/P2 addresses to map to physical ones.
 
-- **Flags named for `game` are `023be8`'s**: `NAOMI_CHANGE_GAME_VIB_PLAYER`,
-  `NAOMI_CHANGE_DATA_EMPTY_IN_GAME`, `NAOMI_CHANGE_FORTY_FIVE_IN_GAME`, and the
-  docs' older "`game`'s `FUN_`" wording. Rename (one sed each)?
 - **Left untested: `passenger`'s Ome BGM case** (`stopSceneTask`'s end and
   `skipStopTask`): NAOMI's Ome arm sets no track, so the call passes whatever
   r5 holds; nothing real to assert.
@@ -1288,3 +1291,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4` misses pass: `FUN_8c0489e2` matches (plain global in the wait loop, `NM_STATIC`), `nlaLoadBootService` 16 -> 8, `nlaCheckCreditEnough` 55 -> 18; fifteen misses left, the unit still built from asm (Taken 86).
 - naomi/src: `cabinet` misses pass: seven more match (`ClearMacFiles`, `VibStart`, `VibStep`, `motorSetupStep`, `RecordPlay`, `compareStage`, `compareScore`), `RankInsert` 182 -> 151, `readReplies` 83 -> 55, `GetAxis` 21 -> 9; eight misses left, the unit still built from asm (Taken 87).
 - naomi/src: `title` misses pass: seven more match (`drawCursor`, `rankingShown`, `wheelSettle`, `freeGroup`, `requestMap`, `setStateByCredit`, `wheelIdle`), `stopMapLoading` 7 -> 2, `TitleDrawCredits` 103 -> 77; eight misses left, the unit still built from asm (Taken 88).
+- Flags named for `game` renamed for `cabinet` (Taken 89).

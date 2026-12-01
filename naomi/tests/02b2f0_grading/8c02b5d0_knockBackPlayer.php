@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_GAME_VIB_PLAYER: game's pattern player plays patterns 3/4/5 (DC
+ * NAOMI_CHANGE_CABINET_VIB_PLAYER: game's pattern player plays patterns 3/4/5 (DC
  * VibStart(4/5/6)). NAOMI_CHANGE_ARCADE_PENALTIES: -20/-25/-30 (DC
  * -30/-60/-200).
  */

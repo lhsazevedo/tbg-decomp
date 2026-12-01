@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// NAOMI_CHANGE_FORTY_FIVE_IN_GAME: "FortyFive" is game's.
+// NAOMI_CHANGE_FORTY_FIVE_IN_CABINET: "FortyFive" is game's.
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 

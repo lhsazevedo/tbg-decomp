@@ -10,7 +10,7 @@ use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 // engineState_0x2e0 dispatch (relax/settle/ramp) and the mirror-button +
 // steering-wheel-ramp tail that follows it.
 
-// NAOMI_CHANGE_GAME_VIB_PLAYER: starting the engine plays game's pattern 1
+// NAOMI_CHANGE_CABINET_VIB_PLAYER: starting the engine plays game's pattern 1
 // (DC: VibStart(0)); otherwise the DC cases.
 return new class extends TestCase {
     private function resolveSymbols(): void {

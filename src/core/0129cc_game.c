@@ -753,7 +753,7 @@ void GameInit_8c0134ec() {
         SndSetSoundMode_8c0108c0(SYD_CFG_STEREO);
     }
 
-#if NAOMI_CHANGE_GAME_VIB_PLAYER
+#if NAOMI_CHANGE_CABINET_VIB_PLAYER
     CabinetVibReset_8c0243a2();
 #else
     VibClear_8c010fbe();

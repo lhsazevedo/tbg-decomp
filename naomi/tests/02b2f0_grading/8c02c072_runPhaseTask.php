@@ -9,7 +9,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
  * fade callback, and phase 4 then shows results' run end screen; the task
  * uninstalls itself (it takes its Task). NAOMI_CHANGE_RELINE_BUS: phases 6
  * and 7 fade out to onFadeReline. NAOMI_CHANGE_NO_PAD_VIB_PORT: the vibration
- * stop is unconditional. NAOMI_CHANGE_GAME_VIB_PLAYER: wall hits play game's
+ * stop is unconditional. NAOMI_CHANGE_CABINET_VIB_PLAYER: wall hits play game's
  * patterns. NAOMI_CHANGE_ARCADE_PENALTIES: the deltas.
  */
 return new class extends TestCase {

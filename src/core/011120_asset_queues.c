@@ -167,7 +167,7 @@ void *var_8c173cb4;
  */
 
 /* The base dir a queue carries when it holds nothing to load. */
-#if NAOMI_CHANGE_DATA_EMPTY_IN_GAME
+#if NAOMI_CHANGE_DATA_EMPTY_IN_CABINET
 STATIC char *init_dataEmpty_8c03be7c = const_dataEmpty_8c04ef04;
 #else
 STATIC char *init_dataEmpty_8c03be7c = "DATA EMPTY";

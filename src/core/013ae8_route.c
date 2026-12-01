@@ -603,7 +603,7 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
             requestCourseAssets_8c014088();
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteSetLatch_8c014330);
-#if NAOMI_CHANGE_GAME_VIB_PLAYER
+#if NAOMI_CHANGE_CABINET_VIB_PLAYER
             CabinetVibReset_8c0243a2();
 #endif
             task->stage_0x08++;
@@ -741,7 +741,7 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
             syncSegmentAssets_8c013f78();
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, TileStreamLoad_8c021810, TileStreamRequestUpload_8c02190a, 0, RouteSetLatch_8c014330);
-#if NAOMI_CHANGE_GAME_VIB_PLAYER
+#if NAOMI_CHANGE_CABINET_VIB_PLAYER
             CabinetVibReset_8c0243a2();
 #endif
             task->stage_0x08++;

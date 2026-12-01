@@ -8,7 +8,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 // a hold state that waits out its timer. NAOMI_CHANGE_SEGMENT_START_CARDS: the
 // teardown sets the segment's schedule time and, in a run, shows its start
 // card. NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE: no interior texture to bind.
-// NAOMI_CHANGE_GAME_VIB_PLAYER: CabinetVibReset_8c0243a2 after the pass starts.
+// NAOMI_CHANGE_CABINET_VIB_PLAYER: CabinetVibReset_8c0243a2 after the pass starts.
 return new class extends TestCase {
     /** State 0: start the screen, arm the segment's cutscene, sync its assets, start the pass, draw. */
     public function test_state0_starts_pass(): void

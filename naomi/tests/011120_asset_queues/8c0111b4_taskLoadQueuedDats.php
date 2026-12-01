@@ -1,6 +1,6 @@
 <?php
 
-// NAOMI_CHANGE_DATA_EMPTY_IN_GAME: "DATA EMPTY" is game's.
+// NAOMI_CHANGE_DATA_EMPTY_IN_CABINET: "DATA EMPTY" is game's.
 
 declare(strict_types=1);
 

@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 // NAOMI_CHANGE_ARCADE_LOADING_SCREEN: the arcade screen, and a hold state that
-// waits out its timer. NAOMI_CHANGE_GAME_VIB_PLAYER, NAOMI_CHANGE_ARCADE_MAC_FILES,
+// waits out its timer. NAOMI_CHANGE_CABINET_VIB_PLAYER, NAOMI_CHANGE_ARCADE_MAC_FILES,
 // NAOMI_CHANGE_RELINE_BUS, NAOMI_CHANGE_SEGMENT_START_CARDS and
 // NAOMI_CHANGE_ATTRACT_GUIDE add calls and the teardown's other handoffs.
 return new class extends TestCase {

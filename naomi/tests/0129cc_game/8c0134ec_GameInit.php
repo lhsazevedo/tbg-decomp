@@ -8,7 +8,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
  * GameInit starts NAOMI's I/O first and brings it up after the boot requests
  * (NAOMI_CHANGE_ARCADE_IO); more texture memory and vertex buffers
  * (NAOMI_CHANGE_GRAPHICS_MEMORY); 023be8's vibration reset
- * (NAOMI_CHANGE_GAME_VIB_PLAYER); njPrint (NAOMI_CHANGE_INIT_PRINT); NAOMI's
+ * (NAOMI_CHANGE_CABINET_VIB_PLAYER); njPrint (NAOMI_CHANGE_INIT_PRINT); NAOMI's
  * queue sizes, \COMMON door motion and warning sheet
  * (NAOMI_CHANGE_BOOT_ASSETS); the arcade loading screen instead of DC's
  * (NAOMI_CHANGE_ARCADE_LOADING_SCREEN); the common menu resources

@@ -118,13 +118,13 @@
 #define NAOMI_CHANGE_RELINE_BUS NAOMI_DEFAULT
 #endif
 
-/* Vibration goes through a pattern player of NAOMI's own in game: VibClear's
+/* Vibration goes through a pattern player of NAOMI's own in cabinet: VibClear's
    callers call CabinetVibReset_8c0243a2 instead, driveCueTask starts pattern 0
    (CabinetVibStart_8c0242f4) where it called VibStart and steps it (CabinetVibStep_8c024332) where
    it called VibUpdate, and BusInputUpdate starts pattern 1 where it called
    VibStart(0). */
-#ifndef NAOMI_CHANGE_GAME_VIB_PLAYER
-#define NAOMI_CHANGE_GAME_VIB_PLAYER NAOMI_DEFAULT
+#ifndef NAOMI_CHANGE_CABINET_VIB_PLAYER
+#define NAOMI_CHANGE_CABINET_VIB_PLAYER NAOMI_DEFAULT
 #endif
 
 /* The common menu resources (var_menuState.resourceGroupA_0x00) stay loaded:
@@ -182,8 +182,8 @@
 #define NAOMI_CHANGE_REVERSE_BEEP NAOMI_DEFAULT
 #endif
 
-/* BusCameraUpdate: the view changes on the cabinet's switch 0x10 (game's
-   CabinetGetSwitches_8c024c7e), not the pad's Y, and never in the attract demo. */
+/* BusCameraUpdate: the view changes on the cabinet's switch 0x10
+   (CabinetGetSwitches_8c024c7e), not the pad's Y, and never in the attract demo. */
 #ifndef NAOMI_CHANGE_ARCADE_VIEW_BUTTON
 #define NAOMI_CHANGE_ARCADE_VIEW_BUTTON NAOMI_DEFAULT
 #endif
@@ -201,10 +201,10 @@
 #define NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS NAOMI_DEFAULT
 #endif
 
-/* asset_queues' empty base dir points at game's "DATA EMPTY"; asset_queues
+/* asset_queues' empty base dir points at cabinet's "DATA EMPTY"; asset_queues
    has no C section. */
-#ifndef NAOMI_CHANGE_DATA_EMPTY_IN_GAME
-#define NAOMI_CHANGE_DATA_EMPTY_IN_GAME NAOMI_DEFAULT
+#ifndef NAOMI_CHANGE_DATA_EMPTY_IN_CABINET
+#define NAOMI_CHANGE_DATA_EMPTY_IN_CABINET NAOMI_DEFAULT
 #endif
 
 /* MenuState gains a word at 0x78 (unidentified; title's), which moves
@@ -258,12 +258,12 @@
 #define NAOMI_CHANGE_ARCADE_RUN_END_SCREEN NAOMI_DEFAULT
 #endif
 
-/* InputCheckColdBoot's "FortyFive" is game's (8C04EF10, after "DATA EMPTY"). */
-#ifndef NAOMI_CHANGE_FORTY_FIVE_IN_GAME
-#define NAOMI_CHANGE_FORTY_FIVE_IN_GAME NAOMI_DEFAULT
+/* InputCheckColdBoot's "FortyFive" is cabinet's (8C04EF10, after "DATA EMPTY"). */
+#ifndef NAOMI_CHANGE_FORTY_FIVE_IN_CABINET
+#define NAOMI_CHANGE_FORTY_FIVE_IN_CABINET NAOMI_DEFAULT
 #endif
 
-/* var_bootSentinel is 8 bytes: strcpy's "FortyFive" runs 2 bytes into game's
+/* var_bootSentinel is 8 bytes: strcpy's "FortyFive" runs 2 bytes into cabinet's
    B. */
 #ifndef NAOMI_CHANGE_BOOT_SENTINEL_8_BYTES
 #define NAOMI_CHANGE_BOOT_SENTINEL_8_BYTES NAOMI_DEFAULT

@@ -242,7 +242,7 @@ return [
         [
             // The cabinet's gear lever and its copies of the pedal functions
             // (NAOMI_CHANGE_ARCADE_BUS_CONTROLS); BusInputUpdate starts game's
-            // vibration pattern (NAOMI_CHANGE_GAME_VIB_PLAYER).
+            // vibration pattern (NAOMI_CHANGE_CABINET_VIB_PLAYER).
             "tests" => [
                 "../tests/024280_bus_input/8c024280_BusInputCapMirrorTraffic.php",
                 "tests/024280_bus_input/8c0242ce_updateGearSelector.php",
@@ -289,7 +289,7 @@ return [
         ],
         [
             // NAOMI_CHANGE_NO_PAD_VIB_PORT, NAOMI_CHANGE_INPUT_RAW_TASK and
-            // NAOMI_CHANGE_FORTY_FIVE_IN_GAME give four of these NAOMI
+            // NAOMI_CHANGE_FORTY_FIVE_IN_CABINET give four of these NAOMI
             // counterparts; the motor checks are NAOMI_CHANGE_MOTOR_STATUS.
             "tests" => [
                 "../tests/012324_input/8c012324_inputMenuTask.php",
@@ -431,7 +431,7 @@ return [
         ],
         [
             // The empty base dir's "DATA EMPTY" is game's
-            // (NAOMI_CHANGE_DATA_EMPTY_IN_GAME), so the tests that read it
+            // (NAOMI_CHANGE_DATA_EMPTY_IN_CABINET), so the tests that read it
             // have NAOMI counterparts; the texlist and PVM loaders' also
             // cover NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS.
             "tests" => [
@@ -499,7 +499,7 @@ return [
         ],
         [
             // NAOMI changes what both DC tests check: vibration
-            // (NAOMI_CHANGE_GAME_VIB_PLAYER), the stop-name ADX
+            // (NAOMI_CHANGE_CABINET_VIB_PLAYER), the stop-name ADX
             // (NAOMI_CHANGE_STOP_NAME_ADX) and DriveCueInit's reverse-beep
             // reset (NAOMI_CHANGE_REVERSE_BEEP).
             "tests" => [

@@ -12,7 +12,7 @@
 #include "024280_bus_input.h"
 #include "02b2f0_grading.h"
 #include "version.h"
-#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS || NAOMI_CHANGE_GAME_VIB_PLAYER
+#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS || NAOMI_CHANGE_CABINET_VIB_PLAYER
 #include "0129cc_game.h"
 #endif
 #if NAOMI_CHANGE_REVERSE_BEEP
@@ -284,7 +284,7 @@ void BusInputUpdate_8c0246b2(void)
             if (var_peripherals_8c1ba35c.r > var_progress_8c1ba1cc.accelSensitivity_0xd0 / 2) {
                 var_busState_8c1bb9d0.idleFrameCounter_0x2ec = 0;
                 var_busState_8c1bb9d0.engineState_0x2e0 = 1;
-#if NAOMI_CHANGE_GAME_VIB_PLAYER
+#if NAOMI_CHANGE_CABINET_VIB_PLAYER
                 CabinetVibStart_8c0242f4(1);
 #else
                 VibStart_8c010f7a(0);
@@ -381,7 +381,7 @@ void BusInputUpdate_8c0246b2(void)
             } else {
                 var_busState_8c1bb9d0.engineState_0x2e0 = 1;
                 var_busState_8c1bb9d0.idleFrameCounter_0x2ec = 0;
-#if NAOMI_CHANGE_GAME_VIB_PLAYER
+#if NAOMI_CHANGE_CABINET_VIB_PLAYER
                 CabinetVibStart_8c0242f4(1);
 #else
                 VibStart_8c010f7a(0);

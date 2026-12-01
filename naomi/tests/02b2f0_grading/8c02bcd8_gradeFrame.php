@@ -9,7 +9,7 @@ use Lhsazevedo\Sh4ObjTest\Simulator\CallingConventions\RiroCallingConvention;
  * NAOMI_CHANGE_LATE_DRAIN: running late drains 023be8's CabinetGetLateDrain_8c0249ac() every
  * 30 frames and sets the late blink, cleared on time.
  * NAOMI_CHANGE_ARCADE_BUS_CONTROLS: full throttle is the pedal axis at 0xfa.
- * NAOMI_CHANGE_GAME_VIB_PLAYER: hard braking plays pattern 2.
+ * NAOMI_CHANGE_CABINET_VIB_PLAYER: hard braking plays pattern 2.
  * NAOMI_CHANGE_NO_BLOCKING_PENALTIES: no idle-start penalty; hasMoved is set
  * every frame. NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS: practice drills dock a
  * missed announcement too. NAOMI_CHANGE_SEGMENT_REFUND_SETTING: the

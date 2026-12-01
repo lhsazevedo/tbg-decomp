@@ -61,7 +61,7 @@ STATIC char var_bootSentinel_8c157aec[12];
  * ===================
  */
 
-#if NAOMI_CHANGE_FORTY_FIVE_IN_GAME
+#if NAOMI_CHANGE_FORTY_FIVE_IN_CABINET
 STATIC const char *init_fortyFive_8c03bf40 = const_fortyFive_8c04ef10;
 #else
 STATIC const char *init_fortyFive_8c03bf40 = "FortyFive";

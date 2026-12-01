@@ -651,7 +651,7 @@ STATIC void knockBackPlayer_8c02b5d0(void) {
     var_playerBus_8c1bbd9c->dirX2_0x2ac = -var_hitVehicle_8c228668->base.dirX_0x29c;
     var_playerBus_8c1bbd9c->dirZ2_0x2b0 = -var_hitVehicle_8c228668->base.dirZ_0x2a0;
 
-#if NAOMI_CHANGE_GAME_VIB_PLAYER
+#if NAOMI_CHANGE_CABINET_VIB_PLAYER
     if (var_frameSpeed_8c22866c < 0.1388889f) {
         CabinetVibStart_8c0242f4(3);
     } else if (var_frameSpeed_8c22866c < 0.2777778f) {
@@ -1109,7 +1109,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
         adjustPoints_8c02b464(0x18, PENALTY(-5, -10)); /* -> INSTR_HARD_BRAKE */
         var_runState_8c2285c4.brakeAverage_0x90 = 0.0f;
         var_runState_8c2285c4.hardBrakeCooldown_0x94 = 0x3c;
-#if NAOMI_CHANGE_GAME_VIB_PLAYER
+#if NAOMI_CHANGE_CABINET_VIB_PLAYER
         CabinetVibStart_8c0242f4(2);
 #else
         VibStart_8c010f7a(3);
@@ -1260,7 +1260,7 @@ STATIC void runPhaseTask_8c02c072() {
 
         if ((flags = var_wallHitBits_8c228660 & 6) != 0) {
             switch (flags) {
-#if NAOMI_CHANGE_GAME_VIB_PLAYER
+#if NAOMI_CHANGE_CABINET_VIB_PLAYER
             case 2:
                 CabinetVibStart_8c0242f4(3);
                 break;
