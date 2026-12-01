@@ -1,13 +1,14 @@
 ; 04cd50: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     __IFNANS
           .IMPORT     __NQUOPAIS
           .IMPORT     __QUOPAIS
           .IMPORT     __app_coss
           .IMPORT     __app_sins
-          .EXPORT     _FUN_8c04cd50
+          .EXPORT     __in_fmods
           .EXPORT     __in_coss
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c04cd50:
+__in_fmods:
           MOV.L       R14,@-R15
           ADD         #-28,R15
           MOV         R15,R6
@@ -275,7 +276,7 @@ LP_8c04cf2c:
 LP_8c04cf30:
           .DATA.L     __QUOPAIS
 LP_8c04cf34:
-          .DATA.L     _FUN_8c04cd50
+          .DATA.L     __in_fmods
 LP_8c04cf38:
           .DATA.L     __NQUOPAIS
 LP_8c04cf3c:

@@ -1,4 +1,5 @@
 ; 09ff98: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _kmSetHSyncCallback
           .IMPORT     _kmSetVSyncCallback
           .IMPORT     _syIntBrkRteRte
@@ -20,15 +21,15 @@
           .IMPORT     _sygSqMmuWorkRAMEntry
           .IMPORT     _var_8c3392b8
           .IMPORT     _var_8c3392c0
-          .EXPORT     _FUN_8c09ff98
-          .EXPORT     _FUN_8c09ffac
-          .EXPORT     _FUN_8c0a0002
-          .EXPORT     _FUN_8c0a0018
+          .EXPORT     _syCachePREF_s
+          .EXPORT     _syCacheInit_P2_
+          .EXPORT     _syCacheICI_P2_
+          .EXPORT     _syCacheOCBI
           .EXPORT     _FUN_8c0a007e
           .EXPORT     _FUN_8c0a01de
           .EXPORT     _FUN_8c0a0258
           .EXPORT     _FUN_8c0a026c
-          .EXPORT     _FUN_8c0a0276
+          .EXPORT     _syCacheOCBP
           .EXPORT     _FUN_8c0a02d2
           .EXPORT     _FUN_8c0a0432
           .EXPORT     _FUN_8c0a04ac
@@ -37,8 +38,8 @@
           .EXPORT     _FUN_8c0a0686
           .EXPORT     _FUN_8c0a0700
           .EXPORT     _FUN_8c0a0714
-          .EXPORT     _FUN_8c0a071e
-          .EXPORT     _FUN_8c0a075c
+          .EXPORT     _syCachePREF
+          .EXPORT     _syCachePurgeAll
           .EXPORT     _syCacheOCWB
           .EXPORT     _syChainAddHandler
           .EXPORT     _syChainClx1Handler
@@ -54,7 +55,7 @@
           .EXPORT     _sySqInit
           .EXPORT     _sySqStart
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c09ff98:
+_syCachePREF_s:
           ADD         #31,R5
           SHLR2       R5
           SHLR2       R5
@@ -66,7 +67,7 @@ LAB_8c09ffa0:
           ADD         #32,R4
           RTS
           NOP
-_FUN_8c09ffac:
+_syCacheInit_P2_:
           STS.L       PR,@-R15
           ADD         #-8,R15
           STC         sr,R0
@@ -110,7 +111,7 @@ _FUN_8c09ffac:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0a0002:
+_syCacheICI_P2_:
           MOV.L       LP_8c0a0054,R3
           MOV.W       LP_8c0a004e,R2
           MOV.L       @R3,R0
@@ -120,7 +121,7 @@ _FUN_8c0a0002:
           .DATA.W     H'D311
           .DATA.L     H'CB086032
           .DATA.L     H'2302000B
-_FUN_8c0a0018:
+_syCacheOCBI:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -155,7 +156,7 @@ LP_8c0a004c:
 LP_8c0a004e:
           .DATA.W     H'0800
 LP_8c0a0050:
-          .DATA.L     _FUN_8c0a075c
+          .DATA.L     _syCachePurgeAll
 LP_8c0a0054:
           .DATA.L     H'FF00001C
 LP_8c0a0058:
@@ -367,7 +368,7 @@ _FUN_8c0a026c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0a0276:
+_syCacheOCBP:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -847,7 +848,7 @@ _FUN_8c0a0714:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0a071e:
+_syCachePREF:
           ADD         #-8,R15
           MOV.L       R4,@R15
           MOV.L       LP_8c0a0738,R3
@@ -879,7 +880,7 @@ LAB_8c0a0744:
           .DATA.L     H'04C36053
           .DATA.L     H'0009000B
           .DATA.L     H'0009000B
-_FUN_8c0a075c:
+_syCachePurgeAll:
           ADD         #-4,R15
           STC         sr,R0
           MOV.W       LP_8c0a0776,R3

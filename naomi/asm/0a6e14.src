@@ -1,8 +1,8 @@
 ; 0a6e14: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _FUN_8c04bd7c
           .IMPORT     _FUN_8c04be04
-          .IMPORT     _FUN_8c0a0018
-          .IMPORT     _FUN_8c0a0276
+          .IMPORT     _syCacheOCBI
+          .IMPORT     _syCacheOCBP
           .IMPORT     _FUN_8c0a67d0
           .IMPORT     _FUN_8c0a684c
           .IMPORT     _FUN_8c0a694a
@@ -320,9 +320,9 @@ LP_8c0a700c:
 LP_8c0a7010:
           .DATA.L     _FUN_8c0a67d0
 LP_8c0a7014:
-          .DATA.L     _FUN_8c0a0018
+          .DATA.L     _syCacheOCBI
 LP_8c0a7018:
-          .DATA.L     _FUN_8c0a0276
+          .DATA.L     _syCacheOCBP
 LP_8c0a701c:
           .DATA.L     _FUN_8c0a6a48
 LP_8c0a7020:

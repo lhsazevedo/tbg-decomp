@@ -1,31 +1,31 @@
 ; 113314: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c09e406
-          .IMPORT     _FUN_8c09e424
-          .IMPORT     _FUN_8c09e428
-          .IMPORT     _FUN_8c09e42e
-          .IMPORT     _FUN_8c09e438
-          .IMPORT     _FUN_8c09e482
-          .IMPORT     _FUN_8c09e4f4
-          .IMPORT     _FUN_8c09e54c
-          .IMPORT     _FUN_8c09e5e4
-          .IMPORT     _FUN_8c09e71a
-          .IMPORT     _FUN_8c09e738
-          .IMPORT     _FUN_8c09e73c
-          .IMPORT     _FUN_8c09e742
-          .IMPORT     _FUN_8c09e750
-          .IMPORT     _FUN_8c09e7a2
-          .IMPORT     _FUN_8c09e874
-          .IMPORT     _FUN_8c09e948
-          .IMPORT     _FUN_8c09ea1c
-          .IMPORT     _FUN_8c09eb8e
-          .IMPORT     _FUN_8c09ebac
-          .IMPORT     _FUN_8c09ebb0
-          .IMPORT     _FUN_8c09ebb6
-          .IMPORT     _FUN_8c09ec24
-          .IMPORT     _FUN_8c09ec6a
-          .IMPORT     _FUN_8c09ed36
-          .IMPORT     _FUN_8c09edfe
-          .IMPORT     _FUN_8c09eeda
+          .IMPORT     _SJMEM_Destroy
+          .IMPORT     _SJMEM_GetUuid
+          .IMPORT     _SJMEM_EntryErrFunc
+          .IMPORT     _SJMEM_Reset
+          .IMPORT     _SJMEM_GetNumData
+          .IMPORT     _SJMEM_GetChunk
+          .IMPORT     _SJMEM_PutChunk
+          .IMPORT     _SJMEM_UngetChunk
+          .IMPORT     _SJMEM_IsGetChunk
+          .IMPORT     _SJRBF_Destroy
+          .IMPORT     _SJRBF_GetUuid
+          .IMPORT     _SJRBF_EntryErrFunc
+          .IMPORT     _SJRBF_Reset
+          .IMPORT     _SJRBF_GetNumData
+          .IMPORT     _SJRBF_GetChunk
+          .IMPORT     _SJRBF_PutChunk
+          .IMPORT     _SJRBF_UngetChunk
+          .IMPORT     _SJRBF_IsGetChunk
+          .IMPORT     _SJUNI_Destroy
+          .IMPORT     _SJUNI_GetUuid
+          .IMPORT     _SJUNI_EntryErrFunc
+          .IMPORT     _SJUNI_Reset
+          .IMPORT     _SJUNI_GetNumData
+          .IMPORT     _SJUNI_GetChunk
+          .IMPORT     _SJUNI_PutChunk
+          .IMPORT     _SJUNI_UngetChunk
+          .IMPORT     _SJUNI_IsGetChunk
           .IMPORT     _const_8c10cb7c
           .IMPORT     _const_8c10cbc8
           .EXPORT     _init_8c113314
@@ -63,15 +63,15 @@ _init_8c113334:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c09e406
-          .DATA.L     _FUN_8c09e424
-          .DATA.L     _FUN_8c09e42e
-          .DATA.L     _FUN_8c09e482
-          .DATA.L     _FUN_8c09e54c
-          .DATA.L     _FUN_8c09e4f4
-          .DATA.L     _FUN_8c09e438
-          .DATA.L     _FUN_8c09e5e4
-          .DATA.L     _FUN_8c09e428
+          .DATA.L     _SJMEM_Destroy
+          .DATA.L     _SJMEM_GetUuid
+          .DATA.L     _SJMEM_Reset
+          .DATA.L     _SJMEM_GetChunk
+          .DATA.L     _SJMEM_UngetChunk
+          .DATA.L     _SJMEM_PutChunk
+          .DATA.L     _SJMEM_GetNumData
+          .DATA.L     _SJMEM_IsGetChunk
+          .DATA.L     _SJMEM_EntryErrFunc
 _init_8c113364:
           .DATA.L     H'00000000
           .DATA.L     _const_8c10cbc8
@@ -79,30 +79,30 @@ _init_8c11336c:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c09e71a
-          .DATA.L     _FUN_8c09e738
-          .DATA.L     _FUN_8c09e742
-          .DATA.L     _FUN_8c09e7a2
-          .DATA.L     _FUN_8c09e948
-          .DATA.L     _FUN_8c09e874
-          .DATA.L     _FUN_8c09e750
-          .DATA.L     _FUN_8c09ea1c
-          .DATA.L     _FUN_8c09e73c
+          .DATA.L     _SJRBF_Destroy
+          .DATA.L     _SJRBF_GetUuid
+          .DATA.L     _SJRBF_Reset
+          .DATA.L     _SJRBF_GetChunk
+          .DATA.L     _SJRBF_UngetChunk
+          .DATA.L     _SJRBF_PutChunk
+          .DATA.L     _SJRBF_GetNumData
+          .DATA.L     _SJRBF_IsGetChunk
+          .DATA.L     _SJRBF_EntryErrFunc
 _init_8c11339c:
           .DATA.L     H'00000000
 _init_8c1133a0:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c09eb8e
-          .DATA.L     _FUN_8c09ebac
-          .DATA.L     _FUN_8c09ebb6
-          .DATA.L     _FUN_8c09ec6a
-          .DATA.L     _FUN_8c09edfe
-          .DATA.L     _FUN_8c09ed36
-          .DATA.L     _FUN_8c09ec24
-          .DATA.L     _FUN_8c09eeda
-          .DATA.L     _FUN_8c09ebb0
+          .DATA.L     _SJUNI_Destroy
+          .DATA.L     _SJUNI_GetUuid
+          .DATA.L     _SJUNI_Reset
+          .DATA.L     _SJUNI_GetChunk
+          .DATA.L     _SJUNI_UngetChunk
+          .DATA.L     _SJUNI_PutChunk
+          .DATA.L     _SJUNI_GetNumData
+          .DATA.L     _SJUNI_IsGetChunk
+          .DATA.L     _SJUNI_EntryErrFunc
 _init_8c1133d0:
           .DATA.L     H'00000000
           .END

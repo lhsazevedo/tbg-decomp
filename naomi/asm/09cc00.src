@@ -1,4 +1,5 @@
 ; 09cc00: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _FUN_8c0c0bc4
           .IMPORT     _FUN_8c0c0bc8
           .IMPORT     _LSC_LockCrs
@@ -46,12 +47,12 @@
           .IMPORT     _var_8c336838
           .IMPORT     _var_8c337438
           .EXPORT     _FUN_8c09cc00
-          .EXPORT     _FUN_8c09cd38
-          .EXPORT     _FUN_8c09cd84
+          .EXPORT     _mwlRnaSetInitMember
+          .EXPORT     _mwlRnaAlloc
           .EXPORT     _FUN_8c09cf9c
           .EXPORT     _FUN_8c09cff0
-          .EXPORT     _FUN_8c09d018
-          .EXPORT     _FUN_8c09d056
+          .EXPORT     _mwlRnaStartCopy
+          .EXPORT     _mwlRnaIsCopyEnd
           .EXPORT     _FUN_8c09d0e4
           .EXPORT     _FUN_8c09d17a
           .EXPORT     _FUN_8c09d292
@@ -60,66 +61,66 @@
           .EXPORT     _FUN_8c09d60a
           .EXPORT     _FUN_8c09d6e0
           .EXPORT     _FUN_8c09d868
-          .EXPORT     _FUN_8c09d8e6
-          .EXPORT     _FUN_8c09d954
+          .EXPORT     _mwRnaContinue
+          .EXPORT     _mwRnaIsPause
           .EXPORT     _FUN_8c09d974
-          .EXPORT     _FUN_8c09dc6c
-          .EXPORT     _FUN_8c09dc92
-          .EXPORT     _FUN_8c09dcba
-          .EXPORT     _FUN_8c09dd02
-          .EXPORT     _FUN_8c09df28
-          .EXPORT     _FUN_8c09df94
-          .EXPORT     _FUN_8c09dff4
-          .EXPORT     _FUN_8c09e0d6
-          .EXPORT     _FUN_8c09e116
-          .EXPORT     _FUN_8c09e156
-          .EXPORT     _FUN_8c09e176
-          .EXPORT     _FUN_8c09e18c
-          .EXPORT     _FUN_8c09e1dc
-          .EXPORT     _FUN_8c09e334
-          .EXPORT     _FUN_8c09e34c
-          .EXPORT     _FUN_8c09e362
-          .EXPORT     _FUN_8c09e366
-          .EXPORT     _FUN_8c09e388
-          .EXPORT     _FUN_8c09e3a4
-          .EXPORT     _FUN_8c09e406
-          .EXPORT     _FUN_8c09e424
-          .EXPORT     _FUN_8c09e428
-          .EXPORT     _FUN_8c09e42e
-          .EXPORT     _FUN_8c09e438
-          .EXPORT     _FUN_8c09e482
-          .EXPORT     _FUN_8c09e4f4
-          .EXPORT     _FUN_8c09e54c
-          .EXPORT     _FUN_8c09e5e4
-          .EXPORT     _FUN_8c09e648
-          .EXPORT     _FUN_8c09e660
-          .EXPORT     _FUN_8c09e676
-          .EXPORT     _FUN_8c09e67a
-          .EXPORT     _FUN_8c09e69c
-          .EXPORT     _FUN_8c09e71a
-          .EXPORT     _FUN_8c09e738
-          .EXPORT     _FUN_8c09e73c
-          .EXPORT     _FUN_8c09e742
-          .EXPORT     _FUN_8c09e750
-          .EXPORT     _FUN_8c09e7a2
-          .EXPORT     _FUN_8c09e874
-          .EXPORT     _FUN_8c09e948
-          .EXPORT     _FUN_8c09ea1c
-          .EXPORT     _FUN_8c09eab4
-          .EXPORT     _FUN_8c09eacc
-          .EXPORT     _FUN_8c09eae2
-          .EXPORT     _FUN_8c09eae6
-          .EXPORT     _FUN_8c09eb08
-          .EXPORT     _FUN_8c09eb24
-          .EXPORT     _FUN_8c09eb8e
-          .EXPORT     _FUN_8c09ebac
-          .EXPORT     _FUN_8c09ebb0
-          .EXPORT     _FUN_8c09ebb6
-          .EXPORT     _FUN_8c09ec24
-          .EXPORT     _FUN_8c09ec6a
-          .EXPORT     _FUN_8c09ed36
-          .EXPORT     _FUN_8c09edfe
-          .EXPORT     _FUN_8c09eeda
+          .EXPORT     _mwRnaGetTransSw
+          .EXPORT     _mwRnaGetPlaySw
+          .EXPORT     _mwRnaGetAutoSw
+          .EXPORT     _mwRnaGetNumRoom
+          .EXPORT     _mwRnaSetFx
+          .EXPORT     _mwRnaSetPitch
+          .EXPORT     _mwRnaSetDrctLvl
+          .EXPORT     _mwRnaGetFx
+          .EXPORT     _mwRnaGetPitch
+          .EXPORT     _mwRnaGetDrctLvl
+          .EXPORT     _mwRnaEntryErrFunc
+          .EXPORT     _mwRnaSetFilter
+          .EXPORT     _mwRnaGetFilter
+          .EXPORT     _SJMEM_Lock
+          .EXPORT     _SJMEM_Unlock
+          .EXPORT     _SJMEM_Error
+          .EXPORT     _SJMEM_Init
+          .EXPORT     _SJMEM_Finish
+          .EXPORT     _SJMEM_Create
+          .EXPORT     _SJMEM_Destroy
+          .EXPORT     _SJMEM_GetUuid
+          .EXPORT     _SJMEM_EntryErrFunc
+          .EXPORT     _SJMEM_Reset
+          .EXPORT     _SJMEM_GetNumData
+          .EXPORT     _SJMEM_GetChunk
+          .EXPORT     _SJMEM_PutChunk
+          .EXPORT     _SJMEM_UngetChunk
+          .EXPORT     _SJMEM_IsGetChunk
+          .EXPORT     _SJRBF_Lock
+          .EXPORT     _SJRBF_Unlock
+          .EXPORT     _SJRBF_Error
+          .EXPORT     _SJRBF_Init
+          .EXPORT     _SJRBF_Finish
+          .EXPORT     _SJRBF_Destroy
+          .EXPORT     _SJRBF_GetUuid
+          .EXPORT     _SJRBF_EntryErrFunc
+          .EXPORT     _SJRBF_Reset
+          .EXPORT     _SJRBF_GetNumData
+          .EXPORT     _SJRBF_GetChunk
+          .EXPORT     _SJRBF_PutChunk
+          .EXPORT     _SJRBF_UngetChunk
+          .EXPORT     _SJRBF_IsGetChunk
+          .EXPORT     _SJUNI_Lock
+          .EXPORT     _SJUNI_Unlock
+          .EXPORT     _SJUNI_Error
+          .EXPORT     _SJUNI_Init
+          .EXPORT     _SJUNI_Finish
+          .EXPORT     _SJUNI_Create
+          .EXPORT     _SJUNI_Destroy
+          .EXPORT     _SJUNI_GetUuid
+          .EXPORT     _SJUNI_EntryErrFunc
+          .EXPORT     _SJUNI_Reset
+          .EXPORT     _SJUNI_GetNumData
+          .EXPORT     _SJUNI_GetChunk
+          .EXPORT     _SJUNI_PutChunk
+          .EXPORT     _SJUNI_UngetChunk
+          .EXPORT     _SJUNI_IsGetChunk
           .EXPORT     _SJRBF_Create
           .EXPORT     _SJRBF_GetBufPtr
           .EXPORT     _SJRBF_GetBufSize
@@ -317,7 +318,7 @@ LP_8c09cd30:
           .DATA.L     _mwRnaErrEntryFunc
 LP_8c09cd34:
           .DATA.L     _FUN_8c0c0bc8
-_FUN_8c09cd38:
+_mwlRnaSetInitMember:
           MOV         #0,R5
           MOV.W       LP_8c09ce18,R6
           MOV         R5,R0
@@ -356,7 +357,7 @@ _FUN_8c09cd38:
           MOV.W       LP_8c09ce1a,R0
           RTS
           MOV.L       R5,@(R0,R4)
-_FUN_8c09cd84:
+_mwlRnaAlloc:
           MOV.W       LP_8c09ce1c,R0
           MOV.L       LP_8c09ce20,R6
           ADD         R6,R0
@@ -432,7 +433,7 @@ LAB_8c09cdfe:
           MOV.L       LP_8c09ce30,R2
           JSR         @R2
           MOV         R15,R4
-          BSR         _FUN_8c09cd84
+          BSR         _mwlRnaAlloc
           NOP
           MOV         R0,R14
           TST         R14,R14
@@ -498,7 +499,7 @@ LAB_8c09ce5a:
           BRA         LAB_8c09cea2
           MOV         R10,R14
 LAB_8c09ce78:
-          BSR         _FUN_8c09cd38
+          BSR         _mwlRnaSetInitMember
           MOV         R14,R4
           MOV         #16,R5
           BSR         _mwRnaSetBitPerSmpl
@@ -724,7 +725,7 @@ LAB_8c09d012:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c09d018:
+_mwlRnaStartCopy:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -757,7 +758,7 @@ LAB_8c09d030:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09d056:
+_mwlRnaIsCopyEnd:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -892,7 +893,7 @@ LAB_8c09d144:
           EXTU.B      R0,R0
           CMP/EQ      #1,R0
           BF          LAB_8c09d15c
-          BSR         _FUN_8c09dc6c
+          BSR         _mwRnaGetTransSw
           MOV         R14,R4
           CMP/EQ      #1,R0
           BF          LAB_8c09d15c
@@ -1103,7 +1104,7 @@ _FUN_8c09d2c2:
           BRA         LAB_8c09d2f4
           MOV         R4,R13
 LAB_8c09d2de:
-          BSR         _FUN_8c09d056
+          BSR         _mwlRnaIsCopyEnd
           MOV.L       @R15,R4
           CMP/EQ      #1,R0
           BT          LAB_8c09d2f8
@@ -1178,7 +1179,7 @@ LAB_8c09d350:
           MOV         #0,R13
           BSR         _FUN_8c09d2c2
           MOV         R14,R4
-          BSR         _FUN_8c09dc6c
+          BSR         _mwRnaGetTransSw
           MOV         R14,R4
           CMP/EQ      #1,R0
           BF          LAB_8c09d374
@@ -1201,7 +1202,7 @@ LAB_8c09d37c:
           MOV.L       @(4,R15),R3
           TST         R3,R3
           BF          LAB_8c09d3aa
-          BSR         _FUN_8c09dc6c
+          BSR         _mwRnaGetTransSw
           MOV         R14,R4
           TST         R0,R0
           BT          LAB_8c09d3e4
@@ -1220,7 +1221,7 @@ LAB_8c09d3aa:
           MOV.L       @(4,R15),R0
           CMP/EQ      #1,R0
           BF          LAB_8c09d3e4
-          BSR         _FUN_8c09dc6c
+          BSR         _mwRnaGetTransSw
           MOV         R14,R4
           CMP/EQ      #1,R0
           BT          LAB_8c09d3e4
@@ -1281,7 +1282,7 @@ LAB_8c09d414:
           MOV.L       @R15,R3
           TST         R3,R3
           BF          LAB_8c09d450
-          BSR         _FUN_8c09dc92
+          BSR         _mwRnaGetPlaySw
           MOV         R14,R4
           TST         R0,R0
           BT          LAB_8c09d470
@@ -1309,7 +1310,7 @@ LAB_8c09d450:
           MOV.L       @R15,R0
           CMP/EQ      #1,R0
           BF          LAB_8c09d470
-          BSR         _FUN_8c09dc92
+          BSR         _mwRnaGetPlaySw
           MOV         R14,R4
           CMP/EQ      #1,R0
           BT          LAB_8c09d470
@@ -1520,7 +1521,7 @@ LAB_8c09d5be:
           MOV.L       R0,@R8
           MOV.L       R10,@-R15
           MOV.L       @(4,R15),R7
-          BSR         _FUN_8c09d018
+          BSR         _mwlRnaStartCopy
           MOV         R14,R4
           ADD         #4,R15
           JSR         @R12
@@ -1641,7 +1642,7 @@ LAB_8c09d6b0:
           MOV.L       @(R0,R14),R6
           MOV         R11,R7
           MOV.L       R12,@-R15
-          BSR         _FUN_8c09d018
+          BSR         _mwlRnaStartCopy
           MOV         R14,R4
           ADD         #4,R15
           ADD         #1,R13
@@ -1677,7 +1678,7 @@ _FUN_8c09d6e0:
           NOP
 LAB_8c09d6f8:
           MOV         #0,R13
-          BSR         _FUN_8c09dc6c
+          BSR         _mwRnaGetTransSw
           MOV         R14,R4
           CMP/EQ      #1,R0
           BF          LAB_8c09d73a
@@ -1686,7 +1687,7 @@ LAB_8c09d6f8:
           CMP/EQ      #1,R0
           BF          LAB_8c09d73a
           MOV.L       LP_8c09d730,R12
-          BSR         _FUN_8c09d056
+          BSR         _mwlRnaIsCopyEnd
           MOV         R14,R4
           CMP/EQ      #1,R0
           BF          LAB_8c09d734
@@ -1736,14 +1737,14 @@ LAB_8c09d73a:
           MOV         R13,R0
           MOV.B       R0,@(6,R14)
 LAB_8c09d766:
-          BSR         _FUN_8c09dc92
+          BSR         _mwRnaGetPlaySw
           MOV         R14,R4
           CMP/EQ      #1,R0
           BF          LAB_8c09d772
           BSR         _FUN_8c09d0e4
           MOV         R14,R4
 LAB_8c09d772:
-          BSR         _FUN_8c09dc6c
+          BSR         _mwRnaGetTransSw
           MOV         R14,R4
           CMP/EQ      #1,R0
           BF          LAB_8c09d78c
@@ -1757,7 +1758,7 @@ LAB_8c09d772:
           BRA         LAB_8c09d7c8
           NOP
 LAB_8c09d78c:
-          BSR         _FUN_8c09dc92
+          BSR         _mwRnaGetPlaySw
           MOV         R14,R4
           CMP/EQ      #1,R0
           BF          LAB_8c09d7c8
@@ -1770,7 +1771,7 @@ LAB_8c09d78c:
           EXTU.B      R0,R0
           CMP/EQ      #1,R0
           BF          LAB_8c09d7b6
-          BSR         _FUN_8c09d056
+          BSR         _mwlRnaIsCopyEnd
           MOV         R14,R4
           CMP/EQ      #1,R0
           BF          LAB_8c09d7b6
@@ -1896,11 +1897,11 @@ LAB_8c09d882:
           MOV.B       @(7,R14),R0
           TST         R0,R0
           BF          LAB_8c09d8d6
-          BSR         _FUN_8c09dc92
+          BSR         _mwRnaGetPlaySw
           MOV         R14,R4
           SHLL        R0
           MOV         R0,R8
-          BSR         _FUN_8c09dc6c
+          BSR         _mwRnaGetTransSw
           MOV         R14,R4
           OR          R0,R8
           MOV.W       LP_8c09d908,R0
@@ -1943,7 +1944,7 @@ LAB_8c09d8dc:
           MOV.L       @R15+,R8
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09d8e6:
+_mwRnaContinue:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -2006,7 +2007,7 @@ LAB_8c09d946:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09d954:
+_mwRnaIsPause:
           STS.L       PR,@-R15
           TST         R4,R4
           BF          LAB_8c09d96a
@@ -2049,7 +2050,7 @@ LAB_8c09d992:
           EXTU.B      R0,R0
           CMP/EQ      #1,R0
           BF          LAB_8c09d9ba
-          BSR         _FUN_8c09dc6c
+          BSR         _mwRnaGetTransSw
           MOV         R14,R4
           CMP/EQ      #1,R0
           BF          LAB_8c09d9b2
@@ -2154,7 +2155,7 @@ _mwRnaDiscardData:
           BRA         LAB_8c09da6e
           NOP
 LAB_8c09da64:
-          BSR         _FUN_8c09dc92
+          BSR         _mwRnaGetPlaySw
           MOV         R14,R4
           CMP/EQ      #1,R0
           BF          LAB_8c09da78
@@ -2183,7 +2184,7 @@ LAB_8c09da82:
           MOV         #0,R11
           BSR         _FUN_8c09d2c2
           MOV         R14,R4
-          BSR         _FUN_8c09dc6c
+          BSR         _mwRnaGetTransSw
           MOV         R14,R4
           CMP/EQ      #1,R0
           BF          LAB_8c09daa6
@@ -2436,7 +2437,7 @@ LAB_8c09dc62:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c09dc6c:
+_mwRnaGetTransSw:
           STS.L       PR,@-R15
           TST         R4,R4
           BF          LAB_8c09dc82
@@ -2457,7 +2458,7 @@ LAB_8c09dc82:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c09dc92:
+_mwRnaGetPlaySw:
           STS.L       PR,@-R15
           TST         R4,R4
           BF          LAB_8c09dca8
@@ -2479,7 +2480,7 @@ LAB_8c09dca8:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c09dcba:
+_mwRnaGetAutoSw:
           STS.L       PR,@-R15
           TST         R4,R4
           BF          LAB_8c09dcd0
@@ -2519,7 +2520,7 @@ LAB_8c09dcfa:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c09dd02:
+_mwRnaGetNumRoom:
           STS.L       PR,@-R15
           TST         R4,R4
           BF          LAB_8c09dd18
@@ -2824,7 +2825,7 @@ LP_8c09df20:
           .DATA.L     _const_8c10ca4c
 LP_8c09df24:
           .DATA.L     _mwRnaErrCallFunc
-_FUN_8c09df28:
+_mwRnaSetFx:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2887,7 +2888,7 @@ LAB_8c09df88:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09df94:
+_mwRnaSetPitch:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-20,R15
@@ -2937,7 +2938,7 @@ LAB_8c09dfb6:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09dff4:
+_mwRnaSetDrctLvl:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -3065,7 +3066,7 @@ LAB_8c09e0c6:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c09e0d6:
+_mwRnaGetFx:
           STS.L       PR,@-R15
           ADD         #-8,R15
           TST         R4,R4
@@ -3099,7 +3100,7 @@ LAB_8c09e0fe:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c09e116:
+_mwRnaGetPitch:
           STS.L       PR,@-R15
           ADD         #-8,R15
           TST         R4,R4
@@ -3133,7 +3134,7 @@ LAB_8c09e13e:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c09e156:
+_mwRnaGetDrctLvl:
           STS.L       PR,@-R15
           TST         R4,R4
           BF          LAB_8c09e16c
@@ -3151,7 +3152,7 @@ LAB_8c09e16c:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c09e176:
+_mwRnaEntryErrFunc:
           MOV.L       LP_8c09e188,R3
           JMP         @R3
           NOP
@@ -3164,7 +3165,7 @@ LP_8c09e184:
           .DATA.L     _mwRnaErrCallFunc
 LP_8c09e188:
           .DATA.L     _mwRnaErrEntryFunc
-_FUN_8c09e18c:
+_mwRnaSetFilter:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-12,R15
@@ -3204,7 +3205,7 @@ LAB_8c09e1ae:
           MOV.L       @R15+,R14
           .DATA.L     H'4F267F0C
           .DATA.L     H'6EF6000B
-_FUN_8c09e1dc:
+_mwRnaGetFilter:
           STS.L       PR,@-R15
           TST         R4,R4
           BF          LAB_8c09e1f2
@@ -3383,7 +3384,7 @@ LAB_8c09e328:
           MOV.L       @R15+,R14
 LP_8c09e332:
           .DATA.W     H'0080
-_FUN_8c09e334:
+_SJMEM_Lock:
           STC         sr,R0
           MOV.W       LP_8c09e44c,R3
           SHLR2       R0
@@ -3396,7 +3397,7 @@ _FUN_8c09e334:
           LDC         R0,sr
           RTS
           MOV         R4,R0
-_FUN_8c09e34c:
+_SJMEM_Unlock:
           STC         sr,R3
           MOV         R5,R0
           MOV.W       LP_8c09e44c,R2
@@ -3408,10 +3409,10 @@ _FUN_8c09e34c:
           LDC         R0,sr
           RTS
           NOP
-_FUN_8c09e362:
-          BRA         _FUN_8c09e362
+_SJMEM_Error:
+          BRA         _SJMEM_Error
           NOP
-_FUN_8c09e366:
+_SJMEM_Init:
           MOV.L       R14,@-R15
           MOV.L       LP_8c09e450,R14
           STS.L       PR,@-R15
@@ -3430,7 +3431,7 @@ LAB_8c09e37c:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09e388:
+_SJMEM_Finish:
           MOV.L       LP_8c09e450,R4
           MOV.L       @R4,R3
           ADD         #-1,R3
@@ -3446,7 +3447,7 @@ _FUN_8c09e388:
 LAB_8c09e3a0:
           RTS
           NOP
-_FUN_8c09e3a4:
+_SJMEM_Create:
           MOV.L       R14,@-R15
           MOV         #32,R14
           STS.L       PR,@-R15
@@ -3493,13 +3494,13 @@ LAB_8c09e3d6:
           MOV.L       R2,@(8,R14)
           MOV.L       R3,@(28,R14)
           MOV.L       R14,@(32,R14)
-          BSR         _FUN_8c09e42e
+          BSR         _SJMEM_Reset
           MOV         R14,R4
           MOV         R14,R0
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09e406:
+_SJMEM_Destroy:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -3516,20 +3517,20 @@ LAB_8c09e41e:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09e424:
+_SJMEM_GetUuid:
           RTS
           MOV.L       @(8,R4),R0
-_FUN_8c09e428:
+_SJMEM_EntryErrFunc:
           MOV.L       R5,@(28,R4)
           RTS
           MOV.L       R6,@(32,R4)
-_FUN_8c09e42e:
+_SJMEM_Reset:
           MOV.L       @(24,R4),R3
           MOV         #0,R2
           MOV.L       R3,@(12,R4)
           RTS
           MOV.L       R2,@(16,R4)
-_FUN_8c09e438:
+_SJMEM_GetNumData:
           MOV.L       R14,@-R15
           MOV         R5,R0
           STS.L       PR,@-R15
@@ -3555,7 +3556,7 @@ LP_8c09e45c:
 LP_8c09e460:
           .DATA.L     _const_8c10cba8
 LP_8c09e464:
-          .DATA.L     _FUN_8c09e362
+          .DATA.L     _SJMEM_Error
 LAB_8c09e468:
           TST         R5,R5
           BT          LAB_8c09e47a
@@ -3571,7 +3572,7 @@ LAB_8c09e47a:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09e482:
+_SJMEM_GetChunk:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -3579,7 +3580,7 @@ _FUN_8c09e482:
           MOV         R7,R13
           MOV.L       R5,@(4,R15)
           MOV.L       R6,@R15
-          BSR         _FUN_8c09e334
+          BSR         _SJMEM_Lock
           MOV         R4,R14
           MOV.L       R0,@(8,R15)
           MOV.L       @(4,R15),R3
@@ -3632,9 +3633,9 @@ LAB_8c09e4e6:
           ADD         #12,R15
           LDS.L       @R15+,PR
           MOV.L       @R15+,R13
-          BRA         _FUN_8c09e34c
+          BRA         _SJMEM_Unlock
           MOV.L       @R15+,R14
-_FUN_8c09e4f4:
+_SJMEM_PutChunk:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -3648,7 +3649,7 @@ _FUN_8c09e4f4:
           MOV.L       @R13,R1
           TST         R1,R1
           BT          LAB_8c09e542
-          BSR         _FUN_8c09e334
+          BSR         _SJMEM_Lock
           MOV         R14,R4
           MOV.L       R0,@(4,R15)
           MOV.L       @R15,R3
@@ -3673,7 +3674,7 @@ LAB_8c09e534:
           ADD         #8,R15
           LDS.L       @R15+,PR
           MOV.L       @R15+,R13
-          BRA         _FUN_8c09e34c
+          BRA         _SJMEM_Unlock
           MOV.L       @R15+,R14
 LAB_8c09e542:
           ADD         #8,R15
@@ -3681,7 +3682,7 @@ LAB_8c09e542:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09e54c:
+_SJMEM_UngetChunk:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -3695,7 +3696,7 @@ _FUN_8c09e54c:
           MOV.L       @R13,R1
           TST         R1,R1
           BT          LAB_8c09e5da
-          BSR         _FUN_8c09e334
+          BSR         _SJMEM_Lock
           MOV         R14,R4
           MOV.L       R0,@(4,R15)
           MOV.L       @R15,R3
@@ -3758,7 +3759,7 @@ LAB_8c09e5cc:
           ADD         #8,R15
           LDS.L       @R15+,PR
           MOV.L       @R15+,R13
-          BRA         _FUN_8c09e34c
+          BRA         _SJMEM_Unlock
           MOV.L       @R15+,R14
 LAB_8c09e5da:
           ADD         #8,R15
@@ -3766,7 +3767,7 @@ LAB_8c09e5da:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09e5e4:
+_SJMEM_IsGetChunk:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3775,7 +3776,7 @@ _FUN_8c09e5e4:
           MOV         R6,R12
           MOV.L       R5,@R15
           MOV.L       R7,@(4,R15)
-          BSR         _FUN_8c09e334
+          BSR         _SJMEM_Lock
           MOV         R4,R14
           MOV.L       R0,@(8,R15)
           MOV.L       @R15,R3
@@ -3807,7 +3808,7 @@ LAB_8c09e626:
           MOV.L       @(4,R15),R2
           MOV.L       R13,@R2
           MOV.L       @(8,R15),R5
-          BSR         _FUN_8c09e34c
+          BSR         _SJMEM_Unlock
           MOV         R14,R4
           CMP/EQ      R12,R13
           MOVT        R0
@@ -3819,7 +3820,7 @@ LAB_8c09e626:
           MOV.L       @R15+,R14
           .DATA.L     H'5045000B
           .DATA.L     H'5046000B
-_FUN_8c09e648:
+_SJRBF_Lock:
           STC         sr,R0
           MOV.W       LP_8c09e770,R3
           SHLR2       R0
@@ -3832,7 +3833,7 @@ _FUN_8c09e648:
           LDC         R0,sr
           RTS
           MOV         R4,R0
-_FUN_8c09e660:
+_SJRBF_Unlock:
           STC         sr,R3
           MOV         R5,R0
           MOV.W       LP_8c09e770,R2
@@ -3844,10 +3845,10 @@ _FUN_8c09e660:
           LDC         R0,sr
           RTS
           NOP
-_FUN_8c09e676:
-          BRA         _FUN_8c09e676
+_SJRBF_Error:
+          BRA         _SJRBF_Error
           NOP
-_FUN_8c09e67a:
+_SJRBF_Init:
           MOV.L       R14,@-R15
           MOV.L       LP_8c09e774,R14
           STS.L       PR,@-R15
@@ -3866,7 +3867,7 @@ LAB_8c09e690:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09e69c:
+_SJRBF_Finish:
           MOV.L       LP_8c09e774,R4
           MOV.L       @R4,R3
           ADD         #-1,R3
@@ -3929,13 +3930,13 @@ LAB_8c09e6ea:
           MOV.L       R2,@(8,R14)
           MOV.L       R3,@(40,R14)
           MOV.L       R14,@(44,R14)
-          BSR         _FUN_8c09e742
+          BSR         _SJRBF_Reset
           MOV         R14,R4
           MOV         R14,R0
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09e71a:
+_SJRBF_Destroy:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -3952,14 +3953,14 @@ LAB_8c09e732:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09e738:
+_SJRBF_GetUuid:
           RTS
           MOV.L       @(8,R4),R0
-_FUN_8c09e73c:
+_SJRBF_EntryErrFunc:
           MOV.L       R5,@(40,R4)
           RTS
           MOV.L       R6,@(44,R4)
-_FUN_8c09e742:
+_SJRBF_Reset:
           MOV         #0,R5
           MOV.L       R5,@(12,R4)
           MOV.L       @(32,R4),R3
@@ -3967,7 +3968,7 @@ _FUN_8c09e742:
           MOV.L       R5,@(20,R4)
           RTS
           MOV.L       R5,@(24,R4)
-_FUN_8c09e750:
+_SJRBF_GetNumData:
           MOV.L       R14,@-R15
           MOV         R5,R0
           STS.L       PR,@-R15
@@ -4000,7 +4001,7 @@ LP_8c09e780:
 LP_8c09e784:
           .DATA.L     _const_8c10cbb8
 LP_8c09e788:
-          .DATA.L     _FUN_8c09e676
+          .DATA.L     _SJRBF_Error
 LAB_8c09e78c:
           MOV.L       @(40,R14),R3
           TST         R3,R3
@@ -4014,7 +4015,7 @@ LAB_8c09e79a:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09e7a2:
+_SJRBF_GetChunk:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -4023,7 +4024,7 @@ _FUN_8c09e7a2:
           MOV         R7,R13
           MOV         R6,R12
           MOV.L       R5,@R15
-          BSR         _FUN_8c09e648
+          BSR         _SJRBF_Lock
           MOV         R4,R14
           MOV.L       R0,@(4,R15)
           MOV.L       @R15,R3
@@ -4129,9 +4130,9 @@ LAB_8c09e864:
           LDS.L       @R15+,PR
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c09e660
+          BRA         _SJRBF_Unlock
           MOV.L       @R15+,R14
-_FUN_8c09e874:
+_SJRBF_PutChunk:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -4146,7 +4147,7 @@ _FUN_8c09e874:
           MOV.L       @R13,R1
           TST         R1,R1
           BT          LAB_8c09e93c
-          BSR         _FUN_8c09e648
+          BSR         _SJRBF_Lock
           MOV         R14,R4
           MOV.L       R0,@(4,R15)
           MOV.L       @R15,R0
@@ -4238,7 +4239,7 @@ LAB_8c09e92c:
           LDS.L       @R15+,PR
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c09e660
+          BRA         _SJRBF_Unlock
           MOV.L       @R15+,R14
 LAB_8c09e93c:
           ADD         #8,R15
@@ -4247,7 +4248,7 @@ LAB_8c09e93c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09e948:
+_SJRBF_UngetChunk:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -4261,7 +4262,7 @@ _FUN_8c09e948:
           MOV.L       @R13,R1
           TST         R1,R1
           BT          LAB_8c09ea12
-          BSR         _FUN_8c09e648
+          BSR         _SJRBF_Lock
           MOV         R14,R4
           MOV.L       R0,@(4,R15)
           MOV.L       @R15,R3
@@ -4353,7 +4354,7 @@ LAB_8c09ea04:
           ADD         #8,R15
           LDS.L       @R15+,PR
           MOV.L       @R15+,R13
-          BRA         _FUN_8c09e660
+          BRA         _SJRBF_Unlock
           MOV.L       @R15+,R14
 LAB_8c09ea12:
           ADD         #8,R15
@@ -4361,7 +4362,7 @@ LAB_8c09ea12:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09ea1c:
+_SJRBF_IsGetChunk:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -4370,7 +4371,7 @@ _FUN_8c09ea1c:
           MOV         R6,R12
           MOV.L       R5,@R15
           MOV.L       R7,@(4,R15)
-          BSR         _FUN_8c09e648
+          BSR         _SJRBF_Lock
           MOV         R4,R14
           MOV.L       R0,@(8,R15)
           MOV.L       @R15,R3
@@ -4426,7 +4427,7 @@ LAB_8c09ea88:
           MOV.L       @(4,R15),R2
           MOV.L       R13,@R2
           MOV.L       @(8,R15),R5
-          BSR         _FUN_8c09e660
+          BSR         _SJRBF_Unlock
           MOV         R14,R4
           CMP/EQ      R12,R13
           MOVT        R0
@@ -4448,7 +4449,7 @@ _SJRBF_GetXtrSize:
           .DATA.W     H'0000
 LP_8c09eab0:
           .DATA.L     __modls
-_FUN_8c09eab4:
+_SJUNI_Lock:
           STC         sr,R0
           MOV.W       LP_8c09ebc2,R3
           SHLR2       R0
@@ -4461,7 +4462,7 @@ _FUN_8c09eab4:
           LDC         R0,sr
           RTS
           MOV         R4,R0
-_FUN_8c09eacc:
+_SJUNI_Unlock:
           STC         sr,R3
           MOV         R5,R0
           MOV.W       LP_8c09ebc2,R2
@@ -4473,10 +4474,10 @@ _FUN_8c09eacc:
           LDC         R0,sr
           RTS
           NOP
-_FUN_8c09eae2:
-          BRA         _FUN_8c09eae2
+_SJUNI_Error:
+          BRA         _SJUNI_Error
           NOP
-_FUN_8c09eae6:
+_SJUNI_Init:
           MOV.L       R14,@-R15
           MOV.L       LP_8c09ebc8,R14
           STS.L       PR,@-R15
@@ -4495,7 +4496,7 @@ LAB_8c09eafc:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09eb08:
+_SJUNI_Finish:
           MOV.L       LP_8c09ebc8,R4
           MOV.L       @R4,R3
           ADD         #-1,R3
@@ -4511,7 +4512,7 @@ _FUN_8c09eb08:
 LAB_8c09eb20:
           RTS
           NOP
-_FUN_8c09eb24:
+_SJUNI_Create:
           MOV.L       R14,@-R15
           MOV         #64,R1
           STS.L       PR,@-R15
@@ -4562,13 +4563,13 @@ LAB_8c09eb56:
           MOV.L       R6,@(16,R14)
           MOV.L       R3,@(40,R14)
           MOV.L       R14,@(44,R14)
-          BSR         _FUN_8c09ebb6
+          BSR         _SJUNI_Reset
           MOV         R14,R4
           MOV         R14,R0
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09eb8e:
+_SJUNI_Destroy:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -4585,14 +4586,14 @@ LAB_8c09eba6:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09ebac:
+_SJUNI_GetUuid:
           RTS
           MOV.L       @(8,R4),R0
-_FUN_8c09ebb0:
+_SJUNI_EntryErrFunc:
           MOV.L       R5,@(40,R4)
           RTS
           MOV.L       R6,@(44,R4)
-_FUN_8c09ebb6:
+_SJUNI_Reset:
           MOV         R4,R6
           MOV.L       @(12,R6),R7
           MOV         #0,R4
@@ -4615,7 +4616,7 @@ LP_8c09ebd4:
 LP_8c09ebd8:
           .DATA.L     _const_8c10cbf4
 LP_8c09ebdc:
-          .DATA.L     _FUN_8c09eae2
+          .DATA.L     _SJUNI_Error
 LAB_8c09ebe0:
           MOV         R5,R3
           ADD         #1,R3
@@ -4653,7 +4654,7 @@ LAB_8c09ec14:
           BF          LAB_8c09ec14
           RTS
           NOP
-_FUN_8c09ec24:
+_SJUNI_GetNumData:
           MOV.L       R14,@-R15
           CMP/PZ      R5
           STS.L       PR,@-R15
@@ -4694,7 +4695,7 @@ LAB_8c09ec5c:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09ec6a:
+_SJUNI_GetChunk:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -4724,7 +4725,7 @@ LAB_8c09ec98:
           BRA         LAB_8c09ed28
           MOV.L       R11,@(4,R12)
 LAB_8c09ec9e:
-          BSR         _FUN_8c09eab4
+          BSR         _SJUNI_Lock
           MOV         R14,R4
           MOV         R14,R3
           MOV         R13,R4
@@ -4794,7 +4795,7 @@ LAB_8c09ed1e:
           MOV.L       R11,@(4,R12)
 LAB_8c09ed22:
           MOV.L       @(4,R15),R5
-          BSR         _FUN_8c09eacc
+          BSR         _SJUNI_Unlock
           MOV         R14,R4
 LAB_8c09ed28:
           ADD         #24,R15
@@ -4804,7 +4805,7 @@ LAB_8c09ed28:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09ed36:
+_SJUNI_PutChunk:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -4838,7 +4839,7 @@ LAB_8c09ed68:
           MOV.L       @R13,R1
           TST         R1,R1
           BT          LAB_8c09edf2
-          BSR         _FUN_8c09eab4
+          BSR         _SJUNI_Lock
           MOV         R14,R4
           MOV         R12,R4
           MOV         R14,R3
@@ -4904,7 +4905,7 @@ LAB_8c09ede2:
           LDS.L       @R15+,PR
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c09eacc
+          BRA         _SJUNI_Unlock
           MOV.L       @R15+,R14
 LAB_8c09edf2:
           ADD         #4,R15
@@ -4913,7 +4914,7 @@ LAB_8c09edf2:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09edfe:
+_SJUNI_UngetChunk:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -4951,7 +4952,7 @@ LAB_8c09ee38:
           MOV.L       @R13,R1
           TST         R1,R1
           BT          LAB_8c09eece
-          BSR         _FUN_8c09eab4
+          BSR         _SJUNI_Lock
           MOV         R14,R4
           MOV         R12,R4
           MOV.L       R0,@(4,R15)
@@ -5021,7 +5022,7 @@ LAB_8c09eebe:
           LDS.L       @R15+,PR
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c09eacc
+          BRA         _SJUNI_Unlock
           MOV.L       @R15+,R14
 LAB_8c09eece:
           ADD         #8,R15
@@ -5030,7 +5031,7 @@ LAB_8c09eece:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09eeda:
+_SJUNI_IsGetChunk:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15

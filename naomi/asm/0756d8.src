@@ -1,4 +1,5 @@
 ; 0756d8: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _FUN_8c076ba0
           .IMPORT     _FUN_8c0a69e2
           .IMPORT     _FUN_8c0a7084
@@ -31,13 +32,13 @@
           .EXPORT     _FUN_8c075c48
           .EXPORT     _FUN_8c075d4c
           .EXPORT     _FUN_8c075e40
-          .EXPORT     _FUN_8c075ebc
-          .EXPORT     _FUN_8c075f4e
-          .EXPORT     _FUN_8c075f52
-          .EXPORT     _FUN_8c075fd4
-          .EXPORT     _FUN_8c07601e
+          .EXPORT     _gdFsLoadDirG
+          .EXPORT     _gdFsLoadDirFastG
+          .EXPORT     _gdFsSetDirG
+          .EXPORT     _gdFsGetDirInfoG
+          .EXPORT     _gdFsCreateHnG
           .EXPORT     _FUN_8c07607a
-          .EXPORT     _FUN_8c0760f2
+          .EXPORT     _gdFsOpenFastG
           .EXPORT     _FUN_8c076108
           .EXPORT     _FUN_8c076166
           .EXPORT     _FUN_8c07618a
@@ -45,7 +46,7 @@
           .EXPORT     _FUN_8c07619a
           .EXPORT     _FUN_8c0761a2
           .EXPORT     _FUN_8c0761ca
-          .EXPORT     _FUN_8c0761fe
+          .EXPORT     _gdFsEntryErrFuncAllG
           .EXPORT     _FUN_8c076240
           .EXPORT     _gdFsGetLE4
           .EXPORT     _gdFsReadWG
@@ -924,7 +925,7 @@ LAB_8c075cf2:
           ADD         #84,R1
           MOV.L       R1,@(24,R3)
           MOV.L       @R14,R4
-          BSR         _FUN_8c07601e
+          BSR         _gdFsCreateHnG
           MOV.L       @(20,R4),R4
           MOV.L       @(8,R15),R0
           STC         sr,R2
@@ -1053,7 +1054,7 @@ LAB_8c075de2:
           ADD         #84,R1
           MOV.L       R1,@(24,R3)
           MOV.L       @R14,R4
-          BSR         _FUN_8c07601e
+          BSR         _gdFsCreateHnG
           MOV.L       @(20,R4),R4
           MOV.L       @R15,R0
           STC         sr,R2
@@ -1150,7 +1151,7 @@ LP_8c075eb4:
           .DATA.L     _gdFsClose
 LP_8c075eb8:
           .DATA.L     _init_8c1131c4
-_FUN_8c075ebc:
+_gdFsLoadDirG:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV         R5,R13
@@ -1232,10 +1233,10 @@ LAB_8c075f42:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c075f4e:
-          BRA         _FUN_8c075ebc
+_gdFsLoadDirFastG:
+          BRA         _gdFsLoadDirG
           NOP
-_FUN_8c075f52:
+_gdFsSetDirG:
           MOV.L       R14,@-R15
           MOV.L       LP_8c075fc0,R3
           MOV.L       R13,@-R15
@@ -1309,7 +1310,7 @@ LP_8c075fcc:
           .DATA.L     _gdFsGetDirEnt
 LP_8c075fd0:
           .DATA.L     _gdFsMemcpy
-_FUN_8c075fd4:
+_gdFsGetDirInfoG:
           MOV.L       LP_8c0760fc,R3
           MOV         #0,R6
           MOV.L       R14,@-R15
@@ -1348,7 +1349,7 @@ LAB_8c075ff4:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c07601e:
+_gdFsCreateHnG:
           MOV         #76,R0
           MOV.W       @(R0,R4),R3
           TST         R3,R3
@@ -1441,7 +1442,7 @@ LAB_8c0760ba:
           MOV.L       @R13,R6
           MOV.L       @(4,R13),R7
           ADD         R12,R6
-          BSR         _FUN_8c07601e
+          BSR         _gdFsCreateHnG
           MOV         R14,R4
           BSR         _FUN_8c075720
           MOV         #0,R4
@@ -1464,7 +1465,7 @@ LAB_8c0760e8:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0760f2:
+_gdFsOpenFastG:
           BRA         _FUN_8c07607a
           NOP
 LP_8c0760f6:
@@ -1509,7 +1510,7 @@ LAB_8c076132:
           MOV         #0,R5
           MOV         R13,R6
           MOV         R12,R7
-          BSR         _FUN_8c07601e
+          BSR         _gdFsCreateHnG
           MOV         R14,R4
           BSR         _FUN_8c075720
           MOV         #0,R4
@@ -1617,7 +1618,7 @@ LAB_8c0761e8:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0761fe:
+_gdFsEntryErrFuncAllG:
           STC         sr,R0
           MOV.W       LP_8c076232,R3
           SHLR2       R0

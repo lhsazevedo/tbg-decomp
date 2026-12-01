@@ -40,15 +40,15 @@
           .EXPORT     _pdGetPeripheral
           .EXPORT     _pdExitPeripheral
           .EXPORT     _syMallocInit
-          .EXPORT     _FUN_8c073a7e
+          .EXPORT     _syMallocChangeIF
           .EXPORT     _syMallocFinish
-          .EXPORT     _FUN_8c073a96
-          .EXPORT     _FUN_8c073b10
-          .EXPORT     _FUN_8c073b1a
-          .EXPORT     _FUN_8c073bde
-          .EXPORT     _FUN_8c073be8
-          .EXPORT     _FUN_8c073ca0
-          .EXPORT     _FUN_8c073dd2
+          .EXPORT     _syMallocStat
+          .EXPORT     _malloc
+          .EXPORT     _syMalloc_default_malloc
+          .EXPORT     _free
+          .EXPORT     _syMalloc_default_free
+          .EXPORT     _syMalloc_default_realloc
+          .EXPORT     _syMalloc_default_calloc
           .EXPORT     _syFree
           .EXPORT     _syMalloc
           .SECTION    PSG, CODE, ALIGN=4
@@ -924,7 +924,7 @@ _syMallocInit:
           MOV.L       R4,@R2
           MOV.L       R3,@R4
           MOV.L       R1,@(4,R4)
-          BSR         _FUN_8c073a7e
+          BSR         _syMallocChangeIF
           MOV         R1,R4
           MOV.L       LP_8c073b60,R2
           SHLR2       R14
@@ -936,9 +936,9 @@ _syMallocInit:
           LDS.L       @R15+,PR
           ADD         #32,R4
           MOV.L       @R15+,R13
-          BRA         _FUN_8c073bde
+          BRA         _free
           MOV.L       @R15+,R14
-_FUN_8c073a7e:
+_syMallocChangeIF:
           MOV.L       LP_8c073b74,R5
           TST         R4,R4
           BF/S        LAB_8c073a8c
@@ -954,7 +954,7 @@ LAB_8c073a8e:
 _syMallocFinish:
           RTS
           NOP
-_FUN_8c073a96:
+_syMallocStat:
           MOV.L       R14,@-R15
           MOV.L       R12,@-R15
           ADD         #-4,R15
@@ -1020,13 +1020,13 @@ _syMalloc:
           MOV.L       @R0,R0
           JMP         @R0
           NOP
-_FUN_8c073b10:
+_malloc:
           MOV.L       LP_8c073b74,R3
           MOV.L       @R3,R0
           MOV.L       @R0,R0
           JMP         @R0
           NOP
-_FUN_8c073b1a:
+_syMalloc_default_malloc:
           MOV.L       R14,@-R15
           ADD         #-4,R15
           STC         sr,R0
@@ -1131,13 +1131,13 @@ _syFree:
           MOV.L       @(4,R1),R3
           JMP         @R3
           NOP
-_FUN_8c073bde:
+_free:
           MOV.L       LP_8c073c98,R2
           MOV.L       @R2,R3
           MOV.L       @(4,R3),R1
           JMP         @R1
           NOP
-_FUN_8c073be8:
+_syMalloc_default_free:
           STC         sr,R0
           MOV.W       LP_8c073c96,R3
           SHLR2       R0
@@ -1236,7 +1236,7 @@ LP_8c073c98:
           .DATA.L     _var_8c329c5c
 LP_8c073c9c:
           .DATA.L     _var_8c329c80
-_FUN_8c073ca0:
+_syMalloc_default_realloc:
           STC         sr,R0
           MOV.L       R14,@-R15
           MOV         R4,R14
@@ -1271,7 +1271,7 @@ _FUN_8c073ca0:
 LAB_8c073cde:
           MOV.L       @(4,R4),R10
 LAB_8c073ce0:
-          BSR         _FUN_8c073bde
+          BSR         _free
           MOV         R14,R4
           MOV.L       LP_8c073dbc,R8
           MOV         R10,R0
@@ -1398,7 +1398,7 @@ LP_8c073dc0:
           .DATA.L     H'6032D327
           .DATA.L     H'402B5002
           .DATA.W     H'0009
-_FUN_8c073dd2:
+_syMalloc_default_calloc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -1418,7 +1418,7 @@ _FUN_8c073dd2:
           MOV.W       @R15,R13
           EXTU.W      R13,R13
           STS         MACL,R14
-          BSR         _FUN_8c073b10
+          BSR         _malloc
           MOV         R14,R4
           TST         R0,R0
           BT/S        LAB_8c073e46

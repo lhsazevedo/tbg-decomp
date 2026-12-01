@@ -1,4 +1,5 @@
 ; 076fe4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _pdExecPeripheralServer
           .IMPORT     _syCblCheckCable
           .IMPORT     _FUN_8c0b768a
@@ -118,37 +119,37 @@
           .IMPORT     _var_8c37e120
           .IMPORT     _var_8c37e240
           .EXPORT     _njSetTextureMemorySize
-          .EXPORT     _FUN_8c07701a
-          .EXPORT     _FUN_8c07703c
-          .EXPORT     _FUN_8c077044
-          .EXPORT     _FUN_8c07704a
-          .EXPORT     _FUN_8c077068
-          .EXPORT     _FUN_8c07707c
-          .EXPORT     _FUN_8c077088
-          .EXPORT     _FUN_8c077194
-          .EXPORT     _FUN_8c0771d6
+          .EXPORT     _njSetEORflag
+          .EXPORT     _njSetEOVflag
+          .EXPORT     _njSetERRflag
+          .EXPORT     _njBlank
+          .EXPORT     _waitVsync
+          .EXPORT     _G2FifoIsEmpty
+          .EXPORT     _njSetVideoMode
+          .EXPORT     _njSetVideoModeChange
+          .EXPORT     _njPalExtCallbackFunc
           .EXPORT     _njInitSystem
-          .EXPORT     _FUN_8c077588
-          .EXPORT     _FUN_8c07787c
-          .EXPORT     _FUN_8c077a44
+          .EXPORT     _njChangeSystem
+          .EXPORT     _njInitGlobal
+          .EXPORT     _njChangeGlobal
           .EXPORT     _njInitVertexBuffer
-          .EXPORT     _FUN_8c077cd0
-          .EXPORT     _FUN_8c077d06
-          .EXPORT     _FUN_8c077dd4
-          .EXPORT     _FUN_8c077ea0
-          .EXPORT     _FUN_8c077ebe
-          .EXPORT     _FUN_8c077f5c
+          .EXPORT     _njSetCurrentContext
+          .EXPORT     _njInitContext
+          .EXPORT     _njExeEORFunction
+          .EXPORT     _njRenderStart
+          .EXPORT     _njFlipFrameBuffer
+          .EXPORT     _njSetVSyncFunction
           .EXPORT     _njSetBackColor
           .EXPORT     _njExitSystem
           .EXPORT     _njSetCheapShadowMode
           .EXPORT     _njUserClipping
-          .EXPORT     _FUN_8c0788ec
-          .EXPORT     _FUN_8c07890c
-          .EXPORT     _FUN_8c07893e
-          .EXPORT     _FUN_8c078944
-          .EXPORT     _FUN_8c07897e
+          .EXPORT     _njGetSystemAttr
+          .EXPORT     _njSetSystemAttr
+          .EXPORT     _njStopDisplay
+          .EXPORT     _njColorClampMode
+          .EXPORT     _njSetColorClamp
           .EXPORT     _njSetBorderColor
-          .EXPORT     _FUN_8c0789f4
+          .EXPORT     _njGetSystemInfo
           .EXPORT     _njWaitVSync
           .SECTION    PSG, CODE, ALIGN=4
 _njSetTextureMemorySize:
@@ -168,7 +169,7 @@ _njSetTextureMemorySize:
           .DATA.L     H'242BD13F
           .DATA.L     H'000B2342
           .DATA.W     H'2152
-_FUN_8c07701a:
+_njSetEORflag:
           MOV.L       R14,@-R15
           MOV         #0,R3
           STS.L       PR,@-R15
@@ -187,16 +188,16 @@ LAB_8c077036:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c07703c:
+_njSetEOVflag:
           MOV.L       LP_8c077120,R1
           MOV         #0,R2
           RTS
           MOV.L       R2,@R1
-_FUN_8c077044:
+_njSetERRflag:
           MOV.L       LP_8c077124,R3
           RTS
           MOV.L       R4,@R3
-_FUN_8c07704a:
+_njBlank:
           STS.L       PR,@-R15
           MOV.L       LP_8c077118,R1
           MOV.L       @R1,R2
@@ -213,7 +214,7 @@ LAB_8c07705c:
           ADD         #1,R3
           RTS
           MOV.L       R3,@R1
-_FUN_8c077068:
+_waitVsync:
           MOV.L       LP_8c077134,R4
           MOV.W       LP_8c0770ec,R5
 LAB_8c07706c:
@@ -226,14 +227,14 @@ LAB_8c077072:
           BF          LAB_8c077072
           RTS
           NOP
-_FUN_8c07707c:
+_G2FifoIsEmpty:
           MOV.L       LP_8c077138,R1
           MOV.L       @R1,R0
           TST         #32,R0
           MOVT        R2
           RTS
           MOV.L       R2,@R4
-_FUN_8c077088:
+_njSetVideoMode:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -324,7 +325,7 @@ LP_8c077138:
 LP_8c07713c:
           .DATA.L     _init_8c1131f8
 LAB_8c077140:
-          BSR         _FUN_8c07707c
+          BSR         _G2FifoIsEmpty
           MOV         R15,R4
 LAB_8c077144:
           MOV.L       @R15,R0
@@ -370,7 +371,7 @@ LAB_8c077172:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c077194:
+_njSetVideoModeChange:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -404,7 +405,7 @@ _FUN_8c077194:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0771d6:
+_njPalExtCallbackFunc:
           MOV.L       LP_8c077264,R2
           MOV.L       @R2,R3
           RTS
@@ -516,9 +517,9 @@ LAB_8c077296:
           CMP/EQ      #1,R0
           BF/S        LAB_8c0772b8
           MOV.L       R3,@R14
-          BSR         _FUN_8c077068
+          BSR         _waitVsync
           NOP
-          BSR         _FUN_8c077088
+          BSR         _njSetVideoMode
           MOV         #0,R4
           MOV.W       LP_8c07733e,R3
           MOV         #4,R0
@@ -533,7 +534,7 @@ LAB_8c0772b8:
           MOV.L       LP_8c077348,R1
           JSR         @R1
           NOP
-          BSR         _FUN_8c077068
+          BSR         _waitVsync
           MOV.L       R0,@(8,R15)
           MOV.L       @(8,R15),R0
           CMP/EQ      #2,R0
@@ -559,7 +560,7 @@ LAB_8c0772e0:
 LAB_8c0772e6:
           MOV.W       LP_8c077344,R4
 LAB_8c0772e8:
-          BSR         _FUN_8c077088
+          BSR         _njSetVideoMode
           NOP
 LAB_8c0772ec:
           MOV.L       LP_8c07734c,R3
@@ -752,7 +753,7 @@ LP_8c07741c:
 LP_8c077420:
           .DATA.L     _var_8c342734
 LP_8c077424:
-          .DATA.L     _FUN_8c0771d6
+          .DATA.L     _njPalExtCallbackFunc
 LP_8c077428:
           .DATA.L     _FUN_8c0b768a
 LP_8c07742c:
@@ -843,7 +844,7 @@ LAB_8c07744c:
           MOV.L       LP_8c077570,R3
           JSR         @R2
           MOV.L       @R3,R4
-          BSR         _FUN_8c07787c
+          BSR         _njInitGlobal
           NOP
           MOV.L       LP_8c077578,R1
           MOV.L       @R1,R2
@@ -916,15 +917,15 @@ LP_8c077550:
 LP_8c077554:
           .DATA.L     _var_8c3425ac
 LP_8c077558:
-          .DATA.L     _FUN_8c07701a
+          .DATA.L     _njSetEORflag
 LP_8c07755c:
           .DATA.L     _FUN_8c0b789e
 LP_8c077560:
-          .DATA.L     _FUN_8c07703c
+          .DATA.L     _njSetEOVflag
 LP_8c077564:
           .DATA.L     _FUN_8c0b7b8a
 LP_8c077568:
-          .DATA.L     _FUN_8c077044
+          .DATA.L     _njSetERRflag
 LP_8c07756c:
           .DATA.L     _FUN_8c0b7bde
 LP_8c077570:
@@ -939,7 +940,7 @@ LP_8c077580:
           .DATA.L     _njSetBorderColor
 LP_8c077584:
           .DATA.L     _init_8c1131f4
-_FUN_8c077588:
+_njChangeSystem:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1010,7 +1011,7 @@ LAB_8c077604:
           CMP/EQ      #1,R0
           BF/S        LAB_8c077622
           MOV.L       R3,@R14
-          BSR         _FUN_8c077088
+          BSR         _njSetVideoMode
           MOV         #0,R4
           MOV.W       LP_8c077678,R3
           MOV         #4,R0
@@ -1049,7 +1050,7 @@ LAB_8c077646:
 LAB_8c07764c:
           MOV.W       LP_8c077682,R4
 LAB_8c07764e:
-          BSR         _FUN_8c077194
+          BSR         _njSetVideoModeChange
           NOP
 LAB_8c077652:
           MOV.L       LP_8c0776b8,R3
@@ -1088,7 +1089,7 @@ LP_8c077684:
           .DATA.W     H'0100
           .DATA.W     H'0000
 LP_8c077688:
-          .DATA.L     _FUN_8c07893e
+          .DATA.L     _njStopDisplay
 LP_8c07768c:
           .DATA.L     _kmChangeDisplayDitherMode
 LP_8c077690:
@@ -1226,7 +1227,7 @@ LP_8c07776c:
 LP_8c077770:
           .DATA.L     _var_8c342734
 LP_8c077774:
-          .DATA.L     _FUN_8c0771d6
+          .DATA.L     _njPalExtCallbackFunc
 LP_8c077778:
           .DATA.L     _FUN_8c0b768a
 LP_8c07777c:
@@ -1309,7 +1310,7 @@ LAB_8c0777ca:
           MOV.L       LP_8c077870,R4
           JSR         @R3
           NOP
-          BSR         _FUN_8c077a44
+          BSR         _njChangeGlobal
           NOP
           MOV         #0,R4
           ADD         #8,R15
@@ -1359,20 +1360,20 @@ LP_8c077858:
 LP_8c07785c:
           .DATA.L     _var_8c3425ac
 LP_8c077860:
-          .DATA.L     _FUN_8c07701a
+          .DATA.L     _njSetEORflag
 LP_8c077864:
           .DATA.L     _FUN_8c0b789e
 LP_8c077868:
-          .DATA.L     _FUN_8c07703c
+          .DATA.L     _njSetEOVflag
 LP_8c07786c:
           .DATA.L     _FUN_8c0b7b8a
 LP_8c077870:
-          .DATA.L     _FUN_8c077044
+          .DATA.L     _njSetERRflag
 LP_8c077874:
           .DATA.L     _FUN_8c0b7bde
 LP_8c077878:
           .DATA.L     _kmChangeDisplayDitherMode
-_FUN_8c07787c:
+_njInitGlobal:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1462,7 +1463,7 @@ _FUN_8c07787c:
           ADD         R4,R9
           MOV.L       LP_8c0779ec,R11
 LAB_8c07792c:
-          BSR         _FUN_8c077d06
+          BSR         _njInitContext
           MOV         R12,R4
           ADD         R14,R12
           MOV.L       R10,@R11
@@ -1470,7 +1471,7 @@ LAB_8c07792c:
           BF/S        LAB_8c07792c
           ADD         #4,R11
           MOV.L       LP_8c0779f8,R4
-          BSR         _FUN_8c077d06
+          BSR         _njInitContext
           NOP
           MOV.L       LP_8c0779f8,R4
           MOV         #10,R2
@@ -1491,7 +1492,7 @@ LAB_8c07792c:
           MOVA        LP_8c077a08,R0
           JSR         @R3
           FMOV        @R0,FR4
-          BSR         _FUN_8c077cd0
+          BSR         _njSetCurrentContext
           MOV         #0,R4
           MOV.W       LP_8c0779aa,R0
           MOV         R15,R6
@@ -1608,7 +1609,7 @@ LAB_8c077a24:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c077a44:
+_njChangeGlobal:
           ADD         #-16,R15
           MOV.L       LP_8c077b18,R1
           MOV         #0,R4
@@ -1924,7 +1925,7 @@ LAB_8c077c32:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          BSR         _FUN_8c077068
+          BSR         _waitVsync
           NOP
           MOV.L       LP_8c077da4,R3
           MOV.L       LP_8c077da0,R4
@@ -1955,7 +1956,7 @@ LAB_8c077c32:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c077cd0:
+_njSetCurrentContext:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV         R4,R3
@@ -1983,7 +1984,7 @@ _FUN_8c077cd0:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c077d06:
+_njInitContext:
           MOV         #0,R5
           MOV.L       LP_8c077dc4,R3
           MOV         #64,R0
@@ -2084,7 +2085,7 @@ LP_8c077dc8:
           .DATA.L     _kmProcessVertexRenderState
           .DATA.L     H'8C113588
           .DATA.L     H'8C11358C
-_FUN_8c077dd4:
+_njExeEORFunction:
           MOV.L       LP_8c077f04,R3
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -2140,7 +2141,7 @@ LAB_8c077e32:
           MOV.L       LP_8c077f20,R3
           CMP/HS      R3,R14
           BT          LAB_8c077e3c
-          BSR         _FUN_8c077dd4
+          BSR         _njExeEORFunction
           NOP
 LAB_8c077e3c:
           MOV.L       LP_8c077f24,R3
@@ -2193,7 +2194,7 @@ LAB_8c077e3c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c077ea0:
+_njRenderStart:
           STS.L       PR,@-R15
           MOV.L       LP_8c077f1c,R0
           MOV         #1,R3
@@ -2209,7 +2210,7 @@ _FUN_8c077ea0:
           LDS.L       @R15+,PR
           RTS
           MOV.L       R4,@R1
-_FUN_8c077ebe:
+_njFlipFrameBuffer:
           STS.L       PR,@-R15
           MOV.L       LP_8c077f0c,R3
           JSR         @R3
@@ -2289,7 +2290,7 @@ LP_8c077f54:
           .DATA.L     _var_8c342554
 LP_8c077f58:
           .DATA.L     _var_8c342558
-_FUN_8c077f5c:
+_njSetVSyncFunction:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -3231,7 +3232,7 @@ LAB_8c0788de:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0788ec:
+_njGetSystemAttr:
           STS.L       PR,@-R15
           MOV.L       LP_8c0789c4,R2
           MOV.L       LP_8c0789c0,R3
@@ -3248,7 +3249,7 @@ _FUN_8c0788ec:
           MOV.L       @R3,R0
           RTS
           MOV.L       R0,@R2
-_FUN_8c07890c:
+_njSetSystemAttr:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c0789c0,R3
@@ -3274,11 +3275,11 @@ _FUN_8c07890c:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c07893e:
+_njStopDisplay:
           MOV.L       LP_8c0789dc,R3
           JMP         @R3
           NOP
-_FUN_8c078944:
+_njColorClampMode:
           MOV.L       R14,@-R15
           MOV         R4,R0
           MOV.L       LP_8c0789c0,R14
@@ -3311,7 +3312,7 @@ LAB_8c07896e:
           MOV.L       @R14,R4
           JMP         @R3
           MOV.L       @R15+,R14
-_FUN_8c07897e:
+_njSetColorClamp:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       R4,@(4,R15)
@@ -3371,7 +3372,7 @@ LP_8c0789e8:
           .DATA.L     H'8C0B8260
 LP_8c0789f0:
           .DATA.L     _FUN_8c0b8656
-_FUN_8c0789f4:
+_njGetSystemInfo:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.W       LP_8c078b0a,R0

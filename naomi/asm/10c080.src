@@ -3,13 +3,13 @@
           .IMPORT     _FUN_8c075c48
           .IMPORT     _FUN_8c075d4c
           .IMPORT     _FUN_8c075e40
-          .IMPORT     _FUN_8c075ebc
-          .IMPORT     _FUN_8c075f4e
-          .IMPORT     _FUN_8c075f52
-          .IMPORT     _FUN_8c075fd4
-          .IMPORT     _FUN_8c07601e
+          .IMPORT     _gdFsLoadDirG
+          .IMPORT     _gdFsLoadDirFastG
+          .IMPORT     _gdFsSetDirG
+          .IMPORT     _gdFsGetDirInfoG
+          .IMPORT     _gdFsCreateHnG
           .IMPORT     _FUN_8c07607a
-          .IMPORT     _FUN_8c0760f2
+          .IMPORT     _gdFsOpenFastG
           .IMPORT     _FUN_8c076108
           .IMPORT     _FUN_8c076166
           .IMPORT     _FUN_8c07618a
@@ -17,7 +17,7 @@
           .IMPORT     _FUN_8c07619a
           .IMPORT     _FUN_8c0761a2
           .IMPORT     _FUN_8c0761ca
-          .IMPORT     _FUN_8c0761fe
+          .IMPORT     _gdFsEntryErrFuncAllG
           .IMPORT     _FUN_8c076240
           .IMPORT     _gdFsReadWG
           .EXPORT     _const_8c10c084
@@ -47,15 +47,15 @@ _const_8c10c084:
           .DATA.L     _FUN_8c075e40
           .DATA.L     _FUN_8c075720
           .DATA.L     _gdFsReadWG
-          .DATA.L     _FUN_8c075ebc
-          .DATA.L     _FUN_8c075f4e
-          .DATA.L     _FUN_8c075f52
-          .DATA.L     _FUN_8c075fd4
+          .DATA.L     _gdFsLoadDirG
+          .DATA.L     _gdFsLoadDirFastG
+          .DATA.L     _gdFsSetDirG
+          .DATA.L     _gdFsGetDirInfoG
           .DATA.L     _FUN_8c076192
           .DATA.L     _FUN_8c07619a
-          .DATA.L     _FUN_8c07601e
+          .DATA.L     _gdFsCreateHnG
           .DATA.L     _FUN_8c07607a
-          .DATA.L     _FUN_8c0760f2
+          .DATA.L     _gdFsOpenFastG
           .DATA.L     _FUN_8c076108
           .DATA.L     _FUN_8c076166
           .DATA.L     _FUN_8c07618a
@@ -68,7 +68,7 @@ _const_8c10c084:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c0761fe
+          .DATA.L     _gdFsEntryErrFuncAllG
           .DATA.L     _FUN_8c076240
 _const_8c10c100:
           .DATA.L     H'0000B06E

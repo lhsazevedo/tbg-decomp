@@ -3,7 +3,7 @@
           .IMPORT     _nlaGetSystemFlag
           .IMPORT     _nlaGetBootFlag
           .IMPORT     _FUN_8c04b1ac
-          .IMPORT     _FUN_8c09ffac
+          .IMPORT     _syCacheInit_P2_
           .IMPORT     _FUN_8c0a75f4
           .IMPORT     _FUN_8c0a76a4
           .IMPORT     _const_8c10c084
@@ -385,7 +385,7 @@ LP_8c076e38:
 LP_8c076e3c:
           .DATA.L     H'A0000000
 LP_8c076e40:
-          .DATA.L     _FUN_8c09ffac
+          .DATA.L     _syCacheInit_P2_
 LP_8c076e44:
           .DATA.L     _const_8c10c17c
 LP_8c076e48:

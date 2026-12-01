@@ -1,4 +1,5 @@
 ; 0705c0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _ADXAMP_Destroy
           .IMPORT     _ADXCRS_Init
           .IMPORT     _ADXCRS_Lock
@@ -36,15 +37,15 @@
           .IMPORT     _ADXSTM_OpenRange
           .IMPORT     _ADXSTM_Start
           .IMPORT     _ADXSTM_Stop
-          .IMPORT     _FUN_8c09b9a4
-          .IMPORT     _FUN_8c09ba4a
-          .IMPORT     _FUN_8c09bcda
-          .IMPORT     _FUN_8c09bef8
+          .IMPORT     _ADXSTM_Init
+          .IMPORT     _ADXSTM_OpenFname
+          .IMPORT     _ADXSTM_SetEos
+          .IMPORT     _ADXSTM_SetBufSize
           .IMPORT     _FUN_8c09c810
-          .IMPORT     _FUN_8c09e176
-          .IMPORT     _FUN_8c09e366
-          .IMPORT     _FUN_8c09e67a
-          .IMPORT     _FUN_8c09eae6
+          .IMPORT     _mwRnaEntryErrFunc
+          .IMPORT     _SJMEM_Init
+          .IMPORT     _SJRBF_Init
+          .IMPORT     _SJUNI_Init
           .IMPORT     _SJRBF_Create
           .IMPORT     __BSG_BGN
           .IMPORT     __BSG_END
@@ -94,7 +95,7 @@
           .EXPORT     _FUN_8c07065e
           .EXPORT     _FUN_8c0706a8
           .EXPORT     _FUN_8c0706fa
-          .EXPORT     _FUN_8c0707e6
+          .EXPORT     _adxini_rnaerr_cbfn
           .EXPORT     _ADXT_Init
           .EXPORT     _ADXT_Create
           .EXPORT     _FUN_8c070b4a
@@ -106,9 +107,9 @@
           .EXPORT     _ADXT_GetStat
           .EXPORT     _FUN_8c070e28
           .EXPORT     _FUN_8c070ee0
-          .EXPORT     _FUN_8c070f0a
-          .EXPORT     _FUN_8c070f28
-          .EXPORT     _FUN_8c070f46
+          .EXPORT     _ADXT_GetNumSmpl
+          .EXPORT     _ADXT_GetSfreq
+          .EXPORT     _ADXT_GetNumChan
           .EXPORT     _FUN_8c070f64
           .EXPORT     _FUN_8c070f82
           .EXPORT     _FUN_8c070fa0
@@ -116,7 +117,7 @@
           .EXPORT     _FUN_8c071160
           .EXPORT     _ADXT_EntryErrFunc
           .EXPORT     _ADXT_StartAfs
-          .EXPORT     _FUN_8c0715bc
+          .EXPORT     _ADXT_StartFname
           .EXPORT     __INIT
           .SECTION    PSG, CODE, ALIGN=4
 __INIT:
@@ -423,7 +424,7 @@ LP_8c0707dc:
           .DATA.L     __POST_BGN
           .DATA.L     H'000BD32B
           .DATA.W     H'2342
-_FUN_8c0707e6:
+_adxini_rnaerr_cbfn:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c070894,R2
@@ -525,15 +526,15 @@ LP_8c0708a0:
 LP_8c0708a4:
           .DATA.L     _ADXCRS_Lock
 LP_8c0708a8:
-          .DATA.L     _FUN_8c09eae6
+          .DATA.L     _SJUNI_Init
 LP_8c0708ac:
-          .DATA.L     _FUN_8c09e67a
+          .DATA.L     _SJRBF_Init
 LP_8c0708b0:
-          .DATA.L     _FUN_8c09e366
+          .DATA.L     _SJMEM_Init
 LP_8c0708b4:
           .DATA.L     _ADXERR_Init
 LP_8c0708b8:
-          .DATA.L     _FUN_8c09b9a4
+          .DATA.L     _ADXSTM_Init
 LP_8c0708bc:
           .DATA.L     _ADXSJD_Init
 LP_8c0708c0:
@@ -541,9 +542,9 @@ LP_8c0708c0:
 LP_8c0708c4:
           .DATA.L     _ADXRNA_Init
 LP_8c0708c8:
-          .DATA.L     _FUN_8c0707e6
+          .DATA.L     _adxini_rnaerr_cbfn
 LP_8c0708cc:
-          .DATA.L     _FUN_8c09e176
+          .DATA.L     _mwRnaEntryErrFunc
 LP_8c0708d0:
           .DATA.L     _init_8c112cd4
 LP_8c0708d4:
@@ -1278,9 +1279,9 @@ LAB_8c070e52:
           MOV.L       R2,@R13
           .DATA.W     H'0000
 LP_8c070e80:
-          .DATA.L     _FUN_8c09bef8
+          .DATA.L     _ADXSTM_SetBufSize
 LP_8c070e84:
-          .DATA.L     _FUN_8c09bcda
+          .DATA.L     _ADXSTM_SetEos
 LP_8c070e88:
           .DATA.L     _ADXSTM_Start
 LP_8c070e8c:
@@ -1349,7 +1350,7 @@ _FUN_8c070ee0:
           LDS.L       @R15+,PR
           RTS
           STS         FPUL,R0
-_FUN_8c070f0a:
+_ADXT_GetNumSmpl:
           ADD         #-4,R15
           MOV         R4,R3
           MOV.L       R4,@R15
@@ -1366,7 +1367,7 @@ LAB_8c070f22:
           MOV         #0,R0
           RTS
           ADD         #4,R15
-_FUN_8c070f28:
+_ADXT_GetSfreq:
           ADD         #-4,R15
           MOV         R4,R3
           MOV.L       R4,@R15
@@ -1383,7 +1384,7 @@ LAB_8c070f40:
           MOV         #0,R0
           RTS
           ADD         #4,R15
-_FUN_8c070f46:
+_ADXT_GetNumChan:
           ADD         #-4,R15
           MOV         R4,R3
           MOV.L       R4,@R15
@@ -1959,7 +1960,7 @@ LAB_8c0715ae:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0715bc:
+_ADXT_StartFname:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -2087,7 +2088,7 @@ LP_8c071738:
 LP_8c07173c:
           .DATA.L     _FUN_8c070d10
 LP_8c071740:
-          .DATA.L     _FUN_8c09ba4a
+          .DATA.L     _ADXSTM_OpenFname
 LP_8c071744:
           .DATA.L     _const_8c10b6a4
           .DATA.L     H'40000000

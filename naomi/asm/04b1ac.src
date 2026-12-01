@@ -1,5 +1,5 @@
 ; 04b1ac: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c0a0002
+          .IMPORT     _syCacheICI_P2_
           .IMPORT     _memcpy
           .EXPORT     _FUN_8c04b1ac
           .SECTION    P, CODE, ALIGN=4
@@ -30,7 +30,7 @@ LP_8c04b1d4:
 LP_8c04b1d8:
           .DATA.L     H'A0000000
 LP_8c04b1dc:
-          .DATA.L     _FUN_8c0a0002
+          .DATA.L     _syCacheICI_P2_
 LP_8c04b1e0:
           .DATA.L     H'8DFFF000
           .SECTION    D, DATA, ALIGN=4

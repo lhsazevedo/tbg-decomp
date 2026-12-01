@@ -1,8 +1,8 @@
 ; 10beec: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c073b1a
-          .IMPORT     _FUN_8c073be8
-          .IMPORT     _FUN_8c073ca0
-          .IMPORT     _FUN_8c073dd2
+          .IMPORT     _syMalloc_default_malloc
+          .IMPORT     _syMalloc_default_free
+          .IMPORT     _syMalloc_default_realloc
+          .IMPORT     _syMalloc_default_calloc
           .EXPORT     _const_8c10bf1c
           .EXPORT     _const_8c10bf20
           .EXPORT     _const_8c10bf44
@@ -34,10 +34,10 @@ _const_8c10bf20:
           .DATA.L     _const_8c10bf54
           .DATA.L     H'00000501
 _const_8c10bf44:
-          .DATA.L     _FUN_8c073b1a
-          .DATA.L     _FUN_8c073be8
-          .DATA.L     _FUN_8c073dd2
-          .DATA.L     _FUN_8c073ca0
+          .DATA.L     _syMalloc_default_malloc
+          .DATA.L     _syMalloc_default_free
+          .DATA.L     _syMalloc_default_calloc
+          .DATA.L     _syMalloc_default_realloc
 _const_8c10bf54:
           .DATA.L     H'4D79730A
           .DATA.L     H'6F6C6C61

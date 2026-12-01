@@ -96,8 +96,8 @@ agree:
 Before the game: `020000_header` (the cart header, raw data) and
 `021000_startup` (an `aip`-like init that calls `__INIT` through
 `strt1`'s DSGLH entry), both in IP; `strt1`'s DSGLH, then shinobi's
-`ov_main_` handle and one more (`02113c`, GUID `0ae519ac`, no R10.1
-counterpart). `__INIT` itself is the first PSG object, `0705c0`, NAOMI's own
+`ov_main_` handle and `gdfs_`'s (`02113c`, `_gdg_fs_libhdl`: 1.42J's
+bytes, GUID `0ae519ac`; R10.1's differs). `__INIT` itself is the first PSG object, `0705c0`, NAOMI's own
 startup (R10.1's `strt2` is not linked).
 
 Game units in link order. The order is the DC one with
@@ -227,7 +227,8 @@ Library side: 608 R10.1 members (ninja 355, sg_sd 114, sh4nlfzn 72, shinobi
 for what they do not account for: 44 in PSG (0x1F474 bytes, the largest
 `0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 7 in the runtime's P
 (0xD9C), 15 in CSG, 15 in DSG, 1 in DSG32, 16 in BSG, 2 in BSG32, 1 each in
-C and DSGLH.
+C and DSGLH. The units with labels named from a byte-identical SDK
+member carry `@library` (Taken 90, 91).
 
 ## NAOMI-only units
 

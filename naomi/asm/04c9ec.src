@@ -1,5 +1,5 @@
 ; 04c9ec: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c04cd50
+          .IMPORT     __in_fmods
           .IMPORT     __HLFPAIS
           .IMPORT     __IFNANS
           .IMPORT     __IFONES
@@ -256,7 +256,7 @@ LP_8c04cb9c:
 LP_8c04cba0:
           .DATA.L     _const_8c05800c
 LP_8c04cba4:
-          .DATA.L     _FUN_8c04cd50
+          .DATA.L     __in_fmods
 LP_8c04cba8:
           .DATA.L     __app_atans
 LP_8c04cbac:

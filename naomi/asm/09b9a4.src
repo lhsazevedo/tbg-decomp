@@ -1,4 +1,5 @@
 ; 09b9a4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _ADXAMP_SetSfreq
           .IMPORT     _ADXCRS_Lock
           .IMPORT     _ADXCRS_Unlock
@@ -37,7 +38,7 @@
           .IMPORT     _ADXSJD_Stop
           .IMPORT     _FUN_8c070c84
           .IMPORT     _ADXT_Stop
-          .IMPORT     _FUN_8c070f46
+          .IMPORT     _ADXT_GetNumChan
           .IMPORT     _FUN_8c076c48
           .IMPORT     _FUN_8c076c8c
           .IMPORT     _SJ_SplitChunk
@@ -79,21 +80,21 @@
           .EXPORT     _ADXSTM_OpenRange
           .EXPORT     _ADXSTM_Start
           .EXPORT     _ADXSTM_Stop
-          .EXPORT     _FUN_8c09b9a4
-          .EXPORT     _FUN_8c09b9ba
-          .EXPORT     _FUN_8c09b9be
-          .EXPORT     _FUN_8c09ba4a
-          .EXPORT     _FUN_8c09bb46
-          .EXPORT     _FUN_8c09bc3c
-          .EXPORT     _FUN_8c09bc94
-          .EXPORT     _FUN_8c09bcd4
-          .EXPORT     _FUN_8c09bcda
-          .EXPORT     _FUN_8c09bcfa
+          .EXPORT     _ADXSTM_Init
+          .EXPORT     _ADXSTM_Finish
+          .EXPORT     _ADXSTMF_Create
+          .EXPORT     _ADXSTM_OpenFname
+          .EXPORT     _ADXSTM_OpenFileRange
+          .EXPORT     _ADXSTM_Tell
+          .EXPORT     _ADXSTM_Seek
+          .EXPORT     _ADXSTM_EntryEosFunc
+          .EXPORT     _ADXSTM_SetEos
+          .EXPORT     _adxstm_sj_internal_error
           .EXPORT     _FUN_8c09bd04
           .EXPORT     _FUN_8c09be62
-          .EXPORT     _FUN_8c09bef8
-          .EXPORT     _FUN_8c09bfa0
-          .EXPORT     _FUN_8c09c08a
+          .EXPORT     _ADXSTM_SetBufSize
+          .EXPORT     _adxt_trap_entry
+          .EXPORT     _adxt_eos_entry
           .EXPORT     _FUN_8c09c110
           .EXPORT     _FUN_8c09c180
           .EXPORT     _FUN_8c09c3ce
@@ -103,13 +104,13 @@
           .EXPORT     _FUN_8c09c52c
           .EXPORT     _FUN_8c09c61e
           .EXPORT     _FUN_8c09c810
-          .EXPORT     _FUN_8c09c85c
+          .EXPORT     _adxf_purge_all
           .EXPORT     _FUN_8c09c99e
           .EXPORT     _FUN_8c09cade
           .EXPORT     _FUN_8c09cb48
           .EXPORT     _FUN_8c09cb5c
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c09b9a4:
+_ADXSTM_Init:
           STS.L       PR,@-R15
           MOV.L       LP_8c09bac4,R3
           MOV.L       LP_8c09bac0,R4
@@ -121,10 +122,10 @@ _FUN_8c09b9a4:
           MOV         #1,R0
           .DATA.W     H'000B
           .DATA.W     H'0009
-_FUN_8c09b9ba:
+_ADXSTM_Finish:
           RTS
           NOP
-_FUN_8c09b9be:
+_ADXSTMF_Create:
           MOV.L       R14,@-R15
           MOV         #100,R14
           MOV.L       R13,@-R15
@@ -200,7 +201,7 @@ LAB_8c09ba42:
           .DATA.W     H'D320
           .DATA.L     H'432BE664
           .DATA.W     H'E500
-_FUN_8c09ba4a:
+_ADXSTM_OpenFname:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -243,7 +244,7 @@ LAB_8c09ba92:
           MOV.L       @R15,R6
           MOV         #0,R5
           MOV.L       @(4,R15),R7
-          BSR         _FUN_8c09b9be
+          BSR         _ADXSTMF_Create
           MOV         R14,R4
           MOV         R0,R14
           TST         R14,R14
@@ -320,7 +321,7 @@ LAB_8c09bb1c:
           SHLL2       R6
           MOV.L       @(4,R15),R7
           SHLL        R6
-          BSR         _FUN_8c09b9be
+          BSR         _ADXSTMF_Create
           MOV         #0,R5
           MOV         R0,R14
           TST         R14,R14
@@ -337,7 +338,7 @@ LAB_8c09bb3c:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09bb46:
+_ADXSTM_OpenFileRange:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -367,7 +368,7 @@ LAB_8c09bb74:
           SHLL8       R6
           SHLL2       R6
           SHLL        R6
-          BSR         _FUN_8c09b9be
+          BSR         _ADXSTMF_Create
           MOV.L       @(4,R15),R5
           MOV         R0,R14
           TST         R14,R14
@@ -379,7 +380,7 @@ LAB_8c09bb74:
           JSR         @R3
           ADD         #64,R4
           MOV         #0,R5
-          BSR         _FUN_8c09bc94
+          BSR         _ADXSTM_Seek
           MOV         R14,R4
 LAB_8c09bb9a:
           MOV         R14,R0
@@ -428,7 +429,7 @@ _ADXSTM_Start:
 LAB_8c09bbe6:
           MOV         #2,R0
           MOV.B       R0,@(1,R14)
-          BSR         _FUN_8c09bc3c
+          BSR         _ADXSTM_Tell
           MOV.L       R5,@(52,R14)
           MOV.L       R0,@(12,R14)
 LAB_8c09bbf0:
@@ -472,7 +473,7 @@ LAB_8c09bc30:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09bc3c:
+_ADXSTM_Tell:
           MOV.L       R14,@-R15
           MOV         R4,R14
           STS.L       PR,@-R15
@@ -518,7 +519,7 @@ LP_8c09bc8c:
           .DATA.L     _init_8c113314
 LP_8c09bc90:
           .DATA.L     _gdFsTell
-_FUN_8c09bc94:
+_ADXSTM_Seek:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -552,13 +553,13 @@ LAB_8c09bcba:
           MOV.L       @R15,R4
           ADD         #8,R15
           LDS.L       @R15+,PR
-          BRA         _FUN_8c09bc3c
+          BRA         _ADXSTM_Tell
           MOV.L       @R15+,R14
-_FUN_8c09bcd4:
+_ADXSTM_EntryEosFunc:
           MOV.L       R5,@(56,R4)
           RTS
           MOV.L       R6,@(60,R4)
-_FUN_8c09bcda:
+_ADXSTM_SetEos:
           CMP/PZ      R5
           BF          LAB_8c09bce2
           BRA         LAB_8c09bcf6
@@ -578,7 +579,7 @@ LAB_8c09bcf0:
 LAB_8c09bcf6:
           RTS
           NOP
-_FUN_8c09bcfa:
+_adxstm_sj_internal_error:
           MOV.L       LP_8c09bda4,R4
           MOV.L       @R4,R3
           ADD         #1,R3
@@ -628,7 +629,7 @@ _FUN_8c09bd04:
           ADD         #4,R6
           JSR         @R2
           MOV         R13,R4
-          BSR         _FUN_8c09bc3c
+          BSR         _ADXSTM_Tell
           MOV         R14,R4
           MOV.L       @(48,R14),R2
           CMP/EQ      R2,R0
@@ -645,7 +646,7 @@ LAB_8c09bd70:
           ADD         R12,R2
           MOV.L       R2,@(52,R14)
           MOV.B       R0,@(2,R14)
-          BSR         _FUN_8c09bc3c
+          BSR         _ADXSTM_Tell
           MOV         R14,R4
           MOV.L       @(20,R14),R5
           MOV.W       LP_8c09bd9c,R3
@@ -697,7 +698,7 @@ LAB_8c09bdc8:
           TST         R3,R3
           BF          LAB_8c09bde0
 LAB_8c09bdd8:
-          BSR         _FUN_8c09bcfa
+          BSR         _adxstm_sj_internal_error
           NOP
           BRA         LAB_8c09be56
           NOP
@@ -729,7 +730,7 @@ LAB_8c09be0c:
           MOV         #-11,R3
           SHAD        R3,R12
           MOV.L       R2,@R15
-          BSR         _FUN_8c09bc3c
+          BSR         _ADXSTM_Tell
           MOV         R14,R4
           MOV.L       @R15,R4
           MOV         R0,R5
@@ -838,7 +839,7 @@ _ADXSTM_GetCurOfst:
           ADD         #-8,R15
           MOV.L       R5,@R15
           MOV.L       R4,@(4,R15)
-          BSR         _FUN_8c09bc3c
+          BSR         _ADXSTM_Tell
           MOV.L       @R15,R8
           MOV.L       @(4,R15),R2
           MOV.L       @(12,R2),R3
@@ -853,7 +854,7 @@ _ADXSTM_GetCurOfst:
           .DATA.L     H'26225246
           .DATA.L     H'E001000B
           .DATA.L     H'5041000B
-_FUN_8c09bef8:
+_ADXSTM_SetBufSize:
           MOV.L       R5,@(28,R4)
           MOV.L       R6,@(24,R4)
           RTS
@@ -932,7 +933,7 @@ LP_8c09bf94:
           .DATA.L     H'8C07692C
 LP_8c09bf9c:
           .DATA.L     _FUN_8c076c48
-_FUN_8c09bfa0:
+_adxt_trap_entry:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1054,7 +1055,7 @@ LAB_8c09c07a:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c09c08a:
+_adxt_eos_entry:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -1123,9 +1124,9 @@ LP_8c09c100:
 LP_8c09c104:
           .DATA.L     H'7FFFFFFF
 LP_8c09c108:
-          .DATA.L     _FUN_8c09bcda
+          .DATA.L     _ADXSTM_SetEos
 LP_8c09c10c:
-          .DATA.L     _FUN_8c09bc94
+          .DATA.L     _ADXSTM_Seek
 _FUN_8c09c110:
           MOV.L       R14,@-R15
           MOV         R4,R14
@@ -1400,11 +1401,11 @@ LP_8c09c304:
 LP_8c09c308:
           .DATA.L     __modls
 LP_8c09c30c:
-          .DATA.L     _FUN_8c09bcda
+          .DATA.L     _ADXSTM_SetEos
 LP_8c09c310:
-          .DATA.L     _FUN_8c09c08a
+          .DATA.L     _adxt_eos_entry
 LP_8c09c314:
-          .DATA.L     _FUN_8c09bcd4
+          .DATA.L     _ADXSTM_EntryEosFunc
 LP_8c09c318:
           .DATA.L     _ADXSJD_GetLpEndPos
 LP_8c09c31c:
@@ -1414,7 +1415,7 @@ LP_8c09c320:
 LP_8c09c324:
           .DATA.L     _ADXSJD_SetTrapCnt
 LP_8c09c328:
-          .DATA.L     _FUN_8c09bfa0
+          .DATA.L     _adxt_trap_entry
 LP_8c09c32c:
           .DATA.L     _ADXSJD_EntryTrapFunc
 LAB_8c09c330:
@@ -1729,7 +1730,7 @@ LAB_8c09c56a:
 LP_8c09c570:
           .DATA.L     H'7FFFFFFF
 LP_8c09c574:
-          .DATA.L     _FUN_8c09bcda
+          .DATA.L     _ADXSTM_SetEos
 LP_8c09c578:
           .DATA.L     _ADXSJD_GetSfreq
 LP_8c09c57c:
@@ -1769,7 +1770,7 @@ LP_8c09c5bc:
 LP_8c09c5c0:
           .DATA.L     _ADXRNA_SetPlaySw
 LP_8c09c5c4:
-          .DATA.L     _FUN_8c070f46
+          .DATA.L     _ADXT_GetNumChan
 LP_8c09c5c8:
           .DATA.L     _memset
 LP_8c09c5cc:
@@ -2058,7 +2059,7 @@ LAB_8c09c7c8:
           RTS
           MOV.L       @R15+,R14
 LP_8c09c7d8:
-          .DATA.L     _FUN_8c09bc94
+          .DATA.L     _ADXSTM_Seek
 LP_8c09c7dc:
           .DATA.L     _ADXSTM_Start
 LP_8c09c7e0:
@@ -2129,7 +2130,7 @@ LAB_8c09c854:
           MOV         R14,R4
           BRA         _FUN_8c09c61e
           MOV.L       @R15+,R14
-_FUN_8c09c85c:
+_adxf_purge_all:
           ADD         #-4,R15
           STC         sr,R0
           MOV.W       LP_8c09c876,R3

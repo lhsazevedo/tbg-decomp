@@ -911,6 +911,67 @@ Each one says what was done and how to undo it.
     unit (nothing calls them). The rest of `073374` (from 8C073A38) is a
     `syMalloc_` other than R10.1's and is unchanged. Undo: reverse the
     rename and drop the two tags.
+91. **Library-side SDK-name sweep, batch 1: 130 labels in nine `naomi/asm`
+    units take the SDK's names where the code is a member's byte for byte**
+    (relocations masked, at the member's position and in its order; every
+    SDK in `~/dc_sdk` and NAOMI's `libwin/lib` searched, members split with
+    `dcmatch extract`: `splitlib.py` misses most CRI/sofdec members). The
+    nine get `@library`.
+    - `073374` from 8C073A38: NAOMI `shinobi.lib`'s whole `syMalloc_`
+      (0x434 bytes): `syMallocChangeIF`, `syMallocStat`, `malloc`, `free`,
+      `syMalloc_default_malloc`/`_free`/`_realloc`/`_calloc`.
+    - `076fe4`: R10.1 (and R11b) `ninja.lib`'s whole `njSystem_` (0x1B78):
+      24 `FUN_`s, `njSetEORflag` 8C07701A to `njGetSystemInfo` 8C0789F4.
+    - `09ff98`: whole NAOMI `syCache_` (`syCachePREF_s`, `syCacheInit_P2_`,
+      `syCacheICI_P2_`, `syCacheOCBI`, `syCacheOCBP`, `syCachePREF`,
+      `syCachePurgeAll`), 1.42J `syChain_`, 1.55J `syIntCtrl_` and NAOMI
+      `sySq_` (the last three already named).
+    - `09cc00`: 2.00J `adx_sofdec_mwk2.lib`'s whole `sj_mem`, `sj_rbf` and
+      `sj_uni` (from 8C09E334: `SJMEM_*` 15, `SJRBF_*` 14, `SJUNI_*` 15),
+      and 19 `mw_rna` functions identical to R10.1 `sofdecfx.lib`'s in its
+      order (`mwlRnaSetInitMember` 8C09CD38 to `mwRnaGetFilter` 8C09E1DC);
+      the rest of that object is another revision.
+    - `09b9a4`: R10.1 `sofdecfx` `adx_stms` in order (`ADXSTM_Init`,
+      `ADXSTM_Finish`, `ADXSTMF_Create`, `ADXSTM_OpenFname`,
+      `ADXSTM_OpenFileRange`, `ADXSTM_Tell`, `ADXSTM_Seek`,
+      `ADXSTM_EntryEosFunc`, `ADXSTM_SetEos`, `adxstm_sj_internal_error`,
+      `ADXSTM_SetBufSize`), R10.1 `adx_tsvr`'s first two (`adxt_trap_entry`,
+      `adxt_eos_entry`) and 1.55J's whole `adx_fcch` (`adxf_purge_all`).
+    - `0756d8`, a `gdfs_` between 1.30J's and R11b's: `gdFsLoadDirG`,
+      `gdFsLoadDirFastG`, `gdFsSetDirG` (1.30J's), `gdFsGetDirInfoG`,
+      `gdFsCreateHnG`, `gdFsOpenFastG`, `gdFsEntryErrFuncAllG` (R11b's).
+      `02113c` is its DSGLH, 1.42J `gdfs_`'s `_gdg_fs_libhdl` byte for byte
+      (`LDSGLH_8c02113c` -> `_gdg_fs_libhdl`, exported); the handle points
+      at `const_8c10c084`, whose function table has 1.42J's
+      `_gdg_fs_lif_tbl` order and confirms all seven.
+    - `0705c0`: R10.1 `sofdecfx`'s whole `adx_tlk2` (`ADXT_StartFname`),
+      `adx_inis`' `adxini_rnaerr_cbfn`, `adx_tlk`'s `ADXT_GetNumSmpl`,
+      `ADXT_GetSfreq`, `ADXT_GetNumChan`.
+    - `04cd50`: 1.20J-1.55J `_i_fmds` (`__in_fmods`).
+
+    Nothing new: `0a160c` (1.30J's whole `sh4tmr_`, already all named, so
+    no tag), `04af84`/`072c18`/`09647c` (identical stubs: `asinf` = `acos`,
+    `asin`, `atan`, ...; `sdMidiSet*` = `sdShotSet*`; `njSetFogColor` =
+    `njSetFadeColor`), `04b1ac`, `04bca4`, `04c9ec` (already `__in_atans`;
+    its first C word is 0x3E7ADBB1, the SDKs' 0x3E7ADBB0), `0583f8`,
+    `076b5c`, `09f230`, `09f434`, `09f600`, `09f7d4`. Rejected as
+    coincidences: `FUN_8c09f56e` has R9/R11b `LSC_FsGetFileSctSize`'s bytes
+    with no neighbour matching; `FUN_8c09e176` has 2.00J
+    `mwRecExitSystem`'s but other relocation targets (it is
+    `mwRnaEntryErrFunc`). Near-misses, left as they are (length, bytes
+    off): `gdfs_` `gdFsSetGlobalErrG` 8C075720 (0xA, 1), `gdFsFinishG`
+    8C075E40 (0x7C vs 0x7E, 4), `gdFsExecServerG` 8C076166 (0x24, 3),
+    `gdFsGetGlobalErrG`/`GetWorkHnG`/`GetSysHnG` 8C07618A/92/9A (0x8, 1
+    each), `gdFsGetDrvStatG` 8C0761A2 (0x28, 1), `gdFsOpenG` 8C07607A
+    (0x78, 6), `gdFsOpenRangeG` 8C076108 (0x5E, 6); `mw_rna`
+    `mwlRnaStartTrans` 8C09D480 (0x18A, 1), `mwlRnaInsrtSlntDat` 8C09D60A
+    (0xD6, 1), `mwRnaAdjustBuf` 8C09D974 (0xD0, 2), `mwlRnaExecSvrHndl`
+    8C09D6E0 (0x140, 7); `adx_stms` `adxstmf_stat_exec` 8C09BD04 (0x15E,
+    4); `adx_tsvr` `adxt_set_outpan` 8C09C110 (0x70, 2); `adx_tlk`
+    `ADXT_GetTimeReal` 8C070EE0 (0x2A, 1); `sg_sd` `sdSndMemAllocateBank`
+    (R10.1/R11b, 0x19C, 1), `sdSndMemGetBankStat` (1.55J, 0x15C, 8).
+    Undo: reverse the rename table (this commit's diff), drop the eight
+    new tags and `02113c`'s export.
 
 ## Decided (2026-11-28)
 
@@ -1372,3 +1433,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title` misses pass: seven more match (`drawCursor`, `rankingShown`, `wheelSettle`, `freeGroup`, `requestMap`, `setStateByCredit`, `wheelIdle`), `stopMapLoading` 7 -> 2, `TitleDrawCredits` 103 -> 77; eight misses left, the unit still built from asm (Taken 88).
 - Flags named for `game` renamed for `cabinet` (Taken 89).
 - naomi/asm: `078cb8` and `073374` marked `@library`; 12 functions named from R10.1's `njLoadTexturePvmFile_` and `pdmain_` (Taken 90).
+- naomi/asm: library-side SDK-name sweep, batch 1: 130 labels in nine units named from byte-identical SDK members (`njSystem_`, `syMalloc_`, `syCache_`, `sj_mem`/`sj_rbf`/`sj_uni`, `mw_rna`, `adx_stms`, `gdfs_`, ...), eight more units `@library` (Taken 91).
