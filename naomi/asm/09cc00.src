@@ -43,9 +43,9 @@
           .IMPORT     _var_8c335370
           .IMPORT     _var_8c335b90
           .IMPORT     _var_8c3363b0
-          .IMPORT     _var_8c3363b8
-          .IMPORT     _var_8c336838
-          .IMPORT     _var_8c337438
+          .IMPORT     _sjmem_obj
+          .IMPORT     _sjrbf_obj
+          .IMPORT     _sjuni_obj
           .EXPORT     _FUN_8c09cc00
           .EXPORT     _mwlRnaSetInitMember
           .EXPORT     _mwlRnaAlloc
@@ -3548,7 +3548,7 @@ LP_8c09e44e:
 LP_8c09e450:
           .DATA.L     _sjmem_init_cnt
 LP_8c09e454:
-          .DATA.L     _var_8c3363b8
+          .DATA.L     _sjmem_obj
 LP_8c09e458:
           .DATA.L     _memset
 LP_8c09e45c:
@@ -3993,7 +3993,7 @@ LP_8c09e772:
 LP_8c09e774:
           .DATA.L     _sjrbf_init_cnt
 LP_8c09e778:
-          .DATA.L     _var_8c336838
+          .DATA.L     _sjrbf_obj
 LP_8c09e77c:
           .DATA.L     _memset
 LP_8c09e780:
@@ -4608,7 +4608,7 @@ LP_8c09ebc4:
 LP_8c09ebc8:
           .DATA.L     _sjuni_init_cnt
 LP_8c09ebcc:
-          .DATA.L     _var_8c337438
+          .DATA.L     _sjuni_obj
 LP_8c09ebd0:
           .DATA.L     _memset
 LP_8c09ebd4:

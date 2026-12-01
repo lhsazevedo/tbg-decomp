@@ -1,4 +1,5 @@
 ; 341b34: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .EXPORT     __nj_2d_clip_
           .EXPORT     __nj_base_matrix_ptr_
           .EXPORT     __nj_calc_polygon_
@@ -65,113 +66,113 @@
           .EXPORT     __nj_vertex_num_
           .EXPORT     __nj_vertex_offset_
           .EXPORT     __nj_vertex_simple
-          .EXPORT     _var_8c341b34
+          .EXPORT     _pdgVib
           .EXPORT     _var_8c341dd4
           .EXPORT     _var_8c341f24
-          .EXPORT     _var_8c341f2c
-          .EXPORT     _var_8c341f3c
-          .EXPORT     _var_8c341fbc
-          .EXPORT     _var_8c3421fc
+          .EXPORT     _kdgChID
+          .EXPORT     _kdgHandler
+          .EXPORT     _kdgDevice
+          .EXPORT     _kdgSystemInfo
           .EXPORT     _var_8c342204
           .EXPORT     _var_8c342208
-          .EXPORT     _var_8c342234
-          .EXPORT     _var_8c342238
-          .EXPORT     _var_8c34223c
-          .EXPORT     _var_8c34247c
-          .EXPORT     _var_8c342480
-          .EXPORT     _var_8c342484
-          .EXPORT     _var_8c342488
-          .EXPORT     _var_8c34248c
-          .EXPORT     _var_8c342490
-          .EXPORT     _var_8c342494
+          .EXPORT     _kdgErrFunc
+          .EXPORT     _kdgGunCallback
+          .EXPORT     _kdgCbTbl
+          .EXPORT     _kdgInitialized
+          .EXPORT     _kdgSurface
+          .EXPORT     _kdgBorder
+          .EXPORT     _kdgFlashFlag
+          .EXPORT     _kdgGunReadPort
+          .EXPORT     _kdgGunLatchedPort
+          .EXPORT     _kdgGunReqPort
           .EXPORT     _var_8c342498
-          .EXPORT     _var_8c3424a8
-          .EXPORT     _var_8c3424ac
-          .EXPORT     _var_8c3424b0
-          .EXPORT     _var_8c3424b4
-          .EXPORT     _var_8c3424f4
-          .EXPORT     _var_8c3424f8
+          .EXPORT     _kdgGunFlashCount
+          .EXPORT     _kdgDmaType
+          .EXPORT     _kdgSDCKBCount
+          .EXPORT     _kdgSDCKBEnableWork
+          .EXPORT     _kdgTriggerOld
+          .EXPORT     _kdgTriggerNew
           .EXPORT     _var_8c342500
           .EXPORT     _var_8c342504
-          .EXPORT     _var_8c342538
-          .EXPORT     _var_8c342540
-          .EXPORT     _var_8c342548
-          .EXPORT     _var_8c34254c
-          .EXPORT     _var_8c342550
-          .EXPORT     _var_8c342554
-          .EXPORT     _var_8c342558
-          .EXPORT     _var_8c342594
+          .EXPORT     __nj_display_mode_
+          .EXPORT     __nj_waitvsync_count
+          .EXPORT     __nj_start_vertex_op
+          .EXPORT     __nj_start_vertex_om
+          .EXPORT     __nj_start_vertex_tp
+          .EXPORT     __nj_start_vertex_tm
+          .EXPORT     __nj_start_vertex_pt
+          .EXPORT     __nj_vsync_count_
           .EXPORT     _var_8c3425ac
           .EXPORT     _var_8c342704
           .EXPORT     _var_8c342708
-          .EXPORT     _var_8c342728
-          .EXPORT     _var_8c34272c
-          .EXPORT     _var_8c342730
-          .EXPORT     _var_8c342734
-          .EXPORT     _var_8c342788
-          .EXPORT     _var_8c34278c
-          .EXPORT     _var_8c342c14
-          .EXPORT     _var_8c342c50
+          .EXPORT     __nj_eor_flag_
+          .EXPORT     __nj_eov_flag_
+          .EXPORT     __nj_render_flag_
+          .EXPORT     __nj_palext_height_ratio_
+          .EXPORT     __nj_frame_addr_0_
+          .EXPORT     __nj_frame_addr_1_
+          .EXPORT     __nj_ctx_color_mode_
+          .EXPORT     __nj_background_ctx_
           .EXPORT     _var_8c342d10
           .EXPORT     _var_8c342d2c
           .EXPORT     _var_8c342d34
-          .EXPORT     _var_8c342d70
-          .EXPORT     _var_8c342d78
+          .EXPORT     __nj_ppSurfaceArray
+          .EXPORT     __nj_wait_vsync_in_
           .EXPORT     _var_8c342d7c
-          .EXPORT     _var_8c343194
-          .EXPORT     _var_8c343198
+          .EXPORT     __nj_current_texture_back_
+          .EXPORT     __nj_current_texture_bank_back_
           .SECTION    BSG, DATA, ALIGN=4
-_var_8c341b34:
+_pdgVib:
           .RES.B      672
 _var_8c341dd4:
           .RES.B      336
 _var_8c341f24:
           .RES.B      8
-_var_8c341f2c:
+_kdgChID:
           .RES.B      16
-_var_8c341f3c:
+_kdgHandler:
           .RES.B      128
-_var_8c341fbc:
+_kdgDevice:
           .RES.B      576
-_var_8c3421fc:
+_kdgSystemInfo:
           .RES.B      8
 _var_8c342204:
           .RES.B      4
 _var_8c342208:
           .RES.B      44
-_var_8c342234:
+_kdgErrFunc:
           .RES.B      4
-_var_8c342238:
+_kdgGunCallback:
           .RES.B      4
-_var_8c34223c:
+_kdgCbTbl:
           .RES.B      576
-_var_8c34247c:
+_kdgInitialized:
           .RES.B      4
-_var_8c342480:
+_kdgSurface:
           .RES.B      4
-_var_8c342484:
+_kdgBorder:
           .RES.B      4
-_var_8c342488:
+_kdgFlashFlag:
           .RES.B      4
-_var_8c34248c:
+_kdgGunReadPort:
           .RES.B      4
-_var_8c342490:
+_kdgGunLatchedPort:
           .RES.B      4
-_var_8c342494:
+_kdgGunReqPort:
           .RES.B      4
 _var_8c342498:
           .RES.B      16
-_var_8c3424a8:
+_kdgGunFlashCount:
           .RES.B      4
-_var_8c3424ac:
+_kdgDmaType:
           .RES.B      4
-_var_8c3424b0:
+_kdgSDCKBCount:
           .RES.B      4
-_var_8c3424b4:
+_kdgSDCKBEnableWork:
           .RES.B      64
-_var_8c3424f4:
+_kdgTriggerOld:
           .RES.B      4
-_var_8c3424f8:
+_kdgTriggerNew:
           .RES.B      4
 __nj_screen_:
           .RES.B      4
@@ -193,23 +194,23 @@ __nj_scr_aspect_x_:
           .RES.B      4
 __nj_scr_aspect_y_:
           .RES.B      4
-_var_8c342538:
+__nj_display_mode_:
           .RES.B      4
 __nj_frame_mode_:
           .RES.B      4
-_var_8c342540:
+__nj_waitvsync_count:
           .RES.B      4
 __nj_control_3d_flag_:
           .RES.B      4
-_var_8c342548:
+__nj_start_vertex_op:
           .RES.B      4
-_var_8c34254c:
+__nj_start_vertex_om:
           .RES.B      4
-_var_8c342550:
+__nj_start_vertex_tp:
           .RES.B      4
-_var_8c342554:
+__nj_start_vertex_tm:
           .RES.B      4
-_var_8c342558:
+__nj_start_vertex_pt:
           .RES.B      4
 __nj_frame_size_w:
           .RES.B      4
@@ -233,7 +234,7 @@ __nj_constant_material_:
           .RES.B      16
 __nj_cnk_blend_mode_:
           .RES.B      4
-_var_8c342594:
+__nj_vsync_count_:
           .RES.B      4
 __nj_depth_near_:
           .RES.B      4
@@ -267,33 +268,33 @@ __nj_texture_buffer_st:
           .RES.B      4
 __nj_texture_buffer_max_size:
           .RES.B      4
-_var_8c342728:
+__nj_eor_flag_:
           .RES.B      4
-_var_8c34272c:
+__nj_eov_flag_:
           .RES.B      4
-_var_8c342730:
+__nj_render_flag_:
           .RES.B      4
-_var_8c342734:
+__nj_palext_height_ratio_:
           .RES.B      4
 __nj_framebuffer_surface0_:
           .RES.B      40
 __nj_framebuffer_surface1_:
           .RES.B      40
-_var_8c342788:
+__nj_frame_addr_0_:
           .RES.B      4
-_var_8c34278c:
+__nj_frame_addr_1_:
           .RES.B      4
 __nj_context_:
           .RES.B      1152
 __nj_current_ctx_:
           .RES.B      4
-_var_8c342c14:
+__nj_ctx_color_mode_:
           .RES.B      24
 __nj_color_mode_:
           .RES.B      4
 __nj_vertex_buffer_:
           .RES.B      32
-_var_8c342c50:
+__nj_background_ctx_:
           .RES.B      192
 _var_8c342d10:
           .RES.B      28
@@ -301,9 +302,9 @@ _var_8c342d2c:
           .RES.B      8
 _var_8c342d34:
           .RES.B      60
-_var_8c342d70:
+__nj_ppSurfaceArray:
           .RES.B      8
-_var_8c342d78:
+__nj_wait_vsync_in_:
           .RES.B      4
 _var_8c342d7c:
           .RES.B      12
@@ -345,9 +346,9 @@ __nj_palette_bpp_:
           .RES.B      4
 __nj_palette_mode_:
           .RES.B      4
-_var_8c343194:
+__nj_current_texture_back_:
           .RES.B      4
-_var_8c343198:
+__nj_current_texture_bank_back_:
           .RES.B      4
 __nj_matrix_flag_:
           .RES.B      4

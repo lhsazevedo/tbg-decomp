@@ -89,7 +89,7 @@
           .IMPORT     _var_8c343944
           .IMPORT     _var_8c343948
           .IMPORT     _var_8c343974
-          .IMPORT     _var_8c343a18
+          .IMPORT     _kmiSystemConfig
           .EXPORT     _FUN_8c0f6004
           .EXPORT     _kmCreateFrameBufferSurface
           .EXPORT     _kmiGetDisplayData
@@ -271,7 +271,7 @@ LP_8c0f6128:
 LP_8c0f612c:
           .DATA.L     _init_8c11968c
 LP_8c0f6130:
-          .DATA.L     _var_8c343a18
+          .DATA.L     _kmiSystemConfig
 LP_8c0f6134:
           .DATA.L     _var_8c3434b8
 LP_8c0f6138:
@@ -529,7 +529,7 @@ LP_8c0f6324:
 LP_8c0f6328:
           .DATA.L     _var_8c3434a4
 LP_8c0f632c:
-          .DATA.L     _var_8c343a18
+          .DATA.L     _kmiSystemConfig
 LP_8c0f6330:
           .DATA.L     _var_8c3434a8
           .DATA.L     H'00000000

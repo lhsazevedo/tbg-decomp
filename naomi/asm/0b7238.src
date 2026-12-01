@@ -130,7 +130,7 @@
           .IMPORT     _var_8c3438ec
           .IMPORT     _var_8c34390c
           .IMPORT     _var_8c34394c
-          .IMPORT     _var_8c343978
+          .IMPORT     _kmiVersionInfo
           .IMPORT     _var_8c37bdac
           .EXPORT     _FUN_8c0b7238
           .EXPORT     _kmiInitializeDriver
@@ -363,7 +363,7 @@ LP_8c0b7388:
 LP_8c0b738c:
           .DATA.L     _memset
 LP_8c0b7390:
-          .DATA.L     _var_8c343978
+          .DATA.L     _kmiVersionInfo
 LP_8c0b7394:
           .DATA.L     _init_8c119058
 LP_8c0b7398:

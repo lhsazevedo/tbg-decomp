@@ -1,11 +1,12 @@
 ; 334ef0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .EXPORT     _var_8c334ef0
           .EXPORT     _var_8c335370
           .EXPORT     _var_8c335b90
           .EXPORT     _var_8c3363b0
-          .EXPORT     _var_8c3363b8
-          .EXPORT     _var_8c336838
-          .EXPORT     _var_8c337438
+          .EXPORT     _sjmem_obj
+          .EXPORT     _sjrbf_obj
+          .EXPORT     _sjuni_obj
           .SECTION    BSG, DATA, ALIGN=4
 _var_8c334ef0:
           .RES.B      1152
@@ -15,10 +16,10 @@ _var_8c335b90:
           .RES.B      2080
 _var_8c3363b0:
           .RES.B      8
-_var_8c3363b8:
+_sjmem_obj:
           .RES.B      1152
-_var_8c336838:
+_sjrbf_obj:
           .RES.B      3072
-_var_8c337438:
+_sjuni_obj:
           .RES.B      3072
           .END

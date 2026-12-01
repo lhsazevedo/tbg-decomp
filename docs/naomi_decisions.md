@@ -1137,6 +1137,60 @@ Each one says what was done and how to undo it.
     8C112CC4 (13 nonzero bytes, other layout). Undo: reverse the rename
     table (this commit's diff), drop the eleven tags and the five
     `LCSG_` exports.
+95. **Library-side SDK-name sweep, batch 5 (bss-only units): 61 labels in
+    seven BSG/BSG32 units take the SDK's names** where the label is owned
+    by an object already matched: placed by that object's own code
+    relocations (one base for the section), or named by a matched object's
+    external relocation, the label starting at the member's export and
+    spanning no other export. A label may end early at a boundary the
+    member's own relocations land on (a static, or a field). The seven get
+    `@library`.
+    - `3296d8`: `pdmain_`'s BSG (NAOMI, 1.55J and R11b alike; `073374`'s
+      code): `_pdgEnableSupport`, `_pdgKaedeInitFlag`, `_pdgGunMode`,
+      `_pdgPeripheral`, `_pdgPerError`, `_pdgLogic`, `_pdgThOn`,
+      `_pdgThOff`; NAOMI `syMalloc_`'s from 8C329C5C: `_sygMallocIFPtr`,
+      `_sygMallocBase`, `_sygMallocFreep` (the three labels after it are
+      statics).
+    - `332b48`: R10.1 `sofdecfx` `adx_stms`' BSG (`09b9a4`'s; `libs2`, so
+      placed by its 0xC80 bytes, the whole unit): `_adxstmf_obj`.
+    - `334ef0` from 8C3363B8: 2.00J `sj_mem`, `sj_rbf`, `sj_uni`'s BSGs
+      (`09cc00`'s, back to back to the unit's end): `_sjmem_obj`,
+      `_sjrbf_obj`, `_sjuni_obj`.
+    - `341b34`: NAOMI `pdvib_`'s BSG (`_pdgVib`); `kdapi_`'s from
+      8C341F2C (1.55J, R10.1, R11b alike; 20: `_kdgChID` to
+      `_kdgTriggerNew`); R10.1 `njGlobal_`'s from 8C3424FC to the unit's
+      end (0xD64; 66 labels already had its names at its offsets; R10 and
+      R11b alike), 20 more that `njSystem_` (`076fe4`) imports by name:
+      `__nj_display_mode_`, `__nj_waitvsync_count`,
+      `__nj_start_vertex_op`/`_om`/`_tp`/`_tm`/`_pt`, `__nj_vsync_count_`,
+      `__nj_eor_flag_`, `__nj_eov_flag_`, `__nj_render_flag_`,
+      `__nj_palext_height_ratio_`, `__nj_frame_addr_0_`/`_1_`,
+      `__nj_ctx_color_mode_`, `__nj_background_ctx_`,
+      `__nj_ppSurfaceArray`, `__nj_wait_vsync_in_`,
+      `__nj_current_texture_back_`, `__nj_current_texture_bank_back_`.
+    - `343480`: NAOMI kamui `internal_`'s BSG: `_kmiVersionInfo`
+      (8C343978); `kmsurfac_`'s (8C34398C): `_kmiTextureRenderParam`.
+    - `343a18`: NAOMI kamui `kmvtxbuf_`'s BSG (also R9/R10.1's):
+      `_kmiSystemConfig`, `_kmiVertexBuff`.
+    - `37e080`: R10.1 `njGlobal_`'s BSG32 (0x6E0, the whole unit; ten
+      labels already had its names): `__nj_view_`.
+
+    Left as they are, sizes disagreeing: `_var_8c342498` (16 bytes:
+    `_kdgGunPosition` and `_kdgGunFlashTime`, 8 each); `_var_8c37bdac`
+    (`interupt_`'s `_kmiIntStatisticData`, which `kmsurfac_` reads at +0x2C);
+    `njGlobal_`'s `_var_8c3425ac` (`__nj_fatal_err_callback_` and
+    `__nj_motion_camera_`), `_var_8c342d10` (`__nj_SystemConfigStruct_`,
+    0x60, read at +0x1C and +0x24, split over three labels),
+    `_var_8c342d7c` (`__nj_wait_vsync_out_` and two more), `_var_8c37e120`
+    and `_var_8c37e240` (each a multilight buffer and its `_mdst_`/`_dst_`).
+    Placed members with only statics, so nothing to name: `njSystem_`'s
+    BSG (`32a2c0` from 8C32A2E0), `syCache_`'s and `sh4tmr_`'s (`338060`),
+    `fballoc_`'s (`350da8`), 1.55J `sd_drv_midi_set_speed_`'s (`37bffc`)
+    and 2.00J `sd_drv_pstm_set_pitch_`'s (`37c024`). Nothing new in
+    `338060`, `34464c`, `37ef60` (their names were already there).
+    No member placed in `329688`, `332310`, `34f164`, or `37dfcc` (only
+    1.55J's `sdPstmSetDrctLev`/`SetFxLev`, 2 bytes off, Taken 93). Undo:
+    reverse the rename table (this commit's diff) and drop the seven tags.
 
 ## Decided (2026-11-28)
 
@@ -1600,6 +1654,24 @@ Each one says what was done and how to undo it.
     pointer to "mwRna Ver.1.28") `_mwg_rna_build`, which `sofdecfx` keeps
     in CSG and `sg_mw` at DSG+0 before an `_mwg_rna_init_cnt` that has no
     room here. No revision has this layout.
+- **Library-side SDK-name sweep, batch 5: for you** (Taken 95).
+  - `njGlobal_` has no code; its BSG and BSG32 (`341b34` from 8C3424FC,
+    `37e080`) are placed by the 76 labels that already had its names and by
+    `njSystem_`'s imports, which name the 20 new ones directly.
+  - Some names end early: a label can stop where the member's own
+    relocations land, which may be a static or a field of the export
+    (`_kmiTextureRenderParam` 4 of the section's 0x18, `_kmiSystemConfig`
+    0x64 of 0x68, `_kdgSystemInfo` 8 of 0x38, `_pdgThOff` 1 of 0x31,
+    `_sygMallocFreep` 4 of 0x10). No object carries sizes.
+  - Labels that cut one SDK variable, so a merge (label removal) is due:
+    `_kmiDeviceExtension` (4 bytes; `internal_`'s is 0x4F8, read to +0x4F4
+    across kamui, with 155 labels inside, among them `_kmiExtension` at
+    +0x4E4, named from the R10.1 `kmChangeDisplayDitherMode` that batch 2
+    takes for NAOMI `kmsrvice_`); `_sdgG2LibResult` (24 bytes at
+    8C338060, but `syCache_`'s BSG starts at 8C338064, so 4);
+    `__nj_screen_` (4; 0x14, read to +0x10); `__nj_texerr_` (4; 0x20); and
+    the ones Taken 95 leaves (`_kmiIntStatisticData`,
+    `__nj_SystemConfigStruct_`, ...).
 
 ## Log
 
@@ -1656,3 +1728,4 @@ Each one says what was done and how to undo it.
 - naomi/asm: library-side SDK-name sweep, batch 2: 128 labels in seven units named from byte-identical SDK members (`pdvib_`, `kdapi_`, `njCnkShapeS_`, NAOMI kamui's `internal_`/`kmcalbac_`/`kmdevice_`/`kmglobal_`/`kmsurfac_`/`kmtex_`/`kmvtxbuf_`, `kmutil_`), seven units `@library`; four names left under Open (Taken 92).
 - naomi/asm: library-side SDK-name sweep, batch 3: 78 labels in four units named from byte-identical SDK members (NAOMI kamui's `fballoc_`/`hwinit_`/`inifile_`/`interupt_`/`kmasm_`/`kmframe_`/`kmimem_`/`tactrl_`/`video_`, `mpapi_`, `mpsmp_`), four units `@library`; three items left under Open (Taken 93).
 - naomi/asm: library-side SDK-name sweep, batch 4 (data-only units): 40 labels in eleven CSG/DSG units named from SDK members' data (`pdmain_`, `syMalloc_`, `gdfs_`, `pdvib_`, `kdapi_`, `syMmu_`, `njSystem_`, `adx_stms`, `sj_mem`/`sj_rbf`/`sj_uni`, `njGlobal_`, NAOMI kamui's `internal_`/`kmsurfac_`/`fballoc_`/`tactrl_`), eleven units `@library`; two items left under Open (Taken 94).
+- naomi/asm: library-side SDK-name sweep, batch 5 (bss-only units): 61 labels in seven BSG/BSG32 units named from the SDK members that own them (`pdmain_`, `syMalloc_`, `adx_stms`, `sj_mem`/`sj_rbf`/`sj_uni`, `pdvib_`, `kdapi_`, `njGlobal_`, NAOMI kamui's `internal_`/`kmsurfac_`/`kmvtxbuf_`), seven units `@library`; label merges left under Open (Taken 95).

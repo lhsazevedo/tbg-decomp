@@ -13,7 +13,7 @@
           .IMPORT     _const_8c10ce18
           .IMPORT     _kdGetDeviceInfo
           .IMPORT     _kdSetBlockWrite
-          .IMPORT     _var_8c341b34
+          .IMPORT     _pdgVib
           .IMPORT     _var_8c341dd4
           .EXPORT     _pdVibSetStopTime
           .EXPORT     _pdVibGetInfo
@@ -471,7 +471,7 @@ LP_8c0a6644:
 LP_8c0a6646:
           .DATA.W     H'00FF
 LP_8c0a6648:
-          .DATA.L     _var_8c341b34
+          .DATA.L     _pdgVib
 _pdVibEnumUnitCallback:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -613,7 +613,7 @@ LAB_8c0a674a:
 LP_8c0a674e:
           .DATA.W     H'0100
 LP_8c0a6750:
-          .DATA.L     _var_8c341b34
+          .DATA.L     _pdgVib
 LP_8c0a6754:
           .DATA.L     _pdVibEnumUnitCallback
 LP_8c0a6758:

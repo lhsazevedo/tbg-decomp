@@ -111,13 +111,13 @@
           .IMPORT     _var_8c343938
           .IMPORT     _var_8c343940
           .IMPORT     _var_8c34394c
-          .IMPORT     _var_8c34398c
+          .IMPORT     _kmiTextureRenderParam
           .IMPORT     _var_8c343990
           .IMPORT     _var_8c343994
           .IMPORT     _var_8c343998
           .IMPORT     _var_8c34399c
-          .IMPORT     _var_8c343a18
-          .IMPORT     _var_8c343a90
+          .IMPORT     _kmiSystemConfig
+          .IMPORT     _kmiVertexBuff
           .IMPORT     _var_8c37bdac
           .IMPORT     _var_8c37bdd8
           .EXPORT     _kmiSetOpaqueDummy
@@ -275,7 +275,7 @@ LP_8c0b8f78:
 LP_8c0b8f7c:
           .DATA.L     _kmiMemCopy8
 LP_8c0b8f80:
-          .DATA.L     _var_8c343a18
+          .DATA.L     _kmiSystemConfig
 LP_8c0b8f84:
           .DATA.L     _var_8c3434b8
 LP_8c0b8f88:
@@ -1232,7 +1232,7 @@ _kmiInitRenderer:
 LP_8c0b9700:
           .DATA.L     _var_8c343750
 LP_8c0b9704:
-          .DATA.L     _var_8c34398c
+          .DATA.L     _kmiTextureRenderParam
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -1557,7 +1557,7 @@ LP_8c0b9978:
 LP_8c0b997c:
           .DATA.L     _var_8c343898
 LP_8c0b9980:
-          .DATA.L     _var_8c343a90
+          .DATA.L     _kmiVertexBuff
 LP_8c0b9984:
           .DATA.L     H'F0FFFFFF
 LP_8c0b9988:
@@ -2392,7 +2392,7 @@ LAB_8c0b9ff6:
           MOV         #-1,R0
           .DATA.W     H'0009
 LP_8c0ba000:
-          .DATA.L     _var_8c343a90
+          .DATA.L     _kmiVertexBuff
 LP_8c0ba004:
           .DATA.L     _var_8c343808
 LP_8c0ba008:
@@ -2771,7 +2771,7 @@ LP_8c0ba2ec:
 LP_8c0ba2f0:
           .DATA.L     _var_8c34399c
 LP_8c0ba2f4:
-          .DATA.L     _var_8c34398c
+          .DATA.L     _kmiTextureRenderParam
 LP_8c0ba2f8:
           .DATA.L     _var_8c343638
 LP_8c0ba2fc:
@@ -3066,7 +3066,7 @@ LAB_8c0ba4fa:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0ba520:
-          .DATA.L     _var_8c34398c
+          .DATA.L     _kmiTextureRenderParam
 LP_8c0ba524:
           .DATA.L     H'01000000
 LP_8c0ba528:

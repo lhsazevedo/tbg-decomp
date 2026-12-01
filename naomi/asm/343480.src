@@ -1,4 +1,5 @@
 ; 343480: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .EXPORT     _kmiDeviceExtension
           .EXPORT     _kmiExtension
           .EXPORT     _var_8c343484
@@ -155,8 +156,8 @@
           .EXPORT     _var_8c343954
           .EXPORT     _var_8c343958
           .EXPORT     _var_8c343974
-          .EXPORT     _var_8c343978
-          .EXPORT     _var_8c34398c
+          .EXPORT     _kmiVersionInfo
+          .EXPORT     _kmiTextureRenderParam
           .EXPORT     _var_8c343990
           .EXPORT     _var_8c343994
           .EXPORT     _var_8c343998
@@ -474,9 +475,9 @@ _kmiExtension:
           .RES.B      16
 _var_8c343974:
           .RES.B      4
-_var_8c343978:
+_kmiVersionInfo:
           .RES.B      20
-_var_8c34398c:
+_kmiTextureRenderParam:
           .RES.B      4
 _var_8c343990:
           .RES.B      4

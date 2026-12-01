@@ -1,46 +1,47 @@
 ; 3296d8: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .EXPORT     _var_8c3296d8
-          .EXPORT     _var_8c3296dc
-          .EXPORT     _var_8c3296e0
-          .EXPORT     _var_8c3296e4
-          .EXPORT     _var_8c329bc4
-          .EXPORT     _var_8c329c24
-          .EXPORT     _var_8c329c28
-          .EXPORT     _var_8c329c29
+; @library
+          .EXPORT     _pdgEnableSupport
+          .EXPORT     _pdgKaedeInitFlag
+          .EXPORT     _pdgGunMode
+          .EXPORT     _pdgPeripheral
+          .EXPORT     _pdgPerError
+          .EXPORT     _pdgLogic
+          .EXPORT     _pdgThOn
+          .EXPORT     _pdgThOff
           .EXPORT     _var_8c329c2a
           .EXPORT     _var_8c329c42
-          .EXPORT     _var_8c329c5c
-          .EXPORT     _var_8c329c60
-          .EXPORT     _var_8c329c80
+          .EXPORT     _sygMallocIFPtr
+          .EXPORT     _sygMallocBase
+          .EXPORT     _sygMallocFreep
           .EXPORT     _var_8c329c84
           .EXPORT     _var_8c329c88
           .EXPORT     _var_8c329c8c
           .SECTION    BSG, DATA, ALIGN=4
-_var_8c3296d8:
+_pdgEnableSupport:
           .RES.B      4
-_var_8c3296dc:
+_pdgKaedeInitFlag:
           .RES.B      4
-_var_8c3296e0:
+_pdgGunMode:
           .RES.B      4
-_var_8c3296e4:
+_pdgPeripheral:
           .RES.B      1248
-_var_8c329bc4:
+_pdgPerError:
           .RES.B      96
-_var_8c329c24:
+_pdgLogic:
           .RES.B      4
-_var_8c329c28:
+_pdgThOn:
           .RES.B      1
-_var_8c329c29:
+_pdgThOff:
           .RES.B      1
 _var_8c329c2a:
           .RES.B      24
 _var_8c329c42:
           .RES.B      26
-_var_8c329c5c:
+_sygMallocIFPtr:
           .RES.B      4
-_var_8c329c60:
+_sygMallocBase:
           .RES.B      32
-_var_8c329c80:
+_sygMallocFreep:
           .RES.B      4
 _var_8c329c84:
           .RES.B      4

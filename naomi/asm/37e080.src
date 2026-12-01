@@ -1,4 +1,5 @@
 ; 37e080: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .EXPORT     __nj_camera_matrix_
           .EXPORT     __nj_cnk_clip_num_
           .EXPORT     __nj_cnk_clip_vtx_
@@ -9,11 +10,11 @@
           .EXPORT     __nj_light_queue_
           .EXPORT     __nj_tmp_local_mtrx_
           .EXPORT     __nj_view_matrix_
-          .EXPORT     _var_8c37e080
+          .EXPORT     __nj_view_
           .EXPORT     _var_8c37e120
           .EXPORT     _var_8c37e240
           .SECTION    BSG32, DATA, ALIGN=4
-_var_8c37e080:
+__nj_view_:
           .RES.B      32
 __nj_view_matrix_:
           .RES.B      64

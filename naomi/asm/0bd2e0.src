@@ -62,10 +62,10 @@
           .IMPORT     _var_8c343950
           .IMPORT     _var_8c343954
           .IMPORT     _var_8c343958
-          .IMPORT     _var_8c343a18
+          .IMPORT     _kmiSystemConfig
           .IMPORT     _var_8c343a7c
           .IMPORT     _var_8c343a8c
-          .IMPORT     _var_8c343a90
+          .IMPORT     _kmiVertexBuff
           .IMPORT     _var_8c343a9c
           .IMPORT     _var_8c343aa4
           .IMPORT     _var_8c343acc
@@ -184,7 +184,7 @@ LP_8c0bd384:
 LP_8c0bd388:
           .DATA.L     _const_8c10d560
 LP_8c0bd38c:
-          .DATA.L     _var_8c343a18
+          .DATA.L     _kmiSystemConfig
 LP_8c0bd390:
           .DATA.L     _var_8c343488
 LP_8c0bd394:
@@ -551,7 +551,7 @@ LP_8c0bd662:
 LP_8c0bd664:
           .DATA.L     _kmiCurrentListState
 LP_8c0bd668:
-          .DATA.L     _var_8c343a90
+          .DATA.L     _kmiVertexBuff
 LP_8c0bd66c:
           .DATA.L     _kmiCurrentVertexBuff
 LP_8c0bd670:
@@ -642,7 +642,7 @@ LAB_8c0bd6ec:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0bd720:
-          .DATA.L     _var_8c343a90
+          .DATA.L     _kmiVertexBuff
 LP_8c0bd724:
           .DATA.L     _var_8c343aa4
 LP_8c0bd728:
@@ -904,7 +904,7 @@ LP_8c0bd920:
           .DATA.W     H'00FF
           .DATA.W     H'0000
 LP_8c0bd924:
-          .DATA.L     _var_8c343a18
+          .DATA.L     _kmiSystemConfig
 LP_8c0bd928:
           .DATA.L     _init_8c1194a0
 LP_8c0bd92c:
@@ -1186,7 +1186,7 @@ LP_8c0bdb70:
 LP_8c0bdb74:
           .DATA.L     _kmiDiscardRenderPipeline
 LP_8c0bdb78:
-          .DATA.L     _var_8c343a18
+          .DATA.L     _kmiSystemConfig
           .DATA.L     H'00090009
 LAB_8c0bdb80:
           MOV.L       R12,@(12,R15)
@@ -1651,7 +1651,7 @@ LP_8c0bdef0:
 LP_8c0bdef4:
           .DATA.L     _kmiCurrentListState
 LP_8c0bdef8:
-          .DATA.L     _var_8c343a90
+          .DATA.L     _kmiVertexBuff
 LP_8c0bdefc:
           .DATA.L     _kmiCurrentVertexBuff
 LP_8c0bdf00:
@@ -3044,7 +3044,7 @@ LAB_8c0be984:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0be9a0:
-          .DATA.L     _var_8c343a18
+          .DATA.L     _kmiSystemConfig
 LP_8c0be9a4:
           .DATA.L     _kmCreateVertexBuffer
 LP_8c0be9a8:

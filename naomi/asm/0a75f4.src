@@ -69,29 +69,29 @@
           .IMPORT     _syChainAddHandler
           .IMPORT     _syChainDeleteHandler
           .IMPORT     _var_8c341f24
-          .IMPORT     _var_8c341f2c
-          .IMPORT     _var_8c341f3c
-          .IMPORT     _var_8c341fbc
-          .IMPORT     _var_8c3421fc
+          .IMPORT     _kdgChID
+          .IMPORT     _kdgHandler
+          .IMPORT     _kdgDevice
+          .IMPORT     _kdgSystemInfo
           .IMPORT     _var_8c342204
           .IMPORT     _var_8c342208
-          .IMPORT     _var_8c342234
-          .IMPORT     _var_8c342238
-          .IMPORT     _var_8c34223c
-          .IMPORT     _var_8c34247c
-          .IMPORT     _var_8c342480
-          .IMPORT     _var_8c342484
-          .IMPORT     _var_8c342488
-          .IMPORT     _var_8c34248c
-          .IMPORT     _var_8c342490
-          .IMPORT     _var_8c342494
+          .IMPORT     _kdgErrFunc
+          .IMPORT     _kdgGunCallback
+          .IMPORT     _kdgCbTbl
+          .IMPORT     _kdgInitialized
+          .IMPORT     _kdgSurface
+          .IMPORT     _kdgBorder
+          .IMPORT     _kdgFlashFlag
+          .IMPORT     _kdgGunReadPort
+          .IMPORT     _kdgGunLatchedPort
+          .IMPORT     _kdgGunReqPort
           .IMPORT     _var_8c342498
-          .IMPORT     _var_8c3424a8
-          .IMPORT     _var_8c3424ac
-          .IMPORT     _var_8c3424b0
-          .IMPORT     _var_8c3424b4
-          .IMPORT     _var_8c3424f4
-          .IMPORT     _var_8c3424f8
+          .IMPORT     _kdgGunFlashCount
+          .IMPORT     _kdgDmaType
+          .IMPORT     _kdgSDCKBCount
+          .IMPORT     _kdgSDCKBEnableWork
+          .IMPORT     _kdgTriggerOld
+          .IMPORT     _kdgTriggerNew
           .EXPORT     _FUN_8c0a75f4
           .EXPORT     _FUN_8c0a7624
           .EXPORT     _FUN_8c0a7668
@@ -421,19 +421,19 @@ LP_8c0a77c8:
 LP_8c0a77cc:
           .DATA.L     _var_8c342204
 LP_8c0a77d0:
-          .DATA.L     _var_8c3424ac
+          .DATA.L     _kdgDmaType
 LP_8c0a77d4:
           .DATA.L     _var_8c342208
 LP_8c0a77d8:
-          .DATA.L     _var_8c341f3c
+          .DATA.L     _kdgHandler
 LP_8c0a77dc:
-          .DATA.L     _var_8c3424b0
+          .DATA.L     _kdgSDCKBCount
 LP_8c0a77e0:
-          .DATA.L     _var_8c34248c
+          .DATA.L     _kdgGunReadPort
 LP_8c0a77e4:
           .DATA.L     H'1FFFFFE0
 LP_8c0a77e8:
-          .DATA.L     _var_8c3424b4
+          .DATA.L     _kdgSDCKBEnableWork
 LP_8c0a77ec:
           .DATA.L     H'A0000000
 LP_8c0a77f0:
@@ -443,13 +443,13 @@ LP_8c0a77f4:
 LP_8c0a77f8:
           .DATA.L     _mpdrv_setcmd_force
 LP_8c0a77fc:
-          .DATA.L     _var_8c342494
+          .DATA.L     _kdgGunReqPort
 LP_8c0a7800:
           .DATA.L     H'A05F6900
 LP_8c0a7804:
-          .DATA.L     _var_8c3421fc
+          .DATA.L     _kdgSystemInfo
 LP_8c0a7808:
-          .DATA.L     _var_8c342480
+          .DATA.L     _kdgSurface
 _FUN_8c0a780c:
           MOV.L       LP_8c0a7900,R3
           MOV         #0,R6
@@ -579,7 +579,7 @@ LP_8c0a78f8:
 LP_8c0a78fa:
           .DATA.W     H'0080
 LP_8c0a78fc:
-          .DATA.L     _var_8c341fbc
+          .DATA.L     _kdgDevice
 LP_8c0a7900:
           .DATA.L     __mp
 LP_8c0a7904:
@@ -587,7 +587,7 @@ LP_8c0a7904:
 LP_8c0a7908:
           .DATA.L     _syChainAddHandler
 LP_8c0a790c:
-          .DATA.L     _var_8c341f2c
+          .DATA.L     _kdgChID
 LP_8c0a7910:
           .DATA.L     _kdVbInHandler
 LP_8c0a7914:
@@ -597,33 +597,33 @@ LP_8c0a7918:
 LP_8c0a791c:
           .DATA.L     _kdVbOverHandler
 LP_8c0a7920:
-          .DATA.L     _var_8c342234
+          .DATA.L     _kdgErrFunc
 LP_8c0a7924:
-          .DATA.L     _var_8c342480
+          .DATA.L     _kdgSurface
 LP_8c0a7928:
-          .DATA.L     _var_8c342484
+          .DATA.L     _kdgBorder
 LP_8c0a792c:
-          .DATA.L     _var_8c342488
+          .DATA.L     _kdgFlashFlag
 LP_8c0a7930:
-          .DATA.L     _var_8c34248c
+          .DATA.L     _kdgGunReadPort
 LP_8c0a7934:
-          .DATA.L     _var_8c342494
+          .DATA.L     _kdgGunReqPort
 LP_8c0a7938:
-          .DATA.L     _var_8c342490
+          .DATA.L     _kdgGunLatchedPort
 LP_8c0a793c:
-          .DATA.L     _var_8c3424a8
+          .DATA.L     _kdgGunFlashCount
 LP_8c0a7940:
-          .DATA.L     _var_8c3424ac
+          .DATA.L     _kdgDmaType
 LP_8c0a7944:
-          .DATA.L     _var_8c3424b0
+          .DATA.L     _kdgSDCKBCount
 LP_8c0a7948:
           .DATA.L     _memset
 LP_8c0a794c:
-          .DATA.L     _var_8c3421fc
+          .DATA.L     _kdgSystemInfo
 LP_8c0a7950:
-          .DATA.L     _var_8c34223c
+          .DATA.L     _kdgCbTbl
 LP_8c0a7954:
-          .DATA.L     _var_8c341f3c
+          .DATA.L     _kdgHandler
 _kdInitSystem:
           STS.L       PR,@-R15
           ADD         #-12,R15
@@ -743,7 +743,7 @@ LP_8c0a7a34:
 LP_8c0a7a38:
           .DATA.L     _FUN_8c0c45e4
 LP_8c0a7a3c:
-          .DATA.L     _var_8c34247c
+          .DATA.L     _kdgInitialized
 LP_8c0a7a40:
           .DATA.L     _FUN_8c0c4700
 LAB_8c0a7a44:
@@ -888,19 +888,19 @@ LP_8c0a7b40:
           .DATA.W     H'0100
           .DATA.W     H'0000
 LP_8c0a7b44:
-          .DATA.L     _var_8c342494
+          .DATA.L     _kdgGunReqPort
 LP_8c0a7b48:
-          .DATA.L     _var_8c342490
+          .DATA.L     _kdgGunLatchedPort
 LP_8c0a7b4c:
-          .DATA.L     _var_8c34248c
+          .DATA.L     _kdgGunReadPort
 LP_8c0a7b50:
           .DATA.L     H'A05F80C4
 LP_8c0a7b54:
           .DATA.L     _var_8c342498
 LP_8c0a7b58:
-          .DATA.L     _var_8c342488
+          .DATA.L     _kdgFlashFlag
 LP_8c0a7b5c:
-          .DATA.L     _var_8c342484
+          .DATA.L     _kdgBorder
 LP_8c0a7b60:
           .DATA.L     H'A05F8040
 LP_8c0a7b64:
@@ -908,9 +908,9 @@ LP_8c0a7b64:
 LP_8c0a7b68:
           .DATA.L     H'A05F6908
 LP_8c0a7b6c:
-          .DATA.L     _var_8c342234
+          .DATA.L     _kdgErrFunc
 LP_8c0a7b70:
-          .DATA.L     _var_8c3421fc
+          .DATA.L     _kdgSystemInfo
 LP_8c0a7b74:
           .DATA.L     _FUN_8c0c4a12
 LAB_8c0a7b78:
@@ -1058,17 +1058,17 @@ LP_8c0a7c82:
 LP_8c0a7c84:
           .DATA.L     _FUN_8c0c4a12
 LP_8c0a7c88:
-          .DATA.L     _var_8c3424ac
+          .DATA.L     _kdgDmaType
 LP_8c0a7c8c:
-          .DATA.L     _var_8c342480
+          .DATA.L     _kdgSurface
 LP_8c0a7c90:
           .DATA.L     H'A05F810C
 LP_8c0a7c94:
           .DATA.L     __mp
 LP_8c0a7c98:
-          .DATA.L     _var_8c3424f8
+          .DATA.L     _kdgTriggerNew
 LP_8c0a7c9c:
-          .DATA.L     _var_8c3424f4
+          .DATA.L     _kdgTriggerOld
 LP_8c0a7ca0:
           .DATA.L     _const_8c10d0f4
 LAB_8c0a7ca4:
@@ -1219,13 +1219,13 @@ LP_8c0a7daa:
 LP_8c0a7dac:
           .DATA.L     __mp
 LP_8c0a7db0:
-          .DATA.L     _var_8c3421fc
+          .DATA.L     _kdgSystemInfo
 LP_8c0a7db4:
           .DATA.L     _mpdrv_frame_recv_pre
 LP_8c0a7db8:
           .DATA.L     _mpdrv_frame_recv_main
 LP_8c0a7dbc:
-          .DATA.L     _var_8c342480
+          .DATA.L     _kdgSurface
 LP_8c0a7dc0:
           .DATA.L     H'A05F810C
 LP_8c0a7dc4:
@@ -1235,21 +1235,21 @@ LP_8c0a7dc8:
 LP_8c0a7dcc:
           .DATA.L     _mpdrv_get_gunmode
 LP_8c0a7dd0:
-          .DATA.L     _var_8c342238
+          .DATA.L     _kdgGunCallback
 LP_8c0a7dd4:
-          .DATA.L     _var_8c34248c
+          .DATA.L     _kdgGunReadPort
 LP_8c0a7dd8:
           .DATA.L     H'A05F8040
 LP_8c0a7ddc:
-          .DATA.L     _var_8c342484
+          .DATA.L     _kdgBorder
 LP_8c0a7de0:
           .DATA.L     H'A05F80E8
 LP_8c0a7de4:
-          .DATA.L     _var_8c342488
+          .DATA.L     _kdgFlashFlag
 LP_8c0a7de8:
-          .DATA.L     _var_8c3424a8
+          .DATA.L     _kdgGunFlashCount
 LP_8c0a7dec:
-          .DATA.L     _var_8c34223c
+          .DATA.L     _kdgCbTbl
 LAB_8c0a7df0:
           MOV.L       @(8,R14),R3
           TST         R3,R3
@@ -1415,19 +1415,19 @@ LP_8c0a7f18:
 LP_8c0a7f1a:
           .DATA.W     H'0240
 LP_8c0a7f1c:
-          .DATA.L     _var_8c342480
+          .DATA.L     _kdgSurface
 LP_8c0a7f20:
-          .DATA.L     _var_8c342234
+          .DATA.L     _kdgErrFunc
 LP_8c0a7f24:
           .DATA.L     H'A05F6920
 LP_8c0a7f28:
           .DATA.L     _syChainDeleteHandler
 LP_8c0a7f2c:
-          .DATA.L     _var_8c341f2c
+          .DATA.L     _kdgChID
 LP_8c0a7f30:
           .DATA.L     _mpdrv_exit
 LP_8c0a7f34:
-          .DATA.L     _var_8c341fbc
+          .DATA.L     _kdgDevice
 LP_8c0a7f38:
           .DATA.L     _memset
 LP_8c0a7f3c:
@@ -2358,13 +2358,13 @@ LP_8c0a85d0:
 LP_8c0a85d8:
           .DATA.L     _var_8c342498
 LP_8c0a85dc:
-          .DATA.L     _var_8c342490
+          .DATA.L     _kdgGunLatchedPort
 LP_8c0a85e0:
-          .DATA.L     _var_8c34248c
+          .DATA.L     _kdgGunReadPort
 LP_8c0a85e4:
-          .DATA.L     _var_8c342238
+          .DATA.L     _kdgGunCallback
 LP_8c0a85e8:
-          .DATA.L     _var_8c341f3c
+          .DATA.L     _kdgHandler
 _kdSetCallback:
           MOV.L       LP_8c0a86f4,R2
           MOV         R4,R7
@@ -2512,7 +2512,7 @@ LP_8c0a86f0:
 LP_8c0a86f4:
           .DATA.L     __mp
 LP_8c0a86f8:
-          .DATA.L     _var_8c34223c
+          .DATA.L     _kdgCbTbl
 LP_8c0a86fc:
           .DATA.L     __mp_SemaphoreAddress
 LP_8c0a8700:

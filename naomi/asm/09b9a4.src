@@ -68,7 +68,7 @@
           .IMPORT     _syTmrCountToMicro
           .IMPORT     _syTmrDiffCount
           .IMPORT     _syTmrGetCount
-          .IMPORT     _var_8c332b48
+          .IMPORT     _adxstmf_obj
           .EXPORT     _ADXF_Ocbi
           .EXPORT     _ADXSTM_Close
           .EXPORT     _ADXSTM_ExecServer
@@ -269,7 +269,7 @@ LP_8c09babc:
           .DATA.W     H'07FF
           .DATA.W     H'0000
 LP_8c09bac0:
-          .DATA.L     _var_8c332b48
+          .DATA.L     _adxstmf_obj
 LP_8c09bac4:
           .DATA.L     _memset
 LP_8c09bac8:
@@ -832,7 +832,7 @@ LP_8c09bebc:
 LP_8c09bec0:
           .DATA.L     _ADXCRS_Unlock
 LP_8c09bec4:
-          .DATA.L     _var_8c332b48
+          .DATA.L     _adxstmf_obj
 _ADXSTM_GetCurOfst:
           MOV.L       R8,@-R15
           STS.L       PR,@-R15

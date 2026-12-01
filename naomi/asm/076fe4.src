@@ -91,31 +91,31 @@
           .IMPORT     _var_8c32a2e4
           .IMPORT     _var_8c342500
           .IMPORT     _var_8c342504
-          .IMPORT     _var_8c342538
-          .IMPORT     _var_8c342540
-          .IMPORT     _var_8c342548
-          .IMPORT     _var_8c34254c
-          .IMPORT     _var_8c342550
-          .IMPORT     _var_8c342554
-          .IMPORT     _var_8c342558
-          .IMPORT     _var_8c342594
+          .IMPORT     __nj_display_mode_
+          .IMPORT     __nj_waitvsync_count
+          .IMPORT     __nj_start_vertex_op
+          .IMPORT     __nj_start_vertex_om
+          .IMPORT     __nj_start_vertex_tp
+          .IMPORT     __nj_start_vertex_tm
+          .IMPORT     __nj_start_vertex_pt
+          .IMPORT     __nj_vsync_count_
           .IMPORT     _var_8c3425ac
-          .IMPORT     _var_8c342728
-          .IMPORT     _var_8c34272c
-          .IMPORT     _var_8c342730
-          .IMPORT     _var_8c342734
-          .IMPORT     _var_8c342788
-          .IMPORT     _var_8c34278c
-          .IMPORT     _var_8c342c14
-          .IMPORT     _var_8c342c50
+          .IMPORT     __nj_eor_flag_
+          .IMPORT     __nj_eov_flag_
+          .IMPORT     __nj_render_flag_
+          .IMPORT     __nj_palext_height_ratio_
+          .IMPORT     __nj_frame_addr_0_
+          .IMPORT     __nj_frame_addr_1_
+          .IMPORT     __nj_ctx_color_mode_
+          .IMPORT     __nj_background_ctx_
           .IMPORT     _var_8c342d10
           .IMPORT     _var_8c342d2c
           .IMPORT     _var_8c342d34
-          .IMPORT     _var_8c342d70
-          .IMPORT     _var_8c342d78
+          .IMPORT     __nj_ppSurfaceArray
+          .IMPORT     __nj_wait_vsync_in_
           .IMPORT     _var_8c342d7c
-          .IMPORT     _var_8c343194
-          .IMPORT     _var_8c343198
+          .IMPORT     __nj_current_texture_back_
+          .IMPORT     __nj_current_texture_bank_back_
           .IMPORT     _var_8c37e120
           .IMPORT     _var_8c37e240
           .EXPORT     _njSetTextureMemorySize
@@ -303,13 +303,13 @@ LP_8c0770f0:
           .DATA.L     H'8C1135D0
           .DATA.L     H'8C1135D4
 LP_8c077114:
-          .DATA.L     _var_8c342728
+          .DATA.L     __nj_eor_flag_
 LP_8c077118:
-          .DATA.L     _var_8c342730
+          .DATA.L     __nj_render_flag_
 LP_8c07711c:
           .DATA.L     __nj_eor_function2_
 LP_8c077120:
-          .DATA.L     _var_8c34272c
+          .DATA.L     __nj_eov_flag_
 LP_8c077124:
           .DATA.L     _var_8c3425ac
 LP_8c077128:
@@ -487,13 +487,13 @@ LP_8c07725c:
 LP_8c077260:
           .DATA.L     _syG2Write
 LP_8c077264:
-          .DATA.L     _var_8c342734
+          .DATA.L     __nj_palext_height_ratio_
 LP_8c077268:
-          .DATA.L     _var_8c342538
+          .DATA.L     __nj_display_mode_
 LP_8c07726c:
           .DATA.L     __nj_frame_mode_
 LP_8c077270:
-          .DATA.L     _var_8c342540
+          .DATA.L     __nj_waitvsync_count
 LP_8c077274:
           .DATA.L     H'44200000
 LP_8c077278:
@@ -751,7 +751,7 @@ LP_8c077418:
 LP_8c07741c:
           .DATA.L     H'000E0000
 LP_8c077420:
-          .DATA.L     _var_8c342734
+          .DATA.L     __nj_palext_height_ratio_
 LP_8c077424:
           .DATA.L     _njPalExtCallbackFunc
 LP_8c077428:
@@ -897,7 +897,7 @@ LP_8c077528:
 LP_8c07752c:
           .DATA.L     _var_8c342d10
 LP_8c077530:
-          .DATA.L     _var_8c342d70
+          .DATA.L     __nj_ppSurfaceArray
 LP_8c077534:
           .DATA.L     __nj_framebuffer_surface0_
 LP_8c077538:
@@ -909,11 +909,11 @@ LP_8c077540:
 LP_8c077544:
           .DATA.L     __nj_vertex_buffer_
 LP_8c077548:
-          .DATA.L     _var_8c342730
+          .DATA.L     __nj_render_flag_
 LP_8c07754c:
-          .DATA.L     _var_8c342728
+          .DATA.L     __nj_eor_flag_
 LP_8c077550:
-          .DATA.L     _var_8c34272c
+          .DATA.L     __nj_eov_flag_
 LP_8c077554:
           .DATA.L     _var_8c3425ac
 LP_8c077558:
@@ -929,7 +929,7 @@ LP_8c077568:
 LP_8c07756c:
           .DATA.L     _kmfSetFatalErrorCallback
 LP_8c077570:
-          .DATA.L     _var_8c342540
+          .DATA.L     __nj_waitvsync_count
 LP_8c077574:
           .DATA.L     _kmSetWaitVsyncCount
 LP_8c077578:
@@ -1095,7 +1095,7 @@ LP_8c07768c:
 LP_8c077690:
           .DATA.L     __nj_frame_mode_
 LP_8c077694:
-          .DATA.L     _var_8c342540
+          .DATA.L     __nj_waitvsync_count
 LP_8c077698:
           .DATA.L     H'44200000
 LP_8c07769c:
@@ -1225,7 +1225,7 @@ LP_8c077768:
 LP_8c07776c:
           .DATA.L     H'000E0000
 LP_8c077770:
-          .DATA.L     _var_8c342734
+          .DATA.L     __nj_palext_height_ratio_
 LP_8c077774:
           .DATA.L     _njPalExtCallbackFunc
 LP_8c077778:
@@ -1348,15 +1348,15 @@ LP_8c077840:
 LP_8c077844:
           .DATA.L     _kmSetDisplayMode
 LP_8c077848:
-          .DATA.L     _var_8c342540
+          .DATA.L     __nj_waitvsync_count
 LP_8c07784c:
           .DATA.L     _kmSetWaitVsyncCount
 LP_8c077850:
-          .DATA.L     _var_8c342730
+          .DATA.L     __nj_render_flag_
 LP_8c077854:
-          .DATA.L     _var_8c342728
+          .DATA.L     __nj_eor_flag_
 LP_8c077858:
-          .DATA.L     _var_8c34272c
+          .DATA.L     __nj_eov_flag_
 LP_8c07785c:
           .DATA.L     _var_8c3425ac
 LP_8c077860:
@@ -1557,7 +1557,7 @@ LP_8c0779d4:
 LP_8c0779d8:
           .DATA.L     __nj_control_3d_flag_
 LP_8c0779dc:
-          .DATA.L     _var_8c342594
+          .DATA.L     __nj_vsync_count_
 LP_8c0779e0:
           .DATA.L     __nj_motion_callback_
 LP_8c0779e4:
@@ -1565,13 +1565,13 @@ LP_8c0779e4:
 LP_8c0779e8:
           .DATA.L     _njLightSystemInit
 LP_8c0779ec:
-          .DATA.L     _var_8c342c14
+          .DATA.L     __nj_ctx_color_mode_
 LP_8c0779f0:
           .DATA.L     __nj_context_
 LP_8c0779f4:
           .DATA.L     H'00080012
 LP_8c0779f8:
-          .DATA.L     _var_8c342c50
+          .DATA.L     __nj_background_ctx_
 LP_8c0779fc:
           .DATA.L     _kmProcessVertexRenderState
 LP_8c077a00:
@@ -2076,7 +2076,7 @@ LP_8c077db4:
 LP_8c077db8:
           .DATA.L     _kmSetVertexRenderState
 LP_8c077dbc:
-          .DATA.L     _var_8c342c14
+          .DATA.L     __nj_ctx_color_mode_
 LP_8c077dc0:
           .DATA.L     __nj_color_mode_
 LP_8c077dc4:
@@ -2249,17 +2249,17 @@ _njFlipFrameBuffer:
 LP_8c077f04:
           .DATA.L     __nj_eor_function_
 LP_8c077f08:
-          .DATA.L     _var_8c342d78
+          .DATA.L     __nj_wait_vsync_in_
 LP_8c077f0c:
           .DATA.L     _syTmrGetCount
 LP_8c077f10:
-          .DATA.L     _var_8c342730
+          .DATA.L     __nj_render_flag_
 LP_8c077f14:
           .DATA.L     _syTmrMicroToCount
 LP_8c077f18:
           .DATA.L     _syTmrDiffCount
 LP_8c077f1c:
-          .DATA.L     _var_8c342728
+          .DATA.L     __nj_eor_flag_
 LP_8c077f20:
           .DATA.L     H'00028870
 LP_8c077f24:
@@ -2271,7 +2271,7 @@ LP_8c077f2c:
 LP_8c077f30:
           .DATA.L     __nj_draw_polygon_
 LP_8c077f34:
-          .DATA.L     _var_8c342594
+          .DATA.L     __nj_vsync_count_
 LP_8c077f38:
           .DATA.L     _kmFlipFrameBuffer
 LP_8c077f3c:
@@ -2281,15 +2281,15 @@ LP_8c077f40:
 LP_8c077f44:
           .DATA.L     __nj_vertex_buffer_
 LP_8c077f48:
-          .DATA.L     _var_8c342548
+          .DATA.L     __nj_start_vertex_op
 LP_8c077f4c:
-          .DATA.L     _var_8c34254c
+          .DATA.L     __nj_start_vertex_om
 LP_8c077f50:
-          .DATA.L     _var_8c342550
+          .DATA.L     __nj_start_vertex_tp
 LP_8c077f54:
-          .DATA.L     _var_8c342554
+          .DATA.L     __nj_start_vertex_tm
 LP_8c077f58:
-          .DATA.L     _var_8c342558
+          .DATA.L     __nj_start_vertex_pt
 _njSetVSyncFunction:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -3354,11 +3354,11 @@ LP_8c0789c4:
 LP_8c0789c8:
           .DATA.L     __nj_current_texture
 LP_8c0789cc:
-          .DATA.L     _var_8c343194
+          .DATA.L     __nj_current_texture_back_
 LP_8c0789d0:
           .DATA.L     __nj_current_texture_bank
 LP_8c0789d4:
-          .DATA.L     _var_8c343198
+          .DATA.L     __nj_current_texture_bank_back_
 LP_8c0789d8:
           .DATA.L     _kmSetVertexRenderState
 LP_8c0789dc:
@@ -3546,21 +3546,21 @@ LP_8c078b2c:
 LP_8c078b30:
           .DATA.L     H'A5000000
 LP_8c078b34:
-          .DATA.L     _var_8c342788
+          .DATA.L     __nj_frame_addr_0_
 LP_8c078b38:
-          .DATA.L     _var_8c34278c
+          .DATA.L     __nj_frame_addr_1_
 LP_8c078b3c:
           .DATA.L     __nj_vertex_buffer_
 LP_8c078b40:
-          .DATA.L     _var_8c342548
+          .DATA.L     __nj_start_vertex_op
 LP_8c078b44:
-          .DATA.L     _var_8c34254c
+          .DATA.L     __nj_start_vertex_om
 LP_8c078b48:
-          .DATA.L     _var_8c342550
+          .DATA.L     __nj_start_vertex_tp
 LP_8c078b4c:
-          .DATA.L     _var_8c342554
+          .DATA.L     __nj_start_vertex_tm
 LP_8c078b50:
-          .DATA.L     _var_8c342558
+          .DATA.L     __nj_start_vertex_pt
           .DATA.L     H'8C342540
           .DATA.L     H'8C0B8A86
           .END

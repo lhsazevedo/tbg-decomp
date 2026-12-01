@@ -227,8 +227,17 @@ Library side: 608 R10.1 members (ninja 355, sg_sd 114, sh4nlfzn 72, shinobi
 for what they do not account for: 44 in PSG (0x1F474 bytes, the largest
 `0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 7 in the runtime's P
 (0xD9C), 15 in CSG, 15 in DSG, 1 in DSG32, 16 in BSG, 2 in BSG32, 1 each in
-C and DSGLH. The units with labels named from a byte-identical SDK
-member carry `@library` (Taken 90 to 94).
+C and DSGLH. The units with labels named from an SDK member (its bytes,
+or for data and bss the matched object that owns them) carry `@library`
+(Taken 90 to 95): 41 of the 102. Of the other 61, 24 hold a placed member
+with nothing new to name (statics, or names already there), 5 match only
+ambiguously (`04af84`, `072c18`, `09647c`, `0c264c`, `0a6e14`), and 32
+match no member: `04b1ac`, `04bca4`, `0583f8`, `076b5c`, `09f230`,
+`09f434`, `09f600`, `09f7d4`, `0ab094`, `0c0bc4`, `0c1fbc`, `0c2f6c`,
+`0c525c`, `0ede50`, `0f9d20`, `0fa268`, `0fb420`, `10a94c`, `10bdc4`,
+`10d058`, `10d180`, `112cb0`, `1133e0`, `113750`, `1195a8`, `1195b4`,
+`1195c0`, `119970`, `329688`, `332310`, `34f164`, `37dfcc` (`10a94c` and
+`37dfcc` only within 2 bytes of 1.55J `sg_sd`).
 
 ## NAOMI-only units
 

@@ -1,12 +1,13 @@
 ; 343a18: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .EXPORT     _kmiCurrentListState
           .EXPORT     _kmiCurrentListType
           .EXPORT     _kmiCurrentVertexBuff
           .EXPORT     _kmiDstVertexBuffer
-          .EXPORT     _var_8c343a18
+          .EXPORT     _kmiSystemConfig
           .EXPORT     _var_8c343a7c
           .EXPORT     _var_8c343a8c
-          .EXPORT     _var_8c343a90
+          .EXPORT     _kmiVertexBuff
           .EXPORT     _var_8c343a9c
           .EXPORT     _var_8c343aa4
           .EXPORT     _var_8c343acc
@@ -15,7 +16,7 @@
           .EXPORT     _var_8c343afc
           .EXPORT     _var_8c343b00
           .SECTION    BSG, DATA, ALIGN=4
-_var_8c343a18:
+_kmiSystemConfig:
           .RES.B      100
 _var_8c343a7c:
           .RES.B      4
@@ -23,7 +24,7 @@ _kmiCurrentListState:
           .RES.B      12
 _var_8c343a8c:
           .RES.B      4
-_var_8c343a90:
+_kmiVertexBuff:
           .RES.B      4
 _kmiCurrentVertexBuff:
           .RES.B      4

@@ -1,6 +1,7 @@
 ; 332b48: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .EXPORT     _var_8c332b48
+; @library
+          .EXPORT     _adxstmf_obj
           .SECTION    BSG, DATA, ALIGN=4
-_var_8c332b48:
+_adxstmf_obj:
           .RES.B      3200
           .END

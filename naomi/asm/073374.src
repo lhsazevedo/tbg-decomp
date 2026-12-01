@@ -13,19 +13,19 @@
           .IMPORT     _kdGetDevice
           .IMPORT     _kdGetDeviceInfo
           .IMPORT     _memset
-          .IMPORT     _var_8c3296d8
-          .IMPORT     _var_8c3296dc
-          .IMPORT     _var_8c3296e0
-          .IMPORT     _var_8c3296e4
-          .IMPORT     _var_8c329bc4
-          .IMPORT     _var_8c329c24
-          .IMPORT     _var_8c329c28
-          .IMPORT     _var_8c329c29
+          .IMPORT     _pdgEnableSupport
+          .IMPORT     _pdgKaedeInitFlag
+          .IMPORT     _pdgGunMode
+          .IMPORT     _pdgPeripheral
+          .IMPORT     _pdgPerError
+          .IMPORT     _pdgLogic
+          .IMPORT     _pdgThOn
+          .IMPORT     _pdgThOff
           .IMPORT     _var_8c329c2a
           .IMPORT     _var_8c329c42
-          .IMPORT     _var_8c329c5c
-          .IMPORT     _var_8c329c60
-          .IMPORT     _var_8c329c80
+          .IMPORT     _sygMallocIFPtr
+          .IMPORT     _sygMallocBase
+          .IMPORT     _sygMallocFreep
           .IMPORT     _var_8c329c84
           .IMPORT     _var_8c329c88
           .IMPORT     _var_8c329c8c
@@ -141,21 +141,21 @@ LP_8c073414:
 LP_8c073416:
           .DATA.W     H'00A0
 LP_8c073418:
-          .DATA.L     _var_8c329c24
+          .DATA.L     _pdgLogic
 LP_8c07341c:
-          .DATA.L     _var_8c3296dc
+          .DATA.L     _pdgKaedeInitFlag
 LP_8c073420:
-          .DATA.L     _var_8c3296d8
+          .DATA.L     _pdgEnableSupport
 LP_8c073424:
-          .DATA.L     _var_8c3296e0
+          .DATA.L     _pdgGunMode
 LP_8c073428:
-          .DATA.L     _var_8c3296e4
+          .DATA.L     _pdgPeripheral
 LP_8c07342c:
           .DATA.L     _memset
 LP_8c073430:
           .DATA.L     _kdInitSystem
 LP_8c073434:
-          .DATA.L     _var_8c329bc4
+          .DATA.L     _pdgPerError
 LP_8c073438:
           .DATA.L     _kdGetDeviceInfo
 LP_8c07343c:
@@ -163,9 +163,9 @@ LP_8c07343c:
 LP_8c073440:
           .DATA.L     _var_8c329c42
 LP_8c073444:
-          .DATA.L     _var_8c329c28
+          .DATA.L     _pdgThOn
 LP_8c073448:
-          .DATA.L     _var_8c329c29
+          .DATA.L     _pdgThOff
 _pdInitPeripheralEx:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -321,15 +321,15 @@ LP_8c073568:
 LP_8c07356a:
           .DATA.W     H'00A0
 LP_8c07356c:
-          .DATA.L     _var_8c329c24
+          .DATA.L     _pdgLogic
 LP_8c073570:
-          .DATA.L     _var_8c3296dc
+          .DATA.L     _pdgKaedeInitFlag
 LP_8c073574:
-          .DATA.L     _var_8c3296d8
+          .DATA.L     _pdgEnableSupport
 LP_8c073578:
-          .DATA.L     _var_8c3296e0
+          .DATA.L     _pdgGunMode
 LP_8c07357c:
-          .DATA.L     _var_8c3296e4
+          .DATA.L     _pdgPeripheral
 LP_8c073580:
           .DATA.L     _memset
 LP_8c073584:
@@ -339,13 +339,13 @@ LP_8c073588:
 LP_8c07358c:
           .DATA.L     _kdGetDeviceInfo
 LP_8c073590:
-          .DATA.L     _var_8c329bc4
+          .DATA.L     _pdgPerError
 LP_8c073594:
           .DATA.L     _var_8c329c42
 LP_8c073598:
-          .DATA.L     _var_8c329c28
+          .DATA.L     _pdgThOn
 LP_8c07359c:
-          .DATA.L     _var_8c329c29
+          .DATA.L     _pdgThOff
 LP_8c0735a0:
           .DATA.L     _const_8c10bf20
 LP_8c0735a4:
@@ -489,7 +489,7 @@ LAB_8c073688:
           RTS
           MOV.L       @R15+,R14
 LP_8c073694:
-          .DATA.L     _var_8c329c29
+          .DATA.L     _pdgThOff
 LP_8c073698:
           .DATA.L     H'00020000
 LP_8c07369c:
@@ -497,13 +497,13 @@ LP_8c07369c:
 LP_8c0736a0:
           .DATA.L     _var_8c329c42
 LP_8c0736a4:
-          .DATA.L     _var_8c329c28
+          .DATA.L     _pdgThOn
 LP_8c0736a8:
           .DATA.L     H'FFFEFFFF
 LP_8c0736ac:
           .DATA.L     H'00010000
 LP_8c0736b0:
-          .DATA.L     _var_8c329c24
+          .DATA.L     _pdgLogic
 LP_8c0736b4:
           .DATA.L     H'00040000
 LP_8c0736b8:
@@ -762,13 +762,13 @@ LP_8c07387c:
 LP_8c073880:
           .DATA.L     _kdGetDeviceInfo
 LP_8c073884:
-          .DATA.L     _var_8c3296e4
+          .DATA.L     _pdgPeripheral
 LP_8c073888:
-          .DATA.L     _var_8c329bc4
+          .DATA.L     _pdgPerError
 LP_8c07388c:
           .DATA.L     __modls
 LP_8c073890:
-          .DATA.L     _var_8c329c24
+          .DATA.L     _pdgLogic
 _pdExitPeripheral:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -865,15 +865,15 @@ LAB_8c0738c2:
 LP_8c0739b2:
           .DATA.W     H'04E0
 LP_8c0739b4:
-          .DATA.L     _var_8c3296dc
+          .DATA.L     _pdgKaedeInitFlag
 LP_8c0739b8:
           .DATA.L     _kdExitSystem
 LP_8c0739bc:
-          .DATA.L     _var_8c3296e4
+          .DATA.L     _pdgPeripheral
 LP_8c0739c0:
           .DATA.L     _memset
 LP_8c0739c4:
-          .DATA.L     _var_8c329bc4
+          .DATA.L     _pdgPerError
           .DATA.L     H'8C0A7EF2
           .DATA.L     H'8C0A8436
           .DATA.L     H'8C0A84DE
@@ -1071,11 +1071,11 @@ LP_8c073b64:
 LP_8c073b68:
           .DATA.L     _var_8c329c88
 LP_8c073b6c:
-          .DATA.L     _var_8c329c60
+          .DATA.L     _sygMallocBase
 LP_8c073b70:
-          .DATA.L     _var_8c329c80
+          .DATA.L     _sygMallocFreep
 LP_8c073b74:
-          .DATA.L     _var_8c329c5c
+          .DATA.L     _sygMallocIFPtr
 LP_8c073b78:
           .DATA.L     _sygMallocIF
 LAB_8c073b7c:
@@ -1233,9 +1233,9 @@ LAB_8c073c6c:
 LP_8c073c96:
           .DATA.W     H'FF0F
 LP_8c073c98:
-          .DATA.L     _var_8c329c5c
+          .DATA.L     _sygMallocIFPtr
 LP_8c073c9c:
-          .DATA.L     _var_8c329c80
+          .DATA.L     _sygMallocFreep
 _syMalloc_default_realloc:
           STC         sr,R0
           MOV.L       R14,@-R15
@@ -1391,7 +1391,7 @@ LP_8c073db8:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
 LP_8c073dbc:
-          .DATA.L     _var_8c329c80
+          .DATA.L     _sygMallocFreep
 LP_8c073dc0:
           .DATA.L     __quick_evn_mvn
           .DATA.L     H'8C329C5C
