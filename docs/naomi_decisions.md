@@ -1212,6 +1212,13 @@ Each one says what was done and how to undo it.
     nlaJAMMAAcknowledgeIndex[node][cmd]` (the input row's offset is now
     computed first and takes the ROM's frame slot). The rest are under
     Open with what was measured. Undo: revert the commit.
+98. **`title`'s misses, a third pass** (92 of 100 match; still built from
+    asm). Nothing new matches. Closer: `TitleDrawCredits` 77 -> 21 (the
+    free-play test wraps the body, `if (coinFlag != 1) {..}`, not an early
+    `return`, and `credits` is declared before `positions`: the permuter's
+    find; the wrap alone gives 33), `stopMapTask` 121 -> 116 (`map`
+    declared first). The rest are under Open with what was measured. Undo:
+    revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1494,48 +1501,67 @@ Each one says what was done and how to undo it.
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
     arrays (measured), and other units need their names. Ours end at 0x1c0.
 - **`title`: eight functions do not match** (92 do); the unit is still
-  built from `naomi/asm/028ce4_title.src` (Taken 88). Counts are
+  built from `naomi/asm/028ce4_title.src` (Taken 88, 98). Counts are
   `naomi_wip/helpers_title/tcc.sh`'s.
   - `stopMapLoading` (2 lines): the return block. NAOMI's null-buffer
     branch in case 0 jumps past `mov #0,r0` (r0 is the switch value, 0);
     ours schedules the `mov` after the `lds`. No effect or worse: `if
     (!buf) break;`, `return 0` inside, `!= NULL`, `RouteGetLatch() == 0`,
     the outer `if` as an early return, case 0 first, `sum != *stored`,
-    the last `break` dropped, the declarations reordered.
+    the last `break` dropped, the declarations reordered. Third pass, no
+    effect or worse: `return 0` at the end of cases 1 and 2 (15), a
+    `default: break;` (2), `if (RouteGetLatch() != FALSE) { return 0; }
+    else {..}` (7).
   - `drawRows` (18): the frame slots of `y` and `rows` swap (NAOMI: y at
     sp+4). They tie (priori 7, profit -3); forcing either by one priori
     gives dist 2, not a match; forcing the slots, worse. No effect or
     worse: `break` for the filter's `return`, the for-init and step
     orders, `y = y + 32.0f`, `rows` assigned before the loop, `(x += 1)`.
+    Third pass: every order of the four initialised declarations (11; best
+    24), `rows` set inside the highlight `if` (`rankingShown`'s lever, 44),
+    no `rows` local (81); the uninitialised ones' order (`y` first or last,
+    `rowY` before `y`, `row` last, `i` before `x`): no effect.
   - `nameEntryInput` (20), `nameEntryConfirm` (26): the scratch pair r2/r3
     swaps in the brake block (both) and at `CabinetSetRankName`'s call
     (`Confirm`): NAOMI's first pick after the byte test is r2. No effect:
     nested `if`s for the brake's `&&` (both); `*(letters + count - 1)`
     19. Permuter, 5 minutes each: `Input` T2 dist 14 at best (an
-    extracted `t0`), `Confirm` see Taken 88.
+    extracted `t0`), `Confirm` see Taken 88. Both flips are the first
+    scratch pick after the `brakeHeld` byte test, the opposite way in each
+    (ROM: `Input` r2, `Confirm` r3), so r3's recency there differs from
+    entry 19's 1.55J model under R10.1; not chased further.
   - `TitleStart` (20): NAOMI passes `AsqInitQueues`' zeros through `mov
     r14,r3; mov r3,r5; mov r3,r6` and stores `var_loadingStarted` through
     `mov r14,r2` (DC's own `TitleStart` has the same shape with `mov #0`:
     a local CSE of the constant, then shcpep's copy from r14), so NAOMI's
     zeros there are not the 0 in r14. No effect: both chained stores,
     `(int) NULL`, `0u`; worse: no `menu` local (40), `menu` set at the
-    top or before `TaskInstall` (22).
+    top or before `TaskInstall` (22). Third pass, no effect: the two
+    stores swapped, `var_loadingStarted` cleared after `njGarbageTexture`,
+    `FALSE` for the queue counts.
   - `TitleDrawPrompt` (44): NAOMI keeps `&anim` in r5 and
     `&var_creditInfo` in r6 from the entry (two-reference values, frame.md
     9) and sets `blink` before the array copies. A `CreditData *credits`
     local as in `TitleDrawCredits`: no effect. Closest (34) was `int
-    *status` and `NJS_TEXANIM *tanim` locals, not kept: invented.
-  - `TitleDrawCredits` (77; 103 before Taken 88): NAOMI reads `credit_0x00`
+    *status` and `NJS_TEXANIM *tanim` locals, not kept: invented. Third
+    pass: `menu`/`blink` and a `credits` local in five declaration orders
+    (44, one 48); permuter 5 minutes, nothing (T1 dist 15).
+  - `TitleDrawCredits` (21; 77 before Taken 98): NAOMI reads `credit_0x00`
     once for both bounds (a local CSE inside the `&&`; any `(Uint32)` cast
     blocks it, measured: without the casts the load is shared). The SDK's
     `NLA_CREDIT_INFO` counts are unsigned, so the fields as `Uint32` would
     give that without casts, but then the game's signed compares
-    (`rankingTask`, `attract`) need casts of their own: not tried. NAOMI
-    also recomputes `&positions[layout]` in the first two blocks (a local
-    CSE each, spilled) where ours keeps one global temp. Forcing oracle:
-    baseline dist 30, no single count. A `CreditInfo *` for every read:
-    no change.
-  - `stopMapTask` (121): NAOMI loads 10.0, 32768.0 and 1 into
+    (`rankingTask`, `attract`) need casts of their own. Measured (third
+    pass, not kept): `Uint32 credit_0x00` and no casts here makes
+    `TitleDrawCredits` match (21 -> 0), and `rankingTask` then misses 2
+    (its signed `credit_0x00 > screen->credit_0x80`); `attract` not
+    measured. `9u`/`1u` instead of the casts: no change (77 then). The
+    first-block scheduling left at 21 goes with it. With Taken 98's wrap
+    ours recomputes `&positions[layout]` per block as NAOMI does. Before
+    it: oracle baseline dist 30, no single count; a
+    `CreditInfo *` for every read, a `pos` local (once or per block),
+    no `credits` local: no change or worse (110, 112).
+  - `stopMapTask` (116; 121 before Taken 98): NAOMI loads 10.0, 32768.0 and 1 into
     callee-saved registers, and `var_tampered_8c173ca8` into R4, before the switch;
     `rand()`'s quotient goes through FR4 and the int through R4. Locals
     for all of them, assigned after `TaskUninstall`
@@ -1544,7 +1570,11 @@ Each one says what was done and how to undo it.
     `showNameEntry` arguments' order); not kept, they are invented. No
     effect or worse: their declaration order, `!(x % 7)`, `> 1` vs `>= 2`,
     a `#pragma inline` helper. Oracle: baseline dist 14 (variants r14, map
-    r13, 1 r12).
+    r13, 1 r12). Third pass: `map` declared first, 116 (kept; `map` then
+    `variants` before the arrays, the same); an early `return` for the mode
+    test, `variants` set at its declaration: no effect. NAOMI also tests
+    `% 7` with `tst` (ours `cmp/eq #0`), and its int and float
+    intermediates are allocated (fr4, r4), i.e. variables.
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
   write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
   counts the file as 0 files and still passes (as it does for a PHP fatal
@@ -1802,3 +1832,4 @@ Each one says what was done and how to undo it.
 - naomi/asm: library-side SDK-name sweep, batch 5 (bss-only units): 61 labels in seven BSG/BSG32 units named from the SDK members that own them (`pdmain_`, `syMalloc_`, `adx_stms`, `sj_mem`/`sj_rbf`/`sj_uni`, `pdvib_`, `kdapi_`, `njGlobal_`, NAOMI kamui's `internal_`/`kmsurfac_`/`kmvtxbuf_`), seven units `@library`; label merges left under Open (Taken 95).
 - naomi/src: `0475c4` third misses pass: `FUN_8c048b1c` and `nlaVersionInfo` match (`i * 16` for the block byte, a counted copy loop), `nlaCheckCreditEnough` 18 -> 16; thirteen misses left, the unit still built from asm (Taken 96).
 - naomi/src: `cabinet` third misses pass: `CabinetGetAxis` matches (a `max` local, `if ((range = max - min) <= 0)`), `readReplies` 55 -> 53 (the reply read as nlajamma.c reads one); seven misses left, the unit still built from asm (Taken 97).
+- naomi/src: `title` third misses pass: `TitleDrawCredits` 77 -> 21 (the free-play test wraps the body; `credits` declared first), `stopMapTask` 121 -> 116; eight misses left, the unit still built from asm (Taken 98).

@@ -1348,10 +1348,10 @@ STATIC int stopMapFadeOut_8c02ab1e(StopMap *map) {
 
 /* Kind 0 starts the course, the others go on to the name entry. */
 STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
+    StopMap *map = state;
     int bases[4] = {12, 9, 0, 3};
     int shifts[4] = {8, 0, 16, 24};
     int masks[4] = {0xff00, 0xff, 0xff0000, 0xff000000};
-    StopMap *map = state;
     CourseVariants *variants;
 
     SndUpdateAdxVolFade_8c010a40();
@@ -1811,28 +1811,27 @@ void TitleDrawPrompt_8c02b8d4(int layout) {
 
 /* The credits, as "n" or "n a/b" with the coins toward the next; nothing on free play. */
 void TitleDrawCredits_8c02baec(int layout) {
-    NJS_POINT2 positions[2] = {{448.0f, 400.0f}, {480.0f, 24.0f}};
     CreditData *credits = &var_creditInfo_8c1d8d20.player_0x00[0];
+    NJS_POINT2 positions[2] = {{448.0f, 400.0f}, {480.0f, 24.0f}};
 
-    if (var_creditInfo_8c1d8d20.coinFlag_0x40 == 1) {
-        return;
-    }
-    SpriteDraw_8c014f54(positions[layout].x, positions[layout].y, -1.1f, &var_menuState_8c1bc7a8.resourceGroupA_0x00,
-                        4);
-    if ((Uint32) credits->credit_0x00 <= 9 && (Uint32) credits->credit_0x00 >= 1) {
-        SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f,
-                            &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->credit_0x00]);
-    }
-    if (credits->remain_0x04) {
-        SpriteDraw_8c014f54(positions[layout].x + 96.0f, positions[layout].y, -1.1f,
-                            &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->remain_0x04]);
-        SpriteDraw_8c014f54(positions[layout].x + 112.0f, positions[layout].y, -1.1f,
-                            &var_menuState_8c1bc7a8.resourceGroupA_0x00, 15);
-        SpriteDraw_8c014f54(positions[layout].x + 128.0f, positions[layout].y, -1.1f,
-                            &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->baseRate_0x08]);
-    } else if (credits->credit_0x00 == 0) {
-        SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f,
-                            &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->credit_0x00]);
+    if (var_creditInfo_8c1d8d20.coinFlag_0x40 != 1) {
+        SpriteDraw_8c014f54(positions[layout].x, positions[layout].y, -1.1f, &var_menuState_8c1bc7a8.resourceGroupA_0x00,
+                            4);
+        if ((Uint32) credits->credit_0x00 <= 9 && (Uint32) credits->credit_0x00 >= 1) {
+            SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f,
+                                &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->credit_0x00]);
+        }
+        if (credits->remain_0x04) {
+            SpriteDraw_8c014f54(positions[layout].x + 96.0f, positions[layout].y, -1.1f,
+                                &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->remain_0x04]);
+            SpriteDraw_8c014f54(positions[layout].x + 112.0f, positions[layout].y, -1.1f,
+                                &var_menuState_8c1bc7a8.resourceGroupA_0x00, 15);
+            SpriteDraw_8c014f54(positions[layout].x + 128.0f, positions[layout].y, -1.1f,
+                                &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->baseRate_0x08]);
+        } else if (credits->credit_0x00 == 0) {
+            SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f,
+                                &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->credit_0x00]);
+        }
     }
 }
 
