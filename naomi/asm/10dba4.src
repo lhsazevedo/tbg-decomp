@@ -1,7 +1,9 @@
 ; 10dba4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .EXPORT     _const_8c10dbac
+          .EXPORT     _sygMmuBuild
           .SECTION    CSG, DATA, ALIGN=4
-LCSG_8c10dba4:
+_sygMmuBuild:
           .DATA.L     _const_8c10dbac
           .DATA.L     H'00000501
 _const_8c10dbac:

@@ -6,7 +6,7 @@
           .IMPORT     _syCacheInit_P2_
           .IMPORT     _FUN_8c0a75f4
           .IMPORT     _FUN_8c0a76a4
-          .IMPORT     _const_8c10c084
+          .IMPORT     _gdg_fs_lif_tbl
           .IMPORT     _const_8c10c17c
           .IMPORT     _const_8c10c180
           .IMPORT     _const_8c10c184
@@ -250,7 +250,7 @@ LAB_8c076d26:
 LP_8c076d44:
           .DATA.L     _init_8c1131d0
 LP_8c076d48:
-          .DATA.L     _const_8c10c084
+          .DATA.L     _gdg_fs_lif_tbl
 _syHwInit:
           STS.L       PR,@-R15
           BSR         _FUN_8c076e00

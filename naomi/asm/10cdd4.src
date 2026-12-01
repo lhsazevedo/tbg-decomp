@@ -1,9 +1,11 @@
 ; 10cdd4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .EXPORT     _const_8c10ce00
           .EXPORT     _const_8c10ce18
           .EXPORT     _const_8c10ce2c
+          .EXPORT     _pdgVibBuild
           .SECTION    CSG, DATA, ALIGN=4
-LCSG_8c10cdd4:
+_pdgVibBuild:
           .DATA.L     H'5664700A
           .DATA.L     H'56206269
           .DATA.L     H'31207265

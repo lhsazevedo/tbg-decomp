@@ -1065,6 +1065,78 @@ Each one says what was done and how to undo it.
     `10a94c`'s seven (under Open); R10.1 `njTexLow_` over `0c525c` (0x1C0
     vs 0x1A8, 92). Undo: reverse the rename table (this commit's diff) and
     drop the four tags.
+94. **Library-side SDK-name sweep, batch 4 (data-only units): 40 labels in
+    eleven CSG/DSG units take the SDK's names** where the data is a
+    member's: byte for byte (relocations masked, at the member's position),
+    or placed by the code relocations of an object batches 1-3 matched,
+    sizes and order agreeing with the member's data symbols (build strings
+    and the noted word aside). The eleven get `@library`. A section-start `LCSG_`
+    label that is the member's export is renamed and exported, as
+    `02113c`'s was (Taken 91).
+    - `10beec`: 1.55J `pdmain_`'s CSG (exact): `LCSG_8c10beec` ->
+      `_pdgBuild`, `const_8c10bf1c` -> `_pdgAutoServer`; NAOMI
+      `syMalloc_`'s CSG from 8C10BF3C (exact): `const_8c10bf44` ->
+      `_sygMallocIF`.
+    - `10c080`: `gdfs_`'s CSG (every revision's layout; `0756d8` refers to
+      it, `_gdg_fs_libhdl` points at it): `LCSG_8c10c080` -> `_gdgFsBuild`,
+      `const_8c10c084` -> `_gdg_fs_lif_tbl`, `const_8c10c100` ->
+      `_gdg_fs_pvd`, `const_8c10c104` -> `_gdg_fs_def_tmode`.
+    - `10cdd4`: NAOMI `pdvib_`'s CSG (exact): `LCSG_8c10cdd4` ->
+      `_pdgVibBuild`.
+    - `10d0ac` from 8C10D0E0: `kdapi_`'s CSG (`0a75f4`'s; its build string
+      reads `1.48KUNOICHI2`): `const_8c10d0e0` -> `_kdgChLevel`,
+      `const_8c10d0f0` -> `_kdgGunModeTimeout` (`mpapi_` imports it, as
+      `0c3f50` does).
+    - `10d1d0`: NAOMI kamui `internal_`'s CSG (build string differs):
+      `LCSG_8c10d1d0` -> `_kmiBtBuild`.
+    - `10dba4`: NAOMI `syMmu_`'s CSG (exact): `LCSG_8c10dba4` ->
+      `_sygMmuBuild`.
+    - `1131c4` from 8C1131DC: R10.1 `njSystem_`'s DSG (`076fe4`'s; the word
+      `__nj_version` differs): `__nj_blank_count_`, `__nj_vertex_2v_type_`,
+      `__NJ_GO_TO_LOOP`, `__nj_img` (were `init_8c1131ec`-`f8`).
+    - `113314`: R10.1 `sofdecfx` `adx_stms`' DSG (`09b9a4`'s, whose code is
+      the member's but for `adxstmf_stat_exec`'s 4 bytes; its CSG at
+      8C10C824 is exact): `_adxstm_gdfstoprd_cnt`,
+      `_adxstm_sj_internal_error_cnt`; 2.00J `sj_mem`, `sj_rbf`, `sj_uni`'s
+      DSGs (`09cc00`'s): `_sjmem_vtbl`, `_sjmem_init_cnt`, `_sjrbf_vtbl`,
+      `_sjrbf_init_cnt`, `_sjuni_vtbl`, `_sjuni_init_cnt`.
+    - `113568`: `njGlobal_`'s DSG (R10.1, 1.42J and 1.55J alike, exact; 13
+      labels already had its names): `__nj_texture_memory_size`,
+      `__nj_vertex_buffer_op_`/`_om_`/`_tp_`/`_tm_`/`_pt_`,
+      `__nj_eor_function_`, `__nj_eor_function2_`,
+      `__nj_vertex_buffer_size_`, `__nj_usr_vertex_buffer_ptr_`,
+      `__nj_usr_vertex_buffer_size_`. Its DSG32 (`119980`) already has
+      R10.1's names.
+    - `119058`: NAOMI kamui `internal_`'s DSG (exact): `_kmiHardwareResource`;
+      `kmsurfac_`'s (exact): `_kmiDummyOpaque`.
+    - `119634`: NAOMI kamui `fballoc_`'s DSG (exact): `_KM_TEXTURE_ONE_BANK`,
+      `_KM_TEXTURE_BANK_SIZE`; `tactrl_`'s (exact, also R9/R10.1's):
+      `_gkmCopyTransToPunchthrough`.
+
+    Exports with no label of their own stay unlabelled (`_sygMallocBuild`,
+    `_sygMallocVer`, `_pdgGunHandlerNo`, `_sygMmuVer`, `_kdgBuild` at
+    8C113554, `_kmuiBtBuild` at 8C10D5D0, `_sj_build` at 8C113368,
+    `__nj_copyright`/`_version`/`__nj_version`/`__nj_mmu`, `__nj_flip_on_`,
+    `__nj_rotate_func_flag_`, `__nj_texload_wait_`, and the build/version
+    words of `syCache_`, `syChain_`, `syIntCtrl_`, `sySq_`, `sh4tmr_` in
+    `10c824`, exact at 8C10CC44-8C10CD4C). Members placed with only
+    statics, so nothing to name: the CSGs of `adx_tlk` (8C10B648),
+    `adx_tsvr` (8C10C928), `sj_mem`/`sj_rbf`/`sj_uni`, `njSystem_`
+    (8C10C4BC), `mpapi_` (8C10D0F8 and 8C10DC58, the same string),
+    kamui `kmdevice_`/`kmsurfac_`/`kmtex_`/`kmvtxbuf_`/`kmutil_` (10D2B8 to
+    10D630), `fballoc_`/`inifile_`/`kmframe_`/`video_` (`112110`), the DSGs
+    of `kmvtxbuf_` (`1194a0`), `kmutil_` (`119508`), `interupt_`,
+    `kmframe_`. Nothing new in `10b5c4`, `10bdc4`, `10d058`, `10d180`,
+    `10dc28`, `112cb0`, `1133e0`, `113550`, `113750`,
+    `1195a8`, `1195b4`, `1195c0`, `119970`, `119980`. Rejected as
+    coincidences: 4- to 12-byte hits (`nwGlobal_`'s `__nw_TextColor`,
+    `st_cnst`, `sd_snd_mem_clear_`, `pingerMain`, `ngip_eth_out`,
+    `njMotionInterpolCore_`, 2.00J `sg_video`'s DSG at four places,
+    `njTexinner_`'s ".PVR"); 1.42J `njSystem_`'s DSG at 8C1131E4 (another
+    layout; R10.1's code puts its DSG at 8C1131DC); R9 `adx_inin` at
+    8C112CC4 (13 nonzero bytes, other layout). Undo: reverse the rename
+    table (this commit's diff), drop the eleven tags and the five
+    `LCSG_` exports.
 
 ## Decided (2026-11-28)
 
@@ -1510,6 +1582,25 @@ Each one says what was done and how to undo it.
     `kmiMemCopy4`, `kmiPurgeCache`): likely one NAOMI `kmasm_`, not an
     R10.1 member. `kmiExCallBackFunc` is at 8C0F5F88 either way.
 
+- **Library-side SDK-name sweep, batch 4: names left for you** (Taken 94).
+  - `112cc0`: the ADXT data, in R10.1 `sofdecfx`'s order but with an
+    `adxt_obj` array of 0x4A0 bytes, which no revision has (0x3A0, 0x440,
+    0x460, 0x4E0, 0x520): "MARK:adxt_obj" at 8C112CC4 (`_adxt_obj_mark`,
+    unlabelled), `init_8c112cd4` `_adxt_obj`, `init_8c113174`
+    `_adxt_chain`, `init_8c113178` `_adxt_vsync_svr_flag` (1),
+    `init_8c11317c` `_adxt_init_cnt` (`ADXT_Init` uses all four), then
+    `adx_tlk`'s six `_adxt_svrcnt`.. `_adxt_svrcnt_hndl` at
+    `init_8c113180`-`194` and `adx_tlk2`'s `_adxt_build` at 8C113198
+    (unlabelled, pointing at its CSG string). `adx_inis` and `adx_tlk` are
+    matched only in part (Taken 91).
+  - `113314` 8C113320-8C113334: the 19 `mw_rna` functions identical to
+    R10.1 `sofdecfx`'s refer to its DSG+0 at 8C113324 and +4 at 8C113328, so
+    `init_8c113324`-`330` would be `_mwg_sndlib_vtbl`, `_mwg_sndlib_obj`,
+    `_mwg_rna_wait_cnt`, `_mwg_rna_not_end_cnt`, and `init_8c113320` (a
+    pointer to "mwRna Ver.1.28") `_mwg_rna_build`, which `sofdecfx` keeps
+    in CSG and `sg_mw` at DSG+0 before an `_mwg_rna_init_cnt` that has no
+    room here. No revision has this layout.
+
 ## Log
 
 - Batch 5 (asset_queues, vm_select, file_select, bus): done, commits
@@ -1564,3 +1655,4 @@ Each one says what was done and how to undo it.
 - naomi/asm: library-side SDK-name sweep, batch 1: 130 labels in nine units named from byte-identical SDK members (`njSystem_`, `syMalloc_`, `syCache_`, `sj_mem`/`sj_rbf`/`sj_uni`, `mw_rna`, `adx_stms`, `gdfs_`, ...), eight more units `@library` (Taken 91).
 - naomi/asm: library-side SDK-name sweep, batch 2: 128 labels in seven units named from byte-identical SDK members (`pdvib_`, `kdapi_`, `njCnkShapeS_`, NAOMI kamui's `internal_`/`kmcalbac_`/`kmdevice_`/`kmglobal_`/`kmsurfac_`/`kmtex_`/`kmvtxbuf_`, `kmutil_`), seven units `@library`; four names left under Open (Taken 92).
 - naomi/asm: library-side SDK-name sweep, batch 3: 78 labels in four units named from byte-identical SDK members (NAOMI kamui's `fballoc_`/`hwinit_`/`inifile_`/`interupt_`/`kmasm_`/`kmframe_`/`kmimem_`/`tactrl_`/`video_`, `mpapi_`, `mpsmp_`), four units `@library`; three items left under Open (Taken 93).
+- naomi/asm: library-side SDK-name sweep, batch 4 (data-only units): 40 labels in eleven CSG/DSG units named from SDK members' data (`pdmain_`, `syMalloc_`, `gdfs_`, `pdvib_`, `kdapi_`, `syMmu_`, `njSystem_`, `adx_stms`, `sj_mem`/`sj_rbf`/`sj_uni`, `njGlobal_`, NAOMI kamui's `internal_`/`kmsurfac_`/`fballoc_`/`tactrl_`), eleven units `@library`; two items left under Open (Taken 94).

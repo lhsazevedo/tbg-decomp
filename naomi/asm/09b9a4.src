@@ -60,8 +60,8 @@
           .IMPORT     _gdFsSeek
           .IMPORT     _gdFsStopRd
           .IMPORT     _gdFsTell
-          .IMPORT     _init_8c113314
-          .IMPORT     _init_8c113318
+          .IMPORT     _adxstm_gdfstoprd_cnt
+          .IMPORT     _adxstm_sj_internal_error_cnt
           .IMPORT     _init_8c11331c
           .IMPORT     _memset
           .IMPORT     _strncpy
@@ -516,7 +516,7 @@ LP_8c09bc84:
 LP_8c09bc88:
           .DATA.L     _syTmrDiffCount
 LP_8c09bc8c:
-          .DATA.L     _init_8c113314
+          .DATA.L     _adxstm_gdfstoprd_cnt
 LP_8c09bc90:
           .DATA.L     _gdFsTell
 _ADXSTM_Seek:
@@ -670,7 +670,7 @@ LP_8c09bd9c:
 LP_8c09bda0:
           .DATA.L     _gdFsSeek
 LP_8c09bda4:
-          .DATA.L     _init_8c113318
+          .DATA.L     _adxstm_sj_internal_error_cnt
 LP_8c09bda8:
           .DATA.L     _gdFsGetStat
 LP_8c09bdac:

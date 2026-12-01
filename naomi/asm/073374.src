@@ -7,9 +7,9 @@
           .IMPORT     _kdGetDriverMode
           .IMPORT     __modls
           .IMPORT     __quick_evn_mvn
-          .IMPORT     _const_8c10bf1c
+          .IMPORT     _pdgAutoServer
           .IMPORT     _const_8c10bf20
-          .IMPORT     _const_8c10bf44
+          .IMPORT     _sygMallocIF
           .IMPORT     _kdGetDevice
           .IMPORT     _kdGetDeviceInfo
           .IMPORT     _memset
@@ -635,7 +635,7 @@ LP_8c073790:
 LP_8c073794:
           .DATA.L     H'FF000000
 LP_8c073798:
-          .DATA.L     _const_8c10bf1c
+          .DATA.L     _pdgAutoServer
 LAB_8c07379c:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -1077,7 +1077,7 @@ LP_8c073b70:
 LP_8c073b74:
           .DATA.L     _var_8c329c5c
 LP_8c073b78:
-          .DATA.L     _const_8c10bf44
+          .DATA.L     _sygMallocIF
 LAB_8c073b7c:
           SUB         R5,R1
           MOV         R1,R3

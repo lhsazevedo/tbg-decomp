@@ -3,8 +3,8 @@
           .IMPORT     _FUN_8c076ba0
           .IMPORT     _FUN_8c0a69e2
           .IMPORT     _FUN_8c0a7084
-          .IMPORT     _const_8c10c100
-          .IMPORT     _const_8c10c104
+          .IMPORT     _gdg_fs_pvd
+          .IMPORT     _gdg_fs_def_tmode
           .IMPORT     _const_8c10c108
           .IMPORT     _gdDecSubcode
           .IMPORT     _gdFsClose
@@ -810,7 +810,7 @@ LP_8c075c34:
 LP_8c075c38:
           .DATA.L     _gdFsWaitCompleteReq
 LP_8c075c3c:
-          .DATA.L     _const_8c10c100
+          .DATA.L     _gdg_fs_pvd
 LP_8c075c40:
           .DATA.L     _gdFsGetDirEnt
 LP_8c075c44:
@@ -1478,7 +1478,7 @@ LP_8c0760fc:
 LP_8c076100:
           .DATA.L     _gdFsSearchName
 LP_8c076104:
-          .DATA.L     _const_8c10c104
+          .DATA.L     _gdg_fs_def_tmode
 _FUN_8c076108:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15

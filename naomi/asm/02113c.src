@@ -1,10 +1,10 @@
 ; 02113c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _const_8c10c084
+          .IMPORT     _gdg_fs_lif_tbl
           .EXPORT     _gdg_fs_libhdl
           .SECTION    DSGLH, DATA, ALIGN=4
 _gdg_fs_libhdl:
-          .DATA.L     _const_8c10c084
+          .DATA.L     _gdg_fs_lif_tbl
           .DATA.L     H'00000601
           .DATA.L     H'00000000
           .DATA.L     H'00000000

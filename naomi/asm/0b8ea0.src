@@ -32,10 +32,10 @@
           .IMPORT     _const_8c10d4bc
           .IMPORT     _const_8c10d4e8
           .IMPORT     _const_8c10d514
-          .IMPORT     _init_8c1192c8
+          .IMPORT     _kmiHardwareResource
           .IMPORT     _init_8c1192d0
           .IMPORT     _init_8c1192d4
-          .IMPORT     _init_8c1192d8
+          .IMPORT     _kmiDummyOpaque
           .IMPORT     _kmSetPixelClipping
           .IMPORT     _kmiCopyToFrameBuffer
           .IMPORT     _kmiCurrentVertexBuff
@@ -263,7 +263,7 @@ LP_8c0b8f60:
 LP_8c0b8f64:
           .DATA.L     _kmiCurrentVertexBuff
 LP_8c0b8f68:
-          .DATA.L     _init_8c1192d8
+          .DATA.L     _kmiDummyOpaque
 LP_8c0b8f6c:
           .DATA.L     H'FF000038
 LP_8c0b8f70:
@@ -4540,7 +4540,7 @@ LP_8c0bb168:
           .DATA.W     H'0800
           .DATA.W     H'0000
 LP_8c0bb16c:
-          .DATA.L     _init_8c1192c8
+          .DATA.L     _kmiHardwareResource
 LP_8c0bb170:
           .DATA.L     H'28000000
 LP_8c0bb174:

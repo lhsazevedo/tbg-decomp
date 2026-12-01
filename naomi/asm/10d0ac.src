@@ -1,7 +1,8 @@
 ; 10d0ac: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .EXPORT     _const_8c10d0b0
-          .EXPORT     _const_8c10d0e0
-          .EXPORT     _const_8c10d0f0
+          .EXPORT     _kdgChLevel
+          .EXPORT     _kdgGunModeTimeout
           .EXPORT     _const_8c10d0f4
           .EXPORT     _const_8c10d0f8
           .EXPORT     _const_8c10d120
@@ -21,12 +22,12 @@ _const_8c10d0b0:
           .DATA.L     H'3A383120
           .DATA.L     H'313A3433
           .DATA.L     H'00000A37
-_const_8c10d0e0:
+_kdgChLevel:
           .DATA.L     H'00000038
           .DATA.L     H'00000001
           .DATA.L     H'00000040
           .DATA.L     H'00000001
-_const_8c10d0f0:
+_kdgGunModeTimeout:
           .DATA.L     H'0000012C
 _const_8c10d0f4:
           .DATA.L     H'120C0600

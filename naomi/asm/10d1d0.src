@@ -1,4 +1,5 @@
 ; 10d1d0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .EXPORT     _const_8c10d1d4
           .EXPORT     _const_8c10d1dc
           .EXPORT     _const_8c10d1e8
@@ -34,8 +35,9 @@
           .EXPORT     _const_8c10d4bc
           .EXPORT     _const_8c10d4e8
           .EXPORT     _const_8c10d514
+          .EXPORT     _kmiBtBuild
           .SECTION    CSG, DATA, ALIGN=4
-LCSG_8c10d1d0:
+_kmiBtBuild:
           .DATA.L     _const_8c10d288
 _const_8c10d1d4:
           .DATA.L     H'444E4552

@@ -33,7 +33,7 @@
           .IMPORT     _mpdrv_get_autoflash
           .IMPORT     __mp
           .IMPORT     __mp_SemaphoreAddress
-          .IMPORT     _const_8c10d0e0
+          .IMPORT     _kdgChLevel
           .IMPORT     _const_8c10d0f4
           .IMPORT     _const_8c10d0f8
           .IMPORT     _memset
@@ -583,7 +583,7 @@ LP_8c0a78fc:
 LP_8c0a7900:
           .DATA.L     __mp
 LP_8c0a7904:
-          .DATA.L     _const_8c10d0e0
+          .DATA.L     _kdgChLevel
 LP_8c0a7908:
           .DATA.L     _syChainAddHandler
 LP_8c0a790c:

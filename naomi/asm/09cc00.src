@@ -27,12 +27,12 @@
           .IMPORT     _init_8c113328
           .IMPORT     _init_8c11332c
           .IMPORT     _init_8c113330
-          .IMPORT     _init_8c113334
-          .IMPORT     _init_8c113364
-          .IMPORT     _init_8c11336c
-          .IMPORT     _init_8c11339c
-          .IMPORT     _init_8c1133a0
-          .IMPORT     _init_8c1133d0
+          .IMPORT     _sjmem_vtbl
+          .IMPORT     _sjmem_init_cnt
+          .IMPORT     _sjrbf_vtbl
+          .IMPORT     _sjrbf_init_cnt
+          .IMPORT     _sjuni_vtbl
+          .IMPORT     _sjuni_init_cnt
           .IMPORT     _memcpy
           .IMPORT     _memset
           .IMPORT     _mwRnaErrCallFunc
@@ -3546,13 +3546,13 @@ LP_8c09e44c:
 LP_8c09e44e:
           .DATA.W     H'0480
 LP_8c09e450:
-          .DATA.L     _init_8c113364
+          .DATA.L     _sjmem_init_cnt
 LP_8c09e454:
           .DATA.L     _var_8c3363b8
 LP_8c09e458:
           .DATA.L     _memset
 LP_8c09e45c:
-          .DATA.L     _init_8c113334
+          .DATA.L     _sjmem_vtbl
 LP_8c09e460:
           .DATA.L     _const_8c10cba8
 LP_8c09e464:
@@ -3991,13 +3991,13 @@ LP_8c09e770:
 LP_8c09e772:
           .DATA.W     H'0C00
 LP_8c09e774:
-          .DATA.L     _init_8c11339c
+          .DATA.L     _sjrbf_init_cnt
 LP_8c09e778:
           .DATA.L     _var_8c336838
 LP_8c09e77c:
           .DATA.L     _memset
 LP_8c09e780:
-          .DATA.L     _init_8c11336c
+          .DATA.L     _sjrbf_vtbl
 LP_8c09e784:
           .DATA.L     _const_8c10cbb8
 LP_8c09e788:
@@ -4606,13 +4606,13 @@ LP_8c09ebc4:
           .DATA.W     H'0C00
           .DATA.W     H'0000
 LP_8c09ebc8:
-          .DATA.L     _init_8c1133d0
+          .DATA.L     _sjuni_init_cnt
 LP_8c09ebcc:
           .DATA.L     _var_8c337438
 LP_8c09ebd0:
           .DATA.L     _memset
 LP_8c09ebd4:
-          .DATA.L     _init_8c1133a0
+          .DATA.L     _sjuni_vtbl
 LP_8c09ebd8:
           .DATA.L     _const_8c10cbf4
 LP_8c09ebdc:

@@ -1,4 +1,5 @@
 ; 113314: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _SJMEM_Destroy
           .IMPORT     _SJMEM_GetUuid
           .IMPORT     _SJMEM_EntryErrFunc
@@ -28,24 +29,24 @@
           .IMPORT     _SJUNI_IsGetChunk
           .IMPORT     _const_8c10cb7c
           .IMPORT     _const_8c10cbc8
-          .EXPORT     _init_8c113314
-          .EXPORT     _init_8c113318
+          .EXPORT     _adxstm_gdfstoprd_cnt
+          .EXPORT     _adxstm_sj_internal_error_cnt
           .EXPORT     _init_8c11331c
           .EXPORT     _init_8c113320
           .EXPORT     _init_8c113324
           .EXPORT     _init_8c113328
           .EXPORT     _init_8c11332c
           .EXPORT     _init_8c113330
-          .EXPORT     _init_8c113334
-          .EXPORT     _init_8c113364
-          .EXPORT     _init_8c11336c
-          .EXPORT     _init_8c11339c
-          .EXPORT     _init_8c1133a0
-          .EXPORT     _init_8c1133d0
+          .EXPORT     _sjmem_vtbl
+          .EXPORT     _sjmem_init_cnt
+          .EXPORT     _sjrbf_vtbl
+          .EXPORT     _sjrbf_init_cnt
+          .EXPORT     _sjuni_vtbl
+          .EXPORT     _sjuni_init_cnt
           .SECTION    DSG, DATA, ALIGN=4
-_init_8c113314:
+_adxstm_gdfstoprd_cnt:
           .DATA.L     H'00000000
-_init_8c113318:
+_adxstm_sj_internal_error_cnt:
           .DATA.L     H'00000000
 _init_8c11331c:
           .DATA.L     H'00000000
@@ -59,7 +60,7 @@ _init_8c11332c:
           .DATA.L     H'00000000
 _init_8c113330:
           .DATA.L     H'00000000
-_init_8c113334:
+_sjmem_vtbl:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -72,10 +73,10 @@ _init_8c113334:
           .DATA.L     _SJMEM_GetNumData
           .DATA.L     _SJMEM_IsGetChunk
           .DATA.L     _SJMEM_EntryErrFunc
-_init_8c113364:
+_sjmem_init_cnt:
           .DATA.L     H'00000000
           .DATA.L     _const_8c10cbc8
-_init_8c11336c:
+_sjrbf_vtbl:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -88,9 +89,9 @@ _init_8c11336c:
           .DATA.L     _SJRBF_GetNumData
           .DATA.L     _SJRBF_IsGetChunk
           .DATA.L     _SJRBF_EntryErrFunc
-_init_8c11339c:
+_sjrbf_init_cnt:
           .DATA.L     H'00000000
-_init_8c1133a0:
+_sjuni_vtbl:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -103,6 +104,6 @@ _init_8c1133a0:
           .DATA.L     _SJUNI_GetNumData
           .DATA.L     _SJUNI_IsGetChunk
           .DATA.L     _SJUNI_EntryErrFunc
-_init_8c1133d0:
+_sjuni_init_cnt:
           .DATA.L     H'00000000
           .END

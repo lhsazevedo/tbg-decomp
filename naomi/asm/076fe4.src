@@ -45,22 +45,22 @@
           .IMPORT     __quick_mvn
           .IMPORT     _const_8c10c4bc
           .IMPORT     _const_8c10c57c
-          .IMPORT     _init_8c1131ec
-          .IMPORT     _init_8c1131f0
-          .IMPORT     _init_8c1131f4
-          .IMPORT     _init_8c1131f8
+          .IMPORT     __nj_blank_count_
+          .IMPORT     __nj_vertex_2v_type_
+          .IMPORT     __NJ_GO_TO_LOOP
+          .IMPORT     __nj_img
           .IMPORT     _init_8c1131fc
-          .IMPORT     _init_8c113568
-          .IMPORT     _init_8c113570
-          .IMPORT     _init_8c113574
-          .IMPORT     _init_8c113578
-          .IMPORT     _init_8c11357c
-          .IMPORT     _init_8c113580
-          .IMPORT     _init_8c113588
-          .IMPORT     _init_8c11358c
-          .IMPORT     _init_8c1135cc
-          .IMPORT     _init_8c1135d0
-          .IMPORT     _init_8c1135d4
+          .IMPORT     __nj_texture_memory_size
+          .IMPORT     __nj_vertex_buffer_op_
+          .IMPORT     __nj_vertex_buffer_om_
+          .IMPORT     __nj_vertex_buffer_tp_
+          .IMPORT     __nj_vertex_buffer_tm_
+          .IMPORT     __nj_vertex_buffer_pt_
+          .IMPORT     __nj_eor_function_
+          .IMPORT     __nj_eor_function2_
+          .IMPORT     __nj_vertex_buffer_size_
+          .IMPORT     __nj_usr_vertex_buffer_ptr_
+          .IMPORT     __nj_usr_vertex_buffer_size_
           .IMPORT     _kmChangeDisplayDitherMode
           .IMPORT     _kmProcessVertexRenderState
           .IMPORT     _kmSetCheapShadowMode
@@ -293,7 +293,7 @@ LP_8c0770ec:
 LP_8c0770ee:
           .DATA.W     H'FF0F
 LP_8c0770f0:
-          .DATA.L     _init_8c113568
+          .DATA.L     __nj_texture_memory_size
           .DATA.L     H'8C342D2C
           .DATA.L     H'8C342D10
           .DATA.L     H'8C0BDAE0
@@ -307,7 +307,7 @@ LP_8c077114:
 LP_8c077118:
           .DATA.L     _var_8c342730
 LP_8c07711c:
-          .DATA.L     _init_8c11358c
+          .DATA.L     __nj_eor_function2_
 LP_8c077120:
           .DATA.L     _var_8c34272c
 LP_8c077124:
@@ -317,13 +317,13 @@ LP_8c077128:
 LP_8c07712c:
           .DATA.L     _syChainDeleteHandler
 LP_8c077130:
-          .DATA.L     _init_8c1131ec
+          .DATA.L     __nj_blank_count_
 LP_8c077134:
           .DATA.L     H'A05F810C
 LP_8c077138:
           .DATA.L     H'A05F688C
 LP_8c07713c:
-          .DATA.L     _init_8c1131f8
+          .DATA.L     __nj_img
 LAB_8c077140:
           BSR         _G2FifoIsEmpty
           MOV         R15,R4
@@ -903,9 +903,9 @@ LP_8c077534:
 LP_8c077538:
           .DATA.L     __nj_framebuffer_surface1_
 LP_8c07753c:
-          .DATA.L     _init_8c113568
+          .DATA.L     __nj_texture_memory_size
 LP_8c077540:
-          .DATA.L     _init_8c1135cc
+          .DATA.L     __nj_vertex_buffer_size_
 LP_8c077544:
           .DATA.L     __nj_vertex_buffer_
 LP_8c077548:
@@ -939,7 +939,7 @@ LP_8c07757c:
 LP_8c077580:
           .DATA.L     _njSetBorderColor
 LP_8c077584:
-          .DATA.L     _init_8c1131f4
+          .DATA.L     __NJ_GO_TO_LOOP
 _njChangeSystem:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -1219,7 +1219,7 @@ LP_8c077760:
 LP_8c077762:
           .DATA.W     H'0118
 LP_8c077764:
-          .DATA.L     _init_8c113568
+          .DATA.L     __nj_texture_memory_size
 LP_8c077768:
           .DATA.L     _var_8c342d2c
 LP_8c07776c:
@@ -1731,7 +1731,7 @@ LP_8c077b20:
 LP_8c077b24:
           .DATA.L     _var_8c342d10
 LP_8c077b28:
-          .DATA.L     _init_8c1131f0
+          .DATA.L     __nj_vertex_2v_type_
 LP_8c077b2c:
           .DATA.L     H'00100010
 LAB_8c077b30:
@@ -1846,19 +1846,19 @@ LP_8c077bf2:
 LP_8c077bf4:
           .DATA.L     H'00100000
 LP_8c077bf8:
-          .DATA.L     _init_8c113570
+          .DATA.L     __nj_vertex_buffer_op_
 LP_8c077bfc:
-          .DATA.L     _init_8c113574
+          .DATA.L     __nj_vertex_buffer_om_
 LP_8c077c00:
-          .DATA.L     _init_8c113578
+          .DATA.L     __nj_vertex_buffer_tp_
 LP_8c077c04:
-          .DATA.L     _init_8c11357c
+          .DATA.L     __nj_vertex_buffer_tm_
 LP_8c077c08:
-          .DATA.L     _init_8c113580
+          .DATA.L     __nj_vertex_buffer_pt_
 LP_8c077c0c:
-          .DATA.L     _init_8c1135cc
+          .DATA.L     __nj_vertex_buffer_size_
 LP_8c077c10:
-          .DATA.L     _init_8c1135d0
+          .DATA.L     __nj_usr_vertex_buffer_ptr_
 LP_8c077c14:
           .DATA.L     H'8FFFFFFF
 LP_8c077c18:
@@ -1870,7 +1870,7 @@ LP_8c077c20:
 LP_8c077c24:
           .DATA.L     H'20000000
 LP_8c077c28:
-          .DATA.L     _init_8c1135d4
+          .DATA.L     __nj_usr_vertex_buffer_size_
 LAB_8c077c2c:
           FMOV        FR4,FR15
 LAB_8c077c2e:
@@ -2247,7 +2247,7 @@ _njFlipFrameBuffer:
           RTS
           MOV.L       R2,@R1
 LP_8c077f04:
-          .DATA.L     _init_8c113588
+          .DATA.L     __nj_eor_function_
 LP_8c077f08:
           .DATA.L     _var_8c342d78
 LP_8c077f0c:
@@ -2444,7 +2444,7 @@ LP_8c07809c:
 LP_8c0780a0:
           .DATA.L     _kmDiscardVertexBuffer
 LP_8c0780a4:
-          .DATA.L     _init_8c1135d0
+          .DATA.L     __nj_usr_vertex_buffer_ptr_
 LP_8c0780a8:
           .DATA.L     H'8FFFFFFF
 LP_8c0780ac:
@@ -2774,7 +2774,7 @@ _njUserClipping:
 LP_8c078574:
           .DATA.L     _kmSetCheapShadowMode
 LP_8c078578:
-          .DATA.L     _init_8c1131f0
+          .DATA.L     __nj_vertex_2v_type_
 LP_8c07857c:
           .DATA.L     _njGetkmPointer
 LP_8c078580:
@@ -2994,17 +2994,17 @@ LP_8c078718:
 LP_8c07871c:
           .DATA.L     _init_8c1131fc
 LP_8c078720:
-          .DATA.L     _init_8c113570
+          .DATA.L     __nj_vertex_buffer_op_
 LP_8c078724:
           .DATA.L     __nj_vertex_buffer_
 LP_8c078728:
-          .DATA.L     _init_8c113574
+          .DATA.L     __nj_vertex_buffer_om_
 LP_8c07872c:
-          .DATA.L     _init_8c113578
+          .DATA.L     __nj_vertex_buffer_tp_
 LP_8c078730:
-          .DATA.L     _init_8c11357c
+          .DATA.L     __nj_vertex_buffer_tm_
 LP_8c078734:
-          .DATA.L     _init_8c113580
+          .DATA.L     __nj_vertex_buffer_pt_
 LP_8c078738:
           .DATA.L     __nj_current_ctx_
 LP_8c07873c:
@@ -3187,17 +3187,17 @@ LP_8c07888c:
 LP_8c078890:
           .DATA.L     _kmSetVertexRenderState
 LP_8c078894:
-          .DATA.L     _init_8c113570
+          .DATA.L     __nj_vertex_buffer_op_
 LP_8c078898:
           .DATA.L     __nj_vertex_buffer_
 LP_8c07889c:
-          .DATA.L     _init_8c113574
+          .DATA.L     __nj_vertex_buffer_om_
 LP_8c0788a0:
-          .DATA.L     _init_8c113578
+          .DATA.L     __nj_vertex_buffer_tp_
 LP_8c0788a4:
-          .DATA.L     _init_8c11357c
+          .DATA.L     __nj_vertex_buffer_tm_
 LP_8c0788a8:
-          .DATA.L     _init_8c113580
+          .DATA.L     __nj_vertex_buffer_pt_
 LP_8c0788ac:
           .DATA.L     __quick_evn_mvn
 LP_8c0788b0:

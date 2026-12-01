@@ -14,7 +14,7 @@
           .IMPORT     _const_8c112180
           .IMPORT     _init_8c11968c
           .IMPORT     _init_8c119690
-          .IMPORT     _init_8c1196a0
+          .IMPORT     _gkmCopyTransToPunchthrough
           .IMPORT     _kmiDMAtoTARequest
           .IMPORT     _kmiInitializeDMA
           .IMPORT     _kmiWaitForFinishDMA
@@ -1618,7 +1618,7 @@ LP_8c0f6bbc:
 LP_8c0f6bc0:
           .DATA.L     _var_8c343654
 LP_8c0f6bc4:
-          .DATA.L     _init_8c1196a0
+          .DATA.L     _gkmCopyTransToPunchthrough
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009

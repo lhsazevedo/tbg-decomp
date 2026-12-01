@@ -12,8 +12,8 @@
           .IMPORT     _const_8c11211c
           .IMPORT     _const_8c112130
           .IMPORT     _const_8c11213c
-          .IMPORT     _init_8c119634
-          .IMPORT     _init_8c119638
+          .IMPORT     _KM_TEXTURE_ONE_BANK
+          .IMPORT     _KM_TEXTURE_BANK_SIZE
           .IMPORT     _init_8c11963c
           .IMPORT     _init_8c119640
           .IMPORT     _init_8c119644
@@ -376,7 +376,7 @@ LP_8c0f0494:
 LP_8c0f0498:
           .DATA.L     H'00800000
 LP_8c0f049c:
-          .DATA.L     _init_8c119634
+          .DATA.L     _KM_TEXTURE_ONE_BANK
 LP_8c0f04a0:
           .DATA.L     _const_8c11211c
 LP_8c0f04a4:
@@ -388,7 +388,7 @@ LP_8c0f04ac:
 LP_8c0f04b0:
           .DATA.L     _var_8c343498
 LP_8c0f04b4:
-          .DATA.L     _init_8c119638
+          .DATA.L     _KM_TEXTURE_BANK_SIZE
 LP_8c0f04b8:
           .DATA.L     _var_8c34379c
 LP_8c0f04bc:
@@ -495,7 +495,7 @@ LP_8c0f0590:
 LP_8c0f0594:
           .DATA.L     _var_8c343498
 LP_8c0f0598:
-          .DATA.L     _init_8c119638
+          .DATA.L     _KM_TEXTURE_BANK_SIZE
 LP_8c0f059c:
           .DATA.L     _var_8c34379c
 LP_8c0f05a0:
@@ -3580,7 +3580,7 @@ LP_8c0f1d00:
           .DATA.W     H'0180
           .DATA.W     H'0000
 LP_8c0f1d04:
-          .DATA.L     _init_8c119638
+          .DATA.L     _KM_TEXTURE_BANK_SIZE
 LP_8c0f1d08:
           .DATA.L     _init_8c11964c
 LP_8c0f1d0c:
@@ -5247,7 +5247,7 @@ LP_8c0f2980:
           .DATA.W     H'1800
           .DATA.W     H'0000
 LP_8c0f2984:
-          .DATA.L     _init_8c119638
+          .DATA.L     _KM_TEXTURE_BANK_SIZE
 LP_8c0f2988:
           .DATA.L     _init_8c11964c
 LP_8c0f298c:

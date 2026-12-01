@@ -39,7 +39,7 @@
           .IMPORT     _const_8c10d2e4
           .IMPORT     _const_8c10d2ec
           .IMPORT     _init_8c119058
-          .IMPORT     _init_8c1192c8
+          .IMPORT     _kmiHardwareResource
           .IMPORT     _kmiBackGroundPlaneFuncs
           .IMPORT     _kmiDeviceExtension
           .IMPORT     _kmiInitializeBackGroundPlane
@@ -357,7 +357,7 @@ LP_8c0b7380:
 LP_8c0b7382:
           .DATA.W     H'6000
 LP_8c0b7384:
-          .DATA.L     _init_8c1192c8
+          .DATA.L     _kmiHardwareResource
 LP_8c0b7388:
           .DATA.L     _kmiDeviceExtension
 LP_8c0b738c:
@@ -707,7 +707,7 @@ LP_8c0b762c:
 LP_8c0b7630:
           .DATA.L     _kmiInitRenderer
 LP_8c0b7634:
-          .DATA.L     _init_8c1192c8
+          .DATA.L     _kmiHardwareResource
 LP_8c0b7638:
           .DATA.L     _kmiUnloadDevice
 LP_8c0b763c:
@@ -1082,7 +1082,7 @@ LP_8c0b7920:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
 LP_8c0b7924:
-          .DATA.L     _init_8c1192c8
+          .DATA.L     _kmiHardwareResource
 LP_8c0b7928:
           .DATA.L     _kmiEnableVSyncInterrupt
 LP_8c0b792c:
@@ -1463,7 +1463,7 @@ _FUN_8c0b7c04:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0b7c20:
-          .DATA.L     _init_8c1192c8
+          .DATA.L     _kmiHardwareResource
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009

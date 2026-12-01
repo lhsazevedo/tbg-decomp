@@ -9,7 +9,7 @@
           .IMPORT     __mp_MinorVersion
           .IMPORT     __mp_RootDeviceNo
           .IMPORT     __mp_SemaphoreAddress
-          .IMPORT     _const_8c10d0f0
+          .IMPORT     _kdgGunModeTimeout
           .IMPORT     _const_8c10dc58
           .IMPORT     _init_8c1195c0
           .IMPORT     _mpdrv_check_port
@@ -1367,7 +1367,7 @@ LP_8c0c4b8c:
 LP_8c0c4b90:
           .DATA.L     _const_8c10dc58
 LP_8c0c4b94:
-          .DATA.L     _const_8c10d0f0
+          .DATA.L     _kdgGunModeTimeout
 LP_8c0c4b98:
           .DATA.L     __divls
 LP_8c0c4b9c:

@@ -1,6 +1,7 @@
 ; 119634: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .EXPORT     _init_8c119634
-          .EXPORT     _init_8c119638
+; @library
+          .EXPORT     _KM_TEXTURE_ONE_BANK
+          .EXPORT     _KM_TEXTURE_BANK_SIZE
           .EXPORT     _init_8c11963c
           .EXPORT     _init_8c119640
           .EXPORT     _init_8c119644
@@ -14,11 +15,11 @@
           .EXPORT     _init_8c119688
           .EXPORT     _init_8c11968c
           .EXPORT     _init_8c119690
-          .EXPORT     _init_8c1196a0
+          .EXPORT     _gkmCopyTransToPunchthrough
           .SECTION    DSG, DATA, ALIGN=4
-_init_8c119634:
+_KM_TEXTURE_ONE_BANK:
           .DATA.L     H'00000000
-_init_8c119638:
+_KM_TEXTURE_BANK_SIZE:
           .DATA.L     H'00800000
 _init_8c11963c:
           .DATA.L     H'00000000
@@ -58,6 +59,6 @@ _init_8c119690:
           .DATA.L     H'00000008
           .DATA.L     H'00000010
           .DATA.L     H'00000020
-_init_8c1196a0:
+_gkmCopyTransToPunchthrough:
           .DATA.L     H'00000000
           .END

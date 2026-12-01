@@ -1,4 +1,5 @@
 ; 10c080: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _FUN_8c075720
           .IMPORT     _FUN_8c075c48
           .IMPORT     _FUN_8c075d4c
@@ -20,9 +21,9 @@
           .IMPORT     _gdFsEntryErrFuncAllG
           .IMPORT     _FUN_8c076240
           .IMPORT     _gdFsReadWG
-          .EXPORT     _const_8c10c084
-          .EXPORT     _const_8c10c100
-          .EXPORT     _const_8c10c104
+          .EXPORT     _gdg_fs_lif_tbl
+          .EXPORT     _gdg_fs_pvd
+          .EXPORT     _gdg_fs_def_tmode
           .EXPORT     _const_8c10c108
           .EXPORT     _const_8c10c110
           .EXPORT     _const_8c10c17c
@@ -35,10 +36,11 @@
           .EXPORT     _const_8c10c650
           .EXPORT     _const_8c10c684
           .EXPORT     _const_8c10c690
+          .EXPORT     _gdgFsBuild
           .SECTION    CSG, DATA, ALIGN=4
-LCSG_8c10c080:
+_gdgFsBuild:
           .DATA.L     _const_8c10c110
-_const_8c10c084:
+_gdg_fs_lif_tbl:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -70,9 +72,9 @@ _const_8c10c084:
           .DATA.L     H'00000000
           .DATA.L     _gdFsEntryErrFuncAllG
           .DATA.L     _FUN_8c076240
-_const_8c10c100:
+_gdg_fs_pvd:
           .DATA.L     H'0000B06E
-_const_8c10c104:
+_gdg_fs_def_tmode:
           .DATA.L     H'00000001
 _const_8c10c108:
           .DATA.L     H'30304443
