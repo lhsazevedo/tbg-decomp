@@ -972,6 +972,52 @@ Each one says what was done and how to undo it.
     (R10.1/R11b, 0x19C, 1), `sdSndMemGetBankStat` (1.55J, 0x15C, 8).
     Undo: reverse the rename table (this commit's diff), drop the eight
     new tags and `02113c`'s export.
+92. **Library-side SDK-name sweep, batch 2: 128 labels in seven `naomi/asm`
+    units take the SDK's names where the code is a member's byte for byte**
+    (Taken 91's method: relocations masked, at the member's position and in
+    its order; every member placed here matches as a whole object). The
+    seven get `@library`.
+    - `0a6344`: NAOMI (and 1.42J) `shinobi.lib`'s whole `pdvib_`:
+      `pdVibSetStopTime`, `pdVibGetInfo`, `pdVibSetUnitInfo`,
+      `pdVibGetUnitInfoCallback`, `pdVibEnumUnitCallback`,
+      `pdVibEnumerateUnit`, `pdVibGetDirection`. The rest of the unit (from
+      8C0A678C) matches nothing.
+    - `0a75f4` from 8C0A76B0: 1.55J (and R10.1, R11b) `shinobi.lib`'s whole
+      `kdapi_` (0x1458 bytes, to the unit's end): 46 `FUN_`s,
+      `kdVbInHandler` to `kdSetSetConditionEx`. Its first 0xBC bytes match
+      nothing.
+    - `0b387c`: 1.55J `Ninja.lib`'s whole `njCnkShapeS_`
+      (`njCnkInitSimpleShapeData`, `njCnkSimpleShapeSplinePoint`,
+      `njCnkSimpleShapeLinearPoint`).
+    - `0b7238`: NAOMI `libkamui.lib`'s whole `internal_` (from 8C0B7240;
+      `kmiInitializeDriver` to `kmSetPALEXTCallback`, 7), `kmcalbac_`
+      (`kmiInitCallback` to `kmfSetFatalErrorCallback`, 11), `kmdevice_`
+      (`kmInitDevice` to `kmAdjustDisplayCenter`, 6), `kmglobal_` (also
+      R9/R10.1 `ninja.lib`'s; `kmSetAlphaThreshold` to
+      `kmGetGunTriggerPos`, 13) and `kmsrvice_` (8C0B8B40, no new label).
+    - `0b8ea0`: NAOMI `libkamui.lib`'s whole `kmsurfac_` (8:
+      `kmiSetOpaqueDummy` to `kmRenderTextureDirect`) and `kmtex_` (7:
+      `kmCreateCombinedTextureSurface` to `kmLoadVQCodebook`).
+    - `0bd2e0`: NAOMI (and R9/R10.1) `kmvtxbuf_`, 19 (`kmiGetDstVertexBuffer`
+      to `kmiDiscardRenderPipeline`).
+    - `0bee00`: R9/R10.1 `ninja.lib`'s whole `kmutil_`
+      (`kmuCreateTwiddledTexture`).
+
+    The `FUN_` labels left inside these objects (`FUN_8c0b7710`,
+    `FUN_8c0b7bf8`-`FUN_8c0b7c50`, `FUN_8c0b7cc0`, `FUN_8c0b9688`,
+    `FUN_8c0bb0a8`-`FUN_8c0bbb00`, `FUN_8c0bf8b8`-`FUN_8c0c02da`, kdapi's
+    `FUN_8c0a780c`, `FUN_8c0a784e`, `FUN_8c0a7bf6`) are statics, which the
+    objects leave unnamed. Nothing new: `0b5080` (1.42J/1.55J
+    `njCnkEasyPolygon_`, already named), `0c3510` (NAOMI `syMmu_`, already
+    named), `0c2f6c` (no member), `0ab094`, `0c1fbc` (no member, nearest
+    hundreds of bytes off), `0c0bc4` (two `rts; nop` stubs), `0c264c`
+    (identical stubs, under Open), `0a6e14` (under Open). Rejected as a
+    coincidence: `FUN_8c0b7c04` has `tactrl_`'s `kmiVertexTransferTADirect`
+    bytes (0x3C) but lies inside `kmcalbac_`'s `kmfSetFatalErrorCallback`
+    chunk, as one of its statics. No near-misses: every member placed is
+    exact; the unmatched spans' nearest candidates are hundreds of bytes
+    off. Undo: reverse the rename table (this commit's diff) and drop the
+    seven tags.
 
 ## Decided (2026-11-28)
 
@@ -1381,6 +1427,23 @@ Each one says what was done and how to undo it.
     `TitleShowStopMap_8c02ad5c` (57, the one `results` calls with 1); replaced.
   So it goes to `naomi/src/` (scaffolded as `028ce4_title.c`). Its 26-byte raw block
   (8C0297DA, an unreferenced function) is decoded.
+- **Library-side SDK-name sweep, batch 2: names left for you** (Taken 92).
+  - `FUN_8c0c264c` (`0c264c`, the whole unit, 0x58 bytes): 1.55J `sg_sd`'s
+    `sdSndMemWritePtr`, `sdSndMemWriteSint32` and `sdSndMemWriteUint32`
+    (and 2.00J's) are the same bytes; which one only its callers can tell.
+  - `FUN_8c0b7238` labels 8 bytes of zero padding plus NAOMI `internal_`'s
+    first export, `kmiInitTimer` (8C0B7240, `rts; mov #0,r0`). Naming it
+    means moving the label to 8C0B7240.
+  - `FUN_8c0a7084` (`0a6e14`'s last function, 8 bytes and its pool): every
+    `gdctl_` revision's `gdFsGetGdDcf`, the member's last export, and the
+    unit ends where the member would. The match runs back only 0x35 bytes;
+    nothing earlier in the unit matches any revision, so it may be another
+    `gdctl_` or a coincidence.
+  - The layout's R10.1 `kmChangeDisplayDitherMode_km2device_lib_` at
+    8C0B8E60 (after `0b7238`) has the same bytes as NAOMI `kmsrvice_`'s
+    last export, `kmfSetNoWaitVSyncAtDisplayModeChange`, which would sit
+    right there after the rest of `kmsrvice_` (8C0B8B40-8C0B8E60, exact).
+    Likely `0b7238`'s, not an R10.1 member.
 
 ## Log
 
@@ -1434,3 +1497,4 @@ Each one says what was done and how to undo it.
 - Flags named for `game` renamed for `cabinet` (Taken 89).
 - naomi/asm: `078cb8` and `073374` marked `@library`; 12 functions named from R10.1's `njLoadTexturePvmFile_` and `pdmain_` (Taken 90).
 - naomi/asm: library-side SDK-name sweep, batch 1: 130 labels in nine units named from byte-identical SDK members (`njSystem_`, `syMalloc_`, `syCache_`, `sj_mem`/`sj_rbf`/`sj_uni`, `mw_rna`, `adx_stms`, `gdfs_`, ...), eight more units `@library` (Taken 91).
+- naomi/asm: library-side SDK-name sweep, batch 2: 128 labels in seven units named from byte-identical SDK members (`pdvib_`, `kdapi_`, `njCnkShapeS_`, NAOMI kamui's `internal_`/`kmcalbac_`/`kmdevice_`/`kmglobal_`/`kmsurfac_`/`kmtex_`/`kmvtxbuf_`, `kmutil_`), seven units `@library`; four names left under Open (Taken 92).

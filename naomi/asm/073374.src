@@ -1,10 +1,10 @@
 ; 073374: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _FUN_8c0a7958
-          .IMPORT     _FUN_8c0a79b2
-          .IMPORT     _FUN_8c0a7e7a
-          .IMPORT     _FUN_8c0a81f6
-          .IMPORT     _FUN_8c0a84de
+          .IMPORT     _kdInitSystem
+          .IMPORT     _kdInitSystemEx
+          .IMPORT     _kdExitSystem
+          .IMPORT     _kdDevGetControllerInfo
+          .IMPORT     _kdGetDriverMode
           .IMPORT     __modls
           .IMPORT     __quick_evn_mvn
           .IMPORT     _const_8c10bf1c
@@ -153,7 +153,7 @@ LP_8c073428:
 LP_8c07342c:
           .DATA.L     _memset
 LP_8c073430:
-          .DATA.L     _FUN_8c0a7958
+          .DATA.L     _kdInitSystem
 LP_8c073434:
           .DATA.L     _var_8c329bc4
 LP_8c073438:
@@ -333,7 +333,7 @@ LP_8c07357c:
 LP_8c073580:
           .DATA.L     _memset
 LP_8c073584:
-          .DATA.L     _FUN_8c0a79b2
+          .DATA.L     _kdInitSystemEx
 LP_8c073588:
           .DATA.L     _var_8c329c2a
 LP_8c07358c:
@@ -627,9 +627,9 @@ LP_8c073780:
 LP_8c073784:
           .DATA.L     H'00010000
 LP_8c073788:
-          .DATA.L     _FUN_8c0a81f6
+          .DATA.L     _kdDevGetControllerInfo
 LP_8c07378c:
-          .DATA.L     _FUN_8c0a84de
+          .DATA.L     _kdGetDriverMode
 LP_8c073790:
           .DATA.L     H'FF0000FC
 LP_8c073794:
@@ -867,7 +867,7 @@ LP_8c0739b2:
 LP_8c0739b4:
           .DATA.L     _var_8c3296dc
 LP_8c0739b8:
-          .DATA.L     _FUN_8c0a7e7a
+          .DATA.L     _kdExitSystem
 LP_8c0739bc:
           .DATA.L     _var_8c3296e4
 LP_8c0739c0:

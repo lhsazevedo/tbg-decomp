@@ -1,6 +1,7 @@
 ; 0bee00: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _const_8c10d5d4
-          .EXPORT     _FUN_8c0bee00
+          .EXPORT     _kmuCreateTwiddledTexture
           .EXPORT     _FUN_8c0bf8b8
           .EXPORT     _FUN_8c0bf946
           .EXPORT     _FUN_8c0bfa2e
@@ -9,7 +10,7 @@
           .EXPORT     _FUN_8c0c02da
           .EXPORT     _kmuConvertFBtoBMP
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c0bee00:
+_kmuCreateTwiddledTexture:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15

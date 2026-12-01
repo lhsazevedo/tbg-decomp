@@ -1,11 +1,12 @@
 ; 0b8ea0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c0b7680
-          .IMPORT     _FUN_8c0bd680
-          .IMPORT     _FUN_8c0bd7bc
-          .IMPORT     _FUN_8c0be900
-          .IMPORT     _FUN_8c0bea80
-          .IMPORT     _FUN_8c0beb00
-          .IMPORT     _FUN_8c0beb08
+; @library
+          .IMPORT     _kmiFatalErrorEntry
+          .IMPORT     _kmiFlipVertexBuffer
+          .IMPORT     _kmQueryFinishFlushVertexBuffer
+          .IMPORT     _kmiAllocSysConfig
+          .IMPORT     _kmiAddSysConfigFlag
+          .IMPORT     _kmiSetSysConfigFlag
+          .IMPORT     _kmiGetSysConfigFlag
           .IMPORT     _FUN_8c0f0904
           .IMPORT     _FUN_8c0f0ba0
           .IMPORT     _FUN_8c0f0c80
@@ -119,22 +120,22 @@
           .IMPORT     _var_8c343a90
           .IMPORT     _var_8c37bdac
           .IMPORT     _var_8c37bdd8
-          .EXPORT     _FUN_8c0b8ea0
-          .EXPORT     _FUN_8c0b8ef6
-          .EXPORT     _FUN_8c0b90e0
-          .EXPORT     _FUN_8c0b91e0
-          .EXPORT     _FUN_8c0b9520
+          .EXPORT     _kmiSetOpaqueDummy
+          .EXPORT     _kmActivateFrameBuffer
+          .EXPORT     _kmiReqRestOfDMA
+          .EXPORT     _kmFlipFrameBuffer
+          .EXPORT     _kmiStartRenderTextureEntry
           .EXPORT     _FUN_8c0b9688
-          .EXPORT     _FUN_8c0b96fa
-          .EXPORT     _FUN_8c0b9720
-          .EXPORT     _FUN_8c0ba398
-          .EXPORT     _FUN_8c0ba900
-          .EXPORT     _FUN_8c0ba9b2
-          .EXPORT     _FUN_8c0bab3c
-          .EXPORT     _FUN_8c0babd6
-          .EXPORT     _FUN_8c0bac46
-          .EXPORT     _FUN_8c0bad12
-          .EXPORT     _FUN_8c0bae7e
+          .EXPORT     _kmiInitRenderer
+          .EXPORT     _kmRender
+          .EXPORT     _kmRenderTextureDirect
+          .EXPORT     _kmCreateCombinedTextureSurface
+          .EXPORT     _kmCreateContiguousTextureSurface
+          .EXPORT     _kmLoadTextureBlock
+          .EXPORT     _kmLoadTexturePart
+          .EXPORT     _kmLoadRectangleTexturePart
+          .EXPORT     _kmLoadYUVTexture
+          .EXPORT     _kmLoadVQCodebook
           .EXPORT     _FUN_8c0bb0a8
           .EXPORT     _FUN_8c0bb380
           .EXPORT     _FUN_8c0bb426
@@ -159,7 +160,7 @@
           .EXPORT     _kmRenderTexture
           .EXPORT     _kmSetStrideWidth
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c0b8ea0:
+_kmiSetOpaqueDummy:
           MOV.L       LP_8c0b8f64,R3
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -204,7 +205,7 @@ LAB_8c0b8ecc:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0b8ef6:
+_kmActivateFrameBuffer:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -278,7 +279,7 @@ LP_8c0b8f80:
 LP_8c0b8f84:
           .DATA.L     _var_8c3434b8
 LP_8c0b8f88:
-          .DATA.L     _FUN_8c0beb08
+          .DATA.L     _kmiGetSysConfigFlag
 LP_8c0b8f8c:
           .DATA.L     H'80000000
           .DATA.L     H'00090009
@@ -430,17 +431,17 @@ LP_8c0b90c0:
 LP_8c0b90c2:
           .DATA.W     H'0B00
 LP_8c0b90c4:
-          .DATA.L     _FUN_8c0bea80
+          .DATA.L     _kmiAddSysConfigFlag
 LP_8c0b90c8:
           .DATA.L     H'80000000
 LP_8c0b90cc:
-          .DATA.L     _FUN_8c0beb00
+          .DATA.L     _kmiSetSysConfigFlag
 LP_8c0b90d0:
-          .DATA.L     _FUN_8c0be900
+          .DATA.L     _kmiAllocSysConfig
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0b90e0:
+_kmiReqRestOfDMA:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -566,7 +567,7 @@ LP_8c0b91c4:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0b91e0:
+_kmFlipFrameBuffer:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -639,7 +640,7 @@ LAB_8c0b921a:
           MOV.L       LP_8c0b92c0,R3
           PREF        @R3
           MOV.L       LP_8c0b92c8,R2
-          BSR         _FUN_8c0b90e0
+          BSR         _kmiReqRestOfDMA
           MOV.L       @R2,R4
           BRA         LAB_8c0b932a
           NOP
@@ -726,7 +727,7 @@ LAB_8c0b930e:
           BT/S        LAB_8c0b930e
           ADD         #4,R15
           MOV.L       LP_8c0b93ac,R2
-          BSR         _FUN_8c0b90e0
+          BSR         _kmiReqRestOfDMA
           MOV.L       @R2,R4
 LAB_8c0b932a:
           MOV.L       LP_8c0b93b8,R1
@@ -946,7 +947,7 @@ LP_8c0b94ca:
 LP_8c0b94cc:
           .DATA.L     _var_8c3437fc
 LP_8c0b94d0:
-          .DATA.L     _FUN_8c0b7680
+          .DATA.L     _kmiFatalErrorEntry
 LP_8c0b94d4:
           .DATA.L     _var_8c3437e4
 LP_8c0b94d8:
@@ -983,7 +984,7 @@ LP_8c0b9514:
           .DATA.L     _var_8c343690
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0b9520:
+_kmiStartRenderTextureEntry:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1133,7 +1134,7 @@ LP_8c0b9638:
 LP_8c0b963c:
           .DATA.L     _init_8c1192d0
 LP_8c0b9640:
-          .DATA.L     _FUN_8c0bd680
+          .DATA.L     _kmiFlipVertexBuffer
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -1224,7 +1225,7 @@ LAB_8c0b96e6:
           MOV         #0,R0
           RTS
           NOP
-_FUN_8c0b96fa:
+_kmiInitRenderer:
           RTS
           NOP
           .DATA.W     H'0009
@@ -1238,7 +1239,7 @@ LP_8c0b9704:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0b9720:
+_kmRender:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1283,7 +1284,7 @@ _FUN_8c0b9720:
           MOV.L       @R2,R3
           TST         R3,R3
           BT          LAB_8c0b977c
-          BSR         _FUN_8c0b8ea0
+          BSR         _kmiSetOpaqueDummy
           NOP
 LAB_8c0b977c:
           MOV.L       LP_8c0b9954,R1
@@ -1810,7 +1811,7 @@ LP_8c0b9b70:
 LP_8c0b9b74:
           .DATA.L     _var_8c34394c
 LP_8c0b9b78:
-          .DATA.L     _FUN_8c0b7680
+          .DATA.L     _kmiFatalErrorEntry
 LP_8c0b9b7c:
           .DATA.L     H'FF000038
 LP_8c0b9b80:
@@ -2004,7 +2005,7 @@ LAB_8c0b9cb6:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0b9d00:
-          .DATA.L     _FUN_8c0bd7bc
+          .DATA.L     _kmQueryFinishFlushVertexBuffer
 LP_8c0b9d04:
           .DATA.L     _const_8c10d304
 LP_8c0b9d08:
@@ -2014,13 +2015,13 @@ LP_8c0b9d0c:
 LP_8c0b9d10:
           .DATA.L     _var_8c34394c
 LP_8c0b9d14:
-          .DATA.L     _FUN_8c0b7680
+          .DATA.L     _kmiFatalErrorEntry
 LP_8c0b9d18:
           .DATA.L     _init_8c1192d4
 LP_8c0b9d1c:
           .DATA.L     _init_8c1192d0
 LP_8c0b9d20:
-          .DATA.L     _FUN_8c0bd680
+          .DATA.L     _kmiFlipVertexBuffer
           .DATA.L     H'8C3437FC
           .DATA.L     H'8C343804
           .DATA.L     H'00090009
@@ -2228,7 +2229,7 @@ LP_8c0b9ec4:
 LP_8c0b9ec8:
           .DATA.L     _init_8c1192d0
 LP_8c0b9ecc:
-          .DATA.L     _FUN_8c0bd680
+          .DATA.L     _kmiFlipVertexBuffer
 LP_8c0b9ed0:
           .DATA.L     _var_8c34379c
 LP_8c0b9ed4:
@@ -2409,7 +2410,7 @@ LP_8c0ba01c:
 LP_8c0ba020:
           .DATA.L     _var_8c34394c
 LP_8c0ba024:
-          .DATA.L     _FUN_8c0b7680
+          .DATA.L     _kmiFatalErrorEntry
 LP_8c0ba028:
           .DATA.L     _var_8c343638
 LP_8c0ba02c:
@@ -2660,7 +2661,7 @@ LP_8c0ba20c:
 LP_8c0ba210:
           .DATA.L     _var_8c3437cc
 LP_8c0ba214:
-          .DATA.L     _FUN_8c0b90e0
+          .DATA.L     _kmiReqRestOfDMA
 LP_8c0ba218:
           .DATA.L     H'FF000038
 LP_8c0ba21c:
@@ -2712,7 +2713,7 @@ LAB_8c0ba264:
           MOV.L       @(16,R15),R3
           MOV.L       R3,@R1
           MOV.L       LP_8c0ba2f4,R4
-          BSR         _FUN_8c0b9520
+          BSR         _kmiStartRenderTextureEntry
           NOP
           MOV.L       LP_8c0ba2f8,R3
           MOV.L       @(20,R15),R2
@@ -2851,7 +2852,7 @@ LAB_8c0ba384:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0ba398:
+_kmRenderTextureDirect:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2907,7 +2908,7 @@ LP_8c0ba3f0:
 LP_8c0ba3f4:
           .DATA.L     _init_8c1192d0
 LP_8c0ba3f8:
-          .DATA.L     _FUN_8c0bd680
+          .DATA.L     _kmiFlipVertexBuffer
           .DATA.L     H'00090009
 LAB_8c0ba400:
           MOV.L       @(12,R11),R3
@@ -3038,7 +3039,7 @@ LAB_8c0ba4c8:
           MOV.L       @R15,R3
           MOV.L       R3,@R0
           MOV.L       LP_8c0ba520,R4
-          BSR         _FUN_8c0b9520
+          BSR         _kmiStartRenderTextureEntry
           NOP
           MOV.L       LP_8c0ba52c,R2
           MOV.L       R12,@R2
@@ -3441,7 +3442,7 @@ LP_8c0ba8f4:
           .DATA.L     _kmiDefaultInterruptHandler
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0ba900:
+_kmCreateCombinedTextureSurface:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3537,7 +3538,7 @@ LAB_8c0ba9a4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0ba9b2:
+_kmCreateContiguousTextureSurface:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3749,7 +3750,7 @@ LAB_8c0bab34:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0bab3c:
+_kmLoadTextureBlock:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -3825,7 +3826,7 @@ LAB_8c0babce:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0babd6:
+_kmLoadTexturePart:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -3889,7 +3890,7 @@ LAB_8c0bac3c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0bac46:
+_kmLoadRectangleTexturePart:
           MOV.L       R14,@-R15
           MOV         #4,R3
           MOV.L       R13,@-R15
@@ -3990,7 +3991,7 @@ LAB_8c0bad00:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0bad12:
+_kmLoadYUVTexture:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -4182,7 +4183,7 @@ LAB_8c0bae6e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0bae7e:
+_kmLoadVQCodebook:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15

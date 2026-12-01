@@ -1,11 +1,12 @@
 ; 0a6344: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _FUN_8c04be5c
           .IMPORT     _FUN_8c04be6a
           .IMPORT     _FUN_8c0a7624
           .IMPORT     _FUN_8c0a7668
-          .IMPORT     _FUN_8c0a8124
-          .IMPORT     _FUN_8c0a83fe
-          .IMPORT     _FUN_8c0a881c
+          .IMPORT     _kdSetSetCondition
+          .IMPORT     _kdDevGetVibrationInfo
+          .IMPORT     _kdSetGetMediaInfoEx
           .IMPORT     _FUN_8c0c4312
           .IMPORT     _FUN_8c0c433a
           .IMPORT     _const_8c10ce00
@@ -14,13 +15,13 @@
           .IMPORT     _kdSetBlockWrite
           .IMPORT     _var_8c341b34
           .IMPORT     _var_8c341dd4
-          .EXPORT     _FUN_8c0a636a
-          .EXPORT     _FUN_8c0a6508
-          .EXPORT     _FUN_8c0a6544
-          .EXPORT     _FUN_8c0a6610
-          .EXPORT     _FUN_8c0a664c
-          .EXPORT     _FUN_8c0a66ba
-          .EXPORT     _FUN_8c0a6718
+          .EXPORT     _pdVibSetStopTime
+          .EXPORT     _pdVibGetInfo
+          .EXPORT     _pdVibSetUnitInfo
+          .EXPORT     _pdVibGetUnitInfoCallback
+          .EXPORT     _pdVibEnumUnitCallback
+          .EXPORT     _pdVibEnumerateUnit
+          .EXPORT     _pdVibGetDirection
           .EXPORT     _FUN_8c0a67c4
           .EXPORT     _FUN_8c0a67d0
           .EXPORT     _FUN_8c0a684c
@@ -54,7 +55,7 @@ LAB_8c0a6360:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0a636a:
+_pdVibSetStopTime:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -283,7 +284,7 @@ LAB_8c0a64f4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0a6508:
+_pdVibGetInfo:
           STS.L       PR,@-R15
           ADD         #-16,R15
           MOV.L       LP_8c0a6564,R3
@@ -315,7 +316,7 @@ LAB_8c0a652e:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0a6544:
+_pdVibSetUnitInfo:
           MOV.L       @R7,R2
           MOV.W       LP_8c0a655c,R3
           TST         R3,R2
@@ -334,11 +335,11 @@ LP_8c0a655c:
           .DATA.W     H'0100
           .DATA.W     H'0000
 LP_8c0a6560:
-          .DATA.L     _FUN_8c0a8124
+          .DATA.L     _kdSetSetCondition
 LP_8c0a6564:
           .DATA.L     _kdGetDeviceInfo
 LP_8c0a6568:
-          .DATA.L     _FUN_8c0a83fe
+          .DATA.L     _kdDevGetVibrationInfo
 LAB_8c0a656c:
           MOV.L       @(4,R15),R3
           MOV.L       @(8,R6),R5
@@ -437,7 +438,7 @@ LAB_8c0a6608:
 LAB_8c0a660c:
           RTS
           MOV         R4,R0
-_FUN_8c0a6610:
+_pdVibGetUnitInfoCallback:
           MOV.L       R14,@-R15
           MOV         #28,R14
           MUL.L       R14,R4
@@ -452,7 +453,7 @@ _FUN_8c0a6610:
           MOV.L       R2,@-R15
           MOV.L       @(4,R14),R1
           MOV.L       R1,@-R15
-          BSR         _FUN_8c0a6544
+          BSR         _pdVibSetUnitInfo
           NOP
           ADD         #8,R15
           LDS.L       @R15+,PR
@@ -471,7 +472,7 @@ LP_8c0a6646:
           .DATA.W     H'00FF
 LP_8c0a6648:
           .DATA.L     _var_8c341b34
-_FUN_8c0a664c:
+_pdVibEnumUnitCallback:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -493,7 +494,7 @@ _FUN_8c0a664c:
           MOV         R15,R2
           ADD         #8,R2
           MOV.L       R2,@-R15
-          BSR         _FUN_8c0a6544
+          BSR         _pdVibSetUnitInfo
           MOV         R13,R4
           ADD         #8,R15
           MOV.L       @(8,R14),R7
@@ -529,7 +530,7 @@ LAB_8c0a66ae:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0a66ba:
+_pdVibEnumerateUnit:
           MOV.L       R14,@-R15
           MOV         #28,R14
           MOV.L       R13,@-R15
@@ -553,7 +554,7 @@ _FUN_8c0a66ba:
           MOV         R14,R5
           MOV.L       R4,@(20,R14)
           ADD         #24,R5
-          BSR         _FUN_8c0a6508
+          BSR         _pdVibGetInfo
           MOV         R12,R4
           MOV         R0,R4
           CMP/PZ      R4
@@ -580,7 +581,7 @@ LAB_8c0a670c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0a6718:
+_pdVibGetDirection:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -614,9 +615,9 @@ LP_8c0a674e:
 LP_8c0a6750:
           .DATA.L     _var_8c341b34
 LP_8c0a6754:
-          .DATA.L     _FUN_8c0a664c
+          .DATA.L     _pdVibEnumUnitCallback
 LP_8c0a6758:
-          .DATA.L     _FUN_8c0a881c
+          .DATA.L     _kdSetGetMediaInfoEx
 LP_8c0a675c:
           .DATA.L     _const_8c10ce00
 LP_8c0a6760:

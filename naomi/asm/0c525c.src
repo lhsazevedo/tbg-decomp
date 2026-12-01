@@ -1,5 +1,5 @@
 ; 0c525c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c0babd6
+          .IMPORT     _kmLoadTexturePart
           .IMPORT     _init_8c1195c4
           .IMPORT     _init_8c1195e0
           .IMPORT     _njCreateTextureSurface
@@ -225,7 +225,7 @@ LP_8c0c53e8:
 LP_8c0c53ec:
           .DATA.L     _init_8c1195c4
 LP_8c0c53f0:
-          .DATA.L     _FUN_8c0babd6
+          .DATA.L     _kmLoadTexturePart
 LP_8c0c53f4:
           .DATA.L     H'A4000000
 LP_8c0c53f8:

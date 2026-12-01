@@ -1,4 +1,5 @@
 ; 0b387c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     __nj_cnk_draw_model_
           .IMPORT     __nj_cnk_shape_c_ini_
           .IMPORT     __nj_cnk_shape_init_flag_
@@ -14,11 +15,11 @@
           .IMPORT     _njCnkInterpolatesF3
           .IMPORT     _njCnkInterpolatesNormal
           .IMPORT     _njCnkInterpolatesSF3
-          .EXPORT     _FUN_8c0b387c
-          .EXPORT     _FUN_8c0b38fc
-          .EXPORT     _FUN_8c0b3f28
+          .EXPORT     _njCnkInitSimpleShapeData
+          .EXPORT     _njCnkSimpleShapeSplinePoint
+          .EXPORT     _njCnkSimpleShapeLinearPoint
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c0b387c:
+_njCnkInitSimpleShapeData:
           MOV.L       R13,@-R15
           MOV         R4,R0
           MOV.L       R12,@-R15
@@ -90,7 +91,7 @@ LAB_8c0b38f4:
           MOV.L       @R15+,R12
           RTS
           MOV.L       @R15+,R13
-_FUN_8c0b38fc:
+_njCnkSimpleShapeSplinePoint:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -152,7 +153,7 @@ LAB_8c0b3946:
           EXTU.W      R10,R10
           MOV.L       @(40,R15),R4
           MOV.L       @R4,R4
-          BSR         _FUN_8c0b387c
+          BSR         _njCnkInitSimpleShapeData
           EXTU.W      R4,R4
           MOV.L       LP_8c0b3acc,R2
           MOV         #1,R3
@@ -924,7 +925,7 @@ LP_8c0b3f20:
           .DATA.L     _njCnkInterpolatesNormal
 LP_8c0b3f24:
           .DATA.L     __nj_cnk_draw_model_
-_FUN_8c0b3f28:
+_njCnkSimpleShapeLinearPoint:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -986,7 +987,7 @@ LAB_8c0b3f72:
           EXTU.W      R10,R10
           MOV.L       @(32,R15),R4
           MOV.L       @R4,R4
-          BSR         _FUN_8c0b387c
+          BSR         _njCnkInitSimpleShapeData
           EXTU.W      R4,R4
           MOV.L       LP_8c0b4114,R2
           MOV         #1,R3

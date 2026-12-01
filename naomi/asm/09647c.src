@@ -1,6 +1,6 @@
 ; 09647c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c0b846e
-          .IMPORT     _FUN_8c0b84d0
+          .IMPORT     _kmSetFogTableColor
+          .IMPORT     _kmSetFogTable
           .EXPORT     _njSetFogColor
           .EXPORT     _njSetFogTable
           .SECTION    PSG, CODE, ALIGN=4
@@ -18,12 +18,12 @@ _njSetFogColor:
           NOP
           .DATA.W     H'0000
 LP_8c096494:
-          .DATA.L     _FUN_8c0b846e
+          .DATA.L     _kmSetFogTableColor
 _njSetFogTable:
           MOV.L       LP_8c0964a0,R3
           JMP         @R3
           NOP
           .DATA.W     H'0000
 LP_8c0964a0:
-          .DATA.L     _FUN_8c0b84d0
+          .DATA.L     _kmSetFogTable
           .END

@@ -1,6 +1,7 @@
 ; 0b7238: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c0b96fa
-          .IMPORT     _FUN_8c0beb0e
+; @library
+          .IMPORT     _kmiInitRenderer
+          .IMPORT     _kmiDiscardRenderPipeline
           .IMPORT     _FUN_8c0f03e0
           .IMPORT     _FUN_8c0f2aa0
           .IMPORT     _FUN_8c0f2ac2
@@ -132,25 +133,25 @@
           .IMPORT     _var_8c343978
           .IMPORT     _var_8c37bdac
           .EXPORT     _FUN_8c0b7238
-          .EXPORT     _FUN_8c0b7244
-          .EXPORT     _FUN_8c0b7508
-          .EXPORT     _FUN_8c0b7524
-          .EXPORT     _FUN_8c0b758e
-          .EXPORT     _FUN_8c0b7594
-          .EXPORT     _FUN_8c0b7680
-          .EXPORT     _FUN_8c0b768a
-          .EXPORT     _FUN_8c0b76c0
+          .EXPORT     _kmiInitializeDriver
+          .EXPORT     _kmiReleaseHardware
+          .EXPORT     _kmiInitializeHardware
+          .EXPORT     _kmiVerifyWriteRegister
+          .EXPORT     _kmiWaitAccurate
+          .EXPORT     _kmiFatalErrorEntry
+          .EXPORT     _kmSetPALEXTCallback
+          .EXPORT     _kmiInitCallback
           .EXPORT     _FUN_8c0b7710
-          .EXPORT     _FUN_8c0b7822
-          .EXPORT     _FUN_8c0b789e
-          .EXPORT     _FUN_8c0b7940
-          .EXPORT     _FUN_8c0b7a16
-          .EXPORT     _FUN_8c0b7b52
-          .EXPORT     _FUN_8c0b7b6e
-          .EXPORT     _FUN_8c0b7b8a
-          .EXPORT     _FUN_8c0b7ba6
-          .EXPORT     _FUN_8c0b7bc2
-          .EXPORT     _FUN_8c0b7bde
+          .EXPORT     _kmiRegisterCallback
+          .EXPORT     _kmSetEORCallback
+          .EXPORT     _kmSetHSyncLine
+          .EXPORT     _kmGetCurrentScanline
+          .EXPORT     _kmSetTexOverflowCallback
+          .EXPORT     _kmSetStripOverRunCallback
+          .EXPORT     _kmSetEndOfVertexCallback
+          .EXPORT     _kmSetEndOfYUVCallback
+          .EXPORT     _kmSetWaitVsyncCallback
+          .EXPORT     _kmfSetFatalErrorCallback
           .EXPORT     _FUN_8c0b7bf8
           .EXPORT     _FUN_8c0b7bfc
           .EXPORT     _FUN_8c0b7c00
@@ -161,25 +162,25 @@
           .EXPORT     _FUN_8c0b7c4c
           .EXPORT     _FUN_8c0b7c50
           .EXPORT     _FUN_8c0b7cc0
-          .EXPORT     _FUN_8c0b7d2c
-          .EXPORT     _FUN_8c0b7dbc
-          .EXPORT     _FUN_8c0b7f96
-          .EXPORT     _FUN_8c0b8000
-          .EXPORT     _FUN_8c0b81e0
-          .EXPORT     _FUN_8c0b8260
-          .EXPORT     _FUN_8c0b8400
-          .EXPORT     _FUN_8c0b8456
-          .EXPORT     _FUN_8c0b846e
-          .EXPORT     _FUN_8c0b84c0
-          .EXPORT     _FUN_8c0b84d0
-          .EXPORT     _FUN_8c0b85a0
-          .EXPORT     _FUN_8c0b85d4
-          .EXPORT     _FUN_8c0b8656
-          .EXPORT     _FUN_8c0b8666
-          .EXPORT     _FUN_8c0b8720
-          .EXPORT     _FUN_8c0b882c
-          .EXPORT     _FUN_8c0b8a86
-          .EXPORT     _FUN_8c0b8a90
+          .EXPORT     _kmInitDevice
+          .EXPORT     _kmSetDisplayMode
+          .EXPORT     _kmBlankScreen
+          .EXPORT     _kmChangeDisplayFilterMode
+          .EXPORT     _kmStopDisplayFrameBuffer
+          .EXPORT     _kmAdjustDisplayCenter
+          .EXPORT     _kmSetAlphaThreshold
+          .EXPORT     _kmSetColorClampValue
+          .EXPORT     _kmSetFogTableColor
+          .EXPORT     _kmSetFogVertexColor
+          .EXPORT     _kmSetFogTable
+          .EXPORT     _kmSetPaletteData
+          .EXPORT     _kmSetPaletteBankData
+          .EXPORT     _kmSetBorderColor
+          .EXPORT     _kmSetBackGroundRenderState
+          .EXPORT     _kmSetBackGroundPlane
+          .EXPORT     _kmSetUserClipLevelAdjust
+          .EXPORT     _kmSetWaitVsyncCount
+          .EXPORT     _kmGetGunTriggerPos
           .EXPORT     _kmQueryFinishLastTextureDMA
           .EXPORT     _kmSetCullingRegister
           .EXPORT     _kmSetFogDensity
@@ -196,7 +197,7 @@ _FUN_8c0b7238:
           .DATA.W     H'0000
           RTS
           MOV         #0,R0
-_FUN_8c0b7244:
+_kmiInitializeDriver:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -372,7 +373,7 @@ LP_8c0b739c:
 LP_8c0b73a0:
           .DATA.L     _var_8c3434c0
 LP_8c0b73a4:
-          .DATA.L     _FUN_8c0b76c0
+          .DATA.L     _kmiInitCallback
 LP_8c0b73a8:
           .DATA.L     _var_8c34368c
 LP_8c0b73ac:
@@ -549,7 +550,7 @@ LAB_8c0b7450:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0b7508:
+_kmiReleaseHardware:
           STS.L       PR,@-R15
           MOV.L       LP_8c0b7634,R2
           MOV.L       @R2,R3
@@ -565,7 +566,7 @@ LAB_8c0b751e:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0b7524:
+_kmiInitializeHardware:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_8c0b763c,R1
@@ -619,11 +620,11 @@ _FUN_8c0b7524:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0b758e:
+_kmiVerifyWriteRegister:
           MOV.L       LP_8c0b766c,R3
           JMP         @R3
           NOP
-_FUN_8c0b7594:
+_kmiWaitAccurate:
           ADD         #-4,R15
           MOVA        LP_8c0b7670,R0
           FMOV        FR4,FR2
@@ -704,7 +705,7 @@ LP_8c0b7628:
 LP_8c0b762c:
           .DATA.L     _var_8c3436a0
 LP_8c0b7630:
-          .DATA.L     _FUN_8c0b96fa
+          .DATA.L     _kmiInitRenderer
 LP_8c0b7634:
           .DATA.L     _init_8c1192c8
 LP_8c0b7638:
@@ -740,13 +741,13 @@ LP_8c0b7670:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0b7680:
+_kmiFatalErrorEntry:
           MOV.L       LP_8c0b76a0,R3
           MOV.L       R4,@-R15
           MOV.L       @R3,R2
           JMP         @R2
           ADD         #4,R15
-_FUN_8c0b768a:
+_kmSetPALEXTCallback:
           RTS
           MOV         #0,R0
           .DATA.W     H'0009
@@ -763,7 +764,7 @@ LP_8c0b76a0:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-_FUN_8c0b76c0:
+_kmiInitCallback:
           MOV.L       LP_8c0b7760,R3
           MOV         #0,R4
           MOV.L       R4,@R3
@@ -947,7 +948,7 @@ LAB_8c0b781c:
 LAB_8c0b781e:
           RTS
           NOP
-_FUN_8c0b7822:
+_kmiRegisterCallback:
           STS.L       PR,@-R15
           ADD         #-8,R15
           STC         sr,R0
@@ -1015,7 +1016,7 @@ LAB_8c0b7884:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0b789e:
+_kmSetEORCallback:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c0b7924,R3
@@ -1024,7 +1025,7 @@ _FUN_8c0b789e:
           MOV.L       R5,@(4,R15)
           MOV         #0,R5
           MOV.L       @R15,R6
-          BSR         _FUN_8c0b7822
+          BSR         _kmiRegisterCallback
           MOV.L       @R3,R4
           ADD         #8,R15
           LDS.L       @R15+,PR
@@ -1042,7 +1043,7 @@ _kmSetVSyncCallback:
           MOV         #1,R5
           MOV.L       @R15,R6
           MOV.L       @(4,R15),R7
-          BSR         _FUN_8c0b7822
+          BSR         _kmiRegisterCallback
           MOV.L       @R3,R4
           ADD         #8,R15
           LDS.L       @R15+,PR
@@ -1064,7 +1065,7 @@ _kmSetHSyncCallback:
           MOV         #2,R5
           MOV.L       @R15,R6
           MOV.L       @(4,R15),R7
-          BSR         _FUN_8c0b7822
+          BSR         _kmiRegisterCallback
           MOV.L       @R3,R4
           ADD         #8,R15
           LDS.L       @R15+,PR
@@ -1090,7 +1091,7 @@ LP_8c0b792c:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0b7940:
+_kmSetHSyncLine:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_8c0b79c0,R2
@@ -1195,7 +1196,7 @@ LAB_8c0b79f4:
           MOV         #0,R0
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0b7a16:
+_kmGetCurrentScanline:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -1354,7 +1355,7 @@ LAB_8c0b7b46:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0b7b52:
+_kmSetTexOverflowCallback:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c0b7c20,R3
@@ -1363,13 +1364,13 @@ _FUN_8c0b7b52:
           MOV.L       R5,@(4,R15)
           MOV         #3,R5
           MOV.L       @R15,R6
-          BSR         _FUN_8c0b7822
+          BSR         _kmiRegisterCallback
           MOV.L       @R3,R4
           ADD         #8,R15
           LDS.L       @R15+,PR
           RTS
           MOV         #0,R0
-_FUN_8c0b7b6e:
+_kmSetStripOverRunCallback:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c0b7c20,R3
@@ -1378,13 +1379,13 @@ _FUN_8c0b7b6e:
           MOV.L       R5,@(4,R15)
           MOV         #4,R5
           MOV.L       @R15,R6
-          BSR         _FUN_8c0b7822
+          BSR         _kmiRegisterCallback
           MOV.L       @R3,R4
           ADD         #8,R15
           LDS.L       @R15+,PR
           RTS
           MOV         #0,R0
-_FUN_8c0b7b8a:
+_kmSetEndOfVertexCallback:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c0b7c20,R3
@@ -1393,13 +1394,13 @@ _FUN_8c0b7b8a:
           MOV.L       R5,@(4,R15)
           MOV         #5,R5
           MOV.L       @R15,R6
-          BSR         _FUN_8c0b7822
+          BSR         _kmiRegisterCallback
           MOV.L       @R3,R4
           ADD         #8,R15
           LDS.L       @R15+,PR
           RTS
           MOV         #0,R0
-_FUN_8c0b7ba6:
+_kmSetEndOfYUVCallback:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c0b7c20,R3
@@ -1408,13 +1409,13 @@ _FUN_8c0b7ba6:
           MOV.L       R5,@(4,R15)
           MOV         #6,R5
           MOV.L       @R15,R6
-          BSR         _FUN_8c0b7822
+          BSR         _kmiRegisterCallback
           MOV.L       @R3,R4
           ADD         #8,R15
           LDS.L       @R15+,PR
           RTS
           MOV         #0,R0
-_FUN_8c0b7bc2:
+_kmSetWaitVsyncCallback:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c0b7c20,R3
@@ -1423,13 +1424,13 @@ _FUN_8c0b7bc2:
           MOV.L       R5,@(4,R15)
           MOV         #7,R5
           MOV.L       @R15,R6
-          BSR         _FUN_8c0b7822
+          BSR         _kmiRegisterCallback
           MOV.L       @R3,R4
           ADD         #8,R15
           LDS.L       @R15+,PR
           RTS
           MOV         #0,R0
-_FUN_8c0b7bde:
+_kmfSetFatalErrorCallback:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c0b7c20,R3
@@ -1437,7 +1438,7 @@ _FUN_8c0b7bde:
           MOV         R4,R6
           MOV.L       R4,@R15
           MOV         #0,R7
-          BSR         _FUN_8c0b7822
+          BSR         _kmiRegisterCallback
           MOV.L       @R3,R4
           ADD         #4,R15
           LDS.L       @R15+,PR
@@ -1535,7 +1536,7 @@ LP_8c0b7ca8:
 LP_8c0b7cac:
           .DATA.L     H'FFFF00FF
 LP_8c0b7cb0:
-          .DATA.L     _FUN_8c0b8656
+          .DATA.L     _kmSetBorderColor
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -1590,7 +1591,7 @@ _FUN_8c0b7cc0:
           .DATA.L     H'6122D21B
           .DATA.L     H'89FB3410
           .DATA.L     H'0009000B
-_FUN_8c0b7d2c:
+_kmInitDevice:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       LP_8c0b7d94,R3
@@ -1641,7 +1642,7 @@ LP_8c0b7d8c:
           .DATA.L     _var_8c343788
           .DATA.L     H'8C3437F8
 LP_8c0b7d94:
-          .DATA.L     _FUN_8c0b7244
+          .DATA.L     _kmiInitializeDriver
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LAB_8c0b7da0:
@@ -1659,7 +1660,7 @@ LAB_8c0b7da0:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0b7dbc:
+_kmSetDisplayMode:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1736,9 +1737,9 @@ LP_8c0b7e48:
 LP_8c0b7e4c:
           .DATA.L     _var_8c3434a0
 LP_8c0b7e50:
-          .DATA.L     _FUN_8c0b7524
+          .DATA.L     _kmiInitializeHardware
 LP_8c0b7e54:
-          .DATA.L     _FUN_8c0beb0e
+          .DATA.L     _kmiDiscardRenderPipeline
 LP_8c0b7e58:
           .DATA.L     _const_8c10d2cc
 LP_8c0b7e5c:
@@ -1906,7 +1907,7 @@ LAB_8c0b7f80:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0b7f96:
+_kmBlankScreen:
           MOV.L       R14,@-R15
           MOV         R4,R0
           STS.L       PR,@-R15
@@ -1961,7 +1962,7 @@ LP_8c0b7ff4:
           .DATA.L     _var_8c343788
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0b8000:
+_kmChangeDisplayFilterMode:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2031,7 +2032,7 @@ LP_8c0b8082:
 LP_8c0b8084:
           .DATA.L     _const_8c10d2ec
 LP_8c0b8088:
-          .DATA.L     _FUN_8c0beb0e
+          .DATA.L     _kmiDiscardRenderPipeline
 LP_8c0b808c:
           .DATA.L     _var_8c3434ac
 LP_8c0b8090:
@@ -2195,7 +2196,7 @@ LP_8c0b81cc:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0b81e0:
+_kmStopDisplayFrameBuffer:
           MOV.L       R14,@-R15
           MOV         #-2,R3
           STS.L       PR,@-R15
@@ -2254,14 +2255,14 @@ LP_8c0b8248:
 LP_8c0b824c:
           .DATA.L     _var_8c343788
 LP_8c0b8250:
-          .DATA.L     _FUN_8c0beb0e
+          .DATA.L     _kmiDiscardRenderPipeline
 LP_8c0b8254:
           .DATA.L     _FUN_8c0f2aa0
 LP_8c0b8258:
           .DATA.L     _var_8c3437f8
 LP_8c0b825c:
           .DATA.L     _var_8c34372c
-_FUN_8c0b8260:
+_kmAdjustDisplayCenter:
           MOV.L       R14,@-R15
           MOV         #10,R1
           MOV.L       LP_8c0b8328,R2
@@ -2466,7 +2467,7 @@ LP_8c0b83f4:
           .DATA.L     _var_8c34374c
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-_FUN_8c0b8400:
+_kmSetAlphaThreshold:
           MOV.L       R14,@-R15
           MOV.L       LP_8c0b8488,R3
           STS.L       PR,@-R15
@@ -2513,7 +2514,7 @@ _kmSetCullingRegister:
           LDS.L       @R15+,PR
           RTS
           MOV         #0,R0
-_FUN_8c0b8456:
+_kmSetColorClampValue:
           STS.L       PR,@-R15
           MOV.L       LP_8c0b849c,R3
           MOV.W       LP_8c0b8482,R4
@@ -2526,7 +2527,7 @@ _FUN_8c0b8456:
           LDS.L       @R15+,PR
           RTS
           MOV         #0,R0
-_FUN_8c0b846e:
+_kmSetFogTableColor:
           STS.L       PR,@-R15
           MOV.L       LP_8c0b849c,R3
           MOV.W       LP_8c0b8486,R4
@@ -2565,7 +2566,7 @@ LP_8c0b84a0:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0b84c0:
+_kmSetFogVertexColor:
           STS.L       PR,@-R15
           MOV.L       LP_8c0b856c,R3
           MOV.W       LP_8c0b8560,R4
@@ -2574,7 +2575,7 @@ _FUN_8c0b84c0:
           LDS.L       @R15+,PR
           RTS
           MOV         #0,R0
-_FUN_8c0b84d0:
+_kmSetFogTable:
           MOV.L       R14,@-R15
           MOVA        LP_8c0b8570,R0
           MOV.L       R13,@-R15
@@ -2681,7 +2682,7 @@ LAB_8c0b8598:
           MOV         #0,R0
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0b85a0:
+_kmSetPaletteData:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV         R4,R13
@@ -2709,7 +2710,7 @@ LAB_8c0b85b6:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0b85d4:
+_kmSetPaletteBankData:
           MOV.L       R14,@-R15
           ADD         R4,R5
           MOV.L       R13,@-R15
@@ -2775,7 +2776,7 @@ LAB_8c0b8646:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0b8656:
+_kmSetBorderColor:
           STS.L       PR,@-R15
           MOV.L       LP_8c0b8704,R3
           MOV.L       @(4,R15),R5
@@ -2784,7 +2785,7 @@ _FUN_8c0b8656:
           LDS.L       @R15+,PR
           RTS
           MOV         #0,R0
-_FUN_8c0b8666:
+_kmSetBackGroundRenderState:
           MOVA        LP_8c0b8708,R0
           MOV.L       LP_8c0b870c,R1
           FMOV        @R0,FR4
@@ -2879,7 +2880,7 @@ LP_8c0b8718:
           .DATA.L     _var_8c343628
 LP_8c0b871c:
           .DATA.L     _var_8c34362c
-_FUN_8c0b8720:
+_kmSetBackGroundPlane:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV         R5,R3
@@ -2990,7 +2991,7 @@ LAB_8c0b880c:
           MOV         #0,R0
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0b882c:
+_kmSetUserClipLevelAdjust:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -3259,13 +3260,13 @@ LP_8c0b8a3c:
           .DATA.L     H'E203D113
           .DATA.L     H'000B2122
           .DATA.W     H'6053
-_FUN_8c0b8a86:
+_kmSetWaitVsyncCount:
           MOV.L       LP_8c0b8ad0,R3
           ADD         #-1,R4
           MOV.L       R4,@R3
           RTS
           MOV         #0,R0
-_FUN_8c0b8a90:
+_kmGetGunTriggerPos:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       R4,@(4,R15)

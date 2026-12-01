@@ -1,5 +1,6 @@
 ; 0bd2e0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c0b8ef6
+; @library
+          .IMPORT     _kmActivateFrameBuffer
           .IMPORT     _FUN_8c0f03e0
           .IMPORT     _FUN_8c0f0770
           .IMPORT     _FUN_8c0f0c30
@@ -72,28 +73,28 @@
           .IMPORT     _var_8c343af8
           .IMPORT     _var_8c343afc
           .IMPORT     _var_8c343b00
-          .EXPORT     _FUN_8c0bd2e0
-          .EXPORT     _FUN_8c0bd2ee
-          .EXPORT     _FUN_8c0bd680
-          .EXPORT     _FUN_8c0bd740
-          .EXPORT     _FUN_8c0bd7bc
-          .EXPORT     _FUN_8c0bd800
-          .EXPORT     _FUN_8c0bd992
-          .EXPORT     _FUN_8c0bda00
-          .EXPORT     _FUN_8c0bdae0
-          .EXPORT     _FUN_8c0be0f0
-          .EXPORT     _FUN_8c0be236
-          .EXPORT     _FUN_8c0be3e0
-          .EXPORT     _FUN_8c0be564
-          .EXPORT     _FUN_8c0be658
-          .EXPORT     _FUN_8c0be900
-          .EXPORT     _FUN_8c0bea80
-          .EXPORT     _FUN_8c0beb00
-          .EXPORT     _FUN_8c0beb08
-          .EXPORT     _FUN_8c0beb0e
+          .EXPORT     _kmiGetDstVertexBuffer
+          .EXPORT     _kmCreateVertexBuffer
+          .EXPORT     _kmiFlipVertexBuffer
+          .EXPORT     _kmFlushVertexBuffer
+          .EXPORT     _kmQueryFinishFlushVertexBuffer
+          .EXPORT     _kmCreateTABuffer
+          .EXPORT     _kmDiscardVertexBuffer
+          .EXPORT     _kmChangeLatencyModel
+          .EXPORT     _kmSetSystemConfiguration
+          .EXPORT     _kmiChkActiveListType
+          .EXPORT     _kmiGetPackOBPParam
+          .EXPORT     _kmiCopyDummyGlobalData
+          .EXPORT     _kmiGetNativeRegOBPSize
+          .EXPORT     _kmiGetVertexBasePointer
+          .EXPORT     _kmiAllocSysConfig
+          .EXPORT     _kmiAddSysConfigFlag
+          .EXPORT     _kmiSetSysConfigFlag
+          .EXPORT     _kmiGetSysConfigFlag
+          .EXPORT     _kmiDiscardRenderPipeline
           .EXPORT     _kmGetCurrentVertexOffset
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c0bd2e0:
+_kmiGetDstVertexBuffer:
           MOV.L       LP_8c0bd380,R3
           MOV.L       LP_8c0bd384,R1
           MOV.L       @R3,R0
@@ -101,7 +102,7 @@ _FUN_8c0bd2e0:
           SHLL2       R0
           RTS
           ADD         R2,R0
-_FUN_8c0bd2ee:
+_kmCreateVertexBuffer:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -161,7 +162,7 @@ LAB_8c0bd356:
           MOV.L       @(4,R15),R5
           MOV.L       @(8,R15),R6
           MOV.L       @(R0,R15),R7
-          BSR         _FUN_8c0be0f0
+          BSR         _kmiChkActiveListType
           MOV         R9,R4
           ADD         #4,R15
           MOV.L       LP_8c0bd39c,R2
@@ -334,13 +335,13 @@ LP_8c0bd4c0:
           .DATA.W     H'00A0
           .DATA.W     H'0000
 LP_8c0bd4c4:
-          .DATA.L     _FUN_8c0be236
+          .DATA.L     _kmiGetPackOBPParam
 LP_8c0bd4c8:
-          .DATA.L     _FUN_8c0be564
+          .DATA.L     _kmiGetNativeRegOBPSize
 LP_8c0bd4cc:
           .DATA.L     _var_8c3437cc
 LP_8c0bd4d0:
-          .DATA.L     _FUN_8c0be658
+          .DATA.L     _kmiGetVertexBasePointer
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -487,7 +488,7 @@ LAB_8c0bd5ea:
           BF/S        LAB_8c0bd5ea
           ADD         #4,R5
 LAB_8c0bd5f6:
-          BSR         _FUN_8c0be3e0
+          BSR         _kmiCopyDummyGlobalData
           MOV         R12,R4
           BRA         LAB_8c0bd610
           MOV         R13,R4
@@ -560,8 +561,8 @@ LP_8c0bd674:
 LP_8c0bd678:
           .DATA.L     _kmiGlobalWork
 LP_8c0bd67c:
-          .DATA.L     _FUN_8c0be900
-_FUN_8c0bd680:
+          .DATA.L     _kmiAllocSysConfig
+_kmiFlipVertexBuffer:
           MOV.L       LP_8c0bd728,R3
           MOV.L       LP_8c0bd724,R5
           MOV.L       LP_8c0bd720,R6
@@ -655,7 +656,7 @@ LP_8c0bd734:
 LP_8c0bd738:
           .DATA.L     _var_8c343b00
           .DATA.L     H'00090009
-_FUN_8c0bd740:
+_kmFlushVertexBuffer:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -720,7 +721,7 @@ LAB_8c0bd778:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0bd7bc:
+_kmQueryFinishFlushVertexBuffer:
           STS.L       PR,@-R15
           MOV.L       LP_8c0bd7fc,R2
           MOV.L       LP_8c0bd7f8,R3
@@ -755,7 +756,7 @@ LP_8c0bd7f8:
           .DATA.L     _var_8c3438b0
 LP_8c0bd7fc:
           .DATA.L     _kmiQueryFinishDMA
-_FUN_8c0bd800:
+_kmCreateTABuffer:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -823,7 +824,7 @@ LAB_8c0bd82e:
           MOV.L       @R9,R7
           MOV.L       @R10,R6
           MOV.L       @R11,R5
-          BSR         _FUN_8c0be0f0
+          BSR         _kmiChkActiveListType
           MOV.L       @R12,R4
           MOV.L       R13,@-R15
           MOV         #0,R3
@@ -831,11 +832,11 @@ LAB_8c0bd82e:
           MOV.L       @R9,R7
           MOV.L       @R10,R6
           MOV.L       @R11,R5
-          BSR         _FUN_8c0be236
+          BSR         _kmiGetPackOBPParam
           MOV.L       @R12,R4
           ADD         #12,R15
           MOV         R0,R11
-          BSR         _FUN_8c0be564
+          BSR         _kmiGetNativeRegOBPSize
           MOV         R0,R4
           MOV         #88,R0
           MOV.W       LP_8c0bd920,R4
@@ -958,7 +959,7 @@ LAB_8c0bd97e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0bd992:
+_kmDiscardVertexBuffer:
           MOV.L       LP_8c0bd9e8,R5
           STS.L       PR,@-R15
           MOV.L       LP_8c0bd9f0,R3
@@ -1000,7 +1001,7 @@ LP_8c0bd9e0:
 LP_8c0bd9e2:
           .DATA.W     H'0B00
 LP_8c0bd9e4:
-          .DATA.L     _FUN_8c0be900
+          .DATA.L     _kmiAllocSysConfig
 LP_8c0bd9e8:
           .DATA.L     _var_8c343afc
 LP_8c0bd9ec:
@@ -1011,7 +1012,7 @@ LP_8c0bd9f4:
           .DATA.L     _var_8c343b00
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0bda00:
+_kmChangeLatencyModel:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -1108,7 +1109,7 @@ LAB_8c0bda88:
           .DATA.L     H'2212313C
           .DATA.L     H'4F267F08
           .DATA.L     H'6EF6000B
-_FUN_8c0bdae0:
+_kmSetSystemConfiguration:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1183,7 +1184,7 @@ LP_8c0bdb64:
 LP_8c0bdb70:
           .DATA.L     _FUN_8c0f03e0
 LP_8c0bdb74:
-          .DATA.L     _FUN_8c0beb0e
+          .DATA.L     _kmiDiscardRenderPipeline
 LP_8c0bdb78:
           .DATA.L     _var_8c343a18
           .DATA.L     H'00090009
@@ -1231,7 +1232,7 @@ LAB_8c0bdbc2:
 LAB_8c0bdbc6:
           MOV.L       LP_8c0bdc3c,R3
           MOV.L       @(R0,R14),R5
-          BSR         _FUN_8c0bda00
+          BSR         _kmChangeLatencyModel
           MOV.L       @R3,R4
           MOV.L       LP_8c0bdc40,R2
           MOV.L       @(36,R14),R3
@@ -1518,7 +1519,7 @@ LAB_8c0bddb0:
           MOV.L       @R7,R7
           MOV.L       @(4,R15),R4
           MOV.L       @R5,R5
-          BSR         _FUN_8c0be0f0
+          BSR         _kmiChkActiveListType
           MOV.L       @R4,R4
           ADD         #4,R15
           MOV.L       LP_8c0bdee0,R1
@@ -1541,11 +1542,11 @@ LAB_8c0bde12:
           MOV.L       @(12,R11),R7
           MOV.L       @(8,R11),R6
           MOV.L       @(4,R11),R5
-          BSR         _FUN_8c0be236
+          BSR         _kmiGetPackOBPParam
           MOV.L       @R11,R4
           ADD         #8,R15
           MOV.L       R0,@R15
-          BSR         _FUN_8c0be564
+          BSR         _kmiGetNativeRegOBPSize
           MOV         R0,R4
           MOV.L       LP_8c0bdee8,R2
           MOV.L       @R2,R0
@@ -1561,7 +1562,7 @@ LAB_8c0bde38:
           MOV.L       @(8,R11),R6
           MOV.L       @(4,R11),R5
           MOV.L       @(12,R11),R7
-          BSR         _FUN_8c0be658
+          BSR         _kmiGetVertexBasePointer
           MOV.L       @R11,R4
           ADD         #12,R15
           MOV.L       LP_8c0bdeec,R5
@@ -1612,7 +1613,7 @@ LAB_8c0bde98:
           BF/S        LAB_8c0bde98
           ADD         #4,R5
 LAB_8c0bdea6:
-          BSR         _FUN_8c0be3e0
+          BSR         _kmiCopyDummyGlobalData
           MOV.L       @(4,R15),R4
           BRA         LAB_8c0bdec0
           MOV         R12,R4
@@ -1720,7 +1721,7 @@ LAB_8c0bdf20:
           MOV.L       @(8,R15),R4
           MOV.L       @R7,R7
           MOV.L       @R11,R6
-          BSR         _FUN_8c0be0f0
+          BSR         _kmiChkActiveListType
           MOV.L       @R4,R4
           MOV.L       R9,@-R15
           MOV.L       @(16,R15),R2
@@ -1731,11 +1732,11 @@ LAB_8c0bdf20:
           MOV.L       @(16,R15),R4
           MOV.L       @R7,R7
           MOV.L       @R11,R6
-          BSR         _FUN_8c0be236
+          BSR         _kmiGetPackOBPParam
           MOV.L       @R4,R4
           ADD         #12,R15
           MOV.L       R0,@R15
-          BSR         _FUN_8c0be564
+          BSR         _kmiGetNativeRegOBPSize
           MOV         R0,R4
 LAB_8c0bdfb4:
           MOV.L       @(28,R14),R2
@@ -1886,7 +1887,7 @@ LAB_8c0be072:
           MOV.L       R2,@(R0,R13)
           MOV         #84,R0
           MOV.L       R4,@R3
-          BSR         _FUN_8c0be900
+          BSR         _kmiAllocSysConfig
           MOV.L       @(R0,R13),R4
           MOV         R0,R4
 LAB_8c0be0d8:
@@ -1903,7 +1904,7 @@ LAB_8c0be0da:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0be0f0:
+_kmiChkActiveListType:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2071,7 +2072,7 @@ LAB_8c0be226:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0be236:
+_kmiGetPackOBPParam:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2283,7 +2284,7 @@ LP_8c0be3c0:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0be3e0:
+_kmiCopyDummyGlobalData:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2498,7 +2499,7 @@ LAB_8c0be550:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0be564:
+_kmiGetNativeRegOBPSize:
           ADD         #-28,R15
           MOV.L       LP_8c0be60c,R3
           MOV         R15,R2
@@ -2620,7 +2621,7 @@ LAB_8c0be622:
           MOV.L       R3,@R1
           RTS
           ADD         #28,R15
-_FUN_8c0be658:
+_kmiGetVertexBasePointer:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -2962,7 +2963,7 @@ LP_8c0be8e4:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0be900:
+_kmiAllocSysConfig:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -3045,9 +3046,9 @@ LAB_8c0be984:
 LP_8c0be9a0:
           .DATA.L     _var_8c343a18
 LP_8c0be9a4:
-          .DATA.L     _FUN_8c0bd2ee
+          .DATA.L     _kmCreateVertexBuffer
 LP_8c0be9a8:
-          .DATA.L     _FUN_8c0bd800
+          .DATA.L     _kmCreateTABuffer
 LP_8c0be9ac:
           .DATA.L     _FUN_8c0f6020
           .DATA.L     H'00090009
@@ -3155,7 +3156,7 @@ LAB_8c0bea6c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0bea80:
+_kmiAddSysConfigFlag:
           MOV.L       LP_8c0beaf0,R5
           MOV.L       @R5,R3
           OR          R4,R3
@@ -3180,7 +3181,7 @@ LP_8c0beaa8:
 LP_8c0beaaa:
           .DATA.W     H'0144
 LP_8c0beaac:
-          .DATA.L     _FUN_8c0b8ef6
+          .DATA.L     _kmActivateFrameBuffer
 LP_8c0beab0:
           .DATA.L     _var_8c3437cc
 LP_8c0beab4:
@@ -3218,16 +3219,16 @@ LP_8c0beaf0:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
-_FUN_8c0beb00:
+_kmiSetSysConfigFlag:
           MOV.L       LP_8c0beba0,R5
           MOV.L       R4,@R5
           RTS
           MOV         R4,R0
-_FUN_8c0beb08:
+_kmiGetSysConfigFlag:
           MOV.L       LP_8c0beba0,R3
           RTS
           MOV.L       @R3,R0
-_FUN_8c0beb0e:
+_kmiDiscardRenderPipeline:
           MOV.L       R14,@-R15
           MOV         #0,R14
           MOV.L       R13,@-R15

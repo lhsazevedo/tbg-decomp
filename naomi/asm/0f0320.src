@@ -1,6 +1,6 @@
 ; 0f0320: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c0b758e
-          .IMPORT     _FUN_8c0b7680
+          .IMPORT     _kmiVerifyWriteRegister
+          .IMPORT     _kmiFatalErrorEntry
           .IMPORT     _FUN_8c0f6376
           .IMPORT     _FUN_8c0f64c2
           .IMPORT     _FUN_8c0f6540
@@ -5671,7 +5671,7 @@ LP_8c0f2cb8:
 LP_8c0f2cbc:
           .DATA.L     H'00800000
 LP_8c0f2cc0:
-          .DATA.L     _FUN_8c0b758e
+          .DATA.L     _kmiVerifyWriteRegister
 LP_8c0f2cc4:
           .DATA.L     H'02800000
 LP_8c0f2cc8:
@@ -7589,7 +7589,7 @@ LP_8c0f3b68:
 LP_8c0f3b6c:
           .DATA.L     _var_8c343910
 LP_8c0f3b70:
-          .DATA.L     _FUN_8c0b7680
+          .DATA.L     _kmiFatalErrorEntry
 LP_8c0f3b74:
           .DATA.L     _var_8c343904
           .DATA.L     H'00090009
@@ -7781,7 +7781,7 @@ LAB_8c0f3c80:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0f3ce0:
-          .DATA.L     _FUN_8c0b7680
+          .DATA.L     _kmiFatalErrorEntry
 LP_8c0f3ce4:
           .DATA.L     H'A05F6908
 LP_8c0f3ce8:

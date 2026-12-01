@@ -2,22 +2,22 @@
 ; @library
           .IMPORT     _pdExecPeripheralServer
           .IMPORT     _syCblCheckCable
-          .IMPORT     _FUN_8c0b768a
-          .IMPORT     _FUN_8c0b789e
-          .IMPORT     _FUN_8c0b7b8a
-          .IMPORT     _FUN_8c0b7bde
-          .IMPORT     _FUN_8c0b7d2c
-          .IMPORT     _FUN_8c0b7dbc
-          .IMPORT     _FUN_8c0b81e0
-          .IMPORT     _FUN_8c0b8456
-          .IMPORT     _FUN_8c0b8656
-          .IMPORT     _FUN_8c0b8666
-          .IMPORT     _FUN_8c0b8720
-          .IMPORT     _FUN_8c0b8a86
-          .IMPORT     _FUN_8c0b91e0
-          .IMPORT     _FUN_8c0b9720
-          .IMPORT     _FUN_8c0bd992
-          .IMPORT     _FUN_8c0bdae0
+          .IMPORT     _kmSetPALEXTCallback
+          .IMPORT     _kmSetEORCallback
+          .IMPORT     _kmSetEndOfVertexCallback
+          .IMPORT     _kmfSetFatalErrorCallback
+          .IMPORT     _kmInitDevice
+          .IMPORT     _kmSetDisplayMode
+          .IMPORT     _kmStopDisplayFrameBuffer
+          .IMPORT     _kmSetColorClampValue
+          .IMPORT     _kmSetBorderColor
+          .IMPORT     _kmSetBackGroundRenderState
+          .IMPORT     _kmSetBackGroundPlane
+          .IMPORT     _kmSetWaitVsyncCount
+          .IMPORT     _kmFlipFrameBuffer
+          .IMPORT     _kmRender
+          .IMPORT     _kmDiscardVertexBuffer
+          .IMPORT     _kmSetSystemConfiguration
           .IMPORT     __nj_2d_clip_
           .IMPORT     __nj_calc_polygon_
           .IMPORT     __nj_calc_vertex_
@@ -747,7 +747,7 @@ LP_8c077410:
 LP_8c077414:
           .DATA.L     H'A05F6900
 LP_8c077418:
-          .DATA.L     _FUN_8c0b7d2c
+          .DATA.L     _kmInitDevice
 LP_8c07741c:
           .DATA.L     H'000E0000
 LP_8c077420:
@@ -755,7 +755,7 @@ LP_8c077420:
 LP_8c077424:
           .DATA.L     _njPalExtCallbackFunc
 LP_8c077428:
-          .DATA.L     _FUN_8c0b768a
+          .DATA.L     _kmSetPALEXTCallback
 LP_8c07742c:
           .DATA.L     H'00020000
 LP_8c077430:
@@ -893,7 +893,7 @@ LP_8c077524:
           .DATA.W     H'0230
           .DATA.W     H'0000
 LP_8c077528:
-          .DATA.L     _FUN_8c0b7dbc
+          .DATA.L     _kmSetDisplayMode
 LP_8c07752c:
           .DATA.L     _var_8c342d10
 LP_8c077530:
@@ -919,19 +919,19 @@ LP_8c077554:
 LP_8c077558:
           .DATA.L     _njSetEORflag
 LP_8c07755c:
-          .DATA.L     _FUN_8c0b789e
+          .DATA.L     _kmSetEORCallback
 LP_8c077560:
           .DATA.L     _njSetEOVflag
 LP_8c077564:
-          .DATA.L     _FUN_8c0b7b8a
+          .DATA.L     _kmSetEndOfVertexCallback
 LP_8c077568:
           .DATA.L     _njSetERRflag
 LP_8c07756c:
-          .DATA.L     _FUN_8c0b7bde
+          .DATA.L     _kmfSetFatalErrorCallback
 LP_8c077570:
           .DATA.L     _var_8c342540
 LP_8c077574:
-          .DATA.L     _FUN_8c0b8a86
+          .DATA.L     _kmSetWaitVsyncCount
 LP_8c077578:
           .DATA.L     H'A05F689C
 LP_8c07757c:
@@ -1229,7 +1229,7 @@ LP_8c077770:
 LP_8c077774:
           .DATA.L     _njPalExtCallbackFunc
 LP_8c077778:
-          .DATA.L     _FUN_8c0b768a
+          .DATA.L     _kmSetPALEXTCallback
 LP_8c07777c:
           .DATA.L     H'00020000
 LP_8c077780:
@@ -1346,11 +1346,11 @@ LP_8c07783c:
 LP_8c077840:
           .DATA.L     H'00080000
 LP_8c077844:
-          .DATA.L     _FUN_8c0b7dbc
+          .DATA.L     _kmSetDisplayMode
 LP_8c077848:
           .DATA.L     _var_8c342540
 LP_8c07784c:
-          .DATA.L     _FUN_8c0b8a86
+          .DATA.L     _kmSetWaitVsyncCount
 LP_8c077850:
           .DATA.L     _var_8c342730
 LP_8c077854:
@@ -1362,15 +1362,15 @@ LP_8c07785c:
 LP_8c077860:
           .DATA.L     _njSetEORflag
 LP_8c077864:
-          .DATA.L     _FUN_8c0b789e
+          .DATA.L     _kmSetEORCallback
 LP_8c077868:
           .DATA.L     _njSetEOVflag
 LP_8c07786c:
-          .DATA.L     _FUN_8c0b7b8a
+          .DATA.L     _kmSetEndOfVertexCallback
 LP_8c077870:
           .DATA.L     _njSetERRflag
 LP_8c077874:
-          .DATA.L     _FUN_8c0b7bde
+          .DATA.L     _kmfSetFatalErrorCallback
 LP_8c077878:
           .DATA.L     _kmChangeDisplayDitherMode
 _njInitGlobal:
@@ -1575,7 +1575,7 @@ LP_8c0779f8:
 LP_8c0779fc:
           .DATA.L     _kmProcessVertexRenderState
 LP_8c077a00:
-          .DATA.L     _FUN_8c0b8666
+          .DATA.L     _kmSetBackGroundRenderState
 LP_8c077a04:
           .DATA.L     _njInitSprite
 LP_8c077a08:
@@ -2064,7 +2064,7 @@ LP_8c077d9c:
 LP_8c077da0:
           .DATA.L     _var_8c342d10
 LP_8c077da4:
-          .DATA.L     _FUN_8c0bdae0
+          .DATA.L     _kmSetSystemConfiguration
 LP_8c077da8:
           .DATA.L     _njCalcTexture
 LP_8c077dac:
@@ -2263,7 +2263,7 @@ LP_8c077f1c:
 LP_8c077f20:
           .DATA.L     H'00028870
 LP_8c077f24:
-          .DATA.L     _FUN_8c0b9720
+          .DATA.L     _kmRender
 LP_8c077f28:
           .DATA.L     __nj_calc_vertex_
 LP_8c077f2c:
@@ -2273,7 +2273,7 @@ LP_8c077f30:
 LP_8c077f34:
           .DATA.L     _var_8c342594
 LP_8c077f38:
-          .DATA.L     _FUN_8c0b91e0
+          .DATA.L     _kmFlipFrameBuffer
 LP_8c077f3c:
           .DATA.L     _pdExecPeripheralServer
 LP_8c077f40:
@@ -2437,12 +2437,12 @@ LP_8c07808c:
 LP_8c078090:
           .DATA.L     _var_8c342504
 LP_8c078094:
-          .DATA.L     _FUN_8c0b8720
+          .DATA.L     _kmSetBackGroundPlane
           .DATA.L     H'8C1131E4
 LP_8c07809c:
           .DATA.L     __nj_vertex_buffer_
 LP_8c0780a0:
-          .DATA.L     _FUN_8c0bd992
+          .DATA.L     _kmDiscardVertexBuffer
 LP_8c0780a4:
           .DATA.L     _init_8c1135d0
 LP_8c0780a8:
@@ -3362,16 +3362,16 @@ LP_8c0789d4:
 LP_8c0789d8:
           .DATA.L     _kmSetVertexRenderState
 LP_8c0789dc:
-          .DATA.L     _FUN_8c0b81e0
+          .DATA.L     _kmStopDisplayFrameBuffer
 LP_8c0789e0:
           .DATA.L     H'00040000
 LP_8c0789e4:
           .DATA.L     _kmProcessVertexRenderState
 LP_8c0789e8:
-          .DATA.L     _FUN_8c0b8456
+          .DATA.L     _kmSetColorClampValue
           .DATA.L     H'8C0B8260
 LP_8c0789f0:
-          .DATA.L     _FUN_8c0b8656
+          .DATA.L     _kmSetBorderColor
 _njGetSystemInfo:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15

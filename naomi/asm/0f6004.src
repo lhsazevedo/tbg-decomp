@@ -1,7 +1,7 @@
 ; 0f6004: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c0b758e
-          .IMPORT     _FUN_8c0bea80
-          .IMPORT     _FUN_8c0beb08
+          .IMPORT     _kmiVerifyWriteRegister
+          .IMPORT     _kmiAddSysConfigFlag
+          .IMPORT     _kmiGetSysConfigFlag
           .IMPORT     _FUN_8c0f05ec
           .IMPORT     _FUN_8c0f3f6e
           .IMPORT     __divls
@@ -274,7 +274,7 @@ LP_8c0f6130:
 LP_8c0f6134:
           .DATA.L     _var_8c3434b8
 LP_8c0f6138:
-          .DATA.L     _FUN_8c0beb08
+          .DATA.L     _kmiGetSysConfigFlag
 LP_8c0f613c:
           .DATA.L     H'80000000
 LP_8c0f6140:
@@ -363,7 +363,7 @@ LP_8c0f61e6:
 LP_8c0f61e8:
           .DATA.L     _FUN_8c0f637c
 LP_8c0f61ec:
-          .DATA.L     _FUN_8c0bea80
+          .DATA.L     _kmiAddSysConfigFlag
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -3597,7 +3597,7 @@ LP_8c0f7b14:
 LP_8c0f7b18:
           .DATA.L     _FUN_8c0f6376
 LP_8c0f7b1c:
-          .DATA.L     _FUN_8c0b758e
+          .DATA.L     _kmiVerifyWriteRegister
 LP_8c0f7b20:
           .DATA.L     _var_8c343788
 LP_8c0f7b24:
