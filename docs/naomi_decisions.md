@@ -1185,9 +1185,40 @@ Each one says what was done and how to undo it.
 - **Left untested: `passenger`'s Ome BGM case** (`stopSceneTask`'s end and
   `skipStopTask`): NAOMI's Ome arm sets no track, so the call passes whatever
   r5 holds; nothing real to assert.
-- **Suite-level setup in sh4objtest.** Data that moves out of a unit forces a
-  NAOMI counterpart of every test reading it; there were 10 for "DATA EMPTY".
-  A suite-wide `rellocate`/string setup would remove them.
+- **Suite-level data in sh4objtest (proposal, 2026-11-30).** A string NAOMI moves
+  out of a unit becomes an import of it, and a test reading it must
+  `rellocate` it, so the DC test gets a NAOMI copy. 11 copies: 10 of
+  `asset_queues` (`_const_dataEmpty_8c04ef04`,
+  `NAOMI_CHANGE_DATA_EMPTY_IN_CABINET`; 74 `rellocate` lines) and
+  `InputCheckColdBoot` (`_const_fortyFive_8c04ef10`,
+  `NAOMI_CHANGE_FORTY_FIVE_IN_CABINET`). 9 differ from the DC test by that
+  line alone; `taskLoadQueuedTexlists` and `taskLoadQueuedPvms` also add
+  `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` cases and stay. The other 65
+  NAOMI copies change behaviour (flags, Rev A), not setup.
+  Options:
+  - (a) A setup closure in the suite (`'setUp' => function () {
+    $this->rellocate(...); }`): open-ended, and `--parallel` sends work
+    items as JSON, so workers would have to re-require the suite.
+  - (b) A shared trait: the DC tests still call it per test and must know
+    when; it collapses into (c) or into an unconditional `rellocate` of a
+    NAOMI name in a DC test.
+  - (c) Branch on the version: there is no helper (`isAsmObject()` is
+    per-file, a path check); NAOMI `if`s in 74 DC test bodies.
+  - (d) Build side: define the string in `asset_queues` under
+    `UNIT_TESTING`, in the C and the archive. A test-only definition the
+    real object lacks.
+  - (e) A suite-level `data` map, values as raw bytes:
+    `'data' => ['_const_dataEmpty_8c04ef04' => "DATA EMPTY\0"]`. Before each
+    test runs, the runner allocates and fills each entry and resolves the
+    import to it, unless the object defines the symbol or the test already
+    resolved it (after the test method, so the test's allocations keep
+    their addresses). It rides to workers like `callBlocklist`.
+  Recommended: (e). It says what the NAOMI build does (the rest of the
+  program defines these), in naomi/tests.php, with the DC tests untouched;
+  sh4objtest gains one suite key and ~20 lines in `Runner`. It removes the 9
+  pure copies (the groups list `../tests/` again) and the `rellocate` lines
+  from the 2 that stay. No sh4objtest-free option removes them without
+  NAOMI knowledge in DC tests or test-only definitions in the build.
 - **Rev A test suite.** None exists, so a DC test can fail under Rev A behaviour
   that NAOMI inherits (as `FileSelectIsSaveValid` did).
 - **Dead-code `if (0)` guesses** in `render`, `traffic` and `bus_camera`, each
