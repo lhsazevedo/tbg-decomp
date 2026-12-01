@@ -1434,8 +1434,22 @@ Each one says what was done and how to undo it.
     ROM's (71 -> 55; 57 with 5.0r32/5.1r01). 142j's 5.1r04 and 155j/R10.1's
     5.1r08 give 12/71. So Request's picks are a compiler difference, not
     source; building `cart` with SHC 5.0 is yours to decide (per-unit
-    compiler in `build.py`; `0475c4`, also `libam`, may be the same case).
+    compiler in `build.py`; no other unit wants one, see the next item).
     Script: `naomi_wip/matching/out/cart/vers/cc.sh VER FILE.c`.
+  - **The other units, same axis** (the C unchanged, `tcc.sh`'s options;
+    functions with a diff / diff lines; 142j's output is 155j's byte for
+    byte):
+
+    | unit | fns | R10.1, 142j | 130j (5.1r01) | 120j (5.0r32) | 100j (5.0r28) |
+    |---|---|---|---|---|---|
+    | `0475c4` | 127 | 13 / 504 | 36 / 1018 | 36 / 1018 | 72 / 1480 |
+    | `cabinet` | 57 | 9 / 411 | 14 / 507 | 14 / 507 | 30 / 655 |
+    | `title` | 100 | 8 / 267 | 15 / 544 | 35 / 1021 | 86 / 1647 |
+
+    (`cabinet`'s 9 count `compareStage`/`compareScore`'s trailing `RTS`.) No
+    function gets closer under an older SHC and many that match break, so
+    libam's `nlam` and the game were built with 5.1r04 or later; only
+    `nlasec` is old. Script: `naomi_wip/matching/out/shcvers/run.sh`.
   - Read, under 5.0r28, what is left is allocation only: LOW must be the
     rank-2 lreg (r13), the bank r12 (renamed to r0) and 0x4001 r11, with the
     loop's read in its own lreg sharing r13. R10.1 oracle: `order:1,4,3,2`
@@ -1863,3 +1877,5 @@ Each one says what was done and how to undo it.
 - naomi/src: `cabinet` third misses pass: `CabinetGetAxis` matches (a `max` local, `if ((range = max - min) <= 0)`), `readReplies` 55 -> 53 (the reply read as nlajamma.c reads one); seven misses left, the unit still built from asm (Taken 97).
 - naomi/src: `title` third misses pass: `TitleDrawCredits` 77 -> 21 (the free-play test wraps the body; `credits` declared first), `stopMapTask` 121 -> 116; eight misses left, the unit still built from asm (Taken 98).
 - naomi/src: `cart` third misses pass: no source change; Request matches when built with SHC 5.0 (`dc_sdk/100j`), Read 71 -> 55 with it; the compiler choice and the `addr` loop counter (Read 58 / 38) are under Open.
+- docs: the older-SHC axis for `0475c4`, `cabinet` and `title`: every older compiler only adds misses, so `cart` alone wants SHC 5.0 (under Open, `cart`).
+- docs: `0ab094` triaged: Ninja's `njLoadTextureLN_` in a revision we lack (library, not ported); `0fa268` (`sg_sd` stream) and `076b5c` (NAOMI system init) library too.

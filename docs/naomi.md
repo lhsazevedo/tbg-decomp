@@ -237,7 +237,14 @@ match no member: `04b1ac`, `04bca4`, `0583f8`, `076b5c`, `09f230`,
 `0c525c`, `0ede50`, `0f9d20`, `0fa268`, `0fb420`, `10a94c`, `10bdc4`,
 `10d058`, `10d180`, `112cb0`, `1133e0`, `113750`, `1195a8`, `1195b4`,
 `1195c0`, `119970`, `329688`, `332310`, `34f164`, `37dfcc` (`10a94c` and
-`37dfcc` only within 2 bytes of 1.55J `sg_sd`).
+`37dfcc` only within 2 bytes of 1.55J `sg_sd`). Of those, the largest are
+library from SDK revisions we lack, not ports: `0ab094` is Ninja's
+`njLoadTextureLN_` (its exported name, Ninja texture imports only, its two
+static loaders reached only from Ninja's `@library` table in `113568`; it
+mismatches every DC and R10.1 member, 0x1670-0x1744 bytes), `0fa268` is
+`sg_sd`'s stream server (`sdPstmOnMemServer`, `sdPstmGetFlg`, in R10.1's
+`sg_sd.lib` under other bytes) and `076b5c` the NAOMI system init (`sy*Init`,
+`nlaGetBootFlag`, called only from `@library` units).
 
 ## NAOMI-only units
 
