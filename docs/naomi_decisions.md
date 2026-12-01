@@ -853,6 +853,24 @@ Each one says what was done and how to undo it.
     without `_8c` as a function start, the permuter links `naomi/`);
     `DC_SDK` must be `fleet2/oracle/fk` (R10.1's compiler in 1.55J's
     layout). Undo: revert the commit.
+87. **`cabinet`'s misses, a pass with the tools** (49 of 57 match; still
+    built from asm). Now matching: `CabinetClearMacFiles` (the `file`
+    pointer set before the count's store), `CabinetVibStart` (nested `if`s),
+    `CabinetVibStep` (the `pattern == 6` early return as a wrapping `if`),
+    `motorSetupStep` (a `Uint8` model letter, not `char`, and an
+    `AxisRange *steering` local in cases 3 and 4: NAOMI's shared stack
+    slot), `CabinetRecordPlay` (one `Uint32 next` for the three overflow
+    tests; the play count stores `next`, the others re-add), and
+    `compareStage`/`compareScore` (the comparators are one table,
+    `init_compares_8c0588b8[3]`, called as `[1]`/`[2]`, which loads the
+    address into r0; `compareScore` reads the run's score first). The
+    comparators and `CabinetRankInsert` now take the keys as an `int *`,
+    `RankKeys` is gone, and `CabinetRankInsert`'s keys are an `int[10]`
+    whose last four are unused (marked): NAOMI's frame. Closer:
+    `CabinetRankInsert` 182 -> 151, `readReplies` 83 -> 55, `CabinetGetAxis`
+    21 -> 9 (see Open). fndiff still lists `compareStage`/`compareScore` at 2
+    lines: the archive has their dead tail `rts; nop` as `.DATA.L
+    H'0009000B`, the same bytes. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1013,38 +1031,50 @@ Each one says what was done and how to undo it.
   `naomi/src` units after two local patches (`fleet2/oracle/m`: `paths.py`
   lists them, `force.py` links `naomi/`); its scratch-pick listing is wrong
   under R10.1.
-- **`cabinet`: 15 functions do not match** (42 do), so the unit is still
+- **`cabinet`: 8 functions do not match** (49 do), so the unit is still
   built from `naomi/asm/023be8_cabinet.src`; its D and B match, its C does
-  not (below). Measured: SHC's scratch-register and pool-load picks in a
-  function depend on the functions compiled before it in the file (the three
-  one-load getters `CabinetGetLateDrain`..`CabinetGetSegmentRefund` pick r3,
-  r2, r3 alone or after two other functions, r2, r3, r2 after one; they
-  matched once the functions above them did), so a miss can shift the picks
-  of every function after it, and `ClearMacFiles`, which matches compiled
-  alone, misses in the file by one store's slot. The rest:
-  - scratch picks only: `CabinetApplyVolume` (also the order of two hoisted
-    pool loads), `CabinetVibStart`, `CabinetVibStep`, `CabinetUpdateCredits`,
-    `CabinetReadSwitches`; `compareStage`/`compareScore` load the next
-    comparator's address into r0, ours r3 (no effect: `if`/`else` chains, the
-    call without `(*)`);
-  - allocation: `motorSetupStep` (NAOMI spills the model letter and an
-    `AxisRange *` to one stack slot; ours keeps them in registers),
-    `defaultSettings` (NAOMI keeps 0 in r13), `CabinetRecordPlay` (the two
-    `CabinetSettings` pointers swap r13/r14; declaration order has no
-    effect), `CabinetGetAxis` (NAOMI computes the range into a third
-    register; the per-case `return` the layout needs is kept),
-    `readReplies` (the two row offsets' order);
-  - `CabinetSendOutputs`: NAOMI adds each index to the queue's row
-    separately (`len + 2`, then the row); ours folds row + `len` once. A
-    local `len` or `Uint8 *` row, 2D indexing: no effect;
-  - `CabinetRankInsert`: NAOMI's frame is 16 bytes larger than the keys
-    (`RankKeys`) need, and it keeps `time` in r9 and the comparator's
-    address on the stack. An `int keys[10]` gives the frame (not kept:
-    padding); explicit `src`/`dst` pointers for the shift: worse. An unused
-    `int unused[4]` (anywhere in the declarations) takes our frame from 32
-    to 48 bytes, NAOMI's is 72, and leaves the diff at 182 lines: NAOMI
-    also keeps the six key fields' addresses in stack slots, so the keys
-    are probably an array read in a loop, not a struct.
+  not (below). Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`).
+  The earlier note that `ClearMacFiles` matches compiled alone was wrong (it
+  misses alone too; its fix was source). A function added at the top of the
+  file moves no later pick. The rest, with what was measured:
+  - `CabinetApplyVolume` 6: `CabinetVolumes *` and `SndSetAdxVol` swap
+    r13/r14. No effect: the condition inverted (`== 0` arm first), a
+    `SystemSettings *` local; worse: no `volumes` local (17), `if`/`else if`
+    for the switch (32), case 1 as a `break` guard (13), a settings pointer.
+  - `CabinetSendOutputs` 136: NAOMI adds each index to the row separately
+    (`len + 2`, then the row); ours folds row + `len` once. Sega's own
+    `nlajamma.c` writes the same shape (`j = Bytes[node]; Cmd[node][j + 0]`)
+    and its compile folds. No effect: `Uint32`/`Uint8`/`Sint16` `len`, `j +
+    0`, `2 + len`, `char` rows, `*(row + (len + k))`, an `int *` to the count
+    (with `len` or read each time: 145), the count read at each index (139).
+  - `CabinetRankInsert` 151 (was 182): keys are now an `int[10]` (frame 72
+    as NAOMI's) and the rank loop runs `j = 1..9` over `[j - 1]`/`[j]`. Left:
+    NAOMI keeps `time` in r9 and `&init_compares` in a slot (ours the other
+    way, frame 76), and its shift loop counts `j = 8` down with two pointer
+    IVs (`j + 1` not folded into `j`'s). `j = 9; j > i` over `[j - 1]` gives
+    the two IVs but the count 9 (170); a `k = j + 1` local 154; `src`/`dst`
+    pointers 191; the rankings indexed through `table` 206-239. Permuter 5
+    min: only temporaries.
+  - `defaultSettings` 37: NAOMI keeps 0 in r13 and the size 0xa0 in r12;
+    ours keeps 0xff in r13 and derives 0xa0 from it. No effect or worse:
+    chained mins/maxes, `FALSE`, the pointers set before the `memset` or
+    next to their stores, one `range` pointer, direct member access,
+    `settings->` for the warning store. `midi = adx = 9` chained gives the
+    fresh 0xa0 load (35, not kept). Permuter 5 min: nothing better.
+  - `CabinetUpdateCredits` 12, `CabinetReadSwitches` 12: the
+    `var_systemSwitches_8c173d5e[0]` test loads its address into r3 in
+    NAOMI, r0 in ours (and the next picks follow). No effect: nested `if`s,
+    the early return wrapped, `!= 0`, `*var`, `< 10`, `9U`; worse: the
+    test split into two `if`s (37), a signed range check (15).
+  - `CabinetGetAxis` 9 (was 21): no `max` local; left: NAOMI subtracts into
+    a third register (`mov r6,r5; sub r4,r5`). No effect or worse: the
+    declarations swapped, `range = max; range -= min;`, the clamp as a
+    ternary (17) or an `if`/`else` (11), the assignment in the test (39).
+  - `readReplies` 55 (was 83): `bytes`, `players`, `analogs` in that order
+    (permuter; 24 orders measured with `reply`). Left: NAOMI computes the
+    input row's offset first and spills it to the first slot; ours the
+    acknowledge row's. No effect: the reply as `Input[node] + Ack[..]` in
+    three spellings; an unused scalar anywhere in the declarations.
   - C section: NAOMI 4-aligns `const_dataEmpty_8c04ef04` and
     `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
@@ -1235,3 +1265,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4` up to 8C048C32: the boot ROM services, the cartridge ROM, the MIE firmware upload, the Maple EEPROM and `nlaVersionInfo` (Taken 84; six misses under Open).
 - naomi/src: `0475c4`'s code all in C: the system flags and credit settings, the old JAMMA link, the system init, the backups' and credits' API; 24 SDK names, two B aliases folded (Taken 85; four misses under Open, the unit still built from asm).
 - naomi/src: `0475c4` misses pass: `FUN_8c0489e2` matches (plain global in the wait loop, `NM_STATIC`), `nlaLoadBootService` 16 -> 8, `nlaCheckCreditEnough` 55 -> 18; fifteen misses left, the unit still built from asm (Taken 86).
+- naomi/src: `cabinet` misses pass: seven more match (`ClearMacFiles`, `VibStart`, `VibStep`, `motorSetupStep`, `RecordPlay`, `compareStage`, `compareScore`), `RankInsert` 182 -> 151, `readReplies` 83 -> 55, `GetAxis` 21 -> 9; eight misses left, the unit still built from asm (Taken 87).

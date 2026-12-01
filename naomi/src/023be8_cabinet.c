@@ -67,16 +67,6 @@ typedef struct {
     int count_0x08;
 } MotorSetupState;
 
-/* An entry's rank keys against the run's, in comparison order. */
-typedef struct {
-    int stage_0x00;
-    int runStage_0x04;
-    int score_0x08;
-    int runScore_0x0c;
-    int time_0x10;
-    int runTime_0x14;
-} RankKeys;
-
 /* ====================
  * Non-initialized Globals
  * ====================
@@ -111,9 +101,9 @@ STATIC void motorLinkReset_8c023d42(void);
 STATIC void showIoError_8c023d9c(int error);
 STATIC void idShowStep_8c024110(IdCheckState *state);
 STATIC void idCodeStep_8c02416c(IdCheckState *state);
-STATIC int compareStage_8c0246f4(RankKeys *keys);
-STATIC int compareScore_8c024714(RankKeys *keys);
-STATIC int compareTime_8c024758(RankKeys *keys);
+STATIC int compareStage_8c0246f4(int *keys);
+STATIC int compareScore_8c024714(int *keys);
+STATIC int compareTime_8c024758(int *keys);
 
 /* ====================
  * Initialized Globals
@@ -349,10 +339,12 @@ STATIC VibStep **init_vibPatterns_8c0588ac[] = {
     init_vibPatternsJ_8c058894,
 };
 
-/* A run's rank keys: each entry's, then the run's. */
-STATIC int (*init_compareFirst_8c0588b8)(RankKeys *keys) = compareStage_8c0246f4;
-STATIC int (*init_compareSecond_8c0588bc)(RankKeys *keys) = compareScore_8c024714;
-STATIC int (*init_compareThird_8c0588c0)(RankKeys *keys) = compareTime_8c024758;
+/* Over RankInsert's keys; each breaks a tie with the next. */
+STATIC int (*init_compares_8c0588b8[])(int *keys) = {
+    compareStage_8c0246f4,
+    compareScore_8c024714,
+    compareTime_8c024758,
+};
 
 STATIC CabinetRankEntry init_defaultRanking0_8c0588c4[10] = {
     { 1, { 8, 12, 0 }, 22, 330, 0 },
@@ -590,8 +582,8 @@ void CabinetClearMacFiles_8c0240c8(void) {
     int *file;
     int i;
 
-    var_macFiles_8c1742e8.count_0x50 = 0;
     file = var_macFiles_8c1742e8.file_0x00;
+    var_macFiles_8c1742e8.count_0x50 = 0;
     for (i = 0; i < 10; i++, file++) {
         *file = -1;
     }
@@ -687,15 +679,17 @@ void CabinetApplyVolume_8c024294(Uint32 scene) {
 void CabinetVibStart_8c0242f4(int pattern) {
     int started;
 
-    if (pattern <= 6 && pattern > 2 && var_settings_8c174164.operator_0x16c.motorType_0x05 != 3) {
-        started = var_vibPlayer_8c174340.started_0x0c;
-        if (started != 0) {
-            if (pattern > var_vibPlayer_8c174340.pattern_0x00) {
+    if (pattern <= 6 && pattern > 2) {
+        if (var_settings_8c174164.operator_0x16c.motorType_0x05 != 3) {
+            started = var_vibPlayer_8c174340.started_0x0c;
+            if (started != 0) {
+                if (pattern > var_vibPlayer_8c174340.pattern_0x00) {
+                    var_vibPlayer_8c174340.pattern_0x00 = pattern;
+                }
+            } else if (started == 0) {
+                CabinetVibReset_8c0243a2();
                 var_vibPlayer_8c174340.pattern_0x00 = pattern;
             }
-        } else if (started == 0) {
-            CabinetVibReset_8c0243a2();
-            var_vibPlayer_8c174340.pattern_0x00 = pattern;
         }
     }
 }
@@ -704,18 +698,17 @@ void CabinetVibStep_8c024332(void) {
     VibStep **patterns = init_vibPatterns_8c0588ac[var_settings_8c174164.operator_0x16c.motorType_0x05];
     VibStep *steps;
 
-    if (var_vibPlayer_8c174340.pattern_0x00 == 6) {
-        return;
-    }
-    steps = patterns[var_vibPlayer_8c174340.pattern_0x00];
-    if (var_vibPlayer_8c174340.frame_0x08++ == 0) {
-        CabinetMotorSend_8c024554(steps[var_vibPlayer_8c174340.step_0x04].cmd_0x00);
-        var_vibPlayer_8c174340.started_0x0c = 1;
-    } else if (steps[var_vibPlayer_8c174340.step_0x04].frames_0x01 < var_vibPlayer_8c174340.frame_0x08) {
-        var_vibPlayer_8c174340.step_0x04++;
-        var_vibPlayer_8c174340.frame_0x08 = 0;
-        if (steps[var_vibPlayer_8c174340.step_0x04].cmd_0x00 == 0) {
-            CabinetVibReset_8c0243a2();
+    if (var_vibPlayer_8c174340.pattern_0x00 != 6) {
+        steps = patterns[var_vibPlayer_8c174340.pattern_0x00];
+        if (var_vibPlayer_8c174340.frame_0x08++ == 0) {
+            CabinetMotorSend_8c024554(steps[var_vibPlayer_8c174340.step_0x04].cmd_0x00);
+            var_vibPlayer_8c174340.started_0x0c = 1;
+        } else if (steps[var_vibPlayer_8c174340.step_0x04].frames_0x01 < var_vibPlayer_8c174340.frame_0x08) {
+            var_vibPlayer_8c174340.step_0x04++;
+            var_vibPlayer_8c174340.frame_0x08 = 0;
+            if (steps[var_vibPlayer_8c174340.step_0x04].cmd_0x00 == 0) {
+                CabinetVibReset_8c0243a2();
+            }
         }
     }
 }
@@ -730,8 +723,9 @@ void CabinetVibReset_8c0243a2(void) {
 /* 1 once done: the model letter, then the steering centre a nibble at a
    time, each sent while count is at most 5. */
 STATIC int motorSetupStep_8c0243e0(MotorSetupState *state) {
-    char models[3] = { 'D', 'G', 'J' };
-    char model = models[var_settings_8c174164.operator_0x16c.motorType_0x05];
+    Uint8 models[3] = { 'D', 'G', 'J' };
+    Uint8 model = models[var_settings_8c174164.operator_0x16c.motorType_0x05];
+    AxisRange *steering;
 
     switch (state->step_0x00) {
     case 0:
@@ -755,7 +749,8 @@ STATIC int motorSetupStep_8c0243e0(MotorSetupState *state) {
         }
         break;
     case 3:
-        CabinetMotorSend_8c024554(((var_settings_8c174164.steering_0x1c.center_0x02 & 0xf0) >> 4) - 0x30);
+        steering = &var_settings_8c174164.steering_0x1c;
+        CabinetMotorSend_8c024554(((steering->center_0x02 & 0xf0) >> 4) - 0x30);
         state->step_0x00++;
         if (++state->count_0x08 > 5) {
             state->count_0x08 = 0;
@@ -763,7 +758,8 @@ STATIC int motorSetupStep_8c0243e0(MotorSetupState *state) {
         }
         break;
     case 4:
-        CabinetMotorSend_8c024554((var_settings_8c174164.steering_0x1c.center_0x02 & 0xf) - 0x40);
+        steering = &var_settings_8c174164.steering_0x1c;
+        CabinetMotorSend_8c024554((steering->center_0x02 & 0xf) - 0x40);
         state->step_0x00++;
         if (++state->count_0x08 > 5) {
             state->count_0x08 = 0;
@@ -855,9 +851,9 @@ void CabinetSubtractTally_8c0246ea(int delta) {
     var_tally_8c174350 -= delta;
 }
 
-STATIC int compareStage_8c0246f4(RankKeys *keys) {
-    int runStage = keys->runStage_0x04;
-    int stage = keys->stage_0x00;
+STATIC int compareStage_8c0246f4(int *keys) {
+    int runStage = keys[1];
+    int stage = keys[0];
 
     if (runStage > stage) {
         return 1;
@@ -865,13 +861,13 @@ STATIC int compareStage_8c0246f4(RankKeys *keys) {
     if (runStage < stage) {
         return 0;
     }
-    return init_compareSecond_8c0588bc(keys);
+    return init_compares_8c0588b8[1](keys);
 }
 
 /* Lower is better. */
-STATIC int compareScore_8c024714(RankKeys *keys) {
-    int score = keys->score_0x08;
-    int runScore = keys->runScore_0x0c;
+STATIC int compareScore_8c024714(int *keys) {
+    int runScore = keys[3];
+    int score = keys[2];
 
     if (runScore < score) {
         return 1;
@@ -879,12 +875,12 @@ STATIC int compareScore_8c024714(RankKeys *keys) {
     if (runScore > score) {
         return 0;
     }
-    return (*init_compareThird_8c0588c0)(keys);
+    return init_compares_8c0588b8[2](keys);
 }
 
-STATIC int compareTime_8c024758(RankKeys *keys) {
-    int runTime = keys->runTime_0x14;
-    int time = keys->time_0x10;
+STATIC int compareTime_8c024758(int *keys) {
+    int runTime = keys[5];
+    int time = keys[4];
 
     if (runTime > time) {
         return 1;
@@ -896,7 +892,8 @@ STATIC int compareTime_8c024758(RankKeys *keys) {
 }
 
 int CabinetRankInsert_8c02476e(int table, int stage) {
-    RankKeys keys;
+    /* An entry's and the run's stage, score and time, in pairs. 6-9 unused. */
+    int keys[10];
     int now = nlaGetTotalTime();
     CabinetRankEntry *entries = var_settings_8c174164.rankings_0x2c[table];
     int time = now - var_playStart_8c174354;
@@ -906,31 +903,31 @@ int CabinetRankInsert_8c02476e(int table, int stage) {
 
     for (i = 0; i < 10; i++) {
         entry = &entries[i];
-        keys.stage_0x00 = entry->stage_0x04;
-        keys.runStage_0x04 = stage;
-        keys.score_0x08 = entry->score_0x08;
-        keys.runScore_0x0c = var_tally_8c174350;
-        keys.time_0x10 = entry->time_0x0c;
-        keys.runTime_0x14 = time;
-        if ((*init_compareFirst_8c0588b8)(&keys)) {
-            for (j = 8; j >= i; j--) {
-                entries[j + 1].name_0x01[0] = entries[j].name_0x01[0];
-                entries[j + 1].name_0x01[1] = entries[j].name_0x01[1];
-                entries[j + 1].name_0x01[2] = entries[j].name_0x01[2];
-                entries[j + 1].stage_0x04 = entries[j].stage_0x04;
-                entries[j + 1].score_0x08 = entries[j].score_0x08;
-                entries[j + 1].time_0x0c = entries[j].time_0x0c;
+        keys[0] = entry->stage_0x04;
+        keys[1] = stage;
+        keys[2] = entry->score_0x08;
+        keys[3] = var_tally_8c174350;
+        keys[4] = entry->time_0x0c;
+        keys[5] = time;
+        if (init_compares_8c0588b8[0](keys)) {
+            for (j = 9; j > i; j--) {
+                entries[j].name_0x01[0] = entries[j - 1].name_0x01[0];
+                entries[j].name_0x01[1] = entries[j - 1].name_0x01[1];
+                entries[j].name_0x01[2] = entries[j - 1].name_0x01[2];
+                entries[j].stage_0x04 = entries[j - 1].stage_0x04;
+                entries[j].score_0x08 = entries[j - 1].score_0x08;
+                entries[j].time_0x0c = entries[j - 1].time_0x0c;
             }
-            entry->stage_0x04 = keys.runStage_0x04;
-            entry->score_0x08 = keys.runScore_0x0c;
-            entry->time_0x0c = keys.runTime_0x14;
-            for (j = 0; j < 9; j++) {
-                if (entries[j].stage_0x04 == entries[j + 1].stage_0x04 &&
-                    entries[j].score_0x08 == entries[j + 1].score_0x08 &&
-                    entries[j].time_0x0c == entries[j + 1].time_0x0c) {
-                    entries[j + 1].rank_0x00 = entries[j].rank_0x00;
+            entry->stage_0x04 = keys[1];
+            entry->score_0x08 = keys[3];
+            entry->time_0x0c = keys[5];
+            for (j = 1; j < 10; j++) {
+                if (entries[j - 1].stage_0x04 == entries[j].stage_0x04 &&
+                    entries[j - 1].score_0x08 == entries[j].score_0x08 &&
+                    entries[j - 1].time_0x0c == entries[j].time_0x0c) {
+                    entries[j].rank_0x00 = entries[j - 1].rank_0x00;
                 } else {
-                    entries[j + 1].rank_0x00 = j + 2;
+                    entries[j].rank_0x00 = j + 1;
                 }
             }
             return i;
@@ -943,12 +940,14 @@ void CabinetRecordPlay_8c0248d8(int mode) {
     CabinetPlayTimes *times = &var_settings_8c174164.times_0x10;
     CabinetPlayCounts *counts = &var_settings_8c174164.counts_0x08;
     Uint32 time;
+    Uint32 next;
     SYS_RTC_DATE date;
 
     syRtcGetDate(&date);
     syRtcDateToCount(&date, &time);
     time -= var_playStart_8c174354;
-    if (times->total_0x00 + time < times->total_0x00) {
+    next = times->total_0x00 + time;
+    if (next < times->total_0x00) {
         times->total_0x00 = 0xffffffff;
     } else {
         times->total_0x00 += time;
@@ -959,13 +958,15 @@ void CabinetRecordPlay_8c0248d8(int mode) {
     if (time > times->max_0x08) {
         times->max_0x08 = time;
     }
-    if (counts->plays_0x00 + 1 < counts->plays_0x00) {
+    next = counts->plays_0x00 + 1;
+    if (next < counts->plays_0x00) {
         counts->plays_0x00 = 0xffffffff;
     } else {
-        counts->plays_0x00 = counts->plays_0x00 + 1;
+        counts->plays_0x00 = next;
     }
     if (mode == 1) {
-        if (counts->field_0x04 + 1 < counts->field_0x04) {
+        next = counts->field_0x04 + 1;
+        if (next < counts->field_0x04) {
             counts->field_0x04 = 0xffffffff;
         } else {
             counts->field_0x04++;
@@ -1104,22 +1105,19 @@ int CabinetGetSteering_8c024c14(void) {
 int CabinetGetAxis_8c024c26(int axis) {
     int raw = var_analogs_8c173f60[axis] >> 8;
     int min;
-    int max;
     int range;
 
     switch (axis) {
     case 1:
         min = var_settings_8c174164.accel_0x20.min_0x01;
-        max = var_settings_8c174164.accel_0x20.max_0x00;
-        range = max - min;
+        range = var_settings_8c174164.accel_0x20.max_0x00 - min;
         if (range <= 0) {
             range = 1;
         }
         return (raw - min) * (0xff / range);
     case 2:
         min = var_settings_8c174164.brake_0x24.min_0x01;
-        max = var_settings_8c174164.brake_0x24.max_0x00;
-        range = max - min;
+        range = var_settings_8c174164.brake_0x24.max_0x00 - min;
         if (range <= 0) {
             range = 1;
         }
@@ -1149,8 +1147,8 @@ STATIC void readReplies_8c024ce6(void) {
     int node = nlaJAMMANodes ? 1 : 0;
     JvsBoard *board = &nlaJAMMAInfo[node];
     Uint8 *switches = board->switchInfo_0x94;
-    int players = switches[0];
     int bytes = switches[2];
+    int players = switches[0];
     int analogs = board->analogs_0x98;
     Sint8 *reply = (Sint8 *)&nlaJAMMAInput[node][nlaJAMMAAcknowledgeIndex[node][0x20]];
     int i;
