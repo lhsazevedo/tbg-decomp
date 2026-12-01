@@ -8,11 +8,6 @@ return new class extends TestCase {
     private int $sheet = 0x00c0ffe0;
     private int $texlist = 0x00c0ffd0;
 
-    protected function isAsmObject(): bool
-    {
-        return str_contains($this->objectFile, '/asm/');
-    }
-
     private function select(int $course, int $blink): int
     {
         $this->setSize('__quick_evn_mvn', 4);
@@ -37,8 +32,7 @@ return new class extends TestCase {
                 }
             });
         }
-        // measured; the two objects' frames differ by a word
-        $shade = $this->isAsmObject() ? 0xffff90 : 0xffff94;
+        $shade = 0xffff90;
         foreach ([[64.0, 232.0], [120.0, 88.0], [328.0, 88.0], [384.0, 232.0]] as $i => [$x, $y]) {
             if ($i === $course) {
                 continue;

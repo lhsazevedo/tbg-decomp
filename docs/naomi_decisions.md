@@ -872,6 +872,21 @@ Each one says what was done and how to undo it.
     lines: the archive has their dead tail `rts; nop` as `.DATA.L
     H'0009000B`, the same bytes. Undo: revert the commit.
 
+88. **`title`'s misses, a pass with the tools** (92 of 100 match; still
+    built from asm). Now matching: `drawCursor` (an unused `QuadSpriteSize
+    size`, marked, as `moveCursor` declares: NAOMI's extra frame word),
+    `rankingShown` (`rows` set inside the timer's `if`), `wheelSettle`
+    (`if (first != 26) {..; return;} break;` for the guard), `freeGroup` and
+    `requestMap` (they take the `StopMap *`, whose first member is the
+    group: the parameter's frame slot), `setStateByCredit` (no `menu`
+    local), `wheelIdle` (the dimmed arm first, ending in its draw and
+    `continue`: the `bra` loop entry, nothing hoisted; `alpha - 127`
+    inline, no `dim`). Closer: `stopMapLoading` 7 -> 2 (`TitleStart`'s
+    `int *stored` and `for (i = 0, sum = 0;`), `TitleDrawCredits` 103 -> 77
+    (no `menu` local). The `drawCursor`/`wheelIdle` tests lost their
+    per-object stack addresses. The data layout switch waits for the
+    last eight (see Open).
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1079,41 +1094,49 @@ Each one says what was done and how to undo it.
     `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
     "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
     arrays (measured), and other units need their names. Ours end at 0x1c0.
-- **`title`: fifteen functions do not match** (85 do);
-  the unit is still built from `naomi/asm/028ce4_title.src`.
-  - `drawRows`: the stack slots of the row's y and `&rows_0x34` swap (y at
-    sp+4 in NAOMI). No effect: declaration order, splitting the
-    initialisers; worse: no `Motion` pointer.
-  - `rankingShown`: NAOMI computes `&rows_0x34` into r13 at entry; ours
-    only inside the timer's `if`. No effect: the pointer as a statement, a
-    copy of `screen`; worse: direct member access.
-  - `rankingTask`: NAOMI reloads `&var_creditInfo_8c1d8d20` for `TitleStart`'s
-    argument; ours keeps it in r12 across the calls. No effect: the
-    argument as `?:`; an `if`/`else` of two calls got the branch shape.
-  - `wheelIdle`: NAOMI's loop is not loop-optimised: it branches to the
-    test first, reloads `njSetQuadTexture` and `QuadSpriteDrawPadded` each
-    pass and hoists no float constants (ours hoists 112, 0.2 and 1 into
-    fr13-fr15, so the frame differs and the test branches on the object
-    for the sprite's address). No effect: a `while`, a `switch (i)`.
-  - `wheelSettle`: two scratch picks (r3/r2, r3/r1); after `wheelIdle`, so
-    possibly its miss.
-  - `nameEntryConfirm`, `nameEntryInput`: the scratch pair r2/r3 swaps in
-    one or two blocks each (the brake's `letters[count - 1] = -1`, and
-    `CabinetSetRankName`'s call in `nameEntryConfirm`), opposite ways in the
-    two. No effect or worse: the locals' order, no locals, nested `if`s,
-    pointer arithmetic for the index, the call's argument spelled four ways,
-    the function moved to the top of the file (26 -> 30).
-  - `freeGroup`, `requestMap`: NAOMI keeps the `ResourceGroup *` parameter
-    in a stack slot (frame +4) and reloads it for the call. An
-    address-taken parameter (`(*&group)`) gives the slot but loses
-    `freeGroup`'s tail call; `volatile`, a K&R definition, an `int` compare
-    and a dead `if (0)` call do not give it.
-  - `introLoading`: kind 0's checksum loop clears the sum before the index,
-    reads the stored sum through `ADD #32` rather than `@(32,R4)`, and
-    returns 0 after the `LDS`. No effect or worse: `for (sum = 0, i = 0;`,
-    the declarations swapped, a `Uint8 *` local, `[i / 4]`, `&p[32]`;
-    `*(int *) &p[i]` gives the `ADD` (as `ADD R5`), not kept.
-  - `stopMapTask` (121 lines of diff): NAOMI loads 10.0, 32768.0 and 1 into
+- **`title`: eight functions do not match** (92 do); the unit is still
+  built from `naomi/asm/028ce4_title.src` (Taken 88). Counts are
+  `naomi_wip/helpers_title/tcc.sh`'s.
+  - `stopMapLoading` (2 lines): the return block. NAOMI's null-buffer
+    branch in case 0 jumps past `mov #0,r0` (r0 is the switch value, 0);
+    ours schedules the `mov` after the `lds`. No effect or worse: `if
+    (!buf) break;`, `return 0` inside, `!= NULL`, `RouteGetLatch() == 0`,
+    the outer `if` as an early return, case 0 first, `sum != *stored`,
+    the last `break` dropped, the declarations reordered.
+  - `drawRows` (18): the frame slots of `y` and `rows` swap (NAOMI: y at
+    sp+4). They tie (priori 7, profit -3); forcing either by one priori
+    gives dist 2, not a match; forcing the slots, worse. No effect or
+    worse: `break` for the filter's `return`, the for-init and step
+    orders, `y = y + 32.0f`, `rows` assigned before the loop, `(x += 1)`.
+  - `nameEntryInput` (20), `nameEntryConfirm` (26): the scratch pair r2/r3
+    swaps in the brake block (both) and at `CabinetSetRankName`'s call
+    (`Confirm`): NAOMI's first pick after the byte test is r2. No effect:
+    nested `if`s for the brake's `&&` (both); `*(letters + count - 1)`
+    19. Permuter, 5 minutes each: `Input` T2 dist 14 at best (an
+    extracted `t0`), `Confirm` see Taken 88.
+  - `TitleStart` (20): NAOMI passes `AsqInitQueues`' zeros through `mov
+    r14,r3; mov r3,r5; mov r3,r6` and stores `var_loadingStarted` through
+    `mov r14,r2` (DC's own `TitleStart` has the same shape with `mov #0`:
+    a local CSE of the constant, then shcpep's copy from r14), so NAOMI's
+    zeros there are not the 0 in r14. No effect: both chained stores,
+    `(int) NULL`, `0u`; worse: no `menu` local (40), `menu` set at the
+    top or before `TaskInstall` (22).
+  - `TitleDrawPrompt` (44): NAOMI keeps `&anim` in r5 and
+    `&var_creditInfo` in r6 from the entry (two-reference values, frame.md
+    9) and sets `blink` before the array copies. A `CreditData *credits`
+    local as in `TitleDrawCredits`: no effect. Closest (34) was `int
+    *status` and `NJS_TEXANIM *tanim` locals, not kept: invented.
+  - `TitleDrawCredits` (77; 103 before Taken 88): NAOMI reads `credit_0x00`
+    once for both bounds (a local CSE inside the `&&`; any `(Uint32)` cast
+    blocks it, measured: without the casts the load is shared). The SDK's
+    `NLA_CREDIT_INFO` counts are unsigned, so the fields as `Uint32` would
+    give that without casts, but then the game's signed compares
+    (`rankingTask`, `attract`) need casts of their own: not tried. NAOMI
+    also recomputes `&positions[layout]` in the first two blocks (a local
+    CSE each, spilled) where ours keeps one global temp. Forcing oracle:
+    baseline dist 30, no single count. A `CreditInfo *` for every read:
+    no change.
+  - `stopMapTask` (121): NAOMI loads 10.0, 32768.0 and 1 into
     callee-saved registers, and `var_tampered_8c173ca8` into R4, before the switch;
     `rand()`'s quotient goes through FR4 and the int through R4. Locals
     for all of them, assigned after `TaskUninstall`
@@ -1121,33 +1144,8 @@ Each one says what was done and how to undo it.
     ten;`), bring it to 44 (map and the variants pointer swap R12/R13, the
     `showNameEntry` arguments' order); not kept, they are invented. No
     effect or worse: their declaration order, `!(x % 7)`, `> 1` vs `>= 2`,
-    a `#pragma inline` helper.
-  - `drawCursor` (4 lines): NAOMI's frame is 112 bytes, ours 108; the
-    extra word sits above `shade` and nothing touches it (in `moveCursor`
-    the same spot is `SpriteGetQuadSize`'s return slot, but `drawCursor`
-    makes no such call). No effect or worse: an unused `QuadSpriteSize`,
-    a `NJS_POINT2` copy for the cursor, a panel pointer, the declarations
-    swapped, `Uint32 *sheet`.
-  - `TitleDrawPrompt` (44 lines): NAOMI sets `&anim`, `var_creditInfo_8c1d8d20`, 0
-    and the blink flag in registers before the array copies; SHC emits a
-    block's aggregate copies before its scalar initialisers, whatever the
-    order. Closest (34): `int *status` and `NJS_TEXANIM *tanim` locals; an
-    inner block for the arrays puts them between the copies (42). Not kept:
-    invented.
-  - `TitleDrawCredits` (104 lines): NAOMI reads free play
-    (`coinFlag_0x40`) through the `credits` pointer's base, keeps
-    `layout` and `positions` in registers and recomputes
-    `&positions[layout]` for each draw; ours keeps the pointer. Reading
-    `credits[16]` brings it to 96; a `digits` pointer, `menu` set after the
-    check, the declaration orders: no effect or worse. With `CreditInfo`
-    (Taken 80): every read through one `CreditInfo *` local, 101 (from 103);
-    a `&positions[layout]` pointer local set after the check, 128.
-  - `TitleStart` (20 lines): NAOMI stores `var_loadingStarted` and passes
-    `AsqInitQueues`' two zeros through copies of the zero it keeps in r14,
-    and loads `&var_menuState` before the 1 for `var_titleActive`. No
-    effect: chained assignments, the two stores swapped, `NULL`s. An `int *`
-    to the stored sum (`block + 48`) and `for (i = 0, sum = 0; ...)` fixed
-    the rest.
+    a `#pragma inline` helper. Oracle: baseline dist 14 (variants r14, map
+    r13, 1 r12).
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
   write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
   counts the file as 0 files and still passes (as it does for a PHP fatal
@@ -1266,3 +1264,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s code all in C: the system flags and credit settings, the old JAMMA link, the system init, the backups' and credits' API; 24 SDK names, two B aliases folded (Taken 85; four misses under Open, the unit still built from asm).
 - naomi/src: `0475c4` misses pass: `FUN_8c0489e2` matches (plain global in the wait loop, `NM_STATIC`), `nlaLoadBootService` 16 -> 8, `nlaCheckCreditEnough` 55 -> 18; fifteen misses left, the unit still built from asm (Taken 86).
 - naomi/src: `cabinet` misses pass: seven more match (`ClearMacFiles`, `VibStart`, `VibStep`, `motorSetupStep`, `RecordPlay`, `compareStage`, `compareScore`), `RankInsert` 182 -> 151, `readReplies` 83 -> 55, `GetAxis` 21 -> 9; eight misses left, the unit still built from asm (Taken 87).
+- naomi/src: `title` misses pass: seven more match (`drawCursor`, `rankingShown`, `wheelSettle`, `freeGroup`, `requestMap`, `setStateByCredit`, `wheelIdle`), `stopMapLoading` 7 -> 2, `TitleDrawCredits` 103 -> 77; eight misses left, the unit still built from asm (Taken 88).

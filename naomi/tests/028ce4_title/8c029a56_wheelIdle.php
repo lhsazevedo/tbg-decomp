@@ -30,11 +30,6 @@ return new class extends TestCase {
         });
     }
 
-    protected function isAsmObject(): bool
-    {
-        return str_contains($this->objectFile, '/asm/');
-    }
-
     private function wheel(int $counter): int
     {
         $this->setSize('_njSetQuadTexture', 4);
@@ -49,8 +44,7 @@ return new class extends TestCase {
 
     private function shouldDraw(int $wheel, int $alpha, array $middle): void
     {
-        // sp+0: NAOMI saves r8-r14 and pr, ours also fr13-fr15
-        $sprite = $this->isAsmObject() ? 0xffffbc : 0xffffb0;
+        $sprite = 0xffffbc;
         $dim = max($alpha - 127, 0);
         for ($i = 0; $i < 9; $i++) {
             if ($i == 4) {

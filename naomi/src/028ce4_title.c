@@ -499,7 +499,7 @@ STATIC int rankingSlideOut_8c02920c(RankingScreen *screen) {
 }
 
 STATIC int rankingShown_8c0292d0(RankingScreen *screen) {
-    ScreenMotion *rows = &screen->rows_0x34;
+    ScreenMotion *rows;
     njSetTexture(var_rankingSheet_8c1d912c.texlist_0x00);
     njQuadTextureStart(1);
     njSetQuadTexture(0, 0xffffffff);
@@ -509,6 +509,7 @@ STATIC int rankingShown_8c0292d0(RankingScreen *screen) {
     njQuadTextureEnd();
     scrollBackground_8c029080(screen);
     if (--screen->timer_0x08 < 0) {
+        rows = &screen->rows_0x34;
         RenderStartFadeOut_8c022b60(90);
         screen->mode_0x00 = 3;
         rows->value_0x18 = 0.0f;
@@ -802,36 +803,36 @@ STATIC void wheelScrollRight_8c0299de(ScreenMotion *wheel, WheelThresholds *thre
 /* The middle letter pulses. */
 STATIC void wheelIdle_8c029a56(ScreenMotion *wheel, WheelThresholds *thresholds, int alpha) {
     QuadSpritePadded sprite;
-    int dim = alpha - 127;
     int a;
     int i;
 
     for (i = 0; i < 9; i++) {
-        if (i == 4) {
-            if (++wheel->counter_0x0c < 10) {
-                wheel->value_0x14 += 1.0f;
-            } else if (wheel->counter_0x0c < 19) {
-                wheel->value_0x14 -= 1.0f;
-            } else {
-                wheel->counter_0x0c = 0;
-            }
-            njSetQuadTexture(0, (alpha << 24) | 0xffffff);
-            sprite.sheet_0x00 = var_rankingSheet_8c1d912c.data_0x08;
-            sprite.sprite_0x04 = 3;
-            sprite.uv_0x08 = wheel->first_0x08 + i >= 31 ? wheel->first_0x08 + i - 31 : wheel->first_0x08 + i;
-            sprite.x_0x0c = init_letterX_8c062054[i];
-            sprite.y_0x10 = 112.0f;
-            sprite.z_0x14 = 0.2f;
-            sprite.padX_0x18 = wheel->value_0x14;
-            sprite.padY_0x1c = wheel->value_0x14;
-        } else {
-            a = dim;
+        if (i != 4) {
+            a = alpha - 127;
             if (a < 0) {
                 a = 0;
             }
             njSetQuadTexture(0, (a << 24) | 0x808080);
             setupLetter_8c029920(&sprite, wheel, i);
+            QuadSpriteDrawPadded_8c0275ac(&sprite);
+            continue;
         }
+        if (++wheel->counter_0x0c < 10) {
+            wheel->value_0x14 += 1.0f;
+        } else if (wheel->counter_0x0c < 19) {
+            wheel->value_0x14 -= 1.0f;
+        } else {
+            wheel->counter_0x0c = 0;
+        }
+        njSetQuadTexture(0, (alpha << 24) | 0xffffff);
+        sprite.sheet_0x00 = var_rankingSheet_8c1d912c.data_0x08;
+        sprite.sprite_0x04 = 3;
+        sprite.uv_0x08 = wheel->first_0x08 + i >= 31 ? wheel->first_0x08 + i - 31 : wheel->first_0x08 + i;
+        sprite.x_0x0c = init_letterX_8c062054[i];
+        sprite.y_0x10 = 112.0f;
+        sprite.z_0x14 = 0.2f;
+        sprite.padX_0x18 = wheel->value_0x14;
+        sprite.padY_0x1c = wheel->value_0x14;
         QuadSpriteDrawPadded_8c0275ac(&sprite);
     }
 }
@@ -842,25 +843,25 @@ STATIC void wheelSettle_8c029b72(ScreenMotion *wheel, WheelThresholds *threshold
 
     switch (wheel->dir_0x04) {
         case 0:
-            if (wheel->first_0x08 == 26) {
-                break;
+            if (wheel->first_0x08 != 26) {
+                counter = wheel->counter_0x0c;
+                wheelStart_8c029818(wheel, 2, 2.0f);
+                wheel->counter_0x0c = counter;
+                wheelScrollLeft_8c029966(wheel, thresholds, alpha);
+                wheel->kind_0x00 = 2;
+                return;
             }
-            counter = wheel->counter_0x0c;
-            wheelStart_8c029818(wheel, 2, 2.0f);
-            wheel->counter_0x0c = counter;
-            wheelScrollLeft_8c029966(wheel, thresholds, alpha);
-            wheel->kind_0x00 = 2;
-            return;
+            break;
         case 1:
-            if (wheel->first_0x08 == 26) {
-                break;
+            if (wheel->first_0x08 != 26) {
+                counter = wheel->counter_0x0c;
+                wheelStart_8c029818(wheel, 2, 2.0f);
+                wheel->counter_0x0c = counter;
+                wheelScrollRight_8c0299de(wheel, thresholds, alpha);
+                wheel->kind_0x00 = 2;
+                return;
             }
-            counter = wheel->counter_0x0c;
-            wheelStart_8c029818(wheel, 2, 2.0f);
-            wheel->counter_0x0c = counter;
-            wheelScrollRight_8c0299de(wheel, thresholds, alpha);
-            wheel->kind_0x00 = 2;
-            return;
+            break;
         default:
             return;
     }
@@ -1164,22 +1165,22 @@ STATIC void queueCourseMacFiles_8c02a2da(int course) {
     }
 }
 
-STATIC void freeGroup_8c02a490(ResourceGroup *group) {
-    if (group->tlist_0x00 != (NJS_TEXLIST *) -1) {
-        CourseMenuFreeResourceGroup_8c0185c4(group);
+STATIC void freeGroup_8c02a490(StopMap *map) {
+    if (map->group_0x00.tlist_0x00 != (NJS_TEXLIST *) -1) {
+        CourseMenuFreeResourceGroup_8c0185c4(&map->group_0x00);
     }
 }
 
 /* The route map: Shinjuku's for courses 0 and 1, Wangan's for 2 and 3. */
-STATIC void requestMap_8c02a4a8(ResourceGroup *group) {
+STATIC void requestMap_8c02a4a8(StopMap *map) {
     int wangan = var_courseVariants_8c1d9138.course_0x04 >= 2 ? 1 : 0;
     ResourceGroupInfo groups[2] = {
         {"all_map_parts_si.dat", "all_map_si.dat", "all_map_si.pvm", 1},
         {"all_map_parts_wa.dat", "all_map_wa.dat", "all_map_wa.pvm", 1},
     };
 
-    group->tlist_0x00 = (NJS_TEXLIST *) -1;
-    CourseMenuRequestSysResgrp_8c018568(group, &groups[wangan]);
+    map->group_0x00.tlist_0x00 = (NJS_TEXLIST *) -1;
+    CourseMenuRequestSysResgrp_8c018568(&map->group_0x00, &groups[wangan]);
 }
 
 STATIC void drawMap_8c02a4e6(StopMap *map) {
@@ -1194,6 +1195,7 @@ STATIC void drawMap_8c02a4e6(StopMap *map) {
 
 /* Kind 1 reads a checksummed block from the cartridge for kind 0 to check. */
 STATIC int stopMapLoading_8c02a588(StopMap *map) {
+    int *stored;
     int sum;
     Uint32 i;
 
@@ -1220,11 +1222,11 @@ STATIC int stopMapLoading_8c02a588(StopMap *map) {
                 break;
             case 0:
                 if (var_8c173cb4) {
-                    sum = 0;
-                    for (i = 0; i < 32; i++) {
+                    for (i = 0, sum = 0; i < 32; i++) {
                         sum += ((Uint8 *) var_8c173cb4)[i];
                     }
-                    if (((int *) var_8c173cb4)[8] != sum) {
+                    stored = (int *) ((Uint8 *) var_8c173cb4 + 32);
+                    if (*stored != sum) {
                         var_8c173cac = 1;
                     }
                     syFree(var_8c173cb4);
@@ -1354,7 +1356,7 @@ STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
 
     SndUpdateAdxVolFade_8c010a40();
     if (init_stopMapModes_8c0620d4[map->kind_0x0c][map->mode_0x10](map)) {
-        freeGroup_8c02a490(&map->group_0x00);
+        freeGroup_8c02a490(map);
         TaskUninstall_8c014b66(task);
         variants = &var_courseVariants_8c1d9138;
         switch (map->kind_0x0c) {
@@ -1407,7 +1409,7 @@ void TitleShowStopMap_8c02ad5c(int kind) {
     njGarbageTexture(var_tex_8c157af8, 3072);
     AsqInitQueues_8c011f36(2, 0, 0, 1);
     AsqResetQueues_8c011f6c();
-    requestMap_8c02a4a8(&map->group_0x00);
+    requestMap_8c02a4a8(map);
     RouteSetLatch_8c014330();
     AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
 }
@@ -1555,6 +1557,7 @@ STATIC void moveCursor_8c02b0e8(CourseSelect *select) {
 
 /* Shades the other panels; the cursor blinks. */
 STATIC void drawCursor_8c02b2ec(CourseSelect *select) {
+    QuadSpriteSize size; /* unused, as in moveCursor */
     void *sheet = select->sheet_0x00.data_0x00;
     CourseCursor *cursor = &select->cursor_0x14;
     NJS_POLYGON_VTX shade[4] = {
@@ -1810,25 +1813,26 @@ void TitleDrawPrompt_8c02b8d4(int layout) {
 void TitleDrawCredits_8c02baec(int layout) {
     NJS_POINT2 positions[2] = {{448.0f, 400.0f}, {480.0f, 24.0f}};
     CreditData *credits = &var_creditInfo_8c1d8d20.player_0x00[0];
-    MenuState *menu = &var_menuState_8c1bc7a8;
 
     if (var_creditInfo_8c1d8d20.coinFlag_0x40 == 1) {
         return;
     }
-    SpriteDraw_8c014f54(positions[layout].x, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00, 4);
+    SpriteDraw_8c014f54(positions[layout].x, positions[layout].y, -1.1f, &var_menuState_8c1bc7a8.resourceGroupA_0x00,
+                        4);
     if ((Uint32) credits->credit_0x00 <= 9 && (Uint32) credits->credit_0x00 >= 1) {
-        SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00,
-                            init_digitSprites_8c0620f8[credits->credit_0x00]);
+        SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f,
+                            &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->credit_0x00]);
     }
     if (credits->remain_0x04) {
-        SpriteDraw_8c014f54(positions[layout].x + 96.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00,
-                            init_digitSprites_8c0620f8[credits->remain_0x04]);
-        SpriteDraw_8c014f54(positions[layout].x + 112.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00, 15);
-        SpriteDraw_8c014f54(positions[layout].x + 128.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00,
-                            init_digitSprites_8c0620f8[credits->baseRate_0x08]);
+        SpriteDraw_8c014f54(positions[layout].x + 96.0f, positions[layout].y, -1.1f,
+                            &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->remain_0x04]);
+        SpriteDraw_8c014f54(positions[layout].x + 112.0f, positions[layout].y, -1.1f,
+                            &var_menuState_8c1bc7a8.resourceGroupA_0x00, 15);
+        SpriteDraw_8c014f54(positions[layout].x + 128.0f, positions[layout].y, -1.1f,
+                            &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->baseRate_0x08]);
     } else if (credits->credit_0x00 == 0) {
-        SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f, &menu->resourceGroupA_0x00,
-                            init_digitSprites_8c0620f8[credits->credit_0x00]);
+        SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f,
+                            &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->credit_0x00]);
     }
 }
 
@@ -1872,12 +1876,10 @@ void TitleDrawCoinStatus_8c02bcdc(int layout) {
 /* With a credit or a coin in, the state moves to next; without, to noCredit
  * unless it is -1. */
 STATIC void setStateByCredit_8c02bcf4(int next, int noCredit) {
-    MenuState *menu = &var_menuState_8c1bc7a8;
-
     if (var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 || (Uint32) var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04 >= 1) {
-        menu->state_0x18 = next;
+        var_menuState_8c1bc7a8.state_0x18 = next;
     } else if (noCredit != -1) {
-        menu->state_0x18 = noCredit;
+        var_menuState_8c1bc7a8.state_0x18 = noCredit;
     }
 }
 
