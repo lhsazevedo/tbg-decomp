@@ -1585,6 +1585,19 @@ Each one says what was done and how to undo it.
     r2). Found by the combination search (`naomi_wip/lib_combo`). No other
     function moves; the unit still built from asm. Undo: revert the commit.
 
+120. **`FUN_8c048a20` keeps the frame in a `top` local** (`p = top =
+    frame;`, the second header `p = top;`), as the `nlaJAMMAAcknowledge2`
+    pair and `nlaJAMMAAutoCommandEntry` write it. `top` lives across the
+    sends in a frame slot, so the ROM's spill of the frame address
+    (`mov.l r11,@(4,r15)`, after the constant loads) and its reload for the
+    second header follow; ours spilled a CSE of `&frame[0]` from r4 (20 ->
+    12). `p = frame` in either header is 71, `&frame[0]` in the chain 20,
+    `top` set before the first wait 45. Left, the last copy's registers
+    (the ROM's `dst` r4, `n` r6; ours r6, r4): the oracle's `order:9,8,10`
+    gives them, no assignment or declaration order does. Found by the
+    combination search (`naomi_wip/lib_combo`). No other function moves;
+    the unit still built from asm. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1827,7 +1840,7 @@ Each one says what was done and how to undo it.
       pointer difference (NAOMI shifts), so it saves PR and the frame is
       allocated differently; NAOMI also keeps the address's low byte in a
       stack slot for the checksum. Not pursued further.
-    - `FUN_8c048a20` (20): NAOMI spills the frame pointer to a stack slot
+    - `FUN_8c048a20` (12, was 20; Taken 120): NAOMI spills the frame pointer to a stack slot
       once more and swaps the last copy's two registers. Tried: a second
       pointer to the frame (83), statement orders of the last copy. Oracle:
       the last copy's `src` +1 halves it (d3 13 -> 7); `src = var_8c2526e4;
@@ -2481,3 +2494,4 @@ Each one says what was done and how to undo it.
 - naomi: `readReplies` and `IoSendOutputs`, sixth pass (combination search) recorded under Open: nothing below 51 and 136.
 - naomi/src: `0475c4`'s `FUN_8c0478ec` 22 -> 4, dead code between the second copy's two reads of `var_8c2526b4` (Taken 119; combination search in `naomi_wip/lib_combo`); 449 -> 431, the unit still built from asm.
 - naomi: `0475c4`'s CRC functions, combination search recorded under Open: `FUN_8c04778c` gets the ROM's forwarded `b` (8, not kept), `FUN_8c04761a` the oracle's dist 2; none reaches 0.
+- naomi/src: `0475c4`'s `FUN_8c048a20` 20 -> 12, the frame in a `top` local reread for the second header (Taken 120; combination search in `naomi_wip/lib_combo`); 431 -> 423, the unit still built from asm.

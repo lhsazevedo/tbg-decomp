@@ -2034,6 +2034,7 @@ NM_STATIC void FUN_8c0489e2(Uint8 cmd, int size, Uint8 *data) {
 }
 
 STATIC void FUN_8c048a20(void) {
+    Uint8 *top;
     Uint8 frame[64];
     Uint8 *p;
     Uint8 *src;
@@ -2043,7 +2044,7 @@ STATIC void FUN_8c048a20(void) {
     int n;
 
     njWaitVSync();
-    p = &frame[0];
+    p = top = frame;
     *p++ = 1;
     *p++ = 0;
     *p++ = 0;
@@ -2055,7 +2056,7 @@ STATIC void FUN_8c048a20(void) {
     do {
         njWaitVSync();
     } while (kdGetStatus(0, id) != 1);
-    p = &frame[0];
+    p = top;
     *p++ = 3;
     *p++ = 0;
     *p++ = 0;
