@@ -17,11 +17,17 @@ program; the test-mode program after it is ignored). It derives from Rev A
 `./build.py matching --version naomi` matches the ROM (SHA-1
 `556049ceba78d793e463bfc77f5102244e701522`, output in
 `build/output_matching_naomi`). It needs `DC_SDK_R10_1` (see
-`docs/setup.md`); there is no regular build.
+`docs/setup.md`; `DC_SDK_100J` too wherever `cart`'s C is compiled, today
+the test build); there is no regular build.
 
 - The shared units build from `src/` (or `asm/decompiled/`) with R10.1's
   SHC and `VERSION_NAOMI` (Rev A's flag defaults). SHC Release11 compiles
   every C unit to the same object as 1.55J's Release08.
+- A unit can name the SDK whose SHC compiles its C (`build.py`'s
+  `UNIT_SDKS`), wherever it is compiled (matching and test builds). Only
+  `cart` does: the SDK's `nlasec` was built with an older SHC than the rest,
+  and 1.00J's SHC 5.0 Release28 matches it best. SHC 5.0 is C89 (no `//`
+  comments), so `cart` includes `sg_xpt.h` for its types, not `shinobi.h`.
 - The other game units, and every part of the libraries no R10.1 object
   accounts for, are asm in `naomi/asm/<NAOMI address>[_<DC unit>].src`.
   These are build inputs, edited like `asm/decompiled/`. Once a unit builds
@@ -390,7 +396,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   shows the board IDs, the queue of cart files `CabinetLoadMacFiles` loads,
   and a texture loader for `title`. The command meanings, the settings'
   fields and the rankings' keys are inferred from the code.
-- `0474b0_cart` (library, the SDK's `nlasec`): the cartridge's protection chip through the ROM port
+- `0474b0_cart` (library, the SDK's `nlasec`, compiled with SHC 5.0): the cartridge's protection chip through the ROM port
   at 0xa05f7000 (offset high half with flags in bits 15-12, low half, data).
   `nlaPFSBDecodeRequest` writes up to 0x10000 bytes at `addr` + 0x20000 with flags
   0xc000; `nlaPFSBDecodeRead` sets an address (in halfwords) and a 16-bit key

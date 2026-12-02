@@ -1370,6 +1370,21 @@ Each one says what was done and how to undo it.
     compares only one-letter sections (C/D/B), so on these BSG/DSG units it
     reports MATCH without checking; the NAOMI map before and after was
     compared instead. Undo: revert the commit.
+104. **`cart` is compiled with SDK 1.00J's SHC 5.0 Release28** (Decided
+    2026-12-01). `build.py`'s `UNIT_SDKS` names the SDK whose SHC compiles
+    a unit's C, wherever it is compiled (`Toolchain.compiler`; regular,
+    matching and test builds alike); only `naomi/0474b0_cart` has one,
+    `1.00J` (`DC_SDK_100J`, laid out as 1.55J's `DC_SDK`: `shc/bin`,
+    `shc/include`, `shinobi/include`). SHC 5.0 takes the same `.sub`
+    options (all in its `-help`), so no per-unit options. It is C89:
+    `//` comments are errors, so `includes.h`'s and `version.h`'s closing
+    `#endif // ...` became `/* */`, and `cart` includes `sg_xpt.h` (its
+    types; no `//`) instead of `shinobi.h` (R10.1's has `//`, 1.00J's
+    needs a `memory.h` the SDK lacks). Request 12 -> 0, Read 71 -> 55;
+    `cart` still builds from asm in the matching build (Read misses), as
+    the other `naomi/src` units with misses do, so today only the test
+    build compiles its C, and its four tests pass against the SHC 5.0
+    object. All three matching builds match. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1568,8 +1583,12 @@ Each one says what was done and how to undo it.
     a candidate (priori 10, r9) and forcing cannot drop a candidate, so the
     ROM's source must have fewer uses of 4 per block.
     Third pass: the checksum as `for (i = 0; i < 24; i++)` (269).
-- **`cart`: two functions do not match** (`nlaPFSBAccessBank` does), so the
-  unit is still built from `naomi/asm/0474b0_cart.src`. Both differ only in
+- **`cart`: one function does not match** (`nlaPFSBDecodeRead`; built with
+  SHC 5.0 since Taken 104, `nlaPFSBAccessBank` and `nlaPFSBDecodeRequest`
+  match), so the unit is still built from `naomi/asm/0474b0_cart.src`.
+  Counts under SHC 5.0 (`naomi_wip/helpers_cart/tcc.sh`, now through
+  `UNIT_SDKS`): Request 0, Read 55. The passes below measured R10.1's SHC
+  unless they say otherwise. Both differed only in
   registers: `nlaPFSBDecodeRequest` in three scratch picks (`&nlaPFSBBank` and
   0xc000 swap r0/r1; the loop's index copy r1/r2), `nlaPFSBDecodeRead` in its
   allocation (`&nlaPFSBBank`, 0x4001 and the port's low-half address tie at
@@ -1613,8 +1632,8 @@ Each one says what was done and how to undo it.
     still does), and Read's push order and prologue scratch picks become the
     ROM's (71 -> 55; 57 with 5.0r32/5.1r01). 142j's 5.1r04 and 155j/R10.1's
     5.1r08 give 12/71. So Request's picks are a compiler difference, not
-    source; building `cart` with SHC 5.0 is yours to decide (per-unit
-    compiler in `build.py`; no other unit wants one, see the next item).
+    source; `cart` is built with SHC 5.0 (Decided 2026-12-01, Taken 104;
+    no other unit wants one, see the next item).
     Script: `naomi_wip/matching/out/cart/vers/cc.sh VER FILE.c`.
   - **The other units, same axis** (the C unchanged, `tcc.sh`'s options;
     functions with a diff / diff lines; 142j's output is 155j's byte for
@@ -1993,3 +2012,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `CreditInfo`'s counts `Uint32` as nlam.h has them: `TitleDrawCredits` matches (21 -> 0), `(int)` casts on `rankingTask`'s and `attract`'s signed compares; seven `title` misses left, the unit still built from asm (Taken 101).
 - naomi/asm: library-side SDK names, second tier: 39 labels named from table or relocation evidence (`gdfs_`'s 13 table slots, `gdFsOpenRange`, `pdmain_`'s two statics, `mpdrv_init`, seven `sdPstmGet*`, the ADXT and `mw_rna` data), `10a94c` and `112cc0` `@library` (Taken 102).
 - naomi/asm: library layout fixes, no byte moved: 8C0B8E60 and 8C0F3F80-8C0F6004 are NAOMI kamui's `kmsrvice_`/`kmasm_` (two R10.1 `kamui2` members out of the layout, their bytes in `0b7238`/`0f0320`), `kmiInitTimer` at 8C0B7240, 163 labels folded into `_kmiDeviceExtension`, `__nj_screen_`, `__nj_texerr_`, `__nj_SystemConfigStruct_`, `_kmiIntStatisticData` (Taken 103).
+- build.py: a unit can name the SDK whose SHC compiles its C (`UNIT_SDKS`); `cart` uses 1.00J's SHC 5.0 (`DC_SDK_100J`): Request matches, Read 71 -> 55; still built from asm in the matching build (Taken 104).

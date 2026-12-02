@@ -23,4 +23,4 @@
 #define NM_STATIC static
 #endif
 
-#endif // _INCLUDES_H
+#endif /* _INCLUDES_H */

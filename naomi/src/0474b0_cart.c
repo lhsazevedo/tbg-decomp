@@ -1,6 +1,6 @@
 /* @library */
 /* 8c0474b0: the NAOMI SDK's nlasec. */
-#include <shinobi.h>
+#include <sg_xpt.h>
 #include "0474b0_cart.h"
 #include "includes.h"
 

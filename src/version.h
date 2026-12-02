@@ -531,4 +531,4 @@
 #define NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR NAOMI_DEFAULT
 #endif
 
-#endif // _VERSION_H
+#endif /* _VERSION_H */

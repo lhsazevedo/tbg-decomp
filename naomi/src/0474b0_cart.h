@@ -3,7 +3,7 @@
 #ifndef _0474B0_CART_H
 #define _0474B0_CART_H
 
-#include <shinobi.h>
+#include <sg_xpt.h>
 
 /* Nothing calls it. */
 void nlaPFSBAccessBank(int on);

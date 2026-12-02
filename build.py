@@ -190,6 +190,11 @@ NAOMI_UNITS = [
     "naomi/049d8c_jvs",
 ]
 
+# Units whose C another SDK's SHC compiles (an SDKS key), wherever it is compiled
+UNIT_SDKS = {
+    "naomi/0474b0_cart": "1.00J",   # nlasec predates SHC 5.1; 5.0r28 matches it best
+}
+
 
 class Sdk(NamedTuple):
     """Where an SDK keeps its tools and headers, from its root ($env)."""
@@ -200,6 +205,7 @@ class Sdk(NamedTuple):
 
 
 SDKS = {
+    "1.00J": Sdk("DC_SDK_100J", "shc/bin", "bin", ("shc/include", "shinobi/include")),
     "1.55J": Sdk("DC_SDK", "shc/bin", "bin", ("shc/include", "shinobi/include")),
     "R10.1": Sdk("DC_SDK_R10_1", "UtlDevHitachi", "UtlDevHitachi", ("Include/SHC", "Include")),
 }
@@ -296,6 +302,7 @@ class Toolchain:
         self.verbose = verbose
         self.listing = listing
         self.warnings = 0
+        self.others = {}
         tmp = BUILD / "tmp"
         tmp.mkdir(parents=True, exist_ok=True)
         self.win_root, win_tmp = host.paths(self.root, tmp)
@@ -341,8 +348,18 @@ class Toolchain:
         out.flush()
 
     def summary(self):
-        if self.warnings:
-            print(f"{self.warnings} warning{'s' if self.warnings > 1 else ''}")
+        warnings = self.warnings + sum(t.warnings for t in self.others.values())
+        if warnings:
+            print(f"{warnings} warning{'s' if warnings > 1 else ''}")
+
+    def compiler(self, src):
+        """The toolchain that compiles a C source: its unit's SDK's (UNIT_SDKS), else this one."""
+        sdk = next((s for u, s in UNIT_SDKS.items() if c_source(u) == src), None)
+        if sdk is None or SDKS[sdk] == self.sdk:
+            return self
+        if sdk not in self.others:
+            self.others[sdk] = Toolchain(self.host, self.verbose, self.listing, sdk)
+        return self.others[sdk]
 
     def asmsh(self, src, obj, defines=()):
         flags = [f"-define={d}=1" for d in defines] + ASMSH_FLAGS
@@ -437,7 +454,7 @@ def build_regular(sdk, args):
     for unit in UNITS:
         src = c_source(unit)
         obj = obj_path(out, src)
-        sdk.shc(src, obj, BUILD / "shc.sub", defines)
+        sdk.compiler(src).shc(src, obj, BUILD / "shc.sub", defines)
         objs.append(obj)
     sdk.link(objs, out)
     sdk.elf2bin(out / "tbg.elf")
@@ -461,7 +478,7 @@ def build_matching(sdk, args):
         else:
             src = c_source(unit)
             obj = obj_path(out, src)
-            sdk.shc(src, obj, BUILD / "shc_matching.sub", defines)
+            sdk.compiler(src).shc(src, obj, BUILD / "shc_matching.sub", defines)
         objs.append(obj)
     if version.asm:
         for src in sorted(version.asm.glob("*.src")):
@@ -495,7 +512,7 @@ def build_test(sdk, args):
     for src in asm_srcs:
         sdk.asmsh(src, obj_path(out, src), ["UNIT_TESTING"])
     for src in c_srcs:
-        sdk.shc(src, obj_path(out, src), BUILD / "shc_testing.sub",
+        sdk.compiler(src).shc(src, obj_path(out, src), BUILD / "shc_testing.sub",
                 ["__SHC__", "UNIT_TESTING", version_define(args.version)])
     sdk.summary()
 
