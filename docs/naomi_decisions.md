@@ -1553,7 +1553,8 @@ Each one says what was done and how to undo it.
   `_kmChangeDisplayDitherMode` -> `kmfSetNoWaitVSyncAtDisplayModeChange`,
   `_LSC_LockCrs`/`_LSC_UnlockCrs` -> `mwRnaLockCs`/`mwRnaUnlockCs`.
 - **`cart`:** built with SHC 5.0 (`dc_sdk/100j`) through a per-unit compiler
-  in `build.py`. `addr` as Read's loop counter: not for now.
+  in `build.py`. `addr` as Read's loop counter (Read 38 under 5.0): a known
+  lever, recorded and not applied; better forms are still wanted.
 - **`input` + `cabinet`:** one source, not NAOMI's `.c` wrapper: `cabinet`'s
   code goes into `input`'s source behind a NAOMI flag, like every other
   NAOMI difference. The unit is renamed `input` -> `io` (ShortUnit `Io`);
@@ -1756,8 +1757,8 @@ Each one says what was done and how to undo it.
     on the `data` variant leaves only scratch picks).
   - Read, measured (R10.1 / 5.0r28): the loop counter as the dead `addr`
     parameter, `for (addr = 0; addr < size / 2; addr++)`, 58 / 38 (the ROM's
-    loop: `size / 2` copied to r7, the counter in r4); that spelling is yours
-    to judge. Also `key` reused as the word 65 / 49, `key` as the raw read
+    loop: `size / 2` copied to r7, the counter in r4); known, not applied
+    (Decided 2026-12-01). Also `key` reused as the word 65 / 49, `key` as the raw read
     62 / 42, a `data` local 70-77 / 48-65, `Uint16 word` 42 (5.0r28), `&
     0xffff` 38, the assignment inside the store 54, `nlasec.h`'s
     prototype types (`char *`, `unsigned short passcode`) 71, `int`/`long`/
