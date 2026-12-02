@@ -1511,6 +1511,15 @@ Each one says what was done and how to undo it.
     the ROM does) gives 36; `initNameEntry`'s parameter and
     `NameEntry.playMode_0x10` take the same type (neutral). Undo: revert
     the commit.
+113. **`var_systemSwitches_8c173d5e` is one byte**, followed by
+    `var_8c173d5f[0x201]`, a placeholder for the unreferenced span up to
+    `var_analogs_8c173f60` (the old 0x202-byte array was only our label
+    over the gap). Nothing reads past the first byte, and the array's
+    `[0]` read is not what NAOMI compiled: a scalar's byte test loads the
+    address into r3 and the byte into r0 as the ROM does, in
+    `IoUpdateCredits` (12 -> 0) and `IoReadSwitches` (12 -> 0);
+    `readReplies`' store is unchanged (53). Same B (dcdiff, test build);
+    the archive's label is split the same way. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -2258,3 +2267,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title`'s `stopMapTask` rolls through `fraction`/`roll` locals and `playMode` is `Uint32`: 116 -> 36 (Taken 112).
 - naomi: `title`'s misses, fourth pass recorded under Open: `drawRows`' fix is a profit-only change (oracle), `TitleDrawPrompt` needs dead references (owner), `TitleStart` and `stopMapTask` left with one tie each.
 - naomi: `0475c4`'s misses, fourth pass recorded under Open: no change kept (504 lines); the libam revision's bytes equal the ROM's, title's unsigned-zero rule does not reach `nlaCheckCreditEnough`, the `nlaJAMMAAcknowledge2` pair's slot reads as a spill (owner).
+- src, naomi: `io`'s system-switch byte is a scalar (the rest of its span a placeholder): `IoUpdateCredits` and `IoReadSwitches` 12 -> 0; five misses left (Taken 113).

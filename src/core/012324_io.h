@@ -146,7 +146,8 @@ typedef struct {
 extern Uint8 var_8c173d2c[2];
 extern Uint8 var_switchBytes_8c173d2e[2][16];
 extern CabinetSwitches var_switches_8c173d4e[2];
-extern Uint8 var_systemSwitches_8c173d5e[0x202];
+extern Uint8 var_systemSwitches_8c173d5e;
+extern Uint8 var_8c173d5f[0x201];
 extern Uint16 var_analogs_8c173f60[0x100];
 extern CabinetOutputs var_outputs_8c174160;
 extern CabinetSettings var_settings_8c174164;

@@ -108,7 +108,8 @@ char var_bootSentinel_8c157aec[12];
 Uint8 var_8c173d2c[2];
 Uint8 var_switchBytes_8c173d2e[2][16];
 CabinetSwitches var_switches_8c173d4e[2];
-Uint8 var_systemSwitches_8c173d5e[0x202];
+Uint8 var_systemSwitches_8c173d5e;
+Uint8 var_8c173d5f[0x201];
 Uint16 var_analogs_8c173f60[0x100];
 CabinetOutputs var_outputs_8c174160;
 CabinetSettings var_settings_8c174164;
@@ -1603,7 +1604,7 @@ void IoUpdateCredits_8c024ba0(void) {
         sdMidiSetVol(var_midiHandles_8c0fcd28[0], 0, 0);
         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 24, 0);
     }
-    if ((var_systemSwitches_8c173d5e[0] & 0x40) && var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 <= 9) {
+    if ((var_systemSwitches_8c173d5e & 0x40) && var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 <= 9) {
         sdMidiSetVol(var_midiHandles_8c0fcd28[0], 0, 0);
         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 24, 0);
     }
@@ -1669,7 +1670,7 @@ STATIC void readReplies_8c024ce6(void) {
 
     if (*reply == 1) {
         reply++;
-        var_systemSwitches_8c173d5e[0] = *reply++;
+        var_systemSwitches_8c173d5e = *reply++;
         for (i = 0; i < players; i++) {
             for (j = 0; j < bytes; j++) {
                 var_switchBytes_8c173d2e[i][j] = *reply++;
@@ -1699,7 +1700,7 @@ void IoReadSwitches_8c024dd4(void) {
         switches->pressed_0x04 = ~switches->prev_0x02 & switches->held_0x00;
         switches->released_0x06 = ~switches->held_0x00 & switches->prev_0x02;
     }
-    if (!(nlaInput6149[5] & 0x10) || (var_systemSwitches_8c173d5e[0] & 0x80)) {
+    if (!(nlaInput6149[5] & 0x10) || (var_systemSwitches_8c173d5e & 0x80)) {
         SbExitSystem_8c014a24();
         njWaitVSync();
         njWaitVSync();

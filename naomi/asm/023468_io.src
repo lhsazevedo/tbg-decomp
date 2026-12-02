@@ -195,6 +195,7 @@
           .EXPORT     _var_switchBytes_8c173d2e
           .EXPORT     _var_switches_8c173d4e
           .EXPORT     _var_systemSwitches_8c173d5e
+          .EXPORT     _var_8c173d5f
           .EXPORT     _var_analogs_8c173f60
           .EXPORT     _var_outputs_8c174160
           .EXPORT     _var_settings_8c174164
@@ -4488,7 +4489,9 @@ _var_switchBytes_8c173d2e:
 _var_switches_8c173d4e:
           .RES.B      16
 _var_systemSwitches_8c173d5e:
-          .RES.B      514
+          .RES.B      1
+_var_8c173d5f:
+          .RES.B      513
 _var_analogs_8c173f60:
           .RES.B      512
 _var_outputs_8c174160:
