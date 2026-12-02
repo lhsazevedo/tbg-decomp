@@ -1331,6 +1331,35 @@ Each one says what was done and how to undo it.
 - **Unused locals:** allowed where they give the frame, marked as unused in
   the source, like `JvsInit`'s `char unused[256]`.
 
+## Decided (2026-12-01)
+
+- **Inferred names:** `var_relineMode` -> `var_relining`, `var_8c173cac` ->
+  `var_checksumFailed_8c173cac`; `docs/gameplay.md` notes that NAOMI's
+  `CabinetVibStart` ignores the DC callers' patterns 0-2.
+- **Kept as they match:** the never-resend `while ((int) &top == -1)`;
+  `backupSize`/`copyBoot`, `nlaGetTestModeCount`'s missing `return`,
+  `CabinetRankInsert`'s `keys[10]`, `drawCursor`'s unused
+  `QuadSpriteSize`; `CabinetGetAxis`' `if ((range = max - min) <= 0)`.
+- **`CreditInfo` counts:** `Uint32`, with one cast on `rankingTask`'s signed
+  compare.
+- **Library names, second tier:** names from table or relocation evidence
+  are accepted, in one commit naming each one's evidence. The coincidences
+  (`FUN_8c0a7084`, `FUN_8c0c264c`) stay unnamed. Batch 5's `njGlobal_`
+  names are accepted; their sizes go with the layout fixes.
+- **Library layout fixes:** one layout-only commit: 8C0B8E60 and
+  8C0F3F80-8C0F6004 as NAOMI `kmsrvice_`/`kmasm_`, `FUN_8c0b7238` moved
+  onto `kmiInitTimer`, the labels that cut one SDK variable merged,
+  `_kmChangeDisplayDitherMode` -> `kmfSetNoWaitVSyncAtDisplayModeChange`,
+  `_LSC_LockCrs`/`_LSC_UnlockCrs` -> `mwRnaLockCs`/`mwRnaUnlockCs`.
+- **`cart`:** built with SHC 5.0 (`dc_sdk/100j`) through a per-unit compiler
+  in `build.py`. `addr` as Read's loop counter: not for now.
+- **`input` + `cabinet`:** one source, not NAOMI's `.c` wrapper: `cabinet`'s
+  code goes into `input`'s source behind a NAOMI flag, like every other
+  NAOMI difference. The unit is renamed `input` -> `io` (ShortUnit `Io`);
+  `Cabinet*` -> `Io*`.
+- **Housekeeping:** `build/f2/` deleted, `tbg-experiments/matching`
+  committed (d03081b), `naomi` pushed.
+
 ## Open (yours)
 
 - **`0475c4`: thirteen functions do not match** (114 of 127 do); the unit is still built
@@ -1872,55 +1901,6 @@ Each one says what was done and how to undo it.
     `__nj_screen_` (4; 0x14, read to +0x10); `__nj_texerr_` (4; 0x20); and
     the ones Taken 95 leaves (`_kmiIntStatisticData`,
     `__nj_SystemConfigStruct_`, ...).
-
-- **Waiting on you (2026-12-01): the overnight run's decisions, with
-  recommendations.** Numbered as in the morning summary; details in the
-  bullets named.
-  1. Suite-level `data` map in sh4objtest (above, option (e)): superseded
-     by Taken 99-100; no sh4objtest feature needed.
-  2. Inferred names (above): `var_relining` (only 0/1 stored);
-     `var_checksumFailed_8c173cac` yes; note the 0/1/2 vibration calls
-     doing nothing on NAOMI in `docs/gameplay.md`.
-  3. `nlaJAMMAAcknowledge2`/`2Double`'s `while ((int) &top == -1)`
-     (`0475c4` bullet): keep; it is the ROM's never-resend behaviour.
-  4. `CreditInfo` counts `Uint32` (`title` bullet): yes, after measuring
-     `attract`; Taken 98 measured `TitleDrawCredits` 21 -> 0 and
-     `rankingTask` 0 -> 2 (one cast on its signed compare).
-  5. Guesses kept because they match (`backupSize`/`copyBoot`,
-     `nlaGetTestModeCount`'s missing `return`, `CabinetRankInsert`'s
-     `keys[10]`, `drawCursor`'s `QuadSpriteSize`): keep.
-  6. Housekeeping: delete the untracked `build/f2/` (old oracle output);
-     put `tbg-experiments/matching` in git (its "NAOMI units" section and
-     the entry 21 lever lines are uncommitted); push `naomi`, merge into
-     `main` after these decisions.
-  7. Names from table or relocation evidence rather than identical code:
-     accept as a second tier, in one commit naming each one's evidence.
-     From Taken 91 (not under its own bullet): `const_8c10c084`
-     (`_gdg_fs_lif_tbl`, now named) names `0756d8`'s other 13 slots
-     (`gdFsInitG` .. `gdFsIsTrayOpenG`); `ADXSTM_Tell`'s relocation names
-     `076b5c`'s `FUN_8c076c8c` `gdFsOpenRange`; 1.42J `pdmain_` names
-     `073374`'s statics `FUN_8c0736e6` `__pd_peripheral_set_id` and
-     `FUN_8c073736` `__pd_peripheral_error` (byte-identical to each other;
-     position decides). From the batch 2-4 bullets: `mpdrv_init`,
-     `10a94c`'s seven `sdPstmGet*`, the ADXT and `mw_rna` data. Leave the
-     coincidences: `FUN_8c0a7084` (`gdFsGetGdDcf`'s tail only) and
-     `FUN_8c0c264c` (three identical `sdSndMemWrite*`).
-  8. Layout and existing-name fixes: one layout-only commit, checked by the
-     data-match and the matching build. 8C0B8E60 and 8C0F3F80-8C0F6004 are
-     NAOMI `kmsrvice_`/`kmasm_`, not R10.1 members (batch 2 and 3
-     bullets); `FUN_8c0b7238` sits on padding before `kmiInitTimer`; the
-     labels that cut one SDK variable (batch 5 bullet). From Taken 91:
-     `njSystem_`'s `_kmfSetNoWaitVSyncAtDisplayModeChange` call lands on
-     our `_kmChangeDisplayDitherMode`, and `mw_rna`'s
-     `mwRnaLockCs`/`mwRnaUnlockCs` on our `_LSC_LockCrs`/`_LSC_UnlockCrs`.
-  9. Batch 5's `njGlobal_` route and its early-ending names (batch 5
-     bullet): accept; the starts are right, sizes are item 8.
-  10. `CabinetGetAxis`' `if ((range = max - min) <= 0)` (Taken 97, the
-      catalogue's assignment-tested-in-place lever): keep.
-  11. `cart` (its bullet, Pass 3): build it with SHC 5.0 (`dc_sdk/100j`)
-      through a per-unit compiler in `build.py` (Request matches, Read
-      71 -> 55); `0475c4`, `cabinet` and `title` only get worse under it.
-      Reusing `addr` as Read's loop counter (38): not for now.
 
 ## Log
 
