@@ -35,14 +35,47 @@
           .EXPORT     __nj_mot_data_type_
           .EXPORT     __nj_mot_shape_data_cnt_
           .EXPORT     __nj_mot_shape_data_type_
+          .EXPORT     __nj_cmotion_data_info_
+          .EXPORT     __nj_lmotion_data_info_
+          .EXPORT     __nj_motion_light
+          .EXPORT     __nj_motlink_data_func_
+          .EXPORT     __nj_shapelink_data_func_
+          .EXPORT     __nj_int_f_func_
+          .EXPORT     __nj_int_a_func_
+          .EXPORT     __nj_motion_translate_data_
+          .EXPORT     __nj_motion_rotate_data_
+          .EXPORT     __nj_motion_scale_data_
+          .EXPORT     __nj_motion_shape_data_
+          .EXPORT     __nj_motlink_data_info_
+          .EXPORT     __nj_shapelink_data_info_
+          .EXPORT     __nj_motlink_data_cnt_
+          .EXPORT     __nj_motlink_data_type_
+          .EXPORT     __nj_motlink_shape_data_cnt_
+          .EXPORT     __nj_motlink_shape_data_type_
+          .EXPORT     __nj_mot_current_data_
+          .EXPORT     __nj_mot_current_frame_
+          .EXPORT     __nj_pos_int_flag_
+          .EXPORT     __nj_ang_int_flag_
+          .EXPORT     __nj_scl_int_flag_
+          .EXPORT     __nj_pnt_int_flag_
+          .EXPORT     __nj_nml_int_flag_
+          .EXPORT     __nj_motion_link_pos_
+          .EXPORT     __nj_motion_link_scl_
+          .EXPORT     __nj_motion_link_ang_
+          .EXPORT     __nj_motion_link_qua_
+          .EXPORT     __nj_shape_link_point_
+          .EXPORT     __nj_shape_link_normal_
           .EXPORT     __nj_mot_shape_spline_cnt_
           .EXPORT     __nj_mot_spline_cnt_
           .EXPORT     __nj_motion_callback_
+          .EXPORT     __nj_d3p_sq_ptr_
+          .EXPORT     __nj_d3t_sq_ptr_
           .EXPORT     __nj_motion_data_info_
           .EXPORT     __nj_motion_int_a_func_
           .EXPORT     __nj_motion_int_f_func_
           .EXPORT     __nj_motion_rotate_
           .EXPORT     __nj_motion_scale_
+          .EXPORT     __nj_motion_rotate_zxy_
           .EXPORT     __nj_motion_shape_
           .EXPORT     __nj_motion_translate_
           .EXPORT     __nj_near_clip_
@@ -52,10 +85,28 @@
           .EXPORT     __nj_scr_aspect_y_
           .EXPORT     __nj_screen_
           .EXPORT     __nj_shape_buf_
+          .EXPORT     __nj_cmotion_int_f_func_
+          .EXPORT     __nj_cmotion_int_l_func_
+          .EXPORT     __nj_cmotion_int_a_func_
+          .EXPORT     __nj_lmotion_int_f_func_
+          .EXPORT     __nj_mot_pos_buf_ptr_
+          .EXPORT     __nj_mot_scl_buf_ptr_
+          .EXPORT     __nj_mot_ang_buf_ptr_
+          .EXPORT     __nj_cmot_pos_buf_ptr_
+          .EXPORT     __nj_cmot_vect_buf_ptr_
+          .EXPORT     __nj_cmot_roll_buf_ptr_
+          .EXPORT     __nj_cmot_ang_buf_ptr_
+          .EXPORT     __nj_lmot_pos_buf_ptr_
+          .EXPORT     __nj_lmot_vect_buf_ptr_
+          .EXPORT     __nj_lmot_rgb_buf_ptr_
+          .EXPORT     __nj_lmot_inten_buf_ptr_
+          .EXPORT     __nj_lmot_rang_buf_ptr_
+          .EXPORT     __nj_lmot_ang_buf_ptr_
           .EXPORT     __nj_shape_data_info_
           .EXPORT     __nj_stack_size_
           .EXPORT     __nj_tex_count
           .EXPORT     __nj_tex_err_surface
+          .EXPORT     __nj_tex_ext_
           .EXPORT     __nj_tex_max_free_size
           .EXPORT     __nj_texerr_
           .EXPORT     __nj_texture_buffer_max_size
@@ -85,7 +136,8 @@
           .EXPORT     _kdgGunReadPort
           .EXPORT     _kdgGunLatchedPort
           .EXPORT     _kdgGunReqPort
-          .EXPORT     _var_8c342498
+          .EXPORT     _kdgGunPosition
+          .EXPORT     _kdgGunFlashTime
           .EXPORT     _kdgGunFlashCount
           .EXPORT     _kdgDmaType
           .EXPORT     _kdgSDCKBCount
@@ -100,7 +152,8 @@
           .EXPORT     __nj_start_vertex_tm
           .EXPORT     __nj_start_vertex_pt
           .EXPORT     __nj_vsync_count_
-          .EXPORT     _var_8c3425ac
+          .EXPORT     __nj_fatal_err_callback_
+          .EXPORT     __nj_motion_camera_
           .EXPORT     __nj_eor_flag_
           .EXPORT     __nj_eov_flag_
           .EXPORT     __nj_render_flag_
@@ -112,7 +165,9 @@
           .EXPORT     __nj_SystemConfigStruct_
           .EXPORT     __nj_ppSurfaceArray
           .EXPORT     __nj_wait_vsync_in_
-          .EXPORT     _var_8c342d7c
+          .EXPORT     __nj_wait_vsync_out_
+          .EXPORT     __nj_motion_data_func_
+          .EXPORT     __nj_shape_data_func_
           .EXPORT     __nj_current_texture_back_
           .EXPORT     __nj_current_texture_bank_back_
           .SECTION    BSG, DATA, ALIGN=4
@@ -154,8 +209,10 @@ _kdgGunLatchedPort:
           .RES.B      4
 _kdgGunReqPort:
           .RES.B      4
-_var_8c342498:
-          .RES.B      16
+_kdgGunPosition:
+          .RES.B      8
+_kdgGunFlashTime:
+          .RES.B      8
 _kdgGunFlashCount:
           .RES.B      4
 _kdgDmaType:
@@ -236,8 +293,10 @@ __nj_vertex_offset_:
           .RES.B      4
 __nj_depth_enable_:
           .RES.B      4
-_var_8c3425ac:
-          .RES.B      68
+__nj_fatal_err_callback_:
+          .RES.B      4
+__nj_motion_camera_:
+          .RES.B      64
 __nj_max_stack_size_:
           .RES.B      4
 __nj_stack_size_:
@@ -288,14 +347,20 @@ __nj_ppSurfaceArray:
           .RES.B      8
 __nj_wait_vsync_in_:
           .RES.B      4
-_var_8c342d7c:
-          .RES.B      12
+__nj_wait_vsync_out_:
+          .RES.B      4
+__nj_motion_data_func_:
+          .RES.B      4
+__nj_shape_data_func_:
+          .RES.B      4
 __nj_motion_translate_:
           .RES.B      4
 __nj_motion_rotate_:
           .RES.B      4
 __nj_motion_scale_:
-          .RES.B      8
+          .RES.B      4
+__nj_motion_rotate_zxy_:
+          .RES.B      4
 __nj_motion_shape_:
           .RES.B      4
 __nj_motion_data_info_:
@@ -309,7 +374,67 @@ __nj_mot_data_type_:
 __nj_mot_shape_data_cnt_:
           .RES.B      2
 __nj_mot_shape_data_type_:
-          .RES.B      814
+          .RES.B      2
+__nj_cmotion_data_info_:
+          .RES.B      28
+__nj_lmotion_data_info_:
+          .RES.B      28
+__nj_motion_light:
+          .RES.B      344
+__nj_motlink_data_func_:
+          .RES.B      8
+__nj_shapelink_data_func_:
+          .RES.B      8
+__nj_int_f_func_:
+          .RES.B      4
+__nj_int_a_func_:
+          .RES.B      4
+__nj_motion_translate_data_:
+          .RES.B      8
+__nj_motion_rotate_data_:
+          .RES.B      8
+__nj_motion_scale_data_:
+          .RES.B      8
+__nj_motion_shape_data_:
+          .RES.B      8
+__nj_motlink_data_info_:
+          .RES.B      56
+__nj_shapelink_data_info_:
+          .RES.B      56
+__nj_motlink_data_cnt_:
+          .RES.B      4
+__nj_motlink_data_type_:
+          .RES.B      4
+__nj_motlink_shape_data_cnt_:
+          .RES.B      4
+__nj_motlink_shape_data_type_:
+          .RES.B      4
+__nj_mot_current_data_:
+          .RES.B      4
+__nj_mot_current_frame_:
+          .RES.B      4
+__nj_pos_int_flag_:
+          .RES.B      2
+__nj_ang_int_flag_:
+          .RES.B      2
+__nj_scl_int_flag_:
+          .RES.B      2
+__nj_pnt_int_flag_:
+          .RES.B      2
+__nj_nml_int_flag_:
+          .RES.B      4
+__nj_motion_link_pos_:
+          .RES.B      48
+__nj_motion_link_scl_:
+          .RES.B      48
+__nj_motion_link_ang_:
+          .RES.B      48
+__nj_motion_link_qua_:
+          .RES.B      32
+__nj_shape_link_point_:
+          .RES.B      16
+__nj_shape_link_normal_:
+          .RES.B      16
 __nj_motion_int_f_func_:
           .RES.B      4
 __nj_motion_int_a_func_:
@@ -321,9 +446,45 @@ __nj_mot_spline_cnt_:
 __nj_mot_shape_spline_cnt_:
           .RES.B      2
 __nj_shape_buf_:
-          .RES.B      72
+          .RES.B      4
+__nj_cmotion_int_f_func_:
+          .RES.B      4
+__nj_cmotion_int_l_func_:
+          .RES.B      4
+__nj_cmotion_int_a_func_:
+          .RES.B      4
+__nj_lmotion_int_f_func_:
+          .RES.B      4
+__nj_mot_pos_buf_ptr_:
+          .RES.B      4
+__nj_mot_scl_buf_ptr_:
+          .RES.B      4
+__nj_mot_ang_buf_ptr_:
+          .RES.B      4
+__nj_cmot_pos_buf_ptr_:
+          .RES.B      4
+__nj_cmot_vect_buf_ptr_:
+          .RES.B      4
+__nj_cmot_roll_buf_ptr_:
+          .RES.B      4
+__nj_cmot_ang_buf_ptr_:
+          .RES.B      4
+__nj_lmot_pos_buf_ptr_:
+          .RES.B      4
+__nj_lmot_vect_buf_ptr_:
+          .RES.B      4
+__nj_lmot_rgb_buf_ptr_:
+          .RES.B      4
+__nj_lmot_inten_buf_ptr_:
+          .RES.B      4
+__nj_lmot_rang_buf_ptr_:
+          .RES.B      4
+__nj_lmot_ang_buf_ptr_:
+          .RES.B      4
 __nj_tex_err_surface:
-          .RES.B      44
+          .RES.B      40
+__nj_tex_ext_:
+          .RES.B      4
 __nj_palette_bpp_:
           .RES.B      4
 __nj_palette_mode_:
@@ -335,7 +496,11 @@ __nj_current_texture_bank_back_:
 __nj_matrix_flag_:
           .RES.B      4
 __nj_motion_callback_:
-          .RES.B      12
+          .RES.B      4
+__nj_d3p_sq_ptr_:
+          .RES.B      4
+__nj_d3t_sq_ptr_:
+          .RES.B      4
 __nj_vertex_easy:
           .RES.B      64
 __nj_vertex_simple:

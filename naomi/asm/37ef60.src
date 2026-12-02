@@ -1,16 +1,25 @@
 ; 37ef60: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     __njm_col
           .EXPORT     __njm_col2
-          .EXPORT     _var_8c37ef60
+          .EXPORT     _polyvtx
+          .EXPORT     _texvtx
           .EXPORT     _vtx2
+          .EXPORT     _vtx3
           .EXPORT     _vtx4
+          .EXPORT     _vtxbuf
           .SECTION    BSG32, DATA, ALIGN=4
-_var_8c37ef60:
-          .RES.B      4160
+_polyvtx:
+          .RES.B      2080
+_texvtx:
+          .RES.B      2080
 _vtx2:
-          .RES.B      256
+          .RES.B      128
+_vtx3:
+          .RES.B      128
 _vtx4:
-          .RES.B      256
+          .RES.B      128
+_vtxbuf:
+          .RES.B      128
 __njm_col:
 __njm_col2:
           .RES.B      96

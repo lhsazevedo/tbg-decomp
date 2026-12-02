@@ -1,6 +1,10 @@
 ; 37e080: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
           .EXPORT     __nj_camera_matrix_
+          .EXPORT     __nj_diff0_
+          .EXPORT     __nj_ambi0_
+          .EXPORT     __nj_diff1_
+          .EXPORT     __nj_ambi1_
           .EXPORT     __nj_cnk_clip_num_
           .EXPORT     __nj_cnk_clip_vtx_
           .EXPORT     __nj_cnk_plist_stack_cnt_
@@ -11,8 +15,12 @@
           .EXPORT     __nj_tmp_local_mtrx_
           .EXPORT     __nj_view_matrix_
           .EXPORT     __nj_view_
-          .EXPORT     _var_8c37e120
-          .EXPORT     _var_8c37e240
+          .EXPORT     __nj_cnk_easy_multilight_buffer_
+          .EXPORT     __nj_cnk_easy_multilight_buffer_mdst_
+          .EXPORT     __nj_cnk_easy_multilight_buffer_dst_
+          .EXPORT     __nj_cnk_simple_multilight_buffer_
+          .EXPORT     __nj_cnk_simple_multilight_buffer_mdst_
+          .EXPORT     __nj_cnk_simple_multilight_buffer_dst_
           .SECTION    BSG32, DATA, ALIGN=4
 __nj_view_:
           .RES.B      32
@@ -20,10 +28,18 @@ __nj_view_matrix_:
           .RES.B      64
 __nj_tmp_local_mtrx_:
           .RES.B      64
-_var_8c37e120:
-          .RES.B      288
-_var_8c37e240:
-          .RES.B      288
+__nj_cnk_easy_multilight_buffer_:
+          .RES.B      80
+__nj_cnk_easy_multilight_buffer_mdst_:
+          .RES.B      16
+__nj_cnk_easy_multilight_buffer_dst_:
+          .RES.B      192
+__nj_cnk_simple_multilight_buffer_:
+          .RES.B      80
+__nj_cnk_simple_multilight_buffer_mdst_:
+          .RES.B      16
+__nj_cnk_simple_multilight_buffer_dst_:
+          .RES.B      192
 __nj_cnk_clip_num_:
           .RES.B      4
 __nj_cnk_clip_vtx_:
@@ -39,5 +55,13 @@ __nj_light_control_:
 __nj_light_queue_:
           .RES.B      160
 __nj_camera_matrix_:
-          .RES.B      128
+          .RES.B      64
+__nj_diff0_:
+          .RES.B      16
+__nj_ambi0_:
+          .RES.B      16
+__nj_diff1_:
+          .RES.B      16
+__nj_ambi1_:
+          .RES.B      16
           .END

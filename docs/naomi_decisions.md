@@ -1441,6 +1441,43 @@ Each one says what was done and how to undo it.
     `_kmiIntStatisticData` new), no byte, size or kept offset moved. Undo:
     revert the commit.
 
+108. **Library labels that span several SDK variables are split**
+    (Decided 2026-12-01), at the owning member's export offsets, each new
+    label named with its export: 16 labels, 69 new labels, six
+    placeholders renamed to the export at their own address (uses in
+    `076fe4` and `0a75f4` with them; nothing pointed inside a split label,
+    so no `+H'off` use moved). A sweep of every data-only `naomi/asm` unit,
+    placing each member by the labels that already carry its export names,
+    found them all; the members agree with every label they share:
+    - R10.1 `kdapi_` (`341b34`): `_var_8c342498` -> `_kdgGunPosition`,
+      `_kdgGunFlashTime` (8 each).
+    - R10.1 `njGlobal_`'s BSG (`341b34`): `_var_8c3425ac` ->
+      `__nj_fatal_err_callback_` + `__nj_motion_camera_` (0x40);
+      `_var_8c342d7c` -> `__nj_wait_vsync_out_` + 2; `__nj_motion_scale_`
+      + 1, `__nj_mot_shape_data_type_` (0x32E) + 30,
+      `__nj_shape_buf_` + 17, `__nj_tex_err_surface` + 1,
+      `__nj_motion_callback_` + 2. All 143 exports now have their label.
+    - R10.1 `njGlobal_`'s BSG32 (`37e080`): `_var_8c37e120` and
+      `_var_8c37e240` -> `__nj_cnk_easy_`/`__nj_cnk_simple_multilight_buffer_`
+      (0x50) + `_mdst_` (0x10) + `_dst_` (0xC0); `__nj_camera_matrix_`
+      (0x40) + `__nj_diff0_`, `__nj_ambi0_`, `__nj_diff1_`, `__nj_ambi1_`.
+    - R10.1 `njModelGlobal_` (`37ef60`, placed by `_vtx2`, `_vtx4`,
+      `__njm_col`): `_var_8c37ef60` -> `_polyvtx` + `_texvtx` (0x820
+      each), `_vtx2` + `_vtx3`, `_vtx4` + `_vtxbuf` (0x80 each).
+    - R10.1 `sd_buffer_` (`34464c`): `_sdgHostCmd2ndBuf` (0x2000) +
+      `_sdgPstmLinearMute`, `_sdgPstmAdpcmMute` (0x1000 each).
+    - `338060`: `_sdgG2LibResult` is `sd_global_variable_`'s whole BSG (4);
+      NAOMI `syCache_`'s BSG (0x14, statics only, no export) follows as
+      `_var_8c338064`, which `syCache_`'s pool in `09ff98` addresses as
+      the raw words `H'8C338064`/`H'8C338068` (left raw).
+    `njModelGlobal_` and `sd_buffer_` were not on Taken 103's list; the
+    sweep found them. No byte moved: the NAOMI binary is identical, the
+    map keeps every symbol at its address (only the six placeholders gone,
+    75 names new), and dcdiff on every `naomi/asm` object differs only in
+    those exports (`338060`, `341b34`, `34464c`, `37e080`, `37ef60`: sizes
+    and kept offsets equal) and the two users' renamed relocation targets
+    (code). All three matching builds match. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1524,7 +1561,7 @@ Each one says what was done and how to undo it.
 - **Library labels that span several SDK variables** (`_sdgG2LibResult` and
   the rest under the batch 5 bullet): split them, on the same evidence
   standard as Taken 103's folds. The early-ending names keep their sizes
-  until something gives one.
+  until something gives one. Done (Taken 108).
 - **`scripts/dcdiff.py`:** learn the long section names (BSG, DSG, CSG, ...)
   so it compares the library units; it reported MATCH on them unchecked
   (Taken 103). Before the splits, which it then verifies. Done (Taken 107).
@@ -1989,22 +2026,13 @@ Each one says what was done and how to undo it.
     `TitleShowStopMap_8c02ad5c` (57, the one `results` calls with 1); replaced.
   So it goes to `naomi/src/` (scaffolded as `028ce4_title.c`). Its 26-byte raw block
   (8C0297DA, an unreferenced function) is decoded.
-- **Library-side SDK-name sweep, batch 5: left after Taken 103** (Taken 95).
+- **Library-side SDK-name sweep, batch 5: left after Taken 108** (Taken 95).
   - Some names end early: a label can stop where the member's own
     relocations land, which may be a static or a field of the export
     (`_kmiTextureRenderParam` 4 of the section's 0x18, `_kmiSystemConfig`
     0x64 of 0x68, `_kdgSystemInfo` 8 of 0x38, `_pdgThOff` 1 of 0x31,
     `_sygMallocFreep` 4 of 0x10). No object carries sizes, and nothing
     found gives these one, so they stay.
-  - Labels that run over more than one SDK variable want a split (a new
-    label), not a merge, so Taken 103 left them: `_sdgG2LibResult` (24
-    bytes at 8C338060; `syCache_`'s BSG starts at 8C338064, so
-    4), `_var_8c342498` (`_kdgGunPosition`, `_kdgGunFlashTime`),
-    `_var_8c3425ac` (`__nj_fatal_err_callback_`, `__nj_motion_camera_`),
-    `_var_8c342d7c` (`__nj_wait_vsync_out_` and two more), `_var_8c37e120`
-    and `_var_8c37e240` (each a multilight buffer and its `_mdst_`/`_dst_`),
-    and `njGlobal_`'s older labels that span many (`__nj_mot_shape_data_type_`
-    0x32E over 31 exports).
 
 ## Log
 
@@ -2078,3 +2106,4 @@ Each one says what was done and how to undo it.
 - src: `cabinet`'s code in `input`'s source behind `NAOMI_CHANGE_CABINET_IO`, the NAOMI `.c` wrapper gone; NAOMI's `023468_input` compiles the DC source (`build.py`); the C object unchanged, the seven misses as they were (Taken 105).
 - src, naomi: `input` -> `io` (`012324_io`, NAOMI `023468_io`), 39 functions `Input*`/`Cabinet*` -> `Io*` (Taken 106).
 - scripts: `dcdiff.py` compares every data section, code told by the object's section attribute (`BSG`, `DSG`, `CSG`, ... were skipped), an empty data section is an error; `dcdiff_test.py` (Taken 107).
+- naomi/asm: library labels spanning several SDK variables split at the members' exports (`kdapi_`, `njGlobal_`, `njModelGlobal_`, `sd_buffer_`, `sd_global_variable_`/`syCache_`): 16 labels, 69 new, six placeholders renamed; no byte moved (Taken 108).

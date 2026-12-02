@@ -85,7 +85,7 @@
           .IMPORT     _kdgGunReadPort
           .IMPORT     _kdgGunLatchedPort
           .IMPORT     _kdgGunReqPort
-          .IMPORT     _var_8c342498
+          .IMPORT     _kdgGunPosition
           .IMPORT     _kdgGunFlashCount
           .IMPORT     _kdgDmaType
           .IMPORT     _kdgSDCKBCount
@@ -896,7 +896,7 @@ LP_8c0a7b4c:
 LP_8c0a7b50:
           .DATA.L     H'A05F80C4
 LP_8c0a7b54:
-          .DATA.L     _var_8c342498
+          .DATA.L     _kdgGunPosition
 LP_8c0a7b58:
           .DATA.L     _kdgFlashFlag
 LP_8c0a7b5c:
@@ -2356,7 +2356,7 @@ LP_8c0a85d0:
           .DATA.L     _mpdrv_get_autoflash
           .DATA.L     H'8C3421FC
 LP_8c0a85d8:
-          .DATA.L     _var_8c342498
+          .DATA.L     _kdgGunPosition
 LP_8c0a85dc:
           .DATA.L     _kdgGunLatchedPort
 LP_8c0a85e0:

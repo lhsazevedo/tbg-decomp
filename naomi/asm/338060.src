@@ -1,5 +1,6 @@
 ; 338060: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _sdgG2LibResult
+          .EXPORT     _var_8c338064
           .EXPORT     _sygChainIsrPool
           .EXPORT     _sygChainKeyTbl
           .EXPORT     _sygSqMmuTAFIFO_POLYEntry
@@ -13,7 +14,9 @@
           .EXPORT     _var_8c3393e8
           .SECTION    BSG, DATA, ALIGN=4
 _sdgG2LibResult:
-          .RES.B      24
+          .RES.B      4
+_var_8c338064:
+          .RES.B      20
 _sygChainIsrPool:
           .RES.B      4096
 _sygChainKeyTbl:

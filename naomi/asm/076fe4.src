@@ -97,7 +97,7 @@
           .IMPORT     __nj_start_vertex_tm
           .IMPORT     __nj_start_vertex_pt
           .IMPORT     __nj_vsync_count_
-          .IMPORT     _var_8c3425ac
+          .IMPORT     __nj_fatal_err_callback_
           .IMPORT     __nj_eor_flag_
           .IMPORT     __nj_eov_flag_
           .IMPORT     __nj_render_flag_
@@ -108,11 +108,11 @@
           .IMPORT     __nj_background_ctx_
           .IMPORT     __nj_ppSurfaceArray
           .IMPORT     __nj_wait_vsync_in_
-          .IMPORT     _var_8c342d7c
+          .IMPORT     __nj_wait_vsync_out_
           .IMPORT     __nj_current_texture_back_
           .IMPORT     __nj_current_texture_bank_back_
-          .IMPORT     _var_8c37e120
-          .IMPORT     _var_8c37e240
+          .IMPORT     __nj_cnk_easy_multilight_buffer_
+          .IMPORT     __nj_cnk_simple_multilight_buffer_
           .IMPORT     __nj_SystemConfigStruct_
           .EXPORT     _njSetTextureMemorySize
           .EXPORT     _njSetEORflag
@@ -307,7 +307,7 @@ LP_8c07711c:
 LP_8c077120:
           .DATA.L     __nj_eov_flag_
 LP_8c077124:
-          .DATA.L     _var_8c3425ac
+          .DATA.L     __nj_fatal_err_callback_
 LP_8c077128:
           .DATA.L     _var_8c32a2e4
 LP_8c07712c:
@@ -911,7 +911,7 @@ LP_8c07754c:
 LP_8c077550:
           .DATA.L     __nj_eov_flag_
 LP_8c077554:
-          .DATA.L     _var_8c3425ac
+          .DATA.L     __nj_fatal_err_callback_
 LP_8c077558:
           .DATA.L     _njSetEORflag
 LP_8c07755c:
@@ -1354,7 +1354,7 @@ LP_8c077854:
 LP_8c077858:
           .DATA.L     __nj_eov_flag_
 LP_8c07785c:
-          .DATA.L     _var_8c3425ac
+          .DATA.L     __nj_fatal_err_callback_
 LP_8c077860:
           .DATA.L     _njSetEORflag
 LP_8c077864:
@@ -1583,11 +1583,11 @@ LP_8c077a10:
 LP_8c077a14:
           .DATA.L     __quick_mvn
 LP_8c077a18:
-          .DATA.L     _var_8c37e120
+          .DATA.L     __nj_cnk_easy_multilight_buffer_
 LP_8c077a1c:
           .DATA.L     _const_8c10c57c
 LP_8c077a20:
-          .DATA.L     _var_8c37e240
+          .DATA.L     __nj_cnk_simple_multilight_buffer_
 LAB_8c077a24:
           BF/S        LAB_8c07799c
           NOP
@@ -2273,7 +2273,7 @@ LP_8c077f38:
 LP_8c077f3c:
           .DATA.L     _pdExecPeripheralServer
 LP_8c077f40:
-          .DATA.L     _var_8c342d7c
+          .DATA.L     __nj_wait_vsync_out_
 LP_8c077f44:
           .DATA.L     __nj_vertex_buffer_
 LP_8c077f48:

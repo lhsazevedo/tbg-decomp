@@ -1,6 +1,8 @@
 ; 34464c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _sdgGlobalWrk
           .EXPORT     _sdgHostCmd2ndBuf
+          .EXPORT     _sdgPstmLinearMute
+          .EXPORT     _sdgPstmAdpcmMute
           .EXPORT     _sdgHostCmdPrimBuf
           .EXPORT     _sdgMemBlk
           .EXPORT     _sdgMemBlkQueue
@@ -22,7 +24,11 @@ _sdgMemBlkQueue:
 _sdgHostCmdPrimBuf:
           .RES.B      544
 _sdgHostCmd2ndBuf:
-          .RES.B      16384
+          .RES.B      8192
+_sdgPstmLinearMute:
+          .RES.B      4096
+_sdgPstmAdpcmMute:
+          .RES.B      4096
 _sygG2WrkImg:
           .RES.B      308
 _sygG2DmaSuspendAll:
