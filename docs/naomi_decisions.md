@@ -1484,6 +1484,12 @@ Each one says what was done and how to undo it.
     before the `lds` (2 -> 0); every `return 0`/`break` spelling of it
     sets r0 or merges the exit. The forcing oracle had nothing to move
     (registers already match, T0). Undo: revert the commit.
+110. **The name entry's held-pedal tests are `== 0`** (`accelHeld`,
+    `brakeHeld` in `nameEntryInput` and `nameEntryConfirm`): `!flag` left
+    the r2/r3 scratch picks after the byte test swapped. `brakeHeld == 0`
+    alone fixes `Input` (20 -> 0); `Confirm` needs both (26 -> 18 with
+    `accelHeld`, 8 with `brakeHeld`, 0 with both); both spellings in both
+    functions keep `Input` at 0. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1881,7 +1887,7 @@ Each one says what was done and how to undo it.
     right after `node` (83), after `board` (79), after `switches` (71).
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
-- **`title`: six functions do not match** (94 do; `stopMapLoading` by Taken 109); the unit is still
+- **`title`: four functions do not match** (96 do; `stopMapLoading`, `nameEntryInput` and `nameEntryConfirm` by Taken 109-110); the unit is still
   built from `naomi/asm/028ce4_title.src` (Taken 88, 98, 101). Counts are
   `naomi_wip/helpers_title/tcc.sh`'s.
   - `drawRows` (18): the frame slots of `y` and `rows` swap (NAOMI: y at
@@ -1893,15 +1899,6 @@ Each one says what was done and how to undo it.
     24), `rows` set inside the highlight `if` (`rankingShown`'s lever, 44),
     no `rows` local (81); the uninitialised ones' order (`y` first or last,
     `rowY` before `y`, `row` last, `i` before `x`): no effect.
-  - `nameEntryInput` (20), `nameEntryConfirm` (26): the scratch pair r2/r3
-    swaps in the brake block (both) and at `IoSetRankName`'s call
-    (`Confirm`): NAOMI's first pick after the byte test is r2. No effect:
-    nested `if`s for the brake's `&&` (both); `*(letters + count - 1)`
-    19. Permuter, 5 minutes each: `Input` T2 dist 14 at best (an
-    extracted `t0`), `Confirm` see Taken 88. Both flips are the first
-    scratch pick after the `brakeHeld` byte test, the opposite way in each
-    (ROM: `Input` r2, `Confirm` r3), so r3's recency there differs from
-    entry 19's 1.55J model under R10.1; not chased further.
   - `TitleStart` (20): NAOMI passes `AsqInitQueues`' zeros through `mov
     r14,r3; mov r3,r5; mov r3,r6` and stores `var_loadingStarted` through
     `mov r14,r2` (DC's own `TitleStart` has the same shape with `mov #0`:
@@ -2142,3 +2139,4 @@ Each one says what was done and how to undo it.
 - naomi/asm: library labels spanning several SDK variables split at the members' exports (`kdapi_`, `njGlobal_`, `njModelGlobal_`, `sd_buffer_`, `sd_global_variable_`/`syCache_`): 16 labels, 69 new, six placeholders renamed; no byte moved (Taken 108).
 - naomi: `io`'s seven cabinet misses, fourth pass: about 90 variants measured, nothing moved (the closest, `readReplies` 53 -> 51, takes two spellings of one read; not kept); recorded under Open.
 - naomi/src: `title`'s `stopMapLoading` returns no value for a missing buffer, as the ROM does (2 -> 0); six misses left (Taken 109).
+- naomi/src: `title`'s name entry tests its held pedals with `== 0`: `nameEntryInput` 20 -> 0, `nameEntryConfirm` 26 -> 0; four misses left (Taken 110).

@@ -917,13 +917,13 @@ STATIC int nameEntryConfirm_8c029d40(NameEntry *entry) {
     njQuadTextureEnd();
     if (entry->wheel_0x18.kind_0x00 == 3) {
         if (thresholds->accel_0x02 < IoGetAxis_8c024c26(1) || IoGetSwitches_8c024c7e(1, 2)) {
-            if (!input->accelHeld_0x07) {
+            if (input->accelHeld_0x07 == 0) {
                 filterName_8c02951e(&entry->input_0xb8);
                 entry->mode_0x00 = 4;
                 IoSetRankName_8c0246c2(entry->table_0x04, entry->place_0x08, (Uint8 *) input->letters_0x04);
                 showRanking_8c0294e4(entry->playMode_0x10, entry->place_0x08, entry->table_0x04);
             }
-        } else if (thresholds->brake_0x03 < IoGetAxis_8c024c26(2) && !input->brakeHeld_0x08) {
+        } else if (thresholds->brake_0x03 < IoGetAxis_8c024c26(2) && input->brakeHeld_0x08 == 0) {
             entry->mode_0x00 = 2;
             input->letters_0x04[input->count_0x00 - 1] = -1;
             input->brakeHeld_0x08 = 1;
@@ -965,7 +965,7 @@ STATIC int nameEntryInput_8c029e5c(NameEntry *entry) {
             wheelStart_8c029818(&entry->wheel_0x18, 0, stepFrames_8c0297f4(thresholds->right_0x01, steering, 0));
         }
         if (thresholds->accel_0x02 < IoGetAxis_8c024c26(1) || IoGetSwitches_8c024c7e(1, 2)) {
-            if (!input->accelHeld_0x07) {
+            if (input->accelHeld_0x07 == 0) {
                 input->accelHeld_0x07 = 1;
                 if (entry->wheel_0x18.first_0x08 == 26) {
                     filterName_8c02951e(&entry->input_0xb8);
@@ -988,7 +988,7 @@ STATIC int nameEntryInput_8c029e5c(NameEntry *entry) {
                     wheelStart_8c029818(&entry->wheel_0x18, 2, 5.0f);
                 }
             }
-        } else if (thresholds->brake_0x03 < IoGetAxis_8c024c26(2) && !input->brakeHeld_0x08
+        } else if (thresholds->brake_0x03 < IoGetAxis_8c024c26(2) && input->brakeHeld_0x08 == 0
                    && input->count_0x00 - 1 >= 0) {
             input->letters_0x04[input->count_0x00 - 1] = -1;
             input->brakeHeld_0x08 = 1;
