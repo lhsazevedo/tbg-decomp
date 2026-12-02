@@ -19,6 +19,17 @@
                          PDD_DEV_SUPPORT_KR | PDD_DEV_SUPPORT_AX1 | PDD_DEV_SUPPORT_AL | \
                          PDD_DEV_SUPPORT_AR)
 
+typedef struct {
+    unsigned int physical_0x00;
+    unsigned int logical_0x04;
+} ButtonRemap;
+
+extern char *init_dataEmpty_8c03be7c;
+extern ButtonRemap init_btnRemapManual_8c03be80[7];
+extern ButtonRemap init_btnRemapAuto_8c03beb8[7];
+extern ButtonRemap init_btnRemapWheelManual_8c03bef0[5];
+extern ButtonRemap init_btnRemapWheelAuto_8c03bf18[5];
+
 void InputInstall_8c0128cc(int mode);
 void InputPollDrive_8c012970(void);
 int InputCheckColdBoot_8c012984(void);

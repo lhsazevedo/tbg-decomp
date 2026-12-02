@@ -7,6 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     public function test_sortQueuedPvms()
     {
+        $this->allocDataEmpty();
         $sizeOfQueuedPvm = 0x18;
         $queueSize = 16;
         $pvmQueue = $this->alloc($queueSize * $sizeOfQueuedPvm);
@@ -97,6 +98,7 @@ return new class extends TestCase {
 
     public function test_skipsSortWhenLoadScreenInactive()
     {
+        $this->allocDataEmpty();
         $sizeOfQueuedPvm = 0x18;
         $queueSize = 16;
         $pvmQueue = $this->alloc($queueSize * $sizeOfQueuedPvm);
@@ -143,6 +145,7 @@ return new class extends TestCase {
 
     public function test_returnsZeroOnEmptyQueue()
     {
+        $this->allocDataEmpty();
         $sizeOfQueuedPvm = 0x18;
         $queueSize = 16;
         $pvmQueue = $this->alloc($queueSize * $sizeOfQueuedPvm);
@@ -160,6 +163,7 @@ return new class extends TestCase {
 
     public function test_returnsZeroOnInstallFailure()
     {
+        $this->allocDataEmpty();
         $sizeOfQueuedPvm = 0x18;
         $queueSize = 16;
         $pvmQueue = $this->alloc($queueSize * $sizeOfQueuedPvm);
@@ -203,5 +207,13 @@ return new class extends TestCase {
         $this->singleCall('_sortAndLoadPvmQueue_8c011d24')
             ->singleShouldReturn(0)
             ->run();
+    }
+
+    // input owns init_dataEmpty_8c03be7c.
+    private function allocDataEmpty(): void
+    {
+        $ptr = $this->alloc(4);
+        $this->initUint32($ptr, $this->allocString('DATA EMPTY'));
+        $this->rellocate('_init_dataEmpty_8c03be7c', $ptr);
     }
 };

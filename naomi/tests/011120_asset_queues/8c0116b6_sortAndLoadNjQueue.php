@@ -10,7 +10,7 @@ use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 return new class extends TestCase {
     public function test_sortQueuedNjs()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $sizeOfQueuedNj = 0x14;
         $queueSize = 16;
         $njQueue = $this->alloc($queueSize * $sizeOfQueuedNj);
@@ -110,7 +110,7 @@ return new class extends TestCase {
 
     public function test_returnsZeroOnEmptyQueue()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $sizeOfQueuedNj = 0x10;
         $queueSize = 16;
         $njQueue = $this->alloc($queueSize * $sizeOfQueuedNj);
@@ -128,7 +128,7 @@ return new class extends TestCase {
 
     public function test_returnsZeroOnInstallFailure()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $sizeOfQueuedNj = 0x10;
         $queueSize = 16;
         $njQueue = $this->alloc($queueSize * $sizeOfQueuedNj);
@@ -181,5 +181,13 @@ return new class extends TestCase {
         $this->initUint32($address + 0x08, $dest); // void* dest;
         $this->initUint32($address + 0x0c, $dest2); // void* dest;
         $this->initUint32($address + 0x10, $flag); // int loaded_0x10;
+    }
+
+    // input owns init_dataEmpty_8c03be7c.
+    private function allocDataEmpty(): void
+    {
+        $ptr = $this->alloc(4);
+        $this->initUint32($ptr, $this->allocString('DATA EMPTY'));
+        $this->rellocate('_init_dataEmpty_8c03be7c', $ptr);
     }
 };

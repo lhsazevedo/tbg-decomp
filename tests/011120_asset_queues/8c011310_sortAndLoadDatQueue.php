@@ -7,6 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     public function test_simpleTest()
     {
+        $this->allocDataEmpty();
         $sizeOfQueuedDat = 0x10;
         $queueSize = 16;
         $datQueue = $this->alloc($queueSize * $sizeOfQueuedDat);
@@ -110,6 +111,7 @@ return new class extends TestCase {
 
     public function test_returnsZeroOnEmptyQueue()
     {
+        $this->allocDataEmpty();
         $sizeOfQueuedDat = 0x10;
         $queueSize = 16;
         $datQueue = $this->alloc($queueSize * $sizeOfQueuedDat);
@@ -127,6 +129,7 @@ return new class extends TestCase {
 
     public function test_returnsZeroOnInstallFailure()
     {
+        $this->allocDataEmpty();
         $sizeOfQueuedDat = 0x10;
         $queueSize = 16;
         $datQueue = $this->alloc($queueSize * $sizeOfQueuedDat);
@@ -173,5 +176,13 @@ return new class extends TestCase {
         $this->singleCall('_sortAndLoadDatQueue_8c011310')
             ->singleShouldReturn(0)
             ->run();
+    }
+
+    // input owns init_dataEmpty_8c03be7c.
+    private function allocDataEmpty(): void
+    {
+        $ptr = $this->alloc(4);
+        $this->initUint32($ptr, $this->allocString('DATA EMPTY'));
+        $this->rellocate('_init_dataEmpty_8c03be7c', $ptr);
     }
 };

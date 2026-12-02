@@ -1219,6 +1219,22 @@ Each one says what was done and how to undo it.
     find; the wrap alone gives 33), `stopMapTask` 121 -> 116 (`map`
     declared first). The rest are under Open with what was measured. Undo:
     revert the commit.
+99. **`asset_queues`' initialized data moved into `input`** (the DC half of
+    the hypothesis that `input` and `cabinet` are one object on NAOMI). A
+    probe showed SHC emits initializer string literals at the end of a
+    file's C, each padded to 4. `asset_queues`' D (`init_dataEmpty`, the
+    four `init_btnRemap*` tables) and C (`"DATA EMPTY"`) sit right before
+    `input`'s (`init_fortyFive`, `"FortyFive"`), so one `input.c` defining
+    them in that order emits the same D and C bytes, and `asset_queues`
+    defines no data at all, only uses it. Moved: the five definitions
+    (now public, declared in `012324_input.h` with `ButtonRemap`), the
+    archives' D/C on DC and NAOMI (NAOMI's `init_dataEmpty` still points at
+    `cabinet`'s `const_dataEmpty_8c04ef04`; `NAOMI_CHANGE_DATA_EMPTY_IN_CABINET`
+    stays; DC's archive pads `"DATA EMPTY"` with `.RES.B 1`, as SHC does). All three matching builds match. Tests: `asset_queues`' read
+    the symbols as imports (an `allocDataEmpty()` helper; the remap tables
+    laid out back to back), `input`'s drop their `setSize`/`rellocate` of
+    the tables. Eight NAOMI `asset_queues` copies now equal the DC test
+    but for their header comment. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1822,6 +1838,9 @@ Each one says what was done and how to undo it.
   bullets named.
   1. Suite-level `data` map in sh4objtest (above, option (e)): implement
      and release.
+     Taken 99 (`asset_queues`' data in `input`), if the NAOMI half
+     (`input` and `cabinet` one object) also holds, makes it unnecessary:
+     the eight pure copies already equal the DC tests.
   2. Inferred names (above): `var_relining` (only 0/1 stored);
      `var_checksumFailed_8c173cac` yes; note the 0/1/2 vibration calls
      doing nothing on NAOMI in `docs/gameplay.md`.
@@ -1928,3 +1947,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `cart` third misses pass: no source change; Request matches when built with SHC 5.0 (`dc_sdk/100j`), Read 71 -> 55 with it; the compiler choice and the `addr` loop counter (Read 58 / 38) are under Open.
 - docs: the older-SHC axis for `0475c4`, `cabinet` and `title`: every older compiler only adds misses, so `cart` alone wants SHC 5.0 (under Open, `cart`).
 - docs: `0ab094` triaged: Ninja's `njLoadTextureLN_` in a revision we lack (library, not ported); `0fa268` (`sg_sd` stream) and `076b5c` (NAOMI system init) library too.
+- src: `asset_queues`' initialized data (`init_dataEmpty`, the four `init_btnRemap*` tables) moved into `input`, layout unchanged in all three builds; NAOMI's `input`+`cabinet` half still to do (Taken 99).

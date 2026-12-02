@@ -20,11 +20,6 @@ typedef struct {
     void *njDest;
 } LoadedModel;
 
-typedef struct {
-    unsigned int physical_0x00;
-    unsigned int logical_0x04;
-} ButtonRemap;
-
 /* =======================
  * Non-initialized Globals
  * =======================
@@ -41,11 +36,6 @@ extern int var_activeCtrlType_8c157a70;
 extern Task *var_pushedTask_8c157a74;
 extern int var_resetRequested_8c157a78;
 extern int var_vmBusy_8c157a7c;
-
-extern ButtonRemap init_btnRemapManual_8c03be80[7];
-extern ButtonRemap init_btnRemapAuto_8c03beb8[7];
-extern ButtonRemap init_btnRemapWheelManual_8c03bef0[5];
-extern ButtonRemap init_btnRemapWheelAuto_8c03bf18[5];
 
 /* =========
  * Functions

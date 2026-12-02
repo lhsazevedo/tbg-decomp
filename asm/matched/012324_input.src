@@ -6,14 +6,10 @@
           .IMPORT     _var_peripheral_8c1ba358
           .IMPORT     _var_activeCtrlType_8c157a70
           .IMPORT     _var_peripherals_8c1ba35c
-          .IMPORT     _init_btnRemapManual_8c03be80
-          .IMPORT     _init_btnRemapWheelManual_8c03bef0
           .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _const_peripheralZero_8c033318
           .IMPORT     __quick_odd_mvn
           .IMPORT     _VmGameUpdateLcd_8c01c910
-          .IMPORT     _init_btnRemapAuto_8c03beb8
-          .IMPORT     _init_btnRemapWheelAuto_8c03bf18
           .IMPORT     _TaskInstall_8c014ae8
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_pushedTask_8c157a74
@@ -23,6 +19,11 @@
           .EXPORT     _InputInstall_8c0128cc
           .EXPORT     _InputCheckColdBoot_8c012984
           .EXPORT     _InputPollDrive_8c012970
+          .EXPORT     _init_dataEmpty_8c03be7c
+          .EXPORT     _init_btnRemapManual_8c03be80
+          .EXPORT     _init_btnRemapAuto_8c03beb8
+          .EXPORT     _init_btnRemapWheelManual_8c03bef0
+          .EXPORT     _init_btnRemapWheelAuto_8c03bf18
 
           .AIFDEF UNIT_TESTING
           .EXPORT     _inputMenuTask_8c012324
@@ -926,9 +927,67 @@ LP_GEN_44279:
           .DATA.L     _strcmp
           .DATA.L     _strcpy
           .SECTION    D,DATA,ALIGN=4
+_init_dataEmpty_8c03be7c:                      ; static: _8c03334c
+          .DATA.L     L372031
+_init_btnRemapManual_8c03be80:        ; from defines
+          .DATA.L      H'00000000
+          .DATA.L      H'00000400
+          .DATA.L      H'00000000
+          .DATA.L      H'00000002
+          .DATA.L      H'00000000
+          .DATA.L      H'00000200
+          .DATA.L      H'00000000
+          .DATA.L      H'00000004
+          .DATA.L      H'00000000
+          .DATA.L      H'00000010
+          .DATA.L      H'00000000
+          .DATA.L      H'00000020
+          .DATA.L      H'00000000
+          .DATA.L      H'00000008
+_init_btnRemapAuto_8c03beb8:        ; from defines
+          .DATA.L      H'00000000
+          .DATA.L      H'00000400
+          .DATA.L      H'00000000
+          .DATA.L      H'00000002
+          .DATA.L      H'00000000
+          .DATA.L      H'00000200
+          .DATA.L      H'00000000
+          .DATA.L      H'00000004
+          .DATA.L      H'00000000
+          .DATA.L      H'00000400
+          .DATA.L      H'00000000
+          .DATA.L      H'00000002
+          .DATA.L      H'00000000
+          .DATA.L      H'00000008
+_init_btnRemapWheelManual_8c03bef0:        ; from defines
+          .DATA.L      H'00000000
+          .DATA.L      H'00000400
+          .DATA.L      H'00000000
+          .DATA.L      H'00000002
+          .DATA.L      H'00000000
+          .DATA.L      H'00000200
+          .DATA.L      H'00000000
+          .DATA.L      H'00000004
+          .DATA.L      H'00000000
+          .DATA.L      H'00000008
+_init_btnRemapWheelAuto_8c03bf18:        ; from defines
+          .DATA.L      H'00000000
+          .DATA.L      H'00000400
+          .DATA.L      H'00000000
+          .DATA.L      H'00000002
+          .DATA.L      H'00000000
+          .DATA.L      H'00000200
+          .DATA.L      H'00000000
+          .DATA.L      H'00000004
+          .DATA.L      H'00000000
+          .DATA.L      H'00000008
 _init_fortyFive_8c03bf40:        ; from defines
           .DATA.L      _const_fortyFive_8c033358 ; ukn
           .SECTION    C,DATA,ALIGN=4
+L372031:
+          .SDATA      "DATA EMPTY"
+          .DATA.B     H'00
+          .RES.B      1
 _const_fortyFive_8c033358:
           .SDATA      "FortyFive"
           .DATA.B     H'00

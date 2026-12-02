@@ -10,7 +10,7 @@ use Lhsazevedo\Sh4ObjTest\Simulator\CallingConventions\RiroCallingConvention;
 return new class extends TestCase {
     public function test_loadSingleItem()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
@@ -81,7 +81,7 @@ return new class extends TestCase {
 
     public function test_loadSingleItemDrawsAndDropsARandomWhileChecksumFailed()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         // NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
         $this->initUint32($this->addressOf('_var_8c173cac'), 1);
         $this->addressOf('_rand');
@@ -159,7 +159,7 @@ return new class extends TestCase {
 
     public function test_loadSingleItemAndAdvancesToNext()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
@@ -233,7 +233,7 @@ return new class extends TestCase {
 
     public function test_changesBaseDir()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
@@ -307,7 +307,7 @@ return new class extends TestCase {
 
     public function test_ignoresAlreadyLoadedTexture()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
@@ -456,7 +456,7 @@ return new class extends TestCase {
 
     public function test_ignoresAlreadyLoadedTexlist()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
@@ -591,7 +591,7 @@ return new class extends TestCase {
 
     public function test_ignoresAlreadyLoadedTexlistAndAdvancesToNext()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
@@ -825,7 +825,7 @@ return new class extends TestCase {
      * texlist already-loaded, so it never reaches njSetTexture. */
     public function test_emptyComparedTexlistIsNotAMatch()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
@@ -883,5 +883,13 @@ return new class extends TestCase {
         $this->initUint32($address, $name);
         $this->initUint32($address + 4, $attr);
         $this->initUint32($address + 8, $addr);
+    }
+
+    // input owns init_dataEmpty_8c03be7c.
+    private function allocDataEmpty(): void
+    {
+        $ptr = $this->alloc(4);
+        $this->initUint32($ptr, $this->allocString('DATA EMPTY'));
+        $this->rellocate('_init_dataEmpty_8c03be7c', $ptr);
     }
 };

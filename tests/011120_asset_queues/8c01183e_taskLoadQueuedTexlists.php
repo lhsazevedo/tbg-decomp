@@ -7,6 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     public function test_loadSingleItem()
     {
+        $this->allocDataEmpty();
         $itemSize = 8;
         $queueLength = 8;
         $queue = $this->alloc($queueLength * $itemSize);
@@ -75,6 +76,7 @@ return new class extends TestCase {
 
     public function test_loadSingleItemAndAdvancesToNext()
     {
+        $this->allocDataEmpty();
         $itemSize = 8;
         $queueLength = 8;
         $queue = $this->alloc($queueLength * $itemSize);
@@ -146,6 +148,7 @@ return new class extends TestCase {
 
     public function test_changesBaseDir()
     {
+        $this->allocDataEmpty();
         $itemSize = 8;
         $queueLength = 8;
         $queue = $this->alloc($queueLength * $itemSize);
@@ -217,6 +220,7 @@ return new class extends TestCase {
 
     public function test_ignoresAlreadyLoadedTexture()
     {
+        $this->allocDataEmpty();
         $itemSize = 8;
         $queueLength = 8;
         $queue = $this->alloc($queueLength * $itemSize);
@@ -363,6 +367,7 @@ return new class extends TestCase {
 
     public function test_ignoresAlreadyLoadedTexlist()
     {
+        $this->allocDataEmpty();
         $itemSize = 8;
         $queueLength = 8;
         $queue = $this->alloc($queueLength * $itemSize);
@@ -495,6 +500,7 @@ return new class extends TestCase {
 
     public function test_ignoresAlreadyLoadedTexlistAndAdvancesToNext()
     {
+        $this->allocDataEmpty();
         $itemSize = 8;
         $queueLength = 8;
         $queue = $this->alloc($queueLength * $itemSize);
@@ -726,6 +732,7 @@ return new class extends TestCase {
      * texlist already-loaded, so it never reaches njSetTexture. */
     public function test_emptyComparedTexlistIsNotAMatch()
     {
+        $this->allocDataEmpty();
         $itemSize = 8;
         $queueLength = 8;
         $queue = $this->alloc($queueLength * $itemSize);
@@ -781,5 +788,13 @@ return new class extends TestCase {
         $this->initUint32($address, $name);
         $this->initUint32($address + 4, $attr);
         $this->initUint32($address + 8, $addr);
+    }
+
+    // input owns init_dataEmpty_8c03be7c.
+    private function allocDataEmpty(): void
+    {
+        $ptr = $this->alloc(4);
+        $this->initUint32($ptr, $this->allocString('DATA EMPTY'));
+        $this->rellocate('_init_dataEmpty_8c03be7c', $ptr);
     }
 };

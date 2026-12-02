@@ -433,21 +433,17 @@ return new class extends TestCase {
         $this->setSize('_VmGameUpdateLcd_8c01c910', 4);
     }
 
-    // Pin _init_btnRemapAuto_8c03beb8 right after _init_btnRemapManual_8c03be80 (asm loop bound); zero the table.
+    // Zero the table.
     private function setupInitTable(): void
     {
-        $this->setSize('_init_btnRemapManual_8c03be80', 0x38);
         $base = $this->addressOf('_init_btnRemapManual_8c03be80');
-        $this->rellocate('_init_btnRemapAuto_8c03beb8', $base + 0x38);
         $this->initUint32Array($base, array_fill(0, 14, 0));
     }
 
-    // Pin _init_btnRemapWheelAuto_8c03bf18 right after _init_btnRemapWheelManual_8c03bef0 (asm loop bound); zero the table.
+    // Zero the table.
     private function setupRacingInitTable(): void
     {
-        $this->setSize('_init_btnRemapWheelManual_8c03bef0', 0x28);
         $base = $this->addressOf('_init_btnRemapWheelManual_8c03bef0');
-        $this->rellocate('_init_btnRemapWheelAuto_8c03bf18', $base + 0x28);
         $this->initUint32Array($base, array_fill(0, 10, 0));
     }
 

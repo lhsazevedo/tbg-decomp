@@ -1,4 +1,9 @@
 ; 02219c_asset_queues: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+          .IMPORT     _init_dataEmpty_8c03be7c
+          .IMPORT     _init_btnRemapManual_8c03be80
+          .IMPORT     _init_btnRemapAuto_8c03beb8
+          .IMPORT     _init_btnRemapWheelManual_8c03bef0
+          .IMPORT     _init_btnRemapWheelAuto_8c03bf18
           .IMPORT     _njSetPvmTextureList
           .IMPORT     _njLoadTexturePvmMemory
           .IMPORT     _TaskInstall_8c014ae8
@@ -9,7 +14,6 @@
           .IMPORT     __modlu
           .IMPORT     __quick_evn_mvn
           .IMPORT     __quick_odd_mvn
-          .IMPORT     _const_dataEmpty_8c04ef04
           .IMPORT     _gdFsChangeDir
           .IMPORT     _gdFsClose
           .IMPORT     _gdFsGetFileSctSize
@@ -49,10 +53,6 @@
           .EXPORT     _AsqSetSeedB_8c0121a2
           .EXPORT     _AsqGetRandomB_8c0121a8
           .EXPORT     _AsqApplyButtonConfig_8c0121e8
-          .EXPORT     _init_btnRemapManual_8c03be80
-          .EXPORT     _init_btnRemapAuto_8c03beb8
-          .EXPORT     _init_btnRemapWheelManual_8c03bef0
-          .EXPORT     _init_btnRemapWheelAuto_8c03bf18
           .EXPORT     _var_queuesAreInitialized_8c157a60
           .EXPORT     _var_seed_8c157a64
           .EXPORT     _var_texlistQueueDoneCount_8c157a68
@@ -91,7 +91,6 @@
           .EXPORT     _pvmQueueIsIdle_8c011e22
           .EXPORT     _freePvmQueue_8c011e28
           .EXPORT     _taskProcessQueues_8c011e80
-          .EXPORT     _init_dataEmpty_8c03be7c
           .EXPORT     _var_queueBaseDir_8c157a80
           .EXPORT     _var_queueBuffer_8c157a84
           .EXPORT     _var_loadRetryNeeded_8c157a88
@@ -2742,61 +2741,6 @@ LP_8c023460:
           .DATA.L     _init_btnRemapAuto_8c03beb8
 LP_8c023464:
           .DATA.L     _init_btnRemapWheelManual_8c03bef0
-          .SECTION    D, DATA, ALIGN=4
-_init_dataEmpty_8c03be7c:
-          .DATA.L     _const_dataEmpty_8c04ef04
-_init_btnRemapManual_8c03be80:
-          .DATA.L     H'00000000
-          .DATA.L     H'00000400
-          .DATA.L     H'00000000
-          .DATA.L     H'00000002
-          .DATA.L     H'00000000
-          .DATA.L     H'00000200
-          .DATA.L     H'00000000
-          .DATA.L     H'00000004
-          .DATA.L     H'00000000
-          .DATA.L     H'00000010
-          .DATA.L     H'00000000
-          .DATA.L     H'00000020
-          .DATA.L     H'00000000
-          .DATA.L     H'00000008
-_init_btnRemapAuto_8c03beb8:
-          .DATA.L     H'00000000
-          .DATA.L     H'00000400
-          .DATA.L     H'00000000
-          .DATA.L     H'00000002
-          .DATA.L     H'00000000
-          .DATA.L     H'00000200
-          .DATA.L     H'00000000
-          .DATA.L     H'00000004
-          .DATA.L     H'00000000
-          .DATA.L     H'00000400
-          .DATA.L     H'00000000
-          .DATA.L     H'00000002
-          .DATA.L     H'00000000
-          .DATA.L     H'00000008
-_init_btnRemapWheelManual_8c03bef0:
-          .DATA.L     H'00000000
-          .DATA.L     H'00000400
-          .DATA.L     H'00000000
-          .DATA.L     H'00000002
-          .DATA.L     H'00000000
-          .DATA.L     H'00000200
-          .DATA.L     H'00000000
-          .DATA.L     H'00000004
-          .DATA.L     H'00000000
-          .DATA.L     H'00000008
-_init_btnRemapWheelAuto_8c03bf18:
-          .DATA.L     H'00000000
-          .DATA.L     H'00000400
-          .DATA.L     H'00000000
-          .DATA.L     H'00000002
-          .DATA.L     H'00000000
-          .DATA.L     H'00000200
-          .DATA.L     H'00000000
-          .DATA.L     H'00000004
-          .DATA.L     H'00000000
-          .DATA.L     H'00000008
           .SECTION    B, DATA, ALIGN=4
 _var_queuesAreInitialized_8c157a60:
           .RES.B      4

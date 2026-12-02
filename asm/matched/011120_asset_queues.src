@@ -1,4 +1,9 @@
 ; 8c011120
+          .IMPORT     _init_dataEmpty_8c03be7c
+          .IMPORT     _init_btnRemapManual_8c03be80
+          .IMPORT     _init_btnRemapAuto_8c03beb8
+          .IMPORT     _init_btnRemapWheelManual_8c03bef0
+          .IMPORT     _init_btnRemapWheelAuto_8c03bf18
           .IMPORT     _gdFsChangeDir
           .IMPORT     _gdFsOpen
           .IMPORT     _gdFsClose
@@ -45,11 +50,6 @@
           .EXPORT     _AsqGetRandomB_8c0121a8
           .EXPORT     _AsqGetRandomInRangeB_8c0121be
           .EXPORT     _AsqApplyButtonConfig_8c0121e8
-
-          .EXPORT     _init_btnRemapManual_8c03be80
-          .EXPORT     _init_btnRemapAuto_8c03beb8
-          .EXPORT     _init_btnRemapWheelManual_8c03bef0
-          .EXPORT     _init_btnRemapWheelAuto_8c03bf18
 
           .EXPORT     _var_queuesAreInitialized_8c157a60
           .EXPORT     _var_seed_8c157a64
@@ -2519,65 +2519,6 @@ LP_GEN_88006:
           .DATA.W H'0000
           .DATA.L _init_btnRemapAuto_8c03beb8
           .DATA.L _init_btnRemapWheelManual_8c03bef0
-          .SECTION    D,DATA,ALIGN=4
-_init_dataEmpty_8c03be7c:                      ; static: _8c03334c
-          .DATA.L     L372031
-_init_btnRemapManual_8c03be80:        ; from defines
-          .DATA.L      H'00000000
-          .DATA.L      H'00000400
-          .DATA.L      H'00000000
-          .DATA.L      H'00000002
-          .DATA.L      H'00000000
-          .DATA.L      H'00000200
-          .DATA.L      H'00000000
-          .DATA.L      H'00000004
-          .DATA.L      H'00000000
-          .DATA.L      H'00000010
-          .DATA.L      H'00000000
-          .DATA.L      H'00000020
-          .DATA.L      H'00000000
-          .DATA.L      H'00000008
-_init_btnRemapAuto_8c03beb8:        ; from defines
-          .DATA.L      H'00000000
-          .DATA.L      H'00000400
-          .DATA.L      H'00000000
-          .DATA.L      H'00000002
-          .DATA.L      H'00000000
-          .DATA.L      H'00000200
-          .DATA.L      H'00000000
-          .DATA.L      H'00000004
-          .DATA.L      H'00000000
-          .DATA.L      H'00000400
-          .DATA.L      H'00000000
-          .DATA.L      H'00000002
-          .DATA.L      H'00000000
-          .DATA.L      H'00000008
-_init_btnRemapWheelManual_8c03bef0:        ; from defines
-          .DATA.L      H'00000000
-          .DATA.L      H'00000400
-          .DATA.L      H'00000000
-          .DATA.L      H'00000002
-          .DATA.L      H'00000000
-          .DATA.L      H'00000200
-          .DATA.L      H'00000000
-          .DATA.L      H'00000004
-          .DATA.L      H'00000000
-          .DATA.L      H'00000008
-_init_btnRemapWheelAuto_8c03bf18:        ; from defines
-          .DATA.L      H'00000000
-          .DATA.L      H'00000400
-          .DATA.L      H'00000000
-          .DATA.L      H'00000002
-          .DATA.L      H'00000000
-          .DATA.L      H'00000200
-          .DATA.L      H'00000000
-          .DATA.L      H'00000004
-          .DATA.L      H'00000000
-          .DATA.L      H'00000008
-          .SECTION    C,DATA,ALIGN=4
-L372031:
-          .SDATA      "DATA EMPTY"
-          .DATA.B     H'00
           .SECTION    B,DATA,ALIGN=4
 _var_queuesAreInitialized_8c157a60:
           .RES.B      4

@@ -1,9 +1,6 @@
 ; 023468_input: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .IMPORT     _SndUpdateAdxVolFade_8c010a40
-          .IMPORT     _init_btnRemapManual_8c03be80
-          .IMPORT     _init_btnRemapAuto_8c03beb8
-          .IMPORT     _init_btnRemapWheelManual_8c03bef0
-          .IMPORT     _init_btnRemapWheelAuto_8c03bf18
+          .IMPORT     _const_dataEmpty_8c04ef04
           .IMPORT     _pdGetPeripheral
           .IMPORT     _TaskInstall_8c014ae8
           .IMPORT     _VmGameUpdateLcd_8c01c910
@@ -30,6 +27,11 @@
           .EXPORT     _InputCheckColdBoot_8c012984
           .EXPORT     _FUN_8c023b74
           .EXPORT     _FUN_8c023b84
+          .EXPORT     _init_dataEmpty_8c03be7c
+          .EXPORT     _init_btnRemapManual_8c03be80
+          .EXPORT     _init_btnRemapAuto_8c03beb8
+          .EXPORT     _init_btnRemapWheelManual_8c03bef0
+          .EXPORT     _init_btnRemapWheelAuto_8c03bf18
           .AIFDEF UNIT_TESTING
           .EXPORT     _inputMenuTask_8c012324
           .EXPORT     _inputManualTask_8c012504
@@ -1126,6 +1128,60 @@ _const_8c04ed34:
           .DATA.L     H'78253A54
           .DATA.L     H'00000000
           .SECTION    D, DATA, ALIGN=4
+_init_dataEmpty_8c03be7c:
+          .DATA.L     _const_dataEmpty_8c04ef04
+_init_btnRemapManual_8c03be80:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000400
+          .DATA.L     H'00000000
+          .DATA.L     H'00000002
+          .DATA.L     H'00000000
+          .DATA.L     H'00000200
+          .DATA.L     H'00000000
+          .DATA.L     H'00000004
+          .DATA.L     H'00000000
+          .DATA.L     H'00000010
+          .DATA.L     H'00000000
+          .DATA.L     H'00000020
+          .DATA.L     H'00000000
+          .DATA.L     H'00000008
+_init_btnRemapAuto_8c03beb8:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000400
+          .DATA.L     H'00000000
+          .DATA.L     H'00000002
+          .DATA.L     H'00000000
+          .DATA.L     H'00000200
+          .DATA.L     H'00000000
+          .DATA.L     H'00000004
+          .DATA.L     H'00000000
+          .DATA.L     H'00000400
+          .DATA.L     H'00000000
+          .DATA.L     H'00000002
+          .DATA.L     H'00000000
+          .DATA.L     H'00000008
+_init_btnRemapWheelManual_8c03bef0:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000400
+          .DATA.L     H'00000000
+          .DATA.L     H'00000002
+          .DATA.L     H'00000000
+          .DATA.L     H'00000200
+          .DATA.L     H'00000000
+          .DATA.L     H'00000004
+          .DATA.L     H'00000000
+          .DATA.L     H'00000008
+_init_btnRemapWheelAuto_8c03bf18:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000400
+          .DATA.L     H'00000000
+          .DATA.L     H'00000002
+          .DATA.L     H'00000000
+          .DATA.L     H'00000200
+          .DATA.L     H'00000000
+          .DATA.L     H'00000004
+          .DATA.L     H'00000000
+          .DATA.L     H'00000008
 _init_fortyFive_8c03bf40:
           .DATA.L     _const_fortyFive_8c04ef10
 _init_8c0585bc:

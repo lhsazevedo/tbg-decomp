@@ -11,6 +11,7 @@
 #include "stdio.h"
 #include <stdlib.h> /* rand */
 #include "023be8_cabinet.h"
+#include "012324_input.h"
 
 /* ====================
  * Compiler Definitions
@@ -159,56 +160,6 @@ int var_8c173cac;
 int var_8c173cb0;
 void *var_8c173cb4;
 #endif
-
-/* ===================
- * Initialized Globals
- * ===================
- */
-
-/* The base dir a queue carries when it holds nothing to load. */
-#if NAOMI_CHANGE_DATA_EMPTY_IN_CABINET
-STATIC char *init_dataEmpty_8c03be7c = const_dataEmpty_8c04ef04;
-#else
-STATIC char *init_dataEmpty_8c03be7c = "DATA EMPTY";
-#endif
-
-ButtonRemap init_btnRemapManual_8c03be80[7] = {
-    /* physical, logical */
-    { 0, PDD_DGT_TX },
-    { 0, PDD_DGT_TB },
-    { 0, PDD_DGT_TY },
-    { 0, PDD_DGT_TA },
-    { 0, PDD_DGT_KU },
-    { 0, PDD_DGT_KD },
-    { 0, PDD_DGT_ST },
-};
-
-ButtonRemap init_btnRemapAuto_8c03beb8[7] = {
-    { 0, PDD_DGT_TX },
-    { 0, PDD_DGT_TB },
-    { 0, PDD_DGT_TY },
-    { 0, PDD_DGT_TA },
-    { 0, PDD_DGT_TX },
-    { 0, PDD_DGT_TB },
-    { 0, PDD_DGT_ST },
-};
-
-ButtonRemap init_btnRemapWheelManual_8c03bef0[5] = {
-    { 0, PDD_DGT_TX },
-    { 0, PDD_DGT_TB },
-    { 0, PDD_DGT_TY },
-    { 0, PDD_DGT_TA },
-    { 0, PDD_DGT_ST },
-};
-
-ButtonRemap init_btnRemapWheelAuto_8c03bf18[5] = {
-    { 0, PDD_DGT_TX },
-    { 0, PDD_DGT_TB },
-    { 0, PDD_DGT_TY },
-    { 0, PDD_DGT_TA },
-    { 0, PDD_DGT_ST },
-};
-
 
 /* =========
  * Functions

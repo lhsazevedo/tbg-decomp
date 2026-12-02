@@ -9,7 +9,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     public function test_1()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_texlistQueue_8c157aac'), 0xbebacafe);
 
         $this->shouldWriteTo('_var_texlistQueueRear_8c157ab0', 0xbebacafe);
@@ -18,5 +18,13 @@ return new class extends TestCase {
         $this->shouldWriteTo('_var_texlistQueueIsIdle_8c157ab8', 1);
 
         $this->singleCall('_resetTexlistQueue_8c0117fe')->run();
+    }
+
+    // input owns init_dataEmpty_8c03be7c.
+    private function allocDataEmpty(): void
+    {
+        $ptr = $this->alloc(4);
+        $this->initUint32($ptr, $this->allocString('DATA EMPTY'));
+        $this->rellocate('_init_dataEmpty_8c03be7c', $ptr);
     }
 };

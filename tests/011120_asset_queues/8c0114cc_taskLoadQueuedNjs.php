@@ -8,6 +8,7 @@ use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 return new class extends TestCase {
     public function test_case0_readsFirstItem()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -129,6 +130,7 @@ return new class extends TestCase {
 
     public function test_case0_readsFirstItemWithAlloc()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -254,6 +256,7 @@ return new class extends TestCase {
 
     public function test_case0_breaksOnQueueRear()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -322,6 +325,7 @@ return new class extends TestCase {
 
     public function test_case0_breaksOnQueueRearWithError()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -391,6 +395,7 @@ return new class extends TestCase {
 
     public function test_case0_skipsNjReadBinary()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -472,6 +477,7 @@ return new class extends TestCase {
 
     public function test_case0_skipsFirstNjReadBinary()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -560,6 +566,7 @@ return new class extends TestCase {
 
     public function test_case0_skipsSecondNjReadBinary()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -648,6 +655,7 @@ return new class extends TestCase {
 
     public function test_case0_skipItemsWith0x10FlagSet()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -770,6 +778,7 @@ return new class extends TestCase {
 
     public function test_case0_gdFsOpenFailure()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -831,6 +840,7 @@ return new class extends TestCase {
 
     public function test_case0_gdFsOpenFailureAfterLoadedItem()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -902,6 +912,7 @@ return new class extends TestCase {
 
     public function test_case0_gdFsOpenFailureWithFree()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -968,6 +979,7 @@ return new class extends TestCase {
 
     public function test_case0_gdFsGetFileSctSizeFailure()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1036,6 +1048,7 @@ return new class extends TestCase {
 
     public function test_case0_gdFsGetFileSctSizeFailureWithFree()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1108,6 +1121,7 @@ return new class extends TestCase {
 
     public function test_case0_gdFsReadFailure()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1182,6 +1196,7 @@ return new class extends TestCase {
 
     public function test_case0_gdFsReadFailureWithFree()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1262,6 +1277,7 @@ return new class extends TestCase {
 
     public function test_case1_gdFsStatComplete()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1328,6 +1344,7 @@ return new class extends TestCase {
 
     public function test_case1_gddStatCompleteSkipsReadBinary()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1376,6 +1393,7 @@ return new class extends TestCase {
 
     public function test_case1_gddStatCompleteSkipsFirstReadBinary()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1433,6 +1451,7 @@ return new class extends TestCase {
 
     public function test_case1_gddStatCompleteSkipsSecondReadBinary()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1490,6 +1509,7 @@ return new class extends TestCase {
 
     public function test_case1_gddStatCompleteWithFree()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1541,6 +1561,7 @@ return new class extends TestCase {
 
     public function test_case1_gddStatRead()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1588,6 +1609,7 @@ return new class extends TestCase {
 
     public function test_case1_gddStatRead_NotReady()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1632,6 +1654,7 @@ return new class extends TestCase {
 
     public function test_case1_gddStatReadWithFree()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1682,6 +1705,7 @@ return new class extends TestCase {
 
     public function test_case1_gddStatOther()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1729,6 +1753,7 @@ return new class extends TestCase {
 
     public function test_case1_gddStatOtherWithFree()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1779,6 +1804,7 @@ return new class extends TestCase {
 
     public function test_case1_errorPathAdvancesPastTheCurrentItem()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1822,6 +1848,7 @@ return new class extends TestCase {
 
     public function test_case2()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedNj = 0x14;
@@ -1874,5 +1901,13 @@ return new class extends TestCase {
         $this->initUint32($address + 0x08, $dest); // void* dest;
         $this->initUint32($address + 0x0c, $dest2); // void* dest;
         $this->initUint32($address + 0x10, $flag); // int loaded_0x10;
+    }
+
+    // input owns init_dataEmpty_8c03be7c.
+    private function allocDataEmpty(): void
+    {
+        $ptr = $this->alloc(4);
+        $this->initUint32($ptr, $this->allocString('DATA EMPTY'));
+        $this->rellocate('_init_dataEmpty_8c03be7c', $ptr);
     }
 };

@@ -11,7 +11,7 @@ use Lhsazevedo\Sh4ObjTest\Simulator\CallingConventions\RiroCallingConvention;
 return new class extends TestCase {
     public function test_case0_readsFirstItem()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->resolveImports();
 
@@ -130,7 +130,7 @@ return new class extends TestCase {
 
     public function test_case0_skipsItemsWith0x14FlagSet()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->resolveImports();
 
@@ -246,7 +246,7 @@ return new class extends TestCase {
 
     public function test_case0_breaksOnQueueRear()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->resolveImports();
 
@@ -313,7 +313,7 @@ return new class extends TestCase {
 
     public function test_case0_breaksOnQueueRearAndFreeTask()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->resolveImports();
 
@@ -379,7 +379,7 @@ return new class extends TestCase {
 
     public function test_case1_gdfsStatComplete()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->resolveImports();
 
@@ -450,7 +450,7 @@ return new class extends TestCase {
 
     public function test_case1_gdfsStatRead_gdfsFsTransReady()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->resolveImports();
 
@@ -489,7 +489,7 @@ return new class extends TestCase {
 
     public function test_case1_gdfsStatRead_gdfsFsTransBusy()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->resolveImports();
 
@@ -526,7 +526,7 @@ return new class extends TestCase {
 
     public function test_case1_gdfsStatBusy()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->resolveImports();
 
@@ -574,7 +574,7 @@ return new class extends TestCase {
 
     public function test_case0_bigFileGetsItsOwnBufferAndFreesItAfterLoad()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->resolveImports();
 
@@ -661,7 +661,7 @@ return new class extends TestCase {
 
     public function test_case1_errorPathFreesTheOwnBufferAndAdvancesPastTheCurrentItem()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->resolveImports();
 
@@ -695,7 +695,7 @@ return new class extends TestCase {
 
     public function test_nocase()
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 0);
         $this->resolveImports();
 
@@ -736,7 +736,7 @@ return new class extends TestCase {
 
     private function readFailsWhileChecksumFailed(int $rand): void
     {
-        $this->rellocate('_const_dataEmpty_8c04ef04', $this->allocString('DATA EMPTY'));
+        $this->allocDataEmpty();
         $this->initUint32($this->addressOf('_var_8c173cac'), 1);
         $this->resolveImports();
 
@@ -793,5 +793,13 @@ return new class extends TestCase {
     protected function isAsmObject(): bool
     {
         return str_contains($this->objectFile, '/asm/');
+    }
+
+    // input owns init_dataEmpty_8c03be7c.
+    private function allocDataEmpty(): void
+    {
+        $ptr = $this->alloc(4);
+        $this->initUint32($ptr, $this->allocString('DATA EMPTY'));
+        $this->rellocate('_init_dataEmpty_8c03be7c', $ptr);
     }
 };

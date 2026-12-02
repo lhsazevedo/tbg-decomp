@@ -792,5 +792,12 @@ return new class extends TestCase {
     private function resolveImports(): void
     {
         $this->setSize('_var_progress_8c1ba1cc', 0xd0);
+
+        // input's four tables, back to back.
+        $base = $this->alloc(0xc0);
+        $this->rellocate('_init_btnRemapManual_8c03be80', $base);
+        $this->rellocate('_init_btnRemapAuto_8c03beb8', $base + 0x38);
+        $this->rellocate('_init_btnRemapWheelManual_8c03bef0', $base + 0x70);
+        $this->rellocate('_init_btnRemapWheelAuto_8c03bf18', $base + 0x98);
     }
 };

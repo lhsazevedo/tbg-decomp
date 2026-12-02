@@ -8,6 +8,7 @@ use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 return new class extends TestCase {
     public function test_case0_readsFirstItem()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -98,6 +99,7 @@ return new class extends TestCase {
 
     public function test_case0_skipsItemsWith0x0cFlagSet()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -193,6 +195,7 @@ return new class extends TestCase {
 
     public function test_case0_breaksOnQueueRear()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -253,6 +256,7 @@ return new class extends TestCase {
 
     public function test_case0_breaksOnQueueCursorAndFreeTask()
     {
+        $this->allocDataEmpty();
         $this->doNotRandomizeMemory();
 
         $this->resolveImports();
@@ -319,6 +323,7 @@ return new class extends TestCase {
 
     public function test_case0_openFailureMarksRetryAndAdvances()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -356,6 +361,7 @@ return new class extends TestCase {
 
     public function test_case0_sizeQueryFailureMarksRetryAndAdvances()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -399,6 +405,7 @@ return new class extends TestCase {
 
     public function test_case0_readFailureMarksRetryAndLeavesTheBufferAllocated()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -456,6 +463,7 @@ return new class extends TestCase {
 
     public function test_case0_failureAdvancesPastTheFailedItemNotTheTaskCursor()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -494,6 +502,7 @@ return new class extends TestCase {
 
     public function test_case1_gdfsStatComplete()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -530,6 +539,7 @@ return new class extends TestCase {
 
     public function test_case1_gdfsStatRead()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -574,6 +584,7 @@ return new class extends TestCase {
 
     public function test_case1_gdfsStatRead_gdfsFsTransReady()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -618,6 +629,7 @@ return new class extends TestCase {
 
     public function test_case1_gdfsStatRead_gdfsFsTransBusy()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -660,6 +672,7 @@ return new class extends TestCase {
 
     public function test_case1_gdfsStatBusy()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -706,6 +719,7 @@ return new class extends TestCase {
 
     public function test_nocase()
     {
+        $this->allocDataEmpty();
         $this->resolveImports();
 
         $sizeOfQueuedDat = 0x10;
@@ -740,5 +754,13 @@ return new class extends TestCase {
     protected function isAsmObject(): bool
     {
         return str_contains($this->objectFile, '/asm/');
+    }
+
+    // input owns init_dataEmpty_8c03be7c.
+    private function allocDataEmpty(): void
+    {
+        $ptr = $this->alloc(4);
+        $this->initUint32($ptr, $this->allocString('DATA EMPTY'));
+        $this->rellocate('_init_dataEmpty_8c03be7c', $ptr);
     }
 };

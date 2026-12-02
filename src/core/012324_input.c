@@ -61,6 +61,50 @@ STATIC char var_bootSentinel_8c157aec[12];
  * ===================
  */
 
+/* The base dir a queue carries when it holds nothing to load. */
+#if NAOMI_CHANGE_DATA_EMPTY_IN_CABINET
+char *init_dataEmpty_8c03be7c = const_dataEmpty_8c04ef04;
+#else
+char *init_dataEmpty_8c03be7c = "DATA EMPTY";
+#endif
+
+ButtonRemap init_btnRemapManual_8c03be80[7] = {
+    /* physical, logical */
+    { 0, PDD_DGT_TX },
+    { 0, PDD_DGT_TB },
+    { 0, PDD_DGT_TY },
+    { 0, PDD_DGT_TA },
+    { 0, PDD_DGT_KU },
+    { 0, PDD_DGT_KD },
+    { 0, PDD_DGT_ST },
+};
+
+ButtonRemap init_btnRemapAuto_8c03beb8[7] = {
+    { 0, PDD_DGT_TX },
+    { 0, PDD_DGT_TB },
+    { 0, PDD_DGT_TY },
+    { 0, PDD_DGT_TA },
+    { 0, PDD_DGT_TX },
+    { 0, PDD_DGT_TB },
+    { 0, PDD_DGT_ST },
+};
+
+ButtonRemap init_btnRemapWheelManual_8c03bef0[5] = {
+    { 0, PDD_DGT_TX },
+    { 0, PDD_DGT_TB },
+    { 0, PDD_DGT_TY },
+    { 0, PDD_DGT_TA },
+    { 0, PDD_DGT_ST },
+};
+
+ButtonRemap init_btnRemapWheelAuto_8c03bf18[5] = {
+    { 0, PDD_DGT_TX },
+    { 0, PDD_DGT_TB },
+    { 0, PDD_DGT_TY },
+    { 0, PDD_DGT_TA },
+    { 0, PDD_DGT_ST },
+};
+
 #if NAOMI_CHANGE_FORTY_FIVE_IN_CABINET
 STATIC const char *init_fortyFive_8c03bf40 = const_fortyFive_8c04ef10;
 #else
