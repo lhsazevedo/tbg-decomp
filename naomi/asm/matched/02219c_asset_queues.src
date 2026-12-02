@@ -60,7 +60,7 @@
           .EXPORT     _var_pushedTask_8c157a74
           .EXPORT     _var_resetRequested_8c157a78
           .EXPORT     _var_tampered_8c173ca8
-          .EXPORT     _var_8c173cac
+          .EXPORT     _var_checksumFailed_8c173cac
           .EXPORT     _var_8c173cb0
           .EXPORT     _var_8c173cb4
           .EXPORT     _var_activeCtrlType_8c157a70
@@ -1529,7 +1529,7 @@ LP_8c022bac:
 LP_8c022bb0:
           .DATA.L     _njLoadTextureNum
 LP_8c022bb4:
-          .DATA.L     _var_8c173cac
+          .DATA.L     _var_checksumFailed_8c173cac
 LP_8c022bb8:
           .DATA.L     H'47000000
 LP_8c022bbc:
@@ -1834,7 +1834,7 @@ LAB_8c022db8:
 LP_8c022dec:
           .DATA.L     _gdFsRead
 LP_8c022df0:
-          .DATA.L     _var_8c173cac
+          .DATA.L     _var_checksumFailed_8c173cac
 LP_8c022df4:
           .DATA.L     _rand
 LP_8c022df8:
@@ -2760,7 +2760,7 @@ _var_vmBusy_8c157a7c:
           .RES.B      4
 _var_tampered_8c173ca8:
           .RES.B      4
-_var_8c173cac:
+_var_checksumFailed_8c173cac:
           .RES.B      4
 _var_8c173cb0:
           .RES.B      4

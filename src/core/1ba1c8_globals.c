@@ -93,7 +93,7 @@ NJS_POINT3 var_groundQueryPoint_8c1bc460;
 NJS_MATRIX var_scratchMatrix_8c1bc46c;
 
 #if NAOMI_CHANGE_RELINE_BUS
-int var_relineMode_8c1d8d1c;
+int var_relining_8c1d8d1c;
 #endif
 #if NAOMI_CHANGE_ATTRACT_GUIDE
 CreditInfo var_creditInfo_8c1d8d20;

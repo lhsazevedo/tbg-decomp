@@ -23,7 +23,7 @@ if (!function_exists('f32')) {
  * copying each 4-word hit into junctionARoadFlags_0x34c/0x368/0x384 or zeroing on a miss.
  * placeBus_8c023310 is mocked here; its own test covers its body.
  *
- * NAOMI (NAOMI_CHANGE_RELINE_BUS): var_relineMode_8c1d8d1c == 1 keeps
+ * NAOMI (NAOMI_CHANGE_RELINE_BUS): var_relining_8c1d8d1c == 1 keeps
  * doorRequest_0x3c4 at 0, and any nonzero mode ends with
  * BusCameraRestoreState_8c024b86.
  */
@@ -59,7 +59,7 @@ return new class extends TestCase {
         $this->setSize('_var_playMode_8c1bb8d0', 4);
         $this->setSize('_var_practiceRules_8c226410', 4);
         $this->setSize('_var_brakePressPeak_8c227d8c', 4);
-        $this->setSize('_var_relineMode_8c1d8d1c', 4);
+        $this->setSize('_var_relining_8c1d8d1c', 4);
         $this->setSize('_BusCameraRestoreState_8c024b86', 4);
     }
 
@@ -75,7 +75,7 @@ return new class extends TestCase {
         ?array $lookup1, ?array $lookup2, ?array $lookup3, // 4-int results, or null for a miss
         int $playMode, int $var8c226410, int $expectField3c4,
         bool $wanganAtHeight,
-        int $relineMode = 0,
+        int $relining = 0,
     ): void {
         $this->resolveSymbols();
 
@@ -132,7 +132,7 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_playMode_8c1bb8d0'), $playMode);
         $this->initUint32($this->addressOf('_var_practiceRules_8c226410'), $var8c226410);
 
-        $this->initUint32($this->addressOf('_var_relineMode_8c1d8d1c'), $relineMode);
+        $this->initUint32($this->addressOf('_var_relining_8c1d8d1c'), $relining);
 
         $this->call('_BusInitStart_8c023610')->with();
 
@@ -247,7 +247,7 @@ return new class extends TestCase {
         $this->shouldWriteFloat($base + 0x2e8, 0.0);
         $this->shouldWriteLong($base + 0x3c8, 0);
 
-        if ($relineMode !== 0) {
+        if ($relining !== 0) {
             $this->shouldCall('_BusCameraRestoreState_8c024b86');
         }
     }
@@ -319,7 +319,7 @@ return new class extends TestCase {
             playMode: 0 /* PLAY_MODE_NORMAL */, var8c226410: 0,
             expectField3c4: 0,
             wanganAtHeight: false,
-            relineMode: 1,
+            relining: 1,
         );
     }
 
@@ -338,7 +338,7 @@ return new class extends TestCase {
             playMode: 0 /* PLAY_MODE_NORMAL */, var8c226410: 0,
             expectField3c4: 1,
             wanganAtHeight: false,
-            relineMode: 2,
+            relining: 2,
         );
     }
 };

@@ -88,10 +88,10 @@ extern int var_tampered_8c173ca8;
 
 #if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
 /* title sets it to 1 when a checksum fails; route's GameMain clears it. */
-extern int var_8c173cac;
+extern int var_checksumFailed_8c173cac;
 /* Unreferenced; declared here for its place in B. */
 extern int var_8c173cb0;
-/* Title's checksum buffer; cleared with var_8c173cac. */
+/* Title's checksum buffer; cleared with var_checksumFailed_8c173cac. */
 extern void *var_8c173cb4;
 #endif
 

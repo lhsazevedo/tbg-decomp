@@ -156,7 +156,7 @@ int var_tampered_8c173ca8;
 #endif
 
 #if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
-int var_8c173cac;
+int var_checksumFailed_8c173cac;
 int var_8c173cb0;
 void *var_8c173cb4;
 #endif
@@ -646,7 +646,7 @@ next:
         for (i = 0; i < nbTexture; i++) {
             if (textures[i].texaddr == 0) {
 #if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
-                if (var_8c173cac == 1) {
+                if (var_checksumFailed_8c173cac == 1) {
                     float r;
                     int at;
 
@@ -790,7 +790,7 @@ STATIC void taskLoadQueuedPvms_8c011b00(TaskLoadQueuedPvms* task, void* state) {
 
                 if (gdFsRead(task->gdfs_0x0c, size, var_queueBuffer_8c157a84) != GDD_ERR_OK) {
 #if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
-                    if (var_8c173cac == 1) {
+                    if (var_checksumFailed_8c173cac == 1) {
                         float r;
                         int at;
 

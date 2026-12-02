@@ -34,7 +34,7 @@
           .IMPORT     _var_pedestrianAssets_8c1bbfdc
           .IMPORT     _var_interiorTexlist_8c1bc438
           .IMPORT     _var_interiorNj_8c1bc43c
-          .IMPORT     _var_relineMode_8c1d8d1c
+          .IMPORT     _var_relining_8c1d8d1c
           .IMPORT     _var_viewLayout_8c22655c
           .IMPORT     _var_sceneVisible_8c226560
           .IMPORT     _var_fadeRequest_8c226564
@@ -1399,7 +1399,7 @@ LP_8c0454b8:
 LP_8c0454bc:
           .DATA.L     _var_tasks_8c1ba5e8
 LP_8c0454c0:
-          .DATA.L     _var_relineMode_8c1d8d1c
+          .DATA.L     _var_relining_8c1d8d1c
 LP_8c0454c4:
           .DATA.L     _stopSceneTask_8c02d644
 LP_8c0454c8:

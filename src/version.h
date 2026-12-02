@@ -112,7 +112,7 @@
 #endif
 
 /* CurrentCourse gains relineBus_0x50, which ReplayMenuFreeSessionAssets frees;
-   while var_relineMode_8c1d8d1c is set, the bus starts at one of its points
+   while var_relining_8c1d8d1c is set, the bus starts at one of its points
    (mode 1 also skips the stop scenes). */
 #ifndef NAOMI_CHANGE_RELINE_BUS
 #define NAOMI_CHANGE_RELINE_BUS NAOMI_DEFAULT
@@ -195,7 +195,7 @@
 #define NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME NAOMI_DEFAULT
 #endif
 
-/* asset_queues: while title's checksum check has failed (var_8c173cac == 1),
+/* asset_queues: while title's checksum check has failed (var_checksumFailed_8c173cac == 1),
    a failed PVM read zeroes two bytes of the buffer at a random offset. */
 #ifndef NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
 #define NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS NAOMI_DEFAULT

@@ -9,7 +9,7 @@ return new class extends TestCase {
 
     private function map(int $kind, int $buffer): int
     {
-        foreach (['_RouteGetLatch_8c01432a', '_AsqFreeQueues_8c011f7e', '_var_8c173cb4', '_var_8c173cac',
+        foreach (['_RouteGetLatch_8c01432a', '_AsqFreeQueues_8c011f7e', '_var_8c173cb4', '_var_checksumFailed_8c173cac',
             '_syFree', '_syMalloc', '_nlaPFSBDecodeRequest', '_nlaPFSBDecodeRead',
             '_SndMidiResetFxAndPlay_8c010846', '_init_8c058a1c'] as $symbol) {
             $this->setSize($symbol, 4);
@@ -118,7 +118,7 @@ return new class extends TestCase {
         $this->call('_stopMapLoading_8c02a588')->with($map);
 
         $this->shouldStart($map);
-        $this->shouldWriteLong($this->addressOf('_var_8c173cac'), 1);
+        $this->shouldWriteLong($this->addressOf('_var_checksumFailed_8c173cac'), 1);
         $this->shouldCall('_syFree')->with($this->buffer);
         $this->shouldWriteLong($this->addressOf('_var_8c173cb4'), 0);
         $this->shouldReturn(0);

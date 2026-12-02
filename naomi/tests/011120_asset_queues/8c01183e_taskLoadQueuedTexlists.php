@@ -11,7 +11,7 @@ return new class extends TestCase {
     public function test_loadSingleItem()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
         $queueLength = 8;
@@ -83,7 +83,7 @@ return new class extends TestCase {
     {
         $this->allocDataEmpty();
         // NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
-        $this->initUint32($this->addressOf('_var_8c173cac'), 1);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 1);
         $this->addressOf('_rand');
         $itemSize = 8;
         $queueLength = 8;
@@ -160,7 +160,7 @@ return new class extends TestCase {
     public function test_loadSingleItemAndAdvancesToNext()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
         $queueLength = 8;
@@ -234,7 +234,7 @@ return new class extends TestCase {
     public function test_changesBaseDir()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
         $queueLength = 8;
@@ -308,7 +308,7 @@ return new class extends TestCase {
     public function test_ignoresAlreadyLoadedTexture()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
         $queueLength = 8;
@@ -457,7 +457,7 @@ return new class extends TestCase {
     public function test_ignoresAlreadyLoadedTexlist()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
         $queueLength = 8;
@@ -592,7 +592,7 @@ return new class extends TestCase {
     public function test_ignoresAlreadyLoadedTexlistAndAdvancesToNext()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
         $queueLength = 8;
@@ -826,7 +826,7 @@ return new class extends TestCase {
     public function test_emptyComparedTexlistIsNotAMatch()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->addressOf('_rand');
         $itemSize = 8;
         $queueLength = 8;

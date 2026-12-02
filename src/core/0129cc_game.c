@@ -456,12 +456,12 @@ STATIC void runStartViewTask_8c012f9c(Task *task, void* state) {
                 if (var_busState_8c1bb9d0.doorState_0x3c0 == 0) {
                     var_viewLayout_8c22655c = 0;
 #if NAOMI_CHANGE_RELINE_BUS
-                    /* A reline start ends reline mode. */
-                    if (omeStart == FALSE && var_relineMode_8c1d8d1c == 0) {
+                    /* A reline start ends the reline. */
+                    if (omeStart == FALSE && var_relining_8c1d8d1c == 0) {
                         var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_RIGHT;
                     } else {
                         var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_NONE;
-                        var_relineMode_8c1d8d1c = 0;
+                        var_relining_8c1d8d1c = 0;
                     }
 #else
                     if (omeStart == FALSE) {
@@ -575,7 +575,7 @@ void GameEnterDrive_8c01306e(void)
     installed_task->field_0x08 = 0;
     RenderStartRunFade_8c0228a2();
 #if NAOMI_CHANGE_RELINE_BUS
-    if (var_relineMode_8c1d8d1c != 0) {
+    if (var_relining_8c1d8d1c != 0) {
         GradeRestoreReline_8c044042();
     }
 #endif
@@ -888,7 +888,7 @@ void GameInit_8c0134ec() {
     njRandomSeed(nlaGetTotalTime());
 #endif
 #if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
-    var_8c173cac = 0;
+    var_checksumFailed_8c173cac = 0;
     var_8c173cb4 = NULL;
 #endif
 }

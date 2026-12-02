@@ -6,15 +6,15 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
  * NAOMI_CHANGE_ATTRACT_GUIDE: the attract demo installs the guide instead of
- * attractDemoTask, the tour and the demo player. NAOMI_CHANGE_RELINE_BUS: in
- * reline mode the drive also calls grading's GradeRestoreReline_8c044042.
+ * attractDemoTask, the tour and the demo player. NAOMI_CHANGE_RELINE_BUS: while
+ * relining the drive also calls grading's GradeRestoreReline_8c044042.
  * NAOMI_CHANGE_HUD_OVERLAY: the first segment of a day course, outside the
  * attract demo, installs the HUD overlay.
  */
 return new class extends TestCase {
     public function test_practice_in_reline_mode_on_a_day_course_start(): void
     {
-        $this->setup(playMode: 1, isAttractDemo: 0, relineMode: 1, segment: 0, timeOfDay: 0);
+        $this->setup(playMode: 1, isAttractDemo: 0, relining: 1, segment: 0, timeOfDay: 0);
 
         $this->call('_GameEnterDrive_8c01306e');
 
@@ -32,7 +32,7 @@ return new class extends TestCase {
 
     public function test_vmu_replay_of_a_night_course(): void
     {
-        $this->setup(playMode: 2, isAttractDemo: 0, relineMode: 0, segment: 0, timeOfDay: 1);
+        $this->setup(playMode: 2, isAttractDemo: 0, relining: 0, segment: 0, timeOfDay: 1);
 
         $this->call('_GameEnterDrive_8c01306e');
 
@@ -49,7 +49,7 @@ return new class extends TestCase {
 
     public function test_attract_demo_installs_the_guide(): void
     {
-        $this->setup(playMode: 2, isAttractDemo: 1, relineMode: 0, segment: 0, timeOfDay: 0);
+        $this->setup(playMode: 2, isAttractDemo: 1, relining: 0, segment: 0, timeOfDay: 0);
 
         $this->call('_GameEnterDrive_8c01306e');
 
@@ -58,7 +58,7 @@ return new class extends TestCase {
         $this->shouldInstallTheDrive(routeArrows: false);
     }
 
-    private function setup(int $playMode, int $isAttractDemo, int $relineMode, int $segment, int $timeOfDay): void
+    private function setup(int $playMode, int $isAttractDemo, int $relining, int $segment, int $timeOfDay): void
     {
         $this->setSize('_var_tasks_8c1ba3c8', 4);
         $this->setSize('_var_tasks_8c1ba5e8', 4);
@@ -79,7 +79,7 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_seed_8c157a64'), 0xcafe0001);
         $this->initUint32($this->addressOf('_var_playMode_8c1bb8d0'), $playMode);
         $this->initUint32($this->addressOf('_var_isAttractDemo_8c1bb8d4'), $isAttractDemo);
-        $this->initUint32($this->addressOf('_var_relineMode_8c1d8d1c'), $relineMode);
+        $this->initUint32($this->addressOf('_var_relining_8c1d8d1c'), $relining);
         $this->initUint32($this->addressOf('_var_currentSegment_8c228708'), $segment);
         $this->initUint32($this->addressOf('_var_route_8c18ad1c'), 1);
 

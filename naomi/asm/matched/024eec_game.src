@@ -131,7 +131,7 @@
           .IMPORT     _var_fuuNj_8c1bc444
           .IMPORT     _var_fuuNjm_8c1bc448
           .IMPORT     _var_fuuLastFrame_8c1bc450
-          .IMPORT     _var_relineMode_8c1d8d1c
+          .IMPORT     _var_relining_8c1d8d1c
           .IMPORT     _gdFsGetStat
           .IMPORT     _init_adxPlaying_8c03bd80
           .IMPORT     _init_soundOk_8c03bd84
@@ -161,7 +161,7 @@
           .IMPORT     _var_seed_8c157a64
           .IMPORT     _var_loadScreenActive_8c157a6c
           .IMPORT     _var_resetRequested_8c157a78
-          .IMPORT     _var_8c173cac
+          .IMPORT     _var_checksumFailed_8c173cac
           .IMPORT     _var_8c173cb4
           .IMPORT     _var_8c1d8d8c
           .IMPORT     _var_replayMenuCourseSel_8c1bc824
@@ -435,7 +435,7 @@ LP_8c02506c:
 LP_8c02506e:
           .DATA.W     H'025C
 LP_8c025070:
-          .DATA.L     _var_relineMode_8c1d8d1c
+          .DATA.L     _var_relining_8c1d8d1c
 LP_8c025074:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c025078:
@@ -945,7 +945,7 @@ LP_8c02543c:
 LP_8c025440:
           .DATA.L     _RenderStartRunFade_8c0228a2
 LP_8c025444:
-          .DATA.L     _var_relineMode_8c1d8d1c
+          .DATA.L     _var_relining_8c1d8d1c
 LP_8c025448:
           .DATA.L     _GradeRestoreReline_8c044042
 LP_8c02544c:
@@ -1731,7 +1731,7 @@ LP_8c025a38:
 LP_8c025a3c:
           .DATA.L     _srand
 LP_8c025a40:
-          .DATA.L     _var_8c173cac
+          .DATA.L     _var_checksumFailed_8c173cac
 LP_8c025a44:
           .DATA.L     _var_8c173cb4
 _GameMain_8c01392e:

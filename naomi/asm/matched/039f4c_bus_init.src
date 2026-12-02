@@ -20,7 +20,7 @@
           .IMPORT     _var_routeModelSlots_8c1bbddc
           .IMPORT     _var_trafficModels_8c1bc3f4
           .IMPORT     _var_busDoorMotion_8c1bc410
-          .IMPORT     _var_relineMode_8c1d8d1c
+          .IMPORT     _var_relining_8c1d8d1c
           .IMPORT     _var_practiceRules_8c226410
           .IMPORT     _var_hudState_8c22643c
           .IMPORT     _var_brakePressPeak_8c227d8c
@@ -194,7 +194,7 @@ LP_8c03a050:
           .DATA.W     H'025C
           .DATA.W     H'0000
 LP_8c03a054:
-          .DATA.L     _var_relineMode_8c1d8d1c
+          .DATA.L     _var_relining_8c1d8d1c
 LP_8c03a058:
           .DATA.L     _var_currentSegment_8c228708
 LP_8c03a05c:
@@ -932,7 +932,7 @@ LP_8c03a59c:
 LP_8c03a5a0:
           .DATA.L     _var_practiceRules_8c226410
 LP_8c03a5a4:
-          .DATA.L     _var_relineMode_8c1d8d1c
+          .DATA.L     _var_relining_8c1d8d1c
 LP_8c03a5a8:
           .DATA.L     _var_brakePressPeak_8c227d8c
 LP_8c03a5ac:

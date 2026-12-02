@@ -1427,7 +1427,7 @@ STATIC void runPhaseTask_8c02c072() {
             var_runState_8c2285c4.runPhase_0x00 = 5;
             var_fadeRequest_8c226564 = FADE_REQUEST_OUT;
             TaskUninstall_8c014b66(task);
-            var_relineMode_8c1d8d1c = 1;
+            var_relining_8c1d8d1c = 1;
             var_fadeCompleteCallback_8c22656c = onFadeReline_8c044114;
             return;
         } else {

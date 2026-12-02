@@ -24,7 +24,7 @@ return new class extends TestCase {
         $this->setSize('_init_adxPlaying_8c03bd80', 4);
         $this->setSize('_var_vibport_8c1ba354', 4);
         $this->setSize('_var_fadeRequest_8c226564', 4);
-        $this->setSize('_var_relineMode_8c1d8d1c', 4);
+        $this->setSize('_var_relining_8c1d8d1c', 4);
         $this->setSize('_CabinetVibStart_8c0242f4', 4);
 
         return $base;
@@ -320,7 +320,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($base + 0x00, 5);
         $this->shouldWriteLongTo('_var_fadeRequest_8c226564', 2);
         $this->shouldCall('_TaskUninstall_8c014b66')->with($task);
-        $this->shouldWriteLongTo('_var_relineMode_8c1d8d1c', 1);
+        $this->shouldWriteLongTo('_var_relining_8c1d8d1c', 1);
         $this->shouldWriteLongTo('_var_fadeCompleteCallback_8c22656c', $this->addressOf('_onFadeReline_8c044114'));
     }
 };

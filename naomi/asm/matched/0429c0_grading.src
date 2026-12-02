@@ -51,7 +51,7 @@
           .IMPORT     _var_worstPenaltyDelta_8c1bb8f0
           .IMPORT     _var_penaltyCount_8c1bb8f4
           .IMPORT     _var_markTexlist_8c1bc418
-          .IMPORT     _var_relineMode_8c1d8d1c
+          .IMPORT     _var_relining_8c1d8d1c
           .IMPORT     _var_practiceLesson_8c22640c
           .IMPORT     _var_practiceRules_8c226410
           .IMPORT     _var_hudState_8c22643c
@@ -2888,7 +2888,7 @@ LP_8c043d08:
 LP_8c043d0c:
           .DATA.L     _TaskUninstall_8c014b66
 LP_8c043d10:
-          .DATA.L     _var_relineMode_8c1d8d1c
+          .DATA.L     _var_relining_8c1d8d1c
 LP_8c043d14:
           .DATA.L     _onFadeReline_8c044114
 LP_8c043d18:

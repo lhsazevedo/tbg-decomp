@@ -52,7 +52,7 @@ return [
             ]
         ],
         [
-            // No pause (NAOMI_CHANGE_NO_PAUSE); the attract guide, reline mode and the HUD
+            // No pause (NAOMI_CHANGE_NO_PAUSE); the attract guide, relining and the HUD
             // overlay change GameEnterDrive; GameInit, GameMain and bootTask run NAOMI's
             // I/O, credits, motor, title and boot assets. Every DC test of game is
             // changed: pauseUpdate and attractDemoTask are gone, the rest have NAOMI
@@ -183,7 +183,7 @@ return [
         [
             // stopSceneTask has no clock catch-up (NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP)
             // and other BGM tracks (NAOMI_CHANGE_STOP_BGM_ADX); skipStopTask plays
-            // the BGM (NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM); reline mode 1 skips the
+            // the BGM (NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM); relining skips the
             // stop scene (NAOMI_CHANGE_RELINE_BUS).
             "tests" => [
                 "../tests/02d19c_passenger/8c02d19c_drawPassengerSprite.php",
@@ -708,7 +708,7 @@ return [
             ]
         ],
         [
-            // Both DC tests read var_relineMode_8c1d8d1c's arms
+            // Both DC tests read var_relining_8c1d8d1c's arms
             // (NAOMI_CHANGE_RELINE_BUS), so they have NAOMI counterparts.
             "tests" => [
                 "tests/023310_bus_init/8c023310_placeBus.php",

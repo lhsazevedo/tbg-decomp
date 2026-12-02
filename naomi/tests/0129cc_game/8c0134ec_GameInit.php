@@ -62,7 +62,7 @@ return new class extends TestCase {
         $this->setSize('_var_menuState_8c1bc7a8', 0x6c);
         $this->setSize('_var_currentCourse_8c1bb868', 0x50);
         $this->setSize('_var_8c1d8d8c', 0x0c);
-        $this->setSize('_var_8c173cac', 4);
+        $this->setSize('_var_checksumFailed_8c173cac', 4);
         $this->setSize('_var_8c173cb4', 4);
 
         $this->installedTask = $this->alloc(0x0c);
@@ -197,7 +197,7 @@ return new class extends TestCase {
         $this->shouldCall('_TitleResetCourseVariants_8c02a2ce');
         $this->shouldCall('_nlaGetTotalTime')->andReturn(0xcafe0001);
         $this->shouldCall('_srand')->with(0xcafe0001); // njRandomSeed
-        $this->shouldWriteTo('_var_8c173cac', 0);
+        $this->shouldWriteTo('_var_checksumFailed_8c173cac', 0);
         $this->shouldWriteTo('_var_8c173cb4', 0);
     }
 };

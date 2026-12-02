@@ -567,7 +567,7 @@ void PassengerStopSceneInit_8c02d968(void)
     ExitingSeat tmp;
 
 #if NAOMI_CHANGE_RELINE_BUS
-    if (var_relineMode_8c1d8d1c != 1) {
+    if (var_relining_8c1d8d1c != 1) {
 #else
     if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 8) == 8) {
 #endif

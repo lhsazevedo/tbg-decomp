@@ -89,13 +89,13 @@
           .IMPORT     _syFree
           .IMPORT     _syMalloc
           .IMPORT     _var_tampered_8c173ca8
-          .IMPORT     _var_8c173cac
+          .IMPORT     _var_checksumFailed_8c173cac
           .IMPORT     _var_8c173cb4
           .IMPORT     _var_tex_8c157af8
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _var_titleActive_8c1bb8c4
           .IMPORT     _var_isAttractDemo_8c1bb8d4
-          .IMPORT     _var_relineMode_8c1d8d1c
+          .IMPORT     _var_relining_8c1d8d1c
           .IMPORT     _var_creditInfo_8c1d8d20
           .IMPORT     _var_currentSysResGroupInfo_8c225fb0
           .IMPORT     _var_prevStopSegment_8c22870c
@@ -3788,7 +3788,7 @@ LP_8c02a66c:
 LP_8c02a670:
           .DATA.L     _SndMidiResetFxAndPlay_8c010846
 LP_8c02a674:
-          .DATA.L     _var_8c173cac
+          .DATA.L     _var_checksumFailed_8c173cac
 _drawStopMapStart_8c02a678:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -8275,7 +8275,7 @@ LP_8c02c7f4:
           .DATA.W     H'1593
           .DATA.W     H'0000
 LP_8c02c7f8:
-          .DATA.L     _var_relineMode_8c1d8d1c
+          .DATA.L     _var_relining_8c1d8d1c
 LP_8c02c7fc:
           .DATA.L     _InputInstall_8c0128cc
 LP_8c02c800:

@@ -10,7 +10,7 @@ return new class extends TestCase {
 
     private function start(int $sum): void
     {
-        foreach (['_var_relineMode_8c1d8d1c', '_InputInstall_8c0128cc', '_njSetBackColor', '_var_tasks_8c1ba3c8',
+        foreach (['_var_relining_8c1d8d1c', '_InputInstall_8c0128cc', '_njSetBackColor', '_var_tasks_8c1ba3c8',
             '_TaskInstall_8c014ae8', '_var_titleActive_8c1bb8c4', '_var_tex_8c157af8', '_njGarbageTexture',
             '_MessageBoxOpenTextbox_8c02ae3e', '_CabinetApplyVolume_8c024294', '_AsqInitQueues_8c011f36',
             '_AsqResetQueues_8c011f6c', '_var_currentSysResGroupInfo_8c225fb0',
@@ -29,7 +29,7 @@ return new class extends TestCase {
         $this->call('_TitleStart_8c015fd6')->with(3);
 
         $menu = $this->addressOf('_var_menuState_8c1bc7a8');
-        $this->shouldWriteLong($this->addressOf('_var_relineMode_8c1d8d1c'), 0);
+        $this->shouldWriteLong($this->addressOf('_var_relining_8c1d8d1c'), 0);
         $this->shouldCall('_InputInstall_8c0128cc')->with(0);
         $this->shouldCall('_njSetBackColor')->with(0, 0, 0);
         $this->shouldCall('_TaskInstall_8c014ae8')->with(

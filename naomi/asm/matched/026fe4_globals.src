@@ -81,7 +81,7 @@
           .EXPORT     _var_crossingIntersectPointZ_8c1bc45c
           .EXPORT     _var_groundQueryPoint_8c1bc460
           .EXPORT     _var_scratchMatrix_8c1bc46c
-          .EXPORT     _var_relineMode_8c1d8d1c
+          .EXPORT     _var_relining_8c1d8d1c
           .EXPORT     _var_creditInfo_8c1d8d20
           .EXPORT     _var_8c1d8d8c
           .SECTION    B, DATA, ALIGN=4
@@ -249,7 +249,7 @@ _var_groundQueryPoint_8c1bc460:
           .RES.B      12
 _var_scratchMatrix_8c1bc46c:
           .RES.B      64
-_var_relineMode_8c1d8d1c:
+_var_relining_8c1d8d1c:
           .RES.B      4
 _var_creditInfo_8c1d8d20:
           .RES.B      108

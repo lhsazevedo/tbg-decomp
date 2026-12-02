@@ -132,6 +132,13 @@ rows; their sum is added to `exp_0x90`.
   blinker toggled every 16 frames from bit 4 of
   `busState.hazardBlinkCounter_0x2f8` (`022bdc_bus.c:318`).
 
+## Cabinet vibration (NAOMI)
+
+- The arcade cabinet drops the pad's vibration for a pattern player of its own
+  (`CabinetVibStart_8c0242f4`, docs/naomi.md). It only plays patterns 3 to 6
+  (6 = idle), so the drive cue (0), engine start (1) and hard braking (2) do
+  nothing; only the knock-back and wall hits (3 to 5) shake the seat.
+
 ## Penalties
 
 Penalties drain the score bar and show an instructor message. Not all are

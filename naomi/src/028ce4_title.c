@@ -1227,7 +1227,7 @@ STATIC int stopMapLoading_8c02a588(StopMap *map) {
                     }
                     stored = (int *) ((Uint8 *) var_8c173cb4 + 32);
                     if (*stored != sum) {
-                        var_8c173cac = 1;
+                        var_checksumFailed_8c173cac = 1;
                     }
                     syFree(var_8c173cb4);
                     var_8c173cb4 = NULL;
@@ -2201,7 +2201,7 @@ void TitleStart_8c015fd6(Bool direct) {
     int sum;
     Uint32 i;
 
-    var_relineMode_8c1d8d1c = 0;
+    var_relining_8c1d8d1c = 0;
     InputInstall_8c0128cc(0);
     njSetBackColor(0, 0, 0);
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, titleTask_8c02c690, &task, &state, 0);

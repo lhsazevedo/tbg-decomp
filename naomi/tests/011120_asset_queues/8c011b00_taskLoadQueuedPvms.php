@@ -12,7 +12,7 @@ return new class extends TestCase {
     public function test_case0_readsFirstItem()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->resolveImports();
 
         $sizeOfQueuedPvm = 0x18;
@@ -131,7 +131,7 @@ return new class extends TestCase {
     public function test_case0_skipsItemsWith0x14FlagSet()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->resolveImports();
 
         $sizeOfQueuedPvm = 0x18;
@@ -247,7 +247,7 @@ return new class extends TestCase {
     public function test_case0_breaksOnQueueRear()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->resolveImports();
 
         $sizeOfQueuedPvm = 0x18;
@@ -314,7 +314,7 @@ return new class extends TestCase {
     public function test_case0_breaksOnQueueRearAndFreeTask()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->resolveImports();
 
         $sizeOfQueuedPvm = 0x18;
@@ -380,7 +380,7 @@ return new class extends TestCase {
     public function test_case1_gdfsStatComplete()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->resolveImports();
 
         $sizeOfQueuedPvm = 0x18;
@@ -451,7 +451,7 @@ return new class extends TestCase {
     public function test_case1_gdfsStatRead_gdfsFsTransReady()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->resolveImports();
 
         $sizeOfQueuedPvm = 0x18;
@@ -490,7 +490,7 @@ return new class extends TestCase {
     public function test_case1_gdfsStatRead_gdfsFsTransBusy()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->resolveImports();
 
         $sizeOfQueuedPvm = 0x18;
@@ -527,7 +527,7 @@ return new class extends TestCase {
     public function test_case1_gdfsStatBusy()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->resolveImports();
 
         $sizeOfQueuedPvm = 0x18;
@@ -575,7 +575,7 @@ return new class extends TestCase {
     public function test_case0_bigFileGetsItsOwnBufferAndFreesItAfterLoad()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->resolveImports();
 
         $sizeOfQueuedPvm = 0x18;
@@ -662,7 +662,7 @@ return new class extends TestCase {
     public function test_case1_errorPathFreesTheOwnBufferAndAdvancesPastTheCurrentItem()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->resolveImports();
 
         $sizeOfQueuedPvm = 0x18;
@@ -696,7 +696,7 @@ return new class extends TestCase {
     public function test_nocase()
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 0);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 0);
         $this->resolveImports();
 
         $sizeOfQueuedPvm = 0x18;
@@ -737,7 +737,7 @@ return new class extends TestCase {
     private function readFailsWhileChecksumFailed(int $rand): void
     {
         $this->allocDataEmpty();
-        $this->initUint32($this->addressOf('_var_8c173cac'), 1);
+        $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 1);
         $this->resolveImports();
 
         $this->pvmQueue = $this->alloc(0x18);

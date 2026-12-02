@@ -16,19 +16,19 @@ return new class extends TestCase {
     private function resolveSymbols(): void {
         $this->setSize('_TaskInstall_8c014ae8', 4);
         $this->setSize('_var_tasks_8c1ba5e8', 4);
-        $this->setSize('_var_relineMode_8c1d8d1c', 4);
+        $this->setSize('_var_relining_8c1d8d1c', 4);
         $this->setSize('_var_runState_8c2285c4', 0x9c);
         // Loaded into R12 unconditionally at function entry by the asm
         // object even though this test's path never uses it.
     }
 
-    // NAOMI_CHANGE_RELINE_BUS: reline mode 1 (not practice mode) installs
+    // NAOMI_CHANGE_RELINE_BUS: relining (not practice mode) installs
     // skipStopTask and sets var_runState_8c2285c4.runPhase_0x00 = 2, without
     // any of the normal course-start spawning.
-    public function test_relineMode1EarlyReturn(): void {
+    public function test_relining1EarlyReturn(): void {
         $this->resolveSymbols();
 
-        $this->initUint32($this->addressOf('_var_relineMode_8c1d8d1c'), 1);
+        $this->initUint32($this->addressOf('_var_relining_8c1d8d1c'), 1);
 
         $task = $this->alloc(0x20);
         $state = $this->alloc(0x20);
@@ -70,7 +70,7 @@ return new class extends TestCase {
     private function runEmptyScheduleRoute(int $route, ?array $pts): void {
         $this->setSize('_TaskInstall_8c014ae8', 4);
         $this->setSize('_var_tasks_8c1ba5e8', 4);
-        $this->setSize('_var_relineMode_8c1d8d1c', 4);
+        $this->setSize('_var_relining_8c1d8d1c', 4);
         $this->setSize('_njSetTexture', 4);
         $this->setSize('_njLoadCacheTexture', 4);
         $this->setSize('_CinematicBoardingCamera_8c025870', 4);
@@ -90,7 +90,7 @@ return new class extends TestCase {
         $this->setSize('_var_passengerCount_8c1bb8e4', 4);
         $this->setSize('_var_currentSegment_8c228708', 4);
 
-        $this->initUint32($this->addressOf('_var_relineMode_8c1d8d1c'), 0); // not reline mode 1
+        $this->initUint32($this->addressOf('_var_relining_8c1d8d1c'), 0); // not relining
         $this->initUint32($this->addressOf('_var_route_8c18ad1c'), $route);
         $this->initUint32($this->addressOf('_var_waitingPassengerCount_8c228794'), 0); // no waiting passengers
 
@@ -212,7 +212,7 @@ return new class extends TestCase {
     public function test_oneWaitingPassenger(): void {
         $this->setSize('_TaskInstall_8c014ae8', 4);
         $this->setSize('_var_tasks_8c1ba5e8', 4);
-        $this->setSize('_var_relineMode_8c1d8d1c', 4);
+        $this->setSize('_var_relining_8c1d8d1c', 4);
         $this->setSize('_njSetTexture', 4);
         $this->setSize('_njLoadCacheTexture', 4);
         $this->setSize('_CinematicBoardingCamera_8c025870', 4);
@@ -231,7 +231,7 @@ return new class extends TestCase {
         $this->setSize('_rand', 4);
         $this->setSize('__quick_odd_mvn', 4);
 
-        $this->initUint32($this->addressOf('_var_relineMode_8c1d8d1c'), 0);
+        $this->initUint32($this->addressOf('_var_relining_8c1d8d1c'), 0);
         $this->initUint32($this->addressOf('_var_route_8c18ad1c'), 3); // skip anchor points
         $this->initUint32($this->addressOf('_var_waitingPassengerCount_8c228794'), 1);
         $this->initUint32($this->addressOf('_var_passengerCount_8c1bb8e4'), 5);
@@ -331,7 +331,7 @@ return new class extends TestCase {
     private function commonSpawnLoopSymbols(): void {
         $this->setSize('_TaskInstall_8c014ae8', 4);
         $this->setSize('_var_tasks_8c1ba5e8', 4);
-        $this->setSize('_var_relineMode_8c1d8d1c', 4);
+        $this->setSize('_var_relining_8c1d8d1c', 4);
         $this->setSize('_njSetTexture', 4);
         $this->setSize('_njLoadCacheTexture', 4);
         $this->setSize('_CinematicBoardingCamera_8c025870', 4);
@@ -365,7 +365,7 @@ return new class extends TestCase {
     public function test_scriptedScheduleUnmatchedSlot(): void {
         $this->commonSpawnLoopSymbols();
 
-        $this->initUint32($this->addressOf('_var_relineMode_8c1d8d1c'), 0);
+        $this->initUint32($this->addressOf('_var_relining_8c1d8d1c'), 0);
         $this->initUint32($this->addressOf('_var_route_8c18ad1c'), 3); // skip anchor points
         $this->initUint32($this->addressOf('_var_waitingPassengerCount_8c228794'), 0); // no waiting passengers
         $this->initUint32($this->addressOf('_var_currentSegment_8c228708'), 5);
@@ -482,7 +482,7 @@ return new class extends TestCase {
     public function test_scriptedScheduleShuffleAndSpawn(): void {
         $this->commonSpawnLoopSymbols();
 
-        $this->initUint32($this->addressOf('_var_relineMode_8c1d8d1c'), 0);
+        $this->initUint32($this->addressOf('_var_relining_8c1d8d1c'), 0);
         $this->initUint32($this->addressOf('_var_route_8c18ad1c'), 3); // skip anchor points
         $this->initUint32($this->addressOf('_var_waitingPassengerCount_8c228794'), 0); // no waiting passengers
         $this->initUint32($this->addressOf('_var_currentSegment_8c228708'), 5);
