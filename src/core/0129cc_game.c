@@ -40,7 +40,7 @@
 #include "01e27c_practice_menu.h"
 #include "02239c_render_queue.h"
 #include "022464_render.h"
-#include "023be8_cabinet.h"
+#include "023468_input.h"
 #include "028ce4_title.h"
 #include "0475c4.h"
 #include "049b60_coin.h"

@@ -20,7 +20,7 @@
 #include "020214_drive_cue.h"
 #include "022464_render.h"
 #include "02c884_stop.h"
-#include "023be8_cabinet.h"
+#include "023468_input.h"
 #endif
 
 /* ====================

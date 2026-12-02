@@ -17,7 +17,7 @@
 #include "016d2c_course_menu.h"
 #include "0193c8_vm_select.h"
 #include "022464_render.h"
-#include "023be8_cabinet.h"
+#include "023468_input.h"
 #include "0275ac_quad_sprite.h"
 #include "02a9fc_message_box.h"
 #include "02c884_stop.h"

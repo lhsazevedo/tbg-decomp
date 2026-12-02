@@ -1,7 +1,8 @@
-/* 8c023be8: NAOMI-only, the arcade cabinet: switches, axes, lamps, the motor
-   board and its vibration patterns, operator settings and rankings. */
-#ifndef _023BE8_CABINET_H
-#define _023BE8_CABINET_H
+/* NAOMI input's cabinet part (from 8c023be8, NAOMI-only): switches, axes,
+   lamps, the motor board and its vibration patterns, operator settings and
+   rankings. */
+#ifndef _023468_INPUT_H
+#define _023468_INPUT_H
 
 #include <shinobi.h>
 #include "version.h"
@@ -190,4 +191,4 @@ void CabinetReadSwitches_8c024dd4(void);
 void CabinetStart_8c024e4c(void);
 void CabinetInit_8c024e8e(void);
 
-#endif /* _023BE8_CABINET_H */
+#endif /* _023468_INPUT_H */

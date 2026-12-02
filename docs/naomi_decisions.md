@@ -1986,3 +1986,4 @@ Each one says what was done and how to undo it.
 - docs: `0ab094` triaged: Ninja's `njLoadTextureLN_` in a revision we lack (library, not ported); `0fa268` (`sg_sd` stream) and `076b5c` (NAOMI system init) library too.
 - src: `asset_queues`' initialized data (`init_dataEmpty`, the four `init_btnRemap*` tables) moved into `input`, layout unchanged in all three builds; NAOMI's `input`+`cabinet` half still to do (Taken 99).
 - naomi: `input` and `cabinet` one object (`naomi/023468_input`, built from asm until `cabinet`'s misses are fixed): C, D and B match the ROM's order, the two `*_IN_CABINET` flags gone, `input`'s four B variables public, nine NAOMI test copies deleted (Taken 100).
+- naomi/src: `cabinet`'s header renamed to the merged unit's, `023468_input.h` (Taken 100's follow-up).

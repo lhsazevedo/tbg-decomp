@@ -17,7 +17,7 @@
 #endif
 #if NAOMI_CHANGE_REVERSE_BEEP
 #include "020214_drive_cue.h"
-#include "023be8_cabinet.h"
+#include "023468_input.h"
 #endif
 
 /* ====================

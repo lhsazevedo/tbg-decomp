@@ -42,7 +42,7 @@ extern char var_bootSentinel_8c157aec[8];
 extern char var_bootSentinel_8c157aec[12];
 #endif
 
-#include "023be8_cabinet.h"
+#include "023468_input.h"
 
 extern char *init_dataEmpty_8c03be7c;
 extern ButtonRemap init_btnRemapManual_8c03be80[7];

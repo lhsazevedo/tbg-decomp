@@ -9,7 +9,7 @@
 #include "0149b0_sbinit.h"
 #include "014a9c_tasks.h"
 #include "1ba1c8_globals.h"
-#include "023be8_cabinet.h"
+#include "023468_input.h"
 #include "028ce4_title.h"
 #include "0475c4.h"
 #include "049b60_coin.h"
