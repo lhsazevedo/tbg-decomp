@@ -1553,6 +1553,17 @@ Each one says what was done and how to undo it.
     -> 6; `FUN_8c04761a` 14 and `FUN_8c047678` 18 unchanged; none reaches
     0, the unit still built from asm. Undo: revert the commit.
 
+117. **Each arm of `IoApplyVolume_8c024294` starts with dead code**, an
+    empty `if (0) {}` (its content unknown). The retail fingerprints: the
+    zero arm's `SndSetMidiVol` address picked into r3 after the flag test
+    (a block of its own before it), and `&SndSetAdxVol` loaded at entry
+    before `volumes`. A block in the zero arm alone gives the pick (6 ->
+    2); in all three arms, the entry order too (0). Any content works
+    (an Adx call or `scene = 0`), so none is guessed; a dead
+    `SndSetAdxVol` after the switch with the zero arm's block also gives
+    0. Found by the combination search (`naomi_wip/io_combo`, about 100
+    variants). Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1947,7 +1958,7 @@ Each one says what was done and how to undo it.
     `base[n]` or `base + n`, `int i`, `i` declared second, `size >> 1`,
     `size /= 2`, a `while` loop: 71. Request (R10.1): `addr += 0x20000` 41,
     `src[i]` 25, `0x20000 + addr`, `0x8000 | 0x4000` 12.
-- **`io`'s cabinet part: 4 functions do not match** (53 do), so `io`'s
+- **`io`'s cabinet part: 3 functions do not match** (54 do; `IoApplyVolume` by Taken 117), so `io`'s
   NAOMI object is still built from `naomi/asm/023468_io.src` (the C is
   `src/core/012324_io.c` under `NAOMI_CHANGE_CABINET_IO`, Taken 105); its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
   `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle,
@@ -1963,7 +1974,9 @@ Each one says what was done and how to undo it.
   The earlier note that `ClearMacFiles` matches compiled alone was wrong (it
   misses alone too; its fix was source). A function added at the top of the
   file moves no later pick. The rest, with what was measured:
-  - `IoApplyVolume` 6: `CabinetVolumes *` and `SndSetAdxVol` swap
+  - `IoApplyVolume`: resolved by Taken 117 (6 -> 0: dead code at the
+    head of each arm). Earlier passes:
+    `IoApplyVolume` 6: `CabinetVolumes *` and `SndSetAdxVol` swap
     r13/r14. No effect: the condition inverted (`== 0` arm first), a
     `SystemSettings *` local; worse: no `volumes` local (17), `if`/`else if`
     for the switch (32), case 1 as a `break` guard (13), a settings pointer.
@@ -2388,3 +2401,4 @@ Each one says what was done and how to undo it.
 - naomi: `io`'s misses, fifth pass recorded under Open: title's levers reach `defaultSettings` (unsigned zero) and the switch byte (a scalar), not `IoApplyVolume`, `readReplies`, `IoSendOutputs` or `IoRankInsert` (about 50 variants).
 - naomi/src: `0475c4`'s `var_8c252678` is `Uint8 *` (the CRC length a pointer difference), the CRC functions read the records in the ROM's order: 504 -> 449 (`FUN_8c04778c` 49 -> 6), none reaches 0 (Taken 116; the pass under Open).
 - naomi: `title`'s `TitleDrawPrompt`, fifth pass recorded under Open: a dead `if (0)` with two prints before the switch gives 44 -> 22, not a match (about 580 variants); the ROM's entry loads want something no placement gives.
+- naomi/src: `IoApplyVolume` 6 -> 0, an empty dead `if (0)` at the head of each arm (Taken 117; found by the combination search in `naomi_wip/io_combo`).

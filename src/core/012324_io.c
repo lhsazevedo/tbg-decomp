@@ -1162,6 +1162,8 @@ void IoInstallIdCheck_8c02426a(void) {
     check->timer_0x08 = 0;
 }
 
+/* Each arm of the original starts with dead code (empty here): it still
+ * shapes the code. */
 void IoApplyVolume_8c024294(int scene) {
     CabinetVolumes *volumes = &var_settings_8c174164.volumes_0x28;
 
@@ -1169,10 +1171,14 @@ void IoApplyVolume_8c024294(int scene) {
     case 0:
     case 2:
         if (var_8c17433c->field_0x04 != 0) {
+            if (0) {
+            }
             SndSetMidiVol_8c0109f4(volumes->midi_0x00);
             SndSetAdxVol_8c010972(volumes->adx_0x01, 0);
             SndSetAdxVol_8c010972(volumes->adx2_0x02, 1);
         } else {
+            if (0) {
+            }
             SndSetMidiVol_8c0109f4(0);
             SndSetAdxVol_8c010972(0, 0);
             SndSetAdxVol_8c010972(0, 1);
@@ -1180,6 +1186,8 @@ void IoApplyVolume_8c024294(int scene) {
         break;
     case 1:
         if (var_8c17433c->field_0x04 != 1) {
+            if (0) {
+            }
             SndSetMidiVol_8c0109f4(volumes->midi_0x00);
             SndSetAdxVol_8c010972(volumes->adx_0x01, 0);
             SndSetAdxVol_8c010972(volumes->adx2_0x02, 1);
