@@ -1573,6 +1573,18 @@ Each one says what was done and how to undo it.
     edits and their pairs and triples. No other function moves. Undo:
     revert the commit.
 
+119. **`FUN_8c0478ec`'s second copy has dead code between its two reads of
+    `var_8c2526b4`** (an `if (0)` with a store, its content a guess). The
+    retail fingerprint: NAOMI reads the global twice, for `dst` and for
+    `n`, with nothing stored between; ours CSEs it. An empty block does not
+    stop the CSE; any store not through `src` or `dst` does (another
+    global, a hardware word: all 4), one through them does not (12-36), a
+    call makes the copy's registers callee-saved (34-35). With it, in the
+    order `src`, `dst`, block, `n`: 22 -> 4, the first copy's registers
+    the ROM's too; left, the second loop's word temporary (r3, the ROM's
+    r2). Found by the combination search (`naomi_wip/lib_combo`). No other
+    function moves; the unit still built from asm. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1762,8 +1774,8 @@ Each one says what was done and how to undo it.
     `var_8c25267c = var_8c252678 = ...` (47, the base still folds: not
     kept); the permuter (5 min, 4042 compiles): d3 32 -> 30 by swapping
     the `sum` reads, the base still folded.
-  - `FUN_8c0478ec` (22): NAOMI reads `var_8c2526b4` twice for the second
-    copy (destination and count); ours CSEs it. All 36 orders of the six
+  - `FUN_8c0478ec` (4, was 22; Taken 119): NAOMI reads `var_8c2526b4`
+    twice for the second copy (destination and count); ours CSEs it. All 36 orders of the six
     assignments: no match (best 15). An inline word-copy helper for one or
     both copies: 21, 25.
     Third pass: `var_8c2526b4` `volatile` (13, but the unit +32); an
@@ -2442,3 +2454,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `IoApplyVolume` 6 -> 0, an empty dead `if (0)` at the head of each arm (Taken 117; found by the combination search in `naomi_wip/io_combo`).
 - naomi/src: `IoRankInsert` 151 -> 95, `time` one local (`time -= var_playStart`), so it ranks into r9 as NAOMI's (Taken 118).
 - naomi: `readReplies` and `IoSendOutputs`, sixth pass (combination search) recorded under Open: nothing below 51 and 136.
+- naomi/src: `0475c4`'s `FUN_8c0478ec` 22 -> 4, dead code between the second copy's two reads of `var_8c2526b4` (Taken 119; combination search in `naomi_wip/lib_combo`); 449 -> 431, the unit still built from asm.

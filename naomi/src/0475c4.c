@@ -1137,6 +1137,11 @@ STATIC void FUN_8c0478ec(void) {
     }
     src = (Uint32 *) var_8c2526ac;
     dst = (Uint32 *) (0xa0200218 + var_8c2526b4);
+    /* Retail dead code: the original reads var_8c2526b4 again below. Its
+       content is a guess; any store not through src or dst does. */
+    if (0) {
+        var_8c252674 = 0;
+    }
     n = var_8c2526b4 >> 2;
     while (n--) {
         *dst++ = *src++;
