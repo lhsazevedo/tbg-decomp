@@ -2248,6 +2248,15 @@ Each one says what was done and how to undo it.
     after the declarations (44), `y` first (18), `rowY` set after the
     highlight block (16, not kept: it only moves code), `y += 32.0f` in the
     body (30), `entry++` in the for step (18), `<= 9` (27).
+    Combination search (2026-12-02, `naomi_wip/title_combo`): 18 hunk
+    moves (a `table` local, `y = 0` before the `for`, `y +=` in the body,
+    `entry++` in the step, `break`, `> 9`, the highlight operands swapped,
+    the counter incremented as a statement, no `(int)` cast, `rows`,
+    `stageSprite` or `entry` assigned after the declarations, the score
+    tests as `> 9`/`> 99`, `rowY += 8.0f`, the name test `< 0`, `24.0f *
+    i`, the counter reset as its own `if`) score 18-131 alone, and none of
+    their 834 pairs and triples goes below 18; dead blocks before the
+    loop (empty, a store through `rows` or `entry`): 18-63.
   - `TitleStart`: resolved by Taken 115 (11 -> 0: `var_gameStarted`
     unsigned, `IoApplyVolume`'s `scene` signed). Before it, (11; 20 before Taken 111): `var_loadingStarted`'s zero
     is a copy of r14 (`mov r14,r2`), `var_gameStarted`'s, just before it,
@@ -2294,6 +2303,28 @@ Each one says what was done and how to undo it.
     if/else, which no placement gives: perhaps a different structure
     there (a debug path around the timer). Sweeps:
     `naomi_wip/title_if0_sweeps/`.
+    Sixth pass (combination search, `naomi_wip/title_combo`): Taken 122
+    (`blink` first, 40). SHC emits a block's initializers in declaration
+    order, and puts a frame constant (`&coinPos`, `&startPos`) next to its
+    array's copy: NAOMI's `&anim` beside the first copy is that placement,
+    so the ROM had `&anim` as an allocator candidate (two address uses
+    alive at ranking), which nothing tried gives. No better: dead non-call
+    uses (`sprite.tanim = &anim`, the status read into `blink`) at 13
+    places, alone and in pairs, under `if (0)` or `if (0u)` (~400; best
+    39); an `if (0)` whose 0 is also a hoisted register constant keeps
+    its test and body (`tst r9,r9`), while `0u`, `0.0f` or a null pointer
+    are removed whole; `tanim`/`credit` pointer locals in 156 declaration
+    orders (34 at best: `credit` and `blink` before the arrays put
+    `&var_creditInfo` in r6 at entry, `tanim` still lands after the first
+    copy); the arrays in an inner block (34-76); the sprite fields set
+    before the timer or at the top of `case 1:` (46-60); unused
+    initialised locals (`status`, `credit`, `tanim`, `anim.u1`; 40-74);
+    with `blink` first, the two dead `njPrintD` before the switch or in
+    `case 1:` 20 (not kept: they leave the entry loads they should
+    explain), dead uses of `&anim` as an address (`njPrintH`, a dead
+    `njDrawSprite2D`) 40-55. Probes: live second and third `&anim` stores
+    do not make it a candidate; `&var_creditInfo` is one with a dead read
+    (pr 2, no register), forcing it into r6 crashes shcgen.
   - `stopMapTask` (36 after Taken 112; 116 before): NAOMI loads 10.0, 32768.0 and 1 into
     callee-saved registers, and `var_tampered_8c173ca8` into R4, before the switch;
     `rand()`'s quotient goes through FR4 and the int through R4. Locals
@@ -2321,6 +2352,17 @@ Each one says what was done and how to undo it.
     local (76), a comma expression in the `&&` (163); `variants`
     initialised at its declaration, declared first, set in case 0 only
     (84), the locals' order: no effect.
+    Combination search (2026-12-02, `naomi_wip/title_combo`): NAOMI sets
+    the call's third argument before the first's ternary (`mov #1,r6` in
+    the `bf/s` slot), ours at the join after it. No better: 41 spellings
+    of both calls (the ternary as `<=`, `>=`, `<`, `!( )`, parenthesised,
+    with `1u : 0u`; the third argument `0u`/`1u` or `FALSE`/`TRUE`; the
+    rank in a local) 36-107; 14 hunk moves (`variants` set before
+    `TaskUninstall`, `freeGroup` or the mode call, the two calls swapped,
+    `kind`, `course` and mode-pointer locals, `!(roll % 7)`, the tamper
+    test as a flag, `freeGroup(state)`, declaration orders, the last
+    `break` dropped) 36-115, and none of the 696 pairs and triples of 16
+    of them goes below 36.
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
   write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
   counts the file as 0 files and still passes (as it does for a PHP fatal
@@ -2552,3 +2594,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s `nlaJAMMAAcknowledge2` pair 25 -> 7 and 17 -> 7, the send loops test an unassigned `ret` (SHC reads it as r15: the ROM's test, no retry) (Taken 121); 423 -> 395, the unit still built from asm.
 - naomi: `0475c4`'s small misses, second combination search recorded under Open: `nlaCheckCreditEnough`'s arms as the ROM's (one register swap left, 16), `nlaLoadBootService` 4 only with a read the ROM lacks; neither kept.
 - naomi/src: `title`'s `TitleDrawPrompt` declares `blink` first: 44 -> 40, `blink = 0` at entry as in the ROM (Taken 122).
+- naomi: `title`'s three misses, combination search recorded under Open (`naomi_wip/title_combo`): only Taken 122 kept; `drawRows` 18, `stopMapTask` 36, `TitleDrawPrompt` 40.
