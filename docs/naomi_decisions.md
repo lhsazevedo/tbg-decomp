@@ -1611,6 +1611,14 @@ Each one says what was done and how to undo it.
     (pointer loops: 10-32 with it). No other function moves; the unit
     still built from asm. Undo: revert the commit.
 
+122. **`TitleDrawPrompt_8c02b8d4` declares `blink` first.** SHC emits a
+    block's initializers in declaration order, so `blink = 0` (a copy of
+    the hoisted 0 in r8) lands before the aggregate copies, at entry, as
+    NAOMI has it; declared after the arrays it was sunk into the timer
+    test's delay slot. 44 -> 40; left, the entry loads of `&anim` and
+    `&var_creditInfo` (Open). No other function moves; the unit still
+    built from asm. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2259,7 +2267,7 @@ Each one says what was done and how to undo it.
     `var_gameStarted`: no effect; `unsigned short`: worse. Open question:
     what unsigned zero precedes `var_loadingStarted`'s store in NAOMI's
     source.
-  - `TitleDrawPrompt` (44): NAOMI keeps `&anim` in r5 and
+  - `TitleDrawPrompt` (40 after Taken 122; 44 before): NAOMI keeps `&anim` in r5 and
     `&var_creditInfo` in r6 from the entry (two-reference values, frame.md
     9) and sets `blink` before the array copies. A `CreditData *credits`
     local as in `TitleDrawCredits`: no effect. Closest (34) was `int
@@ -2543,3 +2551,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s `FUN_8c048a20` 20 -> 12, the frame in a `top` local reread for the second header (Taken 120; combination search in `naomi_wip/lib_combo`); 431 -> 423, the unit still built from asm.
 - naomi/src: `0475c4`'s `nlaJAMMAAcknowledge2` pair 25 -> 7 and 17 -> 7, the send loops test an unassigned `ret` (SHC reads it as r15: the ROM's test, no retry) (Taken 121); 423 -> 395, the unit still built from asm.
 - naomi: `0475c4`'s small misses, second combination search recorded under Open: `nlaCheckCreditEnough`'s arms as the ROM's (one register swap left, 16), `nlaLoadBootService` 4 only with a read the ROM lacks; neither kept.
+- naomi/src: `title`'s `TitleDrawPrompt` declares `blink` first: 44 -> 40, `blink = 0` at entry as in the ROM (Taken 122).

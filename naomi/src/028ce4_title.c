@@ -1769,12 +1769,12 @@ void TitleLoadPromptTexture_8c02b8a4(void) {
 }
 
 void TitleDrawPrompt_8c02b8d4(int layout) {
+    int blink = 0;
     NJS_SPRITE sprite;
     NJS_TEXANIM anim = {248, 32, 0, 0, 0, 0, 247, 31, 0, 0};
     NJS_POINT2 coinPos[3] = {{240.0f, 330.0f}, {240.0f, 204.0f}, {240.0f, 352.0f}};
     NJS_POINT2 startPos[3] = {{288.0f, 320.0f}, {288.0f, 170.0f}, {288.0f, 352.0f}};
     MenuState *menu = &var_menuState_8c1bc7a8;
-    int blink = 0;
 
     if (++menu->timer_0x68 < 21.0f) {
         blink = 1;
