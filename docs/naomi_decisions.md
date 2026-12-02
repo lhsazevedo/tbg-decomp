@@ -1642,6 +1642,31 @@ Each one says what was done and how to undo it.
   `nlaUpdateTotalTime` and `FUN_8c04761a`: the same source, nothing new
   to read from it. `NLA_CREDIT_CONF`'s unsigned fields (nlam.h) in
   `CreditConf`: neutral, not kept. No source change kept.
+  Declaration pass (2026-12-02, no change kept; variants in
+  `naomi_wip/decl/`, `vary.py`): every candidate global keeps its own
+  pool entry in the ROM, so none is a struct or array reached off one
+  base (as an array or struct, `var_8c252678`-`680`, `var_8c2526ac`-`bc`,
+  `var_8c2526c0`/`d2` and `var_8c253344`/`348` break matched functions:
+  +60 to +440).
+  - `var_8c252678` as `Uint8 *` (the backup area's base; the size then a
+    pointer difference): SHC no longer folds the stored constant, so
+    `FUN_8c04778c` reloads it as the ROM does, and the CRC functions get
+    the ROM's `sub; neg; add #0xf8` grouping. What is left is scratch
+    picks and the 0xa0200100 web: `FUN_8c04778c` 49 -> 37 with `b`
+    assigned with the store (`var_8c252680 = b = ...`), but
+    `FUN_8c04761a` 14 -> 16, `FUN_8c047678` 18 -> 20, `FUN_8c047750` 18
+    -> 30 (22 with `size` before `b`); best total 504 -> 498, nothing
+    reaches 0. `Uint32`/`int` (the size unsigned): the CRC functions 10,
+    14, 32, 10 but the old grouping, `FUN_8c04778c` 52. `Uint32 *`, `char
+    *`: as `Uint8 *` or no effect. A finding for the owner: the ROM's
+    size is a pointer difference against this base.
+  - `var_8c2526b4` (`FUN_8c0478ec`): `volatile` 13 (others +40), `int`
+    28, `unsigned long` and `var_8c2526ac` as `Uint32 *`: no effect.
+  - `var_8c252684` (`nlaUpdateTotalTime`) as a two-word struct pointer: no
+    effect; `int *` 14, `Uint32 (*)[2]` 25, `var_8c2535e0` `Uint32` 10.
+  - `var_8c2526c0`/`d2` (`FUN_8c048a20`) as `EepromRecord[2]`: 30.
+  - `var_8c253344`/`348` (`FUN_8c048492`) as `unsigned long *` or `int *`:
+    no effect (the `__divls` stays).
   - `FUN_8c04761a` (14), `FUN_8c047678` (18), `FUN_8c047716` (34),
     `FUN_8c047750` (18): NAOMI computes the CRC's length as
     `(a + 8) - base`, negated, plus 0xf8, and stores it to a stack slot
@@ -1880,6 +1905,13 @@ Each one says what was done and how to undo it.
   `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle,
   which names the unit `012324_io`; `compareStage`/`compareScore` show 2
   lines there, the archive's `.DATA.L H'0009000B`, same bytes).
+  Declaration pass (2026-12-02, no change kept; `IoApplyVolume`'s
+  `scene` is `int` since Taken 115, all four counts as they were):
+  `var_tally` `Uint32`, `var_playStart` `int`, `CabinetRankEntry`'s
+  bytes `Sint8` (`IoRankInsert` 150), `CabinetOutputs.lamps` `Sint8`,
+  `var_switchBytes` `Sint8` (`IoReadSwitches` 0 -> 2), `var_analogs`
+  `Sint16` (`IoGetAxis` 0 -> 4), `JvsBoard`'s switch info `char`
+  (worse); `var_outputs` is one object (the archive reaches `+H'2`).
   The earlier note that `ClearMacFiles` matches compiled alone was wrong (it
   misses alone too; its fix was source). A function added at the top of the
   file moves no later pick. The rest, with what was measured:
@@ -1984,6 +2016,14 @@ Each one says what was done and how to undo it.
   `regstate` tool read 1.55J's `shcgen.exe`; NAOMI's (R10.1
   `UtlDevHitachi`) is a different binary, so they report nothing usable
   for r0..r3 picks here.
+  Declaration pass (2026-12-02): Taken 115 (`TitleStart`). No effect
+  or worse for the rest: `CabinetRankEntry`'s fields signed or `score`
+  unsigned (`drawRows` 18-22), `CreditData.status` `Uint32` and
+  `var_creditInfo` reached as an array (`TitleDrawPrompt` 44),
+  `MenuState.timer_0x68` `Uint32` (115), `var_tampered`,
+  `var_gameMode`, `var_isAttractDemo`, `var_prevStopSegment` `Uint32`
+  (`stopMapTask` 36), `CourseVariants.course` `Uint32` (72),
+  `variants` `int` (38).
   - `drawRows` (18): the frame slots of `y` and `rows` swap (NAOMI: y at
     sp+4). They tie (priori 7, profit -3); forcing either by one priori
     gives dist 2, not a match; forcing the slots, worse. No effect or
@@ -2284,4 +2324,5 @@ Each one says what was done and how to undo it.
 - src, naomi: `io`'s system-switch byte is a scalar (the rest of its span a placeholder): `IoUpdateCredits` and `IoReadSwitches` 12 -> 0; five misses left (Taken 113).
 - src: `io`'s `warningShown` is `Uint32` and `defaultSettings` sets its range pointers first: 37 -> 0; four misses left (Taken 114).
 - naomi/src, src: `title`'s `var_gameStarted` is `Uint32` and `IoApplyVolume`'s `scene` an `int`: `TitleStart` 11 -> 0, `attract` still matches; three `title` misses left (Taken 115).
+- naomi: declaration pass on `0475c4`, `title` and `io`'s misses recorded under Open: no global is one object with its neighbours; `var_8c252678` as `Uint8 *` gives the ROM's reload and size grouping but not a match.
 - naomi: `io`'s misses, fifth pass recorded under Open: title's levers reach `defaultSettings` (unsigned zero) and the switch byte (a scalar), not `IoApplyVolume`, `readReplies`, `IoSendOutputs` or `IoRankInsert` (about 50 variants).
