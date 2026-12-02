@@ -4,7 +4,8 @@
 targets:
   regular   the game from C, into build/output/tbg.bin (default)
   matching  the game from the archived asm, checked against the original binary
-  test      every unit's C and archived asm, for scripts/run_tests.py
+  test      every unit's C and archived asm, for scripts/run_tests.py;
+            only the objects named, if any
   clean     remove every target's output
 """
 import argparse
@@ -510,7 +511,6 @@ def build_test(sdk, args):
     NAOMI unit whose C is still being decompiled."""
     version = VERSIONS[args.version]
     out = output_dir("output_test", args.version)
-    fresh(out)
     c_srcs = sorted(Path("src").rglob("*.c"))
     asm_srcs = sorted(version.test_asm.glob("*.src"))
     if version.asm:
@@ -518,6 +518,15 @@ def build_test(sdk, args):
         asm_srcs += [matching_source(u, args.version) for u in version.units
                      if u.startswith("naomi/") and c_source(u).exists()
                      and matching_source(u, args.version)]
+    if args.objects:
+        wanted = set(args.objects)
+        known = {obj_path(out, s).resolve() for s in asm_srcs + c_srcs}
+        if unknown := wanted - known:
+            sys.exit(f"not a test object of {args.version}: {', '.join(map(str, sorted(unknown)))}")
+        asm_srcs = [s for s in asm_srcs if obj_path(out, s).resolve() in wanted]
+        c_srcs = [s for s in c_srcs if obj_path(out, s).resolve() in wanted]
+    else:
+        fresh(out)
     for src in asm_srcs:
         sdk.asmsh(src, obj_path(out, src), ["UNIT_TESTING"])
     for src in c_srcs:
@@ -543,6 +552,7 @@ def main():
     parser.add_argument("target", nargs="?", default="regular",
                         choices=["regular", "matching", "test", "clean"],
                         metavar="target", help="see targets above")
+    parser.add_argument("objects", nargs="*", help="test only: the objects to build")
     parser.add_argument("-v", "--verbose", action="store_true",
                         help="show the full tool commands and their output")
     parser.add_argument("--listing", action="store_true",
@@ -561,16 +571,19 @@ def main():
                        help="boot straight into the unused debug menu")
     regular.add_argument("--lang", choices=["ja", "en"], default="ja",
                        help="game language (default: ja, the original)")
-    args = parser.parse_args()
+    args = parser.parse_intermixed_args()
 
     if args.target != "regular" and (args.serial_debug or args.log_level
                                    or args.debug_menu or args.lang != "ja"):
         parser.error("build options only apply to the regular build")
+    if args.objects and args.target != "test":
+        parser.error("only the test target builds named objects")
     if args.target == "test" and not VERSIONS[args.version].test_asm:
         parser.error(f"{args.version} has no unit tests")
     if args.target == "regular" and args.version == "naomi":
         parser.error("naomi has only the matching build")
 
+    args.objects = [Path(o).resolve() for o in args.objects]
     os.chdir(ROOT)
     if args.target == "clean":
         clean()

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build the test objects and run the suite.
+"""Build the test objects the run needs and run the suite.
 
-Usage: run_tests.py [--version naomi] [sh4objtest suite options] [test file]
+Usage: run_tests.py [--version naomi] [sh4objtest suite options] [test file or dir]
 """
 import argparse
+import json
 import os
 import shutil
 import subprocess
@@ -40,16 +41,23 @@ def main():
     if not sh4objtest:
         sys.exit("sh4objtest not found; run scripts/install_tools.py")
 
-    os.chdir(ROOT)
+    # --list names the objects the selected tests run against: only those get built.
+    suite_file = ROOT / SUITES[args.version]
+    listed = subprocess.run([sh4objtest, "suite", "-s", suite_file, *rest, "--list", "--format=json"],
+                            stdout=subprocess.PIPE, text=True)
+    if listed.returncode:
+        print(listed.stdout, end="", file=sys.stderr)
+        sys.exit(listed.returncode)
+    objects = sorted({item["objectFile"] for item in json.loads(listed.stdout)})
+
     BUILD.mkdir(exist_ok=True)
-    # `build.py test` wipes its output dir, so two concurrent runs delete
-    # each other's objects mid-build. Serialize instead of racing.
+    # Two concurrent runs would rebuild an object while the other reads it.
     with open(BUILD / ".test.lock", "a") as f:
         lock(f)
-        build = subprocess.run([sys.executable, "build.py", "test", "--version", args.version])
+        build = subprocess.run([sys.executable, ROOT / "build.py", "test", "--version", args.version, *objects])
         if build.returncode:
             sys.exit(build.returncode)
-        suite = subprocess.run([sh4objtest, "suite", "-s", SUITES[args.version], *rest])
+        suite = subprocess.run([sh4objtest, "suite", "-s", suite_file, *rest])
     if suite.returncode:
         # A test file whose worker dies (PHP fatal) is left out of the
         # summary, which can still read "N passed"; only the status tells.
