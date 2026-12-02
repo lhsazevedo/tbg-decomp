@@ -1538,6 +1538,20 @@ Each one says what was done and how to undo it.
     hoisted 1 with `IoApplyVolume(1)`'s unsigned argument); with `scene`
     signed, `guideMode` matches again. `route`, `attract`, `io` unchanged
     otherwise. Undo: revert the commit.
+116. **`0475c4`'s `var_8c252678` is `Uint8 *`** (the backup area's base; was
+    `SystemBackup *`). Evidence: the ROM's CRC length is a pointer
+    difference against it (`(a + 8) - base`, negated, plus 0xf8: the
+    `sub; neg; add` grouping), and `FUN_8c04778c` reloads it after storing
+    it; `backupSize` is now `0xf8 - (p->data_0x08 - var_8c252678)`, the
+    credit backup's copies `var_8c252678 + 8`. With it the CRC functions
+    read the records in the ROM's load order: `a`, the size, then `b`
+    (`FUN_8c04761a`, `FUN_8c047678`, `FUN_8c047750`; `FUN_8c047716` `a`
+    first), the CRC in a `crc` local as the first two have it, and
+    `FUN_8c04778c` stores 0xa0200100 to `var_8c252680` and reads both
+    records back (`b` after `sumA`) as the others do. Unit 504 -> 449:
+    `FUN_8c047716` 34 -> 24, `FUN_8c047750` 18 -> 16, `FUN_8c04778c` 49
+    -> 6; `FUN_8c04761a` 14 and `FUN_8c047678` 18 unchanged; none reaches
+    0, the unit still built from asm. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1667,6 +1681,40 @@ Each one says what was done and how to undo it.
   - `var_8c2526c0`/`d2` (`FUN_8c048a20`) as `EepromRecord[2]`: 30.
   - `var_8c253344`/`348` (`FUN_8c048492`) as `unsigned long *` or `int *`:
     no effect (the `__divls` stays).
+  CRC pointer pass (2026-12-02, Taken 116; variants in
+  `naomi_wip/crcptr/`, `v1.py`..`v10.py` with their `.out`): 504 -> 449.
+  - The helper's body, `Uint8 *` in place: `0xf8 - (p->data_0x08 -
+    var_8c252678)` kept. Neutral: `(Uint32)`/`(int)` on the difference,
+    `0xf8U`, `sizeof(SystemBackup)`, `&p->data_0x08[0]`, `(Uint8 *)
+    &p->data_0x08`, `(Uint8 *)` on both operands, an `unsigned long`
+    return, `-(..) + 0xf8`, the result in a local. Worse or the grouping
+    lost: `var_8c252678 + 0xf8 - p->data_0x08` (fewer lines, but `sub`
+    without `neg`: not the ROM's), `(Uint8 *) p + 8` (514), an `int`
+    return (544), the difference in a local (542), the helper taking
+    `a->data_0x08` (542), written out at the call sites (560), a
+    no-argument helper reading `var_8c25267c` (523). The base as a
+    second parameter or a local in the helper (`backupSize(a,
+    var_8c252678)`): `FUN_8c047716` 20, `FUN_8c047750` 14, but
+    `FUN_8c04761a`/`678` 20-34 and `FUN_8c04778c` 10 under the kept
+    order: best total 459, not kept.
+  - `FUN_8c04761a` (14), `FUN_8c047678` (18): `a`, size, `b` 14/18 (was
+    16/20 with `a`, `b`, size); `b` first neutral; the size in the call
+    (29/27), `b` after the call (30/34, 49/45), the stores reordered
+    (26/30). Left: the ROM loads `b` before the size's `add #8` and holds
+    the base in r1, `a + 8` in r2; no order gives both (`a`, `b`, size
+    swaps the registers back).
+  - `FUN_8c047716` (24), `FUN_8c047750` (16): a `crc` local, each of the
+    three orders of `a`/`b`/size, initialisers or assignments
+    (identical), the size in the call (23-31). Left: 7716's two slots are
+    swapped (the ROM has `b` at 0, the size at 4); the oracle's `reg:`
+    and `order:` forces do not move slots. 7750: `b`'s load scheduled
+    after the size, the ROM's before.
+  - `FUN_8c04778c` (6): the store and read-back of `var_8c252680` with
+    `b` after `sumA`; `b` read with `a` (8), `b` first (12), `var_8c252680
+    = b = ..` (37), `b` a constant (37), the size before `b` (30) or the
+    sums (34), `sumB` first (30), 28 orders of the five stores (12 to
+    44). Left: the ROM loads 0xf8 early (with the stores) and 0xa0200000
+    before `var_8c252684`'s address.
   - `FUN_8c04761a` (14), `FUN_8c047678` (18), `FUN_8c047716` (34),
     `FUN_8c047750` (18): NAOMI computes the CRC's length as
     `(a + 8) - base`, negated, plus 0xf8, and stores it to a stack slot
@@ -2326,3 +2374,4 @@ Each one says what was done and how to undo it.
 - naomi/src, src: `title`'s `var_gameStarted` is `Uint32` and `IoApplyVolume`'s `scene` an `int`: `TitleStart` 11 -> 0, `attract` still matches; three `title` misses left (Taken 115).
 - naomi: declaration pass on `0475c4`, `title` and `io`'s misses recorded under Open: no global is one object with its neighbours; `var_8c252678` as `Uint8 *` gives the ROM's reload and size grouping but not a match.
 - naomi: `io`'s misses, fifth pass recorded under Open: title's levers reach `defaultSettings` (unsigned zero) and the switch byte (a scalar), not `IoApplyVolume`, `readReplies`, `IoSendOutputs` or `IoRankInsert` (about 50 variants).
+- naomi/src: `0475c4`'s `var_8c252678` is `Uint8 *` (the CRC length a pointer difference), the CRC functions read the records in the ROM's order: 504 -> 449 (`FUN_8c04778c` 49 -> 6), none reaches 0 (Taken 116; the pass under Open).

@@ -108,7 +108,7 @@ Uint8 nlaOutput6149PortF;
 Uint8 nlaOutput6149DirC;
 int nlaTestMode;
 STATIC int var_8c252674;
-STATIC SystemBackup *var_8c252678;
+STATIC Uint8 *var_8c252678;
 STATIC SystemBackup *var_8c25267c;
 STATIC SystemBackup *var_8c252680;
 STATIC Uint32 *var_8c252684;
@@ -947,7 +947,7 @@ STATIC Uint16 FUN_8c0475c4(Uint8 *data, Uint32 size) {
    as an inline expansion does. */
 #pragma inline(backupSize)
 static Uint32 backupSize(SystemBackup *p) {
-    return 0xf8 - ((Uint32) p->data_0x08 - (Uint32) var_8c252678);
+    return 0xf8 - (p->data_0x08 - var_8c252678);
 }
 
 STATIC void FUN_8c04761a(void) {
@@ -963,8 +963,8 @@ STATIC void FUN_8c04761a(void) {
         *p++ = 0;
     }
     a = var_8c25267c;
-    b = var_8c252680;
     size = backupSize(a);
+    b = var_8c252680;
     crc = FUN_8c0475c4(a->data_0x08, size);
     a->crc_0x00 = crc;
     b->crc_0x00 = crc;
@@ -985,8 +985,8 @@ STATIC void FUN_8c047678(void) {
         *p++ = 0;
     }
     a = var_8c25267c;
-    b = var_8c252680;
     size = backupSize(a);
+    b = var_8c252680;
     crc = FUN_8c0475c4(a->data_0x08, size);
     a->crc_0x00 = crc;
     b->crc_0x00 = crc;
@@ -1006,26 +1006,30 @@ STATIC void FUN_8c0476f8(SystemBackup *src, SystemBackup *dst) {
 }
 
 STATIC void FUN_8c047716(void) {
-    SystemBackup *b = var_8c252680;
     SystemBackup *a = var_8c25267c;
+    SystemBackup *b = var_8c252680;
     Uint32 size = backupSize(a);
+    Uint16 crc;
 
-    a->crc_0x00 = FUN_8c0475c4(a->data_0x08, size);
+    crc = FUN_8c0475c4(a->data_0x08, size);
+    a->crc_0x00 = crc;
     FUN_8c0476f8(a, b);
 }
 
 STATIC void FUN_8c047750(void) {
     SystemBackup *a = var_8c25267c;
-    SystemBackup *b = var_8c252680;
     Uint32 size = backupSize(a);
+    SystemBackup *b = var_8c252680;
+    Uint16 crc;
 
-    b->crc_0x00 = FUN_8c0475c4(a->data_0x08, size);
+    crc = FUN_8c0475c4(a->data_0x08, size);
+    b->crc_0x00 = crc;
     FUN_8c0476f8(b, a);
 }
 
 STATIC int FUN_8c04778c(void) {
     SystemBackup *a;
-    SystemBackup *b = (SystemBackup *) 0xa0200100;
+    SystemBackup *b;
     Uint16 sumA;
     Uint16 sumB;
     Uint16 crcA;
@@ -1035,11 +1039,12 @@ STATIC int FUN_8c04778c(void) {
 
     var_8c252674 = 0;
     var_8c252684 = (Uint32 *) 0xa0200000;
-    var_8c252678 = (SystemBackup *) 0xa0200008;
+    var_8c252678 = (Uint8 *) 0xa0200008;
     var_8c25267c = (SystemBackup *) 0xa0200008;
-    var_8c252680 = b;
+    var_8c252680 = (SystemBackup *) 0xa0200100;
     a = var_8c25267c;
     sumA = a->crc_0x00;
+    b = var_8c252680;
     sumB = b->crc_0x00;
     size = backupSize(a);
     crcA = FUN_8c0475c4(a->data_0x08, size);
@@ -2602,7 +2607,7 @@ STATIC void FUN_8c04954c(void) {
     Uint32 *dst;
     int i;
 
-    dst = (Uint32 *) var_8c252678->data_0x08;
+    dst = (Uint32 *) (var_8c252678 + 8);
     src = (Uint32 *) &var_8c252a58;
     for (i = 0; i < sizeof(BackupCredit) / 4; i++) {
         *dst++ = *src++;
@@ -2615,7 +2620,7 @@ STATIC void FUN_8c049568(void) {
     Uint32 *dst;
     int i;
 
-    src = (Uint32 *) var_8c252678->data_0x08;
+    src = (Uint32 *) (var_8c252678 + 8);
     dst = (Uint32 *) &var_8c252a58;
     for (i = 0; i < sizeof(BackupCredit) / 4; i++) {
         *dst++ = *src++;
