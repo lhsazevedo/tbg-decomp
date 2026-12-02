@@ -2,7 +2,7 @@
 # Builds the reference (matching) objects and the plain-build objects (serial
 # logging off, as its debug-name string tables would cause false-positive
 # diffs), then diffs each decompiled unit's data sections
-# (C/D/B; P is code and expected to differ) via dcdiff.py.
+# (every non-code section; code is expected to differ) via dcdiff.py.
 #
 # The set of checked units is derived: every unit built from C
 # (build/output/src/*.obj) that also has an archived decompiled-asm reference
@@ -48,7 +48,7 @@ for c_obj in $(find "$regular_dir/src" -name "*.obj" | sort); do
   if is_allowlisted "$unit"; then
     echo "NOTE: $unit not data-matching yet (allowlisted), ignoring diff"
   else
-    echo "FAIL: $unit is expected to data-match but C/D/B differ"
+    echo "FAIL: $unit is expected to data-match but its data differs"
     fail=1
   fi
   echo

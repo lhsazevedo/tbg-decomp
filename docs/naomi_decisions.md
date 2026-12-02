@@ -1422,6 +1422,25 @@ Each one says what was done and how to undo it.
     would still flag its unconditionally exported statics (Taken 100).
     All three matching builds match. Undo: revert the commit.
 
+107. **`scripts/dcdiff.py` compares every data section** (Decided
+    2026-12-01). It read `sh4objtest inspect -x`'s text and matched only
+    one-letter section names, so the SDK's `BSG`, `BSG32`, `DSG`, `DSG32`,
+    `DSGLH` and `CSG` were skipped and a library unit reported MATCH with
+    nothing compared. It now reads `inspect --format=json -x` and takes a
+    section as code or data by the object's own attribute (`contents`), not
+    its name: every data section is compared (bytes, relocations, size,
+    exported offsets), code may differ as before. A data section empty on
+    both sides is an error, not a match; an object with no data section at
+    all says `MATCH (no data sections)`. `scripts/dcdiff_test.py` (new,
+    run directly) covers both. Measured: the 71 DC object pairs (regular vs
+    matching C objects) give the old script's verdict, all MATCH; on the
+    NAOMI library units with such sections, Taken 103's parent against
+    today, 93 of 96 match and the three it folded differ in exactly its
+    folds (`343480`: 155 labels gone; `341b34`: 7 gone,
+    `__nj_SystemConfigStruct_` new; `350da8`: 3 gone,
+    `_kmiIntStatisticData` new), no byte, size or kept offset moved. Undo:
+    revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1508,7 +1527,7 @@ Each one says what was done and how to undo it.
   until something gives one.
 - **`scripts/dcdiff.py`:** learn the long section names (BSG, DSG, CSG, ...)
   so it compares the library units; it reported MATCH on them unchecked
-  (Taken 103). Before the splits, which it then verifies.
+  (Taken 103). Before the splits, which it then verifies. Done (Taken 107).
 - **Housekeeping:** `build/f2/` deleted, `tbg-experiments/matching`
   committed (d03081b), `naomi` pushed.
 
@@ -2058,3 +2077,4 @@ Each one says what was done and how to undo it.
 - build.py: a unit can name the SDK whose SHC compiles its C (`UNIT_SDKS`); `cart` uses 1.00J's SHC 5.0 (`DC_SDK_100J`): Request matches, Read 71 -> 55; still built from asm in the matching build (Taken 104).
 - src: `cabinet`'s code in `input`'s source behind `NAOMI_CHANGE_CABINET_IO`, the NAOMI `.c` wrapper gone; NAOMI's `023468_input` compiles the DC source (`build.py`); the C object unchanged, the seven misses as they were (Taken 105).
 - src, naomi: `input` -> `io` (`012324_io`, NAOMI `023468_io`), 39 functions `Input*`/`Cabinet*` -> `Io*` (Taken 106).
+- scripts: `dcdiff.py` compares every data section, code told by the object's section attribute (`BSG`, `DSG`, `CSG`, ... were skipped), an empty data section is an error; `dcdiff_test.py` (Taken 107).
