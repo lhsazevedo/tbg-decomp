@@ -92,7 +92,7 @@ struct MenuState {
     Sint32 returnActionArg_0x74;
 #if NAOMI_CHANGE_MENU_STATE_WORD_0X78
     /* NAOMI's own; bupInfo_0x78 is at 0x7c. */
-    Sint32 naomiField_0x78;
+    Uint32 naomiField_0x78;
 #endif
     BACKUPINFO* bupInfo_0x78;
 }

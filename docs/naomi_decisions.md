@@ -1490,6 +1490,14 @@ Each one says what was done and how to undo it.
     alone fixes `Input` (20 -> 0); `Confirm` needs both (26 -> 18 with
     `accelHeld`, 8 with `brakeHeld`, 0 with both); both spellings in both
     functions keep `Input` at 0. Undo: revert the commit.
+111. **`MenuState`'s NAOMI word at 0x78 is `Uint32`** (inside
+    `NAOMI_CHANGE_MENU_STATE_WORD_0X78`; only `title` writes it, 0 or 1).
+    An int 0 right after a zero stored as unsigned is a constant of its
+    own: shcgen loads it with `mov #0` and shcpep turns that into a copy of
+    r14. `TitleStart` clears the word just before `AsqInitQueues(8, 0, 0,
+    8)`, and NAOMI passes those zeros as `mov r14,r3; mov r3,r5; mov
+    r3,r6`, which the unsigned word reproduces (`TitleStart` 20 -> 11).
+    The DC builds do not see the field. Undo: back to `Sint32`.
 
 ## Decided (2026-11-28)
 
@@ -1899,15 +1907,24 @@ Each one says what was done and how to undo it.
     24), `rows` set inside the highlight `if` (`rankingShown`'s lever, 44),
     no `rows` local (81); the uninitialised ones' order (`y` first or last,
     `rowY` before `y`, `row` last, `i` before `x`): no effect.
-  - `TitleStart` (20): NAOMI passes `AsqInitQueues`' zeros through `mov
-    r14,r3; mov r3,r5; mov r3,r6` and stores `var_loadingStarted` through
-    `mov r14,r2` (DC's own `TitleStart` has the same shape with `mov #0`:
-    a local CSE of the constant, then shcpep's copy from r14), so NAOMI's
-    zeros there are not the 0 in r14. No effect: both chained stores,
-    `(int) NULL`, `0u`; worse: no `menu` local (40), `menu` set at the
-    top or before `TaskInstall` (22). Third pass, no effect: the two
-    stores swapped, `var_loadingStarted` cleared after `njGarbageTexture`,
-    `FALSE` for the queue counts.
+  - `TitleStart` (11; 20 before Taken 111): `var_loadingStarted`'s zero
+    is a copy of r14 (`mov r14,r2`), `var_gameStarted`'s, just before it,
+    is r14 itself. Earlier passes: no effect from both chained stores,
+    `(int) NULL`, `0u`, the two stores swapped, `var_loadingStarted`
+    cleared after `njGarbageTexture`, `FALSE` for the queue counts; worse:
+    no `menu` local (40), `menu` set at the top or before `TaskInstall`
+    (22). Fourth pass: the rule behind Taken 111 (an int zero right after
+    an unsigned zero store gets its own copy) gives the ROM with
+    `var_gameStarted` unsigned (`Uint32` or `unsigned int`; 0, the right
+    symbols), but that breaks `attract`'s `guideMode` (its `= 1` store
+    then shares a 1 register with `IoGetSwitches`' unsigned arguments, 29
+    lines), so `var_gameStarted` is signed. `var_loadingStarted` unsigned
+    leaves a dead `mov r14,r1` and stores r14 (8, not kept); with the two
+    stores swapped it matches modulo symbols only (the copy lands on
+    `var_gameStarted`; the test catches it). `Sint32`, `Bool` for
+    `var_gameStarted`: no effect; `unsigned short`: worse. Open question:
+    what unsigned zero precedes `var_loadingStarted`'s store in NAOMI's
+    source.
   - `TitleDrawPrompt` (44): NAOMI keeps `&anim` in r5 and
     `&var_creditInfo` in r6 from the entry (two-reference values, frame.md
     9) and sets `blink` before the array copies. A `CreditData *credits`
@@ -2140,3 +2157,4 @@ Each one says what was done and how to undo it.
 - naomi: `io`'s seven cabinet misses, fourth pass: about 90 variants measured, nothing moved (the closest, `readReplies` 53 -> 51, takes two spellings of one read; not kept); recorded under Open.
 - naomi/src: `title`'s `stopMapLoading` returns no value for a missing buffer, as the ROM does (2 -> 0); six misses left (Taken 109).
 - naomi/src: `title`'s name entry tests its held pedals with `== 0`: `nameEntryInput` 20 -> 0, `nameEntryConfirm` 26 -> 0; four misses left (Taken 110).
+- src: `MenuState`'s NAOMI word at 0x78 `Uint32`: `TitleStart`'s queue-count zeros as NAOMI passes them (20 -> 11); orig, Rev A and NAOMI match (Taken 111).
