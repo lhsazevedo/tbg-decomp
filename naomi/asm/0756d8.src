@@ -23,31 +23,31 @@
           .IMPORT     _syChainDeleteHandler
           .IMPORT     _var_8c32a2c0
           .EXPORT     _FUN_8c0756fe
-          .EXPORT     _FUN_8c075720
+          .EXPORT     _gdFsSetGlobalErrG
           .EXPORT     _FUN_8c07572a
           .EXPORT     _FUN_8c07599a
           .EXPORT     _FUN_8c0759b4
           .EXPORT     _FUN_8c0759d4
           .EXPORT     _gdFsInit
-          .EXPORT     _FUN_8c075c48
-          .EXPORT     _FUN_8c075d4c
-          .EXPORT     _FUN_8c075e40
+          .EXPORT     _gdFsInitG
+          .EXPORT     _gdFsReinitG
+          .EXPORT     _gdFsFinishG
           .EXPORT     _gdFsLoadDirG
           .EXPORT     _gdFsLoadDirFastG
           .EXPORT     _gdFsSetDirG
           .EXPORT     _gdFsGetDirInfoG
           .EXPORT     _gdFsCreateHnG
-          .EXPORT     _FUN_8c07607a
+          .EXPORT     _gdFsOpenG
           .EXPORT     _gdFsOpenFastG
-          .EXPORT     _FUN_8c076108
-          .EXPORT     _FUN_8c076166
-          .EXPORT     _FUN_8c07618a
-          .EXPORT     _FUN_8c076192
-          .EXPORT     _FUN_8c07619a
-          .EXPORT     _FUN_8c0761a2
-          .EXPORT     _FUN_8c0761ca
+          .EXPORT     _gdFsOpenRangeG
+          .EXPORT     _gdFsExecServerG
+          .EXPORT     _gdFsGetGlobalErrG
+          .EXPORT     _gdFsGetWorkHnG
+          .EXPORT     _gdFsGetSysHnG
+          .EXPORT     _gdFsGetDrvStatG
+          .EXPORT     _gdFsReqDrvStatG
           .EXPORT     _gdFsEntryErrFuncAllG
-          .EXPORT     _FUN_8c076240
+          .EXPORT     _gdFsIsTrayOpenG
           .EXPORT     _gdFsGetLE4
           .EXPORT     _gdFsReadWG
           .SECTION    PSG, CODE, ALIGN=4
@@ -91,7 +91,7 @@ LAB_8c075714:
           MOV         #1,R0
           RTS
           NOP
-_FUN_8c075720:
+_gdFsSetGlobalErrG:
           MOV.L       LP_8c0758dc,R2
           MOV.L       @R2,R3
           MOV.L       R4,@(48,R3)
@@ -322,7 +322,7 @@ LAB_8c07589a:
           MOV.L       @(R0,R14),R0
           CMP/EQ      #58,R0
           BF          LAB_8c0758e8
-          BSR         _FUN_8c0761a2
+          BSR         _gdFsGetDrvStatG
           NOP
           CMP/EQ      #6,R0
           BT/S        LAB_8c0758ce
@@ -460,7 +460,7 @@ _FUN_8c0759b4:
           MOV.L       @(32,R4),R0
           CMP/EQ      #1,R0
           BT          LAB_8c0759be
-          BRA         _FUN_8c076166
+          BRA         _gdFsExecServerG
           NOP
 LAB_8c0759be:
           RTS
@@ -815,7 +815,7 @@ LP_8c075c40:
           .DATA.L     _gdFsGetDirEnt
 LP_8c075c44:
           .DATA.L     _FUN_8c076ba0
-_FUN_8c075c48:
+_gdFsInitG:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -951,7 +951,7 @@ LAB_8c075d3e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c075d4c:
+_gdFsReinitG:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1082,7 +1082,7 @@ LAB_8c075e30:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c075e40:
+_gdFsFinishG:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1397,7 +1397,7 @@ LAB_8c07602a:
           MOV         R4,R0
           RTS
           NOP
-_FUN_8c07607a:
+_gdFsOpenG:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV         R5,R13
@@ -1416,7 +1416,7 @@ LAB_8c076090:
           MOV         R0,R5
           TST         R5,R5
           BF          LAB_8c0760a4
-          BSR         _FUN_8c075720
+          BSR         _gdFsSetGlobalErrG
           MOV         #-8,R4
           BRA         LAB_8c0760e6
           NOP
@@ -1444,7 +1444,7 @@ LAB_8c0760ba:
           ADD         R12,R6
           BSR         _gdFsCreateHnG
           MOV         R14,R4
-          BSR         _FUN_8c075720
+          BSR         _gdFsSetGlobalErrG
           MOV         #0,R4
           BRA         LAB_8c0760e8
           MOV         R14,R0
@@ -1455,7 +1455,7 @@ LAB_8c0760dc:
           MOV.L       @R6,R3
           CMP/GE      R3,R4
           BF          LAB_8c0760ba
-          BSR         _FUN_8c075720
+          BSR         _gdFsSetGlobalErrG
           MOV         #-9,R4
 LAB_8c0760e6:
           MOV         #0,R0
@@ -1466,7 +1466,7 @@ LAB_8c0760e8:
           RTS
           MOV.L       @R15+,R14
 _gdFsOpenFastG:
-          BRA         _FUN_8c07607a
+          BRA         _gdFsOpenG
           NOP
 LP_8c0760f6:
           .DATA.W     H'0096
@@ -1479,7 +1479,7 @@ LP_8c076100:
           .DATA.L     _gdFsSearchName
 LP_8c076104:
           .DATA.L     _gdg_fs_def_tmode
-_FUN_8c076108:
+_gdFsOpenRangeG:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV         R4,R13
@@ -1488,7 +1488,7 @@ _FUN_8c076108:
           STS.L       PR,@-R15
           CMP/GE      R3,R13
           BT          LAB_8c076120
-          BSR         _FUN_8c075720
+          BSR         _gdFsSetGlobalErrG
           MOV         #-32,R4
           BRA         LAB_8c07615a
           NOP
@@ -1512,7 +1512,7 @@ LAB_8c076132:
           MOV         R12,R7
           BSR         _gdFsCreateHnG
           MOV         R14,R4
-          BSR         _FUN_8c075720
+          BSR         _gdFsSetGlobalErrG
           MOV         #0,R4
           BRA         LAB_8c07615c
           MOV         R14,R0
@@ -1523,7 +1523,7 @@ LAB_8c076150:
           MOV.L       @R6,R2
           CMP/GE      R2,R4
           BF          LAB_8c076132
-          BSR         _FUN_8c075720
+          BSR         _gdFsSetGlobalErrG
           MOV         #-9,R4
 LAB_8c07615a:
           MOV         #0,R0
@@ -1533,7 +1533,7 @@ LAB_8c07615c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c076166:
+_gdFsExecServerG:
           MOV.L       LP_8c076238,R2
           MOV         #64,R0
           STS.L       PR,@-R15
@@ -1553,22 +1553,22 @@ LAB_8c076184:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c07618a:
+_gdFsGetGlobalErrG:
           MOV.L       LP_8c076238,R1
           MOV.L       @R1,R0
           RTS
           MOV.L       @(48,R0),R0
-_FUN_8c076192:
+_gdFsGetWorkHnG:
           MOV.L       LP_8c076238,R3
           MOV.L       @R3,R0
           RTS
           MOV.L       @(28,R0),R0
-_FUN_8c07619a:
+_gdFsGetSysHnG:
           MOV.L       LP_8c076238,R3
           MOV.L       @R3,R0
           RTS
           MOV.L       @(20,R0),R0
-_FUN_8c0761a2:
+_gdFsGetDrvStatG:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       LP_8c076238,R2
@@ -1590,7 +1590,7 @@ LAB_8c0761c0:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0761ca:
+_gdFsReqDrvStatG:
           MOV.L       LP_8c076238,R3
           MOV         #0,R7
           STS.L       PR,@-R15
@@ -1653,14 +1653,14 @@ LP_8c076238:
           .DATA.L     _init_8c1131c4
 LP_8c07623c:
           .DATA.L     _gdFsReopenHn
-_FUN_8c076240:
+_gdFsIsTrayOpenG:
           MOV.L       LP_8c076274,R1
           STS.L       PR,@-R15
           MOV.L       @R1,R0
           MOV.L       @(52,R0),R0
           CMP/EQ      #1,R0
           BT          LAB_8c07625e
-          BSR         _FUN_8c0761a2
+          BSR         _gdFsGetDrvStatG
           NOP
           CMP/EQ      #6,R0
           BF/S        LAB_8c076264
@@ -1676,7 +1676,7 @@ LAB_8c07625e:
 LAB_8c076264:
           TST         R4,R4
           BF          LAB_8c07626c
-          BSR         _FUN_8c0761ca
+          BSR         _gdFsReqDrvStatG
           NOP
 LAB_8c07626c:
           MOV         #0,R0

@@ -30,7 +30,7 @@
           .EXPORT     _FUN_8c0c3f50
           .EXPORT     _FUN_8c0c4312
           .EXPORT     _FUN_8c0c433a
-          .EXPORT     _FUN_8c0c45e4
+          .EXPORT     _mpdrv_init
           .EXPORT     _FUN_8c0c4700
           .EXPORT     _FUN_8c0c490e
           .EXPORT     _FUN_8c0c4a12
@@ -562,7 +562,7 @@ LP_8c0c43ec:
           .DATA.L     H'04940490
           .DATA.L     H'00001006
           .DATA.L     H'0000A000
-_FUN_8c0c45e4:
+_mpdrv_init:
           MOV.L       R14,@-R15
           MOV.L       LP_8c0c46e0,R14
           MOV.L       LP_8c0c46e4,R3

@@ -22,7 +22,7 @@
           .EXPORT     _FUN_8c076b5c
           .EXPORT     _FUN_8c076ba0
           .EXPORT     _FUN_8c076c48
-          .EXPORT     _FUN_8c076c8c
+          .EXPORT     _gdFsOpenRange
           .EXPORT     _gdFsGetSysHn
           .EXPORT     _gdFsEntryErrFuncAll
           .EXPORT     _gdFsGetDrvStat
@@ -154,7 +154,7 @@ LAB_8c076c6e:
           .DATA.L     H'402B00EE
           .DATA.L     H'E0006EF6
           .DATA.L     H'6EF6000B
-_FUN_8c076c8c:
+_gdFsOpenRange:
           MOV.L       LP_8c076d44,R3
           MOV.L       R14,@-R15
           MOV.L       @R3,R14

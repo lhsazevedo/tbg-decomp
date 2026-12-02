@@ -1,16 +1,17 @@
 ; 112cc0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _const_8c10b5e4
           .IMPORT     _const_8c10b72c
-          .EXPORT     _init_8c112cd4
-          .EXPORT     _init_8c113174
-          .EXPORT     _init_8c113178
-          .EXPORT     _init_8c11317c
-          .EXPORT     _init_8c113180
-          .EXPORT     _init_8c113184
-          .EXPORT     _init_8c113188
-          .EXPORT     _init_8c11318c
-          .EXPORT     _init_8c113190
-          .EXPORT     _init_8c113194
+          .EXPORT     _adxt_obj
+          .EXPORT     _adxt_chain
+          .EXPORT     _adxt_vsync_svr_flag
+          .EXPORT     _adxt_init_cnt
+          .EXPORT     _adxt_svrcnt
+          .EXPORT     _adxt_svrcnt_sjd
+          .EXPORT     _adxt_svrcnt_rna
+          .EXPORT     _adxt_svrcnt_adxf
+          .EXPORT     _adxt_svrcnt_adxstm
+          .EXPORT     _adxt_svrcnt_hndl
           .SECTION    DSG, DATA, ALIGN=4
 LDSG_8c112cc0:
           .DATA.L     _const_8c10b5e4
@@ -18,7 +19,7 @@ LDSG_8c112cc0:
           .DATA.L     H'7864613A
           .DATA.L     H'626F5F74
           .DATA.L     H'0000006A
-_init_8c112cd4:
+_adxt_obj:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -315,23 +316,23 @@ _init_8c112cd4:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-_init_8c113174:
+_adxt_chain:
           .DATA.L     H'00000000
-_init_8c113178:
+_adxt_vsync_svr_flag:
           .DATA.L     H'00000001
-_init_8c11317c:
+_adxt_init_cnt:
           .DATA.L     H'00000000
-_init_8c113180:
+_adxt_svrcnt:
           .DATA.L     H'00000000
-_init_8c113184:
+_adxt_svrcnt_sjd:
           .DATA.L     H'00000000
-_init_8c113188:
+_adxt_svrcnt_rna:
           .DATA.L     H'00000000
-_init_8c11318c:
+_adxt_svrcnt_adxf:
           .DATA.L     H'00000000
-_init_8c113190:
+_adxt_svrcnt_adxstm:
           .DATA.L     H'00000000
-_init_8c113194:
+_adxt_svrcnt_hndl:
           .DATA.L     H'00000000
           .DATA.L     _const_8c10b72c
           .END

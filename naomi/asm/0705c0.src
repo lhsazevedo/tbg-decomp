@@ -73,16 +73,16 @@
           .IMPORT     _const_8c10b674
           .IMPORT     _const_8c10b6a4
           .IMPORT     _const_8c10bdc4
-          .IMPORT     _init_8c112cd4
-          .IMPORT     _init_8c113174
-          .IMPORT     _init_8c113178
-          .IMPORT     _init_8c11317c
-          .IMPORT     _init_8c113180
-          .IMPORT     _init_8c113184
-          .IMPORT     _init_8c113188
-          .IMPORT     _init_8c11318c
-          .IMPORT     _init_8c113190
-          .IMPORT     _init_8c113194
+          .IMPORT     _adxt_obj
+          .IMPORT     _adxt_chain
+          .IMPORT     _adxt_vsync_svr_flag
+          .IMPORT     _adxt_init_cnt
+          .IMPORT     _adxt_svrcnt
+          .IMPORT     _adxt_svrcnt_sjd
+          .IMPORT     _adxt_svrcnt_rna
+          .IMPORT     _adxt_svrcnt_adxf
+          .IMPORT     _adxt_svrcnt_adxstm
+          .IMPORT     _adxt_svrcnt_hndl
           .IMPORT     _main
           .IMPORT     _memset
           .IMPORT     _ovMdlEntryTbl
@@ -514,13 +514,13 @@ LP_8c07088c:
 LP_8c07088e:
           .DATA.W     H'0900
 LP_8c070890:
-          .DATA.L     _init_8c113178
+          .DATA.L     _adxt_vsync_svr_flag
 LP_8c070894:
           .DATA.L     _const_8c10b644
 LP_8c070898:
           .DATA.L     _ADXERR_CallErrFunc
 LP_8c07089c:
-          .DATA.L     _init_8c11317c
+          .DATA.L     _adxt_init_cnt
 LP_8c0708a0:
           .DATA.L     _ADXCRS_Init
 LP_8c0708a4:
@@ -546,7 +546,7 @@ LP_8c0708c8:
 LP_8c0708cc:
           .DATA.L     _mwRnaEntryErrFunc
 LP_8c0708d0:
-          .DATA.L     _init_8c112cd4
+          .DATA.L     _adxt_obj
 LP_8c0708d4:
           .DATA.L     _memset
 LP_8c0708d8:
@@ -554,7 +554,7 @@ LP_8c0708d8:
 LP_8c0708dc:
           .DATA.L     _syChainAddHandler
 LP_8c0708e0:
-          .DATA.L     _init_8c113174
+          .DATA.L     _adxt_chain
 LP_8c0708e4:
           .DATA.L     _ADXCRS_Unlock
           .DATA.L     H'4F22D41C
@@ -752,7 +752,7 @@ LP_8c070aa8:
 LP_8c070aaa:
           .DATA.W     H'2020
 LP_8c070aac:
-          .DATA.L     _init_8c112cd4
+          .DATA.L     _adxt_obj
 LP_8c070ab0:
           .DATA.L     _memset
 LP_8c070ab4:
@@ -1076,7 +1076,7 @@ LP_8c070cf8:
 LP_8c070cfc:
           .DATA.L     _ADXCRS_Unlock
 LP_8c070d00:
-          .DATA.L     _init_8c112cd4
+          .DATA.L     _adxt_obj
 LP_8c070d04:
           .DATA.L     _ADXSJD_SetInSj
 LP_8c070d08:
@@ -1721,27 +1721,27 @@ LP_8c0712a0:
 LP_8c0712a4:
           .DATA.L     _syTmrDiffCount
 LP_8c0712a8:
-          .DATA.L     _init_8c113184
+          .DATA.L     _adxt_svrcnt_sjd
 LP_8c0712ac:
           .DATA.L     _ADXRNA_ExecServer
 LP_8c0712b0:
-          .DATA.L     _init_8c113188
+          .DATA.L     _adxt_svrcnt_rna
 LP_8c0712b4:
           .DATA.L     _ADXF_ExecServer
 LP_8c0712b8:
-          .DATA.L     _init_8c11318c
+          .DATA.L     _adxt_svrcnt_adxf
 LP_8c0712bc:
           .DATA.L     _ADXSTM_ExecServer
 LP_8c0712c0:
-          .DATA.L     _init_8c113190
+          .DATA.L     _adxt_svrcnt_adxstm
 LP_8c0712c4:
-          .DATA.L     _init_8c112cd4
+          .DATA.L     _adxt_obj
 LP_8c0712c8:
           .DATA.L     _FUN_8c09c810
 LP_8c0712cc:
-          .DATA.L     _init_8c113194
+          .DATA.L     _adxt_svrcnt_hndl
 LP_8c0712d0:
-          .DATA.L     _init_8c113180
+          .DATA.L     _adxt_svrcnt
           .DATA.L     H'8C09B136
           .DATA.L     H'0007A120
           .DATA.L     H'8C09D974

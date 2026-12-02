@@ -1,6 +1,6 @@
 ; 0a75f4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _FUN_8c0c45e4
+          .IMPORT     _mpdrv_init
           .IMPORT     _FUN_8c0c4700
           .IMPORT     _FUN_8c0c4a12
           .IMPORT     _mpdrv_frame_recv_pre
@@ -741,7 +741,7 @@ LP_8c0a7a30:
 LP_8c0a7a34:
           .DATA.L     H'0000C000
 LP_8c0a7a38:
-          .DATA.L     _FUN_8c0c45e4
+          .DATA.L     _mpdrv_init
 LP_8c0a7a3c:
           .DATA.L     _kdgInitialized
 LP_8c0a7a40:

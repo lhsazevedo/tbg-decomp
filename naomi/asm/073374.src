@@ -34,8 +34,8 @@
           .EXPORT     _FUN_8c0734f2
           .EXPORT     _FUN_8c073530
           .EXPORT     _FUN_8c0736c4
-          .EXPORT     _FUN_8c0736e6
-          .EXPORT     _FUN_8c073736
+          .EXPORT     ___pd_peripheral_set_id
+          .EXPORT     ___pd_peripheral_error
           .EXPORT     _pdExecPeripheralServer
           .EXPORT     _pdGetPeripheral
           .EXPORT     _pdExitPeripheral
@@ -532,7 +532,7 @@ LAB_8c0736d8:
 LAB_8c0736e2:
           RTS
           MOV         R5,R0
-_FUN_8c0736e6:
+___pd_peripheral_set_id:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -577,7 +577,7 @@ LAB_8c07372c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c073736:
+___pd_peripheral_error:
           MOV.B       @(4,R6),R0
           MOV.W       LP_8c073778,R1
           EXTU.B      R0,R0
@@ -673,7 +673,7 @@ LAB_8c0737b4:
           ADD         R1,R3
           MOV.L       R2,@(44,R14)
           MOV.L       R3,@-R15
-          BSR         _FUN_8c073736
+          BSR         ___pd_peripheral_error
           MOV         R14,R4
           MOV.L       @R15+,R2
           MOV         R13,R1
@@ -694,7 +694,7 @@ LAB_8c0737b4:
           CMP/EQ      #8,R0
           BF          LAB_8c07381c
           MOV         R12,R5
-          BSR         _FUN_8c0736e6
+          BSR         ___pd_peripheral_set_id
           MOV         R14,R4
           MOV         R11,R5
           MOV         R13,R6

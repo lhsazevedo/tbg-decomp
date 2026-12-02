@@ -1,11 +1,11 @@
 ; 1099f0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c10a94c
-          .IMPORT     _FUN_8c10a9e0
-          .IMPORT     _FUN_8c10aaa4
-          .IMPORT     _FUN_8c10ab4c
-          .IMPORT     _FUN_8c10abf4
-          .IMPORT     _FUN_8c10aca0
-          .IMPORT     _FUN_8c10ad48
+          .IMPORT     _sdPstmGetDrctLev
+          .IMPORT     _sdPstmGetErr
+          .IMPORT     _sdPstmGetFxLev
+          .IMPORT     _sdPstmGetPan
+          .IMPORT     _sdPstmGetPitch
+          .IMPORT     _sdPstmGetTotalSmpFrame
+          .IMPORT     _sdPstmGetVol
           .IMPORT     _sdDrvPstmSetPan
           .IMPORT     _sdDrvPstmSetPitch
           .IMPORT     _sdDrvPstmSetVol
@@ -283,23 +283,23 @@ LP_8c109ba8:
 LP_8c109bac:
           .DATA.L     H'07000103
 LP_8c109bb0:
-          .DATA.L     _FUN_8c10a9e0
+          .DATA.L     _sdPstmGetErr
 LP_8c109bb4:
           .DATA.L     _sdPstmGetFlg
 LP_8c109bb8:
-          .DATA.L     _FUN_8c10ad48
+          .DATA.L     _sdPstmGetVol
 LP_8c109bbc:
-          .DATA.L     _FUN_8c10ab4c
+          .DATA.L     _sdPstmGetPan
 LP_8c109bc0:
-          .DATA.L     _FUN_8c10abf4
+          .DATA.L     _sdPstmGetPitch
 LP_8c109bc4:
-          .DATA.L     _FUN_8c10aaa4
+          .DATA.L     _sdPstmGetFxLev
 LP_8c109bc8:
-          .DATA.L     _FUN_8c10a94c
+          .DATA.L     _sdPstmGetDrctLev
 LP_8c109bcc:
           .DATA.L     _sdPstmGetCurAdr
 LP_8c109bd0:
-          .DATA.L     _FUN_8c10aca0
+          .DATA.L     _sdPstmGetTotalSmpFrame
 LP_8c109bd4:
           .DATA.L     _sdMidiGetStat
 LP_8c109bd8:

@@ -1,25 +1,25 @@
 ; 10c080: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _FUN_8c075720
-          .IMPORT     _FUN_8c075c48
-          .IMPORT     _FUN_8c075d4c
-          .IMPORT     _FUN_8c075e40
+          .IMPORT     _gdFsSetGlobalErrG
+          .IMPORT     _gdFsInitG
+          .IMPORT     _gdFsReinitG
+          .IMPORT     _gdFsFinishG
           .IMPORT     _gdFsLoadDirG
           .IMPORT     _gdFsLoadDirFastG
           .IMPORT     _gdFsSetDirG
           .IMPORT     _gdFsGetDirInfoG
           .IMPORT     _gdFsCreateHnG
-          .IMPORT     _FUN_8c07607a
+          .IMPORT     _gdFsOpenG
           .IMPORT     _gdFsOpenFastG
-          .IMPORT     _FUN_8c076108
-          .IMPORT     _FUN_8c076166
-          .IMPORT     _FUN_8c07618a
-          .IMPORT     _FUN_8c076192
-          .IMPORT     _FUN_8c07619a
-          .IMPORT     _FUN_8c0761a2
-          .IMPORT     _FUN_8c0761ca
+          .IMPORT     _gdFsOpenRangeG
+          .IMPORT     _gdFsExecServerG
+          .IMPORT     _gdFsGetGlobalErrG
+          .IMPORT     _gdFsGetWorkHnG
+          .IMPORT     _gdFsGetSysHnG
+          .IMPORT     _gdFsGetDrvStatG
+          .IMPORT     _gdFsReqDrvStatG
           .IMPORT     _gdFsEntryErrFuncAllG
-          .IMPORT     _FUN_8c076240
+          .IMPORT     _gdFsIsTrayOpenG
           .IMPORT     _gdFsReadWG
           .EXPORT     _gdg_fs_lif_tbl
           .EXPORT     _gdg_fs_pvd
@@ -44,26 +44,26 @@ _gdg_fs_lif_tbl:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c075c48
-          .DATA.L     _FUN_8c075d4c
-          .DATA.L     _FUN_8c075e40
-          .DATA.L     _FUN_8c075720
+          .DATA.L     _gdFsInitG
+          .DATA.L     _gdFsReinitG
+          .DATA.L     _gdFsFinishG
+          .DATA.L     _gdFsSetGlobalErrG
           .DATA.L     _gdFsReadWG
           .DATA.L     _gdFsLoadDirG
           .DATA.L     _gdFsLoadDirFastG
           .DATA.L     _gdFsSetDirG
           .DATA.L     _gdFsGetDirInfoG
-          .DATA.L     _FUN_8c076192
-          .DATA.L     _FUN_8c07619a
+          .DATA.L     _gdFsGetWorkHnG
+          .DATA.L     _gdFsGetSysHnG
           .DATA.L     _gdFsCreateHnG
-          .DATA.L     _FUN_8c07607a
+          .DATA.L     _gdFsOpenG
           .DATA.L     _gdFsOpenFastG
-          .DATA.L     _FUN_8c076108
-          .DATA.L     _FUN_8c076166
-          .DATA.L     _FUN_8c07618a
+          .DATA.L     _gdFsOpenRangeG
+          .DATA.L     _gdFsExecServerG
+          .DATA.L     _gdFsGetGlobalErrG
           .DATA.L     H'00000000
-          .DATA.L     _FUN_8c0761a2
-          .DATA.L     _FUN_8c0761ca
+          .DATA.L     _gdFsGetDrvStatG
+          .DATA.L     _gdFsReqDrvStatG
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -71,7 +71,7 @@ _gdg_fs_lif_tbl:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     _gdFsEntryErrFuncAllG
-          .DATA.L     _FUN_8c076240
+          .DATA.L     _gdFsIsTrayOpenG
 _gdg_fs_pvd:
           .DATA.L     H'0000B06E
 _gdg_fs_def_tmode:

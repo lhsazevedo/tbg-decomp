@@ -22,11 +22,11 @@
           .IMPORT     _const_8c10cba8
           .IMPORT     _const_8c10cbb8
           .IMPORT     _const_8c10cbf4
-          .IMPORT     _init_8c113320
-          .IMPORT     _init_8c113324
-          .IMPORT     _init_8c113328
-          .IMPORT     _init_8c11332c
-          .IMPORT     _init_8c113330
+          .IMPORT     _mwg_rna_build
+          .IMPORT     _mwg_sndlib_vtbl
+          .IMPORT     _mwg_sndlib_obj
+          .IMPORT     _mwg_rna_wait_cnt
+          .IMPORT     _mwg_rna_not_end_cnt
           .IMPORT     _sjmem_vtbl
           .IMPORT     _sjmem_init_cnt
           .IMPORT     _sjrbf_vtbl
@@ -295,7 +295,7 @@ LP_8c09cd04:
           .DATA.W     H'0090
           .DATA.W     H'0000
 LP_8c09cd08:
-          .DATA.L     _init_8c113320
+          .DATA.L     _mwg_rna_build
 LP_8c09cd0c:
           .DATA.L     _FUN_8c0c0bc4
 LP_8c09cd10:
@@ -309,11 +309,11 @@ LP_8c09cd1c:
 LP_8c09cd20:
           .DATA.L     H'80808080
 LP_8c09cd24:
-          .DATA.L     _init_8c113324
+          .DATA.L     _mwg_sndlib_vtbl
 LP_8c09cd28:
           .DATA.L     _mwSndGetLibHn
 LP_8c09cd2c:
-          .DATA.L     _init_8c113328
+          .DATA.L     _mwg_sndlib_obj
 LP_8c09cd30:
           .DATA.L     _mwRnaErrEntryFunc
 LP_8c09cd34:
@@ -615,7 +615,7 @@ LP_8c09cf48:
           .DATA.W     H'0090
           .DATA.W     H'0000
 LP_8c09cf4c:
-          .DATA.L     _init_8c113324
+          .DATA.L     _mwg_sndlib_vtbl
 LP_8c09cf50:
           .DATA.L     _const_8c10ca28
 LP_8c09cf54:
@@ -1161,7 +1161,7 @@ LP_8c09d338:
 LP_8c09d33c:
           .DATA.L     _LSC_UnlockCrs
 LP_8c09d340:
-          .DATA.L     _init_8c11332c
+          .DATA.L     _mwg_rna_wait_cnt
 LP_8c09d344:
           .DATA.L     _const_8c10ca98
 LP_8c09d348:
@@ -1708,7 +1708,7 @@ LP_8c09d728:
 LP_8c09d72c:
           .DATA.L     _var_8c335370
 LP_8c09d730:
-          .DATA.L     _init_8c113330
+          .DATA.L     _mwg_rna_not_end_cnt
 LAB_8c09d734:
           MOV.L       @R12,R2
           ADD         #1,R2

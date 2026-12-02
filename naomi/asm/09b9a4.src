@@ -40,7 +40,7 @@
           .IMPORT     _ADXT_Stop
           .IMPORT     _ADXT_GetNumChan
           .IMPORT     _FUN_8c076c48
-          .IMPORT     _FUN_8c076c8c
+          .IMPORT     _gdFsOpenRange
           .IMPORT     _SJ_SplitChunk
           .IMPORT     __divls
           .IMPORT     __modls
@@ -494,7 +494,7 @@ LAB_8c09bc58:
           RTS
           MOV.L       @R15+,R14
 LP_8c09bc60:
-          .DATA.L     _FUN_8c076c8c
+          .DATA.L     _gdFsOpenRange
 LP_8c09bc64:
           .DATA.L     _const_8c10c884
 LP_8c09bc68:

@@ -1290,6 +1290,52 @@ Each one says what was done and how to undo it.
     No other function reading the fields changed (`route`, `0475c4`, the
     rest of `title` and `input`). All three matching builds match. Undo:
     revert the commit.
+102. **Library-side SDK names, second tier** (Decided 2026-12-01): 39
+    labels take SDK names from table or relocation evidence, or from a
+    near-identical member whose only difference is a data word.
+    - `0756d8`: `gdfs_`'s `_gdg_fs_lif_tbl` (`const_8c10c084`) holds 1.42J's
+      slot order (1.55J, R11b and NAOMI's alike), so its other 13 slots name
+      their functions: `gdFsInitG` 8C075C48, `gdFsReinitG` 8C075D4C,
+      `gdFsFinishG` 8C075E40, `gdFsSetGlobalErrG` 8C075720,
+      `gdFsGetWorkHnG` 8C076192, `gdFsGetSysHnG` 8C07619A, `gdFsOpenG`
+      8C07607A, `gdFsOpenRangeG` 8C076108, `gdFsExecServerG` 8C076166,
+      `gdFsGetGlobalErrG` 8C07618A, `gdFsGetDrvStatG` 8C0761A2,
+      `gdFsReqDrvStatG` 8C0761CA, `gdFsIsTrayOpenG` 8C076240 (NAOMI's table
+      zeroes `gdFsGetTocG` and the six `gdFsDa*`).
+    - `076b5c`: `gdFsOpenRange` 8C076C8C, R10.1 `adx_stms`' external
+      relocation at `ADXSTM_Tell`+0x24 (the pool word `09b9a4` points at it).
+    - `073374`: `pdmain_`'s statics `__pd_peripheral_set_id` 8C0736E6 and
+      `__pd_peripheral_error` 8C073736, which 1.42J's `pdmain_` exports at
+      +0x372 and +0x3C2. The two are byte-identical, so position decides.
+    - `0c3f50`: `mpdrv_init` 8C0C45E4, R10.1 (and 1.42J/1.55J) `mpapi_`'s
+      but for its last pool word (0x615540FF, the SDKs' 0x6155404F).
+      `mpdrv_init_ex` (8C0C4700, 133 bytes off at best) and
+      `mpdrv_frame_send` (8C0C4A12, 44) differ in code (shifted
+      displacements, other instructions), not in one word, so they stay
+      `FUN_`.
+    - `10a94c` (now `@library`): 1.55J `sg_sd`'s `sdPstmGetDrctLev`,
+      `sdPstmGetErr`, `sdPstmGetFxLev`, `sdPstmGetPan`, `sdPstmGetPitch`,
+      `sdPstmGetTotalSmpFrame`, `sdPstmGetVol`, in order and at their
+      lengths, each off only in the work-struct halfword (0x02A0, 1.55J's
+      0x0350), the same word as the named `sdPstm*` (Taken 93).
+    - `112cc0` (now `@library`): the ADXT data in R10.1 `sofdecfx`'s
+      order, placed by `0705c0`'s pool words, which follow the members'
+      (as 1.30J/1.42J record the offsets): `adx_inis`' `_adxt_obj` 8C112CD4
+      (0x4A0 bytes, no revision's size), `_adxt_chain`,
+      `_adxt_vsync_svr_flag`, `_adxt_init_cnt` (`ADXT_Init`'s pool: flag,
+      count, obj, chain); `adx_tlk`'s `_adxt_svrcnt`, `_adxt_svrcnt_sjd`,
+      `_rna`, `_adxf`, `_adxstm`, `_hndl` 8C113180-94 (`FUN_8c071160`,
+      `ADXT_ExecServer`: each count after its `*_ExecServer`).
+    - `113314`: `mw_rna`'s DSG at 8C113320: `_mwg_rna_build` (points at
+      "mwRna Ver.1.28"), `_mwg_sndlib_vtbl`, `_mwg_sndlib_obj` (R10.1
+      `mwRnaSetupSnd`'s DSG+0 and +4, in `mwRnaFinish`'s pool),
+      `_mwg_rna_wait_cnt` (`mwRnaSetTransSw`'s DSG+8),
+      `_mwg_rna_not_end_cnt` (`mwlRnaExecSvrHndl`'s DSG+0xC, `FUN_8c09d6e0`).
+
+    Unlabelled exports stay unlabelled (`_adxt_obj_mark` 8C112CC4,
+    `_adxt_build` 8C113198). Left unnamed: `FUN_8c0a7084` and
+    `FUN_8c0c264c` (coincidences). Batch 5's `njGlobal_` names stand. All
+    three matching builds match. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1829,63 +1875,21 @@ Each one says what was done and how to undo it.
   So it goes to `naomi/src/` (scaffolded as `028ce4_title.c`). Its 26-byte raw block
   (8C0297DA, an unreferenced function) is decoded.
 - **Library-side SDK-name sweep, batch 2: names left for you** (Taken 92).
-  - `FUN_8c0c264c` (`0c264c`, the whole unit, 0x58 bytes): 1.55J `sg_sd`'s
-    `sdSndMemWritePtr`, `sdSndMemWriteSint32` and `sdSndMemWriteUint32`
-    (and 2.00J's) are the same bytes; which one only its callers can tell.
   - `FUN_8c0b7238` labels 8 bytes of zero padding plus NAOMI `internal_`'s
     first export, `kmiInitTimer` (8C0B7240, `rts; mov #0,r0`). Naming it
     means moving the label to 8C0B7240.
-  - `FUN_8c0a7084` (`0a6e14`'s last function, 8 bytes and its pool): every
-    `gdctl_` revision's `gdFsGetGdDcf`, the member's last export, and the
-    unit ends where the member would. The match runs back only 0x35 bytes;
-    nothing earlier in the unit matches any revision, so it may be another
-    `gdctl_` or a coincidence.
   - The layout's R10.1 `kmChangeDisplayDitherMode_km2device_lib_` at
     8C0B8E60 (after `0b7238`) has the same bytes as NAOMI `kmsrvice_`'s
     last export, `kmfSetNoWaitVSyncAtDisplayModeChange`, which would sit
     right there after the rest of `kmsrvice_` (8C0B8B40-8C0B8E60, exact).
     Likely `0b7238`'s, not an R10.1 member.
 - **Library-side SDK-name sweep, batch 3: names left for you** (Taken 93).
-  - `10a94c`'s seven functions are 1.55J (and R9) `sg_sd`'s
-    `sdPstmGetDrctLev`, `sdPstmGetErr`, `sdPstmGetFxLev`, `sdPstmGetPan`,
-    `sdPstmGetPitch`, `sdPstmGetTotalSmpFrame`, `sdPstmGetVol`, in that
-    order and at their lengths, each 2 bytes off: a pool halfword 0x02A0
-    where 1.55J has 0x0350. The same word is the only difference in the
-    already-named `sdPstmGetFlg`, `sdPstmSetBasePrm`, ... (Taken 93), so it
-    looks like a revision we lack with one work-struct offset moved.
-  - `0c3f50` before 8C0C4BE2: `FUN_8c0c45e4` is `mpdrv_init` but for its
-    last pool word (0x615540FF vs 0x6155404F, likely a version stamp);
-    `FUN_8c0c4700`+`FUN_8c0c490e` (0x312) against `mpdrv_init_ex` (0x30E,
-    133 off); `FUN_8c0c4a12` `mpdrv_frame_send` (44 off). 8C0C3F50-8C0C45E4
-    (`FUN_8c0c3f50`, `FUN_8c0c4312`, `FUN_8c0c433a`) matches nothing.
   - The layout's R10.1 `kamui2` `kmiAsmcallback_kmybase_lib_`
     (8C0F3F80-8C0F6004) is byte for byte NAOMI `libkamui`'s `kmasm_` after
     its first 0x40 bytes, which are `0f0320`'s last (`kmiMemCopy8`,
     `kmiMemCopy4`, `kmiPurgeCache`): likely one NAOMI `kmasm_`, not an
     R10.1 member. `kmiExCallBackFunc` is at 8C0F5F88 either way.
-
-- **Library-side SDK-name sweep, batch 4: names left for you** (Taken 94).
-  - `112cc0`: the ADXT data, in R10.1 `sofdecfx`'s order but with an
-    `adxt_obj` array of 0x4A0 bytes, which no revision has (0x3A0, 0x440,
-    0x460, 0x4E0, 0x520): "MARK:adxt_obj" at 8C112CC4 (`_adxt_obj_mark`,
-    unlabelled), `init_8c112cd4` `_adxt_obj`, `init_8c113174`
-    `_adxt_chain`, `init_8c113178` `_adxt_vsync_svr_flag` (1),
-    `init_8c11317c` `_adxt_init_cnt` (`ADXT_Init` uses all four), then
-    `adx_tlk`'s six `_adxt_svrcnt`.. `_adxt_svrcnt_hndl` at
-    `init_8c113180`-`194` and `adx_tlk2`'s `_adxt_build` at 8C113198
-    (unlabelled, pointing at its CSG string). `adx_inis` and `adx_tlk` are
-    matched only in part (Taken 91).
-  - `113314` 8C113320-8C113334: the 19 `mw_rna` functions identical to
-    R10.1 `sofdecfx`'s refer to its DSG+0 at 8C113324 and +4 at 8C113328, so
-    `init_8c113324`-`330` would be `_mwg_sndlib_vtbl`, `_mwg_sndlib_obj`,
-    `_mwg_rna_wait_cnt`, `_mwg_rna_not_end_cnt`, and `init_8c113320` (a
-    pointer to "mwRna Ver.1.28") `_mwg_rna_build`, which `sofdecfx` keeps
-    in CSG and `sg_mw` at DSG+0 before an `_mwg_rna_init_cnt` that has no
-    room here. No revision has this layout.
 - **Library-side SDK-name sweep, batch 5: for you** (Taken 95).
-  - `njGlobal_` has no code; its BSG and BSG32 (`341b34` from 8C3424FC,
-    `37e080`) are placed by the 76 labels that already had its names and by
-    `njSystem_`'s imports, which name the 20 new ones directly.
   - Some names end early: a label can stop where the member's own
     relocations land, which may be a static or a field of the export
     (`_kmiTextureRenderParam` 4 of the section's 0x18, `_kmiSystemConfig`
@@ -1967,3 +1971,4 @@ Each one says what was done and how to undo it.
 - naomi: `input` and `cabinet` one object (`naomi/023468_input`, built from asm until `cabinet`'s misses are fixed): C, D and B match the ROM's order, the two `*_IN_CABINET` flags gone, `input`'s four B variables public, nine NAOMI test copies deleted (Taken 100).
 - naomi/src: `cabinet`'s header renamed to the merged unit's, `023468_input.h` (Taken 100's follow-up).
 - naomi/src: `CreditInfo`'s counts `Uint32` as nlam.h has them: `TitleDrawCredits` matches (21 -> 0), `(int)` casts on `rankingTask`'s and `attract`'s signed compares; seven `title` misses left, the unit still built from asm (Taken 101).
+- naomi/asm: library-side SDK names, second tier: 39 labels named from table or relocation evidence (`gdfs_`'s 13 table slots, `gdFsOpenRange`, `pdmain_`'s two statics, `mpdrv_init`, seven `sdPstmGet*`, the ADXT and `mw_rna` data), `10a94c` and `112cc0` `@library` (Taken 102).

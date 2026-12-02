@@ -1,19 +1,20 @@
 ; 10a94c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _sdSndMemReadSint32
           .IMPORT     _sdSndMemReadSint8
           .IMPORT     _sdSndMemReadUint16
           .IMPORT     _sdSndMemReadUint32
           .IMPORT     _sdSysErrTrap
           .IMPORT     _sdgWrkPtr
-          .EXPORT     _FUN_8c10a94c
-          .EXPORT     _FUN_8c10a9e0
-          .EXPORT     _FUN_8c10aaa4
-          .EXPORT     _FUN_8c10ab4c
-          .EXPORT     _FUN_8c10abf4
-          .EXPORT     _FUN_8c10aca0
-          .EXPORT     _FUN_8c10ad48
+          .EXPORT     _sdPstmGetDrctLev
+          .EXPORT     _sdPstmGetErr
+          .EXPORT     _sdPstmGetFxLev
+          .EXPORT     _sdPstmGetPan
+          .EXPORT     _sdPstmGetPitch
+          .EXPORT     _sdPstmGetTotalSmpFrame
+          .EXPORT     _sdPstmGetVol
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c10a94c:
+_sdPstmGetDrctLev:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -96,7 +97,7 @@ LP_8c10a9d8:
           .DATA.L     H'07000203
 LP_8c10a9dc:
           .DATA.L     _sdSndMemReadSint8
-_FUN_8c10a9e0:
+_sdPstmGetErr:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -203,10 +204,10 @@ LP_8c10aa94:
 LP_8c10aa98:
           .DATA.L     _sdSndMemReadUint16
 LP_8c10aa9c:
-          .DATA.L     _FUN_8c10a9e0
+          .DATA.L     _sdPstmGetErr
 LP_8c10aaa0:
           .DATA.L     _sdSysErrTrap
-_FUN_8c10aaa4:
+_sdPstmGetFxLev:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -297,10 +298,10 @@ LP_8c10ab3c:
 LP_8c10ab40:
           .DATA.L     _sdSndMemReadSint8
 LP_8c10ab44:
-          .DATA.L     _FUN_8c10aaa4
+          .DATA.L     _sdPstmGetFxLev
 LP_8c10ab48:
           .DATA.L     _sdSysErrTrap
-_FUN_8c10ab4c:
+_sdPstmGetPan:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -391,10 +392,10 @@ LP_8c10abe4:
 LP_8c10abe8:
           .DATA.L     _sdSndMemReadSint8
 LP_8c10abec:
-          .DATA.L     _FUN_8c10ab4c
+          .DATA.L     _sdPstmGetPan
 LP_8c10abf0:
           .DATA.L     _sdSysErrTrap
-_FUN_8c10abf4:
+_sdPstmGetPitch:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -488,10 +489,10 @@ LP_8c10ac90:
 LP_8c10ac94:
           .DATA.L     _sdSndMemReadSint32
 LP_8c10ac98:
-          .DATA.L     _FUN_8c10abf4
+          .DATA.L     _sdPstmGetPitch
 LP_8c10ac9c:
           .DATA.L     _sdSysErrTrap
-_FUN_8c10aca0:
+_sdPstmGetTotalSmpFrame:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -582,10 +583,10 @@ LP_8c10ad38:
 LP_8c10ad3c:
           .DATA.L     _sdSndMemReadUint32
 LP_8c10ad40:
-          .DATA.L     _FUN_8c10aca0
+          .DATA.L     _sdPstmGetTotalSmpFrame
 LP_8c10ad44:
           .DATA.L     _sdSysErrTrap
-_FUN_8c10ad48:
+_sdPstmGetVol:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -667,7 +668,7 @@ LP_8c10add0:
 LP_8c10add4:
           .DATA.L     _sdSndMemReadSint8
 LP_8c10add8:
-          .DATA.L     _FUN_8c10ad48
+          .DATA.L     _sdPstmGetVol
 LP_8c10addc:
           .DATA.L     _sdSysErrTrap
           .END
