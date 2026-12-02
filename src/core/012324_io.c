@@ -1162,7 +1162,7 @@ void IoInstallIdCheck_8c02426a(void) {
     check->timer_0x08 = 0;
 }
 
-void IoApplyVolume_8c024294(Uint32 scene) {
+void IoApplyVolume_8c024294(int scene) {
     CabinetVolumes *volumes = &var_settings_8c174164.volumes_0x28;
 
     switch (scene) {

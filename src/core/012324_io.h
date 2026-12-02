@@ -173,7 +173,7 @@ void IoClearMacFiles_8c0240c8(void);
 void IoInstallIdCheck_8c02426a(void);
 /* scene 1 keeps the volumes unless the system's sound mode is 1; 0 and 2
    mute unless it is not 0 */
-void IoApplyVolume_8c024294(Uint32 scene);
+void IoApplyVolume_8c024294(int scene);
 /* Vibration pattern player: start a pattern (3-5), step it each frame, reset
    it. */
 void IoVibStart_8c0242f4(int pattern);

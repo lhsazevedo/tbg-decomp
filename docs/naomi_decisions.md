@@ -1529,6 +1529,15 @@ Each one says what was done and how to undo it.
     pointers first give the ROM's schedule (4 -> 0). Neither alone: the
     type 4, the order alone 39. No other function moves. Undo: revert
     the commit.
+115. **`var_gameStarted_8c1d9128` is `Uint32`, `IoApplyVolume_8c024294`'s
+    `scene` an `int`** (both were our guesses; written 0 or 1, tested as a
+    flag; `scene` is 0, 1 or 2). By Taken 111's rule `TitleStart`'s
+    `var_loadingStarted` zero, right after the unsigned `var_gameStarted`
+    zero, gets its own copy of r14 as NAOMI has it (11 -> 0). The unsigned
+    flag alone broke `attract`'s `guideMode` (0 -> 29: its `= 1` shared one
+    hoisted 1 with `IoApplyVolume(1)`'s unsigned argument); with `scene`
+    signed, `guideMode` matches again. `route`, `attract`, `io` unchanged
+    otherwise. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1967,7 +1976,7 @@ Each one says what was done and how to undo it.
     `== 0 ? 0 : 1` or `!nodes ? 0 : 1` (57), `analogs > 0` (58).
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
-- **`title`: four functions do not match** (96 do; `stopMapLoading`,
+- **`title`: three functions do not match** (97 do; `TitleStart` by Taken 115; `stopMapLoading`,
   `nameEntryInput` and `nameEntryConfirm` by Taken 109-110); the unit is
   still built from `naomi/asm/028ce4_title.src` (Taken 88, 98, 101).
   Counts are `naomi_wip/helpers_title/tcc.sh`'s. Fourth pass: the
@@ -1996,7 +2005,8 @@ Each one says what was done and how to undo it.
     after the declarations (44), `y` first (18), `rowY` set after the
     highlight block (16, not kept: it only moves code), `y += 32.0f` in the
     body (30), `entry++` in the for step (18), `<= 9` (27).
-  - `TitleStart` (11; 20 before Taken 111): `var_loadingStarted`'s zero
+  - `TitleStart`: resolved by Taken 115 (11 -> 0: `var_gameStarted`
+    unsigned, `IoApplyVolume`'s `scene` signed). Before it, (11; 20 before Taken 111): `var_loadingStarted`'s zero
     is a copy of r14 (`mov r14,r2`), `var_gameStarted`'s, just before it,
     is r14 itself. Earlier passes: no effect from both chained stores,
     `(int) NULL`, `0u`, the two stores swapped, `var_loadingStarted`
@@ -2273,4 +2283,5 @@ Each one says what was done and how to undo it.
 - naomi: `0475c4`'s misses, fourth pass recorded under Open: no change kept (504 lines); the libam revision's bytes equal the ROM's, title's unsigned-zero rule does not reach `nlaCheckCreditEnough`, the `nlaJAMMAAcknowledge2` pair's slot reads as a spill (owner).
 - src, naomi: `io`'s system-switch byte is a scalar (the rest of its span a placeholder): `IoUpdateCredits` and `IoReadSwitches` 12 -> 0; five misses left (Taken 113).
 - src: `io`'s `warningShown` is `Uint32` and `defaultSettings` sets its range pointers first: 37 -> 0; four misses left (Taken 114).
+- naomi/src, src: `title`'s `var_gameStarted` is `Uint32` and `IoApplyVolume`'s `scene` an `int`: `TitleStart` 11 -> 0, `attract` still matches; three `title` misses left (Taken 115).
 - naomi: `io`'s misses, fifth pass recorded under Open: title's levers reach `defaultSettings` (unsigned zero) and the switch byte (a scalar), not `IoApplyVolume`, `readReplies`, `IoSendOutputs` or `IoRankInsert` (about 50 variants).

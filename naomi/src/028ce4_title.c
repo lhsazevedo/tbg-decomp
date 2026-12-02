@@ -165,7 +165,7 @@ typedef void (*TitleState)(Task *task, void *state);
 
 int var_loadingStarted_8c1d90a4;
 MenuState var_menuState_8c1bc7a8;
-int var_gameStarted_8c1d9128;
+Uint32 var_gameStarted_8c1d9128;
 STATIC QuadSheet var_rankingSheet_8c1d912c;
 STATIC CourseVariants var_courseVariants_8c1d9138;
 /* the cart's file 15 */

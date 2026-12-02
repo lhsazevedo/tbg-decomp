@@ -15,7 +15,7 @@
 extern int var_loadingStarted_8c1d90a4;
 /* Start took a game, at the title or in the attract; TitleStart_8c015fd6
  * clears it. */
-extern int var_gameStarted_8c1d9128;
+extern Uint32 var_gameStarted_8c1d9128;
 
 /* ====================
  * Functions
