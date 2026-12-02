@@ -36,9 +36,12 @@ the test build); there is no regular build.
   Testing).
 - NAOMI-only C lives in `naomi/src/<name>.c`, with the headers of the
   NAOMI-only units. A `naomi/<name>` unit builds from its `naomi/asm` file
-  while that exists and from `naomi/src` once it moves to `naomi/asm/matched/`,
-  as a DC unit does with `asm/decompiled/`. The test build compiles every
-  `naomi/src` file and assembles the `naomi/asm` of those still in progress.
+  while that exists and from its C once it moves to `naomi/asm/matched/`,
+  as a DC unit does with `asm/decompiled/`. Its C is `naomi/src/<name>.c`,
+  or, without one, the source of the DC unit its name ends in
+  (`naomi/023468_input` compiles `src/core/012324_input.c`). The test build
+  compiles every `src` and `naomi/src` file and assembles the `naomi/asm` of
+  the units whose C is still in progress.
   `naomi/src` is on every build's include path.
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
@@ -123,7 +126,7 @@ estimates.
 | 8C021F0C-8C022064 | `010e90_vibration` | src (C) | same |
 | 8C022064-8C02219C | `010fe8_heap` | src (C) | same |
 | 8C02219C-8C023468 | `011120_asset_queues` | src (C, NAOMI flags) | same |
-| 8C023468-8C024EEC | `023468_input` | naomi/asm (C D B), C in progress (`input`'s, then `cabinet`'s from 8C023BE8) | `012324_input` |
+| 8C023468-8C024EEC | `023468_input` | naomi/asm (C D B), C in progress (`src/core/012324_input.c`; the cabinet's from 8C023BE8, `NAOMI_CHANGE_CABINET_IO`) | `012324_input` |
 | 8C024EEC-8C025BB4 | `0129cc_game` | src (C, NAOMI flags) | same |
 | 8C025BB4-8C026EF8 | `013ae8_route` | src (C, NAOMI flags) | same |
 | 8C026EF8-8C026FE4 | `0149b0_sbinit` | src (C, NAOMI flags) | same |
@@ -373,8 +376,8 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   clears `var_tampered_8c173ca8` only on a good sum; while it is set, PRESS START
   leaks `syMalloc(0x1400)` on about one frame in seven.
 
-- `023468_input`: DC `input`'s source, then `cabinet`'s (`Cabinet`, from
-  8C023BE8, `naomi/src/023468_input.c`): one object. The cabinet. `CabinetInit` clears the
+- `023468_input`: DC `input`'s object and source, which carries the cabinet's
+  I/O from 8C023BE8 on (`NAOMI_CHANGE_CABINET_IO`). The cabinet. `CabinetInit` clears the
   settings, `CabinetStart` initialises `jvs` and `coin`, shows the I/O error
   screen if the board falls short (two players, 12 switches, 3 axes, a coin
   chute), loads the backed-up `CabinetSettings` (defaults on a failed read or
@@ -506,6 +509,7 @@ with its copy where NAOMI inserts new ones:
 | `inputManualTask`, `inputAutoTask` | `NAOMI_CHANGE_NO_PAD_VIB_PORT` | No vibration pack lookup on ports 1/2, and no clearing of the pad state when port 0 has no controller; the manual task sets `var_vibport` to -1 every frame, the auto task leaves it (its `else` is empty) |
 | `InputInstall`, `inputRawTask` | `NAOMI_CHANGE_INPUT_RAW_TASK` | New: mode 2 installs a task that copies port 0's held buttons as they are (`pdGetPeripheral` is lib unit `073374`'s: R10.1's `pdmain_`) |
 | `FUN_8c023a4e`, `FUN_8c023ab8`, `FUN_8c023b74`, `FUN_8c023b84` | `NAOMI_CHANGE_MOTOR_STATUS` | New: the motor board's status check (`~` of bits 15-12 of `cabinet`'s two I/O words; 0xff 31 times in a row moves `cabinet`'s link to phase 2, codes E0-E3/E6-E9/EA to phase 1) and its "MOTOR TROUBLE CODE" / "MOTOR NETWORK ERROR" prints; `cabinet`'s motor state machine (`init_motorPhases_8c0585c4`/`init_motorModes_8c0585d8`) calls them. The I/O words are `Uint16[4]`s, the form that matches |
+| `motorPhaseStart_8c023be8` to `CabinetInit_8c024e8e` (57 functions) | `NAOMI_CHANGE_CABINET_IO` | New: the cabinet's I/O, NAOMI's code from 8C023BE8 on in `input`'s object (see `023468_input` above) |
 | `BusCameraUpdate` | `NAOMI_CHANGE_ARCADE_VIEW_BUTTON` | The view changes on the cabinet's switch 0x10 (`cabinet`'s `CabinetGetSwitches_8c024c7e(1, mask)`, pressed switches) instead of the pad's Y, and never in the attract demo |
 | `BusCameraUpdate` | `NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME` | The cockpit camera is (0, 2 + pitch offset, 0) through the bus's world matrix (`njCalcPoint`), not its position raised by that height; a dead `if (0)` before `njInitCamera` (a guess) shapes the registers |
 | `BusTask` | `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` | Outside the attract demo the cabinet drives the bus: `bus_input`'s `BusInputUpdateCabinet` (NAOMI's own) runs instead of `BusInputUpdate`, switch 4 closes the doors and 8 requests the stop announcement (DC: the pad's A for both; the demo keeps A for the doors), and 2 plays SFX 25. The input call re-reads `var_isAttractDemo` in its else arm |

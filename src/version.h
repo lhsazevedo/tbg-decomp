@@ -275,6 +275,13 @@
 #define NAOMI_CHANGE_MOTOR_STATUS NAOMI_DEFAULT
 #endif
 
+/* input also carries the cabinet's I/O (NAOMI's from 8c023be8): the switches
+   and axes, lamps, the motor board and its vibration patterns, the mac files,
+   operator settings, rankings and credits. */
+#ifndef NAOMI_CHANGE_CABINET_IO
+#define NAOMI_CHANGE_CABINET_IO NAOMI_DEFAULT
+#endif
+
 /* sound reads manatee.drv and bus.mlt itself (game no longer loads them into
    var_sndDrvData/var_sndBankData, which are gone). */
 #ifndef NAOMI_CHANGE_SOUND_LOADS_OWN_FILES

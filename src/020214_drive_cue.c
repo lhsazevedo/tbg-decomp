@@ -16,7 +16,7 @@
 #include "02b2f0_grading.h"
 #include "0129cc_game.h" /* CabinetVibStart_8c0242f4, CabinetVibStep_8c024332 */
 #include "version.h"
-#include "023468_input.h"
+#include "012324_input.h"
 
 /* ====================
  * Non-initialized Globals

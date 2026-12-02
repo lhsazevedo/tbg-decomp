@@ -12,7 +12,7 @@
 #include "024b4c_bus_camera.h"
 #include "0129cc_game.h" /* CabinetGetSwitches_8c024c7e */
 #include "version.h"
-#include "023468_input.h"
+#include "012324_input.h"
 
 /* ====================
  * Non-initialized Globals

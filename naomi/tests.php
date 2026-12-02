@@ -363,7 +363,7 @@ return [
             ],
             "objects" => [
                 "../build/output_test_naomi/naomi/asm/023468_input.obj",
-                "../build/output_test_naomi/naomi/src/023468_input.obj",
+                "../build/output_test_naomi/src/core/012324_input.obj",
             ]
         ],
         [

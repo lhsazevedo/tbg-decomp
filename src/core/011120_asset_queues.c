@@ -10,7 +10,6 @@
 #include "1ba1c8_globals.h"
 #include "stdio.h"
 #include <stdlib.h> /* rand */
-#include "023468_input.h"
 #include "012324_input.h"
 
 /* ====================

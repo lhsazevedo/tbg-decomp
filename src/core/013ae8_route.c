@@ -25,7 +25,6 @@
 #include "016d2c_course_menu.h"
 #include "01fa78_hud.h"
 #include "02239c_render_queue.h"
-#include "023468_input.h"
 #include "028ce4_title.h"
 #include "0275ac_quad_sprite.h"
 #include "0475c4.h"

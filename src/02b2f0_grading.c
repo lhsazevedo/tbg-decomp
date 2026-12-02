@@ -27,7 +27,7 @@
 #include "015ab8_title.h"
 #include "028ce4_title.h"
 #include "024b4c_bus_camera.h"
-#include "023468_input.h"
+#include "012324_input.h"
 #include "0129cc_game.h"
 #include "01d7fc_results.h"
 

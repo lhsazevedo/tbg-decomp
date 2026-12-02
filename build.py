@@ -418,8 +418,16 @@ def version_define(version):
 
 
 def c_source(unit):
+    """A naomi/<NAOMI address>_<DC unit> unit's C is its naomi/src file or, if it
+    has none, the DC unit's source."""
     if unit.startswith("naomi/"):
-        return NAOMI_SRC_DIR / f"{Path(unit).name}.c"
+        name = Path(unit).name
+        own = NAOMI_SRC_DIR / f"{name}.c"
+        dc_name = name.partition("_")[2]
+        shared = [u for u in UNITS if dc_name and Path(u).name.partition("_")[2] == dc_name]
+        if own.exists() or not shared:
+            return own
+        unit = shared[0]
     return Path("src") / f"{unit}.c"
 
 
@@ -499,16 +507,17 @@ def build_test(sdk, args):
     """The C, and the asm the tests also run it against: the original's
     asm/decompiled (a unit its matching build compiles from C is tested
     against the C alone), NAOMI's naomi/asm/matched, plus the naomi/asm of a
-    naomi/src unit still being decompiled."""
+    NAOMI unit whose C is still being decompiled."""
     version = VERSIONS[args.version]
     out = output_dir("output_test", args.version)
     fresh(out)
     c_srcs = sorted(Path("src").rglob("*.c"))
     asm_srcs = sorted(version.test_asm.glob("*.src"))
     if version.asm:
-        naomi_c = sorted(NAOMI_SRC_DIR.glob("*.c"))
-        c_srcs += naomi_c
-        asm_srcs += [a for a in (version.asm / f"{c.stem}.src" for c in naomi_c) if a.exists()]
+        c_srcs += sorted(NAOMI_SRC_DIR.glob("*.c"))
+        asm_srcs += [matching_source(u, args.version) for u in version.units
+                     if u.startswith("naomi/") and c_source(u).exists()
+                     and matching_source(u, args.version)]
     for src in asm_srcs:
         sdk.asmsh(src, obj_path(out, src), ["UNIT_TESTING"])
     for src in c_srcs:

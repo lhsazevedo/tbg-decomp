@@ -27,7 +27,7 @@
 #include "02c884_stop.h"
 #include "0475c4.h"
 #include "strings.h"
-#include "023468_input.h"
+#include "012324_input.h"
 #include "028ce4_title.h"
 #endif
 

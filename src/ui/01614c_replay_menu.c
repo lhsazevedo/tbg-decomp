@@ -24,7 +24,6 @@
 #include "1ba1c8_globals.h"
 #include "includes.h" /* STATIC, NM_STATIC */
 #include "serial_debug.h"
-#include "023468_input.h"
 
 /* ====================
  * Type Declarations

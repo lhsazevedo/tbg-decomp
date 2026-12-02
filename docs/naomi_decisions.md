@@ -1385,6 +1385,29 @@ Each one says what was done and how to undo it.
     the other `naomi/src` units with misses do, so today only the test
     build compiles its C, and its four tests pass against the SHC 5.0
     object. All three matching builds match. Undo: revert the commit.
+105. **`cabinet`'s code is in `input`'s own source** (Decided 2026-12-01),
+    behind `NAOMI_CHANGE_CABINET_IO`, not a NAOMI `.c` that includes it
+    (Taken 100's form). `src/core/012324_input.c` carries `cabinet`'s
+    includes, macro, types, B, forward declarations, D and functions, each
+    gated after `input`'s in its own section; `012324_input.h` its
+    declarations, gated where it included `023468_input.h`. Gone:
+    `naomi/src/023468_input.c`/`.h`; the units that included the latter
+    include `012324_input.h`. Layout: the definitions keep the wrapper's
+    order and the header declares the data in it, so SHC's first-declaration
+    and literal order give the same sections. Measured: the NAOMI
+    C object (matching defines) is the wrapper's, section bytes,
+    relocations and symbols alike; against `naomi/asm/023468_input.src`,
+    C, D and B match (dcdiff; C 2 bytes short, the archive's end pad) and
+    P differs only in `cabinet`'s seven misses at Taken 100's counts (6,
+    136, 151, 37, 12, 53, 12; `compareStage`/`compareScore` 2 each). The
+    DC objects (orig, Rev A, test) are unchanged. `build.py`: a
+    `naomi/<NAOMI address>_<DC unit>` unit with no `naomi/src` file
+    compiles the DC unit's source, so `naomi/023468_input` (still built
+    from its archive) compiles `src/core/012324_input.c`, and the test build
+    assembles the `naomi/asm` of every NAOMI unit whose C exists but is
+    still in progress (before: of every `naomi/src` file). The NAOMI tests
+    run against `build/output_test_naomi/src/core/012324_input.obj`. All
+    three matching builds match. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -2020,3 +2043,4 @@ Each one says what was done and how to undo it.
 - naomi/asm: library-side SDK names, second tier: 39 labels named from table or relocation evidence (`gdfs_`'s 13 table slots, `gdFsOpenRange`, `pdmain_`'s two statics, `mpdrv_init`, seven `sdPstmGet*`, the ADXT and `mw_rna` data), `10a94c` and `112cc0` `@library` (Taken 102).
 - naomi/asm: library layout fixes, no byte moved: 8C0B8E60 and 8C0F3F80-8C0F6004 are NAOMI kamui's `kmsrvice_`/`kmasm_` (two R10.1 `kamui2` members out of the layout, their bytes in `0b7238`/`0f0320`), `kmiInitTimer` at 8C0B7240, 163 labels folded into `_kmiDeviceExtension`, `__nj_screen_`, `__nj_texerr_`, `__nj_SystemConfigStruct_`, `_kmiIntStatisticData` (Taken 103).
 - build.py: a unit can name the SDK whose SHC compiles its C (`UNIT_SDKS`); `cart` uses 1.00J's SHC 5.0 (`DC_SDK_100J`): Request matches, Read 71 -> 55; still built from asm in the matching build (Taken 104).
+- src: `cabinet`'s code in `input`'s source behind `NAOMI_CHANGE_CABINET_IO`, the NAOMI `.c` wrapper gone; NAOMI's `023468_input` compiles the DC source (`build.py`); the C object unchanged, the seven misses as they were (Taken 105).
