@@ -1908,9 +1908,14 @@ Each one says what was done and how to undo it.
     right after `node` (83), after `board` (79), after `switches` (71).
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
-- **`title`: four functions do not match** (96 do; `stopMapLoading`, `nameEntryInput` and `nameEntryConfirm` by Taken 109-110); the unit is still
-  built from `naomi/asm/028ce4_title.src` (Taken 88, 98, 101). Counts are
-  `naomi_wip/helpers_title/tcc.sh`'s.
+- **`title`: four functions do not match** (96 do; `stopMapLoading`,
+  `nameEntryInput` and `nameEntryConfirm` by Taken 109-110); the unit is
+  still built from `naomi/asm/028ce4_title.src` (Taken 88, 98, 101).
+  Counts are `naomi_wip/helpers_title/tcc.sh`'s. Fourth pass: the
+  oracle's scratch-pick hooks (`--picks`, `scratch:`) and the w14gen
+  `regstate` tool read 1.55J's `shcgen.exe`; NAOMI's (R10.1
+  `UtlDevHitachi`) is a different binary, so they report nothing usable
+  for r0..r3 picks here.
   - `drawRows` (18): the frame slots of `y` and `rows` swap (NAOMI: y at
     sp+4). They tie (priori 7, profit -3); forcing either by one priori
     gives dist 2, not a match; forcing the slots, worse. No effect or
@@ -1920,6 +1925,18 @@ Each one says what was done and how to undo it.
     24), `rows` set inside the highlight `if` (`rankingShown`'s lever, 44),
     no `rows` local (81); the uninitialised ones' order (`y` first or last,
     `rowY` before `y`, `row` last, `i` before `x`): no effect.
+    Fourth pass: oracle `pf:19=-2` (rows' profit -3 -> -2, or -1, 0) gives
+    the ROM exactly; rows' priori +1 does not (32f and 88f then swap
+    fr12), nor does lowering y's profit (dist 2). So the change is
+    profit only: rows' clash mean (35 clashes, priori sum 365, mean 10.43)
+    must fall below 10, e.g. two more priori-2 values live with it before
+    the loop, with its own priori unchanged. No natural form found: a
+    `table` local for `screen->table_0x0c` in three places (18, 26, 34),
+    a `mode` local (139), the highlight condition's operands swapped (38),
+    `>= 16` (24), the two highlight `if`s merged (21), `rows` assigned
+    after the declarations (44), `y` first (18), `rowY` set after the
+    highlight block (16, not kept: it only moves code), `y += 32.0f` in the
+    body (30), `entry++` in the for step (18), `<= 9` (27).
   - `TitleStart` (11; 20 before Taken 111): `var_loadingStarted`'s zero
     is a copy of r14 (`mov r14,r2`), `var_gameStarted`'s, just before it,
     is r14 itself. Earlier passes: no effect from both chained stores,
@@ -1944,8 +1961,16 @@ Each one says what was done and how to undo it.
     local as in `TitleDrawCredits`: no effect. Closest (34) was `int
     *status` and `NJS_TEXANIM *tanim` locals, not kept: invented. Third
     pass: `menu`/`blink` and a `credits` local in five declaration orders
-    (44, one 48); permuter 5 minutes, nothing (T1 dist 15).
-  - `stopMapTask` (116; 121 before Taken 98): NAOMI loads 10.0, 32768.0 and 1 into
+    (44, one 48); permuter 5 minutes, nothing (T1 dist 15). Fourth pass:
+    r5 and r6 are each read once (`sprite.tanim = &anim`, the switch's
+    `status` load); a single reference is not an allocator candidate, so
+    something else referenced each before the dead-code pass removed it:
+    the retail dead-debug-code fingerprint. A finding for the owner: no
+    plain C gives it, a dead `if (0)` would. Probes (not kept): dead
+    references to both at the top (71) or the end (74), a dead `njPrint`
+    of both at the end (44) or the top (118); the right placement was not
+    searched.
+  - `stopMapTask` (36 after Taken 112; 116 before): NAOMI loads 10.0, 32768.0 and 1 into
     callee-saved registers, and `var_tampered_8c173ca8` into R4, before the switch;
     `rand()`'s quotient goes through FR4 and the int through R4. Locals
     for all of them, assigned after `TaskUninstall`
@@ -1958,7 +1983,20 @@ Each one says what was done and how to undo it.
     `variants` before the arrays, the same); an early `return` for the mode
     test, `variants` set at its declaration: no effect. NAOMI also tests
     `% 7` with `tst` (ours `cmp/eq #0`), and its int and float
-    intermediates are allocated (fr4, r4), i.e. variables.
+    intermediates are allocated (fr4, r4), i.e. variables. Fourth pass:
+    Taken 112 gives the hoists, fr14/fr15 and the 1 in r14 as NAOMI has
+    them. Left: `map`/`variants` (NAOMI r13/r12, ours r12/r13) and case
+    1's tail, whose third argument (`mov #0,r6`) ours schedules into the
+    join after the ternary, NAOMI before it. Oracle: `order:1,3,2` or
+    `pf:3=6` (map above variants) fixes the registers and leaves the tail
+    (d3 51 -> 38); variants' priori -1 or map's +1, no. No effect or
+    worse: `0u`/`FALSE` for case 1's third argument (36), the ternary as
+    `< 2 ? 0 : 1` (41) or `>= 2` (39), an `if`/`else` around the call
+    (92), the last `break` dropped (39); the roll as `f = rand(); f /=
+    32768.0f;` or `n = f / 32768.0f * 10.0f` (same as kept), no float
+    local (76), a comma expression in the `&&` (163); `variants`
+    initialised at its declaration, declared first, set in case 0 only
+    (84), the locals' order: no effect.
 - **sh4objtest cannot test the ROM port.** Its memory is one flat buffer, so a
   write to 0xa05f7000 allocates ~2.7 GB and the worker dies; the suite then
   counts the file as 0 files and still passes (as it does for a PHP fatal
@@ -2172,3 +2210,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title`'s name entry tests its held pedals with `== 0`: `nameEntryInput` 20 -> 0, `nameEntryConfirm` 26 -> 0; four misses left (Taken 110).
 - src: `MenuState`'s NAOMI word at 0x78 `Uint32`: `TitleStart`'s queue-count zeros as NAOMI passes them (20 -> 11); orig, Rev A and NAOMI match (Taken 111).
 - naomi/src: `title`'s `stopMapTask` rolls through `fraction`/`roll` locals and `playMode` is `Uint32`: 116 -> 36 (Taken 112).
+- naomi: `title`'s misses, fourth pass recorded under Open: `drawRows`' fix is a profit-only change (oracle), `TitleDrawPrompt` needs dead references (owner), `TitleStart` and `stopMapTask` left with one tie each.
