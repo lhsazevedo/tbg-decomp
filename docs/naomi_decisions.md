@@ -1498,6 +1498,19 @@ Each one says what was done and how to undo it.
     8)`, and NAOMI passes those zeros as `mov r14,r3; mov r3,r5; mov
     r3,r6`, which the unsigned word reproduces (`TitleStart` 20 -> 11).
     The DC builds do not see the field. Undo: back to `Sint32`.
+112. **`stopMapTask`'s tamper roll has its own locals, and `playMode` is
+    `Uint32`.** NAOMI keeps the roll's two intermediates as variables (the
+    quotient in fr4, the int in r4, copied to r1 for `__modls`), so
+    `fraction = rand() / 32768.0f; roll = fraction * 10.0f; if (roll % 7
+    == 0)` inside `if (var_tampered == 1)`. With them SHC hoists what the
+    ROM hoists after `TaskUninstall` (10.0 and 32768.0 into fr14/fr15, 1
+    into a callee-saved register, `var_tampered` into r4): 116 -> 68,
+    where the third pass needed invented locals for 44. `showNameEntry`'s
+    `playMode` unsigned (by Taken 111's rule: case 2's third argument 1 no
+    longer folds into the ternaries' 1, which then use the 1 register as
+    the ROM does) gives 36; `initNameEntry`'s parameter and
+    `NameEntry.playMode_0x10` take the same type (neutral). Undo: revert
+    the commit.
 
 ## Decided (2026-11-28)
 
@@ -2158,3 +2171,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title`'s `stopMapLoading` returns no value for a missing buffer, as the ROM does (2 -> 0); six misses left (Taken 109).
 - naomi/src: `title`'s name entry tests its held pedals with `== 0`: `nameEntryInput` 20 -> 0, `nameEntryConfirm` 26 -> 0; four misses left (Taken 110).
 - src: `MenuState`'s NAOMI word at 0x78 `Uint32`: `TitleStart`'s queue-count zeros as NAOMI passes them (20 -> 11); orig, Rev A and NAOMI match (Taken 111).
+- naomi/src: `title`'s `stopMapTask` rolls through `fraction`/`roll` locals and `playMode` is `Uint32`: 116 -> 36 (Taken 112).

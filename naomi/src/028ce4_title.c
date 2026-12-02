@@ -82,7 +82,7 @@ typedef struct {
     int table_0x04;
     int place_0x08;
     int alpha_0x0c;
-    int playMode_0x10;
+    Uint32 playMode_0x10;
     WheelThresholds thresholds_0x14;
     ScreenMotion wheel_0x18;
     ScreenMotion blink_0x38;
@@ -1048,7 +1048,7 @@ STATIC void nameEntryTask_8c02a0cc(Task *task, void *state) {
     }
 }
 
-STATIC void initNameEntry_8c02a138(NameEntry *entry, int table, int place, int playMode) {
+STATIC void initNameEntry_8c02a138(NameEntry *entry, int table, int place, Uint32 playMode) {
     ScreenMotion *wheel = &entry->wheel_0x18;
     ScreenMotion *timer = &entry->timer_0x58;
     NameInput *input = &entry->input_0xb8;
@@ -1080,7 +1080,7 @@ STATIC void initNameEntry_8c02a138(NameEntry *entry, int table, int place, int p
     entry->playMode_0x10 = playMode;
 }
 
-STATIC void showNameEntry_8c02a260(int table, int place, int playMode) {
+STATIC void showNameEntry_8c02a260(int table, int place, Uint32 playMode) {
     Task *task;
     void *state;
     NameEntry *entry;
@@ -1354,6 +1354,8 @@ STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
     int shifts[4] = {8, 0, 16, 24};
     int masks[4] = {0xff00, 0xff, 0xff0000, 0xff000000};
     CourseVariants *variants;
+    float fraction;
+    int roll;
 
     SndUpdateAdxVolFade_8c010a40();
     if (init_stopMapModes_8c0620d4[map->kind_0x0c][map->mode_0x10](map)) {
@@ -1370,8 +1372,12 @@ STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
                     + ((variants->variants_0x00 & masks[variants->course_0x04]) >> shifts[variants->course_0x04]));
                 break;
             case 1:
-                if (var_tampered_8c173ca8 == 1 && (int) (rand() / 32768.0f * 10.0f) % 7 == 0) {
-                    syMalloc(0x1400);
+                if (var_tampered_8c173ca8 == 1) {
+                    fraction = rand() / 32768.0f;
+                    roll = fraction * 10.0f;
+                    if (roll % 7 == 0) {
+                        syMalloc(0x1400);
+                    }
                 }
                 showNameEntry_8c02a260(
                     variants->course_0x04 > 1 ? 1 : 0,
@@ -1379,8 +1385,12 @@ STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
                     0);
                 break;
             case 2:
-                if (var_tampered_8c173ca8 == 1 && (int) (rand() / 32768.0f * 10.0f) % 7 == 0) {
-                    syMalloc(0x1400);
+                if (var_tampered_8c173ca8 == 1) {
+                    fraction = rand() / 32768.0f;
+                    roll = fraction * 10.0f;
+                    if (roll % 7 == 0) {
+                        syMalloc(0x1400);
+                    }
                 }
                 showNameEntry_8c02a260(
                     variants->course_0x04 > 1 ? 1 : 0,
