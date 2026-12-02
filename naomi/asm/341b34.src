@@ -92,8 +92,6 @@
           .EXPORT     _kdgSDCKBEnableWork
           .EXPORT     _kdgTriggerOld
           .EXPORT     _kdgTriggerNew
-          .EXPORT     _var_8c342500
-          .EXPORT     _var_8c342504
           .EXPORT     __nj_display_mode_
           .EXPORT     __nj_waitvsync_count
           .EXPORT     __nj_start_vertex_op
@@ -103,8 +101,6 @@
           .EXPORT     __nj_start_vertex_pt
           .EXPORT     __nj_vsync_count_
           .EXPORT     _var_8c3425ac
-          .EXPORT     _var_8c342704
-          .EXPORT     _var_8c342708
           .EXPORT     __nj_eor_flag_
           .EXPORT     __nj_eov_flag_
           .EXPORT     __nj_render_flag_
@@ -113,9 +109,7 @@
           .EXPORT     __nj_frame_addr_1_
           .EXPORT     __nj_ctx_color_mode_
           .EXPORT     __nj_background_ctx_
-          .EXPORT     _var_8c342d10
-          .EXPORT     _var_8c342d2c
-          .EXPORT     _var_8c342d34
+          .EXPORT     __nj_SystemConfigStruct_
           .EXPORT     __nj_ppSurfaceArray
           .EXPORT     __nj_wait_vsync_in_
           .EXPORT     _var_8c342d7c
@@ -175,11 +169,7 @@ _kdgTriggerOld:
 _kdgTriggerNew:
           .RES.B      4
 __nj_screen_:
-          .RES.B      4
-_var_8c342500:
-          .RES.B      4
-_var_8c342504:
-          .RES.B      12
+          .RES.B      20
 __nj_current_matrix_ptr_:
           .RES.B      4
 __nj_base_matrix_ptr_:
@@ -259,11 +249,7 @@ __nj_current_texture_path:
 __nj_tex_max_free_size:
           .RES.B      4
 __nj_texerr_:
-          .RES.B      4
-_var_8c342704:
-          .RES.B      4
-_var_8c342708:
-          .RES.B      24
+          .RES.B      32
 __nj_texture_buffer_st:
           .RES.B      4
 __nj_texture_buffer_max_size:
@@ -296,12 +282,8 @@ __nj_vertex_buffer_:
           .RES.B      32
 __nj_background_ctx_:
           .RES.B      192
-_var_8c342d10:
-          .RES.B      28
-_var_8c342d2c:
-          .RES.B      8
-_var_8c342d34:
-          .RES.B      60
+__nj_SystemConfigStruct_:
+          .RES.B      96
 __nj_ppSurfaceArray:
           .RES.B      8
 __nj_wait_vsync_in_:

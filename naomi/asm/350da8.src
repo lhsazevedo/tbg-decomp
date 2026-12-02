@@ -1,10 +1,9 @@
 ; 350da8: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .EXPORT     _var_8c350da8
           .EXPORT     _var_8c368da8
           .EXPORT     _var_8c37bda8
-          .EXPORT     _var_8c37bdac
-          .EXPORT     _var_8c37bdb0
-          .EXPORT     _var_8c37bdd8
+          .EXPORT     _kmiIntStatisticData
           .EXPORT     _var_8c37bdec
           .EXPORT     _var_8c37bdf4
           .EXPORT     _var_8c37bdfc
@@ -17,12 +16,8 @@ _var_8c368da8:
           .RES.B      77824
 _var_8c37bda8:
           .RES.B      4
-_var_8c37bdac:
-          .RES.B      4
-_var_8c37bdb0:
-          .RES.B      40
-_var_8c37bdd8:
-          .RES.B      20
+_kmiIntStatisticData:
+          .RES.B      64
 _var_8c37bdec:
           .RES.B      8
 _var_8c37bdf4:

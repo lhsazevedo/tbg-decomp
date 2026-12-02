@@ -6,7 +6,7 @@
           .IMPORT     _njLoadTexturePart
           .IMPORT     _njMemCopy
           .IMPORT     _njTexMemCopy
-          .IMPORT     _var_8c342708
+          .IMPORT     __nj_texerr_
           .EXPORT     _FUN_8c0c525c
           .EXPORT     _FUN_8c0c52c2
           .EXPORT     _FUN_8c0c5300
@@ -213,7 +213,7 @@ LP_8c0c53d0:
 LP_8c0c53d4:
           .DATA.L     _njCreateTextureSurface
 LP_8c0c53d8:
-          .DATA.L     _var_8c342708
+          .DATA.L     __nj_texerr_+H'8
 LP_8c0c53dc:
           .DATA.L     _njLoadTexturePart
 LP_8c0c53e0:

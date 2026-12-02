@@ -1336,6 +1336,40 @@ Each one says what was done and how to undo it.
     `_adxt_build` 8C113198). Left unnamed: `FUN_8c0a7084` and
     `FUN_8c0c264c` (coincidences). Batch 5's `njGlobal_` names stand. All
     three matching builds match. Undo: revert the commit.
+103. **Library layout fixes** (Decided 2026-12-01). No byte moves: all
+    three matching builds match, and every symbol the NAOMI map keeps
+    stays at its address.
+    - 8C0B8E60 is NAOMI kamui `kmsrvice_`'s last export, not R10.1
+      `kamui2`'s `kmChangeDisplayDitherMode_km2device_lib_`: the member is
+      out of `build/lnk_naomi.sub`, and `0b7238` ends with
+      `kmfSetNoWaitVSyncAtDisplayModeChange` (0x40 bytes; its pool word is
+      `_kmiDeviceExtension+H'4F4`). `076fe4`'s import
+      `_kmChangeDisplayDitherMode` renamed to match.
+    - 8C0F3F80-8C0F6004 is the rest of NAOMI kamui `kmasm_` (0x20C4 bytes
+      from 8C0F3F40), not R10.1 `kamui2`'s `kmiAsmcallback_kmybase_lib_`:
+      the member is out of the layout, and `0f0320` ends with `kmasm_`'s
+      0x2000-byte stack, the two words above it (`LD_8c0f5f80`, its top,
+      and `LD_8c0f5f84`, the caller's SP) and `kmiExCallBackFunc`
+      (8C0F5F88), now defined there.
+    - `FUN_8c0b7238` -> `kmiInitTimer`, moved past the 8 bytes of padding
+      to 8C0B7240 (`internal_`'s first export).
+    - Labels inside one SDK variable folded into it (uses written
+      `_var+H'off`), each size from the member's export spacing:
+      `_kmiDeviceExtension` 0x4F8 (155 labels, `_kmiExtension` among them;
+      `internal_`'s next export, `_kmiVersionInfo`, at +0x4F8);
+      `__nj_screen_` 0x14 (2; `NJS_SCREEN`); `__nj_texerr_` 0x20 (2);
+      `_var_8c342d10` -> `__nj_SystemConfigStruct_` 0x60 (2);
+      `_var_8c37bdac` -> `_kmiIntStatisticData` (2: the +0x2C that
+      `kmsurfac_` reads through the export and the +4 before it), 0x40, up
+      to the next label `interupt_`'s own code lands on (+0x40, a static
+      or a field). `350da8` gets `@library`.
+
+    Left (Open, batch 5): the early-ending names with no size evidence,
+    and the labels spanning more than one SDK variable, `_sdgG2LibResult`
+    among them (listed for a merge, it needs a split). `scripts/dcdiff.py`
+    compares only one-letter sections (C/D/B), so on these BSG/DSG units it
+    reports MATCH without checking; the NAOMI map before and after was
+    compared instead. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1874,36 +1908,22 @@ Each one says what was done and how to undo it.
     `TitleShowStopMap_8c02ad5c` (57, the one `results` calls with 1); replaced.
   So it goes to `naomi/src/` (scaffolded as `028ce4_title.c`). Its 26-byte raw block
   (8C0297DA, an unreferenced function) is decoded.
-- **Library-side SDK-name sweep, batch 2: names left for you** (Taken 92).
-  - `FUN_8c0b7238` labels 8 bytes of zero padding plus NAOMI `internal_`'s
-    first export, `kmiInitTimer` (8C0B7240, `rts; mov #0,r0`). Naming it
-    means moving the label to 8C0B7240.
-  - The layout's R10.1 `kmChangeDisplayDitherMode_km2device_lib_` at
-    8C0B8E60 (after `0b7238`) has the same bytes as NAOMI `kmsrvice_`'s
-    last export, `kmfSetNoWaitVSyncAtDisplayModeChange`, which would sit
-    right there after the rest of `kmsrvice_` (8C0B8B40-8C0B8E60, exact).
-    Likely `0b7238`'s, not an R10.1 member.
-- **Library-side SDK-name sweep, batch 3: names left for you** (Taken 93).
-  - The layout's R10.1 `kamui2` `kmiAsmcallback_kmybase_lib_`
-    (8C0F3F80-8C0F6004) is byte for byte NAOMI `libkamui`'s `kmasm_` after
-    its first 0x40 bytes, which are `0f0320`'s last (`kmiMemCopy8`,
-    `kmiMemCopy4`, `kmiPurgeCache`): likely one NAOMI `kmasm_`, not an
-    R10.1 member. `kmiExCallBackFunc` is at 8C0F5F88 either way.
-- **Library-side SDK-name sweep, batch 5: for you** (Taken 95).
+- **Library-side SDK-name sweep, batch 5: left after Taken 103** (Taken 95).
   - Some names end early: a label can stop where the member's own
     relocations land, which may be a static or a field of the export
     (`_kmiTextureRenderParam` 4 of the section's 0x18, `_kmiSystemConfig`
     0x64 of 0x68, `_kdgSystemInfo` 8 of 0x38, `_pdgThOff` 1 of 0x31,
-    `_sygMallocFreep` 4 of 0x10). No object carries sizes.
-  - Labels that cut one SDK variable, so a merge (label removal) is due:
-    `_kmiDeviceExtension` (4 bytes; `internal_`'s is 0x4F8, read to +0x4F4
-    across kamui, with 155 labels inside, among them `_kmiExtension` at
-    +0x4E4, named from the R10.1 `kmChangeDisplayDitherMode` that batch 2
-    takes for NAOMI `kmsrvice_`); `_sdgG2LibResult` (24 bytes at
-    8C338060, but `syCache_`'s BSG starts at 8C338064, so 4);
-    `__nj_screen_` (4; 0x14, read to +0x10); `__nj_texerr_` (4; 0x20); and
-    the ones Taken 95 leaves (`_kmiIntStatisticData`,
-    `__nj_SystemConfigStruct_`, ...).
+    `_sygMallocFreep` 4 of 0x10). No object carries sizes, and nothing
+    found gives these one, so they stay.
+  - Labels that run over more than one SDK variable want a split (a new
+    label), not a merge, so Taken 103 left them: `_sdgG2LibResult` (24
+    bytes at 8C338060; `syCache_`'s BSG starts at 8C338064, so
+    4), `_var_8c342498` (`_kdgGunPosition`, `_kdgGunFlashTime`),
+    `_var_8c3425ac` (`__nj_fatal_err_callback_`, `__nj_motion_camera_`),
+    `_var_8c342d7c` (`__nj_wait_vsync_out_` and two more), `_var_8c37e120`
+    and `_var_8c37e240` (each a multilight buffer and its `_mdst_`/`_dst_`),
+    and `njGlobal_`'s older labels that span many (`__nj_mot_shape_data_type_`
+    0x32E over 31 exports).
 
 ## Log
 
@@ -1972,3 +1992,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `cabinet`'s header renamed to the merged unit's, `023468_input.h` (Taken 100's follow-up).
 - naomi/src: `CreditInfo`'s counts `Uint32` as nlam.h has them: `TitleDrawCredits` matches (21 -> 0), `(int)` casts on `rankingTask`'s and `attract`'s signed compares; seven `title` misses left, the unit still built from asm (Taken 101).
 - naomi/asm: library-side SDK names, second tier: 39 labels named from table or relocation evidence (`gdfs_`'s 13 table slots, `gdFsOpenRange`, `pdmain_`'s two statics, `mpdrv_init`, seven `sdPstmGet*`, the ADXT and `mw_rna` data), `10a94c` and `112cc0` `@library` (Taken 102).
+- naomi/asm: library layout fixes, no byte moved: 8C0B8E60 and 8C0F3F80-8C0F6004 are NAOMI kamui's `kmsrvice_`/`kmasm_` (two R10.1 `kamui2` members out of the layout, their bytes in `0b7238`/`0f0320`), `kmiInitTimer` at 8C0B7240, 163 labels folded into `_kmiDeviceExtension`, `__nj_screen_`, `__nj_texerr_`, `__nj_SystemConfigStruct_`, `_kmiIntStatisticData` (Taken 103).

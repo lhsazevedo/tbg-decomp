@@ -314,7 +314,6 @@ input @DC_SDK@\Libraries\ninja.lib(njCnkSimpleVertexVNNF_)
 input @DC_SDK@\Libraries\ninja.lib(njCnkModelClip_)
 input @DC_SDK@\Libraries\ninja.lib(njCnkSetMaterial_)
 input @OUTPUT@\naomi\asm\0b7238.obj
-input @DC_SDK@\Libraries\kamui2.lib(kmChangeDisplayDitherMode_km2device_lib_)
 input @OUTPUT@\naomi\asm\0b8ea0.obj
 input @DC_SDK@\Libraries\ninja.lib(njCnkTable_)
 input @DC_SDK@\Libraries\ninja.lib(njCnkTableS_)
@@ -583,7 +582,6 @@ input @OUTPUT@\naomi\asm\119634.obj
 input @DC_SDK@\Libraries\ninja.lib(dma_kamui_lib_)
 input @OUTPUT@\naomi\asm\350da8.obj
 input @OUTPUT@\naomi\asm\0f0320.obj
-input @DC_SDK@\Libraries\kamui2.lib(kmiAsmcallback_kmybase_lib_)
 input @OUTPUT@\naomi\asm\0f6004.obj
 input @DC_SDK@\Libraries\cri_adxs.lib(adx_baif)
 input @DC_SDK@\Libraries\cri_adxs.lib(adx_bau)

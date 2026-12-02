@@ -36,7 +36,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
   `naomi/src` is on every build's include path.
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
-  then the game, then 608 R10.1 library members named one by one
+  then the game, then 606 R10.1 library members named one by one
   (`input lib(member)`) interleaved with the 102 library-side `naomi/asm`
   objects, in NAOMI's order. No `library` line: nothing is pulled in
   implicitly.
@@ -222,14 +222,14 @@ data-ownership check found them; `0475c4`'s last D item (`init_8c06fbac`, a
 its only referrer (nothing between them has D). Others may still hide in the game
 units' data under generated names.
 
-Library side: 608 R10.1 members (ninja 355, sg_sd 114, sh4nlfzn 72, shinobi
-44, cri_adxs 16, sofdecfx 3, sg_mw 2, kamui2 2) and 102 `naomi/asm` units
-for what they do not account for: 44 in PSG (0x1F474 bytes, the largest
+Library side: 606 R10.1 members (ninja 355, sg_sd 114, sh4nlfzn 72, shinobi
+44, cri_adxs 16, sofdecfx 3, sg_mw 2) and 102 `naomi/asm` units
+for what they do not account for: 44 in PSG (0x21538 bytes, the largest
 `0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 7 in the runtime's P
 (0xD9C), 15 in CSG, 15 in DSG, 1 in DSG32, 16 in BSG, 2 in BSG32, 1 each in
 C and DSGLH. The units with labels named from an SDK member (its bytes,
 or for data and bss the matched object that owns them) carry `@library`
-(Taken 90 to 95, 102): 43 of the 102. Of the other 59, 23 hold a placed member
+(Taken 90 to 95, 102, 103): 44 of the 102. Of the other 58, 22 hold a placed member
 with nothing new to name (statics, or names already there), 5 match only
 ambiguously (`04af84`, `072c18`, `09647c`, `0c264c`, `0a6e14`), and 31
 match no member: `04b1ac`, `04bca4`, `0583f8`, `076b5c`, `09f230`,

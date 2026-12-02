@@ -46,93 +46,9 @@
           .IMPORT     _kmiQueryFinishDMA
           .IMPORT     _kmiWriteRegister
           .IMPORT     _memset
-          .IMPORT     _var_8c343488
-          .IMPORT     _var_8c343494
-          .IMPORT     _var_8c343498
-          .IMPORT     _var_8c34349c
-          .IMPORT     _var_8c3434a0
-          .IMPORT     _var_8c3434a4
-          .IMPORT     _var_8c3434a8
-          .IMPORT     _var_8c3434ac
-          .IMPORT     _var_8c3434b0
-          .IMPORT     _var_8c3434b8
-          .IMPORT     _var_8c3434bc
-          .IMPORT     _var_8c3434c0
-          .IMPORT     _var_8c3434c8
-          .IMPORT     _var_8c3434d4
-          .IMPORT     _var_8c3434d8
-          .IMPORT     _var_8c3434dc
-          .IMPORT     _var_8c3434e0
-          .IMPORT     _var_8c3434e4
-          .IMPORT     _var_8c3434e8
-          .IMPORT     _var_8c3434ec
-          .IMPORT     _var_8c3434f0
-          .IMPORT     _var_8c343510
-          .IMPORT     _var_8c343518
-          .IMPORT     _var_8c34351c
-          .IMPORT     _var_8c343520
-          .IMPORT     _var_8c343524
-          .IMPORT     _var_8c343528
-          .IMPORT     _var_8c343624
-          .IMPORT     _var_8c343628
-          .IMPORT     _var_8c34362c
-          .IMPORT     _var_8c34363c
-          .IMPORT     _var_8c343640
-          .IMPORT     _var_8c343644
-          .IMPORT     _var_8c343648
-          .IMPORT     _var_8c34364c
-          .IMPORT     _var_8c343658
-          .IMPORT     _var_8c34365c
-          .IMPORT     _var_8c343660
-          .IMPORT     _var_8c343664
-          .IMPORT     _var_8c343668
-          .IMPORT     _var_8c34368c
-          .IMPORT     _var_8c343690
-          .IMPORT     _var_8c34369c
-          .IMPORT     _var_8c3436a0
-          .IMPORT     _var_8c3436a8
-          .IMPORT     _var_8c3436ac
-          .IMPORT     _var_8c3436b0
-          .IMPORT     _var_8c3436b4
-          .IMPORT     _var_8c3436f4
-          .IMPORT     _var_8c34372c
-          .IMPORT     _var_8c343730
-          .IMPORT     _var_8c343738
-          .IMPORT     _var_8c34373c
-          .IMPORT     _var_8c343744
-          .IMPORT     _var_8c343748
-          .IMPORT     _var_8c34374c
-          .IMPORT     _var_8c343750
-          .IMPORT     _var_8c343768
-          .IMPORT     _var_8c343774
-          .IMPORT     _var_8c343780
-          .IMPORT     _var_8c343784
-          .IMPORT     _var_8c343788
-          .IMPORT     _var_8c34378c
-          .IMPORT     _var_8c343790
-          .IMPORT     _var_8c3437a8
-          .IMPORT     _var_8c3437bc
-          .IMPORT     _var_8c3437cc
-          .IMPORT     _var_8c3437d4
-          .IMPORT     _var_8c3437dc
-          .IMPORT     _var_8c3437e4
-          .IMPORT     _var_8c3437f8
-          .IMPORT     _var_8c343808
-          .IMPORT     _var_8c3438a8
-          .IMPORT     _var_8c3438b4
-          .IMPORT     _var_8c3438b8
-          .IMPORT     _var_8c3438bc
-          .IMPORT     _var_8c3438c8
-          .IMPORT     _var_8c3438cc
-          .IMPORT     _var_8c3438e0
-          .IMPORT     _var_8c3438e4
-          .IMPORT     _var_8c3438e8
-          .IMPORT     _var_8c3438ec
-          .IMPORT     _var_8c34390c
-          .IMPORT     _var_8c34394c
           .IMPORT     _kmiVersionInfo
-          .IMPORT     _var_8c37bdac
-          .EXPORT     _FUN_8c0b7238
+          .IMPORT     _kmiIntStatisticData
+          .EXPORT     _kmiInitTimer
           .EXPORT     _kmiInitializeDriver
           .EXPORT     _kmiReleaseHardware
           .EXPORT     _kmiInitializeHardware
@@ -189,12 +105,13 @@
           .EXPORT     _kmSetPixelClipping
           .EXPORT     _kmSetVSyncCallback
           .EXPORT     _kmfGetInternalSystemMetrics
+          .EXPORT     _kmfSetNoWaitVSyncAtDisplayModeChange
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c0b7238:
           .DATA.W     H'0000
           .DATA.W     H'0000
           .DATA.W     H'0000
           .DATA.W     H'0000
+_kmiInitTimer:
           RTS
           MOV         #0,R0
 _kmiInitializeDriver:
@@ -367,17 +284,17 @@ LP_8c0b7390:
 LP_8c0b7394:
           .DATA.L     _init_8c119058
 LP_8c0b7398:
-          .DATA.L     _var_8c3434b8
+          .DATA.L     _kmiDeviceExtension+H'38
 LP_8c0b739c:
-          .DATA.L     _var_8c3434bc
+          .DATA.L     _kmiDeviceExtension+H'3C
 LP_8c0b73a0:
-          .DATA.L     _var_8c3434c0
+          .DATA.L     _kmiDeviceExtension+H'40
 LP_8c0b73a4:
           .DATA.L     _kmiInitCallback
 LP_8c0b73a8:
-          .DATA.L     _var_8c34368c
+          .DATA.L     _kmiDeviceExtension+H'20C
 LP_8c0b73ac:
-          .DATA.L     _var_8c343690
+          .DATA.L     _kmiDeviceExtension+H'210
 LP_8c0b73b0:
           .DATA.L     _const_8c10d1d4
 LP_8c0b73b4:
@@ -385,29 +302,29 @@ LP_8c0b73b4:
 LP_8c0b73b8:
           .DATA.L     _const_8c10d1dc
 LP_8c0b73bc:
-          .DATA.L     _var_8c343668
+          .DATA.L     _kmiDeviceExtension+H'1E8
 LP_8c0b73c0:
-          .DATA.L     _var_8c343664
+          .DATA.L     _kmiDeviceExtension+H'1E4
 LP_8c0b73c4:
           .DATA.L     H'00010000
 LP_8c0b73c8:
-          .DATA.L     _var_8c343494
+          .DATA.L     _kmiDeviceExtension+H'14
 LP_8c0b73cc:
           .DATA.L     H'00800000
 LP_8c0b73d0:
-          .DATA.L     _var_8c343498
+          .DATA.L     _kmiDeviceExtension+H'18
 LP_8c0b73d4:
-          .DATA.L     _var_8c34349c
+          .DATA.L     _kmiDeviceExtension+H'1C
 LP_8c0b73d8:
-          .DATA.L     _var_8c34364c
+          .DATA.L     _kmiDeviceExtension+H'1CC
 LP_8c0b73dc:
-          .DATA.L     _var_8c343648
+          .DATA.L     _kmiDeviceExtension+H'1C8
 LP_8c0b73e0:
-          .DATA.L     _var_8c343644
+          .DATA.L     _kmiDeviceExtension+H'1C4
 LP_8c0b73e4:
-          .DATA.L     _var_8c343660
+          .DATA.L     _kmiDeviceExtension+H'1E0
 LP_8c0b73e8:
-          .DATA.L     _var_8c34372c
+          .DATA.L     _kmiDeviceExtension+H'2AC
 LP_8c0b73ec:
           .DATA.L     _kmiInitializeBackGroundPlane
 LP_8c0b73f0:
@@ -423,9 +340,9 @@ LP_8c0b7400:
 LP_8c0b7404:
           .DATA.L     _const_8c10d210
 LP_8c0b7408:
-          .DATA.L     _var_8c343518
+          .DATA.L     _kmiDeviceExtension+H'98
 LP_8c0b740c:
-          .DATA.L     _var_8c34351c
+          .DATA.L     _kmiDeviceExtension+H'9C
 LP_8c0b7410:
           .DATA.L     H'007D0000
 LP_8c0b7414:
@@ -649,23 +566,23 @@ LAB_8c0b75b8:
           ADD         #4,R15
           .DATA.L     H'00090009
 LP_8c0b75c0:
-          .DATA.L     _var_8c3434f0
+          .DATA.L     _kmiDeviceExtension+H'70
 LP_8c0b75c4:
-          .DATA.L     _var_8c343510
+          .DATA.L     _kmiDeviceExtension+H'90
 LP_8c0b75c8:
-          .DATA.L     _var_8c3437cc
+          .DATA.L     _kmiDeviceExtension+H'34C
 LP_8c0b75cc:
-          .DATA.L     _var_8c3438a8
+          .DATA.L     _kmiDeviceExtension+H'428
 LP_8c0b75d0:
-          .DATA.L     _var_8c3437d4
+          .DATA.L     _kmiDeviceExtension+H'354
 LP_8c0b75d4:
-          .DATA.L     _var_8c3437dc
+          .DATA.L     _kmiDeviceExtension+H'35C
 LP_8c0b75d8:
-          .DATA.L     _var_8c3438b4
+          .DATA.L     _kmiDeviceExtension+H'434
 LP_8c0b75dc:
-          .DATA.L     _var_8c3438bc
+          .DATA.L     _kmiDeviceExtension+H'43C
 LP_8c0b75e0:
-          .DATA.L     _var_8c3438b8
+          .DATA.L     _kmiDeviceExtension+H'438
 LP_8c0b75e4:
           .DATA.L     H'ACC00000
 LP_8c0b75e8:
@@ -673,37 +590,37 @@ LP_8c0b75e8:
 LP_8c0b75ec:
           .DATA.L     _const_8c10d220
 LP_8c0b75f0:
-          .DATA.L     _var_8c3438c8
+          .DATA.L     _kmiDeviceExtension+H'448
 LP_8c0b75f4:
           .DATA.L     _const_8c10d23c
 LP_8c0b75f8:
-          .DATA.L     _var_8c3438cc
+          .DATA.L     _kmiDeviceExtension+H'44C
 LP_8c0b75fc:
           .DATA.L     _const_8c10d248
 LP_8c0b7600:
-          .DATA.L     _var_8c3434e8
+          .DATA.L     _kmiDeviceExtension+H'68
 LP_8c0b7604:
           .DATA.L     _const_8c10d258
 LP_8c0b7608:
-          .DATA.L     _var_8c3436a8
+          .DATA.L     _kmiDeviceExtension+H'228
 LP_8c0b760c:
           .DATA.L     _const_8c10d268
 LP_8c0b7610:
-          .DATA.L     _var_8c3436ac
+          .DATA.L     _kmiDeviceExtension+H'22C
 LP_8c0b7614:
           .DATA.L     _const_8c10d278
 LP_8c0b7618:
-          .DATA.L     _var_8c3436b0
+          .DATA.L     _kmiDeviceExtension+H'230
 LP_8c0b761c:
-          .DATA.L     _var_8c343658
+          .DATA.L     _kmiDeviceExtension+H'1D8
 LP_8c0b7620:
-          .DATA.L     _var_8c34365c
+          .DATA.L     _kmiDeviceExtension+H'1DC
 LP_8c0b7624:
-          .DATA.L     _var_8c3434ec
+          .DATA.L     _kmiDeviceExtension+H'6C
 LP_8c0b7628:
-          .DATA.L     _var_8c34369c
+          .DATA.L     _kmiDeviceExtension+H'21C
 LP_8c0b762c:
-          .DATA.L     _var_8c3436a0
+          .DATA.L     _kmiDeviceExtension+H'220
 LP_8c0b7630:
           .DATA.L     _kmiInitRenderer
 LP_8c0b7634:
@@ -725,13 +642,13 @@ LP_8c0b7650:
 LP_8c0b7654:
           .DATA.L     H'00100000
 LP_8c0b7658:
-          .DATA.L     _var_8c3438e0
+          .DATA.L     _kmiDeviceExtension+H'460
 LP_8c0b765c:
-          .DATA.L     _var_8c3438e4
+          .DATA.L     _kmiDeviceExtension+H'464
 LP_8c0b7660:
-          .DATA.L     _var_8c3438e8
+          .DATA.L     _kmiDeviceExtension+H'468
 LP_8c0b7664:
-          .DATA.L     _var_8c3438ec
+          .DATA.L     _kmiDeviceExtension+H'46C
 LP_8c0b7668:
           .DATA.L     _kmiSetTAEnvironment
 LP_8c0b766c:
@@ -756,7 +673,7 @@ _kmSetPALEXTCallback:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0b76a0:
-          .DATA.L     _var_8c3436f4
+          .DATA.L     _kmiDeviceExtension+H'274
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -846,9 +763,9 @@ LAB_8c0b7746:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0b7760:
-          .DATA.L     _var_8c343730
+          .DATA.L     _kmiDeviceExtension+H'2B0
 LP_8c0b7764:
-          .DATA.L     _var_8c3436b4
+          .DATA.L     _kmiDeviceExtension+H'234
 LP_8c0b7768:
           .DATA.L     _FUN_8c0b7bf8
 LP_8c0b776c:
@@ -1153,13 +1070,13 @@ LAB_8c0b798c:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0b79c0:
-          .DATA.L     _var_8c3434d8
+          .DATA.L     _kmiDeviceExtension+H'58
 LP_8c0b79c4:
-          .DATA.L     _var_8c3434e0
+          .DATA.L     _kmiDeviceExtension+H'60
 LP_8c0b79c8:
-          .DATA.L     _var_8c3434a4
+          .DATA.L     _kmiDeviceExtension+H'24
 LP_8c0b79cc:
-          .DATA.L     _var_8c343774
+          .DATA.L     _kmiDeviceExtension+H'2F4
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -1246,19 +1163,19 @@ LP_8c0b7a66:
 LP_8c0b7a68:
           .DATA.L     H'03FF0000
 LP_8c0b7a6c:
-          .DATA.L     _var_8c343768
+          .DATA.L     _kmiDeviceExtension+H'2E8
 LP_8c0b7a70:
           .DATA.L     _kmiWriteRegister
 LP_8c0b7a74:
-          .DATA.L     _var_8c343488
+          .DATA.L     _kmiDeviceExtension+H'8
 LP_8c0b7a78:
           .DATA.L     _kmiReadRegister
 LP_8c0b7a7c:
-          .DATA.L     _var_8c3434d8
+          .DATA.L     _kmiDeviceExtension+H'58
 LP_8c0b7a80:
-          .DATA.L     _var_8c3434e0
+          .DATA.L     _kmiDeviceExtension+H'60
 LP_8c0b7a84:
-          .DATA.L     _var_8c3434a4
+          .DATA.L     _kmiDeviceExtension+H'24
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -1334,11 +1251,11 @@ LP_8c0b7b20:
 LP_8c0b7b22:
           .DATA.W     H'00F0
 LP_8c0b7b24:
-          .DATA.L     _var_8c3434a4
+          .DATA.L     _kmiDeviceExtension+H'24
 LP_8c0b7b28:
           .DATA.L     H'3F000000
 LP_8c0b7b2c:
-          .DATA.L     _var_8c343774
+          .DATA.L     _kmiDeviceExtension+H'2F4
 LP_8c0b7b30:
           .DATA.L     H'00040000
           .DATA.L     H'00090009
@@ -1623,23 +1540,23 @@ LP_8c0b7d64:
 LP_8c0b7d68:
           .DATA.L     _kmiWriteRegister
 LP_8c0b7d6c:
-          .DATA.L     _var_8c343738
+          .DATA.L     _kmiDeviceExtension+H'2B8
 LP_8c0b7d70:
-          .DATA.L     _var_8c34373c
+          .DATA.L     _kmiDeviceExtension+H'2BC
 LP_8c0b7d74:
-          .DATA.L     _var_8c343744
+          .DATA.L     _kmiDeviceExtension+H'2C4
 LP_8c0b7d78:
-          .DATA.L     _var_8c343748
+          .DATA.L     _kmiDeviceExtension+H'2C8
 LP_8c0b7d7c:
-          .DATA.L     _var_8c343780
+          .DATA.L     _kmiDeviceExtension+H'300
 LP_8c0b7d80:
-          .DATA.L     _var_8c343784
+          .DATA.L     _kmiDeviceExtension+H'304
 LP_8c0b7d84:
-          .DATA.L     _var_8c343750
+          .DATA.L     _kmiDeviceExtension+H'2D0
 LP_8c0b7d88:
-          .DATA.L     _var_8c34374c
+          .DATA.L     _kmiDeviceExtension+H'2CC
 LP_8c0b7d8c:
-          .DATA.L     _var_8c343788
+          .DATA.L     _kmiDeviceExtension+H'308
           .DATA.L     H'8C3437F8
 LP_8c0b7d94:
           .DATA.L     _kmiInitializeDriver
@@ -1735,7 +1652,7 @@ LP_8c0b7e44:
 LP_8c0b7e48:
           .DATA.L     _kmiGetProfileInt
 LP_8c0b7e4c:
-          .DATA.L     _var_8c3434a0
+          .DATA.L     _kmiDeviceExtension+H'20
 LP_8c0b7e50:
           .DATA.L     _kmiInitializeHardware
 LP_8c0b7e54:
@@ -1811,13 +1728,13 @@ LP_8c0b7ee0:
 LP_8c0b7ee2:
           .DATA.W     H'0280
 LP_8c0b7ee4:
-          .DATA.L     _var_8c3434a4
+          .DATA.L     _kmiDeviceExtension+H'24
 LP_8c0b7ee8:
-          .DATA.L     _var_8c3434a8
+          .DATA.L     _kmiDeviceExtension+H'28
 LP_8c0b7eec:
-          .DATA.L     _var_8c3434ac
+          .DATA.L     _kmiDeviceExtension+H'2C
 LP_8c0b7ef0:
-          .DATA.L     _var_8c3437a8
+          .DATA.L     _kmiDeviceExtension+H'328
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -1865,11 +1782,11 @@ LP_8c0b7f40:
 LP_8c0b7f42:
           .DATA.W     H'00F0
 LP_8c0b7f44:
-          .DATA.L     _var_8c3434a4
+          .DATA.L     _kmiDeviceExtension+H'24
 LP_8c0b7f48:
-          .DATA.L     _var_8c3437a8
+          .DATA.L     _kmiDeviceExtension+H'328
 LP_8c0b7f4c:
-          .DATA.L     _var_8c3434a0
+          .DATA.L     _kmiDeviceExtension+H'20
 LP_8c0b7f50:
           .DATA.L     _kmiInitVGA
 LP_8c0b7f54:
@@ -1957,9 +1874,9 @@ LP_8c0b7fe8:
 LP_8c0b7fec:
           .DATA.L     _kmiWriteRegister
 LP_8c0b7ff0:
-          .DATA.L     _var_8c34374c
+          .DATA.L     _kmiDeviceExtension+H'2CC
 LP_8c0b7ff4:
-          .DATA.L     _var_8c343788
+          .DATA.L     _kmiDeviceExtension+H'308
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 _kmChangeDisplayFilterMode:
@@ -2034,11 +1951,11 @@ LP_8c0b8084:
 LP_8c0b8088:
           .DATA.L     _kmiDiscardRenderPipeline
 LP_8c0b808c:
-          .DATA.L     _var_8c3434ac
+          .DATA.L     _kmiDeviceExtension+H'2C
 LP_8c0b8090:
-          .DATA.L     _var_8c3434b0
+          .DATA.L     _kmiDeviceExtension+H'30
 LP_8c0b8094:
-          .DATA.L     _var_8c3434a4
+          .DATA.L     _kmiDeviceExtension+H'24
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LAB_8c0b80a0:
@@ -2081,7 +1998,7 @@ LP_8c0b80e0:
 LP_8c0b80e2:
           .DATA.W     H'01E0
 LP_8c0b80e4:
-          .DATA.L     _var_8c3434a4
+          .DATA.L     _kmiDeviceExtension+H'24
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -2171,27 +2088,27 @@ LP_8c0b81a0:
 LP_8c0b81a2:
           .DATA.W     H'00E8
 LP_8c0b81a4:
-          .DATA.L     _var_8c3437f8
+          .DATA.L     _kmiDeviceExtension+H'378
 LP_8c0b81a8:
-          .DATA.L     _var_8c3434a8
+          .DATA.L     _kmiDeviceExtension+H'28
 LP_8c0b81ac:
           .DATA.L     _kmiFBControl
 LP_8c0b81b0:
           .DATA.L     _kmiWriteRegister
 LP_8c0b81b4:
-          .DATA.L     _var_8c34374c
+          .DATA.L     _kmiDeviceExtension+H'2CC
 LP_8c0b81b8:
-          .DATA.L     _var_8c343788
+          .DATA.L     _kmiDeviceExtension+H'308
 LP_8c0b81bc:
           .DATA.L     _kmiResetBoard
 LP_8c0b81c0:
-          .DATA.L     _var_8c3434ec
+          .DATA.L     _kmiDeviceExtension+H'6C
 LP_8c0b81c4:
-          .DATA.L     _var_8c3434f0
+          .DATA.L     _kmiDeviceExtension+H'70
 LP_8c0b81c8:
           .DATA.L     _kmiSetTAEnvironment
 LP_8c0b81cc:
-          .DATA.L     _var_8c34372c
+          .DATA.L     _kmiDeviceExtension+H'2AC
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -2251,17 +2168,17 @@ LP_8c0b8240:
 LP_8c0b8244:
           .DATA.L     _kmiWriteRegister
 LP_8c0b8248:
-          .DATA.L     _var_8c34374c
+          .DATA.L     _kmiDeviceExtension+H'2CC
 LP_8c0b824c:
-          .DATA.L     _var_8c343788
+          .DATA.L     _kmiDeviceExtension+H'308
 LP_8c0b8250:
           .DATA.L     _kmiDiscardRenderPipeline
 LP_8c0b8254:
           .DATA.L     _kmiResetBoard
 LP_8c0b8258:
-          .DATA.L     _var_8c3437f8
+          .DATA.L     _kmiDeviceExtension+H'378
 LP_8c0b825c:
-          .DATA.L     _var_8c34372c
+          .DATA.L     _kmiDeviceExtension+H'2AC
 _kmAdjustDisplayCenter:
           MOV.L       R14,@-R15
           MOV         #10,R1
@@ -2364,27 +2281,27 @@ LP_8c0b8322:
 LP_8c0b8324:
           .DATA.L     _kmiWriteRegister
 LP_8c0b8328:
-          .DATA.L     _var_8c3434dc
+          .DATA.L     _kmiDeviceExtension+H'5C
 LP_8c0b832c:
-          .DATA.L     _var_8c3434d4
+          .DATA.L     _kmiDeviceExtension+H'54
 LP_8c0b8330:
-          .DATA.L     _var_8c34378c
+          .DATA.L     _kmiDeviceExtension+H'30C
 LP_8c0b8334:
-          .DATA.L     _var_8c3434e0
+          .DATA.L     _kmiDeviceExtension+H'60
 LP_8c0b8338:
-          .DATA.L     _var_8c3434e4
+          .DATA.L     _kmiDeviceExtension+H'64
 LP_8c0b833c:
-          .DATA.L     _var_8c3434d8
+          .DATA.L     _kmiDeviceExtension+H'58
 LP_8c0b8340:
-          .DATA.L     _var_8c343790
+          .DATA.L     _kmiDeviceExtension+H'310
 LP_8c0b8344:
           .DATA.L     H'FFF003FF
 LP_8c0b8348:
-          .DATA.L     _var_8c343744
+          .DATA.L     _kmiDeviceExtension+H'2C4
 LP_8c0b834c:
-          .DATA.L     _var_8c3434c8
+          .DATA.L     _kmiDeviceExtension+H'48
 LP_8c0b8350:
-          .DATA.L     _var_8c3434c0
+          .DATA.L     _kmiDeviceExtension+H'40
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -2456,15 +2373,15 @@ LP_8c0b83e0:
           .DATA.W     H'03FF
           .DATA.W     H'0000
 LP_8c0b83e4:
-          .DATA.L     _var_8c3434c0
+          .DATA.L     _kmiDeviceExtension+H'40
 LP_8c0b83e8:
-          .DATA.L     _var_8c3434d8
+          .DATA.L     _kmiDeviceExtension+H'58
 LP_8c0b83ec:
-          .DATA.L     _var_8c3434c8
+          .DATA.L     _kmiDeviceExtension+H'48
 LP_8c0b83f0:
-          .DATA.L     _var_8c343744
+          .DATA.L     _kmiDeviceExtension+H'2C4
 LP_8c0b83f4:
-          .DATA.L     _var_8c34374c
+          .DATA.L     _kmiDeviceExtension+H'2CC
           .DATA.L     H'00000000
           .DATA.L     H'00000000
 _kmSetAlphaThreshold:
@@ -2550,11 +2467,11 @@ LP_8c0b8488:
 LP_8c0b848c:
           .DATA.L     H'7FFFFF00
 LP_8c0b8490:
-          .DATA.L     _var_8c343524
+          .DATA.L     _kmiDeviceExtension+H'A4
 LP_8c0b8494:
           .DATA.L     H'FF00FFFF
 LP_8c0b8498:
-          .DATA.L     _var_8c343750
+          .DATA.L     _kmiDeviceExtension+H'2D0
 LP_8c0b849c:
           .DATA.L     _kmiWriteRegister
 LP_8c0b84a0:
@@ -2738,7 +2655,7 @@ LP_8c0b8604:
 LP_8c0b8606:
           .DATA.W     H'03FF
 LP_8c0b8608:
-          .DATA.L     _var_8c343520
+          .DATA.L     _kmiDeviceExtension+H'A0
 LP_8c0b860c:
           .DATA.L     _kmiWriteRegister
           .DATA.L     H'00090009
@@ -2871,15 +2788,15 @@ LP_8c0b8704:
 LP_8c0b8708:
           .DATA.L     H'437F0000
 LP_8c0b870c:
-          .DATA.L     _var_8c34363c
+          .DATA.L     _kmiDeviceExtension+H'1BC
 LP_8c0b8710:
-          .DATA.L     _var_8c343640
+          .DATA.L     _kmiDeviceExtension+H'1C0
 LP_8c0b8714:
-          .DATA.L     _var_8c343624
+          .DATA.L     _kmiDeviceExtension+H'1A4
 LP_8c0b8718:
-          .DATA.L     _var_8c343628
+          .DATA.L     _kmiDeviceExtension+H'1A8
 LP_8c0b871c:
-          .DATA.L     _var_8c34362c
+          .DATA.L     _kmiDeviceExtension+H'1AC
 _kmSetBackGroundPlane:
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -2932,7 +2849,7 @@ LAB_8c0b878c:
 LP_8c0b87a0:
           .DATA.L     _kmiBackGroundPlaneFuncs
 LP_8c0b87a4:
-          .DATA.L     _var_8c343528
+          .DATA.L     _kmiDeviceExtension+H'A8
 LP_8c0b87a8:
           .DATA.L     H'FFF00000
           .DATA.L     H'8C343648
@@ -3038,21 +2955,21 @@ LP_8c0b8880:
           .DATA.W     H'07FF
           .DATA.W     H'0000
 LP_8c0b8884:
-          .DATA.L     _var_8c3434a8
+          .DATA.L     _kmiDeviceExtension+H'28
 LP_8c0b8888:
-          .DATA.L     _var_8c343738
+          .DATA.L     _kmiDeviceExtension+H'2B8
 LP_8c0b888c:
-          .DATA.L     _var_8c34373c
+          .DATA.L     _kmiDeviceExtension+H'2BC
 LP_8c0b8890:
-          .DATA.L     _var_8c3434bc
+          .DATA.L     _kmiDeviceExtension+H'3C
 LP_8c0b8894:
-          .DATA.L     _var_8c343748
+          .DATA.L     _kmiDeviceExtension+H'2C8
 LP_8c0b8898:
-          .DATA.L     _var_8c3434c0
+          .DATA.L     _kmiDeviceExtension+H'40
 LP_8c0b889c:
-          .DATA.L     _var_8c34369c
+          .DATA.L     _kmiDeviceExtension+H'21C
 LP_8c0b88a0:
-          .DATA.L     _var_8c3436a0
+          .DATA.L     _kmiDeviceExtension+H'220
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -3128,23 +3045,23 @@ LAB_8c0b8910:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0b8940:
-          .DATA.L     _var_8c3434a4
+          .DATA.L     _kmiDeviceExtension+H'24
 LP_8c0b8944:
-          .DATA.L     _var_8c3434c0
+          .DATA.L     _kmiDeviceExtension+H'40
 LP_8c0b8948:
-          .DATA.L     _var_8c343748
+          .DATA.L     _kmiDeviceExtension+H'2C8
 LP_8c0b894c:
-          .DATA.L     _var_8c34369c
+          .DATA.L     _kmiDeviceExtension+H'21C
 LP_8c0b8950:
-          .DATA.L     _var_8c3436a0
+          .DATA.L     _kmiDeviceExtension+H'220
 LP_8c0b8954:
           .DATA.L     H'FFF003FF
 LP_8c0b8958:
-          .DATA.L     _var_8c343744
+          .DATA.L     _kmiDeviceExtension+H'2C4
 LP_8c0b895c:
-          .DATA.L     _var_8c3434c8
+          .DATA.L     _kmiDeviceExtension+H'48
 LP_8c0b8960:
-          .DATA.L     _var_8c3434d8
+          .DATA.L     _kmiDeviceExtension+H'58
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
@@ -3229,19 +3146,19 @@ LP_8c0b8a20:
           .DATA.W     H'03FF
           .DATA.W     H'0000
 LP_8c0b8a24:
-          .DATA.L     _var_8c3434c0
+          .DATA.L     _kmiDeviceExtension+H'40
 LP_8c0b8a28:
-          .DATA.L     _var_8c3434d8
+          .DATA.L     _kmiDeviceExtension+H'58
 LP_8c0b8a2c:
-          .DATA.L     _var_8c3434c8
+          .DATA.L     _kmiDeviceExtension+H'48
 LP_8c0b8a30:
-          .DATA.L     _var_8c343744
+          .DATA.L     _kmiDeviceExtension+H'2C4
 LP_8c0b8a34:
           .DATA.L     _kmiWriteRegister
 LP_8c0b8a38:
-          .DATA.L     _var_8c34374c
+          .DATA.L     _kmiDeviceExtension+H'2CC
 LP_8c0b8a3c:
-          .DATA.L     _var_8c3434bc
+          .DATA.L     _kmiDeviceExtension+H'3C
           .DATA.L     H'8C0BEB0E
           .DATA.L     H'8C0F2AA0
           .DATA.L     H'00090009
@@ -3298,7 +3215,7 @@ LP_8c0b8ac2:
           .DATA.L     H'8C34365C
           .DATA.L     H'8C343644
 LP_8c0b8ad0:
-          .DATA.L     _var_8c343668
+          .DATA.L     _kmiDeviceExtension+H'1E8
 LP_8c0b8ad4:
           .DATA.L     _kmiReadRegister
           .DATA.L     H'00090009
@@ -3332,9 +3249,9 @@ LAB_8c0b8afc:
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LP_8c0b8b20:
-          .DATA.L     _var_8c3438b8
+          .DATA.L     _kmiDeviceExtension+H'438
 LP_8c0b8b24:
-          .DATA.L     _var_8c3438b4
+          .DATA.L     _kmiDeviceExtension+H'434
 LP_8c0b8b28:
           .DATA.L     _kmiQueryFinishDMA
           .DATA.L     H'00000000
@@ -3438,15 +3355,15 @@ LAB_8c0b8b66:
           .DATA.L     H'8C3438C8
           .DATA.L     H'8C3438CC
 LP_8c0b8c08:
-          .DATA.L     _var_8c37bdac
+          .DATA.L     _kmiIntStatisticData
 LP_8c0b8c0c:
-          .DATA.L     _var_8c34390c
+          .DATA.L     _kmiDeviceExtension+H'48C
 LP_8c0b8c10:
-          .DATA.L     _var_8c34369c
+          .DATA.L     _kmiDeviceExtension+H'21C
 LP_8c0b8c14:
-          .DATA.L     _var_8c3437cc
+          .DATA.L     _kmiDeviceExtension+H'34C
 LP_8c0b8c18:
-          .DATA.L     _var_8c3437bc
+          .DATA.L     _kmiDeviceExtension+H'33C
           .DATA.L     H'00090009
 LAB_8c0b8c20:
           MOV.L       LP_8c0b8d04,R2
@@ -3554,17 +3471,17 @@ LP_8c0b8d00:
 LP_8c0b8d02:
           .DATA.W     H'0094
 LP_8c0b8d04:
-          .DATA.L     _var_8c3437e4
+          .DATA.L     _kmiDeviceExtension+H'364
 LP_8c0b8d08:
-          .DATA.L     _var_8c3437bc
+          .DATA.L     _kmiDeviceExtension+H'33C
 LP_8c0b8d0c:
-          .DATA.L     _var_8c343738
+          .DATA.L     _kmiDeviceExtension+H'2B8
 LP_8c0b8d10:
-          .DATA.L     _var_8c34373c
+          .DATA.L     _kmiDeviceExtension+H'2BC
 LP_8c0b8d14:
-          .DATA.L     _var_8c343808
+          .DATA.L     _kmiDeviceExtension+H'388
 LP_8c0b8d18:
-          .DATA.L     _var_8c34394c
+          .DATA.L     _kmiDeviceExtension+H'4CC
           .DATA.L     H'8C3436AC
           .DATA.L     H'8C3436A8
           .DATA.L     H'8C343488
@@ -3646,4 +3563,30 @@ LP_8c0b8d18:
           .DATA.L     H'8C3438C4
           .DATA.L     H'00090009
           .DATA.L     H'00090009
+_kmfSetNoWaitVSyncAtDisplayModeChange:
+          MOV.L       LP_8c0b8e80,R3
+          MOV.L       R4,@R3
+          RTS
+          MOV         #0,R0
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+LP_8c0b8e80:
+          .DATA.L     _kmiDeviceExtension+H'4F4
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
           .END

@@ -28,8 +28,6 @@
           .IMPORT     _strlen
           .IMPORT     _var_8c332310
           .IMPORT     _var_8c332314
-          .IMPORT     _var_8c342704
-          .IMPORT     _var_8c342708
           .EXPORT     _njMemOpen
           .EXPORT     _njMemRead
           .EXPORT     _njMemFseek
@@ -770,7 +768,7 @@ LP_8c0791c4:
 LP_8c0791c8:
           .DATA.L     _njTexFseek
 LP_8c0791cc:
-          .DATA.L     _var_8c342708
+          .DATA.L     __nj_texerr_+H'8
 LP_8c0791d0:
           .DATA.L     _njTexFclose
 LP_8c0791d4:
@@ -1071,7 +1069,7 @@ LP_8c0793f8:
 LP_8c0793fc:
           .DATA.L     __nj_texerr_
 LP_8c079400:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c079404:
           .DATA.L     _njTexFclose
 LP_8c079408:
@@ -1446,7 +1444,7 @@ LP_8c0796d4:
 LP_8c0796d8:
           .DATA.L     __nj_texerr_
 LP_8c0796dc:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c0796e0:
           .DATA.L     _njTexFclose
 LP_8c0796e4:
@@ -1764,7 +1762,7 @@ LP_8c079930:
 LP_8c079934:
           .DATA.L     __nj_texerr_
 LP_8c079938:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c07993c:
           .DATA.L     _njTexFclose
 LP_8c079940:
@@ -2078,7 +2076,7 @@ LP_8c079b88:
 LP_8c079b8c:
           .DATA.L     __nj_texerr_
 LP_8c079b90:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c079b94:
           .DATA.L     _njTexFclose
 LP_8c079b98:
@@ -2249,7 +2247,7 @@ LP_8c079cd4:
 LP_8c079cd8:
           .DATA.L     __nj_texerr_
 LP_8c079cdc:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c079ce0:
           .DATA.L     _njTexFclose
 LAB_8c079ce4:
@@ -2358,7 +2356,7 @@ LP_8c079da0:
 LP_8c079da4:
           .DATA.L     __nj_texerr_
 LP_8c079da8:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c079dac:
           .DATA.L     _njTexFclose
 _FUN_8c079db0:
@@ -3104,7 +3102,7 @@ LP_8c07a300:
 LP_8c07a304:
           .DATA.L     _njMemFseek
 LP_8c07a308:
-          .DATA.L     _var_8c342708
+          .DATA.L     __nj_texerr_+H'8
 LP_8c07a30c:
           .DATA.L     _njSearchEntryCount
 LP_8c07a310:
@@ -3630,5 +3628,5 @@ LP_8c07a6c4:
 LP_8c07a6c8:
           .DATA.L     __nj_texerr_
 LP_8c07a6cc:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
           .END

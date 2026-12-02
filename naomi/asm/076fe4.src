@@ -61,7 +61,7 @@
           .IMPORT     __nj_vertex_buffer_size_
           .IMPORT     __nj_usr_vertex_buffer_ptr_
           .IMPORT     __nj_usr_vertex_buffer_size_
-          .IMPORT     _kmChangeDisplayDitherMode
+          .IMPORT     _kmfSetNoWaitVSyncAtDisplayModeChange
           .IMPORT     _kmProcessVertexRenderState
           .IMPORT     _kmSetCheapShadowMode
           .IMPORT     _kmSetCullingRegister
@@ -89,8 +89,6 @@
           .IMPORT     _syTmrMicroToCount
           .IMPORT     _var_8c32a2e0
           .IMPORT     _var_8c32a2e4
-          .IMPORT     _var_8c342500
-          .IMPORT     _var_8c342504
           .IMPORT     __nj_display_mode_
           .IMPORT     __nj_waitvsync_count
           .IMPORT     __nj_start_vertex_op
@@ -108,9 +106,6 @@
           .IMPORT     __nj_frame_addr_1_
           .IMPORT     __nj_ctx_color_mode_
           .IMPORT     __nj_background_ctx_
-          .IMPORT     _var_8c342d10
-          .IMPORT     _var_8c342d2c
-          .IMPORT     _var_8c342d34
           .IMPORT     __nj_ppSurfaceArray
           .IMPORT     __nj_wait_vsync_in_
           .IMPORT     _var_8c342d7c
@@ -118,6 +113,7 @@
           .IMPORT     __nj_current_texture_bank_back_
           .IMPORT     _var_8c37e120
           .IMPORT     _var_8c37e240
+          .IMPORT     __nj_SystemConfigStruct_
           .EXPORT     _njSetTextureMemorySize
           .EXPORT     _njSetEORflag
           .EXPORT     _njSetEOVflag
@@ -895,7 +891,7 @@ LP_8c077524:
 LP_8c077528:
           .DATA.L     _kmSetDisplayMode
 LP_8c07752c:
-          .DATA.L     _var_8c342d10
+          .DATA.L     __nj_SystemConfigStruct_
 LP_8c077530:
           .DATA.L     __nj_ppSurfaceArray
 LP_8c077534:
@@ -1091,7 +1087,7 @@ LP_8c077684:
 LP_8c077688:
           .DATA.L     _njStopDisplay
 LP_8c07768c:
-          .DATA.L     _kmChangeDisplayDitherMode
+          .DATA.L     _kmfSetNoWaitVSyncAtDisplayModeChange
 LP_8c077690:
           .DATA.L     __nj_frame_mode_
 LP_8c077694:
@@ -1221,7 +1217,7 @@ LP_8c077762:
 LP_8c077764:
           .DATA.L     __nj_texture_memory_size
 LP_8c077768:
-          .DATA.L     _var_8c342d2c
+          .DATA.L     __nj_SystemConfigStruct_+H'1C
 LP_8c07776c:
           .DATA.L     H'000E0000
 LP_8c077770:
@@ -1372,7 +1368,7 @@ LP_8c077870:
 LP_8c077874:
           .DATA.L     _kmfSetFatalErrorCallback
 LP_8c077878:
-          .DATA.L     _kmChangeDisplayDitherMode
+          .DATA.L     _kmfSetNoWaitVSyncAtDisplayModeChange
 _njInitGlobal:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -1729,7 +1725,7 @@ LP_8c077b1c:
 LP_8c077b20:
           .DATA.L     __nj_2d_clip_
 LP_8c077b24:
-          .DATA.L     _var_8c342d10
+          .DATA.L     __nj_SystemConfigStruct_
 LP_8c077b28:
           .DATA.L     __nj_vertex_2v_type_
 LP_8c077b2c:
@@ -2062,7 +2058,7 @@ LP_8c077d9a:
 LP_8c077d9c:
           .DATA.L     H'42C80000
 LP_8c077da0:
-          .DATA.L     _var_8c342d10
+          .DATA.L     __nj_SystemConfigStruct_
 LP_8c077da4:
           .DATA.L     _kmSetSystemConfiguration
 LP_8c077da8:
@@ -2431,11 +2427,11 @@ LP_8c078080:
 LP_8c078084:
           .DATA.L     H'3727C5AC
 LP_8c078088:
-          .DATA.L     _var_8c342500
+          .DATA.L     __nj_screen_+H'4
 LP_8c07808c:
           .DATA.L     H'F0000000
 LP_8c078090:
-          .DATA.L     _var_8c342504
+          .DATA.L     __nj_screen_+H'8
 LP_8c078094:
           .DATA.L     _kmSetBackGroundPlane
           .DATA.L     H'8C1131E4
@@ -2448,7 +2444,7 @@ LP_8c0780a4:
 LP_8c0780a8:
           .DATA.L     H'8FFFFFFF
 LP_8c0780ac:
-          .DATA.L     _var_8c342d34
+          .DATA.L     __nj_SystemConfigStruct_+H'24
 LP_8c0780b0:
           .DATA.L     _syFree
           .DATA.L     H'2FE6D247

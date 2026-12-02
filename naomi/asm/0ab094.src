@@ -24,8 +24,6 @@
           .IMPORT     _njTexFclose
           .IMPORT     _njTexFopen
           .IMPORT     _njTexMemList
-          .IMPORT     _var_8c342704
-          .IMPORT     _var_8c342708
           .EXPORT     _FUN_8c0ab0bc
           .EXPORT     _FUN_8c0abef8
           .EXPORT     _njLoadTextureLN
@@ -579,7 +577,7 @@ LP_8c0ab490:
 LP_8c0ab494:
           .DATA.L     _njCheckFileInfo
 LP_8c0ab498:
-          .DATA.L     _var_8c342708
+          .DATA.L     __nj_texerr_+H'8
 LP_8c0ab49c:
           .DATA.L     _njTexFclose
 LAB_8c0ab4a0:
@@ -907,7 +905,7 @@ LP_8c0ab6f4:
 LP_8c0ab6f8:
           .DATA.L     __nj_texerr_
 LP_8c0ab6fc:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c0ab700:
           .DATA.L     _njTexFclose
 LP_8c0ab704:
@@ -1078,7 +1076,7 @@ LP_8c0ab838:
 LP_8c0ab83c:
           .DATA.L     __nj_texerr_
 LP_8c0ab840:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c0ab844:
           .DATA.L     _njTexFclose
 LP_8c0ab848:
@@ -1251,7 +1249,7 @@ LP_8c0ab97c:
 LP_8c0ab980:
           .DATA.L     __nj_texerr_
 LP_8c0ab984:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c0ab988:
           .DATA.L     _njTexFclose
 LP_8c0ab98c:
@@ -1429,7 +1427,7 @@ LP_8c0abac8:
 LP_8c0abacc:
           .DATA.L     __nj_texerr_
 LP_8c0abad0:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c0abad4:
           .DATA.L     _njTexFclose
 LP_8c0abad8:
@@ -1590,7 +1588,7 @@ LP_8c0abbf0:
 LP_8c0abbf4:
           .DATA.L     __nj_texerr_
 LP_8c0abbf8:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c0abbfc:
           .DATA.L     _njTexFclose
 LP_8c0abc00:
@@ -1774,7 +1772,7 @@ LP_8c0abd48:
 LP_8c0abd4c:
           .DATA.L     __nj_texerr_
 LP_8c0abd50:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c0abd54:
           .DATA.L     _njTexFclose
 LAB_8c0abd58:
@@ -1954,7 +1952,7 @@ LP_8c0abe9c:
 LP_8c0abea0:
           .DATA.L     __nj_texerr_
 LP_8c0abea4:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
 LP_8c0abea8:
           .DATA.L     _njTexFclose
 LP_8c0abeac:
@@ -2402,7 +2400,7 @@ LP_8c0ac1e0:
 LP_8c0ac1e4:
           .DATA.L     _njCheckPaletteType
 LP_8c0ac1e8:
-          .DATA.L     _var_8c342708
+          .DATA.L     __nj_texerr_+H'8
 LAB_8c0ac1ec:
           MOV         R5,R14
           MOV.L       @(16,R14),R0
@@ -2959,5 +2957,5 @@ LP_8c0ac5d8:
 LP_8c0ac5dc:
           .DATA.L     __nj_texerr_
 LP_8c0ac5e0:
-          .DATA.L     _var_8c342704
+          .DATA.L     __nj_texerr_+H'4
           .END
