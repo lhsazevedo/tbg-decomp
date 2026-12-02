@@ -551,13 +551,13 @@ STATIC void rankingTask_8c0293dc(Task *task, void *state) {
     RankingScreen *screen = state;
     int credited = 0;
 
-    if (var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04 > screen->remain_0x7c || var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 > screen->credit_0x80) {
+    if ((int) var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04 > screen->remain_0x7c || (int) var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 > screen->credit_0x80) {
         credited = 1;
     }
     if (init_rankingModes_8c062044[screen->mode_0x00](screen) || credited) {
         RouteFreeQuadSheet_8c026a3c(&var_rankingSheet_8c1d912c);
         ReplayMenuFreeSessionAssets_8c016182();
-        if ((Uint32) var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 > 0 || (Uint32) var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04 > 0) {
+        if (var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 > 0 || var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04 > 0) {
             TitleStart_8c015fd6(1);
         } else {
             TitleStart_8c015fd6(0);
@@ -1817,7 +1817,7 @@ void TitleDrawCredits_8c02baec(int layout) {
     if (var_creditInfo_8c1d8d20.coinFlag_0x40 != 1) {
         SpriteDraw_8c014f54(positions[layout].x, positions[layout].y, -1.1f, &var_menuState_8c1bc7a8.resourceGroupA_0x00,
                             4);
-        if ((Uint32) credits->credit_0x00 <= 9 && (Uint32) credits->credit_0x00 >= 1) {
+        if (credits->credit_0x00 <= 9 && credits->credit_0x00 >= 1) {
             SpriteDraw_8c014f54(positions[layout].x + 64.0f, positions[layout].y, -1.1f,
                                 &var_menuState_8c1bc7a8.resourceGroupA_0x00, init_digitSprites_8c0620f8[credits->credit_0x00]);
         }
@@ -1875,7 +1875,7 @@ void TitleDrawCoinStatus_8c02bcdc(int layout) {
 /* With a credit or a coin in, the state moves to next; without, to noCredit
  * unless it is -1. */
 STATIC void setStateByCredit_8c02bcf4(int next, int noCredit) {
-    if (var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 || (Uint32) var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04 >= 1) {
+    if (var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 || var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04 >= 1) {
         var_menuState_8c1bc7a8.state_0x18 = next;
     } else if (noCredit != -1) {
         var_menuState_8c1bc7a8.state_0x18 = noCredit;

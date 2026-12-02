@@ -24,13 +24,12 @@ typedef struct {
     Uint8 gameId_0x10[4];
 } SystemSettings;
 
-/* NLA_CREDIT_INFO (nlam.h), the coin library's credit state. The SDK types
-   the counts unsigned; the game compares them signed. */
+/* NLA_CREDIT_INFO (nlam.h), the coin library's credit state. */
 typedef struct {
-    int credit_0x00;
+    Uint32 credit_0x00;
     /* coins toward the next credit, of baseRate_0x08 */
-    int remain_0x04;
-    int baseRate_0x08;
+    Uint32 remain_0x04;
+    Uint32 baseRate_0x08;
     /* 0 none, 1 some, 2 enough to start */
     int status_0x0c;
 } CreditData;
@@ -39,8 +38,8 @@ typedef struct {
     CreditData player_0x00[4];
     int coinFlag_0x40; /* 1: free play */
     int chuteType_0x44;
-    int chute_0x48;
-    int sequence_0x4c[8];
+    Uint32 chute_0x48;
+    Uint32 sequence_0x4c[8];
 } CreditInfo;
 
 /* the boot ROM's services, through the table nlaLoadBootService sets */

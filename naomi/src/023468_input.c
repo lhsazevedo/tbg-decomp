@@ -1094,7 +1094,7 @@ void CabinetUpdateCredits_8c024ba0(void) {
         sdMidiSetVol(var_midiHandles_8c0fcd28[0], 0, 0);
         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 24, 0);
     }
-    if ((var_systemSwitches_8c173d5e[0] & 0x40) && (Uint32)var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 <= 9) {
+    if ((var_systemSwitches_8c173d5e[0] & 0x40) && var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 <= 9) {
         sdMidiSetVol(var_midiHandles_8c0fcd28[0], 0, 0);
         sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 24, 0);
     }

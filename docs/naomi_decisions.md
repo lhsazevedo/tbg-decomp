@@ -678,6 +678,7 @@ Each one says what was done and how to undo it.
     keeps a local `CreditData *` (direct access is 12 bytes shorter). The
     `.src` archives read free play as `_var_creditInfo_8c1d8d20+H'40`. Undo:
     split the struct back into the two globals.
+    Superseded: the counts are the SDK's `Uint32` (Taken 101).
 81. **`04b1ac` split along its source files** (Decided 2026-11-30):
     `04b1ac` keeps `FUN_8c04b1ac` alone (not libjamma); `04b1e4` is
     `nlajfunc.c` (8C04B1E4-8C04B554: its 16 reply handlers, `jammaResetFunc`
@@ -1276,6 +1277,19 @@ Each one says what was done and how to undo it.
     the DC tests again. `check_naming` passes with the archive untagged; a
     `; @unit Input` tag flags `cabinet`'s `Cabinet*` and its unconditionally
     exported statics. Undo: revert the commit.
+101. **`CreditInfo`'s counts are `Uint32`** (Decided 2026-12-01), as
+    `NLA_CREDIT_INFO` (nlam.h) types them: `credit`, `remain`, `baseRate`,
+    `chute`, `sequence[8]`; `status`, `coinFlag` and `chuteType` are SDK
+    enums and stay `int`. The six `(Uint32)` casts that faked it are gone
+    (`rankingTask` 2, `TitleDrawCredits` 2, `setStateByCredit` 1,
+    `CabinetUpdateCredits` 1), and `TitleDrawCredits` matches (21 -> 0: one
+    `credit_0x00` load for both bounds). The game's signed compares take
+    `(int)` casts, each measured to restore the ROM's `cmp/gt`/`cmp/ge`:
+    `rankingTask`'s two (0 -> 4 without), `attract`'s `tourWaitPhase` and
+    `guideMode` two each (0 -> 4 each without), so six casts out, six in.
+    No other function reading the fields changed (`route`, `0475c4`, the
+    rest of `title` and `input`). All three matching builds match. Undo:
+    revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1627,8 +1641,8 @@ Each one says what was done and how to undo it.
     three spellings; an unused scalar anywhere in the declarations.
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
-- **`title`: eight functions do not match** (92 do); the unit is still
-  built from `naomi/asm/028ce4_title.src` (Taken 88, 98). Counts are
+- **`title`: seven functions do not match** (93 do); the unit is still
+  built from `naomi/asm/028ce4_title.src` (Taken 88, 98, 101). Counts are
   `naomi_wip/helpers_title/tcc.sh`'s.
   - `stopMapLoading` (2 lines): the return block. NAOMI's null-buffer
     branch in case 0 jumps past `mov #0,r0` (r0 is the switch value, 0);
@@ -1673,21 +1687,6 @@ Each one says what was done and how to undo it.
     *status` and `NJS_TEXANIM *tanim` locals, not kept: invented. Third
     pass: `menu`/`blink` and a `credits` local in five declaration orders
     (44, one 48); permuter 5 minutes, nothing (T1 dist 15).
-  - `TitleDrawCredits` (21; 77 before Taken 98): NAOMI reads `credit_0x00`
-    once for both bounds (a local CSE inside the `&&`; any `(Uint32)` cast
-    blocks it, measured: without the casts the load is shared). The SDK's
-    `NLA_CREDIT_INFO` counts are unsigned, so the fields as `Uint32` would
-    give that without casts, but then the game's signed compares
-    (`rankingTask`, `attract`) need casts of their own. Measured (third
-    pass, not kept): `Uint32 credit_0x00` and no casts here makes
-    `TitleDrawCredits` match (21 -> 0), and `rankingTask` then misses 2
-    (its signed `credit_0x00 > screen->credit_0x80`); `attract` not
-    measured. `9u`/`1u` instead of the casts: no change (77 then). The
-    first-block scheduling left at 21 goes with it. With Taken 98's wrap
-    ours recomputes `&positions[layout]` per block as NAOMI does. Before
-    it: oracle baseline dist 30, no single count; a
-    `CreditInfo *` for every read, a `pos` local (once or per block),
-    no `credits` local: no change or worse (110, 112).
   - `stopMapTask` (116; 121 before Taken 98): NAOMI loads 10.0, 32768.0 and 1 into
     callee-saved registers, and `var_tampered_8c173ca8` into R4, before the switch;
     `rand()`'s quotient goes through FR4 and the int through R4. Locals
@@ -1967,3 +1966,4 @@ Each one says what was done and how to undo it.
 - src: `asset_queues`' initialized data (`init_dataEmpty`, the four `init_btnRemap*` tables) moved into `input`, layout unchanged in all three builds; NAOMI's `input`+`cabinet` half still to do (Taken 99).
 - naomi: `input` and `cabinet` one object (`naomi/023468_input`, built from asm until `cabinet`'s misses are fixed): C, D and B match the ROM's order, the two `*_IN_CABINET` flags gone, `input`'s four B variables public, nine NAOMI test copies deleted (Taken 100).
 - naomi/src: `cabinet`'s header renamed to the merged unit's, `023468_input.h` (Taken 100's follow-up).
+- naomi/src: `CreditInfo`'s counts `Uint32` as nlam.h has them: `TitleDrawCredits` matches (21 -> 0), `(int)` casts on `rankingTask`'s and `attract`'s signed compares; seven `title` misses left, the unit still built from asm (Taken 101).

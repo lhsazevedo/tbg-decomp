@@ -315,7 +315,7 @@ STATIC int tourWaitPhase_8c0281de(AttractGuideState *state)
         } else {
             state->exit_0x28 = 1;
         }
-        if (state->start_0x20 < var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 || state->start_0x24 < var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04) {
+        if (state->start_0x20 < (int) var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 || state->start_0x24 < (int) var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04) {
             startExit_8c0281c2(state);
         }
     }
@@ -583,7 +583,7 @@ STATIC int guideMode_8c0289ac(Task *task, AttractGuideState *state)
         } else if (state->phase_0x04 < 11) {
             state->exit_0x28 = 1;
         }
-        if (state->start_0x20 < var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 || state->start_0x24 < var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04) {
+        if (state->start_0x20 < (int) var_creditInfo_8c1d8d20.player_0x00[0].credit_0x00 || state->start_0x24 < (int) var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04) {
             if (state->phase_0x04 < 11) {
                 state->phase_0x04 = 11;
                 state->exit_0x28 = 1;
