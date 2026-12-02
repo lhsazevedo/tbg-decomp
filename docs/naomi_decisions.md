@@ -1865,7 +1865,7 @@ Each one says what was done and how to undo it.
     `base[n]` or `base + n`, `int i`, `i` declared second, `size >> 1`,
     `size /= 2`, a `while` loop: 71. Request (R10.1): `addr += 0x20000` 41,
     `src[i]` 25, `0x20000 + addr`, `0x8000 | 0x4000` 12.
-- **`io`'s cabinet part: 7 functions do not match** (50 do), so `io`'s
+- **`io`'s cabinet part: 4 functions do not match** (53 do), so `io`'s
   NAOMI object is still built from `naomi/asm/023468_io.src` (the C is
   `src/core/012324_io.c` under `NAOMI_CHANGE_CABINET_IO`, Taken 105); its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
   `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle,
@@ -1894,6 +1894,10 @@ Each one says what was done and how to undo it.
     applied once after the switch, the other arms `return`ing (13): the
     zero arm then picks the ROM's r3, but its last call merges into the
     tail's.
+    Fifth pass (title's levers): none applies. The zero arm's three
+    calls already match (no constant to split); `!flag` with the arms
+    swapped, a bare test with the nonzero arm first, `!(.. == 1)` for
+    case 1, a `SystemSettings *` local: no effect (6).
   - `IoSendOutputs` 136: NAOMI adds each index to the row separately
     (`len + 2`, then the row); ours folds row + `len` once. Sega's own
     `nlajamma.c` writes the same shape (`j = Bytes[node]; Cmd[node][j + 0]`)
@@ -1902,6 +1906,10 @@ Each one says what was done and how to undo it.
     (with `len` or read each time: 145), the count read at each index (139).
     The ROM keeps `&nlaJAMMAAddCommandBytes[node]` in a frame slot for the
     final `+= 5`. Not retried in the third or fourth pass.
+    Fifth pass: no constant is shared or derived here. No effect: the
+    SDK's `char` for `nlaJAMMAAddCommand`, `node`/`len` assigned after
+    their declarations; worse: `Uint16 len` (143), the count stored as
+    `len + 5` (139).
   - `IoRankInsert` 151 (was 182, not retried in the fourth pass): keys are now an `int[10]` (frame 72
     as NAOMI's) and the rank loop runs `j = 1..9` over `[j - 1]`/`[j]`. Left:
     NAOMI keeps `time` in r9 and `&init_compares` in a slot (ours the other
@@ -1917,41 +1925,22 @@ Each one says what was done and how to undo it.
     0..8` rank loop 170, both 174, a `k = j + 1` local 153, `a`/`b`
     entry pointers 170. Oracle: `time` priori +1/+2 or first in the
     order puts it in a register but breaks the rest (d3 90-92).
-  - `defaultSettings` 37: NAOMI keeps 0 in r13 and the size 0xa0 in r12;
-    ours keeps 0xff in r13 and derives 0xa0 from it. No effect or worse:
-    chained mins/maxes, `FALSE`, the pointers set before the `memset` or
-    next to their stores, one `range` pointer, direct member access,
-    `settings->` for the warning store. `midi = adx = 9` chained gives the
-    fresh 0xa0 load (35, not kept). Permuter 5 min: nothing better.
-    Third pass (oracle): NAOMI's one 0 web (r13) covers the warning store
-    and all three `min` stores; ours splits it (r3 for the first two, a
-    copy for the rest). `160` priori +1 swaps 0/255 into the ROM's r13/r7
-    (d3 25 -> 20); with 160 forced to r12, d3 16: the split 0 stays.
-    Fourth pass: an `int size` local for the copies, initialised at its
-    declaration (48) or set after the `memset` (48), gives 160 its own
-    lreg, but in r13 loaded before the `memset` (255 moves to r1, the 0
-    stays split); set right before the copies (42; `Sint32` 42), `size`
-    is `255 - 95` in r13 and the second row's offset a fresh 160.
-    `Uint32`/`size_t size` set there folds back (37). Worse: the warning
-    store before the magic (41; with the late `size` 46), the range
-    pointers as initialisers (61), each range's `max` before its `min`
-    (39).
-  - `IoUpdateCredits` 12, `IoReadSwitches` 12: the
-    `var_systemSwitches_8c173d5e[0]` test loads its address into r3 in
-    NAOMI, r0 in ours (and the next picks follow). No effect: nested `if`s,
-    the early return wrapped, `!= 0`, `*var`, `< 10`, `9U`; worse: the
-    test split into two `if`s (37), a signed range check (15). Third pass:
-    a scratch pick, which the oracle cannot force under R10.1. No effect:
-    the array defined in another unit (extern only), the test through a
-    byte struct; worse: a bitfield struct (20). Fourth pass: the ROM loads
-    the address into r3 (fresh) and the byte into r0; ours loads both
-    into r0. In the ROM the only other such test, `nlaInput6149[5]` in
-    `IoReadSwitches`, takes r0 for both. No effect: the array `unsigned
-    char` or `volatile`, `0x40U`, `(1 << 6)`, `(int)`/`(Uint32)` casts,
-    `0x40 & x`, `*(Uint8 *)var`, `>> 6 & 1`, `(c & 0x10) == 0 || (s &
-    0x80) != 0`, `!(a && !b)`; worse: `Sint8`/`char` (13), `Uint16` (14),
-    `== 0x40` (17), a `Uint8 *` local (20), the two tests swapped (20),
-    `(~c & 0x10)` (15), `== 0x80` (18).
+    Fifth pass: ours keeps 9 in r8 and derives 128 from it (`add
+    #119`); NAOMI loads 0x80 fresh and has no 9 or 8 register (its `mov
+    #8`/`mov #9` are per use). With NAOMI's loop shapes (`j = 8; j >=
+    i` over `[j]`/`[j + 1]`, `j = 0..8`, 174) ours keeps 8 and 10 and
+    derives 128 from 8. The SDK's `unsigned long` for `now` (and
+    `time` unsigned): no effect; worse: `i <= j` (187), `j <= 8` (173),
+    `i <= 9` (177), `nlaGetTotalTime()` inline (177).
+  - `defaultSettings`: resolved by Taken 114 (37 -> 0: the warning flag
+    unsigned, the range pointers first). Earlier passes had found the
+    split 0 web and the 0xa0 derived from 0xff; the oracle's order with
+    a unified 0 (memset's `0U`, not kept) put 0/255 in r13/r7.
+  - `IoUpdateCredits`, `IoReadSwitches`: resolved by Taken 113 (12 -> 0
+    each: the system-switch byte a scalar). No spelling of the `[0]`
+    test moved them in four passes; the fifth's `== 0`/`!`, `!= 0`,
+    split and nested tests, `U` constants and casts, locals did not
+    either (an `int` local, 9, fixed the later picks only).
   - `readReplies` 53 (was 83, then 55): the reply as nlajamma.c reads one
     (Taken 97). Left (oracle): the reply and the switch-row pointer swap
     r6/r7 (they tie; forced, d3 33 -> 20), and NAOMI computes the
@@ -1970,6 +1959,12 @@ Each one says what was done and how to undo it.
     two spellings of one read, and the ack row is then computed first);
     both reads either way 55, mixed the other way 57. `reply` declared
     right after `node` (83), after `board` (79), after `switches` (71).
+    Fifth pass: the 0 in r13 matches, so the unsigned rule has nothing
+    to split; oracle baseline as before (d3 33, the two row offsets in
+    frame slots). No effect: `nlaJAMMANodes != 0 ? 1 : 0`, `*reply ==
+    1U`, `char *reply`, the SDK's types (`char *` for
+    `nlaJAMMAAcknowledgeIndex`, `char` for `nlaJAMMAInput`: 55); worse:
+    `== 0 ? 0 : 1` or `!nodes ? 0 : 1` (57), `analogs > 0` (58).
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
 - **`title`: four functions do not match** (96 do; `stopMapLoading`,
@@ -2278,3 +2273,4 @@ Each one says what was done and how to undo it.
 - naomi: `0475c4`'s misses, fourth pass recorded under Open: no change kept (504 lines); the libam revision's bytes equal the ROM's, title's unsigned-zero rule does not reach `nlaCheckCreditEnough`, the `nlaJAMMAAcknowledge2` pair's slot reads as a spill (owner).
 - src, naomi: `io`'s system-switch byte is a scalar (the rest of its span a placeholder): `IoUpdateCredits` and `IoReadSwitches` 12 -> 0; five misses left (Taken 113).
 - src: `io`'s `warningShown` is `Uint32` and `defaultSettings` sets its range pointers first: 37 -> 0; four misses left (Taken 114).
+- naomi: `io`'s misses, fifth pass recorded under Open: title's levers reach `defaultSettings` (unsigned zero) and the switch byte (a scalar), not `IoApplyVolume`, `readReplies`, `IoSendOutputs` or `IoRankInsert` (about 50 variants).
