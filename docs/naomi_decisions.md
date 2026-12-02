@@ -2126,7 +2126,19 @@ Each one says what was done and how to undo it.
     plain C gives it, a dead `if (0)` would. Probes (not kept): dead
     references to both at the top (71) or the end (74), a dead `njPrint`
     of both at the end (44) or the top (118); the right placement was not
-    searched.
+    searched. Fifth pass (owner accepted a dead `if (0)` here; ~580
+    variants, 16 placements, nothing kept): best 22, one block before the
+    switch or at the top of `case 1:`, `if (0) { njPrintD(NJM_LOCATION(0,
+    0), anim.u1, 3); njPrintD(NJM_LOCATION(0, 1),
+    var_creditInfo_8c1d8d20.player_0x00[0].status_0x0c, 1); }`: `blink`
+    lands in r11 as in the ROM, but `&anim`, `&var_creditInfo` and `blink
+    = 0` still load at their uses, not at entry. Any two fields of the
+    same two objects give 22; either print alone 44 or 86, one print of
+    both 86; an empty `if (0) {}` at the top 95; two blocks 52 at best.
+    The entry loads point at dead uses on both sides of the timer
+    if/else, which no placement gives: perhaps a different structure
+    there (a debug path around the timer). Sweeps:
+    `naomi_wip/title_if0_sweeps/`.
   - `stopMapTask` (36 after Taken 112; 116 before): NAOMI loads 10.0, 32768.0 and 1 into
     callee-saved registers, and `var_tampered_8c173ca8` into R4, before the switch;
     `rand()`'s quotient goes through FR4 and the int through R4. Locals
@@ -2375,3 +2387,4 @@ Each one says what was done and how to undo it.
 - naomi: declaration pass on `0475c4`, `title` and `io`'s misses recorded under Open: no global is one object with its neighbours; `var_8c252678` as `Uint8 *` gives the ROM's reload and size grouping but not a match.
 - naomi: `io`'s misses, fifth pass recorded under Open: title's levers reach `defaultSettings` (unsigned zero) and the switch byte (a scalar), not `IoApplyVolume`, `readReplies`, `IoSendOutputs` or `IoRankInsert` (about 50 variants).
 - naomi/src: `0475c4`'s `var_8c252678` is `Uint8 *` (the CRC length a pointer difference), the CRC functions read the records in the ROM's order: 504 -> 449 (`FUN_8c04778c` 49 -> 6), none reaches 0 (Taken 116; the pass under Open).
+- naomi: `title`'s `TitleDrawPrompt`, fifth pass recorded under Open: a dead `if (0)` with two prints before the switch gives 44 -> 22, not a match (about 580 variants); the ROM's entry loads want something no placement gives.
