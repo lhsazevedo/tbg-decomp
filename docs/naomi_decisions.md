@@ -1782,6 +1782,31 @@ Each one says what was done and how to undo it.
     inline `copyOut(size, dst)` mirroring `FUN_8c0479f8` (33), one taking
     only `dst` (23); `dst += size >> 2` (40); the permuter (5 min, 880
     compiles): nothing.
+  Combination pass (2026-12-02, Taken 119; `naomi_wip/lib_combo`, the io
+  harness generalised: 493 recorded moves, about 10k scored subsets up to
+  three moves, `moves/` and `combos_*.jsonl`): 449 -> 431.
+  - CRC family, the helper's body (15 forms) against each function's read
+    orders and types: nothing reaches 0 or improves without others
+    getting worse. Integer operands (`(Uint32)`/`(int)` on both) give
+    `FUN_8c047716` 14 and, with `a`, `b`, size, `FUN_8c047750` 12: the
+    ROM's load order, but SHC reassociates the arithmetic (`neg; add base;
+    add 0xf8`, not the ROM's `sub; neg; add`), and `FUN_8c04778c` 37.
+    `FUN_8c047716`'s slots stay swapped in every variant. The size as a
+    plain local kept alive by dead code (before or after the call: 23-48)
+    and the call's data argument written apart (`&a->data_0x08[0]`, a
+    cast: neutral) do not replace the inline helper.
+  - `FUN_8c04761a`/`FUN_8c047678`, `a`, `b`, size (16/20): the oracle
+    reaches T1 dist 2 (was 6); left, base and `a + 8` swap r1/r2 (shcgen's
+    picks: the ROM evaluates the base first) and `b`'s load follows.
+  - `FUN_8c04778c`: `b` read before `sumA` (`a`, `b`, `sumA`, `sumB`,
+    size: 8) gives the ROM's `mov r3,r12` (the stored 0xa0200100
+    forwarded to `b`; any read through a pointer between the store and
+    `b` stops it). Left, 0xf8 picked into r3 after the `sub` (the ROM:
+    r1, hoisted into the stores) and the 0xa0200000 load's place; none
+    of 238 store orders under it, nor the helper forms, move them.
+  - `FUN_8c0478ec`: see Taken 119; left, the second loop's word
+    temporary (r3 vs r2), not moved by types, loop forms, the first
+    block's order or the dead store's place and content.
   - Batch 2 (Taken 84), six more:
     - `nlaLoadBootService` (8, was 16): `v &= 0x0fff0000;` as its own
       statement gives the word r4 (the oracle's `v +2`). Left: 0x0c010000 and
@@ -2455,3 +2480,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `IoRankInsert` 151 -> 95, `time` one local (`time -= var_playStart`), so it ranks into r9 as NAOMI's (Taken 118).
 - naomi: `readReplies` and `IoSendOutputs`, sixth pass (combination search) recorded under Open: nothing below 51 and 136.
 - naomi/src: `0475c4`'s `FUN_8c0478ec` 22 -> 4, dead code between the second copy's two reads of `var_8c2526b4` (Taken 119; combination search in `naomi_wip/lib_combo`); 449 -> 431, the unit still built from asm.
+- naomi: `0475c4`'s CRC functions, combination search recorded under Open: `FUN_8c04778c` gets the ROM's forwarded `b` (8, not kept), `FUN_8c04761a` the oracle's dist 2; none reaches 0.
