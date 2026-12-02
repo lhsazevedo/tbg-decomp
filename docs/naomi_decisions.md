@@ -1520,6 +1520,15 @@ Each one says what was done and how to undo it.
     `IoUpdateCredits` (12 -> 0) and `IoReadSwitches` (12 -> 0);
     `readReplies`' store is unchanged (53). Same B (dcdiff, test build);
     the archive's label is split the same way. Undo: revert the commit.
+114. **`CabinetSettings.warningShown_0x04` is `Uint32`** (written 0 or 1,
+    tested `== 0`; its neighbours `magic`, `counts` and `times` are
+    `Uint32` too), and `defaultSettings` sets its three range pointers
+    before the magic and warning stores. By Taken 111's rule the unsigned
+    warning zero is the constant the three `min` stores share: one 0 in
+    r13 as NAOMI has it, 0xff in r7 and a fresh 0xa0 (37 -> 4); the
+    pointers first give the ROM's schedule (4 -> 0). Neither alone: the
+    type 4, the order alone 39. No other function moves. Undo: revert
+    the commit.
 
 ## Decided (2026-11-28)
 
@@ -2268,3 +2277,4 @@ Each one says what was done and how to undo it.
 - naomi: `title`'s misses, fourth pass recorded under Open: `drawRows`' fix is a profit-only change (oracle), `TitleDrawPrompt` needs dead references (owner), `TitleStart` and `stopMapTask` left with one tie each.
 - naomi: `0475c4`'s misses, fourth pass recorded under Open: no change kept (504 lines); the libam revision's bytes equal the ROM's, title's unsigned-zero rule does not reach `nlaCheckCreditEnough`, the `nlaJAMMAAcknowledge2` pair's slot reads as a spill (owner).
 - src, naomi: `io`'s system-switch byte is a scalar (the rest of its span a placeholder): `IoUpdateCredits` and `IoReadSwitches` 12 -> 0; five misses left (Taken 113).
+- src: `io`'s `warningShown` is `Uint32` and `defaultSettings` sets its range pointers first: 37 -> 0; four misses left (Taken 114).

@@ -1544,11 +1544,11 @@ STATIC void defaultSettings_8c024a68(CabinetSettings *settings) {
     AxisRange *brake;
 
     memset(settings, 0, sizeof(CabinetSettings));
-    var_settings_8c174164.magic_0x00 = 0x01010102;
-    var_settings_8c174164.warningShown_0x04 = 0;
     steering = &settings->steering_0x1c;
     accel = &settings->accel_0x20;
     brake = &settings->brake_0x24;
+    var_settings_8c174164.magic_0x00 = 0x01010102;
+    var_settings_8c174164.warningShown_0x04 = 0;
     steering->min_0x01 = 0;
     steering->max_0x00 = 0xff;
     steering->center_0x02 = 127;

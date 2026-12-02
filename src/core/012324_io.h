@@ -125,7 +125,7 @@ typedef struct {
 /* The backed-up settings and records. */
 typedef struct {
     Uint32 magic_0x00;
-    int warningShown_0x04;
+    Uint32 warningShown_0x04;
     CabinetPlayCounts counts_0x08;
     CabinetPlayTimes times_0x10;
     AxisRange steering_0x1c;
