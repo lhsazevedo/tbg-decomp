@@ -1,9 +1,13 @@
-TOKYO BUS GUIDE DECOMPILATION
-Dreamcast / SH4 / 1ST_READ.BIN
+▓   ▓ ▓ ▓▀▀    ▓▀▓ ▀▀▓ ▓▀▀ ▓ ▓ ▓▀▀ ▓▀▄ ▓▀▓
+▓   ▓▀▓ ▀▀▓    ▓▀▓  ▓▀ ▓▀  ▓ ▓ ▓▀  ▓ ▓ ▓ ▓
+▓▄▄ ▓ ▓ ▄▄▓ ▄▄ ▓ ▓ ▓▄▄ ▓▄▄ ▀▄▀ ▓▄▄ ▓▄▀ ▓▄▓
+                                  presents
 
-  game ...... Tokyo Bus Guide, original Japanese release
+Tokyo Bus Guide Decompilation
+
+  game ...... Tokyo Bus Guide
   toolchain . Hitachi SHC, Sega SDK 1.55J
-  status .... 100% decompiled, matching
+  status .... 100% matching, shiftable
 
 BUILD
 
