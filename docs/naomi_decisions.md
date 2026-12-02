@@ -1564,6 +1564,15 @@ Each one says what was done and how to undo it.
     0. Found by the combination search (`naomi_wip/io_combo`, about 100
     variants). Undo: revert the commit.
 
+118. **`IoRankInsert_8c02476e`'s `time` is one local: the clock, then
+    `time -= var_playStart_8c174354`** (was `now` and `time = now -
+    start`). The extra definition ranks `time` above the constants, so
+    it takes r9 as NAOMI has it, the frame drops to NAOMI's 72 and 0x80
+    is loaded fresh into r8 (no 9 to derive it from): 151 -> 95. With
+    NAOMI's loop shapes on top it gets worse (118-135), as do 15 other
+    edits and their pairs and triples. No other function moves. Undo:
+    revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2012,7 +2021,14 @@ Each one says what was done and how to undo it.
     SDK's `char` for `nlaJAMMAAddCommand`, `node`/`len` assigned after
     their declarations; worse: `Uint16 len` (143), the count stored as
     `len + 5` (139).
-  - `IoRankInsert` 151 (was 182, not retried in the fourth pass): keys are now an `int[10]` (frame 72
+  - `IoRankInsert` 95 (Taken 118: `time` one local; 151 before).
+    Left: `entries` and `entry` swap r12/r14, and the loops: NAOMI's
+    shift loop counts `j = 8` down to `i` with two pointer IVs, its
+    rank loop is `j = 0..8` over `[j]`/`[j + 1]`; ours keeps `j = 9; j
+    > i` and `j = 1..9` (NAOMI's shapes on the new base: 118, 131, both
+    129). Combination search (`naomi_wip/io_combo`, 15 edits up to
+    triples): nothing below 95. Before Taken 118 (151, was 182, not
+    retried in the fourth pass): keys are now an `int[10]` (frame 72
     as NAOMI's) and the rank loop runs `j = 1..9` over `[j - 1]`/`[j]`. Left:
     NAOMI keeps `time` in r9 and `&init_compares` in a slot (ours the other
     way, frame 76), and its shift loop counts `j = 8` down with two pointer
@@ -2402,3 +2418,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s `var_8c252678` is `Uint8 *` (the CRC length a pointer difference), the CRC functions read the records in the ROM's order: 504 -> 449 (`FUN_8c04778c` 49 -> 6), none reaches 0 (Taken 116; the pass under Open).
 - naomi: `title`'s `TitleDrawPrompt`, fifth pass recorded under Open: a dead `if (0)` with two prints before the switch gives 44 -> 22, not a match (about 580 variants); the ROM's entry loads want something no placement gives.
 - naomi/src: `IoApplyVolume` 6 -> 0, an empty dead `if (0)` at the head of each arm (Taken 117; found by the combination search in `naomi_wip/io_combo`).
+- naomi/src: `IoRankInsert` 151 -> 95, `time` one local (`time -= var_playStart`), so it ranks into r9 as NAOMI's (Taken 118).

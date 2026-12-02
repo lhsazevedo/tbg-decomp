@@ -1414,13 +1414,13 @@ STATIC int compareTime_8c024758(int *keys) {
 int IoRankInsert_8c02476e(int table, int stage) {
     /* An entry's and the run's stage, score and time, in pairs. 6-9 unused. */
     int keys[10];
-    int now = nlaGetTotalTime();
+    int time = nlaGetTotalTime();
     CabinetRankEntry *entries = var_settings_8c174164.rankings_0x2c[table];
-    int time = now - var_playStart_8c174354;
     CabinetRankEntry *entry;
     int i;
     int j;
 
+    time -= var_playStart_8c174354;
     for (i = 0; i < 10; i++) {
         entry = &entries[i];
         keys[0] = entry->stage_0x04;
