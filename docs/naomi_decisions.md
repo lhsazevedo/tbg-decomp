@@ -2021,6 +2021,16 @@ Each one says what was done and how to undo it.
     SDK's `char` for `nlaJAMMAAddCommand`, `node`/`len` assigned after
     their declarations; worse: `Uint16 len` (143), the count stored as
     `len + 5` (139).
+    Sixth pass (combination search, about 70 edits): nothing below 136.
+    A one-dimensional index (`((Uint8 *)nlaJAMMAAddCommand)[node * 0x20 +
+    (len + k)]`, 179) is the only form that keeps `len + k` apart from
+    the base and puts `&nlaJAMMAAddCommandBytes[node]` in a frame slot,
+    as NAOMI does, but with `node * 0x20 + len` as the common part where
+    NAOMI has the row (`node * 0x20 + &nlaJAMMAAddCommand`) and `len`.
+    No effect: the SDK manual's spelling (`int i, node; i = ..; [i + 0]`),
+    an `int *` count with `len`, `(int)` address sums, `k + len`, the
+    stores reordered; worse: empty dead blocks between the stores
+    (151-202), a `volatile` row (diagnostic, 134 but still folded).
   - `IoRankInsert` 95 (Taken 118: `time` one local; 151 before).
     Left: `entries` and `entry` swap r12/r14, and the loops: NAOMI's
     shift loop counts `j = 8` down to `i` with two pointer IVs, its
@@ -2083,6 +2093,18 @@ Each one says what was done and how to undo it.
     1U`, `char *reply`, the SDK's types (`char *` for
     `nlaJAMMAAcknowledgeIndex`, `char` for `nlaJAMMAInput`: 55); worse:
     `== 0 ? 0 : 1` or `!nodes ? 0 : 1` (57), `analogs > 0` (58).
+    Sixth pass (combination search, `naomi_wip/io_combo`, about 60
+    edits, 18 combined up to triples): nothing below 51 (the first sum's
+    operands swapped, or `(int)nlaJAMMAInput[node]`, alone). No effect:
+    the counts read inline (`nlaJAMMAInfo[node].switchInfo_0x94[2]`, as
+    the error screen does), a second local for the analog reply, an
+    empty dead `if (0)` anywhere but before the first test (51);
+    worse: `node` by `if`/`else` (113), a row pointer for the switch
+    bytes (71-111), `Uint8` counts (95). Oracle: forcing the reply into
+    r6 orders the input row's copy as NAOMI's (d3 33 -> 20); left are
+    the acknowledge row computed in `node`'s register (NAOMI computes it
+    last) and the second reply's reload into r5 with 0x88 in r0 (ours r0
+    and r2), which no spelling of the second read gives.
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
 - **`title`: three functions do not match** (97 do; `TitleStart` by Taken 115; `stopMapLoading`,
@@ -2419,3 +2441,4 @@ Each one says what was done and how to undo it.
 - naomi: `title`'s `TitleDrawPrompt`, fifth pass recorded under Open: a dead `if (0)` with two prints before the switch gives 44 -> 22, not a match (about 580 variants); the ROM's entry loads want something no placement gives.
 - naomi/src: `IoApplyVolume` 6 -> 0, an empty dead `if (0)` at the head of each arm (Taken 117; found by the combination search in `naomi_wip/io_combo`).
 - naomi/src: `IoRankInsert` 151 -> 95, `time` one local (`time -= var_playStart`), so it ranks into r9 as NAOMI's (Taken 118).
+- naomi: `readReplies` and `IoSendOutputs`, sixth pass (combination search) recorded under Open: nothing below 51 and 136.
