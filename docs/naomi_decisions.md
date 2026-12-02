@@ -1598,6 +1598,19 @@ Each one says what was done and how to undo it.
     combination search (`naomi_wip/lib_combo`). No other function moves;
     the unit still built from asm. Undo: revert the commit.
 
+121. **The `nlaJAMMAAcknowledge2` pair's send loops test a `ret` local that
+    is never assigned** (`do { mpdrv_setcmd(..); } while (ret == -1);`;
+    was `while ((int) &top == -1)`). SHC reads the unassigned local as
+    `mov r15,r0`, the ROM's test, so the loop never retries as before; the
+    slot sharing follows (`top`, then `nlaInput6149`'s CSE in one slot:
+    the ROM's 68-byte frame). Most likely the SDK's own bug (the `ret =`
+    left out). Assigned, `ret` is 11 and retries; forced into the frame
+    slot (oracle) it compiles to the correct `mov.l r0,@r15`, not the
+    ROM's. 25 -> 7 and 17 -> 7; left in both, the copy loop: the ROM
+    enters it by a `bra` to its `cmp/hs` test, ours drops the entry test
+    (pointer loops: 10-32 with it). No other function moves; the unit
+    still built from asm. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1853,7 +1866,7 @@ Each one says what was done and how to undo it.
       18-byte copy's `n` -1 worse (d3 18, 21).
     - `FUN_8c048b1c` and `nlaVersionInfo`: match (Taken 96).
   - Batch 3 (Taken 85), four more:
-    - `nlaJAMMAAcknowledge2` (25) and `nlaJAMMAAcknowledge2Double` (17): the
+    - `nlaJAMMAAcknowledge2` (7, was 25) and `nlaJAMMAAcknowledge2Double` (7, was 17; Taken 121): the
       ROM's send loop tests `r15 == -1` (the address of the frame slot that
       holds `top` and later `nlaInput6149`), so it never retries. Ours keeps
       that behaviour with `while ((int) &top == -1)` (commented), which costs
@@ -2495,3 +2508,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s `FUN_8c0478ec` 22 -> 4, dead code between the second copy's two reads of `var_8c2526b4` (Taken 119; combination search in `naomi_wip/lib_combo`); 449 -> 431, the unit still built from asm.
 - naomi: `0475c4`'s CRC functions, combination search recorded under Open: `FUN_8c04778c` gets the ROM's forwarded `b` (8, not kept), `FUN_8c04761a` the oracle's dist 2; none reaches 0.
 - naomi/src: `0475c4`'s `FUN_8c048a20` 20 -> 12, the frame in a `top` local reread for the second header (Taken 120; combination search in `naomi_wip/lib_combo`); 431 -> 423, the unit still built from asm.
+- naomi/src: `0475c4`'s `nlaJAMMAAcknowledge2` pair 25 -> 7 and 17 -> 7, the send loops test an unassigned `ret` (SHC reads it as r15: the ROM's test, no retry) (Taken 121); 423 -> 395, the unit still built from asm.
