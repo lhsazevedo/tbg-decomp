@@ -1769,7 +1769,9 @@ Each one says what was done and how to undo it.
 - **`io`'s cabinet part: 7 functions do not match** (50 do), so `io`'s
   NAOMI object is still built from `naomi/asm/023468_io.src` (the C is
   `src/core/012324_io.c` under `NAOMI_CHANGE_CABINET_IO`, Taken 105); its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
-  `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle).
+  `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle,
+  which names the unit `012324_io`; `compareStage`/`compareScore` show 2
+  lines there, the archive's `.DATA.L H'0009000B`, same bytes).
   The earlier note that `ClearMacFiles` matches compiled alone was wrong (it
   misses alone too; its fix was source). A function added at the top of the
   file moves no later pick. The rest, with what was measured:
@@ -1782,7 +1784,17 @@ Each one says what was done and how to undo it.
     zero arm's scratch pick (r3, ours r2). No oracle priori/order change
     moves it (T1 at best). No effect or worse: `volumes` assigned after
     its declaration (6), `case 2: case 0:` (10), case 1 first (39).
-    Permuter 5 min: nothing (48 compiles).
+    Permuter 5 min: nothing (48 compiles). Fourth pass (oracle: the four
+    lregs as listed, `&SndSetAdxVol` ranked first): no effect: the zero
+    arm `break`ing into case 1 (fallthrough), its `return` instead of
+    `break`, `== 0`/`!(.. == 0)`/a bare test, a `Sint8 *` volumes, a
+    `const` one, a `default: break;`, `FALSE`, `switch ((int)scene)`, case
+    1 as `if (== 1) break;`, a `SystemSettings *` local before or after
+    `volumes`; worse: no local with the zero arm first (17), `== 1` for
+    case 0's test (12), `> 0` (10), the flag in a local (18). Volumes
+    applied once after the switch, the other arms `return`ing (13): the
+    zero arm then picks the ROM's r3, but its last call merges into the
+    tail's.
   - `IoSendOutputs` 136: NAOMI adds each index to the row separately
     (`len + 2`, then the row); ours folds row + `len` once. Sega's own
     `nlajamma.c` writes the same shape (`j = Bytes[node]; Cmd[node][j + 0]`)
@@ -1790,8 +1802,8 @@ Each one says what was done and how to undo it.
     0`, `2 + len`, `char` rows, `*(row + (len + k))`, an `int *` to the count
     (with `len` or read each time: 145), the count read at each index (139).
     The ROM keeps `&nlaJAMMAAddCommandBytes[node]` in a frame slot for the
-    final `+= 5`. Not retried this pass.
-  - `IoRankInsert` 151 (was 182): keys are now an `int[10]` (frame 72
+    final `+= 5`. Not retried in the third or fourth pass.
+  - `IoRankInsert` 151 (was 182, not retried in the fourth pass): keys are now an `int[10]` (frame 72
     as NAOMI's) and the rank loop runs `j = 1..9` over `[j - 1]`/`[j]`. Left:
     NAOMI keeps `time` in r9 and `&init_compares` in a slot (ours the other
     way, frame 76), and its shift loop counts `j = 8` down with two pointer
@@ -1816,6 +1828,15 @@ Each one says what was done and how to undo it.
     and all three `min` stores; ours splits it (r3 for the first two, a
     copy for the rest). `160` priori +1 swaps 0/255 into the ROM's r13/r7
     (d3 25 -> 20); with 160 forced to r12, d3 16: the split 0 stays.
+    Fourth pass: an `int size` local for the copies, initialised at its
+    declaration (48) or set after the `memset` (48), gives 160 its own
+    lreg, but in r13 loaded before the `memset` (255 moves to r1, the 0
+    stays split); set right before the copies (42; `Sint32` 42), `size`
+    is `255 - 95` in r13 and the second row's offset a fresh 160.
+    `Uint32`/`size_t size` set there folds back (37). Worse: the warning
+    store before the magic (41; with the late `size` 46), the range
+    pointers as initialisers (61), each range's `max` before its `min`
+    (39).
   - `IoUpdateCredits` 12, `IoReadSwitches` 12: the
     `var_systemSwitches_8c173d5e[0]` test loads its address into r3 in
     NAOMI, r0 in ours (and the next picks follow). No effect: nested `if`s,
@@ -1823,7 +1844,15 @@ Each one says what was done and how to undo it.
     test split into two `if`s (37), a signed range check (15). Third pass:
     a scratch pick, which the oracle cannot force under R10.1. No effect:
     the array defined in another unit (extern only), the test through a
-    byte struct; worse: a bitfield struct (20).
+    byte struct; worse: a bitfield struct (20). Fourth pass: the ROM loads
+    the address into r3 (fresh) and the byte into r0; ours loads both
+    into r0. In the ROM the only other such test, `nlaInput6149[5]` in
+    `IoReadSwitches`, takes r0 for both. No effect: the array `unsigned
+    char` or `volatile`, `0x40U`, `(1 << 6)`, `(int)`/`(Uint32)` casts,
+    `0x40 & x`, `*(Uint8 *)var`, `>> 6 & 1`, `(c & 0x10) == 0 || (s &
+    0x80) != 0`, `!(a && !b)`; worse: `Sint8`/`char` (13), `Uint16` (14),
+    `== 0x40` (17), a `Uint8 *` local (20), the two tests swapped (20),
+    `(~c & 0x10)` (15), `== 0x80` (18).
   - `readReplies` 53 (was 83, then 55): the reply as nlajamma.c reads one
     (Taken 97). Left (oracle): the reply and the switch-row pointer swap
     r6/r7 (they tie; forced, d3 33 -> 20), and NAOMI computes the
@@ -1837,6 +1866,11 @@ Each one says what was done and how to undo it.
     input row's offset first and spills it to the first slot; ours the
     acknowledge row's. No effect: the reply as `Input[node] + Ack[..]` in
     three spellings; an unused scalar anywhere in the declarations.
+    Fourth pass: the first reply as `&nlaJAMMAInput[node][Ack[..]]` or
+    with the sum's operands swapped, the second as it is, 51 (not kept:
+    two spellings of one read, and the ack row is then computed first);
+    both reads either way 55, mixed the other way 57. `reply` declared
+    right after `node` (83), after `board` (79), after `switches` (71).
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
 - **`title`: seven functions do not match** (93 do); the unit is still
@@ -2107,3 +2141,4 @@ Each one says what was done and how to undo it.
 - src, naomi: `input` -> `io` (`012324_io`, NAOMI `023468_io`), 39 functions `Input*`/`Cabinet*` -> `Io*` (Taken 106).
 - scripts: `dcdiff.py` compares every data section, code told by the object's section attribute (`BSG`, `DSG`, `CSG`, ... were skipped), an empty data section is an error; `dcdiff_test.py` (Taken 107).
 - naomi/asm: library labels spanning several SDK variables split at the members' exports (`kdapi_`, `njGlobal_`, `njModelGlobal_`, `sd_buffer_`, `sd_global_variable_`/`syCache_`): 16 labels, 69 new, six placeholders renamed; no byte moved (Taken 108).
+- naomi: `io`'s seven cabinet misses, fourth pass: about 90 variants measured, nothing moved (the closest, `readReplies` 53 -> 51, takes two spellings of one read; not kept); recorded under Open.
