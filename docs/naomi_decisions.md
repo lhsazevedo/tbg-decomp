@@ -1466,6 +1466,13 @@ Each one says what was done and how to undo it.
   code goes into `input`'s source behind a NAOMI flag, like every other
   NAOMI difference. The unit is renamed `input` -> `io` (ShortUnit `Io`);
   `Cabinet*` -> `Io*`.
+- **Library labels that span several SDK variables** (`_sdgG2LibResult` and
+  the rest under the batch 5 bullet): split them, on the same evidence
+  standard as Taken 103's folds. The early-ending names keep their sizes
+  until something gives one.
+- **`scripts/dcdiff.py`:** learn the long section names (BSG, DSG, CSG, ...)
+  so it compares the library units; it reported MATCH on them unchecked
+  (Taken 103). Before the splits, which it then verifies.
 - **Housekeeping:** `build/f2/` deleted, `tbg-experiments/matching`
   committed (d03081b), `naomi` pushed.
 
