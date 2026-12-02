@@ -14,6 +14,7 @@ import os
 import platform
 import re
 import shutil
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -21,6 +22,8 @@ from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent
 BUILD = Path("build")
+# a whole matching build takes ~8 s; SHC under wibo sometimes deadlocks
+TOOL_TIMEOUT = 60
 
 # Link order. A unit is its path under src/, without the extension.
 UNITS = [
@@ -271,6 +274,10 @@ class Wibo:
     def command(self, exe):
         return [self.wibo, str(exe)]
 
+    def kill(self, proc):
+        # SHC's passes are wibo children in the same session
+        os.killpg(proc.pid, signal.SIGKILL)
+
 
 class Windows:
     """Runs the SDK tools directly."""
@@ -280,6 +287,9 @@ class Windows:
 
     def command(self, exe):
         return [str(exe)]
+
+    def kill(self, proc):
+        proc.kill()
 
 
 PLATFORMS = {"Linux": Wibo, "Darwin": Wibo, "Windows": Windows}
@@ -325,19 +335,25 @@ class Toolchain:
             print(" ".join(cmd), flush=True)
         elif label:
             print(label, flush=True)
-        result = subprocess.run(cmd, env=self.env,
+        proc = subprocess.Popen(cmd, env=self.env, start_new_session=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        try:
+            stdout, _ = proc.communicate(timeout=TOOL_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            self.host.kill(proc)
+            proc.communicate()
+            sys.exit(f"{Path(exe).stem} hung for {TOOL_TIMEOUT} s on: {' '.join(args)}")
         out = sys.stdout.buffer
-        if self.verbose or result.returncode != 0:
-            out.write(result.stdout)
+        if self.verbose or proc.returncode != 0:
+            out.write(stdout)
             out.flush()
-            if result.returncode != 0:
+            if proc.returncode != 0:
                 sys.exit(f"{Path(exe).stem} failed")
             return
         if not label:
             return
         prev = b""
-        for line in result.stdout.replace(b"\r", b"").splitlines():
+        for line in stdout.replace(b"\r", b"").splitlines():
             if COMPILER_MESSAGE_REGEX.search(line) or LINKER_MESSAGE_REGEX.match(line):
                 # lnk runs each subcommand as it echoes it
                 if prev.startswith(b": "):
