@@ -122,8 +122,6 @@ extern CabinetOutputs var_outputs_8c174160;
 extern CabinetSettings var_settings_8c174164;
 extern MotorLink var_motorLink_8c1742d8;
 
-extern const char const_dataEmpty_8c04ef04[];
-extern const char const_fortyFive_8c04ef10[];
 /* title reads the last two; nothing reads init_8c058a04 */
 extern Uint32 init_8c058a04[6];
 extern Uint32 init_8c058a1c[10];

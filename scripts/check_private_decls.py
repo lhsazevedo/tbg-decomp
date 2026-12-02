@@ -114,6 +114,10 @@ KEEP_PUBLIC = {
     # SHC changes the data layout otherwise: ahead of 02b2f0_grading's public
     # var_runState_8c2285c4
     "var_driveMsgQueue_8c228564",
+    # SHC changes the data layout otherwise: ahead of cabinet's public B, which
+    # shares input's object on NAOMI
+    "var_keyRepeat_8c157ad4", "var_stickLatchX_8c157ae4",
+    "var_stickLatchY_8c157ae8", "var_bootSentinel_8c157aec",
     # unreferenced tail after var_peripherals_8c1ba35c; SHC changes the data
     # layout otherwise
     "var_8c1ba390",

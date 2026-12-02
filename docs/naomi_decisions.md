@@ -1235,6 +1235,47 @@ Each one says what was done and how to undo it.
     laid out back to back), `input`'s drop their `setSize`/`rellocate` of
     the tables. Eight NAOMI `asset_queues` copies now equal the DC test
     but for their header comment. Undo: revert the commit.
+100. **On NAOMI, `input` and `cabinet` are one object** (the NAOMI half of
+    Taken 99). The code permits it: no call crosses 8C023BE8 either way
+    (`input` reads only `cabinet`'s B and the two strings; `cabinet` takes
+    `FUN_8c023b74`/`FUN_8c023b84` only as pointers in `init_motorPhases`/
+    `init_motorModes`), and `delinker/delink.py` rates 8C023BE8 "open"
+    (pools and the `jsr` rule neither require nor forbid a cut); the next
+    required cut, 8C024EEC (`cabinet`|`game`, 4 pools), stays. The C and D
+    layout requires it: C runs `input`'s motor strings, `cabinet`'s C, the
+    3-byte "DGJ", then `"DATA EMPTY"` and `"FortyFive"` padded to 4, which is
+    SHC's order for one file whose initializers (`init_dataEmpty`,
+    `init_fortyFive`) use them; D runs `input`'s tables into `cabinet`'s
+    `init_motorPhases`. Compiled as one file, C, D and B equal the merged
+    archive's (dcdiff; C ends 2 bytes short, the archive's end-of-section
+    pad), and P differs only in `cabinet`'s seven misses at the same counts
+    (6, 136, 151, 37, 12, 53, 12; `compareStage`/`compareScore` 2 each, the
+    trailing `RTS`); `input`'s functions match. The 0x39/0x3c loose end of
+    Taken 99 is the pad before `cabinet`'s C. Form: `naomi/src/023468_input.c`
+    (was `023be8_cabinet.c`) includes `012324_input.c`, then `cabinet`'s code:
+    the NAOMI unit `naomi/023468_input` replaces `core/012324_input` in
+    `NAOMI_UNITS`, so DC never sees `cabinet`, no flag is needed, and the
+    build, test build and naming check need no special case (`unused_load`/
+    `drive_msg` were merged by hand because both were DC files). Its archive
+    is `naomi/asm/023468_input.src` (the two merged per section, the
+    cross-imports internal): NAOMI `input` is built from asm until
+    `cabinet`'s misses are fixed; DC `input` still builds from C. B: SHC lays
+    it out by first declaration, and `012324_input.h` declared `cabinet`'s B
+    (through `023be8_cabinet.h`) before `input`'s statics, so
+    `var_keyRepeat`, `var_stickLatchX`/`Y` and `var_bootSentinel` are public,
+    declared in `012324_input.h` above that include (`KEEP_PUBLIC`; only
+    `input` uses them, and the ROM cannot tell `static` from public).
+    `input.c` includes `0100bc_sound.h` (it called `SndUpdateAdxVolFade`
+    undeclared, which the merged file rejects). Gone:
+    `NAOMI_CHANGE_DATA_EMPTY_IN_CABINET`, `NAOMI_CHANGE_FORTY_FIVE_IN_CABINET`
+    and `cabinet`'s `const_dataEmpty_8c04ef04`/`const_fortyFive_8c04ef10`;
+    `input` keeps DC's literal initializers. Tests: `cabinet`'s 57 moved to
+    `naomi/tests/012324_input/` and run with `input`'s against the merged
+    objects (four drop their `setSize` of now-internal symbols); deleted the
+    eight `asset_queues` copies and `InputCheckColdBoot`'s, the groups list
+    the DC tests again. `check_naming` passes with the archive untagged; a
+    `; @unit Input` tag flags `cabinet`'s `Cabinet*` and its unconditionally
+    exported statics. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1484,9 +1525,9 @@ Each one says what was done and how to undo it.
     `base[n]` or `base + n`, `int i`, `i` declared second, `size >> 1`,
     `size /= 2`, a `while` loop: 71. Request (R10.1): `addr += 0x20000` 41,
     `src[i]` 25, `0x20000 + addr`, `0x8000 | 0x4000` 12.
-- **`cabinet`: 7 functions do not match** (50 do), so the unit is still
-  built from `naomi/asm/023be8_cabinet.src`; its D and B match, its C does
-  not (below). Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
+- **`cabinet`: 7 functions do not match** (50 do), so `input`'s object
+  (one with `cabinet` since Taken 100) is still built from
+  `naomi/asm/023468_input.src`; its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
   `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle).
   The earlier note that `ClearMacFiles` matches compiled alone was wrong (it
   misses alone too; its fix was source). A function added at the top of the
@@ -1555,10 +1596,8 @@ Each one says what was done and how to undo it.
     input row's offset first and spills it to the first slot; ours the
     acknowledge row's. No effect: the reply as `Input[node] + Ack[..]` in
     three spellings; an unused scalar anywhere in the declarations.
-  - C section: NAOMI 4-aligns `const_dataEmpty_8c04ef04` and
-    `const_fortyFive_8c04ef10` (0x1ac, 0x1b8; size 0x1c4) after the 3-byte
-    "DGJ" initializer; SHC aligns string literals to 4 but not `const char`
-    arrays (measured), and other units need their names. Ours end at 0x1c0.
+  - C section: resolved by Taken 100 (the two strings are `input`'s
+    initializer literals, padded to 4).
 - **`title`: eight functions do not match** (92 do); the unit is still
   built from `naomi/asm/028ce4_title.src` (Taken 88, 98). Counts are
   `naomi_wip/helpers_title/tcc.sh`'s.
@@ -1644,7 +1683,8 @@ Each one says what was done and how to undo it.
 - **Left untested: `passenger`'s Ome BGM case** (`stopSceneTask`'s end and
   `skipStopTask`): NAOMI's Ome arm sets no track, so the call passes whatever
   r5 holds; nothing real to assert.
-- **Suite-level data in sh4objtest (proposal, 2026-11-30).** A string NAOMI moves
+- **Suite-level data in sh4objtest (proposal, 2026-11-30; superseded by
+  Taken 99-100: the strings are `input`'s, the copies are gone).** A string NAOMI moves
   out of a unit becomes an import of it, and a test reading it must
   `rellocate` it, so the DC test gets a NAOMI copy. 11 copies: 10 of
   `asset_queues` (`_const_dataEmpty_8c04ef04`,
@@ -1836,11 +1876,8 @@ Each one says what was done and how to undo it.
 - **Waiting on you (2026-12-01): the overnight run's decisions, with
   recommendations.** Numbered as in the morning summary; details in the
   bullets named.
-  1. Suite-level `data` map in sh4objtest (above, option (e)): implement
-     and release.
-     Taken 99 (`asset_queues`' data in `input`), if the NAOMI half
-     (`input` and `cabinet` one object) also holds, makes it unnecessary:
-     the eight pure copies already equal the DC tests.
+  1. Suite-level `data` map in sh4objtest (above, option (e)): superseded
+     by Taken 99-100; no sh4objtest feature needed.
   2. Inferred names (above): `var_relining` (only 0/1 stored);
      `var_checksumFailed_8c173cac` yes; note the 0/1/2 vibration calls
      doing nothing on NAOMI in `docs/gameplay.md`.
@@ -1948,3 +1985,4 @@ Each one says what was done and how to undo it.
 - docs: the older-SHC axis for `0475c4`, `cabinet` and `title`: every older compiler only adds misses, so `cart` alone wants SHC 5.0 (under Open, `cart`).
 - docs: `0ab094` triaged: Ninja's `njLoadTextureLN_` in a revision we lack (library, not ported); `0fa268` (`sg_sd` stream) and `076b5c` (NAOMI system init) library too.
 - src: `asset_queues`' initialized data (`init_dataEmpty`, the four `init_btnRemap*` tables) moved into `input`, layout unchanged in all three builds; NAOMI's `input`+`cabinet` half still to do (Taken 99).
+- naomi: `input` and `cabinet` one object (`naomi/023468_input`, built from asm until `cabinet`'s misses are fixed): C, D and B match the ROM's order, the two `*_IN_CABINET` flags gone, `input`'s four B variables public, nine NAOMI test copies deleted (Taken 100).

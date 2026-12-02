@@ -4,7 +4,6 @@
 
 #include "0129cc_game.h"
 #include "version.h"
-#include "023be8_cabinet.h"
 
 /* The two PDS_PERIPHERAL.support values the game accepts, masked with
  * BT_CONTROLLER: the standard pad and the racing controller. */
@@ -23,6 +22,27 @@ typedef struct {
     unsigned int physical_0x00;
     unsigned int logical_0x04;
 } ButtonRemap;
+
+/* Menu dpad auto-repeat. */
+typedef struct {
+    int active_0x00;
+    int counter_0x04;
+    int period_0x08;
+    int totalFrames_0x0c;
+} KeyRepeat;
+
+/* Only input uses these. Declared ahead of cabinet's B, which shares the
+ * object on NAOMI: SHC lays B out by first declaration. */
+extern KeyRepeat var_keyRepeat_8c157ad4;
+extern Uint32 var_stickLatchX_8c157ae4;
+extern Uint32 var_stickLatchY_8c157ae8;
+#if NAOMI_CHANGE_BOOT_SENTINEL_8_BYTES
+extern char var_bootSentinel_8c157aec[8];
+#else
+extern char var_bootSentinel_8c157aec[12];
+#endif
+
+#include "023be8_cabinet.h"
 
 extern char *init_dataEmpty_8c03be7c;
 extern ButtonRemap init_btnRemapManual_8c03be80[7];

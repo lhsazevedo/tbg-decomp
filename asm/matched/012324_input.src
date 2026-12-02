@@ -24,16 +24,16 @@
           .EXPORT     _init_btnRemapAuto_8c03beb8
           .EXPORT     _init_btnRemapWheelManual_8c03bef0
           .EXPORT     _init_btnRemapWheelAuto_8c03bf18
+          .EXPORT     _var_keyRepeat_8c157ad4
+          .EXPORT     _var_stickLatchX_8c157ae4
+          .EXPORT     _var_stickLatchY_8c157ae8
+          .EXPORT     _var_bootSentinel_8c157aec
 
           .AIFDEF UNIT_TESTING
           .EXPORT     _inputMenuTask_8c012324
           .EXPORT     _inputAutoTask_8c012718
           .EXPORT     _inputManualTask_8c012504
-          .EXPORT     _var_bootSentinel_8c157aec
           .EXPORT     _const_fortyFive_8c033358
-          .EXPORT     _var_keyRepeat_8c157ad4
-          .EXPORT     _var_stickLatchX_8c157ae4
-          .EXPORT     _var_stickLatchY_8c157ae8
           .AENDI
           .SECTION     P, CODE, ALIGN=4
 _inputMenuTask_8c012324:

@@ -69,9 +69,6 @@ return new class extends TestCase {
 
     private function setUpLink(int $busy, int $in, int $out): void
     {
-        $this->setSize('_var_motorLink_8c1742d8', 0x0c);
-        $this->setSize('_var_outputs_8c174160', 4);
-        $this->setSize('_var_switches_8c173d4e', 16);
         $this->initUint8($this->addressOf('_var_outputs_8c174160') + 2, $busy);
         $this->initUint16($this->addressOf('_var_switches_8c173d4e'), $in);
         $this->initUint16($this->addressOf('_var_switches_8c173d4e') + 8, $out);

@@ -1,5 +1,6 @@
 /* @unit Input */
 #include <shinobi.h>
+#include "0100bc_sound.h"
 #include "010e90_vibration.h"
 #include "011120_asset_queues.h"
 #include "012324_input.h"
@@ -26,34 +27,21 @@
 #define REPEAT_PERIOD    6 /* and between repeats after that */
 #define REPEAT_RAMP     30 /* held this long, it goes to every frame */
 
-/* =================
- * Type Declarations
- * =================
- */
-
-/* Menu dpad auto-repeat. */
-typedef struct {
-    int active_0x00;
-    int counter_0x04;
-    int period_0x08;
-    int totalFrames_0x0c;
-} KeyRepeat;
-
 /* =======================
  * Non-initialized Globals
  * =======================
  */
 
-STATIC KeyRepeat var_keyRepeat_8c157ad4;
+KeyRepeat var_keyRepeat_8c157ad4;
 
 /* Last dpad direction the analog stick stood for, so a held stick presses once. */
-STATIC Uint32 var_stickLatchX_8c157ae4;
-STATIC Uint32 var_stickLatchY_8c157ae8;
+Uint32 var_stickLatchX_8c157ae4;
+Uint32 var_stickLatchY_8c157ae8;
 
 #if NAOMI_CHANGE_BOOT_SENTINEL_8_BYTES
-STATIC char var_bootSentinel_8c157aec[8];
+char var_bootSentinel_8c157aec[8];
 #else
-STATIC char var_bootSentinel_8c157aec[12];
+char var_bootSentinel_8c157aec[12];
 #endif
 
 /* ===================
@@ -62,11 +50,7 @@ STATIC char var_bootSentinel_8c157aec[12];
  */
 
 /* The base dir a queue carries when it holds nothing to load. */
-#if NAOMI_CHANGE_DATA_EMPTY_IN_CABINET
-char *init_dataEmpty_8c03be7c = const_dataEmpty_8c04ef04;
-#else
 char *init_dataEmpty_8c03be7c = "DATA EMPTY";
-#endif
 
 ButtonRemap init_btnRemapManual_8c03be80[7] = {
     /* physical, logical */
@@ -105,11 +89,7 @@ ButtonRemap init_btnRemapWheelAuto_8c03bf18[5] = {
     { 0, PDD_DGT_ST },
 };
 
-#if NAOMI_CHANGE_FORTY_FIVE_IN_CABINET
-STATIC const char *init_fortyFive_8c03bf40 = const_fortyFive_8c04ef10;
-#else
 STATIC const char *init_fortyFive_8c03bf40 = "FortyFive";
-#endif
 
 #if NAOMI_CHANGE_MOTOR_STATUS
 STATIC void FUN_8c023ab8(MotorLink *link);

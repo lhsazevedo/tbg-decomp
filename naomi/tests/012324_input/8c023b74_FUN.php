@@ -19,7 +19,6 @@ return new class extends TestCase {
 
     private function runPhase(int $phase, string $check): void
     {
-        $this->setSize('_var_motorLink_8c1742d8', 0x0c);
         $this->initUint32($this->addressOf('_var_motorLink_8c1742d8') + 4, $phase);
 
         $this->call('_FUN_8c023b74');

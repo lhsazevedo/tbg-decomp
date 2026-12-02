@@ -1,6 +1,6 @@
 <?php
 
-// NAOMI_CHANGE_DATA_EMPTY_IN_CABINET: "DATA EMPTY" is game's.
+// NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS: the cases that end in WhileChecksumFailed.
 
 declare(strict_types=1);
 

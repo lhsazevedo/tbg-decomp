@@ -1,5 +1,7 @@
 /* @unit Cabinet */
-/* 8c023be8: NAOMI-only. */
+/* NAOMI's input object: DC input's source, then the cabinet's (8c023be8,
+   NAOMI-only). */
+#include "012324_input.c"
 #include <shinobi.h>
 #include "includes.h"
 #include "0100bc_sound.h"
@@ -1213,7 +1215,3 @@ void CabinetInit_8c024e8e(void) {
     FUN_8c0487f8();
     memset(&var_settings_8c174164, 0, sizeof(CabinetSettings));
 }
-
-/* asset_queues' and input's */
-const char const_dataEmpty_8c04ef04[] = "DATA EMPTY";
-const char const_fortyFive_8c04ef10[] = "FortyFive";

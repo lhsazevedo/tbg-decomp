@@ -201,12 +201,6 @@
 #define NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS NAOMI_DEFAULT
 #endif
 
-/* asset_queues' empty base dir points at cabinet's "DATA EMPTY"; asset_queues
-   has no C section. */
-#ifndef NAOMI_CHANGE_DATA_EMPTY_IN_CABINET
-#define NAOMI_CHANGE_DATA_EMPTY_IN_CABINET NAOMI_DEFAULT
-#endif
-
 /* MenuState gains a word at 0x78 (unidentified; title's), which moves
    bupInfo_0x78 to 0x7c. */
 #ifndef NAOMI_CHANGE_MENU_STATE_WORD_0X78
@@ -256,11 +250,6 @@
    TitleShowStopMap_8c02ad5c(1). */
 #ifndef NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
 #define NAOMI_CHANGE_ARCADE_RUN_END_SCREEN NAOMI_DEFAULT
-#endif
-
-/* InputCheckColdBoot's "FortyFive" is cabinet's (8C04EF10, after "DATA EMPTY"). */
-#ifndef NAOMI_CHANGE_FORTY_FIVE_IN_CABINET
-#define NAOMI_CHANGE_FORTY_FIVE_IN_CABINET NAOMI_DEFAULT
 #endif
 
 /* var_bootSentinel is 8 bytes: strcpy's "FortyFive" runs 2 bytes into cabinet's
