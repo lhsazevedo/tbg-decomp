@@ -1833,6 +1833,39 @@ Each one says what was done and how to undo it.
   - `FUN_8c0478ec`: see Taken 119; left, the second loop's word
     temporary (r3 vs r2), not moved by types, loop forms, the first
     block's order or the dead store's place and content.
+  Second combination pass (2026-12-02, Taken 120-121; `naomi_wip/lib_combo`,
+  seeds `lbs*`, `utt*`, `cce*`, `a20*`, `ack*`: about 140 moves, 2.7k
+  subsets up to three): 431 -> 395.
+  - `nlaLoadBootService` (8): the oracle's table puts 0x0c010000 and the
+    mask in bucket 0 (both priori 4); 0x0c010000 at priori 3 matches.
+    `copyBoot(var_8c2528fc, ..)` (the global read back) gives the ROM's
+    registers (4; left, the load the ROM does not have): not kept, the
+    ROM copies to the constant. It drops 0xac018000 from the candidates,
+    so the quicksort's input changes. No effect: the copy's constants as
+    other types or forms, the helper's parameter types, the store's
+    place; worse: an inline validity helper (26-31), `src`/`dst`/`mask`/
+    magic locals (12-34), the read-back in a local or chain (15-16), the
+    copy written out (20).
+  - `nlaUpdateTotalTime` (6): an inline RTC helper (16-38), an inline
+    elapsed or store helper (16-25), a `start` or `base` local (14-30),
+    `now + (p[1] - start)` (10), comma form (31); `*(p + 1)`, `register`:
+    6.
+  - `nlaCheckCreditEnough` (16): the arms as the ROM has them: the second
+    a plain indexed store, the first `coin = &field_0x30[0]; coin[0] =
+    coin[1] = 0;` (`&..[0]`, not the array: with the plain arm the 0
+    stops being a candidate). Same count (16), but all of it is one
+    swap, `&var_8c252a40` and `sequence * 4` in r10/r11; the oracle
+    matches with `coin`'s priori -1 only (its three references to two).
+    `coin = &field_0x30[1]; field_0x30[0] = *coin = 0;` (two references)
+    gives the registers (12) but not the arm. No effect: block-scoped
+    `coin`, an inline helper, `+ 0`, declaration orders; worse: a `work`
+    pointer (24-54), the chute forms (20-42).
+  - `FUN_8c048a20` (12, Taken 120): the last copy's 6 assignment orders,
+    the second copy's 6, the 6 declaration orders of `src`/`dst`/`n`, an
+    inline copy helper (38), a `for` count (34), the copy through `p`:
+    none moves it.
+  - `nlaJAMMAAcknowledge2` pair (7, Taken 121): the copy as pointer loops
+    (`p`, `top`, `end`, `while`/`for`): 10-32 with the `ret` loop.
   - Batch 2 (Taken 84), six more:
     - `nlaLoadBootService` (8, was 16): `v &= 0x0fff0000;` as its own
       statement gives the word r4 (the oracle's `v +2`). Left: 0x0c010000 and
@@ -2509,3 +2542,4 @@ Each one says what was done and how to undo it.
 - naomi: `0475c4`'s CRC functions, combination search recorded under Open: `FUN_8c04778c` gets the ROM's forwarded `b` (8, not kept), `FUN_8c04761a` the oracle's dist 2; none reaches 0.
 - naomi/src: `0475c4`'s `FUN_8c048a20` 20 -> 12, the frame in a `top` local reread for the second header (Taken 120; combination search in `naomi_wip/lib_combo`); 431 -> 423, the unit still built from asm.
 - naomi/src: `0475c4`'s `nlaJAMMAAcknowledge2` pair 25 -> 7 and 17 -> 7, the send loops test an unassigned `ret` (SHC reads it as r15: the ROM's test, no retry) (Taken 121); 423 -> 395, the unit still built from asm.
+- naomi: `0475c4`'s small misses, second combination search recorded under Open: `nlaCheckCreditEnough`'s arms as the ROM's (one register swap left, 16), `nlaLoadBootService` 4 only with a read the ROM lacks; neither kept.
