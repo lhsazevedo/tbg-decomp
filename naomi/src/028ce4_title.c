@@ -1220,17 +1220,19 @@ STATIC int stopMapLoading_8c02a588(StopMap *map) {
                 map->timer_0x18 = 600;
                 break;
             case 0:
-                if (var_8c173cb4) {
-                    for (i = 0, sum = 0; i < 32; i++) {
-                        sum += ((Uint8 *) var_8c173cb4)[i];
-                    }
-                    stored = (int *) ((Uint8 *) var_8c173cb4 + 32);
-                    if (*stored != sum) {
-                        var_checksumFailed_8c173cac = 1;
-                    }
-                    syFree(var_8c173cb4);
-                    var_8c173cb4 = NULL;
+                /* Returns no value: the ROM leaves the switch's 0 in r0. */
+                if (!var_8c173cb4) {
+                    return;
                 }
+                for (i = 0, sum = 0; i < 32; i++) {
+                    sum += ((Uint8 *) var_8c173cb4)[i];
+                }
+                stored = (int *) ((Uint8 *) var_8c173cb4 + 32);
+                if (*stored != sum) {
+                    var_checksumFailed_8c173cac = 1;
+                }
+                syFree(var_8c173cb4);
+                var_8c173cb4 = NULL;
                 break;
         }
     }

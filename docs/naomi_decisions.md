@@ -1477,6 +1477,13 @@ Each one says what was done and how to undo it.
     those exports (`338060`, `341b34`, `34464c`, `37e080`, `37ef60`: sizes
     and kept offsets equal) and the two users' renamed relocation targets
     (code). All three matching builds match. Undo: revert the commit.
+109. **`stopMapLoading`'s null buffer returns no value** (`return;` in an
+    `int` function): NAOMI's branch for kind 0 with no buffer jumps past
+    the shared `mov #0,r0` to the epilogue, so r0 keeps the switch's 0. A
+    bare `return` reproduces that path and the label that keeps the `mov`
+    before the `lds` (2 -> 0); every `return 0`/`break` spelling of it
+    sets r0 or merges the exit. The forcing oracle had nothing to move
+    (registers already match, T0). Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1874,18 +1881,9 @@ Each one says what was done and how to undo it.
     right after `node` (83), after `board` (79), after `switches` (71).
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
-- **`title`: seven functions do not match** (93 do); the unit is still
+- **`title`: six functions do not match** (94 do; `stopMapLoading` by Taken 109); the unit is still
   built from `naomi/asm/028ce4_title.src` (Taken 88, 98, 101). Counts are
   `naomi_wip/helpers_title/tcc.sh`'s.
-  - `stopMapLoading` (2 lines): the return block. NAOMI's null-buffer
-    branch in case 0 jumps past `mov #0,r0` (r0 is the switch value, 0);
-    ours schedules the `mov` after the `lds`. No effect or worse: `if
-    (!buf) break;`, `return 0` inside, `!= NULL`, `RouteGetLatch() == 0`,
-    the outer `if` as an early return, case 0 first, `sum != *stored`,
-    the last `break` dropped, the declarations reordered. Third pass, no
-    effect or worse: `return 0` at the end of cases 1 and 2 (15), a
-    `default: break;` (2), `if (RouteGetLatch() != FALSE) { return 0; }
-    else {..}` (7).
   - `drawRows` (18): the frame slots of `y` and `rows` swap (NAOMI: y at
     sp+4). They tie (priori 7, profit -3); forcing either by one priori
     gives dist 2, not a match; forcing the slots, worse. No effect or
@@ -2143,3 +2141,4 @@ Each one says what was done and how to undo it.
 - scripts: `dcdiff.py` compares every data section, code told by the object's section attribute (`BSG`, `DSG`, `CSG`, ... were skipped), an empty data section is an error; `dcdiff_test.py` (Taken 107).
 - naomi/asm: library labels spanning several SDK variables split at the members' exports (`kdapi_`, `njGlobal_`, `njModelGlobal_`, `sd_buffer_`, `sd_global_variable_`/`syCache_`): 16 labels, 69 new, six placeholders renamed; no byte moved (Taken 108).
 - naomi: `io`'s seven cabinet misses, fourth pass: about 90 variants measured, nothing moved (the closest, `readReplies` 53 -> 51, takes two spellings of one read; not kept); recorded under Open.
+- naomi/src: `title`'s `stopMapLoading` returns no value for a missing buffer, as the ROM does (2 -> 0); six misses left (Taken 109).
