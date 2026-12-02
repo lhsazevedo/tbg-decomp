@@ -17,18 +17,24 @@ Commands run natively (see `docs/setup.md`) or inside Docker:
 # Rev A (V2.000) instead of the original (see docs/rev_a.md)
 ./build.py [regular|matching] --version reva
 
-# Test (full suite; --parallel speeds this up, sh4objtest v0.1.28+)
+# Test (one file, or a whole unit's directory; builds only the objects they run against)
+./scripts/run_tests.py -p --workers=2 tests/path/to/test.php
+
+# Test (full suite; only the orchestrator, see below)
 ./scripts/run_tests.py --parallel
 
-# Test (one file, or a whole unit's directory -- the path must be absolute,
-# /app/... inside Docker; a relative one silently matches nothing and exits 0)
-./scripts/run_tests.py -p /app/tests/path/to/test.php
-
 # Test (single file + debug trace)
-./scripts/run_tests.py /app/tests/path/to/test.php -d
+./scripts/run_tests.py tests/path/to/test.php -d
 ```
 
 A matching build (`./build.py matching`) prints `Yay! Build matches :)`; a non-matching build prints `Project built :)`.
+
+Agents often run in parallel on one 8-core machine. A subagent runs only the
+tests of the units it touched (both suites if NAOMI has the unit), with
+`--parallel --workers=2`; the full suites and `scripts/lint.sh` are the
+orchestrator's, once, at the end. Run checks in the foreground with their
+output in a file, never as a background job polled for a marker line: a
+marker that never comes hangs the agent.
 
 ## Directory Map
 
