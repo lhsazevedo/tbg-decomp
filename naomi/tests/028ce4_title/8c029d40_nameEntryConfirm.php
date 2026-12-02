@@ -8,7 +8,7 @@ return new class extends TestCase {
     private function entry(int $kind, int $count, int $accelHeld, int $brakeHeld): int
     {
         foreach (['_njSetTexture', '_njQuadTextureStart', '_njSetQuadTexture', '_njQuadTextureEnd',
-            '_CabinetGetAxis_8c024c26', '_CabinetGetSwitches_8c024c7e', '_CabinetSetRankName_8c0246c2'] as $fn) {
+            '_IoGetAxis_8c024c26', '_IoGetSwitches_8c024c7e', '_IoSetRankName_8c0246c2'] as $fn) {
             $this->setSize($fn, 4);
         }
         $this->initUint32($this->addressOf('_var_rankingSheet_8c1d912c'), 0x00c0ffe4);
@@ -41,11 +41,11 @@ return new class extends TestCase {
 
     private function shouldRelease(int $entry, int $accel, int $brake): void
     {
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($accel);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn($accel);
         if ($accel < 100) {
             $this->shouldWriteByte($entry + 0xbf, 0);
         }
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($brake);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($brake);
         if ($brake < 120) {
             $this->shouldWriteByte($entry + 0xc0, 0);
         }
@@ -70,10 +70,10 @@ return new class extends TestCase {
         $this->call('_nameEntryConfirm_8c029d40')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn(101);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn(101);
         $this->shouldCall('_filterName_8c02951e')->with($entry + 0xb8);
         $this->shouldWriteLong($entry + 0x00, 4);
-        $this->shouldCall('_CabinetSetRankName_8c0246c2')->with(1, 6, $entry + 0xbc);
+        $this->shouldCall('_IoSetRankName_8c0246c2')->with(1, 6, $entry + 0xbc);
         $this->shouldCall('_showRanking_8c0294e4')->with(2, 6, 1);
         $this->shouldRelease($entry, 101, 119);
     }
@@ -85,8 +85,8 @@ return new class extends TestCase {
         $this->call('_nameEntryConfirm_8c029d40')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn(100);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 2)->andReturn(2);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn(100);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 2)->andReturn(2);
         $this->shouldRelease($entry, 100, 120);
     }
 
@@ -97,9 +97,9 @@ return new class extends TestCase {
         $this->call('_nameEntryConfirm_8c029d40')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn(100);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 2)->andReturn(0);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn(121);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn(100);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 2)->andReturn(0);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn(121);
         $this->shouldWriteLong($entry + 0x00, 2);
         $this->shouldWriteByte($entry + 0xbe, 0xff);
         $this->shouldWriteByte($entry + 0xc0, 1);
@@ -114,9 +114,9 @@ return new class extends TestCase {
         $this->call('_nameEntryConfirm_8c029d40')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn(100);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 2)->andReturn(0);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn(121);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn(100);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 2)->andReturn(0);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn(121);
         $this->shouldWriteLong($entry + 0x00, 2);
         // letters_0x04[-1] is count_0x00's top byte
         $this->shouldWriteByte($entry + 0xbb, 0xff);
@@ -133,9 +133,9 @@ return new class extends TestCase {
         $this->call('_nameEntryConfirm_8c029d40')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn(100);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 2)->andReturn(0);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn(121);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn(100);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 2)->andReturn(0);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn(121);
         $this->shouldRelease($entry, 100, 121);
     }
 };

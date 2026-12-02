@@ -109,7 +109,7 @@ return new class extends TestCase {
         $this->shouldCall('_AsqSetSeedA_8c012160')->with(0xcafe0001);
         $this->shouldCall('_AsqSetSeedB_8c0121a2')->with(0xcafe0001);
 
-        $this->shouldCall('_InputInstall_8c0128cc')->with(1);
+        $this->shouldCall('_IoInstall_8c0128cc')->with(1);
     }
 
     private function shouldInstallTheDrive(bool $routeArrows): void

@@ -13,7 +13,7 @@ return new class extends TestCase {
     private function resolveSymbols(): void
     {
         $this->setSize('_var_hudState_8c22643c', 0x40);
-        $this->setSize('_CabinetSubtractTally_8c0246ea', 4);
+        $this->setSize('_IoSubtractTally_8c0246ea', 4);
     }
 
     public function test_offense_code_0x30000_relines(): void
@@ -44,7 +44,7 @@ return new class extends TestCase {
         $this->shouldCall('_armCooldowns_8c02b578')->with(2);
         $this->shouldWriteLong($runState + 0x00, 6);
         $this->shouldCall('_adjustPoints_8c02b464')->with(8, -30 & 0xffffffff);
-        $this->shouldCall('_CabinetSubtractTally_8c0246ea')->with(-30 & 0xffffffff);
+        $this->shouldCall('_IoSubtractTally_8c0246ea')->with(-30 & 0xffffffff);
         $this->shouldCall('_armCooldowns_8c02b578')->with(2);
         $this->shouldWriteLongTo('_var_cooldownCollision_8c228690', 0x7fff);
     }
@@ -63,7 +63,7 @@ return new class extends TestCase {
         $this->shouldCall('_armCooldowns_8c02b578')->with(2);
         $this->shouldWriteLong($runState + 0x00, 6);
         $this->shouldCall('_adjustPoints_8c02b464')->with(8, -30 & 0xffffffff);
-        $this->shouldCall('_CabinetSubtractTally_8c0246ea')->with(-30 & 0xffffffff);
+        $this->shouldCall('_IoSubtractTally_8c0246ea')->with(-30 & 0xffffffff);
         $this->shouldWriteLong($runState + 0x0c, 0);
         $this->shouldCall('_armCooldowns_8c02b578')->with(2);
         $this->shouldWriteLongTo('_var_cooldownCollision_8c228690', 0x7fff);

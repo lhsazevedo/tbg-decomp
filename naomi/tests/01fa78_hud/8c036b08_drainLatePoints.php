@@ -21,7 +21,7 @@ return new class extends TestCase {
 
         $this->call('_drainLatePoints_8c036b08')->with($runState);
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
     }
 
     public function test_late_drains_on_the_second(): void
@@ -30,11 +30,11 @@ return new class extends TestCase {
 
         $this->call('_drainLatePoints_8c036b08')->with($runState);
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
         $this->shouldCall('_GradeDrawLateBlink_8c042c94');
         $this->shouldCall('__modls')->with(300, 30)->using(new RiroCallingConvention())->andReturn(0);
         $this->shouldWriteLong($runState + 0x0c, 43);
-        $this->shouldCall('_CabinetSubtractTally_8c0246ea')->with(-7 & 0xffffffff);
+        $this->shouldCall('_IoSubtractTally_8c0246ea')->with(-7 & 0xffffffff);
     }
 
     public function test_late_floors_the_points(): void
@@ -43,7 +43,7 @@ return new class extends TestCase {
 
         $this->call('_drainLatePoints_8c036b08')->with($runState);
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
         $this->shouldCall('_GradeDrawLateBlink_8c042c94');
         $this->shouldCall('__modls')->with(301, 30)->using(new RiroCallingConvention())->andReturn(1);
         $this->shouldWriteLong($runState + 0x0c, 0);

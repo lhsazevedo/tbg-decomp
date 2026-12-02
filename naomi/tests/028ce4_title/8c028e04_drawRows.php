@@ -15,7 +15,7 @@ return new class extends TestCase {
 
     private function screen(int $mode, int $table, int $highlight, int $blink): int
     {
-        $this->setSize('_CabinetGetRanking_8c0249d0', 4);
+        $this->setSize('_IoGetRanking_8c0249d0', 4);
         $this->setSize('_QuadSpriteDraw_8c027660', 4);
         $this->setSize('__quick_evn_mvn', 4);
         $this->setSize('__modls', 4);
@@ -70,7 +70,7 @@ return new class extends TestCase {
         $this->call('_drawRows_8c028e04')->with($screen);
 
         $this->shouldCopy();
-        $this->shouldCall('_CabinetGetRanking_8c0249d0')->with(1)->andReturn($entries);
+        $this->shouldCall('_IoGetRanking_8c0249d0')->with(1)->andReturn($entries);
         $this->shouldCall('_rowShown_8c028e00')->with($screen, 0)->andReturn(1);
         $this->shouldWriteLong($screen + 0x40, 1);
         $this->shouldDraw(15, 0, 32.0, 112.0);
@@ -94,7 +94,7 @@ return new class extends TestCase {
         $this->call('_drawRows_8c028e04')->with($screen);
 
         $this->shouldCopy();
-        $this->shouldCall('_CabinetGetRanking_8c0249d0')->with(0)->andReturn($entries);
+        $this->shouldCall('_IoGetRanking_8c0249d0')->with(0)->andReturn($entries);
         $this->shouldCall('_rowSlideIn_8c028d60')->with($screen, 0)->andReturn(1);
         $this->shouldDraw(11, 0, 98.0, 112.0);
         $this->shouldDraw(11, 1, 74.0, 112.0);
@@ -122,7 +122,7 @@ return new class extends TestCase {
         $this->call('_drawRows_8c028e04')->with($screen);
 
         $this->shouldCopy();
-        $this->shouldCall('_CabinetGetRanking_8c0249d0')->with(1)->andReturn($entries);
+        $this->shouldCall('_IoGetRanking_8c0249d0')->with(1)->andReturn($entries);
         $this->shouldCall('_rowShown_8c028e00')->with($screen, 0)->andReturn(1);
         $this->shouldWriteLong($screen + 0x40, 16);
         $this->shouldWriteLong($screen + 0x40, 0);

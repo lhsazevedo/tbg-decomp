@@ -9,7 +9,7 @@ return new class extends TestCase {
     {
         $this->call('_setPhaseFromCue_8c036ace')->with(0x030305);
 
-        $this->shouldCall('_CabinetSetLamps_8c024560')->with(0, 1);
+        $this->shouldCall('_IoSetLamps_8c024560')->with(0, 1);
         $this->shouldWriteLong($this->addressOf('_var_phase_8c242e2c'), 3);
     }
 

@@ -4,7 +4,7 @@
 #include "01f3c0_ending.h"
 #include "0100bc_sound.h"
 #include "011120_asset_queues.h"
-#include "012324_input.h"
+#include "012324_io.h"
 #include "0129cc_game.h"
 #include "013ae8_route.h"
 #include "014a9c_tasks.h"
@@ -349,7 +349,7 @@ void EndingStart_8c01f954(void)
     var_menuState_8c1bc7a8.instructorSprite_0x60 =
         init_instructorDialogs_8c044c08[var_dialogQueue_8c225fbc[0]]->spriteNo_0x04;
 
-    InputInstall_8c0128cc(0);
+    IoInstall_8c0128cc(0);
 
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, GameSoftResetTask_8c012f44, &task, &state, 0);
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, (void *) creditsTask_8c01f658, &task, &state, 0);

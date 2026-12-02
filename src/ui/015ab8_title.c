@@ -2,7 +2,7 @@
 
 #include <shinobi.h>
 #include <sg_sd.h>
-#include "012324_input.h"
+#include "012324_io.h"
 #include "0129cc_game.h"
 #include "013ae8_route.h"
 #include "014a9c_tasks.h"
@@ -176,7 +176,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
         case TITLE_STATE_0X06_ADX_FADE_OUT: {
             if (var_isFading_8c226568 == FALSE) {
                 /* The no-save warning shows once per power-on. */
-                if (InputCheckColdBoot_8c012984() == FALSE || VmSelectUpdateAllStatus_8c019550(init_saveNames_8c044d50, 3) != FALSE) {
+                if (IoCheckColdBoot_8c012984() == FALSE || VmSelectUpdateAllStatus_8c019550(init_saveNames_8c044d50, 3) != FALSE) {
                     var_menuState_8c1bc7a8.state_0x18 = TITLE_STATE_0X0A_TITLE_FADE_IN;
                     LOG_DEBUG(("[TITLE] State changed: 0X0A_TITLE_FADE_IN\n"))
                     RenderStartFadeIn_8c022a9c(10);
@@ -418,7 +418,7 @@ STATIC void titleTask_8c015ab8(Task* task, void *state) {
 void TitleStart_8c015fd6 (Bool direct) {
     Task* installed_task;
     void* installed_state;
-    InputInstall_8c0128cc(0);
+    IoInstall_8c0128cc(0);
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, &GameSoftResetTask_8c012f44, &installed_task, &installed_state, 0);
 
     njSetBackColor(0,0,0);

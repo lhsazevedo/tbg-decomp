@@ -29,9 +29,9 @@ return new class extends TestCase {
 
         $this->call('_initNameEntry_8c02a138')->with($entry, 1, 6, 2);
 
-        $this->shouldCall('_CabinetGetAxisRange_8c0249e4')->with(0)->andReturn($this->range(0xf0, 0x10, 0x80));
-        $this->shouldCall('_CabinetGetAxisRange_8c0249e4')->with(1)->andReturn($this->range(0xe0, 0x20, 0x80));
-        $this->shouldCall('_CabinetGetAxisRange_8c0249e4')->with(2)->andReturn($this->range(0xc0, 0x18, 0x80));
+        $this->shouldCall('_IoGetAxisRange_8c0249e4')->with(0)->andReturn($this->range(0xf0, 0x10, 0x80));
+        $this->shouldCall('_IoGetAxisRange_8c0249e4')->with(1)->andReturn($this->range(0xe0, 0x20, 0x80));
+        $this->shouldCall('_IoGetAxisRange_8c0249e4')->with(2)->andReturn($this->range(0xc0, 0x18, 0x80));
         $this->shouldCall('_memset')->with($entry, 0, 0xc4);
         $this->shouldWriteLong($entry + 0x00, 0);
         $this->shouldWriteLong($entry + 0x04, 1);

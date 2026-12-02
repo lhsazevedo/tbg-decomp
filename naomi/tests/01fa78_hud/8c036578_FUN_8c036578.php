@@ -48,6 +48,6 @@ return new class extends TestCase {
 
         $this->shouldCall('_TaskUninstall_8c014b66')->with($task);
         $this->shouldCall('_GameEnterDrive_8c01306e');
-        $this->shouldCall('_InputPollDrive_8c012970');
+        $this->shouldCall('_IoPollDrive_8c012970');
     }
 };

@@ -33,7 +33,7 @@ return new class extends TestCase {
 
         $this->call('_phaseAnnounce_8c036950')->with($overlay);
 
-        $this->shouldCall('_CabinetSetLamps_8c024560')->with(0, 1);
+        $this->shouldCall('_IoSetLamps_8c024560')->with(0, 1);
         $this->shouldWriteLong($overlay, 1);
     }
 

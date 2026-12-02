@@ -6,7 +6,7 @@
 #include "includes.h"
 #include "0100bc_sound.h"
 #include "011120_asset_queues.h"
-#include "012324_input.h"
+#include "012324_io.h"
 #include "0129cc_game.h"
 #include "013ae8_route.h"
 #include "014a9c_tasks.h"
@@ -387,7 +387,7 @@ STATIC void drawRows_8c028e04(RankingScreen *screen) {
     ScreenMotion *rows = &screen->rows_0x34;
     int stageSprites[2] = {9, 4};
     int stageSprite = stageSprites[screen->table_0x0c];
-    CabinetRankEntry *entry = CabinetGetRanking_8c0249d0(screen->table_0x0c);
+    CabinetRankEntry *entry = IoGetRanking_8c0249d0(screen->table_0x0c);
     int row;
     float y;
     float rowY;
@@ -589,8 +589,8 @@ STATIC void showRanking_8c0294e4(int mode, int highlight, int table) {
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, rankingTask_8c0293dc, &task, &state, sizeof(RankingScreen));
     screen = state;
     initRanking_8c029448(screen, highlight, table);
-    CabinetMotorSend_8c024554(-1);
-    CabinetRecordPlay_8c0248d8(mode);
+    IoMotorSend_8c024554(-1);
+    IoRecordPlay_8c0248d8(mode);
 }
 
 /* Replaces a few words with "IMA". */
@@ -628,7 +628,7 @@ STATIC void finishNameEntry_8c02959c(NameEntry *entry) {
     }
     filterName_8c02951e(&entry->input_0xb8);
     entry->mode_0x00 = 4;
-    CabinetSetRankName_8c0246c2(entry->table_0x04, entry->place_0x08, (Uint8 *) entry->input_0xb8.letters_0x04);
+    IoSetRankName_8c0246c2(entry->table_0x04, entry->place_0x08, (Uint8 *) entry->input_0xb8.letters_0x04);
     showRanking_8c0294e4(entry->playMode_0x10, entry->place_0x08, entry->table_0x04);
 }
 
@@ -715,7 +715,7 @@ STATIC void wheelStart_8c029818(ScreenMotion *wheel, int kind, float frames) {
 /* At the end of a step, the next letter while the steering stays past the
    threshold, else stop. */
 STATIC void wheelStep_8c029868(ScreenMotion *wheel, WheelThresholds *thresholds, int dir) {
-    int steering = CabinetGetAxis_8c024c26(0);
+    int steering = IoGetAxis_8c024c26(0);
 
     if (++wheel->counter_0x0c < wheel->duration_0x10) {
         return;
@@ -916,14 +916,14 @@ STATIC int nameEntryConfirm_8c029d40(NameEntry *entry) {
     drawName_8c0295f0(entry);
     njQuadTextureEnd();
     if (entry->wheel_0x18.kind_0x00 == 3) {
-        if (thresholds->accel_0x02 < CabinetGetAxis_8c024c26(1) || CabinetGetSwitches_8c024c7e(1, 2)) {
+        if (thresholds->accel_0x02 < IoGetAxis_8c024c26(1) || IoGetSwitches_8c024c7e(1, 2)) {
             if (!input->accelHeld_0x07) {
                 filterName_8c02951e(&entry->input_0xb8);
                 entry->mode_0x00 = 4;
-                CabinetSetRankName_8c0246c2(entry->table_0x04, entry->place_0x08, (Uint8 *) input->letters_0x04);
+                IoSetRankName_8c0246c2(entry->table_0x04, entry->place_0x08, (Uint8 *) input->letters_0x04);
                 showRanking_8c0294e4(entry->playMode_0x10, entry->place_0x08, entry->table_0x04);
             }
-        } else if (thresholds->brake_0x03 < CabinetGetAxis_8c024c26(2) && !input->brakeHeld_0x08) {
+        } else if (thresholds->brake_0x03 < IoGetAxis_8c024c26(2) && !input->brakeHeld_0x08) {
             entry->mode_0x00 = 2;
             input->letters_0x04[input->count_0x00 - 1] = -1;
             input->brakeHeld_0x08 = 1;
@@ -932,10 +932,10 @@ STATIC int nameEntryConfirm_8c029d40(NameEntry *entry) {
             }
         }
     }
-    if (thresholds->accel_0x02 > CabinetGetAxis_8c024c26(1)) {
+    if (thresholds->accel_0x02 > IoGetAxis_8c024c26(1)) {
         input->accelHeld_0x07 = 0;
     }
-    if (thresholds->brake_0x03 > CabinetGetAxis_8c024c26(2)) {
+    if (thresholds->brake_0x03 > IoGetAxis_8c024c26(2)) {
         input->brakeHeld_0x08 = 0;
     }
     finishNameEntry_8c02959c(entry);
@@ -958,19 +958,19 @@ STATIC int nameEntryInput_8c029e5c(NameEntry *entry) {
     drawName_8c0295f0(entry);
     njQuadTextureEnd();
     if (entry->wheel_0x18.kind_0x00 == 3) {
-        steering = CabinetGetAxis_8c024c26(0);
+        steering = IoGetAxis_8c024c26(0);
         if (thresholds->right_0x01 > steering) {
             wheelStart_8c029818(&entry->wheel_0x18, 1, stepFrames_8c0297f4(thresholds->right_0x01, steering, 1));
         } else if (thresholds->left_0x00 < steering) {
             wheelStart_8c029818(&entry->wheel_0x18, 0, stepFrames_8c0297f4(thresholds->right_0x01, steering, 0));
         }
-        if (thresholds->accel_0x02 < CabinetGetAxis_8c024c26(1) || CabinetGetSwitches_8c024c7e(1, 2)) {
+        if (thresholds->accel_0x02 < IoGetAxis_8c024c26(1) || IoGetSwitches_8c024c7e(1, 2)) {
             if (!input->accelHeld_0x07) {
                 input->accelHeld_0x07 = 1;
                 if (entry->wheel_0x18.first_0x08 == 26) {
                     filterName_8c02951e(&entry->input_0xb8);
                     entry->mode_0x00 = 4;
-                    CabinetSetRankName_8c0246c2(entry->table_0x04, entry->place_0x08,
+                    IoSetRankName_8c0246c2(entry->table_0x04, entry->place_0x08,
                                                 (Uint8 *) input->letters_0x04);
                     showRanking_8c0294e4(entry->playMode_0x10, entry->place_0x08, entry->table_0x04);
                     return 0;
@@ -988,7 +988,7 @@ STATIC int nameEntryInput_8c029e5c(NameEntry *entry) {
                     wheelStart_8c029818(&entry->wheel_0x18, 2, 5.0f);
                 }
             }
-        } else if (thresholds->brake_0x03 < CabinetGetAxis_8c024c26(2) && !input->brakeHeld_0x08
+        } else if (thresholds->brake_0x03 < IoGetAxis_8c024c26(2) && !input->brakeHeld_0x08
                    && input->count_0x00 - 1 >= 0) {
             input->letters_0x04[input->count_0x00 - 1] = -1;
             input->brakeHeld_0x08 = 1;
@@ -997,10 +997,10 @@ STATIC int nameEntryInput_8c029e5c(NameEntry *entry) {
             }
         }
     }
-    if (thresholds->accel_0x02 > CabinetGetAxis_8c024c26(1)) {
+    if (thresholds->accel_0x02 > IoGetAxis_8c024c26(1)) {
         input->accelHeld_0x07 = 0;
     }
-    if (thresholds->brake_0x03 > CabinetGetAxis_8c024c26(2)) {
+    if (thresholds->brake_0x03 > IoGetAxis_8c024c26(2)) {
         input->brakeHeld_0x08 = 0;
     }
     finishNameEntry_8c02959c(entry);
@@ -1057,9 +1057,9 @@ STATIC void initNameEntry_8c02a138(NameEntry *entry, int table, int place, int p
     AxisRange accel;
     AxisRange brake;
 
-    steering = CabinetGetAxisRange_8c0249e4(0);
-    accel = CabinetGetAxisRange_8c0249e4(1);
-    brake = CabinetGetAxisRange_8c0249e4(2);
+    steering = IoGetAxisRange_8c0249e4(0);
+    accel = IoGetAxisRange_8c0249e4(1);
+    brake = IoGetAxisRange_8c0249e4(2);
     memset(entry, 0, sizeof(NameEntry));
     entry->mode_0x00 = 0;
     entry->table_0x04 = table;
@@ -1117,10 +1117,10 @@ STATIC void queueCourseMacFiles_8c02a2da(int course) {
             } else {
                 *variants += 0x100;
             }
-            CabinetQueueMacFile_8c0240a0(((*variants & 0xff00) >> 8) + 3, &var_currentCourse_8c1bb868.macCpu1_0x24);
-            CabinetQueueMacFile_8c0240a0(13, &var_currentCourse_8c1bb868.macSignal_0x38);
-            CabinetQueueMacFile_8c0240a0(18, &var_currentCourse_8c1bb868.macHumG0_0x30);
-            CabinetQueueMacFile_8c0240a0(19, &var_currentCourse_8c1bb868.macHumM0_0x34);
+            IoQueueMacFile_8c0240a0(((*variants & 0xff00) >> 8) + 3, &var_currentCourse_8c1bb868.macCpu1_0x24);
+            IoQueueMacFile_8c0240a0(13, &var_currentCourse_8c1bb868.macSignal_0x38);
+            IoQueueMacFile_8c0240a0(18, &var_currentCourse_8c1bb868.macHumG0_0x30);
+            IoQueueMacFile_8c0240a0(19, &var_currentCourse_8c1bb868.macHumM0_0x34);
             break;
         case 1:
             var_courseVariants_8c1d9138.course_0x04 = 1;
@@ -1130,10 +1130,10 @@ STATIC void queueCourseMacFiles_8c02a2da(int course) {
             } else {
                 *variants += 1;
             }
-            CabinetQueueMacFile_8c0240a0((*variants & 0xff), &var_currentCourse_8c1bb868.macCpu1_0x24);
-            CabinetQueueMacFile_8c0240a0(13, &var_currentCourse_8c1bb868.macSignal_0x38);
-            CabinetQueueMacFile_8c0240a0(16, &var_currentCourse_8c1bb868.macHumG0_0x30);
-            CabinetQueueMacFile_8c0240a0(17, &var_currentCourse_8c1bb868.macHumM0_0x34);
+            IoQueueMacFile_8c0240a0((*variants & 0xff), &var_currentCourse_8c1bb868.macCpu1_0x24);
+            IoQueueMacFile_8c0240a0(13, &var_currentCourse_8c1bb868.macSignal_0x38);
+            IoQueueMacFile_8c0240a0(16, &var_currentCourse_8c1bb868.macHumG0_0x30);
+            IoQueueMacFile_8c0240a0(17, &var_currentCourse_8c1bb868.macHumM0_0x34);
             break;
         case 2:
             var_courseVariants_8c1d9138.course_0x04 = 2;
@@ -1143,10 +1143,10 @@ STATIC void queueCourseMacFiles_8c02a2da(int course) {
             } else {
                 *variants += 0x10000;
             }
-            CabinetQueueMacFile_8c0240a0(((*variants & 0xff0000) >> 16) + 6, &var_currentCourse_8c1bb868.macCpu1_0x24);
-            CabinetQueueMacFile_8c0240a0(14, &var_currentCourse_8c1bb868.macSignal_0x38);
-            CabinetQueueMacFile_8c0240a0(20, &var_currentCourse_8c1bb868.macHumG0_0x30);
-            CabinetQueueMacFile_8c0240a0(21, &var_currentCourse_8c1bb868.macHumM0_0x34);
+            IoQueueMacFile_8c0240a0(((*variants & 0xff0000) >> 16) + 6, &var_currentCourse_8c1bb868.macCpu1_0x24);
+            IoQueueMacFile_8c0240a0(14, &var_currentCourse_8c1bb868.macSignal_0x38);
+            IoQueueMacFile_8c0240a0(20, &var_currentCourse_8c1bb868.macHumG0_0x30);
+            IoQueueMacFile_8c0240a0(21, &var_currentCourse_8c1bb868.macHumM0_0x34);
             break;
         case 3:
             var_courseVariants_8c1d9138.course_0x04 = 3;
@@ -1156,10 +1156,10 @@ STATIC void queueCourseMacFiles_8c02a2da(int course) {
             } else {
                 *variants += 0x1000000;
             }
-            CabinetQueueMacFile_8c0240a0(((*variants & 0xff000000) >> 24) + 9, &var_currentCourse_8c1bb868.macCpu1_0x24);
-            CabinetQueueMacFile_8c0240a0(14, &var_currentCourse_8c1bb868.macSignal_0x38);
-            CabinetQueueMacFile_8c0240a0(22, &var_currentCourse_8c1bb868.macHumG0_0x30);
-            CabinetQueueMacFile_8c0240a0(23, &var_currentCourse_8c1bb868.macHumM0_0x34);
+            IoQueueMacFile_8c0240a0(((*variants & 0xff000000) >> 24) + 9, &var_currentCourse_8c1bb868.macCpu1_0x24);
+            IoQueueMacFile_8c0240a0(14, &var_currentCourse_8c1bb868.macSignal_0x38);
+            IoQueueMacFile_8c0240a0(22, &var_currentCourse_8c1bb868.macHumG0_0x30);
+            IoQueueMacFile_8c0240a0(23, &var_currentCourse_8c1bb868.macHumM0_0x34);
             break;
     }
 }
@@ -1254,7 +1254,7 @@ STATIC void drawStopMapStart_8c02a678(StopMap *map) {
 
 /* Ends after its time or on the start switch. */
 STATIC int stopMapStart_8c02a732(StopMap *map) {
-    if (--map->timer_0x18 < 0 || CabinetGetSwitches_8c024c7e(1, 0x80)) {
+    if (--map->timer_0x18 < 0 || IoGetSwitches_8c024c7e(1, 0x80)) {
         map->mode_0x10++;
         RenderStartFadeOut_8c022b60(5);
         SndStopAllAdx_8c010c7c();
@@ -1292,7 +1292,7 @@ STATIC void drawStopMapReached_8c02a7a4(StopMap *map, int reached) {
 }
 
 STATIC int stopMapReached_8c02a934(StopMap *map) {
-    if (--map->timer_0x18 < 0 || CabinetGetSwitches_8c024c7e(1, 0x80)) {
+    if (--map->timer_0x18 < 0 || IoGetSwitches_8c024c7e(1, 0x80)) {
         map->mode_0x10++;
         RenderStartFadeOut_8c022b60(5);
         sdMidiStopAll();
@@ -1326,7 +1326,7 @@ STATIC void drawStopMapCleared_8c02a984(StopMap *map) {
 }
 
 STATIC int stopMapCleared_8c02aad4(StopMap *map) {
-    if (--map->timer_0x18 < 0 || CabinetGetSwitches_8c024c7e(1, 0x80)) {
+    if (--map->timer_0x18 < 0 || IoGetSwitches_8c024c7e(1, 0x80)) {
         map->mode_0x10++;
         RenderStartFadeOut_8c022b60(5);
         sdMidiStopAll();
@@ -1373,7 +1373,7 @@ STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
                 }
                 showNameEntry_8c02a260(
                     variants->course_0x04 > 1 ? 1 : 0,
-                    CabinetRankInsert_8c02476e(variants->course_0x04 > 1 ? 1 : 0, var_prevStopSegment_8c22870c - 1),
+                    IoRankInsert_8c02476e(variants->course_0x04 > 1 ? 1 : 0, var_prevStopSegment_8c22870c - 1),
                     0);
                 break;
             case 2:
@@ -1382,7 +1382,7 @@ STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
                 }
                 showNameEntry_8c02a260(
                     variants->course_0x04 > 1 ? 1 : 0,
-                    CabinetRankInsert_8c02476e(variants->course_0x04 > 1 ? 1 : 0, var_prevStopSegment_8c22870c),
+                    IoRankInsert_8c02476e(variants->course_0x04 > 1 ? 1 : 0, var_prevStopSegment_8c22870c),
                     1);
                 break;
         }
@@ -1441,8 +1441,8 @@ STATIC void requestCourseSheet_8c02ae10(CourseSheet *sheet) {
 
 /* The time running out, the accelerator or start chooses the course. */
 STATIC void confirmCourse_8c02aeb0(CourseSelect *select) {
-    if (select->timer_0x10 <= 0 || select->accel_0x34 < CabinetGetAxis_8c024c26(1) ||
-        CabinetGetSwitches_8c024c7e(1, 2)) {
+    if (select->timer_0x10 <= 0 || select->accel_0x34 < IoGetAxis_8c024c26(1) ||
+        IoGetSwitches_8c024c7e(1, 2)) {
         SndMidiResetFxAndPlay_8c010846(0, 8);
         RenderStartFadeOut_8c022b60(30);
         select->mode_0x0c = 3;
@@ -1596,7 +1596,7 @@ STATIC void drawCursor_8c02b2ec(CourseSelect *select) {
 
 STATIC void steerCursor_8c02b404(CourseSelect *select) {
     CourseCursor *cursor = &select->cursor_0x14;
-    int steer = CabinetGetAxis_8c024c26(0);
+    int steer = IoGetAxis_8c024c26(0);
 
     if (--cursor->cooldown_0x10 < 0) {
         if (steer > select->steerRight_0x30) {
@@ -1635,7 +1635,7 @@ STATIC int courseSelectFadeOut_8c02b510(CourseSelect *select) {
     CourseCursor *cursor = &select->cursor_0x14;
 
     if (!var_isFading_8c226568) {
-        CabinetReleaseTexture_8c023f7e(&select->tex_0x38);
+        IoReleaseTexture_8c023f7e(&select->tex_0x38);
         return 1;
     }
     cursor->blink_0x14++;
@@ -1698,7 +1698,7 @@ STATIC void courseSelectTask_8c02b6a4(Task *task, void *state) {
     CourseSelect *select = state;
 
     if (init_courseSelectModes_8c0620e8[select->mode_0x0c](select)) {
-        CabinetClearMacFiles_8c0240c8();
+        IoClearMacFiles_8c0240c8();
         queueCourseMacFiles_8c02a2da(select->cursor_0x14.course_0x00);
         TitleShowStopMap_8c02ad5c(0);
         freeCourseSheet_8c02adce(&select->sheet_0x00);
@@ -1710,8 +1710,8 @@ STATIC void initCourseSelect_8c02b720(CourseSelect *select) {
     AxisRange steering;
     AxisRange accel;
 
-    steering = CabinetGetAxisRange_8c0249e4(0);
-    accel = CabinetGetAxisRange_8c0249e4(1);
+    steering = IoGetAxisRange_8c0249e4(0);
+    accel = IoGetAxisRange_8c0249e4(1);
     select->mode_0x0c = 0;
     /* 16 seconds */
     select->timer_0x10 = 480;
@@ -1733,10 +1733,10 @@ void TitleShowCourseSelect_8c02b7ba(void) {
     njGarbageTexture(var_tex_8c157af8, 3072);
     select->tex_0x38.list_0x38.textures = &select->tex_0x38.name_0x2c;
     select->tex_0x38.list_0x38.nbTexture = 1;
-    CabinetClearMacFiles_8c0240c8();
-    CabinetQueueMacFile_8c0240a0(12, &select->texData_0x78);
-    CabinetLoadMacFiles_8c024012();
-    CabinetLoadTexture_8c023fd4(select->texData_0x78, &select->tex_0x38, 0x30d4a);
+    IoClearMacFiles_8c0240c8();
+    IoQueueMacFile_8c0240a0(12, &select->texData_0x78);
+    IoLoadMacFiles_8c024012();
+    IoLoadTexture_8c023fd4(select->texData_0x78, &select->tex_0x38, 0x30d4a);
     AsqInitQueues_8c011f36(1, 0, 1, 0);
     AsqResetQueues_8c011f6c();
     requestCourseSheet_8c02ae10(&select->sheet_0x00);
@@ -1750,10 +1750,10 @@ void TitleLoadPromptTexture_8c02b8a4(void) {
 
     list->textures = name;
     list->nbTexture = 1;
-    CabinetClearMacFiles_8c0240c8();
-    CabinetQueueMacFile_8c0240a0(15, &var_promptTexData_8c1d9180);
-    CabinetLoadMacFiles_8c024012();
-    CabinetLoadTexture_8c023fd4(var_promptTexData_8c1d9180, &var_promptTexture_8c1d9140, 0x30d4b);
+    IoClearMacFiles_8c0240c8();
+    IoQueueMacFile_8c0240a0(15, &var_promptTexData_8c1d9180);
+    IoLoadMacFiles_8c024012();
+    IoLoadTexture_8c023fd4(var_promptTexData_8c1d9180, &var_promptTexture_8c1d9140, 0x30d4b);
 }
 
 void TitleDrawPrompt_8c02b8d4(int layout) {
@@ -1774,7 +1774,7 @@ void TitleDrawPrompt_8c02b8d4(int layout) {
         if (menu->timer_0x68 % 2) {
             SpriteDraw_8c014f54(startPos[layout].x, startPos[layout].y, -1.1f, &menu->resourceGroupA_0x00, 18);
         }
-        CabinetSetLamps_8c024560(-128, 0);
+        IoSetLamps_8c024560(-128, 0);
     } else if (!var_loadingStarted_8c1d90a4) {
         switch (var_creditInfo_8c1d8d20.player_0x00[0].status_0x0c) {
             case 0:
@@ -1799,9 +1799,9 @@ void TitleDrawPrompt_8c02b8d4(int layout) {
                 SpriteDraw_8c014f54(238.0f, startPos[layout].y + 27.0f, -1.1f, &menu->resourceGroupA_0x00, 17);
                 if (blink) {
                     SpriteDraw_8c014f54(startPos[layout].x, startPos[layout].y, -1.1f, &menu->resourceGroupA_0x00, 18);
-                    CabinetSetLamps_8c024560(-128, 0);
+                    IoSetLamps_8c024560(-128, 0);
                 } else {
-                    CabinetSetLamps_8c024560(127, 1);
+                    IoSetLamps_8c024560(127, 1);
                 }
                 break;
         }
@@ -1850,9 +1850,9 @@ STATIC void drawFreePlay_8c02bbfc(int layout) {
     }
     timer = menu->timer_0x68;
     if (timer < 21.0f) {
-        CabinetSetLamps_8c024560(-128, 0);
+        IoSetLamps_8c024560(-128, 0);
     } else if (timer < 30) {
-        CabinetSetLamps_8c024560(127, 1);
+        IoSetLamps_8c024560(127, 1);
     }
     SpriteDraw_8c014f54(238.0f, positions[layout].y + 27.0f, -1.1f, &menu->resourceGroupA_0x00, 17);
 }
@@ -1889,7 +1889,7 @@ STATIC void titleLoading_8c02bd74(Task *task, void *state) {
         VmSelectMountAll_8c01940e();
         menu = &var_menuState_8c1bc7a8;
         if (!task->field_0x08) {
-            if (CabinetShouldShowWarning_8c0249a0()) {
+            if (IoShouldShowWarning_8c0249a0()) {
                 menu->state_0x18 = 1;
                 menu->timer_0x68 = 300;
                 RenderStartFadeIn_8c022a9c(10);
@@ -1934,7 +1934,7 @@ STATIC void firstLogoFadeIn_8c02beac(Task *task, void *state) {
     if (!var_isFading_8c226568) {
         menu->state_0x18 = 3;
         menu->timer_0x68 = 90;
-        CabinetMarkWarningShown_8c024996();
+        IoMarkWarningShown_8c024996();
     }
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &menu->resourceGroupB_0x0c, 1);
 }
@@ -2034,7 +2034,7 @@ STATIC void titleFadeIn_8c02c0b8(Task *task, void *state) {
         setStateByCredit_8c02bcf4(15, 12);
         var_menuState_8c1bc7a8.pos.title.busX_0x20 = 640.0f;
         SndPlayAdx_8c010cd6(0, 0);
-        CabinetInstallIdCheck_8c02426a();
+        IoInstallIdCheck_8c02426a();
     }
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_menuState_8c1bc7a8.resourceGroupB_0x0c, 3);
     TitleDrawCoinStatus_8c02bcdc(0);
@@ -2092,9 +2092,9 @@ STATIC void acceptStart_8c02c290(void) {
     menu = &var_menuState_8c1bc7a8;
     menu->state_0x18 = 16;
     menu->timer_0x68 = 0;
-    CabinetApplyVolume_8c024294(1);
+    IoApplyVolume_8c024294(1);
     menu->naomiField_0x78 = 1;
-    CabinetStartPlay_8c024976();
+    IoStartPlay_8c024976();
     var_gameStarted_8c1d9128 = 1;
 }
 
@@ -2111,7 +2111,7 @@ STATIC void pressStart_8c02c320(Task *task, void *state) {
         }
     }
     menu = &var_menuState_8c1bc7a8;
-    if (CabinetGetSwitches_8c024c7e(1, 0x80) && nlaCheckCreditEnough(0, 0)) {
+    if (IoGetSwitches_8c024c7e(1, 0x80) && nlaCheckCreditEnough(0, 0)) {
         acceptStart_8c02c290();
     } else if (++menu->counter_0x64 > 750) {
         menu->state_0x18 = 18;
@@ -2146,7 +2146,7 @@ STATIC void startPressedFadeOut_8c02c4ce(Task *task, void *state) {
             var_titleActive_8c1bb8c4 = 0;
             TaskUninstall_8c014b66(task);
             ReplayMenuFreeSessionAssets_8c016182();
-            CabinetInstallMotorSetup_8c024514();
+            IoInstallMotorSetup_8c024514();
         }
         return;
     }
@@ -2160,7 +2160,7 @@ STATIC void startPressedFadeOut_8c02c4ce(Task *task, void *state) {
 STATIC void timeOut_8c02c580(Task *task, void *state) {
     if (!var_isFading_8c226568) {
         if (!init_adxPlaying_8c03bd80) {
-            CabinetApplyVolume_8c024294(2);
+            IoApplyVolume_8c024294(2);
             ReplayMenuFreeSessionAssets_8c016182();
             AttractStart_8c0159ac();
         }
@@ -2178,7 +2178,7 @@ STATIC void freePlayStart_8c02c668(void) {
     int state = var_menuState_8c1bc7a8.state_0x18;
 
     if (state >= 2 && state < 16) {
-        if (CabinetGetSwitches_8c024c7e(1, 0x80)) {
+        if (IoGetSwitches_8c024c7e(1, 0x80)) {
             acceptStart_8c02c290();
         }
     }
@@ -2201,7 +2201,7 @@ void TitleStart_8c015fd6(Bool direct) {
     Uint32 i;
 
     var_relining_8c1d8d1c = 0;
-    InputInstall_8c0128cc(0);
+    IoInstall_8c0128cc(0);
     njSetBackColor(0, 0, 0);
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, titleTask_8c02c690, &task, &state, 0);
     menu = &var_menuState_8c1bc7a8;
@@ -2213,7 +2213,7 @@ void TitleStart_8c015fd6(Bool direct) {
     var_loadingStarted_8c1d90a4 = 0;
     njGarbageTexture(var_tex_8c157af8, 3072);
     MessageBoxOpenTextbox_8c02ae3e(0x20, 0x178, -2.0f, 0x240, 0x40, 0, 0, -1);
-    CabinetApplyVolume_8c024294(0);
+    IoApplyVolume_8c024294(0);
     menu->naomiField_0x78 = 0;
     AsqInitQueues_8c011f36(8, 0, 0, 8);
     AsqResetQueues_8c011f6c();

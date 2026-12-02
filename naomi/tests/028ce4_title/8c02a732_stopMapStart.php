@@ -7,7 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function map(int $timer): int
     {
-        foreach (['_CabinetGetSwitches_8c024c7e', '_RenderStartFadeOut_8c022b60', '_SndStopAllAdx_8c010c7c'] as $fn) {
+        foreach (['_IoGetSwitches_8c024c7e', '_RenderStartFadeOut_8c022b60', '_SndStopAllAdx_8c010c7c'] as $fn) {
             $this->setSize($fn, 4);
         }
         $map = $this->alloc(0x24);
@@ -30,7 +30,7 @@ return new class extends TestCase {
         $this->call('_stopMapStart_8c02a732')->with($map);
 
         $this->shouldWriteLong($map + 0x18, 4);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
         $this->shouldCall('_drawStopMapStart_8c02a678')->with($map);
         $this->shouldReturn(0);
     }
@@ -42,7 +42,7 @@ return new class extends TestCase {
         $this->call('_stopMapStart_8c02a732')->with($map);
 
         $this->shouldWriteLong($map + 0x18, 4);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0x80);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0x80);
         $this->shouldEnd($map);
         $this->shouldCall('_drawStopMapStart_8c02a678')->with($map);
         $this->shouldReturn(0);

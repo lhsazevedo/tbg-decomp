@@ -119,8 +119,8 @@
 #endif
 
 /* Vibration goes through a pattern player of NAOMI's own in cabinet: VibClear's
-   callers call CabinetVibReset_8c0243a2 instead, driveCueTask starts pattern 0
-   (CabinetVibStart_8c0242f4) where it called VibStart and steps it (CabinetVibStep_8c024332) where
+   callers call IoVibReset_8c0243a2 instead, driveCueTask starts pattern 0
+   (IoVibStart_8c0242f4) where it called VibStart and steps it (IoVibStep_8c024332) where
    it called VibUpdate, and BusInputUpdate starts pattern 1 where it called
    VibStart(0). */
 #ifndef NAOMI_CHANGE_CABINET_VIB_PLAYER
@@ -183,7 +183,7 @@
 #endif
 
 /* BusCameraUpdate: the view changes on the cabinet's switch 0x10
-   (CabinetGetSwitches_8c024c7e), not the pad's Y, and never in the attract demo. */
+   (IoGetSwitches_8c024c7e), not the pad's Y, and never in the attract demo. */
 #ifndef NAOMI_CHANGE_ARCADE_VIEW_BUTTON
 #define NAOMI_CHANGE_ARCADE_VIEW_BUTTON NAOMI_DEFAULT
 #endif
@@ -264,18 +264,18 @@
 #define NAOMI_CHANGE_NO_PAD_VIB_PORT NAOMI_DEFAULT
 #endif
 
-/* InputInstall mode 2: a task that copies port 0's held buttons as they are. */
+/* IoInstall mode 2: a task that copies port 0's held buttons as they are. */
 #ifndef NAOMI_CHANGE_INPUT_RAW_TASK
 #define NAOMI_CHANGE_INPUT_RAW_TASK NAOMI_DEFAULT
 #endif
 
-/* input: the motor board's status check and error prints, for 023be8's motor
-   state machine, which GameMain steps. */
+/* io: the motor board's status check and error prints, for the motor state
+   machine (NAOMI_CHANGE_CABINET_IO), which GameMain steps. */
 #ifndef NAOMI_CHANGE_MOTOR_STATUS
 #define NAOMI_CHANGE_MOTOR_STATUS NAOMI_DEFAULT
 #endif
 
-/* input also carries the cabinet's I/O (NAOMI's from 8c023be8): the switches
+/* io also carries the cabinet's I/O (NAOMI's from 8c023be8): the switches
    and axes, lamps, the motor board and its vibration patterns, the mac files,
    operator settings, rankings and credits. */
 #ifndef NAOMI_CHANGE_CABINET_IO
@@ -372,7 +372,7 @@
 
 /* route: NAOMI's course tables (segments, stop counts, scene objects, one
    more course), and each course carries three schedules (ukn_0x0c), one
-   picked by 023be8's operator setting. */
+   picked by io's operator setting. */
 #ifndef NAOMI_CHANGE_ARCADE_COURSES
 #define NAOMI_CHANGE_ARCADE_COURSES NAOMI_DEFAULT
 #endif
@@ -390,12 +390,12 @@
 #endif
 
 /* route queues the course's four mac files only in the attract demo;
-   otherwise routeLoadTask has 023be8's CabinetLoadMacFiles_8c024012 provide them. */
+   otherwise routeLoadTask has io's IoLoadMacFiles_8c024012 provide them. */
 #ifndef NAOMI_CHANGE_ARCADE_MAC_FILES
 #define NAOMI_CHANGE_ARCADE_MAC_FILES NAOMI_DEFAULT
 #endif
 
-/* RouteInstallSegmentReload refunds 023be8's CabinetGetSegmentRefund_8c0249b8() driver points
+/* RouteInstallSegmentReload refunds io's IoGetSegmentRefund_8c0249b8() driver points
    (an operator setting; DC 30). */
 #ifndef NAOMI_CHANGE_SEGMENT_REFUND_SETTING
 #define NAOMI_CHANGE_SEGMENT_REFUND_SETTING NAOMI_DEFAULT
@@ -457,7 +457,7 @@
 #define NAOMI_CHANGE_BOOT_ASSETS NAOMI_DEFAULT
 #endif
 
-/* GameInit starts and brings up NAOMI's JVS I/O (023be8, 0475c4, 049b60);
+/* GameInit starts and brings up NAOMI's JVS I/O (io, 0475c4, 049b60);
    GameMain runs it every frame. */
 #ifndef NAOMI_CHANGE_ARCADE_IO
 #define NAOMI_CHANGE_ARCADE_IO NAOMI_DEFAULT
@@ -490,7 +490,7 @@
 #define NAOMI_CHANGE_ARCADE_PENALTIES NAOMI_DEFAULT
 #endif
 
-/* grading: running late drains 023be8's CabinetGetLateDrain_8c0249ac() points every 30
+/* grading: running late drains io's IoGetLateDrain_8c0249ac() points every 30
    frames (DC 1, and only with a drive mark up) and blinks msgSet 0x1d's
    banner until the bus is back on time. */
 #ifndef NAOMI_CHANGE_LATE_DRAIN
@@ -503,7 +503,7 @@
 #define NAOMI_CHANGE_FIRST_SEGMENT_FREE NAOMI_DEFAULT
 #endif
 
-/* adjustPoints also hands each penalty to 023be8's CabinetSubtractTally_8c0246ea tally. */
+/* adjustPoints also hands each penalty to io's IoSubtractTally_8c0246ea tally. */
 #ifndef NAOMI_CHANGE_LOST_POINTS_TALLY
 #define NAOMI_CHANGE_LOST_POINTS_TALLY NAOMI_DEFAULT
 #endif

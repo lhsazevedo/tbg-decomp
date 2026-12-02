@@ -4,7 +4,7 @@
 #include "0100bc_sound.h"
 #include "010e90_vibration.h"
 #include "011120_asset_queues.h"
-#include "012324_input.h"
+#include "012324_io.h"
 #include "0129cc_game.h"
 #include "013ae8_route.h"
 #include "014a9c_tasks.h"
@@ -142,7 +142,7 @@ void ReplayMenuFreeSessionAssets_8c016182(void)
         pdVibMxStop(var_vibport_8c1ba354);
     }
 #if NAOMI_CHANGE_CABINET_VIB_PLAYER
-    CabinetVibReset_8c0243a2();
+    IoVibReset_8c0243a2();
 #else
     VibClear_8c010fbe();
 #endif
@@ -390,7 +390,7 @@ void ReplayMenuOpen_8c01673a(int unused)
     void *state;
 
     njSetBackColor(0, 0, 0);
-    InputInstall_8c0128cc(0);
+    IoInstall_8c0128cc(0);
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, listMenuTask_8c01666a, &task, &state, 0);
     task->field_0x08 = 0;
 }

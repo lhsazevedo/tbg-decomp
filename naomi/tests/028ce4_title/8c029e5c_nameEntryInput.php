@@ -8,7 +8,7 @@ return new class extends TestCase {
     private function entry(int $kind, int $first, int $count, int $accelHeld = 0, int $brakeHeld = 0): int
     {
         foreach (['_njSetTexture', '_njQuadTextureStart', '_njSetQuadTexture', '_njQuadTextureEnd',
-            '_CabinetGetAxis_8c024c26', '_CabinetGetSwitches_8c024c7e', '_CabinetSetRankName_8c0246c2'] as $fn) {
+            '_IoGetAxis_8c024c26', '_IoGetSwitches_8c024c7e', '_IoSetRankName_8c0246c2'] as $fn) {
             $this->setSize($fn, 4);
         }
         $this->initUint32($this->addressOf('_var_rankingSheet_8c1d912c'), 0x00c0ffe4);
@@ -44,22 +44,22 @@ return new class extends TestCase {
 
     private function shouldReadPedals(int $accel, int $switches, int $brake = 0): void
     {
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($accel);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn($accel);
         if ($accel <= 100) {
-            $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 2)->andReturn($switches);
+            $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 2)->andReturn($switches);
             if ($switches == 0) {
-                $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($brake);
+                $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($brake);
             }
         }
     }
 
     private function shouldRelease(int $entry, int $accel, int $brake): void
     {
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn($accel);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn($accel);
         if ($accel < 100) {
             $this->shouldWriteByte($entry + 0xbf, 0);
         }
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($brake);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($brake);
         if ($brake < 120) {
             $this->shouldWriteByte($entry + 0xc0, 0);
         }
@@ -84,7 +84,7 @@ return new class extends TestCase {
         $this->call('_nameEntryInput_8c029e5c')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(115);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(115);
         $this->shouldCall('_stepFrames_8c0297f4')->with(116, 115, 1)->andReturn(16);
         $this->shouldCall('_wheelStart_8c029818')->with($entry + 0x18, 1, 16.0);
         $this->shouldReadPedals(100, 0, 120);
@@ -98,7 +98,7 @@ return new class extends TestCase {
         $this->call('_nameEntryInput_8c029e5c')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(141);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(141);
         // the right threshold, as NAOMI passes it
         $this->shouldCall('_stepFrames_8c0297f4')->with(116, 141, 0)->andReturn(8);
         $this->shouldCall('_wheelStart_8c029818')->with($entry + 0x18, 0, 8.0);
@@ -113,12 +113,12 @@ return new class extends TestCase {
         $this->call('_nameEntryInput_8c029e5c')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(140);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(140);
         $this->shouldReadPedals(101, 0);
         $this->shouldWriteByte($entry + 0xbf, 1);
         $this->shouldCall('_filterName_8c02951e')->with($entry + 0xb8);
         $this->shouldWriteLong($entry + 0x00, 4);
-        $this->shouldCall('_CabinetSetRankName_8c0246c2')->with(1, 6, $entry + 0xbc);
+        $this->shouldCall('_IoSetRankName_8c0246c2')->with(1, 6, $entry + 0xbc);
         $this->shouldCall('_showRanking_8c0294e4')->with(2, 6, 1);
         $this->shouldReturn(0);
     }
@@ -130,7 +130,7 @@ return new class extends TestCase {
         $this->call('_nameEntryInput_8c029e5c')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(116);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(116);
         $this->shouldReadPedals(100, 2);
         $this->shouldWriteByte($entry + 0xbf, 1);
         $this->shouldWriteByte($entry + 0xbc, 9);
@@ -145,7 +145,7 @@ return new class extends TestCase {
         $this->call('_nameEntryInput_8c029e5c')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(116);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(116);
         $this->shouldReadPedals(101, 0);
         $this->shouldWriteByte($entry + 0xbf, 1);
         $this->shouldWriteByte($entry + 0xbe, 1);
@@ -163,7 +163,7 @@ return new class extends TestCase {
         $this->call('_nameEntryInput_8c029e5c')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(116);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(116);
         $this->shouldReadPedals(101, 0);
         $this->shouldWriteByte($entry + 0xbf, 1);
         $this->shouldWriteByte($entry + 0xbe, 16);
@@ -181,7 +181,7 @@ return new class extends TestCase {
         $this->call('_nameEntryInput_8c029e5c')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(116);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(116);
         $this->shouldReadPedals(101, 0);
         $this->shouldRelease($entry, 101, 120);
     }
@@ -193,7 +193,7 @@ return new class extends TestCase {
         $this->call('_nameEntryInput_8c029e5c')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(116);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(116);
         $this->shouldReadPedals(100, 0, 121);
         $this->shouldWriteByte($entry + 0xbd, 0xff);
         $this->shouldWriteByte($entry + 0xc0, 1);
@@ -208,7 +208,7 @@ return new class extends TestCase {
         $this->call('_nameEntryInput_8c029e5c')->with($entry);
 
         $this->shouldDraw($entry);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(116);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(116);
         $this->shouldReadPedals(100, 0, 121);
         $this->shouldRelease($entry, 100, 121);
     }

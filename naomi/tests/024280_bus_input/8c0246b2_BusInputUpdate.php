@@ -20,7 +20,7 @@ return new class extends TestCase {
         $this->setSize('_var_vibport_8c1ba354', 4);
         $this->setSize('_var_driveMode_8c1bb8c8', 4);
         $this->setSize('_var_runState_8c2285c4', 0x9c);
-        $this->setSize('_CabinetVibStart_8c0242f4', 4);
+        $this->setSize('_IoVibStart_8c0242f4', 4);
         $this->setSize('_pdVibMxStop', 4);
         $this->setSize('__divls', 4);
         $this->onCall('__divls', function () {
@@ -98,7 +98,7 @@ return new class extends TestCase {
         $this->shouldCall('_applyBrakingSfx_8c024606');
         $this->shouldWriteLong($bus + 0x2ec, 0);
         $this->shouldWriteLong($bus + 0x2e0, 1);
-        $this->shouldCall('_CabinetVibStart_8c0242f4')->with(1);
+        $this->shouldCall('_IoVibStart_8c0242f4')->with(1);
         $this->shouldCall('_updateGearSelector_8c0242ce');
 
         $this->forceStop();
@@ -294,7 +294,7 @@ return new class extends TestCase {
         $this->shouldCall('_updateGearSelector_8c0242ce');
         $this->shouldWriteLong($bus + 0x2e0, 1);
         $this->shouldWriteLong($bus + 0x2ec, 0);
-        $this->shouldCall('_CabinetVibStart_8c0242f4')->with(1);
+        $this->shouldCall('_IoVibStart_8c0242f4')->with(1);
 
         $this->forceStop();
     }

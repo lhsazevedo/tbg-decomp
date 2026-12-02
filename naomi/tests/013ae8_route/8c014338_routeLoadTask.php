@@ -26,7 +26,7 @@ return new class extends TestCase {
             0, 0, 0,
             $this->addressOf('_RouteSetLatch_8c014330'),
         );
-        $this->shouldCall('_CabinetVibReset_8c0243a2');
+        $this->shouldCall('_IoVibReset_8c0243a2');
         $this->shouldWriteLong($task + 0x08, 1);
     }
 
@@ -57,7 +57,7 @@ return new class extends TestCase {
         $this->call('_routeLoadTask_8c014338')->with($task, 0);
 
         $this->shouldCall('_RouteGetLatch_8c01432a')->andReturn(1);
-        $this->shouldCall('_CabinetLoadMacFiles_8c024012');
+        $this->shouldCall('_IoLoadMacFiles_8c024012');
         $this->shouldCall('_TileStreamInit_8c02175a');
         $this->shouldCall('_TrafficRelocatePlacementTable_8c026da4')->with(0x8cd00008);
         $this->shouldCall('_PedestriansRelocateGroupDefs_8c028de8')->with(0x8cd0000b);
@@ -154,7 +154,7 @@ return new class extends TestCase {
         $this->runTeardown(1, 0);
 
         $this->shouldCall('_GameEnterDrive_8c01306e');
-        $this->shouldCall('_InputPollDrive_8c012970');
+        $this->shouldCall('_IoPollDrive_8c012970');
         $this->shouldCall('_endLoadingScreen_8c026dc0');
     }
 
@@ -168,8 +168,8 @@ return new class extends TestCase {
         $this->shouldWriteLong($overlay, 0);
         $this->shouldCall('_ReplayMenuFreeSessionAssets_8c016182');
         $this->shouldCall('_CourseMenuFreeResourceGroup_8c0185c4')->with($overlay + 4);
-        $this->shouldCall('_CabinetStartPlay_8c024976');
-        $this->shouldCall('_CabinetInstallMotorSetup_8c024514');
+        $this->shouldCall('_IoStartPlay_8c024976');
+        $this->shouldCall('_IoInstallMotorSetup_8c024514');
         $this->shouldCall('_endLoadingScreen_8c026dc0');
     }
 
@@ -225,7 +225,7 @@ return new class extends TestCase {
             '_AsqFreeQueues_8c011f7e' => 4,
             '_AsqProcessQueues_8c011fe0' => 4,
             '_AsqNop_8c011120' => 4,
-            '_InputPollDrive_8c012970' => 4,
+            '_IoPollDrive_8c012970' => 4,
             '_TaskUninstall_8c014b66' => 4,
             '_GameEnterDrive_8c01306e' => 4,
             '_TileStreamInit_8c02175a' => 4,
@@ -236,14 +236,14 @@ return new class extends TestCase {
             '_EventPickForSegment_8c02b170' => 4,
             '_TileStreamLoad_8c021810' => 4,
             '_TileStreamRequestUpload_8c02190a' => 4,
-            '_CabinetVibReset_8c0243a2' => 4,
-            '_CabinetLoadMacFiles_8c024012' => 4,
+            '_IoVibReset_8c0243a2' => 4,
+            '_IoLoadMacFiles_8c024012' => 4,
             '_FUN_8c0365e4' => 4,
             '_RenderQueueReset_8c02239c' => 4,
             '_ReplayMenuFreeSessionAssets_8c016182' => 4,
             '_CourseMenuFreeResourceGroup_8c0185c4' => 4,
-            '_CabinetStartPlay_8c024976' => 4,
-            '_CabinetInstallMotorSetup_8c024514' => 4,
+            '_IoStartPlay_8c024976' => 4,
+            '_IoInstallMotorSetup_8c024514' => 4,
         ] as $sym => $size) {
             $this->setSize($sym, $size);
         }

@@ -819,7 +819,7 @@ void PracticeMenuReturn_8c01f21c(void)
     }
 
     var_playMode_8c1bb8d0 = PLAY_MODE_PRACTICE;
-    InputInstall_8c0128cc(0);
+    IoInstall_8c0128cc(0);
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, GameSoftResetTask_8c012f44, &installed_task, &installed_state, 0);
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, lessonMenuTask_8c01ebf2, &installed_task, &installed_state, 0);
 

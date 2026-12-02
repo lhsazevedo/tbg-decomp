@@ -790,7 +790,7 @@ return new class extends TestCase {
         $this->initUint32($address + 8, $addr);
     }
 
-    // input owns init_dataEmpty_8c03be7c.
+    // io owns init_dataEmpty_8c03be7c.
     private function allocDataEmpty(): void
     {
         $ptr = $this->alloc(4);

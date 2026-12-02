@@ -35,17 +35,17 @@ return new class extends TestCase {
 
         $this->startFrame();
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 4)->andReturn(1);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 4)->andReturn(1);
         $this->shouldWriteLong($this->base + 0x3c4, 1);
         $this->shouldCall('_sdMidiPlay')->with($this->midiHandle0, 1, 0x1e, 0);
         $this->shouldWriteLong($this->base + 0x3c0, 3);
 
         $this->shouldCall('_BusInputUpdateCabinet_8c03bbaa');
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 8)->andReturn(1);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 8)->andReturn(1);
         $this->shouldWriteLong($this->addressOf('_var_driveCueState_8c2264b8') + 0x0c, 1);
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 2)->andReturn(1);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 2)->andReturn(1);
         $this->shouldCall('_sdMidiPlay')->with($this->midiHandle0, 1, 0x19, 0);
 
         $this->freeSteering();
@@ -66,8 +66,8 @@ return new class extends TestCase {
 
         $this->shouldCall('_BusInputUpdate_8c0246b2');
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 8)->andReturn(0);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 2)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 8)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 2)->andReturn(0);
 
         $this->freeSteering();
         $this->endFrame('_BusCameraUpdate_8c025078');
@@ -171,7 +171,7 @@ return new class extends TestCase {
         $this->setSize('_var_peripherals_8c1ba35c', 0x28);
         $this->setSize('_BusInputUpdate_8c0246b2', 4);
         $this->setSize('_BusInputUpdateCabinet_8c03bbaa', 4);
-        $this->setSize('_CabinetGetSwitches_8c024c7e', 4);
+        $this->setSize('_IoGetSwitches_8c024c7e', 4);
         $this->setSize('_var_isAttractDemo_8c1bb8d4', 4);
         $this->setSize('_var_8c1d9094', 4);
         $this->setSize('_var_driveCueState_8c2264b8', 0x1c);

@@ -32,7 +32,7 @@ return new class extends TestCase {
         $this->call('_courseSelectTask_8c02b6a4')->with($this->task, $select);
 
         $this->shouldCall('_courseSelectFadeOut_8c02b510')->with($select)->andReturn(1);
-        $this->shouldCall('_CabinetClearMacFiles_8c0240c8');
+        $this->shouldCall('_IoClearMacFiles_8c0240c8');
         $this->shouldCall('_queueCourseMacFiles_8c02a2da')->with(2);
         $this->shouldCall('_TitleShowStopMap_8c02ad5c')->with(0);
         $this->shouldCall('_freeCourseSheet_8c02adce')->with($select);

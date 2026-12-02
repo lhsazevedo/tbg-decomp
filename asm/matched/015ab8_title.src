@@ -33,9 +33,9 @@
           .IMPORT     _RouteSetLatch_8c014330
           .IMPORT     _AsqProcessQueues_8c011fe0
           .IMPORT     _SndPlayAdx_8c010cd6
-          .IMPORT     _InputCheckColdBoot_8c012984
+          .IMPORT     _IoCheckColdBoot_8c012984
           .IMPORT     _SndStartAdxFadeOut_8c010bae
-          .IMPORT     _InputInstall_8c0128cc
+          .IMPORT     _IoInstall_8c0128cc
           .AIFDEF UNIT_TESTING
           .EXPORT     _titleTask_8c015ab8
           .AENDI
@@ -488,7 +488,7 @@ L37:
           .DATA.L     _VmSelectMountAll_8c01940e
           .DATA.L     H'FF000000
           .DATA.L     _njSetBackColor
-          .DATA.L     _InputCheckColdBoot_8c012984 ; H'8c015de0
+          .DATA.L     _IoCheckColdBoot_8c012984 ; H'8c015de0
           .DATA.L     _init_saveNames_8c044d50
           .DATA.L     _VmSelectUpdateAllStatus_8c019550
           .DATA.L     _var_midiHandles_8c0fcd28
@@ -739,7 +739,7 @@ _TitleStart_8c015fd6:                   ; function: TitleStart_8c015fd6
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-12,R15
-          MOV.L       L53+24,R3; InputInstall_8c0128cc
+          MOV.L       L53+24,R3; IoInstall_8c0128cc
           MOV.L       R4,@(8,R15)
           JSR         @R3
           MOV         #0,R4
@@ -843,7 +843,7 @@ L53:
           .DATA.L     H'43970000 ; 302.0
           .DATA.L     H'43340000 ; 180.0
           .DATA.L     H'C0E00000 ; -7.0
-          .DATA.L     _InputInstall_8c0128cc ; H'8c0160b0
+          .DATA.L     _IoInstall_8c0128cc ; H'8c0160b0
           .DATA.L     _GameSoftResetTask_8c012f44
           .DATA.L     _var_tasks_8c1ba3c8
           .DATA.L     _TaskInstall_8c014ae8

@@ -32,7 +32,7 @@ return new class extends TestCase {
 
     private function wheel(int $first, int $counter): array
     {
-        $this->setSize('_CabinetGetAxis_8c024c26', 4);
+        $this->setSize('_IoGetAxis_8c024c26', 4);
         $wheel = $this->alloc(0x20);
         $this->initUint32($wheel + 0x08, $first);
         $this->initUint32($wheel + 0x0c, $counter);
@@ -49,7 +49,7 @@ return new class extends TestCase {
 
         $this->call('_wheelStep_8c029868')->with($wheel, $thresholds, 0);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(120);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(120);
         $this->shouldWriteLong($wheel + 0x0c, 3);
     }
 
@@ -59,7 +59,7 @@ return new class extends TestCase {
 
         $this->call('_wheelStep_8c029868')->with($wheel, $thresholds, 0);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(120);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(120);
         $this->shouldWriteLong($wheel + 0x0c, 4);
         $this->shouldWriteLong($wheel + 0x08, 0);
         $this->shouldCall('_stepFrames_8c0297f4')->with(100, 120, 0)->andReturn(8);
@@ -72,7 +72,7 @@ return new class extends TestCase {
 
         $this->call('_wheelStep_8c029868')->with($wheel, $thresholds, 0);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(100);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(100);
         $this->shouldWriteLong($wheel + 0x0c, 4);
         $this->shouldWriteLong($wheel + 0x08, 6);
         $this->shouldCall('_wheelStop_8c0297da')->with($wheel);
@@ -84,7 +84,7 @@ return new class extends TestCase {
 
         $this->call('_wheelStep_8c029868')->with($wheel, $thresholds, 1);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(20);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(20);
         $this->shouldWriteLong($wheel + 0x0c, 4);
         $this->shouldWriteLong($wheel + 0x08, -1);
         $this->shouldWriteLong($wheel + 0x08, 30);
@@ -98,7 +98,7 @@ return new class extends TestCase {
 
         $this->call('_wheelStep_8c029868')->with($wheel, $thresholds, 1);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(50);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(50);
         $this->shouldWriteLong($wheel + 0x0c, 4);
         $this->shouldWriteLong($wheel + 0x08, 4);
         $this->shouldCall('_wheelStop_8c0297da')->with($wheel);
@@ -110,7 +110,7 @@ return new class extends TestCase {
 
         $this->call('_wheelStep_8c029868')->with($wheel, $thresholds, 2);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(50);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(50);
         $this->shouldWriteLong($wheel + 0x0c, 4);
     }
 };

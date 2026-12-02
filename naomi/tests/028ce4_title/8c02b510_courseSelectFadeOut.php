@@ -35,7 +35,7 @@ return new class extends TestCase {
 
         $this->call('_courseSelectFadeOut_8c02b510')->with($select);
 
-        $this->shouldCall('_CabinetReleaseTexture_8c023f7e')->with($select + 0x38);
+        $this->shouldCall('_IoReleaseTexture_8c023f7e')->with($select + 0x38);
         $this->shouldReturn(1);
     }
 

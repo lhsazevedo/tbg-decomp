@@ -23,7 +23,7 @@ return new class extends TestCase {
     {
         $this->runCase(2, 1, 0);
 
-        $this->shouldCall('_CabinetApplyVolume_8c024294')->with(1);
+        $this->shouldCall('_IoApplyVolume_8c024294')->with(1);
         $this->shouldCall('_sdMidiPlay')->with(0xcafe0900, 1, 0, 0);
         $this->shouldWriteLong($this->addressOf('_var_loadingStarted_8c1d90a4'), 1);
         $this->shouldCall('_nlaCheckCreditEnough')->with(0, 0);
@@ -37,8 +37,8 @@ return new class extends TestCase {
     private function runCase(int $status, ?int $pressed, int $started): void
     {
         $this->setSize('_QuadSpriteDraw_8c027660', 4);
-        $this->setSize('_CabinetGetSwitches_8c024c7e', 4);
-        $this->setSize('_CabinetApplyVolume_8c024294', 4);
+        $this->setSize('_IoGetSwitches_8c024c7e', 4);
+        $this->setSize('_IoApplyVolume_8c024294', 4);
         $this->setSize('_nlaCheckCreditEnough', 4);
         $this->setSize('_sdMidiPlay', 4);
         $this->setSize('_var_creditInfo_8c1d8d20', 0x6c);
@@ -54,7 +54,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_QuadSpriteDraw_8c027660')->with(self::SHEET, 6, 0, 256.0, 144.0, 0.3);
         if ($pressed !== null) {
-            $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn($pressed);
+            $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn($pressed);
         }
     }
 };

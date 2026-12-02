@@ -56,8 +56,8 @@ return new class extends TestCase {
         $this->call('_guideMode_8c0289ac')->with(0xbeba1337, $state);
 
         $this->shouldCall('_guidePhase3_8c028452')->with($state)->andReturn(0);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(1);
-        $this->shouldCall('_CabinetApplyVolume_8c024294')->with(1);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(1);
+        $this->shouldCall('_IoApplyVolume_8c024294')->with(1);
         $this->shouldWriteLong($state + 0x28, 2);
         $this->shouldWriteLong($state + 0x04, 11);
         $this->frame(5.0);
@@ -70,9 +70,9 @@ return new class extends TestCase {
         $this->call('_guideMode_8c0289ac')->with(0xbeba1337, $state);
 
         $this->shouldCall('_guidePhase3_8c028452')->with($state)->andReturn(0);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(1);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(1);
         $this->shouldCall('_nlaCheckCreditEnough')->with(0, 0)->andReturn(1);
-        $this->shouldCall('_CabinetApplyVolume_8c024294')->with(1);
+        $this->shouldCall('_IoApplyVolume_8c024294')->with(1);
         $this->shouldWriteLongTo('_var_gameStarted_8c1d9128', 1);
         $this->shouldWriteLong($state + 0x28, 2);
         $this->shouldWriteLong($state + 0x04, 11);
@@ -88,7 +88,7 @@ return new class extends TestCase {
         $this->call('_guideMode_8c0289ac')->with(0xbeba1337, $state);
 
         $this->shouldCall('_guidePhase3_8c028452')->with($state)->andReturn(0);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
         $this->shouldWriteLong($state + 0x28, 1);
         $this->shouldWriteLong($state + 0x04, 11);
         $this->shouldWriteLong($state + 0x28, 1);
@@ -103,7 +103,7 @@ return new class extends TestCase {
         $this->call('_guideMode_8c0289ac')->with(0xbeba1337, $state);
 
         $this->shouldCall('_guidePhase11_8c02897e')->with($state)->andReturn(0);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
         $this->frame(5.0);
     }
 };

@@ -70,7 +70,7 @@ Suspects surviving all three tests, strongest first:
 | `02b2f0_drive_msg` + `02b464_grading` (merged as `02b2f0_grading`) | 2 | 1 -- `var_driveMsgQueue_8c228564` |
 | `022bdc_bus` + `023310_bus_init` | 1 | 1 -- `var_busDoorLastFrame_8c227db4` |
 | `025b98_traffic_drive` + `026710_traffic` | 2 | 0 |
-| `012324_peripheral_support` + `012504_input` (merged as `012324_input`) | 1 | 0 |
+| `012324_peripheral_support` + `012504_input` (merged as `012324_io`) | 1 | 0 |
 
 Eliminated by contiguity, i.e. small TUs whose sole consumer is far away:
 `02412c_bus_line` (2 from `022bdc_bus`), `023310_bus_init` (31 from

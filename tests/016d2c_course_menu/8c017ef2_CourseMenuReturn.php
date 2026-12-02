@@ -17,7 +17,7 @@ return new class extends TestCase {
 
         $installedTaskLocal = 0xffffe8;
         $installedStateLocal = 0xffffec;
-        $this->shouldCall('_InputInstall_8c0128cc');
+        $this->shouldCall('_IoInstall_8c0128cc');
         $this->shouldCall('_TaskInstall_8c014ae8')->with(
             $this->addressOf('_var_tasks_8c1ba3c8'),
             $this->addressOf('_GameSoftResetTask_8c012f44'),
@@ -90,12 +90,12 @@ return new class extends TestCase {
         $this->initUint32($this->addressOf('_var_dialogQueue_8c225fbc'), 1);
 
         // Enter with a non-zero arg register so the missing `MOV #0,R4`
-        // (InputInstall_8c0128cc(0)) is observable.
+        // (IoInstall_8c0128cc(0)) is observable.
         $this->call('_CourseMenuReturn_8c017ef2')->with(0xdeadbeef);
 
         $installedTaskLocal = 0xffffe8;
         $installedStateLocal = 0xffffec;
-        $this->shouldCall('_InputInstall_8c0128cc')->with(0);
+        $this->shouldCall('_IoInstall_8c0128cc')->with(0);
         $this->shouldCall('_TaskInstall_8c014ae8')->with(
             $this->addressOf('_var_tasks_8c1ba3c8'),
             $this->addressOf('_GameSoftResetTask_8c012f44'),

@@ -8,8 +8,8 @@ return new class extends TestCase {
     public function test_installs_the_task_and_loads_the_textures(): void
     {
         foreach (['_var_tasks_8c1ba3c8', '_TaskInstall_8c014ae8', '_memset', '_njGarbageTexture',
-            '_var_tex_8c157af8', '_CabinetClearMacFiles_8c0240c8', '_CabinetQueueMacFile_8c0240a0',
-            '_CabinetLoadMacFiles_8c024012', '_CabinetLoadTexture_8c023fd4', '_AsqInitQueues_8c011f36',
+            '_var_tex_8c157af8', '_IoClearMacFiles_8c0240c8', '_IoQueueMacFile_8c0240a0',
+            '_IoLoadMacFiles_8c024012', '_IoLoadTexture_8c023fd4', '_AsqInitQueues_8c011f36',
             '_AsqResetQueues_8c011f6c', '_RouteSetLatch_8c014330', '_RouteClearLatch_8c014322',
             '_AsqNop_8c011120', '_AsqProcessQueues_8c011fe0'] as $symbol) {
             $this->setSize($symbol, 4);
@@ -32,10 +32,10 @@ return new class extends TestCase {
         $this->shouldCall('_njGarbageTexture')->with($this->addressOf('_var_tex_8c157af8'), 0xc00);
         $this->shouldWriteLong($select + 0x70, $select + 0x64);
         $this->shouldWriteLong($select + 0x74, 1);
-        $this->shouldCall('_CabinetClearMacFiles_8c0240c8');
-        $this->shouldCall('_CabinetQueueMacFile_8c0240a0')->with(12, $select + 0x78);
-        $this->shouldCall('_CabinetLoadMacFiles_8c024012');
-        $this->shouldCall('_CabinetLoadTexture_8c023fd4')->with(0x0c0ffee0, $select + 0x38, 0x30d4a);
+        $this->shouldCall('_IoClearMacFiles_8c0240c8');
+        $this->shouldCall('_IoQueueMacFile_8c0240a0')->with(12, $select + 0x78);
+        $this->shouldCall('_IoLoadMacFiles_8c024012');
+        $this->shouldCall('_IoLoadTexture_8c023fd4')->with(0x0c0ffee0, $select + 0x38, 0x30d4a);
         $this->shouldCall('_AsqInitQueues_8c011f36')->with(1, 0, 1, 0);
         $this->shouldCall('_AsqResetQueues_8c011f6c');
         $this->shouldCall('_requestCourseSheet_8c02ae10')->with($select);

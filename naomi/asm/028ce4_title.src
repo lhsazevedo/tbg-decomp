@@ -10,27 +10,27 @@
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
           .IMPORT     _SndMidiResetFxAndPlay_8c010846
           .IMPORT     _SndUpdateAdxVolFade_8c010a40
-          .IMPORT     _InputInstall_8c0128cc
-          .IMPORT     _CabinetReleaseTexture_8c023f7e
-          .IMPORT     _CabinetLoadTexture_8c023fd4
-          .IMPORT     _CabinetLoadMacFiles_8c024012
-          .IMPORT     _CabinetQueueMacFile_8c0240a0
-          .IMPORT     _CabinetClearMacFiles_8c0240c8
-          .IMPORT     _CabinetInstallIdCheck_8c02426a
-          .IMPORT     _CabinetApplyVolume_8c024294
-          .IMPORT     _CabinetInstallMotorSetup_8c024514
-          .IMPORT     _CabinetMotorSend_8c024554
-          .IMPORT     _CabinetSetLamps_8c024560
-          .IMPORT     _CabinetSetRankName_8c0246c2
-          .IMPORT     _CabinetRankInsert_8c02476e
-          .IMPORT     _CabinetRecordPlay_8c0248d8
-          .IMPORT     _CabinetStartPlay_8c024976
-          .IMPORT     _CabinetMarkWarningShown_8c024996
-          .IMPORT     _CabinetShouldShowWarning_8c0249a0
-          .IMPORT     _CabinetGetRanking_8c0249d0
-          .IMPORT     _CabinetGetAxisRange_8c0249e4
-          .IMPORT     _CabinetGetAxis_8c024c26
-          .IMPORT     _CabinetGetSwitches_8c024c7e
+          .IMPORT     _IoInstall_8c0128cc
+          .IMPORT     _IoReleaseTexture_8c023f7e
+          .IMPORT     _IoLoadTexture_8c023fd4
+          .IMPORT     _IoLoadMacFiles_8c024012
+          .IMPORT     _IoQueueMacFile_8c0240a0
+          .IMPORT     _IoClearMacFiles_8c0240c8
+          .IMPORT     _IoInstallIdCheck_8c02426a
+          .IMPORT     _IoApplyVolume_8c024294
+          .IMPORT     _IoInstallMotorSetup_8c024514
+          .IMPORT     _IoMotorSend_8c024554
+          .IMPORT     _IoSetLamps_8c024560
+          .IMPORT     _IoSetRankName_8c0246c2
+          .IMPORT     _IoRankInsert_8c02476e
+          .IMPORT     _IoRecordPlay_8c0248d8
+          .IMPORT     _IoStartPlay_8c024976
+          .IMPORT     _IoMarkWarningShown_8c024996
+          .IMPORT     _IoShouldShowWarning_8c0249a0
+          .IMPORT     _IoGetRanking_8c0249d0
+          .IMPORT     _IoGetAxisRange_8c0249e4
+          .IMPORT     _IoGetAxis_8c024c26
+          .IMPORT     _IoGetSwitches_8c024c7e
           .IMPORT     _GameStartCourse_8c013310
           .IMPORT     _RouteFreeQuadSheet_8c026a3c
           .IMPORT     _RouteRequestQuadSheet_8c026a7a
@@ -623,7 +623,7 @@ LP_8c028f2c:
 LP_8c028f30:
           .DATA.L     __quick_evn_mvn
 LP_8c028f34:
-          .DATA.L     _CabinetGetRanking_8c0249d0
+          .DATA.L     _IoGetRanking_8c0249d0
 LP_8c028f38:
           .DATA.L     H'42B00000
 LP_8c028f3c:
@@ -1530,11 +1530,11 @@ LP_8c0295dc:
 LP_8c0295e0:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0295e4:
-          .DATA.L     _CabinetMotorSend_8c024554
+          .DATA.L     _IoMotorSend_8c024554
 LP_8c0295e8:
-          .DATA.L     _CabinetRecordPlay_8c0248d8
+          .DATA.L     _IoRecordPlay_8c0248d8
 LP_8c0295ec:
-          .DATA.L     _CabinetSetRankName_8c0246c2
+          .DATA.L     _IoSetRankName_8c0246c2
 _drawName_8c0295f0:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -2194,7 +2194,7 @@ LAB_8c029aa4:
           FADD        FR4,FR3
           .DATA.W     H'0000
 LP_8c029abc:
-          .DATA.L     _CabinetGetAxis_8c024c26
+          .DATA.L     _IoGetAxis_8c024c26
 LP_8c029ac0:
           .DATA.L     _var_rankingSheet_8c1d912c+H'8
 LP_8c029ac4:
@@ -2678,11 +2678,11 @@ LP_8c029e48:
 LP_8c029e4c:
           .DATA.L     _njQuadTextureEnd
 LP_8c029e50:
-          .DATA.L     _CabinetGetAxis_8c024c26
+          .DATA.L     _IoGetAxis_8c024c26
 LP_8c029e54:
-          .DATA.L     _CabinetGetSwitches_8c024c7e
+          .DATA.L     _IoGetSwitches_8c024c7e
 LP_8c029e58:
-          .DATA.L     _CabinetSetRankName_8c0246c2
+          .DATA.L     _IoSetRankName_8c0246c2
 _nameEntryInput_8c029e5c:
           MOV.L       R14,@-R15
           MOV         R4,R14
@@ -2818,11 +2818,11 @@ LP_8c029f54:
 LP_8c029f58:
           .DATA.L     _njQuadTextureEnd
 LP_8c029f5c:
-          .DATA.L     _CabinetGetAxis_8c024c26
+          .DATA.L     _IoGetAxis_8c024c26
 LP_8c029f60:
-          .DATA.L     _CabinetGetSwitches_8c024c7e
+          .DATA.L     _IoGetSwitches_8c024c7e
 LP_8c029f64:
-          .DATA.L     _CabinetSetRankName_8c0246c2
+          .DATA.L     _IoSetRankName_8c0246c2
 LAB_8c029f68:
           MOV.L       @(32,R14),R4
           MOV         R13,R2
@@ -3220,7 +3220,7 @@ LP_8c02a250:
 LP_8c02a252:
           .DATA.W     H'00FF
 LP_8c02a254:
-          .DATA.L     _CabinetGetAxisRange_8c0249e4
+          .DATA.L     _IoGetAxisRange_8c0249e4
 LP_8c02a258:
           .DATA.L     _memset
 LP_8c02a25c:
@@ -3410,7 +3410,7 @@ LP_8c02a3b0:
 LP_8c02a3b4:
           .DATA.L     _var_currentCourse_8c1bb868
 LP_8c02a3b8:
-          .DATA.L     _CabinetQueueMacFile_8c0240a0
+          .DATA.L     _IoQueueMacFile_8c0240a0
 LP_8c02a3bc:
           .DATA.L     H'0000FF00
 LP_8c02a3c0:
@@ -3941,7 +3941,7 @@ LP_8c02a790:
 LP_8c02a794:
           .DATA.L     H'C0A00000
 LP_8c02a798:
-          .DATA.L     _CabinetGetSwitches_8c024c7e
+          .DATA.L     _IoGetSwitches_8c024c7e
 LP_8c02a79c:
           .DATA.L     _RenderStartFadeOut_8c022b60
 LP_8c02a7a0:
@@ -4276,7 +4276,7 @@ _drawStopMapCleared_8c02a984:
 LP_8c02aa1e:
           .DATA.W     H'0080
 LP_8c02aa20:
-          .DATA.L     _CabinetGetSwitches_8c024c7e
+          .DATA.L     _IoGetSwitches_8c024c7e
 LP_8c02aa24:
           .DATA.L     _RenderStartFadeOut_8c022b60
 LP_8c02aa28:
@@ -4421,7 +4421,7 @@ LP_8c02ab2a:
 LP_8c02ab2c:
           .DATA.L     H'C0A00000
 LP_8c02ab30:
-          .DATA.L     _CabinetGetSwitches_8c024c7e
+          .DATA.L     _IoGetSwitches_8c024c7e
 LP_8c02ab34:
           .DATA.L     _RenderStartFadeOut_8c022b60
 LP_8c02ab38:
@@ -4706,7 +4706,7 @@ LP_8c02ad40:
 LP_8c02ad42:
           .DATA.W     H'0090
 LP_8c02ad44:
-          .DATA.L     _CabinetRankInsert_8c02476e
+          .DATA.L     _IoRankInsert_8c02476e
 LP_8c02ad48:
           .DATA.L     _rand
 LP_8c02ad4c:
@@ -5147,9 +5147,9 @@ LAB_8c02b044:
           MOV.L       @R15+,R14
           .DATA.W     H'0000
 LP_8c02b090:
-          .DATA.L     _CabinetGetAxis_8c024c26
+          .DATA.L     _IoGetAxis_8c024c26
 LP_8c02b094:
-          .DATA.L     _CabinetGetSwitches_8c024c7e
+          .DATA.L     _IoGetSwitches_8c024c7e
 LP_8c02b098:
           .DATA.L     _SndMidiResetFxAndPlay_8c010846
 LP_8c02b09c:
@@ -5823,7 +5823,7 @@ LP_8c02b59c:
 LP_8c02b5a0:
           .DATA.L     _njQuadTextureEnd
 LP_8c02b5a4:
-          .DATA.L     _CabinetGetAxis_8c024c26
+          .DATA.L     _IoGetAxis_8c024c26
 LP_8c02b5a8:
           .DATA.L     _var_midiHandles_8c0fcd28
 LP_8c02b5ac:
@@ -5837,7 +5837,7 @@ LP_8c02b5b8:
 LP_8c02b5bc:
           .DATA.L     _var_isFading_8c226568
 LP_8c02b5c0:
-          .DATA.L     _CabinetReleaseTexture_8c023f7e
+          .DATA.L     _IoReleaseTexture_8c023f7e
 LP_8c02b5c4:
           .DATA.L     _init_cursorOverlays_8c0620e0
 _courseSelectInput_8c02b5c8:
@@ -6014,7 +6014,7 @@ LP_8c02b70c:
 LP_8c02b710:
           .DATA.L     _init_courseSelectModes_8c0620e8
 LP_8c02b714:
-          .DATA.L     _CabinetClearMacFiles_8c0240c8
+          .DATA.L     _IoClearMacFiles_8c0240c8
 LP_8c02b718:
           .DATA.L     _queueCourseMacFiles_8c02a2da
 LP_8c02b71c:
@@ -6180,7 +6180,7 @@ LP_8c02b854:
           .DATA.W     H'0C00
           .DATA.W     H'0000
 LP_8c02b858:
-          .DATA.L     _CabinetGetAxisRange_8c0249e4
+          .DATA.L     _IoGetAxisRange_8c0249e4
 LP_8c02b85c:
           .DATA.L     __divls
 LP_8c02b860:
@@ -6196,15 +6196,15 @@ LP_8c02b870:
 LP_8c02b874:
           .DATA.L     _njGarbageTexture
 LP_8c02b878:
-          .DATA.L     _CabinetClearMacFiles_8c0240c8
+          .DATA.L     _IoClearMacFiles_8c0240c8
 LP_8c02b87c:
-          .DATA.L     _CabinetQueueMacFile_8c0240a0
+          .DATA.L     _IoQueueMacFile_8c0240a0
 LP_8c02b880:
-          .DATA.L     _CabinetLoadMacFiles_8c024012
+          .DATA.L     _IoLoadMacFiles_8c024012
 LP_8c02b884:
           .DATA.L     H'00030D4A
 LP_8c02b888:
-          .DATA.L     _CabinetLoadTexture_8c023fd4
+          .DATA.L     _IoLoadTexture_8c023fd4
 LP_8c02b88c:
           .DATA.L     _AsqInitQueues_8c011f36
 LP_8c02b890:
@@ -6474,17 +6474,17 @@ LAB_8c02ba6a:
 LP_8c02ba84:
           .DATA.L     _var_promptTexture_8c1d9140
 LP_8c02ba88:
-          .DATA.L     _CabinetClearMacFiles_8c0240c8
+          .DATA.L     _IoClearMacFiles_8c0240c8
 LP_8c02ba8c:
           .DATA.L     _var_promptTexData_8c1d9180
 LP_8c02ba90:
-          .DATA.L     _CabinetQueueMacFile_8c0240a0
+          .DATA.L     _IoQueueMacFile_8c0240a0
 LP_8c02ba94:
-          .DATA.L     _CabinetLoadMacFiles_8c024012
+          .DATA.L     _IoLoadMacFiles_8c024012
 LP_8c02ba98:
           .DATA.L     H'00030D4B
 LP_8c02ba9c:
-          .DATA.L     _CabinetLoadTexture_8c023fd4
+          .DATA.L     _IoLoadTexture_8c023fd4
 LP_8c02baa0:
           .DATA.L     _var_creditInfo_8c1d8d20
 LP_8c02baa4:
@@ -6522,7 +6522,7 @@ LP_8c02bae0:
 LP_8c02bae4:
           .DATA.L     _njDrawSprite2D
 LP_8c02bae8:
-          .DATA.L     _CabinetSetLamps_8c024560
+          .DATA.L     _IoSetLamps_8c024560
 _TitleDrawCredits_8c02baec:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -6854,7 +6854,7 @@ LP_8c02bd58:
 LP_8c02bd5c:
           .DATA.L     H'41A80000
 LP_8c02bd60:
-          .DATA.L     _CabinetSetLamps_8c024560
+          .DATA.L     _IoSetLamps_8c024560
 LP_8c02bd64:
           .DATA.L     H'41D80000
 LP_8c02bd68:
@@ -7001,7 +7001,7 @@ LP_8c02be6c:
 LP_8c02be70:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c02be74:
-          .DATA.L     _CabinetShouldShowWarning_8c0249a0
+          .DATA.L     _IoShouldShowWarning_8c0249a0
 LP_8c02be78:
           .DATA.L     _RenderStartFadeIn_8c022a9c
 LP_8c02be7c:
@@ -7349,7 +7349,7 @@ LP_8c02c0fc:
 LP_8c02c100:
           .DATA.L     _var_isFading_8c226568
 LP_8c02c104:
-          .DATA.L     _CabinetMarkWarningShown_8c024996
+          .DATA.L     _IoMarkWarningShown_8c024996
 LP_8c02c108:
           .DATA.L     H'C0A00000
 LP_8c02c10c:
@@ -7369,7 +7369,7 @@ LP_8c02c124:
 LP_8c02c128:
           .DATA.L     _SndPlayAdx_8c010cd6
 LP_8c02c12c:
-          .DATA.L     _CabinetInstallIdCheck_8c02426a
+          .DATA.L     _IoInstallIdCheck_8c02426a
 LP_8c02c130:
           .DATA.L     _var_menuState_8c1bc7a8+H'C ; (resourceGroupB_0x0c)
 _busSlide_8c02c134:
@@ -7621,9 +7621,9 @@ LP_8c02c30c:
 LP_8c02c310:
           .DATA.L     _sdMidiPlay
 LP_8c02c314:
-          .DATA.L     _CabinetApplyVolume_8c024294
+          .DATA.L     _IoApplyVolume_8c024294
 LP_8c02c318:
-          .DATA.L     _CabinetStartPlay_8c024976
+          .DATA.L     _IoStartPlay_8c024976
 LP_8c02c31c:
           .DATA.L     _var_gameStarted_8c1d9128
 _pressStart_8c02c320:
@@ -7764,7 +7764,7 @@ LP_8c02c41c:
 LP_8c02c420:
           .DATA.L     _var_menuState_8c1bc7a8
 LP_8c02c424:
-          .DATA.L     _CabinetGetSwitches_8c024c7e
+          .DATA.L     _IoGetSwitches_8c024c7e
 LP_8c02c428:
           .DATA.L     _nlaCheckCreditEnough
 LP_8c02c42c:
@@ -8056,9 +8056,9 @@ LP_8c02c654:
 LP_8c02c658:
           .DATA.L     _ReplayMenuFreeSessionAssets_8c016182
 LP_8c02c65c:
-          .DATA.L     _CabinetInstallMotorSetup_8c024514
+          .DATA.L     _IoInstallMotorSetup_8c024514
 LP_8c02c660:
-          .DATA.L     _CabinetApplyVolume_8c024294
+          .DATA.L     _IoApplyVolume_8c024294
 LP_8c02c664:
           .DATA.L     _AttractStart_8c0159ac
 _freePlayStart_8c02c668:
@@ -8111,7 +8111,7 @@ LP_8c02c6b8:
 LP_8c02c6bc:
           .DATA.L     _var_menuState_8c1bc7a8+H'18 ; (state_0x18)
 LP_8c02c6c0:
-          .DATA.L     _CabinetGetSwitches_8c024c7e
+          .DATA.L     _IoGetSwitches_8c024c7e
 LP_8c02c6c4:
           .DATA.L     _var_creditInfo_8c1d8d20+H'40 ; coinFlag_0x40
 LP_8c02c6c8:
@@ -8277,7 +8277,7 @@ LP_8c02c7f4:
 LP_8c02c7f8:
           .DATA.L     _var_relining_8c1d8d1c
 LP_8c02c7fc:
-          .DATA.L     _InputInstall_8c0128cc
+          .DATA.L     _IoInstall_8c0128cc
 LP_8c02c800:
           .DATA.L     _njSetBackColor
 LP_8c02c804:
@@ -8303,7 +8303,7 @@ LP_8c02c828:
 LP_8c02c82c:
           .DATA.L     _MessageBoxOpenTextbox_8c02ae3e
 LP_8c02c830:
-          .DATA.L     _CabinetApplyVolume_8c024294
+          .DATA.L     _IoApplyVolume_8c024294
 LP_8c02c834:
           .DATA.L     _AsqInitQueues_8c011f36
 LP_8c02c838:

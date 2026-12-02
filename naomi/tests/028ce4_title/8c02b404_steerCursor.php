@@ -32,7 +32,7 @@ return new class extends TestCase {
 
         $this->call('_steerCursor_8c02b404')->with($select);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(200);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(200);
         $this->shouldWriteLong($select + 0x24, 0);
     }
 
@@ -42,7 +42,7 @@ return new class extends TestCase {
 
         $this->call('_steerCursor_8c02b404')->with($select);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(137);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(137);
         $this->shouldWriteLong($select + 0x24, -1);
         $this->shouldMove($select, 0);
     }
@@ -53,7 +53,7 @@ return new class extends TestCase {
 
         $this->call('_steerCursor_8c02b404')->with($select);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(137);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(137);
         $this->shouldWriteLong($select + 0x24, -1);
     }
 
@@ -63,7 +63,7 @@ return new class extends TestCase {
 
         $this->call('_steerCursor_8c02b404')->with($select);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(137);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(137);
         $this->shouldWriteLong($select + 0x24, -1);
     }
 
@@ -73,7 +73,7 @@ return new class extends TestCase {
 
         $this->call('_steerCursor_8c02b404')->with($select);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(119);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(119);
         $this->shouldWriteLong($select + 0x24, -1);
         $this->shouldMove($select, 1);
     }
@@ -84,7 +84,7 @@ return new class extends TestCase {
 
         $this->call('_steerCursor_8c02b404')->with($select);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(119);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(119);
         $this->shouldWriteLong($select + 0x24, -1);
     }
 
@@ -94,7 +94,7 @@ return new class extends TestCase {
 
         $this->call('_steerCursor_8c02b404')->with($select);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(119);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(119);
         $this->shouldWriteLong($select + 0x24, -1);
     }
 
@@ -104,7 +104,7 @@ return new class extends TestCase {
 
         $this->call('_steerCursor_8c02b404')->with($select);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(0)->andReturn(128);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(0)->andReturn(128);
         $this->shouldWriteLong($select + 0x24, -1);
     }
 };

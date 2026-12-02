@@ -93,7 +93,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_route_8c18ad1c'), $route);
         $this->shouldWriteLong($this->addressOf('_var_timeOfDay_8c18ad20'), $timeOfDay);
         $this->shouldWriteLong($this->addressOf('_var_sceneParams_8c18ad24'), 0x8c3b0000);
-        $this->shouldCall('_CabinetGetOperatorSettings_8c0249be')->andReturn($settings);
+        $this->shouldCall('_IoGetOperatorSettings_8c0249be')->andReturn($settings);
         $this->shouldWriteLong($config + 0x0c, 0x8c3a0000 + $schedule * 0x100);
 
         $commonDir = $this->addressOf('_var_commonDir_8c18ad6c');

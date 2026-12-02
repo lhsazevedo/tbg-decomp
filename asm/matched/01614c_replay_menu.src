@@ -27,7 +27,7 @@
           .IMPORT     _TaskUninstall_8c014b66
           .IMPORT     _TaskInstall_8c014ae8
           .IMPORT     _AsqGetRandomA_8c012166
-          .IMPORT     _InputInstall_8c0128cc
+          .IMPORT     _IoInstall_8c0128cc
           .IMPORT     _var_busState_8c1bb9d0
           .IMPORT     _var_peripherals_8c1ba35c
           .IMPORT     _var_playMode_8c1bb8d0
@@ -1001,7 +1001,7 @@ LP_GEN_94139:
           .DATA.L _const_8c0360b0 ; H'8C016858
           .DATA.L H'000A0000 ; H'8C01685C
           .DATA.L _AsqGetRandomA_8c012166 ; H'8C016860
-          .DATA.L _InputInstall_8c0128cc ; H'8C016864
+          .DATA.L _IoInstall_8c0128cc ; H'8C016864
           .DATA.L _listMenuTask_8c01666a ; H'8C016868
           .DATA.L _var_demoBuffer_8c1bc828 ; H'8C01686C
           .DATA.L _var_demoCursor_8c225fa8 ; H'8C016870

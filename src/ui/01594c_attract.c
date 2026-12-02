@@ -27,7 +27,7 @@
 #include "02c884_stop.h"
 #include "0475c4.h"
 #include "strings.h"
-#include "012324_input.h"
+#include "012324_io.h"
 #include "028ce4_title.h"
 #endif
 
@@ -302,13 +302,13 @@ STATIC int tourWaitPhase_8c0281de(AttractGuideState *state)
     }
 
     if (var_creditInfo_8c1d8d20.coinFlag_0x40 == 1) {
-        if (CabinetGetSwitches_8c024c7e(1, 0x80)) {
+        if (IoGetSwitches_8c024c7e(1, 0x80)) {
             state->exit_0x28 = 2;
             startExit_8c0281c2(state);
         }
     } else {
-        if (CabinetGetSwitches_8c024c7e(1, 0x80) && nlaCheckCreditEnough(0, 0)) {
-            CabinetApplyVolume_8c024294(1);
+        if (IoGetSwitches_8c024c7e(1, 0x80) && nlaCheckCreditEnough(0, 0)) {
+            IoApplyVolume_8c024294(1);
             var_gameStarted_8c1d9128 = 1;
             state->exit_0x28 = 2;
             startExit_8c0281c2(state);
@@ -567,14 +567,14 @@ STATIC int guideMode_8c0289ac(Task *task, AttractGuideState *state)
     }
 
     if (var_creditInfo_8c1d8d20.coinFlag_0x40 == 1) {
-        if (CabinetGetSwitches_8c024c7e(1, 0x80)) {
-            CabinetApplyVolume_8c024294(1);
+        if (IoGetSwitches_8c024c7e(1, 0x80)) {
+            IoApplyVolume_8c024294(1);
             state->exit_0x28 = 2;
             state->phase_0x04 = 11;
         }
     } else {
-        if (CabinetGetSwitches_8c024c7e(1, 0x80) && nlaCheckCreditEnough(0, 0)) {
-            CabinetApplyVolume_8c024294(1);
+        if (IoGetSwitches_8c024c7e(1, 0x80) && nlaCheckCreditEnough(0, 0)) {
+            IoApplyVolume_8c024294(1);
             var_gameStarted_8c1d9128 = 1;
             if (state->phase_0x04 < 11) {
                 state->exit_0x28 = 2;
@@ -624,8 +624,8 @@ STATIC void guideTask_8c028b30(Task *task, void *state)
             TitleStart_8c015fd6(1);
             break;
         case 2:
-            CabinetStartPlay_8c024976();
-            CabinetInstallMotorSetup_8c024514();
+            IoStartPlay_8c024976();
+            IoInstallMotorSetup_8c024514();
             break;
         }
         return;
@@ -656,7 +656,7 @@ void AttractInstallGuide_8c028bd0(void)
     state->start_0x24 = var_creditInfo_8c1d8d20.player_0x00[0].remain_0x04;
     var_gameStarted_8c1d9128 = 0;
     TaskInstall_8c014ae8(var_tasks_8c1ba5e8, ReplayMenuDemoPlayTask_8c016bf4, &task, &rawState, 0);
-    CabinetInstallIdCheck_8c02426a();
+    IoInstallIdCheck_8c02426a();
 
     switch (init_demoModes_8c06202c[var_demoIndex_8c1bb8d8]) {
     case 0:

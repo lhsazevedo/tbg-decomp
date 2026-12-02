@@ -49,16 +49,16 @@
           .EXPORT     _var_saveSlot_8c1ba350 ; 018644_file_select
                                     ; 01b19c
                                     ; 01d7fc
-          .EXPORT     _var_vibport_8c1ba354 ; 012324_input
+          .EXPORT     _var_vibport_8c1ba354 ; 012324_io
                                             ; 0129cc_game
                                             ; 01614c_replay_menu
                                             ; 020214
                                             ; 024280
                                             ; 02b464
-          .EXPORT     _var_peripheral_8c1ba358 ; 012324_input
+          .EXPORT     _var_peripheral_8c1ba358 ; 012324_io
                                                ; 0129cc_game
                                                ; 028258
-          .EXPORT     _var_peripherals_8c1ba35c ; 012324_input
+          .EXPORT     _var_peripherals_8c1ba35c ; 012324_io
                                                 ; 0129cc_game
                                                 ; 015ab8_title
                                                 ; 01614c_replay_menu
@@ -83,7 +83,7 @@
                                             ; 014f54_text
                                             ; 01614c_replay_menu
           .EXPORT     _var_tasks_8c1ba3c8 ; 011120_asset_queues
-                                          ; 012324_input
+                                          ; 012324_io
                                           ; 0129cc_game
                                           ; 013ae8_route
                                           ; 014f54_text
@@ -154,7 +154,7 @@
                                                            ; 02b464
           .EXPORT     _var_titleActive_8c1bb8c4 ; 0129cc_game
                                     ; 015ab8_title
-          .EXPORT     _var_driveMode_8c1bb8c8 ; 012324_input
+          .EXPORT     _var_driveMode_8c1bb8c8 ; 012324_io
                                                 ; 0129cc_game
                                                 ; 014f54_text
                                                 ; 01614c_replay_menu

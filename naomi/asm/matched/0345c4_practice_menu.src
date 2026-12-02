@@ -9,7 +9,7 @@
           .IMPORT     _CourseMenuInstallDialog_8c0170c6
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
           .IMPORT     _SndStopBgm_8c010d8a
-          .IMPORT     _InputInstall_8c0128cc
+          .IMPORT     _IoInstall_8c0128cc
           .IMPORT     _GameSoftResetTask_8c012f44
           .IMPORT     _GameStartCourse_8c013310
           .IMPORT     _CourseMenuApplyUnlocks_8c0173e6
@@ -2399,7 +2399,7 @@ LP_8c0356a0:
 LP_8c0356a4:
           .DATA.L     _var_playMode_8c1bb8d0
 LP_8c0356a8:
-          .DATA.L     _InputInstall_8c0128cc
+          .DATA.L     _IoInstall_8c0128cc
 LP_8c0356ac:
           .DATA.L     _GameSoftResetTask_8c012f44
 LP_8c0356b0:

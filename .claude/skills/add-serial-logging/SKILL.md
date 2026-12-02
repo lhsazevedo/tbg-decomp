@@ -59,10 +59,10 @@ overridden, so `TRACE` lines show by default but can be filtered by lowering it.
 
 ## Message conventions
 
-- Prefix with an uppercase module tag in brackets: `[INPUT]`, `[TITLE]`,
+- Prefix with an uppercase module tag in brackets: `[IO]`, `[TITLE]`,
   `[COURSE_MENU]`, `[TXT]`, `[ASSET_QUEUES]`. Reuse the unit's existing tag if it
   has one; otherwise pick one and use it consistently across the file.
-- **Name the function** in the message (e.g. `[INPUT] FUN_8c012970: dispatch
+- **Name the function** in the message (e.g. `[IO] FUN_8c012970: dispatch
   task_8c012504`). Seeing that line is direct proof that specific decompiled
   function ran -- the main reason for logging.
 - End each message with `\n`.

@@ -6,7 +6,7 @@
           .IMPORT     _BusLineAdvance_8c02412c
           .IMPORT     _CinematicUpdateCamera_8c025906
           .IMPORT     _SndUpdateEngine_8c010c6e
-          .IMPORT     _CabinetGetSwitches_8c024c7e
+          .IMPORT     _IoGetSwitches_8c024c7e
           .IMPORT     _BusInputCapMirrorTraffic_8c024280
           .IMPORT     _BusInputUpdate_8c0246b2
           .IMPORT     _BusInputUpdateCabinet_8c03bbaa
@@ -338,7 +338,7 @@ LP_8c0399c8:
 LP_8c0399cc:
           .DATA.L     _var_peripherals_8c1ba35c+H'10
 LP_8c0399d0:
-          .DATA.L     _CabinetGetSwitches_8c024c7e
+          .DATA.L     _IoGetSwitches_8c024c7e
 LP_8c0399d4:
           .DATA.L     _BusInputUpdate_8c0246b2
 LP_8c0399d8:

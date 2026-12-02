@@ -6,7 +6,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
  * NAOMI_CHANGE_LOST_POINTS_TALLY: each penalty also goes to 023be8's
- * CabinetSubtractTally_8c0246ea. NAOMI_CHANGE_FIRST_SEGMENT_FREE: a day course's first
+ * IoSubtractTally_8c0246ea. NAOMI_CHANGE_FIRST_SEGMENT_FREE: a day course's first
  * segment leaves the points alone. NAOMI_CHANGE_ARCADE_PENALTIES: msgSet 0's
  * banner has 9 glyphs.
  */
@@ -18,7 +18,7 @@ return new class extends TestCase {
         $this->setSize('_var_progress_8c1ba1cc', 0xe8);
         $this->setSize('_var_currentSegment_8c228708', 4);
         $this->setSize('_var_currentCourseConfig_8c18ad18', 4);
-        $this->setSize('_CabinetSubtractTally_8c0246ea', 4);
+        $this->setSize('_IoSubtractTally_8c0246ea', 4);
         $this->initUint32($this->addressOf('_var_currentSegment_8c228708'), 1);
     }
 
@@ -60,7 +60,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLongTo('_var_penaltyCount_8c1bb8f4', 4);
         $this->shouldWriteLong($this->pointsAddr(), 40);
-        $this->shouldCall('_CabinetSubtractTally_8c0246ea')->with(0xfffffff6);
+        $this->shouldCall('_IoSubtractTally_8c0246ea')->with(0xfffffff6);
         $this->shouldWriteLongTo('_var_worstPenaltyDelta_8c1bb8f0', 0xfffffff6);
         $this->shouldWriteLongTo('_var_worstPenaltyMsgSet_8c1bb8ec', 0xffffffff);
     }
@@ -80,7 +80,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLongTo('_var_penaltyCount_8c1bb8f4', 4);
         $this->shouldWriteLong($this->pointsAddr(), 45);
-        $this->shouldCall('_CabinetSubtractTally_8c0246ea')->with(0xfffffffb);
+        $this->shouldCall('_IoSubtractTally_8c0246ea')->with(0xfffffffb);
     }
 
     public function test_bonus_clamps_to_max_and_skips_worst_offense_tracking(): void
@@ -114,7 +114,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLongTo('_var_penaltyCount_8c1bb8f4', 1);
         $this->shouldWriteLong($this->pointsAddr(), 0xfffffff9); // 3 - 10
-        $this->shouldCall('_CabinetSubtractTally_8c0246ea')->with(0xfffffff6);
+        $this->shouldCall('_IoSubtractTally_8c0246ea')->with(0xfffffff6);
         $this->shouldWriteLongTo('_var_worstPenaltyDelta_8c1bb8f0', 0xfffffff6);
         $this->shouldWriteLongTo('_var_worstPenaltyMsgSet_8c1bb8ec', 0xffffffff);
         $this->shouldWriteLong($this->pointsAddr(), 0); // re-clamped
@@ -235,6 +235,6 @@ return new class extends TestCase {
 
         $this->shouldWriteLongTo('_var_penaltyCount_8c1bb8f4', 4);
         $this->shouldWriteLong($this->pointsAddr(), 45);
-        $this->shouldCall('_CabinetSubtractTally_8c0246ea')->with(0xfffffffb);
+        $this->shouldCall('_IoSubtractTally_8c0246ea')->with(0xfffffffb);
     }
 };

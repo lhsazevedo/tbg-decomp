@@ -7,7 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function variants(int $word): int
     {
-        $this->setSize('_CabinetQueueMacFile_8c0240a0', 4);
+        $this->setSize('_IoQueueMacFile_8c0240a0', 4);
         $this->setSize('_var_currentCourse_8c1bb868', 0x54);
         $variants = $this->addressOf('_var_courseVariants_8c1d9138');
         $this->initUint32($variants, $word);
@@ -18,10 +18,10 @@ return new class extends TestCase {
     private function shouldQueue(int $layout, int $signal, int $humG, int $humM): void
     {
         $course = $this->addressOf('_var_currentCourse_8c1bb868');
-        $this->shouldCall('_CabinetQueueMacFile_8c0240a0')->with($layout, $course + 0x24);
-        $this->shouldCall('_CabinetQueueMacFile_8c0240a0')->with($signal, $course + 0x38);
-        $this->shouldCall('_CabinetQueueMacFile_8c0240a0')->with($humG, $course + 0x30);
-        $this->shouldCall('_CabinetQueueMacFile_8c0240a0')->with($humM, $course + 0x34);
+        $this->shouldCall('_IoQueueMacFile_8c0240a0')->with($layout, $course + 0x24);
+        $this->shouldCall('_IoQueueMacFile_8c0240a0')->with($signal, $course + 0x38);
+        $this->shouldCall('_IoQueueMacFile_8c0240a0')->with($humG, $course + 0x30);
+        $this->shouldCall('_IoQueueMacFile_8c0240a0')->with($humM, $course + 0x34);
     }
 
     public function test_course_0_steps_its_layout(): void

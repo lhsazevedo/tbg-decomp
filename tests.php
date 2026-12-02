@@ -288,15 +288,15 @@ return [
             // archived original asm to run these against -- the C object is
             // the only one.
             "tests" => [
-                "tests/012324_input/8c012324_inputMenuTask.php",
-                "tests/012324_input/8c012504_inputManualTask.php",
-                "tests/012324_input/8c012718_inputAutoTask.php",
-                "tests/012324_input/8c0128cc_InputInstall.php",
-                "tests/012324_input/8c012970_InputPollDrive.php",
-                "tests/012324_input/8c012984_InputCheckColdBoot.php",
+                "tests/012324_io/8c012324_inputMenuTask.php",
+                "tests/012324_io/8c012504_inputManualTask.php",
+                "tests/012324_io/8c012718_inputAutoTask.php",
+                "tests/012324_io/8c0128cc_IoInstall.php",
+                "tests/012324_io/8c012970_IoPollDrive.php",
+                "tests/012324_io/8c012984_IoCheckColdBoot.php",
             ],
             "objects" => [
-                "build/output_test/src/core/012324_input.obj",
+                "build/output_test/src/core/012324_io.obj",
             ]
         ],
         [

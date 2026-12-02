@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 // NAOMI_CHANGE_ARCADE_BUS_CONTROLS: applyBrakingSfx_8c024606 on the cabinet's
-// brake (CabinetGetAxis_8c024c26(2), read again past `min`) against (max, min): the
+// brake (IoGetAxis_8c024c26(2), read again past `min`) against (max, min): the
 // peak is the press past min rescaled to 0..max. With max 255 and min the DC
 // deadzone it is the DC function, so these are its cases.
 return new class extends TestCase {
@@ -38,9 +38,9 @@ return new class extends TestCase {
         $this->setup(100, 10, 0);
 
         $this->call('_applyBrakingSfxCabinet_8c03bafc')->with(255, $this->deadzone);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
         if ($this->trigger > $this->deadzone) {
-            $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+            $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
         }
 
         $this->shouldCall('__divls');
@@ -53,9 +53,9 @@ return new class extends TestCase {
         $this->setup(100, 10, 200);
 
         $this->call('_applyBrakingSfxCabinet_8c03bafc')->with(255, $this->deadzone);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
         if ($this->trigger > $this->deadzone) {
-            $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+            $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
         }
 
         $this->shouldCall('__divls');
@@ -66,9 +66,9 @@ return new class extends TestCase {
         $this->setup(5, 10, 0);
 
         $this->call('_applyBrakingSfxCabinet_8c03bafc')->with(255, $this->deadzone);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
         if ($this->trigger > $this->deadzone) {
-            $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+            $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
         }
     }
 
@@ -78,9 +78,9 @@ return new class extends TestCase {
         $midiHandle = $this->setup(5, 10, 0x7f);
 
         $this->call('_applyBrakingSfxCabinet_8c03bafc')->with(255, $this->deadzone);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
         if ($this->trigger > $this->deadzone) {
-            $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+            $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
         }
 
         $this->shouldCall('_sdMidiPlay')->with(
@@ -98,9 +98,9 @@ return new class extends TestCase {
         $midiHandle = $this->setup(5, 10, 0x80);
 
         $this->call('_applyBrakingSfxCabinet_8c03bafc')->with(255, $this->deadzone);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
         if ($this->trigger > $this->deadzone) {
-            $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+            $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
         }
 
         $this->shouldCall('_sdMidiPlay')->with(
@@ -118,9 +118,9 @@ return new class extends TestCase {
         $midiHandle = $this->setup(10, 10, 0x7f);
 
         $this->call('_applyBrakingSfxCabinet_8c03bafc')->with(255, $this->deadzone);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
         if ($this->trigger > $this->deadzone) {
-            $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+            $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
         }
 
         $this->shouldCall('_sdMidiPlay')->with(

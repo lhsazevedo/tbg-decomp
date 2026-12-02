@@ -35,7 +35,7 @@ return new class extends TestCase {
 
         $this->call('_confirmCourse_8c02aeb0')->with($select);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn(201);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn(201);
         $this->shouldConfirm($select);
     }
 
@@ -45,8 +45,8 @@ return new class extends TestCase {
 
         $this->call('_confirmCourse_8c02aeb0')->with($select);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn(200);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 2)->andReturn(2);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn(200);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 2)->andReturn(2);
         $this->shouldConfirm($select);
     }
 
@@ -56,7 +56,7 @@ return new class extends TestCase {
 
         $this->call('_confirmCourse_8c02aeb0')->with($select);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn(200);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 2)->andReturn(0);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn(200);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 2)->andReturn(0);
     }
 };

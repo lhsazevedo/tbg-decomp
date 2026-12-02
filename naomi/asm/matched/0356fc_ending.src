@@ -6,7 +6,7 @@
           .IMPORT     _AsqResetQueues_8c011f6c
           .IMPORT     _CourseMenuInstallDialog_8c0170c6
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
-          .IMPORT     _InputInstall_8c0128cc
+          .IMPORT     _IoInstall_8c0128cc
           .IMPORT     _GameSoftResetTask_8c012f44
           .IMPORT     _ResultsShowFailedRun_8c01e24e
           .IMPORT     _MessageBoxFreeTextboxes_8c02af32
@@ -935,7 +935,7 @@ LP_8c035d54:
 LP_8c035d58:
           .DATA.L     _init_instructorDialogs_8c044c08
 LP_8c035d5c:
-          .DATA.L     _InputInstall_8c0128cc
+          .DATA.L     _IoInstall_8c0128cc
 LP_8c035d60:
           .DATA.L     _GameSoftResetTask_8c012f44
 LP_8c035d64:

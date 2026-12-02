@@ -79,7 +79,7 @@ return new class extends TestCase {
         $menuStateBase = $this->addressOf('_var_menuState_8c1bc7a8');
 
         $this->shouldWriteLongTo('_var_playMode_8c1bb8d0', 1);
-        $this->shouldCall('_InputInstall_8c0128cc')->with(0);
+        $this->shouldCall('_IoInstall_8c0128cc')->with(0);
 
         $installedTask = 0x2000;
         // Both calls seed their installed_task out-param with a sentinel so the
@@ -131,7 +131,7 @@ return new class extends TestCase {
 
     private function resolveSymbols(): void
     {
-        $this->setSize('_InputInstall_8c0128cc', 4);
+        $this->setSize('_IoInstall_8c0128cc', 4);
         $this->setSize('_TaskInstall_8c014ae8', 4);
         $this->setSize('_var_menuState_8c1bc7a8', 0x84);
         $this->setSize('_var_progress_8c1ba1cc', 0xe8);

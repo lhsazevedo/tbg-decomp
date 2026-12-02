@@ -9,7 +9,7 @@
           .IMPORT     _CourseMenuBuildCourseUnlockList_8c0172dc
           .IMPORT     _CourseMenuRequestSysResgrp_8c018568
           .IMPORT     _SndMidiResetFxAndPlay_8c010846
-          .IMPORT     _InputInstall_8c0128cc
+          .IMPORT     _IoInstall_8c0128cc
           .IMPORT     _GameSoftResetTask_8c012f44
           .IMPORT     _TitleShowStopMap_8c02ad5c
           .IMPORT     _CourseMenuApplyUnlocks_8c0173e6
@@ -1240,7 +1240,7 @@ LP_8c0342b4:
 LP_8c0342b8:
           .DATA.L     _njSetBackColor
 LP_8c0342bc:
-          .DATA.L     _InputInstall_8c0128cc
+          .DATA.L     _IoInstall_8c0128cc
 LP_8c0342c0:
           .DATA.L     _GameSoftResetTask_8c012f44
 LP_8c0342c4:

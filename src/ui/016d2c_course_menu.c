@@ -3,7 +3,7 @@
 #include <sg_sd.h>
 #include <njdef.h>
 #include <sg_xpt.h>
-#include "012324_input.h"
+#include "012324_io.h"
 #include "0129cc_game.h"
 #include "013ae8_route.h"
 #include "015ab8_title.h"
@@ -963,7 +963,7 @@ void CourseMenuReturn_8c017ef2(void)
 
     LOG_INFO(("[COURSE_MENU] Setting up story course menu\n"))
 
-    InputInstall_8c0128cc(0);
+    IoInstall_8c0128cc(0);
 
     TaskInstall_8c014ae8(
         var_tasks_8c1ba3c8,

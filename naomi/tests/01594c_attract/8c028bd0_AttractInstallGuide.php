@@ -39,7 +39,7 @@ return new class extends TestCase {
             0xffffec,
             0
         );
-        $this->shouldCall('_CabinetInstallIdCheck_8c02426a');
+        $this->shouldCall('_IoInstallIdCheck_8c02426a');
         return $state;
     }
 

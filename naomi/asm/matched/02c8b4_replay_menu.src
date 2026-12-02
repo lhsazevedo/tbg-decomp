@@ -6,8 +6,8 @@
           .IMPORT     _BupSave_8c014bcc
           .IMPORT     _BupUnmount_8c014c46
           .IMPORT     _AsqFreeModels_8c0120fe
-          .IMPORT     _InputInstall_8c0128cc
-          .IMPORT     _CabinetVibReset_8c0243a2
+          .IMPORT     _IoInstall_8c0128cc
+          .IMPORT     _IoVibReset_8c0243a2
           .IMPORT     _GameStartSelectedCourse_8c01328c
           .IMPORT     _RouteFreeVehicleAssets_8c013b5a
           .IMPORT     _RouteFreeAllModels_8c013dae
@@ -411,7 +411,7 @@ LP_8c02cb08:
 LP_8c02cb0c:
           .DATA.L     _pdVibMxStop
 LP_8c02cb10:
-          .DATA.L     _CabinetVibReset_8c0243a2
+          .DATA.L     _IoVibReset_8c0243a2
 LP_8c02cb14:
           .DATA.L     _var_tasks_8c1ba3c8
 LP_8c02cb18:
@@ -1081,7 +1081,7 @@ LP_8c02cfd4:
 LP_8c02cfd8:
           .DATA.L     _AsqGetRandomA_8c012166
 LP_8c02cfdc:
-          .DATA.L     _InputInstall_8c0128cc
+          .DATA.L     _IoInstall_8c0128cc
 LP_8c02cfe0:
           .DATA.L     _listMenuTask_8c01666a
 LP_8c02cfe4:

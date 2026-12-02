@@ -24,7 +24,7 @@ return new class extends TestCase {
     private function knockBack(float $frameSpeed, int $cooldown, int $vib): int
     {
         $this->setSize('_BusDriveEnterKnockback_8c023bce', 4);
-        $this->setSize('_CabinetVibStart_8c0242f4', 4);
+        $this->setSize('_IoVibStart_8c0242f4', 4);
         $this->setSize('_var_playerBus_8c1bbd9c', 4);
 
         $me = $this->alloc(0x2b8);
@@ -47,7 +47,7 @@ return new class extends TestCase {
         $this->shouldWriteFloat($me + 0x2a0, -$this->f32(0.8));
         $this->shouldWriteFloat($me + 0x2ac, -$this->f32(0.6));
         $this->shouldWriteFloat($me + 0x2b0, -$this->f32(0.8));
-        $this->shouldCall('_CabinetVibStart_8c0242f4')->with($vib);
+        $this->shouldCall('_IoVibStart_8c0242f4')->with($vib);
 
         return $me;
     }

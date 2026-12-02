@@ -19,7 +19,7 @@ return new class extends TestCase {
         $frames = $this->blink(0);
 
         $this->shouldWriteLong($frames, 1);
-        $this->shouldCall('_CabinetSetLamps_8c024560')->with(4, 0);
+        $this->shouldCall('_IoSetLamps_8c024560')->with(4, 0);
     }
 
     public function test_off(): void
@@ -27,7 +27,7 @@ return new class extends TestCase {
         $frames = $this->blink(20);
 
         $this->shouldWriteLong($frames, 21);
-        $this->shouldCall('_CabinetSetLamps_8c024560')->with(~4 & 0xffffffff, 1);
+        $this->shouldCall('_IoSetLamps_8c024560')->with(~4 & 0xffffffff, 1);
     }
 
     public function test_wraps(): void

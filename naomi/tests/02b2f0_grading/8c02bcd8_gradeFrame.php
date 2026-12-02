@@ -6,14 +6,14 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 use Lhsazevedo\Sh4ObjTest\Simulator\CallingConventions\RiroCallingConvention;
 
 /*
- * NAOMI_CHANGE_LATE_DRAIN: running late drains 023be8's CabinetGetLateDrain_8c0249ac() every
+ * NAOMI_CHANGE_LATE_DRAIN: running late drains io's IoGetLateDrain_8c0249ac() every
  * 30 frames and sets the late blink, cleared on time.
  * NAOMI_CHANGE_ARCADE_BUS_CONTROLS: full throttle is the pedal axis at 0xfa.
  * NAOMI_CHANGE_CABINET_VIB_PLAYER: hard braking plays pattern 2.
  * NAOMI_CHANGE_NO_BLOCKING_PENALTIES: no idle-start penalty; hasMoved is set
  * every frame. NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS: practice drills dock a
  * missed announcement too. NAOMI_CHANGE_SEGMENT_REFUND_SETTING: the
- * instruction bonus is CabinetGetSegmentRefund_8c0249b8(). NAOMI_CHANGE_ARCADE_PENALTIES: the
+ * instruction bonus is IoGetSegmentRefund_8c0249b8(). NAOMI_CHANGE_ARCADE_PENALTIES: the
  * deltas.
  */
 return new class extends TestCase {
@@ -30,11 +30,11 @@ return new class extends TestCase {
         $this->setSize('_var_driveCueState_8c2264b8', 0x1c);
         $this->setSize('_var_hudState_8c22643c', 0x3c);
         $this->setSize('_StopUpdateArrival_8c02ce48', 4);
-        $this->setSize('_CabinetVibStart_8c0242f4', 4);
-        $this->setSize('_CabinetSubtractTally_8c0246ea', 4);
-        $this->setSize('_CabinetGetLateDrain_8c0249ac', 4);
-        $this->setSize('_CabinetGetSegmentRefund_8c0249b8', 4);
-        $this->setSize('_CabinetGetAxis_8c024c26', 4);
+        $this->setSize('_IoVibStart_8c0242f4', 4);
+        $this->setSize('_IoSubtractTally_8c0246ea', 4);
+        $this->setSize('_IoGetLateDrain_8c0249ac', 4);
+        $this->setSize('_IoGetSegmentRefund_8c0249b8', 4);
+        $this->setSize('_IoGetAxis_8c024c26', 4);
 
         return $base;
     }
@@ -109,7 +109,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($busPtr + 0x25c, 0);
         $this->shouldWriteLong($busPtr + 0x268, 0);
@@ -136,7 +136,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x68, 0); // var_runState_8c2285c4.crossingStopTimer_0x68, reset
         $this->shouldWriteLong($base + 0x58, 1); // var_runState_8c2285c4.signalHeldFrames_0x58, signalSide_0x25c-unchanged counter
@@ -161,7 +161,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x64, 2); // armed
         $this->shouldWriteLong($base + 0x64, 5); // stopped
@@ -186,7 +186,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldCall('_adjustPoints_8c02b464')->with(0x14, 0xffffffe2); // -30
         $this->shouldWriteLong($base + 0x64, 1); // idle
@@ -214,7 +214,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x68, 0); // var_runState_8c2285c4.crossingStopTimer_0x68 reset (skipHoldTimer path)
 
@@ -237,7 +237,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x64, 1); // idle
         $this->shouldWriteLong($base + 0x68, 0); // var_runState_8c2285c4.crossingStopTimer_0x68 reset
@@ -263,7 +263,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x68, -1);
         $this->shouldWriteLong($base + 0x68, 0x78);
@@ -290,11 +290,11 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x68, 0);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn(0xfa);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn(0xfa);
         $this->shouldWriteLong($base + 0x8c, 0xf);
         $this->shouldWriteLong($base + 0x84, 0);
         $this->shouldCall('_adjustPoints_8c02b464')->with(0x17, -10 & 0xffffffff);
@@ -319,11 +319,11 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x68, 0);
 
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(1)->andReturn(0xfa);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(1)->andReturn(0xfa);
         $this->shouldWriteLong($base + 0x84, 1); // var_runState_8c2285c4.fullThrottleLatch_0x84 armed
         $this->shouldWriteLong($base + 0x8c, 0); // var_runState_8c2285c4.fullThrottleFrames_0x8c reset
         $this->shouldWriteLong($base + 0x88, 0); // var_runState_8c2285c4.firstUpshift_0x88 cleared
@@ -349,14 +349,14 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x68, 0);
 
         $this->shouldCall('_adjustPoints_8c02b464')->with(0x18, -10 & 0xffffffff);
         $this->shouldWriteFloat($base + 0x90, 0.0);
         $this->shouldWriteLong($base + 0x94, 0x3c);
-        $this->shouldCall('_CabinetVibStart_8c0242f4')->with(2);
+        $this->shouldCall('_IoVibStart_8c0242f4')->with(2);
 
         $this->shouldWriteLong($base + 0x58, 1);
         $this->shouldWriteLong($base + 0x5c, 1); // hasMoved_0x5c
@@ -382,7 +382,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x68, 0);
 
@@ -410,7 +410,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x68, 0);
         $this->shouldWriteLong($base + 0x58, 1);
@@ -434,14 +434,14 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x68, 0);
         $this->shouldWriteLong($base + 0x58, 1);
         $this->shouldWriteLong($base + 0x5c, 1); // hasMoved_0x5c
         $this->shouldCall('_StopUpdateArrival_8c02ce48');
 
-        $this->shouldCall('_CabinetGetSegmentRefund_8c0249b8')->andReturn(25);
+        $this->shouldCall('_IoGetSegmentRefund_8c0249b8')->andReturn(25);
         $this->shouldCall('_adjustPoints_8c02b464')->with(0x1e, 25);
         $this->shouldWriteLong($base + 0x7c, 0);
 
@@ -461,7 +461,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x68, 0);
         $this->shouldWriteLong($base + 0x58, 1);
@@ -489,7 +489,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x68, 0);
         $this->shouldWriteLong($base + 0x58, 1);
@@ -516,7 +516,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
 
         $this->shouldWriteLong($base + 0x68, 0);
         $this->shouldWriteLong($base + 0x58, 1);
@@ -530,7 +530,7 @@ return new class extends TestCase {
         $this->shouldCall('_clearLateBlink_8c042d02');
     }
 
-    // Late: every 30th frame past the schedule drains CabinetGetLateDrain_8c0249ac()'s points.
+    // Late: every 30th frame past the schedule drains IoGetLateDrain_8c0249ac()'s points.
     public function test_late_drains_every_30_frames(): void
     {
         $base = $this->resolveSymbols();
@@ -541,7 +541,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
         $this->shouldWriteLong($base + 0x68, 0);
         $this->shouldWriteLong($base + 0x58, 1);
         $this->shouldWriteLong($base + 0x5c, 1); // hasMoved_0x5c
@@ -553,7 +553,7 @@ return new class extends TestCase {
         $this->shouldCall('__modls')->with(30, 30)->using(new RiroCallingConvention())->andReturn(0);
         $this->shouldCall('_setLateBlink_8c042cf4');
         $this->shouldCall('_adjustPoints_8c02b464')->with(-1, -7 & 0xffffffff);
-        $this->shouldCall('_CabinetSubtractTally_8c0246ea')->with(-7 & 0xffffffff);
+        $this->shouldCall('_IoSubtractTally_8c0246ea')->with(-7 & 0xffffffff);
     }
 
     public function test_late_between_drains_does_nothing(): void
@@ -566,7 +566,7 @@ return new class extends TestCase {
 
         $this->call('_gradeFrame_8c02bcd8');
 
-        $this->shouldCall('_CabinetGetLateDrain_8c0249ac')->andReturn(7);
+        $this->shouldCall('_IoGetLateDrain_8c0249ac')->andReturn(7);
         $this->shouldWriteLong($base + 0x68, 0);
         $this->shouldWriteLong($base + 0x58, 1);
         $this->shouldWriteLong($base + 0x5c, 1); // hasMoved_0x5c

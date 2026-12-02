@@ -1408,6 +1408,19 @@ Each one says what was done and how to undo it.
     still in progress (before: of every `naomi/src` file). The NAOMI tests
     run against `build/output_test_naomi/src/core/012324_input.obj`. All
     three matching builds match. Undo: revert the commit.
+106. **`input` is renamed `io`** (ShortUnit `Io`; Decided 2026-12-01): with
+    the cabinet's code it also drives the lamps, the motor and the outputs.
+    `012324_input` -> `012324_io` (source, header, `asm/matched`, tests),
+    NAOMI's `023468_input` -> `023468_io` (archive, `NAOMI_UNITS`), the 3
+    `Input*` and 36 `Cabinet*` functions -> `Io*` (`InputInstall_8c0128cc`
+    -> `IoInstall_8c0128cc`, `CabinetGetAxis_8c024c26` ->
+    `IoGetAxis_8c024c26`), their test files with them; the `[INPUT]` log
+    tag -> `[IO]`. Statics, types (`CabinetSettings` and the rest) and the
+    flags' names stay. Done by script over every tracked file but this
+    one's history; the objects differ from Taken 105's only in those names
+    (orig, Rev A, NAOMI, test). The archive stays untagged: a `; @unit Io`
+    would still flag its unconditionally exported statics (Taken 100).
+    All three matching builds match. Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -1488,7 +1501,7 @@ Each one says what was done and how to undo it.
 - **`input` + `cabinet`:** one source, not NAOMI's `.c` wrapper: `cabinet`'s
   code goes into `input`'s source behind a NAOMI flag, like every other
   NAOMI difference. The unit is renamed `input` -> `io` (ShortUnit `Io`);
-  `Cabinet*` -> `Io*`.
+  `Cabinet*` -> `Io*`. Done (Taken 105, 106).
 - **Library labels that span several SDK variables** (`_sdgG2LibResult` and
   the rest under the batch 5 bullet): split them, on the same evidence
   standard as Taken 103's folds. The early-ending names keep their sizes
@@ -1697,14 +1710,14 @@ Each one says what was done and how to undo it.
     `base[n]` or `base + n`, `int i`, `i` declared second, `size >> 1`,
     `size /= 2`, a `while` loop: 71. Request (R10.1): `addr += 0x20000` 41,
     `src[i]` 25, `0x20000 + addr`, `0x8000 | 0x4000` 12.
-- **`cabinet`: 7 functions do not match** (50 do), so `input`'s object
-  (one with `cabinet` since Taken 100) is still built from
-  `naomi/asm/023468_input.src`; its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
+- **`io`'s cabinet part: 7 functions do not match** (50 do), so `io`'s
+  NAOMI object is still built from `naomi/asm/023468_io.src` (the C is
+  `src/core/012324_io.c` under `NAOMI_CHANGE_CABINET_IO`, Taken 105); its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
   `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle).
   The earlier note that `ClearMacFiles` matches compiled alone was wrong (it
   misses alone too; its fix was source). A function added at the top of the
   file moves no later pick. The rest, with what was measured:
-  - `CabinetApplyVolume` 6: `CabinetVolumes *` and `SndSetAdxVol` swap
+  - `IoApplyVolume` 6: `CabinetVolumes *` and `SndSetAdxVol` swap
     r13/r14. No effect: the condition inverted (`== 0` arm first), a
     `SystemSettings *` local; worse: no `volumes` local (17), `if`/`else if`
     for the switch (32), case 1 as a `break` guard (13), a settings pointer.
@@ -1714,7 +1727,7 @@ Each one says what was done and how to undo it.
     moves it (T1 at best). No effect or worse: `volumes` assigned after
     its declaration (6), `case 2: case 0:` (10), case 1 first (39).
     Permuter 5 min: nothing (48 compiles).
-  - `CabinetSendOutputs` 136: NAOMI adds each index to the row separately
+  - `IoSendOutputs` 136: NAOMI adds each index to the row separately
     (`len + 2`, then the row); ours folds row + `len` once. Sega's own
     `nlajamma.c` writes the same shape (`j = Bytes[node]; Cmd[node][j + 0]`)
     and its compile folds. No effect: `Uint32`/`Uint8`/`Sint16` `len`, `j +
@@ -1722,7 +1735,7 @@ Each one says what was done and how to undo it.
     (with `len` or read each time: 145), the count read at each index (139).
     The ROM keeps `&nlaJAMMAAddCommandBytes[node]` in a frame slot for the
     final `+= 5`. Not retried this pass.
-  - `CabinetRankInsert` 151 (was 182): keys are now an `int[10]` (frame 72
+  - `IoRankInsert` 151 (was 182): keys are now an `int[10]` (frame 72
     as NAOMI's) and the rank loop runs `j = 1..9` over `[j - 1]`/`[j]`. Left:
     NAOMI keeps `time` in r9 and `&init_compares` in a slot (ours the other
     way, frame 76), and its shift loop counts `j = 8` down with two pointer
@@ -1747,7 +1760,7 @@ Each one says what was done and how to undo it.
     and all three `min` stores; ours splits it (r3 for the first two, a
     copy for the rest). `160` priori +1 swaps 0/255 into the ROM's r13/r7
     (d3 25 -> 20); with 160 forced to r12, d3 16: the split 0 stays.
-  - `CabinetUpdateCredits` 12, `CabinetReadSwitches` 12: the
+  - `IoUpdateCredits` 12, `IoReadSwitches` 12: the
     `var_systemSwitches_8c173d5e[0]` test loads its address into r3 in
     NAOMI, r0 in ours (and the next picks follow). No effect: nested `if`s,
     the early return wrapped, `!= 0`, `*var`, `< 10`, `9U`; worse: the
@@ -1792,7 +1805,7 @@ Each one says what was done and how to undo it.
     no `rows` local (81); the uninitialised ones' order (`y` first or last,
     `rowY` before `y`, `row` last, `i` before `x`): no effect.
   - `nameEntryInput` (20), `nameEntryConfirm` (26): the scratch pair r2/r3
-    swaps in the brake block (both) and at `CabinetSetRankName`'s call
+    swaps in the brake block (both) and at `IoSetRankName`'s call
     (`Confirm`): NAOMI's first pick after the byte test is r2. No effect:
     nested `if`s for the brake's `&&` (both); `*(letters + count - 1)`
     19. Permuter, 5 minutes each: `Input` T2 dist 14 at best (an
@@ -1846,7 +1859,7 @@ Each one says what was done and how to undo it.
   `rellocate` it, so the DC test gets a NAOMI copy. 11 copies: 10 of
   `asset_queues` (`_const_dataEmpty_8c04ef04`,
   `NAOMI_CHANGE_DATA_EMPTY_IN_CABINET`; 74 `rellocate` lines) and
-  `InputCheckColdBoot` (`_const_fortyFive_8c04ef10`,
+  `IoCheckColdBoot` (`_const_fortyFive_8c04ef10`,
   `NAOMI_CHANGE_FORTY_FIVE_IN_CABINET`). 9 differ from the DC test by that
   line alone; `taskLoadQueuedTexlists` and `taskLoadQueuedPvms` also add
   `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` cases and stay. The other 65
@@ -1889,9 +1902,9 @@ Each one says what was done and how to undo it.
     (181 cycles per 2000 samples, ~2 kHz at 22 kHz); `bus_input` plays it
     looped on shifting into gear 5 (reverse, docs/gameplay.md) and stops it
     on shifting out.
-  - `CabinetGetSwitches_8c024c7e(edge, mask)`: confirmed; `edge` 0 reads
+  - `IoGetSwitches_8c024c7e(edge, mask)`: confirmed; `edge` 0 reads
     `held_0x00`, 1 `pressed_0x04`, and a `mask` above 0xff is player 2's
-    byte. `CabinetVibStart_8c0242f4(pattern)`: confirmed, it indexes
+    byte. `IoVibStart_8c0242f4(pattern)`: confirmed, it indexes
     `init_vibPatterns[motorType]` and a higher one overrides a running one.
     Its asm only accepts 3 to 6 (6 = idle), so the callers' 0, 1 and 2
     (`drive_cue`, `bus_input`, `grading`'s hard brake) do nothing in NAOMI;
@@ -2044,3 +2057,4 @@ Each one says what was done and how to undo it.
 - naomi/asm: library layout fixes, no byte moved: 8C0B8E60 and 8C0F3F80-8C0F6004 are NAOMI kamui's `kmsrvice_`/`kmasm_` (two R10.1 `kamui2` members out of the layout, their bytes in `0b7238`/`0f0320`), `kmiInitTimer` at 8C0B7240, 163 labels folded into `_kmiDeviceExtension`, `__nj_screen_`, `__nj_texerr_`, `__nj_SystemConfigStruct_`, `_kmiIntStatisticData` (Taken 103).
 - build.py: a unit can name the SDK whose SHC compiles its C (`UNIT_SDKS`); `cart` uses 1.00J's SHC 5.0 (`DC_SDK_100J`): Request matches, Read 71 -> 55; still built from asm in the matching build (Taken 104).
 - src: `cabinet`'s code in `input`'s source behind `NAOMI_CHANGE_CABINET_IO`, the NAOMI `.c` wrapper gone; NAOMI's `023468_input` compiles the DC source (`build.py`); the C object unchanged, the seven misses as they were (Taken 105).
+- src, naomi: `input` -> `io` (`012324_io`, NAOMI `023468_io`), 39 functions `Input*`/`Cabinet*` -> `Io*` (Taken 106).

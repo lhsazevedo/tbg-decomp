@@ -4,7 +4,7 @@
 #include "01d7fc_results.h"
 #include "0100bc_sound.h"
 #include "011120_asset_queues.h"
-#include "012324_input.h"
+#include "012324_io.h"
 #include "0129cc_game.h"
 #include "013ae8_route.h"
 #include "014b8c_backup.h"
@@ -405,7 +405,7 @@ STATIC void installResults_8c01df8e(void)
     Task *installed_task;
     void *installed_state;
 
-    InputInstall_8c0128cc(0);
+    IoInstall_8c0128cc(0);
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, GameSoftResetTask_8c012f44, &installed_task, &installed_state, 0);
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, resultsTask_8c01d8e0, &installed_task, &installed_state, 0);
     var_menuState_8c1bc7a8.state_0x18 = 0;

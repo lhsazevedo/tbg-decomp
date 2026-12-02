@@ -54,7 +54,7 @@
           .IMPORT     _var_tex_8c157af8
           .IMPORT     _njGarbageTexture
           .IMPORT     _var_runState_8c2285c4
-          .IMPORT     _InputInstall_8c0128cc
+          .IMPORT     _IoInstall_8c0128cc
           .IMPORT     _GameSoftResetTask_8c012f44
           .IMPORT     _var_tasks_8c1ba3c8
           .IMPORT     _TaskInstall_8c014ae8
@@ -2229,7 +2229,7 @@ LP_GEN_37649:
           .DATA.W H'0180 ; H'8C01F360
           .RES.W 1 ; H'8C01F362
           .DATA.L _var_playMode_8c1bb8d0 ; H'8C01F364
-          .DATA.L _InputInstall_8c0128cc ; H'8C01F368
+          .DATA.L _IoInstall_8c0128cc ; H'8C01F368
           .DATA.L _GameSoftResetTask_8c012f44 ; H'8C01F36C
           .DATA.L _var_tasks_8c1ba3c8 ; H'8C01F370
           .DATA.L _TaskInstall_8c014ae8 ; H'8C01F374

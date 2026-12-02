@@ -7,7 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function state(int $state): void
     {
-        $this->setSize('_CabinetGetSwitches_8c024c7e', 4);
+        $this->setSize('_IoGetSwitches_8c024c7e', 4);
         $this->initUint32($this->addressOf('_var_menuState_8c1bc7a8') + 0x18, $state);
     }
 
@@ -31,7 +31,7 @@ return new class extends TestCase {
 
         $this->call('_freePlayStart_8c02c668');
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
     }
 
     public function test_start_starts_the_game(): void
@@ -40,7 +40,7 @@ return new class extends TestCase {
 
         $this->call('_freePlayStart_8c02c668');
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0x80);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0x80);
         $this->shouldCall('_acceptStart_8c02c290');
     }
 };

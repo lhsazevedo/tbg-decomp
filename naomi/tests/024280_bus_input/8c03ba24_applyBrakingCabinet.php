@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 // NAOMI_CHANGE_ARCADE_BUS_CONTROLS: applyBraking_8c024530 on the cabinet's
-// brake (CabinetGetAxis_8c024c26(2)) against (max, min). With max 255 and min the DC
+// brake (IoGetAxis_8c024c26(2)) against (max, min). With max 255 and min the DC
 // deadzone it is the DC function, so these are its cases.
 return new class extends TestCase {
     private int $trigger;
@@ -38,7 +38,7 @@ return new class extends TestCase {
         $bus = $this->setup(0.05, 0, 0, 0, 0.0);
 
         $this->call('_applyBrakingCabinet_8c03ba24')->with(255, $this->deadzone);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
 
         $this->shouldWriteFloat($bus + 0x27c, 0.04800000041723251);
         $this->shouldWriteFloat($bus + 0x2e8, 2221.71435546875);
@@ -55,7 +55,7 @@ return new class extends TestCase {
         $bus = $this->setup(0.05, 2, 0, 0, 0.0);
 
         $this->call('_applyBrakingCabinet_8c03ba24')->with(255, $this->deadzone);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
 
         $this->shouldWriteFloat($bus + 0x27c, 0.04800000041723251);
         $this->shouldWriteLong($bus + 0x2f4, 1);
@@ -72,7 +72,7 @@ return new class extends TestCase {
         $bus = $this->setup(0.15, 1, 0, 0, 0.0);
 
         $this->call('_applyBrakingCabinet_8c03ba24')->with(255, $this->deadzone);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
 
         $this->shouldWriteFloat($bus + 0x27c, 0.14800000190734863);
         $this->shouldWriteFloat($bus + 0x2e8, 3425.14306640625);
@@ -88,7 +88,7 @@ return new class extends TestCase {
         $bus = $this->setup(0.001, 0, 255, 0, 0.0);
 
         $this->call('_applyBrakingCabinet_8c03ba24')->with(255, $this->deadzone);
-        $this->shouldCall('_CabinetGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
+        $this->shouldCall('_IoGetAxis_8c024c26')->with(2)->andReturn($this->trigger);
 
         // Speed is stored unclamped first, then clamped to 0 in a separate
         // store when it went negative.

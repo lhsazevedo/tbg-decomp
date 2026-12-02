@@ -9,7 +9,7 @@ return new class extends TestCase {
 
         $this->call('_installResults_8c01df8e');
 
-        $this->shouldCall('_InputInstall_8c0128cc')->with(0);
+        $this->shouldCall('_IoInstall_8c0128cc')->with(0);
 
         // &installed_task and &installed_state are installResults_8c01df8e's
         // own stack locals; both TaskInstall calls share the same slots, and

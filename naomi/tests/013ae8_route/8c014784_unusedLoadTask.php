@@ -129,7 +129,7 @@ return new class extends TestCase {
         $this->shouldCall('_njSetTexture')->with($interior);
         $this->shouldCall('_njLoadCacheTexture')->with($interior);
         $this->shouldCall('_GameEnterDrive_8c01306e');
-        $this->shouldCall('_InputPollDrive_8c012970');
+        $this->shouldCall('_IoPollDrive_8c012970');
         $this->shouldCall('_endLoadingScreen_8c026dc0');
     }
 
@@ -173,7 +173,7 @@ return new class extends TestCase {
             '_AsqNop_8c011120' => 4,
             '_njSetTexture' => 4,
             '_njLoadCacheTexture' => 4,
-            '_InputPollDrive_8c012970' => 4,
+            '_IoPollDrive_8c012970' => 4,
             '_TaskUninstall_8c014b66' => 4,
             '_GameEnterDrive_8c01306e' => 4,
             '_TileStreamInit_8c02175a' => 4,

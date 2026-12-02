@@ -24,7 +24,7 @@ return new class extends TestCase {
         foreach (['__quick_evn_mvn', '__modls', '_SndUpdateAdxVolFade_8c010a40', '_TaskUninstall_8c014b66',
             '_var_tampered_8c173ca8', '_var_gameMode_8c1bb8fc', '_var_playMode_8c1bb8d0', '_var_isAttractDemo_8c1bb8d4',
             '_GameStartCourse_8c013310', '_rand', '_syMalloc', '_var_prevStopSegment_8c22870c',
-            '_CabinetRankInsert_8c02476e'] as $symbol) {
+            '_IoRankInsert_8c02476e'] as $symbol) {
             $this->setSize($symbol, 4);
         }
         $this->initUint32($this->addressOf('_var_courseVariants_8c1d9138'), 0x02010201);
@@ -92,7 +92,7 @@ return new class extends TestCase {
         $this->call('_stopMapTask_8c02ab44')->with($this->task, $map);
 
         $this->shouldEnd($map, '_stopMapReached_8c02a934');
-        $this->shouldCall('_CabinetRankInsert_8c02476e')->with(1, 5)->andReturn(4);
+        $this->shouldCall('_IoRankInsert_8c02476e')->with(1, 5)->andReturn(4);
         $this->shouldCall('_showNameEntry_8c02a260')->with(1, 4, 0);
     }
 
@@ -106,7 +106,7 @@ return new class extends TestCase {
         $this->shouldEnd($map, '_stopMapReached_8c02a934');
         $this->shouldCall('_rand')->andReturn(16384);
         $this->shouldCall('__modls')->with(5, 7)->using(new RiroCallingConvention())->andReturn(5);
-        $this->shouldCall('_CabinetRankInsert_8c02476e')->with(0, 5)->andReturn(2);
+        $this->shouldCall('_IoRankInsert_8c02476e')->with(0, 5)->andReturn(2);
         $this->shouldCall('_showNameEntry_8c02a260')->with(0, 2, 0);
     }
 
@@ -121,7 +121,7 @@ return new class extends TestCase {
         $this->shouldCall('_rand')->andReturn(4000);
         $this->shouldCall('__modls')->with(1, 7)->using(new RiroCallingConvention())->andReturn(0);
         $this->shouldCall('_syMalloc')->with(0x1400);
-        $this->shouldCall('_CabinetRankInsert_8c02476e')->with(1, 6)->andReturn(7);
+        $this->shouldCall('_IoRankInsert_8c02476e')->with(1, 6)->andReturn(7);
         $this->shouldCall('_showNameEntry_8c02a260')->with(1, 7, 1);
     }
 };

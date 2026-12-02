@@ -26,7 +26,7 @@ return new class extends TestCase {
         $this->call('_FUN_8c0366f4');
 
         $this->shouldCall('_GameEnterDrive_8c01306e');
-        $this->shouldCall('_InputPollDrive_8c012970');
+        $this->shouldCall('_IoPollDrive_8c012970');
     }
 
     public function test_evening_course_starts_at_once(): void
@@ -36,7 +36,7 @@ return new class extends TestCase {
         $this->call('_FUN_8c0366f4');
 
         $this->shouldCall('_GameEnterDrive_8c01306e');
-        $this->shouldCall('_InputPollDrive_8c012970');
+        $this->shouldCall('_IoPollDrive_8c012970');
     }
 
     public function test_second_segment_installs_the_card(): void

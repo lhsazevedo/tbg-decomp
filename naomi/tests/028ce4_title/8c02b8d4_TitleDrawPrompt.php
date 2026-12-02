@@ -9,7 +9,7 @@ return new class extends TestCase {
 
     private function draws(int $timer, int $started, int $loadingStarted, int $status): void
     {
-        foreach (['__slow_mvn', '__quick_evn_mvn', '_SpriteDraw_8c014f54', '_CabinetSetLamps_8c024560',
+        foreach (['__slow_mvn', '__quick_evn_mvn', '_SpriteDraw_8c014f54', '_IoSetLamps_8c024560',
             '_njDrawSprite2D'] as $symbol) {
             $this->setSize($symbol, 4);
         }
@@ -45,7 +45,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(238.0, 197.0, -1.1, $this->menu, 17);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(288.0, 170.0, -1.1, $this->menu, 18);
-        $this->shouldCall('_CabinetSetLamps_8c024560')->with(-128, 0);
+        $this->shouldCall('_IoSetLamps_8c024560')->with(-128, 0);
     }
 
     public function test_hidden_once_started_on_the_loading_screen(): void
@@ -82,7 +82,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(238.0, 197.0, -1.1, $this->menu, 17);
         $this->shouldCall('_SpriteDraw_8c014f54')->with(288.0, 170.0, -1.1, $this->menu, 18);
-        $this->shouldCall('_CabinetSetLamps_8c024560')->with(-128, 0);
+        $this->shouldCall('_IoSetLamps_8c024560')->with(-128, 0);
     }
 
     public function test_credit_turns_the_lamp_off_while_blinking_off(): void
@@ -90,7 +90,7 @@ return new class extends TestCase {
         $this->draws(24, 0, 0, 2);
 
         $this->shouldCall('_SpriteDraw_8c014f54')->with(238.0, 197.0, -1.1, $this->menu, 17);
-        $this->shouldCall('_CabinetSetLamps_8c024560')->with(127, 1);
+        $this->shouldCall('_IoSetLamps_8c024560')->with(127, 1);
     }
 
     public function test_starts_over_after_30(): void

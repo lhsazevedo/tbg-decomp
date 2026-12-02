@@ -10,9 +10,9 @@ return new class extends TestCase {
 
     private function start(int $sum): void
     {
-        foreach (['_var_relining_8c1d8d1c', '_InputInstall_8c0128cc', '_njSetBackColor', '_var_tasks_8c1ba3c8',
+        foreach (['_var_relining_8c1d8d1c', '_IoInstall_8c0128cc', '_njSetBackColor', '_var_tasks_8c1ba3c8',
             '_TaskInstall_8c014ae8', '_var_titleActive_8c1bb8c4', '_var_tex_8c157af8', '_njGarbageTexture',
-            '_MessageBoxOpenTextbox_8c02ae3e', '_CabinetApplyVolume_8c024294', '_AsqInitQueues_8c011f36',
+            '_MessageBoxOpenTextbox_8c02ae3e', '_IoApplyVolume_8c024294', '_AsqInitQueues_8c011f36',
             '_AsqResetQueues_8c011f6c', '_var_currentSysResGroupInfo_8c225fb0',
             '_CourseMenuRequestSysResgrp_8c018568', '_RouteSetLatch_8c014330', '_RouteClearLatch_8c014322',
             '_AsqNop_8c011120', '_AsqProcessQueues_8c011fe0', '_nlaGetTotalTime', '_srand', '_var_tampered_8c173ca8',
@@ -30,7 +30,7 @@ return new class extends TestCase {
 
         $menu = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldWriteLong($this->addressOf('_var_relining_8c1d8d1c'), 0);
-        $this->shouldCall('_InputInstall_8c0128cc')->with(0);
+        $this->shouldCall('_IoInstall_8c0128cc')->with(0);
         $this->shouldCall('_njSetBackColor')->with(0, 0, 0);
         $this->shouldCall('_TaskInstall_8c014ae8')->with(
             $this->addressOf('_var_tasks_8c1ba3c8'),
@@ -47,7 +47,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_loadingStarted_8c1d90a4'), 0);
         $this->shouldCall('_njGarbageTexture')->with($this->addressOf('_var_tex_8c157af8'), 0xc00);
         $this->shouldCall('_MessageBoxOpenTextbox_8c02ae3e')->with(0x20, 0x178, -2.0, 0x240, 0x40, 0, 0, -1);
-        $this->shouldCall('_CabinetApplyVolume_8c024294')->with(0);
+        $this->shouldCall('_IoApplyVolume_8c024294')->with(0);
         $this->shouldWriteLong($menu + 0x78, 0);
         $this->shouldCall('_AsqInitQueues_8c011f36')->with(8, 0, 0, 8);
         $this->shouldCall('_AsqResetQueues_8c011f6c');

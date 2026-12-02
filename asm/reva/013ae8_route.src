@@ -12,7 +12,7 @@
           .IMPORT     _AsqResetQueues_8c011f6c
           .IMPORT     _EventPickForSegment_8c02b170
           .IMPORT     _GameEnterDrive_8c01306e
-          .IMPORT     _InputPollDrive_8c012970
+          .IMPORT     _IoPollDrive_8c012970
           .IMPORT     _MessageBoxRequestAssets_8c02aa36
           .IMPORT     _PedestriansRelocateGroupDefs_8c028de8
           .IMPORT     _PedestriansRelocateGroupLists_8c028dd0
@@ -1866,7 +1866,7 @@ LP_8c0144a0:
 LP_8c0144a4:
           .DATA.L     _GameEnterDrive_8c01306e
 LP_8c0144a8:
-          .DATA.L     _InputPollDrive_8c012970
+          .DATA.L     _IoPollDrive_8c012970
 LAB_8c0144ac:
           MOVA        LP_8c0145bc,R0
           MOV.L       LP_8c0145c0,R3
@@ -2223,7 +2223,7 @@ LP_8c014748:
 LP_8c01474c:
           .DATA.L     _GameEnterDrive_8c01306e
 LP_8c014750:
-          .DATA.L     _InputPollDrive_8c012970
+          .DATA.L     _IoPollDrive_8c012970
 LP_8c014754:
           .DATA.L     H'C0A00000
 LP_8c014758:
@@ -2470,7 +2470,7 @@ LP_8c014924:
 LP_8c014928:
           .DATA.L     _GameEnterDrive_8c01306e
 LP_8c01492c:
-          .DATA.L     _InputPollDrive_8c012970
+          .DATA.L     _IoPollDrive_8c012970
 LP_8c014930:
           .DATA.L     H'C0A00000
 LP_8c014934:

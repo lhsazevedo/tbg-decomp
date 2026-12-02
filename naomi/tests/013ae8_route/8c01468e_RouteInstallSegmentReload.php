@@ -19,7 +19,7 @@ return new class extends TestCase {
 
         $this->call('_RouteInstallSegmentReload_8c01468e');
 
-        $this->shouldCall('_CabinetGetSegmentRefund_8c0249b8')->andReturn(25);
+        $this->shouldCall('_IoGetSegmentRefund_8c0249b8')->andReturn(25);
         $this->shouldWriteLong($points + 0x0c, 35);
         $this->expectInstall();
     }
@@ -35,7 +35,7 @@ return new class extends TestCase {
 
         $this->call('_RouteInstallSegmentReload_8c01468e');
 
-        $this->shouldCall('_CabinetGetSegmentRefund_8c0249b8')->andReturn(30);
+        $this->shouldCall('_IoGetSegmentRefund_8c0249b8')->andReturn(30);
         $this->shouldWriteLong($points + 0x0c, 120);
         $this->shouldWriteLong($points + 0x0c, 100);
         $this->expectInstall();

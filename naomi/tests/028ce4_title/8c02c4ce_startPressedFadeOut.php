@@ -11,8 +11,8 @@ return new class extends TestCase {
     {
         foreach (['_VmSelectUpdateAllStatus_8c019550', '_init_saveNames_8c044d50', '_var_isFading_8c226568',
             '_init_adxPlaying_8c03bd80', '_var_titleActive_8c1bb8c4', '_TaskUninstall_8c014b66',
-            '_ReplayMenuFreeSessionAssets_8c016182', '_CabinetInstallMotorSetup_8c024514',
-            '_CabinetApplyVolume_8c024294', '_AttractStart_8c0159ac', '_SpriteDraw_8c014f54'] as $symbol) {
+            '_ReplayMenuFreeSessionAssets_8c016182', '_IoInstallMotorSetup_8c024514',
+            '_IoApplyVolume_8c024294', '_AttractStart_8c0159ac', '_SpriteDraw_8c014f54'] as $symbol) {
             $this->setSize($symbol, 4);
         }
         $this->initUint32($this->addressOf('_var_isFading_8c226568'), $fading);
@@ -58,6 +58,6 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_titleActive_8c1bb8c4'), 0);
         $this->shouldCall('_TaskUninstall_8c014b66')->with($this->task);
         $this->shouldCall('_ReplayMenuFreeSessionAssets_8c016182');
-        $this->shouldCall('_CabinetInstallMotorSetup_8c024514');
+        $this->shouldCall('_IoInstallMotorSetup_8c024514');
     }
 };

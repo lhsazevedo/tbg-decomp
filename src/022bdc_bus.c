@@ -20,10 +20,10 @@
 #include "02b2f0_grading.h"
 #include "020214_drive_cue.h" /* var_driveCueState_8c2264b8 */
 #include "020914_ground_query.h" /* var_activeGroundGrid_8c2264d4 */
-#include "0129cc_game.h" /* CabinetGetSwitches_8c024c7e */
+#include "0129cc_game.h" /* IoGetSwitches_8c024c7e */
 #include "01594c_attract.h" /* var_8c1d9094 */
 #include "version.h"
-#include "012324_input.h"
+#include "012324_io.h"
 
 /* =====================
  * Functions
@@ -83,7 +83,7 @@ void BusTask_8c022bdc(Task *task, void *state)
                 if ((var_peripherals_8c1ba35c.press & PDD_DGT_TA) != 0) {
                     var_busState_8c1bb9d0.doorRequest_0x3c4 = 1;
                 }
-            } else if (CabinetGetSwitches_8c024c7e(1, 4)) {
+            } else if (IoGetSwitches_8c024c7e(1, 4)) {
                 var_busState_8c1bb9d0.doorRequest_0x3c4 = 1;
             }
 #else
@@ -112,11 +112,11 @@ void BusTask_8c022bdc(Task *task, void *state)
             BusInputUpdateCabinet_8c03bbaa();
         }
 
-        if (var_driveCueState_8c2264b8.announceRequested_0x0c == 0 && CabinetGetSwitches_8c024c7e(1, 8)) {
+        if (var_driveCueState_8c2264b8.announceRequested_0x0c == 0 && IoGetSwitches_8c024c7e(1, 8)) {
             var_driveCueState_8c2264b8.announceRequested_0x0c = 1;
         }
 
-        if (CabinetGetSwitches_8c024c7e(1, 2)) {
+        if (IoGetSwitches_8c024c7e(1, 2)) {
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 0x19, 0);
         }
 #else

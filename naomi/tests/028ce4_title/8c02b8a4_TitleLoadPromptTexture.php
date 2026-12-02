@@ -15,9 +15,9 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($tex + 0x38, $tex + 0x2c);
         $this->shouldWriteLong($tex + 0x3c, 1);
-        $this->shouldCall('_CabinetClearMacFiles_8c0240c8');
-        $this->shouldCall('_CabinetQueueMacFile_8c0240a0')->with(15, $data);
-        $this->shouldCall('_CabinetLoadMacFiles_8c024012');
-        $this->shouldCall('_CabinetLoadTexture_8c023fd4')->with(0x0c0ffee0, $tex, 0x30d4b);
+        $this->shouldCall('_IoClearMacFiles_8c0240c8');
+        $this->shouldCall('_IoQueueMacFile_8c0240a0')->with(15, $data);
+        $this->shouldCall('_IoLoadMacFiles_8c024012');
+        $this->shouldCall('_IoLoadTexture_8c023fd4')->with(0x0c0ffee0, $tex, 0x30d4b);
     }
 };

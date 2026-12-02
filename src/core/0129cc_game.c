@@ -40,7 +40,7 @@
 #include "01e27c_practice_menu.h"
 #include "02239c_render_queue.h"
 #include "022464_render.h"
-#include "012324_input.h"
+#include "012324_io.h"
 #include "028ce4_title.h"
 #include "0475c4.h"
 #include "049b60_coin.h"
@@ -526,7 +526,7 @@ void GameEnterDrive_8c01306e(void)
     AsqSetSeedA_8c012160(var_seed_8c157a64);
     AsqSetSeedB_8c0121a2(var_seed_8c157a64);
 
-    InputInstall_8c0128cc(1);
+    IoInstall_8c0128cc(1);
 
     if (var_playMode_8c1bb8d0 != PLAY_MODE_DEMO) {
         TaskInstall_8c014ae8(var_tasks_8c1ba3c8, &pauseTask_8c012cbc, &installed_task, &installed_state, 0);
@@ -713,7 +713,7 @@ void GameInit_8c0134ec() {
 #endif
 
 #if NAOMI_CHANGE_ARCADE_IO
-    CabinetInit_8c024e8e();
+    IoInit_8c024e8e();
 #endif
 
 #if NAOMI_CHANGE_GRAPHICS_MEMORY
@@ -754,7 +754,7 @@ void GameInit_8c0134ec() {
     }
 
 #if NAOMI_CHANGE_CABINET_VIB_PLAYER
-    CabinetVibReset_8c0243a2();
+    IoVibReset_8c0243a2();
 #else
     VibClear_8c010fbe();
 #endif
@@ -876,7 +876,7 @@ void GameInit_8c0134ec() {
     var_gdErr_8c18ad14 = 0;
     gdFsEntryErrFuncAll(&usrGdErrFunc_8c0134d6, (void *) 0);
 #if NAOMI_CHANGE_ARCADE_IO
-    CabinetStart_8c024e4c();
+    IoStart_8c024e4c();
 #endif
 #if NAOMI_CHANGE_ATTRACT_GUIDE
     AttractClearBusCamera_8c0281ba();
@@ -900,16 +900,16 @@ int GameMain_8c01392e(void) {
     char unused[0xe0];
 
     nlaVblankFunction();
-    CabinetReadSwitches_8c024dd4();
+    IoReadSwitches_8c024dd4();
 #endif
 #if NAOMI_CHANGE_COIN_CREDITS
     if (var_midiHandles_8c0fcd28[0] != NULL) {
-        CabinetUpdateCredits_8c024ba0();
+        IoUpdateCredits_8c024ba0();
     }
 #endif
 #if NAOMI_CHANGE_ARCADE_IO
-    CabinetCheckLink_8c023d52();
-    CabinetSendOutputs_8c0245a0();
+    IoCheckLink_8c023d52();
+    IoSendOutputs_8c0245a0();
     nlaUpdateSystemBackup();
 #endif
 
@@ -917,8 +917,8 @@ int GameMain_8c01392e(void) {
         if (init_soundOk_8c03bd84 != 0) {
             TaskRunGroup_8c014b42(var_tasks_8c1ba3c8);
 #if NAOMI_CHANGE_MOTOR_STATUS
-            if (CabinetGetMotorType_8c0249b2() < 3) {
-                CabinetMotorUpdate_8c023d34();
+            if (IoGetMotorType_8c0249b2() < 3) {
+                IoMotorUpdate_8c023d34();
             }
 #endif
             return 0;
@@ -964,8 +964,8 @@ int GameMain_8c01392e(void) {
 
     TaskRunGroup_8c014b42(var_tasks_8c1ba3c8);
 #if NAOMI_CHANGE_MOTOR_STATUS
-    if (CabinetGetMotorType_8c0249b2() < 3) {
-        CabinetMotorUpdate_8c023d34();
+    if (IoGetMotorType_8c0249b2() < 3) {
+        IoMotorUpdate_8c023d34();
     }
 #endif
     return 0;

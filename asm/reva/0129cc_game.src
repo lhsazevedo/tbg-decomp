@@ -20,7 +20,7 @@
           .IMPORT     _FileSelectResetOptionDefaults_8c0189d2
           .IMPORT     _GradeInstall_8c02c46a
           .IMPORT     _HudInstall_8c02018c
-          .IMPORT     _InputInstall_8c0128cc
+          .IMPORT     _IoInstall_8c0128cc
           .IMPORT     _MessageBoxClearAssets_8c02aa28
           .IMPORT     _PassengerStopSceneInit_8c02d968
           .IMPORT     _PedestriansInstallGroups_8c0296d6
@@ -1318,7 +1318,7 @@ LP_8c0131bc:
 LP_8c0131c0:
           .DATA.L     _AsqSetSeedB_8c0121a2
 LP_8c0131c4:
-          .DATA.L     _InputInstall_8c0128cc
+          .DATA.L     _IoInstall_8c0128cc
 LP_8c0131c8:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c0131cc:

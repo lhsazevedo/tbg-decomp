@@ -33,7 +33,7 @@ return new class extends TestCase {
 
         $this->call('_updateGearSelector_8c0242ce');
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(0, 0x2000)->andReturn(1);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(0, 0x2000)->andReturn(1);
         $this->shouldWriteLong($gearAddr, 0);
         $this->shouldCall('_DriveCueStopReverseBeep_8c0370c8');
     }
@@ -43,8 +43,8 @@ return new class extends TestCase {
 
         $this->call('_updateGearSelector_8c0242ce');
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(0, 0x2000)->andReturn(0);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(0, 0x1000)->andReturn(1);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(0, 0x2000)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(0, 0x1000)->andReturn(1);
         $this->shouldWriteLong($gearAddr, 5);
         $this->shouldCall('_DriveCueStartReverseBeep_8c0370e4');
     }
@@ -55,8 +55,8 @@ return new class extends TestCase {
 
         $this->call('_updateGearSelector_8c0242ce');
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(0, 0x2000)->andReturn(1);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(0, 0x1000)->andReturn(1);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(0, 0x2000)->andReturn(1);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(0, 0x1000)->andReturn(1);
     }
 
     // Into reverse only from gear 0.
@@ -65,7 +65,7 @@ return new class extends TestCase {
 
         $this->call('_updateGearSelector_8c0242ce');
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(0, 0x2000)->andReturn(0);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(0, 0x1000)->andReturn(1);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(0, 0x2000)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(0, 0x1000)->andReturn(1);
     }
 };

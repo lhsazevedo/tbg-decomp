@@ -7,7 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function entry(int $timer): int
     {
-        $this->setSize('_CabinetSetRankName_8c0246c2', 4);
+        $this->setSize('_IoSetRankName_8c0246c2', 4);
         $entry = $this->alloc(0xc0);
         $this->initUint32($entry + 0x04, 1);
         $this->initUint32($entry + 0x08, 3);
@@ -31,7 +31,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_filterName_8c02951e')->with($entry + 0xb8);
         $this->shouldWriteLong($entry + 0x00, 4);
-        $this->shouldCall('_CabinetSetRankName_8c0246c2')->with(1, 3, $entry + 0xbc);
+        $this->shouldCall('_IoSetRankName_8c0246c2')->with(1, 3, $entry + 0xbc);
         $this->shouldCall('_showRanking_8c0294e4')->with(2, 3, 1);
     }
 };

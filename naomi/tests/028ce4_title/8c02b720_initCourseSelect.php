@@ -28,8 +28,8 @@ return new class extends TestCase {
 
         $this->call('_initCourseSelect_8c02b720')->with($select);
 
-        $this->shouldCall('_CabinetGetAxisRange_8c0249e4')->with(0)->andReturn($this->range(0xf0, 0x10, 0x80));
-        $this->shouldCall('_CabinetGetAxisRange_8c0249e4')->with(1)->andReturn($this->range(0xe0, 0x20, 0x80));
+        $this->shouldCall('_IoGetAxisRange_8c0249e4')->with(0)->andReturn($this->range(0xf0, 0x10, 0x80));
+        $this->shouldCall('_IoGetAxisRange_8c0249e4')->with(1)->andReturn($this->range(0xe0, 0x20, 0x80));
         $this->shouldWriteLong($select + 0x0c, 0);
         $this->shouldWriteLong($select + 0x10, 480);
         $this->shouldCall('__divls');

@@ -17,7 +17,7 @@ SHC's output depends on empty statements.
 
 ## Message shape
 
-Prefix every message with an uppercase module tag: `[TITLE]`, `[INPUT]`,
+Prefix every message with an uppercase module tag: `[TITLE]`, `[IO]`,
 `[ASSET_QUEUES]`, `[MAIN_MENU]`. One tag per unit; reuse the unit's existing one.
 
 Two shapes:
@@ -29,7 +29,7 @@ Two shapes:
 
 - **Everything else**: `[TAG] funcName_8caddr: what happened`. Name the function
   so the line is direct proof it ran. Include relevant values by name/string
-  (`%s`, `%d`, `%p`), e.g. `InputInstall_8c0128cc: queueing input handler (%s)`.
+  (`%s`, `%d`, `%p`), e.g. `IoInstall_8c0128cc: queueing input handler (%s)`.
 
 ## Levels (by frequency)
 

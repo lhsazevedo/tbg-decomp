@@ -27,7 +27,7 @@
 #include "015ab8_title.h"
 #include "028ce4_title.h"
 #include "024b4c_bus_camera.h"
-#include "012324_input.h"
+#include "012324_io.h"
 #include "0129cc_game.h"
 #include "01d7fc_results.h"
 
@@ -67,7 +67,7 @@
 /* The accelerator pressed all the way: the pad's R trigger, or the
  * cabinet's pedal axis. */
 #if NAOMI_CHANGE_ARCADE_BUS_CONTROLS
-#define FULL_THROTTLE() (CabinetGetAxis_8c024c26(1) >= 0xfa)
+#define FULL_THROTTLE() (IoGetAxis_8c024c26(1) >= 0xfa)
 #else
 #define FULL_THROTTLE() (var_peripherals_8c1ba35c.r >= 0xff)
 #endif
@@ -539,7 +539,7 @@ STATIC void adjustPoints_8c02b464(int msgSet, int delta) {
             var_runState_8c2285c4.driverPoints_0x0c += delta;
 #if NAOMI_CHANGE_LOST_POINTS_TALLY
             if (delta < 0) {
-                CabinetSubtractTally_8c0246ea(delta);
+                IoSubtractTally_8c0246ea(delta);
             }
 #endif
         }
@@ -653,11 +653,11 @@ STATIC void knockBackPlayer_8c02b5d0(void) {
 
 #if NAOMI_CHANGE_CABINET_VIB_PLAYER
     if (var_frameSpeed_8c22866c < 0.1388889f) {
-        CabinetVibStart_8c0242f4(3);
+        IoVibStart_8c0242f4(3);
     } else if (var_frameSpeed_8c22866c < 0.2777778f) {
-        CabinetVibStart_8c0242f4(4);
+        IoVibStart_8c0242f4(4);
     } else {
-        CabinetVibStart_8c0242f4(5);
+        IoVibStart_8c0242f4(5);
     }
 #else
     if (var_frameSpeed_8c22866c < 0.1388889f) {
@@ -760,7 +760,7 @@ STATIC void gradeOffCourseSevere_8c02b864(void) {
         var_runState_8c2285c4.runPhase_0x00 = 6;
         if (var_hudState_8c22643c.relinePoint_0x3c == 99) {
             adjustPoints_8c02b464(8, -30); /* -> INSTR_OFF_COURSE_MEDIUM */
-            CabinetSubtractTally_8c0246ea(-30);
+            IoSubtractTally_8c0246ea(-30);
             if (var_runState_8c2285c4.driverPoints_0x0c < 0) {
                 var_runState_8c2285c4.driverPoints_0x0c = 0;
             }
@@ -1012,7 +1012,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
     unsigned int turn;
     unsigned int crossingZone;
 #if NAOMI_CHANGE_LATE_DRAIN
-    Sint16 drain = CabinetGetLateDrain_8c0249ac();
+    Sint16 drain = IoGetLateDrain_8c0249ac();
 #endif
 
     laneDelta = (var_runState_8c2285c4.lane_0x6c & ~1) - (var_prevLane_8c228684 & ~1);
@@ -1110,7 +1110,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
         var_runState_8c2285c4.brakeAverage_0x90 = 0.0f;
         var_runState_8c2285c4.hardBrakeCooldown_0x94 = 0x3c;
 #if NAOMI_CHANGE_CABINET_VIB_PLAYER
-        CabinetVibStart_8c0242f4(2);
+        IoVibStart_8c0242f4(2);
 #else
         VibStart_8c010f7a(3);
 #endif
@@ -1162,7 +1162,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
         var_driveCueState_8c2264b8.announceRequested_0x0c = 1;
     } else if (var_runState_8c2285c4.instructionBonusPending_0x7c != 0) {
 #if NAOMI_CHANGE_SEGMENT_REFUND_SETTING
-        adjustPoints_8c02b464(0x1e, CabinetGetSegmentRefund_8c0249b8()); /* -> INSTR_BLANK */
+        adjustPoints_8c02b464(0x1e, IoGetSegmentRefund_8c0249b8()); /* -> INSTR_BLANK */
 #else
         adjustPoints_8c02b464(0x1e, 20); /* -> INSTR_BLANK */
 #endif
@@ -1181,7 +1181,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
             if (var_runState_8c2285c4.runClock_0x18 % 30 == 0) {
                 setLateBlink_8c042cf4();
                 adjustPoints_8c02b464(-1, -drain);
-                CabinetSubtractTally_8c0246ea(-drain);
+                IoSubtractTally_8c0246ea(-drain);
             }
         } else {
             clearLateBlink_8c042d02();
@@ -1262,13 +1262,13 @@ STATIC void runPhaseTask_8c02c072() {
             switch (flags) {
 #if NAOMI_CHANGE_CABINET_VIB_PLAYER
             case 2:
-                CabinetVibStart_8c0242f4(3);
+                IoVibStart_8c0242f4(3);
                 break;
             case 4:
-                CabinetVibStart_8c0242f4(4);
+                IoVibStart_8c0242f4(4);
                 break;
             case 6:
-                CabinetVibStart_8c0242f4(5);
+                IoVibStart_8c0242f4(5);
                 break;
 #else
             case 2:

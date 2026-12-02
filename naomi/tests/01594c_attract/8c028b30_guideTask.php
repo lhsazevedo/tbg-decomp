@@ -78,7 +78,7 @@ return new class extends TestCase {
         $this->call('_guideTask_8c028b30')->with(0xbeba1337, $state);
 
         $this->done($state, '_guideMode_8c0289ac');
-        $this->shouldCall('_CabinetStartPlay_8c024976');
-        $this->shouldCall('_CabinetInstallMotorSetup_8c024514');
+        $this->shouldCall('_IoStartPlay_8c024976');
+        $this->shouldCall('_IoInstallMotorSetup_8c024514');
     }
 };

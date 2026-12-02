@@ -8,7 +8,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function menu(int $tampered, int $counter): int
     {
-        foreach (['_var_tampered_8c173ca8', '_rand', '_syMalloc', '_CabinetGetSwitches_8c024c7e', '_nlaCheckCreditEnough',
+        foreach (['_var_tampered_8c173ca8', '_rand', '_syMalloc', '_IoGetSwitches_8c024c7e', '_nlaCheckCreditEnough',
             '_SndStartAdxFadeOut_8c010bae', '_RenderStartFadeOut_8c022b60', '_SpriteDraw_8c014f54',
             '__modls'] as $symbol) {
             $this->setSize($symbol, 4);
@@ -39,7 +39,7 @@ return new class extends TestCase {
 
         $this->call('_pressStart_8c02c320');
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
         $this->shouldWriteLong($menu + 0x64, 6);
         $this->shouldDrawTitle($menu);
     }
@@ -50,7 +50,7 @@ return new class extends TestCase {
 
         $this->call('_pressStart_8c02c320');
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0x80);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0x80);
         $this->shouldCall('_nlaCheckCreditEnough')->with(0, 0)->andReturn(0);
         $this->shouldWriteLong($menu + 0x64, 6);
         $this->shouldDrawTitle($menu);
@@ -62,7 +62,7 @@ return new class extends TestCase {
 
         $this->call('_pressStart_8c02c320');
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0x80);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0x80);
         $this->shouldCall('_nlaCheckCreditEnough')->with(0, 0)->andReturn(1);
         $this->shouldCall('_acceptStart_8c02c290');
         $this->shouldDrawTitle($menu);
@@ -74,7 +74,7 @@ return new class extends TestCase {
 
         $this->call('_pressStart_8c02c320');
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
         $this->shouldWriteLong($menu + 0x64, 751);
         $this->shouldWriteLong($menu + 0x18, 18);
         $this->shouldCall('_SndStartAdxFadeOut_8c010bae')->with(0);
@@ -93,7 +93,7 @@ return new class extends TestCase {
         $this->shouldCall('_rand')->andReturn(23593);
         $this->shouldMod(7, 0);
         $this->shouldCall('_syMalloc')->with(0x1400);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
         $this->shouldWriteLong($menu + 0x64, 6);
         $this->shouldDrawTitle($menu);
     }
@@ -106,7 +106,7 @@ return new class extends TestCase {
 
         $this->shouldCall('_rand')->andReturn(16384);
         $this->shouldMod(5, 5);
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, 0x80)->andReturn(0);
         $this->shouldWriteLong($menu + 0x64, 6);
         $this->shouldDrawTitle($menu);
     }

@@ -8,7 +8,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 // a hold state that waits out its timer. NAOMI_CHANGE_SEGMENT_START_CARDS: the
 // teardown sets the segment's schedule time and, in a run, shows its start
 // card. NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE: no interior texture to bind.
-// NAOMI_CHANGE_CABINET_VIB_PLAYER: CabinetVibReset_8c0243a2 after the pass starts.
+// NAOMI_CHANGE_CABINET_VIB_PLAYER: IoVibReset_8c0243a2 after the pass starts.
 return new class extends TestCase {
     /** State 0: start the screen, arm the segment's cutscene, sync its assets, start the pass, draw. */
     public function test_state0_starts_pass(): void
@@ -30,7 +30,7 @@ return new class extends TestCase {
             0,
             $this->addressOf('_RouteSetLatch_8c014330'),
         );
-        $this->shouldCall('_CabinetVibReset_8c0243a2');
+        $this->shouldCall('_IoVibReset_8c0243a2');
         $this->shouldWriteLong($task + 0x08, 1);
         $this->shouldCall('_drawLoadingScreen_8c026e2c')->with(1);
     }
@@ -112,7 +112,7 @@ return new class extends TestCase {
         $this->runTeardown(1);
 
         $this->shouldCall('_GameEnterDrive_8c01306e');
-        $this->shouldCall('_InputPollDrive_8c012970');
+        $this->shouldCall('_IoPollDrive_8c012970');
     }
 
     /** Unexpected state: falls through the switch to just the screen. */
@@ -171,13 +171,13 @@ return new class extends TestCase {
             '_AsqFreeQueues_8c011f7e' => 4,
             '_AsqProcessQueues_8c011fe0' => 4,
             '_AsqNop_8c011120' => 4,
-            '_InputPollDrive_8c012970' => 4,
+            '_IoPollDrive_8c012970' => 4,
             '_TaskUninstall_8c014b66' => 4,
             '_GameEnterDrive_8c01306e' => 4,
             '_EventPickForSegment_8c02b170' => 4,
             '_TileStreamLoad_8c021810' => 4,
             '_TileStreamRequestUpload_8c02190a' => 4,
-            '_CabinetVibReset_8c0243a2' => 4,
+            '_IoVibReset_8c0243a2' => 4,
             '_FUN_8c0366f4' => 4,
         ] as $sym => $size) {
             $this->setSize($sym, $size);

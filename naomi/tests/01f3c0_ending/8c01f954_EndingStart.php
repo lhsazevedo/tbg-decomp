@@ -27,7 +27,7 @@ return new class extends TestCase {
         $menuState = $this->addressOf('_var_menuState_8c1bc7a8');
         $this->shouldCall('_selectEndingDialog_8c01f3c0');
         $this->shouldWriteLong($menuState + 0x60, 0x2a);
-        $this->shouldCall('_InputInstall_8c0128cc')->with(0);
+        $this->shouldCall('_IoInstall_8c0128cc')->with(0);
         $this->shouldCall('_TaskInstall_8c014ae8')->with(
             $this->addressOf('_var_tasks_8c1ba3c8'),
             $this->addressOf('_GameSoftResetTask_8c012f44'),

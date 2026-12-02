@@ -11,7 +11,7 @@
           .IMPORT     _SndStopBgm_8c010d8a
           .IMPORT     _AsqRequestPvm_8c011ac0
           .IMPORT     _AsqReleaseAndFreeTexlist_8c011e3c
-          .IMPORT     _InputInstall_8c0128cc
+          .IMPORT     _IoInstall_8c0128cc
           .IMPORT     _GameSoftResetTask_8c012f44
           .IMPORT     _GameStartCourse_8c013310
           .IMPORT     _ProfileFileEnter_8c01d1c4
@@ -2713,7 +2713,7 @@ LP_8c030d50:
 LP_8c030d54:
           .DATA.L     _SndPlayAdx_8c010cd6
 LP_8c030d58:
-          .DATA.L     _InputInstall_8c0128cc
+          .DATA.L     _IoInstall_8c0128cc
 LP_8c030d5c:
           .DATA.L     _TaskInstall_8c014ae8
 LP_8c030d60:

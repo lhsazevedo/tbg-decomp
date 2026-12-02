@@ -25,7 +25,7 @@ return new class extends TestCase {
         $this->setSize('_var_tasks_8c1ba3c8', 4);
         $this->setSize('_var_tex_8c157af8', 4);
         $this->setSize('_var_menuTextboxCharLimit_8c225fb8', 4);
-        $this->setSize('_InputInstall_8c0128cc', 4);
+        $this->setSize('_IoInstall_8c0128cc', 4);
         $this->setSize('_GameSoftResetTask_8c012f44', 4);
         $this->setSize('_TaskInstall_8c014ae8', 4);
         $this->setSize('_njGarbageTexture', 4);
@@ -103,7 +103,7 @@ return new class extends TestCase {
 
         $this->shouldWriteLong($menuState + self::INSTRUCTOR_SPRITE_0X60, 0x2a);
 
-        $this->shouldCall('_InputInstall_8c0128cc')->with(0);
+        $this->shouldCall('_IoInstall_8c0128cc')->with(0);
 
         $this->shouldCall('_TaskInstall_8c014ae8')->do($this->taskInstallCheck($tasksAddr, $gameTaskAddr));
         $this->shouldCall('_TaskInstall_8c014ae8')->do($this->taskInstallCheck($tasksAddr, $creditsTaskAddr));

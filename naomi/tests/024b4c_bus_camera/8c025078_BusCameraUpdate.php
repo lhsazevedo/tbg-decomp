@@ -37,7 +37,7 @@ return new class extends TestCase {
         $this->setSize('_var_scratchMatrix_8c1bc46c', 0x40);
         $this->setSize('_var_groundQueryPoint_8c1bc460', 0xc);
         $this->setSize('_var_isAttractDemo_8c1bb8d4', 4);
-        $this->setSize('_CabinetGetSwitches_8c024c7e', 4);
+        $this->setSize('_IoGetSwitches_8c024c7e', 4);
         $this->setSize('_var_progress_8c1ba1cc', 0xd8);
         $this->setSize('_var_sceneParams_8c18ad24', 4);
 
@@ -140,7 +140,7 @@ return new class extends TestCase {
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
         $this->expectTail(null);
     }
@@ -164,7 +164,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_cameraCueBusy_8c227dac'), 1);
         $this->shouldWriteLong($this->addressOf('_var_cameraCueState_8c227da4'), 1);
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
 
         $this->shouldCall('_positionCamera_8c024d6c')->with(30.0, 12.0, 2.0);
@@ -187,7 +187,7 @@ return new class extends TestCase {
 
         $this->shouldWriteFloat($this->addressOf('_var_cameraHeightTo_8c227de0'), 5.0);
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
         $this->expectTail(null);
     }
@@ -205,7 +205,7 @@ return new class extends TestCase {
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
         $this->expectTail(null);
     }
@@ -227,7 +227,7 @@ return new class extends TestCase {
         $this->shouldCall('_njSin')->with(0x1000 + 0x222)->andReturn(0.5);
         $this->shouldWriteFloat($this->addressOf('_var_cameraHeight_8c227df0'), $this->f32(10.0 - $this->f32(0.5 * 4.0)));
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
         $this->expectTail(null);
     }
@@ -249,7 +249,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_cameraCueBusy_8c227dac'), 0);
         $this->shouldWriteLong($this->addressOf('_var_cameraCueState_8c227da4'), 2);
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
         $this->expectTail(null);
     }
@@ -265,7 +265,7 @@ return new class extends TestCase {
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
         $this->expectTail(null);
     }
@@ -289,7 +289,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_cameraCueBusy_8c227dac'), 1);
         $this->shouldWriteLong($this->addressOf('_var_cameraCueState_8c227da4'), 3);
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
 
         $this->shouldCall('_positionCamera_8c024d6c')->with(18.0, 3.0, 0.5);
@@ -314,7 +314,7 @@ return new class extends TestCase {
         $this->shouldCall('_njSin')->with(0x2000 + 0x222)->andReturn(0.25);
         $this->shouldWriteFloat($this->addressOf('_var_cameraHeight_8c227df0'), $this->f32(6.0 + $this->f32(0.25 * 2.0)));
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
         $this->expectTail(null);
     }
@@ -336,7 +336,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($this->addressOf('_var_cameraCueBusy_8c227dac'), 0);
         $this->shouldWriteLong($this->addressOf('_var_cameraCueState_8c227da4'), 0);
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
         $this->expectTail(null);
     }
@@ -353,7 +353,7 @@ return new class extends TestCase {
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(self::VIEW_SWITCH);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(self::VIEW_SWITCH);
         $this->shouldWriteLong($this->addressOf('_var_cameraMode_8c227d9c'), 2);
         $this->shouldCall('_BusCameraApplyMode_8c024f32');
 
@@ -385,7 +385,7 @@ return new class extends TestCase {
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(self::VIEW_SWITCH);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(self::VIEW_SWITCH);
         $this->shouldWriteLong($this->addressOf('_var_cameraMode_8c227d9c'), 4);
         $this->shouldWriteLong($this->addressOf('_var_cameraMode_8c227d9c'), 0);
         $this->shouldCall('_BusCameraApplyMode_8c024f32');
@@ -447,7 +447,7 @@ return new class extends TestCase {
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(self::VIEW_SWITCH);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(self::VIEW_SWITCH);
         $this->expectAlwaysAndTail();
 
         $this->shouldCall('_positionCamera_8c024d6c')->with(18.0, 0.0, 0.5);
@@ -468,7 +468,7 @@ return new class extends TestCase {
         $this->call('_BusCameraUpdate_8c025078')->with();
 
         // No advance, no BusCameraApplyMode_8c024f32 call.
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(self::VIEW_SWITCH);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(self::VIEW_SWITCH);
         $this->expectAlwaysAndTail();
 
         $this->shouldCall('_positionCamera_8c024d6c')->with(18.0, 0.0, 0.5);
@@ -497,7 +497,7 @@ return new class extends TestCase {
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
 
         // NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME: (0, 2 + pitch offset, 0) in the bus's frame.
@@ -565,7 +565,7 @@ return new class extends TestCase {
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
 
         // NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME: (0, 2 + pitch offset, 0) in the bus's frame.
@@ -636,7 +636,7 @@ return new class extends TestCase {
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
 
         $this->shouldWriteFloat($base + 0x308, 2.0);
@@ -679,7 +679,7 @@ return new class extends TestCase {
 
         $this->call('_BusCameraUpdate_8c025078')->with();
 
-        $this->shouldCall('_CabinetGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
+        $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
 
         $this->shouldWriteFloat($base + 0x308, $this->f32(50.0 - 5.0));

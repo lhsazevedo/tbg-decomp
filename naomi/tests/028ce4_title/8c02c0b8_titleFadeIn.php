@@ -7,7 +7,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 return new class extends TestCase {
     private function menu(int $fading): int
     {
-        foreach (['_var_isFading_8c226568', '_SndPlayAdx_8c010cd6', '_CabinetInstallIdCheck_8c02426a',
+        foreach (['_var_isFading_8c226568', '_SndPlayAdx_8c010cd6', '_IoInstallIdCheck_8c02426a',
             '_SpriteDraw_8c014f54'] as $symbol) {
             $this->setSize($symbol, 4);
         }
@@ -34,7 +34,7 @@ return new class extends TestCase {
         $this->shouldCall('_setStateByCredit_8c02bcf4')->with(15, 12);
         $this->shouldWriteFloat($menu + 0x20, 640.0);
         $this->shouldCall('_SndPlayAdx_8c010cd6')->with(0, 0);
-        $this->shouldCall('_CabinetInstallIdCheck_8c02426a');
+        $this->shouldCall('_IoInstallIdCheck_8c02426a');
         $this->shouldCall('_SpriteDraw_8c014f54')->with(0.0, 0.0, -5.0, $menu + 0x0c, 3);
         $this->shouldCall('_TitleDrawCoinStatus_8c02bcdc')->with(0);
     }
