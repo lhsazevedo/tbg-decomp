@@ -2072,7 +2072,8 @@ STATIC void FUN_8c048a20(void) {
         njWaitVSync();
     } while (kdGetStatus(0, id) != 1);
     device = kdGetDevice(0);
-    src = device->data_0x08 + 4;
+    src = device->data_0x08;
+    src += 4;
     dst = var_8c2526e4;
     for (n = 0x80; n != 0; n--) {
         *dst++ = *src++;

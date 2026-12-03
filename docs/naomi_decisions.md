@@ -1704,6 +1704,14 @@ Each one says what was done and how to undo it.
     agent_e`). No other function moves; title 74 -> 38, the unit still
     built from asm. Undo: revert the commit.
 
+129. **`FUN_8c048a20`'s first copy sets `src` in two statements** (`src =
+    device->data_0x08; src += 4;`, was one). The oracle matches with that
+    `src`'s priori +1; the extra reference reorders a profit-1 tie, so the
+    last copy's `dst` ranks before its `n` (`dst` r4, `n` r6 as in the
+    ROM): 12 -> 0. `*dst++ = *src; src++;` in the loop gives the same.
+    No guess. Found by an agent (`naomi_wip/r10_picks/agent_d`). Unit 303
+    -> 291. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1851,7 +1859,7 @@ Each one says what was done and how to undo it.
   between the load and the store clears the last and previous-node
   registers, so the word is picked into r3 again; the ROM's r2 means r3
   was still recent there.
-- **`0475c4`: six functions do not match** (121 of 127 do; the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127); the unit is still built
+- **`0475c4`: five functions do not match** (122 of 127 do; the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   Fourth pass: the counts reproduce (504 lines); the forcing oracle runs
@@ -2804,3 +2812,4 @@ Each one says what was done and how to undo it.
 - naomi/src: the `nlaJAMMAAcknowledge2` pair matches with the unassigned `ret` back and dead code in the copy loop (guesses, for review): 25, 17 -> 0, 345 -> 303 (Taken 127).
 - docs: guesses that match are committed and listed for review (Decided 2026-12-03).
 - naomi/src: `title`'s `stopMapTask` reads the course variants directly and keeps the rank in a local: 36 -> 0, title 74 -> 38 (Taken 128); `drawRows`' agent pass recorded under Open.
+- naomi/src: `0475c4`'s `FUN_8c048a20` sets the first copy's `src` in two statements: 12 -> 0, 303 -> 291 (Taken 129).
