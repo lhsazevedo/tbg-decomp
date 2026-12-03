@@ -1520,6 +1520,8 @@ Each one says what was done and how to undo it.
     `IoUpdateCredits` (12 -> 0) and `IoReadSwitches` (12 -> 0);
     `readReplies`' store is unchanged (53). Same B (dcdiff, test build);
     the archive's label is split the same way. Undo: revert the commit.
+    Superseded in part: the placeholder is `Uint32 var_8c173d60[128]`
+    (Taken 123).
 114. **`CabinetSettings.warningShown_0x04` is `Uint32`** (written 0 or 1,
     tested `== 0`; its neighbours `magic`, `counts` and `times` are
     `Uint32` too), and `defaultSettings` sets its three range pointers
@@ -1620,6 +1622,15 @@ Each one says what was done and how to undo it.
     test's delay slot. 44 -> 40; left, the entry loads of `&anim` and
     `&var_creditInfo` (Open). No other function moves; the unit still
     built from asm. Undo: revert the commit.
+
+123. **`io`'s placeholder after `var_systemSwitches_8c173d5e` is `Uint32
+    var_8c173d60[128]`** (Decided 2026-12-02; was Taken 113's `Uint8
+    var_8c173d5f[0x201]`). Nothing reads it. SHC aligns it to 0x8c173d60,
+    leaving the pad byte at 0x8c173d5f; it ends at `var_analogs_8c173f60`.
+    The span was cabinet's own before Taken 100, not the `input`/`cabinet`
+    boundary (that is `var_bootSentinel` | `var_8c173d2c`). Same B (dcdiff,
+    test build); the archive has an unnamed `.RES.B 1` before the label.
+    Undo: revert the commit.
 
 ## Decided (2026-11-28)
 
@@ -2606,3 +2617,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title`'s `TitleDrawPrompt` declares `blink` first: 44 -> 40, `blink = 0` at entry as in the ROM (Taken 122).
 - naomi: `title`'s three misses, combination search recorded under Open (`naomi_wip/title_combo`): only Taken 122 kept; `drawRows` 18, `stopMapTask` 36, `TitleDrawPrompt` 40.
 - naomi/src: Taken 121 reverted (not a match; Decided 2026-12-02): the `nlaJAMMAAcknowledge2` pair back at 25 and 17 with the `&top` test; 395 -> 423, the finding under Open.
+- src, naomi/asm: `io`'s placeholder after the system-switch byte is `Uint32 var_8c173d60[128]`, the pad byte left to SHC's alignment; same B (Taken 123).

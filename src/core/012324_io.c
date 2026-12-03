@@ -109,7 +109,7 @@ Uint8 var_8c173d2c[2];
 Uint8 var_switchBytes_8c173d2e[2][16];
 CabinetSwitches var_switches_8c173d4e[2];
 Uint8 var_systemSwitches_8c173d5e;
-Uint8 var_8c173d5f[0x201];
+Uint32 var_8c173d60[128];
 Uint16 var_analogs_8c173f60[0x100];
 CabinetOutputs var_outputs_8c174160;
 CabinetSettings var_settings_8c174164;
