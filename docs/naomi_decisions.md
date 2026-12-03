@@ -2762,28 +2762,16 @@ Each one says what was done and how to undo it.
   review", and listed under Open's review entry; guesses that do not match
   stay out of the code (recorded under Open). So work goes on without
   waiting for a decision per guess.
+- **Stock SDK members are linked, not decompiled**: wherever a gap
+  object is a stock member of an SDK library byte for byte (code, data,
+  relocation targets, build string), the template links it from that
+  library, whichever SDK it is: R10.1's, 1.55J's (`@SDK:1.55J@`), the
+  NAOMI SDK's (`@SDK:NAOMI@`, env `NAOMI_SDK`). Ported C of such objects
+  goes (it stays in history): `syChain_`, `syIntCtrl_`, `sySq_`,
+  `sh4tmr_`, `syMmu_` (R10.1), `sdPstmGetStat` (1.55J).
 
 ## Open (yours)
 
-- **Five C units are stock R10.1 members: link them instead?** (2026-12-03,
-  Taken 165's sweep). `0a088c_syChain`, `0a0d50_syIntCtrl`, `0a0f48_sySq`,
-  `0a160c_sh4tmr` and `0c3510_syMmu` (Taken 146-149, 154) are R10.1
-  `shinobi.lib`'s `syChain_`, `syIntCtrl_`, `sySq_`, `sh4tmr_`, `syMmu_`
-  byte for byte, build strings included; the bootstrap refused them only
-  for judging each section apart. Every other stock R10.1 member is linked,
-  not decompiled, so linking these is the consistent layout; it drops
-  their C, tests and archives (the C stays in history). `kdapi_` and
-  `pdmain_` don't qualify (build strings differ). Not done. Related:
-  `sdPstmGetStat` (Taken 168, from C) is 1.55J's `sg_sd.lib` member byte
-  for byte; linking it would add a 1.55J library to NAOMI's R10.1 link.
-  Bigger: Taken 91-95 found whole objects in the NAOMI Kamui gap units
-  (`0b7238`, `0b8ea0`, ...) byte-identical to the NAOMI SDK's own
-  `libkamui.lib` members (`internal_`, `kmcalbac_`, `kmdevice_`, `kmsurfac_`,
-  `kmtex_`, ...), and `0b387c` to 1.55J `Ninja.lib`'s `njCnkShapeS_`.
-  Linking stock members of other SDKs (the NAOMI SDK's libs, 1.55J's) would
-  take ~60 KB of Kamui off the decompile list but add those libraries to
-  the NAOMI build's inputs. Until you decide, agents decompile only code
-  that matches no SDK member.
 - **Name `FUN_8c0c1fbc` and `FUN_8c0c264c` from sg_sd's call sites?**
   (2026-12-03, Taken 163). Where R10.1's `sd_memblk_end_transfer_handller_`
   calls `sdMemBlkDmaTransfer`, NAOMI's calls `FUN_8c0c1fbc`; where R10.1's

@@ -213,7 +213,26 @@ SDKS = {
     "1.00J": Sdk("DC_SDK_100J", "shc/bin", "bin", ("shc/include", "shinobi/include")),
     "1.55J": Sdk("DC_SDK", "shc/bin", "bin", ("shc/include", "shinobi/include")),
     "R10.1": Sdk("DC_SDK_R10_1", "UtlDevHitachi", "UtlDevHitachi", ("Include/SHC", "Include")),
+    # NAOMI SDK's libwin/: libraries only, which the NAOMI link names
+    "NAOMI": Sdk("NAOMI_SDK", None, None, ("include",)),
 }
+
+
+def sdk_root(name):
+    """An SDK's root, relative to the repo (lnk rejects '-' in paths; none
+    above the repo count)."""
+    env = SDKS[name].env
+    root = os.environ.get(env)
+    if not root:
+        sys.exit(f"{env} is not set; point it at the {name} SDK")
+    try:
+        root = Path(os.path.relpath(root))
+    except ValueError:  # Windows, SDK on another drive
+        root = Path(os.path.abspath(root))
+    if "-" in str(root):
+        sys.exit(f"SDK path {root} contains '-', which lnk rejects; "
+                 "rename it or symlink the SDK to a path without one")
+    return root
 
 
 class Version(NamedTuple):
@@ -301,17 +320,7 @@ PLATFORMS = {"Linux": Wibo, "Darwin": Wibo, "Windows": Windows}
 class Toolchain:
     def __init__(self, host, verbose, listing, sdk="1.55J"):
         self.sdk = SDKS[sdk]
-        dc_sdk = os.environ.get(self.sdk.env)
-        if not dc_sdk:
-            sys.exit(f"{self.sdk.env} is not set; point it at the {sdk} SDK")
-        # lnk rejects '-' in paths; relative to the repo, none above it count
-        try:
-            self.root = Path(os.path.relpath(dc_sdk))
-        except ValueError:  # Windows, SDK on another drive
-            self.root = Path(os.path.abspath(dc_sdk))
-        if "-" in str(self.root):
-            sys.exit(f"SDK path {self.root} contains '-', which lnk rejects; "
-                     "rename it or symlink the SDK to a path without one")
+        self.root = sdk_root(sdk)
         self.host = host
         self.verbose = verbose
         self.listing = listing
@@ -414,6 +423,9 @@ class Toolchain:
         inputs = "".join(f"input {backslashes(o)}\n" for o in objs)
         text = (BUILD / template).read_text()
         text = text.replace("@DC_SDK@", self.win_root)
+        # another SDK's library: @SDK:<SDKS key>@
+        roots = {k: self.host.paths(sdk_root(k))[0] for k in set(TEMPLATE_SDK.findall(text))}
+        text = TEMPLATE_SDK.sub(lambda m: roots[m[1]], text)
         text = text.replace("@OUTPUT@", backslashes(out))
         text = TEMPLATE_UNIT.sub(lambda m: backslashes(placed[m[1]]), text)
         sub.write_text(text.replace("@INPUTS@\n", inputs))
@@ -463,6 +475,7 @@ def c_source(unit):
 
 
 TEMPLATE_UNIT = re.compile(r"@(naomi/[\w/]+)@")
+TEMPLATE_SDK = re.compile(r"@SDK:([\w.]+)@")
 
 
 def library_units(version):
