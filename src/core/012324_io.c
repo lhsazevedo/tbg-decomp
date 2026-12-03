@@ -1341,11 +1341,13 @@ void IoSendOutputs_8c0245a0(void) {
     int node = nlaJAMMANodes;
     int len = nlaJAMMAAddCommandBytes[node];
 
+    /* (int): SHC folds a bare len + k into the store's displacement; the
+       original adds each index on its own. */
     nlaJAMMAAddCommand[node][len] = 0x32;
-    nlaJAMMAAddCommand[node][len + 2] = var_outputs_8c174160.lamps_0x00;
-    nlaJAMMAAddCommand[node][len + 1] = 3;
-    nlaJAMMAAddCommand[node][len + 3] = ~((REVERSE_BITS(var_outputs_8c174160.motorCmd_0x01) & 0xc0) >> 6);
-    nlaJAMMAAddCommand[node][len + 4] = ~(REVERSE_BITS(var_outputs_8c174160.motorCmd_0x01) << 2);
+    nlaJAMMAAddCommand[node][(int)(len + 2)] = var_outputs_8c174160.lamps_0x00;
+    nlaJAMMAAddCommand[node][(int)(len + 1)] = 3;
+    nlaJAMMAAddCommand[node][(int)(len + 3)] = ~((REVERSE_BITS(var_outputs_8c174160.motorCmd_0x01) & 0xc0) >> 6);
+    nlaJAMMAAddCommand[node][(int)(len + 4)] = ~(REVERSE_BITS(var_outputs_8c174160.motorCmd_0x01) << 2);
     nlaJAMMAAddCommandBytes[node] += 5;
     var_outputs_8c174160.motorCmd_0x01 = 0xf7;
     var_outputs_8c174160.pending_0x02 = 0;

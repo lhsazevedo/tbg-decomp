@@ -1726,6 +1726,19 @@ Each one says what was done and how to undo it.
     an agent (`naomi_wip/r10_picks/agent_d`, forms listed there). Unit
     291 -> 275. Undo: revert the commit.
 
+131. **`IoSendOutputs_8c0245a0`'s four `len + k` subscripts are `(int)(len +
+    k)`.** For `a[i + c]` with a literal `c`, SHC computes `row + len` once
+    and puts each `k` in the store's displacement (`@(k,Rn)`); NAOMI adds
+    `len + k` and then the row for each store, and with no shared sum keeps
+    `&nlaJAMMAAddCommandBytes[node]` in a frame slot. Anything between the
+    sum and the subscript stops the fold (a cast, a `const int` for the
+    literal, `len - -k`); parentheses, an `enum`, `2u`, `register`,
+    `volatile` do not. All four casts are needed (+3/+4 only 79, +2 only
+    152): 136 -> 0. No runtime change; the casts are a guess at the
+    spelling. The DC listings are unchanged. Found by an agent
+    (`naomi_wip/r10_picks/agent_g`). `io` 288 -> 152. Undo: revert the
+    commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2294,7 +2307,7 @@ Each one says what was done and how to undo it.
     `base[n]` or `base + n`, `int i`, `i` declared second, `size >> 1`,
     `size /= 2`, a `while` loop: 71. Request (R10.1): `addr += 0x20000` 41,
     `src[i]` 25, `0x20000 + addr`, `0x8000 | 0x4000` 12.
-- **`io`'s cabinet part: 3 functions do not match** (54 do; `IoApplyVolume` by Taken 117), so `io`'s
+- **`io`'s cabinet part: 2 functions do not match** (55 do; `IoSendOutputs` by Taken 131, `IoApplyVolume` by Taken 117), so `io`'s
   NAOMI object is still built from `naomi/asm/023468_io.src` (the C is
   `src/core/012324_io.c` under `NAOMI_CHANGE_CABINET_IO`, Taken 105); its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
   `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle,
@@ -2336,7 +2349,7 @@ Each one says what was done and how to undo it.
     calls already match (no constant to split); `!flag` with the arms
     swapped, a bare test with the nonzero arm first, `!(.. == 1)` for
     case 1, a `SystemSettings *` local: no effect (6).
-  - `IoSendOutputs` 136: NAOMI adds each index to the row separately
+  - `IoSendOutputs`: resolved by Taken 131 (136 -> 0). Before, 136: NAOMI adds each index to the row separately
     (`len + 2`, then the row); ours folds row + `len` once. Sega's own
     `nlajamma.c` writes the same shape (`j = Bytes[node]; Cmd[node][j + 0]`)
     and its compile folds. No effect: `Uint32`/`Uint8`/`Sint16` `len`, `j +
@@ -2847,3 +2860,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s `FUN_8c048a20` sets the first copy's `src` in two statements: 12 -> 0, 303 -> 291 (Taken 129).
 - naomi/src: `0475c4`'s `nlaCheckCreditEnough` matches with an unsequenced `coin` store (a guess, for review): 16 -> 0, 291 -> 275 (Taken 130).
 - naomi: `0475c4`'s `nlaLoadBootService` and `FUN_8c047716`, agent pass recorded under Open (creation-order and slot-frequency ties).
+- src: `io`'s `IoSendOutputs` casts its `len + k` subscripts, so SHC does not fold them into displacements: 136 -> 0, DC unchanged (Taken 131).
