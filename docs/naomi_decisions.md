@@ -1915,6 +1915,11 @@ Each one says what was done and how to undo it.
     together with `FUN_8c04761a`'s pick 19: in both, the ROM's picks fit
     the helper generating `a + 8` before the base load, ours the base
     first.
+    Helper forms for that order (the call sites as they are; `naomi_wip/
+    r10_picks/v_bs.py`): a `(Uint8 *)` cast on the base, `+ 0`, `(Uint8
+    *) &p->data_0x08`, an `(int)` difference, `0xf8 + -(..)`: 423, no
+    change; `end`/`base` locals 476-492, `(Uint8 *) p + 8` 458. Not yet
+    crossed with the `a`, `b`, size orders.
   - `FUN_8c04778c`: `b` read before `sumA` (`a`, `b`, `sumA`, `sumB`,
     size: 8) gives the ROM's `mov r3,r12` (the stored 0xa0200100
     forwarded to `b`; any read through a pointer between the store and
