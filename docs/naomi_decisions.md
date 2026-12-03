@@ -1644,6 +1644,7 @@ Each one says what was done and how to undo it.
     Taken 122 (`naomi_wip/title_combo`, move `p9.print2`). No other
     function moves; the unit still built from asm. Undo: revert the
     commit.
+    Superseded by Taken 139 (a match without the prints).
 
 125. **`backupSize`'s data address is `(Uint8 *) (&p->flag_0x04 + 1)`**,
     the end of the header (the same address as `p->data_0x08`), and the
@@ -1828,6 +1829,21 @@ Each one says what was done and how to undo it.
     corrects the earlier sort model). `title` 38 -> 20, `TitleDrawPrompt`
     its last miss. Undo: revert the commit.
 
+139. **`TitleDrawPrompt_8c02b8d4` declares an unused `credit`
+    (`&var_creditInfo_8c1d8d20.player_0x00[0]`) first and `anim` as a
+    one-element array** (both guesses, for review), and Taken 124's dead
+    prints go. A frame object's address is an allocator candidate only
+    through array decay, never through an explicit `&` (dead uses of
+    `&anim` leave it out of the table): as `anim[1]` it is one (r5, set
+    beside the first copy as in the ROM). `&var_creditInfo` takes a
+    register only with a second use whose range crosses no call and that
+    comes before the aggregate copies: an unused initialised local declared
+    first gives r6 at entry (Taken 124's `njPrintD`s clobbered the scratch
+    registers). Neither alone matches (`anim[1]` 58); with both 20 -> 0.
+    `credit` after `blink` 2, `int status`/`int *status` locals 0. Found by
+    an agent (`naomi_wip/r10_picks/agent_m`). `title` 20 -> 0: every
+    function matches. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1955,12 +1971,13 @@ Each one says what was done and how to undo it.
   `nlaJAMMAAcknowledge2` pair's unassigned `ret` and dead `continue`), 130
   (`nlaCheckCreditEnough`'s unsequenced `coin` store), 136 (`var_8c253350`
   a one-element array, or one buffer with `var_8c253354`), 137
-  (`nlaLoadBootService`'s empty dead `if (0)`).
+  (`nlaLoadBootService`'s empty dead `if (0)`), 139 (`TitleDrawPrompt`'s
+  unused `credit` local and one-element `anim`; replaces Taken 124).
 - **Revisit after the 100% match** (Decided 2026-12-02): the retail
   dead-code guesses that do not stand on a match or whose content is
   guessed, probably with a stronger agent: Taken 117 (`IoApplyVolume`,
-  empty blocks), 119 (`FUN_8c0478ec`, a guessed store, 4 left), 124
-  (`TitleDrawPrompt`, guessed prints, 20 left). The older `if (0)`
+  empty blocks), 119 (`FUN_8c0478ec`, a guessed store, 4 left); 124 is
+  superseded by Taken 139's match. The older `if (0)`
   guesses with them: an `if (0)` whose 0 is held in a register keeps
   its test (`tst r9,r9`), `if (0u)` is removed whole.
 - **Scratch-pick tools under R10.1** (2026-12-02; `naomi_wip/r10_picks`,
@@ -2545,7 +2562,7 @@ Each one says what was done and how to undo it.
     and r2), which no spelling of the second read gives.
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
-- **`title`: one function does not match** (99 do; `drawRows` by Taken 138, `stopMapTask` by Taken 128, `TitleStart` by Taken 115; `stopMapLoading`,
+- **`title`: every function matches** (100; `TitleDrawPrompt` by Taken 139, `drawRows` by Taken 138, `stopMapTask` by Taken 128, `TitleStart` by Taken 115; `stopMapLoading`,
   `nameEntryInput` and `nameEntryConfirm` by Taken 109-110); the unit is
   still built from `naomi/asm/028ce4_title.src` (Taken 88, 98, 101).
   Counts are `naomi_wip/helpers_title/tcc.sh`'s. Fourth pass: the
@@ -2967,3 +2984,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s `nlaLoadBootService` matches with an empty dead `if (0)` before its compare (a guess, for review): 8 -> 0, the unit 18 -> 10 (Taken 137).
 - naomi: `0475c4`'s `FUN_8c047716`, third look recorded under Open (slot frequency).
 - naomi/src: `title`'s `drawRows` passes `y + 120.0f` inline: 18 -> 0, `TitleDrawPrompt` the unit's last miss (Taken 138).
+- naomi/src: `title`'s `TitleDrawPrompt` matches with an unused `credit` local and a one-element `anim` (guesses, for review; Taken 124's prints gone): every `title` function matches (Taken 139).

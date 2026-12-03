@@ -1762,10 +1762,15 @@ void TitleLoadPromptTexture_8c02b8a4(void) {
     IoLoadTexture_8c023fd4(var_promptTexData_8c1d9180, &var_promptTexture_8c1d9140, 0x30d4b);
 }
 
+/* Two guesses (review). credit is never read: the original's extra
+   reference (likely compiled-out debug code) that loads &var_creditInfo at
+   entry. anim has one element: only an array's decay makes its address a
+   value SHC loads at entry. */
 void TitleDrawPrompt_8c02b8d4(int layout) {
+    CreditData *credit = &var_creditInfo_8c1d8d20.player_0x00[0];
     int blink = 0;
     NJS_SPRITE sprite;
-    NJS_TEXANIM anim = {248, 32, 0, 0, 0, 0, 247, 31, 0, 0};
+    NJS_TEXANIM anim[1] = {{248, 32, 0, 0, 0, 0, 247, 31, 0, 0}};
     NJS_POINT2 coinPos[3] = {{240.0f, 330.0f}, {240.0f, 204.0f}, {240.0f, 352.0f}};
     NJS_POINT2 startPos[3] = {{288.0f, 320.0f}, {288.0f, 170.0f}, {288.0f, 352.0f}};
     MenuState *menu = &var_menuState_8c1bc7a8;
@@ -1782,12 +1787,6 @@ void TitleDrawPrompt_8c02b8d4(int layout) {
         }
         IoSetLamps_8c024560(-128, 0);
     } else if (!var_loadingStarted_8c1d90a4) {
-        /* Retail dead code: the original holds &anim and &var_creditInfo from
-           entry, each read once. Its content is a guess. */
-        if (0) {
-            njPrintD(NJM_LOCATION(0, 0), anim.u1, 3);
-            njPrintD(NJM_LOCATION(0, 1), var_creditInfo_8c1d8d20.player_0x00[0].status_0x0c, 1);
-        }
         switch (var_creditInfo_8c1d8d20.player_0x00[0].status_0x0c) {
             case 0:
                 if (blink) {
@@ -1803,7 +1802,7 @@ void TitleDrawPrompt_8c02b8d4(int layout) {
                     sprite.sy = 1.0f;
                     sprite.ang = 0;
                     sprite.tlist = &var_promptTexture_8c1d9140.list_0x38;
-                    sprite.tanim = &anim;
+                    sprite.tanim = anim;
                     njDrawSprite2D(&sprite, 0, -1.1f, NJD_SPRITE_ALPHA);
                 }
                 break;
