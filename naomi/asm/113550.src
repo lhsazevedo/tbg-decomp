@@ -1,7 +1,5 @@
 ; 113550: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _const_8c10d120
           .SECTION    DSG, DATA, ALIGN=4
 LDSG_8c113550:
           .DATA.L     H'00800000
-          .DATA.L     _const_8c10d120
           .END

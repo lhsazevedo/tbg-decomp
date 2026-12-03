@@ -1,11 +1,6 @@
 ; 10d0ac: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
           .EXPORT     _const_8c10d0b0
-          .EXPORT     _kdgChLevel
-          .EXPORT     _kdgGunModeTimeout
-          .EXPORT     _const_8c10d0f4
-          .EXPORT     _const_8c10d0f8
-          .EXPORT     _const_8c10d120
           .SECTION    CSG, DATA, ALIGN=4
 LCSG_8c10d0ac:
           .DATA.L     _const_8c10d0b0
@@ -22,38 +17,4 @@ _const_8c10d0b0:
           .DATA.L     H'3A383120
           .DATA.L     H'313A3433
           .DATA.L     H'00000A37
-_kdgChLevel:
-          .DATA.L     H'00000038
-          .DATA.L     H'00000001
-          .DATA.L     H'00000040
-          .DATA.L     H'00000001
-_kdgGunModeTimeout:
-          .DATA.L     H'0000012C
-_const_8c10d0f4:
-          .DATA.L     H'120C0600
-_const_8c10d0f8:
-          .DATA.L     H'462A2A2A
-          .DATA.L     H'4C415441
-          .DATA.L     H'52524520
-          .DATA.L     H'433A524F
-          .DATA.L     H'6F6E6E61
-          .DATA.L     H'65672074
-          .DATA.L     H'65732074
-          .DATA.L     H'6870616D
-          .DATA.L     H'2165726F
-          .DATA.L     H'0000000A
-_const_8c10d120:
-          .DATA.L     H'20646B0A
-          .DATA.L     H'20726556
-          .DATA.L     H'38342E31
-          .DATA.L     H'4F4E554B
-          .DATA.L     H'49484349
-          .DATA.L     H'75422032
-          .DATA.L     H'3A646C69
-          .DATA.L     H'20636544
-          .DATA.L     H'31203130
-          .DATA.L     H'20393939
-          .DATA.L     H'343A3431
-          .DATA.L     H'33343A39
-          .DATA.L     H'0000000A
           .END

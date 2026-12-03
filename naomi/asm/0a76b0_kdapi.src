@@ -1,0 +1,3058 @@
+; 0a76b0_kdapi: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+          .IMPORT     __mp
+          .IMPORT     __mp_SemaphoreAddress
+          .IMPORT     _memset
+          .IMPORT     _mpdrv_autoflash
+          .IMPORT     _mpdrv_debugmode
+          .IMPORT     _mpdrv_dpf
+          .IMPORT     _mpdrv_dreqcount
+          .IMPORT     _mpdrv_exit
+          .IMPORT     _mpdrv_frame_recv_main
+          .IMPORT     _mpdrv_frame_recv_post
+          .IMPORT     _mpdrv_frame_recv_pre
+          .IMPORT     _mpdrv_frame_send
+          .IMPORT     _mpdrv_get_autoflash
+          .IMPORT     _mpdrv_get_debugmode
+          .IMPORT     _mpdrv_get_deviceinfo
+          .IMPORT     _mpdrv_get_dreqcount
+          .IMPORT     _mpdrv_get_gunmode
+          .IMPORT     _mpdrv_get_nopcount
+          .IMPORT     _mpdrv_get_optimize
+          .IMPORT     _mpdrv_get_portstatus
+          .IMPORT     _mpdrv_get_rootplay
+          .IMPORT     _mpdrv_get_speed
+          .IMPORT     _mpdrv_get_swapmode
+          .IMPORT     _mpdrv_get_timeout
+          .IMPORT     _mpdrv_gunmode
+          .IMPORT     _mpdrv_init
+          .IMPORT     _mpdrv_init_ex
+          .IMPORT     _mpdrv_ischanged
+          .IMPORT     _mpdrv_nopcount
+          .IMPORT     _mpdrv_optimize
+          .IMPORT     _mpdrv_recognize
+          .IMPORT     _mpdrv_rootplay
+          .IMPORT     _mpdrv_set_allstatreq
+          .IMPORT     _mpdrv_set_allstatreq_ns
+          .IMPORT     _mpdrv_set_arctrl
+          .IMPORT     _mpdrv_set_arctrl_ns
+          .IMPORT     _mpdrv_set_bread
+          .IMPORT     _mpdrv_set_bread_ns
+          .IMPORT     _mpdrv_set_bwrite
+          .IMPORT     _mpdrv_set_bwrite_ns
+          .IMPORT     _mpdrv_set_dkill
+          .IMPORT     _mpdrv_set_dkill_ns
+          .IMPORT     _mpdrv_set_dreq
+          .IMPORT     _mpdrv_set_dreq_ns
+          .IMPORT     _mpdrv_set_dreset
+          .IMPORT     _mpdrv_set_dreset_ns
+          .IMPORT     _mpdrv_set_ft4ctrl
+          .IMPORT     _mpdrv_set_ft4ctrl_ns
+          .IMPORT     _mpdrv_set_getcond
+          .IMPORT     _mpdrv_set_getcond_ns
+          .IMPORT     _mpdrv_set_getlerr
+          .IMPORT     _mpdrv_set_getlerr_ns
+          .IMPORT     _mpdrv_set_getminfo
+          .IMPORT     _mpdrv_set_getminfo_ns
+          .IMPORT     _mpdrv_set_hreset
+          .IMPORT     _mpdrv_set_setcond
+          .IMPORT     _mpdrv_set_setcond_ns
+          .IMPORT     _mpdrv_set_transagain
+          .IMPORT     _mpdrv_setcmd_force
+          .IMPORT     _mpdrv_speed
+          .IMPORT     _mpdrv_stat
+          .IMPORT     _mpdrv_swapmode
+          .IMPORT     _mpdrv_timeout
+          .IMPORT     _syChainAddHandler
+          .IMPORT     _syChainDeleteHandler
+          .EXPORT     _kdVbInHandler
+          .EXPORT     _kdDmaEndHandler0
+          .EXPORT     _kdExecGun
+          .EXPORT     _kdDmaEndHandler1
+          .EXPORT     _kdVbOverHandler
+          .EXPORT     _FUN_8c0a780c
+          .EXPORT     _FUN_8c0a784e
+          .EXPORT     _kdInitSystem
+          .EXPORT     _kdInitSystemEx
+          .EXPORT     _kdSendFrame
+          .EXPORT     _FUN_8c0a7bf6
+          .EXPORT     _kdRecvFrame
+          .EXPORT     _kdExitSystem
+          .EXPORT     _kdGetPortStatus
+          .EXPORT     _kdSetDeviceRequest
+          .EXPORT     _kdSetAllStatusRequest
+          .EXPORT     _kdSetDeviceReset
+          .EXPORT     _kdSetDeviceKill
+          .EXPORT     _kdSetGetCondition
+          .EXPORT     _kdSetARControl
+          .EXPORT     _kdSetFT4Control
+          .EXPORT     _kdSetSetCondition
+          .EXPORT     _kdSetTransmitAgain
+          .EXPORT     _kdSetResetPattern
+          .EXPORT     _kdDevGetFD
+          .EXPORT     _kdDevGetControllerInfo
+          .EXPORT     _kdDevGetSIPInfo
+          .EXPORT     _kdDevGetTimerInfo
+          .EXPORT     _kdDevGetGunInfo
+          .EXPORT     _kdDevGetVibrationInfo
+          .EXPORT     _kdSetDriverMode
+          .EXPORT     _kdGetDriverMode
+          .EXPORT     _kdGetGunPosition
+          .EXPORT     _kdGetGunLatchedPort
+          .EXPORT     _kdSetGunTrigger
+          .EXPORT     _kdSetGunCallback
+          .EXPORT     _kdSetCallback
+          .EXPORT     _kdSetDeviceRequestEx
+          .EXPORT     _kdSetAllStatusRequestEx
+          .EXPORT     _kdSetDeviceResetEx
+          .EXPORT     _kdSetDeviceKillEx
+          .EXPORT     _kdSetGetConditionEx
+          .EXPORT     _kdSetGetMediaInfoEx
+          .EXPORT     _kdSetBlockReadEx
+          .EXPORT     _kdSetBlockWriteEx
+          .EXPORT     _kdSetGetLastErrorEx
+          .EXPORT     _kdSetARControlEx
+          .EXPORT     _kdSetFT4ControlEx
+          .EXPORT     _kdSetSetConditionEx
+          .EXPORT     _kdDevGetLCDInfo
+          .EXPORT     _kdDevGetStorageInfo
+          .EXPORT     _kdGetDevice
+          .EXPORT     _kdGetDeviceInfo
+          .EXPORT     _kdGetStatus
+          .EXPORT     _kdIsChanged
+          .EXPORT     _kdRecognizeChanged
+          .EXPORT     _kdSetBlockRead
+          .EXPORT     _kdSetBlockWrite
+          .EXPORT     _kdSetGetLastError
+          .EXPORT     _kdSetGetMediaInfo
+          .EXPORT     _kdSetHandler
+          .EXPORT     _kdgChLevel
+          .EXPORT     _kdgGunModeTimeout
+          .EXPORT     _const_8c10d0f4
+          .EXPORT     _const_8c10d0f8
+          .EXPORT     _const_8c10d120
+          .EXPORT     _kdgChID
+          .EXPORT     _kdgHandler
+          .EXPORT     _kdgDevice
+          .EXPORT     _kdgSystemInfo
+          .EXPORT     _var_8c342204
+          .EXPORT     _var_8c342208
+          .EXPORT     _kdgErrFunc
+          .EXPORT     _kdgGunCallback
+          .EXPORT     _kdgCbTbl
+          .EXPORT     _kdgInitialized
+          .EXPORT     _kdgSurface
+          .EXPORT     _kdgBorder
+          .EXPORT     _kdgFlashFlag
+          .EXPORT     _kdgGunReadPort
+          .EXPORT     _kdgGunLatchedPort
+          .EXPORT     _kdgGunReqPort
+          .EXPORT     _kdgGunPosition
+          .EXPORT     _kdgGunFlashTime
+          .EXPORT     _kdgGunFlashCount
+          .EXPORT     _kdgDmaType
+          .EXPORT     _kdgSDCKBCount
+          .EXPORT     _kdgSDCKBEnableWork
+          .EXPORT     _kdgTriggerOld
+          .EXPORT     _kdgTriggerNew
+          .SECTION    PSG, CODE, ALIGN=4
+_kdVbInHandler:
+          MOV.L       LP_8c0a77cc,R3
+          MOV.L       @R3,R2
+          ADD         #1,R2
+          MOV.L       R2,@R3
+          BRA         _kdSendFrame
+          NOP
+_kdDmaEndHandler0:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          STC         sr,R0
+          MOV.L       R12,@-R15
+          MOV.W       LP_8c0a77c0,R3
+          MOV.L       R11,@-R15
+          STS.L       PR,@-R15
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MOV.L       LP_8c0a77d0,R4
+          MOV.L       @R4,R2
+          TST         R2,R2
+          BF          LAB_8c0a770c
+          MOV.L       LP_8c0a77d4,R3
+          MOV.L       @R3,R2
+          ADD         #1,R2
+          MOV.L       R2,@R3
+          BSR         _kdRecvFrame
+          NOP
+          BSR         _kdExecGun
+          NOP
+          MOV.W       LP_8c0a77c2,R11
+          MOV.L       LP_8c0a77d8,R5
+          ADD         R5,R11
+          MOV         R5,R14
+          MOV         R5,R4
+          MOV         R5,R13
+LAB_8c0a76f4:
+          MOV.L       @R14,R3
+          TST         R3,R3
+          BT          LAB_8c0a7700
+          MOV.L       @R13,R12
+          JSR         @R12
+          NOP
+LAB_8c0a7700:
+          ADD         #4,R14
+          CMP/HS      R11,R14
+          BF/S        LAB_8c0a76f4
+          ADD         #4,R13
+          BRA         LAB_8c0a7718
+          NOP
+LAB_8c0a770c:
+          MOV         #0,R3
+          MOV.L       R3,@R4
+          MOV.L       LP_8c0a77dc,R4
+          MOV.L       @R4,R2
+          ADD         #1,R2
+          MOV.L       R2,@R4
+LAB_8c0a7718:
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_kdExecGun:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a77e0,R3
+          MOV.L       @R3,R4
+          TST         R4,R4
+          BT          LAB_8c0a778c
+          MOV         R4,R13
+          MOV.L       LP_8c0a77e8,R4
+          MOV.L       LP_8c0a77e4,R3
+          ADD         #-1,R13
+          MOV.L       LP_8c0a77ec,R5
+          MOV         R13,R2
+          AND         R3,R4
+          MOV.L       LP_8c0a77f0,R1
+          SHLL16      R2
+          MOV.W       LP_8c0a77c4,R0
+          ADD         #32,R4
+          OR          R1,R2
+          OR          R4,R5
+          MOV.L       R2,@R5
+          MOV         #1,R14
+          MOV.L       LP_8c0a77f4,R5
+          MOV.L       LP_8c0a77d0,R2
+          MOV.L       R14,@R2
+          MOV.L       @R5,R3
+          MOV.L       @(R0,R3),R3
+          MOV.L       R4,@(4,R3)
+          MOV.L       @R5,R3
+          MOV.L       @(R0,R3),R1
+          MOV.L       R14,@(24,R1)
+          MOV         R13,R1
+          MOV         R13,R4
+          MOV.L       R14,@R15
+          MOV         #0,R3
+          SHLL        R4
+          MOV.L       R3,@-R15
+          SHLL2       R1
+          MOV.L       R3,@-R15
+          ADD         R1,R4
+          MOV.L       LP_8c0a77f8,R1
+          MOV         R15,R6
+          MOV         R14,R7
+          ADD         #8,R6
+          JSR         @R1
+          MOV         #9,R5
+          ADD         #8,R15
+          MOV.L       LP_8c0a77e0,R2
+          MOV.L       LP_8c0a77fc,R1
+          MOV.L       @R2,R3
+          MOV.L       R3,@R1
+LAB_8c0a778c:
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_kdDmaEndHandler1:
+          MOV.L       LP_8c0a7800,R3
+          MOV.W       LP_8c0a77c6,R0
+          RTS
+          MOV.L       R0,@R3
+_kdVbOverHandler:
+          MOV.L       LP_8c0a7804,R4
+          MOV.L       LP_8c0a7808,R1
+          MOV.L       @(24,R4),R3
+          ADD         #1,R3
+          MOV.L       R3,@(24,R4)
+          MOV         R4,R3
+          MOV.L       @R1,R2
+          ADD         #52,R3
+          SHLL        R2
+          ADD         R3,R2
+          MOV.W       LP_8c0a77c8,R3
+          MOV.W       @R2,R0
+          ADD         #1,R0
+          MOV.W       R0,@R2
+          MOV.L       LP_8c0a7800,R2
+          RTS
+          MOV.L       R3,@R2
+LP_8c0a77c0:
+          .DATA.W     H'FF0F
+LP_8c0a77c2:
+          .DATA.W     H'0080
+LP_8c0a77c4:
+          .DATA.W     H'10F4
+LP_8c0a77c6:
+          .DATA.W     H'1000
+LP_8c0a77c8:
+          .DATA.W     H'2000
+          .DATA.W     H'0000
+LP_8c0a77cc:
+          .DATA.L     _var_8c342204
+LP_8c0a77d0:
+          .DATA.L     _kdgDmaType
+LP_8c0a77d4:
+          .DATA.L     _var_8c342208
+LP_8c0a77d8:
+          .DATA.L     _kdgHandler
+LP_8c0a77dc:
+          .DATA.L     _kdgSDCKBCount
+LP_8c0a77e0:
+          .DATA.L     _kdgGunReadPort
+LP_8c0a77e4:
+          .DATA.L     H'1FFFFFE0
+LP_8c0a77e8:
+          .DATA.L     _kdgSDCKBEnableWork
+LP_8c0a77ec:
+          .DATA.L     H'A0000000
+LP_8c0a77f0:
+          .DATA.L     H'80000200
+LP_8c0a77f4:
+          .DATA.L     __mp
+LP_8c0a77f8:
+          .DATA.L     _mpdrv_setcmd_force
+LP_8c0a77fc:
+          .DATA.L     _kdgGunReqPort
+LP_8c0a7800:
+          .DATA.L     H'A05F6900
+LP_8c0a7804:
+          .DATA.L     _kdgSystemInfo
+LP_8c0a7808:
+          .DATA.L     _kdgSurface
+_FUN_8c0a780c:
+          MOV.L       LP_8c0a7900,R3
+          MOV         #0,R6
+          MOV.L       LP_8c0a78fc,R5
+          MOV         #24,R7
+          MOV.L       @R3,R4
+          ADD         #40,R4
+LAB_8c0a7818:
+          MOV.B       @R4,R2
+          ADD         #1,R6
+          CMP/GE      R7,R6
+          MOV.B       R2,@R5
+          MOV.B       @(1,R4),R0
+          MOV.B       R0,@(1,R5)
+          MOV.B       @(2,R4),R0
+          MOV.B       R0,@(2,R5)
+          MOV.B       @(3,R4),R0
+          MOV.B       R0,@(3,R5)
+          MOV.L       @(16,R4),R3
+          MOV.L       R3,@(8,R5)
+          MOV.B       @(8,R4),R0
+          MOV.B       R0,@(4,R5)
+          MOV.B       @(9,R4),R0
+          MOV.B       R0,@(5,R5)
+          MOV.B       @(10,R4),R0
+          MOV.B       R0,@(6,R5)
+          MOV.B       @(11,R4),R0
+          MOV.B       R0,@(7,R5)
+          MOV.L       @(20,R4),R3
+          MOV.L       R3,@(12,R5)
+          ADD         #24,R5
+          BF/S        LAB_8c0a7818
+          ADD         #44,R4
+          RTS
+          NOP
+_FUN_8c0a784e:
+          MOV.L       R14,@-R15
+          MOV         #0,R7
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          STS.L       PR,@-R15
+          MOV.L       LP_8c0a7910,R5
+          MOV.W       LP_8c0a78f2,R4
+          MOV.L       LP_8c0a790c,R14
+          MOV.L       LP_8c0a7904,R12
+          MOV.L       LP_8c0a7908,R13
+          JSR         @R13
+          MOV.L       @R12,R6
+          MOV.L       LP_8c0a7914,R5
+          MOV         #0,R7
+          MOV.W       LP_8c0a78f4,R4
+          MOV.L       R0,@R14
+          JSR         @R13
+          MOV.L       @(4,R12),R6
+          MOV.L       LP_8c0a7918,R5
+          MOV         #0,R7
+          MOV.W       LP_8c0a78f4,R4
+          MOV.L       R0,@(4,R14)
+          JSR         @R13
+          MOV.L       @(8,R12),R6
+          MOV.L       LP_8c0a791c,R5
+          MOV         #0,R7
+          MOV.W       LP_8c0a78f6,R4
+          MOV.L       R0,@(8,R14)
+          JSR         @R13
+          MOV.L       @(12,R12),R6
+          MOV.L       LP_8c0a7920,R2
+          MOV         #0,R3
+          MOV.L       R0,@(12,R14)
+          MOV         R3,R1
+          MOV.L       LP_8c0a7924,R0
+          MOV         #56,R6
+          MOV.L       LP_8c0a7928,R1
+          MOV.L       R3,@R2
+          MOV         R3,R2
+          MOV.L       R3,@R0
+          MOV         #0,R0
+          MOV.L       R3,@R1
+          MOV         R0,R1
+          MOV.L       LP_8c0a792c,R3
+          MOV.L       LP_8c0a7948,R14
+          MOV.L       R2,@R3
+          MOV         #-1,R3
+          MOV.L       LP_8c0a7930,R2
+          MOV.L       R0,@R2
+          MOV         #0,R2
+          MOV.L       LP_8c0a7934,R0
+          MOV.L       R1,@R0
+          MOV         R2,R0
+          MOV.L       LP_8c0a7938,R1
+          MOV.L       R3,@R1
+          MOV         #0,R1
+          MOV.L       LP_8c0a793c,R3
+          MOV.L       R2,@R3
+          MOV.L       LP_8c0a7940,R2
+          MOV.L       R0,@R2
+          MOV.L       LP_8c0a7944,R0
+          MOV.L       R1,@R0
+          MOV.L       LP_8c0a794c,R4
+          JSR         @R14
+          MOV         R1,R5
+          MOV.L       LP_8c0a78fc,R4
+          MOV.W       LP_8c0a78f8,R6
+          JSR         @R14
+          MOV         #0,R5
+          MOV.L       LP_8c0a7950,R4
+          MOV.W       LP_8c0a78f8,R6
+          JSR         @R14
+          MOV         #0,R5
+          MOV.L       LP_8c0a7954,R4
+          MOV.W       LP_8c0a78fa,R6
+          JSR         @R14
+          MOV         #0,R5
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+LP_8c0a78f2:
+          .DATA.W     H'0900
+LP_8c0a78f4:
+          .DATA.W     H'0A00
+LP_8c0a78f6:
+          .DATA.W     H'0A20
+LP_8c0a78f8:
+          .DATA.W     H'0240
+LP_8c0a78fa:
+          .DATA.W     H'0080
+LP_8c0a78fc:
+          .DATA.L     _kdgDevice
+LP_8c0a7900:
+          .DATA.L     __mp
+LP_8c0a7904:
+          .DATA.L     _kdgChLevel
+LP_8c0a7908:
+          .DATA.L     _syChainAddHandler
+LP_8c0a790c:
+          .DATA.L     _kdgChID
+LP_8c0a7910:
+          .DATA.L     _kdVbInHandler
+LP_8c0a7914:
+          .DATA.L     _kdDmaEndHandler0
+LP_8c0a7918:
+          .DATA.L     _kdDmaEndHandler1
+LP_8c0a791c:
+          .DATA.L     _kdVbOverHandler
+LP_8c0a7920:
+          .DATA.L     _kdgErrFunc
+LP_8c0a7924:
+          .DATA.L     _kdgSurface
+LP_8c0a7928:
+          .DATA.L     _kdgBorder
+LP_8c0a792c:
+          .DATA.L     _kdgFlashFlag
+LP_8c0a7930:
+          .DATA.L     _kdgGunReadPort
+LP_8c0a7934:
+          .DATA.L     _kdgGunReqPort
+LP_8c0a7938:
+          .DATA.L     _kdgGunLatchedPort
+LP_8c0a793c:
+          .DATA.L     _kdgGunFlashCount
+LP_8c0a7940:
+          .DATA.L     _kdgDmaType
+LP_8c0a7944:
+          .DATA.L     _kdgSDCKBCount
+LP_8c0a7948:
+          .DATA.L     _memset
+LP_8c0a794c:
+          .DATA.L     _kdgSystemInfo
+LP_8c0a7950:
+          .DATA.L     _kdgCbTbl
+LP_8c0a7954:
+          .DATA.L     _kdgHandler
+_kdInitSystem:
+          STS.L       PR,@-R15
+          ADD         #-12,R15
+          STC         sr,R0
+          MOV.W       LP_8c0a7a28,R3
+          MOV.L       R4,@R15
+          SHLR2       R0
+          MOV.L       R5,@(4,R15)
+          SHLR2       R0
+          AND         #15,R0
+          MOV.L       R0,@(8,R15)
+          STC         sr,R0
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MOV.L       LP_8c0a7a2c,R4
+          MOV.L       LP_8c0a7a30,R3
+          MOV.L       @R4,R2
+          OR          R3,R2
+          BSR         _FUN_8c0a784e
+          MOV.L       R2,@R4
+          MOV.L       LP_8c0a7a34,R7
+          MOV.L       LP_8c0a7a38,R3
+          MOV.L       @R15,R6
+          MOV         R7,R5
+          JSR         @R3
+          MOV.L       @(4,R15),R4
+          BSR         _FUN_8c0a780c
+          MOV.L       R0,@R15
+          MOV.L       LP_8c0a7a3c,R3
+          MOV         #1,R2
+          STC         sr,R1
+          MOV.L       R2,@R3
+          MOV.L       @(8,R15),R0
+          MOV.W       LP_8c0a7a28,R2
+          AND         #15,R0
+          SHLL2       R0
+          AND         R2,R1
+          SHLL2       R0
+          OR          R1,R0
+          LDC         R0,sr
+          MOV.L       @R15,R0
+          ADD         #12,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdInitSystemEx:
+          STS.L       PR,@-R15
+          ADD         #-20,R15
+          STC         sr,R0
+          MOV.W       LP_8c0a7a28,R3
+          MOV.L       R4,@(12,R15)
+          SHLR2       R0
+          MOV.L       R5,@(8,R15)
+          SHLR2       R0
+          MOV.L       R6,@(4,R15)
+          AND         #15,R0
+          MOV.L       R7,@R15
+          MOV.L       R0,@(16,R15)
+          STC         sr,R0
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MOV.L       LP_8c0a7a2c,R4
+          MOV.L       LP_8c0a7a30,R3
+          MOV.L       @R4,R2
+          OR          R3,R2
+          BSR         _FUN_8c0a784e
+          MOV.L       R2,@R4
+          MOV.L       @(8,R15),R5
+          MOV.L       LP_8c0a7a40,R3
+          MOV.L       @R15,R7
+          MOV.L       @(4,R15),R6
+          JSR         @R3
+          MOV.L       @(12,R15),R4
+          BSR         _FUN_8c0a780c
+          MOV.L       R0,@R15
+          MOV.L       LP_8c0a7a3c,R3
+          MOV         #1,R2
+          STC         sr,R1
+          MOV.L       R2,@R3
+          MOV.L       @(16,R15),R0
+          MOV.W       LP_8c0a7a28,R2
+          AND         #15,R0
+          SHLL2       R0
+          AND         R2,R1
+          SHLL2       R0
+          OR          R1,R0
+          LDC         R0,sr
+          MOV.L       @R15,R0
+          ADD         #20,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdSendFrame:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       LP_8c0a7a3c,R2
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          STS.L       PR,@-R15
+          MOV.L       @R2,R3
+          TST         R3,R3
+          BF          LAB_8c0a7a44
+          BRA         LAB_8c0a7be8
+          MOV         #0,R0
+LP_8c0a7a28:
+          .DATA.W     H'FF0F
+          .DATA.W     H'0000
+LP_8c0a7a2c:
+          .DATA.L     __mp_SemaphoreAddress
+LP_8c0a7a30:
+          .DATA.L     H'A0000000
+LP_8c0a7a34:
+          .DATA.L     H'0000C000
+LP_8c0a7a38:
+          .DATA.L     _mpdrv_init
+LP_8c0a7a3c:
+          .DATA.L     _kdgInitialized
+LP_8c0a7a40:
+          .DATA.L     _mpdrv_init_ex
+LAB_8c0a7a44:
+          MOV.L       LP_8c0a7b44,R4
+          MOV         #0,R11
+          MOV.L       LP_8c0a7b48,R2
+          MOV.L       @R4,R3
+          MOV.L       LP_8c0a7b4c,R6
+          ADD         #-1,R3
+          MOV.W       LP_8c0a7b36,R10
+          MOV.L       R3,@R2
+          MOV.L       R11,@R4
+          MOV.L       @R6,R3
+          TST         R3,R3
+          BT          LAB_8c0a7a70
+          MOV.L       LP_8c0a7b54,R4
+          MOV.L       LP_8c0a7b50,R5
+          MOV.L       @R5,R3
+          AND         R10,R3
+          MOV.L       R3,@R4
+          MOV.L       @R5,R1
+          SHLR16      R1
+          EXTS.W      R1,R1
+          AND         R10,R1
+          MOV.L       R1,@(4,R4)
+LAB_8c0a7a70:
+          MOV.L       LP_8c0a7b58,R4
+          MOV.L       R11,@R6
+          MOV.L       @R4,R2
+          TST         R2,R2
+          BT          LAB_8c0a7a8e
+          MOV.L       LP_8c0a7b5c,R2
+          MOV.L       LP_8c0a7b60,R1
+          MOV.L       @R2,R3
+          MOV.L       R3,@R1
+          MOV.L       LP_8c0a7b64,R3
+          MOV         #-9,R0
+          MOV.L       @R3,R2
+          AND         R0,R2
+          MOV.L       R2,@R3
+          MOV.L       R11,@R4
+LAB_8c0a7a8e:
+          MOV.L       LP_8c0a7b70,R14
+          MOV.W       LP_8c0a7b38,R3
+          MOV.L       LP_8c0a7b68,R12
+          MOV.L       LP_8c0a7b6c,R13
+          MOV.L       @R12,R2
+          TST         R3,R2
+          BT          LAB_8c0a7b8e
+          MOV.W       LP_8c0a7b3a,R2
+          MOV.L       @R12,R1
+          TST         R2,R1
+          BT          LAB_8c0a7abc
+          MOV.L       @(28,R14),R1
+          ADD         #1,R1
+          MOV.L       R1,@(28,R14)
+          MOV.L       @R13,R0
+          TST         R0,R0
+          BT          LAB_8c0a7abc
+          MOV.L       @R13,R0
+          MOV.L       @R12,R7
+          MOV.L       @(8,R14),R6
+          MOV         #-2,R5
+          JSR         @R0
+          MOV         #1,R4
+LAB_8c0a7abc:
+          MOV.W       LP_8c0a7b3c,R3
+          MOV.L       @R12,R2
+          TST         R3,R2
+          BT          LAB_8c0a7adc
+          MOV.L       @(32,R14),R0
+          ADD         #1,R0
+          MOV.L       R0,@(32,R14)
+          MOV.L       @R13,R2
+          TST         R2,R2
+          BT          LAB_8c0a7adc
+          MOV.L       @R13,R2
+          MOV.L       @R12,R7
+          MOV.L       @(8,R14),R6
+          MOV         #-3,R5
+          JSR         @R2
+          MOV         #1,R4
+LAB_8c0a7adc:
+          MOV.W       LP_8c0a7b3e,R3
+          MOV.L       @R12,R2
+          TST         R3,R2
+          BT          LAB_8c0a7afc
+          MOV.L       @(36,R14),R0
+          ADD         #1,R0
+          MOV.L       R0,@(36,R14)
+          MOV.L       @R13,R2
+          TST         R2,R2
+          BT          LAB_8c0a7afc
+          MOV.L       @R13,R2
+          MOV.L       @R12,R7
+          MOV.L       @(8,R14),R6
+          MOV         #-4,R5
+          JSR         @R2
+          MOV         #1,R4
+LAB_8c0a7afc:
+          MOV.W       LP_8c0a7b40,R3
+          MOV.L       @R12,R2
+          TST         R3,R2
+          BT          LAB_8c0a7b1c
+          MOV.L       @(40,R14),R0
+          ADD         #1,R0
+          MOV.L       R0,@(40,R14)
+          MOV.L       @R13,R2
+          TST         R2,R2
+          BT          LAB_8c0a7b1c
+          MOV.L       @R13,R2
+          MOV.L       @R12,R7
+          MOV.L       @(8,R14),R6
+          MOV         #-5,R5
+          JSR         @R2
+          MOV         #1,R4
+LAB_8c0a7b1c:
+          MOV.W       LP_8c0a7b38,R3
+          BSR         _kdRecvFrame
+          MOV.L       R3,@R12
+          MOV.L       LP_8c0a7b74,R1
+          JSR         @R1
+          NOP
+          MOV         R0,R12
+          CMP/PZ      R12
+          BF          LAB_8c0a7b78
+          BSR         _FUN_8c0a780c
+          NOP
+          BRA         LAB_8c0a7be6
+          NOP
+LP_8c0a7b36:
+          .DATA.W     H'03FF
+LP_8c0a7b38:
+          .DATA.W     H'0F00
+LP_8c0a7b3a:
+          .DATA.W     H'0800
+LP_8c0a7b3c:
+          .DATA.W     H'0400
+LP_8c0a7b3e:
+          .DATA.W     H'0200
+LP_8c0a7b40:
+          .DATA.W     H'0100
+          .DATA.W     H'0000
+LP_8c0a7b44:
+          .DATA.L     _kdgGunReqPort
+LP_8c0a7b48:
+          .DATA.L     _kdgGunLatchedPort
+LP_8c0a7b4c:
+          .DATA.L     _kdgGunReadPort
+LP_8c0a7b50:
+          .DATA.L     H'A05F80C4
+LP_8c0a7b54:
+          .DATA.L     _kdgGunPosition
+LP_8c0a7b58:
+          .DATA.L     _kdgFlashFlag
+LP_8c0a7b5c:
+          .DATA.L     _kdgBorder
+LP_8c0a7b60:
+          .DATA.L     H'A05F8040
+LP_8c0a7b64:
+          .DATA.L     H'A05F80E8
+LP_8c0a7b68:
+          .DATA.L     H'A05F6908
+LP_8c0a7b6c:
+          .DATA.L     _kdgErrFunc
+LP_8c0a7b70:
+          .DATA.L     _kdgSystemInfo
+LP_8c0a7b74:
+          .DATA.L     _mpdrv_frame_send
+LAB_8c0a7b78:
+          MOV.L       @R13,R2
+          TST         R2,R2
+          BT          LAB_8c0a7be6
+          MOV.L       @(8,R14),R6
+          MOV         #-6,R5
+          MOV.L       @R13,R3
+          MOV         R12,R7
+          JSR         @R3
+          MOV         #1,R4
+          BRA         LAB_8c0a7be6
+          NOP
+LAB_8c0a7b8e:
+          MOV.L       LP_8c0a7c84,R1
+          JSR         @R1
+          NOP
+          MOV         R0,R12
+          CMP/PZ      R12
+          BF          LAB_8c0a7bca
+          MOV.L       LP_8c0a7c8c,R4
+          MOV         R14,R1
+          ADD         #52,R1
+          MOV.L       LP_8c0a7c88,R2
+          MOV.L       R11,@R2
+          MOV.L       @R4,R3
+          SHLL        R3
+          ADD         R1,R3
+          MOV         R14,R1
+          MOV.W       R11,@R3
+          ADD         #44,R1
+          MOV.L       @R4,R3
+          SHLL        R3
+          ADD         R1,R3
+          MOV.L       LP_8c0a7c90,R1
+          MOV.L       @R1,R0
+          AND         R10,R0
+          MOV.W       R0,@R3
+          BSR         _FUN_8c0a780c
+          NOP
+          MOV.L       @R14,R2
+          ADD         #1,R2
+          BRA         LAB_8c0a7be6
+          MOV.L       R2,@R14
+LAB_8c0a7bca:
+          BSR         _kdRecvFrame
+          NOP
+          MOV.L       @(16,R14),R3
+          ADD         #1,R3
+          MOV.L       R3,@(16,R14)
+          MOV.L       @R13,R2
+          TST         R2,R2
+          BT          LAB_8c0a7be6
+          MOV.L       @(8,R14),R6
+          MOV         #-7,R5
+          MOV.L       @R13,R2
+          MOV         R12,R7
+          JSR         @R2
+          MOV         #1,R4
+LAB_8c0a7be6:
+          MOV         R12,R0
+LAB_8c0a7be8:
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_FUN_8c0a7bf6:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          MOV.L       R9,@-R15
+          MOV.L       R8,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c0a7c94,R2
+          MOV         #4,R8
+          MOV.W       LP_8c0a7c82,R0
+          MOV         R8,R10
+          MOV.L       @R2,R3
+          MOV         #1,R9
+          MOV.L       LP_8c0a7c98,R11
+          ADD         #124,R10
+          MOV.B       @(R0,R3),R1
+          MOV.L       LP_8c0a7c9c,R12
+          MOV.B       R1,@R15
+          BRA         LAB_8c0a7ca6
+          MOV         #0,R14
+LAB_8c0a7c22:
+          MOV.B       @R15,R3
+          MOV         R9,R2
+          SHAD        R14,R2
+          EXTU.B      R3,R3
+          TST         R3,R2
+          BT          LAB_8c0a7ca4
+          MOV.L       LP_8c0a7ca0,R4
+          ADD         R14,R4
+          MOV.L       R4,@(4,R15)
+          MOV.B       @R4,R4
+          BSR         _kdGetDevice
+          EXTU.B      R4,R4
+          MOV.L       @(4,R15),R4
+          MOV         R0,R13
+          MOV.B       @R4,R4
+          BSR         _kdGetDeviceInfo
+          EXTU.B      R4,R4
+          MOV         R0,R4
+          MOV         R14,R0
+          MOV.B       @(R0,R11),R3
+          MOV.B       R3,@(R0,R12)
+          MOV.L       @R4,R2
+          TST         R10,R2
+          BT          LAB_8c0a7ca4
+          MOV.B       @(2,R13),R0
+          TST         R0,R0
+          BF          LAB_8c0a7ca4
+          MOV.B       @(4,R13),R0
+          EXTU.B      R0,R0
+          CMP/EQ      #8,R0
+          BF          LAB_8c0a7ca4
+          MOV.L       @(8,R13),R4
+          MOV.B       @(8,R4),R0
+          AND         #4,R0
+          MOV         R0,R4
+          MOV         R14,R0
+          MOV.B       R4,@(R0,R11)
+          MOV.B       @(R0,R12),R5
+          XOR         R4,R5
+          EXTU.B      R4,R4
+          TST         R4,R4
+          BF          LAB_8c0a7ca4
+          EXTU.B      R5,R5
+          TST         R5,R5
+          BT          LAB_8c0a7ca4
+          MOV         R14,R0
+          BRA         LAB_8c0a7cac
+          ADD         #1,R0
+LP_8c0a7c82:
+          .DATA.W     H'0FB0
+LP_8c0a7c84:
+          .DATA.L     _mpdrv_frame_send
+LP_8c0a7c88:
+          .DATA.L     _kdgDmaType
+LP_8c0a7c8c:
+          .DATA.L     _kdgSurface
+LP_8c0a7c90:
+          .DATA.L     H'A05F810C
+LP_8c0a7c94:
+          .DATA.L     __mp
+LP_8c0a7c98:
+          .DATA.L     _kdgTriggerNew
+LP_8c0a7c9c:
+          .DATA.L     _kdgTriggerOld
+LP_8c0a7ca0:
+          .DATA.L     _const_8c10d0f4
+LAB_8c0a7ca4:
+          ADD         #1,R14
+LAB_8c0a7ca6:
+          CMP/GE      R8,R14
+          BF          LAB_8c0a7c22
+          MOV         #0,R0
+LAB_8c0a7cac:
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_kdRecvFrame:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          MOV.L       R9,@-R15
+          MOV.L       R8,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          STC         sr,R0
+          MOV.W       LP_8c0a7da4,R3
+          MOV         #1,R8
+          MOV.L       LP_8c0a7dac,R9
+          SHLR2       R0
+          MOV.L       LP_8c0a7db0,R10
+          SHLR2       R0
+          AND         #15,R0
+          MOV.L       R0,@(4,R15)
+          STC         sr,R0
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MOV.L       LP_8c0a7db4,R2
+          JSR         @R2
+          NOP
+          CMP/EQ      #-2,R0
+          BF/S        LAB_8c0a7d00
+          MOV         R0,R13
+          MOV.W       LP_8c0a7da6,R0
+          MOV.L       @R9,R2
+          BRA         LAB_8c0a7e52
+          MOV.L       R8,@(R0,R2)
+LAB_8c0a7d00:
+          CMP/PZ      R13
+          BT          LAB_8c0a7d08
+          BRA         LAB_8c0a7e40
+          NOP
+LAB_8c0a7d08:
+          MOV.L       LP_8c0a7db8,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a7dbc,R2
+          MOV         R10,R3
+          ADD         #48,R3
+          MOV.L       LP_8c0a7dc0,R0
+          MOV.L       @R2,R4
+          MOV.W       LP_8c0a7da8,R5
+          SHLL        R4
+          ADD         R4,R3
+          MOV.L       R3,@-R15
+          MOV.L       @R0,R1
+          MOV         R10,R2
+          MOV.L       LP_8c0a7dc4,R3
+          ADD         #52,R2
+          AND         R5,R1
+          ADD         R4,R2
+          MOV.L       @R3,R0
+          MOV.W       @R2,R2
+          AND         R5,R0
+          MULU.W      R0,R2
+          STS         MACL,R0
+          ADD         R0,R1
+          MOV.L       @R15+,R0
+          BSR         _FUN_8c0a780c
+          MOV.W       R1,@R0
+          MOV.L       LP_8c0a7dc8,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a7dcc,R2
+          JSR         @R2
+          NOP
+          TST         R0,R0
+          BT          LAB_8c0a7d9c
+          MOV.L       LP_8c0a7dd0,R2
+          MOV.L       @R2,R14
+          TST         R14,R14
+          BT          LAB_8c0a7d5e
+          JSR         @R14
+          NOP
+          TST         R0,R0
+          BT          LAB_8c0a7d66
+LAB_8c0a7d5e:
+          BSR         _FUN_8c0a7bf6
+          NOP
+          MOV.L       LP_8c0a7dd4,R1
+          MOV.L       R0,@R1
+LAB_8c0a7d66:
+          MOV.W       LP_8c0a7daa,R0
+          MOV.L       @R9,R3
+          MOV.L       @(R0,R3),R2
+          TST         R2,R2
+          BT          LAB_8c0a7d9c
+          MOV.L       LP_8c0a7dd4,R1
+          MOV.L       @R1,R2
+          TST         R2,R2
+          BT          LAB_8c0a7d9c
+          MOV.L       LP_8c0a7dd8,R4
+          MOV.L       @R4,R3
+          MOV.L       LP_8c0a7ddc,R2
+          MOV.L       R3,@R2
+          MOV.W       LP_8c0a7daa,R3
+          MOV.L       @R9,R0
+          MOV.L       @(R0,R3),R3
+          MOV.L       R3,@R4
+          MOV.L       LP_8c0a7de0,R3
+          MOV.L       @R3,R0
+          OR          #8,R0
+          MOV.L       R0,@R3
+          MOV.L       LP_8c0a7de8,R4
+          MOV.L       LP_8c0a7de4,R1
+          MOV.L       R8,@R1
+          MOV.L       @R4,R3
+          ADD         #1,R3
+          MOV.L       R3,@R4
+LAB_8c0a7d9c:
+          MOV.L       LP_8c0a7dec,R14
+          MOV         #0,R12
+          BRA         LAB_8c0a7e24
+          MOV         R12,R11
+LP_8c0a7da4:
+          .DATA.W     H'FF0F
+LP_8c0a7da6:
+          .DATA.W     H'10E8
+LP_8c0a7da8:
+          .DATA.W     H'03FF
+LP_8c0a7daa:
+          .DATA.W     H'0FBC
+LP_8c0a7dac:
+          .DATA.L     __mp
+LP_8c0a7db0:
+          .DATA.L     _kdgSystemInfo
+LP_8c0a7db4:
+          .DATA.L     _mpdrv_frame_recv_pre
+LP_8c0a7db8:
+          .DATA.L     _mpdrv_frame_recv_main
+LP_8c0a7dbc:
+          .DATA.L     _kdgSurface
+LP_8c0a7dc0:
+          .DATA.L     H'A05F810C
+LP_8c0a7dc4:
+          .DATA.L     H'A05F80DC
+LP_8c0a7dc8:
+          .DATA.L     _mpdrv_frame_recv_post
+LP_8c0a7dcc:
+          .DATA.L     _mpdrv_get_gunmode
+LP_8c0a7dd0:
+          .DATA.L     _kdgGunCallback
+LP_8c0a7dd4:
+          .DATA.L     _kdgGunReadPort
+LP_8c0a7dd8:
+          .DATA.L     H'A05F8040
+LP_8c0a7ddc:
+          .DATA.L     _kdgBorder
+LP_8c0a7de0:
+          .DATA.L     H'A05F80E8
+LP_8c0a7de4:
+          .DATA.L     _kdgFlashFlag
+LP_8c0a7de8:
+          .DATA.L     _kdgGunFlashCount
+LP_8c0a7dec:
+          .DATA.L     _kdgCbTbl
+LAB_8c0a7df0:
+          MOV.L       @(8,R14),R3
+          TST         R3,R3
+          BT          LAB_8c0a7e20
+          MOV.L       @(4,R14),R5
+          BSR         _kdGetStatus
+          MOV.L       @R14,R4
+          TST         R0,R0
+          BT          LAB_8c0a7e20
+          MOV.L       @(8,R14),R3
+          MOV.L       R3,@R15
+          MOV.L       R12,@(8,R14)
+          MOV.L       @R15,R3
+          MOV.L       R3,@-R15
+          BSR         _kdGetDeviceInfo
+          MOV.L       @R14,R4
+          MOV.L       R0,@-R15
+          BSR         _kdGetDevice
+          MOV.L       @R14,R4
+          MOV.L       @R15+,R7
+          MOV         R0,R6
+          MOV.L       @(4,R14),R5
+          MOV.L       @R15+,R1
+          JSR         @R1
+          MOV.L       @R14,R4
+LAB_8c0a7e20:
+          ADD         #12,R14
+          ADD         #1,R11
+LAB_8c0a7e24:
+          MOV         #48,R3
+          CMP/GE      R3,R11
+          BF          LAB_8c0a7df0
+          MOV.L       LP_8c0a7f1c,R3
+          MOV.W       LP_8c0a7f14,R0
+          MOV.L       @R9,R1
+          MOV.L       R12,@(R0,R1)
+          MOV.L       @R3,R2
+          XOR         R8,R2
+          MOV.L       R2,@R3
+          MOV.L       @(4,R10),R3
+          ADD         #1,R3
+          BRA         LAB_8c0a7e52
+          MOV.L       R3,@(4,R10)
+LAB_8c0a7e40:
+          MOV.L       LP_8c0a7f20,R1
+          MOV.L       @R1,R14
+          TST         R14,R14
+          BT          LAB_8c0a7e52
+          MOV.L       @(8,R10),R6
+          MOV         #-8,R5
+          MOV         R13,R7
+          JSR         @R14
+          MOV         #2,R4
+LAB_8c0a7e52:
+          MOV.L       @(4,R15),R0
+          STC         sr,R2
+          MOV.W       LP_8c0a7f16,R3
+          AND         #15,R0
+          SHLL2       R0
+          AND         R3,R2
+          SHLL2       R0
+          OR          R2,R0
+          LDC         R0,sr
+          MOV         R13,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_kdExitSystem:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          STC         sr,R0
+          MOV.W       LP_8c0a7f16,R3
+          SHLR2       R0
+          SHLR2       R0
+          AND         #15,R0
+          MOV.L       R0,@R15
+          STC         sr,R0
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MOV.W       LP_8c0a7f18,R2
+          MOV.L       LP_8c0a7f24,R3
+          MOV.L       @R3,R1
+          AND         R2,R1
+          MOV.L       R1,@R3
+          MOV.L       LP_8c0a7f2c,R14
+          MOV.L       LP_8c0a7f28,R13
+          JSR         @R13
+          MOV.L       @(12,R14),R4
+          JSR         @R13
+          MOV.L       @(16,R14),R4
+          JSR         @R13
+          MOV.L       @(8,R14),R4
+          JSR         @R13
+          MOV.L       @(4,R14),R4
+          MOV.L       LP_8c0a7f30,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a7f38,R2
+          MOV.L       LP_8c0a7f34,R4
+          MOV.W       LP_8c0a7f1a,R6
+          JSR         @R2
+          MOV         #0,R5
+          MOV.L       @R15,R0
+          STC         sr,R3
+          MOV.W       LP_8c0a7f16,R2
+          AND         #15,R0
+          SHLL2       R0
+          AND         R2,R3
+          SHLL2       R0
+          OR          R3,R0
+          LDC         R0,sr
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_kdGetDevice:
+          MOV         R4,R0
+          SHLL        R0
+          MOV         R4,R3
+          ADD         R3,R0
+          MOV.L       LP_8c0a7f34,R2
+          SHLL2       R0
+          SHLL        R0
+          RTS
+          ADD         R2,R0
+_kdGetDeviceInfo:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c0a7f3c,R3
+          JSR         @R3
+          NOP
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdGetPortStatus:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c0a7f40,R3
+          JSR         @R3
+          NOP
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdGetStatus:
+          MOV.L       LP_8c0a7f44,R3
+          JMP         @R3
+          NOP
+LP_8c0a7f14:
+          .DATA.W     H'10E8
+LP_8c0a7f16:
+          .DATA.W     H'FF0F
+LP_8c0a7f18:
+          .DATA.W     H'CFFF
+LP_8c0a7f1a:
+          .DATA.W     H'0240
+LP_8c0a7f1c:
+          .DATA.L     _kdgSurface
+LP_8c0a7f20:
+          .DATA.L     _kdgErrFunc
+LP_8c0a7f24:
+          .DATA.L     H'A05F6920
+LP_8c0a7f28:
+          .DATA.L     _syChainDeleteHandler
+LP_8c0a7f2c:
+          .DATA.L     _kdgChID
+LP_8c0a7f30:
+          .DATA.L     _mpdrv_exit
+LP_8c0a7f34:
+          .DATA.L     _kdgDevice
+LP_8c0a7f38:
+          .DATA.L     _memset
+LP_8c0a7f3c:
+          .DATA.L     _mpdrv_get_deviceinfo
+LP_8c0a7f40:
+          .DATA.L     _mpdrv_get_portstatus
+LP_8c0a7f44:
+          .DATA.L     _mpdrv_stat
+_kdSetDeviceRequest:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a8030,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a8034,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a802c,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a7f64
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a7f64:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdSetAllStatusRequest:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a8038,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a8034,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a802c,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a7f8a
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a7f8a:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdSetDeviceReset:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a803c,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a8034,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a802c,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a7fb0
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a7fb0:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdSetDeviceKill:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a8040,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a8034,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a802c,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a7fd6
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a7fd6:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdSetGetCondition:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a8044,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a8034,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a802c,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a7ffc
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a7ffc:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdSetGetMediaInfo:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a8048,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a8034,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a802c,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a8022
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a8022:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+LP_8c0a802c:
+          .DATA.W     H'10E8
+          .DATA.W     H'0000
+LP_8c0a8030:
+          .DATA.L     _mpdrv_set_dreq
+LP_8c0a8034:
+          .DATA.L     __mp
+LP_8c0a8038:
+          .DATA.L     _mpdrv_set_allstatreq
+LP_8c0a803c:
+          .DATA.L     _mpdrv_set_dreset
+LP_8c0a8040:
+          .DATA.L     _mpdrv_set_dkill
+LP_8c0a8044:
+          .DATA.L     _mpdrv_set_getcond
+LP_8c0a8048:
+          .DATA.L     _mpdrv_set_getminfo
+_kdSetBlockRead:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       @(8,R15),R3
+          MOV.L       R3,@-R15
+          MOV.L       LP_8c0a814c,R3
+          JSR         @R3
+          NOP
+          ADD         #4,R15
+          MOV.L       LP_8c0a8150,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a814a,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a806e
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a806e:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdSetBlockWrite:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       @(16,R15),R3
+          MOV.L       R3,@-R15
+          MOV.L       @(16,R15),R2
+          MOV.L       R2,@-R15
+          MOV.L       @(16,R15),R3
+          MOV.L       R3,@-R15
+          MOV.L       LP_8c0a8154,R3
+          JSR         @R3
+          NOP
+          ADD         #12,R15
+          MOV.L       LP_8c0a8150,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a814a,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a80a2
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a80a2:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdSetGetLastError:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       @(8,R15),R3
+          MOV.L       R3,@-R15
+          MOV.L       LP_8c0a8158,R3
+          JSR         @R3
+          NOP
+          ADD         #4,R15
+          MOV.L       LP_8c0a8150,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a814a,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a80ce
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a80ce:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdSetARControl:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a815c,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a8150,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a814a,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a80f4
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a80f4:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdSetFT4Control:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a8160,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a8150,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a814a,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a811a
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a811a:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdSetSetCondition:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a8164,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a8150,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a814a,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a8140
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a8140:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+LP_8c0a814a:
+          .DATA.W     H'10E8
+LP_8c0a814c:
+          .DATA.L     _mpdrv_set_bread
+LP_8c0a8150:
+          .DATA.L     __mp
+LP_8c0a8154:
+          .DATA.L     _mpdrv_set_bwrite
+LP_8c0a8158:
+          .DATA.L     _mpdrv_set_getlerr
+LP_8c0a815c:
+          .DATA.L     _mpdrv_set_arctrl
+LP_8c0a8160:
+          .DATA.L     _mpdrv_set_ft4ctrl
+LP_8c0a8164:
+          .DATA.L     _mpdrv_set_setcond
+_kdSetTransmitAgain:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a82a8,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a82ac,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a82a4,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a8184
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a8184:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdSetResetPattern:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a82b0,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0a82ac,R2
+          MOV.L       R0,@R15
+          MOV.W       LP_8c0a82a4,R0
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          TST         R1,R1
+          BT          LAB_8c0a81aa
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a81aa:
+          MOV.L       @R15,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+          .DATA.L     H'432BD33F
+          .DATA.W     H'0009
+_kdIsChanged:
+          MOV.L       LP_8c0a82b8,R3
+          JMP         @R3
+          NOP
+_kdRecognizeChanged:
+          MOV.L       LP_8c0a82bc,R3
+          JMP         @R3
+          NOP
+_kdDevGetFD:
+          MOV         R4,R7
+          MOV.L       R12,@-R15
+          MOV.L       LP_8c0a82c0,R6
+          MOV         #32,R0
+          MOV.L       @R4+,R12
+          ADD         #4,R7
+          MOV         #0,R1
+LAB_8c0a81d4:
+          MOV         R6,R3
+          TST         R12,R3
+          BT          LAB_8c0a81e8
+          CMP/EQ      R6,R5
+          BF          LAB_8c0a81e4
+          MOV         R7,R0
+          RTS
+          MOV.L       @R15+,R12
+LAB_8c0a81e4:
+          ADD         #4,R4
+          MOV         R4,R7
+LAB_8c0a81e8:
+          ADD         #1,R1
+          SHLR        R6
+          CMP/GE      R0,R1
+          BF          LAB_8c0a81d4
+          MOV         #0,R0
+          RTS
+          MOV.L       @R15+,R12
+_kdDevGetControllerInfo:
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       R4,@R15
+          MOV.L       R5,@(4,R15)
+          MOV         #1,R5
+          BSR         _kdDevGetFD
+          MOV.L       @(4,R15),R4
+          MOV         R0,R4
+          TST         R4,R4
+          BF          LAB_8c0a8212
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV         #-1,R0
+LAB_8c0a8212:
+          MOV.B       @(1,R4),R0
+          MOV.B       @R4,R1
+          EXTU.B      R0,R0
+          MOV.L       @R15,R3
+          SHLL16      R0
+          MOV         R0,R2
+          MOV.B       @(2,R4),R0
+          EXTU.B      R1,R1
+          EXTU.B      R0,R0
+          SHLL8       R0
+          OR          R0,R2
+          MOV.B       @(3,R4),R0
+          SHLL16      R1
+          SHLL8       R1
+          EXTU.B      R0,R0
+          OR          R1,R2
+          OR          R0,R2
+          MOV         #0,R0
+          MOV.L       R2,@R3
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdDevGetStorageInfo:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       R5,@R15
+          MOV         #2,R5
+          MOV         R4,R14
+          BSR         _kdDevGetFD
+          MOV.L       @R15,R4
+          MOV         R0,R4
+          TST         R4,R4
+          BF          LAB_8c0a8260
+          MOV         #-1,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a8260:
+          MOV         R4,R5
+          ADD         #2,R5
+          MOV.B       @R4,R3
+          EXTU.B      R3,R3
+          ADD         #1,R3
+          MOV.W       R3,@R14
+          MOV         #-7,R3
+          MOV.B       @(1,R4),R0
+          EXTU.B      R0,R0
+          ADD         #1,R0
+          SHLL2       R0
+          SHLL2       R0
+          SHLL        R0
+          MOV.W       R0,@(2,R14)
+          MOV.B       @R5,R0
+          EXTU.B      R0,R0
+          SHLR2       R0
+          SHLR2       R0
+          AND         #15,R0
+          MOV.W       R0,@(4,R14)
+          MOV.B       @R5,R0
+          EXTU.B      R0,R0
+          AND         #15,R0
+          MOV.W       R0,@(6,R14)
+          MOV.B       @(3,R4),R0
+          EXTU.B      R0,R0
+          SHLD        R3,R0
+          AND         #1,R0
+          MOV.W       R0,@(8,R14)
+          MOV         #0,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LP_8c0a82a4:
+          .DATA.W     H'10E8
+          .DATA.W     H'0000
+LP_8c0a82a8:
+          .DATA.L     _mpdrv_set_transagain
+LP_8c0a82ac:
+          .DATA.L     __mp
+LP_8c0a82b0:
+          .DATA.L     _mpdrv_set_hreset
+          .DATA.L     H'8C0C4EC2
+LP_8c0a82b8:
+          .DATA.L     _mpdrv_ischanged
+LP_8c0a82bc:
+          .DATA.L     _mpdrv_recognize
+LP_8c0a82c0:
+          .DATA.L     H'80000000
+_kdDevGetSIPInfo:
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       R4,@R15
+          MOV.L       R5,@(4,R15)
+          MOV         #16,R5
+          BSR         _kdDevGetFD
+          MOV.L       @(4,R15),R4
+          MOV         R0,R4
+          TST         R4,R4
+          BF          LAB_8c0a82e0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV         #-1,R0
+LAB_8c0a82e0:
+          MOV.B       @(1,R4),R0
+          MOV.B       @R4,R1
+          EXTU.B      R0,R0
+          MOV.L       @R15,R3
+          SHLL16      R0
+          MOV         R0,R2
+          MOV.B       @(2,R4),R0
+          EXTU.B      R1,R1
+          EXTU.B      R0,R0
+          SHLL8       R0
+          OR          R0,R2
+          MOV.B       @(3,R4),R0
+          SHLL16      R1
+          SHLL8       R1
+          EXTU.B      R0,R0
+          OR          R1,R2
+          OR          R0,R2
+          MOV         #0,R0
+          MOV.L       R2,@R3
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdDevGetLCDInfo:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       R5,@R15
+          MOV         #4,R5
+          MOV         R4,R14
+          BSR         _kdDevGetFD
+          MOV.L       @R15,R4
+          MOV         R0,R4
+          TST         R4,R4
+          BF          LAB_8c0a832e
+          MOV         #-1,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a832e:
+          MOV         R4,R5
+          ADD         #3,R5
+          MOV.B       @R4,R3
+          EXTU.B      R3,R3
+          ADD         #1,R3
+          MOV.W       R3,@R14
+          MOV.B       @(1,R4),R0
+          EXTU.B      R0,R0
+          ADD         #1,R0
+          SHLL2       R0
+          SHLL2       R0
+          SHLL        R0
+          MOV.W       R0,@(2,R14)
+          MOV.B       @(2,R4),R0
+          EXTU.B      R0,R0
+          SHLR2       R0
+          SHLR2       R0
+          AND         #15,R0
+          MOV.W       R0,@(4,R14)
+          MOV.B       @R5,R0
+          EXTU.B      R0,R0
+          SHLR2       R0
+          SHLR2       R0
+          SHLR2       R0
+          AND         #3,R0
+          MOV.B       R0,@(6,R14)
+          MOV.B       @R5,R0
+          EXTU.B      R0,R0
+          SHLR2       R0
+          SHLR2       R0
+          SHLR        R0
+          AND         #1,R0
+          MOV.B       R0,@(7,R14)
+          MOV         #0,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kdDevGetTimerInfo:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       R5,@R15
+          MOV         #8,R5
+          MOV         R4,R14
+          BSR         _kdDevGetFD
+          MOV.L       @R15,R4
+          MOV         R0,R4
+          TST         R4,R4
+          BF          LAB_8c0a839a
+          MOV         #-1,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a839a:
+          MOV.B       @R4,R3
+          MOV.B       R3,@R14
+          MOV.B       @(1,R4),R0
+          MOV.B       R0,@(1,R14)
+          MOV.B       @(2,R4),R0
+          MOV.B       R0,@(2,R14)
+          MOV.B       @(3,R4),R0
+          MOV.B       R0,@(3,R14)
+          MOV         #0,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kdDevGetGunInfo:
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       R4,@R15
+          MOV.L       R5,@(4,R15)
+          MOV         #32,R5
+          BSR         _kdDevGetFD
+          MOV.L       @(4,R15),R4
+          MOV         R0,R4
+          TST         R4,R4
+          BF          LAB_8c0a83d0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV         #-1,R0
+LAB_8c0a83d0:
+          MOV.B       @(1,R4),R0
+          MOV.B       @R4,R1
+          EXTU.B      R0,R0
+          MOV.L       @R15,R3
+          SHLL16      R0
+          MOV         R0,R2
+          MOV.B       @(2,R4),R0
+          EXTU.B      R1,R1
+          EXTU.B      R0,R0
+          SHLL8       R0
+          OR          R0,R2
+          MOV.B       @(3,R4),R0
+          SHLL16      R1
+          SHLL8       R1
+          EXTU.B      R0,R0
+          OR          R1,R2
+          OR          R0,R2
+          MOV         #0,R0
+          MOV.L       R2,@R3
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kdDevGetVibrationInfo:
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       R4,@R15
+          MOV.L       R5,@(4,R15)
+          MOV.W       LP_8c0a8434,R5
+          BSR         _kdDevGetFD
+          MOV.L       @(4,R15),R4
+          MOV         R0,R4
+          TST         R4,R4
+          BF          LAB_8c0a841a
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV         #-1,R0
+LAB_8c0a841a:
+          MOV.B       @R4,R2
+          MOV.L       @R15,R3
+          EXTU.B      R2,R2
+          MOV.L       R2,@R3
+          MOV.B       @(1,R4),R0
+          MOV.L       @R15,R3
+          EXTU.B      R0,R0
+          MOV.L       R0,@(4,R3)
+          MOV         #0,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+LP_8c0a8434:
+          .DATA.W     H'0100
+_kdSetDriverMode:
+          MOV.L       R14,@-R15
+          MOV         R4,R0
+          STS.L       PR,@-R15
+          CMP/EQ      #1,R0
+          BT/S        LAB_8c0a846a
+          MOV         R5,R14
+          CMP/EQ      #2,R0
+          BT          LAB_8c0a8474
+          CMP/EQ      #4,R0
+          BT          LAB_8c0a847e
+          CMP/EQ      #3,R0
+          BT          LAB_8c0a8488
+          CMP/EQ      #6,R0
+          BT          LAB_8c0a8492
+          CMP/EQ      #5,R0
+          BT          LAB_8c0a849c
+          CMP/EQ      #0,R0
+          BT          LAB_8c0a84a6
+          CMP/EQ      #7,R0
+          BT          LAB_8c0a84b0
+          CMP/EQ      #8,R0
+          BT          LAB_8c0a84ba
+          CMP/EQ      #9,R0
+          BT          LAB_8c0a84c4
+          BRA         LAB_8c0a84ce
+          NOP
+LAB_8c0a846a:
+          MOV.L       LP_8c0a8584,R3
+          JSR         @R3
+          MOV         R14,R4
+          BRA         LAB_8c0a84d6
+          NOP
+LAB_8c0a8474:
+          MOV.L       LP_8c0a8588,R3
+          JSR         @R3
+          MOV         R14,R4
+          BRA         LAB_8c0a84d6
+          NOP
+LAB_8c0a847e:
+          MOV.L       LP_8c0a858c,R3
+          JSR         @R3
+          MOV         R14,R4
+          BRA         LAB_8c0a84d6
+          NOP
+LAB_8c0a8488:
+          MOV.L       LP_8c0a8590,R3
+          JSR         @R3
+          MOV         R14,R4
+          BRA         LAB_8c0a84d6
+          NOP
+LAB_8c0a8492:
+          MOV.L       LP_8c0a8594,R3
+          JSR         @R3
+          MOV         R14,R4
+          BRA         LAB_8c0a84d6
+          NOP
+LAB_8c0a849c:
+          MOV.L       LP_8c0a8598,R3
+          JSR         @R3
+          MOV         R14,R4
+          BRA         LAB_8c0a84d6
+          NOP
+LAB_8c0a84a6:
+          MOV.L       LP_8c0a859c,R3
+          JSR         @R3
+          MOV         R14,R4
+          BRA         LAB_8c0a84d6
+          NOP
+LAB_8c0a84b0:
+          MOV.L       LP_8c0a85a0,R3
+          JSR         @R3
+          MOV         R14,R4
+          BRA         LAB_8c0a84d6
+          NOP
+LAB_8c0a84ba:
+          MOV.L       LP_8c0a85a4,R3
+          JSR         @R3
+          MOV         R14,R4
+          BRA         LAB_8c0a84d6
+          NOP
+LAB_8c0a84c4:
+          MOV.L       LP_8c0a85a8,R3
+          JSR         @R3
+          MOV         R14,R4
+          BRA         LAB_8c0a84d6
+          NOP
+LAB_8c0a84ce:
+          LDS.L       @R15+,PR
+          MOV         #-1,R0
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a84d6:
+          MOV         #0,R0
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kdGetDriverMode:
+          MOV         R4,R0
+          CMP/EQ      #1,R0
+          BT          LAB_8c0a850c
+          CMP/EQ      #2,R0
+          BT          LAB_8c0a8512
+          CMP/EQ      #4,R0
+          BT          LAB_8c0a8518
+          CMP/EQ      #3,R0
+          BT          LAB_8c0a851e
+          CMP/EQ      #6,R0
+          BT          LAB_8c0a8524
+          CMP/EQ      #5,R0
+          BT          LAB_8c0a852a
+          CMP/EQ      #0,R0
+          BT          LAB_8c0a8530
+          CMP/EQ      #7,R0
+          BT          LAB_8c0a8536
+          CMP/EQ      #8,R0
+          BT          LAB_8c0a853c
+          CMP/EQ      #9,R0
+          BT          LAB_8c0a8542
+          BRA         LAB_8c0a8548
+          NOP
+LAB_8c0a850c:
+          MOV.L       LP_8c0a85ac,R3
+          JMP         @R3
+          NOP
+LAB_8c0a8512:
+          MOV.L       LP_8c0a85b0,R2
+          JMP         @R2
+          NOP
+LAB_8c0a8518:
+          MOV.L       LP_8c0a85b4,R3
+          JMP         @R3
+          NOP
+LAB_8c0a851e:
+          MOV.L       LP_8c0a85b8,R2
+          JMP         @R2
+          NOP
+LAB_8c0a8524:
+          MOV.L       LP_8c0a85bc,R3
+          JMP         @R3
+          NOP
+LAB_8c0a852a:
+          MOV.L       LP_8c0a85c0,R2
+          JMP         @R2
+          NOP
+LAB_8c0a8530:
+          MOV.L       LP_8c0a85c4,R3
+          JMP         @R3
+          NOP
+LAB_8c0a8536:
+          MOV.L       LP_8c0a85c8,R2
+          JMP         @R2
+          NOP
+LAB_8c0a853c:
+          MOV.L       LP_8c0a85cc,R3
+          JMP         @R3
+          NOP
+LAB_8c0a8542:
+          MOV.L       LP_8c0a85d0,R2
+          JMP         @R2
+          NOP
+LAB_8c0a8548:
+          RTS
+          MOV         #-1,R0
+          .DATA.L     H'000BD021
+          .DATA.W     H'0009
+_kdGetGunPosition:
+          MOV.L       LP_8c0a85d8,R6
+          MOV.L       @R6,R3
+          MOV.L       R3,@R4
+          MOV.L       @(4,R6),R2
+          RTS
+          MOV.L       R2,@R5
+_kdGetGunLatchedPort:
+          MOV.L       LP_8c0a85dc,R3
+          RTS
+          MOV.L       @R3,R0
+_kdSetGunTrigger:
+          MOV.L       LP_8c0a85e0,R3
+          ADD         #1,R4
+          RTS
+          MOV.L       R4,@R3
+_kdSetGunCallback:
+          MOV.L       LP_8c0a85e4,R2
+          RTS
+          MOV.L       R4,@R2
+_kdSetHandler:
+          MOV         #31,R3
+          CMP/HI      R3,R4
+          BT          LAB_8c0a857e
+          MOV.L       LP_8c0a85e8,R0
+          SHLL2       R4
+          MOV.L       R5,@(R0,R4)
+LAB_8c0a857e:
+          RTS
+          NOP
+          .DATA.W     H'0000
+LP_8c0a8584:
+          .DATA.L     _mpdrv_nopcount
+LP_8c0a8588:
+          .DATA.L     _mpdrv_timeout
+LP_8c0a858c:
+          .DATA.L     _mpdrv_dreqcount
+LP_8c0a8590:
+          .DATA.L     _mpdrv_speed
+LP_8c0a8594:
+          .DATA.L     _mpdrv_debugmode
+LP_8c0a8598:
+          .DATA.L     _mpdrv_swapmode
+LP_8c0a859c:
+          .DATA.L     _mpdrv_optimize
+LP_8c0a85a0:
+          .DATA.L     _mpdrv_rootplay
+LP_8c0a85a4:
+          .DATA.L     _mpdrv_gunmode
+LP_8c0a85a8:
+          .DATA.L     _mpdrv_autoflash
+LP_8c0a85ac:
+          .DATA.L     _mpdrv_get_nopcount
+LP_8c0a85b0:
+          .DATA.L     _mpdrv_get_timeout
+LP_8c0a85b4:
+          .DATA.L     _mpdrv_get_dreqcount
+LP_8c0a85b8:
+          .DATA.L     _mpdrv_get_speed
+LP_8c0a85bc:
+          .DATA.L     _mpdrv_get_debugmode
+LP_8c0a85c0:
+          .DATA.L     _mpdrv_get_swapmode
+LP_8c0a85c4:
+          .DATA.L     _mpdrv_get_optimize
+LP_8c0a85c8:
+          .DATA.L     _mpdrv_get_rootplay
+LP_8c0a85cc:
+          .DATA.L     _mpdrv_get_gunmode
+LP_8c0a85d0:
+          .DATA.L     _mpdrv_get_autoflash
+          .DATA.L     H'8C3421FC
+LP_8c0a85d8:
+          .DATA.L     _kdgGunPosition
+LP_8c0a85dc:
+          .DATA.L     _kdgGunLatchedPort
+LP_8c0a85e0:
+          .DATA.L     _kdgGunReadPort
+LP_8c0a85e4:
+          .DATA.L     _kdgGunCallback
+LP_8c0a85e8:
+          .DATA.L     _kdgHandler
+_kdSetCallback:
+          MOV.L       LP_8c0a86f4,R2
+          MOV         R4,R7
+          MOV.W       LP_8c0a86ee,R0
+          SHLL        R7
+          MOV.L       @R2,R3
+          MOV.L       @(R0,R3),R1
+          ADD         R1,R7
+          MOV.L       LP_8c0a86f8,R1
+          MOV         R7,R3
+          SHLL        R7
+          ADD         R3,R7
+          SHLL2       R7
+          ADD         R1,R7
+          MOV.L       R5,@(8,R7)
+          MOV.L       R6,@(4,R7)
+          MOV.L       R4,@R7
+          RTS
+          MOV         #0,R0
+_kdSetDeviceRequestEx:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c0a86fc,R3
+          MOV.L       R4,@R15
+          MOV.L       R5,@(4,R15)
+          MOV.L       @R3,R0
+          TAS.B       @R0
+          BT          LAB_8c0a8636
+          MOV.L       LP_8c0a8704,R2
+          MOV.L       LP_8c0a8700,R1
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #4,R15
+          MOV         #-2,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a8636:
+          MOV.L       LP_8c0a8708,R3
+          JSR         @R3
+          MOV.L       @R15,R4
+          MOV         R0,R14
+          CMP/PL      R14
+          BF          LAB_8c0a864a
+          MOV.L       @(4,R15),R5
+          MOV         R14,R6
+          BSR         _kdSetCallback
+          MOV.L       @R15,R4
+LAB_8c0a864a:
+          MOV.L       LP_8c0a86fc,R3
+          MOV         #0,R1
+          MOV.L       LP_8c0a86f4,R0
+          MOV.L       @R3,R2
+          MOV.B       R1,@R2
+          MOV.L       @R0,R2
+          MOV.W       LP_8c0a86f0,R0
+          MOV.L       @(R0,R2),R1
+          TST         R1,R1
+          BT          LAB_8c0a8662
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a8662:
+          MOV         R14,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kdSetAllStatusRequestEx:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c0a86fc,R3
+          MOV.L       R4,@R15
+          MOV.L       R5,@(4,R15)
+          MOV.L       @R3,R0
+          TAS.B       @R0
+          BT          LAB_8c0a8692
+          MOV.L       LP_8c0a8704,R2
+          MOV.L       LP_8c0a8700,R1
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #4,R15
+          MOV         #-2,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a8692:
+          MOV.L       LP_8c0a870c,R3
+          JSR         @R3
+          MOV.L       @R15,R4
+          MOV         R0,R14
+          CMP/PL      R14
+          BF          LAB_8c0a86a6
+          MOV.L       @(4,R15),R5
+          MOV         R14,R6
+          BSR         _kdSetCallback
+          MOV.L       @R15,R4
+LAB_8c0a86a6:
+          MOV.L       LP_8c0a86fc,R3
+          MOV         #0,R1
+          MOV.L       LP_8c0a86f4,R0
+          MOV.L       @R3,R2
+          MOV.B       R1,@R2
+          MOV.L       @R0,R2
+          MOV.W       LP_8c0a86f0,R0
+          MOV.L       @(R0,R2),R1
+          TST         R1,R1
+          BT          LAB_8c0a86be
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a86be:
+          MOV         R14,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kdSetDeviceResetEx:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c0a86fc,R3
+          MOV.L       R4,@R15
+          MOV.L       R5,@(4,R15)
+          MOV.L       @R3,R0
+          TAS.B       @R0
+          BT          LAB_8c0a8710
+          MOV.L       LP_8c0a8704,R2
+          MOV.L       LP_8c0a8700,R1
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #4,R15
+          MOV         #-2,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LP_8c0a86ee:
+          .DATA.W     H'0FC0
+LP_8c0a86f0:
+          .DATA.W     H'10E8
+          .DATA.W     H'0000
+LP_8c0a86f4:
+          .DATA.L     __mp
+LP_8c0a86f8:
+          .DATA.L     _kdgCbTbl
+LP_8c0a86fc:
+          .DATA.L     __mp_SemaphoreAddress
+LP_8c0a8700:
+          .DATA.L     _const_8c10d0f8
+LP_8c0a8704:
+          .DATA.L     _mpdrv_dpf
+LP_8c0a8708:
+          .DATA.L     _mpdrv_set_dreq_ns
+LP_8c0a870c:
+          .DATA.L     _mpdrv_set_allstatreq_ns
+LAB_8c0a8710:
+          MOV.L       LP_8c0a8800,R3
+          JSR         @R3
+          MOV.L       @R15,R4
+          MOV         R0,R14
+          CMP/PL      R14
+          BF          LAB_8c0a8724
+          MOV.L       @(4,R15),R5
+          MOV         R14,R6
+          BSR         _kdSetCallback
+          MOV.L       @R15,R4
+LAB_8c0a8724:
+          MOV.L       LP_8c0a8804,R3
+          MOV         #0,R1
+          MOV.L       LP_8c0a8808,R0
+          MOV.L       @R3,R2
+          MOV.B       R1,@R2
+          MOV.L       @R0,R2
+          MOV.W       LP_8c0a87fe,R0
+          MOV.L       @(R0,R2),R1
+          TST         R1,R1
+          BT          LAB_8c0a873c
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a873c:
+          MOV         R14,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kdSetDeviceKillEx:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c0a8804,R3
+          MOV.L       R4,@R15
+          MOV.L       R5,@(4,R15)
+          MOV.L       @R3,R0
+          TAS.B       @R0
+          BT          LAB_8c0a876c
+          MOV.L       LP_8c0a8810,R2
+          MOV.L       LP_8c0a880c,R1
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #4,R15
+          MOV         #-2,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a876c:
+          MOV.L       LP_8c0a8814,R3
+          JSR         @R3
+          MOV.L       @R15,R4
+          MOV         R0,R14
+          CMP/PL      R14
+          BF          LAB_8c0a8780
+          MOV.L       @(4,R15),R5
+          MOV         R14,R6
+          BSR         _kdSetCallback
+          MOV.L       @R15,R4
+LAB_8c0a8780:
+          MOV.L       LP_8c0a8804,R3
+          MOV         #0,R1
+          MOV.L       LP_8c0a8808,R0
+          MOV.L       @R3,R2
+          MOV.B       R1,@R2
+          MOV.L       @R0,R2
+          MOV.W       LP_8c0a87fe,R0
+          MOV.L       @(R0,R2),R1
+          TST         R1,R1
+          BT          LAB_8c0a8798
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a8798:
+          MOV         R14,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kdSetGetConditionEx:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c0a8804,R3
+          MOV.L       R4,@R15
+          MOV.L       R6,@(4,R15)
+          MOV.L       @R3,R0
+          TAS.B       @R0
+          BT          LAB_8c0a87c8
+          MOV.L       LP_8c0a8810,R2
+          MOV.L       LP_8c0a880c,R1
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #4,R15
+          MOV         #-2,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a87c8:
+          MOV.L       LP_8c0a8818,R3
+          JSR         @R3
+          MOV.L       @R15,R4
+          MOV         R0,R14
+          CMP/PL      R14
+          BF          LAB_8c0a87dc
+          MOV.L       @(4,R15),R5
+          MOV         R14,R6
+          BSR         _kdSetCallback
+          MOV.L       @R15,R4
+LAB_8c0a87dc:
+          MOV.L       LP_8c0a8804,R3
+          MOV         #0,R1
+          MOV.L       LP_8c0a8808,R0
+          MOV.L       @R3,R2
+          MOV.B       R1,@R2
+          MOV.L       @R0,R2
+          MOV.W       LP_8c0a87fe,R0
+          MOV.L       @(R0,R2),R1
+          TST         R1,R1
+          BT          LAB_8c0a87f4
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a87f4:
+          MOV         R14,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LP_8c0a87fe:
+          .DATA.W     H'10E8
+LP_8c0a8800:
+          .DATA.L     _mpdrv_set_dreset_ns
+LP_8c0a8804:
+          .DATA.L     __mp_SemaphoreAddress
+LP_8c0a8808:
+          .DATA.L     __mp
+LP_8c0a880c:
+          .DATA.L     _const_8c10d0f8
+LP_8c0a8810:
+          .DATA.L     _mpdrv_dpf
+LP_8c0a8814:
+          .DATA.L     _mpdrv_set_dkill_ns
+LP_8c0a8818:
+          .DATA.L     _mpdrv_set_getcond_ns
+_kdSetGetMediaInfoEx:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c0a8900,R3
+          MOV.L       R4,@R15
+          MOV.L       R7,@(4,R15)
+          MOV.L       @R3,R0
+          TAS.B       @R0
+          BT          LAB_8c0a8842
+          MOV.L       LP_8c0a8908,R2
+          MOV.L       LP_8c0a8904,R1
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #4,R15
+          MOV         #-2,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a8842:
+          MOV.L       LP_8c0a890c,R3
+          JSR         @R3
+          MOV.L       @R15,R4
+          MOV         R0,R14
+          CMP/PL      R14
+          BF          LAB_8c0a8856
+          MOV.L       @(4,R15),R5
+          MOV         R14,R6
+          BSR         _kdSetCallback
+          MOV.L       @R15,R4
+LAB_8c0a8856:
+          MOV.L       LP_8c0a8900,R3
+          MOV         #0,R1
+          MOV.L       LP_8c0a8910,R0
+          MOV.L       @R3,R2
+          MOV.B       R1,@R2
+          MOV.L       @R0,R2
+          MOV.W       LP_8c0a88fc,R0
+          MOV.L       @(R0,R2),R1
+          TST         R1,R1
+          BT          LAB_8c0a886e
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a886e:
+          MOV         R14,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kdSetBlockReadEx:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a8900,R3
+          MOV.L       R4,@R15
+          MOV.L       @R3,R0
+          TAS.B       @R0
+          BT          LAB_8c0a889c
+          MOV.L       LP_8c0a8908,R2
+          MOV.L       LP_8c0a8904,R1
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #4,R15
+          MOV         #-2,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a889c:
+          MOV.L       @(12,R15),R3
+          MOV.L       R3,@-R15
+          MOV.L       LP_8c0a8914,R3
+          JSR         @R3
+          MOV.L       @(4,R15),R4
+          MOV         R0,R14
+          CMP/PL      R14
+          BF/S        LAB_8c0a88b6
+          ADD         #4,R15
+          MOV.L       @(16,R15),R5
+          MOV         R14,R6
+          BSR         _kdSetCallback
+          MOV.L       @R15,R4
+LAB_8c0a88b6:
+          MOV.L       LP_8c0a8900,R3
+          MOV         #0,R1
+          MOV.L       LP_8c0a8910,R0
+          MOV.L       @R3,R2
+          MOV.B       R1,@R2
+          MOV.L       @R0,R2
+          MOV.W       LP_8c0a88fc,R0
+          MOV.L       @(R0,R2),R1
+          TST         R1,R1
+          BT          LAB_8c0a88ce
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a88ce:
+          MOV         R14,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kdSetBlockWriteEx:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a8900,R3
+          MOV.L       R4,@R15
+          MOV.L       @R3,R0
+          TAS.B       @R0
+          BT          LAB_8c0a8918
+          MOV.L       LP_8c0a8908,R2
+          MOV.L       LP_8c0a8904,R1
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #4,R15
+          MOV         #-2,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LP_8c0a88fc:
+          .DATA.W     H'10E8
+          .DATA.W     H'0000
+LP_8c0a8900:
+          .DATA.L     __mp_SemaphoreAddress
+LP_8c0a8904:
+          .DATA.L     _const_8c10d0f8
+LP_8c0a8908:
+          .DATA.L     _mpdrv_dpf
+LP_8c0a890c:
+          .DATA.L     _mpdrv_set_getminfo_ns
+LP_8c0a8910:
+          .DATA.L     __mp
+LP_8c0a8914:
+          .DATA.L     _mpdrv_set_bread_ns
+LAB_8c0a8918:
+          MOV.L       @(20,R15),R3
+          MOV.L       R3,@-R15
+          MOV.L       @(20,R15),R2
+          MOV.L       R2,@-R15
+          MOV.L       @(20,R15),R3
+          MOV.L       R3,@-R15
+          MOV.L       LP_8c0a8a1c,R3
+          JSR         @R3
+          MOV.L       @(12,R15),R4
+          MOV         R0,R14
+          CMP/PL      R14
+          BF/S        LAB_8c0a893a
+          ADD         #12,R15
+          MOV.L       @(24,R15),R5
+          MOV         R14,R6
+          BSR         _kdSetCallback
+          MOV.L       @R15,R4
+LAB_8c0a893a:
+          MOV.L       LP_8c0a8a20,R3
+          MOV         #0,R1
+          MOV.L       LP_8c0a8a24,R0
+          MOV.L       @R3,R2
+          MOV.B       R1,@R2
+          MOV.L       @R0,R2
+          MOV.W       LP_8c0a8a18,R0
+          MOV.L       @(R0,R2),R1
+          TST         R1,R1
+          BT          LAB_8c0a8952
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a8952:
+          MOV         R14,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kdSetGetLastErrorEx:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a8a20,R3
+          MOV.L       R4,@R15
+          MOV.L       @R3,R0
+          TAS.B       @R0
+          BT          LAB_8c0a8980
+          MOV.L       LP_8c0a8a2c,R2
+          MOV.L       LP_8c0a8a28,R1
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #4,R15
+          MOV         #-2,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a8980:
+          MOV.L       @(12,R15),R3
+          MOV.L       R3,@-R15
+          MOV.L       LP_8c0a8a30,R3
+          JSR         @R3
+          MOV.L       @(4,R15),R4
+          MOV         R0,R14
+          CMP/PL      R14
+          BF/S        LAB_8c0a899a
+          ADD         #4,R15
+          MOV.L       @(16,R15),R5
+          MOV         R14,R6
+          BSR         _kdSetCallback
+          MOV.L       @R15,R4
+LAB_8c0a899a:
+          MOV.L       LP_8c0a8a20,R3
+          MOV         #0,R1
+          MOV.L       LP_8c0a8a24,R0
+          MOV.L       @R3,R2
+          MOV.B       R1,@R2
+          MOV.L       @R0,R2
+          MOV.W       LP_8c0a8a18,R0
+          MOV.L       @(R0,R2),R1
+          TST         R1,R1
+          BT          LAB_8c0a89b2
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a89b2:
+          MOV         R14,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kdSetARControlEx:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c0a8a20,R3
+          MOV.L       R4,@R15
+          MOV.L       R6,@(4,R15)
+          MOV.L       @R3,R0
+          TAS.B       @R0
+          BT          LAB_8c0a89e2
+          MOV.L       LP_8c0a8a2c,R2
+          MOV.L       LP_8c0a8a28,R1
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #4,R15
+          MOV         #-2,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a89e2:
+          MOV.L       LP_8c0a8a34,R3
+          JSR         @R3
+          MOV.L       @R15,R4
+          MOV         R0,R14
+          CMP/PL      R14
+          BF          LAB_8c0a89f6
+          MOV.L       @(4,R15),R5
+          MOV         R14,R6
+          BSR         _kdSetCallback
+          MOV.L       @R15,R4
+LAB_8c0a89f6:
+          MOV.L       LP_8c0a8a20,R3
+          MOV         #0,R1
+          MOV.L       LP_8c0a8a24,R0
+          MOV.L       @R3,R2
+          MOV.B       R1,@R2
+          MOV.L       @R0,R2
+          MOV.W       LP_8c0a8a18,R0
+          MOV.L       @(R0,R2),R1
+          TST         R1,R1
+          BT          LAB_8c0a8a0e
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a8a0e:
+          MOV         R14,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LP_8c0a8a18:
+          .DATA.W     H'10E8
+          .DATA.W     H'0000
+LP_8c0a8a1c:
+          .DATA.L     _mpdrv_set_bwrite_ns
+LP_8c0a8a20:
+          .DATA.L     __mp_SemaphoreAddress
+LP_8c0a8a24:
+          .DATA.L     __mp
+LP_8c0a8a28:
+          .DATA.L     _const_8c10d0f8
+LP_8c0a8a2c:
+          .DATA.L     _mpdrv_dpf
+LP_8c0a8a30:
+          .DATA.L     _mpdrv_set_getlerr_ns
+LP_8c0a8a34:
+          .DATA.L     _mpdrv_set_arctrl_ns
+_kdSetFT4ControlEx:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c0a8af0,R3
+          MOV.L       R4,@R15
+          MOV.L       R6,@(4,R15)
+          MOV.L       @R3,R0
+          TAS.B       @R0
+          BT          LAB_8c0a8a5e
+          MOV.L       LP_8c0a8af8,R2
+          MOV.L       LP_8c0a8af4,R1
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #4,R15
+          MOV         #-2,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a8a5e:
+          MOV.L       LP_8c0a8afc,R3
+          JSR         @R3
+          MOV.L       @R15,R4
+          MOV         R0,R14
+          CMP/PL      R14
+          BF          LAB_8c0a8a72
+          MOV.L       @(4,R15),R5
+          MOV         R14,R6
+          BSR         _kdSetCallback
+          MOV.L       @R15,R4
+LAB_8c0a8a72:
+          MOV.L       LP_8c0a8af0,R3
+          MOV         #0,R1
+          MOV.L       LP_8c0a8b00,R0
+          MOV.L       @R3,R2
+          MOV.B       R1,@R2
+          MOV.L       @R0,R2
+          MOV.W       LP_8c0a8aee,R0
+          MOV.L       @(R0,R2),R1
+          TST         R1,R1
+          BT          LAB_8c0a8a8a
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a8a8a:
+          MOV         R14,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kdSetSetConditionEx:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c0a8af0,R3
+          MOV.L       R4,@R15
+          MOV.L       @R3,R0
+          TAS.B       @R0
+          BT          LAB_8c0a8ab8
+          MOV.L       LP_8c0a8af8,R2
+          MOV.L       LP_8c0a8af4,R1
+          JSR         @R2
+          MOV.L       R1,@-R15
+          ADD         #4,R15
+          MOV         #-2,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c0a8ab8:
+          MOV.L       LP_8c0a8b04,R3
+          JSR         @R3
+          MOV.L       @R15,R4
+          MOV         R0,R14
+          CMP/PL      R14
+          BF          LAB_8c0a8acc
+          MOV.L       @(12,R15),R5
+          MOV         R14,R6
+          BSR         _kdSetCallback
+          MOV.L       @R15,R4
+LAB_8c0a8acc:
+          MOV.L       LP_8c0a8af0,R3
+          MOV         #0,R1
+          MOV.L       LP_8c0a8b00,R0
+          MOV.L       @R3,R2
+          MOV.B       R1,@R2
+          MOV.L       @R0,R2
+          MOV.W       LP_8c0a8aee,R0
+          MOV.L       @(R0,R2),R1
+          TST         R1,R1
+          BT          LAB_8c0a8ae4
+          BSR         _kdRecvFrame
+          NOP
+LAB_8c0a8ae4:
+          MOV         R14,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+LP_8c0a8aee:
+          .DATA.W     H'10E8
+LP_8c0a8af0:
+          .DATA.L     __mp_SemaphoreAddress
+LP_8c0a8af4:
+          .DATA.L     _const_8c10d0f8
+LP_8c0a8af8:
+          .DATA.L     _mpdrv_dpf
+LP_8c0a8afc:
+          .DATA.L     _mpdrv_set_ft4ctrl_ns
+LP_8c0a8b00:
+          .DATA.L     __mp
+LP_8c0a8b04:
+          .DATA.L     _mpdrv_set_setcond_ns
+          .SECTION    CSG, DATA, ALIGN=4
+_kdgChLevel:
+          .DATA.L     H'00000038
+          .DATA.L     H'00000001
+          .DATA.L     H'00000040
+          .DATA.L     H'00000001
+_kdgGunModeTimeout:
+          .DATA.L     H'0000012C
+_const_8c10d0f4:
+          .DATA.L     H'120C0600
+_const_8c10d0f8:
+          .DATA.L     H'462A2A2A
+          .DATA.L     H'4C415441
+          .DATA.L     H'52524520
+          .DATA.L     H'433A524F
+          .DATA.L     H'6F6E6E61
+          .DATA.L     H'65672074
+          .DATA.L     H'65732074
+          .DATA.L     H'6870616D
+          .DATA.L     H'2165726F
+          .DATA.L     H'0000000A
+_const_8c10d120:
+          .DATA.L     H'20646B0A
+          .DATA.L     H'20726556
+          .DATA.L     H'38342E31
+          .DATA.L     H'4F4E554B
+          .DATA.L     H'49484349
+          .DATA.L     H'75422032
+          .DATA.L     H'3A646C69
+          .DATA.L     H'20636544
+          .DATA.L     H'31203130
+          .DATA.L     H'20393939
+          .DATA.L     H'343A3431
+          .DATA.L     H'33343A39
+          .DATA.L     H'0000000A
+          .SECTION    DSG, DATA, ALIGN=4
+          .DATA.L     _const_8c10d120
+          .SECTION    BSG, DATA, ALIGN=4
+_kdgChID:
+          .RES.B      16
+_kdgHandler:
+          .RES.B      128
+_kdgDevice:
+          .RES.B      576
+_kdgSystemInfo:
+          .RES.B      8
+_var_8c342204:
+          .RES.B      4
+_var_8c342208:
+          .RES.B      44
+_kdgErrFunc:
+          .RES.B      4
+_kdgGunCallback:
+          .RES.B      4
+_kdgCbTbl:
+          .RES.B      576
+_kdgInitialized:
+          .RES.B      4
+_kdgSurface:
+          .RES.B      4
+_kdgBorder:
+          .RES.B      4
+_kdgFlashFlag:
+          .RES.B      4
+_kdgGunReadPort:
+          .RES.B      4
+_kdgGunLatchedPort:
+          .RES.B      4
+_kdgGunReqPort:
+          .RES.B      4
+_kdgGunPosition:
+          .RES.B      8
+_kdgGunFlashTime:
+          .RES.B      8
+_kdgGunFlashCount:
+          .RES.B      4
+_kdgDmaType:
+          .RES.B      4
+_kdgSDCKBCount:
+          .RES.B      4
+_kdgSDCKBEnableWork:
+          .RES.B      64
+_kdgTriggerOld:
+          .RES.B      4
+_kdgTriggerNew:
+          .RES.B      4
+          .END

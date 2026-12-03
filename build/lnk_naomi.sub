@@ -246,6 +246,8 @@ input @naomi/0a6e14@
 input @DC_SDK@\Libraries\shinobi.lib(gdfsdir_)
 input @naomi/10d0ac@
 input @naomi/0a75f4@
+input @naomi/0a76b0_kdapi@
+input @naomi/3424fc@
 input @DC_SDK@\Libraries\shinobi.lib(mpdrv_)
 input @naomi/113568@
 input @naomi/10d180@
