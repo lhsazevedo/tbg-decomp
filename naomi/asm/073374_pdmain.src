@@ -1,26 +1,14 @@
-; 073374: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 073374_pdmain: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _kdInitSystem
-          .IMPORT     _kdInitSystemEx
-          .IMPORT     _kdExitSystem
-          .IMPORT     _kdDevGetControllerInfo
-          .IMPORT     _kdGetDriverMode
           .IMPORT     __modls
-          .IMPORT     _pdgAutoServer
-          .IMPORT     _const_8c10bf20
+          .IMPORT     _kdDevGetControllerInfo
+          .IMPORT     _kdExitSystem
           .IMPORT     _kdGetDevice
           .IMPORT     _kdGetDeviceInfo
+          .IMPORT     _kdGetDriverMode
+          .IMPORT     _kdInitSystem
+          .IMPORT     _kdInitSystemEx
           .IMPORT     _memset
-          .IMPORT     _pdgEnableSupport
-          .IMPORT     _pdgKaedeInitFlag
-          .IMPORT     _pdgGunMode
-          .IMPORT     _pdgPeripheral
-          .IMPORT     _pdgPerError
-          .IMPORT     _pdgLogic
-          .IMPORT     _pdgThOn
-          .IMPORT     _pdgThOff
-          .IMPORT     _var_8c329c2a
-          .IMPORT     _var_8c329c42
           .EXPORT     _pdInitPeripheral
           .EXPORT     _pdInitPeripheralEx
           .EXPORT     _FUN_8c0734f2
@@ -31,6 +19,19 @@
           .EXPORT     _pdExecPeripheralServer
           .EXPORT     _pdGetPeripheral
           .EXPORT     _pdExitPeripheral
+          .EXPORT     _pdgAutoServer
+          .EXPORT     _const_8c10bf20
+          .EXPORT     _pdgBuild
+          .EXPORT     _pdgEnableSupport
+          .EXPORT     _pdgKaedeInitFlag
+          .EXPORT     _pdgGunMode
+          .EXPORT     _pdgPeripheral
+          .EXPORT     _pdgPerError
+          .EXPORT     _pdgLogic
+          .EXPORT     _pdgThOn
+          .EXPORT     _pdgThOff
+          .EXPORT     _var_8c329c2a
+          .EXPORT     _var_8c329c42
           .SECTION    PSG, CODE, ALIGN=4
 _pdInitPeripheral:
           MOV.L       R14,@-R15
@@ -882,4 +883,49 @@ LP_8c0739c4:
           .DATA.L     H'00000009
           .DATA.L     H'8C0A8564
           .DATA.L     H'8C0A856C
+          .SECTION    CSG, DATA, ALIGN=4
+_pdgBuild:
+          .DATA.L     H'2064700A
+          .DATA.L     H'20726556
+          .DATA.L     H'30352E31
+          .DATA.L     H'69754220
+          .DATA.L     H'4A3A646C
+          .DATA.L     H'31206E75
+          .DATA.L     H'39312037
+          .DATA.L     H'31203939
+          .DATA.L     H'37323A30
+          .DATA.L     H'0A36353A
+          .DATA.L     H'00000000
+          .DATA.L     H'0000000A
+_pdgAutoServer:
+          .DATA.L     H'00000001
+_const_8c10bf20:
+          .DATA.L     H'206F6E28
+          .DATA.L     H'69766564
+          .DATA.L     H'00296563
+          .DATA.L     H'00000000
+          .DATA.L     H'00000006
+          .DATA.L     H'0000000C
+          .DATA.L     H'00000012
+          .SECTION    BSG, DATA, ALIGN=4
+_pdgEnableSupport:
+          .RES.B      4
+_pdgKaedeInitFlag:
+          .RES.B      4
+_pdgGunMode:
+          .RES.B      4
+_pdgPeripheral:
+          .RES.B      1248
+_pdgPerError:
+          .RES.B      96
+_pdgLogic:
+          .RES.B      4
+_pdgThOn:
+          .RES.B      1
+_pdgThOff:
+          .RES.B      1
+_var_8c329c2a:
+          .RES.B      24
+_var_8c329c42:
+          .RES.B      26
           .END
