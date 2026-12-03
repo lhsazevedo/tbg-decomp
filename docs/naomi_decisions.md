@@ -1766,6 +1766,19 @@ Each one says what was done and how to undo it.
     agent (`naomi_wip/r10_picks/agent_f`). `io` 99 -> 95. Undo: revert the
     commit.
 
+134. **`IoRankInsert_8c02476e` has no `entry` local and its rank loop runs
+    `j = 0..8` over `[j]`/`[(int)(j + 1)]`, the rank `(int)(j + 2)`** (was
+    `j = 1..9` over `[j - 1]`/`[j]`, `j + 1`; the same values). A plain `j
+    + 2` anywhere in the loop turns strength reduction off for the whole
+    loop; cast, the rank read and the else store each get their own pointer
+    (the ROM's r5, r6), `j + 2` its own counter (r7), the compares stay
+    plain shifted addresses (r11/r12). That loop alone 101; the stores after
+    the shift loop through `entries[i]` 94; no `entry` local at all: the
+    r12/r14 swap, 0x80 in r8 and the shift loop's r4/r5 follow, 0. No
+    guess. Found by an agent (`naomi_wip/r10_picks/agent_i`, forms listed
+    there). `io` 95 -> 4 (`compareStage`/`compareScore`'s archive
+    artifact): every function matches. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2334,7 +2347,7 @@ Each one says what was done and how to undo it.
     `base[n]` or `base + n`, `int i`, `i` declared second, `size >> 1`,
     `size /= 2`, a `while` loop: 71. Request (R10.1): `addr += 0x20000` 41,
     `src[i]` 25, `0x20000 + addr`, `0x8000 | 0x4000` 12.
-- **`io`'s cabinet part: 1 function does not match** (56 do; `readReplies` by Taken 132, `IoSendOutputs` by Taken 131, `IoApplyVolume` by Taken 117), so `io`'s
+- **`io`'s cabinet part: every function matches** (57; `IoRankInsert` by Taken 134, `readReplies` by Taken 132, `IoSendOutputs` by Taken 131, `IoApplyVolume` by Taken 117), so far `io`'s
   NAOMI object is still built from `naomi/asm/023468_io.src` (the C is
   `src/core/012324_io.c` under `NAOMI_CHANGE_CABINET_IO`, Taken 105); its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
   `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle,
@@ -2398,7 +2411,7 @@ Each one says what was done and how to undo it.
     an `int *` count with `len`, `(int)` address sums, `k + len`, the
     stores reordered; worse: empty dead blocks between the stores
     (151-202), a `volatile` row (diagnostic, 134 but still folded).
-  - `IoRankInsert` 91 (Taken 133: the shift loop's shape; 95 after Taken 118: `time` one local; 151 before).
+  - `IoRankInsert`: resolved by Taken 134 (91 -> 0). Before, 91 (Taken 133: the shift loop's shape; 95 after Taken 118: `time` one local; 151 before).
     Left: `entries` and `entry` swap r12/r14, and the loops: NAOMI's
     shift loop counts `j = 8` down to `i` with two pointer IVs, its
     rank loop is `j = 0..8` over `[j]`/`[j + 1]`; ours keeps `j = 9; j
@@ -2890,3 +2903,4 @@ Each one says what was done and how to undo it.
 - src: `io`'s `IoSendOutputs` casts its `len + k` subscripts, so SHC does not fold them into displacements: 136 -> 0, DC unchanged (Taken 131).
 - src: `io`'s `readReplies` reads each reply in three statements with an `offset` local, the counts through `board`: 53 -> 0 (Taken 132).
 - src: `io`'s `IoRankInsert` shift loop in NAOMI's shape with a cast `j + 1`: 95 -> 91, not a match (Taken 133).
+- src: `io`'s `IoRankInsert` without its `entry` local, the rank loop from 0 with cast indices: 91 -> 0; every `io` function matches (Taken 134).
