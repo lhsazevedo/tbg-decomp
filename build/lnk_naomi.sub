@@ -191,6 +191,8 @@ input @DC_SDK@\Libraries\cri_adxs.lib(adx_rnas)
 input @DC_SDK@\Libraries\cri_adxs.lib(adx_sjd)
 input @naomi/lib/sdk/332b48@
 input @naomi/lib/sdk/09b9a4@
+input @DC_SDK@\Libraries\cri_adxs.lib(adx_fcch)
+input @naomi/lib/sdk/10c99c@
 input @DC_SDK@\Libraries\cri_adxs.lib(adx_fini)
 input @naomi/lib/sdk/334ef0@
 input @naomi/lib/sdk/09cc00@

@@ -1,0 +1,210 @@
+; lib/sdk/10c99c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+          .EXPORT     _const_8c10c99c
+          .EXPORT     _const_8c10c9cc
+          .EXPORT     _const_8c10c9f8
+          .EXPORT     _const_8c10ca28
+          .EXPORT     _const_8c10ca4c
+          .EXPORT     _const_8c10ca74
+          .EXPORT     _const_8c10ca98
+          .EXPORT     _const_8c10cacc
+          .EXPORT     _const_8c10caf0
+          .EXPORT     _const_8c10cb1c
+          .EXPORT     _const_8c10cb50
+          .EXPORT     _const_8c10cb7c
+          .EXPORT     _const_8c10cba8
+          .EXPORT     _const_8c10cbb8
+          .EXPORT     _const_8c10cbc8
+          .EXPORT     _const_8c10cbf4
+          .EXPORT     _const_8c10cc08
+          .EXPORT     _sdgBuild
+          .SECTION    CSG, DATA, ALIGN=4
+_const_8c10c99c:
+          .DATA.L     H'30323145
+          .DATA.L     H'776D3A31
+          .DATA.L     H'43616E52
+          .DATA.L     H'74616572
+          .DATA.L     H'6C492065
+          .DATA.L     H'6167696C
+          .DATA.L     H'6170206C
+          .DATA.L     H'656D6172
+          .DATA.L     H'20726574
+          .DATA.L     H'58414D28
+          .DATA.L     H'2948434E
+          .DATA.L     H'00000000
+_const_8c10c9cc:
+          .DATA.L     H'30323145
+          .DATA.L     H'776D3A32
+          .DATA.L     H'43616E52
+          .DATA.L     H'74616572
+          .DATA.L     H'6C492065
+          .DATA.L     H'6167696C
+          .DATA.L     H'6170206C
+          .DATA.L     H'656D6172
+          .DATA.L     H'20726574
+          .DATA.L     H'294A5328
+          .DATA.L     H'00000000
+_const_8c10c9f8:
+          .DATA.L     H'30323145
+          .DATA.L     H'776D3A33
+          .DATA.L     H'43616E52
+          .DATA.L     H'74616572
+          .DATA.L     H'6F4E2065
+          .DATA.L     H'6E652074
+          .DATA.L     H'6867756F
+          .DATA.L     H'736E6920
+          .DATA.L     H'636E6174
+          .DATA.L     H'4D282065
+          .DATA.L     H'414E5257
+          .DATA.L     H'00000029
+_const_8c10ca28:
+          .DATA.L     H'30323145
+          .DATA.L     H'776D3A34
+          .DATA.L     H'43616E52
+          .DATA.L     H'74616572
+          .DATA.L     H'61432065
+          .DATA.L     H'746F6E6E
+          .DATA.L     H'65706F20
+          .DATA.L     H'574D206E
+          .DATA.L     H'00444E53
+_const_8c10ca4c:
+          .DATA.L     H'30323145
+          .DATA.L     H'6C493A35
+          .DATA.L     H'6167696C
+          .DATA.L     H'6170206C
+          .DATA.L     H'656D6172
+          .DATA.L     H'20726574
+          .DATA.L     H'52574D28
+          .DATA.L     H'4E3D414E
+          .DATA.L     H'294C4C55
+          .DATA.L     H'00000000
+_const_8c10ca74:
+          .DATA.L     H'31323145
+          .DATA.L     H'776D3A33
+          .DATA.L     H'616E526C
+          .DATA.L     H'57646441
+          .DATA.L     H'736F5072
+          .DATA.L     H'616E7220
+          .DATA.L     H'6A733E2D
+          .DATA.L     H'4C554E3D
+          .DATA.L     H'0000004C
+_const_8c10ca98:
+          .DATA.L     H'30323145
+          .DATA.L     H'776D3A39
+          .DATA.L     H'50616E52
+          .DATA.L     H'65737561
+          .DATA.L     H'6D695420
+          .DATA.L     H'756F2065
+          .DATA.L     H'666F2074
+          .DATA.L     H'69617720
+          .DATA.L     H'6F662074
+          .DATA.L     H'4D442072
+          .DATA.L     H'69662041
+          .DATA.L     H'6873696E
+          .DATA.L     H'00000000
+_const_8c10cacc:
+          .DATA.L     H'31323145
+          .DATA.L     H'776D3A32
+          .DATA.L     H'616E526C
+          .DATA.L     H'72617453
+          .DATA.L     H'61725474
+          .DATA.L     H'7220736E
+          .DATA.L     H'3E2D616E
+          .DATA.L     H'4E3D6A73
+          .DATA.L     H'004C4C55
+_const_8c10caf0:
+          .DATA.L     H'31323145
+          .DATA.L     H'776D3A30
+          .DATA.L     H'44616E52
+          .DATA.L     H'61637369
+          .DATA.L     H'61446472
+          .DATA.L     H'50206174
+          .DATA.L     H'2079616C
+          .DATA.L     H'74697753
+          .DATA.L     H'69206863
+          .DATA.L     H'4E4F2073
+          .DATA.L     H'00000000
+_const_8c10cb1c:
+          .DATA.L     H'31323145
+          .DATA.L     H'776D3A31
+          .DATA.L     H'53616E52
+          .DATA.L     H'754E7465
+          .DATA.L     H'6168436D
+          .DATA.L     H'6C49206E
+          .DATA.L     H'6167696C
+          .DATA.L     H'6170206C
+          .DATA.L     H'656D6172
+          .DATA.L     H'28726574
+          .DATA.L     H'3E48434E
+          .DATA.L     H'4E58414D
+          .DATA.L     H'00294843
+_const_8c10cb50:
+          .DATA.L     H'30323145
+          .DATA.L     H'776D3A37
+          .DATA.L     H'53616E52
+          .DATA.L     H'78467465
+          .DATA.L     H'6C6C4920
+          .DATA.L     H'6C616769
+          .DATA.L     H'72617020
+          .DATA.L     H'74656D61
+          .DATA.L     H'28207265
+          .DATA.L     H'48435846
+          .DATA.L     H'00000029
+_const_8c10cb7c:
+          .DATA.L     H'52776D0A
+          .DATA.L     H'5620616E
+          .DATA.L     H'312E7265
+          .DATA.L     H'2038322E
+          .DATA.L     H'6C697542
+          .DATA.L     H'6F4E3A64
+          .DATA.L     H'30332076
+          .DATA.L     H'39393120
+          .DATA.L     H'30312039
+          .DATA.L     H'3A31323A
+          .DATA.L     H'000A3334
+_const_8c10cba8:
+          .DATA.L     H'DD9EEE41
+          .DATA.L     H'11D21679
+          .DATA.L     H'60006C93
+          .DATA.L     H'BC489408
+_const_8c10cbb8:
+          .DATA.L     H'3B9A9E81
+          .DATA.L     H'11D20DBB
+          .DATA.L     H'4544BFA6
+          .DATA.L     H'00005453
+_const_8c10cbc8:
+          .DATA.L     H'204A530A
+          .DATA.L     H'2E726556
+          .DATA.L     H'32352E35
+          .DATA.L     H'69754220
+          .DATA.L     H'533A646C
+          .DATA.L     H'30207065
+          .DATA.L     H'39312038
+          .DATA.L     H'32203939
+          .DATA.L     H'30333A30
+          .DATA.L     H'0A38323A
+          .DATA.L     H'00000000
+_const_8c10cbf4:
+          .DATA.L     H'2E534FA3
+          .DATA.L     H'11D2AF97
+          .DATA.L     H'600027A5
+          .DATA.L     H'BC489408
+_sdgBuild:
+          .DATA.L     _const_8c10cc08
+_const_8c10cc08:
+          .DATA.L     H'2064730A
+          .DATA.L     H'20726F66
+          .DATA.L     H'61657244
+          .DATA.L     H'7361636D
+          .DATA.L     H'65562074
+          .DATA.L     H'2E322072
+          .DATA.L     H'302E3230
+          .DATA.L     H'75422031
+          .DATA.L     H'3A646C69
+          .DATA.L     H'20766F4E
+          .DATA.L     H'31203732
+          .DATA.L     H'20393939
+          .DATA.L     H'303A3332
+          .DATA.L     H'35343A35
+          .DATA.L     H'0000000A
+          .END
