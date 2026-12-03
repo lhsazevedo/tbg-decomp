@@ -158,8 +158,6 @@ KEEP_PUBLIC = {
     # Shinobi's GDFS_ (SG_GD): called only by shinobi.lib's gdfsdir_, a
     # library member this check doesn't read
     "gdFsGetLE4", "gdFsReadWG",
-    # sg_sd's sd_drv_midi_set_speed_: NAOMI links no sdMidiSetSpeed to call it
-    "sdDrvMidiSetSpeed",
     # NAOMI's gdRmc: uncalled, which SHC drops when static
     "FUN_8c0a678c", "FUN_8c0a6794", "FUN_8c0a6b44",
     # NAOMI's GD default handler: reached only by a raw offset in 04bca4's table

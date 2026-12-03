@@ -108,7 +108,7 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_stop_all_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_init_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_lib_init_)
 input @DC_SDK@\Libraries\shinobi.lib(ov_main_)
-input @naomi/lib/sdk/073374_pdmain@
+input @SDK:1.55J@\shinobi\lib\shinobi.lib(pdmain_)
 input @SDK:NAOMI@\lib\shinobi.lib(syMalloc_)
 input @DC_SDK@\Libraries\shinobi.lib(sg_syRtc)
 input @DC_SDK@\Libraries\shinobi.lib(lcdvms_)
@@ -597,7 +597,7 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_get_transfer_mode_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_move_snd_mem_to_wrk_mem_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_move_wrk_mem_to_snd_mem_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_midi_set_pan_)
-input @naomi/lib/sdk/0f9f74_sd_drv_midi_set_speed@
+input @SDK:1.55J@\shinobi\lib\sg_sd.lib(sd_drv_midi_set_speed_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_pstm_set_pan_)
 input @naomi/lib/sdk/0fa0b8_sd_drv_pstm_set_pitch@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_pstm_set_vol_)

@@ -1177,41 +1177,6 @@ return [
         ],
         [
             "tests" => [
-                "tests/lib/sdk/073374_pdmain/8c073374_pdInitPeripheral.php",
-                "tests/lib/sdk/073374_pdmain/8c07344c_pdInitPeripheralEx.php",
-                "tests/lib/sdk/073374_pdmain/8c0734f2__pd_peripheral_set_null.php",
-                "tests/lib/sdk/073374_pdmain/8c073530__pd_peripheral_set_data.php",
-                "tests/lib/sdk/073374_pdmain/8c0736c4_convert_support.php",
-                "tests/lib/sdk/073374_pdmain/8c0736e6__pd_peripheral_set_id.php",
-                "tests/lib/sdk/073374_pdmain/8c073736__pd_peripheral_error.php",
-                "tests/lib/sdk/073374_pdmain/8c07376a_pdExecPeripheralServer.php",
-                "tests/lib/sdk/073374_pdmain/8c07379c_pdExecPeripheralServerUser.php",
-                "tests/lib/sdk/073374_pdmain/8c073870_pdGetPeripheral.php",
-                "tests/lib/sdk/073374_pdmain/8c073894_pdExitPeripheral.php",
-                "tests/lib/sdk/073374_pdmain/8c0738dc_pdGetPeripheralError.php",
-                "tests/lib/sdk/073374_pdmain/8c0738e6_pdGetPeripheralInfo.php",
-                "tests/lib/sdk/073374_pdmain/8c0738f0_pdSetMode.php",
-                "tests/lib/sdk/073374_pdmain/8c0738fc_pdGetMode.php",
-                "tests/lib/sdk/073374_pdmain/8c073902_pdSetOptimize.php",
-                "tests/lib/sdk/073374_pdmain/8c07390e_pdGetOptimize.php",
-                "tests/lib/sdk/073374_pdmain/8c07391c_pdSetThreshold.php",
-                "tests/lib/sdk/073374_pdmain/8c073926_pdGunEnter.php",
-                "tests/lib/sdk/073374_pdmain/8c07394a_pdGunLeave.php",
-                "tests/lib/sdk/073374_pdmain/8c073970_pdGunCheck.php",
-                "tests/lib/sdk/073374_pdmain/8c073976_pdGunGetPosition.php",
-                "tests/lib/sdk/073374_pdmain/8c07397c_pdGunSetFlashColor.php",
-                "tests/lib/sdk/073374_pdmain/8c073988_pdGunGetFlashColor.php",
-                "tests/lib/sdk/073374_pdmain/8c073996_pdGunGetLatchedPort.php",
-                "tests/lib/sdk/073374_pdmain/8c0739f4_pdGunSetTrigger.php",
-                "tests/lib/sdk/073374_pdmain/8c073a28_pdGunSetCallback.php",
-            ],
-            "objects" => [
-                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/073374_pdmain.obj",
-                "../build/output_test_naomi/naomi/src/lib/sdk/073374_pdmain.obj",
-            ]
-        ],
-        [
-            "tests" => [
                 "tests/lib/sdk/0756d8_gdfs/8c0756d8_gdFsGetLE4.php",
                 "tests/lib/sdk/0756d8_gdfs/8c0756fe_gdFsCheckMedia.php",
                 "tests/lib/sdk/0756d8_gdfs/8c075720_gdFsSetGlobalErrG.php",
@@ -1273,15 +1238,6 @@ return [
             "objects" => [
                 "../build/output_test_naomi/naomi/asm/matched/lib/sdk/076b5c_gdfsif.obj",
                 "../build/output_test_naomi/naomi/src/lib/sdk/076b5c_gdfsif.obj",
-            ]
-        ],
-        [
-            "tests" => [
-                "tests/lib/sdk/0f9f74_sd_drv_midi_set_speed/8c0f9f74_sdDrvMidiSetSpeed.php",
-            ],
-            "objects" => [
-                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0f9f74_sd_drv_midi_set_speed.obj",
-                "../build/output_test_naomi/naomi/src/lib/sdk/0f9f74_sd_drv_midi_set_speed.obj",
             ]
         ],
         [
