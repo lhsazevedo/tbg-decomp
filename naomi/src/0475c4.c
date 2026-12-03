@@ -161,7 +161,9 @@ STATIC char var_8c253458;
 STATIC Uint8 var_8c253459[259];
 STATIC int var_8c25355c;
 Uint8 nlaOldJAMMAIOID[128];
-STATIC int var_8c2535e0;
+/* A guess (review): SHC keeps a plain variable's value cached in a register,
+   not a member's, and nlaUpdateTotalTime's registers need the member. */
+STATIC struct { Uint32 t; } var_8c2535e0;
 
 /* ====================
  * Initialized Globals
@@ -2684,7 +2686,7 @@ void nlaInitSystemBoot(int country, int boot) {
 }
 
 void nlaInitSystem(void) {
-    var_8c2535e0 = *(Uint32 *) 0x0c01f130;
+    var_8c2535e0.t = *(Uint32 *) 0x0c01f130;
     *(Uint32 *) 0xa0200004 = *(Uint32 *) 0xa0200000;
     FUN_8c0495b8();
     FUN_8c048000(&var_8c25290c);
@@ -2883,7 +2885,7 @@ void nlaUpdateTotalTime(void) {
     int now;
 
     now = (((*(volatile Uint32 *) 0xa0710000 & 0xffff) << 16) | (*(volatile Uint32 *) 0xa0710004 & 0xffff));
-    var_8c252684[0] = now - var_8c2535e0 + var_8c252684[1];
+    var_8c252684[0] = now - var_8c2535e0.t + var_8c252684[1];
 }
 
 void nlaUpdateCreditData(void) {

@@ -1661,6 +1661,19 @@ Each one says what was done and how to undo it.
     helper alone 433). No other function moves; the unit still built
     from asm. Undo: revert the commit.
 
+126. **`var_8c2535e0` is a one-member struct** (`struct { Uint32 t; }`; a
+    guess, for review: nothing names it, and the ROM's B places it as a
+    standalone 4-byte object after `nlaOldJAMMAIOID`, so only a larger
+    aggregate is ruled out). shcgen's value cache records a load from a
+    plain variable, never from a member: as an `int`, `var_8c2535e0`'s
+    value stays cached in r0 and `nlaUpdateTotalTime`'s `p[1]` takes r1;
+    as a member, r0 is free and taken, the ROM's whole listing following
+    (6 -> 0; `nlaInitSystem` still 0). A union or an `int` member gives
+    the same; `volatile`, a one-element array, `*&` or casts at the read
+    do not. Found by an agent with the R10.1 scratch-pick tools
+    (`naomi_wip/r10_picks/agent_b`). Unit 351 -> 345. Undo: revert the
+    commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1798,7 +1811,7 @@ Each one says what was done and how to undo it.
   between the load and the store clears the last and previous-node
   registers, so the word is picked into r3 again; the ROM's r2 means r3
   was still recent there.
-- **`0475c4`: nine functions do not match** (118 of 127 do; the CRC four by Taken 125); the unit is still built
+- **`0475c4`: eight functions do not match** (119 of 127 do; the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   Fourth pass: the counts reproduce (504 lines); the forcing oracle runs
@@ -2733,3 +2746,4 @@ Each one says what was done and how to undo it.
 - naomi: `0475c4` under every SDK compiler on disk after Taken 116 (R9's new to the sweep): no function closer, the CRC family as under R10.1; recorded under Open.
 - naomi: the oracle's scratch-pick tools ported to R10.1's shcgen (`naomi_wip/r10_picks`): `--picks`/`scratch:` work on NAOMI units, `pickstate.py` explains each pick; recorded under Open.
 - naomi/src: `0475c4`'s `backupSize` spells the data address as the end of the header, the CRC functions read `b` before the size: four match, `FUN_8c047716` 24 -> 6, 423 -> 351 (Taken 125).
+- naomi/src: `0475c4`'s `var_8c2535e0` a one-member struct (a guess, for review): `nlaUpdateTotalTime` 6 -> 0, 351 -> 345 (Taken 126).
