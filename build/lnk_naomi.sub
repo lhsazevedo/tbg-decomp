@@ -127,7 +127,8 @@ input @DC_SDK@\Libraries\shinobi.lib(gdfshn_)
 input @naomi/076b5c_gdfsif@
 input @naomi/076d4c_syhw@
 input @naomi/076e8c_syBt@
-input @naomi/076e8c@
+input @naomi/076ea4_syCbl@
+input @naomi/1131dc@
 input @naomi/10c45c@
 input @DC_SDK@\Libraries\ninja.lib(njMem_)
 input @naomi/076fe4@

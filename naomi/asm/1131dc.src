@@ -1,0 +1,29 @@
+; 1131dc: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+          .IMPORT     _const_8c10c63c
+          .IMPORT     _const_8c10c650
+          .IMPORT     _const_8c10c684
+          .EXPORT     __nj_blank_count_
+          .EXPORT     __nj_vertex_2v_type_
+          .EXPORT     __NJ_GO_TO_LOOP
+          .EXPORT     __nj_img
+          .EXPORT     _init_8c1131fc
+          .SECTION    DSG, DATA, ALIGN=4
+          .DATA.L     _const_8c10c63c
+          .DATA.L     _const_8c10c650
+          .DATA.L     H'01200106
+          .DATA.L     _const_8c10c684
+__nj_blank_count_:
+          .DATA.L     H'00000000
+__nj_vertex_2v_type_:
+          .DATA.L     H'00000000
+__NJ_GO_TO_LOOP:
+          .DATA.L     H'8C000000
+__nj_img:
+          .DATA.L     H'A05F7800
+_init_8c1131fc:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'41980000
+          .DATA.L     H'41600000
+          .END
