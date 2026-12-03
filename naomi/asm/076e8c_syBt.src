@@ -1,0 +1,33 @@
+; 076e8c_syBt: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+          .IMPORT     _FUN_8c04b1ac
+          .IMPORT     _nlaJumpTestMode
+          .EXPORT     _syBtExit
+          .SECTION    PSG, CODE, ALIGN=4
+_syBtExit:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c076e9c,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c076ea0,R2
+          JMP         @R2
+          LDS.L       @R15+,PR
+          .DATA.W     H'0000
+LP_8c076e9c:
+          .DATA.L     _FUN_8c04b1ac
+LP_8c076ea0:
+          .DATA.L     _nlaJumpTestMode
+          .SECTION    CSG, DATA, ALIGN=4
+          .DATA.L     H'4279730A
+          .DATA.L     H'206E4B74
+          .DATA.L     H'20726556
+          .DATA.L     H'33302E31
+          .DATA.L     H'69754220
+          .DATA.L     H'413A646C
+          .DATA.L     H'31206775
+          .DATA.L     H'39312037
+          .DATA.L     H'31203939
+          .DATA.L     H'33313A36
+          .DATA.L     H'0A36323A
+          .DATA.L     H'00000000
+          .END

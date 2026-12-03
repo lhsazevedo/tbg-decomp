@@ -8,18 +8,6 @@
           .EXPORT     _const_8c10c684
           .EXPORT     _const_8c10c690
           .SECTION    CSG, DATA, ALIGN=4
-          .DATA.L     H'4279730A
-          .DATA.L     H'206E4B74
-          .DATA.L     H'20726556
-          .DATA.L     H'33302E31
-          .DATA.L     H'69754220
-          .DATA.L     H'413A646C
-          .DATA.L     H'31206775
-          .DATA.L     H'39312037
-          .DATA.L     H'31203939
-          .DATA.L     H'33313A36
-          .DATA.L     H'0A36323A
-          .DATA.L     H'00000000
 _const_8c10c48c:
           .DATA.L     H'4379730A
           .DATA.L     H'6E6B6C62

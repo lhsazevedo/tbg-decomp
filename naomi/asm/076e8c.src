@@ -1,14 +1,11 @@
 ; 076e8c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _FUN_8c04b1ac
           .IMPORT     _const_8c10c48c
           .IMPORT     _const_8c10c63c
           .IMPORT     _const_8c10c650
           .IMPORT     _const_8c10c684
           .IMPORT     _nlaGetBootFlag
           .IMPORT     _nlaGetSystemFlag
-          .IMPORT     _nlaJumpTestMode
-          .EXPORT     _syBtExit
           .EXPORT     _syCblCheckCable
           .EXPORT     __nj_blank_count_
           .EXPORT     __nj_vertex_2v_type_
@@ -16,19 +13,6 @@
           .EXPORT     __nj_img
           .EXPORT     _init_8c1131fc
           .SECTION    PSG, CODE, ALIGN=4
-_syBtExit:
-          STS.L       PR,@-R15
-          MOV.L       LP_8c076e9c,R3
-          JSR         @R3
-          NOP
-          MOV.L       LP_8c076ea0,R2
-          JMP         @R2
-          LDS.L       @R15+,PR
-          .DATA.W     H'0000
-LP_8c076e9c:
-          .DATA.L     _FUN_8c04b1ac
-LP_8c076ea0:
-          .DATA.L     _nlaJumpTestMode
 _syCblCheckCable:
           STS.L       PR,@-R15
           MOV.L       LP_8c076f10,R3
