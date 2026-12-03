@@ -1,4 +1,5 @@
-; 0f9d20: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0f9d20_sd_memblk_end_transfer_handller: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _FUN_8c0c1fbc
           .IMPORT     _sdMemBlkCpuTransfer
           .IMPORT     _sdMemBlkExecuteCallback

@@ -598,7 +598,7 @@ input @DC_SDK@\Libraries\cri_adxs.lib(adx_xpnd)
 input @DC_SDK@\Libraries\sofdecfx.lib(mw_sdbuf)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_host_cmd_prim_buf_flush_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_host_cmd_prim_buf_set_)
-input @naomi/0f9d20@
+input @naomi/0f9d20_sd_memblk_end_transfer_handller@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_get_transfer_mode_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_move_snd_mem_to_wrk_mem_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_move_wrk_mem_to_snd_mem_)
