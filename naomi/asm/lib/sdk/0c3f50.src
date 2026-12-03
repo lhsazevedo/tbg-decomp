@@ -2,6 +2,7 @@
 ; @library
           .IMPORT     _FUN_8c0a7624
           .IMPORT     _FUN_8c0a7668
+          .IMPORT     _var_8c113550
           .EXPORT     _FUN_8c0c3f50
           .EXPORT     _FUN_8c0c4312
           .EXPORT     _FUN_8c0c433a
@@ -86,7 +87,7 @@ LAB_8c0c3f60:
           .DATA.L     H'8C10DC28
           .DATA.L     H'8C0A7624
           .DATA.L     H'FFFF4FA2
-          .DATA.L     H'8C113550
+          .DATA.L     _var_8c113550
           .DATA.L     H'0FFF0000
           .DATA.L     H'0000A000
           .DATA.L     H'8C0A7668
@@ -164,7 +165,7 @@ LAB_8c0c3f60:
           .DATA.L     H'8C0A7624
           .DATA.L     H'8843407F
           .DATA.L     H'FFFF4FA2
-          .DATA.L     H'8C113550
+          .DATA.L     _var_8c113550
           .DATA.L     H'0000A000
           .DATA.L     H'0FFF0000
           .DATA.L     H'00008000
@@ -365,7 +366,7 @@ LP_8c0c43c8:
           .DATA.W     H'0414
           .DATA.W     H'0000
           .DATA.L     H'FFFF4FA2
-          .DATA.L     H'8C113550
+          .DATA.L     _var_8c113550
           .DATA.L     H'0000A000
           .DATA.L     H'0FFF0000
           .DATA.L     H'00008000

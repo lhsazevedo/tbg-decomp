@@ -10,8 +10,6 @@
           .IMPORT     _FUN_8c04bdac
           .EXPORT     _FUN_8c0a678c
           .EXPORT     _FUN_8c0a6794
-          .EXPORT     _FUN_8c0a67c4
-          .EXPORT     _FUN_8c0a67ca
           .EXPORT     _FUN_8c0a67d0
           .EXPORT     _FUN_8c0a684c
           .EXPORT     _FUN_8c0a694a
@@ -21,9 +19,13 @@
           .EXPORT     _FUN_8c0a6a7e
           .EXPORT     _FUN_8c0a6aec
           .EXPORT     _FUN_8c0a6b44
-          .EXPORT     _const_8c10ce2c
+          .EXPORT     _const_8c10ce28
           .EXPORT     _var_8c113550
+          .AIFDEF     UNIT_TESTING
+          .EXPORT     _FUN_8c0a67c4
+          .EXPORT     _FUN_8c0a67ca
           .EXPORT     _var_8c341dd4
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _FUN_8c0a678c:
           MOV.L       LP_8c0a6888,R3
@@ -701,6 +703,7 @@ LP_8c0a6c34:
 LP_8c0a6c38:
           .DATA.L     _FUN_8c04bdac
           .SECTION    CSG, DATA, ALIGN=4
+_const_8c10ce28:
           .DATA.L     _const_8c10ce2c
 _const_8c10ce2c:
           .DATA.L     H'5264670A
@@ -713,7 +716,7 @@ _const_8c10ce2c:
           .DATA.L     H'39393120
           .DATA.L     H'37312039
           .DATA.L     H'3A32303A
-          .DATA.L     H'000A3032
+          .DATA.B     H'32,H'30,H'0A,0
           .SECTION    DSG, DATA, ALIGN=4
 _var_8c113550:
           .DATA.L     H'00800000

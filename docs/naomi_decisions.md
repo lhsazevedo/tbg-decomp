@@ -2702,6 +2702,50 @@ Each one says what was done and how to undo it.
     UNIT_TESTING. Every path is tested. NAOMI matching build matches;
     dcdiff: PSG, CSG, BSG match. Undo: revert the two commits.
 
+170. **NAOMI's `0a678c_gdRmc` ("gdRmc") builds from C, written from the
+    ROM**: the rest of `0a6344` after `pdVib` (8C0A678C-8C0A6C3C) is one
+    object, "gdRmc Ver 0.90 Build:Jun 28 1999 17:02:20", in no leak and no
+    SDK library: Sega's GD controller interface (the leak's private
+    `SG_GD/GDC.H`, on DC the boot ROM's) reimplemented over NAOMI's ROM
+    board, with its CSG (`10cdd4`: the string's pointer, the pdVib entry's
+    "next build string"), DSG (`113550`: one word, 0x800000, set by
+    `FUN_8c0a678c` and read by `0c3f50`) and BSG (`341b34`'s
+    `var_8c341dd4`: the driver's 0x150-byte state, `GDRMC_WORK`, our
+    names). Its 13 functions, with the `gdc.h` call each matches by
+    signature, order and the gdfs/gdctl callers (evidence for you; the FUN
+    names stay): `FUN_8c0a67d0` queues a command (`gdGdcReqCmd`),
+    `684c` reports it (`gdGdcGetCmdStat`), `694a` the drive
+    (`gdGdcGetDrvStat`), `69e2` acknowledges the GD-DMA interrupt and calls
+    back (`gdGdcG1DmaEnd`, as Taken 160 found), `6a12`/`6a48` check and
+    request a DMA through RMC's `FUN_8c0c4312`/`FUN_8c0c433a`
+    (`gdGdcCheckDmaTrans`/`gdGdcReqDmaTrans`), `6a7e` aborts a read
+    (`gdGdcReadAbort`), `6aec` stops a running DMA under the knG1Smph lock
+    (`gdGdcReset`?), and `6b44`, an endless server loop, runs queued
+    commands through `04bca4`'s `FUN_8c04bca4` (a 48-entry jump table) and
+    holds GDC_ERR_UNITATTENTION until a GDC_CMD_INIT; `678c` and `6794` (a
+    word copy under `04bca4`'s TAS lock) have no `gdc.h` match. `678c`,
+    `6794` and `6b44` are called from nowhere in the ROM (no pool word
+    anywhere): public, in KEEP_PUBLIC. 0c076268 carved it from `0a6344`,
+    `10cdd4`, `113550` and `341b34` (adjacent in the template: no
+    remainders) and decoded its raw code (two functions at its head, the
+    server loop at its tail, three dead epilogues after tail jumps).
+    `0c3f50`'s three raw `H'8C113550` words now name `var_8c113550`.
+    Forms that match, for review (a guess each): `67d0`'s idle test is a
+    one-case `switch` (an `if` gives `TST`, the ROM `CMP/EQ #0`); `694a`
+    tests the DMA flag twice (`if (dma == 0) ... else if (dma != 0) ...
+    else ret = 1`: the ROM reloads it), with chained stores for the
+    no-disc/open status and the media, and the state's `stat2`/`media`
+    unsigned; `6a7e`'s handle and abort tests are separate `if`s.
+    Stand-ins: `04bca4.h` (still asm), `0c3f50.h` (RMC, still asm; takes
+    the state); `0a6344.h` retired, `0756d8_gdfs` includes the unit's
+    header (which carries `gdc.h`'s `GDCH`, `GDC_FUNC`, `GDC_CMD_STAT`,
+    `GDC_DRV_STAT`, `GDC_REQTRANSprm`; gdfs's own `GDC_FUNC` typedef
+    dropped). Archive in `naomi/asm/matched/`, the statics exported under
+    UNIT_TESTING, the string's pad dropped. Untested: `6aec`'s wait for
+    the DMA to stop and the flag clear after it (a polled register the
+    test cannot change mid-run). NAOMI matching build matches; dcdiff:
+    PSG, CSG, DSG, BSG match. Undo: revert the two commits.
+
 ## Decided (2026-12-03)
 
 - **Guesses that match are committed**, each Taken entry marked "a guess, for
@@ -2742,7 +2786,9 @@ Each one says what was done and how to undo it.
   leaked source calls the two as `gdFsGetGdDcf` and `gdGdcG1DmaEnd` at the
   sites where the ROM calls them, which is relocation evidence of the
   second-tier kind. The port kept the FUN names (stand-in headers
-  `0a6344.h`, `0a6e14.h`); naming them is one rename each.
+  `0a6344.h`, `0a6e14.h`; `FUN_8c0a69e2` is `0a678c_gdRmc`'s since Taken
+  170, which lists its siblings' `gdc.h` matches); naming them is one
+  rename each.
 - **`04b554` (`nlajmold.c`): where `nlaOldJAMMAIOID` is declared**
   (2026-12-03). The C byte-matches (`nlajmold.c` 1.2, P 700 bytes, 10
   relocations) but for one declaration: `nlaInitOldJAMMA` reads
@@ -3823,3 +3869,4 @@ Each one says what was done and how to undo it.
 - naomi: `10a94c` carved into the seven `sdPstmGet*` members (sg_sd 2.02.01), each built from C, written from the ROM; archives in `naomi/asm/matched/` (Taken 167).
 - naomi: `1099f0`, `37dfcc`, `10a290` and `0fa268` carved into their sg_sd members; ten `sdPstm*` members (`GetFlg`, `GetCurAdr`, `GetStat`, `SetBasePrm`, `SetDrctLev`, `SetFxCh`, `SetFxLev`, `SetPan`, `SetPitch`, `SetVol`) built from C, written from the ROM; `0fa388_sd_pstm_on_mem_server` still asm (Taken 168).
 - naomi: `0a75f4_knG1Smph` (NAOMI's "knG1Smph" lock, in no leak; carved out of `0a75f4`, `10d0ac` and `341b34`'s tail) builds from C, written from the ROM; `0a75f4.h` retired; its archive in `naomi/asm/matched/` (Taken 169).
+- naomi: `0a678c_gdRmc` (NAOMI's "gdRmc", the GD controller interface over the ROM board, in no leak; `0a6344`'s rest, `10cdd4`, `113550`, `341b34` merged) builds from C, written from the ROM; `0a6344.h` retired; its archive in `naomi/asm/matched/` (Taken 170).

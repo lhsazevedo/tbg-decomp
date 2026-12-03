@@ -1202,6 +1202,27 @@ return [
         ],
         [
             "tests" => [
+                "tests/lib/sdk/0a678c_gdRmc/8c0a678c_FUN.php",
+                "tests/lib/sdk/0a678c_gdRmc/8c0a6794_FUN.php",
+                "tests/lib/sdk/0a678c_gdRmc/8c0a67c4_FUN.php",
+                "tests/lib/sdk/0a678c_gdRmc/8c0a67ca_FUN.php",
+                "tests/lib/sdk/0a678c_gdRmc/8c0a67d0_FUN.php",
+                "tests/lib/sdk/0a678c_gdRmc/8c0a684c_FUN.php",
+                "tests/lib/sdk/0a678c_gdRmc/8c0a694a_FUN.php",
+                "tests/lib/sdk/0a678c_gdRmc/8c0a69e2_FUN.php",
+                "tests/lib/sdk/0a678c_gdRmc/8c0a6a12_FUN.php",
+                "tests/lib/sdk/0a678c_gdRmc/8c0a6a48_FUN.php",
+                "tests/lib/sdk/0a678c_gdRmc/8c0a6a7e_FUN.php",
+                "tests/lib/sdk/0a678c_gdRmc/8c0a6aec_FUN.php",
+                "tests/lib/sdk/0a678c_gdRmc/8c0a6b44_FUN.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0a678c_gdRmc.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/0a678c_gdRmc.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/lib/sdk/0a75f4_knG1Smph/8c0a75f4_FUN.php",
                 "tests/lib/sdk/0a75f4_knG1Smph/8c0a7624_FUN.php",
                 "tests/lib/sdk/0a75f4_knG1Smph/8c0a7668_FUN.php",

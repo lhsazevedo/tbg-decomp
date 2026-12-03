@@ -7,7 +7,7 @@
 #include <machine.h>
 #include "includes.h"
 #include "0756d8_gdfs.h"
-#include "0a6344.h"
+#include "0a678c_gdRmc.h"
 #include "0a6e14.h"
 
 /* ====================
@@ -52,13 +52,6 @@
 #define GDC_WAIT_INTERNAL 0x00
 
 #define GDD_DEC_ERR_NOERR 0
-
-/* ====================
- * Type Declarations
- * ====================
- */
-
-typedef void (*GDC_FUNC)(void *);
 
 /* ====================
  * Non-initialized Globals

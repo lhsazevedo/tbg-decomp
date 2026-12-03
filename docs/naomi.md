@@ -440,6 +440,11 @@ Built from `naomi/src`:
   leak, written from the ROM; PSG/CSG/BSG): a lock taken with interrupts
   masked, handing out a fresh key each time it is taken; given back only
   with that key.
+- `0a678c_gdRmc` (library, NAOMI's "gdRmc Ver 0.90", in no leak, written
+  from the ROM; PSG/CSG/DSG/BSG): Sega's GD controller interface
+  (`gdc.h`'s `gdGdc*`) over the ROM board: commands are queued for a
+  server loop that runs them (`04bca4`), DMA goes through the RMC object
+  (`0c3f50`).
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
