@@ -1,9 +1,6 @@
 ; 338060: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _sdgG2LibResult
-          .EXPORT     _var_8c338064
           .SECTION    BSG, DATA, ALIGN=4
 _sdgG2LibResult:
           .RES.B      4
-_var_8c338064:
-          .RES.B      20
           .END

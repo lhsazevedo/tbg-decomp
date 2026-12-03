@@ -222,7 +222,7 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_sys_server_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_sys_vsync_server_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_sys_wrk_init_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_util_calculation_fade_)
-input @naomi/09ff98@
+input @naomi/09ff98_syCache@
 input @naomi/0a088c_syChain@
 input @naomi/0a0d50_syIntCtrl@
 input @naomi/0a0f48_sySq@

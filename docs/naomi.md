@@ -259,6 +259,11 @@ mismatches every DC and R10.1 member, 0x1670-0x1744 bytes), `0fa268` is
 `sg_sd.lib` under other bytes) and `076b5c` the NAOMI system init (`sy*Init`,
 `nlaGetBootFlag`, called only from `@library` units).
 
+Sega's hand-written asm stays asm: `09ff98_syCache` (Shinobi's `syCache_`,
+PSG/CSG/BSG) is the leak's `SG_CACHE/roundnear/syCache_.src` (Ver 1.52)
+byte for byte, labelled with its names; `0c4fa4` (`_mp_Semaphore*`) is the
+leak's `KAEDE/MPSMP_.SRC`.
+
 ## NAOMI-only units
 
 Built from `naomi/src`:
@@ -523,7 +528,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
     `023468_io` (`io`'s part),
     `0475c4`, `021000_startup` (one halfword); library
     units `04bca4`, `0705c0`, `076b5c`, `076fe4`,
-    `09b9a4`, `09cc00`, `09ff98`, `0a6344`, `0b5080`, `0b7238`,
+    `09b9a4`, `09cc00`, `0a6344`, `0b5080`, `0b7238`,
     `0b8ea0`, `0bd2e0`, `0bee00`, `0c3f50`, `0c525c`, `0f0320`, `0f6004`
     (unreferenced functions without a prologue, data in P, or jump-table
     targets). `scripts/decode_raw.py` turns a range of them back into

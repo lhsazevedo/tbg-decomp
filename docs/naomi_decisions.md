@@ -2367,6 +2367,25 @@ Each one says what was done and how to undo it.
     DSGLH, BSG match (`076b5c_gdfsif`: PSG, CSG, DSG). Undo: revert the two
     commits.
 
+161. **NAOMI's `09ff98_syCache` (Shinobi's `syCache_`) stays asm**: the
+    leak's `SG_CACHE/roundnear/syCache_.src` is Sega's hand-edited asm for
+    it (its `syCache_.c`'s asmcode with hand-written parts), so it is not
+    decompiled. NAOMI's object is that file's Ver 1.52 ("syCache Ver 1.52
+    Build:Jul 22 1999 18:55:18") byte for byte: PSG (assembled with asmsh,
+    pool relocations masked) and CSG. The carve moved `10c824`'s CSG tail
+    (8C10CC44: `sygCacheBuild`, `sygCacheVer`, the build string) and
+    `338060`'s BSG tail (`_var_8c338064`, 0x14) into `09ff98`, renamed
+    `09ff98_syCache` (template line too); nothing with CSG or BSG sits
+    between those units and `09ff98`. The raw words are decoded and the
+    leak's names labelled: `syCacheOCI_P2_`, `syCacheMOVCAL`,
+    `syCacheAllocCacheRAM`, `syCacheFreeCacheRAM` (raw words before),
+    `sygCacheBuild`, `sygCacheVer`, and the BSG's statics `syCacheAllocPtr`
+    and `syCacheAllocEntry` (unexported, as the string). The `FUN_`s are the
+    leak's unnamed local labels (its P2 helpers) and keep their
+    placeholders. A comment line at the top names the source. `0c4fa4`
+    (`_mp_Semaphore*`, the leak's `KAEDE/MPSMP_.SRC`) stays asm for the same
+    reason. NAOMI matching build matches. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3566,3 +3585,4 @@ Each one says what was done and how to undo it.
 - naomi: `0a6344_pdvib` (Shinobi's `PDVIB_`, carved off the head of `0a6344`, `10cdd4` and `341b34`) builds from C, from Sega's leaked source (Ver 2.01) less 2.01's frequency floor, as NAOMI's Ver 1.02; its archive in `naomi/asm/matched/` (Taken 158).
 - naomi: `073374_pdmain` (Shinobi's `PDMAIN_`, `073374`, `10beec` and `3296d8` merged whole) builds from C, from Sega's leaked source as is, the ROM's object the leak's byte for byte (a later build of Ver 1.50); its archive in `naomi/asm/matched/` (Taken 159).
 - naomi: `0756d8_gdfs` (Shinobi's `GDFS_`, `0756d8`, `10c080`, `1131c4` and `02113c` merged whole with `32a2c0`'s head, whose rest became `32a2e0`) builds from C, from Sega's leaked Ver 1.09 as NAOMI's "rmFs" 1.07 (no CD-DA or TOC, a drive-less `gdFsReqDrvStatG`); `10c080`'s GUID tail went to `076b5c_gdfsif`; its archive in `naomi/asm/matched/` (Taken 160).
+- naomi: `09ff98_syCache` (Shinobi's `syCache_`, with its CSG off the end of `10c824` and BSG off the end of `338060`) stays asm, Sega's hand-written `syCache_.src` (Ver 1.52) byte for byte, labelled with its names (Taken 161).
