@@ -584,8 +584,11 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
     (unreferenced functions without a prologue, data in P, or jump-table
     targets). `scripts/decode_raw.py` turns a range of them back into
     instructions, pools and labels;
-  - the `braf` at 8C04BDA4 (`04bca4`, runtime): no table bound found, so its
-    targets are data;
+  - `04bca4`'s offsets (runtime, P): the `braf` at 8C04BDA4 goes to gdRmc's
+    `FUN_8c0a6b44` (H'0005AD9C), and `FUN_8c04bca4`'s 48 table words are
+    offsets from 8C04BCBC to RMC's handlers and `0fb420`. asmsh and lnk take
+    them as `_sym-LP_8c04bcbc` (the build matches), but sh4objtest cannot
+    read a two-symbol relocation, so they stay numbers;
   - pool words: only words with 0x8C in the top byte that land in a known
     section are pointers; everything else is a number;
   - data sections: every word that looks like a pointer into a known section

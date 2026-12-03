@@ -2799,6 +2799,54 @@ Each one says what was done and how to undo it.
   `0a6344.h`, `0a6e14.h`; `FUN_8c0a69e2` is `0a678c_gdRmc`'s since Taken
   170, which lists its siblings' `gdc.h` matches); naming them is one
   rename each.
+- **Name gdRmc's and `04bca4`'s functions `gdGdc*`, then port `0a6e14`
+  from `GDCTL_.C`?** (2026-12-03). `0a6e14` is NAOMI's build of Shinobi's
+  `GDCTL_` (`gdDcf*`, `gdFsGetGdDcf`): its first 0x214 bytes
+  (`gdDcfInit_`..`gdDcfReset_`) are byte-identical to every 1.42J-R10.1
+  `gdctl_` (NAOMI SDK's included), their relocations resolving
+  `gdGdcInitSystem` to `FUN_8c04bd7c`, `gdGdcReqCmd` to `FUN_8c0a67d0`,
+  `gdGdcReqDmaTrans` to `6a48`, `gdGdcGetCmdStat` to `684c` and
+  `gdGdcReadAbort` to `6a7e`; its tail drops the CD-DA, TOC and subcode
+  functions and calls `694a`, `6a12`, `FUN_8c04be04`, `6aec` and `67d0`
+  where the leak calls `gdGdcGetDrvStat`, `gdGdcCheckDmaTrans`,
+  `gdGdcExecServer`, `gdGdcReset` and `gdGdcReqCmd`. Same compiled code
+  with its relocation slots, so stronger than the call-site evidence above.
+  A port of `0a6e14` from the leak calls these by Sega's names: it waits on
+  this. `gdc.h` is Sega's private header (in no SDK): the names would be
+  declared by `0a678c_gdRmc.h` and `04bca4.h`.
+- **RMC (`0c3f50_rmc`) stays asm: a C draft matches 9 of 17 functions**
+  (2026-12-03). Draft, its fdiff and the variant script in
+  `naomi_wip/sdk_src_match/0c3f50_rmc_draft/`. Misses (normalised
+  instruction lines): `3f6c` 12, `3f8e` 9, `4022` 13, `4150` 32, `4214` 5,
+  `4244` 5, `433a` 6, `441a` 50, `4496` 26, `4510` 15. The ROM reloads
+  `drvstat` in `drvstat == 7 || drvstat == 6` (C keeps it in a register;
+  a `volatile` field matches RMC but breaks gdRmc's `694a`/`6b44`), does
+  not hoist the yield's address or constants out of `441a`/`4496`'s
+  loops, and picks other callee-saved registers in `4150`/`4510`. SHC
+  R10.1, R10, R11b, R9, 1.55J and 1.42J compile the draft the same;
+  `-nospeed`, `-speed`, `-loop`, `-inline`, no `-debug` do not help. The
+  draft also shows the state's fields (the last LBA at +8, sector size at
+  +0x84, bytes left to hand out at +0x74).
+- **`04bca4` is the Dreamcast boot ROM's GD server, hand-written asm**
+  (2026-12-03). Its `FUN_8c04bd7c`..data (8C04BD7C-8C04BFB8) is
+  byte-identical to the boot ROM images' (`btrf5011.bin` and others) but
+  for the `braf`'s offset, the initial save-area words included; the
+  dispatcher is the boot ROM's too, with NAOMI's handler offsets.
+  `bd7c` starts the server loop (`gdGdcInitSystem`), `bdac` yields back
+  (copying the server's stack frames to a 0x134-byte save area in P),
+  `be04` resumes it (`gdGdcExecServer`), `be5c`/`be6a` a TAS.B lock. C
+  cannot express the stack switch, so it stays asm. A symbolic table
+  (`.DATA.L _FUN_8c0c3f8e-LP_8c04bcbc`, `_FUN_8c0a6b44-LAB_8c04bda8`)
+  builds and matches, but sh4objtest (check_private_decls, dcdiff) fails
+  on the two-symbol relocation: patch in
+  `naomi_wip/sdk_src_match/04bca4_symbolic_table.patch`, for when
+  sh4objtest reads them (yours: its release flow).
+- **`0c525c` is a NAOMI build of Ninja's `njTexLow_`** (2026-12-03): its
+  functions sit where R10/R10.1/R11b's `njTexLow_` has `njLoadPvrHeader`
+  (`525c`), `njGetTexSurface` (`52c2`), `njLoadTexturePartLow` (`5300`),
+  `njLoadTexturePartLowOld` (`5328`) and `njReadTexturePartLow` (`5376`),
+  with 57 halfwords different (pool offsets among them); no SDK we have
+  holds NAOMI's Ninja. Not ported.
 - **`04b554` (`nlajmold.c`): where `nlaOldJAMMAIOID` is declared**
   (2026-12-03). The C byte-matches (`nlajmold.c` 1.2, P 700 bytes, 10
   relocations) but for one declaration: `nlaInitOldJAMMA` reads
