@@ -241,6 +241,7 @@ input @DC_SDK@\Libraries\shinobi.lib(lcdasm_)
 input @DC_SDK@\Libraries\shinobi.lib(vms_rw_)
 input @DC_SDK@\Libraries\shinobi.lib(vmscmd_)
 input @DC_SDK@\Libraries\shinobi.lib(vmsphys_)
+input @naomi/0a6344_pdvib@
 input @naomi/341b34@
 input @naomi/113550@
 input @naomi/10cdd4@

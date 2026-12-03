@@ -1,11 +1,8 @@
 ; 341b34: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .EXPORT     _pdgVib
           .EXPORT     _var_8c341dd4
           .EXPORT     _var_8c341f24
           .SECTION    BSG, DATA, ALIGN=4
-_pdgVib:
-          .RES.B      672
 _var_8c341dd4:
           .RES.B      336
 _var_8c341f24:

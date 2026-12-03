@@ -1,34 +1,7 @@
 ; 10cdd4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .EXPORT     _const_8c10ce00
-          .EXPORT     _const_8c10ce18
           .EXPORT     _const_8c10ce2c
-          .EXPORT     _pdgVibBuild
           .SECTION    CSG, DATA, ALIGN=4
-_pdgVibBuild:
-          .DATA.L     H'5664700A
-          .DATA.L     H'56206269
-          .DATA.L     H'31207265
-          .DATA.L     H'2032302E
-          .DATA.L     H'6C697542
-          .DATA.L     H'70413A64
-          .DATA.L     H'36322072
-          .DATA.L     H'39393120
-          .DATA.L     H'36312039
-          .DATA.L     H'3A35353A
-          .DATA.L     H'000A3233
-_const_8c10ce00:
-          .DATA.L     H'00000000
-          .DATA.L     H'06060000
-          .DATA.L     H'06060606
-          .DATA.L     H'0C0C0C0C
-          .DATA.L     H'12120C0C
-          .DATA.L     H'12121212
-_const_8c10ce18:
-          .DATA.L     H'03020001
-          .DATA.L     H'02030100
-          .DATA.L     H'00010203
-          .DATA.L     H'01000302
           .DATA.L     _const_8c10ce2c
 _const_8c10ce2c:
           .DATA.L     H'5264670A
