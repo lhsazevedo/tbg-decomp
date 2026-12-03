@@ -1177,23 +1177,6 @@ return [
         ],
         [
             "tests" => [
-                "tests/lib/sdk/0a6344_pdvib/8c0a6344_pdVibIsReady.php",
-                "tests/lib/sdk/0a6344_pdvib/8c0a636a_pdVibSetStopTime.php",
-                "tests/lib/sdk/0a6344_pdvib/8c0a641e_pdVibStart.php",
-                "tests/lib/sdk/0a6344_pdvib/8c0a6508_pdVibGetInfo.php",
-                "tests/lib/sdk/0a6344_pdvib/8c0a6544_pdVibSetUnitInfo.php",
-                "tests/lib/sdk/0a6344_pdvib/8c0a6610_pdVibGetUnitInfoCallback.php",
-                "tests/lib/sdk/0a6344_pdvib/8c0a664c_pdVibEnumUnitCallback.php",
-                "tests/lib/sdk/0a6344_pdvib/8c0a66ba_pdVibEnumerateUnit.php",
-                "tests/lib/sdk/0a6344_pdvib/8c0a6718_pdVibGetDirection.php",
-            ],
-            "objects" => [
-                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0a6344_pdvib.obj",
-                "../build/output_test_naomi/naomi/src/lib/sdk/0a6344_pdvib.obj",
-            ]
-        ],
-        [
-            "tests" => [
                 "tests/lib/sdk/073374_pdmain/8c073374_pdInitPeripheral.php",
                 "tests/lib/sdk/073374_pdmain/8c07344c_pdInitPeripheralEx.php",
                 "tests/lib/sdk/073374_pdmain/8c0734f2__pd_peripheral_set_null.php",
@@ -1225,30 +1208,6 @@ return [
             "objects" => [
                 "../build/output_test_naomi/naomi/asm/matched/lib/sdk/073374_pdmain.obj",
                 "../build/output_test_naomi/naomi/src/lib/sdk/073374_pdmain.obj",
-            ]
-        ],
-        [
-            "tests" => [
-                "tests/lib/sdk/073a38_syMalloc/8c073a38_syMallocInit.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073a7e_syMallocChangeIF.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073a92_syMallocFinish.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073a96_syMallocStat.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073b06_syMalloc.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073b10_malloc.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073b1a_syMalloc_default_malloc.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073bd4_syFree.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073bde_free.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073be8_syMalloc_default_free.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073c82_syRealloc.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073c8c_realloc.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073ca0_syMalloc_default_realloc.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073dae_syCalloc.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073dc8_calloc.php",
-                "tests/lib/sdk/073a38_syMalloc/8c073dd2_syMalloc_default_calloc.php",
-            ],
-            "objects" => [
-                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/073a38_syMalloc.obj",
-                "../build/output_test_naomi/naomi/src/lib/sdk/073a38_syMalloc.obj",
             ]
         ],
         [

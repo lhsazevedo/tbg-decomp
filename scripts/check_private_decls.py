@@ -155,9 +155,6 @@ KEEP_PUBLIC = {
     # which SHC drops when static
     "gdFsReadW", "gdFsSetGlobalErr", "gdFsGetGlobalErr", "gdFsCreateHn",
     "gdFsLoadDirFast", "gdFsOpenFast",
-    # Shinobi's PDVIB_ (SG_PDVIB): an uncalled callback no SDK header declares,
-    # which SHC drops when static
-    "pdVibGetUnitInfoCallback",
     # Shinobi's GDFS_ (SG_GD): called only by shinobi.lib's gdfsdir_, a
     # library member this check doesn't read
     "gdFsGetLE4", "gdFsReadWG",
