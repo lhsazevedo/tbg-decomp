@@ -1,9 +1,0 @@
-; 1133e0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .EXPORT     _sdgExistSndDrv
-          .EXPORT     _sdgWrkPtr
-          .SECTION    DSG, DATA, ALIGN=4
-_sdgWrkPtr:
-          .DATA.L     H'00000000
-_sdgExistSndDrv:
-          .DATA.L     H'00000000
-          .END

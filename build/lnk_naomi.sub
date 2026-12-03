@@ -216,11 +216,10 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_snd_mem_read_uint32_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_module_open_port_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_midi_set_pitch_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_midi_set_vol_)
-input @naomi/lib/sdk/338060@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_get_execute_counter_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_get_info_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_sys_err_trap_)
-input @naomi/lib/sdk/1133e0@
+input @DC_SDK@\Libraries\sg_sd.lib(sd_global_variable_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_sys_server_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_sys_vsync_server_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_sys_wrk_init_)
