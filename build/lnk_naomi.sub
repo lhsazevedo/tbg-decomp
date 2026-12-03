@@ -706,7 +706,13 @@ input @DC_SDK@\Libraries\ninja.lib(njTextureGlobal_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_reset_prm_wrk_)
 input @naomi/lib/sdk/119970@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_stop_wrk_)
-input @naomi/lib/sdk/10a94c@
+input @naomi/lib/sdk/10a94c_sd_pstm_get_drct_lev@
+input @naomi/lib/sdk/10a9e0_sd_pstm_get_err@
+input @naomi/lib/sdk/10aaa4_sd_pstm_get_fx_lev@
+input @naomi/lib/sdk/10ab4c_sd_pstm_get_pan@
+input @naomi/lib/sdk/10abf4_sd_pstm_get_pitch@
+input @naomi/lib/sdk/10aca0_sd_pstm_get_total_smp_frame@
+input @naomi/lib/sdk/10ad48_sd_pstm_get_vol@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_snd_mem_read_sint8_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_snd_mem_read_uint16_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_module_check_port_)

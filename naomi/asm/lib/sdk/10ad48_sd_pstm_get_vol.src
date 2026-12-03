@@ -1,0 +1,93 @@
+; lib/sdk/10ad48_sd_pstm_get_vol: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+          .IMPORT     _sdSndMemReadSint8
+          .IMPORT     _sdSysErrTrap
+          .IMPORT     _sdgWrkPtr
+          .EXPORT     _sdPstmGetVol
+          .SECTION    PSG, CODE, ALIGN=4
+_sdPstmGetVol:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          STS.L       PR,@-R15
+          ADD         #-16,R15
+          MOV.L       LP_8c10adc8,R3
+          MOV         R5,R0
+          MOV.B       R0,@(8,R15)
+          MOV.L       R6,@(4,R15)
+          MOV.L       @R3,R13
+          TST         R13,R13
+          BF/S        LAB_8c10ad66
+          MOV         #0,R14
+          MOV.L       LP_8c10adcc,R14
+          BRA         LAB_8c10ada8
+          NOP
+LAB_8c10ad66:
+          TST         R4,R4
+          BF          LAB_8c10ad70
+          MOV.L       LP_8c10add0,R14
+          BRA         LAB_8c10ada8
+          NOP
+LAB_8c10ad70:
+          MOV.W       LP_8c10adc0,R2
+          MOV         R15,R5
+          MOV.B       @R4,R4
+          MOV.L       @(4,R13),R3
+          MUL.L       R2,R4
+          MOV.W       LP_8c10adc2,R0
+          STS         MACL,R4
+          ADD         R3,R4
+          MOV.W       LP_8c10adc4,R3
+          MOV.L       R4,@(12,R15)
+          MOV.L       @(R0,R13),R4
+          MOV.L       @(12,R15),R0
+          ADD         R0,R3
+          MOV.B       @(8,R15),R0
+          MOV.B       @(R0,R3),R1
+          MOV.W       LP_8c10adc6,R3
+          SHLL2       R1
+          SHLL2       R1
+          ADD         R3,R4
+          SHLL2       R1
+          ADD         R1,R4
+          MOV.L       LP_8c10add4,R1
+          JSR         @R1
+          ADD         #5,R4
+          MOV.B       @R15,R2
+          MOV.L       @(4,R15),R3
+          ADD         #-128,R2
+          MOV.B       R2,@R3
+LAB_8c10ada8:
+          TST         R14,R14
+          BT          LAB_8c10adb4
+          MOV.L       LP_8c10addc,R2
+          MOV.L       LP_8c10add8,R4
+          JSR         @R2
+          MOV         R14,R5
+LAB_8c10adb4:
+          MOV         R14,R0
+          ADD         #16,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+LP_8c10adc0:
+          .DATA.W     H'02A0
+LP_8c10adc2:
+          .DATA.W     H'0088
+LP_8c10adc4:
+          .DATA.W     H'021C
+LP_8c10adc6:
+          .DATA.W     H'1200
+LP_8c10adc8:
+          .DATA.L     _sdgWrkPtr
+LP_8c10adcc:
+          .DATA.L     H'0D000001
+LP_8c10add0:
+          .DATA.L     H'07000103
+LP_8c10add4:
+          .DATA.L     _sdSndMemReadSint8
+LP_8c10add8:
+          .DATA.L     _sdPstmGetVol
+LP_8c10addc:
+          .DATA.L     _sdSysErrTrap
+          .END
