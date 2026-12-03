@@ -1,0 +1,94 @@
+; 076e8c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+          .IMPORT     _FUN_8c04b1ac
+          .IMPORT     _const_8c10c48c
+          .IMPORT     _const_8c10c63c
+          .IMPORT     _const_8c10c650
+          .IMPORT     _const_8c10c684
+          .IMPORT     _nlaGetBootFlag
+          .IMPORT     _nlaGetSystemFlag
+          .IMPORT     _nlaJumpTestMode
+          .EXPORT     _syBtExit
+          .EXPORT     _syCblCheckCable
+          .EXPORT     __nj_blank_count_
+          .EXPORT     __nj_vertex_2v_type_
+          .EXPORT     __NJ_GO_TO_LOOP
+          .EXPORT     __nj_img
+          .EXPORT     _init_8c1131fc
+          .SECTION    PSG, CODE, ALIGN=4
+_syBtExit:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c076e9c,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c076ea0,R2
+          JMP         @R2
+          LDS.L       @R15+,PR
+          .DATA.W     H'0000
+LP_8c076e9c:
+          .DATA.L     _FUN_8c04b1ac
+LP_8c076ea0:
+          .DATA.L     _nlaJumpTestMode
+_syCblCheckCable:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c076f10,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c076f14,R2
+          JSR         @R2
+          NOP
+          MOV         R0,R4
+          MOV.L       @(12,R4),R3
+          TST         R3,R3
+          BF          LAB_8c076ebe
+          BRA         LAB_8c076ec0
+          MOV         #2,R4
+LAB_8c076ebe:
+          MOV         #0,R4
+LAB_8c076ec0:
+          LDS.L       @R15+,PR
+          RTS
+          MOV         R4,R0
+          .DATA.W     H'000B
+          .DATA.L     H'4F22E000
+          .DATA.L     H'BFE97FFC
+          .DATA.L     H'BFF80009
+          .DATA.L     H'62F22F02
+          .DATA.L     H'22286403
+          .DATA.L     H'7F048B03
+          .DATA.L     H'000B4F26
+          .DATA.L     H'6043E001
+          .DATA.L     H'89078801
+          .DATA.L     H'89058803
+          .DATA.L     H'89078802
+          .DATA.L     H'89058800
+          .DATA.L     H'0009A004
+          .DATA.L     H'4F267F04
+          .DATA.L     H'E002000B
+          .DATA.L     H'7F04E000
+          .DATA.L     H'000B4F26
+          .DATA.L     H'00000009
+LP_8c076f10:
+          .DATA.L     _nlaGetBootFlag
+LP_8c076f14:
+          .DATA.L     _nlaGetSystemFlag
+          .SECTION    DSG, DATA, ALIGN=4
+          .DATA.L     _const_8c10c48c
+          .DATA.L     _const_8c10c63c
+          .DATA.L     _const_8c10c650
+          .DATA.L     H'01200106
+          .DATA.L     _const_8c10c684
+__nj_blank_count_:
+          .DATA.L     H'00000000
+__nj_vertex_2v_type_:
+          .DATA.L     H'00000000
+__NJ_GO_TO_LOOP:
+          .DATA.L     H'8C000000
+__nj_img:
+          .DATA.L     H'A05F7800
+_init_8c1131fc:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'41980000
+          .DATA.L     H'41600000
+          .END

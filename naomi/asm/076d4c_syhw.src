@@ -1,0 +1,398 @@
+; 076d4c_syhw: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+          .IMPORT     _FUN_8c0a75f4
+          .IMPORT     _FUN_8c0a76a4
+          .IMPORT     _syCacheInit_P2_
+          .IMPORT     _syChainInit
+          .IMPORT     _syG2DmaSetProtect
+          .IMPORT     _syG2SysInit
+          .IMPORT     _syIntInit
+          .IMPORT     _sySqFinish
+          .IMPORT     _sySqInit
+          .IMPORT     _syTmrInit
+          .EXPORT     _syHwInit
+          .EXPORT     _syHwInit2
+          .EXPORT     _syHwFinish
+          .EXPORT     _FUN_8c076dd6
+          .EXPORT     _FUN_8c076de6
+          .EXPORT     _FUN_8c076e00
+          .EXPORT     _init_8c1131d4
+          .EXPORT     _const_8c10c17c
+          .EXPORT     _const_8c10c180
+          .EXPORT     _const_8c10c184
+          .SECTION    PSG, CODE, ALIGN=4
+_syHwInit:
+          STS.L       PR,@-R15
+          BSR         _FUN_8c076e00
+          NOP
+          MOV.L       LP_8c076e2c,R2
+          MOV.L       LP_8c076e34,R1
+          MOV.L       LP_8c076e30,R3
+          MOV.L       @R2,R5
+          JSR         @R1
+          MOV.L       @R3,R4
+          MOV.L       LP_8c076e38,R2
+          JSR         @R2
+          NOP
+          MOV.L       LP_8c076e40,R2
+          MOV.L       LP_8c076e3c,R3
+          MOV.L       LP_8c076e44,R1
+          OR          R3,R2
+          JSR         @R2
+          MOV.L       @R1,R4
+          MOV.L       LP_8c076e48,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c076e4c,R2
+          JMP         @R2
+          LDS.L       @R15+,PR
+_syHwInit2:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c076e50,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c076e54,R2
+          JSR         @R2
+          MOV         #0,R4
+          MOV.L       LP_8c076e60,R3
+          MOV.L       LP_8c076e5c,R4
+          MOV.L       LP_8c076e58,R5
+          JMP         @R3
+          LDS.L       @R15+,PR
+_syHwFinish:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          STC         sr,R0
+          MOV.W       LP_8c076e28,R3
+          SHLR2       R0
+          SHLR2       R0
+          AND         #15,R0
+          MOV.L       R0,@R15
+          STC         sr,R0
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MOV.L       LP_8c076e64,R2
+          JSR         @R2
+          NOP
+          MOV.L       LP_8c076e68,R1
+          JSR         @R1
+          NOP
+          BSR         _FUN_8c076dd6
+          NOP
+          MOV.L       @R15,R0
+          STC         sr,R1
+          MOV.W       LP_8c076e28,R2
+          AND         #15,R0
+          SHLL2       R0
+          AND         R2,R1
+          SHLL2       R0
+          OR          R1,R0
+          LDC         R0,sr
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_FUN_8c076dd6:
+          ADD         #-4,R15
+          MOV.L       LP_8c076e3c,R3
+          MOV.L       LP_8c076e6c,R4
+          OR          R3,R4
+          MOV         R4,R2
+          MOV.L       R4,@R15
+          JMP         @R2
+          ADD         #4,R15
+_FUN_8c076de6:
+          MOV.L       LP_8c076e70,R7
+          MOV         #0,R5
+          MOV.L       R5,@R7
+          MOV.L       LP_8c076e78,R4
+          MOV.L       LP_8c076e74,R6
+LAB_8c076df0:
+          MOV.L       R5,@R4
+          ADD         #32,R4
+          CMP/GE      R6,R4
+          BF          LAB_8c076df0
+          MOV.W       LP_8c076e2a,R2
+          MOV.L       R2,@R7
+          RTS
+          MOV.L       R5,@R7
+_FUN_8c076e00:
+          MOV.L       LP_8c076e7c,R3
+          MOV         #0,R4
+          MOV.W       R4,@R3
+          MOV.L       LP_8c076e80,R2
+          MOV.W       R4,@R2
+          MOV.L       LP_8c076e84,R1
+          MOV.W       R4,@R1
+          ADD         #12,R3
+          MOV.W       R4,@R3
+          MOV.L       LP_8c076e88,R4
+LAB_8c076e14:
+          MOV.L       @R4,R3
+          TST         R3,R3
+          BT          LAB_8c076e24
+          MOV.L       @(4,R4),R3
+          MOV.L       @R4,R2
+          MOV.L       R3,@R2
+          BRA         LAB_8c076e14
+          ADD         #8,R4
+LAB_8c076e24:
+          RTS
+          NOP
+LP_8c076e28:
+          .DATA.W     H'FF0F
+LP_8c076e2a:
+          .DATA.W     H'0800
+LP_8c076e2c:
+          .DATA.L     _init_8c1131d4
+LP_8c076e30:
+          .DATA.L     _const_8c10c180
+LP_8c076e34:
+          .DATA.L     _syIntInit
+LP_8c076e38:
+          .DATA.L     _sySqInit
+LP_8c076e3c:
+          .DATA.L     H'A0000000
+LP_8c076e40:
+          .DATA.L     _syCacheInit_P2_
+LP_8c076e44:
+          .DATA.L     _const_8c10c17c
+LP_8c076e48:
+          .DATA.L     _FUN_8c0a75f4
+LP_8c076e4c:
+          .DATA.L     _syTmrInit
+LP_8c076e50:
+          .DATA.L     _syChainInit
+LP_8c076e54:
+          .DATA.L     _syG2SysInit
+LP_8c076e58:
+          .DATA.L     H'0DFFFFFF
+LP_8c076e5c:
+          .DATA.L     H'0C000000
+LP_8c076e60:
+          .DATA.L     _syG2DmaSetProtect
+LP_8c076e64:
+          .DATA.L     _FUN_8c0a76a4
+LP_8c076e68:
+          .DATA.L     _sySqFinish
+LP_8c076e6c:
+          .DATA.L     _FUN_8c076de6
+LP_8c076e70:
+          .DATA.L     H'FF00001C
+LP_8c076e74:
+          .DATA.L     H'F4004000
+LP_8c076e78:
+          .DATA.L     H'F4000000
+LP_8c076e7c:
+          .DATA.L     H'FFD00000
+LP_8c076e80:
+          .DATA.L     H'FFD00004
+LP_8c076e84:
+          .DATA.L     H'FFD00008
+LP_8c076e88:
+          .DATA.L     _const_8c10c184
+          .SECTION    CSG, DATA, ALIGN=4
+          .DATA.L     H'4879730A
+          .DATA.L     H'206E4B77
+          .DATA.L     H'20726556
+          .DATA.L     H'32302E31
+          .DATA.L     H'69754220
+          .DATA.L     H'443A646C
+          .DATA.L     H'30206365
+          .DATA.L     H'39312031
+          .DATA.L     H'31203939
+          .DATA.L     H'36343A34
+          .DATA.L     H'0A34353A
+          .DATA.L     H'00000000
+_const_8c10c17c:
+          .DATA.L     H'00000105
+_const_8c10c180:
+          .DATA.L     H'00000000
+_const_8c10c184:
+          .DATA.L     H'A05F6800
+          .DATA.L     H'11FF0000
+          .DATA.L     H'A05F6804
+          .DATA.L     H'00000020
+          .DATA.L     H'A05F6810
+          .DATA.L     H'0CFF0000
+          .DATA.L     H'A05F6814
+          .DATA.L     H'0CFF0000
+          .DATA.L     H'A05F6818
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F681C
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6840
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6844
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6848
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F684C
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6884
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6888
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F68A0
+          .DATA.L     H'80000000
+          .DATA.L     H'A05F68A4
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F68AC
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6910
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6914
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6918
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6920
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6924
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6928
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6930
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6934
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6938
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6940
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6944
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6950
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6954
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6C04
+          .DATA.L     H'0CFF0000
+          .DATA.L     H'A05F6C10
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6C14
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6C80
+          .DATA.L     H'C3500000
+          .DATA.L     H'A05F6C8C
+          .DATA.L     H'61557F00
+          .DATA.L     H'A05F6CE8
+          .DATA.L     H'00000001
+          .DATA.L     H'A05F7800
+          .DATA.L     H'009F0000
+          .DATA.L     H'A05F7804
+          .DATA.L     H'0CFF0000
+          .DATA.L     H'A05F7808
+          .DATA.L     H'00000020
+          .DATA.L     H'A05F780C
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7810
+          .DATA.L     H'00000005
+          .DATA.L     H'A05F7814
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F781C
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7820
+          .DATA.L     H'009F0000
+          .DATA.L     H'A05F7824
+          .DATA.L     H'0CFF0000
+          .DATA.L     H'A05F7828
+          .DATA.L     H'00000020
+          .DATA.L     H'A05F782C
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7830
+          .DATA.L     H'00000005
+          .DATA.L     H'A05F7834
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F783C
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7840
+          .DATA.L     H'009F0000
+          .DATA.L     H'A05F7844
+          .DATA.L     H'0CFF0000
+          .DATA.L     H'A05F7848
+          .DATA.L     H'00000020
+          .DATA.L     H'A05F784C
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7850
+          .DATA.L     H'00000005
+          .DATA.L     H'A05F7854
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F785C
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7890
+          .DATA.L     H'0000001B
+          .DATA.L     H'A05F7894
+          .DATA.L     H'00000271
+          .DATA.L     H'A05F7898
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F789C
+          .DATA.L     H'00000001
+          .DATA.L     H'A05F78A0
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F78A4
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F78A8
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F78AC
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F78B0
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F78B4
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F78B8
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F78BC
+          .DATA.L     H'46597F00
+          .DATA.L     H'A05F7C00
+          .DATA.L     H'04FF0000
+          .DATA.L     H'A05F7C04
+          .DATA.L     H'0CFF0000
+          .DATA.L     H'A05F7C08
+          .DATA.L     H'00000020
+          .DATA.L     H'A05F7C0C
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7C10
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7C14
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7C80
+          .DATA.L     H'67027F00
+          .DATA.L     H'A05F6808
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6820
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6C18
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7418
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7818
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7838
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7858
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F7C18
+          .DATA.L     H'00000000
+          .DATA.L     H'A05F6900
+          .DATA.L     H'FFFFFFFF
+          .DATA.L     H'A05F6908
+          .DATA.L     H'FFFFFFFF
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .SECTION    DSG, DATA, ALIGN=4
+_init_8c1131d4:
+          .DATA.L     H'00000000
+          .END
