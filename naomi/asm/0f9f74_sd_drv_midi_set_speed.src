@@ -1,12 +1,13 @@
-; 0f9f74: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0f9f74_sd_drv_midi_set_speed: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _sdHostCmdSet
           .IMPORT     _sdSysErrTrap
           .IMPORT     _sdgWrkPtr
-          .IMPORT     _var_8c37bffc
-          .IMPORT     _var_8c37c000
-          .IMPORT     _var_8c37c002
-          .IMPORT     _var_8c37c003
           .EXPORT     _sdDrvMidiSetSpeed
+          .EXPORT     _var_8c37bffc
+          .EXPORT     _var_8c37c000
+          .EXPORT     _var_8c37c002
+          .EXPORT     _var_8c37c003
           .SECTION    PSG, CODE, ALIGN=4
 _sdDrvMidiSetSpeed:
           MOV.L       LP_8c0f9fcc,R2
@@ -79,4 +80,13 @@ LP_8c0f9ff0:
           .DATA.L     _sdDrvMidiSetSpeed
 LP_8c0f9ff4:
           .DATA.L     _sdSysErrTrap
+          .SECTION    BSG, DATA, ALIGN=4
+_var_8c37bffc:
+          .RES.B      4
+_var_8c37c000:
+          .RES.B      2
+_var_8c37c002:
+          .RES.B      1
+_var_8c37c003:
+          .RES.B      13
           .END

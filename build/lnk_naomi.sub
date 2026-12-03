@@ -199,7 +199,7 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_arm7_reset_rel_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_host_cmd_set_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_check_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_execute_callback_)
-input @naomi/09f230@
+input @naomi/09f230_sd_memblk_get_stat@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_set_real_use_callback_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_set_real_use_prm_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_set_stat_)
@@ -364,7 +364,7 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_module_ref_init_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_server_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_server_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_shot_server_)
-input @naomi/0c2f6c@
+input @naomi/0c2f6c_sd_sys_set_err_callback@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_sys_set_slot_max_)
 input @naomi/34464c@
 input @DC_SDK@\Libraries\shinobi.lib(syIntChkIsr_)
@@ -603,11 +603,9 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_get_transfer_mode_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_move_snd_mem_to_wrk_mem_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_move_wrk_mem_to_snd_mem_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_midi_set_pan_)
-input @naomi/37bffc@
-input @naomi/0f9f74@
+input @naomi/0f9f74_sd_drv_midi_set_speed@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_pstm_set_pan_)
-input @naomi/37c024@
-input @naomi/0fa0b8@
+input @naomi/0fa0b8_sd_drv_pstm_set_pitch@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_pstm_set_vol_)
 input @naomi/0fa268@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_close_port_mw_)

@@ -1,12 +1,13 @@
-; 0fa0b8: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0fa0b8_sd_drv_pstm_set_pitch: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _sdHostCmdSet
           .IMPORT     _sdPstmSetPitch
           .IMPORT     _sdSysErrTrap
           .IMPORT     _sdgWrkPtr
-          .IMPORT     _var_8c37c024
-          .IMPORT     _var_8c37c028
-          .IMPORT     _var_8c37c02a
           .EXPORT     _sdDrvPstmSetPitch
+          .EXPORT     _var_8c37c024
+          .EXPORT     _var_8c37c028
+          .EXPORT     _var_8c37c02a
           .SECTION    PSG, CODE, ALIGN=4
 _sdDrvPstmSetPitch:
           MOV.L       R14,@-R15
@@ -143,4 +144,11 @@ LP_8c0fa1a0:
           .DATA.L     _sdPstmSetPitch
 LP_8c0fa1a4:
           .DATA.L     _sdSysErrTrap
+          .SECTION    BSG, DATA, ALIGN=4
+_var_8c37c024:
+          .RES.B      4
+_var_8c37c028:
+          .RES.B      2
+_var_8c37c02a:
+          .RES.B      14
           .END

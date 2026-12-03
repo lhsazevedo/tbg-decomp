@@ -1,4 +1,5 @@
-; 0c2f6c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0c2f6c_sd_sys_set_err_callback: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _sdgWrkPtr
           .EXPORT     _sdSysSetErrCallback
           .SECTION    PSG, CODE, ALIGN=4

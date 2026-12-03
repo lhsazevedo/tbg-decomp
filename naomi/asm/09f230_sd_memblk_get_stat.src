@@ -1,4 +1,5 @@
-; 09f230: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 09f230_sd_memblk_get_stat: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _sdMemBlkCheck
           .IMPORT     _sdMemBlkServer
           .IMPORT     _sdSysErrTrap
