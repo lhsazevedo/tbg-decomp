@@ -349,7 +349,6 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_cpu_transfer_)
 input @naomi/lib/sdk/0c1fbc@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_init_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_queue_init_)
-input @naomi/lib/sdk/1195b4@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_queue_pop_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_queue_push_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_server_)
@@ -367,7 +366,8 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_server_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_shot_server_)
 input @naomi/lib/sdk/0c2f6c_sd_sys_set_err_callback@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_sys_set_slot_max_)
-input @naomi/lib/sdk/34464c@
+input @DC_SDK@\Libraries\sg_sd.lib(sd_buffer_)
+input @DC_SDK@\Libraries\shinobi.lib(sy_g2_variable_)
 input @DC_SDK@\Libraries\shinobi.lib(syIntChkIsr_)
 input @DC_SDK@\Libraries\shinobi.lib(syIntIsr_)
 input @naomi/lib/sdk/0c3510_syMmu@

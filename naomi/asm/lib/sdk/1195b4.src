@@ -1,6 +1,0 @@
-; 1195b4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .EXPORT     _sygG2WrkPtr
-          .SECTION    DSG, DATA, ALIGN=4
-_sygG2WrkPtr:
-          .DATA.L     H'00000000
-          .END
