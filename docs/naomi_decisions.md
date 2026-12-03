@@ -1735,8 +1735,37 @@ Each one says what was done and how to undo it.
 - **Housekeeping:** `build/f2/` deleted, `tbg-experiments/matching`
   committed (d03081b), `naomi` pushed.
 
+## Decided (2026-12-02)
+
+- **Push:** after the picks below are applied and the full checks pass.
+- **`io`'s placeholder** after `var_systemSwitches_8c173d5e`: `Uint32
+  var_8c173d60[128]` (Taken 123).
+- **Accepted:** Taken 117 (`IoApplyVolume`'s empty dead blocks), 119
+  (`FUN_8c0478ec`'s dead store), 109, 111 and 112. `TitleDrawPrompt`'s
+  two dead prints are kept (Taken 124). 117, 119 and 124 are to be
+  revisited after the 100% match (Open).
+- **Reverted:** Taken 121 (the unassigned `ret`). A form that does not
+  match is logged for later agents and its code reverted; the finding is
+  under Open.
+- **Kept open:** the `nlaJAMMAAcknowledge2` pair; it needs more work. A
+  store nothing reads (`top = nlaInput6149`) is no reason to drop a form:
+  unread variables happen.
+- **Not applied, recorded under Open:** `readReplies`' 51-line form,
+  `cart`'s `addr` loop counter.
+- **wibo:** the owner posts the issue and the PR; no fork release, the
+  patched binary stays local until upstream has the fix.
+- **`Bool`:** the SDK's is `Sint32` (`sg_xpt.h`), so Taken 111's unsigned
+  word could not have been one.
+
 ## Open (yours)
 
+- **Revisit after the 100% match** (Decided 2026-12-02): the retail
+  dead-code guesses that do not stand on a match or whose content is
+  guessed, probably with a stronger agent: Taken 117 (`IoApplyVolume`,
+  empty blocks), 119 (`FUN_8c0478ec`, a guessed store, 4 left), 124
+  (`TitleDrawPrompt`, guessed prints, 20 left). The older `if (0)`
+  guesses with them: an `if (0)` whose 0 is held in a register keeps
+  its test (`tst r9,r9`), `if (0u)` is removed whole.
 - **`0475c4`: thirteen functions do not match** (114 of 127 do); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
@@ -2631,3 +2660,4 @@ Each one says what was done and how to undo it.
 - naomi/src: Taken 121 reverted (not a match; Decided 2026-12-02): the `nlaJAMMAAcknowledge2` pair back at 25 and 17 with the `&top` test; 395 -> 423, the finding under Open.
 - src, naomi/asm: `io`'s placeholder after the system-switch byte is `Uint32 var_8c173d60[128]`, the pad byte left to SHC's alignment; same B (Taken 123).
 - naomi/src: `title`'s `TitleDrawPrompt` keeps the two dead `njPrintD` before its switch: 40 -> 20, not a match (Taken 124).
+- docs: the 2026-12-02 evening decisions recorded (Decided 2026-12-02); Taken 117, 119 and 124 listed to revisit after the 100% match (Open).
