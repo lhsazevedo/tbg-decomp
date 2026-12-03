@@ -2057,6 +2057,15 @@ Each one says what was done and how to undo it.
       start` (10), the RTC reads non-volatile (10), the RTC expression in
       the sum (27, 29); `*p` for `p[0]`, explicit parentheses, `volatile
       int`/`long` reads, a `(Uint16)` low half: 6.
+      Scratch-pick pass (2026-12-02, R10.1 tools): one pick. Forcing
+      `p[1]`'s pick (unit pick 1669) to r0 gives the ROM's listing, the
+      schedule included. It takes r1 because r0 holds `var_8c2535e0`'s
+      value as a cached variable (category 4; r1 is empty but the last
+      pick, 3); the ROM's source leaves r0 uncached there. `var_8c2535e0`
+      `volatile`: r0, but the address load stays after the `or` and
+      `nlaInitSystem`'s write moves (2, writer 4); a `volatile` cast at this
+      read 12; a one-element array 14 (writer 16); `now -= ..` first puts
+      the load before the `or` but rotates the registers (16).
   - `FUN_8c048492` now 257 (was 439): `(addr & 0xff) << 24` in the frame
     header (the ROM keeps `addr & 0xff` in a frame slot for the checksum)
     and the checksum loop as `do {} while (--i)`. The `__divls` is not the
