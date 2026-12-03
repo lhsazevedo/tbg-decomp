@@ -1,0 +1,844 @@
+; 0b7240_internal: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+; NAOMI libkamui's internal_ but for its build string (KM1Naomi Ver 1.33, Nov 15 1999; the SDK's is Ver 1.33.0.0, Feb 04 2000)
+          .IMPORT     _kmiFBinit
+          .IMPORT     _kmiGetProfileInt
+          .IMPORT     _kmiInitCallback
+          .IMPORT     _kmiInitInterrupt
+          .IMPORT     _kmiInitRenderer
+          .IMPORT     _kmiInitializeBackGroundPlane
+          .IMPORT     _kmiInitializeDevice
+          .IMPORT     _kmiInitializeFog
+          .IMPORT     _kmiInitializeTA
+          .IMPORT     _kmiModuleInitialize
+          .IMPORT     _kmiSetTAEnvironment
+          .IMPORT     _kmiUnloadDevice
+          .IMPORT     _kmiWriteRegister
+          .IMPORT     _memset
+          .EXPORT     _kmiInitTimer
+          .EXPORT     _kmiInitializeDriver
+          .EXPORT     _kmiReleaseHardware
+          .EXPORT     _kmiInitializeHardware
+          .EXPORT     _kmiVerifyWriteRegister
+          .EXPORT     _kmiWaitAccurate
+          .EXPORT     _kmiFatalErrorEntry
+          .EXPORT     _kmSetPALEXTCallback
+          .EXPORT     _kmiBtBuild
+          .EXPORT     _kmiHardwareResource
+          .EXPORT     _kmiDeviceExtension
+          .EXPORT     _kmiVersionInfo
+          .SECTION    PSG, CODE, ALIGN=4
+          .DATA.W     H'0000
+          .DATA.W     H'0000
+          .DATA.W     H'0000
+          .DATA.W     H'0000
+_kmiInitTimer:
+          RTS
+          MOV         #0,R0
+_kmiInitializeDriver:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          MOV.L       R9,@-R15
+          MOV.L       R8,@-R15
+          STS.L       PR,@-R15
+          ADD         #-12,R15
+          MOV.L       LP_8c0b7384,R2
+          MOV.L       @R2,R3
+          TST         R3,R3
+          BF          LAB_8c0b726e
+          MOV.L       LP_8c0b7384,R1
+          MOV.L       LP_8c0b7388,R3
+          MOV.L       R3,@R1
+          MOV.L       LP_8c0b738c,R3
+          MOV         #0,R5
+          MOV.W       LP_8c0b7380,R6
+          JSR         @R3
+          MOV.L       @R1,R4
+LAB_8c0b726e:
+          MOV.L       LP_8c0b7390,R4
+          MOV         #2,R2
+          MOV         #3,R3
+          MOV.L       LP_8c0b7388,R1
+          MOV.L       R3,@R4
+          MOV         #6,R3
+          MOV.L       R2,@(4,R4)
+          MOV         #0,R14
+          MOV.L       LP_8c0b7394,R2
+          MOV.L       R3,@(8,R4)
+          MOV         R4,R3
+          MOV.L       R14,@(12,R4)
+          MOV.L       R2,@(16,R4)
+          MOV.L       R4,@R1
+          MOV.L       LP_8c0b7398,R2
+          MOV.L       R14,@R2
+          MOV.L       LP_8c0b739c,R3
+          MOV.L       R14,@R3
+          MOV.L       LP_8c0b73a0,R1
+          MOV.L       R14,@R1
+          ADD         #28,R2
+          MOV.L       R14,@R2
+          MOV.L       LP_8c0b73a4,R1
+          ADD         #28,R3
+          JSR         @R1
+          MOV.L       R14,@R3
+          MOV.L       LP_8c0b73a8,R2
+          MOV.L       R14,@R2
+          MOV.L       LP_8c0b73ac,R3
+          MOV.L       R14,@R3
+          MOV.L       LP_8c0b73b8,R5
+          MOV         #1,R6
+          MOV.L       LP_8c0b73b4,R13
+          MOV.L       LP_8c0b73b0,R12
+          JSR         @R13
+          MOV         R12,R4
+          MOV.L       LP_8c0b73bc,R2
+          ADD         #-1,R0
+          MOV.L       R0,@R2
+          MOV         R2,R1
+          MOV.L       @R1,R3
+          MOV.L       LP_8c0b73c0,R0
+          MOV.L       R3,@R0
+          MOV.L       LP_8c0b73c8,R3
+          MOV.L       LP_8c0b73c4,R2
+          MOV.L       R2,@R3
+          MOV.L       LP_8c0b73d0,R2
+          MOV.L       LP_8c0b73cc,R4
+          MOV.L       R4,@R2
+          MOV.L       LP_8c0b73d4,R1
+          MOV.L       R4,@R1
+          MOV.L       LP_8c0b73d8,R3
+          MOV.L       R14,@R3
+          MOV.L       LP_8c0b73dc,R2
+          MOV.L       R14,@R2
+          MOV.L       LP_8c0b73e0,R1
+          MOV.L       R14,@R1
+          MOV.L       LP_8c0b73e4,R0
+          MOV         #3,R3
+          MOV.L       R3,@R0
+          MOV.L       LP_8c0b73ec,R1
+          MOV         #1,R2
+          MOV.L       LP_8c0b73e8,R3
+          JSR         @R1
+          MOV.L       R2,@R3
+          MOV.L       LP_8c0b73f0,R5
+          MOV.W       LP_8c0b7382,R6
+          JSR         @R13
+          MOV         R12,R4
+          MOV.L       LP_8c0b73f8,R5
+          MOV.L       LP_8c0b73f4,R6
+          MOV.L       R0,@(8,R15)
+          JSR         @R13
+          MOV         R12,R4
+          MOV.L       LP_8c0b7400,R5
+          MOV.L       LP_8c0b73fc,R6
+          MOV.L       R0,@(4,R15)
+          JSR         @R13
+          MOV         R12,R4
+          MOV.L       LP_8c0b7404,R5
+          MOV.L       LP_8c0b73fc,R6
+          MOV.L       R0,@R15
+          JSR         @R13
+          MOV         R12,R4
+          MOV.L       @(4,R15),R6
+          MOV         R0,R5
+          MOV.L       @R15,R4
+          SHLR8       R5
+          MOV.L       @(8,R15),R11
+          SHLR8       R6
+          SHLR8       R4
+          MOV.L       LP_8c0b7408,R2
+          SHLR8       R11
+          SHLR2       R6
+          SHLR2       R11
+          SHLR2       R4
+          SHLR2       R5
+          SHLR        R11
+          SHLL8       R11
+          SHLL2       R11
+          SHLL        R11
+          SHLR        R6
+          SHLL8       R6
+          SHLL2       R6
+          SHLL        R6
+          SHLR        R4
+          SHLL8       R4
+          SHLL2       R4
+          SHLL        R4
+          SHLR        R5
+          SHLL8       R5
+          SHLL2       R5
+          SHLL        R5
+          MOV.L       R4,@R2
+          MOV.L       LP_8c0b740c,R3
+          MOV.L       R5,@R3
+          MOV         R11,R7
+          ADD         R6,R7
+          ADD         R7,R4
+          MOV.L       LP_8c0b7410,R9
+          MOV.L       LP_8c0b7414,R10
+          MOV         R14,R6
+          MOV.L       R4,@R15
+          MOV         R14,R4
+          MOV         R14,R5
+          BRA         LAB_8c0b7450
+          MOV         #32,R8
+          .DATA.L     H'00090009
+          .DATA.L     H'00090009
+          .DATA.L     H'00090009
+          .DATA.L     H'00090009
+          .DATA.L     H'00090009
+LP_8c0b7380:
+          .DATA.W     H'04F8
+LP_8c0b7382:
+          .DATA.W     H'6000
+LP_8c0b7384:
+          .DATA.L     _kmiHardwareResource
+LP_8c0b7388:
+          .DATA.L     _kmiDeviceExtension
+LP_8c0b738c:
+          .DATA.L     _memset
+LP_8c0b7390:
+          .DATA.L     _kmiVersionInfo
+LP_8c0b7394:
+          .DATA.L     _init_8c119058
+LP_8c0b7398:
+          .DATA.L     _kmiDeviceExtension+H'38
+LP_8c0b739c:
+          .DATA.L     _kmiDeviceExtension+H'3C
+LP_8c0b73a0:
+          .DATA.L     _kmiDeviceExtension+H'40
+LP_8c0b73a4:
+          .DATA.L     _kmiInitCallback
+LP_8c0b73a8:
+          .DATA.L     _kmiDeviceExtension+H'20C
+LP_8c0b73ac:
+          .DATA.L     _kmiDeviceExtension+H'210
+LP_8c0b73b0:
+          .DATA.L     _const_8c10d1d4
+LP_8c0b73b4:
+          .DATA.L     _kmiGetProfileInt
+LP_8c0b73b8:
+          .DATA.L     _const_8c10d1dc
+LP_8c0b73bc:
+          .DATA.L     _kmiDeviceExtension+H'1E8
+LP_8c0b73c0:
+          .DATA.L     _kmiDeviceExtension+H'1E4
+LP_8c0b73c4:
+          .DATA.L     H'00010000
+LP_8c0b73c8:
+          .DATA.L     _kmiDeviceExtension+H'14
+LP_8c0b73cc:
+          .DATA.L     H'00800000
+LP_8c0b73d0:
+          .DATA.L     _kmiDeviceExtension+H'18
+LP_8c0b73d4:
+          .DATA.L     _kmiDeviceExtension+H'1C
+LP_8c0b73d8:
+          .DATA.L     _kmiDeviceExtension+H'1CC
+LP_8c0b73dc:
+          .DATA.L     _kmiDeviceExtension+H'1C8
+LP_8c0b73e0:
+          .DATA.L     _kmiDeviceExtension+H'1C4
+LP_8c0b73e4:
+          .DATA.L     _kmiDeviceExtension+H'1E0
+LP_8c0b73e8:
+          .DATA.L     _kmiDeviceExtension+H'2AC
+LP_8c0b73ec:
+          .DATA.L     _kmiInitializeBackGroundPlane
+LP_8c0b73f0:
+          .DATA.L     _const_8c10d1e8
+LP_8c0b73f4:
+          .DATA.L     H'0007A000
+LP_8c0b73f8:
+          .DATA.L     _const_8c10d1f4
+LP_8c0b73fc:
+          .DATA.L     H'00180000
+LP_8c0b7400:
+          .DATA.L     _const_8c10d200
+LP_8c0b7404:
+          .DATA.L     _const_8c10d210
+LP_8c0b7408:
+          .DATA.L     _kmiDeviceExtension+H'98
+LP_8c0b740c:
+          .DATA.L     _kmiDeviceExtension+H'9C
+LP_8c0b7410:
+          .DATA.L     H'007D0000
+LP_8c0b7414:
+          .DATA.L     H'00400000
+          .DATA.L     H'00090009
+          .DATA.L     H'00090009
+LAB_8c0b7420:
+          MOV.L       LP_8c0b75c0,R0
+          MOV.L       R5,@(R0,R4)
+          MOV         R5,R2
+          MOV         R0,R3
+          ADD         R11,R2
+          ADD         R4,R3
+          MOV.L       R2,@(4,R3)
+          MOV         R5,R2
+          MOV         R0,R3
+          ADD         R7,R2
+          ADD         R4,R3
+          MOV.L       R2,@(8,R3)
+          MOV.L       @R15,R2
+          MOV         R0,R3
+          ADD         R4,R3
+          ADD         R5,R2
+          MOV.L       R2,@(12,R3)
+          MOV         R9,R3
+          MOV.L       LP_8c0b75c4,R0
+          SUB         R5,R3
+          MOV.L       R3,@(R0,R6)
+          ADD         #16,R4
+          ADD         R10,R5
+          ADD         #4,R6
+LAB_8c0b7450:
+          CMP/HS      R8,R4
+          BF          LAB_8c0b7420
+          MOV.L       LP_8c0b75c8,R3
+          MOV.L       R14,@R3
+          MOV.L       LP_8c0b75cc,R2
+          MOV.L       R14,@R2
+          MOV.L       LP_8c0b75d0,R1
+          MOV.L       R14,@R1
+          ADD         #12,R3
+          MOV         #-1,R4
+          MOV.L       R4,@R3
+          MOV.L       LP_8c0b75d4,R2
+          MOV.L       R4,@R2
+          ADD         #12,R1
+          MOV.L       R4,@R1
+          ADD         #12,R3
+          MOV.L       R14,@R3
+          ADD         #12,R2
+          MOV.L       R14,@R2
+          ADD         #12,R1
+          MOV.L       R14,@R1
+          MOV.L       LP_8c0b75d8,R3
+          MOV.L       R14,@R3
+          MOV.L       LP_8c0b75dc,R2
+          MOV.L       R14,@R2
+          MOV.L       LP_8c0b75e8,R5
+          MOV         #1,R1
+          MOV.L       LP_8c0b75ec,R4
+          MOV.L       LP_8c0b75e4,R6
+          MOV.L       LP_8c0b75e0,R0
+          JSR         @R13
+          MOV.L       R1,@R0
+          MOV.L       LP_8c0b75f0,R3
+          MOV.L       R0,@R3
+          MOV.L       LP_8c0b75ec,R4
+          MOV.L       LP_8c0b75f4,R5
+          JSR         @R13
+          MOV         R10,R6
+          MOV.L       LP_8c0b75f8,R2
+          MOV.L       R0,@R2
+          MOV.L       LP_8c0b75fc,R5
+          MOV         #0,R6
+          JSR         @R13
+          MOV         R12,R4
+          MOV.L       LP_8c0b7600,R3
+          MOV.L       R0,@R3
+          MOV.L       LP_8c0b7604,R5
+          MOV         #10,R6
+          JSR         @R13
+          MOV         R12,R4
+          MOV.L       LP_8c0b7608,R2
+          MOV.L       R0,@R2
+          MOV.L       LP_8c0b760c,R5
+          MOV         #10,R6
+          JSR         @R13
+          MOV         R12,R4
+          MOV.L       LP_8c0b7610,R3
+          MOV.L       R0,@R3
+          MOV.L       LP_8c0b7614,R5
+          MOV         #10,R6
+          JSR         @R13
+          MOV         R12,R4
+          MOV.L       LP_8c0b7618,R2
+          MOV.L       R0,@R2
+          MOV.L       LP_8c0b761c,R3
+          MOV.L       R14,@R3
+          MOV.L       LP_8c0b7620,R0
+          MOV         #1,R1
+          MOV.L       R1,@R0
+          MOV.L       LP_8c0b7624,R1
+          MOV         #15,R2
+          MOV.L       R2,@R1
+          MOV.L       @R1,R3
+          OR          R14,R3
+          MOV.L       R3,@R1
+          MOV.L       LP_8c0b7628,R2
+          MOV.L       R14,@R2
+          MOV.L       LP_8c0b762c,R3
+          MOV.L       R14,@R3
+          MOV.L       LP_8c0b7630,R3
+          JSR         @R3
+          NOP
+          ADD         #12,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+_kmiReleaseHardware:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c0b7634,R2
+          MOV.L       @R2,R3
+          TST         R3,R3
+          BT          LAB_8c0b751e
+          MOV.L       LP_8c0b7638,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0b7634,R3
+          MOV         #0,R2
+          MOV.L       R2,@R3
+LAB_8c0b751e:
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_kmiInitializeHardware:
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          MOV.L       LP_8c0b763c,R1
+          JSR         @R1
+          NOP
+          MOV.L       LP_8c0b7640,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0b7644,R1
+          JSR         @R1
+          NOP
+          MOV.L       LP_8c0b7648,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0b764c,R1
+          JSR         @R1
+          NOP
+          MOV.L       LP_8c0b7650,R3
+          JSR         @R3
+          NOP
+          MOV.L       LP_8c0b7658,R0
+          MOV.L       LP_8c0b7654,R1
+          MOV.L       R1,@R0
+          MOV.L       LP_8c0b765c,R3
+          MOV         #0,R14
+          MOV.L       R14,@R3
+          MOV.L       LP_8c0b7660,R2
+          MOV.L       R14,@R2
+          MOV.L       LP_8c0b7664,R1
+          MOV.L       R14,@R1
+          MOV.L       LP_8c0b7624,R0
+          MOV.L       R14,@-R15
+          MOV.L       @R0,R3
+          MOV.L       LP_8c0b75c0,R7
+          MOV.L       R3,@-R15
+          MOV.L       @(12,R7),R7
+          MOV.L       LP_8c0b75c0,R6
+          MOV         #-7,R3
+          SHLD        R3,R7
+          MOV.L       @(8,R6),R6
+          MOV.L       LP_8c0b75c0,R5
+          SHLD        R3,R6
+          MOV.L       @(4,R5),R5
+          MOV.L       LP_8c0b75c0,R4
+          SHLD        R3,R5
+          MOV.L       @R4,R4
+          MOV.L       LP_8c0b7668,R2
+          JSR         @R2
+          SHLD        R3,R4
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_kmiVerifyWriteRegister:
+          MOV.L       LP_8c0b766c,R3
+          JMP         @R3
+          NOP
+_kmiWaitAccurate:
+          ADD         #-4,R15
+          MOVA        LP_8c0b7670,R0
+          FMOV        FR4,FR2
+          MOV         #0,R3
+          MOV.L       R3,@R15
+          FMOV        @R0,FR3
+          MOV.L       @R15,R3
+          FMUL        FR3,FR2
+          FTRC        FR2,FPUL
+          STS         FPUL,R4
+          CMP/HS      R4,R3
+          BT          LAB_8c0b75b8
+LAB_8c0b75ac:
+          MOV.L       @R15,R1
+          ADD         #1,R1
+          MOV.L       R1,@R15
+          MOV.L       @R15,R3
+          CMP/HS      R4,R3
+          BF          LAB_8c0b75ac
+LAB_8c0b75b8:
+          RTS
+          ADD         #4,R15
+          .DATA.L     H'00090009
+LP_8c0b75c0:
+          .DATA.L     _kmiDeviceExtension+H'70
+LP_8c0b75c4:
+          .DATA.L     _kmiDeviceExtension+H'90
+LP_8c0b75c8:
+          .DATA.L     _kmiDeviceExtension+H'34C
+LP_8c0b75cc:
+          .DATA.L     _kmiDeviceExtension+H'428
+LP_8c0b75d0:
+          .DATA.L     _kmiDeviceExtension+H'354
+LP_8c0b75d4:
+          .DATA.L     _kmiDeviceExtension+H'35C
+LP_8c0b75d8:
+          .DATA.L     _kmiDeviceExtension+H'434
+LP_8c0b75dc:
+          .DATA.L     _kmiDeviceExtension+H'43C
+LP_8c0b75e0:
+          .DATA.L     _kmiDeviceExtension+H'438
+LP_8c0b75e4:
+          .DATA.L     H'ACC00000
+LP_8c0b75e8:
+          .DATA.L     _const_8c10d230
+LP_8c0b75ec:
+          .DATA.L     _const_8c10d220
+LP_8c0b75f0:
+          .DATA.L     _kmiDeviceExtension+H'448
+LP_8c0b75f4:
+          .DATA.L     _const_8c10d23c
+LP_8c0b75f8:
+          .DATA.L     _kmiDeviceExtension+H'44C
+LP_8c0b75fc:
+          .DATA.L     _const_8c10d248
+LP_8c0b7600:
+          .DATA.L     _kmiDeviceExtension+H'68
+LP_8c0b7604:
+          .DATA.L     _const_8c10d258
+LP_8c0b7608:
+          .DATA.L     _kmiDeviceExtension+H'228
+LP_8c0b760c:
+          .DATA.L     _const_8c10d268
+LP_8c0b7610:
+          .DATA.L     _kmiDeviceExtension+H'22C
+LP_8c0b7614:
+          .DATA.L     _const_8c10d278
+LP_8c0b7618:
+          .DATA.L     _kmiDeviceExtension+H'230
+LP_8c0b761c:
+          .DATA.L     _kmiDeviceExtension+H'1D8
+LP_8c0b7620:
+          .DATA.L     _kmiDeviceExtension+H'1DC
+LP_8c0b7624:
+          .DATA.L     _kmiDeviceExtension+H'6C
+LP_8c0b7628:
+          .DATA.L     _kmiDeviceExtension+H'21C
+LP_8c0b762c:
+          .DATA.L     _kmiDeviceExtension+H'220
+LP_8c0b7630:
+          .DATA.L     _kmiInitRenderer
+LP_8c0b7634:
+          .DATA.L     _kmiHardwareResource
+LP_8c0b7638:
+          .DATA.L     _kmiUnloadDevice
+LP_8c0b763c:
+          .DATA.L     _kmiModuleInitialize
+LP_8c0b7640:
+          .DATA.L     _kmiInitializeDevice
+LP_8c0b7644:
+          .DATA.L     _kmiInitializeTA
+LP_8c0b7648:
+          .DATA.L     _kmiFBinit
+LP_8c0b764c:
+          .DATA.L     _kmiInitInterrupt
+LP_8c0b7650:
+          .DATA.L     _kmiInitializeFog
+LP_8c0b7654:
+          .DATA.L     H'00100000
+LP_8c0b7658:
+          .DATA.L     _kmiDeviceExtension+H'460
+LP_8c0b765c:
+          .DATA.L     _kmiDeviceExtension+H'464
+LP_8c0b7660:
+          .DATA.L     _kmiDeviceExtension+H'468
+LP_8c0b7664:
+          .DATA.L     _kmiDeviceExtension+H'46C
+LP_8c0b7668:
+          .DATA.L     _kmiSetTAEnvironment
+LP_8c0b766c:
+          .DATA.L     _kmiWriteRegister
+LP_8c0b7670:
+          .DATA.L     H'44FA0000
+          .DATA.L     H'00090009
+          .DATA.L     H'00090009
+          .DATA.L     H'00090009
+_kmiFatalErrorEntry:
+          MOV.L       LP_8c0b76a0,R3
+          MOV.L       R4,@-R15
+          MOV.L       @R3,R2
+          JMP         @R2
+          ADD         #4,R15
+_kmSetPALEXTCallback:
+          RTS
+          MOV         #0,R0
+          .DATA.W     H'0009
+          .DATA.L     H'00090009
+          .DATA.L     H'00090009
+          .DATA.L     H'00090009
+          .DATA.L     H'00090009
+LP_8c0b76a0:
+          .DATA.L     _kmiDeviceExtension+H'274
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .SECTION    CSG, DATA, ALIGN=4
+_kmiBtBuild:
+          .DATA.L     _const_8c10d288
+_const_8c10d1d4:
+          .DATA.L     H'444E4552
+          .DATA.L     H'00005245
+_const_8c10d1dc:
+          .DATA.L     H'4E595356
+          .DATA.L     H'756F4343
+          .DATA.L     H'0000746E
+_const_8c10d1e8:
+          .DATA.L     H'69676552
+          .DATA.L     H'69536E6F
+          .DATA.L     H'0000657A
+_const_8c10d1f4:
+          .DATA.L     H'4C6A624F
+          .DATA.L     H'53747369
+          .DATA.L     H'00657A69
+_const_8c10d200:
+          .DATA.L     H'50505349
+          .DATA.L     H'6D617261
+          .DATA.L     H'657A6953
+          .DATA.L     H'00000000
+_const_8c10d210:
+          .DATA.L     H'50505354
+          .DATA.L     H'6D617261
+          .DATA.L     H'657A6953
+          .DATA.L     H'00000000
+_const_8c10d220:
+          .DATA.L     H'74726556
+          .DATA.L     H'75427865
+          .DATA.L     H'72656666
+          .DATA.L     H'00000000
+_const_8c10d230:
+          .DATA.L     H'66667542
+          .DATA.L     H'61427265
+          .DATA.L     H'00006573
+_const_8c10d23c:
+          .DATA.L     H'66667542
+          .DATA.L     H'69537265
+          .DATA.L     H'0000657A
+_const_8c10d248:
+          .DATA.L     H'6C6F6F50
+          .DATA.L     H'54676E69
+          .DATA.L     H'61745341
+          .DATA.L     H'00737574
+_const_8c10d258:
+          .DATA.L     H'646E6552
+          .DATA.L     H'69547265
+          .DATA.L     H'754F656D
+          .DATA.L     H'00000074
+_const_8c10d268:
+          .DATA.L     H'74726556
+          .DATA.L     H'69547865
+          .DATA.L     H'754F656D
+          .DATA.L     H'00000074
+_const_8c10d278:
+          .DATA.L     H'4E595356
+          .DATA.L     H'6D695443
+          .DATA.L     H'74754F65
+          .DATA.L     H'00000000
+_const_8c10d288:
+          .DATA.L     H'314D4B0A
+          .DATA.L     H'6D6F614E
+          .DATA.L     H'65562069
+          .DATA.L     H'2E312072
+          .DATA.L     H'42203333
+          .DATA.L     H'646C6975
+          .DATA.L     H'766F4E3A
+          .DATA.L     H'20353120
+          .DATA.L     H'39393931
+          .DATA.L     H'3A303220
+          .DATA.L     H'343A3132
+          .DATA.L     H'00000A38
+          .SECTION    DSG, DATA, ALIGN=4
+_init_8c119058:
+          .DATA.L     H'4F430A0D
+          .DATA.L     H'49525950
+          .DATA.L     H'20544847
+          .DATA.L     H'20202020
+          .DATA.L     H'28202020
+          .DATA.L     H'4E202943
+          .DATA.L     H'20204345
+          .DATA.L     H'20202020
+          .DATA.L     H'6F432020
+          .DATA.L     H'726F7072
+          .DATA.L     H'6F697461
+          .DATA.L     H'3931206E
+          .DATA.L     H'0A0D3839
+          .DATA.L     H'6C410A0D
+          .DATA.L     H'6972206C
+          .DATA.L     H'73746867
+          .DATA.L     H'73657220
+          .DATA.L     H'65767265
+          .DATA.L     H'79622064
+          .DATA.L     H'43454E20
+          .DATA.L     H'726F4320
+          .DATA.L     H'61726F70
+          .DATA.L     H'6E6F6974
+          .DATA.L     H'6854202E
+          .DATA.L     H'70207369
+          .DATA.L     H'72676F72
+          .DATA.L     H'6D206D61
+          .DATA.L     H'20747375
+          .DATA.L     H'0A0D6562
+          .DATA.L     H'64657375
+          .DATA.L     H'6C6F7320
+          .DATA.L     H'20796C65
+          .DATA.L     H'20726F66
+          .DATA.L     H'20656874
+          .DATA.L     H'70727570
+          .DATA.L     H'2065736F
+          .DATA.L     H'20726F66
+          .DATA.L     H'63696877
+          .DATA.L     H'74692068
+          .DATA.L     H'73617720
+          .DATA.L     H'72756620
+          .DATA.L     H'6873696E
+          .DATA.L     H'62206465
+          .DATA.L     H'454E2079
+          .DATA.L     H'430A0D43
+          .DATA.L     H'6F70726F
+          .DATA.L     H'69746172
+          .DATA.L     H'202E6E6F
+          .DATA.L     H'70206F4E
+          .DATA.L     H'20747261
+          .DATA.L     H'7420666F
+          .DATA.L     H'20736968
+          .DATA.L     H'676F7270
+          .DATA.L     H'206D6172
+          .DATA.L     H'2079616D
+          .DATA.L     H'72206562
+          .DATA.L     H'6F727065
+          .DATA.L     H'65637564
+          .DATA.L     H'726F2064
+          .DATA.L     H'69640A0D
+          .DATA.L     H'6F6C6373
+          .DATA.L     H'20646573
+          .DATA.L     H'6F206F74
+          .DATA.L     H'72656874
+          .DATA.L     H'69202C73
+          .DATA.L     H'6E61206E
+          .DATA.L     H'6F662079
+          .DATA.L     H'202C6D72
+          .DATA.L     H'68746977
+          .DATA.L     H'2074756F
+          .DATA.L     H'20656874
+          .DATA.L     H'6F697270
+          .DATA.L     H'72772072
+          .DATA.L     H'65747469
+          .DATA.L     H'700A0D6E
+          .DATA.L     H'696D7265
+          .DATA.L     H'6F697373
+          .DATA.L     H'666F206E
+          .DATA.L     H'43454E20
+          .DATA.L     H'726F4320
+          .DATA.L     H'61726F70
+          .DATA.L     H'6E6F6974
+          .DATA.L     H'550A0D2E
+          .DATA.L     H'6F206573
+          .DATA.L     H'6F632066
+          .DATA.L     H'69727970
+          .DATA.L     H'20746867
+          .DATA.L     H'69746F6E
+          .DATA.L     H'64206563
+          .DATA.L     H'2073656F
+          .DATA.L     H'20746F6E
+          .DATA.L     H'64697665
+          .DATA.L     H'65636E65
+          .DATA.L     H'62757020
+          .DATA.L     H'6163696C
+          .DATA.L     H'6E6F6974
+          .DATA.L     H'20666F20
+          .DATA.L     H'73696874
+          .DATA.L     H'72700A0D
+          .DATA.L     H'6172676F
+          .DATA.L     H'0A0D2E6D
+          .DATA.L     H'65440A0D
+          .DATA.L     H'6F6C6576
+          .DATA.L     H'20646570
+          .DATA.L     H'0D207962
+          .DATA.L     H'202A200A
+          .DATA.L     H'696D6553
+          .DATA.L     H'646E6F63
+          .DATA.L     H'6F746375
+          .DATA.L     H'6F532072
+          .DATA.L     H'6974756C
+          .DATA.L     H'45206E6F
+          .DATA.L     H'6E69676E
+          .DATA.L     H'69726565
+          .DATA.L     H'4420676E
+          .DATA.L     H'73697669
+          .DATA.L     H'0D6E6F69
+          .DATA.L     H'2020200A
+          .DATA.L     H'2043454E
+          .DATA.L     H'70726F43
+          .DATA.L     H'74616C6F
+          .DATA.L     H'2E6E6F69
+          .DATA.L     H'2A200A0D
+          .DATA.L     H'6D6F4820
+          .DATA.L     H'754D2065
+          .DATA.L     H'6D69746C
+          .DATA.L     H'61696465
+          .DATA.L     H'76654420
+          .DATA.L     H'706F6C65
+          .DATA.L     H'746E656D
+          .DATA.L     H'76694420
+          .DATA.L     H'6F697369
+          .DATA.L     H'200A0D6E
+          .DATA.L     H'454E2020
+          .DATA.L     H'6F432043
+          .DATA.L     H'6C6F7072
+          .DATA.L     H'6F697461
+          .DATA.L     H'200A0D6E
+          .DATA.L     H'6C43202A
+          .DATA.L     H'746E6569
+          .DATA.L     H'72655320
+          .DATA.L     H'20726576
+          .DATA.L     H'74666F53
+          .DATA.L     H'65726177
+          .DATA.L     H'76654420
+          .DATA.L     H'706F6C65
+          .DATA.L     H'746E656D
+          .DATA.L     H'76694420
+          .DATA.L     H'6F697369
+          .DATA.L     H'200A0D6E
+          .DATA.L     H'454E2020
+          .DATA.L     H'6F532043
+          .DATA.L     H'61777466
+          .DATA.L     H'4C2C6572
+          .DATA.L     H'0D2E6474
+          .DATA.L     H'0000000A
+_kmiHardwareResource:
+          .DATA.L     H'00000000
+          .SECTION    BSG, DATA, ALIGN=4
+_kmiDeviceExtension:
+          .RES.B      1272
+_kmiVersionInfo:
+          .RES.B      20
+          .END
