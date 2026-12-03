@@ -1614,6 +1614,7 @@ Each one says what was done and how to undo it.
     still built from asm. Undo: revert the commit.
     Reverted (Decided 2026-12-02): not a match, so the code is back to
     `while ((int) &top == -1)` (25, 17); the finding is under Open.
+    Reinstated by Taken 127, with which it matches.
 
 122. **`TitleDrawPrompt_8c02b8d4` declares `blink` first.** SHC emits a
     block's initializers in declaration order, so `blink = 0` (a copy of
@@ -1672,6 +1673,23 @@ Each one says what was done and how to undo it.
     the same; `volatile`, a one-element array, `*&` or casts at the read
     do not. Found by an agent with the R10.1 scratch-pick tools
     (`naomi_wip/r10_picks/agent_b`). Unit 351 -> 345. Undo: revert the
+    commit.
+
+127. **The `nlaJAMMAAcknowledge2` pair: Taken 121's unassigned `ret`, and
+    dead code in the copy loop** (`if (0) { continue; }`; both guesses,
+    for review). With both, both functions match (25, 17 -> 0). The copy
+    loop: SHC emits a constant-bound index loop as counted (no guard, falls
+    into the body) and rotates a pointer loop behind a `cmp/hs` guard; a
+    `continue` keeps the step in its own block, so the loop is neither,
+    and strength reduction gives the ROM's end pointer and `bra` to the
+    bottom test. About 60 natural loop forms give a guard or direct entry
+    (probes); only `continue`, `!(..)`, `&&` and goto loops give the
+    `bra`, and none of those reaches 0 without `ret`. A bare `continue;`
+    ending the body is the same 0. `libam.lib`'s later `nlam` keeps `top`
+    in its own slot as a plain local (so `&top` is not needed) and tests
+    the send's result, its copy loop direct-entry: the ROM's version
+    differs in both. Found by an agent with the R10.1 tools
+    (`naomi_wip/r10_picks/agent_c`). Unit 345 -> 303. Undo: revert the
     commit.
 
 ## Decided (2026-11-28)
@@ -1811,7 +1829,7 @@ Each one says what was done and how to undo it.
   between the load and the store clears the last and previous-node
   registers, so the word is picked into r3 again; the ROM's r2 means r3
   was still recent there.
-- **`0475c4`: eight functions do not match** (119 of 127 do; the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126); the unit is still built
+- **`0475c4`: six functions do not match** (121 of 127 do; the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   Fourth pass: the counts reproduce (504 lines); the forcing oracle runs
@@ -2747,3 +2765,4 @@ Each one says what was done and how to undo it.
 - naomi: the oracle's scratch-pick tools ported to R10.1's shcgen (`naomi_wip/r10_picks`): `--picks`/`scratch:` work on NAOMI units, `pickstate.py` explains each pick; recorded under Open.
 - naomi/src: `0475c4`'s `backupSize` spells the data address as the end of the header, the CRC functions read `b` before the size: four match, `FUN_8c047716` 24 -> 6, 423 -> 351 (Taken 125).
 - naomi/src: `0475c4`'s `var_8c2535e0` a one-member struct (a guess, for review): `nlaUpdateTotalTime` 6 -> 0, 351 -> 345 (Taken 126).
+- naomi/src: the `nlaJAMMAAcknowledge2` pair matches with the unassigned `ret` back and dead code in the copy loop (guesses, for review): 25, 17 -> 0, 345 -> 303 (Taken 127).

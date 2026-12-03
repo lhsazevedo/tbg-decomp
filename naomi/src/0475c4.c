@@ -2410,6 +2410,7 @@ void *nlaJAMMAAcknowledge2(int id, int node, int bytes, char *command) {
     int i;
     int n;
     KdDevice *device;
+    int ret;
 
     if (bytes < 0 || bytes > 12) {
         return (void *) -1;
@@ -2427,16 +2428,20 @@ void *nlaJAMMAAcknowledge2(int id, int node, int bytes, char *command) {
         *p++ = *command++;
     }
     n = (p - top) / 4 + 1;
-    /* The ROM compares a frame slot's address, not the result: it never
-       retries. */
+    /* ret is never assigned: SHC tests r15 for it, so this never retries. */
     do {
         mpdrv_setcmd(0, 0x86, 0, 0, frame, n);
-    } while ((int) &top == -1);
+    } while (ret == -1);
     device = kdGetDevice(0);
     src = device->data_0x08;
     src += 5;
     for (i = 0; i < 16; i++) {
         nlaInput6149[i] = *src++;
+        /* Retail dead code, its content a guess: it keeps SHC from counting
+           the loop, which the ROM enters by a bra to its test. */
+        if (0) {
+            continue;
+        }
     }
     return device->data_0x08 + 21;
 }
@@ -2449,6 +2454,7 @@ void *nlaJAMMAAcknowledge2Double(int id, int nodes, int bytes, char *command) {
     int i;
     int n;
     KdDevice *device;
+    int ret;
 
     if (bytes < 0 || bytes > 12) {
         return (void *) -1;
@@ -2465,16 +2471,20 @@ void *nlaJAMMAAcknowledge2Double(int id, int nodes, int bytes, char *command) {
         *p++ = *command++;
     }
     n = (p - top) / 4 + 1;
-    /* The ROM compares a frame slot's address, not the result: it never
-       retries. */
+    /* ret is never assigned: SHC tests r15 for it, so this never retries. */
     do {
         mpdrv_setcmd(0, 0x86, 0, 0, frame, n);
-    } while ((int) &top == -1);
+    } while (ret == -1);
     device = kdGetDevice(0);
     src = device->data_0x08;
     src += 5;
     for (i = 0; i < 16; i++) {
         nlaInput6149[i] = *src++;
+        /* Retail dead code, its content a guess: it keeps SHC from counting
+           the loop, which the ROM enters by a bra to its test. */
+        if (0) {
+            continue;
+        }
     }
     return device->data_0x08 + 21;
 }
