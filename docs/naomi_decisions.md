@@ -2058,6 +2058,21 @@ Each one says what was done and how to undo it.
 
 ## Open (yours)
 
+- **`04b554` (`nlajmold.c`): where `nlaOldJAMMAIOID` is declared**
+  (2026-12-03). The C byte-matches (`nlajmold.c` 1.2, P 700 bytes, 10
+  relocations) but for one declaration: `nlaInitOldJAMMA` reads
+  `0475c4`'s `nlaOldJAMMAIOID`, the last public B symbol before
+  `var_8c2535e0`, after ~50 statics. Any declaration in `0475c4.h` (`[128]`
+  or `[]`) moves it ahead of them, since B follows first declaration, and
+  the NAOMI build differs. Sega's `nlajmold.c` declares it locally
+  (`extern char nlaOldJAMMAIOID[];`), and no NAOMI SDK header declares it.
+  Options: (a) Sega's local extern in `04b554.c`, an exception to the
+  no-local-extern rule (check_naming flags it); (b) the B-layout pattern:
+  every B symbol from `var_8c252674` to `nlaOldJAMMAIOID` declared public
+  in `0475c4.h` in address order, with KEEP_PUBLIC entries (~50 symbols
+  of another unit for one extern). Draft without the declaration:
+  `naomi_wip/sdk_src_match/04b554_draft.c`; no tests yet, the unit still
+  builds from asm.
 - **For review: guesses committed on a match** (Decided 2026-12-03): Taken
   126 (`var_8c2535e0` a one-member struct), 127 (the
   `nlaJAMMAAcknowledge2` pair's unassigned `ret` and dead `continue`), 130
