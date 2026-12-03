@@ -14,7 +14,7 @@ input @DC_SDK@\Libraries\sh4nlfzn.lib(__modlu)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(__q_fmvn)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(__s_mvn)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(acosf)
-input @naomi/lib/sdk/04af84@
+input @DC_SDK@\Libraries\sh4nlfzn.lib(asinf)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(atan2f)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(memcpy)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(memset)
