@@ -43,14 +43,15 @@ input @DC_SDK@\Libraries\sh4nlfzn.lib(vsprintf)
 input @naomi/lib/sdk/04bca4@
 input @DC_SDK@\Libraries\sh4nlfzn.lib(__q_scpy)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(_fmtout)
-input @naomi/lib/sdk/04c9ec@
+input @SDK:1.55J@\shc\lib\Sh4nlfzn.lib(_i_atans)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(_i_ldes)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(cos)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(strcat)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(strncpy)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(consts)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(_a_atans)
-input @naomi/lib/sdk/04cd50@
+input @SDK:1.55J@\shc\lib\Sh4nlfzn.lib(_i_fmds)
+input @SDK:1.55J@\shc\lib\Sh4nlfzn.lib(_in_coss)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(_xtostr)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(toupper)
 input @DC_SDK@\Libraries\sh4nlfzn.lib(_ctype)
