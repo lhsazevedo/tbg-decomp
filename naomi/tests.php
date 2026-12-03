@@ -1407,6 +1407,69 @@ return [
         ],
         [
             "tests" => [
+                "tests/lib/sdk/10a94c_sd_pstm_get_drct_lev/8c10a94c_sdPstmGetDrctLev.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/10a94c_sd_pstm_get_drct_lev.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/10a94c_sd_pstm_get_drct_lev.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/10a9e0_sd_pstm_get_err/8c10a9e0_sdPstmGetErr.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/10a9e0_sd_pstm_get_err.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/10a9e0_sd_pstm_get_err.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/10aaa4_sd_pstm_get_fx_lev/8c10aaa4_sdPstmGetFxLev.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/10aaa4_sd_pstm_get_fx_lev.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/10aaa4_sd_pstm_get_fx_lev.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/10ab4c_sd_pstm_get_pan/8c10ab4c_sdPstmGetPan.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/10ab4c_sd_pstm_get_pan.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/10ab4c_sd_pstm_get_pan.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/10abf4_sd_pstm_get_pitch/8c10abf4_sdPstmGetPitch.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/10abf4_sd_pstm_get_pitch.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/10abf4_sd_pstm_get_pitch.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/10aca0_sd_pstm_get_total_smp_frame/8c10aca0_sdPstmGetTotalSmpFrame.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/10aca0_sd_pstm_get_total_smp_frame.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/10aca0_sd_pstm_get_total_smp_frame.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/10ad48_sd_pstm_get_vol/8c10ad48_sdPstmGetVol.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/10ad48_sd_pstm_get_vol.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/10ad48_sd_pstm_get_vol.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/028ce4_title/8c028ce4_rowSlideOut.php",
                 "tests/028ce4_title/8c028d60_rowSlideIn.php",
                 "tests/028ce4_title/8c028e00_rowShown.php",

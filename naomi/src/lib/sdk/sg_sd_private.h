@@ -27,6 +27,31 @@ typedef struct {
     Uint8 field_0x220[0x80];
 } SDS_PSTM_WRK;
 
+/* A PCM stream slot's state, in sound memory */
+typedef struct {
+    Uint8 field_0x00[2];
+    Uint16 err;                 /* 0x02 */
+    Uint8 field_0x04;
+    Sint8 vol;                  /* 0x05, biased by 0x80 */
+    Uint8 field_0x06;
+    Sint8 pan;                  /* 0x07, biased by 0x80 */
+    Uint8 field_0x08[2];
+    Sint8 fxLev;                /* 0x0a, biased by 0x80 */
+    Uint8 field_0x0b;
+    Sint8 drctLev;              /* 0x0c, biased by 0x80 */
+    Uint8 field_0x0d[3];
+    Sint32 pitch;               /* 0x10, biased by 0x8000 */
+    Uint8 field_0x14[0xc];
+    Uint32 totalSmpFrame;       /* 0x20 */
+    Uint8 field_0x24[0x1c];
+} SDS_SND_PSTM_SLOT;
+
+/* Sound memory, as the library reads it */
+typedef struct {
+    Uint8 field_0x0000[0x1200];
+    SDS_SND_PSTM_SLOT pstmSlot[64]; /* 0x1200 */
+} SDS_SND_MEM;
+
 /* Where a bank sits in sound memory */
 typedef struct {
     Sint32 ptr;
@@ -55,7 +80,9 @@ typedef struct {
     Sint32 memBlkTransferring;  /* 0x064 */
     Uint8 field_0x068[0x14];
     SDE_MEMBLK_TRANSFER_MODE memBlkTransferMode; /* 0x07c */
-    Uint8 field_0x080[0x24];
+    Uint8 field_0x080[8];
+    SDS_SND_MEM *sndMem;        /* 0x088, a sound-memory address */
+    Uint8 field_0x08c[0x18];
     SDS_BANK_TBL bankTbl;       /* 0x0a4 */
     Uint8 field_0x344[0xf4];
     SD_ERR_CALLBACK_FUNC errCallback; /* 0x438 */
@@ -78,6 +105,14 @@ SDE_ERR sdMemBlkCheck(SDMEMBLK handle);
 Void sdMemBlkServer(Void);
 /* sg_sd.lib(sd_host_cmd_set_) */
 SDE_ERR sdHostCmdSet(SDS_HOST_CMD *cmd);
+/* sg_sd.lib(sd_snd_mem_read_sint8_) */
+SDE_ERR sdSndMemReadSint8(Sint32 adr, Sint8 *data);
+/* sg_sd.lib(sd_snd_mem_read_uint16_) */
+SDE_ERR sdSndMemReadUint16(Sint32 adr, Uint16 *data);
+/* sg_sd.lib(sd_snd_mem_read_sint32_) */
+SDE_ERR sdSndMemReadSint32(Sint32 adr, Sint32 *data);
+/* sg_sd.lib(sd_snd_mem_read_uint32_) */
+SDE_ERR sdSndMemReadUint32(Sint32 adr, Uint32 *data);
 /* sg_sd.lib(sd_sys_err_trap_) */
 Void sdSysErrTrap(Void *func, SDE_ERR err);
 

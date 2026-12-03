@@ -421,6 +421,11 @@ Built from `naomi/src`:
 - `09f7d4_sd_snd_mem_get_bank_stat` (library, sg_sd 2.02.01's member,
   written from the ROM; PSG): a bank's place (pointer, size) from the
   work's bank table, by data type and number.
+- `10a94c_sd_pstm_get_drct_lev`, `10a9e0_sd_pstm_get_err`,
+  `10aaa4_sd_pstm_get_fx_lev`, `10ab4c_sd_pstm_get_pan`,
+  `10abf4_sd_pstm_get_pitch`, `10aca0_sd_pstm_get_total_smp_frame`,
+  `10ad48_sd_pstm_get_vol` (library, sg_sd 2.02.01's members, written
+  from the ROM; PSG): a PCM stream slot's state, read from sound memory.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

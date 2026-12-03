@@ -2630,6 +2630,24 @@ Each one says what was done and how to undo it.
     `naomi_wip/sdk_src_match/`). Every path is tested. NAOMI matching
     build matches; dcdiff: PSG matches. Undo: revert the three commits.
 
+167. **NAOMI's seven `sdPstmGet*` members (sg_sd's `sd_pstm_get_drct_lev_`,
+    `_err_`, `_fx_lev_`, `_pan_`, `_pitch_`, `_total_smp_frame_`,
+    `_vol_`) build from C, written from the ROM**: f07951f1 carved
+    `10a94c` into one unit each (`10a94c` ... `10ad48`). Each reads one
+    field of a stream slot's state in sound memory (the work's `+0x88`
+    plus `0x1200`, 0x40 bytes a slot, the slot from the port's
+    `slotNo[]`) through R10.1's `sdSndMemRead*` and unbiases it (0x80 for
+    the levels, pan and volume, 0x8000 for the pitch). Each is 1.55J's
+    member with the stream port's work 0x2A0 bytes instead of 0x350 (1
+    word); R10.1's are 0x14-0x18 bytes longer. As in 1.55J's,
+    `sdPstmGetDrctLev` never calls `sdSysErrTrap` and `sdPstmGetVol`
+    takes a null output. The port number goes through a `Sint32` local
+    (`MUL.L`), `sdPstmGetPan`'s through a `Sint8` one (`MULS.W`).
+    `sg_sd_private.h` gains the slot state and sound-memory layout (our
+    names) and the four `sdSndMemRead*`. Every path is tested; the read's
+    output is the callee's local, at its stack address. NAOMI matching
+    build matches; dcdiff: PSG matches. Undo: revert the two commits.
+
 ## Decided (2026-12-03)
 
 - **Guesses that match are committed**, each Taken entry marked "a guess, for
@@ -3738,3 +3756,4 @@ Each one says what was done and how to undo it.
 - naomi: `072c18` and `329688` were R10.1's `sd_midi_set_pitch_`/`sd_midi_set_vol_`, now linked from `sg_sd.lib` in their place (Taken 164).
 - naomi: eleven R10.1 members linked in place of gap-unit pieces (`asinf`, `njSetFogColor_`, `njSetFogTable_`, `mpsmp_`, `adx_fcch`, `sd_pstm_set_use_slot_num_`, `njGlobal_`, `sd_global_variable_`, `sd_buffer_`, `sy_g2_variable_`, `njModelGlobal_`); Kamui, `kmutil`, `njSystem_` and `sd_version_` refused (Taken 165).
 - naomi: `09f7d4_sd_snd_mem_get_bank_stat` (sg_sd 2.02.01's member) builds from C, written from the ROM; `09f434`, `09f600` renamed after their members, still asm (non-matching C kept aside); `1133e0.h` retired for `sg_sd_private.h` (Taken 166).
+- naomi: `10a94c` carved into the seven `sdPstmGet*` members (sg_sd 2.02.01), each built from C, written from the ROM; archives in `naomi/asm/matched/` (Taken 167).
