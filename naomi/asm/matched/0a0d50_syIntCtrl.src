@@ -15,7 +15,8 @@
           .IMPORT     _syIntNestCount
           .EXPORT     _syIntEnableInt
           .EXPORT     _syIntInit
-          .EXPORT     _const_8c10ccbc
+          .EXPORT     _sygIntBuild
+          .EXPORT     _sygIntVer
           .SECTION    PSG, CODE, ALIGN=4
 _syIntEnableInt:
           SHLL        R4
@@ -29,10 +30,11 @@ _syIntEnableInt:
           LDC         R0,sr
           RTS
           NOP
-          .DATA.W     H'0009
+          NOP
 LP_8c0a0d68:
           .DATA.L     H'EFFFFF0F
-          .DATA.L     H'0009000B
+          RTS
+          NOP
 _syIntInit:
           MOV.L       R14,@-R15
           ADD         #-4,R15
@@ -307,8 +309,10 @@ LAB_8c0a0f40:
           MOV.L       @R15+,R14
           .DATA.W     H'0000
           .SECTION    CSG, DATA, ALIGN=4
+_sygIntBuild:
           .DATA.L     _const_8c10ccbc
-          .DATA.L     H'00000501
+_sygIntVer:
+          .DATA.B     1,5,0,0
 _const_8c10ccbc:
           .DATA.L     H'4979730A
           .DATA.L     H'5620746E

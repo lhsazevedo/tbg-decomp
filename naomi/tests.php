@@ -1168,6 +1168,16 @@ return [
         ],
         [
             "tests" => [
+                "tests/0a0d50_syIntCtrl/8c0a0d50_syIntEnableInt.php",
+                "tests/0a0d50_syIntCtrl/8c0a0d70_syIntInit.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0a0d50_syIntCtrl.obj",
+                "../build/output_test_naomi/naomi/src/0a0d50_syIntCtrl.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/073a38_syMalloc/8c073a38_syMallocInit.php",
                 "tests/073a38_syMalloc/8c073a7e_syMallocChangeIF.php",
                 "tests/073a38_syMalloc/8c073a92_syMallocFinish.php",

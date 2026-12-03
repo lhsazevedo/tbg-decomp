@@ -92,7 +92,8 @@ from build import UNITS, NAOMI_UNITS, SDKS, VERSIONS, c_source, library_units
 
 SH4OBJTEST = os.environ.get("SH4OBJTEST", "sh4objtest")
 
-EXTERN_DECL = re.compile(r"^extern\s+.*?\b([A-Za-z_][A-Za-z0-9_]*)\s*(?:\([^;]*\))?\s*(?:\[[^\]]*\])?\s*;\s*$")
+EXTERN_DECL = re.compile(r"^extern\s+(?:[^(;]*\(\s*\*\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)\s*\([^;]*\)"
+                         r"|.*?\b([A-Za-z_][A-Za-z0-9_]*)\s*(?:\([^;]*\))?\s*(?:\[[^\]]*\])?)\s*;\s*$")
 TRAILING_COMMENT = re.compile(r"\s*//.*$")
 
 # Public functions carry the unit's PascalCase ShortUnit prefix + a PascalCase
@@ -138,6 +139,19 @@ NO_ADDR_ALLOWLIST = {
 NO_HEADER_ALLOWLIST = {
     "_BSG_END",
     "syIntBrkRteRte",  # shinobi.lib(syIntChkIsr_); Sega's sources declare it locally
+    # shinobi.lib(syIntIsr_), declared locally by Sega's syIntCtrl_.c
+    "syIntNestCount",
+    "syIntIntStack",
+    "syIntISRRTE",
+    "syIntISRRTE_Bottom",
+    "syIntExpISRTop",
+    "syIntExpISRBottom",
+    "syIntExpMastISR",
+    "syIntISRTop",
+    "syIntISRBottom",
+    "syIntMastISR",
+    "syIntMasterISR",
+    "syIntMasterISR_2",
 }
 
 
@@ -327,7 +341,7 @@ def check_externs(repo_root, units):
             if not m:
                 violations.append(f"[{unit}] unparsed extern line: {stripped!r}")
                 continue
-            extern_named.add(m.group(1))
+            extern_named.add(m.group(1) or m.group(2))
 
         for name in sorted(extern_named | bare_declared):
             if name in NO_HEADER_ALLOWLIST:

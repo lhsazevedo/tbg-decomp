@@ -2143,6 +2143,34 @@ Each one says what was done and how to undo it.
     zeroes bytes only for a size under 4. NAOMI matching build matches;
     dcdiff: PSG, CSG, BSG match. Undo: revert the two commits.
 
+154. **NAOMI's `0a0d50_syIntCtrl` (Shinobi's `syIntCtrl_`) builds from C**:
+    `syIntInit`, `syIntEnableInt`, `sygIntBuild` and `sygIntVer` written
+    from Sega's leaked `SG_INT/syIntCtrl_.c` (the build string's
+    `__DATE__`/`__TIME__` as the ROM's text). The ROM's object is the
+    leak's byte for byte. Its carve: once Taken 148 and 149 had cut
+    `syChain_` and `sySq_` out, `0a0d50` held only `syIntCtrl_` (code, and
+    CSG from `10c824`'s end; no BSG); 230bacb4 renamed it
+    `0a0d50_syIntCtrl`, and 820884fe named its pool words for
+    `syIntISRRTE`/`syIntISRBottom` and the like, which share addresses in
+    `shinobi.lib(syIntIsr_)`. The matching build still matched.
+    `syIntEnableInt`, `ChBL` and `cacheOCBP` are Sega's `#pragma
+    inline_asm` functions, kept as written (c9978c21 builds the file
+    through `-code=asmcode`); the `#if 0` CodeWarrior arms are dropped.
+    The `syIntIsr_` symbols the unit uses (the handler blocks it copies to
+    VBR+0x000/0x100/0x400/0x600, the master ISRs, the nesting state) keep
+    Sega's local declarations, allowlisted in `check_naming`'s
+    `NO_HEADER_ALLOWLIST`; `check_naming` now also reads a
+    function-pointer `extern` (`Void (*syIntMastISR)(Uint32)`), which it
+    took for a declaration of `Void`. The header only includes `sg_Int.h`,
+    which declares both functions. Its archive moved to
+    `naomi/asm/matched/` with the C's names, `syIntEnableInt`'s alignment
+    NOP and trailing `RTS`/`NOP` decoded and the string's label unexported
+    (the string fills its last word: no pad to drop). Untested: everything
+    in `syIntInit` from the first `STC VBR` (the copies, the `OCBP`
+    purges, `USER_VECT`, clearing SR.BL), and `syIntEnableInt`'s SR write,
+    which sh4objtest does not expose. NAOMI matching build matches;
+    dcdiff: CSG matches. Undo: revert the commit (and 230bacb4, 820884fe).
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3329,3 +3357,4 @@ Each one says what was done and how to undo it.
 - naomi: `076b5c_gdfsif` (Shinobi's `GDFSIF_`, carved off the head of `076b5c` with its DSG from `1131c4`; the rest became `076d4c`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 151).
 - naomi: `0a76b0_kdapi` (Shinobi's `Kdapi_`, carved off the end of `0a75f4`, `10d0ac` and `113550` and out of `341b34`, whose tail became `3424fc`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 152).
 - naomi: `073a38_syMalloc` (Shinobi's `syMalloc_`, carved off the end of `073374`, `10beec` and `3296d8`) builds from C, from Sega's leaked source, the ROM's object the leak's byte for byte; its archive in `naomi/asm/matched/` (Taken 153).
+- naomi: `0a0d50_syIntCtrl` (Shinobi's `syIntCtrl_`, what Taken 148-149 left of `0a0d50`) builds from C, from Sega's leaked source, the ROM's object the leak's byte for byte; its archive in `naomi/asm/matched/` (Taken 154).

@@ -360,6 +360,12 @@ Built from `naomi/src`:
   `syMallocInit`. `malloc`, `free`, `calloc`, `realloc` and their `sy*`
   forms call through `sygMallocIFPtr` (`syMallocChangeIF`; NULL restores
   `sygMallocIF`, the default first-fit allocator), each under IMASK 15.
+- `0a0d50_syIntCtrl` (library, Shinobi's `syIntCtrl_.c`, written from
+  Sega's source, inline asm included; PSG/CSG): `syIntInit` copies
+  `syIntIsr_`'s handlers to VBR+0x000/0x100/0x400/0x600 (the master ISR
+  switching to its own stack in `SYD_INT_MODE_INTSTACK`), purges them from
+  the operand cache and points every user vector at `syIntBrkRteRte`;
+  `syIntEnableInt` sets IMASK and clears SR.BL.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
