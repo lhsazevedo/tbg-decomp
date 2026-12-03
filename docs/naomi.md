@@ -309,6 +309,12 @@ Built from `naomi/src`:
   `syMmuDeleteEntry` invalidates one and `syMmuCacheCtrl` sets one's C and WT
   bits. Every page gets 0x30 (Sega's "PR", also SZ0), so a 1K page maps 4K
   and a 64K one 1M.
+- `0a160c_sh4tmr` (library, Shinobi's `SH4TMR_.C`, written from Sega's
+  source; PSG/CSG/BSG, carved together from three gap units): the TMU.
+  TMU0 runs free at P/64 (`syTmrInit`; a count is 1.28 us), TMU1 counts down
+  once (`syTmrInt1Set*`) and TMU2 is the general timer (`syTmrGen*`). With a
+  callback the TMU1/TMU2 underflow interrupt calls it through a static
+  handler, without one the call waits out the count.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

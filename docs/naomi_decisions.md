@@ -1953,6 +1953,24 @@ Each one says what was done and how to undo it.
     values; the NAOMI matching build matches; dcdiff: CSG matches. Undo:
     revert the commit.
 
+147. **NAOMI's `0a160c_sh4tmr` (Shinobi's `SH4TMR_`) builds from C**: its
+    20 functions (two the static TMU1/TMU2 interrupt handlers), its four
+    static callback words and `sygTmrBuild`, written from Sega's leaked
+    `SG_SYTMR/SH4TMR_.C` (the build string's `__DATE__`/`__TIME__` as the
+    ROM's text), which compiles to the ROM's code under our SHC. 77086e70
+    carved the object whole into one unit (`carve.py` in
+    `naomi_wip/sdk_src_match`): its code (`0a160c`), its CSG from the end of
+    `10c824` and its BSG from the end of `338060`, all at `0a160c`'s place
+    in the template; the matching build still matched. `#pragma section SG`
+    as in Taken 146; the header includes `sg_sytmr.h` and `sg_tmr.h`, its
+    API's two SDK headers; Sega's register macros stay, `USER_VECT` from
+    `sg_int.h`. Its archive moved to `naomi/asm/matched/`, with the statics
+    named as Sega's (exported under `UNIT_TESTING`), `_sygTmrBuild`
+    labelled and exported and the string's label no longer exported. The
+    callback arms of `syTmrInt1SetEx` and `syTmrGenSetInt` are untested:
+    sh4objtest does not simulate `STC VBR`. NAOMI matching build matches;
+    dcdiff: PSG, CSG, BSG match. Undo: revert the two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3132,3 +3150,4 @@ Each one says what was done and how to undo it.
 - naomi: `cart`'s `nlaPFSBDecodeRead` matches (a `data` local narrowed in its first store, the limit copied in the `for` init) and `cart` builds from C (Taken 144).
 - naomi: `04b1e4` (libjamma's `nlajfunc.c`, the JVS reply handlers) builds from C, from Sega's source; its archive in `naomi/asm/matched/` (Taken 145).
 - naomi: `0c3510_syMmu` (Shinobi's `syMmu_`, with its CSG from `10dba4`) builds from C, from Sega's leaked source, in PSG/CSG through `#pragma section SG`; its archive in `naomi/asm/matched/` (Taken 146).
+- naomi: `0a160c_sh4tmr` (Shinobi's `SH4TMR_`, carved whole out of `0a160c`, `10c824` and `338060`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 147).

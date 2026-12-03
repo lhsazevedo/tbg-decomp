@@ -63,6 +63,9 @@ return new class extends TestCase {
 - Assert effects in exact execution order.
 - Assert **all** meaningful writes — including increments/decrements of struct fields.
 - Declare every symbol the code touches in `resolveSymbols()` with `setSize()`.
+- On-chip registers (P4, `>= 0xE0000000`) need no symbol: `initUint*` and
+  `shouldWrite*` take their addresses directly, but a read of one neither the
+  test nor the code has set throws.
 - If entrypoint takes non-void params, allocate and seed them.
 - Always-executed epilogue code must be asserted in every test that reaches it.
 - Use `forceStop()` when stopping before epilogue; mirror C conditions when epilogue is conditional.

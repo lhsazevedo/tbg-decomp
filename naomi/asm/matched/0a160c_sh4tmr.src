@@ -2,8 +2,6 @@
 ; @library
           .IMPORT     __divlu
           .IMPORT     __modlu
-          .EXPORT     _FUN_8c0a1768
-          .EXPORT     _FUN_8c0a178c
           .EXPORT     _syTmrCountToMicro
           .EXPORT     _syTmrDiffCount
           .EXPORT     _syTmrGenCancelInt
@@ -22,11 +20,15 @@
           .EXPORT     _syTmrInt1Set
           .EXPORT     _syTmrInt1SetEx
           .EXPORT     _syTmrMicroToCount
-          .EXPORT     _const_8c10cd20
-          .EXPORT     _var_8c3393dc
-          .EXPORT     _var_8c3393e0
-          .EXPORT     _var_8c3393e4
-          .EXPORT     _var_8c3393e8
+          .EXPORT     _sygTmrBuild
+          .AIFDEF     UNIT_TESTING
+          .EXPORT     _syTmrInt1Handler
+          .EXPORT     _syTmrInt2Handler
+          .EXPORT     _syTmrUser_handler1
+          .EXPORT     _syTmrUser_param1
+          .EXPORT     _syTmrUser_handler2
+          .EXPORT     _syTmrUser_param2
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _syTmrInit:
           MOV.L       LP_8c0a1730,R2
@@ -209,18 +211,18 @@ LP_8c0a1748:
 LP_8c0a174c:
           .DATA.L     H'FFD8001C
 LP_8c0a1750:
-          .DATA.L     _FUN_8c0a1768
+          .DATA.L     _syTmrInt1Handler
 LP_8c0a1754:
-          .DATA.L     _var_8c3393dc
+          .DATA.L     _syTmrUser_handler1
 LP_8c0a1758:
-          .DATA.L     _var_8c3393e0
+          .DATA.L     _syTmrUser_param1
 LP_8c0a175c:
           .DATA.L     H'FFD00004
 LP_8c0a1760:
           .DATA.L     H'FFD80014
 LP_8c0a1764:
           .DATA.L     H'FFD80018
-_FUN_8c0a1768:
+_syTmrInt1Handler:
           MOV.L       LP_8c0a1858,R3
           MOV.B       @R3,R0
           AND         #253,R0
@@ -239,7 +241,7 @@ _FUN_8c0a1768:
           MOV.L       @R1,R0
           JMP         @R0
           MOV.L       @R3,R4
-_FUN_8c0a178c:
+_syTmrInt2Handler:
           MOV.L       LP_8c0a1858,R3
           MOV.B       @R3,R0
           AND         #251,R0
@@ -358,19 +360,19 @@ LP_8c0a1858:
 LP_8c0a185c:
           .DATA.L     H'FFD8001C
 LP_8c0a1860:
-          .DATA.L     _var_8c3393dc
+          .DATA.L     _syTmrUser_handler1
 LP_8c0a1864:
-          .DATA.L     _var_8c3393e0
+          .DATA.L     _syTmrUser_param1
 LP_8c0a1868:
           .DATA.L     H'FFD80028
 LP_8c0a186c:
-          .DATA.L     _var_8c3393e4
+          .DATA.L     _syTmrUser_handler2
 LP_8c0a1870:
-          .DATA.L     _var_8c3393e8
+          .DATA.L     _syTmrUser_param2
 LP_8c0a1874:
           .DATA.L     H'FFD80000
 LP_8c0a1878:
-          .DATA.L     _FUN_8c0a178c
+          .DATA.L     _syTmrInt2Handler
 LP_8c0a187c:
           .DATA.L     H'FFD00004
 _syTmrGenSetClock:
@@ -554,6 +556,7 @@ LP_8c0a19b0:
 LP_8c0a19b4:
           .DATA.L     __divlu
           .SECTION    CSG, DATA, ALIGN=4
+_sygTmrBuild:
           .DATA.L     _const_8c10cd20
 _const_8c10cd20:
           .DATA.L     H'5479730A
@@ -568,12 +571,12 @@ _const_8c10cd20:
           .DATA.L     H'3A33343A
           .DATA.L     H'000A3135
           .SECTION    BSG, DATA, ALIGN=4
-_var_8c3393dc:
+_syTmrUser_handler1:
           .RES.B      4
-_var_8c3393e0:
+_syTmrUser_param1:
           .RES.B      4
-_var_8c3393e4:
+_syTmrUser_handler2:
           .RES.B      4
-_var_8c3393e8:
+_syTmrUser_param2:
           .RES.B      4
           .END

@@ -1011,6 +1011,34 @@ return [
         ],
         [
             "tests" => [
+                "tests/0a160c_sh4tmr/8c0a160c_syTmrInit.php",
+                "tests/0a160c_sh4tmr/8c0a1632_syTmrGetCount.php",
+                "tests/0a160c_sh4tmr/8c0a163c_syTmrDiffCount.php",
+                "tests/0a160c_sh4tmr/8c0a1642_syTmrCountToMicro.php",
+                "tests/0a160c_sh4tmr/8c0a1676_syTmrMicroToCount.php",
+                "tests/0a160c_sh4tmr/8c0a1690_syTmrInt1Set.php",
+                "tests/0a160c_sh4tmr/8c0a1694_syTmrInt1SetEx.php",
+                "tests/0a160c_sh4tmr/8c0a1712_syTmrInt1Cancel.php",
+                "tests/0a160c_sh4tmr/8c0a1768_syTmrInt1Handler.php",
+                "tests/0a160c_sh4tmr/8c0a178c_syTmrInt2Handler.php",
+                "tests/0a160c_sh4tmr/8c0a17b0_syTmrGenStart.php",
+                "tests/0a160c_sh4tmr/8c0a17c0_syTmrGenStop.php",
+                "tests/0a160c_sh4tmr/8c0a17ca_syTmrGenSetInt.php",
+                "tests/0a160c_sh4tmr/8c0a1836_syTmrGenCancelInt.php",
+                "tests/0a160c_sh4tmr/8c0a1880_syTmrGenSetClock.php",
+                "tests/0a160c_sh4tmr/8c0a18ba_syTmrGenSetCount.php",
+                "tests/0a160c_sh4tmr/8c0a18d4_syTmrGenGetCount.php",
+                "tests/0a160c_sh4tmr/8c0a18de_syTmrGenCountToMicro.php",
+                "tests/0a160c_sh4tmr/8c0a1934_syTmrGenMicroToCount.php",
+                "tests/0a160c_sh4tmr/8c0a19a8_syTmrGenDiffCount.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0a160c_sh4tmr.obj",
+                "../build/output_test_naomi/naomi/src/0a160c_sh4tmr.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/028ce4_title/8c028ce4_rowSlideOut.php",
                 "tests/028ce4_title/8c028d60_rowSlideIn.php",
                 "tests/028ce4_title/8c028e00_rowShown.php",
