@@ -33,7 +33,7 @@ jobs:
         run: python scripts/install_tools.py wibo sh4objtest
 
       - name: Test
-        run: python scripts/run_tests.py --parallel
+        run: python scripts/run_tests.py --parallel --workers=4
 
   check:
     name: Check

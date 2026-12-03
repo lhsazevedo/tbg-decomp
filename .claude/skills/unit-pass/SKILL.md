@@ -107,7 +107,7 @@ After the renames, and again after the comments:
 - `./build.py` -> `Project built :)`
 - `./scripts/lint.sh` -> all blocking checks passed, and no new `check_test_naming`
   mismatches
-- `./scripts/run_tests.py --parallel` -> everything passes
+- `./scripts/run_tests.py --parallel --workers=4` -> everything passes
 
 Comments can't break the build, but a stray `*/` or non-ASCII character can: files are
 Shift-JIS, so keep edits ASCII and check with `command grep -a`.

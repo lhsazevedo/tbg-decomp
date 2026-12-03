@@ -2,6 +2,7 @@
 """Build the test objects the run needs and run the suite.
 
 Usage: run_tests.py [--version naomi] [sh4objtest suite options] [test file or dir]
+--parallel defaults to 2 workers; pass --workers=N for more (the full suites before landing: 4).
 """
 import argparse
 import json
@@ -35,6 +36,9 @@ def main():
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--version", choices=SUITES, default="orig")
     args, rest = parser.parse_known_args()
+    # Other projects' agents share this machine: --parallel alone gets 2 workers.
+    if ("-p" in rest or "--parallel" in rest) and not any(r.startswith("--workers") for r in rest):
+        rest.append("--workers=2")
 
     tools = os.pathsep.join([str(BUILD / "tools"), os.environ.get("PATH", "")])
     sh4objtest = shutil.which("sh4objtest", path=tools)

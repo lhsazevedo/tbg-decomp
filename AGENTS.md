@@ -18,10 +18,10 @@ Commands run natively (see `docs/setup.md`) or inside Docker:
 ./build.py [regular|matching] --version reva
 
 # Test (one file, or a whole unit's directory; builds only the objects they run against)
-./scripts/run_tests.py -p --workers=2 tests/path/to/test.php
+./scripts/run_tests.py -p tests/path/to/test.php
 
 # Test (full suite; only the orchestrator, see below)
-./scripts/run_tests.py --parallel
+./scripts/run_tests.py --parallel --workers=4
 
 # Test (single file + debug trace)
 ./scripts/run_tests.py tests/path/to/test.php -d
@@ -29,12 +29,12 @@ Commands run natively (see `docs/setup.md`) or inside Docker:
 
 A matching build (`./build.py matching`) prints `Yay! Build matches :)`; a non-matching build prints `Project built :)`.
 
-Agents often run in parallel on one 8-core machine. A subagent runs only the
-tests of the units it touched (both suites if NAOMI has the unit), with
-`--parallel --workers=2`; the full suites and `scripts/lint.sh` are the
-orchestrator's, once, at the end. Run checks in the foreground with their
-output in a file, never as a background job polled for a marker line: a
-marker that never comes hangs the agent.
+Agents, this project's and others', share one 8-core machine. `--parallel`
+defaults to 2 workers. A subagent runs only the tests of the units it touched
+(both suites if NAOMI has the unit); the full suites (`--workers=4`) and
+`scripts/lint.sh` are the orchestrator's, once, at the end. Run checks in
+the foreground with their output in a file, never as a background job polled
+for a marker line: a marker that never comes hangs the agent.
 
 ## Directory Map
 
