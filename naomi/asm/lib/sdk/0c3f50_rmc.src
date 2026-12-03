@@ -250,7 +250,7 @@ LAB_8c0c4088:
           OR          R1,R4
           ADD         #12,R3
           MOV.W       R4,@R3
-          BSR         LAB_8c0c4510
+          BSR         _FUN_8c0c4510
           MOV         R14,R4
           MOV.L       R0,@(4,R15)
           MOV         #88,R0
@@ -835,7 +835,7 @@ LP_8c0c4508:
           .DATA.L     _FUN_8c04bdac
 LP_8c0c450c:
           .DATA.L     H'DEADDEAD
-LAB_8c0c4510:
+_FUN_8c0c4510:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV         #1,R4
