@@ -1907,6 +1907,14 @@ Each one says what was done and how to undo it.
     r2). Forced to r1, every register is the ROM's; left, `add #8` before
     `b`'s load (the ROM's after it), dist 2. For r1, r2 must be in use at
     that pick in the ROM's source.
+    `FUN_8c04778c` with `a`, `b`, `sumA`, `sumB`, size (8, the forwarded
+    `b`): 0xf8 is the helper's third pick (unit pick 84); forced to r1, all
+    registers are the ROM's and the hoist follows, leaving the order of
+    the 0xa0200000 and `&var_8c252684` loads (dist 2). It takes r3 because
+    the pick before it is `a + 8`'s (r13), not the base's (r3). Read
+    together with `FUN_8c04761a`'s pick 19: in both, the ROM's picks fit
+    the helper generating `a + 8` before the base load, ours the base
+    first.
   - `FUN_8c04778c`: `b` read before `sumA` (`a`, `b`, `sumA`, `sumB`,
     size: 8) gives the ROM's `mov r3,r12` (the stored 0xa0200100
     forwarded to `b`; any read through a pointer between the store and
