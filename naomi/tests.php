@@ -1168,6 +1168,30 @@ return [
         ],
         [
             "tests" => [
+                "tests/073a38_syMalloc/8c073a38_syMallocInit.php",
+                "tests/073a38_syMalloc/8c073a7e_syMallocChangeIF.php",
+                "tests/073a38_syMalloc/8c073a92_syMallocFinish.php",
+                "tests/073a38_syMalloc/8c073a96_syMallocStat.php",
+                "tests/073a38_syMalloc/8c073b06_syMalloc.php",
+                "tests/073a38_syMalloc/8c073b10_malloc.php",
+                "tests/073a38_syMalloc/8c073b1a_syMalloc_default_malloc.php",
+                "tests/073a38_syMalloc/8c073bd4_syFree.php",
+                "tests/073a38_syMalloc/8c073bde_free.php",
+                "tests/073a38_syMalloc/8c073be8_syMalloc_default_free.php",
+                "tests/073a38_syMalloc/8c073c82_syRealloc.php",
+                "tests/073a38_syMalloc/8c073c8c_realloc.php",
+                "tests/073a38_syMalloc/8c073ca0_syMalloc_default_realloc.php",
+                "tests/073a38_syMalloc/8c073dae_syCalloc.php",
+                "tests/073a38_syMalloc/8c073dc8_calloc.php",
+                "tests/073a38_syMalloc/8c073dd2_syMalloc_default_calloc.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/073a38_syMalloc.obj",
+                "../build/output_test_naomi/naomi/src/073a38_syMalloc.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/076b5c_gdfsif/8c076b5c_gdFsReadW.php",
                 "tests/076b5c_gdfsif/8c076b72_gdFsSetGlobalErr.php",
                 "tests/076b5c_gdfsif/8c076b88_gdFsGetGlobalErr.php",

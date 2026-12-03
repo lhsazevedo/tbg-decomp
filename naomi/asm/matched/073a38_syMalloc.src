@@ -6,21 +6,28 @@
           .EXPORT     _syMallocFinish
           .EXPORT     _syMallocStat
           .EXPORT     _malloc
-          .EXPORT     _syMalloc_default_malloc
           .EXPORT     _free
-          .EXPORT     _syMalloc_default_free
-          .EXPORT     _syMalloc_default_realloc
-          .EXPORT     _syMalloc_default_calloc
           .EXPORT     _syFree
           .EXPORT     _syMalloc
+          .EXPORT     _syRealloc
+          .EXPORT     _realloc
+          .EXPORT     _syCalloc
+          .EXPORT     _calloc
           .EXPORT     _sygMallocIF
-          .EXPORT     _const_8c10bf54
           .EXPORT     _sygMallocIFPtr
           .EXPORT     _sygMallocBase
           .EXPORT     _sygMallocFreep
-          .EXPORT     _var_8c329c84
-          .EXPORT     _var_8c329c88
-          .EXPORT     _var_8c329c8c
+          .EXPORT     _sygMallocBuild
+          .EXPORT     _sygMallocVer
+          .AIFDEF     UNIT_TESTING
+          .EXPORT     _syMalloc_default_malloc
+          .EXPORT     _syMalloc_default_free
+          .EXPORT     _syMalloc_default_realloc
+          .EXPORT     _syMalloc_default_calloc
+          .EXPORT     _brk
+          .EXPORT     _heapSize
+          .EXPORT     _heapStart
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _syMallocInit:
           MOV.L       R14,@-R15
@@ -185,11 +192,11 @@ LP_8c073b5c:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
 LP_8c073b60:
-          .DATA.L     _var_8c329c84
+          .DATA.L     _brk
 LP_8c073b64:
-          .DATA.L     _var_8c329c8c
+          .DATA.L     _heapStart
 LP_8c073b68:
-          .DATA.L     _var_8c329c88
+          .DATA.L     _heapSize
 LP_8c073b6c:
           .DATA.L     _sygMallocBase
 LP_8c073b70:
@@ -243,8 +250,9 @@ LAB_8c073bc8:
           MOV         R4,R6
           BRA         LAB_8c073b4a
           MOV.L       @R4,R4
-          .DATA.W     H'7F04
-          .DATA.L     H'6EF6000B
+          ADD         #4,R15
+          RTS
+          MOV.L       @R15+,R14
 _syFree:
           MOV.L       LP_8c073c98,R0
           MOV.L       @R0,R1
@@ -344,12 +352,18 @@ LAB_8c073c6c:
           LDC         R0,sr
           RTS
           NOP
-          .DATA.W     H'D105
-          .DATA.L     H'50036012
-          .DATA.L     H'0009402B
-          .DATA.L     H'6032D302
-          .DATA.L     H'402B5003
-          .DATA.W     H'0009
+_syRealloc:
+          MOV.L       LP_8c073c98,R1
+          MOV.L       @R1,R0
+          MOV.L       @(12,R0),R0
+          JMP         @R0
+          NOP
+_realloc:
+          MOV.L       LP_8c073c98,R3
+          MOV.L       @R3,R0
+          MOV.L       @(12,R0),R0
+          JMP         @R0
+          NOP
 LP_8c073c96:
           .DATA.W     H'FF0F
 LP_8c073c98:
@@ -504,9 +518,12 @@ LAB_8c073d9e:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-          .DATA.W     H'D305
-          .DATA.L     H'50026032
-          .DATA.L     H'0009402B
+_syCalloc:
+          MOV.L       LP_8c073dc4,R3
+          MOV.L       @R3,R0
+          MOV.L       @(8,R0),R0
+          JMP         @R0
+          NOP
 LP_8c073db8:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
@@ -514,10 +531,14 @@ LP_8c073dbc:
           .DATA.L     _sygMallocFreep
 LP_8c073dc0:
           .DATA.L     __quick_evn_mvn
-          .DATA.L     H'8C329C5C
-          .DATA.L     H'6032D327
-          .DATA.L     H'402B5002
-          .DATA.W     H'0009
+LP_8c073dc4:
+          .DATA.L     _sygMallocIFPtr
+_calloc:
+          MOV.L       LP_8c073e68,R3
+          MOV.L       @R3,R0
+          MOV.L       @(8,R0),R0
+          JMP         @R0
+          NOP
 _syMalloc_default_calloc:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -601,10 +622,13 @@ LAB_8c073e5a:
 LP_8c073e64:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
-          .DATA.L     H'8C329C5C
+LP_8c073e68:
+          .DATA.L     _sygMallocIFPtr
           .SECTION    CSG, DATA, ALIGN=4
+_sygMallocBuild:
           .DATA.L     _const_8c10bf54
-          .DATA.L     H'00000501
+_sygMallocVer:
+          .DATA.B     1,5,0,0
 _sygMallocIF:
           .DATA.L     _syMalloc_default_malloc
           .DATA.L     _syMalloc_default_free
@@ -622,7 +646,8 @@ _const_8c10bf54:
           .DATA.L     H'39393931
           .DATA.L     H'3A363120
           .DATA.L     H'303A3933
-          .DATA.L     H'00000A36
+          .DATA.W     H'0A36
+          .DATA.B     0
           .SECTION    BSG, DATA, ALIGN=4
 _sygMallocIFPtr:
           .RES.B      4
@@ -630,10 +655,10 @@ _sygMallocBase:
           .RES.B      32
 _sygMallocFreep:
           .RES.B      4
-_var_8c329c84:
+_brk:
           .RES.B      4
-_var_8c329c88:
+_heapSize:
           .RES.B      4
-_var_8c329c8c:
+_heapStart:
           .RES.B      4
           .END

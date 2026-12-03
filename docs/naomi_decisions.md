@@ -2116,6 +2116,33 @@ Each one says what was done and how to undo it.
     build matches; dcdiff: PSG, CSG, DSG, BSG match. Undo: revert the two
     commits.
 
+153. **NAOMI's `073a38_syMalloc` (Shinobi's `syMalloc_`) builds from C**:
+    `syMalloc`, `free` and the rest of the heap's 16 functions,
+    `sygMallocIF` and its data written from Sega's leaked
+    `SG_MALOC/syMalloc_.c` (the build string's `__DATE__`/`__TIME__` as the
+    ROM's text). The ROM's object is the leak's byte for byte: `match.py`'s
+    three differences in `syMalloc_default_malloc` were its unreachable
+    epilogue left as raw words. 81593a4c carved it off the end of `073374`
+    (code, after `PDMAIN_`), `10beec` (CSG) and `3296d8` (BSG), placed
+    after `073374`; the matching build still matched. `syRealloc`,
+    `realloc`, `syCalloc` and `calloc` sat unlabelled as data (decoded in
+    the archive; `scripts/decode_raw.py` now reads a PSG section too), and
+    `var_8c329c84`-`var_8c329c8c` were the statics `brk`, `heapSize` and
+    `heapStart`. `UNIFIED_MALLOC`'s dead arms (`syMorecore`, `sySbrk`,
+    `sbrk`) are dropped; two of Sega's dead forms stay, since without
+    either the code differs: `syMalloc_default_realloc`'s `if (0)`
+    shrink-in-place arm and the `set_imask` after
+    `syMalloc_default_malloc`'s endless loop. The four
+    `syMalloc_default_*` only `sygMallocIF` points at are `STATIC` (Sega's
+    are public; the archive exports them under UNIT_TESTING). Its archive
+    moved to `naomi/asm/matched/` with the C's names, the string's label
+    unexported and its trailing pad dropped. Sega's bugs kept:
+    `syMalloc_default_realloc` copies the old block's header-counted size
+    and, moving the data up, copies downward from the data's start;
+    `syMalloc_default_calloc`'s byte loop restarts at the last word, so it
+    zeroes bytes only for a size under 4. NAOMI matching build matches;
+    dcdiff: PSG, CSG, BSG match. Undo: revert the two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3301,3 +3328,4 @@ Each one says what was done and how to undo it.
 - naomi: `0c45e4_mpapi` (Shinobi's `MPAPI_`, carved off the end of `0c3f50`, `10dc28` and `34f164` and the head of `1195c0`, whose rest became `1195c4`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 150).
 - naomi: `076b5c_gdfsif` (Shinobi's `GDFSIF_`, carved off the head of `076b5c` with its DSG from `1131c4`; the rest became `076d4c`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 151).
 - naomi: `0a76b0_kdapi` (Shinobi's `Kdapi_`, carved off the end of `0a75f4`, `10d0ac` and `113550` and out of `341b34`, whose tail became `3424fc`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 152).
+- naomi: `073a38_syMalloc` (Shinobi's `syMalloc_`, carved off the end of `073374`, `10beec` and `3296d8`) builds from C, from Sega's leaked source, the ROM's object the leak's byte for byte; its archive in `naomi/asm/matched/` (Taken 153).

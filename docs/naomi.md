@@ -351,6 +351,12 @@ Built from `naomi/src`:
   taken; `kdDevGet*Info` decode a device's function definition blocks. In
   gun mode a released light-gun trigger switches its port to
   SDCKB-exclusive mode and can flash the border.
+- `073a38_syMalloc` (library, Shinobi's `syMalloc_.c`, written from
+  Sega's source; PSG/CSG/BSG): K&R's malloc over one heap, every block
+  32-byte aligned and the whole heap put on the free list by
+  `syMallocInit`. `malloc`, `free`, `calloc`, `realloc` and their `sy*`
+  forms call through `sygMallocIFPtr` (`syMallocChangeIF`; NULL restores
+  `sygMallocIF`, the default first-fit allocator), each under IMASK 15.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

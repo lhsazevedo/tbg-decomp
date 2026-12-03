@@ -53,9 +53,9 @@ for i, l in enumerate(lines):
     m = re.match(r"\.SECTION\s+(\w+)", s)
     if m:
         sec = m.group(1)
-        if sec == "P" and addr is None: addr = base
+        if sec in ("P", "PSG") and addr is None: addr = base
         continue
-    if sec != "P" or not s: continue
+    if sec not in ("P", "PSG") or not s: continue
     m = re.match(r"^([A-Za-z_]\w*):\s*(.*)$", s)
     if m:
         lab = m.group(1)
