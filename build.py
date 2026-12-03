@@ -242,6 +242,8 @@ VERSIONS = {
 }
 ASMSH_FLAGS = ["-debug", "-cpu=sh4", "-endian=little", "-sjis"]
 
+INLINE_ASM = re.compile(rb"^\s*#\s*pragma\s+inline_asm\b", re.M)
+
 # shc/asmsh `file(line) : NNNN (W) message`
 COMPILER_MESSAGE_REGEX = re.compile(rb"\(\d+\) : \d+ \([IW]\) ")
 # lnk `** NNN MESSAGE`
@@ -387,6 +389,14 @@ class Toolchain:
         flags = [f"-sub={sub}"]
         if defines:
             flags.append("-define=" + ",".join(defines))
+        if INLINE_ASM.search(src.read_bytes()):
+            # SHC takes #pragma inline_asm only with -code=asmcode, as Sega's
+            # SDK builds (Shinobi's MK.BAT) went: C -> asmcode -> asmsh
+            asm = obj.with_name(f"{obj.stem}_asmcode.src")  # asmsh opens no second dot
+            self.run(f"shc {src}", self.tool("shc"), backslashes(src), "-code=asmcode",
+                     f"-object={backslashes(asm)}", *flags)
+            self.asmsh(asm, obj)
+            return
         self.run(f"shc {src}", self.tool("shc"), backslashes(src),
                  f"-object={backslashes(obj)}", *flags)
         if self.listing:

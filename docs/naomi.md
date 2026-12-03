@@ -28,6 +28,9 @@ the test build); there is no regular build.
   `cart` does: the SDK's `nlasec` was built with an older SHC than the rest,
   and 1.00J's SHC 5.0 Release28 matches it best. SHC 5.0 is C89 (no `//`
   comments), so `cart` includes `sg_xpt.h` for its types, not `shinobi.h`.
+- A C file using `#pragma inline_asm` compiles through `-code=asmcode` and
+  asmsh (SHC accepts the pragma only there), as Sega's SDK builds did
+  (Shinobi's `MK.BAT`).
 - The other game units, and every part of the libraries no R10.1 object
   accounts for, are asm in `naomi/asm/<NAOMI address>[_<DC unit>].src`.
   These are build inputs, edited like `asm/decompiled/`. Once a unit builds
