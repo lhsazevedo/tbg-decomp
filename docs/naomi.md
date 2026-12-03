@@ -315,6 +315,14 @@ Built from `naomi/src`:
   once (`syTmrInt1Set*`) and TMU2 is the general timer (`syTmrGen*`). With a
   callback the TMU1/TMU2 underflow interrupt calls it through a static
   handler, without one the call waits out the count.
+- `0a088c_syChain` (library, Shinobi's `syChain_.c`, written from Sega's
+  source; PSG/CSG/BSG): chains of handlers per interrupt event (event >> 4
+  indexes `sygChainKeyTbl`, entries from the 255-handler
+  `sygChainIsrPool`, a smaller priority first). An event's first handler
+  hooks it: VBLANK and HBLANK through Kamui's sync callbacks, Holly's IML4
+  events through `syChainClx1Handler` on IRL4 (enabling their mask bit),
+  any other through its own vector; its last handler unhooks it (to
+  `syIntBrkRteRte` for a vector).
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

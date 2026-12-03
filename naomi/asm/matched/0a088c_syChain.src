@@ -10,11 +10,10 @@
           .EXPORT     _syChainMasterHandler
           .EXPORT     _syChainMasterHandlerPVR_H
           .EXPORT     _syChainMasterHandlerPVR_V
-          .EXPORT     _const_8c10cc84
+          .EXPORT     _sygChainBuild
+          .EXPORT     _sygChainVer
           .EXPORT     _sygChainIsrPool
           .EXPORT     _sygChainKeyTbl
-          .EXPORT     _var_8c3392b8
-          .EXPORT     _var_8c3392c0
           .SECTION    PSG, CODE, ALIGN=4
 _syChainInit:
           ADD         #-4,R15
@@ -362,7 +361,7 @@ LP_8c0a0aec:
 LP_8c0a0af0:
           .DATA.L     _sygChainKeyTbl
 LP_8c0a0af4:
-          .DATA.L     _var_8c3392b8
+          .DATA.L     _sygChainKeyTbl+H'240
 _syChainMasterHandlerPVR_H:
           STC         sr,R0
           MOV.W       LP_8c0a0bc8,R3
@@ -489,7 +488,7 @@ LP_8c0a0bcc:
 LP_8c0a0bce:
           .DATA.W     H'0B00
 LP_8c0a0bd0:
-          .DATA.L     _var_8c3392c0
+          .DATA.L     _sygChainKeyTbl+H'248
 LP_8c0a0bd4:
           .DATA.L     H'A05F6920
 LP_8c0a0bd8:
@@ -702,8 +701,10 @@ LAB_8c0a0d28:
 LP_8c0a0d4e:
           .DATA.W     H'FF0F
           .SECTION    CSG, DATA, ALIGN=4
+_sygChainBuild:
           .DATA.L     _const_8c10cc84
-          .DATA.L     H'00000501
+_sygChainVer:
+          .DATA.B     1,5,0,0
 _const_8c10cc84:
           .DATA.L     H'4379730A
           .DATA.L     H'6E696168
@@ -716,14 +717,10 @@ _const_8c10cc84:
           .DATA.L     H'20393939
           .DATA.L     H'333A3631
           .DATA.L     H'31323A35
-          .DATA.L     H'0000000A
+          .DATA.W     H'000A
           .SECTION    BSG, DATA, ALIGN=4
 _sygChainIsrPool:
           .RES.B      4096
 _sygChainKeyTbl:
-          .RES.B      576
-_var_8c3392b8:
-          .RES.B      8
-_var_8c3392c0:
-          .RES.B      184
+          .RES.B      768
           .END

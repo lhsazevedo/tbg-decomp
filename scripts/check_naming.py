@@ -133,9 +133,11 @@ NO_ADDR_ALLOWLIST = {
 }
 
 # symbols a local `extern` may legitimately name with no header available: defined
-# by the SDK startup (strt1.obj), not any project unit.
+# by SDK code no SDK header declares (the startup, strt1.obj; a library member),
+# not any project unit.
 NO_HEADER_ALLOWLIST = {
     "_BSG_END",
+    "syIntBrkRteRte",  # shinobi.lib(syIntChkIsr_); Sega's sources declare it locally
 }
 
 

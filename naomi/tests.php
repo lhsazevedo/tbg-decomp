@@ -1039,6 +1039,21 @@ return [
         ],
         [
             "tests" => [
+                "tests/0a088c_syChain/8c0a088c_syChainInit.php",
+                "tests/0a088c_syChain/8c0a08dc_syChainAddHandler.php",
+                "tests/0a088c_syChain/8c0a0a8a_syChainMasterHandler.php",
+                "tests/0a088c_syChain/8c0a0aae_syChainMasterHandlerPVR_V.php",
+                "tests/0a088c_syChain/8c0a0af8_syChainMasterHandlerPVR_H.php",
+                "tests/0a088c_syChain/8c0a0b1e_syChainClx1Handler.php",
+                "tests/0a088c_syChain/8c0a0be4_syChainDeleteHandler.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0a088c_syChain.obj",
+                "../build/output_test_naomi/naomi/src/0a088c_syChain.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/028ce4_title/8c028ce4_rowSlideOut.php",
                 "tests/028ce4_title/8c028d60_rowSlideIn.php",
                 "tests/028ce4_title/8c028e00_rowShown.php",

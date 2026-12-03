@@ -1971,6 +1971,32 @@ Each one says what was done and how to undo it.
     sh4objtest does not simulate `STC VBR`. NAOMI matching build matches;
     dcdiff: PSG, CSG, BSG match. Undo: revert the two commits.
 
+148. **NAOMI's `0a088c_syChain` (Shinobi's `syChain_`) builds from C**: its
+    seven functions, `sygChainBuild`, `sygChainVer`, `sygChainIsrPool` and
+    `sygChainKeyTbl`, written from Sega's leaked `SG_CHAIN/syChain_.c` (the
+    build string's `__DATE__`/`__TIME__` as the ROM's text). 1c11ae17
+    carved it as Taken 147 did `SH4TMR_`, but out of the middle of `09ff98`
+    (`syCache_`): what followed it there, `syIntCtrl_` and `sySq_`, became
+    unit `0a0d50` with their CSG from the end of `10c824` and BSG from the
+    end of `338060`, both units placed right after `09ff98`; the matching
+    build still matched. `338060`'s `_var_8c3392b8` and `_var_8c3392c0`
+    were `sygChainKeyTbl`'s VBLANK and HBLANK slots (768 bytes in all).
+    Sega's `kamui.h` (Kamui 1) is R10.1's `kamui2.h`, which declares the
+    same `kmSetVSyncCallback`/`kmSetHSyncCallback` and `PVOID`; it needs
+    `_STRICT_UNION_`, as Sega's build defined it, and its `STATIC` clashes
+    with `includes.h`', so the unit (no statics) does without the latter.
+    The header declares the four handlers Sega's source declares locally;
+    `syIntBrkRteRte` (`shinobi.lib(syIntChkIsr_)`, in no SDK header) keeps
+    Sega's local `extern`, allowlisted in `check_naming`'s
+    `NO_HEADER_ALLOWLIST`. The release's empty `if` around a dropped
+    `dbErrMsg` in `syChainDeleteHandler` stays: without it the code
+    differs. Its archive moved to `naomi/asm/matched/`, with the C's data
+    labelled and exported and the string's trailing pad dropped. Untested:
+    the first or last handler of an event Kamui does not own (`USER_VECT`,
+    `STC VBR`) and `syChainClx1Handler`'s IRL4 (Holly's registers at
+    0xa05f6900 do not map). NAOMI matching build matches; dcdiff: PSG, CSG,
+    BSG match. Undo: revert the two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3151,3 +3177,4 @@ Each one says what was done and how to undo it.
 - naomi: `04b1e4` (libjamma's `nlajfunc.c`, the JVS reply handlers) builds from C, from Sega's source; its archive in `naomi/asm/matched/` (Taken 145).
 - naomi: `0c3510_syMmu` (Shinobi's `syMmu_`, with its CSG from `10dba4`) builds from C, from Sega's leaked source, in PSG/CSG through `#pragma section SG`; its archive in `naomi/asm/matched/` (Taken 146).
 - naomi: `0a160c_sh4tmr` (Shinobi's `SH4TMR_`, carved whole out of `0a160c`, `10c824` and `338060`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 147).
+- naomi: `0a088c_syChain` (Shinobi's `syChain_`, carved out of the middle of `09ff98`, which leaves `syIntCtrl_` and `sySq_` in `0a0d50`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 148).
