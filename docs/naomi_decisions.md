@@ -1779,6 +1779,13 @@ Each one says what was done and how to undo it.
     there). `io` 95 -> 4 (`compareStage`/`compareScore`'s archive
     artifact): every function matches. Undo: revert the commit.
 
+135. **NAOMI's `io` builds from C**: `naomi/asm/023468_io.src` moved to
+    `naomi/asm/matched/` (`naomi/tests.php` points the group there), so the
+    matching build compiles `src/core/012324_io.c` for `naomi/023468_io`;
+    the NAOMI matching build still matches the ROM. The 2-line diffs left
+    on `compareStage`/`compareScore` are the archive's `.DATA.L
+    H'0009000B`, the same bytes. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2347,8 +2354,8 @@ Each one says what was done and how to undo it.
     `base[n]` or `base + n`, `int i`, `i` declared second, `size >> 1`,
     `size /= 2`, a `while` loop: 71. Request (R10.1): `addr += 0x20000` 41,
     `src[i]` 25, `0x20000 + addr`, `0x8000 | 0x4000` 12.
-- **`io`'s cabinet part: every function matches** (57; `IoRankInsert` by Taken 134, `readReplies` by Taken 132, `IoSendOutputs` by Taken 131, `IoApplyVolume` by Taken 117), so far `io`'s
-  NAOMI object is still built from `naomi/asm/023468_io.src` (the C is
+- **`io`'s cabinet part: every function matches** (57; `IoRankInsert` by Taken 134, `readReplies` by Taken 132, `IoSendOutputs` by Taken 131, `IoApplyVolume` by Taken 117), and `io`'s
+  NAOMI object is built from C since Taken 135 (the archive in `naomi/asm/matched/023468_io.src`; the C is
   `src/core/012324_io.c` under `NAOMI_CHANGE_CABINET_IO`, Taken 105); its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
   `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle,
   which names the unit `012324_io`; `compareStage`/`compareScore` show 2
@@ -2904,3 +2911,4 @@ Each one says what was done and how to undo it.
 - src: `io`'s `readReplies` reads each reply in three statements with an `offset` local, the counts through `board`: 53 -> 0 (Taken 132).
 - src: `io`'s `IoRankInsert` shift loop in NAOMI's shape with a cast `j + 1`: 95 -> 91, not a match (Taken 133).
 - src: `io`'s `IoRankInsert` without its `entry` local, the rank loop from 0 with cast indices: 91 -> 0; every `io` function matches (Taken 134).
+- naomi: `io` builds from C in the NAOMI matching build, its archive in `naomi/asm/matched/` (Taken 135).

@@ -362,7 +362,7 @@ return [
                 "tests/012324_io/8c024e8e_IoInit.php",
             ],
             "objects" => [
-                "../build/output_test_naomi/naomi/asm/023468_io.obj",
+                "../build/output_test_naomi/naomi/asm/matched/023468_io.obj",
                 "../build/output_test_naomi/src/core/012324_io.obj",
             ]
         ],
