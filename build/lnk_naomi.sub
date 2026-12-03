@@ -378,9 +378,10 @@ input @DC_SDK@\Libraries\shinobi.lib(vmsfib_)
 input @naomi/34f164@
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_version_)
 input @DC_SDK@\Libraries\shinobi.lib(vmsio_)
-input @naomi/1195c0@
 input @naomi/10dc28@
 input @naomi/0c3f50@
+input @naomi/0c45e4_mpapi@
+input @naomi/1195c4@
 input @DC_SDK@\Libraries\shinobi.lib(mpasm_)
 input @naomi/0c4fa4@
 input @DC_SDK@\Libraries\ninja.lib(dummy_)

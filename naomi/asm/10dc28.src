@@ -1,5 +1,4 @@
 ; 10dc28: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .EXPORT     _const_8c10dc58
           .SECTION    CSG, DATA, ALIGN=4
 LCSG_8c10dc28:
           .DATA.L     H'20434D52
@@ -14,15 +13,4 @@ LCSG_8c10dc28:
           .DATA.L     H'54414B41
           .DATA.L     H'20414E41
           .DATA.L     H'00000000
-_const_8c10dc58:
-          .DATA.L     H'462A2A2A
-          .DATA.L     H'4C415441
-          .DATA.L     H'52524520
-          .DATA.L     H'433A524F
-          .DATA.L     H'6F6E6E61
-          .DATA.L     H'65672074
-          .DATA.L     H'65732074
-          .DATA.L     H'6870616D
-          .DATA.L     H'2165726F
-          .DATA.L     H'0000000A
           .END
