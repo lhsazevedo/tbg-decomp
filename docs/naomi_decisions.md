@@ -1586,6 +1586,7 @@ Each one says what was done and how to undo it.
     the ROM's too; left, the second loop's word temporary (r3, the ROM's
     r2). Found by the combination search (`naomi_wip/lib_combo`). No other
     function moves; the unit still built from asm. Undo: revert the commit.
+    Superseded by Taken 142 (a match without dead code).
 
 120. **`FUN_8c048a20` keeps the frame in a `top` local** (`p = top =
     frame;`, the second header `p = top;`), as the `nlaJAMMAAcknowledge2`
@@ -1880,6 +1881,21 @@ Each one says what was done and how to undo it.
     `.AIFDEF UNIT_TESTING`, the two new labels added, its last string's
     end-of-section pad dropped. Undo: revert the commits.
 
+142. **`FUN_8c0478ec` reads `var_8c2526b4` through a `size` pointer set in
+    its first read (`n = *(size = &var_8c2526b4) >> 2;`), the second copy
+    as `*size` and `*(unsigned int *) size`** (guesses, for review; Taken
+    119's dead store goes). SHC merges repeated loads of a global in one
+    block only if the block has no store, and every control-flow kill
+    (`if`, `goto`, an inline `return; store;`) empties the scratch cache,
+    which the ROM's picks rule out (Open); two different expressions over
+    the same address register are not merged yet both load through r7.
+    Written as a separate `size = &..;` the pointer takes priority 4 and r4
+    (28); folded into the read it stays at 3, and the second copy gets the
+    ROM's src r4, n r5, dst r6, the word r2: 4 -> 0. `unsigned int` is
+    `Uint32`'s width (`(Sint32)`/`(long)` views also 0). Found by an agent
+    (`naomi_wip/r10_picks/agent_o`). Unit 4 -> 0: every `0475c4` function
+    matches. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2009,12 +2025,13 @@ Each one says what was done and how to undo it.
   a one-element array, or one buffer with `var_8c253354`), 137
   (`nlaLoadBootService`'s empty dead `if (0)`), 139 (`TitleDrawPrompt`'s
   unused `credit` local and one-element `anim`; replaces Taken 124), 140
-  (`FUN_8c047716`'s inline identity `backupId`).
+  (`FUN_8c047716`'s inline identity `backupId`), 142 (`FUN_8c0478ec`'s
+  `size` pointer set in its read and its `unsigned int` view).
 - **Revisit after the 100% match** (Decided 2026-12-02): the retail
   dead-code guesses that do not stand on a match or whose content is
   guessed, probably with a stronger agent: Taken 117 (`IoApplyVolume`,
-  empty blocks), 119 (`FUN_8c0478ec`, a guessed store, 4 left); 124 is
-  superseded by Taken 139's match. The older `if (0)`
+  empty blocks); 119 and 124 are superseded by Taken 142's and 139's
+  matches. The older `if (0)`
   guesses with them: an `if (0)` whose 0 is held in a register keeps
   its test (`tst r9,r9`), `if (0u)` is removed whole.
 - **Scratch-pick tools under R10.1** (2026-12-02; `naomi_wip/r10_picks`,
@@ -2032,7 +2049,7 @@ Each one says what was done and how to undo it.
   between the load and the store clears the last and previous-node
   registers, so the word is picked into r3 again; the ROM's r2 means r3
   was still recent there.
-- **`0475c4`: one function does not match** (126 of 127 do; `FUN_8c047716` by Taken 140, `nlaLoadBootService` by Taken 137, the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129, `nlaCheckCreditEnough` by Taken 130, `FUN_8c048492` by Taken 136); the unit is still built
+- **`0475c4`: every function matches** (127; `FUN_8c0478ec` by Taken 142, `FUN_8c047716` by Taken 140, `nlaLoadBootService` by Taken 137, the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129, `nlaCheckCreditEnough` by Taken 130, `FUN_8c048492` by Taken 136); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   Fourth pass: the counts reproduce (504 lines); the forcing oracle runs
@@ -3038,3 +3055,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s `FUN_8c047716` matches with an inline identity helper on `b` (a guess, for review): 6 -> 0, the unit 10 -> 4, `FUN_8c0478ec` its last miss (Taken 140).
 - naomi: `0475c4`'s `FUN_8c0478ec`, agent pass recorded under Open (a cache and a profit requirement contradict).
 - naomi: `title` builds from C in the NAOMI matching build, its archive in `naomi/asm/matched/`; its data in C, the MenuState types in `menu_state.h` (Taken 141).
+- naomi/src: `0475c4`'s `FUN_8c0478ec` matches through a `size` pointer read two ways (guesses, for review; Taken 119's dead store gone): every `0475c4` function matches (Taken 142).

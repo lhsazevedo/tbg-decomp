@@ -1139,22 +1139,21 @@ STATIC void FUN_8c0478be(void) {
     }
 }
 
+/* Guesses (review): the size pointer, set in its first read, and the second
+   read's unsigned int view. Two spellings of one load keep SHC from merging
+   them, as the ROM reloads the size with nothing stored between. */
 STATIC void FUN_8c0478ec(void) {
     Uint32 *src = (Uint32 *) var_8c2526ac;
     Uint32 *dst = (Uint32 *) 0xa0200218;
-    Uint32 n = var_8c2526b4 >> 2;
+    Uint32 *size;
+    Uint32 n = *(size = &var_8c2526b4) >> 2;
 
     while (n--) {
         *dst++ = *src++;
     }
     src = (Uint32 *) var_8c2526ac;
-    dst = (Uint32 *) (0xa0200218 + var_8c2526b4);
-    /* Retail dead code: the original reads var_8c2526b4 again below. Its
-       content is a guess; any store not through src or dst does. */
-    if (0) {
-        var_8c252674 = 0;
-    }
-    n = var_8c2526b4 >> 2;
+    dst = (Uint32 *) (0xa0200218 + *size);
+    n = *(unsigned int *) size >> 2;
     while (n--) {
         *dst++ = *src++;
     }
