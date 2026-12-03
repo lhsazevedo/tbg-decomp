@@ -54,8 +54,8 @@ the test build); there is no regular build.
   `naomi/lib/nl/049b60_coin` is `naomi/src/lib/nl/049b60_coin.c`.
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
-  then the game, then 608 R10.1 library members named one by one
-  (`input lib(member)`) interleaved with the 102 library-side units
+  then the game, then 619 R10.1 library members named one by one
+  (`input lib(member)`) interleaved with the 96 library-side units
   (`input @naomi/<name>@`), in NAOMI's order. No `library` line: nothing is
   pulled in implicitly. A library-side unit builds like a game one: from its
   `naomi/asm` file while that exists, from `naomi/src/<name>.c` after.
@@ -241,10 +241,10 @@ data-ownership check found them; `0475c4`'s last D item (`init_8c06fbac`, a
 its only referrer (nothing between them has D). Others may still hide in the game
 units' data under generated names.
 
-Library side: 608 R10.1 members (ninja 355, sg_sd 116, sh4nlfzn 72, shinobi
-44, cri_adxs 16, sofdecfx 3, sg_mw 2) and 102 `naomi/asm` units
-for what they do not account for: 44 in PSG (0x21538 bytes, the largest
-`0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 7 in the runtime's P
+Library side: 619 R10.1 members (ninja 359, sg_sd 119, sh4nlfzn 73, shinobi
+46, cri_adxs 17, sofdecfx 3, sg_mw 2) and 96 library-side units for what
+they do not account for. At the bootstrap, 102 `naomi/asm` units: 44 in
+PSG (0x21538 bytes, the largest `0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 7 in the runtime's P
 (0xD9C), 15 in CSG, 15 in DSG, 1 in DSG32, 16 in BSG, 2 in BSG32, 1 each in
 C and DSGLH. The units with labels named from an SDK member (its bytes,
 or for data and bss the matched object that owns them) carry `@library`
@@ -256,8 +256,9 @@ match no member: `04b1ac`, `04bca4`, `0583f8`, `076b5c`, `09f230`,
 `0c525c`, `0ede50`, `0f9d20`, `0fa268`, `0fb420`, `10bdc4`,
 `10d058`, `10d180`, `112cb0`, `1133e0`, `113750`, `1195a8`, `1195b4`,
 `1195c0`, `119970`, `329688`, `332310`, `34f164`, `37dfcc` (`37dfcc` only
-within 2 bytes of 1.55J `sg_sd`). Of those, the largest are
-library from SDK revisions we lack, not ports: `0ab094` is Ninja's
+within 2 bytes of 1.55J `sg_sd`). Since linked from R10.1 (Taken 164,
+165): `04af84`, `072c18`, `09647c`, `1133e0`, `1195b4`, `329688`. Of
+the rest, the largest are library from SDK revisions we lack, not ports: `0ab094` is Ninja's
 `njLoadTextureLN_` (its exported name, Ninja texture imports only, its two
 static loaders reached only from Ninja's `@library` table in `113568`; it
 mismatches every DC and R10.1 member, 0x1670-0x1744 bytes), `0fa268` is
@@ -267,8 +268,8 @@ mismatches every DC and R10.1 member, 0x1670-0x1744 bytes), `0fa268` is
 
 Sega's hand-written asm stays asm: `09ff98_syCache` (Shinobi's `syCache_`,
 PSG/CSG/BSG) is the leak's `SG_CACHE/roundnear/syCache_.src` (Ver 1.52)
-byte for byte, labelled with its names; `0c4fa4` (`_mp_Semaphore*`) is the
-leak's `KAEDE/MPSMP_.SRC`.
+byte for byte, labelled with its names. The leak's `KAEDE/MPSMP_.SRC`
+(`_mp_Semaphore*`) is R10.1's `mpsmp_`, linked.
 
 ## NAOMI-only units
 
@@ -562,18 +563,21 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   - pointers into an R10.1 object where it exports nothing at or before the
     address stay raw numbers.
 - R10.1 objects the scan found but that are not linked (their place went to
-  `naomi/asm`): objects whose relocations disagree with the known addresses
-  (`kmglobal`, `kmimem`, `kmvertex`, `kmvtxbuf`, `tactrl`); `memcpy8_`
-  (holds `_kmiMemCopy8`, which it does not define); `mw_rnacs`, `sfd_win`,
-  `kmuConvertFBtoBMP` (coincidences inside other code); `adx_fcch`,
-  `syChain_`, `syIntCtrl_`, `sySq_`, `sh4tmr_`, `syMmu_` (CSG not where the
-  order puts it), `njGlobal_` (DSG), `sd_pstm_set_use_slot_num_` (BSG); identical stubs nothing tells apart
-  (`njSetFadeColor_`/`njSetFogColor_`, `sd_snd_mem_write_*`, the
-  `sd_pstm_*_mw_` stubs at 8C096498, `acos`..`tanhf` at 8C04AF84,
-  `sfd_win` at 8C0B7C40). Most of these are NAOMI versions of the R10.1
-  object; some may be the R10.1 one after all: `sd_midi_set_pitch_` and
-  `sd_midi_set_vol_` were (gap units `072c18` and its BSG `329688`), and are
-  linked, their BSG in place once each member is one input.
+  `naomi/asm`): NAOMI Kamui's `kmglobal`, `kmimem`, `kmvtxbuf`, `tactrl`
+  (same bytes, but every R10.1 reference to `_kmiDeviceExtension` lands 4
+  bytes short of NAOMI's), `kmvertex` (relocations disagree), `kmutil` (its
+  build string is from Nov 15 1999, R10.1's Jul 26 1999); `njSystem_`
+  (`__nj_version` 0x01200106, R10.1's 0x01100111); `memcpy8_` (inside
+  NAOMI Kamui's `kmasm_`); `mw_rnacs`, `sfd_win`, `kmuConvertFBtoBMP`
+  (coincidences inside other code); the `sd_snd_mem_write_*` stubs at
+  8C0C264C (identical; under Open). `syChain_`, `syIntCtrl_`, `sySq_`,
+  `sh4tmr_` and `syMmu_` are R10.1's byte for byte, build strings included,
+  and build from C. The bootstrap judged each section on its own, and
+  missed data-only members and stubs that relocations tell apart; linked
+  since: `sd_midi_set_pitch_`, `sd_midi_set_vol_` (Taken 164), `asinf`,
+  `njSetFogColor_`, `njSetFogTable_`, `mpsmp_`, `adx_fcch`,
+  `sd_pstm_set_use_slot_num_`, `njGlobal_`, `sd_global_variable_`,
+  `sd_buffer_`, `sy_g2_variable_`, `njModelGlobal_` (Taken 165).
 - Where several libraries hold the same object (cri_adxs/sofdec/sofdecfx,
   sg_mw/sg_mwa64/sg_mwk2/sg_mwk2a) the bytes and names agree; the template
   takes it from cri_adxs, then sg_mw, then sofdecfx.

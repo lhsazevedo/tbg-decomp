@@ -2449,6 +2449,53 @@ Each one says what was done and how to undo it.
     the NAOMI matching build matches. The two gap units are deleted.
     Undo: revert the commit.
 
+165. **Library-side sweep for R10.1 members to link: eleven more linked**.
+    Every R10.1 member (all `Libraries/*.lib`, `cri_adxs` extracted with
+    R10.1's `lbr`) whose code, relocations masked, lies inside a gap unit,
+    then its relocation targets checked against the map and its data
+    against the ROM; data-only members placed by their export names. Each
+    linked one is one input, its pieces carved out of the gap units, and
+    the NAOMI matching build matches:
+    - `asinf` (sh4nlfzn) for `04af84`: one of 68 identical math stubs, told
+      apart by its call to `__in_asins`.
+    - `njSetFogColor_`, `njSetFogTable_` (ninja) for `09647c`: the game
+      calls both by these names; `njSetFogTable_`'s jump goes to
+      `kmSetFogTable` (`njSetFogDensity_`'s would not).
+    - `mpsmp_` (shinobi) for `0c4fa4`; `_mp_SemaphoreAddress` is now
+      declared in `0c45e4_mpapi.h` (Sega's mpglobal.h has it) and
+      `0c4fa4.h` is gone.
+    - `adx_fcch` (cri_adxs): `09b9a4`'s last 0x30C bytes and its CSG word
+      at 8C10C998 in `10c824`; `10c824`'s CSG after it went to the new
+      `10c99c`, right after the member.
+    - `sd_pstm_set_use_slot_num_` (sg_sd): `1099f0`'s
+      `sdPstmSetUseSlotNum` and the sixth of `37dfcc`'s seven 0x14-byte
+      host-command slots (one per Set member with a BSG, in order; nothing
+      references it); `sdPstmSetVol` and the seventh slot went to the new
+      `10a290`, after it.
+    - `njGlobal_` (ninja): its DSG is `113568`'s first 0x70 bytes, its
+      DSG32, BSG and BSG32 the whole of `119980`, `3424fc`, `37e080`; one
+      input just before `113568`.
+    - Data-only members, whole units: `sd_global_variable_` (sg_sd) for
+      `1133e0` and `338060`; `sd_buffer_` (sg_sd) and `sy_g2_variable_`
+      (shinobi) for `34464c` (their two BSGs back to back) and `1195b4`;
+      `njModelGlobal_` (ninja) for `37ef60`.
+
+    Refused: NAOMI Kamui's `kmglobal`, `kmimem`, `kmvtxbuf`, `tactrl`
+    (same bytes, but every reference to `_kmiDeviceExtension` lands 4
+    bytes short of NAOMI's: NAOMI libkamui's `internal_` has it at 0);
+    `kmutil` (build string Nov 15 1999, R10.1's Jul 26 1999); `njSystem_`
+    (DSG `__nj_version` 0x01200106, R10.1's 0x01100111; two imports R10.1
+    names that NAOMI lacks); `sd_version_` (version text differs);
+    `memcpy8_`, `kmiAsmcallback`/`kmChangeDisplayDitherMode` (Kamui2),
+    `sfd_win`, `kmuConvertFBtoBMP` (coincidences inside NAOMI Kamui or
+    other code). Left for review: `0c264c` could be any of the identical
+    `sd_snd_mem_write_*`; R10.1's `sd_snd_mem_allocate_bank_` calls
+    `sdSndMemWriteSint32` there (Open). Also found: the C units
+    `0a088c_syChain`, `0a0d50_syIntCtrl`, `0a0f48_sySq`, `0a160c_sh4tmr`,
+    `0c3510_syMmu` are R10.1's members byte for byte, build strings
+    included (`kdapi_`, `pdmain_` differ in theirs). Undo: revert the
+    commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3659,3 +3706,4 @@ Each one says what was done and how to undo it.
 - naomi: `0c2f6c_sd_sys_set_err_callback`, `0f9f74_sd_drv_midi_set_speed` (with `37bffc`), `0fa0b8_sd_drv_pstm_set_pitch` (with `37c024`) and `09f230_sd_memblk_get_stat` (sg_sd 2.02.01's members) build from C, written from the ROM, with `sg_sd_private.h` for the sound library's private types; their archives in `naomi/asm/matched/` (Taken 162).
 - naomi: `0f9d20_sd_memblk_end_transfer_handller` (sg_sd 2.02.01's member) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 163).
 - naomi: `072c18` and `329688` were R10.1's `sd_midi_set_pitch_`/`sd_midi_set_vol_`, now linked from `sg_sd.lib` in their place (Taken 164).
+- naomi: eleven R10.1 members linked in place of gap-unit pieces (`asinf`, `njSetFogColor_`, `njSetFogTable_`, `mpsmp_`, `adx_fcch`, `sd_pstm_set_use_slot_num_`, `njGlobal_`, `sd_global_variable_`, `sd_buffer_`, `sy_g2_variable_`, `njModelGlobal_`); Kamui, `kmutil`, `njSystem_` and `sd_version_` refused (Taken 165).
