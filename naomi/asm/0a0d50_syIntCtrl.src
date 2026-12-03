@@ -5,9 +5,12 @@
           .IMPORT     _syIntExpISRTop
           .IMPORT     _syIntExpMastISR
           .IMPORT     _syIntISRBottom
+          .IMPORT     _syIntISRRTE
           .IMPORT     _syIntISRRTE_Bottom
+          .IMPORT     _syIntISRTop
           .IMPORT     _syIntIntStack
           .IMPORT     _syIntMastISR
+          .IMPORT     _syIntMasterISR
           .IMPORT     _syIntMasterISR_2
           .IMPORT     _syIntNestCount
           .EXPORT     _syIntEnableInt
@@ -108,9 +111,9 @@ LP_8c0a0df4:
 LP_8c0a0df8:
           .DATA.L     _syIntIntStack
 LP_8c0a0dfc:
-          .DATA.L     _syIntISRRTE_Bottom
+          .DATA.L     _syIntMasterISR
 LP_8c0a0e00:
-          .DATA.L     _syIntISRBottom
+          .DATA.L     _syIntISRRTE
 LP_8c0a0e04:
           .DATA.L     _syIntISRRTE_Bottom
 LAB_8c0a0e08:
@@ -239,7 +242,7 @@ LP_8c0a0ed4:
           .DATA.W     H'1800
           .DATA.W     H'0000
 LP_8c0a0ed8:
-          .DATA.L     _syIntExpISRBottom
+          .DATA.L     _syIntISRTop
 LP_8c0a0edc:
           .DATA.L     _syIntISRBottom
 LAB_8c0a0ee0:
