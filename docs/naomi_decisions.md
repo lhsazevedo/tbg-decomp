@@ -1766,6 +1766,21 @@ Each one says what was done and how to undo it.
   (`TitleDrawPrompt`, guessed prints, 20 left). The older `if (0)`
   guesses with them: an `if (0)` whose 0 is held in a register keeps
   its test (`tst r9,r9`), `if (0u)` is removed whole.
+- **Scratch-pick tools under R10.1** (2026-12-02; `naomi_wip/r10_picks`,
+  README there). R10.1's `shcgen` is 1.55J's moved: same sections, the
+  data 1:1, code shifted +0xb0..+0x170 (mapped by aligning the two
+  disassemblies). The fleet2 oracle had kept 1.55J's pick address, so
+  `--picks`/`scratch:` read the wrong instruction; with R10.1's they work
+  (`FUN_8c0478ec`: `scratch:156=r2` gives the ROM's bytes). The w8 picker
+  rule holds unchanged (1671/1671 picks of `0475c4`). New
+  `probes/w12_force/pickstate.py UNIT FUNC [--explain]` (in
+  `fleet2/oracle/m`): each pick with its state and category, or
+  `regstate`'s account of where that state came from (22816/22824 states
+  replayed; the 8 misses follow one store site). `FUN_8c0478ec`'s last
+  miss, read with it: in the second loop's `*dst++ = *src++` a reset
+  between the load and the store clears the last and previous-node
+  registers, so the word is picked into r3 again; the ROM's r2 means r3
+  was still recent there.
 - **`0475c4`: thirteen functions do not match** (114 of 127 do); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
@@ -2032,8 +2047,8 @@ Each one says what was done and how to undo it.
       `p = var_8c252684` (25), every operand order of the sum (10-14), the
       RTC in two statements (6); the permuter (5 min, 1092 evaluations)
       found nothing. Oracle: only two lregs, the miss is a scratch pick (the
-      second word read into r0 after the `sub`); its scratch forcing does
-      not run under R10.1.
+      second word read into r0 after the `sub`); its scratch forcing did
+      not run under R10.1 then (it does since 2026-12-02: the scratch-pick tools entry at the top of Open).
       Third pass: `(Uint16)` casts for the masks (6), `volatile Uint16`
       reads (10), `* 0x10000` (6), `+` for the `|` (6). `libam.lib`'s later
       `nlam` has the ROM's bytes for this function.
@@ -2288,7 +2303,8 @@ Each one says what was done and how to undo it.
   oracle's scratch-pick hooks (`--picks`, `scratch:`) and the w14gen
   `regstate` tool read 1.55J's `shcgen.exe`; NAOMI's (R10.1
   `UtlDevHitachi`) is a different binary, so they report nothing usable
-  for r0..r3 picks here.
+  for r0..r3 picks here. Ported since (2026-12-02: the scratch-pick
+  tools entry at the top of Open).
   Declaration pass (2026-12-02): Taken 115 (`TitleStart`). No effect
   or worse for the rest: `CabinetRankEntry`'s fields signed or `score`
   unsigned (`drawRows` 18-22), `CreditData.status` `Uint32` and
@@ -2670,3 +2686,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title`'s `TitleDrawPrompt` keeps the two dead `njPrintD` before its switch: 40 -> 20, not a match (Taken 124).
 - docs: the 2026-12-02 evening decisions recorded (Decided 2026-12-02); Taken 117, 119 and 124 listed to revisit after the 100% match (Open).
 - naomi: `0475c4` under every SDK compiler on disk after Taken 116 (R9's new to the sweep): no function closer, the CRC family as under R10.1; recorded under Open.
+- naomi: the oracle's scratch-pick tools ported to R10.1's shcgen (`naomi_wip/r10_picks`): `--picks`/`scratch:` work on NAOMI units, `pickstate.py` explains each pick; recorded under Open.
