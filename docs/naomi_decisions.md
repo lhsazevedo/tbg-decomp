@@ -1929,6 +1929,14 @@ Each one says what was done and how to undo it.
   - `nlaJAMMAAcknowledge2` pair (7 with Taken 121, since reverted): the
     copy as pointer loops (`p`, `top`, `end`, `while`/`for`): 10-32 with
     the `ret` loop.
+  Compiler pass after Taken 116 (2026-12-02, at 423 lines;
+  `naomi_wip/shcvers_crc`, the earlier sweep's `run.sh`/`vcc.py` plus the
+  katana SDKs): the CRC functions give 14, 18, 24, 16 and 6 under 120j's,
+  130j's, 142j's and 155j's SHC as under R10.1 (100j: 26, 24, 30, 26, 26).
+  R9's SHC (its own `shcfrt`/`shcgen`/`shcpep`, not tried before; R10 and
+  R11b's are R10.1's) compiles the unit byte for byte as R10.1. No 0475c4
+  function gets closer under any of them: the misses are not a compiler
+  version.
   - Batch 2 (Taken 84), six more:
     - `nlaLoadBootService` (8, was 16): `v &= 0x0fff0000;` as its own
       statement gives the word r4 (the oracle's `v +2`). Left: 0x0c010000 and
@@ -2661,3 +2669,4 @@ Each one says what was done and how to undo it.
 - src, naomi/asm: `io`'s placeholder after the system-switch byte is `Uint32 var_8c173d60[128]`, the pad byte left to SHC's alignment; same B (Taken 123).
 - naomi/src: `title`'s `TitleDrawPrompt` keeps the two dead `njPrintD` before its switch: 40 -> 20, not a match (Taken 124).
 - docs: the 2026-12-02 evening decisions recorded (Decided 2026-12-02); Taken 117, 119 and 124 listed to revisit after the 100% match (Open).
+- naomi: `0475c4` under every SDK compiler on disk after Taken 116 (R9's new to the sweep): no function closer, the CRC family as under R10.1; recorded under Open.
