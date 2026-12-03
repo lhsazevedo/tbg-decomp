@@ -1669,15 +1669,18 @@ int IoGetSwitches_8c024c7e(int edge, int mask) {
 STATIC void readReplies_8c024ce6(void) {
     int node = nlaJAMMANodes ? 1 : 0;
     JvsBoard *board = &nlaJAMMAInfo[node];
-    Uint8 *switches = board->switchInfo_0x94;
-    int bytes = switches[2];
-    int players = switches[0];
+    int bytes = board->switchInfo_0x94[2];
+    int players = board->switchInfo_0x94[0];
     int analogs = board->analogs_0x98;
-    /* As nlajamma.c reads a reply: the row's address plus the offset. */
-    Sint8 *reply = (Sint8 *)((int)&nlaJAMMAInput[node][0] + nlaJAMMAAcknowledgeIndex[node][0x20]);
+    Sint8 *reply;
     int i;
     int j;
+    int offset;
 
+    /* As nlajamma.c reads a reply: the row, then its offset added. */
+    reply = (Sint8 *)nlaJAMMAInput[node];
+    offset = nlaJAMMAAcknowledgeIndex[node][0x20];
+    reply += offset;
     if (*reply == 1) {
         reply++;
         var_systemSwitches_8c173d5e = *reply++;
@@ -1688,7 +1691,9 @@ STATIC void readReplies_8c024ce6(void) {
         }
     }
     if (analogs >= 1) {
-        reply = (Sint8 *)((int)&nlaJAMMAInput[node][0] + nlaJAMMAAcknowledgeIndex[node][0x22]);
+        reply = (Sint8 *)nlaJAMMAInput[node];
+        offset = nlaJAMMAAcknowledgeIndex[node][0x22];
+        reply += offset;
         if (*reply == 1) {
             reply++;
             for (i = 0; i < analogs; i++) {

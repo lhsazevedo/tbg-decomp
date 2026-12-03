@@ -1739,6 +1739,21 @@ Each one says what was done and how to undo it.
     (`naomi_wip/r10_picks/agent_g`). `io` 288 -> 152. Undo: revert the
     commit.
 
+132. **`readReplies_8c024ce6` reads each reply in three statements** (`reply
+    = (Sint8 *)nlaJAMMAInput[node]; offset = nlaJAMMAAcknowledgeIndex[node]
+    [0x20]; reply += offset;`, an `int offset` local) **and reads the
+    switch counts through `board` with no `switches` pointer.** Split, the
+    ack row's offset (`node << 10`) is computed in node's own r4 after its
+    last use and `reply` lands in r6 (one sum copies node to r1 and hoists
+    it); `offset` gives the ack value r4 and the second read the ROM's
+    `mov.w #0x88,r0; mov.l @(r0,r5),r5`; dropping `switches` removes one
+    allocator entry, which restores the sort order `offset` disturbed
+    (board r5, analogs r11, the two offset slots the ROM's way): 53 -> 0
+    (split alone 40, with `offset` 44, plus no `switches` 0). No guess;
+    NAOMI-only. Found by an agent (`naomi_wip/r10_picks/agent_f`, its
+    `sim.py` runs the allocator's sort model over constraints). `io` 152
+    -> 99. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2307,7 +2322,7 @@ Each one says what was done and how to undo it.
     `base[n]` or `base + n`, `int i`, `i` declared second, `size >> 1`,
     `size /= 2`, a `while` loop: 71. Request (R10.1): `addr += 0x20000` 41,
     `src[i]` 25, `0x20000 + addr`, `0x8000 | 0x4000` 12.
-- **`io`'s cabinet part: 2 functions do not match** (55 do; `IoSendOutputs` by Taken 131, `IoApplyVolume` by Taken 117), so `io`'s
+- **`io`'s cabinet part: 1 function does not match** (56 do; `readReplies` by Taken 132, `IoSendOutputs` by Taken 131, `IoApplyVolume` by Taken 117), so `io`'s
   NAOMI object is still built from `naomi/asm/023468_io.src` (the C is
   `src/core/012324_io.c` under `NAOMI_CHANGE_CABINET_IO`, Taken 105); its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
   `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle,
@@ -2409,7 +2424,7 @@ Each one says what was done and how to undo it.
     test moved them in four passes; the fifth's `== 0`/`!`, `!= 0`,
     split and nested tests, `U` constants and casts, locals did not
     either (an `int` local, 9, fixed the later picks only).
-  - `readReplies` 53 (was 83, then 55): the reply as nlajamma.c reads one
+  - `readReplies`: resolved by Taken 132 (53 -> 0). Before, 53 (was 83, then 55): the reply as nlajamma.c reads one
     (Taken 97). Left (oracle): the reply and the switch-row pointer swap
     r6/r7 (they tie; forced, d3 33 -> 20), and NAOMI computes the
     acknowledge row's offset last, in `node`'s register. No effect or
@@ -2861,3 +2876,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s `nlaCheckCreditEnough` matches with an unsequenced `coin` store (a guess, for review): 16 -> 0, 291 -> 275 (Taken 130).
 - naomi: `0475c4`'s `nlaLoadBootService` and `FUN_8c047716`, agent pass recorded under Open (creation-order and slot-frequency ties).
 - src: `io`'s `IoSendOutputs` casts its `len + k` subscripts, so SHC does not fold them into displacements: 136 -> 0, DC unchanged (Taken 131).
+- src: `io`'s `readReplies` reads each reply in three statements with an `offset` local, the counts through `board`: 53 -> 0 (Taken 132).
