@@ -263,13 +263,13 @@ def main():
             for r in sec.get("externalRelocations", []):
                 importers.setdefault(r["name"].lstrip("_"), set()).add(importer_id)
 
-    header_paths = sorted((repo_root / "src").rglob("*.h")) + sorted((repo_root / "naomi" / "src").glob("*.h"))
+    header_paths = sorted((repo_root / "src").rglob("*.h")) + sorted((repo_root / "naomi" / "src").rglob("*.h"))
     headers = {p: p.read_text(encoding="shift_jis") for p in header_paths}
 
     violations = private_decls(owner, importers, headers, repo_root)
 
     naomi_root = repo_root / "build" / "output_matching_naomi"
-    naomi_c = sorted((naomi_root / "naomi" / "src").glob("*.obj"))
+    naomi_c = sorted((naomi_root / "naomi" / "src").rglob("*.obj"))
     if naomi_c:
         naomi_owner = {}
         references(naomi_c, naomi_root, naomi_owner)

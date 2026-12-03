@@ -45,7 +45,13 @@ the test build); there is no regular build.
   (`naomi/023468_io` compiles `src/core/012324_io.c`). The test build
   compiles every `src` and `naomi/src` file and assembles the `naomi/asm` of
   the units whose C is still in progress.
-  `naomi/src` is on every build's include path.
+  `naomi/src` and its `lib/nl`, `lib/sdk` are on every build's include path.
+- Library code sits under `lib/` in each of `naomi/asm`, `naomi/asm/matched`,
+  `naomi/src` and `naomi/tests`: `lib/nl/` the NAOMI Library (libam's
+  `0475c4`, libjamma's `coin`, `jvs`, `04b1e4`, `04b554`, nlasec's `cart`,
+  and `04b1ac`), `lib/sdk/` the Katana SDK's (Shinobi, Ninja, Kamui, sg_sd,
+  CRI, the C runtime). The unit's name carries the path:
+  `naomi/lib/nl/049b60_coin` is `naomi/src/lib/nl/049b60_coin.c`.
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
   then the game, then 606 R10.1 library members named one by one

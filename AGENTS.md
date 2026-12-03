@@ -52,6 +52,9 @@ tests/
   <unit>/<addr>_name.php     # One PHP test file per function
   AGENTS.md                  # ← DSL reference and test-writing guide
 tests.php                    # Test suite registry — add new groups here
+naomi/                       # The NAOMI port (docs/naomi.md): asm/, asm/matched/, src/,
+                             # tests/, tests.php; library code under lib/nl/ (NAOMI
+                             # Library) and lib/sdk/ (Katana SDK) in each
 scripts/run_tests.py         # Build test objects + run all tests
 build.py                     # Build; UNITS list drives link order
 .claude/skills/setup-unit/   # Skill: scaffold a new translation unit

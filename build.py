@@ -111,7 +111,8 @@ NAOMI_SRC_DIR = Path("naomi/src")
 
 # NAOMI link order of the game objects (the libraries' is in
 # build/lnk_naomi.sub): the DC units it shares, and its own in naomi/asm
-# (naomi/<NAOMI address>_<the DC unit it replaces>)
+# (naomi/<NAOMI address>_<the DC unit it replaces>; the NAOMI Library's
+# under naomi/lib/nl/)
 NAOMI_UNITS = [
     "naomi/020000_header",
     "naomi/021000_startup",
@@ -188,15 +189,15 @@ NAOMI_UNITS = [
     "02f320_replay_codec",
     "04ce10_line_nodes",
     "235ca0_nj_buffers",
-    "naomi/0474b0_cart",
-    "naomi/0475c4",
-    "naomi/049b60_coin",
-    "naomi/049d8c_jvs",
+    "naomi/lib/nl/0474b0_cart",
+    "naomi/lib/nl/0475c4",
+    "naomi/lib/nl/049b60_coin",
+    "naomi/lib/nl/049d8c_jvs",
 ]
 
 # Units whose C another SDK's SHC compiles (an SDKS key), wherever it is compiled
 UNIT_SDKS = {
-    "naomi/0474b0_cart": "1.00J",   # nlasec predates SHC 5.1; 5.0r28 matches it best
+    "naomi/lib/nl/0474b0_cart": "1.00J",   # nlasec predates SHC 5.1; 5.0r28 matches it best
 }
 
 
@@ -448,12 +449,12 @@ def version_define(version):
 
 
 def c_source(unit):
-    """A naomi/<NAOMI address>_<DC unit> unit's C is its naomi/src file or, if it
-    has none, the DC unit's source."""
+    """A naomi/[lib/<library>/]<NAOMI address>_<DC unit> unit's C is its naomi/src
+    file (same path) or, if it has none, the DC unit's source."""
     if unit.startswith("naomi/"):
-        name = Path(unit).name
-        own = NAOMI_SRC_DIR / f"{name}.c"
-        dc_name = name.partition("_")[2]
+        path = unit.removeprefix("naomi/")
+        own = NAOMI_SRC_DIR / f"{path}.c"
+        dc_name = Path(path).name.partition("_")[2]
         shared = [u for u in UNITS if dc_name and Path(u).name.partition("_")[2] == dc_name]
         if own.exists() or not shared:
             return own
@@ -461,7 +462,7 @@ def c_source(unit):
     return Path("src") / f"{unit}.c"
 
 
-TEMPLATE_UNIT = re.compile(r"@(naomi/\w+)@")
+TEMPLATE_UNIT = re.compile(r"@(naomi/[\w/]+)@")
 
 
 def library_units(version):
@@ -471,11 +472,11 @@ def library_units(version):
 
 def matching_source(unit, version):
     """The asm a unit's matching build assembles, or None for its C."""
-    name = Path(unit).name
-    asm = VERSIONS[version].asm if unit.startswith("naomi/") else DECOMPILED_ASM_DIR
-    if (asm / f"{name}.src").exists():
-        return asm / f"{name}.src"
-    return None
+    if unit.startswith("naomi/"):
+        src = VERSIONS[version].asm / f"{unit.removeprefix('naomi/')}.src"
+    else:
+        src = DECOMPILED_ASM_DIR / f"{Path(unit).name}.src"
+    return src if src.exists() else None
 
 
 def matching_defines(version):
@@ -545,9 +546,9 @@ def build_test(sdk, args):
     version = VERSIONS[args.version]
     out = output_dir("output_test", args.version)
     c_srcs = sorted(Path("src").rglob("*.c"))
-    asm_srcs = sorted(version.test_asm.glob("*.src"))
+    asm_srcs = sorted(version.test_asm.rglob("*.src"))
     if version.asm:
-        c_srcs += sorted(NAOMI_SRC_DIR.glob("*.c"))
+        c_srcs += sorted(NAOMI_SRC_DIR.rglob("*.c"))
         asm_srcs += [matching_source(u, args.version)
                      for u in version.units + library_units(args.version)
                      if u.startswith("naomi/") and c_source(u).exists()
