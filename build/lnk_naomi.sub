@@ -289,12 +289,11 @@ input @DC_SDK@\Libraries\ninja.lib(njGetBoxMinMax_)
 input @DC_SDK@\Libraries\ninja.lib(njGetPlaneNormal2_)
 input @DC_SDK@\Libraries\ninja.lib(njGetSphereMinMax_)
 input @DC_SDK@\Libraries\ninja.lib(njCnkMotSrc_)
-input @naomi/lib/sdk/113750@
-input @naomi/lib/sdk/0b387c@
+input @SDK:1.55J@\shinobi\lib\Ninja.lib(njCnkShapeS_)
 input @DC_SDK@\Libraries\ninja.lib(njCnkShapeSrc_)
 input @naomi/lib/sdk/10d1d0@
 input @DC_SDK@\Libraries\ninja.lib(njCnkEasyPolygonClip_)
-input @naomi/lib/sdk/0b5080@
+input @SDK:1.55J@\shinobi\lib\Ninja.lib(njCnkEasyPolygon_)
 input @DC_SDK@\Libraries\ninja.lib(njCnkEasyTextureBumpClip_)
 input @naomi/lib/sdk/343480@
 input @DC_SDK@\Libraries\ninja.lib(njCnkEasyTextureBump_)

@@ -1,9 +1,0 @@
-; 113750: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _njCnkSimpleShapeSplinePoint
-          .IMPORT     _njCnkSimpleShapeLinearPoint
-          .EXPORT     __nj_cnk_s_shape_int_func_table_
-          .SECTION    DSG, DATA, ALIGN=4
-__nj_cnk_s_shape_int_func_table_:
-          .DATA.L     _njCnkSimpleShapeLinearPoint
-          .DATA.L     _njCnkSimpleShapeSplinePoint
-          .END
