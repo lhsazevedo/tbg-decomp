@@ -46,9 +46,10 @@ the test build); there is no regular build.
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
   then the game, then 606 R10.1 library members named one by one
-  (`input lib(member)`) interleaved with the 102 library-side `naomi/asm`
-  objects, in NAOMI's order. No `library` line: nothing is pulled in
-  implicitly.
+  (`input lib(member)`) interleaved with the 102 library-side units
+  (`input @naomi/<name>@`), in NAOMI's order. No `library` line: nothing is
+  pulled in implicitly. A library-side unit builds like a game one: from its
+  `naomi/asm` file while that exists, from `naomi/src/<name>.c` after.
 - elf2bin runs with `-e 8C119B00`: the ROM's main program ends 0x100 bytes
   past the linked data (DSG32 ends at 8C119A00, which is also `__B_BGN`), and
   elf2bin fills them with zeros.

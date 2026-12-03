@@ -396,12 +396,15 @@ class Toolchain:
     def tool(self, name):
         return f"{self.sdk.tools}/{name}.exe"
 
-    def link(self, objs, out, template="lnk_template.sub"):
+    def link(self, objs, out, template="lnk_template.sub", placed=None):
+        """`objs` fill @INPUTS@; `placed` maps the units the template names
+        (`@<unit>@`) to their objects."""
         sub = out / "lnk.sub"
         inputs = "".join(f"input {backslashes(o)}\n" for o in objs)
         text = (BUILD / template).read_text()
         text = text.replace("@DC_SDK@", self.win_root)
         text = text.replace("@OUTPUT@", backslashes(out))
+        text = TEMPLATE_UNIT.sub(lambda m: backslashes(placed[m[1]]), text)
         sub.write_text(text.replace("@INPUTS@\n", inputs))
         self.run(f"lnk {sub}", self.tool("lnk"), f"-sub={backslashes(sub)}")
 
@@ -448,6 +451,14 @@ def c_source(unit):
     return Path("src") / f"{unit}.c"
 
 
+TEMPLATE_UNIT = re.compile(r"@(naomi/\w+)@")
+
+
+def library_units(version):
+    """The units the link template places among the SDK's objects, in its order."""
+    return TEMPLATE_UNIT.findall((BUILD / VERSIONS[version].template).read_text())
+
+
 def matching_source(unit, version):
     """The asm a unit's matching build assembles, or None for its C."""
     name = Path(unit).name
@@ -492,8 +503,8 @@ def build_matching(sdk, args):
     fresh(out)
     defines = matching_defines(args.version)
     version = VERSIONS[args.version]
-    objs = []
-    for unit in version.units:
+    objs = {}
+    for unit in version.units + library_units(args.version):
         if unit in EXTRA_UNITS:
             continue
         src = matching_source(unit, args.version)
@@ -504,12 +515,8 @@ def build_matching(sdk, args):
             src = c_source(unit)
             obj = obj_path(out, src)
             sdk.compiler(src).shc(src, obj, BUILD / "shc_matching.sub", defines)
-        objs.append(obj)
-    if version.asm:
-        for src in sorted(version.asm.glob("*.src")):
-            if f"naomi/{src.stem}" not in version.units:
-                sdk.asmsh(src, obj_path(out, src), ["MATCHING"])
-    sdk.link(objs, out, version.template)
+        objs[unit] = obj
+    sdk.link([objs[u] for u in version.units if u in objs], out, version.template, objs)
     sdk.elf2bin(out / "tbg.elf", version.load, version.end)
     sdk.summary()
 
@@ -531,7 +538,8 @@ def build_test(sdk, args):
     asm_srcs = sorted(version.test_asm.glob("*.src"))
     if version.asm:
         c_srcs += sorted(NAOMI_SRC_DIR.glob("*.c"))
-        asm_srcs += [matching_source(u, args.version) for u in version.units
+        asm_srcs += [matching_source(u, args.version)
+                     for u in version.units + library_units(args.version)
                      if u.startswith("naomi/") and c_source(u).exists()
                      and matching_source(u, args.version)]
     if args.objects:
