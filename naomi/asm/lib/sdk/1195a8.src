@@ -1,6 +1,0 @@
-; 1195a8: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .EXPORT     _init_8c1195a8
-          .SECTION    DSG, DATA, ALIGN=4
-_init_8c1195a8:
-          .DATA.L     H'00000000
-          .END

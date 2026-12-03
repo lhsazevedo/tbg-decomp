@@ -1,5 +1,5 @@
-; 0c1fbc: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _init_8c1195a8
+; 0c1fbc_sd_memblk_dma_transfer: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _sdMemBlkCheck
           .IMPORT     _sdMemBlkEndTransferHandller
           .IMPORT     _sdSysErrTrap
@@ -9,6 +9,7 @@
           .IMPORT     _syG2DmaTrigger
           .EXPORT     _FUN_8c0c1fbc
           .EXPORT     _FUN_8c0c2098
+          .EXPORT     _init_8c1195a8
           .SECTION    PSG, CODE, ALIGN=4
 _FUN_8c0c1fbc:
           MOV.L       R14,@-R15
@@ -156,4 +157,7 @@ LP_8c0c20c8:
           .DATA.L     _sdSysErrTrap
 LP_8c0c20cc:
           .DATA.L     _init_8c1195a8
+          .SECTION    DSG, DATA, ALIGN=4
+_init_8c1195a8:
+          .DATA.L     H'00000000
           .END
