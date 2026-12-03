@@ -1936,6 +1936,23 @@ Each one says what was done and how to undo it.
     decoded, labelled and exported, so its test runs on both objects.
     Undo: revert the commit.
 
+146. **NAOMI's `0c3510_syMmu` (Shinobi's `syMmu_`) builds from C**: its four
+    functions, `sygMmuBuild` and `sygMmuVer`, written from Sega's leaked
+    `SG_MMU/syMmu_.c` (the build string's `__DATE__`/`__TIME__` as the
+    ROM's text), which compiles to the ROM's code under our SHC. The unit is
+    the object whole: its CSG, unit `10dba4` until b9483356 merged it in.
+    Sega built it with `-section=p=PSG,c=CSG,d=DSG,b=BSG`; the C gets the
+    same names from `#pragma section SG`, as `235ca0_nj_buffers` gets
+    `B32`. The types come from R10.1's `sg_mmu.h` (not in `shinobi.h`);
+    `0c3510_syMmu.h` includes it and repeats its four prototypes, since
+    `check_naming` looks for a public function's declaration in the unit's
+    own header. The register macros (`REG_RD32`) and the `#if 0` arms are
+    expanded or dropped. Its archive moved to `naomi/asm/matched/`, with
+    `_sygMmuVer` labelled and exported and the string's label no longer
+    exported; the tests give the MMU registers and arrays (P4) their
+    values; the NAOMI matching build matches; dcdiff: CSG matches. Undo:
+    revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3114,3 +3131,4 @@ Each one says what was done and how to undo it.
 - naomi: `0475c4` builds from C in the NAOMI matching build, its archive in `naomi/asm/matched/`; its uncalled SDK functions kept public for the lint (Taken 143).
 - naomi: `cart`'s `nlaPFSBDecodeRead` matches (a `data` local narrowed in its first store, the limit copied in the `for` init) and `cart` builds from C (Taken 144).
 - naomi: `04b1e4` (libjamma's `nlajfunc.c`, the JVS reply handlers) builds from C, from Sega's source; its archive in `naomi/asm/matched/` (Taken 145).
+- naomi: `0c3510_syMmu` (Shinobi's `syMmu_`, with its CSG from `10dba4`) builds from C, from Sega's leaked source, in PSG/CSG through `#pragma section SG`; its archive in `naomi/asm/matched/` (Taken 146).

@@ -302,6 +302,13 @@ Built from `naomi/src`:
   a `JvsCursor` past its command (and the command's data) and its report
   (and the report's data, none after a parameter error, 2) and returns the
   report.
+- `0c3510_syMmu` (library, Shinobi's `syMmu_.c`, written from Sega's
+  source; `#pragma section SG` puts it in PSG/CSG): the MMU's TLB.
+  `syMmuInit` turns the MMU on (`urb` is unused: URB 1), `syMmuAddEntry` takes
+  the first invalid entry from URB up (0xff when none) and maps a page,
+  `syMmuDeleteEntry` invalidates one and `syMmuCacheCtrl` sets one's C and WT
+  bits. Every page gets 0x30 (Sega's "PR", also SZ0), so a 1K page maps 4K
+  and a 64K one 1M.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

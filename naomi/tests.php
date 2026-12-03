@@ -999,6 +999,18 @@ return [
         ],
         [
             "tests" => [
+                "tests/0c3510_syMmu/8c0c3510_syMmuInit.php",
+                "tests/0c3510_syMmu/8c0c3518_syMmuAddEntry.php",
+                "tests/0c3510_syMmu/8c0c35aa_syMmuDeleteEntry.php",
+                "tests/0c3510_syMmu/8c0c35d0_syMmuCacheCtrl.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0c3510_syMmu.obj",
+                "../build/output_test_naomi/naomi/src/0c3510_syMmu.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/028ce4_title/8c028ce4_rowSlideOut.php",
                 "tests/028ce4_title/8c028d60_rowSlideIn.php",
                 "tests/028ce4_title/8c028e00_rowShown.php",

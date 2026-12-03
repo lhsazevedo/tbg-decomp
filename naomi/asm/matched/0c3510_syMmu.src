@@ -4,8 +4,8 @@
           .EXPORT     _syMmuCacheCtrl
           .EXPORT     _syMmuDeleteEntry
           .EXPORT     _syMmuInit
-          .EXPORT     _const_8c10dbac
           .EXPORT     _sygMmuBuild
+          .EXPORT     _sygMmuVer
           .SECTION    PSG, CODE, ALIGN=4
 _syMmuInit:
           MOV.L       LP_8c0c3604,R2
@@ -168,7 +168,8 @@ LP_8c0c361c:
           .SECTION    CSG, DATA, ALIGN=4
 _sygMmuBuild:
           .DATA.L     _const_8c10dbac
-          .DATA.L     H'00000501
+_sygMmuVer:
+          .DATA.B     1,5,0,0
 _const_8c10dbac:
           .DATA.L     H'4D79730A
           .DATA.L     H'5620756D
