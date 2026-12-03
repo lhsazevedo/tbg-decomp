@@ -2438,6 +2438,17 @@ Each one says what was done and how to undo it.
     `naomi/asm/matched/`. Every path is tested. NAOMI matching build
     matches; dcdiff: PSG matches. Undo: revert the two commits.
 
+164. **`072c18` and `329688` are R10.1's `sd_midi_set_pitch_` and
+    `sd_midi_set_vol_`, now linked from `sg_sd.lib`**: `072c18`'s two
+    functions are 2 x 0xB4 bytes and `329688` 2 x 0x14 of BSG (each
+    member's host command), byte-identical to the two R10.1 members with
+    relocations masked (the sg_sd agent's comparison, Taken 162's session).
+    The bootstrap had left them unlinked because their BSG was not where
+    the order put them; with each member one input at `329688`'s and
+    `072c18`'s adjacent template lines, both sections land in place and
+    the NAOMI matching build matches. The two gap units are deleted.
+    Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3647,3 +3658,4 @@ Each one says what was done and how to undo it.
 - naomi: `09ff98_syCache` (Shinobi's `syCache_`, with its CSG off the end of `10c824` and BSG off the end of `338060`) stays asm, Sega's hand-written `syCache_.src` (Ver 1.52) byte for byte, labelled with its names (Taken 161).
 - naomi: `0c2f6c_sd_sys_set_err_callback`, `0f9f74_sd_drv_midi_set_speed` (with `37bffc`), `0fa0b8_sd_drv_pstm_set_pitch` (with `37c024`) and `09f230_sd_memblk_get_stat` (sg_sd 2.02.01's members) build from C, written from the ROM, with `sg_sd_private.h` for the sound library's private types; their archives in `naomi/asm/matched/` (Taken 162).
 - naomi: `0f9d20_sd_memblk_end_transfer_handller` (sg_sd 2.02.01's member) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 163).
+- naomi: `072c18` and `329688` were R10.1's `sd_midi_set_pitch_`/`sd_midi_set_vol_`, now linked from `sg_sd.lib` in their place (Taken 164).

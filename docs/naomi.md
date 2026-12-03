@@ -54,7 +54,7 @@ the test build); there is no regular build.
   `naomi/lib/nl/049b60_coin` is `naomi/src/lib/nl/049b60_coin.c`.
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
-  then the game, then 606 R10.1 library members named one by one
+  then the game, then 608 R10.1 library members named one by one
   (`input lib(member)`) interleaved with the 102 library-side units
   (`input @naomi/<name>@`), in NAOMI's order. No `library` line: nothing is
   pulled in implicitly. A library-side unit builds like a game one: from its
@@ -241,7 +241,7 @@ data-ownership check found them; `0475c4`'s last D item (`init_8c06fbac`, a
 its only referrer (nothing between them has D). Others may still hide in the game
 units' data under generated names.
 
-Library side: 606 R10.1 members (ninja 355, sg_sd 114, sh4nlfzn 72, shinobi
+Library side: 608 R10.1 members (ninja 355, sg_sd 116, sh4nlfzn 72, shinobi
 44, cri_adxs 16, sofdecfx 3, sg_mw 2) and 102 `naomi/asm` units
 for what they do not account for: 44 in PSG (0x21538 bytes, the largest
 `0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 7 in the runtime's P
@@ -567,12 +567,13 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   (holds `_kmiMemCopy8`, which it does not define); `mw_rnacs`, `sfd_win`,
   `kmuConvertFBtoBMP` (coincidences inside other code); `adx_fcch`,
   `syChain_`, `syIntCtrl_`, `sySq_`, `sh4tmr_`, `syMmu_` (CSG not where the
-  order puts it), `njGlobal_` (DSG), `sd_midi_set_pitch_`, `sd_midi_set_vol_`,
-  `sd_pstm_set_use_slot_num_` (BSG); identical stubs nothing tells apart
+  order puts it), `njGlobal_` (DSG), `sd_pstm_set_use_slot_num_` (BSG); identical stubs nothing tells apart
   (`njSetFadeColor_`/`njSetFogColor_`, `sd_snd_mem_write_*`, the
   `sd_pstm_*_mw_` stubs at 8C096498, `acos`..`tanhf` at 8C04AF84,
   `sfd_win` at 8C0B7C40). Most of these are NAOMI versions of the R10.1
-  object; some may be the R10.1 one after all.
+  object; some may be the R10.1 one after all: `sd_midi_set_pitch_` and
+  `sd_midi_set_vol_` were (gap units `072c18` and its BSG `329688`), and are
+  linked, their BSG in place once each member is one input.
 - Where several libraries hold the same object (cri_adxs/sofdec/sofdecfx,
   sg_mw/sg_mwa64/sg_mwk2/sg_mwk2a) the bytes and names agree; the template
   takes it from cri_adxs, then sg_mw, then sofdecfx.

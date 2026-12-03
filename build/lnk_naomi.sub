@@ -101,8 +101,8 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_open_port_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_pause_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_play_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_set_fx_lev_)
-input @naomi/lib/sdk/329688@
-input @naomi/lib/sdk/072c18@
+input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_set_pitch_)
+input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_set_vol_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_stop_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_stop_all_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_init_)
