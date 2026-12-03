@@ -1644,6 +1644,23 @@ Each one says what was done and how to undo it.
     function moves; the unit still built from asm. Undo: revert the
     commit.
 
+125. **`backupSize`'s data address is `(Uint8 *) (&p->flag_0x04 + 1)`**,
+    the end of the header (the same address as `p->data_0x08`), and the
+    CRC functions read `b` before the size (`FUN_8c04778c`: before
+    `sumA`); `FUN_8c047678` declares `n` before `p`. Found with the R10.1
+    scratch-pick tools (agent run, `naomi_wip/r10_picks/agent_a`): in `L -
+    R` shcgen keeps a plain member address on the left as an addressing
+    mode until the `sub`, so the base's load takes the first scratch pick
+    (base r2, `a + 8` r1); an arithmetic left (the end of `flag`) is picked
+    first: `a + 8` r2, base r1, `&base` r0, the ROM's. Of the arithmetic
+    spellings only one starting from a member address keeps the ROM's
+    `sub; neg; add #0xf8` (`(Uint32) p + 8` or a header type plus one
+    emit `mov.w; sub`). `FUN_8c04761a`, `FUN_8c047678`, `FUN_8c047750` and
+    `FUN_8c04778c` match (14, 18, 16, 6 -> 0), `FUN_8c047716` 24 -> 6 (its
+    two stack slots swapped), unit 423 -> 351; each part is needed (the
+    helper alone 433). No other function moves; the unit still built
+    from asm. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1781,7 +1798,7 @@ Each one says what was done and how to undo it.
   between the load and the store clears the last and previous-node
   registers, so the word is picked into r3 again; the ROM's r2 means r3
   was still recent there.
-- **`0475c4`: thirteen functions do not match** (114 of 127 do); the unit is still built
+- **`0475c4`: nine functions do not match** (118 of 127 do; the CRC four by Taken 125); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   Fourth pass: the counts reproduce (504 lines); the forcing oracle runs
@@ -2715,3 +2732,4 @@ Each one says what was done and how to undo it.
 - docs: the 2026-12-02 evening decisions recorded (Decided 2026-12-02); Taken 117, 119 and 124 listed to revisit after the 100% match (Open).
 - naomi: `0475c4` under every SDK compiler on disk after Taken 116 (R9's new to the sweep): no function closer, the CRC family as under R10.1; recorded under Open.
 - naomi: the oracle's scratch-pick tools ported to R10.1's shcgen (`naomi_wip/r10_picks`): `--picks`/`scratch:` work on NAOMI units, `pickstate.py` explains each pick; recorded under Open.
+- naomi/src: `0475c4`'s `backupSize` spells the data address as the end of the header, the CRC functions read `b` before the size: four match, `FUN_8c047716` 24 -> 6, 423 -> 351 (Taken 125).

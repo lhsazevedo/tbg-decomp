@@ -944,10 +944,11 @@ STATIC Uint16 FUN_8c0475c4(Uint8 *data, Uint32 size) {
 }
 
 /* A guess: the original keeps this length in a stack slot nothing reads,
-   as an inline expansion does. */
+   as an inline expansion does. The data's address is spelled as the end of
+   the header: as p->data_0x08, SHC loads the base before it. */
 #pragma inline(backupSize)
 static Uint32 backupSize(SystemBackup *p) {
-    return 0xf8 - (p->data_0x08 - var_8c252678);
+    return 0xf8 - ((Uint8 *) (&p->flag_0x04 + 1) - var_8c252678);
 }
 
 STATIC void FUN_8c04761a(void) {
@@ -963,8 +964,8 @@ STATIC void FUN_8c04761a(void) {
         *p++ = 0;
     }
     a = var_8c25267c;
-    size = backupSize(a);
     b = var_8c252680;
+    size = backupSize(a);
     crc = FUN_8c0475c4(a->data_0x08, size);
     a->crc_0x00 = crc;
     b->crc_0x00 = crc;
@@ -974,8 +975,8 @@ STATIC void FUN_8c04761a(void) {
 
 STATIC void FUN_8c047678(void) {
     int flag = var_8c25267c->flag_0x04 & 1;
-    Uint32 *p = (Uint32 *) 0xa0200000;
     int n = 0x2000;
+    Uint32 *p = (Uint32 *) 0xa0200000;
     SystemBackup *a;
     SystemBackup *b;
     Uint32 size;
@@ -985,8 +986,8 @@ STATIC void FUN_8c047678(void) {
         *p++ = 0;
     }
     a = var_8c25267c;
-    size = backupSize(a);
     b = var_8c252680;
+    size = backupSize(a);
     crc = FUN_8c0475c4(a->data_0x08, size);
     a->crc_0x00 = crc;
     b->crc_0x00 = crc;
@@ -1018,8 +1019,8 @@ STATIC void FUN_8c047716(void) {
 
 STATIC void FUN_8c047750(void) {
     SystemBackup *a = var_8c25267c;
-    Uint32 size = backupSize(a);
     SystemBackup *b = var_8c252680;
+    Uint32 size = backupSize(a);
     Uint16 crc;
 
     crc = FUN_8c0475c4(a->data_0x08, size);
@@ -1043,8 +1044,8 @@ STATIC int FUN_8c04778c(void) {
     var_8c25267c = (SystemBackup *) 0xa0200008;
     var_8c252680 = (SystemBackup *) 0xa0200100;
     a = var_8c25267c;
-    sumA = a->crc_0x00;
     b = var_8c252680;
+    sumA = a->crc_0x00;
     sumB = b->crc_0x00;
     size = backupSize(a);
     crcA = FUN_8c0475c4(a->data_0x08, size);
