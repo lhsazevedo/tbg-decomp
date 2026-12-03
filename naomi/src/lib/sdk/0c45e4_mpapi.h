@@ -29,7 +29,10 @@
 #define REG_SYSCTL _mp->Regs[0x80 / 4]
 #define REG_RAMPRT _mp->Regs[0x8c / 4]
 
-#define GETSMP()                                                \
+/* shinobi.lib(mpsmp_) */
+extern char *_mp_SemaphoreAddress;
+
+#define GETSMP()                                               \
     if (!tas(&*_mp_SemaphoreAddress)) {                         \
         mpdrv_dpf("***FATAL ERROR:Cannot get semaphore!\n");    \
         return -2;                                              \
