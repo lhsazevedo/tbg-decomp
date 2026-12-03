@@ -2618,6 +2618,15 @@ Each one says what was done and how to undo it.
 
 ## Open (yours)
 
+- **Five C units are stock R10.1 members: link them instead?** (2026-12-03,
+  Taken 165's sweep). `0a088c_syChain`, `0a0d50_syIntCtrl`, `0a0f48_sySq`,
+  `0a160c_sh4tmr` and `0c3510_syMmu` (Taken 146-149, 154) are R10.1
+  `shinobi.lib`'s `syChain_`, `syIntCtrl_`, `sySq_`, `sh4tmr_`, `syMmu_`
+  byte for byte, build strings included; the bootstrap refused them only
+  for judging each section apart. Every other stock R10.1 member is linked,
+  not decompiled, so linking these is the consistent layout; it drops
+  their C, tests and archives (the C stays in history). `kdapi_` and
+  `pdmain_` don't qualify (build strings differ). Not done.
 - **Name `FUN_8c0c1fbc` and `FUN_8c0c264c` from sg_sd's call sites?**
   (2026-12-03, Taken 163). Where R10.1's `sd_memblk_end_transfer_handller_`
   calls `sdMemBlkDmaTransfer`, NAOMI's calls `FUN_8c0c1fbc`; where R10.1's
