@@ -1,0 +1,161 @@
+; lib/sdk/109bdc_sd_pstm_set_base_prm: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+          .IMPORT     _sdSysErrTrap
+          .IMPORT     _sdgWrkPtr
+          .EXPORT     _sdPstmSetBasePrm
+          .SECTION    PSG, CODE, ALIGN=4
+_sdPstmSetBasePrm:
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          MOV.L       LP_8c109cd8,R3
+          MOV.L       R9,@-R15
+          MOV.L       R8,@-R15
+          STS.L       PR,@-R15
+          MOV.L       @R3,R1
+          TST         R1,R1
+          BF/S        LAB_8c109bfa
+          MOV         #0,R12
+          MOV.L       LP_8c109cdc,R12
+          BRA         LAB_8c109cb2
+          NOP
+LAB_8c109bfa:
+          TST         R4,R4
+          BF          LAB_8c109c04
+          MOV.L       LP_8c109ce0,R12
+          BRA         LAB_8c109cb2
+          NOP
+LAB_8c109c04:
+          EXTS.B      R5,R13
+          MOV         R13,R0
+          CMP/EQ      #-1,R0
+          BT          LAB_8c109c1c
+          CMP/PZ      R13
+          BF          LAB_8c109c16
+          MOV         #4,R2
+          CMP/GE      R2,R13
+          BF          LAB_8c109c1c
+LAB_8c109c16:
+          MOV.L       LP_8c109ce4,R12
+          BRA         LAB_8c109cb2
+          NOP
+LAB_8c109c1c:
+          MOV.W       LP_8c109cd0,R3
+          MOV         #40,R0
+          MOV.B       @R4,R4
+          MOV         #-1,R10
+          MOV.W       @(R0,R15),R9
+          MOV         #0,R5
+          MUL.L       R3,R4
+          MOV         R9,R8
+          MOV.L       @(4,R1),R2
+          SHAR        R8
+          SHAR        R8
+          STS         MACL,R4
+          ADD         R2,R4
+          BRA         LAB_8c109cae
+          MOV         #4,R11
+LAB_8c109c3a:
+          CMP/EQ      R5,R13
+          BT          LAB_8c109c44
+          MOV         R13,R0
+          CMP/EQ      #-1,R0
+          BF          LAB_8c109cac
+LAB_8c109c44:
+          MOV         R5,R1
+          SHLL2       R1
+          MOV         R4,R3
+          SHLL2       R1
+          ADD         #12,R3
+          SHLL        R1
+          EXTS.B      R7,R2
+          ADD         R1,R3
+          MOV.L       R2,@(4,R3)
+          MOV         R4,R3
+          ADD         #12,R3
+          EXTS.B      R6,R2
+          ADD         R1,R3
+          MOV.L       R2,@R3
+          MOV         #28,R0
+          MOV         R4,R3
+          MOV.B       @(R0,R15),R2
+          ADD         #12,R3
+          ADD         R1,R3
+          MOV.L       R2,@(8,R3)
+          MOV         #32,R0
+          MOV         R4,R3
+          MOV.B       @(R0,R15),R2
+          ADD         #12,R3
+          ADD         R1,R3
+          MOV.L       R2,@(16,R3)
+          MOV         #36,R0
+          MOV         R4,R3
+          MOV.B       @(R0,R15),R2
+          ADD         #12,R3
+          ADD         R3,R1
+          MOV.L       R2,@(20,R1)
+          MOV         R9,R0
+          MOV         R5,R1
+          SHLL        R1
+          CMP/EQ      #-1,R0
+          BF          LAB_8c109c98
+          MOV.W       LP_8c109cd2,R2
+          ADD         R4,R2
+          ADD         R2,R1
+          BRA         LAB_8c109ca0
+          MOV.W       R10,@R1
+LAB_8c109c98:
+          MOV.W       LP_8c109cd2,R2
+          ADD         R4,R2
+          ADD         R2,R1
+          MOV.W       R8,@R1
+LAB_8c109ca0:
+          MOV.W       LP_8c109cd4,R3
+          MOV         #44,R0
+          MOV.B       @(R0,R15),R2
+          ADD         R4,R3
+          ADD         R5,R3
+          MOV.B       R2,@R3
+LAB_8c109cac:
+          ADD         #1,R5
+LAB_8c109cae:
+          CMP/GE      R11,R5
+          BF          LAB_8c109c3a
+LAB_8c109cb2:
+          TST         R12,R12
+          BT          LAB_8c109cbe
+          MOV.L       LP_8c109cec,R3
+          MOV.L       LP_8c109ce8,R4
+          JSR         @R3
+          MOV         R12,R5
+LAB_8c109cbe:
+          LDS.L       @R15+,PR
+          MOV         R12,R0
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          RTS
+          MOV.L       @R15+,R13
+LP_8c109cd0:
+          .DATA.W     H'02A0
+LP_8c109cd2:
+          .DATA.W     H'020C
+LP_8c109cd4:
+          .DATA.W     H'0214
+          .DATA.W     H'0000
+LP_8c109cd8:
+          .DATA.L     _sdgWrkPtr
+LP_8c109cdc:
+          .DATA.L     H'0D000001
+LP_8c109ce0:
+          .DATA.L     H'07000103
+LP_8c109ce4:
+          .DATA.L     H'03000001
+LP_8c109ce8:
+          .DATA.L     _sdPstmSetBasePrm
+LP_8c109cec:
+          .DATA.L     _sdSysErrTrap
+          .END

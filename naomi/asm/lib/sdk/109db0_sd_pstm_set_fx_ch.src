@@ -1,0 +1,148 @@
+; lib/sdk/109db0_sd_pstm_set_fx_ch: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+          .IMPORT     _sdHostCmdSet
+          .IMPORT     _sdSysErrTrap
+          .IMPORT     _sdgWrkPtr
+          .EXPORT     _sdPstmSetFxCh
+          .EXPORT     _var_8c37dfe0
+          .EXPORT     _var_8c37dfe4
+          .EXPORT     _var_8c37dfe5
+          .SECTION    PSG, CODE, ALIGN=4
+_sdPstmSetFxCh:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          MOV.L       R12,@-R15
+          MOV.L       R11,@-R15
+          MOV.L       R10,@-R15
+          MOV.L       R9,@-R15
+          MOV.L       R8,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          MOV.L       LP_8c109e70,R3
+          MOV         #0,R10
+          MOV.B       R5,@R15
+          MOV.L       @R3,R5
+          TST         R5,R5
+          BF/S        LAB_8c109dd6
+          MOV         R10,R13
+          MOV.L       LP_8c109e74,R13
+          BRA         LAB_8c109e42
+          NOP
+LAB_8c109dd6:
+          TST         R4,R4
+          BF          LAB_8c109de0
+          MOV.L       LP_8c109e78,R13
+          BRA         LAB_8c109e42
+          NOP
+LAB_8c109de0:
+          MOV.W       LP_8c109e64,R11
+          EXTS.B      R7,R12
+          MOV.B       @R4,R4
+          MOV.L       @(4,R5),R3
+          MUL.L       R11,R4
+          MOV.W       LP_8c109e68,R5
+          EXTS.B      R6,R4
+          STS         MACL,R11
+          ADD         R3,R11
+          MOV.W       LP_8c109e66,R3
+          ADD         R3,R12
+          CMP/EQ      R5,R12
+          BF/S        LAB_8c109dfe
+          MOV         R4,R9
+          MOV.W       LP_8c109e6a,R12
+LAB_8c109dfe:
+          MOV         R4,R0
+          CMP/EQ      #-1,R0
+          BF/S        LAB_8c109e0a
+          MOV         R10,R14
+          MOV         R5,R12
+          MOV         R10,R9
+LAB_8c109e0a:
+          MOV.L       LP_8c109e7c,R8
+          BRA         LAB_8c109e3c
+          MOV         #41,R10
+LAB_8c109e10:
+          MOV.B       @R15,R4
+          CMP/EQ      R14,R4
+          BT          LAB_8c109e1c
+          MOV         R4,R0
+          CMP/EQ      #-1,R0
+          BF          LAB_8c109e3a
+LAB_8c109e1c:
+          MOV.W       LP_8c109e6c,R1
+          MOV.L       LP_8c109e80,R3
+          ADD         R11,R1
+          MOV.L       LP_8c109e84,R2
+          ADD         R14,R1
+          MOV.L       LP_8c109e80,R4
+          MOV.L       R10,@R3
+          ADD         #6,R3
+          MOV.B       @R1,R0
+          MOV.L       LP_8c109e88,R1
+          MOV.B       R0,@R2
+          MOV.B       R9,@R1
+          JSR         @R8
+          MOV.B       R12,@R3
+          MOV         R0,R13
+LAB_8c109e3a:
+          ADD         #1,R14
+LAB_8c109e3c:
+          MOV.B       @(9,R11),R0
+          CMP/GE      R0,R14
+          BF          LAB_8c109e10
+LAB_8c109e42:
+          TST         R13,R13
+          BT          LAB_8c109e4e
+          MOV.L       LP_8c109e90,R3
+          MOV.L       LP_8c109e8c,R4
+          JSR         @R3
+          MOV         R13,R5
+LAB_8c109e4e:
+          MOV         R13,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R9
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+LP_8c109e64:
+          .DATA.W     H'02A0
+LP_8c109e66:
+          .DATA.W     H'0080
+LP_8c109e68:
+          .DATA.W     H'00FF
+LP_8c109e6a:
+          .DATA.W     H'00FE
+LP_8c109e6c:
+          .DATA.W     H'021C
+          .DATA.W     H'0000
+LP_8c109e70:
+          .DATA.L     _sdgWrkPtr
+LP_8c109e74:
+          .DATA.L     H'0D000001
+LP_8c109e78:
+          .DATA.L     H'07000103
+LP_8c109e7c:
+          .DATA.L     _sdHostCmdSet
+LP_8c109e80:
+          .DATA.L     _var_8c37dfe0
+LP_8c109e84:
+          .DATA.L     _var_8c37dfe4
+LP_8c109e88:
+          .DATA.L     _var_8c37dfe5
+LP_8c109e8c:
+          .DATA.L     _sdPstmSetFxCh
+LP_8c109e90:
+          .DATA.L     _sdSysErrTrap
+          .SECTION    BSG, DATA, ALIGN=4
+_var_8c37dfe0:
+          .RES.B      4
+_var_8c37dfe4:
+          .RES.B      1
+_var_8c37dfe5:
+          .RES.B      15
+          .END

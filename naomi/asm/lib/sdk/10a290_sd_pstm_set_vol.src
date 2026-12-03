@@ -1,4 +1,4 @@
-; lib/sdk/10a290: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; lib/sdk/10a290_sd_pstm_set_vol: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
           .IMPORT     _sdDrvPstmSetVol
           .IMPORT     _sdSysErrTrap
