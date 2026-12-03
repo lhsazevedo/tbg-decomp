@@ -130,6 +130,9 @@ KEEP_PUBLIC = {
     "nlaJAMMAAutoCommand", "nlaJAMMARecentAutoCommand",
     "nlaJAMMACoinOld", "nlaJAMMACoinFlg",
     "nlaJAMMAAckBytes", "addcmd",
+    # NAOMI nlasec (cart): an SDK function the game never calls, which SHC
+    # drops when static
+    "nlaPFSBAccessBank",
     # NAOMI nlam (libam): SDK functions the game never calls, which SHC drops
     # when static
     "FUN_8c0489e2", "nlaBackupClear", "nlaBackupSystemDataClear",

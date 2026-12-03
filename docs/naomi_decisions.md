@@ -1910,6 +1910,21 @@ Each one says what was done and how to undo it.
     every NAOMI build, so `check_naming` wants it declared. Undo: revert
     the commit.
 
+144. **`cart`'s `nlaPFSBDecodeRead` keeps the raw read in a `data` local,
+    narrows it inside the first store (`*dst++ = (word = (Uint16) data) >>
+    8;`), and copies the limit in the `for` init (`for (i = 0, n = size /
+    2; i < n; i++)`)**, and `cart` builds from C (its archive moved to
+    `naomi/asm/matched/`; the NAOMI matching build matches). Under SHC 5.0
+    the narrowing inside the store keeps the read in its own callee-saved
+    register, r13 shared with LOW, and gives the ROM's prologue rank order
+    (LOW r13, the bank r12 renamed to r0, 0x4001 r11, HIGH r10): 55 -> 13;
+    the limit assigned after `i = 0` gives the ROM's `mov r6,r7` copy,
+    leaving r6 for the word: 0 (`n` assigned before the `for`: 2). No guess,
+    no use of the dead `addr` (as the counter it also matches). The lint:
+    the uncalled `nlaPFSBAccessBank` is in `KEEP_PUBLIC`, as Taken 143's.
+    Found by an agent (`naomi_wip/r10_picks/agent_p`). Undo: revert the
+    commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2419,9 +2434,9 @@ Each one says what was done and how to undo it.
     Fourth pass: the frame length through a `#pragma inline` helper
     (454-458, it moves the whole unit), an `(int)`, `(Uint32)` or `(long)`
     cast of the difference (257), the `- 3` inside it (263).
-- **`cart`: one function does not match** (`nlaPFSBDecodeRead`; built with
-  SHC 5.0 since Taken 104, `nlaPFSBAccessBank` and `nlaPFSBDecodeRequest`
-  match), so the unit is still built from `naomi/asm/0474b0_cart.src`.
+- **`cart`: every function matches and the unit builds from C** (Taken 144;
+  built with SHC 5.0 since Taken 104). Before Taken 144, one function did not
+  match (`nlaPFSBDecodeRead`), so the unit was built from `naomi/asm/0474b0_cart.src`.
   Counts under SHC 5.0 (`naomi_wip/helpers_cart/tcc.sh`, now through
   `UNIT_SDKS`): Request 0, Read 55. The passes below measured R10.1's SHC
   unless they say otherwise. Both differed only in
@@ -3071,3 +3086,4 @@ Each one says what was done and how to undo it.
 - naomi: `title` builds from C in the NAOMI matching build, its archive in `naomi/asm/matched/`; its data in C, the MenuState types in `menu_state.h` (Taken 141).
 - naomi/src: `0475c4`'s `FUN_8c0478ec` matches through a `size` pointer read two ways (guesses, for review; Taken 119's dead store gone): every `0475c4` function matches (Taken 142).
 - naomi: `0475c4` builds from C in the NAOMI matching build, its archive in `naomi/asm/matched/`; its uncalled SDK functions kept public for the lint (Taken 143).
+- naomi: `cart`'s `nlaPFSBDecodeRead` matches (a `data` local narrowed in its first store, the limit copied in the `for` init) and `cart` builds from C (Taken 144).

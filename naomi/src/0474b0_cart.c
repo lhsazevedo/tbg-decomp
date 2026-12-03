@@ -51,8 +51,9 @@ int nlaPFSBDecodeRequest(Uint32 addr, Sint16 *src, Uint32 size) {
 
 void nlaPFSBDecodeRead(Uint32 addr, Uint8 *dst, Uint32 size, Uint32 key) {
     Uint32 i;
+    Uint32 data;
     int word;
-
+    Uint32 n;
     CART_OFFSET_LOW = 0xfff8;
     CART_OFFSET_HIGH = (Uint16) (nlaPFSBBank | 0x4001);
     CART_DATA = (addr & 0x1ffff) >> 1;
@@ -64,9 +65,9 @@ void nlaPFSBDecodeRead(Uint32 addr, Uint8 *dst, Uint32 size, Uint32 key) {
     CART_DATA = (Uint16) key;
     CART_OFFSET_LOW = 0xfffe;
     CART_OFFSET_HIGH = (Uint16) (nlaPFSBBank | 0x4001);
-    for (i = 0; i < size / 2; i++) {
-        word = (Uint16) CART_DATA;
-        *dst++ = word >> 8;
+    for (i = 0, n = size / 2; i < n; i++) {
+        data = CART_DATA;
+        *dst++ = (word = (Uint16) data) >> 8;
         *dst++ = word;
     }
 }
