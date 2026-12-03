@@ -1856,6 +1856,30 @@ Each one says what was done and how to undo it.
     (`naomi_wip/r10_picks/agent_l`). Unit 10 -> 4. Undo: revert the
     commit.
 
+141. **NAOMI's `title` builds from C**: `naomi/asm/028ce4_title.src` moved to
+    `naomi/asm/matched/` (`naomi/tests.php` points the group there); C, D
+    and B match the archive (dcdiff) and the NAOMI matching build matches.
+    D is laid out in definition order (the groups' externs in
+    `015ab8_title.h`, seen first, do not move them; measured), C's
+    initializer strings in source order, B by first declaration. So the
+    title screen's data (`init_digitSprites`, DC's five resource groups,
+    an unreferenced copy of the digits `init_8c062154`, `init_coinStatusDraws`,
+    `init_titleStates`) is an "Initialized Globals (continued)" block after
+    `requestMap_8c02a4a8`, whose local groups' strings come first in the
+    ROM. The groups keep DC's names; NAOMI's common group
+    (`init_commonResourceGroup_8c044244`, `arcade_common*`, unreferenced as
+    on DC) and the title's `arcade_title.pvm` are NAOMI's strings. For B,
+    `028ce4_title.h` declares `var_menuState_8c1bc7a8` between
+    `var_loadingStarted` and `var_gameStarted`; the types it needs
+    (`ResourceGroupInfo`, `ResourceGroup`, `MenuState`) moved from
+    `015ab8_title.h` to `src/ui/menu_state.h` (its old TODO), which
+    `015ab8_title.h` includes, so nothing else changed. `TitleStart_8c015fd6`
+    and `var_menuState` are declared in both title headers (the unit's own
+    header must declare its public functions). Archive: the strings'
+    `const_` exports dropped, the C's `STATIC` symbols exported under
+    `.AIFDEF UNIT_TESTING`, the two new labels added, its last string's
+    end-of-section pad dropped. Undo: revert the commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2588,7 +2612,7 @@ Each one says what was done and how to undo it.
     and r2), which no spelling of the second read gives.
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
-- **`title`: every function matches** (100; `TitleDrawPrompt` by Taken 139, `drawRows` by Taken 138, `stopMapTask` by Taken 128, `TitleStart` by Taken 115; `stopMapLoading`,
+- **`title`: every function matches and the unit builds from C** (Taken 141; 100; `TitleDrawPrompt` by Taken 139, `drawRows` by Taken 138, `stopMapTask` by Taken 128, `TitleStart` by Taken 115; `stopMapLoading`,
   `nameEntryInput` and `nameEntryConfirm` by Taken 109-110); the unit is
   still built from `naomi/asm/028ce4_title.src` (Taken 88, 98, 101).
   Counts are `naomi_wip/helpers_title/tcc.sh`'s. Fourth pass: the
@@ -3013,3 +3037,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title`'s `TitleDrawPrompt` matches with an unused `credit` local and a one-element `anim` (guesses, for review; Taken 124's prints gone): every `title` function matches (Taken 139).
 - naomi/src: `0475c4`'s `FUN_8c047716` matches with an inline identity helper on `b` (a guess, for review): 6 -> 0, the unit 10 -> 4, `FUN_8c0478ec` its last miss (Taken 140).
 - naomi: `0475c4`'s `FUN_8c0478ec`, agent pass recorded under Open (a cache and a profit requirement contradict).
+- naomi: `title` builds from C in the NAOMI matching build, its archive in `naomi/asm/matched/`; its data in C, the MenuState types in `menu_state.h` (Taken 141).

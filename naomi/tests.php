@@ -1077,7 +1077,7 @@ return [
                 "tests/028ce4_title/8c015fd6_TitleStart.php",
             ],
             "objects" => [
-                "../build/output_test_naomi/naomi/asm/028ce4_title.obj",
+                "../build/output_test_naomi/naomi/asm/matched/028ce4_title.obj",
                 "../build/output_test_naomi/naomi/src/028ce4_title.obj",
             ]
         ],

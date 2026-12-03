@@ -104,6 +104,22 @@
           .IMPORT     _var_isFading_8c226568
           .IMPORT     _var_midiHandles_8c0fcd28
           .IMPORT     _var_playMode_8c1bb8d0
+          .EXPORT     _TitleResetCourseVariants_8c02a2ce
+          .EXPORT     _TitleShowStopMap_8c02ad5c
+          .EXPORT     _TitleShowCourseSelect_8c02b7ba
+          .EXPORT     _TitleLoadPromptTexture_8c02b8a4
+          .EXPORT     _TitleDrawPrompt_8c02b8d4
+          .EXPORT     _TitleDrawCredits_8c02baec
+          .EXPORT     _TitleDrawCoinStatus_8c02bcdc
+          .EXPORT     _TitleStart_8c015fd6
+          .EXPORT     _init_titleResourceGroup_8c044254
+          .EXPORT     _init_practice01ResourceGroup_8c044274
+          .EXPORT     _init_practice02ResourceGroup_8c044284
+          .EXPORT     _init_mainMenuResourceGroup_8c044264
+          .EXPORT     _var_loadingStarted_8c1d90a4
+          .EXPORT     _var_gameStarted_8c1d9128
+          .EXPORT     _var_menuState_8c1bc7a8
+          .AIFDEF UNIT_TESTING
           .EXPORT     _rowSlideOut_8c028ce4
           .EXPORT     _rowSlideIn_8c028d60
           .EXPORT     _rowShown_8c028e00
@@ -141,7 +157,6 @@
           .EXPORT     _nameEntryTask_8c02a0cc
           .EXPORT     _initNameEntry_8c02a138
           .EXPORT     _showNameEntry_8c02a260
-          .EXPORT     _TitleResetCourseVariants_8c02a2ce
           .EXPORT     _queueCourseMacFiles_8c02a2da
           .EXPORT     _freeGroup_8c02a490
           .EXPORT     _requestMap_8c02a4a8
@@ -156,7 +171,6 @@
           .EXPORT     _stopMapFadeOut_8c02ab1e
           .EXPORT     _stopMapTask_8c02ab44
           .EXPORT     _initStopMap_8c02ad18
-          .EXPORT     _TitleShowStopMap_8c02ad5c
           .EXPORT     _freeCourseSheet_8c02adce
           .EXPORT     _requestCourseSheet_8c02ae10
           .EXPORT     _confirmCourse_8c02aeb0
@@ -173,13 +187,8 @@
           .EXPORT     _courseSelectLoading_8c02b674
           .EXPORT     _courseSelectTask_8c02b6a4
           .EXPORT     _initCourseSelect_8c02b720
-          .EXPORT     _TitleShowCourseSelect_8c02b7ba
-          .EXPORT     _TitleLoadPromptTexture_8c02b8a4
-          .EXPORT     _TitleDrawPrompt_8c02b8d4
-          .EXPORT     _TitleDrawCredits_8c02baec
           .EXPORT     _drawFreePlay_8c02bbfc
           .EXPORT     _drawCoinPlay_8c02bcce
-          .EXPORT     _TitleDrawCoinStatus_8c02bcdc
           .EXPORT     _setStateByCredit_8c02bcf4
           .EXPORT     _titleLoading_8c02bd74
           .EXPORT     _exportWarning_8c02bdf4
@@ -203,85 +212,6 @@
           .EXPORT     _timeOut_8c02c580
           .EXPORT     _freePlayStart_8c02c668
           .EXPORT     _titleTask_8c02c690
-          .EXPORT     _TitleStart_8c015fd6
-          .EXPORT     _const_8c051fbc
-          .EXPORT     _const_8c051fc4
-          .EXPORT     _const_8c051fe4
-          .EXPORT     _const_8c052024
-          .EXPORT     _const_8c05203c
-          .EXPORT     _const_8c052054
-          .EXPORT     _const_8c052064
-          .EXPORT     _const_8c052070
-          .EXPORT     _const_8c05207c
-          .EXPORT     _const_8c05208c
-          .EXPORT     _const_8c0520ac
-          .EXPORT     _const_8c0520b4
-          .EXPORT     _const_8c0520bc
-          .EXPORT     _const_8c0520c4
-          .EXPORT     _const_8c0520cc
-          .EXPORT     _const_8c0520d4
-          .EXPORT     _const_8c0520dc
-          .EXPORT     _const_8c0520e4
-          .EXPORT     _const_8c0520ec
-          .EXPORT     _const_8c0520f4
-          .EXPORT     _const_8c0520fc
-          .EXPORT     _const_8c052104
-          .EXPORT     _const_8c05210c
-          .EXPORT     _const_8c052114
-          .EXPORT     _const_8c05211c
-          .EXPORT     _const_8c052124
-          .EXPORT     _const_8c052134
-          .EXPORT     _const_8c052144
-          .EXPORT     _const_8c052154
-          .EXPORT     _const_8c052160
-          .EXPORT     _const_8c052168
-          .EXPORT     _const_8c052174
-          .EXPORT     _const_8c0521b4
-          .EXPORT     _const_8c0521d4
-          .EXPORT     _const_8c0521e4
-          .EXPORT     _const_8c0521f4
-          .EXPORT     _const_8c052214
-          .EXPORT     _const_8c05222c
-          .EXPORT     _const_8c05226c
-          .EXPORT     _const_8c0522ac
-          .EXPORT     _const_8c0522cc
-          .EXPORT     _const_8c0522dc
-          .EXPORT     _const_8c0522f0
-          .EXPORT     _const_8c052308
-          .EXPORT     _const_8c052320
-          .EXPORT     _const_8c052330
-          .EXPORT     _const_8c052340
-          .EXPORT     _const_8c05234c
-          .EXPORT     _const_8c052378
-          .EXPORT     _const_8c0523a4
-          .EXPORT     _const_8c0523d0
-          .EXPORT     _const_8c0523fc
-          .EXPORT     _const_8c052428
-          .EXPORT     _const_8c052454
-          .EXPORT     _const_8c052480
-          .EXPORT     _const_8c0524ac
-          .EXPORT     _const_8c0524bc
-          .EXPORT     _const_8c0524cc
-          .EXPORT     _const_8c0524e4
-          .EXPORT     _const_8c0524f4
-          .EXPORT     _const_8c052504
-          .EXPORT     _const_8c05251c
-          .EXPORT     _const_8c05252c
-          .EXPORT     _const_8c05253c
-          .EXPORT     _const_8c052554
-          .EXPORT     _const_8c052568
-          .EXPORT     _const_8c05257c
-          .EXPORT     _const_8c05258c
-          .EXPORT     _const_8c052598
-          .EXPORT     _const_8c0525ac
-          .EXPORT     _const_8c0525bc
-          .EXPORT     _const_8c0525c8
-          .EXPORT     _const_8c0525d4
-          .EXPORT     _const_8c0525ec
-          .EXPORT     _const_8c0525fc
-          .EXPORT     _const_8c05260c
-          .EXPORT     _const_8c052624
-          .EXPORT     _const_8c052634
           .EXPORT     _init_rowFilters_8c062034
           .EXPORT     _init_rankingModes_8c062044
           .EXPORT     _init_letterX_8c062054
@@ -296,19 +226,15 @@
           .EXPORT     _init_cursorOverlays_8c0620e0
           .EXPORT     _init_courseSelectModes_8c0620e8
           .EXPORT     _init_digitSprites_8c0620f8
-          .EXPORT     _init_titleResourceGroup_8c044254
-          .EXPORT     _init_practice01ResourceGroup_8c044274
-          .EXPORT     _init_practice02ResourceGroup_8c044284
           .EXPORT     _init_coinStatusDraws_8c062160
           .EXPORT     _init_titleStates_8c062168
-          .EXPORT     _init_mainMenuResourceGroup_8c044264
-          .EXPORT     _var_loadingStarted_8c1d90a4
-          .EXPORT     _var_gameStarted_8c1d9128
           .EXPORT     _var_rankingSheet_8c1d912c
           .EXPORT     _var_courseVariants_8c1d9138
           .EXPORT     _var_promptTexture_8c1d9140
           .EXPORT     _var_promptTexData_8c1d9180
-          .EXPORT     _var_menuState_8c1bc7a8
+          .EXPORT     _init_commonResourceGroup_8c044244
+          .EXPORT     _init_8c062154
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
 _rowSlideOut_8c028ce4:
           MOV.L       R14,@-R15
@@ -8836,7 +8762,8 @@ _const_8c052634:
           .DATA.L     H'63617270
           .DATA.L     H'65636974
           .DATA.L     H'702E3230
-          .DATA.L     H'00006D76
+          .DATA.W     H'6D76
+          .DATA.B     H'00
           .SECTION    D, DATA, ALIGN=4
 _init_rowFilters_8c062034:
           .DATA.L     _rowShown_8c028e00
@@ -8904,6 +8831,7 @@ _init_digitSprites_8c0620f8:
           .DATA.L     H'08070605
           .DATA.L     H'0C0B0A09
           .DATA.L     H'00000E0D
+_init_commonResourceGroup_8c044244:
           .DATA.L     _const_8c05253c
           .DATA.L     _const_8c052554
           .DATA.L     _const_8c052568
@@ -8928,6 +8856,7 @@ _init_practice02ResourceGroup_8c044284:
           .DATA.L     _const_8c052624
           .DATA.L     _const_8c052634
           .DATA.L     H'00000005
+_init_8c062154:
           .DATA.L     H'08070605
           .DATA.L     H'0C0B0A09
           .DATA.L     H'00000E0D

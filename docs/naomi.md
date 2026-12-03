@@ -137,7 +137,7 @@ estimates.
 | 8C0275AC-8C0276D8 | `0275ac_quad_sprite` | naomi/src (C) | - |
 | 8C0276D8-8C027FF0 | `015034_text` | src (C) | same |
 | 8C027FF0-8C028CE4 | `01594c_attract` | src (C, NAOMI flags) | same |
-| 8C028CE4-8C02C87C | `028ce4_title` | naomi/asm (C D B), C in progress | `015ab8_title` |
+| 8C028CE4-8C02C87C | `028ce4_title` | naomi/src (C) | `015ab8_title` |
 | 8C02C87C-8C02C8B4 | `016108_resgrp_free` | src (C, NAOMI flags) | same |
 | 8C02C8B4-8C02D3D0 | `01614c_replay_menu` | src (C, NAOMI flags) | same |
 | 8C02D3D0-8C02DD88 | `01b19c_system_menu` | src (C) | same |
