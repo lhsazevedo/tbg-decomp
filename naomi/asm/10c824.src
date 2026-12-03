@@ -25,9 +25,6 @@
           .EXPORT     _const_8c10cbf4
           .EXPORT     _const_8c10cc08
           .EXPORT     _const_8c10cc4c
-          .EXPORT     _const_8c10cc84
-          .EXPORT     _const_8c10ccbc
-          .EXPORT     _const_8c10ccf0
           .EXPORT     _sdgBuild
           .SECTION    CSG, DATA, ALIGN=4
 _const_8c10c824:
@@ -335,47 +332,4 @@ _const_8c10cc4c:
           .DATA.L     H'353A3831
           .DATA.L     H'38313A35
           .DATA.L     H'0000000A
-          .DATA.L     _const_8c10cc84
-          .DATA.L     H'00000501
-_const_8c10cc84:
-          .DATA.L     H'4379730A
-          .DATA.L     H'6E696168
-          .DATA.L     H'72655620
-          .DATA.L     H'352E3120
-          .DATA.L     H'75422030
-          .DATA.L     H'3A646C69
-          .DATA.L     H'2079614D
-          .DATA.L     H'31203133
-          .DATA.L     H'20393939
-          .DATA.L     H'333A3631
-          .DATA.L     H'31323A35
-          .DATA.L     H'0000000A
-          .DATA.L     _const_8c10ccbc
-          .DATA.L     H'00000501
-_const_8c10ccbc:
-          .DATA.L     H'4979730A
-          .DATA.L     H'5620746E
-          .DATA.L     H'31207265
-          .DATA.L     H'2030352E
-          .DATA.L     H'6C697542
-          .DATA.L     H'614D3A64
-          .DATA.L     H'31332079
-          .DATA.L     H'39393120
-          .DATA.L     H'36312039
-          .DATA.L     H'3A38333A
-          .DATA.L     H'000A3031
-          .DATA.L     _const_8c10ccf0
-          .DATA.L     H'00000501
-_const_8c10ccf0:
-          .DATA.L     H'5379730A
-          .DATA.L     H'65562071
-          .DATA.L     H'2E312072
-          .DATA.L     H'42203035
-          .DATA.L     H'646C6975
-          .DATA.L     H'79614D3A
-          .DATA.L     H'20313320
-          .DATA.L     H'39393931
-          .DATA.L     H'3A363120
-          .DATA.L     H'303A3632
-          .DATA.L     H'00000A30
           .END
