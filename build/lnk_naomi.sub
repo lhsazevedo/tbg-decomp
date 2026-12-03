@@ -326,10 +326,8 @@ input @SDK:NAOMI@\lib\libkamui.lib(kmsurfac_kamui_lib_)
 input @SDK:NAOMI@\lib\libkamui.lib(kmtex_kamui_lib_)
 input @DC_SDK@\Libraries\ninja.lib(kmvertex_kamui_lib_)
 input @SDK:NAOMI@\lib\libkamui.lib(kmvtxbuf_kamui_lib_)
-input @naomi/lib/sdk/10d5d0@
 input @DC_SDK@\Libraries\ninja.lib(kmvtxlst_kamui_lib_)
-input @naomi/lib/sdk/119508@
-input @naomi/lib/sdk/0bee00@
+input @naomi/lib/sdk/0bee00_kmutil@
 input @DC_SDK@\Libraries\cri_adxs.lib(adx_bsc)
 input @naomi/lib/sdk/0c0bc4@
 input @DC_SDK@\Libraries\cri_adxs.lib(lsc_crs)

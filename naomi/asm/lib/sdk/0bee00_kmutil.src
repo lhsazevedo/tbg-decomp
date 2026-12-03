@@ -1,6 +1,5 @@
-; 0bee00: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0bee00_kmutil: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _const_8c10d5d4
           .EXPORT     _kmuCreateTwiddledTexture
           .EXPORT     _FUN_8c0bf8b8
           .EXPORT     _FUN_8c0bf946
@@ -9,6 +8,8 @@
           .EXPORT     _FUN_8c0bff40
           .EXPORT     _FUN_8c0c02da
           .EXPORT     _kmuConvertFBtoBMP
+          .EXPORT     _const_8c10d5d4
+          .EXPORT     _const_8c10d600
           .SECTION    PSG, CODE, ALIGN=4
 _kmuCreateTwiddledTexture:
           MOV.L       R14,@-R15
@@ -2187,4 +2188,34 @@ LP_8c0c03a2:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
+          .SECTION    CSG, DATA, ALIGN=4
+          .DATA.L     _const_8c10d600
+_const_8c10d5d4:
+          .DATA.L     H'00000002
+          .DATA.L     H'00000004
+          .DATA.L     H'0000000C
+          .DATA.L     H'0000002C
+          .DATA.L     H'000000AC
+          .DATA.L     H'000002AC
+          .DATA.L     H'00000AAC
+          .DATA.L     H'00002AAC
+          .DATA.L     H'0000AAAC
+          .DATA.L     H'0002AAAC
+          .DATA.L     H'000AAAAC
+_const_8c10d600:
+          .DATA.L     H'554D4B0A
+          .DATA.L     H'204C4954
+          .DATA.L     H'20726556
+          .DATA.L     H'2E302E31
+          .DATA.L     H'20302E30
+          .DATA.L     H'6C697542
+          .DATA.L     H'6F4E3A64
+          .DATA.L     H'35312076
+          .DATA.L     H'39393120
+          .DATA.L     H'30322039
+          .DATA.L     H'3A39323A
+          .DATA.L     H'000A3930
+          .SECTION    DSG, DATA, ALIGN=4
+LDSG_8c119508:
+          .DATA.L     H'00000003
           .END
