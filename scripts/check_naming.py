@@ -139,20 +139,6 @@ NO_ADDR_ALLOWLIST = {
 # not any project unit.
 NO_HEADER_ALLOWLIST = {
     "_BSG_END",
-    "syIntBrkRteRte",  # shinobi.lib(syIntChkIsr_); Sega's sources declare it locally
-    # shinobi.lib(syIntIsr_), declared locally by Sega's syIntCtrl_.c
-    "syIntNestCount",
-    "syIntIntStack",
-    "syIntISRRTE",
-    "syIntISRRTE_Bottom",
-    "syIntExpISRTop",
-    "syIntExpISRBottom",
-    "syIntExpMastISR",
-    "syIntISRTop",
-    "syIntISRBottom",
-    "syIntMastISR",
-    "syIntMasterISR",
-    "syIntMasterISR_2",
     "syG2DmaSetProtect",  # shinobi.lib(sy_g2_dma_set_protect_); NAOMI's Syhw_ calls it
 }
 

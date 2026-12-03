@@ -999,73 +999,6 @@ return [
         ],
         [
             "tests" => [
-                "tests/lib/sdk/0c3510_syMmu/8c0c3510_syMmuInit.php",
-                "tests/lib/sdk/0c3510_syMmu/8c0c3518_syMmuAddEntry.php",
-                "tests/lib/sdk/0c3510_syMmu/8c0c35aa_syMmuDeleteEntry.php",
-                "tests/lib/sdk/0c3510_syMmu/8c0c35d0_syMmuCacheCtrl.php",
-            ],
-            "objects" => [
-                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0c3510_syMmu.obj",
-                "../build/output_test_naomi/naomi/src/lib/sdk/0c3510_syMmu.obj",
-            ]
-        ],
-        [
-            "tests" => [
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a160c_syTmrInit.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a1632_syTmrGetCount.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a163c_syTmrDiffCount.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a1642_syTmrCountToMicro.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a1676_syTmrMicroToCount.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a1690_syTmrInt1Set.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a1694_syTmrInt1SetEx.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a1712_syTmrInt1Cancel.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a1768_syTmrInt1Handler.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a178c_syTmrInt2Handler.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a17b0_syTmrGenStart.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a17c0_syTmrGenStop.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a17ca_syTmrGenSetInt.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a1836_syTmrGenCancelInt.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a1880_syTmrGenSetClock.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a18ba_syTmrGenSetCount.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a18d4_syTmrGenGetCount.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a18de_syTmrGenCountToMicro.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a1934_syTmrGenMicroToCount.php",
-                "tests/lib/sdk/0a160c_sh4tmr/8c0a19a8_syTmrGenDiffCount.php",
-            ],
-            "objects" => [
-                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0a160c_sh4tmr.obj",
-                "../build/output_test_naomi/naomi/src/lib/sdk/0a160c_sh4tmr.obj",
-            ]
-        ],
-        [
-            "tests" => [
-                "tests/lib/sdk/0a088c_syChain/8c0a088c_syChainInit.php",
-                "tests/lib/sdk/0a088c_syChain/8c0a08dc_syChainAddHandler.php",
-                "tests/lib/sdk/0a088c_syChain/8c0a0a8a_syChainMasterHandler.php",
-                "tests/lib/sdk/0a088c_syChain/8c0a0aae_syChainMasterHandlerPVR_V.php",
-                "tests/lib/sdk/0a088c_syChain/8c0a0af8_syChainMasterHandlerPVR_H.php",
-                "tests/lib/sdk/0a088c_syChain/8c0a0b1e_syChainClx1Handler.php",
-                "tests/lib/sdk/0a088c_syChain/8c0a0be4_syChainDeleteHandler.php",
-            ],
-            "objects" => [
-                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0a088c_syChain.obj",
-                "../build/output_test_naomi/naomi/src/lib/sdk/0a088c_syChain.obj",
-            ]
-        ],
-        [
-            "tests" => [
-                "tests/lib/sdk/0a0f48_sySq/8c0a0f48_sySqInit.php",
-                "tests/lib/sdk/0a0f48_sySq/8c0a0ff6_sySqFinish.php",
-                "tests/lib/sdk/0a0f48_sySq/8c0a103c_sySqStart.php",
-                "tests/lib/sdk/0a0f48_sySq/8c0a105e_sySqEnd.php",
-            ],
-            "objects" => [
-                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0a0f48_sySq.obj",
-                "../build/output_test_naomi/naomi/src/lib/sdk/0a0f48_sySq.obj",
-            ]
-        ],
-        [
-            "tests" => [
                 "tests/lib/sdk/0c45e4_mpapi/8c0c45e4_mpdrv_init.php",
                 "tests/lib/sdk/0c45e4_mpapi/8c0c4700_mpdrv_init_ex.php",
                 "tests/lib/sdk/0c45e4_mpapi/8c0c490e_frame_make.php",
@@ -1257,16 +1190,6 @@ return [
             "objects" => [
                 "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0a6344_pdvib.obj",
                 "../build/output_test_naomi/naomi/src/lib/sdk/0a6344_pdvib.obj",
-            ]
-        ],
-        [
-            "tests" => [
-                "tests/lib/sdk/0a0d50_syIntCtrl/8c0a0d50_syIntEnableInt.php",
-                "tests/lib/sdk/0a0d50_syIntCtrl/8c0a0d70_syIntInit.php",
-            ],
-            "objects" => [
-                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0a0d50_syIntCtrl.obj",
-                "../build/output_test_naomi/naomi/src/lib/sdk/0a0d50_syIntCtrl.obj",
             ]
         ],
         [

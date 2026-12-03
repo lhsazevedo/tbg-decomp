@@ -225,14 +225,14 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_sys_vsync_server_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_sys_wrk_init_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_util_calculation_fade_)
 input @naomi/lib/sdk/09ff98_syCache@
-input @naomi/lib/sdk/0a088c_syChain@
-input @naomi/lib/sdk/0a0d50_syIntCtrl@
-input @naomi/lib/sdk/0a0f48_sySq@
+input @DC_SDK@\Libraries\shinobi.lib(syChain_)
+input @DC_SDK@\Libraries\shinobi.lib(syIntCtrl_)
+input @DC_SDK@\Libraries\shinobi.lib(sySq_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_dma_set_protect_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_read_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_sys_init_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_write_)
-input @naomi/lib/sdk/0a160c_sh4tmr@
+input @DC_SDK@\Libraries\shinobi.lib(sh4tmr_)
 input @DC_SDK@\Libraries\shinobi.lib(lcd_)
 input @DC_SDK@\Libraries\shinobi.lib(lcdasm_)
 input @DC_SDK@\Libraries\shinobi.lib(vms_rw_)
@@ -366,7 +366,7 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_buffer_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_variable_)
 input @DC_SDK@\Libraries\shinobi.lib(syIntChkIsr_)
 input @DC_SDK@\Libraries\shinobi.lib(syIntIsr_)
-input @naomi/lib/sdk/0c3510_syMmu@
+input @DC_SDK@\Libraries\shinobi.lib(syMmu_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_aica_fifo_wait_empty_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_dma_end_interrupt_handler_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_dma_is_busy_)

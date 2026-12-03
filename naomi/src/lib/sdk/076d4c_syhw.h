@@ -8,6 +8,7 @@
 #include <sg_mmu.h>
 #include <sg_sq.h>
 #include <sg_Int.h>
+#include <sg_chain.h>
 #include <sg_syg2.h>
 
 #endif /* _076D4C_SYHW_H */

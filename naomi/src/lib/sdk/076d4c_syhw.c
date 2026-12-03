@@ -2,9 +2,6 @@
 /* 8c076d4c: Shinobi's Syhw_.c (SG_SYHW), the hardware's init and finish, as NAOMI's "syHwKn" build has it. */
 #include <shinobi.h>
 #include "076d4c_syhw.h"
-#include "0a088c_syChain.h"
-#include "0a0d50_syIntCtrl.h"
-#include "0a0f48_sySq.h"
 #include "0a75f4_knG1Smph.h"
 #include "includes.h"
 
