@@ -26,5 +26,5 @@ _var_8c37dff4:
 _var_8c37dff8:
           .RES.B      1
 _var_8c37dff9:
-          .RES.B      95
+          .RES.B      55
           .END

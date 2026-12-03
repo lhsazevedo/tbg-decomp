@@ -696,6 +696,8 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_stop_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_trans_wave_data_)
 input @naomi/lib/sdk/37dfcc@
 input @naomi/lib/sdk/1099f0@
+input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_set_use_slot_num_)
+input @naomi/lib/sdk/10a290@
 input @DC_SDK@\Libraries\shinobi.lib(syIntChkScif_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_snd_mem_write_uint32_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_module_close_port_)
