@@ -218,8 +218,8 @@ defined = set(re.findall(r"^(_\w+):", "\n".join(new), re.M))
 have = set(re.findall(r"^\s+\.IMPORT\s+(\S+)", "\n".join(new), re.M))
 add = sorted(imports - defined - have)
 if add:
-    k = max(i for i, l in enumerate(new) if re.match(r"\s+\.(IMPORT|EXPORT)", l)) if any(re.match(r"\s+\.IMPORT", l) for l in new) else 1
-    k = [i for i, l in enumerate(new) if re.match(r"\s+\.IMPORT", l)][-1] + 1
+    imps = [i for i, l in enumerate(new) if re.match(r"\s+\.IMPORT", l)]
+    k = imps[-1] + 1 if imps else next(i for i, l in enumerate(new) if re.match(r"\s+\.(EXPORT|SECTION)", l))
     for s in reversed(add): new.insert(k, f"          .IMPORT     {s}")
 print("new imports:", add, "outside labels:", {hex(a): l for a, l in need_outside.items()})
 open(path, "w", encoding="ascii").write("\n".join(new))
