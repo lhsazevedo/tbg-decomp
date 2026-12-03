@@ -1692,6 +1692,18 @@ Each one says what was done and how to undo it.
     (`naomi_wip/r10_picks/agent_c`). Unit 345 -> 303. Undo: revert the
     commit.
 
+128. **`stopMapTask_8c02ab44` reads `var_courseVariants_8c1d9138` directly
+    and keeps each `IoRankInsert` result in a `rank` local** (was a
+    `variants` pointer and the call nested in `showNameEntry`'s
+    arguments). With the result in a variable, SHC sets the constant third
+    argument before the ternary's diamond (`mov #0,r6` in the `bf/s` slot,
+    as NAOMI has it): 36 -> 38 alone, the tail fixed but `map`/`variants`
+    swapped; without the pointer the global is a constant candidate, not a
+    variable, which gives the rank order the oracle wanted (`order:1,3,2`)
+    and fr14/fr15: 0. No guess. Found by an agent (`naomi_wip/r10_picks/
+    agent_e`). No other function moves; title 74 -> 38, the unit still
+    built from asm. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2382,7 +2394,7 @@ Each one says what was done and how to undo it.
     and r2), which no spelling of the second read gives.
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
-- **`title`: three functions do not match** (97 do; `TitleStart` by Taken 115; `stopMapLoading`,
+- **`title`: two functions do not match** (98 do; `stopMapTask` by Taken 128, `TitleStart` by Taken 115; `stopMapLoading`,
   `nameEntryInput` and `nameEntryConfirm` by Taken 109-110); the unit is
   still built from `naomi/asm/028ce4_title.src` (Taken 88, 98, 101).
   Counts are `naomi_wip/helpers_title/tcc.sh`'s. Fourth pass: the
@@ -2399,7 +2411,21 @@ Each one says what was done and how to undo it.
   `var_gameMode`, `var_isAttractDemo`, `var_prevStopSegment` `Uint32`
   (`stopMapTask` 36), `CourseVariants.course` `Uint32` (72),
   `variants` `int` (38).
-  - `drawRows` (18): the frame slots of `y` and `rows` swap (NAOMI: y at
+  - `drawRows` (18): agent pass (2026-12-03, `naomi_wip/r10_picks/agent_e`,
+    its `sim*.py` reproduce the compiler's lreg sort): `order:` swapping
+    only ranks 18/19 (`y`, `rows`: priori 7, profit -3, the unstable sort
+    keeps first-use order) gives the ROM's bytes, but nearly every
+    perturbation that flips them also flips 88f/32f (both profit -2; the
+    ROM keeps 88f in fr12): dist 2. The one single change that gives T4:
+    the int 0's priori 9 -> 7; its uses weigh 1 (`row = 0`), 4
+    (`rows->counter_0x0c = 0`) and 4 (`i = 0`), so no removal subtracts 2,
+    and `0u`/`0L`/casts fold to the same constant. Inserting one new
+    candidate (a bucket-0 constant later in the chain with profit >= -1,
+    or a variable first used between `row` and `y`) fixes both ties in
+    the model; the natural ones tried change the code (`shown` 54, a
+    `RowFilter` local 59). About 60 more forms: 18 or worse (list in the
+    agent's `v_dr*.py`).
+    Before: the frame slots of `y` and `rows` swap (NAOMI: y at
     sp+4). They tie (priori 7, profit -3); forcing either by one priori
     gives dist 2, not a match; forcing the slots, worse. No effect or
     worse: `break` for the filter's `return`, the for-init and step
@@ -2497,7 +2523,7 @@ Each one says what was done and how to undo it.
     `njDrawSprite2D`) 40-55. Probes: live second and third `&anim` stores
     do not make it a candidate; `&var_creditInfo` is one with a dead read
     (pr 2, no register), forcing it into r6 crashes shcgen.
-  - `stopMapTask` (36 after Taken 112; 116 before): NAOMI loads 10.0, 32768.0 and 1 into
+  - `stopMapTask`: resolved by Taken 128 (36 -> 0). Before (36 after Taken 112; 116 before): NAOMI loads 10.0, 32768.0 and 1 into
     callee-saved registers, and `var_tampered_8c173ca8` into R4, before the switch;
     `rand()`'s quotient goes through FR4 and the int through R4. Locals
     for all of them, assigned after `TaskUninstall`
@@ -2777,3 +2803,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s `var_8c2535e0` a one-member struct (a guess, for review): `nlaUpdateTotalTime` 6 -> 0, 351 -> 345 (Taken 126).
 - naomi/src: the `nlaJAMMAAcknowledge2` pair matches with the unassigned `ret` back and dead code in the copy loop (guesses, for review): 25, 17 -> 0, 345 -> 303 (Taken 127).
 - docs: guesses that match are committed and listed for review (Decided 2026-12-03).
+- naomi/src: `title`'s `stopMapTask` reads the course variants directly and keeps the rank in a local: 36 -> 0, title 74 -> 38 (Taken 128); `drawRows`' agent pass recorded under Open.

@@ -1353,23 +1353,22 @@ STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
     int bases[4] = {12, 9, 0, 3};
     int shifts[4] = {8, 0, 16, 24};
     int masks[4] = {0xff00, 0xff, 0xff0000, 0xff000000};
-    CourseVariants *variants;
     float fraction;
     int roll;
+    int rank;
 
     SndUpdateAdxVolFade_8c010a40();
     if (init_stopMapModes_8c0620d4[map->kind_0x0c][map->mode_0x10](map)) {
         freeGroup_8c02a490(map);
         TaskUninstall_8c014b66(task);
-        variants = &var_courseVariants_8c1d9138;
         switch (map->kind_0x0c) {
             case 0:
                 var_gameMode_8c1bb8fc = 1;
                 var_playMode_8c1bb8d0 = 0;
                 var_isAttractDemo_8c1bb8d4 = 0;
                 GameStartCourse_8c013310(
-                    bases[variants->course_0x04]
-                    + ((variants->variants_0x00 & masks[variants->course_0x04]) >> shifts[variants->course_0x04]));
+                    bases[var_courseVariants_8c1d9138.course_0x04]
+                    + ((var_courseVariants_8c1d9138.variants_0x00 & masks[var_courseVariants_8c1d9138.course_0x04]) >> shifts[var_courseVariants_8c1d9138.course_0x04]));
                 break;
             case 1:
                 if (var_tampered_8c173ca8 == 1) {
@@ -1379,10 +1378,8 @@ STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
                         syMalloc(0x1400);
                     }
                 }
-                showNameEntry_8c02a260(
-                    variants->course_0x04 > 1 ? 1 : 0,
-                    IoRankInsert_8c02476e(variants->course_0x04 > 1 ? 1 : 0, var_prevStopSegment_8c22870c - 1),
-                    0);
+                rank = IoRankInsert_8c02476e(var_courseVariants_8c1d9138.course_0x04 > 1 ? 1 : 0, var_prevStopSegment_8c22870c - 1);
+                showNameEntry_8c02a260(var_courseVariants_8c1d9138.course_0x04 > 1 ? 1 : 0, rank, 0);
                 break;
             case 2:
                 if (var_tampered_8c173ca8 == 1) {
@@ -1392,10 +1389,8 @@ STATIC void stopMapTask_8c02ab44(Task *task, void *state) {
                         syMalloc(0x1400);
                     }
                 }
-                showNameEntry_8c02a260(
-                    variants->course_0x04 > 1 ? 1 : 0,
-                    IoRankInsert_8c02476e(variants->course_0x04 > 1 ? 1 : 0, var_prevStopSegment_8c22870c),
-                    1);
+                rank = IoRankInsert_8c02476e(var_courseVariants_8c1d9138.course_0x04 > 1 ? 1 : 0, var_prevStopSegment_8c22870c);
+                showNameEntry_8c02a260(var_courseVariants_8c1d9138.course_0x04 > 1 ? 1 : 0, rank, 1);
                 break;
         }
     }
