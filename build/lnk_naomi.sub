@@ -608,7 +608,8 @@ input @naomi/lib/sdk/0f9f74_sd_drv_midi_set_speed@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_pstm_set_pan_)
 input @naomi/lib/sdk/0fa0b8_sd_drv_pstm_set_pitch@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_pstm_set_vol_)
-input @naomi/lib/sdk/0fa268@
+input @naomi/lib/sdk/0fa268_sd_pstm_get_flg@
+input @naomi/lib/sdk/0fa388_sd_pstm_on_mem_server@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_close_port_mw_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_get_cur_adr_mw_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_get_stat_mw_)
