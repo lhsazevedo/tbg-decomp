@@ -151,6 +151,10 @@ KEEP_PUBLIC = {
     # Shinobi's MPAPI_ (KAEDE): uncalled SDK functions, which SHC drops when
     # static
     "mpdrv_get_lastsendaddr", "mpdrv_get_version",
+    # Shinobi's GDFSIF_ (SG_GD): uncalled functions no SDK header declares,
+    # which SHC drops when static
+    "gdFsReadW", "gdFsSetGlobalErr", "gdFsGetGlobalErr", "gdFsCreateHn",
+    "gdFsLoadDirFast", "gdFsOpenFast",
 }
 
 # SDK-mirrored / infra names (scif_*, BupExit, main, serialprintf, ...) whose

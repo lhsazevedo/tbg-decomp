@@ -1,6 +1,6 @@
 ; 0756d8: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _FUN_8c076ba0
+          .IMPORT     _gdFsInitOvl
           .IMPORT     _FUN_8c0a69e2
           .IMPORT     _FUN_8c0a7084
           .IMPORT     _gdg_fs_pvd
@@ -814,7 +814,7 @@ LP_8c075c3c:
 LP_8c075c40:
           .DATA.L     _gdFsGetDirEnt
 LP_8c075c44:
-          .DATA.L     _FUN_8c076ba0
+          .DATA.L     _gdFsInitOvl
 _gdFsInitG:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15

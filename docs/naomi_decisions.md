@@ -2048,6 +2048,28 @@ Each one says what was done and how to undo it.
     memory). NAOMI matching build matches; dcdiff: PSG, CSG, DSG, BSG
     match. Undo: revert the two commits.
 
+151. **NAOMI's `076b5c_gdfsif` (Shinobi's `GDFSIF_`) builds from C**: the
+    GD file system's calls through its interface table, 21 functions and
+    `gdl_fs_lif`, written from Sega's leaked `SG_GD/GDFSIF_.C`. NAOMI's
+    object lacks the leak's `gdFsGetToc` and its six `gdFsDa*` (CD-DA)
+    functions; without them the leak's code is the ROM's byte for byte.
+    It starts the code gap unit, so `FUN_8c076b5c`, `FUN_8c076ba0` and
+    `FUN_8c076c48` were `gdFsReadW`, `gdFsInitOvl` and `gdFsGetDirInfo`
+    (renamed in `0756d8` and `09b9a4`), and ten more sat unlabelled as
+    data (decoded in the archive). d9654cec carved it with its DSG
+    (`gdl_fs_lif`, from the middle of `1131c4`): the code from `syHwInit`
+    on and `1131c4`'s DSG after `gdl_fs_lif` became unit `076d4c`, placed
+    after `076b5c_gdfsif`; the matching build still matched. `076d4c`'s
+    `FUN_8c076dd6`, `FUN_8c076de6` and `FUN_8c076e00` are `Syhw_`'s
+    `syHwCacheFinish` and statics `p2_cache_set` and `hwInit` (diff 0
+    against the leaked `SG_SYHW/Syhw_.c`). The unit header carries
+    `struct GDS_FS_LIF` from Sega's private `gdfs.h` and the six functions
+    no SDK header declares (uncalled here: KEEP_PUBLIC);
+    `gdg_fs_lif_tbl`, a local extern in Sega's source, comes from a new
+    `10c080.h` (`GDFS_`'s CSG, asm). Its archive moved to
+    `naomi/asm/matched/` with the C's names. NAOMI matching build matches;
+    dcdiff: PSG, DSG match. Undo: revert the two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3231,3 +3253,4 @@ Each one says what was done and how to undo it.
 - naomi: `0a088c_syChain` (Shinobi's `syChain_`, carved out of the middle of `09ff98`, which leaves `syIntCtrl_` and `sySq_` in `0a0d50`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 148).
 - naomi: `0a0f48_sySq` (Shinobi's `sySq_`, carved off the end of `0a0d50`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 149).
 - naomi: `0c45e4_mpapi` (Shinobi's `MPAPI_`, carved off the end of `0c3f50`, `10dc28` and `34f164` and the head of `1195c0`, whose rest became `1195c4`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 150).
+- naomi: `076b5c_gdfsif` (Shinobi's `GDFSIF_`, carved off the head of `076b5c` with its DSG from `1131c4`; the rest became `076d4c`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 151).

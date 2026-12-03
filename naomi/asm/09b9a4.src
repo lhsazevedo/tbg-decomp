@@ -39,7 +39,7 @@
           .IMPORT     _FUN_8c070c84
           .IMPORT     _ADXT_Stop
           .IMPORT     _ADXT_GetNumChan
-          .IMPORT     _FUN_8c076c48
+          .IMPORT     _gdFsGetDirInfo
           .IMPORT     _gdFsOpenRange
           .IMPORT     _SJ_SplitChunk
           .IMPORT     __divls
@@ -932,7 +932,7 @@ LP_8c09bf94:
           .DATA.W     H'0000
           .DATA.L     H'8C07692C
 LP_8c09bf9c:
-          .DATA.L     _FUN_8c076c48
+          .DATA.L     _gdFsGetDirInfo
 _adxt_trap_entry:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15

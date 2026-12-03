@@ -337,6 +337,11 @@ Built from `naomi/src`:
   `mpdrv_frame_recv_*` read it back under the semaphore (`MPSMP_`); the
   rest sets and gets the driver's modes. NAOMI's sends device A0 no
   automatic commands.
+- `076b5c_gdfsif` (library, Shinobi's `GDFSIF_.C`, written from Sega's
+  source; PSG/DSG): each `gdFs*` call goes through `gdl_fs_lif`, the
+  interface table `gdFsInitOvl` points at `GDFS_`'s `gdg_fs_lif_tbl`
+  (returning 0, or `GDD_ERR_INIT`, before it). NAOMI's has no TOC or CD-DA
+  calls.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

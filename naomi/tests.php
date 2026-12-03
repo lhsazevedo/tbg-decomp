@@ -1111,6 +1111,35 @@ return [
         ],
         [
             "tests" => [
+                "tests/076b5c_gdfsif/8c076b5c_gdFsReadW.php",
+                "tests/076b5c_gdfsif/8c076b72_gdFsSetGlobalErr.php",
+                "tests/076b5c_gdfsif/8c076b88_gdFsGetGlobalErr.php",
+                "tests/076b5c_gdfsif/8c076ba0_gdFsInitOvl.php",
+                "tests/076b5c_gdfsif/8c076bbc_gdFsReinit.php",
+                "tests/076b5c_gdfsif/8c076bd2_gdFsFinish.php",
+                "tests/076b5c_gdfsif/8c076bf0_gdFsCreateHn.php",
+                "tests/076b5c_gdfsif/8c076c06_gdFsLoadDir.php",
+                "tests/076b5c_gdfsif/8c076c1c_gdFsLoadDirFast.php",
+                "tests/076b5c_gdfsif/8c076c32_gdFsSetDir.php",
+                "tests/076b5c_gdfsif/8c076c48_gdFsGetDirInfo.php",
+                "tests/076b5c_gdfsif/8c076c5e_gdFsOpen.php",
+                "tests/076b5c_gdfsif/8c076c74_gdFsOpenFast.php",
+                "tests/076b5c_gdfsif/8c076c8c_gdFsOpenRange.php",
+                "tests/076b5c_gdfsif/8c076ca4_gdFsGetWorkHn.php",
+                "tests/076b5c_gdfsif/8c076cba_gdFsGetSysHn.php",
+                "tests/076b5c_gdfsif/8c076cd0_gdFsExecServer.php",
+                "tests/076b5c_gdfsif/8c076ce6_gdFsEntryErrFuncAll.php",
+                "tests/076b5c_gdfsif/8c076cfc_gdFsGetDrvStat.php",
+                "tests/076b5c_gdfsif/8c076d14_gdFsReqDrvStat.php",
+                "tests/076b5c_gdfsif/8c076d2c_gdFsIsTrayOpen.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/076b5c_gdfsif.obj",
+                "../build/output_test_naomi/naomi/src/076b5c_gdfsif.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/028ce4_title/8c028ce4_rowSlideOut.php",
                 "tests/028ce4_title/8c028d60_rowSlideIn.php",
                 "tests/028ce4_title/8c028e00_rowShown.php",

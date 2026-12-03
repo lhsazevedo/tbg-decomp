@@ -1,20 +1,32 @@
 ; 076b5c_gdfsif: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
           .IMPORT     _gdg_fs_lif_tbl
-          .EXPORT     _FUN_8c076b5c
-          .EXPORT     _FUN_8c076ba0
-          .EXPORT     _FUN_8c076c48
+          .EXPORT     _gdFsReadW
+          .EXPORT     _gdFsSetGlobalErr
+          .EXPORT     _gdFsGetGlobalErr
+          .EXPORT     _gdFsInitOvl
+          .EXPORT     _gdFsReinit
+          .EXPORT     _gdFsFinish
+          .EXPORT     _gdFsCreateHn
+          .EXPORT     _gdFsLoadDir
+          .EXPORT     _gdFsLoadDirFast
+          .EXPORT     _gdFsSetDir
+          .EXPORT     _gdFsGetDirInfo
+          .EXPORT     _gdFsOpen
+          .EXPORT     _gdFsOpenFast
           .EXPORT     _gdFsOpenRange
+          .EXPORT     _gdFsGetWorkHn
           .EXPORT     _gdFsGetSysHn
+          .EXPORT     _gdFsExecServer
           .EXPORT     _gdFsEntryErrFuncAll
           .EXPORT     _gdFsGetDrvStat
           .EXPORT     _gdFsReqDrvStat
-          .EXPORT     _gdFsExecServer
-          .EXPORT     _gdFsLoadDir
-          .EXPORT     _gdFsOpen
-          .EXPORT     _init_8c1131d0
+          .EXPORT     _gdFsIsTrayOpen
+          .AIFDEF     UNIT_TESTING
+          .EXPORT     _gdl_fs_lif
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c076b5c:
+_gdFsReadW:
           MOV.L       LP_8c076d44,R3
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
@@ -27,19 +39,34 @@ LAB_8c076b6c:
           MOV         #0,R0
           RTS
           MOV.L       @R15+,R14
-          .DATA.W     H'D374
-          .DATA.L     H'6E322FE6
-          .DATA.L     H'89022EE8
-          .DATA.L     H'402B50E6
-          .DATA.L     H'E0006EF6
-          .DATA.L     H'6EF6000B
-          .DATA.L     H'2FE6D36E
-          .DATA.L     H'2EE86E32
-          .DATA.L     H'E04C8903
-          .DATA.L     H'402B00EE
-          .DATA.L     H'E0006EF6
-          .DATA.L     H'6EF6000B
-_FUN_8c076ba0:
+_gdFsSetGlobalErr:
+          MOV.L       LP_8c076d44,R3
+          MOV.L       R14,@-R15
+          MOV.L       @R3,R14
+          TST         R14,R14
+          BT          LAB_8c076b82
+          MOV.L       @(24,R14),R0
+          JMP         @R0
+          MOV.L       @R15+,R14
+LAB_8c076b82:
+          MOV         #0,R0
+          RTS
+          MOV.L       @R15+,R14
+_gdFsGetGlobalErr:
+          MOV.L       LP_8c076d44,R3
+          MOV.L       R14,@-R15
+          MOV.L       @R3,R14
+          TST         R14,R14
+          BT          LAB_8c076b9a
+          MOV         #76,R0
+          MOV.L       @(R0,R14),R0
+          JMP         @R0
+          MOV.L       @R15+,R14
+LAB_8c076b9a:
+          MOV         #0,R0
+          RTS
+          MOV.L       @R15+,R14
+_gdFsInitOvl:
           MOV.L       R14,@-R15
           MOV.L       LP_8c076d48,R3
           MOV.L       LP_8c076d44,R14
@@ -54,25 +81,49 @@ _FUN_8c076ba0:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-          .DATA.L     H'2FE6D361
-          .DATA.L     H'2EE86E32
-          .DATA.L     H'50E48902
-          .DATA.L     H'6EF6402B
-          .DATA.L     H'000BE0FF
-          .DATA.L     H'D35C6EF6
-          .DATA.L     H'4F222FE6
-          .DATA.L     H'2EE86E32
-          .DATA.L     H'51E58905
-          .DATA.L     H'0009410B
-          .DATA.L     H'E300D257
-          .DATA.L     H'4F262232
-          .DATA.L     H'6EF6000B
-          .DATA.L     H'2FE6D154
-          .DATA.L     H'2EE86E12
-          .DATA.L     H'50EE8902
-          .DATA.L     H'6EF6402B
-          .DATA.L     H'000BE000
-          .DATA.W     H'6EF6
+_gdFsReinit:
+          MOV.L       LP_8c076d44,R3
+          MOV.L       R14,@-R15
+          MOV.L       @R3,R14
+          TST         R14,R14
+          BT          LAB_8c076bcc
+          MOV.L       @(16,R14),R0
+          JMP         @R0
+          MOV.L       @R15+,R14
+LAB_8c076bcc:
+          MOV         #-1,R0
+          RTS
+          MOV.L       @R15+,R14
+_gdFsFinish:
+          MOV.L       LP_8c076d44,R3
+          MOV.L       R14,@-R15
+          STS.L       PR,@-R15
+          MOV.L       @R3,R14
+          TST         R14,R14
+          BT          LAB_8c076bea
+          MOV.L       @(20,R14),R1
+          JSR         @R1
+          NOP
+          MOV.L       LP_8c076d44,R2
+          MOV         #0,R3
+          MOV.L       R3,@R2
+LAB_8c076bea:
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_gdFsCreateHn:
+          MOV.L       LP_8c076d44,R1
+          MOV.L       R14,@-R15
+          MOV.L       @R1,R14
+          TST         R14,R14
+          BT          LAB_8c076c00
+          MOV.L       @(56,R14),R0
+          JMP         @R0
+          MOV.L       @R15+,R14
+LAB_8c076c00:
+          MOV         #0,R0
+          RTS
+          MOV.L       @R15+,R14
 _gdFsLoadDir:
           MOV.L       LP_8c076d44,R3
           MOV.L       R14,@-R15
@@ -86,18 +137,33 @@ LAB_8c076c16:
           MOV         #0,R0
           RTS
           MOV.L       @R15+,R14
-          .DATA.L     H'2FE6D349
-          .DATA.L     H'2EE86E32
-          .DATA.L     H'50E98902
-          .DATA.L     H'6EF6402B
-          .DATA.L     H'000BE000
-          .DATA.L     H'D3446EF6
-          .DATA.L     H'6E322FE6
-          .DATA.L     H'89022EE8
-          .DATA.L     H'402B50EA
-          .DATA.L     H'E0006EF6
-          .DATA.L     H'6EF6000B
-_FUN_8c076c48:
+_gdFsLoadDirFast:
+          MOV.L       LP_8c076d44,R3
+          MOV.L       R14,@-R15
+          MOV.L       @R3,R14
+          TST         R14,R14
+          BT          LAB_8c076c2c
+          MOV.L       @(36,R14),R0
+          JMP         @R0
+          MOV.L       @R15+,R14
+LAB_8c076c2c:
+          MOV         #0,R0
+          RTS
+          MOV.L       @R15+,R14
+_gdFsSetDir:
+          MOV.L       LP_8c076d44,R3
+          MOV.L       R14,@-R15
+          MOV.L       @R3,R14
+          TST         R14,R14
+          BT          LAB_8c076c42
+          MOV.L       @(40,R14),R0
+          JMP         @R0
+          MOV.L       @R15+,R14
+LAB_8c076c42:
+          MOV         #0,R0
+          RTS
+          MOV.L       @R15+,R14
+_gdFsGetDirInfo:
           MOV.L       LP_8c076d44,R3
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
@@ -123,12 +189,20 @@ LAB_8c076c6e:
           MOV         #0,R0
           RTS
           MOV.L       @R15+,R14
-          .DATA.L     H'2FE6D333
-          .DATA.L     H'2EE86E32
-          .DATA.L     H'E0408903
-          .DATA.L     H'402B00EE
-          .DATA.L     H'E0006EF6
-          .DATA.L     H'6EF6000B
+_gdFsOpenFast:
+          MOV.L       LP_8c076d44,R3
+          MOV.L       R14,@-R15
+          MOV.L       @R3,R14
+          TST         R14,R14
+          BT          LAB_8c076c86
+          MOV         #64,R0
+          MOV.L       @(R0,R14),R0
+          JMP         @R0
+          MOV.L       @R15+,R14
+LAB_8c076c86:
+          MOV         #0,R0
+          RTS
+          MOV.L       @R15+,R14
 _gdFsOpenRange:
           MOV.L       LP_8c076d44,R3
           MOV.L       R14,@-R15
@@ -143,12 +217,19 @@ LAB_8c076c9e:
           MOV         #0,R0
           RTS
           MOV.L       @R15+,R14
-          .DATA.L     H'2FE6D327
-          .DATA.L     H'2EE86E32
-          .DATA.L     H'50EC8902
-          .DATA.L     H'6EF6402B
-          .DATA.L     H'000BE000
-          .DATA.W     H'6EF6
+_gdFsGetWorkHn:
+          MOV.L       LP_8c076d44,R3
+          MOV.L       R14,@-R15
+          MOV.L       @R3,R14
+          TST         R14,R14
+          BT          LAB_8c076cb4
+          MOV.L       @(48,R14),R0
+          JMP         @R0
+          MOV.L       @R15+,R14
+LAB_8c076cb4:
+          MOV         #0,R0
+          RTS
+          MOV.L       @R15+,R14
 _gdFsGetSysHn:
           MOV.L       LP_8c076d44,R3
           MOV.L       R14,@-R15
@@ -216,17 +297,25 @@ LAB_8c076d26:
           MOV         #0,R0
           RTS
           MOV.L       @R15+,R14
-          .DATA.L     H'2FE6D305
-          .DATA.L     H'2EE86E32
-          .DATA.L     H'E0788903
-          .DATA.L     H'402B00EE
-          .DATA.L     H'E0006EF6
-          .DATA.L     H'6EF6000B
+_gdFsIsTrayOpen:
+          MOV.L       LP_8c076d44,R3
+          MOV.L       R14,@-R15
+          MOV.L       @R3,R14
+          TST         R14,R14
+          BT          LAB_8c076d3e
+          MOV         #120,R0
+          MOV.L       @(R0,R14),R0
+          JMP         @R0
+          MOV.L       @R15+,R14
+LAB_8c076d3e:
+          MOV         #0,R0
+          RTS
+          MOV.L       @R15+,R14
 LP_8c076d44:
-          .DATA.L     _init_8c1131d0
+          .DATA.L     _gdl_fs_lif
 LP_8c076d48:
           .DATA.L     _gdg_fs_lif_tbl
           .SECTION    DSG, DATA, ALIGN=4
-_init_8c1131d0:
+_gdl_fs_lif:
           .DATA.L     H'00000000
           .END
