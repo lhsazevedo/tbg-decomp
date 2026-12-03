@@ -1,13 +1,7 @@
 ; 10beec: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _syMalloc_default_malloc
-          .IMPORT     _syMalloc_default_free
-          .IMPORT     _syMalloc_default_realloc
-          .IMPORT     _syMalloc_default_calloc
           .EXPORT     _pdgAutoServer
           .EXPORT     _const_8c10bf20
-          .EXPORT     _sygMallocIF
-          .EXPORT     _const_8c10bf54
           .EXPORT     _pdgBuild
           .SECTION    CSG, DATA, ALIGN=4
 _pdgBuild:
@@ -33,24 +27,4 @@ _const_8c10bf20:
           .DATA.L     H'00000006
           .DATA.L     H'0000000C
           .DATA.L     H'00000012
-          .DATA.L     _const_8c10bf54
-          .DATA.L     H'00000501
-_sygMallocIF:
-          .DATA.L     _syMalloc_default_malloc
-          .DATA.L     _syMalloc_default_free
-          .DATA.L     _syMalloc_default_calloc
-          .DATA.L     _syMalloc_default_realloc
-_const_8c10bf54:
-          .DATA.L     H'4D79730A
-          .DATA.L     H'6F6C6C61
-          .DATA.L     H'65562063
-          .DATA.L     H'2E312072
-          .DATA.L     H'42203035
-          .DATA.L     H'646C6975
-          .DATA.L     H'79614D3A
-          .DATA.L     H'20313320
-          .DATA.L     H'39393931
-          .DATA.L     H'3A363120
-          .DATA.L     H'303A3933
-          .DATA.L     H'00000A36
           .END

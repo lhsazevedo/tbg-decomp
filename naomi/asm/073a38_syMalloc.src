@@ -1,0 +1,639 @@
+; 073a38_syMalloc: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+          .IMPORT     __quick_evn_mvn
+          .EXPORT     _syMallocInit
+          .EXPORT     _syMallocChangeIF
+          .EXPORT     _syMallocFinish
+          .EXPORT     _syMallocStat
+          .EXPORT     _malloc
+          .EXPORT     _syMalloc_default_malloc
+          .EXPORT     _free
+          .EXPORT     _syMalloc_default_free
+          .EXPORT     _syMalloc_default_realloc
+          .EXPORT     _syMalloc_default_calloc
+          .EXPORT     _syFree
+          .EXPORT     _syMalloc
+          .EXPORT     _sygMallocIF
+          .EXPORT     _const_8c10bf54
+          .EXPORT     _sygMallocIFPtr
+          .EXPORT     _sygMallocBase
+          .EXPORT     _sygMallocFreep
+          .EXPORT     _var_8c329c84
+          .EXPORT     _var_8c329c88
+          .EXPORT     _var_8c329c8c
+          .SECTION    PSG, CODE, ALIGN=4
+_syMallocInit:
+          MOV.L       R14,@-R15
+          MOV         R5,R14
+          ADD         #31,R4
+          MOV.L       LP_8c073b64,R2
+          MOV.L       LP_8c073b60,R3
+          MOV         #-32,R5
+          AND         R5,R4
+          MOV.L       LP_8c073b68,R1
+          MOV.L       R13,@-R15
+          AND         R5,R14
+          STS.L       PR,@-R15
+          MOV.L       R4,@R3
+          MOV.L       R4,@R2
+          MOV.L       LP_8c073b6c,R4
+          MOV.L       LP_8c073b70,R2
+          MOV.L       R14,@R1
+          MOV         #0,R1
+          MOV         R4,R3
+          MOV.L       R4,@R2
+          MOV.L       R3,@R4
+          MOV.L       R1,@(4,R4)
+          BSR         _syMallocChangeIF
+          MOV         R1,R4
+          MOV.L       LP_8c073b60,R2
+          SHLR2       R14
+          SHLR2       R14
+          MOV.L       @R2,R13
+          SHLR        R14
+          MOV         R13,R4
+          MOV.L       R14,@(4,R13)
+          LDS.L       @R15+,PR
+          ADD         #32,R4
+          MOV.L       @R15+,R13
+          BRA         _free
+          MOV.L       @R15+,R14
+_syMallocChangeIF:
+          MOV.L       LP_8c073b74,R5
+          TST         R4,R4
+          BF/S        LAB_8c073a8c
+          MOV.L       @R5,R6
+          MOV.L       LP_8c073b78,R2
+          BRA         LAB_8c073a8e
+          MOV.L       R2,@R5
+LAB_8c073a8c:
+          MOV.L       R4,@R5
+LAB_8c073a8e:
+          RTS
+          MOV         R6,R0
+_syMallocFinish:
+          RTS
+          NOP
+_syMallocStat:
+          MOV.L       R14,@-R15
+          MOV.L       R12,@-R15
+          ADD         #-4,R15
+          STC         sr,R0
+          MOV.W       LP_8c073b5c,R3
+          SHLR2       R0
+          SHLR2       R0
+          AND         #15,R0
+          MOV.W       R0,@R15
+          STC         sr,R0
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MOV.L       LP_8c073b70,R2
+          MOV         #0,R6
+          MOV         R6,R7
+          MOV         R6,R14
+          MOV.L       @R2,R12
+          MOV.L       @R12,R6
+LAB_8c073abc:
+          MOV.L       @(4,R6),R3
+          MOV         #0,R2
+          CMP/HI      R2,R3
+          BF          LAB_8c073ad2
+          MOV.L       @(4,R6),R0
+          ADD         #-1,R0
+          CMP/HS      R0,R7
+          BT/S        LAB_8c073ad2
+          ADD         R0,R14
+          MOV.L       @(4,R6),R7
+          ADD         #-1,R7
+LAB_8c073ad2:
+          CMP/EQ      R12,R6
+          BT          LAB_8c073ada
+          BRA         LAB_8c073abc
+          MOV.L       @R6,R6
+LAB_8c073ada:
+          STC         sr,R3
+          SHLL2       R14
+          MOV.W       LP_8c073b5c,R2
+          SHLL2       R7
+          SHLL2       R14
+          SHLL2       R7
+          SHLL        R14
+          SHLL        R7
+          MOV.L       R14,@R4
+          AND         R2,R3
+          MOV.L       R7,@R5
+          MOV.W       @R15,R0
+          EXTU.W      R0,R0
+          AND         #15,R0
+          SHLL2       R0
+          SHLL2       R0
+          OR          R3,R0
+          LDC         R0,sr
+          ADD         #4,R15
+          MOV.L       @R15+,R12
+          RTS
+          MOV.L       @R15+,R14
+_syMalloc:
+          MOV.L       LP_8c073b74,R1
+          MOV.L       @R1,R0
+          MOV.L       @R0,R0
+          JMP         @R0
+          NOP
+_malloc:
+          MOV.L       LP_8c073b74,R3
+          MOV.L       @R3,R0
+          MOV.L       @R0,R0
+          JMP         @R0
+          NOP
+_syMalloc_default_malloc:
+          MOV.L       R14,@-R15
+          ADD         #-4,R15
+          STC         sr,R0
+          MOV.W       LP_8c073b5c,R3
+          SHLR2       R0
+          SHLR2       R0
+          AND         #15,R0
+          MOV.W       R0,@R15
+          STC         sr,R0
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MOV.L       LP_8c073b70,R14
+          MOV         R4,R5
+          ADD         #31,R5
+          MOV.W       @R15,R7
+          MOV.L       @R14,R1
+          SHLR2       R5
+          SHLR2       R5
+          MOV         R1,R6
+          MOV.L       @R6,R4
+          SHLR        R5
+          EXTU.W      R7,R7
+          ADD         #1,R5
+LAB_8c073b4a:
+          MOV.L       @(4,R4),R2
+          CMP/HS      R5,R2
+          BF          LAB_8c073baa
+          MOV.L       @(4,R4),R1
+          CMP/EQ      R5,R1
+          BF          LAB_8c073b7c
+          MOV.L       @R4,R2
+          BRA         LAB_8c073b8c
+          MOV.L       R2,@R6
+LP_8c073b5c:
+          .DATA.W     H'FF0F
+          .DATA.W     H'0000
+LP_8c073b60:
+          .DATA.L     _var_8c329c84
+LP_8c073b64:
+          .DATA.L     _var_8c329c8c
+LP_8c073b68:
+          .DATA.L     _var_8c329c88
+LP_8c073b6c:
+          .DATA.L     _sygMallocBase
+LP_8c073b70:
+          .DATA.L     _sygMallocFreep
+LP_8c073b74:
+          .DATA.L     _sygMallocIFPtr
+LP_8c073b78:
+          .DATA.L     _sygMallocIF
+LAB_8c073b7c:
+          SUB         R5,R1
+          MOV         R1,R3
+          SHLL2       R3
+          SHLL2       R3
+          MOV.L       R1,@(4,R4)
+          SHLL        R3
+          ADD         R3,R4
+          MOV.L       R5,@(4,R4)
+LAB_8c073b8c:
+          MOV         R7,R0
+          MOV.W       LP_8c073c96,R3
+          STC         sr,R2
+          AND         #15,R0
+          MOV.L       R6,@R14
+          SHLL2       R0
+          AND         R3,R2
+          SHLL2       R0
+          OR          R2,R0
+          LDC         R0,sr
+          MOV         R4,R0
+          ADD         #32,R0
+          ADD         #4,R15
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c073baa:
+          CMP/EQ      R1,R4
+          BF          LAB_8c073bc8
+          STC         sr,R3
+          MOV         R7,R0
+          MOV.W       LP_8c073c96,R2
+          AND         #15,R0
+          SHLL2       R0
+          AND         R2,R3
+          SHLL2       R0
+          OR          R3,R0
+          LDC         R0,sr
+          MOV         #0,R0
+          ADD         #4,R15
+          RTS
+          MOV.L       @R15+,R14
+LAB_8c073bc8:
+          MOV         R4,R6
+          BRA         LAB_8c073b4a
+          MOV.L       @R4,R4
+          .DATA.W     H'7F04
+          .DATA.L     H'6EF6000B
+_syFree:
+          MOV.L       LP_8c073c98,R0
+          MOV.L       @R0,R1
+          MOV.L       @(4,R1),R3
+          JMP         @R3
+          NOP
+_free:
+          MOV.L       LP_8c073c98,R2
+          MOV.L       @R2,R3
+          MOV.L       @(4,R3),R1
+          JMP         @R1
+          NOP
+_syMalloc_default_free:
+          STC         sr,R0
+          MOV.W       LP_8c073c96,R3
+          SHLR2       R0
+          SHLR2       R0
+          AND         #15,R0
+          MOV         R0,R7
+          STC         sr,R0
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          TST         R4,R4
+          BT          LAB_8c073c6c
+          MOV.L       LP_8c073c9c,R3
+          MOV         R4,R5
+          ADD         #-32,R5
+          BRA         LAB_8c073c1a
+          MOV.L       @R3,R4
+LAB_8c073c0a:
+          MOV.L       @R4,R6
+          CMP/HS      R6,R4
+          BF          LAB_8c073c18
+          CMP/HI      R4,R5
+          BT          LAB_8c073c24
+          CMP/HS      R6,R5
+          BF          LAB_8c073c24
+LAB_8c073c18:
+          MOV.L       @R4,R4
+LAB_8c073c1a:
+          CMP/HI      R4,R5
+          BF          LAB_8c073c0a
+          MOV.L       @R4,R2
+          CMP/HS      R2,R5
+          BT          LAB_8c073c0a
+LAB_8c073c24:
+          MOV.L       @(4,R5),R1
+          MOV.L       @R4,R3
+          SHLL2       R1
+          SHLL2       R1
+          SHLL        R1
+          ADD         R5,R1
+          CMP/EQ      R3,R1
+          BF          LAB_8c073c46
+          MOV.L       @R4,R1
+          MOV.L       @(4,R5),R2
+          MOV.L       @(4,R1),R3
+          ADD         R3,R2
+          MOV.L       R2,@(4,R5)
+          MOV.L       @R4,R1
+          MOV.L       @R1,R3
+          BRA         LAB_8c073c4a
+          MOV.L       R3,@R5
+LAB_8c073c46:
+          MOV.L       @R4,R1
+          MOV.L       R1,@R5
+LAB_8c073c4a:
+          MOV.L       @(4,R4),R3
+          SHLL2       R3
+          SHLL2       R3
+          SHLL        R3
+          ADD         R4,R3
+          CMP/EQ      R5,R3
+          BF          LAB_8c073c66
+          MOV.L       @(4,R4),R2
+          MOV.L       @(4,R5),R3
+          ADD         R3,R2
+          MOV.L       R2,@(4,R4)
+          MOV.L       @R5,R1
+          BRA         LAB_8c073c68
+          MOV.L       R1,@R4
+LAB_8c073c66:
+          MOV.L       R5,@R4
+LAB_8c073c68:
+          MOV.L       LP_8c073c9c,R2
+          MOV.L       R4,@R2
+LAB_8c073c6c:
+          STC         sr,R3
+          EXTU.W      R7,R0
+          MOV.W       LP_8c073c96,R2
+          AND         #15,R0
+          SHLL2       R0
+          AND         R2,R3
+          SHLL2       R0
+          OR          R3,R0
+          LDC         R0,sr
+          RTS
+          NOP
+          .DATA.W     H'D105
+          .DATA.L     H'50036012
+          .DATA.L     H'0009402B
+          .DATA.L     H'6032D302
+          .DATA.L     H'402B5003
+          .DATA.W     H'0009
+LP_8c073c96:
+          .DATA.W     H'FF0F
+LP_8c073c98:
+          .DATA.L     _sygMallocIFPtr
+LP_8c073c9c:
+          .DATA.L     _sygMallocFreep
+_syMalloc_default_realloc:
+          STC         sr,R0
+          MOV.L       R14,@-R15
+          MOV         R4,R14
+          MOV.L       R13,@-R15
+          SHLR2       R0
+          MOV.L       R12,@-R15
+          SHLR2       R0
+          MOV.L       R11,@-R15
+          AND         #15,R0
+          MOV.L       R10,@-R15
+          MOV         R0,R11
+          MOV.L       R8,@-R15
+          STC         sr,R0
+          MOV.W       LP_8c073db8,R3
+          STS.L       PR,@-R15
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MOV         R5,R13
+          ADD         #31,R13
+          SHLR2       R13
+          ADD         #-32,R4
+          SHLR2       R13
+          MOV.L       @(4,R4),R2
+          SHLR        R13
+          ADD         #1,R13
+          CMP/HI      R2,R13
+          BT/S        LAB_8c073cde
+          MOV         R14,R12
+          BRA         LAB_8c073ce0
+          MOV         R13,R10
+LAB_8c073cde:
+          MOV.L       @(4,R4),R10
+LAB_8c073ce0:
+          BSR         _free
+          MOV         R14,R4
+          MOV.L       LP_8c073dbc,R8
+          MOV         R10,R0
+          SHLL2       R0
+          MOV.L       @R8,R6
+          SHLL2       R0
+          SHLL        R0
+          MOV         R6,R5
+          MOV.L       @R5,R4
+LAB_8c073cf4:
+          MOV.L       @(4,R4),R3
+          CMP/HS      R13,R3
+          BF/S        LAB_8c073d7e
+          EXTU.W      R11,R7
+          MOV.L       @(4,R4),R1
+          CMP/EQ      R13,R1
+          BF          LAB_8c073d08
+          MOV.L       @R4,R2
+          BRA         LAB_8c073d16
+          MOV.L       R2,@R5
+LAB_8c073d08:
+          SUB         R13,R1
+          MOV         R1,R3
+          SHLL2       R3
+          SHLL2       R3
+          MOV.L       R1,@(4,R4)
+          SHLL        R3
+          ADD         R3,R4
+LAB_8c073d16:
+          MOV         R4,R14
+          ADD         #32,R14
+          CMP/EQ      R14,R12
+          BT          LAB_8c073d64
+          CMP/HS      R14,R12
+          BT          LAB_8c073d42
+          MOV         R0,R6
+          ADD         R4,R6
+          ADD         #32,R6
+          CMP/HI      R14,R6
+          BF          LAB_8c073d64
+LAB_8c073d2c:
+          MOV         R12,R2
+          MOV.L       LP_8c073dc0,R3
+          MOV         R6,R1
+          ADD         #-32,R12
+          ADD         #-32,R6
+          JSR         @R3
+          MOV         #32,R0
+          CMP/HI      R14,R6
+          BT          LAB_8c073d2c
+          BRA         LAB_8c073d64
+          NOP
+LAB_8c073d42:
+          CMP/HI      R14,R12
+          BF          LAB_8c073d64
+          MOV         R0,R11
+          ADD         R4,R11
+          ADD         #32,R11
+          MOV         R14,R6
+          CMP/HS      R11,R6
+          BT          LAB_8c073d64
+LAB_8c073d52:
+          MOV         R12,R2
+          MOV.L       LP_8c073dc0,R3
+          MOV         R6,R1
+          ADD         #32,R12
+          ADD         #32,R6
+          JSR         @R3
+          MOV         #32,R0
+          CMP/HS      R11,R6
+          BF          LAB_8c073d52
+LAB_8c073d64:
+          MOV         R7,R0
+          AND         #15,R0
+          STC         sr,R3
+          MOV.W       LP_8c073db8,R2
+          SHLL2       R0
+          SHLL2       R0
+          MOV.L       R13,@(4,R4)
+          AND         R2,R3
+          MOV.L       R5,@R8
+          OR          R3,R0
+          LDC         R0,sr
+          BRA         LAB_8c073d9e
+          MOV         R14,R0
+LAB_8c073d7e:
+          CMP/EQ      R6,R4
+          BF          LAB_8c073d98
+          STC         sr,R2
+          MOV         R7,R0
+          MOV.W       LP_8c073db8,R3
+          AND         #15,R0
+          SHLL2       R0
+          AND         R3,R2
+          SHLL2       R0
+          OR          R2,R0
+          LDC         R0,sr
+          BRA         LAB_8c073d9e
+          MOV         #0,R0
+LAB_8c073d98:
+          MOV         R4,R5
+          BRA         LAB_8c073cf4
+          MOV.L       @R4,R4
+LAB_8c073d9e:
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R8
+          MOV.L       @R15+,R10
+          MOV.L       @R15+,R11
+          MOV.L       @R15+,R12
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+          .DATA.W     H'D305
+          .DATA.L     H'50026032
+          .DATA.L     H'0009402B
+LP_8c073db8:
+          .DATA.W     H'FF0F
+          .DATA.W     H'0000
+LP_8c073dbc:
+          .DATA.L     _sygMallocFreep
+LP_8c073dc0:
+          .DATA.L     __quick_evn_mvn
+          .DATA.L     H'8C329C5C
+          .DATA.L     H'6032D327
+          .DATA.L     H'402B5002
+          .DATA.W     H'0009
+_syMalloc_default_calloc:
+          MOV.L       R14,@-R15
+          MOV.L       R13,@-R15
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          STC         sr,R0
+          MOV.W       LP_8c073e64,R3
+          MOV         R5,R14
+          SHLR2       R0
+          SHLR2       R0
+          AND         #15,R0
+          MOV.W       R0,@R15
+          STC         sr,R0
+          AND         R3,R0
+          OR          #240,R0
+          LDC         R0,sr
+          MUL.L       R4,R14
+          MOV.W       @R15,R13
+          EXTU.W      R13,R13
+          STS         MACL,R14
+          BSR         _malloc
+          MOV         R14,R4
+          TST         R0,R0
+          BT/S        LAB_8c073e46
+          MOV         R0,R7
+          MOV         #0,R5
+          MOV         R5,R3
+          CMP/HS      R14,R3
+          BT/S        LAB_8c073e18
+          MOV         R5,R4
+LAB_8c073e0c:
+          MOV         R7,R1
+          ADD         R4,R1
+          ADD         #4,R4
+          CMP/HS      R14,R4
+          BF/S        LAB_8c073e0c
+          MOV.L       R5,@R1
+LAB_8c073e18:
+          MOV         #3,R2
+          MOV         R7,R6
+          AND         R2,R14
+          ADD         #-4,R4
+          CMP/HS      R14,R4
+          BT/S        LAB_8c073e30
+          ADD         R4,R6
+LAB_8c073e26:
+          ADD         #1,R4
+          MOV.B       R5,@R6
+          CMP/HS      R14,R4
+          BF/S        LAB_8c073e26
+          ADD         #1,R6
+LAB_8c073e30:
+          STC         sr,R3
+          MOV         R13,R0
+          MOV.W       LP_8c073e64,R2
+          AND         #15,R0
+          SHLL2       R0
+          AND         R2,R3
+          SHLL2       R0
+          OR          R3,R0
+          LDC         R0,sr
+          BRA         LAB_8c073e5a
+          MOV         R7,R0
+LAB_8c073e46:
+          STC         sr,R2
+          MOV         R13,R0
+          MOV.W       LP_8c073e64,R3
+          AND         #15,R0
+          SHLL2       R0
+          AND         R3,R2
+          SHLL2       R0
+          OR          R2,R0
+          LDC         R0,sr
+          MOV         #0,R0
+LAB_8c073e5a:
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          MOV.L       @R15+,R13
+          RTS
+          MOV.L       @R15+,R14
+LP_8c073e64:
+          .DATA.W     H'FF0F
+          .DATA.W     H'0000
+          .DATA.L     H'8C329C5C
+          .SECTION    CSG, DATA, ALIGN=4
+          .DATA.L     _const_8c10bf54
+          .DATA.L     H'00000501
+_sygMallocIF:
+          .DATA.L     _syMalloc_default_malloc
+          .DATA.L     _syMalloc_default_free
+          .DATA.L     _syMalloc_default_calloc
+          .DATA.L     _syMalloc_default_realloc
+_const_8c10bf54:
+          .DATA.L     H'4D79730A
+          .DATA.L     H'6F6C6C61
+          .DATA.L     H'65562063
+          .DATA.L     H'2E312072
+          .DATA.L     H'42203035
+          .DATA.L     H'646C6975
+          .DATA.L     H'79614D3A
+          .DATA.L     H'20313320
+          .DATA.L     H'39393931
+          .DATA.L     H'3A363120
+          .DATA.L     H'303A3933
+          .DATA.L     H'00000A36
+          .SECTION    BSG, DATA, ALIGN=4
+_sygMallocIFPtr:
+          .RES.B      4
+_sygMallocBase:
+          .RES.B      32
+_sygMallocFreep:
+          .RES.B      4
+_var_8c329c84:
+          .RES.B      4
+_var_8c329c88:
+          .RES.B      4
+_var_8c329c8c:
+          .RES.B      4
+          .END

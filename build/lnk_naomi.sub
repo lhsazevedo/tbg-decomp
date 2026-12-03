@@ -111,6 +111,7 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_lib_init_)
 input @DC_SDK@\Libraries\shinobi.lib(ov_main_)
 input @naomi/10beec@
 input @naomi/073374@
+input @naomi/073a38_syMalloc@
 input @naomi/02113c@
 input @DC_SDK@\Libraries\shinobi.lib(sg_syRtc)
 input @DC_SDK@\Libraries\shinobi.lib(lcdvms_)

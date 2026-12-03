@@ -10,12 +10,6 @@
           .EXPORT     _pdgThOff
           .EXPORT     _var_8c329c2a
           .EXPORT     _var_8c329c42
-          .EXPORT     _sygMallocIFPtr
-          .EXPORT     _sygMallocBase
-          .EXPORT     _sygMallocFreep
-          .EXPORT     _var_8c329c84
-          .EXPORT     _var_8c329c88
-          .EXPORT     _var_8c329c8c
           .SECTION    BSG, DATA, ALIGN=4
 _pdgEnableSupport:
           .RES.B      4
@@ -37,16 +31,4 @@ _var_8c329c2a:
           .RES.B      24
 _var_8c329c42:
           .RES.B      26
-_sygMallocIFPtr:
-          .RES.B      4
-_sygMallocBase:
-          .RES.B      32
-_sygMallocFreep:
-          .RES.B      4
-_var_8c329c84:
-          .RES.B      4
-_var_8c329c88:
-          .RES.B      4
-_var_8c329c8c:
-          .RES.B      4
           .END
