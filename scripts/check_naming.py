@@ -406,16 +406,22 @@ def sdk_include_dirs(unit):
 
 
 def header_with_sdk_includes(header_path, include_dirs):
-    """A unit header's text plus that of the SDK headers it `#include <...>`s:
-    an SDK library unit's interface is its SDK header."""
-    text = header_path.read_text(encoding="shift_jis")
-    parts = [text]
-    for name in re.findall(r"^\s*#\s*include\s*<([^>]+)>", text, re.M):
-        for d in include_dirs:
-            found = next((f for f in d.iterdir() if f.name.lower() == name.lower()), None)
-            if found:
-                parts.append(found.read_text(encoding="shift_jis", errors="replace"))
-                break
+    """A unit header's text plus that of the SDK headers it `#include <...>`s,
+    followed through their own includes: an SDK library unit's interface is
+    its SDK header."""
+    parts, seen = [], set()
+    def add(text):
+        parts.append(text)
+        for name in re.findall(r"^\s*#\s*include\s*<([^>]+)>", text, re.M):
+            if name.lower() in seen:
+                continue
+            seen.add(name.lower())
+            for d in include_dirs:
+                found = next((f for f in d.iterdir() if f.name.lower() == name.lower()), None)
+                if found:
+                    add(found.read_text(encoding="shift_jis", errors="replace"))
+                    break
+    add(header_path.read_text(encoding="shift_jis"))
     return "\n".join(parts)
 
 

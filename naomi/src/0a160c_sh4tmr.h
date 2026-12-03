@@ -3,7 +3,6 @@
 #define _0A160C_SH4TMR_H
 
 #include <shinobi.h>
-#include <sg_sytmr.h>
 #include <sg_tmr.h>
 
 #endif /* _0A160C_SH4TMR_H */
