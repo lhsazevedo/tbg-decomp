@@ -1610,6 +1610,8 @@ Each one says what was done and how to undo it.
     enters it by a `bra` to its `cmp/hs` test, ours drops the entry test
     (pointer loops: 10-32 with it). No other function moves; the unit
     still built from asm. Undo: revert the commit.
+    Reverted (Decided 2026-12-02): not a match, so the code is back to
+    `while ((int) &top == -1)` (25, 17); the finding is under Open.
 
 122. **`TitleDrawPrompt_8c02b8d4` declares `blink` first.** SHC emits a
     block's initializers in declaration order, so `blink = 0` (a copy of
@@ -1872,8 +1874,9 @@ Each one says what was done and how to undo it.
     the second copy's 6, the 6 declaration orders of `src`/`dst`/`n`, an
     inline copy helper (38), a `for` count (34), the copy through `p`:
     none moves it.
-  - `nlaJAMMAAcknowledge2` pair (7, Taken 121): the copy as pointer loops
-    (`p`, `top`, `end`, `while`/`for`): 10-32 with the `ret` loop.
+  - `nlaJAMMAAcknowledge2` pair (7 with Taken 121, since reverted): the
+    copy as pointer loops (`p`, `top`, `end`, `while`/`for`): 10-32 with
+    the `ret` loop.
   - Batch 2 (Taken 84), six more:
     - `nlaLoadBootService` (8, was 16): `v &= 0x0fff0000;` as its own
       statement gives the word r4 (the oracle's `v +2`). Left: 0x0c010000 and
@@ -1907,7 +1910,14 @@ Each one says what was done and how to undo it.
       18-byte copy's `n` -1 worse (d3 18, 21).
     - `FUN_8c048b1c` and `nlaVersionInfo`: match (Taken 96).
   - Batch 3 (Taken 85), four more:
-    - `nlaJAMMAAcknowledge2` (7, was 25) and `nlaJAMMAAcknowledge2Double` (7, was 17; Taken 121): the
+    - `nlaJAMMAAcknowledge2` (25) and `nlaJAMMAAcknowledge2Double` (17): an
+      unassigned `ret` tested in the send loop gives 7 and 7 (Taken 121,
+      reverted 2026-12-02: not a match). SHC reads it as `mov r15,r0`, the
+      ROM's test, and the 68-byte frame follows; left, the copy loop's
+      `bra` entry. Owner (2026-12-02): keep this open, the function needs
+      more work; variables nothing reads do happen in this code, so the
+      store `top = nlaInput6149` alone (below) is no reason to drop a form.
+      The
       ROM's send loop tests `r15 == -1` (the address of the frame slot that
       holds `top` and later `nlaInput6149`), so it never retries. Ours keeps
       that behaviour with `while ((int) &top == -1)` (commented), which costs
@@ -2595,3 +2605,4 @@ Each one says what was done and how to undo it.
 - naomi: `0475c4`'s small misses, second combination search recorded under Open: `nlaCheckCreditEnough`'s arms as the ROM's (one register swap left, 16), `nlaLoadBootService` 4 only with a read the ROM lacks; neither kept.
 - naomi/src: `title`'s `TitleDrawPrompt` declares `blink` first: 44 -> 40, `blink = 0` at entry as in the ROM (Taken 122).
 - naomi: `title`'s three misses, combination search recorded under Open (`naomi_wip/title_combo`): only Taken 122 kept; `drawRows` 18, `stopMapTask` 36, `TitleDrawPrompt` 40.
+- naomi/src: Taken 121 reverted (not a match; Decided 2026-12-02): the `nlaJAMMAAcknowledge2` pair back at 25 and 17 with the `&top` test; 395 -> 423, the finding under Open.
