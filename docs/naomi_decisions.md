@@ -2694,7 +2694,9 @@ Each one says what was done and how to undo it.
   for judging each section apart. Every other stock R10.1 member is linked,
   not decompiled, so linking these is the consistent layout; it drops
   their C, tests and archives (the C stays in history). `kdapi_` and
-  `pdmain_` don't qualify (build strings differ). Not done.
+  `pdmain_` don't qualify (build strings differ). Not done. Related:
+  `sdPstmGetStat` (Taken 168, from C) is 1.55J's `sg_sd.lib` member byte
+  for byte; linking it would add a 1.55J library to NAOMI's R10.1 link.
 - **Name `FUN_8c0c1fbc` and `FUN_8c0c264c` from sg_sd's call sites?**
   (2026-12-03, Taken 163). Where R10.1's `sd_memblk_end_transfer_handller_`
   calls `sdMemBlkDmaTransfer`, NAOMI's calls `FUN_8c0c1fbc`; where R10.1's
