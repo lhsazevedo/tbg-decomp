@@ -1,5 +1,5 @@
 ; 0ab094: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c0c525c
+          .IMPORT     _njLoadPvrHeader
           .IMPORT     __nj_tex_err_surface
           .IMPORT     __nj_texerr_
           .IMPORT     __nj_texmemlist
@@ -2376,7 +2376,7 @@ LAB_8c0ac1b4:
           BRA         LAB_8c0ac59c
           NOP
 LP_8c0ac1b8:
-          .DATA.L     _FUN_8c0c525c
+          .DATA.L     _njLoadPvrHeader
 LP_8c0ac1bc:
           .DATA.L     H'00800000
 LP_8c0ac1c0:

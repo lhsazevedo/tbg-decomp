@@ -1,20 +1,23 @@
 ; 0c525c_njTexLow: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
           .IMPORT     __nj_texerr_
+          .IMPORT     _kmFreeTexture
           .IMPORT     _kmLoadTexturePart
+          .IMPORT     _kmQueryFinishLastTextureDMA
           .IMPORT     _njCreateTextureSurface
           .IMPORT     _njLoadTexturePart
           .IMPORT     _njMemCopy
           .IMPORT     _njTexMemCopy
-          .EXPORT     _FUN_8c0c525c
-          .EXPORT     _FUN_8c0c52c2
-          .EXPORT     _FUN_8c0c5300
-          .EXPORT     _FUN_8c0c5328
-          .EXPORT     _FUN_8c0c5376
-          .EXPORT     _init_8c1195c4
-          .EXPORT     _init_8c1195e0
+          .EXPORT     _njLoadPvrHeader
+          .EXPORT     _njGetTexSurface
+          .EXPORT     _njLoadTexturePartLow
+          .EXPORT     _njLoadTexturePartLowOld
+          .EXPORT     _njReadTexturePartLow
+          .EXPORT     _njReleaseTextureLow
+          .EXPORT     _njLoadTextureFinishDMA
+          .EXPORT     __nj_dummy_texsurface
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c0c525c:
+_njLoadPvrHeader:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -72,7 +75,7 @@ LAB_8c0c52b2:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0c52c2:
+_njGetTexSurface:
           STS.L       PR,@-R15
           ADD         #-12,R15
           MOV         R4,R3
@@ -105,7 +108,7 @@ LAB_8c0c52f6:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0c5300:
+_njLoadTexturePartLow:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       LP_8c0c53dc,R3
@@ -127,7 +130,7 @@ LAB_8c0c531e:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0c5328:
+_njLoadTexturePartLowOld:
           MOV.L       R14,@-R15
           MOV         R4,R14
           MOV.L       LP_8c0c53e0,R3
@@ -171,7 +174,7 @@ LAB_8c0c536e:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0c5376:
+_njReadTexturePartLow:
           STS.L       PR,@-R15
           ADD         #-8,R15
           TST         R4,R4
@@ -196,15 +199,27 @@ LAB_8c0c538a:
           LDS.L       @R15+,PR
           RTS
           NOP
-          .DATA.L     H'2F46D315
-          .DATA.L     H'432B7418
-          .DATA.L     H'4F227F04
-          .DATA.L     H'430BD313
-          .DATA.L     H'20080009
-          .DATA.L     H'4F268B02
-          .DATA.L     H'E001000B
-          .DATA.L     H'4F26E0FF
-          .DATA.L     H'0009000B
+_njReleaseTextureLow:
+          MOV.L       LP_8c0c53fc,R3
+          MOV.L       R4,@-R15
+          ADD         #24,R4
+          JMP         @R3
+          ADD         #4,R15
+_njLoadTextureFinishDMA:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c0c5400,R3
+          JSR         @R3
+          NOP
+          TST         R0,R0
+          BF          LAB_8c0c53c0
+          LDS.L       @R15+,PR
+          RTS
+          MOV         #1,R0
+LAB_8c0c53c0:
+          MOV         #-1,R0
+          LDS.L       @R15+,PR
+          RTS
+          NOP
 LP_8c0c53c8:
           .DATA.L     _njMemCopy
 LP_8c0c53cc:
@@ -222,19 +237,21 @@ LP_8c0c53e0:
 LP_8c0c53e4:
           .DATA.L     H'11000000
 LP_8c0c53e8:
-          .DATA.L     _init_8c1195e0
+          .DATA.L     __nj_dummy_texsurface+H'1C
 LP_8c0c53ec:
-          .DATA.L     _init_8c1195c4
+          .DATA.L     __nj_dummy_texsurface
 LP_8c0c53f0:
           .DATA.L     _kmLoadTexturePart
 LP_8c0c53f4:
           .DATA.L     H'A4000000
 LP_8c0c53f8:
           .DATA.L     _njTexMemCopy
-          .DATA.L     H'8C0BAF08
-          .DATA.L     H'8C0B8AE0
+LP_8c0c53fc:
+          .DATA.L     _kmFreeTexture
+LP_8c0c5400:
+          .DATA.L     _kmQueryFinishLastTextureDMA
           .SECTION    DSG, DATA, ALIGN=4
-_init_8c1195c4:
+__nj_dummy_texsurface:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
@@ -242,7 +259,6 @@ _init_8c1195c4:
           .DATA.L     H'00000400
           .DATA.L     H'002AAAAC
           .DATA.L     H'00000005
-_init_8c1195e0:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000
