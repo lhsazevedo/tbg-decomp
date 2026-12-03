@@ -9,19 +9,37 @@
           .IMPORT     _kdInitSystem
           .IMPORT     _kdInitSystemEx
           .IMPORT     _memset
+          .IMPORT     _kdGetGunLatchedPort
+          .IMPORT     _kdGetGunPosition
+          .IMPORT     _kdSetDriverMode
+          .IMPORT     _kdSetGunCallback
+          .IMPORT     _kdSetGunTrigger
+          .IMPORT     _kdSetHandler
           .EXPORT     _pdInitPeripheral
           .EXPORT     _pdInitPeripheralEx
-          .EXPORT     _FUN_8c0734f2
-          .EXPORT     _FUN_8c073530
-          .EXPORT     _FUN_8c0736c4
-          .EXPORT     ___pd_peripheral_set_id
-          .EXPORT     ___pd_peripheral_error
           .EXPORT     _pdExecPeripheralServer
+          .EXPORT     _pdExecPeripheralServerUser
           .EXPORT     _pdGetPeripheral
           .EXPORT     _pdExitPeripheral
-          .EXPORT     _pdgAutoServer
-          .EXPORT     _const_8c10bf20
+          .EXPORT     _pdGetPeripheralError
+          .EXPORT     _pdGetPeripheralInfo
+          .EXPORT     _pdSetMode
+          .EXPORT     _pdGetMode
+          .EXPORT     _pdSetOptimize
+          .EXPORT     _pdGetOptimize
+          .EXPORT     _pdSetThreshold
+          .EXPORT     _pdGunEnter
+          .EXPORT     _pdGunLeave
+          .EXPORT     _pdGunCheck
+          .EXPORT     _pdGunGetPosition
+          .EXPORT     _pdGunSetFlashColor
+          .EXPORT     _pdGunGetFlashColor
+          .EXPORT     _pdGunGetLatchedPort
+          .EXPORT     _pdGunSetTrigger
+          .EXPORT     _pdGunSetCallback
           .EXPORT     _pdgBuild
+          .EXPORT     _pdgGunHandlerNo
+          .EXPORT     _pdgAutoServer
           .EXPORT     _pdgEnableSupport
           .EXPORT     _pdgKaedeInitFlag
           .EXPORT     _pdgGunMode
@@ -30,8 +48,16 @@
           .EXPORT     _pdgLogic
           .EXPORT     _pdgThOn
           .EXPORT     _pdgThOff
-          .EXPORT     _var_8c329c2a
-          .EXPORT     _var_8c329c42
+          .AIFDEF     UNIT_TESTING
+          .EXPORT     __pd_peripheral_set_null
+          .EXPORT     __pd_peripheral_set_data
+          .EXPORT     _convert_support
+          .EXPORT     __pd_peripheral_set_id
+          .EXPORT     __pd_peripheral_error
+          .EXPORT     __pd_devname_null
+          .EXPORT     _old_l
+          .EXPORT     _old_r
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _pdInitPeripheral:
           MOV.L       R14,@-R15
@@ -87,7 +113,7 @@ LAB_8c0733cc:
           JSR         @R3
           MOV         R13,R4
           MOV.L       R0,@(48,R11)
-          BSR         _FUN_8c0734f2
+          BSR         __pd_peripheral_set_null
           MOV         R11,R4
           MOV         R13,R0
           SHLL2       R0
@@ -140,9 +166,9 @@ LP_8c073434:
 LP_8c073438:
           .DATA.L     _kdGetDeviceInfo
 LP_8c07343c:
-          .DATA.L     _var_8c329c2a
+          .DATA.L     _old_l
 LP_8c073440:
-          .DATA.L     _var_8c329c42
+          .DATA.L     _old_r
 LP_8c073444:
           .DATA.L     _pdgThOn
 LP_8c073448:
@@ -204,7 +230,7 @@ LAB_8c0734aa:
           JSR         @R3
           MOV         R13,R4
           MOV.L       R0,@(48,R10)
-          BSR         _FUN_8c0734f2
+          BSR         __pd_peripheral_set_null
           MOV         R10,R4
           MOV.L       LP_8c073590,R0
           MOV         R13,R3
@@ -233,7 +259,7 @@ LAB_8c0734aa:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0734f2:
+__pd_peripheral_set_null:
           MOV.L       LP_8c07356c,R2
           MOV         #0,R5
           MOV.L       R5,@R4
@@ -267,7 +293,7 @@ LAB_8c073514:
           MOV.L       R0,@(40,R4)
           RTS
           MOV.L       R3,@(36,R4)
-_FUN_8c073530:
+__pd_peripheral_set_data:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       LP_8c0735a4,R3
@@ -316,19 +342,19 @@ LP_8c073580:
 LP_8c073584:
           .DATA.L     _kdInitSystemEx
 LP_8c073588:
-          .DATA.L     _var_8c329c2a
+          .DATA.L     _old_l
 LP_8c07358c:
           .DATA.L     _kdGetDeviceInfo
 LP_8c073590:
           .DATA.L     _pdgPerError
 LP_8c073594:
-          .DATA.L     _var_8c329c42
+          .DATA.L     _old_r
 LP_8c073598:
           .DATA.L     _pdgThOn
 LP_8c07359c:
           .DATA.L     _pdgThOff
 LP_8c0735a0:
-          .DATA.L     _const_8c10bf20
+          .DATA.L     __pd_devname_null
 LP_8c0735a4:
           .DATA.L     H'FFFF0000
 LP_8c0735a8:
@@ -476,7 +502,7 @@ LP_8c073698:
 LP_8c07369c:
           .DATA.L     H'FFFDFFFF
 LP_8c0736a0:
-          .DATA.L     _var_8c329c42
+          .DATA.L     _old_r
 LP_8c0736a4:
           .DATA.L     _pdgThOn
 LP_8c0736a8:
@@ -493,7 +519,7 @@ LP_8c0736bc:
           .DATA.L     H'00100000
 LP_8c0736c0:
           .DATA.L     H'00200000
-_FUN_8c0736c4:
+_convert_support:
           MOV.L       LP_8c073780,R3
           MOV         R4,R5
           MOV.L       LP_8c07377c,R2
@@ -513,7 +539,7 @@ LAB_8c0736d8:
 LAB_8c0736e2:
           RTS
           MOV         R5,R0
-___pd_peripheral_set_id:
+__pd_peripheral_set_id:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
@@ -539,7 +565,7 @@ LAB_8c07370c:
           MOV         #5,R4
           CMP/EQ      #1,R0
           BF          LAB_8c07371e
-          BSR         _FUN_8c0736c4
+          BSR         _convert_support
           MOV.L       @R15,R4
           BRA         LAB_8c073722
           MOV.L       R0,@(4,R14)
@@ -558,7 +584,7 @@ LAB_8c07372c:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-___pd_peripheral_error:
+__pd_peripheral_error:
           MOV.B       @(4,R6),R0
           MOV.W       LP_8c073778,R1
           EXTU.B      R0,R0
@@ -592,7 +618,7 @@ _pdExecPeripheralServer:
           MOV.L       LP_8c073798,R2
           MOV.L       @R2,R3
           TST         R3,R3
-          BF          LAB_8c07379c
+          BF          _pdExecPeripheralServerUser
           RTS
           NOP
 LP_8c073776:
@@ -617,7 +643,7 @@ LP_8c073794:
           .DATA.L     H'FF000000
 LP_8c073798:
           .DATA.L     _pdgAutoServer
-LAB_8c07379c:
+_pdExecPeripheralServerUser:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV         #0,R13
@@ -654,7 +680,7 @@ LAB_8c0737b4:
           ADD         R1,R3
           MOV.L       R2,@(44,R14)
           MOV.L       R3,@-R15
-          BSR         ___pd_peripheral_error
+          BSR         __pd_peripheral_error
           MOV         R14,R4
           MOV.L       @R15+,R2
           MOV         R13,R1
@@ -675,16 +701,16 @@ LAB_8c0737b4:
           CMP/EQ      #8,R0
           BF          LAB_8c07381c
           MOV         R12,R5
-          BSR         ___pd_peripheral_set_id
+          BSR         __pd_peripheral_set_id
           MOV         R14,R4
           MOV         R11,R5
           MOV         R13,R6
-          BSR         _FUN_8c073530
+          BSR         __pd_peripheral_set_data
           MOV         R14,R4
           BRA         LAB_8c073820
           NOP
 LAB_8c07381c:
-          BSR         _FUN_8c0734f2
+          BSR         __pd_peripheral_set_null
           MOV         R14,R4
 LAB_8c073820:
           MOV.L       LP_8c073890,R1
@@ -776,7 +802,7 @@ LAB_8c0738ac:
           ADD         R4,R11
           MOV         R4,R14
 LAB_8c0738c2:
-          BSR         _FUN_8c0734f2
+          BSR         __pd_peripheral_set_null
           MOV         R14,R4
           ADD         #52,R14
           MOV.L       R12,@R13
@@ -789,60 +815,129 @@ LAB_8c0738c2:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-          .DATA.L     H'6043D139
-          .DATA.L     H'000B4008
-          .DATA.L     H'7FFC001E
-          .DATA.L     H'2F42D337
-          .DATA.L     H'7F04432B
-          .DATA.L     H'6543D336
-          .DATA.L     H'E4052F46
-          .DATA.L     H'7F04432B
-          .DATA.L     H'432BD334
-          .DATA.L     H'D332E405
-          .DATA.L     H'2F466543
-          .DATA.L     H'432BE400
-          .DATA.L     H'4F227F04
-          .DATA.L     H'430BD32F
-          .DATA.L     H'4F26E400
-          .DATA.L     H'0009000B
-          .DATA.L     H'D22ED32D
-          .DATA.L     H'000B2340
-          .DATA.L     H'2FE62250
-          .DATA.L     H'4F226E43
-          .DATA.L     H'89092EE8
-          .DATA.L     H'65E3D226
-          .DATA.L     H'E408420B
-          .DATA.L     H'E5FFD324
-          .DATA.L     H'E409430B
-          .DATA.L     H'22E2D226
-          .DATA.L     H'000B4F26
-          .DATA.L     H'4F226EF6
-          .DATA.L     H'E500D31F
-          .DATA.L     H'E408430B
-          .DATA.L     H'E500D21D
-          .DATA.L     H'E409420B
-          .DATA.L     H'E500D221
-          .DATA.L     H'420BD31F
-          .DATA.L     H'4F266432
-          .DATA.L     H'E100D21C
-          .DATA.L     H'2212000B
-          .DATA.L     H'432BD317
-          .DATA.L     H'D31CE408
-          .DATA.L     H'0009432B
-          .DATA.L     H'6543D313
-          .DATA.L     H'E4092F46
-          .DATA.L     H'7F04432B
-          .DATA.L     H'D3114F22
-          .DATA.L     H'E409430B
-          .DATA.L     H'000B4F26
-          .DATA.L     H'4F220009
-          .DATA.L     H'430BD314
-          .DATA.L     H'64030009
-          .DATA.L     H'8B034415
-          .DATA.L     H'6343D012
-          .DATA.L     H'043E4308
-          .DATA.L     H'000B4F26
-          .DATA.W     H'6043
+_pdGetPeripheralError:
+          MOV.L       LP_8c0739c4,R1
+          MOV         R4,R0
+          SHLL2       R0
+          RTS
+          MOV.L       @(R0,R1),R0
+_pdGetPeripheralInfo:
+          ADD         #-4,R15
+          MOV.L       LP_8c0739c8,R3
+          MOV.L       R4,@R15
+          JMP         @R3
+          ADD         #4,R15
+_pdSetMode:
+          MOV.L       LP_8c0739cc,R3
+          MOV         R4,R5
+          MOV.L       R4,@-R15
+          MOV         #5,R4
+          JMP         @R3
+          ADD         #4,R15
+_pdGetMode:
+          MOV.L       LP_8c0739d0,R3
+          JMP         @R3
+          MOV         #5,R4
+_pdSetOptimize:
+          MOV.L       LP_8c0739cc,R3
+          MOV         R4,R5
+          MOV.L       R4,@-R15
+          MOV         #0,R4
+          JMP         @R3
+          ADD         #4,R15
+_pdGetOptimize:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c0739d0,R3
+          JSR         @R3
+          MOV         #0,R4
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_pdSetThreshold:
+          MOV.L       LP_8c0739d4,R3
+          MOV.L       LP_8c0739d8,R2
+          MOV.B       R4,@R3
+          RTS
+          MOV.B       R5,@R2
+_pdGunEnter:
+          MOV.L       R14,@-R15
+          MOV         R4,R14
+          STS.L       PR,@-R15
+          TST         R14,R14
+          BT          LAB_8c073944
+          MOV.L       LP_8c0739cc,R2
+          MOV         R14,R5
+          JSR         @R2
+          MOV         #8,R4
+          MOV.L       LP_8c0739cc,R3
+          MOV         #-1,R5
+          JSR         @R3
+          MOV         #9,R4
+          MOV.L       LP_8c0739dc,R2
+          MOV.L       R14,@R2
+LAB_8c073944:
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_pdGunLeave:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c0739cc,R3
+          MOV         #0,R5
+          JSR         @R3
+          MOV         #8,R4
+          MOV.L       LP_8c0739cc,R2
+          MOV         #0,R5
+          JSR         @R2
+          MOV         #9,R4
+          MOV.L       LP_8c0739e4,R2
+          MOV         #0,R5
+          MOV.L       LP_8c0739e0,R3
+          JSR         @R2
+          MOV.L       @R3,R4
+          LDS.L       @R15+,PR
+          MOV.L       LP_8c0739dc,R2
+          MOV         #0,R1
+          RTS
+          MOV.L       R1,@R2
+_pdGunCheck:
+          MOV.L       LP_8c0739d0,R3
+          JMP         @R3
+          MOV         #8,R4
+_pdGunGetPosition:
+          MOV.L       LP_8c0739e8,R3
+          JMP         @R3
+          NOP
+_pdGunSetFlashColor:
+          MOV.L       LP_8c0739cc,R3
+          MOV         R4,R5
+          MOV.L       R4,@-R15
+          MOV         #9,R4
+          JMP         @R3
+          ADD         #4,R15
+_pdGunGetFlashColor:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c0739d0,R3
+          JSR         @R3
+          MOV         #9,R4
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+_pdGunGetLatchedPort:
+          STS.L       PR,@-R15
+          MOV.L       LP_8c0739ec,R3
+          JSR         @R3
+          NOP
+          MOV         R0,R4
+          CMP/PL      R4
+          BF          LAB_8c0739ac
+          MOV.L       LP_8c0739f0,R0
+          MOV         R4,R3
+          SHLL2       R3
+          MOV.L       @(R0,R3),R4
+LAB_8c0739ac:
+          LDS.L       @R15+,PR
+          RTS
+          MOV         R4,R0
 LP_8c0739b2:
           .DATA.W     H'04E0
 LP_8c0739b4:
@@ -855,34 +950,70 @@ LP_8c0739c0:
           .DATA.L     _memset
 LP_8c0739c4:
           .DATA.L     _pdgPerError
-          .DATA.L     H'8C0A7EF2
-          .DATA.L     H'8C0A8436
-          .DATA.L     H'8C0A84DE
-          .DATA.L     H'8C329C28
-          .DATA.L     H'8C329C29
-          .DATA.L     H'8C3296E0
-          .DATA.L     H'8C10BF18
-          .DATA.L     H'8C0A8572
-          .DATA.L     H'8C0A8552
-          .DATA.L     H'8C0A855E
-          .DATA.L     H'8C10BF2C
-          .DATA.L     H'60432FE6
-          .DATA.L     H'DE0D4F22
-          .DATA.L     H'89078800
-          .DATA.L     H'89078806
-          .DATA.L     H'8907880C
-          .DATA.L     H'89078812
-          .DATA.L     H'0009A009
-          .DATA.L     H'E400A005
-          .DATA.L     H'E401A003
-          .DATA.L     H'E402A001
-          .DATA.L     H'4E0BE403
-          .DATA.L     H'4F260009
-          .DATA.L     H'6EF6000B
-          .DATA.L     H'432BD302
-          .DATA.L     H'00000009
-          .DATA.L     H'8C0A8564
-          .DATA.L     H'8C0A856C
+LP_8c0739c8:
+          .DATA.L     _kdGetDeviceInfo
+LP_8c0739cc:
+          .DATA.L     _kdSetDriverMode
+LP_8c0739d0:
+          .DATA.L     _kdGetDriverMode
+LP_8c0739d4:
+          .DATA.L     _pdgThOn
+LP_8c0739d8:
+          .DATA.L     _pdgThOff
+LP_8c0739dc:
+          .DATA.L     _pdgGunMode
+LP_8c0739e0:
+          .DATA.L     _pdgGunHandlerNo
+LP_8c0739e4:
+          .DATA.L     _kdSetHandler
+LP_8c0739e8:
+          .DATA.L     _kdGetGunPosition
+LP_8c0739ec:
+          .DATA.L     _kdGetGunLatchedPort
+LP_8c0739f0:
+          .DATA.L     _const_8c10bf2c
+_pdGunSetTrigger:
+          MOV.L       R14,@-R15
+          MOV         R4,R0
+          STS.L       PR,@-R15
+          MOV.L       LP_8c073a30,R14
+          CMP/EQ      #0,R0
+          BT          LAB_8c073a10
+          CMP/EQ      #6,R0
+          BT          LAB_8c073a14
+          CMP/EQ      #12,R0
+          BT          LAB_8c073a18
+          CMP/EQ      #18,R0
+          BT          LAB_8c073a1c
+          BRA         LAB_8c073a22
+          NOP
+LAB_8c073a10:
+          BRA         LAB_8c073a1e
+          MOV         #0,R4
+LAB_8c073a14:
+          BRA         LAB_8c073a1e
+          MOV         #1,R4
+LAB_8c073a18:
+          BRA         LAB_8c073a1e
+          MOV         #2,R4
+LAB_8c073a1c:
+          MOV         #3,R4
+LAB_8c073a1e:
+          JSR         @R14
+          NOP
+LAB_8c073a22:
+          LDS.L       @R15+,PR
+          RTS
+          MOV.L       @R15+,R14
+_pdGunSetCallback:
+          MOV.L       LP_8c073a34,R3
+          JMP         @R3
+          NOP
+          .DATA.W     H'0000
+LP_8c073a30:
+          .DATA.L     _kdSetGunTrigger
+LP_8c073a34:
+          .DATA.L     _kdSetGunCallback
           .SECTION    CSG, DATA, ALIGN=4
 _pdgBuild:
           .DATA.L     H'2064700A
@@ -896,13 +1027,15 @@ _pdgBuild:
           .DATA.L     H'37323A30
           .DATA.L     H'0A36353A
           .DATA.L     H'00000000
+_pdgGunHandlerNo:
           .DATA.L     H'0000000A
 _pdgAutoServer:
           .DATA.L     H'00000001
-_const_8c10bf20:
+__pd_devname_null:
           .DATA.L     H'206F6E28
           .DATA.L     H'69766564
           .DATA.L     H'00296563
+_const_8c10bf2c:
           .DATA.L     H'00000000
           .DATA.L     H'00000006
           .DATA.L     H'0000000C
@@ -924,8 +1057,8 @@ _pdgThOn:
           .RES.B      1
 _pdgThOff:
           .RES.B      1
-_var_8c329c2a:
+_old_l:
           .RES.B      24
-_var_8c329c42:
-          .RES.B      26
+_old_r:
+          .RES.B      24
           .END

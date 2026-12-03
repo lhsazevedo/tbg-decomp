@@ -2286,6 +2286,39 @@ Each one says what was done and how to undo it.
     matching build matches; dcdiff: PSG, CSG, BSG match. Undo: revert the
     two commits.
 
+159. **NAOMI's `073374_pdmain` (Shinobi's `PDMAIN_`) builds from C**: the
+    controller library's `pd*` (`pdInitPeripheral` to `pdGunSetCallback`,
+    22), its five statics (`_pd_peripheral_set_null`,
+    `_pd_peripheral_set_data`, `convert_support`, `_pd_peripheral_set_id`,
+    `_pd_peripheral_error`), `pdgBuild`, `pdgGunHandlerNo`,
+    `pdgAutoServer` and the bss written from Sega's leaked
+    `SG_PAD/PDMAIN_.C`, as is. The leak is Ver 1.50 (1999/5/27); NAOMI's
+    build string reads "pd Ver 1.50 Build:Jun 17 1999 10:27:56", a later
+    build of the same source: the C object's PSG, CSG and BSG are the
+    ROM's byte for byte (the code is R10.1's `pdmain_`, Taken 90).
+    `match.py`'s 107 differences were `pdExecPeripheralServerUser`, which
+    `pdExecPeripheralServer` reaches by a tail `BF` and the gap unit left
+    unlabelled inside it; the unit's 17 later functions were raw words.
+    69430d2d carved it whole: `073374` (code, all `PDMAIN_` since Taken
+    153), `10beec` (CSG) and `3296d8` (BSG) became `073374_pdmain` at
+    `073374`'s place (nothing between them has CSG or BSG); the matching
+    build still matched. Taken 102's names `___pd_peripheral_set_id`/
+    `___pd_peripheral_error` had one underscore too many (1.42J's
+    exports are `__pd_peripheral_*`, the C names `_pd_peripheral_*`);
+    `FUN_8c0734f2`, `FUN_8c073530`, `FUN_8c0736c4`, `const_8c10bf20`,
+    `var_8c329c2a` and `var_8c329c42` were `_pd_peripheral_set_null`,
+    `_pd_peripheral_set_data`, `convert_support`, `_pd_devname_null`,
+    `old_l` and `old_r`;
+    `pdGunGetLatchedPort`'s local `portno` (8C10BF2C) keeps a placeholder
+    label, unexported. The SDK's `sg_pad.h` and `kaede.h` declare every
+    public function and every `kd*` it calls. Its archive moved to
+    `naomi/asm/matched/` with the raw words decoded and labelled, the
+    statics exported under UNIT_TESTING and `old_r`'s trailing pad
+    dropped. Every path is tested; `_pd_peripheral_set_id` reads `ctl`
+    uninitialised when the device has no controller function (Sega's),
+    which its test seeds. NAOMI matching build matches;
+    dcdiff: PSG, CSG, BSG match. Undo: revert the two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3477,3 +3510,4 @@ Each one says what was done and how to undo it.
 - naomi: `076e8c_syBt` (NAOMI's "syBtKn" rewrite of Shinobi's `SG_SYBT_`, carved off the head of `076e8c` and `10c45c`) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 156).
 - naomi: `076ea4_syCbl` (NAOMI's "syCblkn" rewrite of Shinobi's `sg_syCbl`, with `sg_syBrd.c`'s `syCblCheck`; carved out of `076e8c`, whose DSG rest became `1131dc`, and `10c45c`) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 157).
 - naomi: `0a6344_pdvib` (Shinobi's `PDVIB_`, carved off the head of `0a6344`, `10cdd4` and `341b34`) builds from C, from Sega's leaked source (Ver 2.01) less 2.01's frequency floor, as NAOMI's Ver 1.02; its archive in `naomi/asm/matched/` (Taken 158).
+- naomi: `073374_pdmain` (Shinobi's `PDMAIN_`, `073374`, `10beec` and `3296d8` merged whole) builds from C, from Sega's leaked source as is, the ROM's object the leak's byte for byte (a later build of Ver 1.50); its archive in `naomi/asm/matched/` (Taken 159).

@@ -384,6 +384,9 @@ Built from `naomi/src`:
 - `0a6344_pdvib` (library, Shinobi's `PDVIB_`, from Sega's leaked
   source; PSG/CSG/BSG): the vibration pack's `pdVib*`, NAOMI's Ver 1.02,
   the leak's 2.01 without its frequency floor.
+- `073374_pdmain` (library, Shinobi's `PDMAIN_`, from Sega's leaked
+  source as is; PSG/CSG/BSG): the controller library's `pd*` (Ver 1.50),
+  its server and gun functions.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
@@ -514,7 +517,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   - code no function start reaches, emitted as `.DATA.W`: game units
     `023468_io` (`io`'s part),
     `0475c4`, `021000_startup` (one halfword); library
-    units `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
+    units `04bca4`, `0705c0`, `076b5c`, `076fe4`,
     `09b9a4`, `09cc00`, `09ff98`, `0a6344`, `0b5080`, `0b7238`,
     `0b8ea0`, `0bd2e0`, `0bee00`, `0c3f50`, `0c525c`, `0f0320`, `0f6004`
     (unreferenced functions without a prologue, data in P, or jump-table
@@ -595,7 +598,7 @@ with its copy where NAOMI inserts new ones:
 | `vmMenuTask` | `NAOMI_CHANGE_MENU_STATE_WORD_0X78` | `MenuState` has a word of NAOMI's own at 0x78 (unidentified; `title` owns the struct), so `bupInfo_0x78` is at 0x7c |
 | `var_bootSentinel` | `NAOMI_CHANGE_BOOT_SENTINEL_8_BYTES` | 8 bytes (DC 12): `IoCheckColdBoot`'s `strcpy` of "FortyFive" runs 2 bytes into `io`'s B (`var_8c173d2c`, which nothing reads) |
 | `inputManualTask`, `inputAutoTask` | `NAOMI_CHANGE_NO_PAD_VIB_PORT` | No vibration pack lookup on ports 1/2, and no clearing of the pad state when port 0 has no controller; the manual task sets `var_vibport` to -1 every frame, the auto task leaves it (its `else` is empty) |
-| `IoInstall`, `inputRawTask` | `NAOMI_CHANGE_INPUT_RAW_TASK` | New: mode 2 installs a task that copies port 0's held buttons as they are (`pdGetPeripheral` is lib unit `073374`'s: R10.1's `pdmain_`) |
+| `IoInstall`, `inputRawTask` | `NAOMI_CHANGE_INPUT_RAW_TASK` | New: mode 2 installs a task that copies port 0's held buttons as they are (`pdGetPeripheral` is lib unit `073374_pdmain`'s: Shinobi's `PDMAIN_`) |
 | `FUN_8c023a4e`, `FUN_8c023ab8`, `FUN_8c023b74`, `FUN_8c023b84` | `NAOMI_CHANGE_MOTOR_STATUS` | New: the motor board's status check (`~` of bits 15-12 of `io`'s two I/O words; 0xff 31 times in a row moves `io`'s link to phase 2, codes E0-E3/E6-E9/EA to phase 1) and its "MOTOR TROUBLE CODE" / "MOTOR NETWORK ERROR" prints; `io`'s motor state machine (`init_motorPhases_8c0585c4`/`init_motorModes_8c0585d8`) calls them. The I/O words are `Uint16[4]`s, the form that matches |
 | `motorPhaseStart_8c023be8` to `IoInit_8c024e8e` (57 functions) | `NAOMI_CHANGE_CABINET_IO` | New: the cabinet's I/O, NAOMI's code from 8C023BE8 on in `io`'s object (see `023468_io` above) |
 | `BusCameraUpdate` | `NAOMI_CHANGE_ARCADE_VIEW_BUTTON` | The view changes on the cabinet's switch 0x10 (`io`'s `IoGetSwitches_8c024c7e(1, mask)`, pressed switches) instead of the pad's Y, and never in the attract demo |
