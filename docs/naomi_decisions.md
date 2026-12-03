@@ -2013,6 +2013,23 @@ Each one says what was done and how to undo it.
     *) &p->data_0x08`, an `(int)` difference, `0xf8 + -(..)`: 423, no
     change; `end`/`base` locals 476-492, `(Uint8 *) p + 8` 458. Not yet
     crossed with the `a`, `b`, size orders.
+    Superseded by Taken 125 for four of them. Agent pass (2026-12-03,
+    `naomi_wip/r10_picks/agent_d`) on what is left:
+  - `nlaLoadBootService` (8): the two constants tie in hash bucket 0 and
+    the tie follows creation order, the block walk over each block's use
+    list, which is in reverse statement order: the compare constant (the
+    later statement) is entered before the mask. Only 0x0c010000 -1 or
+    the mask +1 match (oracle); in the loop each occurrence weighs 4, so
+    no count reaches either. `(*p++ & m) != c` 24, `(v & m) != c` 16, `(v
+    = *p++ & m) != c` 24, the comma form 8, `(v &= m) != c` 16, `c != (v
+    &= m)` 16, `c != v` 8, `c != (v = *p++ & m)` 24.
+  - `FUN_8c047716` (6): slots are numbered by descending read frequency;
+    `size` shares slot -1 with the helper's return temporary (2 against
+    `b`'s 1), the ROM needs it at 1 or less (`slot:4=-2 slot:6=-1` gives
+    the ROM's bytes; `order:6,4` nothing). The size in the call gives `b`
+    `@R15` but drops the slot store (23); no `crc` local 10; `crc`
+    `Uint32`/`int` 6; `a->crc_0x00 = crc = ..` 10; a `Uint16` size 25;
+    the size assigned after the declarations 6.
   - `FUN_8c04778c`: `b` read before `sumA` (`a`, `b`, `sumA`, `sumB`,
     size: 8) gives the ROM's `mov r3,r12` (the stored 0xa0200100
     forwarded to `b`; any read through a pointer between the store and
@@ -2829,3 +2846,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title`'s `stopMapTask` reads the course variants directly and keeps the rank in a local: 36 -> 0, title 74 -> 38 (Taken 128); `drawRows`' agent pass recorded under Open.
 - naomi/src: `0475c4`'s `FUN_8c048a20` sets the first copy's `src` in two statements: 12 -> 0, 303 -> 291 (Taken 129).
 - naomi/src: `0475c4`'s `nlaCheckCreditEnough` matches with an unsequenced `coin` store (a guess, for review): 16 -> 0, 291 -> 275 (Taken 130).
+- naomi: `0475c4`'s `nlaLoadBootService` and `FUN_8c047716`, agent pass recorded under Open (creation-order and slot-frequency ties).
