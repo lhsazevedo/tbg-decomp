@@ -2,7 +2,6 @@
 /* 8c0fa0b8: sg_sd's sd_drv_pstm_set_pitch_ (2.02.01, in no leak): written from the ROM. */
 #include <shinobi.h>
 #include "0fa0b8_sd_drv_pstm_set_pitch.h"
-#include "1133e0.h"
 #include "includes.h"
 
 /* ====================

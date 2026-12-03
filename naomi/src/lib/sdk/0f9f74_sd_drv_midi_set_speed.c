@@ -2,7 +2,6 @@
 /* 8c0f9f74: sg_sd's sd_drv_midi_set_speed_ (2.02.01, in no leak): written from the ROM. */
 #include <shinobi.h>
 #include "0f9f74_sd_drv_midi_set_speed.h"
-#include "1133e0.h"
 #include "includes.h"
 
 /* ====================

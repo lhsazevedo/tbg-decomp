@@ -41,6 +41,9 @@ typedef struct {
     SD_ERR_CALLBACK_FUNC errCallback; /* 0x438 */
 } SDS_WRK;
 
+/* sg_sd.lib(sd_global_variable_) */
+extern SDS_WRK *sdgWrkPtr;
+
 /* sg_sd.lib(sd_memblk_execute_callback_) */
 SDE_ERR sdMemBlkExecuteCallback(SDMEMBLK handle);
 /* sg_sd.lib(sd_memblk_queue_get_push_num_) */

@@ -2,7 +2,7 @@
 /* 8c0c2f6c: sg_sd's sd_sys_set_err_callback_ (2.02.01, in no leak): written from the ROM. */
 #include <shinobi.h>
 #include "0c2f6c_sd_sys_set_err_callback.h"
-#include "1133e0.h"
+#include "sg_sd_private.h"
 #include "includes.h"
 
 /* ====================
