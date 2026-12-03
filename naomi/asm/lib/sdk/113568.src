@@ -2,86 +2,8 @@
 ; @library
           .IMPORT     _FUN_8c0ab0bc
           .IMPORT     _FUN_8c0abef8
-          .EXPORT     __nj_cnk_easy_bump_lt_color_
-          .EXPORT     __nj_cnk_simple_bump_lt_color_
-          .EXPORT     __nj_current_texlist
-          .EXPORT     __nj_current_texture
-          .EXPORT     __nj_current_texture_bank
-          .EXPORT     __nj_flat_model_flag_
-          .EXPORT     __nj_loadtexreq_i_
-          .EXPORT     __nj_loadtexreq_mode_
-          .EXPORT     __nj_texglobal_color_
-          .EXPORT     __nj_texmemlist
-          .EXPORT     __nj_texmemsize
-          .EXPORT     __nj_user_globalIndex
-          .EXPORT     __nj_uv_scroll_u_
-          .EXPORT     __nj_uv_scroll_v_
-          .EXPORT     __nj_texture_memory_size
-          .EXPORT     __nj_vertex_buffer_op_
-          .EXPORT     __nj_vertex_buffer_om_
-          .EXPORT     __nj_vertex_buffer_tp_
-          .EXPORT     __nj_vertex_buffer_tm_
-          .EXPORT     __nj_vertex_buffer_pt_
-          .EXPORT     __nj_eor_function_
-          .EXPORT     __nj_eor_function2_
-          .EXPORT     __nj_vertex_buffer_size_
-          .EXPORT     __nj_usr_vertex_buffer_ptr_
-          .EXPORT     __nj_usr_vertex_buffer_size_
           .EXPORT     _init_8c1135d8
           .SECTION    DSG, DATA, ALIGN=4
-__nj_texture_memory_size:
-          .DATA.L     H'00100000
-__nj_flat_model_flag_:
-          .DATA.L     H'00000000
-__nj_vertex_buffer_op_:
-          .DATA.L     H'00000000
-__nj_vertex_buffer_om_:
-          .DATA.L     H'00000000
-__nj_vertex_buffer_tp_:
-          .DATA.L     H'00000000
-__nj_vertex_buffer_tm_:
-          .DATA.L     H'00000000
-__nj_vertex_buffer_pt_:
-          .DATA.L     H'00000000
-          .DATA.L     H'00000001
-__nj_eor_function_:
-          .DATA.L     H'00000000
-__nj_eor_function2_:
-          .DATA.L     H'00000000
-__nj_cnk_easy_bump_lt_color_:
-          .DATA.L     H'FF000000
-__nj_cnk_simple_bump_lt_color_:
-          .DATA.L     H'FF000000
-__nj_uv_scroll_u_:
-          .DATA.L     H'00000000
-__nj_uv_scroll_v_:
-          .DATA.L     H'00000000
-          .DATA.L     H'00000000
-__nj_current_texlist:
-          .DATA.L     H'00000000
-__nj_texmemlist:
-          .DATA.L     H'00000000
-__nj_texmemsize:
-          .DATA.L     H'00000000
-__nj_current_texture:
-          .DATA.L     H'FFFFFFFF
-__nj_current_texture_bank:
-          .DATA.L     H'FFFFFFFF
-__nj_user_globalIndex:
-          .DATA.L     H'FFFFFFEF
-__nj_texglobal_color_:
-          .DATA.L     H'00000000
-          .DATA.L     H'00000001
-__nj_loadtexreq_mode_:
-          .DATA.L     H'00000002
-__nj_loadtexreq_i_:
-          .DATA.L     H'00000000
-__nj_vertex_buffer_size_:
-          .DATA.L     H'00000000
-__nj_usr_vertex_buffer_ptr_:
-          .DATA.L     H'00000000
-__nj_usr_vertex_buffer_size_:
-          .DATA.L     H'00000000
 _init_8c1135d8:
           .DATA.L     _FUN_8c0ab0bc
           .DATA.L     _FUN_8c0abef8

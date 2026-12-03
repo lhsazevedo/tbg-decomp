@@ -251,8 +251,8 @@ input @DC_SDK@\Libraries\shinobi.lib(gdfsdir_)
 input @naomi/lib/sdk/10d0ac@
 input @naomi/lib/sdk/0a75f4@
 input @naomi/lib/sdk/0a76b0_kdapi@
-input @naomi/lib/sdk/3424fc@
 input @DC_SDK@\Libraries\shinobi.lib(mpdrv_)
+input @DC_SDK@\Libraries\ninja.lib(njGlobal_)
 input @naomi/lib/sdk/113568@
 input @naomi/lib/sdk/10d180@
 input @DC_SDK@\Libraries\ninja.lib(njkm_)
@@ -267,7 +267,6 @@ input @DC_SDK@\Libraries\ninja.lib(njSetTextureNumG_)
 input @DC_SDK@\Libraries\ninja.lib(njSetTextureParam_)
 input @DC_SDK@\Libraries\ninja.lib(njTexFile_)
 input @DC_SDK@\Libraries\ninja.lib(njTexList_)
-input @naomi/lib/sdk/37e080@
 input @DC_SDK@\Libraries\ninja.lib(njTexLoad_)
 input @naomi/lib/sdk/37ef60@
 input @DC_SDK@\Libraries\ninja.lib(njTexinner_)
@@ -723,7 +722,6 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_get_speed_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_get_total_beat_time_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_midi_get_vol_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_on_mem_stop_)
-input @naomi/lib/sdk/119980@
 
 print @OUTPUT@\tbg.map
 form a
