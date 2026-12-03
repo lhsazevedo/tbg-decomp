@@ -1223,6 +1223,15 @@ return [
         ],
         [
             "tests" => [
+                "tests/lib/sdk/0fb420/8c0fb420_FUN.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0fb420.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/0fb420.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/lib/sdk/0a75f4_knG1Smph/8c0a75f4_FUN.php",
                 "tests/lib/sdk/0a75f4_knG1Smph/8c0a7624_FUN.php",
                 "tests/lib/sdk/0a75f4_knG1Smph/8c0a7668_FUN.php",

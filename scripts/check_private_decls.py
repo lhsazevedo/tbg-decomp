@@ -165,6 +165,8 @@ KEEP_PUBLIC = {
     "sdDrvMidiSetSpeed",
     # NAOMI's gdRmc: uncalled, which SHC drops when static
     "FUN_8c0a678c", "FUN_8c0a6794", "FUN_8c0a6b44",
+    # NAOMI's GD default handler: reached only by a raw offset in 04bca4's table
+    "FUN_8c0fb420",
 }
 
 # SDK-mirrored / infra names (scif_*, BupExit, main, serialprintf, ...) whose

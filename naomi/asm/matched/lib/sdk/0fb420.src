@@ -1,9 +1,9 @@
 ; 0fb420: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .EXPORT     _FUN_8c0fb420
           .SECTION    PSG, CODE, ALIGN=4
 _FUN_8c0fb420:
           MOV         #5,R3
           RTS
           MOV.L       R3,@(16,R5)
-          .DATA.W     H'0000
           .END

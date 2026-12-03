@@ -2746,6 +2746,16 @@ Each one says what was done and how to undo it.
     test cannot change mid-run). NAOMI matching build matches; dcdiff:
     PSG, CSG, DSG, BSG match. Undo: revert the two commits.
 
+171. **NAOMI's `0fb420` (the GD commands' default handler) builds from C,
+    written from the ROM**: one 6-byte PSG function, alone between
+    `shinobi.lib(rfiber_)` and `ninja.lib`'s members, in no SDK library:
+    `wk->err1 = 5` (illegal request), the handler `04bca4`'s 48-entry table
+    names for every command RMC does not handle (its raw offset H'000AF764
+    from 8C04BCBC). Reached only by that offset: public, in KEEP_PUBLIC; its
+    header `0fb420.h` takes gdRmc's `GDRMC_WORK`. Archive in
+    `naomi/asm/matched/`, the code's pad dropped. NAOMI matching build
+    matches; dcdiff: PSG matches. Undo: revert the commit.
+
 ## Decided (2026-12-03)
 
 - **Guesses that match are committed**, each Taken entry marked "a guess, for
@@ -3870,3 +3880,4 @@ Each one says what was done and how to undo it.
 - naomi: `1099f0`, `37dfcc`, `10a290` and `0fa268` carved into their sg_sd members; ten `sdPstm*` members (`GetFlg`, `GetCurAdr`, `GetStat`, `SetBasePrm`, `SetDrctLev`, `SetFxCh`, `SetFxLev`, `SetPan`, `SetPitch`, `SetVol`) built from C, written from the ROM; `0fa388_sd_pstm_on_mem_server` still asm (Taken 168).
 - naomi: `0a75f4_knG1Smph` (NAOMI's "knG1Smph" lock, in no leak; carved out of `0a75f4`, `10d0ac` and `341b34`'s tail) builds from C, written from the ROM; `0a75f4.h` retired; its archive in `naomi/asm/matched/` (Taken 169).
 - naomi: `0a678c_gdRmc` (NAOMI's "gdRmc", the GD controller interface over the ROM board, in no leak; `0a6344`'s rest, `10cdd4`, `113550`, `341b34` merged) builds from C, written from the ROM; `0a6344.h` retired; its archive in `naomi/asm/matched/` (Taken 170).
+- naomi: `0fb420` (NAOMI's GD default handler, in no SDK) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 171).

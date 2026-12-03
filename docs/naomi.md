@@ -445,6 +445,9 @@ Built from `naomi/src`:
   (`gdc.h`'s `gdGdc*`) over the ROM board: commands are queued for a
   server loop that runs them (`04bca4`), DMA goes through the RMC object
   (`0c3f50`).
+- `0fb420` (library, NAOMI's own, in no SDK, written from the ROM; PSG):
+  the GD commands' default handler (illegal request), named by `04bca4`'s
+  table for every command RMC does not handle.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
