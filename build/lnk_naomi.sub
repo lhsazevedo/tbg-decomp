@@ -267,7 +267,7 @@ input @DC_SDK@\Libraries\ninja.lib(njSetTextureParam_)
 input @DC_SDK@\Libraries\ninja.lib(njTexFile_)
 input @DC_SDK@\Libraries\ninja.lib(njTexList_)
 input @DC_SDK@\Libraries\ninja.lib(njTexLoad_)
-input @naomi/lib/sdk/37ef60@
+input @DC_SDK@\Libraries\ninja.lib(njModelGlobal_)
 input @DC_SDK@\Libraries\ninja.lib(njTexinner_)
 input @DC_SDK@\Libraries\ninja.lib(njPopMatrixEx_)
 input @DC_SDK@\Libraries\ninja.lib(njPushMatrixEx_)
