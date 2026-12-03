@@ -323,6 +323,12 @@ Built from `naomi/src`:
   events through `syChainClx1Handler` on IRL4 (enabling their mask bit),
   any other through its own vector; its last handler unhooks it (to
   `syIntBrkRteRte` for a vector).
+- `0a0f48_sySq` (library, Shinobi's `sySq_.c`, written from Sega's source;
+  PSG/CSG/BSG): the store queues through the MMU. With the MMU on,
+  `sySqInit` maps work RAM to 0xe0000000 and the TA FIFO (polygon, then
+  YUV) to 0xe1000000 in 1M pages (`syMmuAddEntry`), `sySqFinish` deletes
+  them; `sySqStart` and `sySqEnd` turn an address into its store queue one
+  and back (work RAM back in P1).
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

@@ -6,10 +6,11 @@
           .EXPORT     _sySqFinish
           .EXPORT     _sySqInit
           .EXPORT     _sySqStart
-          .EXPORT     _const_8c10ccf0
+          .EXPORT     _sygSqBuild
+          .EXPORT     _sygSqVer
+          .EXPORT     _sygSqMmuWorkRAMEntry
           .EXPORT     _sygSqMmuTAFIFO_POLYEntry
           .EXPORT     _sygSqMmuTAFIFO_YUVEntry
-          .EXPORT     _sygSqMmuWorkRAMEntry
           .SECTION    PSG, CODE, ALIGN=4
 _sySqInit:
           MOV.L       R14,@-R15
@@ -211,8 +212,10 @@ LP_8c0a10ac:
 LP_8c0a10b0:
           .DATA.L     H'8C000000
           .SECTION    CSG, DATA, ALIGN=4
+_sygSqBuild:
           .DATA.L     _const_8c10ccf0
-          .DATA.L     H'00000501
+_sygSqVer:
+          .DATA.B     1,5,0,0
 _const_8c10ccf0:
           .DATA.L     H'5379730A
           .DATA.L     H'65562071
@@ -224,7 +227,8 @@ _const_8c10ccf0:
           .DATA.L     H'39393931
           .DATA.L     H'3A363120
           .DATA.L     H'303A3632
-          .DATA.L     H'00000A30
+          .DATA.W     H'0A30
+          .DATA.B     0
           .SECTION    BSG, DATA, ALIGN=4
 _sygSqMmuWorkRAMEntry:
           .RES.B      64

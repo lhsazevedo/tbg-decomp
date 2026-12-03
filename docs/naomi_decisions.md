@@ -1997,6 +1997,21 @@ Each one says what was done and how to undo it.
     0xa05f6900 do not map). NAOMI matching build matches; dcdiff: PSG, CSG,
     BSG match. Undo: revert the two commits.
 
+149. **NAOMI's `0a0f48_sySq` (Shinobi's `sySq_`) builds from C**: its four
+    functions, `sygSqBuild`, `sygSqVer` and the three `sygSqMmu*Entry`
+    arrays, written from Sega's leaked `SG_SQ/sySq_.c` (the build string's
+    `__DATE__`/`__TIME__` as the ROM's text). c45fa491 carved it off the
+    end of `0a0d50` (code, CSG and BSG), placed after it; the matching
+    build still matched. The leak's `sySq_.src` is not a hand-written
+    source: Sega's `MK.BAT` builds through `-code=asmcode`, and R10.1's SHC
+    emits it from `sySq_.c` line for line, but for the date. The unit takes
+    `syMmuAddEntry`/`syMmuDeleteEntry` from `0c3510_syMmu.h` (Sega's
+    `sg_Mmu.h` through it); `REG_RD32` is expanded, the `#if 0` arms
+    dropped, as in Taken 146. Its archive moved to `naomi/asm/matched/`,
+    with the C's data labelled and exported and the string's trailing pad
+    dropped. NAOMI matching build matches; dcdiff: PSG, CSG, BSG match.
+    Undo: revert the two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3178,3 +3193,4 @@ Each one says what was done and how to undo it.
 - naomi: `0c3510_syMmu` (Shinobi's `syMmu_`, with its CSG from `10dba4`) builds from C, from Sega's leaked source, in PSG/CSG through `#pragma section SG`; its archive in `naomi/asm/matched/` (Taken 146).
 - naomi: `0a160c_sh4tmr` (Shinobi's `SH4TMR_`, carved whole out of `0a160c`, `10c824` and `338060`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 147).
 - naomi: `0a088c_syChain` (Shinobi's `syChain_`, carved out of the middle of `09ff98`, which leaves `syIntCtrl_` and `sySq_` in `0a0d50`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 148).
+- naomi: `0a0f48_sySq` (Shinobi's `sySq_`, carved off the end of `0a0d50`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 149).

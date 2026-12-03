@@ -1054,6 +1054,18 @@ return [
         ],
         [
             "tests" => [
+                "tests/0a0f48_sySq/8c0a0f48_sySqInit.php",
+                "tests/0a0f48_sySq/8c0a0ff6_sySqFinish.php",
+                "tests/0a0f48_sySq/8c0a103c_sySqStart.php",
+                "tests/0a0f48_sySq/8c0a105e_sySqEnd.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0a0f48_sySq.obj",
+                "../build/output_test_naomi/naomi/src/0a0f48_sySq.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/028ce4_title/8c028ce4_rowSlideOut.php",
                 "tests/028ce4_title/8c028d60_rowSlideIn.php",
                 "tests/028ce4_title/8c028e00_rowShown.php",
