@@ -236,18 +236,19 @@ The scan only places objects with code, so data-only library members are
 invisible to it: `_rnext` (D) and `_errno` (B) had been folded into `049d8c_jvs`
 until check_naming flagged their names (they now follow `04b554`: `_rnext`
 comes after `04b1e4`'s D), and `04c9ec` (NAOMI's `_i_atans`, 4
-bytes shorter than R10.1's) had its C constants in `0475c4` until the LIS
+bytes shorter than R10.1's, now 1.55J's `Sh4nlfzn.lib` member) had its C constants in `0475c4` until the LIS
 data-ownership check found them; `0475c4`'s last D item (`init_8c06fbac`, a
 0x60c-byte SH4 routine `04b1ac` copies to 0xadfff000 and runs) is `04b1ac`'s,
 its only referrer (nothing between them has D). Others may still hide in the game
 units' data under generated names.
 
 Library side: 624 R10.1 members (ninja 359, sg_sd 119, sh4nlfzn 73, shinobi
-51, cri_adxs 17, sofdecfx 3, sg_mw 2), 5 of 1.55J's (`Ninja.lib`'s
+51, cri_adxs 17, sofdecfx 3, sg_mw 2), 8 of 1.55J's (`Ninja.lib`'s
 `njCnkShapeS_`, `njCnkEasyPolygon_`; `sg_sd.lib`'s `sd_pstm_get_stat_`,
-`sd_drv_midi_set_speed_`; `shinobi.lib`'s `pdmain_`), 19 of the NAOMI SDK's
+`sd_drv_midi_set_speed_`; `shinobi.lib`'s `pdmain_`; `Sh4nlfzn.lib`'s
+`_i_atans`, `_i_fmds`, `_in_coss`), 19 of the NAOMI SDK's
 (`libkamui.lib`: 16 Kamui members; `shinobi.lib`: `syCache_`, `syMalloc_`,
-`pdvib_`) (Taken 172, 173), and 77 library-side units for what they do not
+`pdvib_`) (Taken 172, 173, 176), and 77 library-side units for what they do not
 account for. At the bootstrap, 102 `naomi/asm` units: 44 in
 PSG (0x21538 bytes, the largest `0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 7 in the runtime's P
 (0xD9C), 15 in CSG, 15 in DSG, 1 in DSG32, 16 in BSG, 2 in BSG32, 1 each in
@@ -415,6 +416,15 @@ Built from `naomi/src`:
 - `0fb420` (library, NAOMI's own, in no SDK, written from the ROM; PSG):
   the GD commands' default handler (illegal request), named by `04bca4`'s
   table for every command RMC does not handle.
+- `0c1fbc_sd_memblk_dma_transfer` (library, sg_sd 2.02.01's member, written
+  from the ROM; PSG/DSG): starts a memory block's transfer to sound memory
+  by G2 DMA, counting G2 errors in a static (`FUN_8c0c1fbc`, the
+  `sdMemBlkDmaTransfer` slot; name under Open).
+- `04b1ac` (library, NAOMI's own, in no SDK, written from the ROM; P/D):
+  `syBtExit`'s first step, copies a prelinked 0x60c-byte SH4 routine (its D,
+  kept as data; it ends in 1.42J's "syInt Ver 1.35" build string) to
+  0xadfff000, invalidates the instruction cache and jumps to it at
+  0x8dfff000.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

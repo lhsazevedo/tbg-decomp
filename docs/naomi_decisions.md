@@ -2873,6 +2873,63 @@ Each one says what was done and how to undo it.
     (`fd.sh START END`). NAOMI matching build matches. Undo: revert the
     commits.
 
+176. **`04c9ec` and `04cd50` are 1.55J's `Sh4nlfzn.lib` `_i_atans`,
+    `_i_fmds` and `_in_coss`, now linked**: the C runtime's math internals
+    (`__in_atans`; `__in_fmods`, `__in_coss`). Each member's code is
+    1.20J-1.55J's and R9 `sh4nlfzz`'s byte for byte, relocation targets
+    included; `_i_atans`' C constants are only 1.55J `Sh4nlfzn.lib`'s:
+    its first word 0x3E7ADBB1 (Taken 91's "the SDKs' 0x3E7ADBB0" was the
+    `sh4nlfzz` builds; 1.55J and R10/R10.1/R11b `sh4nlfzn` have B1, but
+    R10+'s code is 0x1E4 bytes, 176 bytes off). `_i_fmds` (0x104) and
+    `_in_coss` (0xF0) fill `04cd50` exactly. All three are SHC output
+    (`C_SH` objects). Template: `@SDK:1.55J@\shc\lib\Sh4nlfzn.lib(...)` in
+    the two units' places; their `.src` are gone. NAOMI matching build
+    matches. Undo: revert 702c0994.
+
+177. **NAOMI's `0c1fbc_sd_memblk_dma_transfer` (sg_sd's
+    `sd_memblk_dma_transfer_`) builds from C, written from the ROM**:
+    `0c1fbc` (PSG, 0x114) and `1195a8` (DSG, one word) are one object,
+    carved into `0c1fbc_sd_memblk_dma_transfer` at `0c1fbc`'s line
+    (54f8febd; the members between have no DSG). It matches no member of
+    any SDK (1.30J-1.55J, R9-R11b, 2.00J `sg_sd`/`sg_sd2`; nearest 264-336
+    bytes off) and is between them: 1.55J's `sdMemBlkDmaTransfer` less its
+    `sdMemBlkGetStat`/`sdMemBlkSetStat` calls, R10.1's less its
+    `syTmrGetCount` timing and DMA history (its DSG is R10.1's exported
+    `sdlMemBlkG2DmaErrNum`, a static in 1.55J's member). Under IMASK 15 it
+    checks the block, refuses a size not a multiple of 32, sets up the G2
+    DMA from the block's real-use address and size to `0xa0800000 +
+    dst_adr` with `sdMemBlkEndTransferHandller` as callback, marks the
+    block in transfer, counts the start and triggers it; a G2 error is
+    counted (`FUN_8c0c2098`, 1.42J's exported `sdMemBlkG2DmaErrTrap`), an
+    sg_sd error goes to `sdSysErrTrap`. Names: `FUN_8c0c1fbc`,
+    `FUN_8c0c2098` and `init_8c1195a8` stay (Open). The form that matches
+    (a guess, for review): the fields read through a local of a private
+    block type, `SDS_MEMBLK_WRK *blk = (SDS_MEMBLK_WRK *)handle;`, after
+    the check (`handle->m_Member[i]`, casts or a `SDMEMBLK` local swap
+    registers or spill, ~300 variants; every SHC from 1.42J to R11b
+    gives the same). `sg_sd_private.h` gains `SDS_MEMBLK_WRK` (stat at
+    +0x04, real-use address/size at +0x1C/+0x20 as R10.1's
+    `sdMemBlkSetRealUse*` write them), the work's `memBlkStartCount`
+    (+0x58), `g2Dma` (+0x60), `memBlkTransferring` now a `SDMEMBLK`, and
+    `sdgG2LibResult`; `0c1fbc.h` retired. Archive in `naomi/asm/matched/`,
+    the statics exported under UNIT_TESTING. Every path is tested. NAOMI
+    matching build matches; dcdiff: PSG, DSG match. Undo: revert the two
+    commits.
+
+178. **NAOMI's `04b1ac` builds from C, written from the ROM**: in no SDK
+    library (its code and its D's bytes found in no file under any SDK,
+    the NAOMI SDK's included). `FUN_8c04b1ac`, `syBtExit`'s first call:
+    `memcpy`s its D, a 0x60c-byte SH4 routine linked to run at 0x8dfff000,
+    to 0xadfff000, runs `syCacheICI()` (`sg_cache.h`'s macro: the P2 call
+    of `syCacheICI_P2_`) and jumps to 0x8dfff000. The routine stays data
+    (`init_8c06fbac`, a `Uint32` table); it ends in 1.42J's "syInt Ver 1.35
+    Build:Mar 03 1999" string, so it is a prelinked image of Shinobi code,
+    likely the NAOMI exit/reboot stub. No pragma (P, D). Archive in
+    `naomi/asm/matched/lib/nl/`, the table exported under UNIT_TESTING.
+    Tested: the copy, the cache call at the P2 address and the jump.
+    NAOMI matching build matches; dcdiff: P, D match. Undo: revert the
+    commit.
+
 ## Decided (2026-12-03)
 
 - **Guesses that match are committed**, each Taken entry marked "a guess, for
@@ -2896,6 +2953,10 @@ Each one says what was done and how to undo it.
   `sdSndMemWriteSint32`, NAOMI's calls `FUN_8c0c264c`, which Decided
   2026-12-01 kept unnamed as a coincidence (the `sd_snd_mem_write_*` stubs
   are identical). Relocation evidence of the second tier, as GDFS_'s.
+  Since Taken 177 the code says more: `0c1fbc` is the member at
+  `sd_memblk_dma_transfer_`'s place, 1.55J's/R10.1's `sdMemBlkDmaTransfer`
+  less their version-specific calls, its DSG R10.1's `sdlMemBlkG2DmaErrNum`
+  and its static 1.42J's `sdMemBlkG2DmaErrTrap`.
 - **Name `FUN_8c0a7084` and `FUN_8c0a69e2` now?** (2026-12-03, Taken 160).
   Decided 2026-12-01 kept `FUN_8c0a7084` unnamed as a coincidence. GDFS_'s
   leaked source calls the two as `gdFsGetGdDcf` and `gdGdcG1DmaEnd` at the
@@ -2978,7 +3039,8 @@ Each one says what was done and how to undo it.
   (`nlaLoadBootService`'s empty dead `if (0)`), 139 (`TitleDrawPrompt`'s
   unused `credit` local and one-element `anim`; replaces Taken 124), 140
   (`FUN_8c047716`'s inline identity `backupId`), 142 (`FUN_8c0478ec`'s
-  `size` pointer set in its read and its `unsigned int` view).
+  `size` pointer set in its read and its `unsigned int` view), 177
+  (`FUN_8c0c1fbc`'s block fields read through a private-type local).
 - **Revisit after the 100% match** (Decided 2026-12-02): the retail
   dead-code guesses that do not stand on a match or whose content is
   guessed, probably with a stronger agent: Taken 117 (`IoApplyVolume`,
@@ -4040,3 +4102,6 @@ Each one says what was done and how to undo it.
 - naomi: `syChain_`, `syIntCtrl_`, `sySq_`, `sh4tmr_`, `syMmu_` (R10.1 `shinobi.lib`) and `sd_pstm_get_stat_` (1.55J `sg_sd.lib`) linked in place of their ported C (Taken 172).
 - naomi: 23 more stock members linked from 1.55J (`njCnkShapeS_`, `njCnkEasyPolygon_`, `pdmain_`, `sd_drv_midi_set_speed_`) and the NAOMI SDK (`syCache_`, `syMalloc_`, `pdvib_`, 16 of `libkamui`'s Kamui members) in place of gap units and ported C; Kamui's `internal_` (other build string) carved into `0b7240_internal` (Taken 173).
 - naomi: Kamui's `kmutil` (`0bee00`, `10d5d0`, `119508`) carved into `0bee00_kmutil` and Ninja's `njTexLow_` (`0c525c`, `1195c4`) into `0c525c_njTexLow`, both named from R10.1's members and the Kamui2 leak; both stay asm, C drafts in `naomi_wip` (two register misses and Kamui's own flags and headers; one hand-edited instruction) (Taken 174, 175).
+- naomi: `04c9ec` and `04cd50` were 1.55J's `Sh4nlfzn.lib` `_i_atans`, `_i_fmds`, `_in_coss`, now linked in their place (Taken 176).
+- naomi: `0c1fbc` and `1195a8` carved into `0c1fbc_sd_memblk_dma_transfer` (sg_sd 2.02.01's member), built from C, written from the ROM; `0c1fbc.h` retired (Taken 177).
+- naomi: `04b1ac` (NAOMI's own, `syBtExit`'s routine copier) builds from C, its routine kept as data (Taken 178).
