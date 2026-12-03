@@ -2,6 +2,9 @@
           .IMPORT     _syCacheICI_P2_
           .IMPORT     _memcpy
           .EXPORT     _FUN_8c04b1ac
+          .AIFDEF     UNIT_TESTING
+          .EXPORT     _init_8c06fbac
+          .AENDI
           .SECTION    P, CODE, ALIGN=4
 _FUN_8c04b1ac:
           STS.L       PR,@-R15

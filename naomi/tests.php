@@ -975,6 +975,15 @@ return [
         ],
         [
             "tests" => [
+                "tests/lib/nl/04b1ac/8c04b1ac_FUN.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/nl/04b1ac.obj",
+                "../build/output_test_naomi/naomi/src/lib/nl/04b1ac.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/lib/nl/04b1e4/8c04b1e4_jammaResetFunc.php",
                 "tests/lib/nl/04b1e4/8c04b200_jammaMainIDFunc.php",
                 "tests/lib/nl/04b1e4/8c04b238_jamma1Req0AckFunc.php",
