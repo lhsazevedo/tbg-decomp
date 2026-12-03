@@ -1786,6 +1786,25 @@ Each one says what was done and how to undo it.
     on `compareStage`/`compareScore` are the archive's `.DATA.L
     H'0009000B`, the same bytes. Undo: revert the commit.
 
+136. **`FUN_8c048492`: the frame checksum reads a `Uint8 *bytes` as `(char)
+    *bytes++` in a `for` count, the address's two bytes are added in two
+    statements, and `var_8c253350` is a one-element array** (the array a
+    guess, for review: as `var_8c253350[1]` its store takes the ROM's
+    picks, as a scalar 12; merged with `var_8c253354[63]` into one
+    `[64]` reply buffer it matches too, which drops a symbol). The ROM's
+    `__divls` was never a candidate problem: 0x80000000, 4 and 0xa05f6c04
+    all have priori 10 and tie at profit -6 in the unstable sort, and
+    `sum` must follow 0x80000000 (r9 0x80000000, r8 `sum`). The two-
+    statement sum raises `sum`'s priori 9 -> 11, the plain compare keeps
+    it one web (`sum &= 0xff` makes a second), the uncast pointer drops
+    one compiler temporary; the `for` count gives `i` four references, so
+    it takes the ROM's slot (slots by descending reference count). 257 ->
+    0; one change undone: 12 to 239. A constant is not hoisted if its first
+    use in a block fits an immediate (probe; the w16 rule). Found by an
+    agent (`naomi_wip/r10_picks/agent_h`, which ran fleet2's `w16_cand` on
+    R10.1 with shcmdl addresses +0xe0). Unit 275 -> 18. Undo: revert the
+    commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1911,7 +1930,8 @@ Each one says what was done and how to undo it.
 - **For review: guesses committed on a match** (Decided 2026-12-03): Taken
   126 (`var_8c2535e0` a one-member struct), 127 (the
   `nlaJAMMAAcknowledge2` pair's unassigned `ret` and dead `continue`), 130
-  (`nlaCheckCreditEnough`'s unsequenced `coin` store).
+  (`nlaCheckCreditEnough`'s unsequenced `coin` store), 136 (`var_8c253350`
+  a one-element array, or one buffer with `var_8c253354`).
 - **Revisit after the 100% match** (Decided 2026-12-02): the retail
   dead-code guesses that do not stand on a match or whose content is
   guessed, probably with a stronger agent: Taken 117 (`IoApplyVolume`,
@@ -1934,7 +1954,7 @@ Each one says what was done and how to undo it.
   between the load and the store clears the last and previous-node
   registers, so the word is picked into r3 again; the ROM's r2 means r3
   was still recent there.
-- **`0475c4`: four functions do not match** (123 of 127 do; the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129, `nlaCheckCreditEnough` by Taken 130); the unit is still built
+- **`0475c4`: three functions do not match** (124 of 127 do; the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129, `nlaCheckCreditEnough` by Taken 130, `FUN_8c048492` by Taken 136); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   Fourth pass: the counts reproduce (504 lines); the forcing oracle runs
@@ -2912,3 +2932,4 @@ Each one says what was done and how to undo it.
 - src: `io`'s `IoRankInsert` shift loop in NAOMI's shape with a cast `j + 1`: 95 -> 91, not a match (Taken 133).
 - src: `io`'s `IoRankInsert` without its `entry` local, the rank loop from 0 with cast indices: 91 -> 0; every `io` function matches (Taken 134).
 - naomi: `io` builds from C in the NAOMI matching build, its archive in `naomi/asm/matched/` (Taken 135).
+- naomi/src: `0475c4`'s `FUN_8c048492` matches (257 -> 0; `var_8c253350` a one-element array, for review); the unit 275 -> 18 (Taken 136).

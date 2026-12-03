@@ -153,7 +153,9 @@ STATIC Uint32 var_8c253340;
 STATIC Uint32 *var_8c253344;
 STATIC Uint32 *var_8c253348;
 STATIC int var_8c25334c;
-STATIC Uint32 var_8c253350;
+/* A guess (review): one element, as an array's store takes the ROM's
+   registers (merged with var_8c253354 as one [64] buffer matches too). */
+STATIC Uint32 var_8c253350[1];
 STATIC Uint32 var_8c253354[63];
 STATIC int var_8c253450;
 STATIC int var_8c253454;
@@ -1912,7 +1914,7 @@ STATIC void FUN_8c048484(void) {
    bytes a frame; 3: no reply, 4: a bad checksum, -1: sent. */
 STATIC int FUN_8c048492(void) {
     Uint32 *data;
-    char *bytes;
+    Uint8 *bytes;
     int remaining;
     int addr;
     int sum;
@@ -1922,7 +1924,7 @@ STATIC int FUN_8c048492(void) {
 
     remaining = init_8c06fb38 - init_8c06db48;
     addr = 0x8010;
-    bytes = (char *) init_8c06db48;
+    bytes = init_8c06db48;
     data = (Uint32 *) init_8c06db48;
     while (remaining > 0) {
         delay = 10000;
@@ -1938,11 +1940,11 @@ STATIC int FUN_8c048492(void) {
         MAPLE_PUT(*data++);
         MAPLE_SEND();
         sum = 0;
-        i = 24;
-        do {
-            sum += *bytes++;
-        } while (--i);
-        sum += (addr & 0xff) + ((addr & 0xff00) >> 8);
+        for (i = 0; i < 24; i++) {
+            sum += (char) *bytes++;
+        }
+        sum += addr & 0xff;
+        sum += (addr & 0xff00) >> 8;
         addr += 24;
         if (*var_8c25333c == 0xffffffff) {
             return 3;
@@ -1966,7 +1968,7 @@ STATIC int FUN_8c048492(void) {
             done = 1;
         }
     }
-    var_8c253350 = *var_8c25333c;
+    var_8c253350[0] = *var_8c25333c;
     MAPLE_BEGIN(0x80000000, 0x2086);
     MAPLE_SEND();
     var_8c253354[0] = *var_8c25333c;
