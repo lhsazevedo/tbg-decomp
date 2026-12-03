@@ -1168,6 +1168,20 @@ return [
         ],
         [
             "tests" => [
+                "tests/076d4c_syhw/8c076d4c_syHwInit.php",
+                "tests/076d4c_syhw/8c076d7c_syHwInit2.php",
+                "tests/076d4c_syhw/8c076d94_syHwFinish.php",
+                "tests/076d4c_syhw/8c076dd6_syHwCacheFinish.php",
+                "tests/076d4c_syhw/8c076de6_p2_cache_set.php",
+                "tests/076d4c_syhw/8c076e00_hwInit.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/076d4c_syhw.obj",
+                "../build/output_test_naomi/naomi/src/076d4c_syhw.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/0a0d50_syIntCtrl/8c0a0d50_syIntEnableInt.php",
                 "tests/0a0d50_syIntCtrl/8c0a0d70_syIntInit.php",
             ],

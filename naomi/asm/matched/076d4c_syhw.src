@@ -13,17 +13,20 @@
           .EXPORT     _syHwInit
           .EXPORT     _syHwInit2
           .EXPORT     _syHwFinish
-          .EXPORT     _FUN_8c076dd6
-          .EXPORT     _FUN_8c076de6
-          .EXPORT     _FUN_8c076e00
-          .EXPORT     _init_8c1131d4
-          .EXPORT     _const_8c10c17c
-          .EXPORT     _const_8c10c180
-          .EXPORT     _const_8c10c184
+          .EXPORT     _sygHwBuild
+          .EXPORT     _sygCacheForm
+          .EXPORT     _sygIntMode
+          .EXPORT     _sygIntStack
+          .EXPORT     _sygHwRegs
+          .AIFDEF     UNIT_TESTING
+          .EXPORT     _syHwCacheFinish
+          .EXPORT     _p2_cache_set
+          .EXPORT     _hwInit
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _syHwInit:
           STS.L       PR,@-R15
-          BSR         _FUN_8c076e00
+          BSR         _hwInit
           NOP
           MOV.L       LP_8c076e2c,R2
           MOV.L       LP_8c076e34,R1
@@ -78,7 +81,7 @@ _syHwFinish:
           MOV.L       LP_8c076e68,R1
           JSR         @R1
           NOP
-          BSR         _FUN_8c076dd6
+          BSR         _syHwCacheFinish
           NOP
           MOV.L       @R15,R0
           STC         sr,R1
@@ -93,7 +96,7 @@ _syHwFinish:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c076dd6:
+_syHwCacheFinish:
           ADD         #-4,R15
           MOV.L       LP_8c076e3c,R3
           MOV.L       LP_8c076e6c,R4
@@ -102,7 +105,7 @@ _FUN_8c076dd6:
           MOV.L       R4,@R15
           JMP         @R2
           ADD         #4,R15
-_FUN_8c076de6:
+_p2_cache_set:
           MOV.L       LP_8c076e70,R7
           MOV         #0,R5
           MOV.L       R5,@R7
@@ -117,7 +120,7 @@ LAB_8c076df0:
           MOV.L       R2,@R7
           RTS
           MOV.L       R5,@R7
-_FUN_8c076e00:
+_hwInit:
           MOV.L       LP_8c076e7c,R3
           MOV         #0,R4
           MOV.W       R4,@R3
@@ -145,9 +148,9 @@ LP_8c076e28:
 LP_8c076e2a:
           .DATA.W     H'0800
 LP_8c076e2c:
-          .DATA.L     _init_8c1131d4
+          .DATA.L     _sygIntStack
 LP_8c076e30:
-          .DATA.L     _const_8c10c180
+          .DATA.L     _sygIntMode
 LP_8c076e34:
           .DATA.L     _syIntInit
 LP_8c076e38:
@@ -157,7 +160,7 @@ LP_8c076e3c:
 LP_8c076e40:
           .DATA.L     _syCacheInit_P2_
 LP_8c076e44:
-          .DATA.L     _const_8c10c17c
+          .DATA.L     _sygCacheForm
 LP_8c076e48:
           .DATA.L     _FUN_8c0a75f4
 LP_8c076e4c:
@@ -177,7 +180,7 @@ LP_8c076e64:
 LP_8c076e68:
           .DATA.L     _sySqFinish
 LP_8c076e6c:
-          .DATA.L     _FUN_8c076de6
+          .DATA.L     _p2_cache_set
 LP_8c076e70:
           .DATA.L     H'FF00001C
 LP_8c076e74:
@@ -191,8 +194,9 @@ LP_8c076e80:
 LP_8c076e84:
           .DATA.L     H'FFD00008
 LP_8c076e88:
-          .DATA.L     _const_8c10c184
+          .DATA.L     _sygHwRegs
           .SECTION    CSG, DATA, ALIGN=4
+_sygHwBuild:
           .DATA.L     H'4879730A
           .DATA.L     H'206E4B77
           .DATA.L     H'20726556
@@ -204,12 +208,13 @@ LP_8c076e88:
           .DATA.L     H'31203939
           .DATA.L     H'36343A34
           .DATA.L     H'0A34353A
-          .DATA.L     H'00000000
-_const_8c10c17c:
+          .DATA.B     0
+          .ALIGN      4
+_sygCacheForm:
           .DATA.L     H'00000105
-_const_8c10c180:
+_sygIntMode:
           .DATA.L     H'00000000
-_const_8c10c184:
+_sygHwRegs:
           .DATA.L     H'A05F6800
           .DATA.L     H'11FF0000
           .DATA.L     H'A05F6804
@@ -393,6 +398,6 @@ _const_8c10c184:
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .SECTION    DSG, DATA, ALIGN=4
-_init_8c1131d4:
+_sygIntStack:
           .DATA.L     H'00000000
           .END

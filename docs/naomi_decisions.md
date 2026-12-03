@@ -2171,6 +2171,40 @@ Each one says what was done and how to undo it.
     which sh4objtest does not expose. NAOMI matching build matches;
     dcdiff: CSG matches. Undo: revert the commit (and 230bacb4, 820884fe).
 
+155. **NAOMI's `076d4c_syhw` (Shinobi's `Syhw_`) builds from C**:
+    `syHwInit`, `syHwInit2`, `syHwFinish`, `syHwCacheFinish`,
+    `p2_cache_set`, `hwInit` and their data written from Sega's leaked
+    `SG_SYHW/Syhw_.c` (Ver 1.07), changed to what NAOMI's build of it
+    does. d3fbd33d carved it off the head of `076d4c` (code, and
+    `sygIntStack`, the first word of its DSG) and out of `10c080`'s CSG
+    (8c10c14c-8c10c45c, after `GDFS_`'s data); `076d4c`'s rest became
+    `076e8c` (`syBtExit`, `syCblCheckCable`, ...) and `10c080`'s CSG tail
+    `10c45c` (their build strings and data on), both placed after
+    `076d4c_syhw`; the matching build still matched. NAOMI's object
+    differs from the leak in four places, all reproduced: the build string
+    is "syHwKn Ver 1.02 Build:Dec 01 1999 14:46:54"; `syHwInit` calls
+    `FUN_8c0a75f4` between `syCacheInit` and `syTmrInit`, and `syHwFinish`
+    `FUN_8c0a76a4` before `sySqFinish` (the init and empty finish of
+    the "knG1Smph" lock, Taken 152); `syHwInit2` ends with
+    `syG2DmaSetProtect(0x0c000000, 0x0dffffff)`, setting G2-DMA's area
+    protection to NAOMI's 32 MB of main memory (after `sygHwRegs`'s
+    0x46597f00).
+    `match.py`'s 16 differences are these calls; `sygHwRegs` and the rest
+    are the leak's. `syG2DmaSetProtect` (`shinobi.lib(sy_g2_dma_set_protect_)`,
+    returning 0) is in no SDK header: a local `extern`, allowlisted in
+    `check_naming`'s `NO_HEADER_ALLOWLIST`. The lock's functions keep
+    their placeholders, declared in a minimal `0a75f4.h`: Sega's NAOMI
+    builds mark the object's name with "Kn" (`syHwKn`, `syBtKn`,
+    `syCblkn`) but name its functions without it (`syHwInit`), so
+    "knG1Smph" fixes no function prefix. `syHwCacheFinish`, public in
+    Sega's, is `STATIC`, as `check_private_decls` wants of a function only
+    its unit calls; it and the two statics are exported from the archive
+    under UNIT_TESTING. The `#if 0` arms are dropped. Its archive moved to
+    `naomi/asm/matched/` with the C's names, the string's trailing pad
+    dropped. Untested: `hwInit`'s `sygHwRegs` writes (Holly's registers do
+    not map). NAOMI matching build matches; dcdiff: PSG, CSG, DSG match.
+    Undo: revert the two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3358,3 +3392,4 @@ Each one says what was done and how to undo it.
 - naomi: `0a76b0_kdapi` (Shinobi's `Kdapi_`, carved off the end of `0a75f4`, `10d0ac` and `113550` and out of `341b34`, whose tail became `3424fc`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 152).
 - naomi: `073a38_syMalloc` (Shinobi's `syMalloc_`, carved off the end of `073374`, `10beec` and `3296d8`) builds from C, from Sega's leaked source, the ROM's object the leak's byte for byte; its archive in `naomi/asm/matched/` (Taken 153).
 - naomi: `0a0d50_syIntCtrl` (Shinobi's `syIntCtrl_`, what Taken 148-149 left of `0a0d50`) builds from C, from Sega's leaked source, the ROM's object the leak's byte for byte; its archive in `naomi/asm/matched/` (Taken 154).
+- naomi: `076d4c_syhw` (Shinobi's `Syhw_`, carved off the head of `076d4c`, whose rest became `076e8c`, and out of `10c080`, whose CSG tail became `10c45c`) builds from C, from Sega's leaked source with NAOMI's three added calls; its archive in `naomi/asm/matched/` (Taken 155).

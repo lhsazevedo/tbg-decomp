@@ -366,6 +366,14 @@ Built from `naomi/src`:
   switching to its own stack in `SYD_INT_MODE_INTSTACK`), purges them from
   the operand cache and points every user vector at `syIntBrkRteRte`;
   `syIntEnableInt` sets IMASK and clears SR.BL.
+- `076d4c_syhw` (library, Shinobi's `Syhw_.c` as NAOMI's "syHwKn" build
+  has it, written from Sega's source; PSG/CSG/DSG): `syHwInit` clears the
+  INTC priorities, writes Holly's DMA, interrupt-mask and G2 registers
+  from `sygHwRegs`, then starts `syInt`, `sySq`, the caches (from P2),
+  the "knG1Smph" lock and the timer; `syHwInit2` starts `syChain` and G2
+  and sets G2-DMA's area protection to the 32 MB of main memory.
+  `syHwFinish`, under IMASK 15, finishes the lock and `sySq`, writes back
+  the operand cache and turns both caches off, from P2.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

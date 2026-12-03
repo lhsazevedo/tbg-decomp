@@ -152,6 +152,7 @@ NO_HEADER_ALLOWLIST = {
     "syIntMastISR",
     "syIntMasterISR",
     "syIntMasterISR_2",
+    "syG2DmaSetProtect",  # shinobi.lib(sy_g2_dma_set_protect_); NAOMI's Syhw_ calls it
 }
 
 
