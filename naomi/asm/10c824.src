@@ -28,7 +28,6 @@
           .EXPORT     _const_8c10cc84
           .EXPORT     _const_8c10ccbc
           .EXPORT     _const_8c10ccf0
-          .EXPORT     _const_8c10cd20
           .EXPORT     _sdgBuild
           .SECTION    CSG, DATA, ALIGN=4
 _const_8c10c824:
@@ -379,17 +378,4 @@ _const_8c10ccf0:
           .DATA.L     H'3A363120
           .DATA.L     H'303A3632
           .DATA.L     H'00000A30
-          .DATA.L     _const_8c10cd20
-_const_8c10cd20:
-          .DATA.L     H'5479730A
-          .DATA.L     H'5620726D
-          .DATA.L     H'31207265
-          .DATA.L     H'2034302E
-          .DATA.L     H'6C697542
-          .DATA.L     H'70413A64
-          .DATA.L     H'36322072
-          .DATA.L     H'39393120
-          .DATA.L     H'34312039
-          .DATA.L     H'3A33343A
-          .DATA.L     H'000A3135
           .END

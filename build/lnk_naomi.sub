@@ -226,7 +226,7 @@ input @DC_SDK@\Libraries\shinobi.lib(sy_g2_dma_set_protect_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_read_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_sys_init_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_write_)
-input @naomi/0a160c@
+input @naomi/0a160c_sh4tmr@
 input @DC_SDK@\Libraries\shinobi.lib(lcd_)
 input @DC_SDK@\Libraries\shinobi.lib(lcdasm_)
 input @DC_SDK@\Libraries\shinobi.lib(vms_rw_)

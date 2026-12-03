@@ -1,10 +1,7 @@
-; 0a160c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0a160c_sh4tmr: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     __divlu
           .IMPORT     __modlu
-          .IMPORT     _var_8c3393dc
-          .IMPORT     _var_8c3393e0
-          .IMPORT     _var_8c3393e4
-          .IMPORT     _var_8c3393e8
           .EXPORT     _FUN_8c0a1768
           .EXPORT     _FUN_8c0a178c
           .EXPORT     _syTmrCountToMicro
@@ -25,6 +22,11 @@
           .EXPORT     _syTmrInt1Set
           .EXPORT     _syTmrInt1SetEx
           .EXPORT     _syTmrMicroToCount
+          .EXPORT     _const_8c10cd20
+          .EXPORT     _var_8c3393dc
+          .EXPORT     _var_8c3393e0
+          .EXPORT     _var_8c3393e4
+          .EXPORT     _var_8c3393e8
           .SECTION    PSG, CODE, ALIGN=4
 _syTmrInit:
           MOV.L       LP_8c0a1730,R2
@@ -551,4 +553,27 @@ LP_8c0a19b0:
           .DATA.L     __modlu
 LP_8c0a19b4:
           .DATA.L     __divlu
+          .SECTION    CSG, DATA, ALIGN=4
+          .DATA.L     _const_8c10cd20
+_const_8c10cd20:
+          .DATA.L     H'5479730A
+          .DATA.L     H'5620726D
+          .DATA.L     H'31207265
+          .DATA.L     H'2034302E
+          .DATA.L     H'6C697542
+          .DATA.L     H'70413A64
+          .DATA.L     H'36322072
+          .DATA.L     H'39393120
+          .DATA.L     H'34312039
+          .DATA.L     H'3A33343A
+          .DATA.L     H'000A3135
+          .SECTION    BSG, DATA, ALIGN=4
+_var_8c3393dc:
+          .RES.B      4
+_var_8c3393e0:
+          .RES.B      4
+_var_8c3393e4:
+          .RES.B      4
+_var_8c3393e8:
+          .RES.B      4
           .END
