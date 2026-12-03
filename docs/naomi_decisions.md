@@ -2613,8 +2613,8 @@ Each one says what was done and how to undo it.
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
 - **`title`: every function matches and the unit builds from C** (Taken 141; 100; `TitleDrawPrompt` by Taken 139, `drawRows` by Taken 138, `stopMapTask` by Taken 128, `TitleStart` by Taken 115; `stopMapLoading`,
-  `nameEntryInput` and `nameEntryConfirm` by Taken 109-110); the unit is
-  still built from `naomi/asm/028ce4_title.src` (Taken 88, 98, 101).
+  `nameEntryInput` and `nameEntryConfirm` by Taken 109-110); the unit was
+  built from `naomi/asm/028ce4_title.src` until Taken 141 (Taken 88, 98, 101).
   Counts are `naomi_wip/helpers_title/tcc.sh`'s. Fourth pass: the
   oracle's scratch-pick hooks (`--picks`, `scratch:`) and the w14gen
   `regstate` tool read 1.55J's `shcgen.exe`; NAOMI's (R10.1
