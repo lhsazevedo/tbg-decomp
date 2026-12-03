@@ -1550,6 +1550,10 @@ void nlaLoadBootService(void) {
     for (i = 0; i < 8; i++) {
         v = *p++;
         v &= 0x0fff0000;
+        /* Retail dead code, its content a guess (review): the block boundary
+           enters the mask before the compare's constant. */
+        if (0) {
+        }
         if (v != 0x0c010000) {
             return;
         }

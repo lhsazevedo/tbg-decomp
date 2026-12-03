@@ -1805,6 +1805,18 @@ Each one says what was done and how to undo it.
     R10.1 with shcmdl addresses +0xe0). Unit 275 -> 18. Undo: revert the
     commit.
 
+137. **`nlaLoadBootService`'s loop has dead code between the mask and the
+    compare** (an empty `if (0) {}`; a guess, for review, the retail
+    dead-code pattern). Candidate creation walks the blocks forward and
+    each block's use list in reverse statement order; a dead `if` is a
+    block boundary in shcmdl and emits nothing, so the mask (block 3) is
+    created before the compare's 0x0c010000 (block 4) and wins their
+    bucket-0 tie: 8 -> 0, priori unchanged. `if (0);` or `if (0) {
+    return; }` give the same; an unused label flips the order but the loop
+    stops being counted (17); `C - (v & M)` flips it with `sub; tst` (20).
+    Found by an agent (`naomi_wip/r10_picks/agent_k`, with `cand.py` on
+    R10.1). Unit 18 -> 10. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1931,7 +1943,8 @@ Each one says what was done and how to undo it.
   126 (`var_8c2535e0` a one-member struct), 127 (the
   `nlaJAMMAAcknowledge2` pair's unassigned `ret` and dead `continue`), 130
   (`nlaCheckCreditEnough`'s unsequenced `coin` store), 136 (`var_8c253350`
-  a one-element array, or one buffer with `var_8c253354`).
+  a one-element array, or one buffer with `var_8c253354`), 137
+  (`nlaLoadBootService`'s empty dead `if (0)`).
 - **Revisit after the 100% match** (Decided 2026-12-02): the retail
   dead-code guesses that do not stand on a match or whose content is
   guessed, probably with a stronger agent: Taken 117 (`IoApplyVolume`,
@@ -1954,7 +1967,7 @@ Each one says what was done and how to undo it.
   between the load and the store clears the last and previous-node
   registers, so the word is picked into r3 again; the ROM's r2 means r3
   was still recent there.
-- **`0475c4`: three functions do not match** (124 of 127 do; the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129, `nlaCheckCreditEnough` by Taken 130, `FUN_8c048492` by Taken 136); the unit is still built
+- **`0475c4`: two functions do not match** (125 of 127 do; `nlaLoadBootService` by Taken 137, the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129, `nlaCheckCreditEnough` by Taken 130, `FUN_8c048492` by Taken 136); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   Fourth pass: the counts reproduce (504 lines); the forcing oracle runs
@@ -2933,3 +2946,4 @@ Each one says what was done and how to undo it.
 - src: `io`'s `IoRankInsert` without its `entry` local, the rank loop from 0 with cast indices: 91 -> 0; every `io` function matches (Taken 134).
 - naomi: `io` builds from C in the NAOMI matching build, its archive in `naomi/asm/matched/` (Taken 135).
 - naomi/src: `0475c4`'s `FUN_8c048492` matches (257 -> 0; `var_8c253350` a one-element array, for review); the unit 275 -> 18 (Taken 136).
+- naomi/src: `0475c4`'s `nlaLoadBootService` matches with an empty dead `if (0)` before its compare (a guess, for review): 8 -> 0, the unit 18 -> 10 (Taken 137).
