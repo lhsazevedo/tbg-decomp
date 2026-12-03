@@ -1,8 +1,8 @@
 ; 0a75f4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
           .IMPORT     _mpdrv_init
-          .IMPORT     _FUN_8c0c4700
-          .IMPORT     _FUN_8c0c4a12
+          .IMPORT     _mpdrv_init_ex
+          .IMPORT     _mpdrv_frame_send
           .IMPORT     _mpdrv_frame_recv_pre
           .IMPORT     _mpdrv_frame_recv_post
           .IMPORT     _mpdrv_frame_recv_main
@@ -745,7 +745,7 @@ LP_8c0a7a38:
 LP_8c0a7a3c:
           .DATA.L     _kdgInitialized
 LP_8c0a7a40:
-          .DATA.L     _FUN_8c0c4700
+          .DATA.L     _mpdrv_init_ex
 LAB_8c0a7a44:
           MOV.L       LP_8c0a7b44,R4
           MOV         #0,R11
@@ -912,7 +912,7 @@ LP_8c0a7b6c:
 LP_8c0a7b70:
           .DATA.L     _kdgSystemInfo
 LP_8c0a7b74:
-          .DATA.L     _FUN_8c0c4a12
+          .DATA.L     _mpdrv_frame_send
 LAB_8c0a7b78:
           MOV.L       @R13,R2
           TST         R2,R2
@@ -1056,7 +1056,7 @@ LAB_8c0a7c22:
 LP_8c0a7c82:
           .DATA.W     H'0FB0
 LP_8c0a7c84:
-          .DATA.L     _FUN_8c0c4a12
+          .DATA.L     _mpdrv_frame_send
 LP_8c0a7c88:
           .DATA.L     _kdgDmaType
 LP_8c0a7c8c:

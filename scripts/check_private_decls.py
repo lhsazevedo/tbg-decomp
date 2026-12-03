@@ -148,6 +148,9 @@ KEEP_PUBLIC = {
     "nlaROMWaitInit", "nlaReadROMDMA", "nlaSetSystemFlagForce",
     "nlaSetTestModeCount", "nlaUpdateUserBackupPart", "nlaUpdateUserEEPROM",
     "nlaVersionInfo",
+    # Shinobi's MPAPI_ (KAEDE): uncalled SDK functions, which SHC drops when
+    # static
+    "mpdrv_get_lastsendaddr", "mpdrv_get_version",
 }
 
 # SDK-mirrored / infra names (scif_*, BupExit, main, serialprintf, ...) whose

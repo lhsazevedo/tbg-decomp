@@ -329,6 +329,14 @@ Built from `naomi/src`:
   YUV) to 0xe1000000 in 1M pages (`syMmuAddEntry`), `sySqFinish` deletes
   them; `sySqStart` and `sySqEnd` turn an address into its store queue one
   and back (work RAM back in P1).
+- `0c45e4_mpapi` (library, Shinobi's `MPAPI_.C`, written from Sega's
+  source; PSG/CSG/DSG/BSG): the Maple driver's API over its context
+  `_mp`. `mpdrv_init`/`mpdrv_init_ex` set the send and receive buffers
+  up (32-byte aligned, in P2) and start Maple; `mpdrv_frame_send` queues
+  each device's next command and starts the frame's DMA,
+  `mpdrv_frame_recv_*` read it back under the semaphore (`MPSMP_`); the
+  rest sets and gets the driver's modes. NAOMI's sends device A0 no
+  automatic commands.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

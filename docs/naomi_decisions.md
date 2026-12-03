@@ -2013,6 +2013,41 @@ Each one says what was done and how to undo it.
     dropped. NAOMI matching build matches; dcdiff: PSG, CSG, BSG match.
     Undo: revert the two commits.
 
+150. **NAOMI's `0c45e4_mpapi` (Shinobi's `MPAPI_`) builds from C**: the
+    Maple driver's API, its 37 functions and `_mpdrv_dbg_out` written from
+    Sega's leaked `KAEDE/MPAPI_.C`. 94246b2b carved it off the end of
+    `0c3f50` (code), `10dc28` (CSG) and `34f164` (BSG), with its DSG
+    (`_mpdrv_dbg_out`) off the head of `1195c0`; the rest of `1195c0` went
+    to a new unit `1195c4`, placed after `0c45e4_mpapi`, which goes after
+    `0c3f50`. The matching build still matched. Of the gap unit's six
+    unnamed labels, `FUN_8c0c4700`, `FUN_8c0c490e` and `FUN_8c0c4a12` were
+    `mpdrv_init_ex`, the static `frame_make` and `mpdrv_frame_send`
+    (renamed in `0a75f4`, which calls the first and last), and
+    `mpdrv_get_lastsendaddr` sat unlabelled as data after
+    `mpdrv_get_optimize`. `FUN_8c0c3f50`, `FUN_8c0c4312` and
+    `FUN_8c0c433a` stay in `0c3f50`: another object, whose CSG is the
+    "RMC Version 0.90 1999-06-25 SEGA SEGAKATANA" string left in `10dc28`
+    and whose BSG is `34f164`'s `var_8c34f164`; it is in no leak or SDK
+    library here. NAOMI's `MPAPI_` differs from the leak twice:
+    `mpdrv_init` and `mpdrv_init_ex` write 0x615540ff to RAMPRT (the
+    leak's, and `mpdrv_exit`'s, 0x6155404f), and `frame_make` skips device
+    A0. Sega's `mpdrv.h`/`mpglobal.h` are KAEDE-private: the unit header
+    carries what `MPAPI_` uses of them (the types, the public functions,
+    `mpgbl_`'s and `mpdrv_`'s symbols); `_mp_SemaphoreAddress` comes from a
+    new `0c4fa4.h` (`MPSMP_`, asm) and `kdgGunModeTimeout`, a local extern
+    in Sega's source, from a new `10d0ac.h` (`Kdapi_`'s data, asm).
+    `mpdrv_exit` casts `syTmrDiffCount` to `long`: Sega's source has no
+    prototype for it, so it compares signed. `mpdrv_get_device` is
+    `STATIC` (only `MPAPI_` calls it here); `mpdrv_get_version` and
+    `mpdrv_get_lastsendaddr`, uncalled, are KEEP_PUBLIC. Its archive moved
+    to `naomi/asm/matched/` with the C's names, the string's label
+    unexported and its trailing pad dropped. Untested: past
+    `GETSMP` (`TAS.B`, which sh4objtest does not simulate), i.e. most of
+    `mpdrv_frame_send` and `mpdrv_frame_recv_pre`'s success, and
+    `mpdrv_exit`'s second timeout (its DMAST write ends the wait in
+    memory). NAOMI matching build matches; dcdiff: PSG, CSG, DSG, BSG
+    match. Undo: revert the two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3195,3 +3230,4 @@ Each one says what was done and how to undo it.
 - naomi: `0a160c_sh4tmr` (Shinobi's `SH4TMR_`, carved whole out of `0a160c`, `10c824` and `338060`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 147).
 - naomi: `0a088c_syChain` (Shinobi's `syChain_`, carved out of the middle of `09ff98`, which leaves `syIntCtrl_` and `sySq_` in `0a0d50`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 148).
 - naomi: `0a0f48_sySq` (Shinobi's `sySq_`, carved off the end of `0a0d50`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 149).
+- naomi: `0c45e4_mpapi` (Shinobi's `MPAPI_`, carved off the end of `0c3f50`, `10dc28` and `34f164` and the head of `1195c0`, whose rest became `1195c4`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 150).

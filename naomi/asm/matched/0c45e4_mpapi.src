@@ -23,14 +23,12 @@
           .IMPORT     _syTmrGetCount
           .IMPORT     _vsprintf
           .EXPORT     _mpdrv_init
-          .EXPORT     _FUN_8c0c4700
-          .EXPORT     _FUN_8c0c490e
-          .EXPORT     _FUN_8c0c4a12
+          .EXPORT     _mpdrv_init_ex
+          .EXPORT     _mpdrv_frame_send
           .EXPORT     _mpdrv_frame_recv_pre
           .EXPORT     _mpdrv_frame_recv_post
           .EXPORT     _mpdrv_frame_recv_main
           .EXPORT     _mpdrv_exit
-          .EXPORT     _mpdrv_get_device
           .EXPORT     _mpdrv_get_deviceinfo
           .EXPORT     _mpdrv_get_portstatus
           .EXPORT     _mpdrv_stat
@@ -50,6 +48,7 @@
           .EXPORT     _mpdrv_get_dreqcount
           .EXPORT     _mpdrv_optimize
           .EXPORT     _mpdrv_get_optimize
+          .EXPORT     _mpdrv_get_lastsendaddr
           .EXPORT     _mpdrv_rootplay
           .EXPORT     _mpdrv_get_rootplay
           .EXPORT     _mpdrv_gunmode
@@ -58,9 +57,11 @@
           .EXPORT     _mpdrv_get_autoflash
           .EXPORT     _mpdrv_dpf
           .EXPORT     _mpdrv_swapmode
-          .EXPORT     _const_8c10dc58
-          .EXPORT     _init_8c1195c0
-          .EXPORT     _var_8c34f984
+          .EXPORT     __mpdrv_dbg_out
+          .AIFDEF     UNIT_TESTING
+          .EXPORT     _frame_make
+          .EXPORT     _mpdrv_get_device
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _mpdrv_init:
           MOV.L       R14,@-R15
@@ -216,7 +217,7 @@ LP_8c0c46f8:
           .DATA.L     _mpdrv_set_end_ns
 LP_8c0c46fc:
           .DATA.L     H'615540FF
-_FUN_8c0c4700:
+_mpdrv_init_ex:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -503,7 +504,7 @@ LAB_8c0c48b4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0c490e:
+_frame_make:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -651,7 +652,7 @@ LAB_8c0c49f4:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0c4a12:
+_mpdrv_frame_send:
           MOV.L       R14,@-R15
           MOV.L       LP_8c0c4a4c,R14
           MOV.L       R13,@-R15
@@ -765,7 +766,7 @@ LAB_8c0c4abe:
           MOV.L       @(R0,R3),R2
           MOV.L       R12,@(20,R2)
 LAB_8c0c4ae2:
-          BSR         _FUN_8c0c490e
+          BSR         _frame_make
           NOP
           MOV.L       @R14,R2
           MOV.W       LP_8c0c4b7c,R1
@@ -1235,7 +1236,7 @@ LP_8c0c4e20:
 LP_8c0c4e24:
           .DATA.L     _vsprintf
 LP_8c0c4e28:
-          .DATA.L     _init_8c1195c0
+          .DATA.L     __mpdrv_dbg_out
 _mpdrv_stat:
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -1376,9 +1377,12 @@ _mpdrv_get_optimize:
           MOV.L       @R3,R0
           RTS
           MOV.L       @(R0,R1),R0
-          .DATA.L     H'911ED312
-          .DATA.L     H'000B6032
-          .DATA.W     H'001E
+_mpdrv_get_lastsendaddr:
+          MOV.L       LP_8c0c4f68,R3
+          MOV.W       LP_8c0c4f5e,R1
+          MOV.L       @R3,R0
+          RTS
+          MOV.L       @(R0,R1),R0
 _mpdrv_rootplay:
           MOV.L       LP_8c0c4f68,R2
           MOV.W       LP_8c0c4f60,R0
@@ -1419,6 +1423,7 @@ LP_8c0c4f5a:
           .DATA.W     H'10E0
 LP_8c0c4f5c:
           .DATA.W     H'10E4
+LP_8c0c4f5e:
           .DATA.W     H'10B0
 LP_8c0c4f60:
           .DATA.W     H'10DC
@@ -1461,9 +1466,9 @@ _const_8c10dc58:
           .DATA.L     H'65732074
           .DATA.L     H'6870616D
           .DATA.L     H'2165726F
-          .DATA.L     H'0000000A
+          .DATA.W     H'000A
           .SECTION    DSG, DATA, ALIGN=4
-_init_8c1195c0:
+__mpdrv_dbg_out:
           .DATA.L     H'00000000
           .SECTION    BSG, DATA, ALIGN=4
 _var_8c34f984:
