@@ -1202,6 +1202,23 @@ return [
         ],
         [
             "tests" => [
+                "tests/0a6344_pdvib/8c0a6344_pdVibIsReady.php",
+                "tests/0a6344_pdvib/8c0a636a_pdVibSetStopTime.php",
+                "tests/0a6344_pdvib/8c0a641e_pdVibStart.php",
+                "tests/0a6344_pdvib/8c0a6508_pdVibGetInfo.php",
+                "tests/0a6344_pdvib/8c0a6544_pdVibSetUnitInfo.php",
+                "tests/0a6344_pdvib/8c0a6610_pdVibGetUnitInfoCallback.php",
+                "tests/0a6344_pdvib/8c0a664c_pdVibEnumUnitCallback.php",
+                "tests/0a6344_pdvib/8c0a66ba_pdVibEnumerateUnit.php",
+                "tests/0a6344_pdvib/8c0a6718_pdVibGetDirection.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0a6344_pdvib.obj",
+                "../build/output_test_naomi/naomi/src/0a6344_pdvib.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/0a0d50_syIntCtrl/8c0a0d50_syIntEnableInt.php",
                 "tests/0a0d50_syIntCtrl/8c0a0d70_syIntInit.php",
             ],

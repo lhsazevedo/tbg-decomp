@@ -2256,6 +2256,36 @@ Each one says what was done and how to undo it.
     dropped. NAOMI matching build matches; dcdiff: PSG, CSG, DSG match.
     Undo: revert the two commits.
 
+158. **NAOMI's `0a6344_pdvib` (Shinobi's `PDVIB_`) builds from C**: the
+    vibration pack's `pdVib*` (`pdVibIsReady` to `pdVibGetDirection`, 9),
+    `pdgVibBuild`, `pdgVib` and the two tables written from Sega's leaked
+    `SG_PDVIB/PDVIB_.C`. The leak is Ver 2.01 (2000/2/15); NAOMI's build
+    string reads "pdVib Ver 1.02 Build:Apr 26 1999 16:55:32", and Ver
+    1.02 is the leak without 2.01's one change, its release note's
+    frequency floor: `pdVibStart` sends `param->freq` as given and
+    `pdVibSetUnitInfo` reports `data[2]` as `min_freq` as read, where 2.01
+    raises anything under 15 to 15. `match.py`'s 95 differences are those
+    two clamps; with them dropped the C object's PSG is the ROM's byte for
+    byte. 5846ae35 carved it off the head of `0a6344` (code; the rest,
+    from 8C0A678C, is another object), `10cdd4` (CSG; the word at
+    8C10CE28, a pointer to the next build string, stays) and `341b34`
+    (BSG), placed before `341b34`, ahead of the remainders in all three
+    sections (no PSG between); the matching build still matched.
+    `const_8c10ce00`/`const_8c10ce18` were the statics `rootdev` and
+    `dirtbl`. `pdVibSetUnitInfo` (called only by the two callbacks) and
+    `pdVibEnumUnitCallback` (installed by address) are `STATIC`; the
+    uncalled `pdVibGetUnitInfoCallback` (no `pdVibGetUnitInfo` installs
+    it, in 2.01 either) stays public, declared in the unit's header and
+    listed in `check_private_decls`' KEEP_PUBLIC: SHC drops it when static
+    and the build differs. `kdDevGetVibrationInfo` comes from
+    `0a76b0_kdapi.h`, the rest from `kaede.h`. Its archive moved to
+    `naomi/asm/matched/` with the statics' names (exported, with the two
+    static functions, under UNIT_TESTING); the build string fills its last
+    word, no pad. Untested: `pdVibEnumUnitCallback` with no `enumfunc`,
+    where Sega's `ret` is read uninitialised (R12, the caller's). NAOMI
+    matching build matches; dcdiff: PSG, CSG, BSG match. Undo: revert the
+    two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3446,3 +3476,4 @@ Each one says what was done and how to undo it.
 - naomi: `076d4c_syhw` (Shinobi's `Syhw_`, carved off the head of `076d4c`, whose rest became `076e8c`, and out of `10c080`, whose CSG tail became `10c45c`) builds from C, from Sega's leaked source with NAOMI's three added calls; its archive in `naomi/asm/matched/` (Taken 155).
 - naomi: `076e8c_syBt` (NAOMI's "syBtKn" rewrite of Shinobi's `SG_SYBT_`, carved off the head of `076e8c` and `10c45c`) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 156).
 - naomi: `076ea4_syCbl` (NAOMI's "syCblkn" rewrite of Shinobi's `sg_syCbl`, with `sg_syBrd.c`'s `syCblCheck`; carved out of `076e8c`, whose DSG rest became `1131dc`, and `10c45c`) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 157).
+- naomi: `0a6344_pdvib` (Shinobi's `PDVIB_`, carved off the head of `0a6344`, `10cdd4` and `341b34`) builds from C, from Sega's leaked source (Ver 2.01) less 2.01's frequency floor, as NAOMI's Ver 1.02; its archive in `naomi/asm/matched/` (Taken 158).

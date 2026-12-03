@@ -155,6 +155,9 @@ KEEP_PUBLIC = {
     # which SHC drops when static
     "gdFsReadW", "gdFsSetGlobalErr", "gdFsGetGlobalErr", "gdFsCreateHn",
     "gdFsLoadDirFast", "gdFsOpenFast",
+    # Shinobi's PDVIB_ (SG_PDVIB): an uncalled callback no SDK header declares,
+    # which SHC drops when static
+    "pdVibGetUnitInfoCallback",
 }
 
 # SDK-mirrored / infra names (scif_*, BupExit, main, serialprintf, ...) whose

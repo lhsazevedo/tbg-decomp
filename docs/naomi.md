@@ -381,6 +381,9 @@ Built from `naomi/src`:
   `sg_syCbl`, written from the ROM; PSG/CSG/DSG): `syCblCheckCable`
   answers VGA or RGB from the system settings' display mode,
   `syCblCheckBroadcast` always NTSC; `syCblCheck` is `sg_syBrd.c`'s.
+- `0a6344_pdvib` (library, Shinobi's `PDVIB_`, from Sega's leaked
+  source; PSG/CSG/BSG): the vibration pack's `pdVib*`, NAOMI's Ver 1.02,
+  the leak's 2.01 without its frequency floor.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

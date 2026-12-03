@@ -7,17 +7,19 @@
           .IMPORT     _kdSetSetCondition
           .EXPORT     _pdVibSetStopTime
           .EXPORT     _pdVibGetInfo
-          .EXPORT     _pdVibSetUnitInfo
           .EXPORT     _pdVibGetUnitInfoCallback
-          .EXPORT     _pdVibEnumUnitCallback
           .EXPORT     _pdVibEnumerateUnit
           .EXPORT     _pdVibGetDirection
           .EXPORT     _pdVibIsReady
           .EXPORT     _pdVibStart
-          .EXPORT     _const_8c10ce00
-          .EXPORT     _const_8c10ce18
           .EXPORT     _pdgVibBuild
           .EXPORT     _pdgVib
+          .AIFDEF     UNIT_TESTING
+          .EXPORT     _pdVibSetUnitInfo
+          .EXPORT     _pdVibEnumUnitCallback
+          .EXPORT     _rootdev
+          .EXPORT     _dirtbl
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _pdVibIsReady:
           STS.L       PR,@-R15
@@ -604,7 +606,7 @@ LP_8c0a6754:
 LP_8c0a6758:
           .DATA.L     _kdSetGetMediaInfoEx
 LP_8c0a675c:
-          .DATA.L     _const_8c10ce00
+          .DATA.L     _rootdev
 LP_8c0a6760:
           .DATA.L     _kdGetDeviceInfo
 LAB_8c0a6764:
@@ -628,7 +630,7 @@ LAB_8c0a6766:
           RTS
           MOV.L       @R15+,R14
 LP_8c0a6788:
-          .DATA.L     _const_8c10ce18
+          .DATA.L     _dirtbl
           .SECTION    CSG, DATA, ALIGN=4
 _pdgVibBuild:
           .DATA.L     H'5664700A
@@ -642,14 +644,14 @@ _pdgVibBuild:
           .DATA.L     H'36312039
           .DATA.L     H'3A35353A
           .DATA.L     H'000A3233
-_const_8c10ce00:
+_rootdev:
           .DATA.L     H'00000000
           .DATA.L     H'06060000
           .DATA.L     H'06060606
           .DATA.L     H'0C0C0C0C
           .DATA.L     H'12120C0C
           .DATA.L     H'12121212
-_const_8c10ce18:
+_dirtbl:
           .DATA.L     H'03020001
           .DATA.L     H'02030100
           .DATA.L     H'00010203
