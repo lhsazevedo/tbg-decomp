@@ -1,10 +1,7 @@
-; 32a2c0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .EXPORT     _var_8c32a2c0
+; 32a2e0: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
           .EXPORT     _var_8c32a2e0
           .EXPORT     _var_8c32a2e4
           .SECTION    BSG, DATA, ALIGN=4
-_var_8c32a2c0:
-          .RES.B      32
 _var_8c32a2e0:
           .RES.B      4
 _var_8c32a2e4:
