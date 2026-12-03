@@ -2697,6 +2697,14 @@ Each one says what was done and how to undo it.
   `pdmain_` don't qualify (build strings differ). Not done. Related:
   `sdPstmGetStat` (Taken 168, from C) is 1.55J's `sg_sd.lib` member byte
   for byte; linking it would add a 1.55J library to NAOMI's R10.1 link.
+  Bigger: Taken 91-95 found whole objects in the NAOMI Kamui gap units
+  (`0b7238`, `0b8ea0`, ...) byte-identical to the NAOMI SDK's own
+  `libkamui.lib` members (`internal_`, `kmcalbac_`, `kmdevice_`, `kmsurfac_`,
+  `kmtex_`, ...), and `0b387c` to 1.55J `Ninja.lib`'s `njCnkShapeS_`.
+  Linking stock members of other SDKs (the NAOMI SDK's libs, 1.55J's) would
+  take ~60 KB of Kamui off the decompile list but add those libraries to
+  the NAOMI build's inputs. Until you decide, agents decompile only code
+  that matches no SDK member.
 - **Name `FUN_8c0c1fbc` and `FUN_8c0c264c` from sg_sd's call sites?**
   (2026-12-03, Taken 163). Where R10.1's `sd_memblk_end_transfer_handller_`
   calls `sdMemBlkDmaTransfer`, NAOMI's calls `FUN_8c0c1fbc`; where R10.1's
