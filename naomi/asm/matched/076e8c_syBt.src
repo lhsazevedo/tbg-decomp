@@ -3,6 +3,7 @@
           .IMPORT     _FUN_8c04b1ac
           .IMPORT     _nlaJumpTestMode
           .EXPORT     _syBtExit
+          .EXPORT     _sygBtBuild
           .SECTION    PSG, CODE, ALIGN=4
 _syBtExit:
           STS.L       PR,@-R15
@@ -18,6 +19,7 @@ LP_8c076e9c:
 LP_8c076ea0:
           .DATA.L     _nlaJumpTestMode
           .SECTION    CSG, DATA, ALIGN=4
+_sygBtBuild:
           .DATA.L     H'4279730A
           .DATA.L     H'206E4B74
           .DATA.L     H'20726556
@@ -29,5 +31,5 @@ LP_8c076ea0:
           .DATA.L     H'31203939
           .DATA.L     H'33313A36
           .DATA.L     H'0A36323A
-          .DATA.L     H'00000000
+          .DATA.B     0
           .END

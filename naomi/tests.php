@@ -1182,6 +1182,15 @@ return [
         ],
         [
             "tests" => [
+                "tests/076e8c_syBt/8c076e8c_syBtExit.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/076e8c_syBt.obj",
+                "../build/output_test_naomi/naomi/src/076e8c_syBt.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/0a0d50_syIntCtrl/8c0a0d50_syIntEnableInt.php",
                 "tests/0a0d50_syIntCtrl/8c0a0d70_syIntInit.php",
             ],

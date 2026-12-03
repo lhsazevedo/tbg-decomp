@@ -374,6 +374,9 @@ Built from `naomi/src`:
   and sets G2-DMA's area protection to the 32 MB of main memory.
   `syHwFinish`, under IMASK 15, finishes the lock and `sySq`, writes back
   the operand cache and turns both caches off, from P2.
+- `076e8c_syBt` (library, NAOMI's "syBtKn" rewrite of Shinobi's
+  `SG_SYBT_`, written from the ROM; PSG/CSG): `syBtExit` runs
+  `FUN_8c04b1ac`'s copied routine, then jumps to test mode.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

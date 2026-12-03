@@ -2205,6 +2205,26 @@ Each one says what was done and how to undo it.
     not map). NAOMI matching build matches; dcdiff: PSG, CSG, DSG match.
     Undo: revert the two commits.
 
+156. **NAOMI's `076e8c_syBt` (Shinobi's `SG_SYBT_`, NAOMI's "syBtKn"
+    rewrite) builds from C**: `syBtExit` and `sygBtBuild` written from the
+    ROM. NAOMI's object is not the leak's `SG_SYBT/SG_SYBT_.C` (Ver 1.06)
+    edited but a file of its own, "syBtKn Ver 1.03 Build:Aug 17 1999
+    16:13:26", in no leak; only Sega's names (`syBtExit`, declared by the
+    SDK's `sg_sybt.h`, and the `sygBtBuild` pattern) carry over.
+    `syBtExit` calls `FUN_8c04b1ac` (which copies a 0x60c-byte routine to
+    0xadfff000 and runs it) and tail-calls `nlaJumpTestMode`, where the
+    leak's ran the boot ROM's GUI/Mai(3)/Maigo; there is no
+    `syBtCheckDisc`. The build string is a `const char[]` in CSG (no
+    pointer). `match.py`'s 22 differences are the different body. The
+    NAOMI SDK's `shinobi.lib(sg_sybt_)` is the DC build (Ver 1.06), no
+    help. 9ab42b2b carved it off the head of `076e8c` (code) and `10c45c`
+    (CSG, its string); the matching build still matched. `FUN_8c04b1ac`
+    keeps its placeholder, declared in a new minimal `04b1ac.h`;
+    `nlaJumpTestMode` comes from `0475c4.h`. Its archive moved to
+    `naomi/asm/matched/` with `sygBtBuild` labelled and the string's
+    trailing pad dropped. NAOMI matching build matches; dcdiff: CSG
+    matches. Undo: revert the two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3393,3 +3413,4 @@ Each one says what was done and how to undo it.
 - naomi: `073a38_syMalloc` (Shinobi's `syMalloc_`, carved off the end of `073374`, `10beec` and `3296d8`) builds from C, from Sega's leaked source, the ROM's object the leak's byte for byte; its archive in `naomi/asm/matched/` (Taken 153).
 - naomi: `0a0d50_syIntCtrl` (Shinobi's `syIntCtrl_`, what Taken 148-149 left of `0a0d50`) builds from C, from Sega's leaked source, the ROM's object the leak's byte for byte; its archive in `naomi/asm/matched/` (Taken 154).
 - naomi: `076d4c_syhw` (Shinobi's `Syhw_`, carved off the head of `076d4c`, whose rest became `076e8c`, and out of `10c080`, whose CSG tail became `10c45c`) builds from C, from Sega's leaked source with NAOMI's three added calls; its archive in `naomi/asm/matched/` (Taken 155).
+- naomi: `076e8c_syBt` (NAOMI's "syBtKn" rewrite of Shinobi's `SG_SYBT_`, carved off the head of `076e8c` and `10c45c`) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 156).
