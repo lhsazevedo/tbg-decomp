@@ -1398,6 +1398,15 @@ return [
         ],
         [
             "tests" => [
+                "tests/lib/sdk/09f7d4_sd_snd_mem_get_bank_stat/8c09f7d4_sdSndMemGetBankStat.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/09f7d4_sd_snd_mem_get_bank_stat.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/09f7d4_sd_snd_mem_get_bank_stat.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/028ce4_title/8c028ce4_rowSlideOut.php",
                 "tests/028ce4_title/8c028d60_rowSlideIn.php",
                 "tests/028ce4_title/8c028e00_rowShown.php",

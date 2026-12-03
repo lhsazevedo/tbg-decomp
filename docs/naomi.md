@@ -418,6 +418,9 @@ Built from `naomi/src`:
   member, written from the ROM; PSG): at a memory block's transfer end,
   marks it finished, runs its callback and starts the next queued block by
   CPU or DMA.
+- `09f7d4_sd_snd_mem_get_bank_stat` (library, sg_sd 2.02.01's member,
+  written from the ROM; PSG): a bank's place (pointer, size) from the
+  work's bank table, by data type and number.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

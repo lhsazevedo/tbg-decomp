@@ -2609,6 +2609,27 @@ Each one says what was done and how to undo it.
 - **`Bool`:** the SDK's is `Sint32` (`sg_xpt.h`), so Taken 111's unsigned
   word could not have been one.
 
+166. **NAOMI's `09f7d4_sd_snd_mem_get_bank_stat` (sg_sd's
+    `sd_snd_mem_get_bank_stat_`) builds from C, written from the ROM**:
+    `sdSndMemGetBankStat` returns where a bank sits (pointer, size) from
+    the work's bank table, by data type and bank number; an unknown type
+    (the driver and multi-unit types included) clears the outputs to 0 and
+    -1. Its code is 1.55J's member with the work's table 0x10 bytes lower
+    (8 words); R10.1's is 0x178 bytes. Only the `goto end` form matches,
+    as Taken 162's; the null test is `(ptr == NULL) | (size == NULL)` (the
+    ROM's `MOVT`/`OR`). `sg_sd_private.h` gains the bank table (`+0xA4`,
+    laid out from this function and `09f600`'s offsets; our names), and
+    `sdgWrkPtr`'s declaration, its stand-in `1133e0.h` retired (the unit is
+    R10.1's `sd_global_variable_` since Taken 165). 75701934 renamed
+    `09f434`, `09f600` and `09f7d4` after their members, one each
+    (`09f434`'s `FUN_8c09f56e`, a tail jump to `sdSysServer`, is the
+    member's static helper: 1.55J's has it too). `09f434`
+    (`sdMemBlkTransfer`) and `09f600` (`sdSndMemAllocateBank`) stay asm:
+    their C is 4 and 14 words off, a scratch and a callee-saved register
+    pair swapped, after ~300 and ~30 variants (drafts in
+    `naomi_wip/sdk_src_match/`). Every path is tested. NAOMI matching
+    build matches; dcdiff: PSG matches. Undo: revert the three commits.
+
 ## Decided (2026-12-03)
 
 - **Guesses that match are committed**, each Taken entry marked "a guess, for
@@ -3716,3 +3737,4 @@ Each one says what was done and how to undo it.
 - naomi: `0f9d20_sd_memblk_end_transfer_handller` (sg_sd 2.02.01's member) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 163).
 - naomi: `072c18` and `329688` were R10.1's `sd_midi_set_pitch_`/`sd_midi_set_vol_`, now linked from `sg_sd.lib` in their place (Taken 164).
 - naomi: eleven R10.1 members linked in place of gap-unit pieces (`asinf`, `njSetFogColor_`, `njSetFogTable_`, `mpsmp_`, `adx_fcch`, `sd_pstm_set_use_slot_num_`, `njGlobal_`, `sd_global_variable_`, `sd_buffer_`, `sy_g2_variable_`, `njModelGlobal_`); Kamui, `kmutil`, `njSystem_` and `sd_version_` refused (Taken 165).
+- naomi: `09f7d4_sd_snd_mem_get_bank_stat` (sg_sd 2.02.01's member) builds from C, written from the ROM; `09f434`, `09f600` renamed after their members, still asm (non-matching C kept aside); `1133e0.h` retired for `sg_sd_private.h` (Taken 166).

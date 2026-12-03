@@ -27,6 +27,24 @@ typedef struct {
     Uint8 field_0x220[0x80];
 } SDS_PSTM_WRK;
 
+/* Where a bank sits in sound memory */
+typedef struct {
+    Sint32 ptr;
+    Sint32 size;
+} SDS_BANK_STAT;
+
+/* The banks' places, kept in sound memory and mirrored in the work */
+typedef struct {
+    SDS_BANK_STAT midiSeq[16];  /* 0x000 SMSB */
+    SDS_BANK_STAT midiPrg[16];  /* 0x080 SMPB */
+    SDS_BANK_STAT shot[16];     /* 0x100 SOSB */
+    SDS_BANK_STAT pstmRingBuf[16]; /* 0x180 SPSR */
+    SDS_BANK_STAT fxPrg[16];    /* 0x200 SFPB */
+    SDS_BANK_STAT fxOut;        /* 0x280 SFOB */
+    SDS_BANK_STAT fxPrgWrk;     /* 0x288 SFPW */
+    SDS_BANK_STAT midiDrm[2];   /* 0x290 SMDB */
+} SDS_BANK_TBL;
+
 /* The library's work (sdgWrkPtr) */
 typedef struct {
     Uint8 field_0x000[4];
@@ -37,7 +55,9 @@ typedef struct {
     Sint32 memBlkTransferring;  /* 0x064 */
     Uint8 field_0x068[0x14];
     SDE_MEMBLK_TRANSFER_MODE memBlkTransferMode; /* 0x07c */
-    Uint8 field_0x080[0x3b8];
+    Uint8 field_0x080[0x24];
+    SDS_BANK_TBL bankTbl;       /* 0x0a4 */
+    Uint8 field_0x344[0xf4];
     SD_ERR_CALLBACK_FUNC errCallback; /* 0x438 */
 } SDS_WRK;
 
