@@ -2489,6 +2489,12 @@ Each one says what was done and how to undo it.
 
 ## Open (yours)
 
+- **Name `FUN_8c0a7084` and `FUN_8c0a69e2` now?** (2026-12-03, Taken 160).
+  Decided 2026-12-01 kept `FUN_8c0a7084` unnamed as a coincidence. GDFS_'s
+  leaked source calls the two as `gdFsGetGdDcf` and `gdGdcG1DmaEnd` at the
+  sites where the ROM calls them, which is relocation evidence of the
+  second-tier kind. The port kept the FUN names (stand-in headers
+  `0a6344.h`, `0a6e14.h`); naming them is one rename each.
 - **`04b554` (`nlajmold.c`): where `nlaOldJAMMAIOID` is declared**
   (2026-12-03). The C byte-matches (`nlajmold.c` 1.2, P 700 bytes, 10
   relocations) but for one declaration: `nlaInitOldJAMMA` reads
