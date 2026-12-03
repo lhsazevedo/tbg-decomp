@@ -1,17 +1,18 @@
-; 0c525c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0c525c_njTexLow: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+          .IMPORT     __nj_texerr_
           .IMPORT     _kmLoadTexturePart
-          .IMPORT     _init_8c1195c4
-          .IMPORT     _init_8c1195e0
           .IMPORT     _njCreateTextureSurface
           .IMPORT     _njLoadTexturePart
           .IMPORT     _njMemCopy
           .IMPORT     _njTexMemCopy
-          .IMPORT     __nj_texerr_
           .EXPORT     _FUN_8c0c525c
           .EXPORT     _FUN_8c0c52c2
           .EXPORT     _FUN_8c0c5300
           .EXPORT     _FUN_8c0c5328
           .EXPORT     _FUN_8c0c5376
+          .EXPORT     _init_8c1195c4
+          .EXPORT     _init_8c1195e0
           .SECTION    PSG, CODE, ALIGN=4
 _FUN_8c0c525c:
           MOV.L       R14,@-R15
@@ -232,4 +233,17 @@ LP_8c0c53f8:
           .DATA.L     _njTexMemCopy
           .DATA.L     H'8C0BAF08
           .DATA.L     H'8C0B8AE0
+          .SECTION    DSG, DATA, ALIGN=4
+_init_8c1195c4:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000400
+          .DATA.L     H'00000400
+          .DATA.L     H'002AAAAC
+          .DATA.L     H'00000005
+_init_8c1195e0:
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
+          .DATA.L     H'00000000
           .END

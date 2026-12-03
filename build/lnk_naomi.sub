@@ -377,13 +377,12 @@ input @DC_SDK@\Libraries\shinobi.lib(sy_g2_version_)
 input @DC_SDK@\Libraries\shinobi.lib(vmsio_)
 input @naomi/lib/sdk/0c3f50_rmc@
 input @naomi/lib/sdk/0c45e4_mpapi@
-input @naomi/lib/sdk/1195c4@
 input @DC_SDK@\Libraries\shinobi.lib(mpasm_)
 input @DC_SDK@\Libraries\shinobi.lib(mpsmp_)
 input @DC_SDK@\Libraries\ninja.lib(dummy_)
 input @DC_SDK@\Libraries\ninja.lib(njCreateTextureSurface_)
 input @DC_SDK@\Libraries\ninja.lib(njTexLoadLow_)
-input @naomi/lib/sdk/0c525c@
+input @naomi/lib/sdk/0c525c_njTexLow@
 input @DC_SDK@\Libraries\ninja.lib(njTexpvr_)
 input @DC_SDK@\Libraries\shinobi.lib(mpgbl_)
 input @DC_SDK@\Libraries\ninja.lib(njQuaternionEx_)
