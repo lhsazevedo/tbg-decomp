@@ -54,8 +54,9 @@ the test build); there is no regular build.
   `naomi/lib/nl/049b60_coin` is `naomi/src/lib/nl/049b60_coin.c`.
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
-  then the game, then 619 R10.1 library members named one by one
-  (`input lib(member)`) interleaved with the 96 library-side units
+  then the game, then 624 R10.1 library members named one by one
+  (`input lib(member)`) and one of 1.55J's (`@SDK:1.55J@`), interleaved
+  with the 97 library-side units
   (`input @naomi/<name>@`), in NAOMI's order. No `library` line: nothing is
   pulled in implicitly. A library-side unit builds like a game one: from its
   `naomi/asm` file while that exists, from `naomi/src/<name>.c` after.
@@ -241,9 +242,9 @@ data-ownership check found them; `0475c4`'s last D item (`init_8c06fbac`, a
 its only referrer (nothing between them has D). Others may still hide in the game
 units' data under generated names.
 
-Library side: 619 R10.1 members (ninja 359, sg_sd 119, sh4nlfzn 73, shinobi
-46, cri_adxs 17, sofdecfx 3, sg_mw 2) and 96 library-side units for what
-they do not account for. At the bootstrap, 102 `naomi/asm` units: 44 in
+Library side: 624 R10.1 members (ninja 359, sg_sd 119, sh4nlfzn 73, shinobi
+51, cri_adxs 17, sofdecfx 3, sg_mw 2), 1.55J's `sg_sd.lib(sd_pstm_get_stat_)`
+(Taken 172) and 97 library-side units for what they do not account for. At the bootstrap, 102 `naomi/asm` units: 44 in
 PSG (0x21538 bytes, the largest `0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 7 in the runtime's P
 (0xD9C), 15 in CSG, 15 in DSG, 1 in DSG32, 16 in BSG, 2 in BSG32, 1 each in
 C and DSGLH. The units with labels named from an SDK member (its bytes,
@@ -317,33 +318,6 @@ Built from `naomi/src`:
   a `JvsCursor` past its command (and the command's data) and its report
   (and the report's data, none after a parameter error, 2) and returns the
   report.
-- `0c3510_syMmu` (library, Shinobi's `syMmu_.c`, written from Sega's
-  source; `#pragma section SG` puts it in PSG/CSG): the MMU's TLB.
-  `syMmuInit` turns the MMU on (`urb` is unused: URB 1), `syMmuAddEntry` takes
-  the first invalid entry from URB up (0xff when none) and maps a page,
-  `syMmuDeleteEntry` invalidates one and `syMmuCacheCtrl` sets one's C and WT
-  bits. Every page gets 0x30 (Sega's "PR", also SZ0), so a 1K page maps 4K
-  and a 64K one 1M.
-- `0a160c_sh4tmr` (library, Shinobi's `SH4TMR_.C`, written from Sega's
-  source; PSG/CSG/BSG, carved together from three gap units): the TMU.
-  TMU0 runs free at P/64 (`syTmrInit`; a count is 1.28 us), TMU1 counts down
-  once (`syTmrInt1Set*`) and TMU2 is the general timer (`syTmrGen*`). With a
-  callback the TMU1/TMU2 underflow interrupt calls it through a static
-  handler, without one the call waits out the count.
-- `0a088c_syChain` (library, Shinobi's `syChain_.c`, written from Sega's
-  source; PSG/CSG/BSG): chains of handlers per interrupt event (event >> 4
-  indexes `sygChainKeyTbl`, entries from the 255-handler
-  `sygChainIsrPool`, a smaller priority first). An event's first handler
-  hooks it: VBLANK and HBLANK through Kamui's sync callbacks, Holly's IML4
-  events through `syChainClx1Handler` on IRL4 (enabling their mask bit),
-  any other through its own vector; its last handler unhooks it (to
-  `syIntBrkRteRte` for a vector).
-- `0a0f48_sySq` (library, Shinobi's `sySq_.c`, written from Sega's source;
-  PSG/CSG/BSG): the store queues through the MMU. With the MMU on,
-  `sySqInit` maps work RAM to 0xe0000000 and the TA FIFO (polygon, then
-  YUV) to 0xe1000000 in 1M pages (`syMmuAddEntry`), `sySqFinish` deletes
-  them; `sySqStart` and `sySqEnd` turn an address into its store queue one
-  and back (work RAM back in P1).
 - `0c45e4_mpapi` (library, Shinobi's `MPAPI_.C`, written from Sega's
   source; PSG/CSG/DSG/BSG): the Maple driver's API over its context
   `_mp`. `mpdrv_init`/`mpdrv_init_ex` set the send and receive buffers
@@ -377,12 +351,6 @@ Built from `naomi/src`:
   `syMallocInit`. `malloc`, `free`, `calloc`, `realloc` and their `sy*`
   forms call through `sygMallocIFPtr` (`syMallocChangeIF`; NULL restores
   `sygMallocIF`, the default first-fit allocator), each under IMASK 15.
-- `0a0d50_syIntCtrl` (library, Shinobi's `syIntCtrl_.c`, written from
-  Sega's source, inline asm included; PSG/CSG): `syIntInit` copies
-  `syIntIsr_`'s handlers to VBR+0x000/0x100/0x400/0x600 (the master ISR
-  switching to its own stack in `SYD_INT_MODE_INTSTACK`), purges them from
-  the operand cache and points every user vector at `syIntBrkRteRte`;
-  `syIntEnableInt` sets IMASK and clears SR.BL.
 - `076d4c_syhw` (library, Shinobi's `Syhw_.c` as NAOMI's "syHwKn" build
   has it, written from Sega's source; PSG/CSG/DSG): `syHwInit` clears the
   INTC priorities, writes Holly's DMA, interrupt-mask and G2 registers
@@ -427,7 +395,7 @@ Built from `naomi/src`:
   `10ad48_sd_pstm_get_vol` (library, sg_sd 2.02.01's members, written
   from the ROM; PSG): a PCM stream slot's state, read from sound memory.
 - `0fa268_sd_pstm_get_flg`, `1099f0_sd_pstm_get_cur_adr`,
-  `109aec_sd_pstm_get_stat`, `109bdc_sd_pstm_set_base_prm`,
+  `109bdc_sd_pstm_set_base_prm`,
   `109cf0_sd_pstm_set_drct_lev`, `109db0_sd_pstm_set_fx_ch`,
   `109e94_sd_pstm_set_fx_lev`, `109f54_sd_pstm_set_pan`,
   `10a0ac_sd_pstm_set_pitch`, `10a290_sd_pstm_set_vol` (library, sg_sd
@@ -604,8 +572,8 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   NAOMI Kamui's `kmasm_`); `mw_rnacs`, `sfd_win`, `kmuConvertFBtoBMP`
   (coincidences inside other code); the `sd_snd_mem_write_*` stubs at
   8C0C264C (identical; under Open). `syChain_`, `syIntCtrl_`, `sySq_`,
-  `sh4tmr_` and `syMmu_` are R10.1's byte for byte, build strings included,
-  and build from C. The bootstrap judged each section on its own, and
+  `sh4tmr_` and `syMmu_`, R10.1's byte for byte, built from C until linked
+  (Taken 172). The bootstrap judged each section on its own, and
   missed data-only members and stubs that relocations tell apart; linked
   since: `sd_midi_set_pitch_`, `sd_midi_set_vol_` (Taken 164), `asinf`,
   `njSetFogColor_`, `njSetFogTable_`, `mpsmp_`, `adx_fcch`,

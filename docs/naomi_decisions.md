@@ -2756,6 +2756,18 @@ Each one says what was done and how to undo it.
     `naomi/asm/matched/`, the code's pad dropped. NAOMI matching build
     matches; dcdiff: PSG matches. Undo: revert the commit.
 
+172. **Stock members linked in place of their C**: per Decided
+    2026-12-03, `0a088c_syChain`, `0a0d50_syIntCtrl`, `0a0f48_sySq`,
+    `0a160c_sh4tmr` and `0c3510_syMmu` (Taken 146-149, 153-154) are
+    R10.1's `shinobi.lib` `syChain_`, `syIntCtrl_`, `sySq_`, `sh4tmr_`,
+    `syMmu_` (Taken 165), and `109aec_sd_pstm_get_stat` (Taken 168) is
+    1.55J's `sg_sd.lib(sd_pstm_get_stat_)`: code, relocation targets, no
+    other section. Each template line now names the member; the units'
+    C, headers, tests and archives are gone. `076d4c_syhw` includes
+    `<sg_chain.h>` for the three headers it took; the `syIntIsr_` names
+    in check_naming's NO_HEADER_ALLOWLIST went with `syIntCtrl_`'s C.
+    NAOMI matching build matches. Undo: revert the two commits.
+
 ## Decided (2026-12-03)
 
 - **Guesses that match are committed**, each Taken entry marked "a guess, for
@@ -3917,3 +3929,4 @@ Each one says what was done and how to undo it.
 - naomi: `0a75f4_knG1Smph` (NAOMI's "knG1Smph" lock, in no leak; carved out of `0a75f4`, `10d0ac` and `341b34`'s tail) builds from C, written from the ROM; `0a75f4.h` retired; its archive in `naomi/asm/matched/` (Taken 169).
 - naomi: `0a678c_gdRmc` (NAOMI's "gdRmc", the GD controller interface over the ROM board, in no leak; `0a6344`'s rest, `10cdd4`, `113550`, `341b34` merged) builds from C, written from the ROM; `0a6344.h` retired; its archive in `naomi/asm/matched/` (Taken 170).
 - naomi: `0fb420` (NAOMI's GD default handler, in no SDK) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 171).
+- naomi: `syChain_`, `syIntCtrl_`, `sySq_`, `sh4tmr_`, `syMmu_` (R10.1 `shinobi.lib`) and `sd_pstm_get_stat_` (1.55J `sg_sd.lib`) linked in place of their ported C (Taken 172).
