@@ -2123,6 +2123,13 @@ Each one says what was done and how to undo it.
     `@R15` but drops the slot store (23); no `crc` local 10; `crc`
     `Uint32`/`int` 6; `a->crc_0x00 = crc = ..` 10; a `Uint16` size 25;
     the size assigned after the declarations 6.
+    Third look (2026-12-03, `naomi_wip/r10_picks/agent_k`): `size` alone
+    holds slot -1 with frequency 2 (the helper's return copy is its second
+    read), `b` slot -2 with 1; the ROM needs `size` at 1 or `b` at 2. Every
+    form dropping the helper's temp also drops `size`'s slot (23); every
+    dead read of `b` raises its priori (r13, 29); helper shapes (a local,
+    `+ 0`, a cast) 6, an out-pointer helper 14, `backupCrc(a,
+    backupSize(a))` 14.
   - `FUN_8c04778c`: `b` read before `sumA` (`a`, `b`, `sumA`, `sumB`,
     size: 8) gives the ROM's `mov r3,r12` (the stored 0xa0200100
     forwarded to `b`; any read through a pointer between the store and
@@ -2947,3 +2954,4 @@ Each one says what was done and how to undo it.
 - naomi: `io` builds from C in the NAOMI matching build, its archive in `naomi/asm/matched/` (Taken 135).
 - naomi/src: `0475c4`'s `FUN_8c048492` matches (257 -> 0; `var_8c253350` a one-element array, for review); the unit 275 -> 18 (Taken 136).
 - naomi/src: `0475c4`'s `nlaLoadBootService` matches with an empty dead `if (0)` before its compare (a guess, for review): 8 -> 0, the unit 18 -> 10 (Taken 137).
+- naomi: `0475c4`'s `FUN_8c047716`, third look recorded under Open (slot frequency).
