@@ -1010,6 +1010,13 @@ STATIC void FUN_8c0476f8(SystemBackup *src, SystemBackup *dst) {
     dst->crc_0x00 = src->crc_0x00;
 }
 
+/* A guess (review): its parameter copy is a second read of b's slot, which
+   puts b at @R15 as the ROM has it. */
+#pragma inline(backupId)
+static SystemBackup *backupId(SystemBackup *p) {
+    return p;
+}
+
 STATIC void FUN_8c047716(void) {
     SystemBackup *a = var_8c25267c;
     SystemBackup *b = var_8c252680;
@@ -1018,7 +1025,7 @@ STATIC void FUN_8c047716(void) {
 
     crc = FUN_8c0475c4(a->data_0x08, size);
     a->crc_0x00 = crc;
-    FUN_8c0476f8(a, b);
+    FUN_8c0476f8(a, backupId(b));
 }
 
 STATIC void FUN_8c047750(void) {

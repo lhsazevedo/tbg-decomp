@@ -1844,6 +1844,18 @@ Each one says what was done and how to undo it.
     an agent (`naomi_wip/r10_picks/agent_m`). `title` 20 -> 0: every
     function matches. Undo: revert the commit.
 
+140. **`FUN_8c047716` passes `b` through an inline identity helper,
+    `backupId(b)`, to its final call** (a guess, for review: nothing in
+    the ROM shows a helper). Its parameter copy is a second read of `b`'s
+    slot that does not change `b`'s priority class: `b`'s slot frequency
+    becomes 2, ranked below `size` (the read comes at the call), and on
+    the tie the lower-ranked record takes slot -1, so `b` lands at @R15 as
+    in the ROM: 6 -> 0. An inline wrapper around the final call gets the
+    slots but loses the tail call (5); `b` from an inline returning the
+    global ranks above `size` (20-24). Found by an agent
+    (`naomi_wip/r10_picks/agent_l`). Unit 10 -> 4. Undo: revert the
+    commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1972,7 +1984,8 @@ Each one says what was done and how to undo it.
   (`nlaCheckCreditEnough`'s unsequenced `coin` store), 136 (`var_8c253350`
   a one-element array, or one buffer with `var_8c253354`), 137
   (`nlaLoadBootService`'s empty dead `if (0)`), 139 (`TitleDrawPrompt`'s
-  unused `credit` local and one-element `anim`; replaces Taken 124).
+  unused `credit` local and one-element `anim`; replaces Taken 124), 140
+  (`FUN_8c047716`'s inline identity `backupId`).
 - **Revisit after the 100% match** (Decided 2026-12-02): the retail
   dead-code guesses that do not stand on a match or whose content is
   guessed, probably with a stronger agent: Taken 117 (`IoApplyVolume`,
@@ -1995,7 +2008,7 @@ Each one says what was done and how to undo it.
   between the load and the store clears the last and previous-node
   registers, so the word is picked into r3 again; the ROM's r2 means r3
   was still recent there.
-- **`0475c4`: two functions do not match** (125 of 127 do; `nlaLoadBootService` by Taken 137, the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129, `nlaCheckCreditEnough` by Taken 130, `FUN_8c048492` by Taken 136); the unit is still built
+- **`0475c4`: one function does not match** (126 of 127 do; `FUN_8c047716` by Taken 140, `nlaLoadBootService` by Taken 137, the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129, `nlaCheckCreditEnough` by Taken 130, `FUN_8c048492` by Taken 136); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   Fourth pass: the counts reproduce (504 lines); the forcing oracle runs
@@ -2157,7 +2170,7 @@ Each one says what was done and how to undo it.
     form dropping the helper's temp also drops `size`'s slot (23); every
     dead read of `b` raises its priori (r13, 29); helper shapes (a local,
     `+ 0`, a cast) 6, an out-pointer helper 14, `backupCrc(a,
-    backupSize(a))` 14.
+    backupSize(a))` 14. Resolved by Taken 140.
   - `FUN_8c04778c`: `b` read before `sumA` (`a`, `b`, `sumA`, `sumB`,
     size: 8) gives the ROM's `mov r3,r12` (the stored 0xa0200100
     forwarded to `b`; any read through a pointer between the store and
@@ -2985,3 +2998,4 @@ Each one says what was done and how to undo it.
 - naomi: `0475c4`'s `FUN_8c047716`, third look recorded under Open (slot frequency).
 - naomi/src: `title`'s `drawRows` passes `y + 120.0f` inline: 18 -> 0, `TitleDrawPrompt` the unit's last miss (Taken 138).
 - naomi/src: `title`'s `TitleDrawPrompt` matches with an unused `credit` local and a one-element `anim` (guesses, for review; Taken 124's prints gone): every `title` function matches (Taken 139).
+- naomi/src: `0475c4`'s `FUN_8c047716` matches with an inline identity helper on `b` (a guess, for review): 6 -> 0, the unit 10 -> 4, `FUN_8c0478ec` its last miss (Taken 140).
