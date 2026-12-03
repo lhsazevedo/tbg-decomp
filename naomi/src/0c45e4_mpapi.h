@@ -6,6 +6,36 @@
 
 #define MP_DEV_MAX 24
 
+#define MP_FUNC_CONTROLLER 0x00000001
+
+#define MP_CMD_DEVICEREQUEST 0x01
+#define MP_CMD_ALLSTATUSREQUEST 0x02
+#define MP_CMD_DEVICERESET 0x03
+#define MP_CMD_DEVICEKILL 0x04
+#define MP_CMD_GETCONDITION 0x09
+#define MP_CMD_GETMEDIAINFO 0x0a
+#define MP_CMD_BLOCKREAD 0x0b
+#define MP_CMD_BLOCKWRITE 0x0c
+#define MP_CMD_GETLASTERROR 0x0d
+
+#define MP_STATETRANS_SENT 0x00000000
+#define MP_STATETRANS_RECEIVED 0x00000001
+
+/* Maple's registers, from _mp->Regs (0xa05f6c00) */
+#define REG_DMACTA _mp->Regs[0x04 / 4]
+#define REG_DMATRG _mp->Regs[0x10 / 4]
+#define REG_DMAEN _mp->Regs[0x14 / 4]
+#define REG_DMAST _mp->Regs[0x18 / 4]
+#define REG_SYSCTL _mp->Regs[0x80 / 4]
+#define REG_RAMPRT _mp->Regs[0x8c / 4]
+
+#define GETSMP()                                                \
+    if (!tas(&*_mp_SemaphoreAddress)) {                         \
+        mpdrv_dpf("***FATAL ERROR:Cannot get semaphore!\n");    \
+        return -2;                                              \
+    }
+#define RELSMP() *_mp_SemaphoreAddress = 0
+
 typedef struct {
     unsigned char lmon;
     unsigned char lmold;
@@ -118,7 +148,34 @@ extern long mpdrv_set_allstatreq_ns(long device);
 extern long mpdrv_set_dreset_ns(long device);
 extern long mpdrv_set_dkill_ns(long device);
 extern long mpdrv_set_getcond_ns(long device, long func);
+extern long mpdrv_set_getminfo_ns(long device, long func, long pt);
+extern long mpdrv_set_bread_ns(long device, long func, long pt, long phase, long block);
+extern long mpdrv_set_bwrite_ns(long device, long func, long pt, long phase, long block,
+                                const void *src, long size);
+extern long mpdrv_set_getlerr_ns(long device, long func, long pt, long phase, long block);
+extern long mpdrv_set_arctrl_ns(long device, const void *buf);
+extern long mpdrv_set_ft4ctrl_ns(long device, const void *buf);
+extern long mpdrv_set_setcond_ns(long device, long func, const void *buf, long size);
 extern long mpdrv_set_end_ns(void);
+extern long mpdrv_set_dreq(long device);
+extern long mpdrv_set_allstatreq(long device);
+extern long mpdrv_set_dreset(long device);
+extern long mpdrv_set_dkill(long device);
+extern long mpdrv_set_getcond(long device, long func);
+extern long mpdrv_set_getminfo(long device, long func, long pt);
+extern long mpdrv_set_bread(long device, long func, long pt, long phase, long block);
+extern long mpdrv_set_bwrite(long device, long func, long pt, long phase, long block,
+                             const void *src, long size);
+extern long mpdrv_set_getlerr(long device, long func, long pt, long phase, long block);
+extern long mpdrv_set_arctrl(long device, const void *buf);
+extern long mpdrv_set_ft4ctrl(long device, const void *buf);
+extern long mpdrv_set_setcond(long device, long func, const void *buf, long size);
+extern long mpdrv_set_transagain(long device);
+extern long mpdrv_set_hreset(long port);
+extern long mpdrv_setcmd(long device, unsigned char cmd, const void *data1, long size1,
+                         const void *data2, long size2);
+extern long mpdrv_setcmd_force(long device, unsigned char cmd, const void *data1, long size1,
+                               const void *data2, long size2);
 
 long mpdrv_init(void *cmdbuf, long cmdsize, void *readbuf, long readsize);
 long mpdrv_init_ex(long *devmap, void **recvbuf, void *sendbuf, long num);

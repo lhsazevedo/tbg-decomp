@@ -2070,6 +2070,52 @@ Each one says what was done and how to undo it.
     `naomi/asm/matched/` with the C's names. NAOMI matching build matches;
     dcdiff: PSG, DSG match. Undo: revert the two commits.
 
+152. **NAOMI's `0a76b0_kdapi` (Shinobi's `Kdapi_`) builds from C**: KAEDE's
+    `kd*` API, its 63 functions and data written from Sega's leaked
+    `KAEDE/Kdapi_.c`. The ROM's object is the leak's byte for byte but for
+    its build string, "kd Ver 1.48KUNOICHI2 Build:Dec 01 1999 14:49:43":
+    `match.py`'s one difference, in `kdRecvFrame`, is `MULU` against
+    `MULU.W`, one instruction under two names. 25ad2878 carved it off the
+    end of `0a75f4` (code), `10d0ac` (CSG) and `113550` (DSG, `kdgBuild`;
+    the word before it stays) and out of the middle of `341b34` (BSG): what
+    followed it there, Ninja's `_nj_*`, became unit `3424fc`, placed after
+    `0a76b0_kdapi`, which goes after `0a75f4`; the matching build still
+    matched. Of the gap unit's unnamed labels, `FUN_8c0a780c`,
+    `FUN_8c0a784e` and `FUN_8c0a7bf6` were the statics `copy_device`,
+    `init_sub` and `trigger`, and `kdGetVersion` and `kdGetSystemInfo` sat
+    unlabelled as data (decoded in the archive); `kdgSystemInfo` was three
+    labels. `FUN_8c0a75f4`-`FUN_8c0a76a4`, left in `0a75f4`, are another
+    object: an interrupt-masked lock (init, take, give, an empty finish)
+    over `341b34`'s `var_8c341f24`, whose CSG is `10d0ac`'s head, the
+    build string "knG1Smph Ver 1.00 Build:Jun 25 1999 18:34:17". NAOMI's
+    `syHwInit` and `syHwFinish` call its init and finish (the leaked
+    `Syhw_.c` does not), `pdvib_` and `0c3f50` its take and give; it is in
+    no leak or SDK library here. The `mpglobal.h` macros both KAEDE units
+    use (`GETSMP`/`RELSMP`, `REG_*`, `MP_CMD_*`) moved from
+    `0c45e4_mpapi.c` to its header, which now also declares the
+    `mpdrv_set_*` and `mpdrv_setcmd*` that `Kdapi_` and `nlam` call
+    (`mpdrv_setcmd_force` with `MPDRV_.C`'s signature: Sega's `Kdapi_.c`
+    calls it unprototyped). A new `0a76b0_kdapi.h` declares
+    `kdgGunModeTimeout` (replacing `10d0ac.h`) and `kdDevGetVibrationInfo`
+    (`pdvib_` calls it; `kaede.h` lacks it). `0475c4`'s stand-in
+    `0a75f4.h` (`KdDevice` and `int` signatures for `kdGetDevice`,
+    `kdGetStatus`, `kdSetHandler`, and `mpdrv_`'s `mpdrv_setcmd`) is gone:
+    `nlam` takes `kaede.h` and `0c45e4_mpapi.h` and reads `recvdata` for
+    `data_0x08`, its bytes unchanged. The four handlers `init_sub`
+    installs, and `kdExecGun`, are `STATIC` (Sega's are public; the
+    archive exports them under UNIT_TESTING). `kdExitSystem` deletes
+    `kdgChID[4]`, past the array (`kdgHandler[0]`), and never `kdgChID[0]`:
+    Sega's, kept. Its archive moved to `naomi/asm/matched/` with the C's
+    names, `devno`'s and the two strings' labels unexported and the build
+    string's trailing pad dropped. Untested: all twelve `kd*Ex` (`GETSMP`'s
+    `TAS.B` comes first); what touches Holly's registers (0xa05f....),
+    which sh4objtest does not map: `kdDmaEndHandler1` and `kdExitSystem`
+    whole, `kdVbOverHandler`'s ISTNRM write, `kdSendFrame` past the gun
+    hand-over, `kdRecvFrame` past `mpdrv_frame_recv_main`; and `kdExecGun`
+    past its no-gun return (it writes through a P2 address). NAOMI matching
+    build matches; dcdiff: PSG, CSG, DSG, BSG match. Undo: revert the two
+    commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3254,3 +3300,4 @@ Each one says what was done and how to undo it.
 - naomi: `0a0f48_sySq` (Shinobi's `sySq_`, carved off the end of `0a0d50`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 149).
 - naomi: `0c45e4_mpapi` (Shinobi's `MPAPI_`, carved off the end of `0c3f50`, `10dc28` and `34f164` and the head of `1195c0`, whose rest became `1195c4`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 150).
 - naomi: `076b5c_gdfsif` (Shinobi's `GDFSIF_`, carved off the head of `076b5c` with its DSG from `1131c4`; the rest became `076d4c`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 151).
+- naomi: `0a76b0_kdapi` (Shinobi's `Kdapi_`, carved off the end of `0a75f4`, `10d0ac` and `113550` and out of `341b34`, whose tail became `3424fc`) builds from C, from Sega's leaked source; its archive in `naomi/asm/matched/` (Taken 152).

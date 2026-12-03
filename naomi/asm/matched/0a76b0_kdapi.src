@@ -13,6 +13,7 @@
           .IMPORT     _mpdrv_frame_recv_pre
           .IMPORT     _mpdrv_frame_send
           .IMPORT     _mpdrv_get_autoflash
+          .IMPORT     _mpdrv_get_version
           .IMPORT     _mpdrv_get_debugmode
           .IMPORT     _mpdrv_get_deviceinfo
           .IMPORT     _mpdrv_get_dreqcount
@@ -65,17 +66,9 @@
           .IMPORT     _mpdrv_timeout
           .IMPORT     _syChainAddHandler
           .IMPORT     _syChainDeleteHandler
-          .EXPORT     _kdVbInHandler
-          .EXPORT     _kdDmaEndHandler0
-          .EXPORT     _kdExecGun
-          .EXPORT     _kdDmaEndHandler1
-          .EXPORT     _kdVbOverHandler
-          .EXPORT     _FUN_8c0a780c
-          .EXPORT     _FUN_8c0a784e
           .EXPORT     _kdInitSystem
           .EXPORT     _kdInitSystemEx
           .EXPORT     _kdSendFrame
-          .EXPORT     _FUN_8c0a7bf6
           .EXPORT     _kdRecvFrame
           .EXPORT     _kdExitSystem
           .EXPORT     _kdGetPortStatus
@@ -126,17 +119,15 @@
           .EXPORT     _kdSetGetLastError
           .EXPORT     _kdSetGetMediaInfo
           .EXPORT     _kdSetHandler
+          .EXPORT     _kdGetVersion
+          .EXPORT     _kdGetSystemInfo
           .EXPORT     _kdgChLevel
           .EXPORT     _kdgGunModeTimeout
-          .EXPORT     _const_8c10d0f4
-          .EXPORT     _const_8c10d0f8
-          .EXPORT     _const_8c10d120
+          .EXPORT     _kdgBuild
           .EXPORT     _kdgChID
           .EXPORT     _kdgHandler
           .EXPORT     _kdgDevice
           .EXPORT     _kdgSystemInfo
-          .EXPORT     _var_8c342204
-          .EXPORT     _var_8c342208
           .EXPORT     _kdgErrFunc
           .EXPORT     _kdgGunCallback
           .EXPORT     _kdgCbTbl
@@ -155,6 +146,16 @@
           .EXPORT     _kdgSDCKBEnableWork
           .EXPORT     _kdgTriggerOld
           .EXPORT     _kdgTriggerNew
+          .AIFDEF     UNIT_TESTING
+          .EXPORT     _kdVbInHandler
+          .EXPORT     _kdDmaEndHandler0
+          .EXPORT     _kdExecGun
+          .EXPORT     _kdDmaEndHandler1
+          .EXPORT     _kdVbOverHandler
+          .EXPORT     _copy_device
+          .EXPORT     _init_sub
+          .EXPORT     _trigger
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _kdVbInHandler:
           MOV.L       LP_8c0a77cc,R3
@@ -314,11 +315,11 @@ LP_8c0a77c8:
           .DATA.W     H'2000
           .DATA.W     H'0000
 LP_8c0a77cc:
-          .DATA.L     _var_8c342204
+          .DATA.L     _kdgSystemInfo+H'8
 LP_8c0a77d0:
           .DATA.L     _kdgDmaType
 LP_8c0a77d4:
-          .DATA.L     _var_8c342208
+          .DATA.L     _kdgSystemInfo+H'C
 LP_8c0a77d8:
           .DATA.L     _kdgHandler
 LP_8c0a77dc:
@@ -345,7 +346,7 @@ LP_8c0a7804:
           .DATA.L     _kdgSystemInfo
 LP_8c0a7808:
           .DATA.L     _kdgSurface
-_FUN_8c0a780c:
+_copy_device:
           MOV.L       LP_8c0a7900,R3
           MOV         #0,R6
           MOV.L       LP_8c0a78fc,R5
@@ -380,7 +381,7 @@ LAB_8c0a7818:
           ADD         #44,R4
           RTS
           NOP
-_FUN_8c0a784e:
+_init_sub:
           MOV.L       R14,@-R15
           MOV         #0,R7
           MOV.L       R13,@-R15
@@ -538,7 +539,7 @@ _kdInitSystem:
           MOV.L       LP_8c0a7a30,R3
           MOV.L       @R4,R2
           OR          R3,R2
-          BSR         _FUN_8c0a784e
+          BSR         _init_sub
           MOV.L       R2,@R4
           MOV.L       LP_8c0a7a34,R7
           MOV.L       LP_8c0a7a38,R3
@@ -546,7 +547,7 @@ _kdInitSystem:
           MOV         R7,R5
           JSR         @R3
           MOV.L       @(4,R15),R4
-          BSR         _FUN_8c0a780c
+          BSR         _copy_device
           MOV.L       R0,@R15
           MOV.L       LP_8c0a7a3c,R3
           MOV         #1,R2
@@ -586,7 +587,7 @@ _kdInitSystemEx:
           MOV.L       LP_8c0a7a30,R3
           MOV.L       @R4,R2
           OR          R3,R2
-          BSR         _FUN_8c0a784e
+          BSR         _init_sub
           MOV.L       R2,@R4
           MOV.L       @(8,R15),R5
           MOV.L       LP_8c0a7a40,R3
@@ -594,7 +595,7 @@ _kdInitSystemEx:
           MOV.L       @(4,R15),R6
           JSR         @R3
           MOV.L       @(12,R15),R4
-          BSR         _FUN_8c0a780c
+          BSR         _copy_device
           MOV.L       R0,@R15
           MOV.L       LP_8c0a7a3c,R3
           MOV         #1,R2
@@ -765,7 +766,7 @@ LAB_8c0a7b1c:
           MOV         R0,R12
           CMP/PZ      R12
           BF          LAB_8c0a7b78
-          BSR         _FUN_8c0a780c
+          BSR         _copy_device
           NOP
           BRA         LAB_8c0a7be6
           NOP
@@ -845,7 +846,7 @@ LAB_8c0a7b8e:
           MOV.L       @R1,R0
           AND         R10,R0
           MOV.W       R0,@R3
-          BSR         _FUN_8c0a780c
+          BSR         _copy_device
           NOP
           MOV.L       @R14,R2
           ADD         #1,R2
@@ -876,7 +877,7 @@ LAB_8c0a7be8:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0a7bf6:
+_trigger:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -1047,7 +1048,7 @@ LAB_8c0a7d08:
           STS         MACL,R0
           ADD         R0,R1
           MOV.L       @R15+,R0
-          BSR         _FUN_8c0a780c
+          BSR         _copy_device
           MOV.W       R1,@R0
           MOV.L       LP_8c0a7dc8,R3
           JSR         @R3
@@ -1066,7 +1067,7 @@ LAB_8c0a7d08:
           TST         R0,R0
           BT          LAB_8c0a7d66
 LAB_8c0a7d5e:
-          BSR         _FUN_8c0a7bf6
+          BSR         _trigger
           NOP
           MOV.L       LP_8c0a7dd4,R1
           MOV.L       R0,@R1
@@ -1671,8 +1672,10 @@ LAB_8c0a81aa:
           LDS.L       @R15+,PR
           RTS
           NOP
-          .DATA.L     H'432BD33F
-          .DATA.W     H'0009
+_kdGetVersion:
+          MOV.L       LP_8c0a82b4,R3
+          JMP         @R3
+          NOP
 _kdIsChanged:
           MOV.L       LP_8c0a82b8,R3
           JMP         @R3
@@ -1809,7 +1812,8 @@ LP_8c0a82ac:
           .DATA.L     __mp
 LP_8c0a82b0:
           .DATA.L     _mpdrv_set_hreset
-          .DATA.L     H'8C0C4EC2
+LP_8c0a82b4:
+          .DATA.L     _mpdrv_get_version
 LP_8c0a82b8:
           .DATA.L     _mpdrv_ischanged
 LP_8c0a82bc:
@@ -2176,8 +2180,10 @@ LAB_8c0a8542:
 LAB_8c0a8548:
           RTS
           MOV         #-1,R0
-          .DATA.L     H'000BD021
-          .DATA.W     H'0009
+_kdGetSystemInfo:
+          MOV.L       LP_8c0a85d4,R0
+          RTS
+          NOP
 _kdGetGunPosition:
           MOV.L       LP_8c0a85d8,R6
           MOV.L       @R6,R3
@@ -2249,7 +2255,8 @@ LP_8c0a85cc:
           .DATA.L     _mpdrv_get_gunmode
 LP_8c0a85d0:
           .DATA.L     _mpdrv_get_autoflash
-          .DATA.L     H'8C3421FC
+LP_8c0a85d4:
+          .DATA.L     _kdgSystemInfo
 LP_8c0a85d8:
           .DATA.L     _kdgGunPosition
 LP_8c0a85dc:
@@ -3003,8 +3010,9 @@ _const_8c10d120:
           .DATA.L     H'20393939
           .DATA.L     H'343A3431
           .DATA.L     H'33343A39
-          .DATA.L     H'0000000A
+          .DATA.W     H'000A
           .SECTION    DSG, DATA, ALIGN=4
+_kdgBuild:
           .DATA.L     _const_8c10d120
           .SECTION    BSG, DATA, ALIGN=4
 _kdgChID:
@@ -3014,11 +3022,7 @@ _kdgHandler:
 _kdgDevice:
           .RES.B      576
 _kdgSystemInfo:
-          .RES.B      8
-_var_8c342204:
-          .RES.B      4
-_var_8c342208:
-          .RES.B      44
+          .RES.B      56
 _kdgErrFunc:
           .RES.B      4
 _kdgGunCallback:

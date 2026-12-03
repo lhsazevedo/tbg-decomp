@@ -2,9 +2,10 @@
 /* 8c0475c4: libam's nlam (NAOMI SDK): nlam.c and the files it lists in
    nlamVersions. */
 #include <shinobi.h>
+#include <kaede.h>
 #include "includes.h"
 #include "0475c4.h"
-#include "0a75f4.h"
+#include "0c45e4_mpapi.h"
 
 /* ====================
  * Type Declarations
@@ -2054,7 +2055,7 @@ STATIC void FUN_8c048a20(void) {
     Uint8 *p;
     Uint8 *src;
     Uint8 *dst;
-    KdDevice *device;
+    const KDS_DEVICE *device;
     int id;
     int n;
 
@@ -2084,7 +2085,7 @@ STATIC void FUN_8c048a20(void) {
         njWaitVSync();
     } while (kdGetStatus(0, id) != 1);
     device = kdGetDevice(0);
-    src = device->data_0x08;
+    src = device->recvdata;
     src += 4;
     dst = var_8c2526e4;
     for (n = 0x80; n != 0; n--) {
@@ -2409,10 +2410,10 @@ void nlaJAMMAAcknowledgeRequest(int id) {
 }
 
 void *nlaJAMMAAcknowledge(int id) {
-    KdDevice *device;
+    const KDS_DEVICE *device;
 
     device = kdGetDevice(0);
-    return device->data_0x08 + 21;
+    return (Uint8 *) device->recvdata + 21;
 }
 
 void *nlaJAMMAAcknowledge2(int id, int node, int bytes, char *command) {
@@ -2422,7 +2423,7 @@ void *nlaJAMMAAcknowledge2(int id, int node, int bytes, char *command) {
     Uint8 *src;
     int i;
     int n;
-    KdDevice *device;
+    const KDS_DEVICE *device;
     int ret;
 
     if (bytes < 0 || bytes > 12) {
@@ -2446,7 +2447,7 @@ void *nlaJAMMAAcknowledge2(int id, int node, int bytes, char *command) {
         mpdrv_setcmd(0, 0x86, 0, 0, frame, n);
     } while (ret == -1);
     device = kdGetDevice(0);
-    src = device->data_0x08;
+    src = device->recvdata;
     src += 5;
     for (i = 0; i < 16; i++) {
         nlaInput6149[i] = *src++;
@@ -2456,7 +2457,7 @@ void *nlaJAMMAAcknowledge2(int id, int node, int bytes, char *command) {
             continue;
         }
     }
-    return device->data_0x08 + 21;
+    return (Uint8 *) device->recvdata + 21;
 }
 
 void *nlaJAMMAAcknowledge2Double(int id, int nodes, int bytes, char *command) {
@@ -2466,7 +2467,7 @@ void *nlaJAMMAAcknowledge2Double(int id, int nodes, int bytes, char *command) {
     Uint8 *src;
     int i;
     int n;
-    KdDevice *device;
+    const KDS_DEVICE *device;
     int ret;
 
     if (bytes < 0 || bytes > 12) {
@@ -2489,7 +2490,7 @@ void *nlaJAMMAAcknowledge2Double(int id, int nodes, int bytes, char *command) {
         mpdrv_setcmd(0, 0x86, 0, 0, frame, n);
     } while (ret == -1);
     device = kdGetDevice(0);
-    src = device->data_0x08;
+    src = device->recvdata;
     src += 5;
     for (i = 0; i < 16; i++) {
         nlaInput6149[i] = *src++;
@@ -2499,7 +2500,7 @@ void *nlaJAMMAAcknowledge2Double(int id, int nodes, int bytes, char *command) {
             continue;
         }
     }
-    return device->data_0x08 + 21;
+    return (Uint8 *) device->recvdata + 21;
 }
 
 int nlaJAMMAAutoCommandEntry(int node, int bytes, char *command) {
@@ -2556,11 +2557,11 @@ int nlaOldJAMMAAccess(void) {
     Uint8 frame[64];
     Uint8 *p;
     Uint8 *src;
-    KdDevice *device;
+    const KDS_DEVICE *device;
     int i;
 
     device = kdGetDevice(0);
-    src = device->data_0x08;
+    src = device->recvdata;
     src += 5;
     for (i = 0; i < 16; i++) {
         nlaInput6149[i] = *src++;
@@ -2580,7 +2581,7 @@ int nlaOldJAMMAAccess(void) {
 
 /* Reads the I/O board's two 28-byte ID strings into dst. */
 STATIC int FUN_8c049460(Uint8 *dst) {
-    KdDevice *device;
+    const KDS_DEVICE *device;
     Uint8 *src;
     Uint8 *p;
     int id;
@@ -2593,7 +2594,7 @@ STATIC int FUN_8c049460(Uint8 *dst) {
     njWaitVSync();
     njWaitVSync();
     device = kdGetDevice(0);
-    src = device->data_0x08;
+    src = device->recvdata;
     src += 4;
     p = dst;
     for (i = 0; i < 28; i++) {

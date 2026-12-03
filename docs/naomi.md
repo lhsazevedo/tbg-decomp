@@ -342,6 +342,15 @@ Built from `naomi/src`:
   interface table `gdFsInitOvl` points at `GDFS_`'s `gdg_fs_lif_tbl`
   (returning 0, or `GDD_ERR_INIT`, before it). NAOMI's has no TOC or CD-DA
   calls.
+- `0a76b0_kdapi` (library, Shinobi's `Kdapi_.c`, written from Sega's
+  source; PSG/CSG/DSG/BSG): KAEDE, the Maple interface over `MPAPI_`.
+  Its `syChain` handlers send a frame on VBLANK (`kdSendFrame`) and read
+  it back on the Maple DMA end (`kdRecvFrame`: `_mp`'s devices copied to
+  `kdgDevice`, completed commands' callbacks run). `kdSet*` queue a
+  command, receiving first if a DMA end came while the semaphore was
+  taken; `kdDevGet*Info` decode a device's function definition blocks. In
+  gun mode a released light-gun trigger switches its port to
+  SDCKB-exclusive mode and can flash the border.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
@@ -473,7 +482,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
     `023468_io` (`io`'s part),
     `0475c4`, `021000_startup` (one halfword); library
     units `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
-    `09b9a4`, `09cc00`, `09ff98`, `0a6344`, `0a75f4`, `0b5080`, `0b7238`,
+    `09b9a4`, `09cc00`, `09ff98`, `0a6344`, `0b5080`, `0b7238`,
     `0b8ea0`, `0bd2e0`, `0bee00`, `0c3f50`, `0c525c`, `0f0320`, `0f6004`
     (unreferenced functions without a prologue, data in P, or jump-table
     targets). `scripts/decode_raw.py` turns a range of them back into

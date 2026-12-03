@@ -6,7 +6,7 @@
 #include "includes.h"
 #include "0c45e4_mpapi.h"
 #include "0c4fa4.h"
-#include "10d0ac.h"
+#include "0a76b0_kdapi.h"
 
 /* ====================
  * Compiler Definitions
@@ -23,42 +23,12 @@
 #define MP_DEV_C0 12
 #define MP_DEV_D0 18
 
-#define MP_FUNC_CONTROLLER 0x00000001
-
-#define MP_CMD_DEVICEREQUEST 0x01
-#define MP_CMD_ALLSTATUSREQUEST 0x02
-#define MP_CMD_DEVICERESET 0x03
-#define MP_CMD_DEVICEKILL 0x04
-#define MP_CMD_GETCONDITION 0x09
-#define MP_CMD_GETMEDIAINFO 0x0a
-#define MP_CMD_BLOCKREAD 0x0b
-#define MP_CMD_BLOCKWRITE 0x0c
-#define MP_CMD_GETLASTERROR 0x0d
-
-#define MP_STATETRANS_SENT 0x00000000
-#define MP_STATETRANS_RECEIVED 0x00000001
-
-/* Maple's registers, from _mp->Regs (0xa05f6c00) */
-#define REG_DMACTA _mp->Regs[0x04 / 4]
-#define REG_DMATRG _mp->Regs[0x10 / 4]
-#define REG_DMAEN _mp->Regs[0x14 / 4]
-#define REG_DMAST _mp->Regs[0x18 / 4]
-#define REG_SYSCTL _mp->Regs[0x80 / 4]
-#define REG_RAMPRT _mp->Regs[0x8c / 4]
-
 #define ADRMASK 0x0000001f
 #define ALIGN_32BYTE(adr)                  \
     if (((long)(adr)) & ADRMASK) {         \
         ((long)(adr)) += (ADRMASK + 1);    \
         ((long)(adr)) &= ~ADRMASK;         \
     }
-
-#define GETSMP()                                                \
-    if (!tas(&*_mp_SemaphoreAddress)) {                         \
-        mpdrv_dpf("***FATAL ERROR:Cannot get semaphore!\n");    \
-        return -2;                                              \
-    }
-#define RELSMP() *_mp_SemaphoreAddress = 0
 
 /* ====================
  * Initialized Globals
