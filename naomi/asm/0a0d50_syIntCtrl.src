@@ -1,4 +1,4 @@
-; 0a0d50: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0a0d50_syIntCtrl: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
           .IMPORT     _syIntBrkRteRte
           .IMPORT     _syIntExpISRBottom
