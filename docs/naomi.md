@@ -436,6 +436,10 @@ Built from `naomi/src`:
   per-slot state and parameters; levels and FX channel go to the driver
   as host commands, pan, volume and pitch (with fades) through the
   `sdDrvPstm*` members.
+- `0a75f4_knG1Smph` (library, NAOMI's "knG1Smph Ver 1.00" lock, in no
+  leak, written from the ROM; PSG/CSG/BSG): a lock taken with interrupts
+  masked, handing out a fresh key each time it is taken; given back only
+  with that key.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

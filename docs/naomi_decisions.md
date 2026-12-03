@@ -2677,6 +2677,31 @@ Each one says what was done and how to undo it.
     matching build matches; dcdiff: PSG, BSG match. Undo: revert the
     three commits.
 
+169. **NAOMI's `0a75f4_knG1Smph` (the "knG1Smph" lock) builds from C,
+    written from the ROM**: an object of NAOMI's own, "knG1Smph Ver 1.00
+    Build:Jun 25 1999 18:34:17", in no leak and no SDK library (R10.1,
+    1.55J, the NAOMI SDK's `libwin/lib`; no lib carries the string or a
+    G1-semaphore name). Four functions, each under `set_imask(15)`:
+    `FUN_8c0a75f4` (called by `syHwInit`) clears the lock and its key;
+    `FUN_8c0a7624` takes a free lock, writes the next key to its argument
+    and returns 0, else -1; `FUN_8c0a7668` frees it if its argument is
+    the key it was last taken with (0), else -1; `FUN_8c0a76a4` (called
+    by `syHwFinish`) is empty. The take/give pair's callers are `0a6344`'s
+    remainder and `0c3f50` (still asm). "G1" and "Smph" read as the G1
+    bus's semaphore, which on DC the boot ROM keeps for the GD drive; no
+    source names the functions, so the FUN names stay, and the build
+    string's pointer keeps the placeholder `const_8c10d0ac` (the SDK's
+    pattern would be a `...Build`; a name for you). The state is one
+    8-byte static (`var_8c341f24`: taken flag, key). 435536a3 carved it
+    whole out of `0a75f4`, `10d0ac` (CSG: the pointer and string) and
+    the tail of `341b34` (BSG) into one unit at `0a75f4`'s template line,
+    no remainders: only units without CSG/BSG sit between. The stand-in
+    `0a75f4.h` is retired for the unit's header. Its archive moved to
+    `naomi/asm/matched/` with the pointer labelled, the string's label
+    unexported, its pad dropped, and the static exported under
+    UNIT_TESTING. Every path is tested. NAOMI matching build matches;
+    dcdiff: PSG, CSG, BSG match. Undo: revert the two commits.
+
 ## Decided (2026-12-03)
 
 - **Guesses that match are committed**, each Taken entry marked "a guess, for
@@ -3797,3 +3822,4 @@ Each one says what was done and how to undo it.
 - naomi: `09f7d4_sd_snd_mem_get_bank_stat` (sg_sd 2.02.01's member) builds from C, written from the ROM; `09f434`, `09f600` renamed after their members, still asm (non-matching C kept aside); `1133e0.h` retired for `sg_sd_private.h` (Taken 166).
 - naomi: `10a94c` carved into the seven `sdPstmGet*` members (sg_sd 2.02.01), each built from C, written from the ROM; archives in `naomi/asm/matched/` (Taken 167).
 - naomi: `1099f0`, `37dfcc`, `10a290` and `0fa268` carved into their sg_sd members; ten `sdPstm*` members (`GetFlg`, `GetCurAdr`, `GetStat`, `SetBasePrm`, `SetDrctLev`, `SetFxCh`, `SetFxLev`, `SetPan`, `SetPitch`, `SetVol`) built from C, written from the ROM; `0fa388_sd_pstm_on_mem_server` still asm (Taken 168).
+- naomi: `0a75f4_knG1Smph` (NAOMI's "knG1Smph" lock, in no leak; carved out of `0a75f4`, `10d0ac` and `341b34`'s tail) builds from C, written from the ROM; `0a75f4.h` retired; its archive in `naomi/asm/matched/` (Taken 169).

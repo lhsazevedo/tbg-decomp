@@ -1,11 +1,13 @@
-; lib/sdk/0a75f4_knG1Smph: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0a75f4_knG1Smph: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
           .EXPORT     _FUN_8c0a75f4
           .EXPORT     _FUN_8c0a7624
           .EXPORT     _FUN_8c0a7668
           .EXPORT     _FUN_8c0a76a4
-          .EXPORT     _const_8c10d0b0
+          .EXPORT     _const_8c10d0ac
+          .AIFDEF     UNIT_TESTING
           .EXPORT     _var_8c341f24
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _FUN_8c0a75f4:
           STC         sr,R0
@@ -111,7 +113,7 @@ LP_8c0a76a8:
 LP_8c0a76ac:
           .DATA.L     _var_8c341f24
           .SECTION    CSG, DATA, ALIGN=4
-LCSG_8c10d0ac:
+_const_8c10d0ac:
           .DATA.L     _const_8c10d0b0
 _const_8c10d0b0:
           .DATA.L     H'476E6B0A
@@ -125,7 +127,7 @@ _const_8c10d0b0:
           .DATA.L     H'39393931
           .DATA.L     H'3A383120
           .DATA.L     H'313A3433
-          .DATA.L     H'00000A37
+          .DATA.B     H'37,H'0A,0
           .SECTION    BSG, DATA, ALIGN=4
 _var_8c341f24:
           .RES.B      8

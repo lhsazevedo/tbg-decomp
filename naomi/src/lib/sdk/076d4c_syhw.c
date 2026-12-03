@@ -5,7 +5,7 @@
 #include "0a088c_syChain.h"
 #include "0a0d50_syIntCtrl.h"
 #include "0a0f48_sySq.h"
-#include "0a75f4.h"
+#include "0a75f4_knG1Smph.h"
 #include "includes.h"
 
 /* ====================

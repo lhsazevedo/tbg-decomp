@@ -1202,6 +1202,18 @@ return [
         ],
         [
             "tests" => [
+                "tests/lib/sdk/0a75f4_knG1Smph/8c0a75f4_FUN.php",
+                "tests/lib/sdk/0a75f4_knG1Smph/8c0a7624_FUN.php",
+                "tests/lib/sdk/0a75f4_knG1Smph/8c0a7668_FUN.php",
+                "tests/lib/sdk/0a75f4_knG1Smph/8c0a76a4_FUN.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0a75f4_knG1Smph.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/0a75f4_knG1Smph.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/lib/sdk/0a6344_pdvib/8c0a6344_pdVibIsReady.php",
                 "tests/lib/sdk/0a6344_pdvib/8c0a636a_pdVibSetStopTime.php",
                 "tests/lib/sdk/0a6344_pdvib/8c0a641e_pdVibStart.php",
