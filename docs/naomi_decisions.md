@@ -1925,6 +1925,17 @@ Each one says what was done and how to undo it.
     Found by an agent (`naomi_wip/r10_picks/agent_p`). Undo: revert the
     commit.
 
+145. **NAOMI's `04b1e4` (libjamma's `nlajfunc.c`) builds from C**: the 16
+    reply handlers and `nlaJAMMAAckFunctionTable`, written from Sega's
+    `nlajfunc.c` 1.10 (1.9's code), which rebuilds the unit byte-exact; the
+    handlers take `jvs`' `JvsCursor` (the SDK's `NLAJ_ACK_INFO`, same
+    layout) and the table drops the SDK's `(void *)` casts. Its archive
+    moved to `naomi/asm/matched/` (`naomi/tests.php` points the group
+    there) and the NAOMI matching build matches; dcdiff: D matches. The
+    archive's raw `jammaAnyReq1DataAckFunc` (`LAB_8c04b328`, `.DATA.L`) is
+    decoded, labelled and exported, so its test runs on both objects.
+    Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3087,3 +3098,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s `FUN_8c0478ec` matches through a `size` pointer read two ways (guesses, for review; Taken 119's dead store gone): every `0475c4` function matches (Taken 142).
 - naomi: `0475c4` builds from C in the NAOMI matching build, its archive in `naomi/asm/matched/`; its uncalled SDK functions kept public for the lint (Taken 143).
 - naomi: `cart`'s `nlaPFSBDecodeRead` matches (a `data` local narrowed in its first store, the limit copied in the `for` init) and `cart` builds from C (Taken 144).
+- naomi: `04b1e4` (libjamma's `nlajfunc.c`, the JVS reply handlers) builds from C, from Sega's source; its archive in `naomi/asm/matched/` (Taken 145).

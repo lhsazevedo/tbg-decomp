@@ -975,6 +975,30 @@ return [
         ],
         [
             "tests" => [
+                "tests/04b1e4/8c04b1e4_jammaResetFunc.php",
+                "tests/04b1e4/8c04b200_jammaMainIDFunc.php",
+                "tests/04b1e4/8c04b238_jamma1Req0AckFunc.php",
+                "tests/04b1e4/8c04b248_jamma1ReqReportOnlyAckFunc.php",
+                "tests/04b1e4/8c04b268_jammaAnyReqReportOnlyAckFunc.php",
+                "tests/04b1e4/8c04b2b4_jamma1Req1DataAckFunc.php",
+                "tests/04b1e4/8c04b2e8_jammaStringAckFunc.php",
+                "tests/04b1e4/8c04b328_jammaAnyReq1DataAckFunc.php",
+                "tests/04b1e4/8c04b388_jammaPlayerSwitchAckFunc.php",
+                "tests/04b1e4/8c04b40c_jammaChannelAckFunc.php",
+                "tests/04b1e4/8c04b462_jammaScreenAckFunc.php",
+                "tests/04b1e4/8c04b4a8_jammaHopperAckFunc.php",
+                "tests/04b1e4/8c04b4ee_jammaCoinSlotFunc.php",
+                "tests/04b1e4/8c04b51a_jammaAnalogOutFunc.php",
+                "tests/04b1e4/8c04b54a_jammaPrinterOutputFunc.php",
+                "tests/04b1e4/8c04b54e_jammaPrinterControlFunc.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/04b1e4.obj",
+                "../build/output_test_naomi/naomi/src/04b1e4.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/028ce4_title/8c028ce4_rowSlideOut.php",
                 "tests/028ce4_title/8c028d60_rowSlideIn.php",
                 "tests/028ce4_title/8c028e00_rowShown.php",

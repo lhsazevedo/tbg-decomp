@@ -297,6 +297,11 @@ Built from `naomi/src`:
   `nlaJAMMAInit` and `nlaJAMMASetPrimaryNode`, and reads the boards' state.
   The types' names are the JVS protocol's; the frame header's fields
   (`JvsFrame`) are inferred.
+- `04b1e4` (library, libjamma's `nlajfunc.c`, written from Sega's source):
+  `jvs`' reply handlers, by command in `nlaJAMMAAckFunctionTable`. Each steps
+  a `JvsCursor` past its command (and the command's data) and its report
+  (and the report's data, none after a parameter error, 2) and returns the
+  report.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
@@ -427,7 +432,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   - code no function start reaches, emitted as `.DATA.W`: game units
     `023468_io` (`io`'s part),
     `0475c4`, `021000_startup` (one halfword); library
-    units `04b1e4`, `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
+    units `04bca4`, `0705c0`, `073374`, `076b5c`, `076fe4`,
     `09b9a4`, `09cc00`, `09ff98`, `0a6344`, `0a75f4`, `0b5080`, `0b7238`,
     `0b8ea0`, `0bd2e0`, `0bee00`, `0c3f50`, `0c525c`, `0f0320`, `0f6004`
     (unreferenced functions without a prologue, data in P, or jump-table
