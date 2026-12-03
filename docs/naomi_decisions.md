@@ -1632,6 +1632,18 @@ Each one says what was done and how to undo it.
     test build); the archive has an unnamed `.RES.B 1` before the label.
     Undo: revert the commit.
 
+124. **`TitleDrawPrompt_8c02b8d4` has dead code before its switch** (Decided
+    2026-12-02: kept as the best form, not a match; to revisit after the
+    100% match): `if (0)` with two `njPrintD` of `anim.u1` and
+    `var_creditInfo_8c1d8d20.player_0x00[0].status_0x0c`, the content a
+    guess (any two fields of the same two objects give the same). `blink`
+    lands in r11 as in the ROM: 40 -> 20. Left: `&anim`,
+    `&var_creditInfo` and `blink = 0` load at their uses, where the ROM
+    loads them at entry. Found by the fifth pass, measured again on top of
+    Taken 122 (`naomi_wip/title_combo`, move `p9.print2`). No other
+    function moves; the unit still built from asm. Undo: revert the
+    commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2297,7 +2309,7 @@ Each one says what was done and how to undo it.
     `var_gameStarted`: no effect; `unsigned short`: worse. Open question:
     what unsigned zero precedes `var_loadingStarted`'s store in NAOMI's
     source.
-  - `TitleDrawPrompt` (40 after Taken 122; 44 before): NAOMI keeps `&anim` in r5 and
+  - `TitleDrawPrompt` (20 after Taken 124, 40 after Taken 122; 44 before): NAOMI keeps `&anim` in r5 and
     `&var_creditInfo` in r6 from the entry (two-reference values, frame.md
     9) and sets `blink` before the array copies. A `CreditData *credits`
     local as in `TitleDrawCredits`: no effect. Closest (34) was `int
@@ -2618,3 +2630,4 @@ Each one says what was done and how to undo it.
 - naomi: `title`'s three misses, combination search recorded under Open (`naomi_wip/title_combo`): only Taken 122 kept; `drawRows` 18, `stopMapTask` 36, `TitleDrawPrompt` 40.
 - naomi/src: Taken 121 reverted (not a match; Decided 2026-12-02): the `nlaJAMMAAcknowledge2` pair back at 25 and 17 with the `&top` test; 395 -> 423, the finding under Open.
 - src, naomi/asm: `io`'s placeholder after the system-switch byte is `Uint32 var_8c173d60[128]`, the pad byte left to SHC's alignment; same B (Taken 123).
+- naomi/src: `title`'s `TitleDrawPrompt` keeps the two dead `njPrintD` before its switch: 40 -> 20, not a match (Taken 124).

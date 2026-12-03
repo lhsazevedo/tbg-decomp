@@ -1788,6 +1788,12 @@ void TitleDrawPrompt_8c02b8d4(int layout) {
         }
         IoSetLamps_8c024560(-128, 0);
     } else if (!var_loadingStarted_8c1d90a4) {
+        /* Retail dead code: the original holds &anim and &var_creditInfo from
+           entry, each read once. Its content is a guess. */
+        if (0) {
+            njPrintD(NJM_LOCATION(0, 0), anim.u1, 3);
+            njPrintD(NJM_LOCATION(0, 1), var_creditInfo_8c1d8d20.player_0x00[0].status_0x0c, 1);
+        }
         switch (var_creditInfo_8c1d8d20.player_0x00[0].status_0x0c) {
             case 0:
                 if (blink) {
