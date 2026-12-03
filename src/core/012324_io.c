@@ -1432,13 +1432,14 @@ int IoRankInsert_8c02476e(int table, int stage) {
         keys[4] = entry->time_0x0c;
         keys[5] = time;
         if (init_compares_8c0588b8[0](keys)) {
-            for (j = 9; j > i; j--) {
-                entries[j].name_0x01[0] = entries[j - 1].name_0x01[0];
-                entries[j].name_0x01[1] = entries[j - 1].name_0x01[1];
-                entries[j].name_0x01[2] = entries[j - 1].name_0x01[2];
-                entries[j].stage_0x04 = entries[j - 1].stage_0x04;
-                entries[j].score_0x08 = entries[j - 1].score_0x08;
-                entries[j].time_0x0c = entries[j - 1].time_0x0c;
+            /* (int): as in IoSendOutputs, the original adds j + 1 on its own. */
+            for (j = 8; j >= i; j--) {
+                entries[(int)(j + 1)].name_0x01[0] = entries[j].name_0x01[0];
+                entries[(int)(j + 1)].name_0x01[1] = entries[j].name_0x01[1];
+                entries[(int)(j + 1)].name_0x01[2] = entries[j].name_0x01[2];
+                entries[(int)(j + 1)].stage_0x04 = entries[j].stage_0x04;
+                entries[(int)(j + 1)].score_0x08 = entries[j].score_0x08;
+                entries[(int)(j + 1)].time_0x0c = entries[j].time_0x0c;
             }
             entry->stage_0x04 = keys[1];
             entry->score_0x08 = keys[3];

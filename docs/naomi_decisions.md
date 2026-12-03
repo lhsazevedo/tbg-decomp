@@ -1754,6 +1754,18 @@ Each one says what was done and how to undo it.
     `sim.py` runs the allocator's sort model over constraints). `io` 152
     -> 99. Undo: revert the commit.
 
+133. **`IoRankInsert_8c02476e`'s shift loop runs `j = 8..i`, copying `[j]`
+    to `[(int)(j + 1)]`** (was `j = 9..i+1`, `[j - 1]` to `[j]`): NAOMI's
+    shape; the cast keeps `j + 1` from folding into the displacement, as
+    in Taken 131 (without it 118). 95 -> 91, not a match: left `entries`/
+    `entry` in r14/r12 (the ROM's r12/r14), 0x80 in r8 (ours 8), and the
+    rank loop, where NAOMI runs `j = 0..8` with `[j + 1]` apart from `[j]`
+    and strength-reduces only the arm accesses (no spelling tried does:
+    SHC canonicalises `(int)j`, `(long)j`, `j + 0` back to one address;
+    `(short)j` 112; 32 cast combinations 143-166). No guess. Found by an
+    agent (`naomi_wip/r10_picks/agent_f`). `io` 99 -> 95. Undo: revert the
+    commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2386,7 +2398,7 @@ Each one says what was done and how to undo it.
     an `int *` count with `len`, `(int)` address sums, `k + len`, the
     stores reordered; worse: empty dead blocks between the stores
     (151-202), a `volatile` row (diagnostic, 134 but still folded).
-  - `IoRankInsert` 95 (Taken 118: `time` one local; 151 before).
+  - `IoRankInsert` 91 (Taken 133: the shift loop's shape; 95 after Taken 118: `time` one local; 151 before).
     Left: `entries` and `entry` swap r12/r14, and the loops: NAOMI's
     shift loop counts `j = 8` down to `i` with two pointer IVs, its
     rank loop is `j = 0..8` over `[j]`/`[j + 1]`; ours keeps `j = 9; j
@@ -2877,3 +2889,4 @@ Each one says what was done and how to undo it.
 - naomi: `0475c4`'s `nlaLoadBootService` and `FUN_8c047716`, agent pass recorded under Open (creation-order and slot-frequency ties).
 - src: `io`'s `IoSendOutputs` casts its `len + k` subscripts, so SHC does not fold them into displacements: 136 -> 0, DC unchanged (Taken 131).
 - src: `io`'s `readReplies` reads each reply in three statements with an `offset` local, the counts through `board`: 53 -> 0 (Taken 132).
+- src: `io`'s `IoRankInsert` shift loop in NAOMI's shape with a cast `j + 1`: 95 -> 91, not a match (Taken 133).
