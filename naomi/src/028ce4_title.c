@@ -307,35 +307,6 @@ STATIC CourseSelectMode init_courseSelectModes_8c0620e8[4] = {
     courseSelectFadeOut_8c02b510,
 };
 
-/* Digits 0-9 on the title sheet. */
-STATIC Sint8 init_digitSprites_8c0620f8[12] = {5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
-
-/* By whether free play is set. */
-STATIC CoinStatusDraw init_coinStatusDraws_8c062160[2] = {drawCoinPlay_8c02bcce, drawFreePlay_8c02bbfc};
-
-/* A frame of each title state, by MenuState's state_0x18. */
-STATIC TitleState init_titleStates_8c062168[19] = {
-    titleLoading_8c02bd74,
-    exportWarning_8c02bdf4,
-    firstLogoFadeIn_8c02beac,
-    firstLogoShown_8c02bee4,
-    firstLogoFadeOut_8c02bf20,
-    secondLogoFadeIn_8c02bf5a,
-    secondLogoShown_8c02bf8a,
-    secondLogoFadeOut_8c02bfc6,
-    thirdLogoFadeIn_8c02c000,
-    thirdLogoShown_8c02c030,
-    thirdLogoFadeOut_8c02c06c,
-    titleFadeIn_8c02c0b8,
-    busSlide_8c02c134,
-    flagReveal_8c02c1ac,
-    titleFadeInDirect_8c02c220,
-    pressStart_8c02c320,
-    startPressed_8c02c450,
-    startPressedFadeOut_8c02c4ce,
-    timeOut_8c02c580,
-};
-
 /* ====================
  * Functions
  * ====================
@@ -1749,6 +1720,83 @@ void TitleShowCourseSelect_8c02b7ba(void) {
     RouteSetLatch_8c014330();
     AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteClearLatch_8c014322);
 }
+
+/* ====================
+ * Initialized Globals (continued)
+ * ====================
+ */
+
+/* Defined here, after requestMap_8c02a4a8: the ROM's strings for these
+ * initializers follow its local groups'. */
+
+/* Digits 0-9 on the title sheet. */
+STATIC Sint8 init_digitSprites_8c0620f8[12] = {5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
+
+/* Unreferenced. */
+STATIC ResourceGroupInfo init_commonResourceGroup_8c044244 = {
+    "arcade_common_parts.dat",
+    "arcade_common.dat",
+    "arcade_common.pvm",
+    1
+};
+ResourceGroupInfo init_titleResourceGroup_8c044254 = {
+    "title_parts.dat",
+    "title.dat",
+    "arcade_title.pvm",
+    1
+};
+ResourceGroupInfo init_mainMenuResourceGroup_8c044264 = {
+    "menu_parts.dat",
+    "menu.dat",
+    "menu.pvm",
+    2
+};
+ResourceGroupInfo init_practice01ResourceGroup_8c044274 = {
+    "practice01_parts.dat",
+    "practice01.dat",
+    "practice01.pvm",
+    3
+};
+ResourceGroupInfo init_practice02ResourceGroup_8c044284 = {
+    "practice02_parts.dat",
+    "practice02.dat",
+    "practice02.pvm",
+    5
+};
+
+/* Unreferenced; init_digitSprites_8c0620f8's bytes again. */
+STATIC Sint8 init_8c062154[12] = {5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
+
+/* By whether free play is set. */
+STATIC CoinStatusDraw init_coinStatusDraws_8c062160[2] = {drawCoinPlay_8c02bcce, drawFreePlay_8c02bbfc};
+
+/* A frame of each title state, by MenuState's state_0x18. */
+STATIC TitleState init_titleStates_8c062168[19] = {
+    titleLoading_8c02bd74,
+    exportWarning_8c02bdf4,
+    firstLogoFadeIn_8c02beac,
+    firstLogoShown_8c02bee4,
+    firstLogoFadeOut_8c02bf20,
+    secondLogoFadeIn_8c02bf5a,
+    secondLogoShown_8c02bf8a,
+    secondLogoFadeOut_8c02bfc6,
+    thirdLogoFadeIn_8c02c000,
+    thirdLogoShown_8c02c030,
+    thirdLogoFadeOut_8c02c06c,
+    titleFadeIn_8c02c0b8,
+    busSlide_8c02c134,
+    flagReveal_8c02c1ac,
+    titleFadeInDirect_8c02c220,
+    pressStart_8c02c320,
+    startPressed_8c02c450,
+    startPressedFadeOut_8c02c4ce,
+    timeOut_8c02c580,
+};
+
+/* ====================
+ * Functions (continued)
+ * ====================
+ */
 
 void TitleLoadPromptTexture_8c02b8a4(void) {
     NJS_TEXLIST *list = &var_promptTexture_8c1d9140.list_0x38;
