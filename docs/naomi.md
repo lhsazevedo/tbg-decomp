@@ -55,8 +55,8 @@ the test build); there is no regular build.
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
   then the game, then 624 R10.1 library members named one by one
-  (`input lib(member)`) and one of 1.55J's (`@SDK:1.55J@`), interleaved
-  with the 97 library-side units
+  (`input lib(member)`), 5 of 1.55J's (`@SDK:1.55J@`) and 19 of the NAOMI
+  SDK's (`@SDK:NAOMI@`), interleaved with the 77 library-side units
   (`input @naomi/<name>@`), in NAOMI's order. No `library` line: nothing is
   pulled in implicitly. A library-side unit builds like a game one: from its
   `naomi/asm` file while that exists, from `naomi/src/<name>.c` after.
@@ -243,8 +243,12 @@ its only referrer (nothing between them has D). Others may still hide in the gam
 units' data under generated names.
 
 Library side: 624 R10.1 members (ninja 359, sg_sd 119, sh4nlfzn 73, shinobi
-51, cri_adxs 17, sofdecfx 3, sg_mw 2), 1.55J's `sg_sd.lib(sd_pstm_get_stat_)`
-(Taken 172) and 97 library-side units for what they do not account for. At the bootstrap, 102 `naomi/asm` units: 44 in
+51, cri_adxs 17, sofdecfx 3, sg_mw 2), 5 of 1.55J's (`Ninja.lib`'s
+`njCnkShapeS_`, `njCnkEasyPolygon_`; `sg_sd.lib`'s `sd_pstm_get_stat_`,
+`sd_drv_midi_set_speed_`; `shinobi.lib`'s `pdmain_`), 19 of the NAOMI SDK's
+(`libkamui.lib`: 16 Kamui members; `shinobi.lib`: `syCache_`, `syMalloc_`,
+`pdvib_`) (Taken 172, 173), and 77 library-side units for what they do not
+account for. At the bootstrap, 102 `naomi/asm` units: 44 in
 PSG (0x21538 bytes, the largest `0b8ea0`, `0f0320`, `09cc00`, `0f6004`, `076fe4`), 7 in the runtime's P
 (0xD9C), 15 in CSG, 15 in DSG, 1 in DSG32, 16 in BSG, 2 in BSG32, 1 each in
 C and DSGLH. The units with labels named from an SDK member (its bytes,
@@ -258,7 +262,8 @@ match no member: `04b1ac`, `04bca4`, `0583f8`, `076b5c`, `09f230`,
 `10d058`, `10d180`, `112cb0`, `1133e0`, `113750`, `1195a8`, `1195b4`,
 `1195c0`, `119970`, `329688`, `332310`, `34f164`, `37dfcc` (`37dfcc` only
 within 2 bytes of 1.55J `sg_sd`). Since linked from R10.1 (Taken 164,
-165): `04af84`, `072c18`, `09647c`, `1133e0`, `1195b4`, `329688`. Of
+165): `04af84`, `072c18`, `09647c`, `1133e0`, `1195b4`, `329688`; from
+1.55J (Taken 173): `113750` (`njCnkShapeS_`'s DSG). Of
 the rest, the largest are library from SDK revisions we lack, not ports: `0ab094` is Ninja's
 `njLoadTextureLN_` (its exported name, Ninja texture imports only, its two
 static loaders reached only from Ninja's `@library` table in `113568`; it
@@ -267,10 +272,10 @@ mismatches every DC and R10.1 member, 0x1670-0x1744 bytes), `0fa268` is
 `sg_sd.lib` under other bytes) and `076b5c` the NAOMI system init (`sy*Init`,
 `nlaGetBootFlag`, called only from `@library` units).
 
-Sega's hand-written asm stays asm: `09ff98_syCache` (Shinobi's `syCache_`,
-PSG/CSG/BSG) is the leak's `SG_CACHE/roundnear/syCache_.src` (Ver 1.52)
-byte for byte, labelled with its names. The leak's `KAEDE/MPSMP_.SRC`
-(`_mp_Semaphore*`) is R10.1's `mpsmp_`, linked.
+NAOMI Kamui (the NAOMI SDK's `libkamui.lib`) is linked but for
+`internal_`, whose build string ("KM1Naomi Ver 1.33", Nov 15 1999) is not
+the SDK's (Ver 1.33.0.0, Feb 04 2000): it stays asm, `0b7240_internal`. The
+leak's `KAEDE/MPSMP_.SRC` (`_mp_Semaphore*`) is R10.1's `mpsmp_`, linked.
 
 ## NAOMI-only units
 
@@ -345,12 +350,6 @@ Built from `naomi/src`:
   taken; `kdDevGet*Info` decode a device's function definition blocks. In
   gun mode a released light-gun trigger switches its port to
   SDCKB-exclusive mode and can flash the border.
-- `073a38_syMalloc` (library, Shinobi's `syMalloc_.c`, written from
-  Sega's source; PSG/CSG/BSG): K&R's malloc over one heap, every block
-  32-byte aligned and the whole heap put on the free list by
-  `syMallocInit`. `malloc`, `free`, `calloc`, `realloc` and their `sy*`
-  forms call through `sygMallocIFPtr` (`syMallocChangeIF`; NULL restores
-  `sygMallocIF`, the default first-fit allocator), each under IMASK 15.
 - `076d4c_syhw` (library, Shinobi's `Syhw_.c` as NAOMI's "syHwKn" build
   has it, written from Sega's source; PSG/CSG/DSG): `syHwInit` clears the
   INTC priorities, writes Holly's DMA, interrupt-mask and G2 registers
@@ -366,19 +365,12 @@ Built from `naomi/src`:
   `sg_syCbl`, written from the ROM; PSG/CSG/DSG): `syCblCheckCable`
   answers VGA or RGB from the system settings' display mode,
   `syCblCheckBroadcast` always NTSC; `syCblCheck` is `sg_syBrd.c`'s.
-- `0a6344_pdvib` (library, Shinobi's `PDVIB_`, from Sega's leaked
-  source; PSG/CSG/BSG): the vibration pack's `pdVib*`, NAOMI's Ver 1.02,
-  the leak's 2.01 without its frequency floor.
-- `073374_pdmain` (library, Shinobi's `PDMAIN_`, from Sega's leaked
-  source as is; PSG/CSG/BSG): the controller library's `pd*` (Ver 1.50),
-  its server and gun functions.
-- `0c2f6c_sd_sys_set_err_callback`, `0f9f74_sd_drv_midi_set_speed`,
-  `0fa0b8_sd_drv_pstm_set_pitch`, `09f230_sd_memblk_get_stat` (library,
-  sg_sd 2.02.01's members of those names, written from the ROM; PSG, the
-  two `sd_drv_*` a BSG host command each): `sdSysSetErrCallback` stores the
-  callback unchecked; `sdDrvMidiSetSpeed` and `sdDrvPstmSetPitch` (pitch
-  within +-6399, slot -1 for all) send the value biased by 0x8000 as a host
-  command; `sdMemBlkGetStat` reads a block's stat, running the server first
+- `0c2f6c_sd_sys_set_err_callback`, `0fa0b8_sd_drv_pstm_set_pitch`,
+  `09f230_sd_memblk_get_stat` (library, sg_sd 2.02.01's members of those
+  names, written from the ROM; PSG, `sd_drv_pstm_set_pitch` a BSG host
+  command): `sdSysSetErrCallback` stores the callback unchecked;
+  `sdDrvPstmSetPitch` (pitch within +-6399, slot -1 for all) sends the
+  value biased by 0x8000 as a host command; `sdMemBlkGetStat` reads a block's stat, running the server first
   when entered with interrupts masked. `sg_sd_private.h` holds the sound
   library's private types (`sdgWrkPtr`'s work, host commands) as laid out
   from the ROM, under our names.
@@ -547,8 +539,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
     `023468_io` (`io`'s part),
     `0475c4`, `021000_startup` (one halfword); library
     units `04bca4`, `0705c0`, `076b5c`, `076fe4`,
-    `09b9a4`, `09cc00`, `0a6344`, `0b5080`, `0b7238`,
-    `0b8ea0`, `0bd2e0`, `0bee00`, `0c3f50`, `0c525c`, `0f0320`, `0f6004`
+    `09b9a4`, `09cc00`, `0bee00`, `0c3f50`, `0c525c`
     (unreferenced functions without a prologue, data in P, or jump-table
     targets). `scripts/decode_raw.py` turns a range of them back into
     instructions, pools and labels;
@@ -566,8 +557,9 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
 - R10.1 objects the scan found but that are not linked (their place went to
   `naomi/asm`): NAOMI Kamui's `kmglobal`, `kmimem`, `kmvtxbuf`, `tactrl`
   (same bytes, but every R10.1 reference to `_kmiDeviceExtension` lands 4
-  bytes short of NAOMI's), `kmvertex` (relocations disagree), `kmutil` (its
-  build string is from Nov 15 1999, R10.1's Jul 26 1999); `njSystem_`
+  bytes short of NAOMI's; linked from the NAOMI SDK since Taken 173), `kmvertex` (relocations disagree), `kmutil` (its
+  build string is from Nov 15 1999, R10.1's Jul 26 1999; no SDK we have
+  holds that build); `njSystem_`
   (`__nj_version` 0x01200106, R10.1's 0x01100111); `memcpy8_` (inside
   NAOMI Kamui's `kmasm_`); `mw_rnacs`, `sfd_win`, `kmuConvertFBtoBMP`
   (coincidences inside other code); the `sd_snd_mem_write_*` stubs at
@@ -634,7 +626,7 @@ with its copy where NAOMI inserts new ones:
 | `vmMenuTask` | `NAOMI_CHANGE_MENU_STATE_WORD_0X78` | `MenuState` has a word of NAOMI's own at 0x78 (unidentified; `title` owns the struct), so `bupInfo_0x78` is at 0x7c |
 | `var_bootSentinel` | `NAOMI_CHANGE_BOOT_SENTINEL_8_BYTES` | 8 bytes (DC 12): `IoCheckColdBoot`'s `strcpy` of "FortyFive" runs 2 bytes into `io`'s B (`var_8c173d2c`, which nothing reads) |
 | `inputManualTask`, `inputAutoTask` | `NAOMI_CHANGE_NO_PAD_VIB_PORT` | No vibration pack lookup on ports 1/2, and no clearing of the pad state when port 0 has no controller; the manual task sets `var_vibport` to -1 every frame, the auto task leaves it (its `else` is empty) |
-| `IoInstall`, `inputRawTask` | `NAOMI_CHANGE_INPUT_RAW_TASK` | New: mode 2 installs a task that copies port 0's held buttons as they are (`pdGetPeripheral` is lib unit `073374_pdmain`'s: Shinobi's `PDMAIN_`) |
+| `IoInstall`, `inputRawTask` | `NAOMI_CHANGE_INPUT_RAW_TASK` | New: mode 2 installs a task that copies port 0's held buttons as they are (`pdGetPeripheral` is Shinobi's `PDMAIN_`, linked from 1.55J's `shinobi.lib`) |
 | `FUN_8c023a4e`, `FUN_8c023ab8`, `FUN_8c023b74`, `FUN_8c023b84` | `NAOMI_CHANGE_MOTOR_STATUS` | New: the motor board's status check (`~` of bits 15-12 of `io`'s two I/O words; 0xff 31 times in a row moves `io`'s link to phase 2, codes E0-E3/E6-E9/EA to phase 1) and its "MOTOR TROUBLE CODE" / "MOTOR NETWORK ERROR" prints; `io`'s motor state machine (`init_motorPhases_8c0585c4`/`init_motorModes_8c0585d8`) calls them. The I/O words are `Uint16[4]`s, the form that matches |
 | `motorPhaseStart_8c023be8` to `IoInit_8c024e8e` (57 functions) | `NAOMI_CHANGE_CABINET_IO` | New: the cabinet's I/O, NAOMI's code from 8C023BE8 on in `io`'s object (see `023468_io` above) |
 | `BusCameraUpdate` | `NAOMI_CHANGE_ARCADE_VIEW_BUTTON` | The view changes on the cabinet's switch 0x10 (`io`'s `IoGetSwitches_8c024c7e(1, mask)`, pressed switches) instead of the pad's Y, and never in the attract demo |

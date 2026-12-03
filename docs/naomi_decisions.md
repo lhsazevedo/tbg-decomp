@@ -2768,6 +2768,52 @@ Each one says what was done and how to undo it.
     in check_naming's NO_HEADER_ALLOWLIST went with `syIntCtrl_`'s C.
     NAOMI matching build matches. Undo: revert the two commits.
 
+173. **Library-side sweep of 1.55J's and the NAOMI SDK's libraries: 23
+    more members linked**. Every member of `155j/shinobi/lib/*.lib` and
+    `naomisdk/libwin/lib/*.lib` (all one format; splitlib.py splits them)
+    whose code, relocations masked, lies inside a library-side unit (asm or
+    C), then its relocation targets, data and build string checked against
+    the ROM; data-only members by their export names (none new). Each
+    linked one replaces its pieces; the NAOMI matching build matches:
+    - 1.55J `Ninja.lib`: `njCnkShapeS_` for `0b387c` and `113750` (its
+      DSG), `njCnkEasyPolygon_` for `0b5080`.
+    - NAOMI SDK `shinobi.lib`: `syCache_` for `09ff98_syCache` (asm),
+      `syMalloc_` for `073a38_syMalloc` and `pdvib_` for `0a6344_pdvib`
+      (C, Taken 153, 158), build strings included.
+    - 1.55J `shinobi.lib`'s `pdmain_` for `073374_pdmain` (C, Taken 159;
+      its "Jun 17 1999" string is 1.55J's, the NAOMI SDK's is Jul 30) and
+      `sg_sd.lib`'s `sd_drv_midi_set_speed_` for
+      `0f9f74_sd_drv_midi_set_speed` (C, Taken 162).
+    - NAOMI SDK `libkamui.lib` (NAOMI Kamui): `kmvtxbuf_` for `0bd2e0`,
+      `343a18`, `1194a0` and `10d560`'s head (its rest, `kmutil`'s CSG
+      from the build string's pointer on, is now `10d5d0`); `fballoc_`,
+      `hwinit_`, `inifile_`, `interupt_`, `kmasm_`, `kmframe_`,
+      `kmimem_`, `tactrl_`, `video_` for the whole of `0f0320`, `0f6004`,
+      `112110`, `119634`, `350da8` (just after R10.1's `dma_`);
+      `kmcalbac_`, `kmdevice_`, `kmglobal_`, `kmsrvice_`, `kmsurfac_`,
+      `kmtex_` for `0b7238`, `0b8ea0`, `10d1d0`, `119058`, `343480`, less
+      `internal_`. Each member's own section padding stands in for the
+      gap units' zero halfwords.
+    Kept as asm: NAOMI Kamui's `internal_` (code, DSG, BSG the SDK's, but
+    its build string is "KM1Naomi Ver 1.33 Build:Nov 15 1999" where the
+    SDK's is "Ver 1.33.0.0 Build:Feb 04 2000"): carved out of those five
+    into `0b7240_internal` (its 8-byte alignment pad kept), placed with
+    the family after R10.1's `debugvq_`, whose DSG comes before it. So the
+    linked Kamui members come from a later build of the library than the
+    ROM's, byte for byte the same. Refused: `kdapi_` (1.55J's build string
+    differs, as R10.1's), the NAOMI SDK's `pdmain_` (build string Jul 30
+    1999), `kmutil` (Nov 15 1999 in no SDK we have), 1.55J's
+    `internal_kamui_lib_` (other code), the `sd_snd_mem_write_*` stubs at
+    `0c264c` (identical; still under Open), `memcpy8_`, `mw_rna`,
+    `mpvasec`, `sfd_win`, `kmChangeDisplayDitherMode`, `kmiAsmcallback`,
+    `nl_inv_camera_vec` (coincidences or names only). Seven members
+    sh4objtest cannot read (libnaomi `m0019`, libnaomik2 `m0020`, 1.55J
+    cri_adxs `m0007`, sg_mw `m0017`, sofdec `m0072`, `m0075`, `m0082`)
+    went unchecked. The ported C's tests and archives went with it;
+    `pdVibGetUnitInfoCallback` and `sdDrvMidiSetSpeed` left KEEP_PUBLIC,
+    and `kdDevGetVibrationInfo` and seven `sdPstmGet*` joined it (only
+    linked members call them now). Undo: revert the commits.
+
 ## Decided (2026-12-03)
 
 - **Guesses that match are committed**, each Taken entry marked "a guess, for
@@ -3930,3 +3976,4 @@ Each one says what was done and how to undo it.
 - naomi: `0a678c_gdRmc` (NAOMI's "gdRmc", the GD controller interface over the ROM board, in no leak; `0a6344`'s rest, `10cdd4`, `113550`, `341b34` merged) builds from C, written from the ROM; `0a6344.h` retired; its archive in `naomi/asm/matched/` (Taken 170).
 - naomi: `0fb420` (NAOMI's GD default handler, in no SDK) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 171).
 - naomi: `syChain_`, `syIntCtrl_`, `sySq_`, `sh4tmr_`, `syMmu_` (R10.1 `shinobi.lib`) and `sd_pstm_get_stat_` (1.55J `sg_sd.lib`) linked in place of their ported C (Taken 172).
+- naomi: 23 more stock members linked from 1.55J (`njCnkShapeS_`, `njCnkEasyPolygon_`, `pdmain_`, `sd_drv_midi_set_speed_`) and the NAOMI SDK (`syCache_`, `syMalloc_`, `pdvib_`, 16 of `libkamui`'s Kamui members) in place of gap units and ported C; Kamui's `internal_` (other build string) carved into `0b7240_internal` (Taken 173).
