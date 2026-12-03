@@ -2,7 +2,7 @@
 /* 8c0f9d20: sg_sd's sd_memblk_end_transfer_handller_ (2.02.01, in no leak): written from the ROM. */
 #include <shinobi.h>
 #include "0f9d20_sd_memblk_end_transfer_handller.h"
-#include "0c1fbc.h"
+#include "0c1fbc_sd_memblk_dma_transfer.h"
 #include "includes.h"
 
 /* ====================

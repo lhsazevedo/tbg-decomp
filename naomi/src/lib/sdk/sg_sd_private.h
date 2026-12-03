@@ -6,6 +6,7 @@
 
 #include <shinobi.h>
 #include <sg_sd.h>
+#include <sg_syg2.h>
 
 /* A host command for the sound driver */
 typedef struct {
@@ -17,6 +18,16 @@ typedef struct {
 typedef struct {
     Sint8 portNo;
 } SDS_PORT;
+
+/* What a memory block handle points at */
+typedef struct {
+    Uint8 field_0x00[4];
+    SDE_MEMBLK_STAT stat;       /* 0x04 */
+    Sint32 field_0x08;
+    Uint8 field_0x0c[0x10];
+    Void *realUseAdr;           /* 0x1c */
+    Sint32 realUseSz;           /* 0x20 */
+} SDS_MEMBLK_WRK;
 
 /* A PCM stream slot's parameters (levels, pan, pitch: x256 in the fades) */
 typedef struct {
@@ -96,10 +107,11 @@ typedef struct {
 typedef struct {
     Uint8 field_0x000[4];
     SDS_PSTM_WRK *pstm;         /* 0x004 */
-    Uint8 field_0x008[0x54];
+    Uint8 field_0x008[0x50];
+    Sint32 memBlkStartCount;    /* 0x058 */
     Sint32 memBlkEndCount;      /* 0x05c */
-    Uint8 field_0x060[4];
-    Sint32 memBlkTransferring;  /* 0x064 */
+    SYG2DMA g2Dma;              /* 0x060 */
+    SDMEMBLK memBlkTransferring; /* 0x064, the block in transfer */
     Uint8 field_0x068[0x14];
     SDE_MEMBLK_TRANSFER_MODE memBlkTransferMode; /* 0x07c */
     Uint8 field_0x080[8];
@@ -112,6 +124,8 @@ typedef struct {
 
 /* sg_sd.lib(sd_global_variable_) */
 extern SDS_WRK *sdgWrkPtr;
+/* sg_sd.lib(sd_global_variable_) */
+extern SYE_G2_ERR sdgG2LibResult;
 
 /* sg_sd.lib(sd_memblk_execute_callback_) */
 SDE_ERR sdMemBlkExecuteCallback(SDMEMBLK handle);

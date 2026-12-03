@@ -8,8 +8,10 @@
           .IMPORT     _syG2DmaSetPrm
           .IMPORT     _syG2DmaTrigger
           .EXPORT     _FUN_8c0c1fbc
+          .AIFDEF     UNIT_TESTING
           .EXPORT     _FUN_8c0c2098
           .EXPORT     _init_8c1195a8
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _FUN_8c0c1fbc:
           MOV.L       R14,@-R15

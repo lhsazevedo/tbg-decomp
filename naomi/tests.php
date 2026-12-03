@@ -1269,6 +1269,16 @@ return [
         ],
         [
             "tests" => [
+                "tests/lib/sdk/0c1fbc_sd_memblk_dma_transfer/8c0c1fbc_FUN.php",
+                "tests/lib/sdk/0c1fbc_sd_memblk_dma_transfer/8c0c2098_FUN.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0c1fbc_sd_memblk_dma_transfer.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/0c1fbc_sd_memblk_dma_transfer.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/lib/sdk/0f9d20_sd_memblk_end_transfer_handller/8c0f9d20_sdMemBlkEndTransferHandller.php",
             ],
             "objects" => [
