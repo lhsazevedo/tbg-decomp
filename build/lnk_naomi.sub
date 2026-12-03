@@ -332,7 +332,6 @@ input @naomi/0c0bc4@
 input @DC_SDK@\Libraries\cri_adxs.lib(lsc_crs)
 input @DC_SDK@\Libraries\sg_mw.lib(mw_rnaer)
 input @DC_SDK@\Libraries\sofdecfx.lib(mw_sdsb)
-input @naomi/10dba4@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_host_cmd_2nd_buf_init_)
 input @naomi/1195a8@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_host_cmd_2nd_buf_send_)
@@ -363,7 +362,7 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_sys_set_slot_max_)
 input @naomi/34464c@
 input @DC_SDK@\Libraries\shinobi.lib(syIntChkIsr_)
 input @DC_SDK@\Libraries\shinobi.lib(syIntIsr_)
-input @naomi/0c3510@
+input @naomi/0c3510_syMmu@
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_aica_fifo_wait_empty_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_dma_end_interrupt_handler_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_dma_is_busy_)

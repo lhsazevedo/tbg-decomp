@@ -1,8 +1,11 @@
-; 0c3510: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0c3510_syMmu: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .EXPORT     _syMmuAddEntry
           .EXPORT     _syMmuCacheCtrl
           .EXPORT     _syMmuDeleteEntry
           .EXPORT     _syMmuInit
+          .EXPORT     _const_8c10dbac
+          .EXPORT     _sygMmuBuild
           .SECTION    PSG, CODE, ALIGN=4
 _syMmuInit:
           MOV.L       LP_8c0c3604,R2
@@ -162,4 +165,20 @@ LP_8c0c3618:
           .DATA.L     H'1FF00000
 LP_8c0c361c:
           .DATA.L     H'F7000000
+          .SECTION    CSG, DATA, ALIGN=4
+_sygMmuBuild:
+          .DATA.L     _const_8c10dbac
+          .DATA.L     H'00000501
+_const_8c10dbac:
+          .DATA.L     H'4D79730A
+          .DATA.L     H'5620756D
+          .DATA.L     H'31207265
+          .DATA.L     H'2030352E
+          .DATA.L     H'6C697542
+          .DATA.L     H'614D3A64
+          .DATA.L     H'31332079
+          .DATA.L     H'39393120
+          .DATA.L     H'36312039
+          .DATA.L     H'3A35323A
+          .DATA.L     H'000A3331
           .END
