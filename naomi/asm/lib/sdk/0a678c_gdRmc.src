@@ -1,4 +1,4 @@
-; 0a6344: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0a678c_gdRmc: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
           .IMPORT     _FUN_8c04be5c
           .IMPORT     _FUN_8c04be6a
@@ -6,8 +6,12 @@
           .IMPORT     _FUN_8c0a7668
           .IMPORT     _FUN_8c0c4312
           .IMPORT     _FUN_8c0c433a
-          .IMPORT     _var_8c341dd4
+          .IMPORT     _FUN_8c04bca4
+          .IMPORT     _FUN_8c04bdac
+          .EXPORT     _FUN_8c0a678c
+          .EXPORT     _FUN_8c0a6794
           .EXPORT     _FUN_8c0a67c4
+          .EXPORT     _FUN_8c0a67ca
           .EXPORT     _FUN_8c0a67d0
           .EXPORT     _FUN_8c0a684c
           .EXPORT     _FUN_8c0a694a
@@ -16,27 +20,50 @@
           .EXPORT     _FUN_8c0a6a48
           .EXPORT     _FUN_8c0a6a7e
           .EXPORT     _FUN_8c0a6aec
+          .EXPORT     _FUN_8c0a6b44
+          .EXPORT     _const_8c10ce2c
+          .EXPORT     _var_8c113550
+          .EXPORT     _var_8c341dd4
           .SECTION    PSG, CODE, ALIGN=4
-          .DATA.L     H'2342D33E
-          .DATA.L     H'E000000B
-          .DATA.L     H'7FF84F22
-          .DATA.L     H'1F41D33C
-          .DATA.L     H'2F52430B
-          .DATA.L     H'89032008
-          .DATA.L     H'4F267F08
-          .DATA.L     H'E0FF000B
-          .DATA.L     H'53F162F2
-          .DATA.L     H'23126122
-          .DATA.L     H'430BD336
-          .DATA.L     H'E0000009
-          .DATA.L     H'4F267F08
-          .DATA.L     H'0009000B
+_FUN_8c0a678c:
+          MOV.L       LP_8c0a6888,R3
+          MOV.L       R4,@R3
+          RTS
+          MOV         #0,R0
+_FUN_8c0a6794:
+          STS.L       PR,@-R15
+          ADD         #-8,R15
+          MOV.L       LP_8c0a688c,R3
+          MOV.L       R4,@(4,R15)
+          JSR         @R3
+          MOV.L       R5,@R15
+          TST         R0,R0
+          BT          LAB_8c0a67ac
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV         #-1,R0
+LAB_8c0a67ac:
+          MOV.L       @R15,R2
+          MOV.L       @(4,R15),R3
+          MOV.L       @R2,R1
+          MOV.L       R1,@R3
+          MOV.L       LP_8c0a6890,R3
+          JSR         @R3
+          NOP
+          MOV         #0,R0
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
 _FUN_8c0a67c4:
           MOV.L       LP_8c0a6894,R0
           RTS
           NOP
-          .DATA.W     H'D033
-          .DATA.L     H'0009000B
+_FUN_8c0a67ca:
+          MOV.L       LP_8c0a6898,R0
+          RTS
+          NOP
 _FUN_8c0a67d0:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
@@ -138,13 +165,15 @@ LAB_8c0a6864:
           MOV         R5,R13
 LP_8c0a6886:
           .DATA.W     H'0090
-          .DATA.L     H'8C113550
+LP_8c0a6888:
+          .DATA.L     _var_8c113550
 LP_8c0a688c:
           .DATA.L     _FUN_8c04be5c
 LP_8c0a6890:
           .DATA.L     _FUN_8c04be6a
 LP_8c0a6894:
           .DATA.L     _var_8c341dd4
+LP_8c0a6898:
           .DATA.L     H'A05F7000
 LAB_8c0a689c:
           MOV         #120,R0
@@ -385,8 +414,10 @@ LAB_8c0a6a36:
           MOV.L       LP_8c0a6ab8,R3
           JMP         @R3
           LDS.L       @R15+,PR
-          .DATA.L     H'4F267F08
-          .DATA.L     H'0009000B
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
 _FUN_8c0a6a48:
           STS.L       PR,@-R15
           ADD         #-8,R15
@@ -413,9 +444,10 @@ LAB_8c0a6a6c:
           MOV.L       LP_8c0a6abc,R3
           JMP         @R3
           LDS.L       @R15+,PR
-          .DATA.W     H'7F08
-          .DATA.L     H'000B4F26
-          .DATA.W     H'0009
+          ADD         #8,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
 _FUN_8c0a6a7e:
           STS.L       PR,@-R15
           ADD         #-4,R15
@@ -446,6 +478,7 @@ LP_8c0a6aae:
           .DATA.W     H'F900
 LP_8c0a6ab0:
           .DATA.W     H'4000
+LP_8c0a6ab2:
           .DATA.W     H'0000
 LP_8c0a6ab4:
           .DATA.L     _FUN_8c04be6a
@@ -524,71 +557,167 @@ LP_8c0a6b36:
           .DATA.W     H'0418
 LP_8c0a6b38:
           .DATA.W     H'0414
+LP_8c0a6b3a:
           .DATA.W     H'0000
 LP_8c0a6b3c:
           .DATA.L     _FUN_8c0a7624
 LP_8c0a6b40:
           .DATA.L     _FUN_8c0a7668
-          .DATA.L     H'0009BE3E
-          .DATA.L     H'6E03ED00
-          .DATA.L     H'1ED42ED2
-          .DATA.L     H'1ED5BE3B
-          .DATA.L     H'9364E158
-          .DATA.L     H'926331EC
-          .DATA.L     H'E05C2102
-          .DATA.L     H'E0600ED6
-          .DATA.L     H'E0640ED6
-          .DATA.L     H'E0680ED6
-          .DATA.L     H'E06C0ED6
-          .DATA.L     H'0EC6EC01
-          .DATA.L     H'0ED6E070
-          .DATA.L     H'0ED6E074
-          .DATA.L     H'0EC6E078
-          .DATA.L     H'0ED6E07C
-          .DATA.L     H'0E367004
-          .DATA.L     H'0E267004
-          .DATA.L     H'D3287008
-          .DATA.L     H'1EC30ED6
-          .DATA.L     H'741864E3
-          .DATA.L     H'62E31E32
-          .DATA.L     H'725824D2
-          .DATA.L     H'34227404
-          .DATA.L     H'953E8BF9
-          .DATA.L     H'74D06453
-          .DATA.L     H'923B34EC
-          .DATA.L     H'740424D2
-          .DATA.L     H'325C32EC
-          .DATA.L     H'8BF83422
-          .DATA.L     H'E4049035
-          .DATA.L     H'D81CE302
-          .DATA.L     H'70040E46
-          .DATA.L     H'70280E46
-          .DATA.L     H'70040EC6
-          .DATA.L     H'70300E36
-          .DATA.L     H'EB03D918
-          .DATA.L     H'0EC6EA06
-          .DATA.L     H'50E11ED1
-          .DATA.L     H'8B1A8802
-          .DATA.L     H'1EC1E05C
-          .DATA.L     H'1ED51ED4
-          .DATA.L     H'70300ED6
-          .DATA.L     H'880100EE
-          .DATA.L     H'60E28B04
-          .DATA.L     H'89018818
-          .DATA.L     H'1EA4A005
-          .DATA.L     H'64E366E2
-          .DATA.L     H'480B65E3
-          .DATA.L     H'E0707418
-          .DATA.L     H'0ED61EB1
-          .DATA.L     H'880650E4
-          .DATA.L     H'90098B01
-          .DATA.L     H'490B0EC6
-          .DATA.L     H'AFDE0009
-          .DATA.L     H'24000009
-          .DATA.L     H'00C00800
-          .DATA.L     H'00D00090
-          .DATA.L     H'0000008C
+_FUN_8c0a6b44:
+          BSR         _FUN_8c0a67c4
+          NOP
+          MOV         #0,R13
+          MOV         R0,R14
+          MOV.L       R13,@R14
+          MOV.L       R13,@(16,R14)
+          BSR         _FUN_8c0a67ca
+          MOV.L       R13,@(20,R14)
+          MOV         #88,R1
+          MOV.W       LP_8c0a6c22,R3
+          ADD         R14,R1
+          MOV.W       LP_8c0a6c24,R2
+          MOV.L       R0,@R1
+          MOV         #92,R0
+          MOV.L       R13,@(R0,R14)
+          MOV         #96,R0
+          MOV.L       R13,@(R0,R14)
+          MOV         #100,R0
+          MOV.L       R13,@(R0,R14)
+          MOV         #104,R0
+          MOV.L       R13,@(R0,R14)
+          MOV         #108,R0
+          MOV         #1,R12
+          MOV.L       R12,@(R0,R14)
+          MOV         #112,R0
+          MOV.L       R13,@(R0,R14)
+          MOV         #116,R0
+          MOV.L       R13,@(R0,R14)
+          MOV         #120,R0
+          MOV.L       R12,@(R0,R14)
+          MOV         #124,R0
+          MOV.L       R13,@(R0,R14)
+          ADD         #4,R0
+          MOV.L       R3,@(R0,R14)
+          ADD         #4,R0
+          MOV.L       R2,@(R0,R14)
+          ADD         #8,R0
+          MOV.L       LP_8c0a6c30,R3
+          MOV.L       R13,@(R0,R14)
+          MOV.L       R12,@(12,R14)
+          MOV         R14,R4
+          ADD         #24,R4
+          MOV.L       R3,@(8,R14)
+LAB_8c0a6b9a:
+          MOV         R14,R2
+          MOV.L       R13,@R4
+          ADD         #88,R2
+          ADD         #4,R4
+          CMP/HS      R2,R4
+          BF          LAB_8c0a6b9a
+          MOV.W       LP_8c0a6c26,R5
+          MOV         R5,R4
+          ADD         #-48,R4
+          ADD         R14,R4
+LAB_8c0a6bae:
+          MOV.W       LP_8c0a6c28,R2
+          MOV.L       R13,@R4
+          ADD         #4,R4
+          ADD         R14,R2
+          ADD         R5,R2
+          CMP/HS      R2,R4
+          BF          LAB_8c0a6bae
+          MOV.W       LP_8c0a6c2a,R0
+          MOV         #4,R4
+          MOV         #2,R3
+          MOV.L       LP_8c0a6c34,R8
+          MOV.L       R4,@(R0,R14)
+          ADD         #4,R0
+          MOV.L       R4,@(R0,R14)
+          ADD         #40,R0
+          MOV.L       R12,@(R0,R14)
+          ADD         #4,R0
+          MOV.L       R3,@(R0,R14)
+          ADD         #48,R0
+          MOV.L       LP_8c0a6c38,R9
+          MOV         #3,R11
+          MOV         #6,R10
+          MOV.L       R12,@(R0,R14)
+          MOV.L       R13,@(4,R14)
+LAB_8c0a6bde:
+          MOV.L       @(4,R14),R0
+          CMP/EQ      #2,R0
+          BF          LAB_8c0a6c1a
+          MOV         #92,R0
+          MOV.L       R12,@(4,R14)
+          MOV.L       R13,@(16,R14)
+          MOV.L       R13,@(20,R14)
+          MOV.L       R13,@(R0,R14)
+          ADD         #48,R0
+          MOV.L       @(R0,R14),R0
+          CMP/EQ      #1,R0
+          BF          LAB_8c0a6c00
+          MOV.L       @R14,R0
+          CMP/EQ      #24,R0
+          BT          LAB_8c0a6c00
+          BRA         LAB_8c0a6c0a
+          MOV.L       R10,@(16,R14)
+LAB_8c0a6c00:
+          MOV.L       @R14,R6
+          MOV         R14,R4
+          MOV         R14,R5
+          JSR         @R8
+          ADD         #24,R4
+LAB_8c0a6c0a:
+          MOV         #112,R0
+          MOV.L       R11,@(4,R14)
+          MOV.L       R13,@(R0,R14)
+          MOV.L       @(16,R14),R0
+          CMP/EQ      #6,R0
+          BF          LAB_8c0a6c1a
+          MOV.W       LP_8c0a6c2c,R0
+          MOV.L       R12,@(R0,R14)
+LAB_8c0a6c1a:
+          JSR         @R9
+          NOP
+          BRA         LAB_8c0a6bde
+          NOP
+LP_8c0a6c22:
+          .DATA.W     H'2400
+LP_8c0a6c24:
+          .DATA.W     H'0800
+LP_8c0a6c26:
+          .DATA.W     H'00C0
+LP_8c0a6c28:
+          .DATA.W     H'0090
+LP_8c0a6c2a:
+          .DATA.W     H'00D0
+LP_8c0a6c2c:
+          .DATA.W     H'008C
+          .DATA.W     H'0000
+LP_8c0a6c30:
           .DATA.L     H'0000B06E
-          .DATA.L     H'8C04BCA4
-          .DATA.L     H'8C04BDAC
+LP_8c0a6c34:
+          .DATA.L     _FUN_8c04bca4
+LP_8c0a6c38:
+          .DATA.L     _FUN_8c04bdac
+          .SECTION    CSG, DATA, ALIGN=4
+          .DATA.L     _const_8c10ce2c
+_const_8c10ce2c:
+          .DATA.L     H'5264670A
+          .DATA.L     H'5620636D
+          .DATA.L     H'30207265
+          .DATA.L     H'2030392E
+          .DATA.L     H'6C697542
+          .DATA.L     H'754A3A64
+          .DATA.L     H'3832206E
+          .DATA.L     H'39393120
+          .DATA.L     H'37312039
+          .DATA.L     H'3A32303A
+          .DATA.L     H'000A3032
+          .SECTION    DSG, DATA, ALIGN=4
+_var_8c113550:
+          .DATA.L     H'00800000
+          .SECTION    BSG, DATA, ALIGN=4
+_var_8c341dd4:
+          .RES.B      336
           .END

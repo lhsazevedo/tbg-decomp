@@ -239,10 +239,7 @@ input @DC_SDK@\Libraries\shinobi.lib(vms_rw_)
 input @DC_SDK@\Libraries\shinobi.lib(vmscmd_)
 input @DC_SDK@\Libraries\shinobi.lib(vmsphys_)
 input @naomi/lib/sdk/0a6344_pdvib@
-input @naomi/lib/sdk/341b34@
-input @naomi/lib/sdk/113550@
-input @naomi/lib/sdk/10cdd4@
-input @naomi/lib/sdk/0a6344@
+input @naomi/lib/sdk/0a678c_gdRmc@
 input @DC_SDK@\Libraries\shinobi.lib(gdDec_)
 input @naomi/lib/sdk/10d058@
 input @naomi/lib/sdk/0a6e14@
