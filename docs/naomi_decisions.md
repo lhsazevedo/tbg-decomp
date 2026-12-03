@@ -1805,8 +1805,18 @@ Each one says what was done and how to undo it.
 - **`Bool`:** the SDK's is `Sint32` (`sg_xpt.h`), so Taken 111's unsigned
   word could not have been one.
 
+## Decided (2026-12-03)
+
+- **Guesses that match are committed**, each Taken entry marked "a guess, for
+  review", and listed under Open's review entry; guesses that do not match
+  stay out of the code (recorded under Open). So work goes on without
+  waiting for a decision per guess.
+
 ## Open (yours)
 
+- **For review: guesses committed on a match** (Decided 2026-12-03): Taken
+  126 (`var_8c2535e0` a one-member struct), 127 (the
+  `nlaJAMMAAcknowledge2` pair's unassigned `ret` and dead `continue`).
 - **Revisit after the 100% match** (Decided 2026-12-02): the retail
   dead-code guesses that do not stand on a match or whose content is
   guessed, probably with a stronger agent: Taken 117 (`IoApplyVolume`,
@@ -2766,3 +2776,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s `backupSize` spells the data address as the end of the header, the CRC functions read `b` before the size: four match, `FUN_8c047716` 24 -> 6, 423 -> 351 (Taken 125).
 - naomi/src: `0475c4`'s `var_8c2535e0` a one-member struct (a guess, for review): `nlaUpdateTotalTime` 6 -> 0, 351 -> 345 (Taken 126).
 - naomi/src: the `nlaJAMMAAcknowledge2` pair matches with the unassigned `ret` back and dead code in the copy loop (guesses, for review): 25, 17 -> 0, 345 -> 303 (Taken 127).
+- docs: guesses that match are committed and listed for review (Decided 2026-12-03).
