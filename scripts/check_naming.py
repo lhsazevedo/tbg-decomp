@@ -88,7 +88,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from build import UNITS, NAOMI_UNITS, c_source
+from build import UNITS, NAOMI_UNITS, SDKS, VERSIONS, c_source, library_units
 
 SH4OBJTEST = os.environ.get("SH4OBJTEST", "sh4objtest")
 
@@ -266,7 +266,7 @@ def c_units(repo_root):
     compiles."""
     units = [(u, repo_root / "build" / "output") for u in UNITS]
     units += [(u, repo_root / "build" / "output_matching_naomi")
-              for u in NAOMI_UNITS if u.startswith("naomi/")]
+              for u in NAOMI_UNITS + library_units("naomi") if u.startswith("naomi/")]
     out = [(u, root, root / c_source(u).with_suffix(".obj")) for u, root in units]
     return [(u, r, o) for u, r, o in out if o.is_file()]
 
@@ -398,6 +398,27 @@ def header_declares(header_text, name):
     return re.search(r"\b" + re.escape(name) + r"\s*\(", header_text) is not None
 
 
+def sdk_include_dirs(unit):
+    """The include dirs of the SDK a unit is built with, if its env var is set."""
+    sdk = SDKS[VERSIONS["naomi" if unit.startswith("naomi/") else "orig"].sdk]
+    root = os.environ.get(sdk.env)
+    return [Path(root) / i for i in sdk.includes] if root else []
+
+
+def header_with_sdk_includes(header_path, include_dirs):
+    """A unit header's text plus that of the SDK headers it `#include <...>`s:
+    an SDK library unit's interface is its SDK header."""
+    text = header_path.read_text(encoding="shift_jis")
+    parts = [text]
+    for name in re.findall(r"^\s*#\s*include\s*<([^>]+)>", text, re.M):
+        for d in include_dirs:
+            found = next((f for f in d.iterdir() if f.name.lower() == name.lower()), None)
+            if found:
+                parts.append(found.read_text(encoding="shift_jis", errors="replace"))
+                break
+    return "\n".join(parts)
+
+
 def main():
     repo_root = Path(__file__).resolve().parent.parent
     obj_root = repo_root / "build" / "output" / "src"
@@ -495,7 +516,9 @@ def main():
         if not header_path.is_file():
             violations.append(f"[{unit}] has public functions but no {header_rel}")
             continue
-        header_text = header_cache.setdefault(header_path, header_path.read_text(encoding="shift_jis"))
+        if header_path not in header_cache:
+            header_cache[header_path] = header_with_sdk_includes(header_path, sdk_include_dirs(unit))
+        header_text = header_cache[header_path]
         for name in funcs:
             if not header_declares(header_text, name):
                 violations.append(f"[{unit}] public function '{name}' not declared in {header_rel}")
