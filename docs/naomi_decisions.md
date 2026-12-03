@@ -1817,6 +1817,17 @@ Each one says what was done and how to undo it.
     Found by an agent (`naomi_wip/r10_picks/agent_k`, with `cand.py` on
     R10.1). Unit 18 -> 10. Undo: revert the commit.
 
+138. **`drawRows_8c028e04` passes `y + 120.0f` to its four score draws** (no
+    second `rowY` assignment; the first, `rowY = y + 112.0f`, stays). As a
+    variable the second `rowY` was a list entry (priori 10, profit 0);
+    inline, `y + 120.0f` is a CSE temporary later in the list (priori 8,
+    profit -2), which changes the unstable sort's partitions: `rows` ranks
+    before `y` (the ROM's slots) and 88f still before 32f (fr12): 18 -> 0.
+    The variable list is in first-read order, not definition order. No
+    guess. Found by an agent (`naomi_wip/r10_picks/agent_j`; its `sim6.py`
+    corrects the earlier sort model). `title` 38 -> 20, `TitleDrawPrompt`
+    its last miss. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2534,7 +2545,7 @@ Each one says what was done and how to undo it.
     and r2), which no spelling of the second read gives.
   - C section: resolved by Taken 100 (the two strings are `input`'s
     initializer literals, padded to 4).
-- **`title`: two functions do not match** (98 do; `stopMapTask` by Taken 128, `TitleStart` by Taken 115; `stopMapLoading`,
+- **`title`: one function does not match** (99 do; `drawRows` by Taken 138, `stopMapTask` by Taken 128, `TitleStart` by Taken 115; `stopMapLoading`,
   `nameEntryInput` and `nameEntryConfirm` by Taken 109-110); the unit is
   still built from `naomi/asm/028ce4_title.src` (Taken 88, 98, 101).
   Counts are `naomi_wip/helpers_title/tcc.sh`'s. Fourth pass: the
@@ -2955,3 +2966,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `0475c4`'s `FUN_8c048492` matches (257 -> 0; `var_8c253350` a one-element array, for review); the unit 275 -> 18 (Taken 136).
 - naomi/src: `0475c4`'s `nlaLoadBootService` matches with an empty dead `if (0)` before its compare (a guess, for review): 8 -> 0, the unit 18 -> 10 (Taken 137).
 - naomi: `0475c4`'s `FUN_8c047716`, third look recorded under Open (slot frequency).
+- naomi/src: `title`'s `drawRows` passes `y + 120.0f` inline: 18 -> 0, `TitleDrawPrompt` the unit's last miss (Taken 138).

@@ -423,17 +423,16 @@ STATIC void drawRows_8c028e04(RankingScreen *screen) {
         }
         QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, stageSprite, entry->stage_0x04, x + 246.0f,
                                 rowY, 0.4f);
-        rowY = y + 120.0f;
-        QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 13, 0, x + 496.0f, rowY, 0.4f);
-        QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 17, entry->score_0x08 % 10, x + 560.0f, rowY,
+        QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 13, 0, x + 496.0f, y + 120.0f, 0.4f);
+        QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 17, entry->score_0x08 % 10, x + 560.0f, y + 120.0f,
                                 0.4f);
         if (entry->score_0x08 >= 10) {
             QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 17, entry->score_0x08 % 100 / 10,
-                                    x + 544.0f, rowY, 0.4f);
+                                    x + 544.0f, y + 120.0f, 0.4f);
         }
         if (entry->score_0x08 >= 100) {
             QuadSpriteDraw_8c027660(var_rankingSheet_8c1d912c.data_0x08, 17, entry->score_0x08 / 100, x + 528.0f,
-                                    rowY, 0.4f);
+                                    y + 120.0f, 0.4f);
         }
         entry++;
     }
