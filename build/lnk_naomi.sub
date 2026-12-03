@@ -376,11 +376,9 @@ input @DC_SDK@\Libraries\shinobi.lib(sy_g2_dma_suspend_all_)
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_fifo_wait_empty_)
 input @DC_SDK@\Libraries\shinobi.lib(vmsasm_)
 input @DC_SDK@\Libraries\shinobi.lib(vmsfib_)
-input @naomi/lib/sdk/34f164@
 input @DC_SDK@\Libraries\shinobi.lib(sy_g2_version_)
 input @DC_SDK@\Libraries\shinobi.lib(vmsio_)
-input @naomi/lib/sdk/10dc28@
-input @naomi/lib/sdk/0c3f50@
+input @naomi/lib/sdk/0c3f50_rmc@
 input @naomi/lib/sdk/0c45e4_mpapi@
 input @naomi/lib/sdk/1195c4@
 input @DC_SDK@\Libraries\shinobi.lib(mpasm_)

@@ -2736,7 +2736,7 @@ Each one says what was done and how to undo it.
     else ret = 1`: the ROM reloads it), with chained stores for the
     no-disc/open status and the media, and the state's `stat2`/`media`
     unsigned; `6a7e`'s handle and abort tests are separate `if`s.
-    Stand-ins: `04bca4.h` (still asm), `0c3f50.h` (RMC, still asm; takes
+    Stand-ins: `04bca4.h` (still asm), `0c3f50_rmc.h` (RMC, still asm; takes
     the state); `0a6344.h` retired, `0756d8_gdfs` includes the unit's
     header (which carries `gdc.h`'s `GDCH`, `GDC_FUNC`, `GDC_CMD_STAT`,
     `GDC_DRV_STAT`, `GDC_REQTRANSprm`; gdfs's own `GDC_FUNC` typedef
