@@ -158,6 +158,13 @@ KEEP_PUBLIC = {
     # Shinobi's GDFS_ (SG_GD): called only by shinobi.lib's gdfsdir_, a
     # library member this check doesn't read
     "gdFsGetLE4", "gdFsReadWG",
+    # Shinobi's KDAPI_: called only by shinobi.lib's pdvib_, a library
+    # member this check doesn't read
+    "kdDevGetVibrationInfo",
+    # sg_sd's sdPstmGet*: called only by sg_sd.lib's sd_pstm_get_stat_, a
+    # library member this check doesn't read
+    "sdPstmGetDrctLev", "sdPstmGetErr", "sdPstmGetFlg", "sdPstmGetFxLev",
+    "sdPstmGetPan", "sdPstmGetPitch", "sdPstmGetVol",
     # NAOMI's gdRmc: uncalled, which SHC drops when static
     "FUN_8c0a678c", "FUN_8c0a6794", "FUN_8c0a6b44",
     # NAOMI's GD default handler: reached only by a raw offset in 04bca4's table
