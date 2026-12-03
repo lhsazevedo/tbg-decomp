@@ -7,6 +7,8 @@
  * (matches the asm literal pool constant H'40C90FD8). */
 #define TWO_PI 6.283184f
 
+/* kamui2.h's kmbase.h defines its own STATIC: include this after it */
+#undef STATIC
 #ifdef UNIT_TESTING
 #define STATIC
 #else

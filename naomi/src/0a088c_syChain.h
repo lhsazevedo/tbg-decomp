@@ -9,9 +9,4 @@
 #include <sg_Int.h>
 #include <sg_chain.h>
 
-Void syChainMasterHandler(SY_INT_EVENT event);
-Void syChainMasterHandlerPVR_V(PVOID pCallbackArguments);
-Void syChainMasterHandlerPVR_H(PVOID pCallbackArguments);
-Void syChainClx1Handler(SY_INT_EVENT event);
-
 #endif /* _0A088C_SYCHAIN_H */

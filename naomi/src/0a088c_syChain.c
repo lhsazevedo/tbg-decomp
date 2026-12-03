@@ -2,6 +2,7 @@
 /* 8c0a088c: Shinobi's syChain_.c (SG_CHAIN), the interrupt chain library. */
 #include <shinobi.h>
 #include "0a088c_syChain.h"
+#include "includes.h"
 
 /* ====================
  * Compiler Definitions
@@ -68,6 +69,11 @@ const SYS_VERSION sygChainVer = {1, 5, 0, 0};
  */
 
 extern void syIntBrkRteRte(void);
+
+STATIC Void syChainMasterHandler(SY_INT_EVENT event);
+STATIC Void syChainMasterHandlerPVR_V(PVOID pCallbackArguments);
+STATIC Void syChainMasterHandlerPVR_H(PVOID pCallbackArguments);
+STATIC Void syChainClx1Handler(SY_INT_EVENT event);
 
 /* ====================
  * Functions
@@ -150,7 +156,7 @@ SYCHAIN syChainAddHandler(SY_CHAIN_EVENT event, Void (*usrIsr)(Void *), Uint32 p
     return ret;
 }
 
-Void syChainMasterHandler(SY_INT_EVENT event) {
+STATIC Void syChainMasterHandler(SY_INT_EVENT event) {
     SYS_CHAIN_ISR *ptr;
 
     for (ptr = sygChainKeyTbl[event >> 4]; ptr != 0; ptr = ptr->next) {
@@ -158,7 +164,7 @@ Void syChainMasterHandler(SY_INT_EVENT event) {
     }
 }
 
-Void syChainMasterHandlerPVR_V(PVOID pCallbackArguments) {
+STATIC Void syChainMasterHandlerPVR_V(PVOID pCallbackArguments) {
     SYS_CHAIN_ISR *ptr;
     SY_CHAIN_EVENT event;
 
@@ -170,7 +176,7 @@ Void syChainMasterHandlerPVR_V(PVOID pCallbackArguments) {
     }
 }
 
-Void syChainMasterHandlerPVR_H(PVOID pCallbackArguments) {
+STATIC Void syChainMasterHandlerPVR_H(PVOID pCallbackArguments) {
     SYS_CHAIN_ISR *ptr;
     SY_CHAIN_EVENT event;
 
@@ -183,7 +189,7 @@ Void syChainMasterHandlerPVR_H(PVOID pCallbackArguments) {
 }
 
 /* Holly's IRL4 (IML4) handler: runs the chain of each pending NRM event, else of each EXT one */
-Void syChainClx1Handler(SY_INT_EVENT event) {
+STATIC Void syChainClx1Handler(SY_INT_EVENT event) {
     Uint32 ist;
     Uint32 i;
 

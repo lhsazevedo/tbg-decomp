@@ -4,16 +4,18 @@
           .IMPORT     _kmSetVSyncCallback
           .IMPORT     _syIntBrkRteRte
           .EXPORT     _syChainAddHandler
-          .EXPORT     _syChainClx1Handler
           .EXPORT     _syChainDeleteHandler
           .EXPORT     _syChainInit
-          .EXPORT     _syChainMasterHandler
-          .EXPORT     _syChainMasterHandlerPVR_H
-          .EXPORT     _syChainMasterHandlerPVR_V
           .EXPORT     _sygChainBuild
           .EXPORT     _sygChainVer
           .EXPORT     _sygChainIsrPool
           .EXPORT     _sygChainKeyTbl
+          .AIFDEF     UNIT_TESTING
+          .EXPORT     _syChainClx1Handler
+          .EXPORT     _syChainMasterHandler
+          .EXPORT     _syChainMasterHandlerPVR_H
+          .EXPORT     _syChainMasterHandlerPVR_V
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _syChainInit:
           ADD         #-4,R15

@@ -1983,9 +1983,10 @@ Each one says what was done and how to undo it.
     were `sygChainKeyTbl`'s VBLANK and HBLANK slots (768 bytes in all).
     Sega's `kamui.h` (Kamui 1) is R10.1's `kamui2.h`, which declares the
     same `kmSetVSyncCallback`/`kmSetHSyncCallback` and `PVOID`; it needs
-    `_STRICT_UNION_`, as Sega's build defined it, and its `STATIC` clashes
-    with `includes.h`', so the unit (no statics) does without the latter.
-    The header declares the four handlers Sega's source declares locally;
+    `_STRICT_UNION_`, as Sega's build defined it. Its `kmbase.h` defines
+    `STATIC` too: `includes.h` now `#undef`s it and comes after the unit
+    header. The four handlers only `syChainInit` installs are `STATIC`
+    (Sega's are public; the archive exports them under UNIT_TESTING);
     `syIntBrkRteRte` (`shinobi.lib(syIntChkIsr_)`, in no SDK header) keeps
     Sega's local `extern`, allowlisted in `check_naming`'s
     `NO_HEADER_ALLOWLIST`. The release's empty `if` around a dropped
