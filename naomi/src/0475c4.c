@@ -2858,11 +2858,11 @@ int nlaCheckCreditEnough(int pl, int sequence) {
     chute = var_8c252920.chuteType_0x08 == 0 ? 0 : pl;
     if (var_8c252920.coinFlag_0x0c != 1) {
         if (var_8c252920.chuteType_0x08 == 0) {
-            coin = var_8c252964.field_0x30;
-            coin[0] = coin[1] = 0;
+            /* A guess (review): coin is set and read in one expression,
+               unsequenced in C; SHC sets it first, as the ROM's code does. */
+            *(coin = &var_8c252964.field_0x30[0]) = coin[1] = 0;
         } else {
-            coin = &var_8c252964.field_0x30[chute];
-            *coin = 0;
+            var_8c252964.field_0x30[chute] = 0;
         }
         var_8c252964.credit_0x10[chute] -= var_8c252920.sequence_0x14[sequence];
     }

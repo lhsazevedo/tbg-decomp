@@ -1712,6 +1712,20 @@ Each one says what was done and how to undo it.
     No guess. Found by an agent (`naomi_wip/r10_picks/agent_d`). Unit 303
     -> 291. Undo: revert the commit.
 
+130. **`nlaCheckCreditEnough`'s first arm is `*(coin =
+    &var_8c252964.field_0x30[0]) = coin[1] = 0;`, the second a plain
+    indexed store** (a guess, for review: `coin` is written and read in
+    one expression with no sequence point, undefined in C; SHC does the
+    write first, which is what the ROM's code does). With `coin` at two
+    references (priori 2, was 3) a profit-0 tie reorders: `&var_8c252a40`
+    r11, `sequence * 4` r10, as in the ROM; the chained store loads the
+    zero once, as the ROM does: 16 -> 0. Defined forms reach 4 at best
+    (`(coin = &..[0])[1] = 0; *coin = 0;`: the registers right, the
+    second zero picked into r2 after the last pick r3, `mov r3,r2` and a
+    `nop` in the slot; forcing that pick gives the ROM's bytes). Found by
+    an agent (`naomi_wip/r10_picks/agent_d`, forms listed there). Unit
+    291 -> 275. Undo: revert the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -1836,7 +1850,8 @@ Each one says what was done and how to undo it.
 
 - **For review: guesses committed on a match** (Decided 2026-12-03): Taken
   126 (`var_8c2535e0` a one-member struct), 127 (the
-  `nlaJAMMAAcknowledge2` pair's unassigned `ret` and dead `continue`).
+  `nlaJAMMAAcknowledge2` pair's unassigned `ret` and dead `continue`), 130
+  (`nlaCheckCreditEnough`'s unsequenced `coin` store).
 - **Revisit after the 100% match** (Decided 2026-12-02): the retail
   dead-code guesses that do not stand on a match or whose content is
   guessed, probably with a stronger agent: Taken 117 (`IoApplyVolume`,
@@ -1859,7 +1874,7 @@ Each one says what was done and how to undo it.
   between the load and the store clears the last and previous-node
   registers, so the word is picked into r3 again; the ROM's r2 means r3
   was still recent there.
-- **`0475c4`: five functions do not match** (122 of 127 do; the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129); the unit is still built
+- **`0475c4`: four functions do not match** (123 of 127 do; the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129, `nlaCheckCreditEnough` by Taken 130); the unit is still built
   from `naomi/asm/0475c4.src`. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   Fourth pass: the counts reproduce (504 lines); the forcing oracle runs
@@ -2813,3 +2828,4 @@ Each one says what was done and how to undo it.
 - docs: guesses that match are committed and listed for review (Decided 2026-12-03).
 - naomi/src: `title`'s `stopMapTask` reads the course variants directly and keeps the rank in a local: 36 -> 0, title 74 -> 38 (Taken 128); `drawRows`' agent pass recorded under Open.
 - naomi/src: `0475c4`'s `FUN_8c048a20` sets the first copy's `src` in two statements: 12 -> 0, 303 -> 291 (Taken 129).
+- naomi/src: `0475c4`'s `nlaCheckCreditEnough` matches with an unsequenced `coin` store (a guess, for review): 16 -> 0, 291 -> 275 (Taken 130).
