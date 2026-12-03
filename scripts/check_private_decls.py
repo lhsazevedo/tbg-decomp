@@ -158,6 +158,9 @@ KEEP_PUBLIC = {
     # Shinobi's PDVIB_ (SG_PDVIB): an uncalled callback no SDK header declares,
     # which SHC drops when static
     "pdVibGetUnitInfoCallback",
+    # Shinobi's GDFS_ (SG_GD): called only by shinobi.lib's gdfsdir_, a
+    # library member this check doesn't read
+    "gdFsGetLE4", "gdFsReadWG",
 }
 
 # SDK-mirrored / infra names (scif_*, BupExit, main, serialprintf, ...) whose

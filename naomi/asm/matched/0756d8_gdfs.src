@@ -15,13 +15,21 @@
           .IMPORT     _gdFsWaitCompleteReq
           .IMPORT     _syChainAddHandler
           .IMPORT     _syChainDeleteHandler
-          .EXPORT     _FUN_8c0756fe
-          .EXPORT     _gdFsSetGlobalErrG
-          .EXPORT     _FUN_8c07572a
-          .EXPORT     _FUN_8c07599a
-          .EXPORT     _FUN_8c0759b4
-          .EXPORT     _FUN_8c0759d4
+          .EXPORT     _gdFsGetLE4
+          .EXPORT     _gdFsReadWG
           .EXPORT     _gdFsInit
+          .EXPORT     _gdgFsBuild
+          .EXPORT     _gdg_fs_lif_tbl
+          .EXPORT     _gdg_fs_pvd
+          .EXPORT     _gdg_fs_def_tmode
+          .EXPORT     _gdg_fs_libhdl
+          .AIFDEF     UNIT_TESTING
+          .EXPORT     _gdFsCheckMedia
+          .EXPORT     _gdFsSetGlobalErrG
+          .EXPORT     _gdFsGetStatG
+          .EXPORT     _gdFsHdlG1DmaEnd
+          .EXPORT     _gdFsHdlExecServer
+          .EXPORT     _gdFsInitSub
           .EXPORT     _gdFsInitG
           .EXPORT     _gdFsReinitG
           .EXPORT     _gdFsFinishG
@@ -41,19 +49,11 @@
           .EXPORT     _gdFsReqDrvStatG
           .EXPORT     _gdFsEntryErrFuncAllG
           .EXPORT     _gdFsIsTrayOpenG
-          .EXPORT     _gdFsGetLE4
-          .EXPORT     _gdFsReadWG
-          .EXPORT     _gdg_fs_lif_tbl
-          .EXPORT     _gdg_fs_pvd
-          .EXPORT     _gdg_fs_def_tmode
-          .EXPORT     _const_8c10c108
-          .EXPORT     _const_8c10c110
-          .EXPORT     _gdgFsBuild
-          .EXPORT     _init_8c1131c4
-          .EXPORT     _init_8c1131c8
-          .EXPORT     _init_8c1131cc
-          .EXPORT     _var_8c32a2c0
-          .EXPORT     _gdg_fs_libhdl
+          .EXPORT     _gd_wk
+          .EXPORT     _gdl_chid_vblk
+          .EXPORT     _gdl_chid_g1dmae
+          .EXPORT     _gdg_gdcver
+          .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _gdFsGetLE4:
           MOV.B       @(1,R4),R0
@@ -75,7 +75,7 @@ _gdFsGetLE4:
           OR          R2,R4
           RTS
           MOV         R4,R0
-_FUN_8c0756fe:
+_gdFsCheckMedia:
           MOV         R4,R6
           MOV.L       LP_8c0758d8,R7
           MOV         #5,R5
@@ -101,7 +101,7 @@ _gdFsSetGlobalErrG:
           MOV.L       R4,@(48,R3)
           RTS
           MOV         #1,R0
-_FUN_8c07572a:
+_gdFsGetStatG:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -342,7 +342,7 @@ LAB_8c0758ce:
 LP_8c0758d8:
           .DATA.L     _const_8c10c108
 LP_8c0758dc:
-          .DATA.L     _init_8c1131c4
+          .DATA.L     _gd_wk
 LP_8c0758e0:
           .DATA.L     _gdDecSubcode
 LP_8c0758e4:
@@ -445,7 +445,7 @@ LAB_8c07598a:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c07599a:
+_gdFsHdlG1DmaEnd:
           MOV.L       @(28,R4),R6
           TST         R6,R6
           MOV         #0,R5
@@ -460,7 +460,7 @@ LAB_8c0759ae:
           MOV.L       LP_8c0759d0,R3
           JMP         @R3
           NOP
-_FUN_8c0759b4:
+_gdFsHdlExecServer:
           MOV.L       @(32,R4),R0
           CMP/EQ      #1,R0
           BT          LAB_8c0759be
@@ -472,14 +472,14 @@ LAB_8c0759be:
 LP_8c0759c2:
           .DATA.W     H'0104
 LP_8c0759c4:
-          .DATA.L     _init_8c1131c4
+          .DATA.L     _gd_wk
 LP_8c0759c8:
           .DATA.L     _gdFsReopenHn
 LP_8c0759cc:
           .DATA.L     _gdFsRead
 LP_8c0759d0:
           .DATA.L     _FUN_8c0a69e2
-_FUN_8c0759d4:
+_gdFsInitSub:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
@@ -622,19 +622,19 @@ LP_8c075ad4:
           .DATA.W     H'0080
           .DATA.W     H'0000
 LP_8c075ad8:
-          .DATA.L     _var_8c32a2c0
+          .DATA.L     _gdg_gdcver
 LP_8c075adc:
-          .DATA.L     _init_8c1131c8
+          .DATA.L     _gdl_chid_vblk
 LP_8c075ae0:
           .DATA.L     _syChainAddHandler
 LP_8c075ae4:
-          .DATA.L     _init_8c1131c4
+          .DATA.L     _gd_wk
 LP_8c075ae8:
-          .DATA.L     _FUN_8c0759b4
+          .DATA.L     _gdFsHdlExecServer
 LP_8c075aec:
-          .DATA.L     _init_8c1131cc
+          .DATA.L     _gdl_chid_g1dmae
 LP_8c075af0:
-          .DATA.L     _FUN_8c07599a
+          .DATA.L     _gdFsHdlG1DmaEnd
 LP_8c075af4:
           .DATA.L     _gdFsReopenHn
 LP_8c075af8:
@@ -697,7 +697,7 @@ LAB_8c075b58:
           TST         R4,R4
           BF          LAB_8c075be6
           MOV.L       @R14,R4
-          BSR         _FUN_8c0756fe
+          BSR         _gdFsCheckMedia
           ADD         #64,R4
           TST         R0,R0
           BT          LAB_8c075bf4
@@ -945,7 +945,7 @@ LAB_8c075cf2:
           MOV.L       @R15+,R8
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c0759d4
+          BRA         _gdFsInitSub
           MOV.L       @R15+,R14
 LAB_8c075d3e:
           ADD         #20,R15
@@ -982,7 +982,7 @@ LP_8c075d74:
           .DATA.W     H'1080
           .DATA.W     H'0000
 LP_8c075d78:
-          .DATA.L     _init_8c1131c4
+          .DATA.L     _gd_wk
 LP_8c075d7c:
           .DATA.L     _FUN_8c0a7084
 LP_8c075d80:
@@ -1075,7 +1075,7 @@ LAB_8c075de2:
           MOV.L       @R15+,R11
           MOV.L       @R15+,R12
           MOV.L       @R15+,R13
-          BRA         _FUN_8c0759d4
+          BRA         _gdFsInitSub
           MOV.L       @R15+,R14
 LAB_8c075e30:
           ADD         #4,R15
@@ -1146,15 +1146,15 @@ LP_8c075ea4:
           .DATA.W     H'1080
           .DATA.W     H'0000
 LP_8c075ea8:
-          .DATA.L     _init_8c1131c8
+          .DATA.L     _gdl_chid_vblk
 LP_8c075eac:
           .DATA.L     _syChainDeleteHandler
 LP_8c075eb0:
-          .DATA.L     _init_8c1131cc
+          .DATA.L     _gdl_chid_g1dmae
 LP_8c075eb4:
           .DATA.L     _gdFsClose
 LP_8c075eb8:
-          .DATA.L     _init_8c1131c4
+          .DATA.L     _gd_wk
 _gdFsLoadDirG:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -1305,7 +1305,7 @@ LP_8c075fbc:
           .DATA.W     H'0800
           .DATA.W     H'0000
 LP_8c075fc0:
-          .DATA.L     _init_8c1131c4
+          .DATA.L     _gd_wk
 LP_8c075fc4:
           .DATA.L     _gdFsSearchPath
 LP_8c075fc8:
@@ -1478,7 +1478,7 @@ LP_8c0760f8:
           .DATA.W     H'07FF
           .DATA.W     H'0000
 LP_8c0760fc:
-          .DATA.L     _init_8c1131c4
+          .DATA.L     _gd_wk
 LP_8c076100:
           .DATA.L     _gdFsSearchName
 LP_8c076104:
@@ -1551,7 +1551,7 @@ _gdFsExecServerG:
           MOV.L       @(28,R3),R1
           TST         R1,R1
           BT          LAB_8c076184
-          BRA         _FUN_8c07572a
+          BRA         _gdFsGetStatG
           LDS.L       @R15+,PR
 LAB_8c076184:
           LDS.L       @R15+,PR
@@ -1654,7 +1654,7 @@ LP_8c076232:
 LP_8c076234:
           .DATA.L     H'0000B05E
 LP_8c076238:
-          .DATA.L     _init_8c1131c4
+          .DATA.L     _gd_wk
 LP_8c07623c:
           .DATA.L     _gdFsReopenHn
 _gdFsIsTrayOpenG:
@@ -1688,7 +1688,7 @@ LAB_8c07626c:
           RTS
           NOP
 LP_8c076274:
-          .DATA.L     _init_8c1131c4
+          .DATA.L     _gd_wk
           .SECTION    CSG, DATA, ALIGN=4
 _gdgFsBuild:
           .DATA.L     _const_8c10c110
@@ -1742,20 +1742,16 @@ _const_8c10c110:
           .DATA.L     H'39393931
           .DATA.L     H'3A323120
           .DATA.L     H'333A3934
-          .DATA.L     H'00000A33
-          .DATA.L     H'AC19E50A
-          .DATA.L     H'11D20797
-          .DATA.L     H'1000D3AC
-          .DATA.L     H'D5E82A4B
+          .DATA.B     H'33,H'0A,H'00
           .SECTION    DSG, DATA, ALIGN=4
-_init_8c1131c4:
+_gd_wk:
           .DATA.L     H'00000000
-_init_8c1131c8:
+_gdl_chid_vblk:
           .DATA.L     H'00000000
-_init_8c1131cc:
+_gdl_chid_g1dmae:
           .DATA.L     H'00000000
           .SECTION    BSG, DATA, ALIGN=4
-_var_8c32a2c0:
+_gdg_gdcver:
           .RES.B      32
           .SECTION    DSGLH, DATA, ALIGN=4
 _gdg_fs_libhdl:

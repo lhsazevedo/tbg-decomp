@@ -23,6 +23,7 @@
           .EXPORT     _gdFsReqDrvStat
           .EXPORT     _gdFsIsTrayOpen
           .AIFDEF     UNIT_TESTING
+          .EXPORT     _gdl_fs_lid
           .EXPORT     _gdl_fs_lif
           .AENDI
           .SECTION    PSG, CODE, ALIGN=4
@@ -315,6 +316,12 @@ LP_8c076d44:
           .DATA.L     _gdl_fs_lif
 LP_8c076d48:
           .DATA.L     _gdg_fs_lif_tbl
+          .SECTION    CSG, DATA, ALIGN=4
+_gdl_fs_lid:
+          .DATA.L     H'AC19E50A
+          .DATA.W     H'0797
+          .DATA.W     H'11D2
+          .DATA.B     H'AC,H'D3,H'00,H'10,H'4B,H'2A,H'E8,H'D5
           .SECTION    DSG, DATA, ALIGN=4
 _gdl_fs_lif:
           .DATA.L     H'00000000

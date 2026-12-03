@@ -109,8 +109,8 @@ agree:
 Before the game: `020000_header` (the cart header, raw data) and
 `021000_startup` (an `aip`-like init that calls `__INIT` through
 `strt1`'s DSGLH entry), both in IP; `strt1`'s DSGLH, then shinobi's
-`ov_main_` handle and `gdfs_`'s (`02113c`, `_gdg_fs_libhdl`: 1.42J's
-bytes, GUID `0ae519ac`; R10.1's differs). `__INIT` itself is the first PSG object, `0705c0`, NAOMI's own
+`ov_main_` handle and `GDFS_`'s (`_gdg_fs_libhdl`, in `0756d8_gdfs`:
+1.42J's bytes, GUID `0ae519ac`; R10.1's differs). `__INIT` itself is the first PSG object, `0705c0`, NAOMI's own
 startup (R10.1's `strt2` is not linked).
 
 Game units in link order. The order is the DC one with
@@ -340,11 +340,16 @@ Built from `naomi/src`:
   `mpdrv_frame_recv_*` read it back under the semaphore (`MPSMP_`); the
   rest sets and gets the driver's modes. NAOMI's sends device A0 no
   automatic commands.
+- `0756d8_gdfs` (library, Shinobi's `GDFS_.C`, written from Sega's
+  source; PSG/CSG/DSG/DSGLH/BSG): the GD file system's `gdFs*G` behind
+  `gdg_fs_lif_tbl`, and `gdg_fs_libhdl`. NAOMI's "rmFs Ver 1.07" build: no
+  TOC or CD-DA functions, and `gdFsReqDrvStatG` completes the system handle
+  without asking the drive.
 - `076b5c_gdfsif` (library, Shinobi's `GDFSIF_.C`, written from Sega's
-  source; PSG/DSG): each `gdFs*` call goes through `gdl_fs_lif`, the
+  source; PSG/CSG/DSG): each `gdFs*` call goes through `gdl_fs_lif`, the
   interface table `gdFsInitOvl` points at `GDFS_`'s `gdg_fs_lif_tbl`
   (returning 0, or `GDD_ERR_INIT`, before it). NAOMI's has no TOC or CD-DA
-  calls.
+  calls; its CSG is 1.42J's unused `gdl_fs_lid`.
 - `0a76b0_kdapi` (library, Shinobi's `Kdapi_.c`, written from Sega's
   source; PSG/CSG/DSG/BSG): KAEDE, the Maple interface over `MPAPI_`.
   Its `syChain` handlers send a frame on VBLANK (`kdSendFrame`) and read

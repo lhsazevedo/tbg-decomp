@@ -2319,6 +2319,54 @@ Each one says what was done and how to undo it.
     which its test seeds. NAOMI matching build matches;
     dcdiff: PSG, CSG, BSG match. Undo: revert the two commits.
 
+160. **NAOMI's `0756d8_gdfs` (Shinobi's `GDFS_`) builds from C**: the GD
+    file system's 28 functions (`gdFsGetLE4` to `gdFsIsTrayOpenG`, the
+    `gdFs*G` behind the interface table among them), `gdgFsBuild`,
+    `gdg_fs_lif_tbl`, `gdg_fs_pvd`, `gdg_fs_def_tmode`, its DSG, BSG and
+    DSGLH `gdg_fs_libhdl`, written from Sega's leaked `SG_GD/GDFS_.C`. The
+    leak is Ver 1.09 (1999-11-25); NAOMI's build string reads "rmFs Ver 1.07
+    Build:Apr 22 1999 12:49:33", a NAOMI build of 1.07 (1.42J's `gdfs_` is
+    "gdFs Ver 1.07 Build:Mar 03 1999"). Against the leak it has `USE_OVLIB`
+    on (1.42J's DSGLH handle, Taken 91), `DDS_SYSTEM` off (no `gdFsLockDir`,
+    `ddswk`), no `gdFsGetToc` or `gdFsDa*` (their table slots NULL, as Taken
+    102 found), no `TOCCHK` arm in `gdFsGetStatG` (1.09's CD-DA pause
+    workaround, with its statics `a`, `b`, `c`), and `gdFsReinitG` doesn't
+    clear `istray` (1.42J's doesn't either); with those the C object's PSG,
+    CSG, DSG, DSGLH and BSG are the ROM's byte for byte. The one NAOMI
+    change: `gdFsReqDrvStatG` reopens the system handle and marks it
+    complete and idle (`gdchn` 0, `stat` `GDD_STAT_COMPLETE`, `act` IDLE),
+    returning `GDD_ERR_OK`, where 1.07's asks the drive for its subcode; its
+    form is a guess (review). `match.py`'s 143 were these (`gdFsReqDrvStatG`
+    79, `gdFsLoadDirG` 58, `gdFsReinitG` 4) plus `gdFsIsTrayOpenG`'s 2, a
+    register choice the `gdFsDa*` functions' presence shifts; the five
+    unlabelled functions (`gdFsCheckMedia`, `gdFsGetStatG`,
+    `gdFsHdlG1DmaEnd`, `gdFsHdlExecServer`, `gdFsInitSub`) weren't counted.
+    55b5e97c carved it: `0756d8` (code, all `GDFS_`), `10c080` (CSG),
+    `1131c4` (DSG), `02113c` (DSGLH) and `32a2c0`'s first 32 bytes
+    (`gdg_gdcver`) became `0756d8_gdfs`; `32a2c0`'s rest (`076fe4`'s B)
+    became `32a2e0`, its template line moved after `0756d8_gdfs` (no BSG
+    between); the matching build still matched. `10c080`'s last 16 bytes are
+    `GDFSIF_`'s CSG, not `GDFS_`'s: 1.42J's `gdfsif_` CSG is exactly that
+    GUID (`gdl_fs_lid`, declared outside `USE_OVLIB` there and unused),
+    1.42J's, 1.55J's and R10.1's `gdfs_` CSG end at the build string, and
+    SHC emits that literal last; `gdfshn_` between has no CSG. They moved to
+    `076b5c_gdfsif`'s archive and C. The unit header carries what `GDFS_`
+    and `GDFSIF_` use of Sega's private `gdfs.h` (`struct GDS_FS_LIF`, moved
+    from `076b5c_gdfsif.h`, `GDD_FS_LID`), `gd_ctl.h` (`struct GDS_DCF`),
+    `gdDec.h` and `gdfs_dir.h` (the `gdfshn_`, `gdfsdir_`, `gdDec_` members'
+    functions); `10c080.h` is retired. Sega's `gdFsGetGdDcf` and
+    `gdGdcG1DmaEnd` are the still-unnamed `FUN_8c0a7084` and `FUN_8c0a69e2`
+    (Taken 102 left the first unnamed), declared by new stand-in headers
+    `0a6e14.h` and `0a6344.h`. The `gdFs*G` functions only the table
+    installs are STATIC; `gdFsGetLE4` and `gdFsReadWG` are called by
+    `shinobi.lib`'s `gdfsdir_`, which `check_private_decls.py` doesn't read:
+    KEEP_PUBLIC. Its archive moved to `naomi/asm/matched/` with the C's
+    names, the statics exported under UNIT_TESTING, the two literals
+    unexported and the build string's pad dropped. Every function is tested,
+    both objects. NAOMI matching build matches; dcdiff: PSG, CSG, DSG,
+    DSGLH, BSG match (`076b5c_gdfsif`: PSG, CSG, DSG). Undo: revert the two
+    commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3511,3 +3559,4 @@ Each one says what was done and how to undo it.
 - naomi: `076ea4_syCbl` (NAOMI's "syCblkn" rewrite of Shinobi's `sg_syCbl`, with `sg_syBrd.c`'s `syCblCheck`; carved out of `076e8c`, whose DSG rest became `1131dc`, and `10c45c`) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 157).
 - naomi: `0a6344_pdvib` (Shinobi's `PDVIB_`, carved off the head of `0a6344`, `10cdd4` and `341b34`) builds from C, from Sega's leaked source (Ver 2.01) less 2.01's frequency floor, as NAOMI's Ver 1.02; its archive in `naomi/asm/matched/` (Taken 158).
 - naomi: `073374_pdmain` (Shinobi's `PDMAIN_`, `073374`, `10beec` and `3296d8` merged whole) builds from C, from Sega's leaked source as is, the ROM's object the leak's byte for byte (a later build of Ver 1.50); its archive in `naomi/asm/matched/` (Taken 159).
+- naomi: `0756d8_gdfs` (Shinobi's `GDFS_`, `0756d8`, `10c080`, `1131c4` and `02113c` merged whole with `32a2c0`'s head, whose rest became `32a2e0`) builds from C, from Sega's leaked Ver 1.09 as NAOMI's "rmFs" 1.07 (no CD-DA or TOC, a drive-less `gdFsReqDrvStatG`); `10c080`'s GUID tail went to `076b5c_gdfsif`; its archive in `naomi/asm/matched/` (Taken 160).

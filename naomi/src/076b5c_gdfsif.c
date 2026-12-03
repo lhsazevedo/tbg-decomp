@@ -1,9 +1,10 @@
 /* @library */
 /* 8c076b5c: Shinobi's GDFSIF_.C (SG_GD), the GD file system's calls into its interface table. */
 #include <shinobi.h>
+#include <sg_ov.h>
 #include "includes.h"
 #include "076b5c_gdfsif.h"
-#include "10c080.h"
+#include "0756d8_gdfs.h"
 
 /* ====================
  * Compiler Definitions
@@ -17,6 +18,9 @@
  * Initialized Globals
  * ====================
  */
+
+/* 1.42J's keeps it outside USE_OVLIB, unused */
+STATIC const UUID gdl_fs_lid = GDD_FS_LID;
 
 STATIC GDFS_LIF *gdl_fs_lif = NULL;
 
