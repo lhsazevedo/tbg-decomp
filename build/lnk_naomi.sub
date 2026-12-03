@@ -123,7 +123,8 @@ input @DC_SDK@\Libraries\shinobi.lib(pdvibmx_)
 input @naomi/10c080@
 input @naomi/0756d8@
 input @DC_SDK@\Libraries\shinobi.lib(gdfshn_)
-input @naomi/076b5c@
+input @naomi/076b5c_gdfsif@
+input @naomi/076d4c@
 input @DC_SDK@\Libraries\ninja.lib(njMem_)
 input @naomi/076fe4@
 input @DC_SDK@\Libraries\ninja.lib(njInitCacheTexture_)
