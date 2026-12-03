@@ -80,6 +80,7 @@ rely on the relocation list, not `debugSymbols`.
 Usage: scripts/check_naming.py [build/output/src glob roots...]
 Env:   SH4OBJTEST=path/to/sh4objtest   (default: sh4objtest)
 """
+import functools
 import json
 import os
 import re
@@ -416,10 +417,24 @@ def header_declares(header_text, name):
 
 
 def sdk_include_dirs(unit):
-    """The include dirs of the SDK a unit is built with, if its env var is set."""
+    """The include dirs of the SDK a unit is built with."""
     sdk = SDKS[VERSIONS["naomi" if unit.startswith("naomi/") else "orig"].sdk]
     root = os.environ.get(sdk.env)
-    return [Path(root) / i for i in sdk.includes] if root else []
+    if not root:
+        sys.exit(f"{sdk.env} is not set; check_naming reads that SDK's headers")
+    return [Path(root) / i for i in sdk.includes]
+
+
+@functools.lru_cache(maxsize=None)
+def _sdk_header(include_dir, lower_name):
+    """The text of an SDK header (names are case-insensitive, as on Windows)."""
+    found = _sdk_dir(include_dir).get(lower_name)
+    return found.read_text(encoding="shift_jis", errors="replace") if found else None
+
+
+@functools.lru_cache(maxsize=None)
+def _sdk_dir(include_dir):
+    return {f.name.lower(): f for f in include_dir.iterdir()}
 
 
 def header_with_sdk_includes(header_path, include_dirs):
@@ -434,9 +449,9 @@ def header_with_sdk_includes(header_path, include_dirs):
                 continue
             seen.add(name.lower())
             for d in include_dirs:
-                found = next((f for f in d.iterdir() if f.name.lower() == name.lower()), None)
-                if found:
-                    add(found.read_text(encoding="shift_jis", errors="replace"))
+                found = _sdk_header(d, name.lower())
+                if found is not None:
+                    add(found)
                     break
     add(header_path.read_text(encoding="shift_jis"))
     return "\n".join(parts)
