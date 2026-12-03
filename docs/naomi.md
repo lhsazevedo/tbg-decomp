@@ -407,6 +407,10 @@ Built from `naomi/src`:
   when entered with interrupts masked. `sg_sd_private.h` holds the sound
   library's private types (`sdgWrkPtr`'s work, host commands) as laid out
   from the ROM, under our names.
+- `0f9d20_sd_memblk_end_transfer_handller` (library, sg_sd 2.02.01's
+  member, written from the ROM; PSG): at a memory block's transfer end,
+  marks it finished, runs its callback and starts the next queued block by
+  CPU or DMA.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

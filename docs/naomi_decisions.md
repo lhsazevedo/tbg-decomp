@@ -2421,6 +2421,23 @@ Each one says what was done and how to undo it.
     into offsets. Every path is tested. NAOMI matching build matches; dcdiff:
     PSG, BSG match. Undo: revert the two commits.
 
+163. **NAOMI's `0f9d20_sd_memblk_end_transfer_handller` (sg_sd's
+    `sd_memblk_end_transfer_handller_`) builds from C, written from the
+    ROM**: `sdMemBlkEndTransferHandller`, in no leak. Under IMASK 15, a
+    block not yet finished is marked finished, its callback run, the work's
+    transferring flag cleared and end count raised, and the next queued
+    block popped and started by CPU or DMA as the work's transfer mode says
+    (+0x7C, R10.1's `sdMemBlkGetTransferMode` reads it there). R10.1's also
+    times the transfer (`syTmrGetCount`); 1.55J's is 0xC0 bytes; NAOMI's is
+    0xB0 and matches neither. Only the `goto end` form matches (the
+    `if`-nested one swaps R2/R3 throughout), as Taken 162's. Where R10.1's
+    calls `sdMemBlkDmaTransfer` NAOMI's calls `FUN_8c0c1fbc` (`0c1fbc`,
+    still asm; stand-in `0c1fbc.h`; see Open). `sg_sd_private.h` gains the
+    work's three memory-block fields and the four `sd_memblk_*` members'
+    functions it calls. 14b9735e carved it (a rename). Its archive moved to
+    `naomi/asm/matched/`. Every path is tested. NAOMI matching build
+    matches; dcdiff: PSG matches. Undo: revert the two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2543,6 +2560,13 @@ Each one says what was done and how to undo it.
 
 ## Open (yours)
 
+- **Name `FUN_8c0c1fbc` and `FUN_8c0c264c` from sg_sd's call sites?**
+  (2026-12-03, Taken 163). Where R10.1's `sd_memblk_end_transfer_handller_`
+  calls `sdMemBlkDmaTransfer`, NAOMI's calls `FUN_8c0c1fbc`; where R10.1's
+  `sd_snd_mem_allocate_bank_` (one word off NAOMI's `09f600`) calls
+  `sdSndMemWriteSint32`, NAOMI's calls `FUN_8c0c264c`, which Decided
+  2026-12-01 kept unnamed as a coincidence (the `sd_snd_mem_write_*` stubs
+  are identical). Relocation evidence of the second tier, as GDFS_'s.
 - **Name `FUN_8c0a7084` and `FUN_8c0a69e2` now?** (2026-12-03, Taken 160).
   Decided 2026-12-01 kept `FUN_8c0a7084` unnamed as a coincidence. GDFS_'s
   leaked source calls the two as `gdFsGetGdDcf` and `gdGdcG1DmaEnd` at the
@@ -3622,3 +3646,4 @@ Each one says what was done and how to undo it.
 - naomi: `0756d8_gdfs` (Shinobi's `GDFS_`, `0756d8`, `10c080`, `1131c4` and `02113c` merged whole with `32a2c0`'s head, whose rest became `32a2e0`) builds from C, from Sega's leaked Ver 1.09 as NAOMI's "rmFs" 1.07 (no CD-DA or TOC, a drive-less `gdFsReqDrvStatG`); `10c080`'s GUID tail went to `076b5c_gdfsif`; its archive in `naomi/asm/matched/` (Taken 160).
 - naomi: `09ff98_syCache` (Shinobi's `syCache_`, with its CSG off the end of `10c824` and BSG off the end of `338060`) stays asm, Sega's hand-written `syCache_.src` (Ver 1.52) byte for byte, labelled with its names (Taken 161).
 - naomi: `0c2f6c_sd_sys_set_err_callback`, `0f9f74_sd_drv_midi_set_speed` (with `37bffc`), `0fa0b8_sd_drv_pstm_set_pitch` (with `37c024`) and `09f230_sd_memblk_get_stat` (sg_sd 2.02.01's members) build from C, written from the ROM, with `sg_sd_private.h` for the sound library's private types; their archives in `naomi/asm/matched/` (Taken 162).
+- naomi: `0f9d20_sd_memblk_end_transfer_handller` (sg_sd 2.02.01's member) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 163).

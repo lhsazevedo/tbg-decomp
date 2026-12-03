@@ -1389,6 +1389,15 @@ return [
         ],
         [
             "tests" => [
+                "tests/0f9d20_sd_memblk_end_transfer_handller/8c0f9d20_sdMemBlkEndTransferHandller.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0f9d20_sd_memblk_end_transfer_handller.obj",
+                "../build/output_test_naomi/naomi/src/0f9d20_sd_memblk_end_transfer_handller.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/028ce4_title/8c028ce4_rowSlideOut.php",
                 "tests/028ce4_title/8c028d60_rowSlideIn.php",
                 "tests/028ce4_title/8c028e00_rowShown.php",

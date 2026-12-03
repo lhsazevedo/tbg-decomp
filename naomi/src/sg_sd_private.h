@@ -31,10 +31,24 @@ typedef struct {
 typedef struct {
     Uint8 field_0x000[4];
     SDS_PSTM_WRK *pstm;         /* 0x004 */
-    Uint8 field_0x008[0x430];
+    Uint8 field_0x008[0x54];
+    Sint32 memBlkEndCount;      /* 0x05c */
+    Uint8 field_0x060[4];
+    Sint32 memBlkTransferring;  /* 0x064 */
+    Uint8 field_0x068[0x14];
+    SDE_MEMBLK_TRANSFER_MODE memBlkTransferMode; /* 0x07c */
+    Uint8 field_0x080[0x3b8];
     SD_ERR_CALLBACK_FUNC errCallback; /* 0x438 */
 } SDS_WRK;
 
+/* sg_sd.lib(sd_memblk_execute_callback_) */
+SDE_ERR sdMemBlkExecuteCallback(SDMEMBLK handle);
+/* sg_sd.lib(sd_memblk_queue_get_push_num_) */
+SDE_ERR sdMemBlkQueueGetPushNum(Sint32 *num);
+/* sg_sd.lib(sd_memblk_queue_pop_) */
+SDE_ERR sdMemBlkQueuePop(SDMEMBLK *handle, Sint32 *dst_adr);
+/* sg_sd.lib(sd_memblk_cpu_transfer_) */
+SDE_ERR sdMemBlkCpuTransfer(SDMEMBLK handle, Sint32 dst_adr);
 /* sg_sd.lib(sd_memblk_check_) */
 SDE_ERR sdMemBlkCheck(SDMEMBLK handle);
 /* sg_sd.lib(sd_memblk_server_) */
