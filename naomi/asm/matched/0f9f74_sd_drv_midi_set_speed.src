@@ -4,10 +4,6 @@
           .IMPORT     _sdSysErrTrap
           .IMPORT     _sdgWrkPtr
           .EXPORT     _sdDrvMidiSetSpeed
-          .EXPORT     _var_8c37bffc
-          .EXPORT     _var_8c37c000
-          .EXPORT     _var_8c37c002
-          .EXPORT     _var_8c37c003
           .SECTION    PSG, CODE, ALIGN=4
 _sdDrvMidiSetSpeed:
           MOV.L       LP_8c0f9fcc,R2
@@ -67,13 +63,13 @@ LP_8c0f9fd4:
 LP_8c0f9fd8:
           .DATA.L     H'00008000
 LP_8c0f9fdc:
-          .DATA.L     _var_8c37bffc
+          .DATA.L     _hostCmd
 LP_8c0f9fe0:
-          .DATA.L     _var_8c37c000
+          .DATA.L     _hostCmd+H'4
 LP_8c0f9fe4:
-          .DATA.L     _var_8c37c002
+          .DATA.L     _hostCmd+H'6
 LP_8c0f9fe8:
-          .DATA.L     _var_8c37c003
+          .DATA.L     _hostCmd+H'7
 LP_8c0f9fec:
           .DATA.L     _sdHostCmdSet
 LP_8c0f9ff0:
@@ -81,12 +77,6 @@ LP_8c0f9ff0:
 LP_8c0f9ff4:
           .DATA.L     _sdSysErrTrap
           .SECTION    BSG, DATA, ALIGN=4
-_var_8c37bffc:
-          .RES.B      4
-_var_8c37c000:
-          .RES.B      2
-_var_8c37c002:
-          .RES.B      1
-_var_8c37c003:
-          .RES.B      13
+_hostCmd:
+          .RES.B      20
           .END

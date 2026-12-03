@@ -5,9 +5,6 @@
           .IMPORT     _sdSysErrTrap
           .IMPORT     _sdgWrkPtr
           .EXPORT     _sdDrvPstmSetPitch
-          .EXPORT     _var_8c37c024
-          .EXPORT     _var_8c37c028
-          .EXPORT     _var_8c37c02a
           .SECTION    PSG, CODE, ALIGN=4
 _sdDrvPstmSetPitch:
           MOV.L       R14,@-R15
@@ -135,20 +132,16 @@ LP_8c0fa18c:
 LP_8c0fa190:
           .DATA.L     _sdHostCmdSet
 LP_8c0fa194:
-          .DATA.L     _var_8c37c024
+          .DATA.L     _hostCmd
 LP_8c0fa198:
-          .DATA.L     _var_8c37c028
+          .DATA.L     _hostCmd+H'4
 LP_8c0fa19c:
-          .DATA.L     _var_8c37c02a
+          .DATA.L     _hostCmd+H'6
 LP_8c0fa1a0:
           .DATA.L     _sdPstmSetPitch
 LP_8c0fa1a4:
           .DATA.L     _sdSysErrTrap
           .SECTION    BSG, DATA, ALIGN=4
-_var_8c37c024:
-          .RES.B      4
-_var_8c37c028:
-          .RES.B      2
-_var_8c37c02a:
-          .RES.B      14
+_hostCmd:
+          .RES.B      20
           .END

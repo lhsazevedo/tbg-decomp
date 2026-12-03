@@ -2386,6 +2386,41 @@ Each one says what was done and how to undo it.
     (`_mp_Semaphore*`, the leak's `KAEDE/MPSMP_.SRC`) stays asm for the same
     reason. NAOMI matching build matches. Undo: revert the commit.
 
+162. **NAOMI's `0c2f6c_sd_sys_set_err_callback`,
+    `0f9f74_sd_drv_midi_set_speed`, `0fa0b8_sd_drv_pstm_set_pitch` and
+    `09f230_sd_memblk_get_stat` (sg_sd's members of those names) build from
+    C, written from the ROM**: one function each, in no leak. NAOMI's sg_sd
+    is "sd for Dreamcast Ver 2.02.01 Build:Nov 27 1999" (`sdgBuild`), between
+    1.55J's 2.00.03 and R10.1's 2.02.02. `sdDrvMidiSetSpeed` is 1.55J's
+    `sd_drv_midi_set_speed_` byte for byte and `sdDrvPstmSetPitch` 2.00J's
+    (Taken 93); R10.1's differ (speed times 4, no pitch range check).
+    `sdSysSetErrCallback` stores the callback without R10.1's `sdgWrkPtr`
+    check and returns nothing (R0 is left at the field offset), so the C has
+    no `return` under `sg_sd.h`'s `SDE_ERR`. `sdMemBlkGetStat` runs
+    `sdMemBlkServer` first when entered at IMASK 15, which neither 1.55J's
+    (no masking) nor R10.1's does. Only these bytes match: the host command
+    is a function-local static (`hostCmd`; at file scope SHC addresses its
+    fields off one base), and the error exits are `goto end` with an empty
+    `if (err) goto end;` before the label (its test is the ROM's doubled
+    `TST`); `sdDrvPstmSetPitch` reads the port number into a `Sint32` first
+    (else `MULS.W` for the ROM's `MUL.L`). 4dea7630 carved them: `0c2f6c`
+    and `09f230` renamed, `0f9f74` and `0fa0b8` merged with their BSG
+    (`37bffc`, `37c024`, the line before each). For review:
+    `naomi/src/sg_sd_private.h` stands for Sega's private sound-library
+    header (no leak): the host command, the port, the PCM stream port's
+    work (0x2A0 bytes, `slotCount` +9, `slotNo` +0x21C) and `sdgWrkPtr`'s
+    work (`pstm` +4, `errCallback` +0x438), laid out from the ROM under our
+    names, and the R10.1 members' functions they call (`sdHostCmdSet`,
+    `sdSysErrTrap`, `sdMemBlkCheck`, `sdMemBlkServer`); `sdgWrkPtr` comes
+    from a stand-in `1133e0.h` (its still-asm owner). The `sdDrv*` take an
+    `SDS_PORT *` (what a handle points at; its first byte the port number).
+    `sdDrvMidiSetSpeed` is in `check_private_decls`' KEEP_PUBLIC: NAOMI
+    links no `sdMidiSetSpeed` to call it. The archives moved to
+    `naomi/asm/matched/` with the BSG labelled `_hostCmd` (unexported; the
+    tests find the C's through its debug symbol) and its field labels folded
+    into offsets. Every path is tested. NAOMI matching build matches; dcdiff:
+    PSG, BSG match. Undo: revert the two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3586,3 +3621,4 @@ Each one says what was done and how to undo it.
 - naomi: `073374_pdmain` (Shinobi's `PDMAIN_`, `073374`, `10beec` and `3296d8` merged whole) builds from C, from Sega's leaked source as is, the ROM's object the leak's byte for byte (a later build of Ver 1.50); its archive in `naomi/asm/matched/` (Taken 159).
 - naomi: `0756d8_gdfs` (Shinobi's `GDFS_`, `0756d8`, `10c080`, `1131c4` and `02113c` merged whole with `32a2c0`'s head, whose rest became `32a2e0`) builds from C, from Sega's leaked Ver 1.09 as NAOMI's "rmFs" 1.07 (no CD-DA or TOC, a drive-less `gdFsReqDrvStatG`); `10c080`'s GUID tail went to `076b5c_gdfsif`; its archive in `naomi/asm/matched/` (Taken 160).
 - naomi: `09ff98_syCache` (Shinobi's `syCache_`, with its CSG off the end of `10c824` and BSG off the end of `338060`) stays asm, Sega's hand-written `syCache_.src` (Ver 1.52) byte for byte, labelled with its names (Taken 161).
+- naomi: `0c2f6c_sd_sys_set_err_callback`, `0f9f74_sd_drv_midi_set_speed` (with `37bffc`), `0fa0b8_sd_drv_pstm_set_pitch` (with `37c024`) and `09f230_sd_memblk_get_stat` (sg_sd 2.02.01's members) build from C, written from the ROM, with `sg_sd_private.h` for the sound library's private types; their archives in `naomi/asm/matched/` (Taken 162).

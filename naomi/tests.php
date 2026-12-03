@@ -1353,6 +1353,42 @@ return [
         ],
         [
             "tests" => [
+                "tests/0f9f74_sd_drv_midi_set_speed/8c0f9f74_sdDrvMidiSetSpeed.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0f9f74_sd_drv_midi_set_speed.obj",
+                "../build/output_test_naomi/naomi/src/0f9f74_sd_drv_midi_set_speed.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/0c2f6c_sd_sys_set_err_callback/8c0c2f6c_sdSysSetErrCallback.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0c2f6c_sd_sys_set_err_callback.obj",
+                "../build/output_test_naomi/naomi/src/0c2f6c_sd_sys_set_err_callback.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/0fa0b8_sd_drv_pstm_set_pitch/8c0fa0b8_sdDrvPstmSetPitch.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/0fa0b8_sd_drv_pstm_set_pitch.obj",
+                "../build/output_test_naomi/naomi/src/0fa0b8_sd_drv_pstm_set_pitch.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/09f230_sd_memblk_get_stat/8c09f230_sdMemBlkGetStat.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/09f230_sd_memblk_get_stat.obj",
+                "../build/output_test_naomi/naomi/src/09f230_sd_memblk_get_stat.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/028ce4_title/8c028ce4_rowSlideOut.php",
                 "tests/028ce4_title/8c028d60_rowSlideIn.php",
                 "tests/028ce4_title/8c028e00_rowShown.php",

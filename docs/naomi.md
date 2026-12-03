@@ -397,6 +397,16 @@ Built from `naomi/src`:
 - `073374_pdmain` (library, Shinobi's `PDMAIN_`, from Sega's leaked
   source as is; PSG/CSG/BSG): the controller library's `pd*` (Ver 1.50),
   its server and gun functions.
+- `0c2f6c_sd_sys_set_err_callback`, `0f9f74_sd_drv_midi_set_speed`,
+  `0fa0b8_sd_drv_pstm_set_pitch`, `09f230_sd_memblk_get_stat` (library,
+  sg_sd 2.02.01's members of those names, written from the ROM; PSG, the
+  two `sd_drv_*` a BSG host command each): `sdSysSetErrCallback` stores the
+  callback unchecked; `sdDrvMidiSetSpeed` and `sdDrvPstmSetPitch` (pitch
+  within +-6399, slot -1 for all) send the value biased by 0x8000 as a host
+  command; `sdMemBlkGetStat` reads a block's stat, running the server first
+  when entered with interrupts masked. `sg_sd_private.h` holds the sound
+  library's private types (`sdgWrkPtr`'s work, host commands) as laid out
+  from the ROM, under our names.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
