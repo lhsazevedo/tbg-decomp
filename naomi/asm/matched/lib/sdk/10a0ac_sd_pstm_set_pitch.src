@@ -201,6 +201,6 @@ LP_8c10a200:
 LP_8c10a204:
           .DATA.L     _sdSysErrTrap
           .SECTION    BSG, DATA, ALIGN=4
-_var_8c37e01c:
+_hostCmd:
           .RES.B      20
           .END

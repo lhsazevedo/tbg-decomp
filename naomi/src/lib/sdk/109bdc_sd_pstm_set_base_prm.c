@@ -1,0 +1,63 @@
+/* @library */
+/* 8c109bdc: sg_sd's sd_pstm_set_base_prm_ (2.02.01, in no leak): written from the ROM. */
+#include <shinobi.h>
+#include "109bdc_sd_pstm_set_base_prm.h"
+#include "sg_sd_private.h"
+#include "includes.h"
+
+/* ====================
+ * Compiler Definitions
+ * ====================
+ */
+
+/* Sega's -section=p=PSG,c=CSG,d=DSG,b=BSG */
+#pragma section SG
+
+/* ====================
+ * Functions
+ * ====================
+ */
+
+SDE_ERR sdPstmSetBasePrm(SDPSTM handle, const Sint8 target_slot, const Sint8 base_vol, const Sint8 base_pan, const Sint8 fx_in_ch, const Sint8 base_fx_lev, const Sint8 base_drct_lev, const Sint16 base_filter_lev, const Sint8 base_filter_q)
+{
+    SDE_ERR err = SDE_ERR_NOTHING;
+    SDS_WRK *wrk = sdgWrkPtr;
+    SDS_PSTM_WRK *pstm;
+    Sint32 portNo;
+    Sint32 i;
+
+    if (wrk == NULL) {
+        err = SDE_ERR_NO_INIT;
+        goto end;
+    }
+    if (handle == NULL) {
+        err = SDE_ERR_HANDLE_NULL;
+        goto end;
+    }
+    if (target_slot != -1 && (target_slot < 0 || target_slot >= 4)) {
+        err = SDE_ERR_PRM_OVER_RANGE;
+        goto end;
+    }
+    portNo = ((SDS_PORT *)handle)->portNo;
+    pstm = &wrk->pstm[portNo];
+    for (i = 0; i < 4; i++) {
+        if (target_slot == i || target_slot == -1) {
+            pstm->basePrm[i].pan = base_pan;
+            pstm->basePrm[i].vol = base_vol;
+            pstm->basePrm[i].fxInCh = fx_in_ch;
+            pstm->basePrm[i].fxLev = base_fx_lev;
+            pstm->basePrm[i].drctLev = base_drct_lev;
+            if (base_filter_lev == -1) {
+                pstm->filterLev[i] = -1;
+            } else {
+                pstm->filterLev[i] = base_filter_lev >> 2;
+            }
+            pstm->filterQ[i] = base_filter_q;
+        }
+    }
+end:
+    if (err != SDE_ERR_NOTHING) {
+        sdSysErrTrap(sdPstmSetBasePrm, err);
+    }
+    return err;
+}

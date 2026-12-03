@@ -1470,6 +1470,96 @@ return [
         ],
         [
             "tests" => [
+                "tests/lib/sdk/0fa268_sd_pstm_get_flg/8c0fa268_sdPstmGetFlg.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/0fa268_sd_pstm_get_flg.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/0fa268_sd_pstm_get_flg.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/1099f0_sd_pstm_get_cur_adr/8c1099f0_sdPstmGetCurAdr.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/1099f0_sd_pstm_get_cur_adr.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/1099f0_sd_pstm_get_cur_adr.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/109aec_sd_pstm_get_stat/8c109aec_sdPstmGetStat.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/109aec_sd_pstm_get_stat.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/109aec_sd_pstm_get_stat.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/109bdc_sd_pstm_set_base_prm/8c109bdc_sdPstmSetBasePrm.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/109bdc_sd_pstm_set_base_prm.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/109bdc_sd_pstm_set_base_prm.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/109cf0_sd_pstm_set_drct_lev/8c109cf0_sdPstmSetDrctLev.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/109cf0_sd_pstm_set_drct_lev.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/109cf0_sd_pstm_set_drct_lev.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/109e94_sd_pstm_set_fx_lev/8c109e94_sdPstmSetFxLev.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/109e94_sd_pstm_set_fx_lev.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/109e94_sd_pstm_set_fx_lev.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/109db0_sd_pstm_set_fx_ch/8c109db0_sdPstmSetFxCh.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/109db0_sd_pstm_set_fx_ch.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/109db0_sd_pstm_set_fx_ch.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/109f54_sd_pstm_set_pan/8c109f54_sdPstmSetPan.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/109f54_sd_pstm_set_pan.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/109f54_sd_pstm_set_pan.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/10a290_sd_pstm_set_vol/8c10a290_sdPstmSetVol.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/10a290_sd_pstm_set_vol.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/10a290_sd_pstm_set_vol.obj",
+            ]
+        ],
+        [
+            "tests" => [
+                "tests/lib/sdk/10a0ac_sd_pstm_set_pitch/8c10a0ac_sdPstmSetPitch.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/10a0ac_sd_pstm_set_pitch.obj",
+                "../build/output_test_naomi/naomi/src/lib/sdk/10a0ac_sd_pstm_set_pitch.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/028ce4_title/8c028ce4_rowSlideOut.php",
                 "tests/028ce4_title/8c028d60_rowSlideIn.php",
                 "tests/028ce4_title/8c028e00_rowShown.php",

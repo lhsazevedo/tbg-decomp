@@ -2648,6 +2648,35 @@ Each one says what was done and how to undo it.
     output is the callee's local, at its stack address. NAOMI matching
     build matches; dcdiff: PSG matches. Undo: revert the two commits.
 
+168. **NAOMI's ten more `sdPstm*` members build from C, written from the
+    ROM**: `sdPstmGetFlg`, `sdPstmGetCurAdr`, `sdPstmGetStat`,
+    `sdPstmSetBasePrm`, `sdPstmSetDrctLev`, `sdPstmSetFxCh`,
+    `sdPstmSetFxLev`, `sdPstmSetPan`, `sdPstmSetPitch`, `sdPstmSetVol`
+    (sg_sd's `sd_pstm_*_`). 8141fe60 carved `1099f0` into one unit per
+    member and `37dfcc`'s five host-command slots into the five Set
+    members after `sdPstmSetBasePrm` (in order; `37dfcc` is gone) and
+    renamed `10a290`; a11a4d1e carved `0fa268` into `sdPstmGetFlg` and
+    `sdPstmOnMemServer` (still asm). All but `sdPstmSetFxCh` are 1.55J's
+    members with the stream port's work 0x2A0 bytes instead of 0x350 (1
+    word; `sdPstmGetStat` 0 words, relocations masked, but NAOMI links no
+    1.55J library); `sdPstmSetFxCh` matches neither 1.55J's (0xD0 bytes)
+    nor R10.1's (0xF8): NAOMI's caps the level at 0xFE and sends channel
+    0, level 0xFF for channel -1. Taken from the ROM, as in 1.55J's:
+    `sdPstmSetPan`, `sdPstmSetVol` and `sdPstmSetPitch` keep a host
+    command they never use (its BSG slot is there), `sdPstmGetStat` traps
+    with `sdMidiGetStat`'s address and leaves the getters' errors
+    unchecked, `sdPstmGetCurAdr` reads the ring buffer's bank place and
+    drops it, the level senders keep going after a failed send (the last
+    result is returned). `sg_sd_private.h` gains the stream port's
+    per-slot parameter sets (base, fade target, current, fade step; the
+    field at +0x1C is `speed`, after `SDD_PORT_FLG_CHG_SPEED`), filter,
+    ring-buffer and PCM-type fields, the slot state's flags and current
+    address, and the R10.1 members `sdDrvPstmSetPan`/`Vol`,
+    `sdUtilCalculationFade`, `sdSndMemReadUint8`; names ours. The archives
+    label each BSG `_hostCmd` (unexported). Every path is tested. NAOMI
+    matching build matches; dcdiff: PSG, BSG match. Undo: revert the
+    three commits.
+
 ## Decided (2026-12-03)
 
 - **Guesses that match are committed**, each Taken entry marked "a guess, for
@@ -3757,3 +3786,4 @@ Each one says what was done and how to undo it.
 - naomi: eleven R10.1 members linked in place of gap-unit pieces (`asinf`, `njSetFogColor_`, `njSetFogTable_`, `mpsmp_`, `adx_fcch`, `sd_pstm_set_use_slot_num_`, `njGlobal_`, `sd_global_variable_`, `sd_buffer_`, `sy_g2_variable_`, `njModelGlobal_`); Kamui, `kmutil`, `njSystem_` and `sd_version_` refused (Taken 165).
 - naomi: `09f7d4_sd_snd_mem_get_bank_stat` (sg_sd 2.02.01's member) builds from C, written from the ROM; `09f434`, `09f600` renamed after their members, still asm (non-matching C kept aside); `1133e0.h` retired for `sg_sd_private.h` (Taken 166).
 - naomi: `10a94c` carved into the seven `sdPstmGet*` members (sg_sd 2.02.01), each built from C, written from the ROM; archives in `naomi/asm/matched/` (Taken 167).
+- naomi: `1099f0`, `37dfcc`, `10a290` and `0fa268` carved into their sg_sd members; ten `sdPstm*` members (`GetFlg`, `GetCurAdr`, `GetStat`, `SetBasePrm`, `SetDrctLev`, `SetFxCh`, `SetFxLev`, `SetPan`, `SetPitch`, `SetVol`) built from C, written from the ROM; `0fa388_sd_pstm_on_mem_server` still asm (Taken 168).

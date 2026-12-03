@@ -18,18 +18,39 @@ typedef struct {
     Sint8 portNo;
 } SDS_PORT;
 
+/* A PCM stream slot's parameters (levels, pan, pitch: x256 in the fades) */
+typedef struct {
+    Sint32 vol;                 /* 0x00 */
+    Sint32 pan;                 /* 0x04 */
+    Sint32 fxInCh;              /* 0x08 */
+    Uint8 field_0x0c[4];
+    Sint32 fxLev;               /* 0x10 */
+    Sint32 drctLev;             /* 0x14 */
+    Sint32 pitch;               /* 0x18 */
+    Sint32 speed;               /* 0x1c */
+} SDS_PSTM_PRM;
+
 /* A PCM stream port's work */
 typedef struct {
     Uint8 field_0x000[9];
     Sint8 slotCount;            /* 0x009 */
-    Uint8 field_0x00a[0x212];
+    Uint8 field_0x00a[2];
+    SDS_PSTM_PRM basePrm[4];    /* 0x00c */
+    SDS_PSTM_PRM fadeTarget[4]; /* 0x08c */
+    SDS_PSTM_PRM cur[4];        /* 0x10c */
+    SDS_PSTM_PRM fadeStep[4];   /* 0x18c, 0 when not fading */
+    Sint16 filterLev[4];        /* 0x20c */
+    Sint8 filterQ[4];           /* 0x214 */
+    Sint8 ringBufNo[4];         /* 0x218 */
     Sint8 slotNo[4];            /* 0x21c */
-    Uint8 field_0x220[0x80];
+    SDE_PCM_TYPE pcmType;       /* 0x220 */
+    Uint8 field_0x224[0x7c];
 } SDS_PSTM_WRK;
 
 /* A PCM stream slot's state, in sound memory */
 typedef struct {
-    Uint8 field_0x00[2];
+    Uint8 flg;                  /* 0x00 */
+    Uint8 field_0x01;
     Uint16 err;                 /* 0x02 */
     Uint8 field_0x04;
     Sint8 vol;                  /* 0x05, biased by 0x80 */
@@ -41,7 +62,8 @@ typedef struct {
     Sint8 drctLev;              /* 0x0c, biased by 0x80 */
     Uint8 field_0x0d[3];
     Sint32 pitch;               /* 0x10, biased by 0x8000 */
-    Uint8 field_0x14[0xc];
+    Uint8 field_0x14[8];
+    Sint32 curAdr;              /* 0x1c */
     Uint32 totalSmpFrame;       /* 0x20 */
     Uint8 field_0x24[0x1c];
 } SDS_SND_PSTM_SLOT;
@@ -105,6 +127,8 @@ SDE_ERR sdMemBlkCheck(SDMEMBLK handle);
 Void sdMemBlkServer(Void);
 /* sg_sd.lib(sd_host_cmd_set_) */
 SDE_ERR sdHostCmdSet(SDS_HOST_CMD *cmd);
+/* sg_sd.lib(sd_snd_mem_read_uint8_) */
+SDE_ERR sdSndMemReadUint8(Sint32 adr, Uint8 *data);
 /* sg_sd.lib(sd_snd_mem_read_sint8_) */
 SDE_ERR sdSndMemReadSint8(Sint32 adr, Sint8 *data);
 /* sg_sd.lib(sd_snd_mem_read_uint16_) */
@@ -113,6 +137,12 @@ SDE_ERR sdSndMemReadUint16(Sint32 adr, Uint16 *data);
 SDE_ERR sdSndMemReadSint32(Sint32 adr, Sint32 *data);
 /* sg_sd.lib(sd_snd_mem_read_uint32_) */
 SDE_ERR sdSndMemReadUint32(Sint32 adr, Uint32 *data);
+/* sg_sd.lib(sd_drv_pstm_set_pan_) */
+SDE_ERR sdDrvPstmSetPan(SDS_PORT *port, Sint8 slot, Sint8 pan);
+/* sg_sd.lib(sd_drv_pstm_set_vol_) */
+SDE_ERR sdDrvPstmSetVol(SDS_PORT *port, Sint8 slot, Sint8 vol);
+/* sg_sd.lib(sd_util_calculation_fade_) */
+SDE_ERR sdUtilCalculationFade(Sint32 cur, Sint32 target, Sint32 time, Sint32 *speed);
 /* sg_sd.lib(sd_sys_err_trap_) */
 Void sdSysErrTrap(Void *func, SDE_ERR err);
 

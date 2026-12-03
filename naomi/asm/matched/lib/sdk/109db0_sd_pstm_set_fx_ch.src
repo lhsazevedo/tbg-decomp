@@ -4,9 +4,6 @@
           .IMPORT     _sdSysErrTrap
           .IMPORT     _sdgWrkPtr
           .EXPORT     _sdPstmSetFxCh
-          .EXPORT     _var_8c37dfe0
-          .EXPORT     _var_8c37dfe4
-          .EXPORT     _var_8c37dfe5
           .SECTION    PSG, CODE, ALIGN=4
 _sdPstmSetFxCh:
           MOV.L       R14,@-R15
@@ -129,20 +126,16 @@ LP_8c109e78:
 LP_8c109e7c:
           .DATA.L     _sdHostCmdSet
 LP_8c109e80:
-          .DATA.L     _var_8c37dfe0
+          .DATA.L     _hostCmd
 LP_8c109e84:
-          .DATA.L     _var_8c37dfe4
+          .DATA.L     _hostCmd+H'4
 LP_8c109e88:
-          .DATA.L     _var_8c37dfe5
+          .DATA.L     _hostCmd+H'5
 LP_8c109e8c:
           .DATA.L     _sdPstmSetFxCh
 LP_8c109e90:
           .DATA.L     _sdSysErrTrap
           .SECTION    BSG, DATA, ALIGN=4
-_var_8c37dfe0:
-          .RES.B      4
-_var_8c37dfe4:
-          .RES.B      1
-_var_8c37dfe5:
-          .RES.B      15
+_hostCmd:
+          .RES.B      20
           .END

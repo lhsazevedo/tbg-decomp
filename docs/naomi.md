@@ -426,6 +426,16 @@ Built from `naomi/src`:
   `10abf4_sd_pstm_get_pitch`, `10aca0_sd_pstm_get_total_smp_frame`,
   `10ad48_sd_pstm_get_vol` (library, sg_sd 2.02.01's members, written
   from the ROM; PSG): a PCM stream slot's state, read from sound memory.
+- `0fa268_sd_pstm_get_flg`, `1099f0_sd_pstm_get_cur_adr`,
+  `109aec_sd_pstm_get_stat`, `109bdc_sd_pstm_set_base_prm`,
+  `109cf0_sd_pstm_set_drct_lev`, `109db0_sd_pstm_set_fx_ch`,
+  `109e94_sd_pstm_set_fx_lev`, `109f54_sd_pstm_set_pan`,
+  `10a0ac_sd_pstm_set_pitch`, `10a290_sd_pstm_set_vol` (library, sg_sd
+  2.02.01's members, written from the ROM; PSG, the Set ones but
+  `sdPstmSetBasePrm` a BSG host command each): the PCM stream port's
+  per-slot state and parameters; levels and FX channel go to the driver
+  as host commands, pan, volume and pitch (with fades) through the
+  `sdDrvPstm*` members.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 
