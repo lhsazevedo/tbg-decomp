@@ -130,6 +130,21 @@ KEEP_PUBLIC = {
     "nlaJAMMAAutoCommand", "nlaJAMMARecentAutoCommand",
     "nlaJAMMACoinOld", "nlaJAMMACoinFlg",
     "nlaJAMMAAckBytes", "addcmd",
+    # NAOMI nlam (libam): SDK functions the game never calls, which SHC drops
+    # when static
+    "FUN_8c0489e2", "nlaBackupClear", "nlaBackupSystemDataClear",
+    "nlaChangeCreditSequence", "nlaCheckReleaseBootROM",
+    "nlaCheckUserEEPROMArea", "nlaCheckWaitROMDMA",
+    "nlaCredirServiceModeChange", "nlaCreditConfForce", "nlaCreditProcess",
+    "nlaExitTestMode", "nlaGetBackupData", "nlaGetBootFuncitonAddress",
+    "nlaGetCreditConf", "nlaGetCreditDataP", "nlaGetROMCRC", "nlaInTestMode",
+    "nlaInitCreditData", "nlaInitSystemBoot", "nlaInitSystemNoBoot",
+    "nlaInitUserEEPROM", "nlaJumpGameMode", "nlaJumpGameTestMode",
+    "nlaJumpMultiGame", "nlaLoadBootService", "nlaLoadBootServiceDebug",
+    "nlaLoadProgramMultiSlave", "nlaPutLED", "nlaROMTypeSet",
+    "nlaROMWaitInit", "nlaReadROMDMA", "nlaSetSystemFlagForce",
+    "nlaSetTestModeCount", "nlaUpdateUserBackupPart", "nlaUpdateUserEEPROM",
+    "nlaVersionInfo",
 }
 
 # SDK-mirrored / infra names (scif_*, BupExit, main, serialprintf, ...) whose

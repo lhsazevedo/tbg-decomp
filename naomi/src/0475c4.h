@@ -120,5 +120,6 @@ Uint32 *nlaGetCoinMeterCount(void);
 int nlaCreditServiceRoutine(Uint32 bits, Uint32 *coins);
 void nlaUpdateTotalTime(void);
 void nlaUpdateCreditData(void);
+void FUN_8c0489e2(Uint8 cmd, int size, Uint8 *data);
 
 #endif /* _0475C4_H */

@@ -2033,7 +2033,7 @@ STATIC void FUN_8c048996(void) {
 
 /* Nothing calls it: NM_STATIC keeps it in the matching build. The wait
    reads a plain int, which SHC reloads each pass. */
-NM_STATIC void FUN_8c0489e2(Uint8 cmd, int size, Uint8 *data) {
+void FUN_8c0489e2(Uint8 cmd, int size, Uint8 *data) {
     Uint8 *dst;
     Uint8 *src;
 
@@ -2639,8 +2639,8 @@ STATIC void FUN_8c04954c(void) {
     Uint32 *dst;
     int i;
 
-    dst = (Uint32 *) (var_8c252678 + 8);
     src = (Uint32 *) &var_8c252a58;
+    dst = (Uint32 *) (var_8c252678 + 8);
     for (i = 0; i < sizeof(BackupCredit) / 4; i++) {
         *dst++ = *src++;
     }

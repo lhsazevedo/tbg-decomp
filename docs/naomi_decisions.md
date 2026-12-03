@@ -1896,6 +1896,20 @@ Each one says what was done and how to undo it.
     (`naomi_wip/r10_picks/agent_o`). Unit 4 -> 0: every `0475c4` function
     matches. Undo: revert the commit.
 
+143. **NAOMI's `0475c4` (libam `nlam`) builds from C**: its archive moved to
+    `naomi/asm/matched/` (`naomi/tests.php` points the group there) and the
+    NAOMI matching build matches. One more change for it: `FUN_8c04954c`
+    sets `src` before `dst`, so `&var_8c252a58` is created first and the
+    literal pool it shares with `FUN_8c049568` lists it first, as the ROM
+    does (the per-function scorer erases symbols, so it showed 0 either
+    way; the binary differed in those 8 bytes). The lint: the unit's 35
+    SDK functions the game never calls, and the uncalled `FUN_8c0489e2`
+    (was `NM_STATIC`; now public and declared in `0475c4.h`), are kept
+    public in `check_private_decls.py`'s `KEEP_PUBLIC`, as NAOMI `jvs`'s
+    are: SHC drops an uncalled static, and `NM_STATIC` is exported in
+    every NAOMI build, so `check_naming` wants it declared. Undo: revert
+    the commit.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -2049,8 +2063,8 @@ Each one says what was done and how to undo it.
   between the load and the store clears the last and previous-node
   registers, so the word is picked into r3 again; the ROM's r2 means r3
   was still recent there.
-- **`0475c4`: every function matches** (127; `FUN_8c0478ec` by Taken 142, `FUN_8c047716` by Taken 140, `nlaLoadBootService` by Taken 137, the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129, `nlaCheckCreditEnough` by Taken 130, `FUN_8c048492` by Taken 136); the unit is still built
-  from `naomi/asm/0475c4.src`. Diff lines from
+- **`0475c4`: every function matches and the unit builds from C** (Taken 143; 127; `FUN_8c0478ec` by Taken 142, `FUN_8c047716` by Taken 140, `nlaLoadBootService` by Taken 137, the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129, `nlaCheckCreditEnough` by Taken 130, `FUN_8c048492` by Taken 136); the unit was built
+  from `naomi/asm/0475c4.src` until Taken 143. Diff lines from
   `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
   Fourth pass: the counts reproduce (504 lines); the forcing oracle runs
   through `helpers_0475c4/oracle.sh` (reference objects from
@@ -3056,3 +3070,4 @@ Each one says what was done and how to undo it.
 - naomi: `0475c4`'s `FUN_8c0478ec`, agent pass recorded under Open (a cache and a profit requirement contradict).
 - naomi: `title` builds from C in the NAOMI matching build, its archive in `naomi/asm/matched/`; its data in C, the MenuState types in `menu_state.h` (Taken 141).
 - naomi/src: `0475c4`'s `FUN_8c0478ec` matches through a `size` pointer read two ways (guesses, for review; Taken 119's dead store gone): every `0475c4` function matches (Taken 142).
+- naomi: `0475c4` builds from C in the NAOMI matching build, its archive in `naomi/asm/matched/`; its uncalled SDK functions kept public for the lint (Taken 143).

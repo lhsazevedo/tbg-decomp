@@ -932,7 +932,7 @@ return [
                 "tests/0475c4/8c049b22_nlaUpdateCreditData.php",
             ],
             "objects" => [
-                "../build/output_test_naomi/naomi/asm/0475c4.obj",
+                "../build/output_test_naomi/naomi/asm/matched/0475c4.obj",
                 "../build/output_test_naomi/naomi/src/0475c4.obj",
             ]
         ],
