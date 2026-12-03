@@ -1901,6 +1901,12 @@ Each one says what was done and how to undo it.
   - `FUN_8c04761a`/`FUN_8c047678`, `a`, `b`, size (16/20): the oracle
     reaches T1 dist 2 (was 6); left, base and `a + 8` swap r1/r2 (shcgen's
     picks: the ROM evaluates the base first) and `b`'s load follows.
+    Scratch-pick pass (2026-12-02, R10.1 tools), `FUN_8c04761a` with `a`,
+    `b`, size: the swap is one pick, the helper's first (unit pick 19,
+    preferred any of r0..r3: r3 holds `&var_8c252680`, so the scan takes
+    r2). Forced to r1, every register is the ROM's; left, `add #8` before
+    `b`'s load (the ROM's after it), dist 2. For r1, r2 must be in use at
+    that pick in the ROM's source.
   - `FUN_8c04778c`: `b` read before `sumA` (`a`, `b`, `sumA`, `sumB`,
     size: 8) gives the ROM's `mov r3,r12` (the stored 0xa0200100
     forwarded to `b`; any read through a pointer between the store and
