@@ -688,7 +688,7 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_reset_prm_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_stop_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_pstm_trans_wave_data_)
 input @naomi/lib/sdk/1099f0_sd_pstm_get_cur_adr@
-input @naomi/lib/sdk/109aec_sd_pstm_get_stat@
+input @SDK:1.55J@\shinobi\lib\sg_sd.lib(sd_pstm_get_stat_)
 input @naomi/lib/sdk/109bdc_sd_pstm_set_base_prm@
 input @naomi/lib/sdk/109cf0_sd_pstm_set_drct_lev@
 input @naomi/lib/sdk/109db0_sd_pstm_set_fx_ch@

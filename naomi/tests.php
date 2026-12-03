@@ -1453,15 +1453,6 @@ return [
         ],
         [
             "tests" => [
-                "tests/lib/sdk/109aec_sd_pstm_get_stat/8c109aec_sdPstmGetStat.php",
-            ],
-            "objects" => [
-                "../build/output_test_naomi/naomi/asm/matched/lib/sdk/109aec_sd_pstm_get_stat.obj",
-                "../build/output_test_naomi/naomi/src/lib/sdk/109aec_sd_pstm_get_stat.obj",
-            ]
-        ],
-        [
-            "tests" => [
                 "tests/lib/sdk/109bdc_sd_pstm_set_base_prm/8c109bdc_sdPstmSetBasePrm.php",
             ],
             "objects" => [
