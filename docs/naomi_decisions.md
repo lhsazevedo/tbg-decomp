@@ -2225,6 +2225,37 @@ Each one says what was done and how to undo it.
     trailing pad dropped. NAOMI matching build matches; dcdiff: CSG
     matches. Undo: revert the two commits.
 
+157. **NAOMI's `076ea4_syCbl` (Shinobi's `sg_syCbl`, NAOMI's "syCblkn"
+    rewrite) builds from C**: `syCblCheckCable`, `syCblCheckBroadcast`,
+    `syCblCheck` and `sygCblBuild` written from the ROM. Like Taken 156's
+    syBtKn, NAOMI's object is a file of its own, "syCblkn Ver 0.01
+    Build:Sep 29 1999 12:05:55", in no leak, not the leak's
+    `SG_SYCBL/sg_syCbl.c` (Ver 1.10) edited: `syCblCheckCable` calls
+    `nlaGetBootFlag` and returns VGA (0) when `nlaGetSystemFlag()`'s word
+    at +0x0c (`SystemSettings.field_0x0c`, the display mode) is non-zero,
+    else RGB (2), where the leak's read the cable bits off PDTRA (its
+    `syCblCheckCableType` is gone); the function at 8c076ec6 returns 0
+    (NTSC); `syCblCheck` at 8c076eca is the leak's `SG_SYCBL/sg_syBrd.c`'s
+    as written, which on DC is a separate object (`sg_syBrd`) -- NAOMI's
+    reaches both others by `bsr`, so one file. The build string's pointer
+    is non-const, in DSG (8c1131d8), the string in CSG. `match.py`'s 15
+    differences are `syCblCheckCable`'s body; the two later functions
+    were raw words it never saw. For review: the name
+    `syCblCheckBroadcast` for 8c076ec6 is a guess, from `syCblCheck`
+    calling it where `sg_syBrd.c`'s does and the SDK's `sg_sycbl.h`
+    declaring it; nothing in the ROM names it.
+    15aa56d4 carved it out of `076e8c` (all
+    its code left, the first word of its DSG) and `10c45c` (CSG, the
+    string); `076e8c`'s DSG rest (Ninja's data from 8c1131dc) became
+    `1131dc`, placed after it; the matching build still matched. The
+    SDK's `sg_sycbl.h` (through `shinobi.h`) declares all three
+    functions and the enums; the nla functions come from `0475c4.h`.
+    Its archive moved to `naomi/asm/matched/` with the raw words decoded
+    to `syCblCheckBroadcast`/`syCblCheck`, `sygCblBuild` labelled (its
+    string's label left unexported) and the string's trailing pad
+    dropped. NAOMI matching build matches; dcdiff: PSG, CSG, DSG match.
+    Undo: revert the two commits.
+
 ## Decided (2026-11-28)
 
 - **Matching tools:** NAOMI support stays in the patched copy
@@ -3414,3 +3445,4 @@ Each one says what was done and how to undo it.
 - naomi: `0a0d50_syIntCtrl` (Shinobi's `syIntCtrl_`, what Taken 148-149 left of `0a0d50`) builds from C, from Sega's leaked source, the ROM's object the leak's byte for byte; its archive in `naomi/asm/matched/` (Taken 154).
 - naomi: `076d4c_syhw` (Shinobi's `Syhw_`, carved off the head of `076d4c`, whose rest became `076e8c`, and out of `10c080`, whose CSG tail became `10c45c`) builds from C, from Sega's leaked source with NAOMI's three added calls; its archive in `naomi/asm/matched/` (Taken 155).
 - naomi: `076e8c_syBt` (NAOMI's "syBtKn" rewrite of Shinobi's `SG_SYBT_`, carved off the head of `076e8c` and `10c45c`) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 156).
+- naomi: `076ea4_syCbl` (NAOMI's "syCblkn" rewrite of Shinobi's `sg_syCbl`, with `sg_syBrd.c`'s `syCblCheck`; carved out of `076e8c`, whose DSG rest became `1131dc`, and `10c45c`) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 157).

@@ -1191,6 +1191,17 @@ return [
         ],
         [
             "tests" => [
+                "tests/076ea4_syCbl/8c076ea4_syCblCheckCable.php",
+                "tests/076ea4_syCbl/8c076ec6_syCblCheckBroadcast.php",
+                "tests/076ea4_syCbl/8c076eca_syCblCheck.php",
+            ],
+            "objects" => [
+                "../build/output_test_naomi/naomi/asm/matched/076ea4_syCbl.obj",
+                "../build/output_test_naomi/naomi/src/076ea4_syCbl.obj",
+            ]
+        ],
+        [
+            "tests" => [
                 "tests/0a0d50_syIntCtrl/8c0a0d50_syIntEnableInt.php",
                 "tests/0a0d50_syIntCtrl/8c0a0d70_syIntInit.php",
             ],

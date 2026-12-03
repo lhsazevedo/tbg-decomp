@@ -377,6 +377,10 @@ Built from `naomi/src`:
 - `076e8c_syBt` (library, NAOMI's "syBtKn" rewrite of Shinobi's
   `SG_SYBT_`, written from the ROM; PSG/CSG): `syBtExit` runs
   `FUN_8c04b1ac`'s copied routine, then jumps to test mode.
+- `076ea4_syCbl` (library, NAOMI's "syCblkn" rewrite of Shinobi's
+  `sg_syCbl`, written from the ROM; PSG/CSG/DSG): `syCblCheckCable`
+  answers VGA or RGB from the system settings' display mode,
+  `syCblCheckBroadcast` always NTSC; `syCblCheck` is `sg_syBrd.c`'s.
 
 In progress (C in `naomi/src`, still built from `naomi/asm`):
 

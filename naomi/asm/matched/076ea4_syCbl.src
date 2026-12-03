@@ -3,7 +3,9 @@
           .IMPORT     _nlaGetBootFlag
           .IMPORT     _nlaGetSystemFlag
           .EXPORT     _syCblCheckCable
-          .EXPORT     _const_8c10c48c
+          .EXPORT     _syCblCheckBroadcast
+          .EXPORT     _syCblCheck
+          .EXPORT     _sygCblBuild
           .SECTION    PSG, CODE, ALIGN=4
 _syCblCheckCable:
           STS.L       PR,@-R15
@@ -25,30 +27,54 @@ LAB_8c076ec0:
           LDS.L       @R15+,PR
           RTS
           MOV         R4,R0
-          .DATA.W     H'000B
-          .DATA.L     H'4F22E000
-          .DATA.L     H'BFE97FFC
-          .DATA.L     H'BFF80009
-          .DATA.L     H'62F22F02
-          .DATA.L     H'22286403
-          .DATA.L     H'7F048B03
-          .DATA.L     H'000B4F26
-          .DATA.L     H'6043E001
-          .DATA.L     H'89078801
-          .DATA.L     H'89058803
-          .DATA.L     H'89078802
-          .DATA.L     H'89058800
-          .DATA.L     H'0009A004
-          .DATA.L     H'4F267F04
-          .DATA.L     H'E002000B
-          .DATA.L     H'7F04E000
-          .DATA.L     H'000B4F26
-          .DATA.L     H'00000009
+_syCblCheckBroadcast:
+          RTS
+          MOV         #0,R0
+_syCblCheck:
+          STS.L       PR,@-R15
+          ADD         #-4,R15
+          BSR         _syCblCheckCable
+          NOP
+          BSR         _syCblCheckBroadcast
+          MOV.L       R0,@R15
+          MOV.L       @R15,R2
+          MOV         R0,R4
+          TST         R2,R2
+          BF          LAB_8c076ee6
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV         #1,R0
+LAB_8c076ee6:
+          MOV         R4,R0
+          CMP/EQ      #1,R0
+          BT          LAB_8c076efc
+          CMP/EQ      #3,R0
+          BT          LAB_8c076efc
+          CMP/EQ      #2,R0
+          BT          LAB_8c076f04
+          CMP/EQ      #0,R0
+          BT          LAB_8c076f04
+          BRA         LAB_8c076f04
+          NOP
+LAB_8c076efc:
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          MOV         #2,R0
+LAB_8c076f04:
+          MOV         #0,R0
+          ADD         #4,R15
+          LDS.L       @R15+,PR
+          RTS
+          NOP
+          .DATA.W     H'0000
 LP_8c076f10:
           .DATA.L     _nlaGetBootFlag
 LP_8c076f14:
           .DATA.L     _nlaGetSystemFlag
           .SECTION    DSG, DATA, ALIGN=4
+_sygCblBuild:
           .DATA.L     _const_8c10c48c
           .SECTION    CSG, DATA, ALIGN=4
 _const_8c10c48c:
@@ -63,5 +89,5 @@ _const_8c10c48c:
           .DATA.L     H'20393939
           .DATA.L     H'303A3231
           .DATA.L     H'35353A35
-          .DATA.L     H'0000000A
+          .DATA.W     H'000A
           .END
