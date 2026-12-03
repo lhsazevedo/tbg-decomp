@@ -2180,6 +2180,19 @@ Each one says what was done and how to undo it.
   - `FUN_8c0478ec`: see Taken 119; left, the second loop's word
     temporary (r3 vs r2), not moved by types, loop forms, the first
     block's order or the dead store's place and content.
+    Agent pass (2026-12-03, `naomi_wip/r10_picks/agent_l`): the deciding
+    pick is the second loop's first body value (unit pick 154;
+    `scratch:154=r3` gives the ROM's bytes), the word then takes the next
+    free register. For 154 to be r3, r3 must hold a cache entry at the
+    while-entry jump's pick and not be in the `n` statement's node; the
+    dead `if` empties the cache, `n`'s pick takes r3, so the entry must be
+    created after the block, which only `src =` (its address load) can
+    do. Those orders (d,B,s,n; d,s,B,n; n,B,d,s; n,B,s,d: 14-22) give the
+    word r2 but swap the second copy's registers: the ROM's src r4, n r5,
+    dst r6 needs profits (n 0, d 0, s 1), which only `src`, `dst`, block,
+    `n` gives. The two contradict in all 24 orders x 3 contents; volatile
+    casts 15-27, `&&`/`?:`/comma dead forms 22, `while (0)` 16, `goto` 30,
+    a second dead block with `var_8c252674++` 7.
   Second combination pass (2026-12-02, Taken 120-121; `naomi_wip/lib_combo`,
   seeds `lbs*`, `utt*`, `cce*`, `a20*`, `ack*`: about 140 moves, 2.7k
   subsets up to three): 431 -> 395.
@@ -2999,3 +3012,4 @@ Each one says what was done and how to undo it.
 - naomi/src: `title`'s `drawRows` passes `y + 120.0f` inline: 18 -> 0, `TitleDrawPrompt` the unit's last miss (Taken 138).
 - naomi/src: `title`'s `TitleDrawPrompt` matches with an unused `credit` local and a one-element `anim` (guesses, for review; Taken 124's prints gone): every `title` function matches (Taken 139).
 - naomi/src: `0475c4`'s `FUN_8c047716` matches with an inline identity helper on `b` (a guess, for review): 6 -> 0, the unit 10 -> 4, `FUN_8c0478ec` its last miss (Taken 140).
+- naomi: `0475c4`'s `FUN_8c0478ec`, agent pass recorded under Open (a cache and a profit requirement contradict).
