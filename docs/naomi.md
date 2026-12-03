@@ -277,6 +277,13 @@ NAOMI Kamui (the NAOMI SDK's `libkamui.lib`) is linked but for
 the SDK's (Ver 1.33.0.0, Feb 04 2000): it stays asm, `0b7240_internal`. The
 leak's `KAEDE/MPSMP_.SRC` (`_mp_Semaphore*`) is R10.1's `mpsmp_`, linked.
 
+Two library objects stay asm, named (Taken 174, 175): `0bee00_kmutil`, Kamui
+1's one-file kmutil (R10.1 `ninja.lib`'s `kmutil_` code, a Nov 15 1999
+build; the Kamui2 leak's `KMUTIL/*.C` compile to it with Kamui's
+`-speed -extra=a=800` and Kamui 1 headers, but for two functions), and
+`0c525c_njTexLow`, Ninja's `njTexLow_` (R10.1's but for `njReleaseTextureLow`,
+whose one hand-edited instruction C cannot give).
+
 ## NAOMI-only units
 
 Built from `naomi/src`:
@@ -539,7 +546,7 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
     `023468_io` (`io`'s part),
     `0475c4`, `021000_startup` (one halfword); library
     units `04bca4`, `0705c0`, `076b5c`, `076fe4`,
-    `09b9a4`, `09cc00`, `0bee00`, `0c3f50`, `0c525c`
+    `09b9a4`, `09cc00`, `0c3f50`
     (unreferenced functions without a prologue, data in P, or jump-table
     targets). `scripts/decode_raw.py` turns a range of them back into
     instructions, pools and labels;

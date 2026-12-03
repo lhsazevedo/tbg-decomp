@@ -2814,6 +2814,65 @@ Each one says what was done and how to undo it.
     and `kdDevGetVibrationInfo` and seven `sdPstmGet*` joined it (only
     linked members call them now). Undo: revert the commits.
 
+174. **NAOMI's `0bee00_kmutil` (Kamui's kmutil) stays asm, named**: `0bee00`
+    (PSG), `10d5d0` (CSG: `kmuiBtBuild`, `MapOffset2`, the build string)
+    and `119508` (DSG: `kmuiTarget`) are one object, carved into
+    `0bee00_kmutil` at `0bee00`'s template line (R10.1's `kmvtxlst_`,
+    between them, has no CSG, and its DSG comes before kmutil's). Its 0x15A4
+    bytes of code are R9/R10/R10.1/R11b `ninja.lib`'s `kmutil_kmutil_lib_`
+    byte for byte (relocations masked), but the build string: NAOMI's
+    "KMUTIL Ver 1.0.0 Build:Nov 15 1999 20:29:09", R10.1's Jul 26 (1.55J's
+    member differs in 440 halfwords). So it is Kamui 1's one-file
+    `kmutil.c`; the Kamui2 leak's `KMUTIL/*.C` (2000-03) are that file
+    split in ten, plus functions NAOMI's lacks. Names: the R10.1 member's exports (`kmuCreateTwiddledTexture`,
+    `kmuConvertFBtoBMP`, `kmuSetTarget`, `kmuGeneratePassTable`,
+    `kmuCheckPassTable`, `kmuiBtBuild`), and the leak's for the 22 statics
+    (`kmuiChk*`, `kmuiGetPassNum`, `kmuiChangePassTable`, `kmutex_*`,
+    `Map8to3`), unexported; the raw code from `kmuSetTarget` to
+    `kmuiChangePassTable` and `Map8to3` decoded (`Map8to3`'s pool word sits
+    in `kmutex_DitherMap`'s pool, split in two `.DATA.W` first).
+    `decode_raw.py` now inserts imports into a unit that has none.
+    The leak's files, concatenated in the ROM's order with `kmuSetTarget`
+    added (R9's `kmutil.h` declares it), compile to the ROM's bytes but for
+    two functions, given: Kamui's own flags, `-speed -extra=a=800` (the
+    leak's `TEST/.../BUILD.LOG`; they make the 32-byte padding and shared
+    pools), and Kamui 1's headers (R9's `kamui.h`/`kmutil.h`: Kamui2's
+    `KM_TRILINEAR_A` is 2, Kamui 1's 1). Off: `kmutex_AutoMipmap2` (the
+    table address is CSE'd into a spilled register where the ROM reloads
+    it; 15 loop and declaration variants) and `kmutex_HalveResolution`
+    (with `USize` in place of `XOrigSize` the frame matches, three stack
+    slots in another order; 12 variants). Making the internals `static` (as
+    R10.1's member has them) or another SHC (R9, R10, R11b, 1.55J) changes
+    nothing. The unit stays asm; draft
+    `naomi_wip/sdk_src_match/kmutil_work/kmutil_draft.c` (`run.sh` builds
+    and compares it, `fd.sh START END` diffs a range). Under Open: what the
+    C would need besides. NAOMI matching build matches. Undo: revert the
+    commits.
+
+175. **NAOMI's `0c525c_njTexLow` (Ninja's `njTexLow_`) stays asm, named**:
+    `0c525c` (PSG) and `1195c4` (DSG: `_nj_dummy_texsurface`, its `+0x1C`
+    alias label folded) carved into `0c525c_njTexLow` at `0c525c`'s line
+    (the members between have no DSG). Against R10/R10.1/R11b's
+    `njTexLow_` (Feb 2000, 0x1C0) the ROM differs in one function:
+    `njReleaseTextureLow` tail-calls `kmFreeTexture` (as 1.55J's member)
+    where R10.1 returns 1 or -1. Names: R10.1's exports; `njReleaseTextureLow`
+    and `njLoadTextureFinishDMA` decoded from raw, their `kmFreeTexture` and
+    `kmQueryFinishLastTextureDMA` pool words symbolised; `0ab094`'s
+    reference to `njLoadPvrHeader` renamed. No C port of `njTexLow_`
+    exists in tbg-sdk-decomp (the DC game does not link it). A C draft
+    written from the ROM and R10.1's member (R10.1 SHC, `shc.sub` options,
+    `kmLoadTexturePart` in `njLoadTexturePartLowOld`, Sega's local externs
+    for `njLoadTexturePart` and `njTexMemCopy`) matches every function but
+    `njReleaseTextureLow`: SHC emits `add #-4,r15` ... `mov.l r4,@r15`
+    where the ROM, and 1.55J's member, have `mov.l r4,@-r15`, one
+    instruction: a hand edit of the asmcode (Ninja is `A_SH`), which C
+    cannot express. Forms the rest needed: named locals in
+    `njGetTexSurface` (`surface`, `width`, `height`, `type`: the three
+    stack slots) and a `Uint32 *addr` in `njReadTexturePartLow`. The unit
+    stays asm; draft `naomi_wip/sdk_src_match/texlow_work/njTexLow_draft.c`
+    (`fd.sh START END`). NAOMI matching build matches. Undo: revert the
+    commits.
+
 ## Decided (2026-12-03)
 
 - **Guesses that match are committed**, each Taken entry marked "a guess, for
@@ -2887,12 +2946,15 @@ Each one says what was done and how to undo it.
   on the two-symbol relocation: patch in
   `naomi_wip/sdk_src_match/04bca4_symbolic_table.patch`, for when
   sh4objtest reads them (yours: its release flow).
-- **`0c525c` is a NAOMI build of Ninja's `njTexLow_`** (2026-12-03): its
-  functions sit where R10/R10.1/R11b's `njTexLow_` has `njLoadPvrHeader`
-  (`525c`), `njGetTexSurface` (`52c2`), `njLoadTexturePartLow` (`5300`),
-  `njLoadTexturePartLowOld` (`5328`) and `njReadTexturePartLow` (`5376`),
-  with 57 halfwords different (pool offsets among them); no SDK we have
-  holds NAOMI's Ninja. Not ported.
+- **kmutil and njTexLow_ from C?** (2026-12-03, Taken 174, 175). Both
+  stay asm. kmutil's C would need, besides its two register misses, what
+  the build does not have: per-unit SHC options (Kamui's `-speed
+  -extra=a=800`; every C unit now takes `shc.sub`'s `-size`) and Kamui 1's
+  headers (R9's `kamui.h`, `kmutil.h`; no SDK the build points at has
+  them: a `DC_SDK_R9` root, or the types the unit uses in its own header).
+  `njTexLow_` is one hand-edited instruction short of C
+  (`njReleaseTextureLow`'s push); as for `syCache_` (Taken 161), asm is
+  its source form.
 - **`04b554` (`nlajmold.c`): where `nlaOldJAMMAIOID` is declared**
   (2026-12-03). The C byte-matches (`nlajmold.c` 1.2, P 700 bytes, 10
   relocations) but for one declaration: `nlaInitOldJAMMA` reads
@@ -3977,3 +4039,4 @@ Each one says what was done and how to undo it.
 - naomi: `0fb420` (NAOMI's GD default handler, in no SDK) builds from C, written from the ROM; its archive in `naomi/asm/matched/` (Taken 171).
 - naomi: `syChain_`, `syIntCtrl_`, `sySq_`, `sh4tmr_`, `syMmu_` (R10.1 `shinobi.lib`) and `sd_pstm_get_stat_` (1.55J `sg_sd.lib`) linked in place of their ported C (Taken 172).
 - naomi: 23 more stock members linked from 1.55J (`njCnkShapeS_`, `njCnkEasyPolygon_`, `pdmain_`, `sd_drv_midi_set_speed_`) and the NAOMI SDK (`syCache_`, `syMalloc_`, `pdvib_`, 16 of `libkamui`'s Kamui members) in place of gap units and ported C; Kamui's `internal_` (other build string) carved into `0b7240_internal` (Taken 173).
+- naomi: Kamui's `kmutil` (`0bee00`, `10d5d0`, `119508`) carved into `0bee00_kmutil` and Ninja's `njTexLow_` (`0c525c`, `1195c4`) into `0c525c_njTexLow`, both named from R10.1's members and the Kamui2 leak; both stay asm, C drafts in `naomi_wip` (two register misses and Kamui's own flags and headers; one hand-edited instruction) (Taken 174, 175).
