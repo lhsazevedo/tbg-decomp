@@ -207,11 +207,11 @@ input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_set_real_use_callback_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_set_real_use_prm_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_set_stat_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_memblk_set_user_set_prm_)
-input @naomi/lib/sdk/09f434@
+input @naomi/lib/sdk/09f434_sd_memblk_transfer@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_bank_download_)
-input @naomi/lib/sdk/09f600@
+input @naomi/lib/sdk/09f600_sd_snd_mem_allocate_bank@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_snd_mem_clear_)
-input @naomi/lib/sdk/09f7d4@
+input @naomi/lib/sdk/09f7d4_sd_snd_mem_get_bank_stat@
 input @DC_SDK@\Libraries\sg_sd.lib(sd_snd_mem_read_uint32_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_module_open_port_)
 input @DC_SDK@\Libraries\sg_sd.lib(sd_drv_midi_set_pitch_)

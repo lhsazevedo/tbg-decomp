@@ -1,4 +1,5 @@
-; 09f7d4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 09f7d4_sd_snd_mem_get_bank_stat: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _sdgWrkPtr
           .EXPORT     _sdSndMemGetBankStat
           .SECTION    PSG, CODE, ALIGN=4

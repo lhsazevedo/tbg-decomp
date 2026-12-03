@@ -1,4 +1,5 @@
-; 09f600: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 09f600_sd_snd_mem_allocate_bank: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _FUN_8c0c264c
           .IMPORT     _sdgWrkPtr
           .EXPORT     _sdSndMemAllocateBank
