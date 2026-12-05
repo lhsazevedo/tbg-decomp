@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_HUD_OVERLAY: a cabinet lamp on for 18 frames, off for 9.
+// NAOMI_ADD_HUD_OVERLAY: a cabinet lamp on for 18 frames, off for 9.
 return new class extends TestCase {
     private function blink(int $before): int
     {

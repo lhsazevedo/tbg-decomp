@@ -250,7 +250,7 @@ extern ModelSlot var_pedestrianAssets_8c1bbfdc[0x41];
 extern LoadedModel *var_routeModels_8c1bc3ec;
 extern LoadedModel *var_segmentModels_8c1bc3f0;
 extern LoadedModel *var_trafficModels_8c1bc3f4;
-#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifndef NAOMI_USE_ARCADE_LOADING_SCREEN
 extern ResourceGroup var_loadingResourceGroup_8c1bc3f8;
 #endif
 extern TextBox *var_messageTextBoxes_8c1bc404[2];
@@ -287,19 +287,19 @@ extern NJS_POINT3 var_groundQueryPoint_8c1bc460; // scratch point for ground-hei
 /* Shared; each user rebuilds it before reading. */
 extern NJS_MATRIX var_scratchMatrix_8c1bc46c;
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
 /* Nonzero: the bus starts at var_hudState_8c22643c.relinePoint_0x3c, not at
    the current segment's stop; 1 also keeps its doors shut and skips the
    stop scenes. */
 extern int var_relining_8c1d8d1c;
 #endif
 
-#if NAOMI_CHANGE_ATTRACT_GUIDE
+#ifdef NAOMI_ADD_ATTRACT_GUIDE
 /* NAOMI's own; cabinet refreshes it each frame. */
 extern CreditInfo var_creditInfo_8c1d8d20;
 #endif
 
-#if NAOMI_CHANGE_SEGMENT_START_CARDS || NAOMI_CHANGE_HUD_OVERLAY || NAOMI_CHANGE_BOOT_ASSETS
+#if defined(NAOMI_ADD_SEGMENT_START_CARDS) || defined(NAOMI_ADD_HUD_OVERLAY) || defined(NAOMI_LOAD_BOOT_ASSETS)
 /* NAOMI's own sprite sheet (warning.pvm): hud's cards and overlay. */
 extern ResourceGroup var_8c1d8d8c;
 #endif

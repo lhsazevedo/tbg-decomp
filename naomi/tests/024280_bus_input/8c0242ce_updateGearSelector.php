@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_BUS_CONTROLS: the cabinet's held switches 0x2000 (out
+// NAOMI_USE_ARCADE_BUS_CONTROLS: the cabinet's held switches 0x2000 (out
 // of reverse) and 0x1000 (into reverse) move between gears 0 and 5, outside
-// the attract demo; NAOMI_CHANGE_REVERSE_BEEP starts and stops the beep.
+// the attract demo; NAOMI_ADD_REVERSE_BEEP starts and stops the beep.
 return new class extends TestCase {
     private function setup(int $driveMode, int $demo, int $gear): int {
         $this->initUint32($this->addressOf('_var_driveMode_8c1bb8c8'), $driveMode);

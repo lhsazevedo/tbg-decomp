@@ -261,7 +261,7 @@ STATIC void drawMirror_8c027bac(int entityArg, int lod)
         BusDrawUpdateModels_8c027958(&entity->base);
         njSetTexture(entity->base.parts.texlistLarge_0x004);
         njCnkSimpleDrawObject((NJS_CNK_OBJECT *)entity->base.parts.modelLarge_0x00c);
-#if REV_A_CHANGE_FAR_MIRROR_NIGHT_LIGHT
+#ifdef REV_A_SIMPLIFY_FAR_MIRROR_NIGHT_LIGHT
     } else if (var_timeOfDay_8c18ad20 == TIME_OF_DAY_NIGHT) {
         njCnkSetSimpleLightIntensity(entity->base.simpleLightIntensity_0x0c4[0],
                                      entity->base.simpleLightIntensity_0x0c4[1]);
@@ -384,7 +384,7 @@ void BusDrawPlaceEntity_8c027c3c(Vehicle *v, float accel)
                 delta = PITCH_MAX;
             }
         }
-#if REV_A_CHANGE_TRAFFIC_PITCH_SPEED_LIMIT
+#ifdef REV_A_LIMIT_TRAFFIC_PITCH_SPEED
         if (speed < 0.5555556f) { /* 60 km/h */
             v->pitchAngle_0x078 = delta;
         } else {

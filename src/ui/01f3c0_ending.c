@@ -366,7 +366,7 @@ void EndingStart_8c01f954(void)
 
     CourseMenuRequestSysResgrp_8c018568(&var_menuState_8c1bc7a8.resourceGroupB_0x0c,
         &init_endingResourceGroup_8c045324);
-#if !NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT
+#ifndef NAOMI_KEEP_COMMON_RESOURCES_RESIDENT
     CourseMenuRequestCommonResources_8c01852c();
 #endif
 

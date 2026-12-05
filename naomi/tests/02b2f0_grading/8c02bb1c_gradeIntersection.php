@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_NO_BLOCKING_PENALTIES: no stale-signal check.
- * NAOMI_CHANGE_ARCADE_PENALTIES: no signal -10 (DC -8).
+ * NAOMI_DROP_BLOCKING_PENALTIES: no stale-signal check.
+ * NAOMI_USE_ARCADE_PENALTIES: no signal -10 (DC -8).
  */
 return new class extends TestCase {
     private function resolveSymbols(): int
@@ -39,7 +39,7 @@ return new class extends TestCase {
         $this->initUint32($base + 0x50, 0); // var_runState_8c2285c4.junctionLatch_0x50, stopped-at-signal latch
     }
 
-    // NAOMI_CHANGE_NO_BLOCKING_PENALTIES: no INSTR_BLOCK_INTERSECTION check.
+    // NAOMI_DROP_BLOCKING_PENALTIES: no INSTR_BLOCK_INTERSECTION check.
     public function test_stale_signal_is_not_graded(): void
     {
         $base = $this->resolveSymbols();

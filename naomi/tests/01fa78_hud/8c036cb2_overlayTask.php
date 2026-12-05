@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_HUD_OVERLAY: takes a popup's pending arrow frames; while the
+// NAOMI_ADD_HUD_OVERLAY: takes a popup's pending arrow frames; while the
 // bus drives, queues the on-time sign (not once late), the arrows and the
 // phase's prompt; then the late drain.
 return new class extends TestCase {

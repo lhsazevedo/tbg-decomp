@@ -166,7 +166,7 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
             if (seg->length_0x00 == 0.0f) {
                 seg = e->pathBlocks_0x304[++e->blockIndex_0x300];
                 ip += init_scriptOpWords_8c0460bc[1];
-#if NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END
+#ifdef NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END
                 /* NAOMI has dead code here (it shapes the registers); the
                  * statement is a guess. */
                 if (0) {
@@ -556,7 +556,7 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *e)
             v->pathRecord_0x2b8 = e->pathBlocks_0x304[++e->blockIndex_0x300];
             speed = *ip++;
             e->cruiseSpeed_0x414 = speed / 65536.0f;
-#if NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE
+#ifdef NAOMI_OVERRIDE_TRAFFIC_SPEED
             if (var_tampered_8c173ca8 == 1) {
                 e->cruiseSpeed_0x414 = 100.0f;
             }

@@ -19,7 +19,7 @@ typedef struct {
 } DriveMsgSlot;
 extern DriveMsgSlot var_driveMsgQueue_8c228564[4];
 
-#if NAOMI_CHANGE_LATE_DRAIN
+#ifdef NAOMI_DRAIN_LATE_POINTS
 /* Blinks the late banner after a late drain; hud's overlay draws it too. */
 void GradeDrawLateBlink_8c042c94(void);
 #endif
@@ -159,7 +159,7 @@ int GradeRunComplete_8c02c586(void);
  * returns to the lesson list. */
 void GradeOnFadePracticeEnd_8c02c784(void);
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
 /* After a reline re-enters the drive: restores the drive mark, stop phase
  * and announcement state from before it. */
 void GradeRestoreReline_8c044042(void);

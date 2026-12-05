@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_ARCADE_PENALTIES: -30 (DC -200). NAOMI_CHANGE_RELINE_BUS: the
+ * NAOMI_USE_ARCADE_PENALTIES: -30 (DC -200). NAOMI_ADD_RELINE_BUS: the
  * run goes to phase 6 (reline) instead of locking out collisions; relining
  * to the first stop (point 99) costs another 30, floored at 0.
  */

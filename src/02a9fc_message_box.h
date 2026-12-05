@@ -17,7 +17,7 @@ void MessageBoxOpenTextbox_8c02ae3e(int x, int y, float priority, int width, int
 int MessageBoxSetText_8c02aefc(char *text);
 int MessageBoxDrawText_8c02af1c(int limit);
 void MessageBoxFreeTextboxes_8c02af32(void);
-#if NAOMI_CHANGE_SCROLLING_MESSAGE_BOX
+#ifdef NAOMI_ADD_SCROLLING_MESSAGE_BOX
 int MessageBoxScrollWrapped_8c042554(void);
 void MessageBoxScrollStart_8c04255a(int width, int dir);
 void MessageBoxScroll_8c042592(int dir, int dx, int dy, int width);

@@ -11,7 +11,7 @@
 #include "version.h"
 #include "includes.h" /* STATIC */
 #include "serial_debug.h"
-#if NAOMI_CHANGE_CABINET_IO
+#ifdef NAOMI_ADD_CABINET_IO
 #include "0149b0_sbinit.h"
 #include "028ce4_title.h"
 #include "0475c4.h"
@@ -34,7 +34,7 @@
 #define REPEAT_PERIOD    6 /* and between repeats after that */
 #define REPEAT_RAMP     30 /* held this long, it goes to every frame */
 
-#if NAOMI_CHANGE_CABINET_IO
+#ifdef NAOMI_ADD_CABINET_IO
 #define REVERSE_BITS(x)                                                                            \
     (((x & 0x80) >> 7) + ((x & 0x40) >> 5) + ((x & 0x20) >> 3) + ((x & 0x10) >> 1) + ((x & 8) << 1) + \
      ((x & 4) << 3) + ((x & 2) << 5) + ((x & 1) << 7))
@@ -45,7 +45,7 @@
  * ====================
  */
 
-#if NAOMI_CHANGE_CABINET_IO
+#ifdef NAOMI_ADD_CABINET_IO
 /* A file in the cart: IoLoadMacFiles' offset and size. */
 typedef struct {
     int offset_0x00;
@@ -98,13 +98,13 @@ KeyRepeat var_keyRepeat_8c157ad4;
 Uint32 var_stickLatchX_8c157ae4;
 Uint32 var_stickLatchY_8c157ae8;
 
-#if NAOMI_CHANGE_BOOT_SENTINEL_8_BYTES
+#ifdef NAOMI_SIZE_BOOT_SENTINEL_8_BYTES
 char var_bootSentinel_8c157aec[8];
 #else
 char var_bootSentinel_8c157aec[12];
 #endif
 
-#if NAOMI_CHANGE_CABINET_IO
+#ifdef NAOMI_ADD_CABINET_IO
 Uint8 var_8c173d2c[2];
 Uint8 var_switchBytes_8c173d2e[2][16];
 CabinetSwitches var_switches_8c173d4e[2];
@@ -127,11 +127,11 @@ STATIC Uint32 var_playStart_8c174354;
  * ====================
  */
 
-#if NAOMI_CHANGE_MOTOR_STATUS
+#ifdef NAOMI_ADD_MOTOR_STATUS
 STATIC void FUN_8c023ab8(MotorLink *link);
 STATIC void FUN_8c023a4e(MotorLink *link);
 #endif
-#if NAOMI_CHANGE_CABINET_IO
+#ifdef NAOMI_ADD_CABINET_IO
 STATIC void motorPhaseStart_8c023be8(MotorLink *link, Uint8 status);
 STATIC void motorPhaseSync_8c023c26(MotorLink *link, Uint8 status);
 STATIC void motorPhaseAwaitReset_8c023c5e(MotorLink *link, Uint8 status);
@@ -193,7 +193,7 @@ ButtonRemap init_btnRemapWheelAuto_8c03bf18[5] = {
 
 STATIC const char *init_fortyFive_8c03bf40 = "FortyFive";
 
-#if NAOMI_CHANGE_MOTOR_STATUS
+#ifdef NAOMI_ADD_MOTOR_STATUS
 /* By var_motorLink_8c1742d8.phase_0x04; game's motorHandshake_8c023ca0 takes phase 2 on. */
 STATIC void (*init_8c0585bc[])(MotorLink *link) = {
     FUN_8c023ab8,
@@ -201,7 +201,7 @@ STATIC void (*init_8c0585bc[])(MotorLink *link) = {
 };
 #endif
 
-#if NAOMI_CHANGE_CABINET_IO
+#ifdef NAOMI_ADD_CABINET_IO
 /* by var_motorLink_8c1742d8.phase_0x04 */
 STATIC void (*init_motorPhases_8c0585c4[])(MotorLink *link, Uint8 status) = {
     motorPhaseReset_8c023c88,
@@ -675,7 +675,7 @@ STATIC void inputManualTask_8c012504(Task *task, void *state)
             break;
         }
 
-#if !NAOMI_CHANGE_NO_PAD_VIB_PORT
+#ifndef NAOMI_DROP_PAD_VIB_PORT
         per = pdGetPeripheral(1);
         if (per->info->type & PDD_DEVTYPE_VIBRATION) {
             var_vibport_8c1ba354 = 1;
@@ -694,7 +694,7 @@ STATIC void inputManualTask_8c012504(Task *task, void *state)
         var_activeCtrlType_8c157a70 = -1;
 #endif
     }
-#if NAOMI_CHANGE_NO_PAD_VIB_PORT
+#ifdef NAOMI_DROP_PAD_VIB_PORT
     var_vibport_8c1ba354 = -1;
 #endif
 
@@ -766,7 +766,7 @@ STATIC void inputAutoTask_8c012718(Task *task, void *state)
             break;
         }
 
-#if !NAOMI_CHANGE_NO_PAD_VIB_PORT
+#ifndef NAOMI_DROP_PAD_VIB_PORT
         per = pdGetPeripheral(1);
         if (per->info->type & PDD_DEVTYPE_VIBRATION) {
             var_vibport_8c1ba354 = 1;
@@ -780,7 +780,7 @@ STATIC void inputAutoTask_8c012718(Task *task, void *state)
         }
 #endif
     } else {
-#if !NAOMI_CHANGE_NO_PAD_VIB_PORT
+#ifndef NAOMI_DROP_PAD_VIB_PORT
         LOG_TRACE(("[IO] inputAutoTask_8c012718: no supported controller on port 0\n"))
         var_peripherals_8c1ba35c = const_peripheralZero_8c033318;
         var_vibport_8c1ba354 = -1;
@@ -791,7 +791,7 @@ STATIC void inputAutoTask_8c012718(Task *task, void *state)
     VmGameUpdateLcd_8c01c910();
 }
 
-#if NAOMI_CHANGE_INPUT_RAW_TASK
+#ifdef NAOMI_ADD_INPUT_RAW_TASK
 /* Port 0's held buttons as they are. */
 STATIC void inputRawTask_8c023956(Task *task, void *state)
 {
@@ -826,7 +826,7 @@ void IoInstall_8c0128cc(int mode)
                                   &var_pushedTask_8c157a74, &installed_state, 0);
             }
             break;
-#if NAOMI_CHANGE_INPUT_RAW_TASK
+#ifdef NAOMI_ADD_INPUT_RAW_TASK
 
         case 2:
             TaskInstall_8c014ae8(var_tasks_8c1ba3c8, inputRawTask_8c023956,
@@ -862,7 +862,7 @@ int IoCheckColdBoot_8c012984(void)
     return 0;
 }
 
-#if NAOMI_CHANGE_MOTOR_STATUS
+#ifdef NAOMI_ADD_MOTOR_STATUS
 STATIC void FUN_8c023a4e(MotorLink *link)
 {
     njPrint(NJM_LOCATION(15, 28), "MOTOR TROUBLE CODE:%x", var_motorLink_8c1742d8.status_0x08);
@@ -902,7 +902,7 @@ void FUN_8c023b84(MotorLink *link, Uint8 status)
 }
 #endif
 
-#if NAOMI_CHANGE_CABINET_IO
+#ifdef NAOMI_ADD_CABINET_IO
 STATIC void motorPhaseStart_8c023be8(MotorLink *link, Uint8 status) {
     if (++link->retries_0x0a < 30) {
         if (status == 0x3f) {

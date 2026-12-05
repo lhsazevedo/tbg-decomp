@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_SOUND_LOADS_OWN_FILES: the tone bank comes from bus.mlt.
+// NAOMI_LOAD_SOUND_FILES_IN_SOUND: the tone bank comes from bus.mlt.
 return new class extends TestCase {
     public function test_loads_the_bank_file_last()
     {

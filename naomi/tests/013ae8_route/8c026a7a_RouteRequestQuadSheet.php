@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_QUAD_SPRITE_SHEETS
+// NAOMI_ADD_QUAD_SPRITE_SHEETS
 return new class extends TestCase {
     public function test_queues_the_textures_and_entries(): void
     {

@@ -71,7 +71,7 @@ typedef struct {
 
 STATIC void drawPassengerSprite_8c02d19c(int arg0);
 STATIC void drawInterior_8c02d1f4(int arg0);
-#if !NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP
+#ifndef NAOMI_DROP_STOP_CLOCK_CATCH_UP
 STATIC void setCountUpStep_8c02d5d8(void);
 #endif
 
@@ -340,7 +340,7 @@ STATIC void seatedTask_8c02d5ca(Task *task, void *state)
     RenderQueueDraw_8c0223ea(RENDER_LAYER_CABIN, drawPassengerSprite_8c02d19c, (int)state);
 }
 
-#if !NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP
+#ifndef NAOMI_DROP_STOP_CLOCK_CATCH_UP
 STATIC void setCountUpStep_8c02d5d8(void)
 {
     int remaining = var_runState_8c2285c4.scheduleTime_0x14 - var_runState_8c2285c4.runClock_0x18;
@@ -402,7 +402,7 @@ STATIC void stopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
                 if (var_cutsceneActive_8c1bb900 == 0 || var_playMode_8c1bb8d0 != PLAY_MODE_NORMAL) {
                     var_runState_8c2285c4.runPhase_0x00 = 2;
                     state->phase_0x00 = 5;
-#if !NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP
+#ifndef NAOMI_DROP_STOP_CLOCK_CATCH_UP
                     setCountUpStep_8c02d5d8();
 #endif
                 } else {
@@ -437,7 +437,7 @@ STATIC void stopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
         if (RouteGetLatch_8c01432a() != 0 && var_isFading_8c226568 == 0) {
             var_runState_8c2285c4.runPhase_0x00 = 2;
             state->phase_0x00 = 5;
-#if !NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP
+#ifndef NAOMI_DROP_STOP_CLOCK_CATCH_UP
             setCountUpStep_8c02d5d8();
 #endif
         }
@@ -445,7 +445,7 @@ STATIC void stopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
         break;
 
     case 5:
-#if !NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP
+#ifndef NAOMI_DROP_STOP_CLOCK_CATCH_UP
         if (var_runState_8c2285c4.runClock_0x18 < var_runState_8c2285c4.scheduleTime_0x14) {
             var_runState_8c2285c4.runClock_0x18 += var_runState_8c2285c4.clockCatchUpStep_0x1c;
             if (var_runState_8c2285c4.runClock_0x18 >= var_runState_8c2285c4.scheduleTime_0x14) {
@@ -484,7 +484,7 @@ STATIC void stopSceneTask_8c02d644(Task *task, PassengerStopSceneState *state)
                 int track;
 
                 switch (var_route_8c18ad1c) {
-#if NAOMI_CHANGE_STOP_BGM_ADX
+#ifdef NAOMI_RENUMBER_STOP_BGM_ADX
                 case ROUTE_WANGAN:
                     track = var_timeOfDay_8c18ad20 + 4;
                     break;
@@ -527,7 +527,7 @@ STATIC void skipStopTask_8c02d8f0(Task *task, void *state)
     if (var_isFading_8c226568 == 0) {
         var_busState_8c1bb9d0.base.driveState_0x2b4 = 1; /* driving */
         var_viewLayout_8c22655c = 0;
-#if NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM
+#ifdef NAOMI_PLAY_BGM_ON_SKIP_STOP
         var_cameraCueState_8c227da4 = 0;
         {
             int track;
@@ -566,7 +566,7 @@ void PassengerStopSceneInit_8c02d968(void)
     ExitingSeat *matched;
     ExitingSeat tmp;
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
     if (var_relining_8c1d8d1c != 1) {
 #else
     if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 8) == 8) {

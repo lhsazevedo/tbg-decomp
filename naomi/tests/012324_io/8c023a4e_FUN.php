@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// NAOMI_CHANGE_MOTOR_STATUS. njPrint's format and arguments are on the
+// NAOMI_ADD_MOTOR_STATUS. njPrint's format and arguments are on the
 // stack, which with() cannot check: only the location is.
 
 use Lhsazevedo\Sh4ObjTest\TestCase;

@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: the brake prompt scrolls; once wrapped, the next phase.
+// NAOMI_ADD_ATTRACT_GUIDE: the brake prompt scrolls; once wrapped, the next phase.
 return new class extends TestCase {
     private function res(): int
     {

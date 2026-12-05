@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: runs the guide's phase (1 once it is done), then
+// NAOMI_ADD_ATTRACT_GUIDE: runs the guide's phase (1 once it is done), then
 // the same exits as tourWaitPhase but jumping to phase 11, and the frame's
 // constant sprites, stop marker and text.
 return new class extends TestCase {

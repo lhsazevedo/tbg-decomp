@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_ARCADE_RUN_END_SCREEN: a passed run shows no results screen,
+ * NAOMI_ADD_ARCADE_RUN_END_SCREEN: a passed run shows no results screen,
  * and outside game mode 0 it goes to title's TitleShowStopMap_8c02ad5c(2) (DC: the course
  * menu).
  */

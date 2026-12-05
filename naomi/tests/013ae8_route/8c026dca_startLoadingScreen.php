@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: a 90-frame hold on the screen's back color.
+// NAOMI_USE_ARCADE_LOADING_SCREEN: a 90-frame hold on the screen's back color.
 return new class extends TestCase {
     public function test_starts_the_timer_and_sets_the_back_color(): void
     {

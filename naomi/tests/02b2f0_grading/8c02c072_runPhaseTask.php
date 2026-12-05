@@ -5,12 +5,12 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_ARCADE_RUN_END_SCREEN: a run that loses its points sets no
+ * NAOMI_ADD_ARCADE_RUN_END_SCREEN: a run that loses its points sets no
  * fade callback, and phase 4 then shows results' run end screen; the task
- * uninstalls itself (it takes its Task). NAOMI_CHANGE_RELINE_BUS: phases 6
- * and 7 fade out to onFadeReline. NAOMI_CHANGE_NO_PAD_VIB_PORT: the vibration
- * stop is unconditional. NAOMI_CHANGE_CABINET_VIB_PLAYER: wall hits play game's
- * patterns. NAOMI_CHANGE_ARCADE_PENALTIES: the deltas.
+ * uninstalls itself (it takes its Task). NAOMI_ADD_RELINE_BUS: phases 6
+ * and 7 fade out to onFadeReline. NAOMI_DROP_PAD_VIB_PORT: the vibration
+ * stop is unconditional. NAOMI_ADD_CABINET_VIB_PLAYER: wall hits play game's
+ * patterns. NAOMI_USE_ARCADE_PENALTIES: the deltas.
  */
 return new class extends TestCase {
     private function resolveSymbols(): int

@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_ARCADE_PENALTIES: wrong way -30 (DC -50), signal violation
+ * NAOMI_USE_ARCADE_PENALTIES: wrong way -30 (DC -50), signal violation
  * -30 (DC -70).
  */
 return new class extends TestCase {

@@ -98,7 +98,7 @@ return new class extends TestCase {
         $this->shouldCall('_njDrawPolygon')->with($init8c0455a8, 4, 1);
     }
 
-    // NAOMI_CHANGE_FADE_OUT_HIDES_SCENE: ending the hold also hides the scene.
+    // NAOMI_HIDE_SCENE_ON_FADE_OUT: ending the hold also hides the scene.
     public function test_hold_frees_after_two_ticks(): void {
         $this->resolveSymbols();
 

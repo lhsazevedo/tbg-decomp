@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: takes the bus camera; once the screen is in, the first prompt.
+// NAOMI_ADD_ATTRACT_GUIDE: takes the bus camera; once the screen is in, the first prompt.
 return new class extends TestCase {
     private function res(): int
     {

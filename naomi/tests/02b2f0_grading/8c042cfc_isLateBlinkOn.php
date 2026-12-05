@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_LATE_DRAIN: driveMsgDraw blinks the late banner while set.
+ * NAOMI_DRAIN_LATE_POINTS: driveMsgDraw blinks the late banner while set.
  */
 return new class extends TestCase {
     public function test_returns_the_flag(): void

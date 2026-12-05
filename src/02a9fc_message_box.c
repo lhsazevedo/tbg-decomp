@@ -65,7 +65,7 @@ STATIC EventSlide **var_eventSlides_8c228480;
 STATIC MessageAssetEntry var_messageAssets_8c228484[12];
 STATIC int var_messageAssetCount_8c228514;
 STATIC EventLine **var_messageTextDat_8c228518; /* -1 when not loaded */
-#if NAOMI_CHANGE_SCROLLING_MESSAGE_BOX
+#ifdef NAOMI_ADD_SCROLLING_MESSAGE_BOX
 STATIC int var_scrollWrapped_8c244edc;
 #endif
 
@@ -4037,7 +4037,7 @@ void MessageBoxFreeTextboxes_8c02af32(void)
     }
 }
 
-#if NAOMI_CHANGE_SCROLLING_MESSAGE_BOX
+#ifdef NAOMI_ADD_SCROLLING_MESSAGE_BOX
 int MessageBoxScrollWrapped_8c042554(void)
 {
     return var_scrollWrapped_8c244edc;

@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_HUD_OVERLAY: backdrop i is one of two translucent octagons.
+// NAOMI_ADD_HUD_OVERLAY: backdrop i is one of two translucent octagons.
 return new class extends TestCase {
     private function draw(int $i, string $table): void
     {

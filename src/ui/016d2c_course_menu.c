@@ -1015,7 +1015,7 @@ void CourseMenuReturn_8c017ef2(void)
         &var_menuState_8c1bc7a8.resourceGroupB_0x0c,
         &init_mainMenuResourceGroup_8c044264
     );
-#if !NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT
+#ifndef NAOMI_KEEP_COMMON_RESOURCES_RESIDENT
     CourseMenuRequestCommonResources_8c01852c();
 #endif
     RouteSetLatch_8c014330();
@@ -1240,7 +1240,7 @@ STATIC void courseMenuConfirmInit_8c0184cc(Task *task)
 
 void CourseMenuRequestCommonResources_8c01852c(void)
 {
-#if NAOMI_CHANGE_ARCADE_COMMON_RESOURCES
+#ifdef NAOMI_LOAD_ARCADE_COMMON_RESOURCES
     AsqRequestDat_8c011182("\\SYSTEM", "arcade_common_parts.dat", &var_menuState_8c1bc7a8.resourceGroupA_0x00.tanim_0x04);
     AsqRequestDat_8c011182("\\SYSTEM", "arcade_common.dat", &var_menuState_8c1bc7a8.resourceGroupA_0x00.contents_0x08);
     AsqRequestPvm_8c011ac0("\\SYSTEM", "arcade_common.pvm", &var_menuState_8c1bc7a8.resourceGroupA_0x00, 1, 0);
@@ -1821,7 +1821,7 @@ STATIC InstructorLine init_seqFreeRunChooseCourse_8c044bf8[] = {
     { "", 0 },
 };
 
-#if REV_A_CHANGE_TRIAL_VERSION_DIALOG
+#ifdef REV_A_ADD_TRIAL_VERSION_DIALOG
 /* Left over from the trial version. */
 STATIC InstructorLine init_seqTrialVersion_8c044d68[] = {
     { MSG_SEQ_STORY_INTRO_01, 1 },
@@ -1898,7 +1898,7 @@ InstructorLine *init_instructorDialogs_8c044c08[] = {
     init_seqDoorOperation_8c044bd0,
     init_seqFreeRunIntro2_8c044be0,
     init_seqFreeRunChooseCourse_8c044bf8,
-#if REV_A_CHANGE_TRIAL_VERSION_DIALOG
+#ifdef REV_A_ADD_TRIAL_VERSION_DIALOG
     init_seqTrialVersion_8c044d68,
 #endif
 };

@@ -3,7 +3,7 @@
 use Lhsazevedo\Sh4ObjTest\TestCase;
 use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 
-// NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT: no CourseMenuRequestCommonResources.
+// NAOMI_KEEP_COMMON_RESOURCES_RESIDENT: no CourseMenuRequestCommonResources.
 return new class extends TestCase {
     /* Story mode rebuilds the task stack with storyMenuTask. */
     public function test_story_mode(): void

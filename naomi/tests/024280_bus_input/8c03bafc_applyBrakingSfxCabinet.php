@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_BUS_CONTROLS: applyBrakingSfx_8c024606 on the cabinet's
+// NAOMI_USE_ARCADE_BUS_CONTROLS: applyBrakingSfx_8c024606 on the cabinet's
 // brake (IoGetAxis_8c024c26(2), read again past `min`) against (max, min): the
 // peak is the press past min rescaled to 0..max. With max 255 and min the DC
 // deadzone it is the DC function, so these are its cases.

@@ -5,10 +5,10 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_ATTRACT_GUIDE: the attract demo installs the guide instead of
- * attractDemoTask, the tour and the demo player. NAOMI_CHANGE_RELINE_BUS: while
+ * NAOMI_ADD_ATTRACT_GUIDE: the attract demo installs the guide instead of
+ * attractDemoTask, the tour and the demo player. NAOMI_ADD_RELINE_BUS: while
  * relining the drive also calls grading's GradeRestoreReline_8c044042.
- * NAOMI_CHANGE_HUD_OVERLAY: the first segment of a day course, outside the
+ * NAOMI_ADD_HUD_OVERLAY: the first segment of a day course, outside the
  * attract demo, installs the HUD overlay.
  */
 return new class extends TestCase {

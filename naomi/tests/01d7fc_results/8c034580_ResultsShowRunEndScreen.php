@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_RUN_END_SCREEN.
+// NAOMI_ADD_ARCADE_RUN_END_SCREEN.
 return new class extends TestCase {
     public function test_clears_the_state_and_installs_the_task(): void
     {

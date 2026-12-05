@@ -11,7 +11,7 @@ return [
     'groups' => [
         [
             // drive_msg and grading are one unit. NAOMI's penalties
-            // (NAOMI_CHANGE_ARCADE_PENALTIES), lost-points tally, free first segment,
+            // (NAOMI_USE_ARCADE_PENALTIES), lost-points tally, free first segment,
             // late drain and blink, bump cooldown, no blocking penalties, announce rule,
             // run-passed sprite, banner attribute, arcade run end screen and reline
             // change most functions; the late-blink and reline functions are new.
@@ -52,7 +52,7 @@ return [
             ]
         ],
         [
-            // No pause (NAOMI_CHANGE_NO_PAUSE); the attract guide, relining and the HUD
+            // No pause (NAOMI_DROP_PAUSE); the attract guide, relining and the HUD
             // overlay change GameEnterDrive; GameInit, GameMain and bootTask run NAOMI's
             // I/O, credits, motor, title and boot assets. Every DC test of game is
             // changed: pauseUpdate and attractDemoTask are gone, the rest have NAOMI
@@ -73,12 +73,12 @@ return [
             ]
         ],
         [
-            // Every candidate waits (NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT); StopSetup
-            // has no event stops (NAOMI_CHANGE_NO_EVENT_STOPS) and takes the run clock
-            // from the schedule (NAOMI_CHANGE_STOP_SETUP_SCHEDULE); the arrival radius is
-            // 5 (NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5); StopGetRelineArea
-            // (NAOMI_CHANGE_RELINE_BUS) and FUN_8c044618
-            // (NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F) are new.
+            // Every candidate waits (NAOMI_FILL_ALL_STOP_CANDIDATES); StopSetup
+            // has no event stops (NAOMI_DROP_EVENT_STOPS) and takes the run clock
+            // from the schedule (NAOMI_REVISE_STOP_SETUP_SCHEDULE); the arrival radius is
+            // 5 (NAOMI_WIDEN_STOP_ARRIVAL_RADIUS_5); StopGetRelineArea
+            // (NAOMI_ADD_RELINE_BUS) and FUN_8c044618
+            // (NAOMI_ADD_UNUSED_STOP_ADVANCE_ATAN2F) are new.
             "tests" => [
                 "../tests/02c884_stop/8c02c884_resetStopState.php",
                 "tests/02c884_stop/8c02c8ae_pickWaitingPassengers.php",
@@ -100,11 +100,11 @@ return [
             ]
         ],
         [
-            // The arcade loading screen and its hold (NAOMI_CHANGE_ARCADE_LOADING_SCREEN)
+            // The arcade loading screen and its hold (NAOMI_USE_ARCADE_LOADING_SCREEN)
             // change the load tasks and installs; no interior texture cache
-            // (NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE); the refund is a setting
-            // (NAOMI_CHANGE_SEGMENT_REFUND_SETTING); the demo requests the guide's
-            // assets (NAOMI_CHANGE_ATTRACT_GUIDE).
+            // (NAOMI_DROP_INTERIOR_TEXTURE_CACHE); the refund is a setting
+            // (NAOMI_READ_SEGMENT_REFUND_SETTING); the demo requests the guide's
+            // assets (NAOMI_ADD_ATTRACT_GUIDE).
             "tests" => [
                 "tests/013ae8_route/8c013ae8_requestVehicleAssets.php",
                 "tests/013ae8_route/8c013b5a_RouteFreeVehicleAssets.php",
@@ -145,9 +145,9 @@ return [
         ],
         [
             // demoLoadTask frees the queues and AttractStart sizes them for the
-            // overlay (NAOMI_CHANGE_DEMO_QUEUES); two demos from NAOMI's table
-            // (NAOMI_CHANGE_ATTRACT_DEMOS); the overlay task and its phases
-            // (NAOMI_CHANGE_ATTRACT_GUIDE).
+            // overlay (NAOMI_RESIZE_DEMO_QUEUES); two demos from NAOMI's table
+            // (NAOMI_REPLACE_ATTRACT_DEMOS); the overlay task and its phases
+            // (NAOMI_ADD_ATTRACT_GUIDE).
             "tests" => [
                 "tests/01594c_attract/8c01594c_demoLoadTask.php",
                 "tests/01594c_attract/8c0159ac_AttractStart.php",
@@ -181,10 +181,10 @@ return [
             ]
         ],
         [
-            // stopSceneTask has no clock catch-up (NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP)
-            // and other BGM tracks (NAOMI_CHANGE_STOP_BGM_ADX); skipStopTask plays
-            // the BGM (NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM); relining skips the
-            // stop scene (NAOMI_CHANGE_RELINE_BUS).
+            // stopSceneTask has no clock catch-up (NAOMI_DROP_STOP_CLOCK_CATCH_UP)
+            // and other BGM tracks (NAOMI_RENUMBER_STOP_BGM_ADX); skipStopTask plays
+            // the BGM (NAOMI_PLAY_BGM_ON_SKIP_STOP); relining skips the
+            // stop scene (NAOMI_ADD_RELINE_BUS).
             "tests" => [
                 "../tests/02d19c_passenger/8c02d19c_drawPassengerSprite.php",
                 "../tests/02d19c_passenger/8c02d1f4_drawInterior.php",
@@ -201,9 +201,9 @@ return [
             ]
         ],
         [
-            // The relinePoint store (NAOMI_CHANGE_RELINE_BUS), the start cards
-            // (NAOMI_CHANGE_SEGMENT_START_CARDS) and the overlay
-            // (NAOMI_CHANGE_HUD_OVERLAY) are NAOMI's; updateTask calls into the
+            // The relinePoint store (NAOMI_ADD_RELINE_BUS), the start cards
+            // (NAOMI_ADD_SEGMENT_START_CARDS) and the overlay
+            // (NAOMI_ADD_HUD_OVERLAY) are NAOMI's; updateTask calls into the
             // overlay. The panel edge (NAOMI_FIX_HUD_PANEL_SCREEN_EDGE) is data.
             "tests" => [
                 "../tests/01fa78_hud/8c01fa78_showMark.php",
@@ -241,8 +241,8 @@ return [
         ],
         [
             // The cabinet's gear lever and its copies of the pedal functions
-            // (NAOMI_CHANGE_ARCADE_BUS_CONTROLS); BusInputUpdate starts game's
-            // vibration pattern (NAOMI_CHANGE_CABINET_VIB_PLAYER).
+            // (NAOMI_USE_ARCADE_BUS_CONTROLS); BusInputUpdate starts game's
+            // vibration pattern (NAOMI_ADD_CABINET_VIB_PLAYER).
             "tests" => [
                 "../tests/024280_bus_input/8c024280_BusInputCapMirrorTraffic.php",
                 "tests/024280_bus_input/8c0242ce_updateGearSelector.php",
@@ -261,10 +261,10 @@ return [
             ]
         ],
         [
-            // The driver and tone bank (NAOMI_CHANGE_SOUND_LOADS_OWN_FILES), the
-            // partitions (NAOMI_CHANGE_VOICE_AFS_ONLY), the SFX volume steps
-            // (NAOMI_CHANGE_MIDI_VOL_STEPS) and the sound mode stubs
-            // (NAOMI_CHANGE_NO_SOUND_MODE_CONFIG) are NAOMI's.
+            // The driver and tone bank (NAOMI_LOAD_SOUND_FILES_IN_SOUND), the
+            // partitions (NAOMI_DROP_BGM_AFS), the SFX volume steps
+            // (NAOMI_LOWER_MIDI_VOL_STEPS) and the sound mode stubs
+            // (NAOMI_DROP_SOUND_MODE_CONFIG) are NAOMI's.
             "tests" => [
                 "../tests/0100bc_sound/8c0100bc_initEngineVol.php",
                 "../tests/0100bc_sound/8c010128_updateEngineVol.php",
@@ -288,9 +288,9 @@ return [
             ]
         ],
         [
-            // The cabinet's I/O is NAOMI_CHANGE_CABINET_IO. NAOMI_CHANGE_NO_PAD_VIB_PORT
-            // and NAOMI_CHANGE_INPUT_RAW_TASK give three of these NAOMI
-            // counterparts; the motor checks are NAOMI_CHANGE_MOTOR_STATUS.
+            // The cabinet's I/O is NAOMI_ADD_CABINET_IO. NAOMI_DROP_PAD_VIB_PORT
+            // and NAOMI_ADD_INPUT_RAW_TASK give three of these NAOMI
+            // counterparts; the motor checks are NAOMI_ADD_MOTOR_STATUS.
             "tests" => [
                 "../tests/012324_io/8c012324_inputMenuTask.php",
                 "tests/012324_io/8c012504_inputManualTask.php",
@@ -368,8 +368,8 @@ return [
         ],
         [
             // installResults no longer requests the common resources
-            // (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT); the run-end screen is
-            // NAOMI_CHANGE_ARCADE_RUN_END_SCREEN.
+            // (NAOMI_KEEP_COMMON_RESOURCES_RESIDENT); the run-end screen is
+            // NAOMI_ADD_ARCADE_RUN_END_SCREEN.
             "tests" => [
                 "../tests/01d7fc_results/8c01d7fc_drawScoreDigits.php",
                 "../tests/01d7fc_results/8c01d864_drawPrompt.php",
@@ -388,7 +388,7 @@ return [
             ]
         ],
         [
-            // The slots grow a start-phase byte (NAOMI_CHANGE_SCENE_OBJECT_START_PHASE),
+            // The slots grow a start-phase byte (NAOMI_ADD_SCENE_OBJECT_START_PHASE),
             // so the tests of the three functions that index or fill them have
             // NAOMI counterparts.
             "tests" => [
@@ -425,7 +425,7 @@ return [
         ],
         [
             // The DC test's boarding path still holds; NAOMI's covers
-            // NAOMI_CHANGE_ARCADE_BUS_CONTROLS and NAOMI_CHANGE_DEMO_BUS_CAMERA.
+            // NAOMI_USE_ARCADE_BUS_CONTROLS and NAOMI_ENABLE_DEMO_BUS_CAMERA.
             "tests" => [
                 "../tests/022bdc_bus/8c022bdc_BusTask.php",
                 "tests/022bdc_bus/8c022bdc_BusTask.php",
@@ -436,9 +436,9 @@ return [
             ]
         ],
         [
-            // The draw functions are gone (NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING),
+            // The draw functions are gone (NAOMI_DROP_VM_SCREENS_DRAW),
             // so are their tests; the default view is the cockpit
-            // (NAOMI_CHANGE_DEFAULT_VIEW_COCKPIT); NAOMI has Rev A's save-days
+            // (NAOMI_DEFAULT_TO_COCKPIT_VIEW); NAOMI has Rev A's save-days
             // clamp, which the DC test of FileSelectIsSaveValid predates.
             "tests" => [
                 "../tests/018644_file_select/8c018644_loadFileTask.php",
@@ -463,9 +463,9 @@ return [
         ],
         [
             // The draw functions draw nothing
-            // (NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING); vmMenuTask writes
-            // bupInfo at 0x7c (NAOMI_CHANGE_MENU_STATE_WORD_0X78) and does not
-            // enter file select (NAOMI_CHANGE_VM_SELECT_SKIPS_FILE_SELECT).
+            // (NAOMI_DROP_VM_SCREENS_DRAW); vmMenuTask writes
+            // bupInfo at 0x7c (NAOMI_ADD_MENU_STATE_WORD_0X78) and does not
+            // enter file select (NAOMI_SKIP_FILE_SELECT).
             "tests" => [
                 "../tests/0193c8_vm_select/8c0193c8_mountWaitTask.php",
                 "../tests/0193c8_vm_select/8c01940e_VmSelectMountAll.php",
@@ -488,7 +488,7 @@ return [
         ],
         [
             // The texlist and PVM loaders' NAOMI counterparts cover
-            // NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS.
+            // NAOMI_CORRUPT_LOADS_ON_CHECKSUM_FAIL.
             "tests" => [
                 "../tests/011120_asset_queues/8c011124_initDatQueue.php",
                 "../tests/011120_asset_queues/8c011120_AsqNop.php",
@@ -536,8 +536,8 @@ return [
         ],
         [
             // BusCameraUpdate's test presses the pad's Y
-            // (NAOMI_CHANGE_ARCADE_VIEW_BUTTON) and expects the cockpit camera
-            // at the bus's position (NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME).
+            // (NAOMI_USE_ARCADE_VIEW_BUTTON) and expects the cockpit camera
+            // at the bus's position (NAOMI_PLACE_COCKPIT_CAMERA_IN_BUS_FRAME).
             "tests" => [
                 "../tests/024b4c_bus_camera/8c024b4c_BusCameraSaveState.php",
                 "../tests/024b4c_bus_camera/8c024b86_BusCameraRestoreState.php",
@@ -554,9 +554,9 @@ return [
         ],
         [
             // NAOMI changes what both DC tests check: vibration
-            // (NAOMI_CHANGE_CABINET_VIB_PLAYER), the stop-name ADX
-            // (NAOMI_CHANGE_STOP_NAME_ADX) and DriveCueInit's reverse-beep
-            // reset (NAOMI_CHANGE_REVERSE_BEEP).
+            // (NAOMI_ADD_CABINET_VIB_PLAYER), the stop-name ADX
+            // (NAOMI_RENUMBER_STOP_NAME_ADX) and DriveCueInit's reverse-beep
+            // reset (NAOMI_ADD_REVERSE_BEEP).
             "tests" => [
                 "tests/020214_drive_cue/8c020214_driveCueTask.php",
                 "tests/020214_drive_cue/8c020528_DriveCueInit.php",
@@ -573,7 +573,7 @@ return [
             // initEntryState's segment-advance test leaves the next opcode
             // unset (NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END), and
             // TrafficRunEntryScript's opcode-1 test var_tampered_8c173ca8
-            // (NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE).
+            // (NAOMI_OVERRIDE_TRAFFIC_SPEED).
             "tests" => [
                 "../tests/026710_traffic/8c026710_TrafficResolvePathBlocks.php",
                 "tests/026710_traffic/8c026748_initEntryState.php",
@@ -598,7 +598,7 @@ return [
         ],
         [
             // AlbumEnter's test expects DC's resourceGroupA_0x00 free
-            // (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT).
+            // (NAOMI_KEEP_COMMON_RESOURCES_RESIDENT).
             "tests" => [
                 "../tests/01d290_album/8c01d290_drawGrid.php",
                 "../tests/01d290_album/8c01d300_albumMenuTask.php",
@@ -610,8 +610,8 @@ return [
             ]
         ],
         [
-            // drawLayer's type 7 test expects a skip (NAOMI_CHANGE_DRAW_CMD_CALL_ALT),
-            // fadeOutTask's no var_sceneVisible write (NAOMI_CHANGE_FADE_OUT_HIDES_SCENE).
+            // drawLayer's type 7 test expects a skip (NAOMI_ADD_DRAW_CMD_CALL_ALT),
+            // fadeOutTask's no var_sceneVisible write (NAOMI_HIDE_SCENE_ON_FADE_OUT).
             "tests" => [
                 "../tests/022464_render/8c022464_drawLayer_multi.php",
                 "../tests/022464_render/8c022464_drawLayer_type0.php",
@@ -642,9 +642,9 @@ return [
         ],
         [
             // CourseMenuReturn's test expects DC's CourseMenuRequestCommonResources
-            // call (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT), and
+            // call (NAOMI_KEEP_COMMON_RESOURCES_RESIDENT), and
             // CourseMenuRequestCommonResources' DC's file names
-            // (NAOMI_CHANGE_ARCADE_COMMON_RESOURCES).
+            // (NAOMI_LOAD_ARCADE_COMMON_RESOURCES).
             "tests" => [
                 "../tests/016d2c_course_menu/8c016d2c_CourseMenuInterpolateCursor.php",
                 "../tests/016d2c_course_menu/8c016dc6_startCursorMove.php",
@@ -693,7 +693,7 @@ return [
         ],
         [
             // ProfileFileEnter's test expects DC's resourceGroupA_0x00 free
-            // (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT).
+            // (NAOMI_KEEP_COMMON_RESOURCES_RESIDENT).
             "tests" => [
                 "../tests/01c980_profile_file/8c01c980_ProfileFileUpdateUnlocks.php",
                 "../tests/01c980_profile_file/8c01c9f2_drawUnlockGrid.php",
@@ -709,7 +709,7 @@ return [
         ],
         [
             // Both DC tests read var_relining_8c1d8d1c's arms
-            // (NAOMI_CHANGE_RELINE_BUS), so they have NAOMI counterparts.
+            // (NAOMI_ADD_RELINE_BUS), so they have NAOMI counterparts.
             "tests" => [
                 "tests/023310_bus_init/8c023310_placeBus.php",
                 "tests/023310_bus_init/8c023610_BusInitStart.php",
@@ -732,7 +732,7 @@ return [
         ],
         [
             // PracticeMenuReturn's test expects DC's CourseMenuRequestCommonResources
-            // call (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT).
+            // call (NAOMI_KEEP_COMMON_RESOURCES_RESIDENT).
             "tests" => [
                 "../tests/01e27c/8c01e27c_lessonDescriptionTask.php",
                 "../tests/01e27c/8c01e576_enterDescription.php",
@@ -802,7 +802,7 @@ return [
         ],
         [
             // CinematicStartTour's test expects DC's two-line textbox
-            // (NAOMI_CHANGE_TOUR_TEXTBOX_ONE_LINE).
+            // (NAOMI_SHRINK_TOUR_TEXTBOX_ONE_LINE).
             "tests" => [
                 "../tests/025870_cinematic/8c025870_CinematicBoardingCamera.php",
                 "../tests/025870_cinematic/8c0258ba_applyShotPosition.php",

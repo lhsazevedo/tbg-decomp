@@ -8,18 +8,18 @@ Each one says what was done and how to undo it.
 1. **Renamed `NAOMI_CHANGE_VIB_CLEAR_IN_GAME` to `NAOMI_CHANGE_GAME_VIB_PLAYER`.**
    The flag also covers `VibStart`/`VibUpdate`, which now go through `game`'s
    pattern player, not just `VibClear`. Undo: a single sed.
-2. **Kept `NAOMI_CHANGE_ARCADE_VIEW_BUTTON` and `NAOMI_CHANGE_ARCADE_BUS_CONTROLS`
+2. **Kept `NAOMI_USE_ARCADE_VIEW_BUTTON` and `NAOMI_USE_ARCADE_BUS_CONTROLS`
    as separate flags.** They are different changes in different units: the view
    button is in `bus_camera`, the doors/announce/SFX switches are in `bus`. The
    rule is one flag per change, not one per theme. Merging them is a rename.
 3. **Left the anti-tamper reading out of the names.**
-   - `NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE` and
-     `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` both fire on flags that `title`
+   - `NAOMI_OVERRIDE_TRAFFIC_SPEED` and
+     `NAOMI_CORRUPT_LOADS_ON_CHECKSUM_FAIL` both fire on flags that `title`
      sets on a failed checksum: 48 and 32 bytes.
    - They are named for what they do. The "anti-tamper" reading is an inference,
      noted in docs/naomi.md.
 4. **`scene_objects`: an empty `default: break;` first in `SceneObjectsInstall`'s
-   switch, inside `NAOMI_CHANGE_SCENE_OBJECT_START_PHASE`.** Without it case 0's
+   switch, inside `NAOMI_ADD_SCENE_OBJECT_START_PHASE`.** Without it case 0's
    `mov #124` takes r2 where NAOMI has r3; every other register matched. It is the
    only placement that matches (swept all eight); in the DC build it breaks the
    match, so it cannot be shared. Same class as the `if (0)` guesses. Undo: delete
@@ -28,9 +28,9 @@ Each one says what was done and how to undo it.
    stores it into `phase_0x54`, where DC stores 0. Undo: a rename.
 6. **Named `results`' NAOMI-only code for what it does:** `ResultsShowRunEndScreen`,
    `runEndScreenTask`/`Hold`/`Exit`, `var_runEndScreen`, `init_runEndScreenPhases`
-   (flag `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN`). What the sprite shows (game over?
+   (flag `NAOMI_ADD_ARCADE_RUN_END_SCREEN`). What the sprite shows (game over?
    time up?) is not known; `title`'s `FUN_8c02ad5c` stayed unnamed (now `TitleShowStopMap`, Taken 73). Undo: a rename.
-7. **`input`: one flag, `NAOMI_CHANGE_NO_PAD_VIB_PORT`, for both tail changes** (no
+7. **`input`: one flag, `NAOMI_DROP_PAD_VIB_PORT`, for both tail changes** (no
    vibration lookup, no clearing without a controller): NAOMI rewrote the same few
    lines. The auto task keeps an empty `else` (the shape that matches; the manual
    task's has no `else`). Splitting it is two `#if`s.
@@ -54,15 +54,15 @@ Each one says what was done and how to undo it.
     uncalled empty function, which `static` would drop. The DC builds still
     match. Undo: back to `STATIC` (NAOMI then misses by its 4 bytes).
 13. **`game`'s `bootTask` skips its `manatee.drv`/`bus.mlt` requests under
-    `NAOMI_CHANGE_SOUND_LOADS_OWN_FILES`**, so DC `game` still compiles for the
+    `NAOMI_LOAD_SOUND_FILES_IN_SOUND`**, so DC `game` still compiles for the
     NAOMI test build. NAOMI's `game` loads neither file.
 14. **`scripts/decode_raw.py` ignores loads that pool words seem to make** (a
     pool word decoded as `mov.w` had turned real code into pool). Undo: revert
     its pool loop.
 
-15. **`bus_input`'s cabinet code is under `NAOMI_CHANGE_ARCADE_BUS_CONTROLS`**
+15. **`bus_input`'s cabinet code is under `NAOMI_USE_ARCADE_BUS_CONTROLS`**
     (the flag that already chose `BusInputUpdateCabinet` in `bus`), gear lever
-    included; its beep calls are `NAOMI_CHANGE_REVERSE_BEEP`'s and its
+    included; its beep calls are `NAOMI_ADD_REVERSE_BEEP`'s and its
     `FUN_8c0242f4(1)` is `NAOMI_CHANGE_GAME_VIB_PLAYER`'s. Splitting the lever
     out is one more `#if`.
 16. **Named the copies `<DC name>Cabinet`** (`BusInputUpdateCabinet_8c03bbaa`,
@@ -81,11 +81,11 @@ Each one says what was done and how to undo it.
     stores it off `var_hudState`'s base register, which SHC does only within one
     object. `bus_init`'s C, archive and NAOMI test, and the `naomi/asm` users
     (`025bb4`, `drive_msg`, as `var_hudState+H'3C`) follow. The store is
-    `NAOMI_CHANGE_RELINE_BUS`'s. Undo: a separate `int` after `var_hudState`
+    `NAOMI_ADD_RELINE_BUS`'s. Undo: a separate `int` after `var_hudState`
     in `hud.h` (B order keeps it there) and the renames back.
 20. **`hud`: three new flags.** `NAOMI_FIX_HUD_PANEL_SCREEN_EDGE` (data),
-    `NAOMI_CHANGE_SEGMENT_START_CARDS` (`025bb4`'s entry points, their two
-    tasks) and `NAOMI_CHANGE_HUD_OVERLAY` (the first-segment task and its
+    `NAOMI_ADD_SEGMENT_START_CARDS` (`025bb4`'s entry points, their two
+    tasks) and `NAOMI_ADD_HUD_OVERLAY` (the first-segment task and its
     helpers, with `updateTask`'s two calls into it). The late-points drain and
     the on-time sign run inside the overlay task, so they share its flag.
     Splitting them is more `#if`s. Names for what the code does
@@ -125,19 +125,19 @@ Each one says what was done and how to undo it.
     match from one source, no `#if`. It is a dead-code guess outside a flag
     (the call is a guess), the edge of the rule: check it. Undo: the `+ 1`
     form, drop the `if (0)`; `passenger` then goes back to `naomi/asm`.
-25. **`PassengerStopSceneInit`'s skip is `NAOMI_CHANGE_RELINE_BUS`'s.** NAOMI
+25. **`PassengerStopSceneInit`'s skip is `NAOMI_ADD_RELINE_BUS`'s.** NAOMI
     tests `var_relineMode != 1` where DC tests practice mode and its rules
     (batch 6's WIP had read it as practice mode: the build missed by that
     one pointer). The skip belongs to reline mode 1, so it shares the reline
     flag. A flag of its own is one more `#if` name.
-26. **`passenger`'s flag names** (batch 6's WIP): `NAOMI_CHANGE_NO_STOP_CLOCK_CATCH_UP`
-    (`setCountUpStep` and case 5's catch-up arm gone), `NAOMI_CHANGE_STOP_BGM_ADX`,
-    `NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM`. Undo: a rename.
+26. **`passenger`'s flag names** (batch 6's WIP): `NAOMI_DROP_STOP_CLOCK_CATCH_UP`
+    (`setCountUpStep` and case 5's catch-up arm gone), `NAOMI_RENUMBER_STOP_BGM_ADX`,
+    `NAOMI_PLAY_BGM_ON_SKIP_STOP`. Undo: a rename.
 
-27. **`attract`: three flags.** `NAOMI_CHANGE_ATTRACT_DEMOS` (the table and
-    the count of 2), `NAOMI_CHANGE_DEMO_QUEUES` (`njGarbageTexture`, the
+27. **`attract`: three flags.** `NAOMI_REPLACE_ATTRACT_DEMOS` (the table and
+    the count of 2), `NAOMI_RESIZE_DEMO_QUEUES` (`njGarbageTexture`, the
     queue sizes, `AsqFreeQueues` in the load task: one loading change), and
-    `NAOMI_CHANGE_ATTRACT_GUIDE` (the overlay and its asset requests). Merging
+    `NAOMI_ADD_ATTRACT_GUIDE` (the overlay and its asset requests). Merging
     or splitting them is a rename or more `#if`s.
 28. **`var_8c1d9094` is one 16-byte object, `AttractOverlay`**
     (`busCamera_0x00`, `res_0x04`). NAOMI's code reaches the resource group
@@ -181,7 +181,7 @@ Each one says what was done and how to undo it.
     orig and Rev A still match). NAOMI needs it: a unit's matching build takes
     `asm/decompiled` while it exists, for every version. Undo: `git mv` it back
     (NAOMI's `globals` then goes back to `naomi/asm`).
-37. **`NAOMI_CHANGE_ARCADE_LOADING_SCREEN`**: NAOMI's `globals` has no
+37. **`NAOMI_USE_ARCADE_LOADING_SCREEN`**: NAOMI's `globals` has no
     `var_loadingResourceGroup` (12 bytes missing between `var_trafficModels` and
     `var_messageTextBoxes`), and nothing in `naomi/asm` reads it; `route`'s NAOMI-only
     code draws `load_arcade.pvr`/`.bin` instead. `globals`' definition and
@@ -214,12 +214,12 @@ Each one says what was done and how to undo it.
 42. **`hud`'s `FUN_8c02507c` is `GameEnterDrive_8c01306e`** (NAOMI's copy: 178
     of 209 instructions align): renamed in `naomi/asm`, `hud`'s C, archive and
     NAOMI tests; `route.h`'s declaration is gone. Undo: rename back.
-43. **One flag, `NAOMI_CHANGE_ARCADE_COURSES`, for `route`'s course data and
+43. **One flag, `NAOMI_USE_ARCADE_COURSES`, for `route`'s course data and
     the schedule choice** in `requestCourseAssets`: the `schedules_0x68` it
     indexes lives in that data. Undo: split it in two.
 44. **For review, shared data retyped:** DC's type-2 scene rows `init_8c040eb8`
     and `init_8c040f18` are `Rec_ssib` (DC: `Rec_ssii`), the type NAOMI's rows
-    take (`NAOMI_CHANGE_SCENE_OBJECT_START_PHASE` adds their fifth byte). The DC
+    take (`NAOMI_ADD_SCENE_OBJECT_START_PHASE` adds their fifth byte). The DC
     bytes are identical, and NAOMI shares the rows. Undo: retype them back and
     give NAOMI its own arms.
 45. **Shape guesses inside the flags** (each matches; none is proven):
@@ -244,7 +244,7 @@ Each one says what was done and how to undo it.
 
 48. **SHIM, accepted by the owner as an interim step: `StopSetup`'s dead
     `if (0) { totalSegments = 1; }`** after the `extraStopCount` statement,
-    inside `NAOMI_CHANGE_NO_EVENT_STOPS`. It stands in for an unknown NAOMI
+    inside `NAOMI_DROP_EVENT_STOPS`. It stands in for an unknown NAOMI
     edit. The extra reference to `totalSegments` breaks a priority tie (7 vs
     7) between `totalSegments` and `&var_currentCourseConfig` for R10/R11, so
     NAOMI's assignment wins (`totalSegments` in R11). The alternative was a
@@ -254,42 +254,42 @@ Each one says what was done and how to undo it.
 49. **`StopDrawMarker_8c02cd92` is public in every build** (was `drawStopMarker`,
     and `FUN_8c04471a` in NAOMI): NAOMI's `attract` calls it. On DC nothing else
     does, so it is in `check_private_decls.py`'s `KEEP_PUBLIC`. Superseded the
-    first form, public only under `NAOMI_CHANGE_ATTRACT_GUIDE`, which switched
+    first form, public only under `NAOMI_ADD_ATTRACT_GUIDE`, which switched
     linkage per target. Undo: rename back and make it `STATIC` with a NAOMI
     `#if` on the definition.
 
 50. **`game`'s catch-all `NAOMI_CHANGE_ARCADE_SYSTEM` split by what each call
     does** (names marked * are inferred from the asm):
     - `GameInit`'s first and last `023be8` calls, and `GameMain`'s per-frame
-      `049b60`/`023be8` calls -> `NAOMI_CHANGE_ARCADE_IO`* (JVS I/O: board
+      `049b60`/`023be8` calls -> `NAOMI_RUN_ARCADE_IO`* (JVS I/O: board
       check, switches, outputs; TEST jumps to a BIOS vector);
     - `GameMain`'s `FUN_8c024ba0` while `var_midiHandles[0]` is set ->
-      `NAOMI_CHANGE_COIN_CREDITS`* (copies the credit state into
+      `NAOMI_TAKE_COIN_CREDITS`* (copies the credit state into
       `var_8c1d8d20`, chimes on a coin or a service credit);
     - `GameMain`'s `FUN_8c0249b2() < 3` -> `FUN_8c023d34()` after the tasks ->
-      `NAOMI_CHANGE_MOTOR_STATUS`, reused: it steps the motor link whose status
+      `NAOMI_ADD_MOTOR_STATUS`, reused: it steps the motor link whose status
       checks that flag added to `input`;
     - `GameInit`'s `njRandomSeed(FUN_8c048f4c())` ->
-      `NAOMI_CHANGE_BOOT_RANDOM_SEED` (the seed's source is unidentified);
-    - `GameInit`'s `title` `FUN_8c02a2ce` -> `NAOMI_CHANGE_COURSE_VARIANTS`*;
-    - `bootTask`'s `title` `TitleLoadPromptTexture_8c02b8a4` -> `NAOMI_CHANGE_TITLE_ROM_TEXTURE`
+      `NAOMI_SEED_RANDOM_AT_BOOT` (the seed's source is unidentified);
+    - `GameInit`'s `title` `FUN_8c02a2ce` -> `NAOMI_RESET_COURSE_VARIANTS`*;
+    - `bootTask`'s `title` `TitleLoadPromptTexture_8c02b8a4` -> `NAOMI_READ_TITLE_ROM_TEXTURE`
       (cartridge ROM entry 15 into a 256x256 texture).
     The declarations moved under the same flags. Undo: one flag again.
 51. **`var_8c173cb4` is `void *`** (NAOMI-only, under
-    `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS`; it is `title`'s 36-byte
+    `NAOMI_CORRUPT_LOADS_ON_CHECKSUM_FAIL`; it is `title`'s 36-byte
     checksum buffer), and `GameInit` stores `NULL` into it. A zero stored to a
     pointer gets its own register copy: the dead `mov r12,r2` that blocked
     `game` (Decided). The DC builds do not see it. Undo: back to `int`;
     `GameInit` then misses by that instruction.
 52. **Dead-code guess: `GameMain`'s unused `char[0xe0]`**, inside
-    `NAOMI_CHANGE_ARCADE_IO`. NAOMI's `GameMain` reserves 0xE0 bytes of frame
+    `NAOMI_RUN_ARCADE_IO`. NAOMI's `GameMain` reserves 0xE0 bytes of frame
     that nothing touches; removed debug code is the likely source. Undo: delete
     it; the frame then shrinks by 0xE0.
 53. **`game`'s archive ends its C 3 bytes earlier** (the last string's pad, as
     `attract`'s Taken 35), and gained labels the bootstrap had folded into its
     neighbours: `init_pauseDimQuad` inside `init_renderTexlist`'s block and the
     four pause words inside `var_renderTexname`'s. NAOMI keeps `pauseUpdate`'s
-    data though `NAOMI_CHANGE_NO_PAUSE` drops the function. Undo: `git mv` it
+    data though `NAOMI_DROP_PAUSE` drops the function. Undo: `git mv` it
     back.
 54. **Names from `game`'s calls:** library members `njSetFogColor` (8C09647C)
     and `njSetFogTable` (8C096498; the "identical stubs" under Status listed
@@ -303,7 +303,7 @@ Each one says what was done and how to undo it.
 55. **SHIM, accepted as an interim step (as the owner accepted Taken 48 for
     `StopSetup`): `runPhaseTask`'s dead `if (0) { var_laneB_8c228678 = i; }`**
     in case 2's equal-lane branch, after the `laneFlags_0x70` store, inside
-    `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN`. It stands in for an unknown NAOMI
+    `NAOMI_ADD_ARCADE_RUN_END_SCREEN`. It stands in for an unknown NAOMI
     reference to `&var_laneB`: laneA's and laneB's address constants tie
     (priority 2, profit -5) in SHC's unstable sort, and NAOMI has laneB first.
     Tracked under Open. Undo: delete the four lines; `grading` then misses by
@@ -313,20 +313,20 @@ Each one says what was done and how to undo it.
     `== 0`), in shared code. DC's output is the same either way; NAOMI's code
     needs the truth-value form, so it is taken as the original spelling (a
     reconstruction). Undo: back to the comparisons; NAOMI then misses there.
-57. **`grading`'s flags, one per behaviour:** `NAOMI_CHANGE_ARCADE_PENALTIES`
-    (the deltas and the glyph rows that print them), `NAOMI_CHANGE_LATE_DRAIN`
-    (the drain and the late blink), `NAOMI_CHANGE_FIRST_SEGMENT_FREE` and
-    `NAOMI_CHANGE_LOST_POINTS_TALLY` (`adjustPoints`' two changes, split),
-    `NAOMI_CHANGE_BUMP_COOLDOWN`, `NAOMI_CHANGE_NO_BLOCKING_PENALTIES` (both
-    `INSTR_BLOCK_INTERSECTION` sources), `NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS`,
-    and `driveMsgDraw`'s two, `NAOMI_CHANGE_RUN_PASSED_SPRITE` and
-    `NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR`. Undo: merge or rename (one sed each).
+57. **`grading`'s flags, one per behaviour:** `NAOMI_USE_ARCADE_PENALTIES`
+    (the deltas and the glyph rows that print them), `NAOMI_DRAIN_LATE_POINTS`
+    (the drain and the late blink), `NAOMI_FREE_FIRST_SEGMENT` and
+    `NAOMI_TALLY_LOST_POINTS` (`adjustPoints`' two changes, split),
+    `NAOMI_COOL_DOWN_BUMPS`, `NAOMI_DROP_BLOCKING_PENALTIES` (both
+    `INSTR_BLOCK_INTERSECTION` sources), `NAOMI_ENFORCE_ANNOUNCE_RULE_ALWAYS`,
+    and `driveMsgDraw`'s two, `NAOMI_REPLACE_RUN_PASSED_SPRITE` and
+    `NAOMI_SET_DRIVE_MSG_QUAD_ATTR`. Undo: merge or rename (one sed each).
 58. **Reused flags in `grading`:** `NAOMI_CHANGE_GAME_VIB_PLAYER` (the
-    vibration patterns), `NAOMI_CHANGE_ARCADE_BUS_CONTROLS` (full throttle on
-    the pedal axis), `NAOMI_CHANGE_SEGMENT_REFUND_SETTING` (the instruction
-    bonus is the same setting), `NAOMI_CHANGE_ARCADE_RUN_END_SCREEN` (the run
-    end and `runPhaseTask` taking its `Task`), `NAOMI_CHANGE_RELINE_BUS` (the
-    off-course reline) and `NAOMI_CHANGE_NO_PAD_VIB_PORT` (the unconditional
+    vibration patterns), `NAOMI_USE_ARCADE_BUS_CONTROLS` (full throttle on
+    the pedal axis), `NAOMI_READ_SEGMENT_REFUND_SETTING` (the instruction
+    bonus is the same setting), `NAOMI_ADD_ARCADE_RUN_END_SCREEN` (the run
+    end and `runPhaseTask` taking its `Task`), `NAOMI_ADD_RELINE_BUS` (the
+    off-course reline) and `NAOMI_DROP_PAD_VIB_PORT` (the unconditional
     vibration stop). `023be8.h`'s `FUN_8c0246ea`/`FUN_8c0249ac` are declared
     under every flag that calls them. Undo: give each its own flag.
 59. **`FADE_NO_CALLBACK` moved from `022464_render.c` to `022464_render.h`**,
@@ -337,7 +337,7 @@ Each one says what was done and how to undo it.
     it without one; NAOMI's code does both. Undo: `(void)` and drop the
     argument; `runPhaseTask` then misses by the `mov #0,r4`.
 61. **`grading`'s macros:** `PENALTY(dc, arcade)` picks a delta by
-    `NAOMI_CHANGE_ARCADE_PENALTIES`, so each call site keeps one line;
+    `NAOMI_USE_ARCADE_PENALTIES`, so each call site keeps one line;
     `FULL_THROTTLE()` is the pad's R or the pedal axis. Undo: an `#if` at each
     site.
 62. **Shape choices inside the flags** (each matches; for review):
@@ -374,7 +374,7 @@ Each one says what was done and how to undo it.
     only `title` calls it, with a padding of -10), the types
     `QuadSpriteEntry` (an entry of the sheet's `.bin`) and `QuadSpritePadded`
     (its argument), all inferred from the code. The header is under
-    `NAOMI_CHANGE_QUAD_SPRITE_SHEETS` (was `NAOMI_CHANGE_ARCADE_LOADING_SCREEN`)
+    `NAOMI_ADD_QUAD_SPRITE_SHEETS` (was `NAOMI_USE_ARCADE_LOADING_SCREEN`)
     and the sheet is `Uint32 *` (was `void *`), as `SpriteGetQuadSize` has it.
     Two shapes the match needs (measured): the UV sets through a local
     `Float (*)[4]`, and the quad filled x1, x2, y1, y2, u1, u2, v1, v2.
@@ -525,7 +525,7 @@ Each one says what was done and how to undo it.
     `if (!RouteGetLatch())` in `nameEntryLoading`, the pointer locals'
     order in `initNameEntry` (wheel, timer, input, thresholds), and
     `filterName(&entry->input_0xb8)` rather than the `input` local. The
-    flag `NAOMI_CHANGE_COURSE_VARIANTS` keeps its name (see Open).
+    flag `NAOMI_RESET_COURSE_VARIANTS` keeps its name (see Open).
     Undo: rename.
 72. **`title`'s course intro, first part** (were `FUN_`, all `STATIC`):
     `freeGroup_8c02a490`, `requestMap_8c02a4a8`, `drawMap_8c02a4e6`,
@@ -640,7 +640,7 @@ Each one says what was done and how to undo it.
     `titleTask_8c02c690` (`STATIC`). The state names follow DC's
     `TITLE_STATE`s where NAOMI kept them. B: `var_menuState_8c1bc7a8` is
     defined in C, DC's `MenuState` (NAOMI's 0x80 bytes are DC's with
-    `NAOMI_CHANGE_MENU_STATE_WORD_0X78`, and every field `title` touches
+    `NAOMI_ADD_MENU_STATE_WORD_0X78`, and every field `title` touches
     sits where DC has it); its aliases `var_8c1d90b4`..`var_8c1d9108` are
     folded (`+H'n` in the `.src`). `acceptStart` sets `naomiField_0x78` to 1
     and `TitleStart` clears it. Renamed and moved to `028ce4_title.h`:
@@ -888,7 +888,7 @@ Each one says what was done and how to undo it.
     per-object stack addresses. The data layout switch waits for the
     last eight (see Open).
 89. **Flags named for `game` renamed for `cabinet` (023be8), whose code they
-    use:** `NAOMI_CHANGE_GAME_VIB_PLAYER` -> `NAOMI_CHANGE_CABINET_VIB_PLAYER`,
+    use:** `NAOMI_CHANGE_GAME_VIB_PLAYER` -> `NAOMI_ADD_CABINET_VIB_PLAYER`,
     `NAOMI_CHANGE_DATA_EMPTY_IN_GAME` -> `NAOMI_CHANGE_DATA_EMPTY_IN_CABINET`,
     `NAOMI_CHANGE_FORTY_FIVE_IN_GAME` -> `NAOMI_CHANGE_FORTY_FIVE_IN_CABINET`;
     docs/naomi.md and version.h's comments say `cabinet`'s where they meant
@@ -1386,7 +1386,7 @@ Each one says what was done and how to undo it.
     build compiles its C, and its four tests pass against the SHC 5.0
     object. All three matching builds match. Undo: revert the commit.
 105. **`cabinet`'s code is in `input`'s own source** (Decided 2026-12-01),
-    behind `NAOMI_CHANGE_CABINET_IO`, not a NAOMI `.c` that includes it
+    behind `NAOMI_ADD_CABINET_IO`, not a NAOMI `.c` that includes it
     (Taken 100's form). `src/core/012324_input.c` carries `cabinet`'s
     includes, macro, types, B, forward declarations, D and functions, each
     gated after `input`'s in its own section; `012324_input.h` its
@@ -1491,7 +1491,7 @@ Each one says what was done and how to undo it.
     `accelHeld`, 8 with `brakeHeld`, 0 with both); both spellings in both
     functions keep `Input` at 0. Undo: revert the commit.
 111. **`MenuState`'s NAOMI word at 0x78 is `Uint32`** (inside
-    `NAOMI_CHANGE_MENU_STATE_WORD_0X78`; only `title` writes it, 0 or 1).
+    `NAOMI_ADD_MENU_STATE_WORD_0X78`; only `title` writes it, 0 or 1).
     An int 0 right after a zero stored as unsigned is a constant of its
     own: shcgen loads it with `mov #0` and shcpep turns that into a copy of
     r14. `TitleStart` clears the word just before `AsqInitQueues(8, 0, 0,
@@ -2529,7 +2529,7 @@ Each one says what was done and how to undo it.
   `nlam.h` instead (Taken 80).
 - **`title`'s data layout:** the ~16 private D tables go public in address
   order with KEEP_PUBLIC entries, once `title`'s misses are fixed.
-- **Names:** `NAOMI_CHANGE_TITLE_RESOURCE_SETS` -> `NAOMI_CHANGE_COURSE_VARIANTS`;
+- **Names:** `NAOMI_CHANGE_TITLE_RESOURCE_SETS` -> `NAOMI_RESET_COURSE_VARIANTS`;
   "stop map" stays; `var_8c173ca8` -> `var_tampered_8c173ca8`; settings
   `field_0x04` -> `warningShown`, `CabinetFUN_8c024996` ->
   `CabinetMarkWarningShown_8c024996`, `CabinetFUN_8c0249a0` ->
@@ -3038,7 +3038,7 @@ Each one says what was done and how to undo it.
   was still recent there.
 - **`io`'s cabinet part: every function matches** (57; `IoRankInsert` by Taken 134, `readReplies` by Taken 132, `IoSendOutputs` by Taken 131, `IoApplyVolume` by Taken 117), and `io`'s
   NAOMI object is built from C since Taken 135 (the archive in `naomi/asm/matched/023468_io.src`; the C is
-  `src/core/012324_io.c` under `NAOMI_CHANGE_CABINET_IO`, Taken 105); its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
+  `src/core/012324_io.c` under `NAOMI_ADD_CABINET_IO`, Taken 105); its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
   `try.sh` splices a variant in, `oracle.sh` runs the forcing oracle,
   which names the unit `012324_io`; `compareStage`/`compareScore` show 2
   lines there, the archive's `.DATA.L H'0009000B`, same bytes).
@@ -3362,7 +3362,7 @@ Each one says what was done and how to undo it.
   `IoCheckColdBoot` (`_const_fortyFive_8c04ef10`,
   `NAOMI_CHANGE_FORTY_FIVE_IN_CABINET`). 9 differ from the DC test by that
   line alone; `taskLoadQueuedTexlists` and `taskLoadQueuedPvms` also add
-  `NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS` cases and stay. The other 65
+  `NAOMI_CORRUPT_LOADS_ON_CHECKSUM_FAIL` cases and stay. The other 65
   NAOMI copies change behaviour (flags, Rev A), not setup.
   Options:
   - (a) A setup closure in the suite (`'setUp' => function () {
@@ -3482,27 +3482,27 @@ Each one says what was done and how to undo it.
 
 - Batch 5 (asset_queues, vm_select, file_select, bus): done, commits
   88059d57..3ffa1d5f. stop deferred.
-- Batch 6: scene_objects built from C (`NAOMI_CHANGE_SCENE_OBJECT_START_PHASE`).
-- Batch 6: results built from C (`NAOMI_CHANGE_ARCADE_RUN_END_SCREEN`, reused `NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT`).
+- Batch 6: scene_objects built from C (`NAOMI_ADD_SCENE_OBJECT_START_PHASE`).
+- Batch 6: results built from C (`NAOMI_ADD_ARCADE_RUN_END_SCREEN`, reused `NAOMI_KEEP_COMMON_RESOURCES_RESIDENT`).
 - Batch 6: input built from C (five flags; see table).
 - Batch 6: passenger and stop blocked on register allocation, sound not attempted (see Open).
 - Batch 7: sound built from C (four flags; batch 6's "rewrite" was a new loader and two stubbed functions).
-- Batch 7: bus_input built from C (`NAOMI_CHANGE_ARCADE_BUS_CONTROLS`, reused `NAOMI_CHANGE_REVERSE_BEEP` and `NAOMI_CHANGE_GAME_VIB_PLAYER`); `BusInputUpdateCabinet` untested (struct return).
+- Batch 7: bus_input built from C (`NAOMI_USE_ARCADE_BUS_CONTROLS`, reused `NAOMI_ADD_REVERSE_BEEP` and `NAOMI_CHANGE_GAME_VIB_PLAYER`); `BusInputUpdateCabinet` untested (struct return).
 - Batch 7: drive_msg blocked: one object for `drive_msg` and `grading` (see Open).
 - Batch 7: hud triaged (flaggable, see Open), not ported for size.
-- Batch 8: hud built from C (`NAOMI_CHANGE_HUD_OVERLAY`, `NAOMI_CHANGE_SEGMENT_START_CARDS`, `NAOMI_FIX_HUD_PANEL_SCREEN_EDGE`, reused `NAOMI_CHANGE_RELINE_BUS`).
+- Batch 8: hud built from C (`NAOMI_ADD_HUD_OVERLAY`, `NAOMI_ADD_SEGMENT_START_CARDS`, `NAOMI_FIX_HUD_PANEL_SCREEN_EDGE`, reused `NAOMI_ADD_RELINE_BUS`).
 - Batch 8: attract triaged (flaggable, see Open), not ported for size.
 - Batch 8: title triaged: a rewrite (see Open).
-- Batch 9: passenger built from C (three flags, reused `NAOMI_CHANGE_RELINE_BUS`; see Taken 24 for its shared-code form).
+- Batch 9: passenger built from C (three flags, reused `NAOMI_ADD_RELINE_BUS`; see Taken 24 for its shared-code form).
 - Batch 9: stop still blocked (oracle result under Open).
-- Batch 9: attract built from C (`NAOMI_CHANGE_ATTRACT_GUIDE`, `NAOMI_CHANGE_ATTRACT_DEMOS`, `NAOMI_CHANGE_DEMO_QUEUES`).
-- Batch 10: globals built from C (`NAOMI_CHANGE_ARCADE_LOADING_SCREEN`; DC `globals` now builds from C too, Taken 36).
+- Batch 9: attract built from C (`NAOMI_ADD_ATTRACT_GUIDE`, `NAOMI_REPLACE_ATTRACT_DEMOS`, `NAOMI_RESIZE_DEMO_QUEUES`).
+- Batch 10: globals built from C (`NAOMI_USE_ARCADE_LOADING_SCREEN`; DC `globals` now builds from C too, Taken 36).
 - Batch 10: route blocked (one object with `unused_load`, see Open); the bootstrap's game/route/023be8 names fixed (Taken 40).
 - Batch 10: game blocked by one instruction in `GameInit` (see Open; WIP in scratchpad).
-- Batch 11: route built from C, one object with `unused_load` (`NAOMI_CHANGE_ARCADE_COURSES`, `NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE`, `NAOMI_CHANGE_COMMON_DIR`, `NAOMI_CHANGE_ARCADE_MAC_FILES`, `NAOMI_CHANGE_SEGMENT_REFUND_SETTING`, reused six; Taken 43-47); `requestCourseAssets` untested (struct return).
-- Batch 12: stop built from C (`NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT`, `NAOMI_CHANGE_NO_EVENT_STOPS`, `NAOMI_CHANGE_STOP_SETUP_SCHEDULE`, `NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5`, `NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F`, reused `NAOMI_CHANGE_RELINE_BUS`; Taken 48-49, `StopSetup`'s shim).
-- Batch 13: game built from C (`NAOMI_CHANGE_ARCADE_SYSTEM` split into `NAOMI_CHANGE_ARCADE_IO`, `NAOMI_CHANGE_COIN_CREDITS`, `NAOMI_CHANGE_BOOT_RANDOM_SEED`, `NAOMI_CHANGE_COURSE_VARIANTS`, `NAOMI_CHANGE_TITLE_ROM_TEXTURE` and reused `NAOMI_CHANGE_MOTOR_STATUS`; added `NAOMI_CHANGE_NO_PAUSE`, `NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE`, `NAOMI_CHANGE_GRAPHICS_MEMORY`, `NAOMI_CHANGE_INIT_PRINT`, `NAOMI_CHANGE_BOOT_ASSETS`; Taken 50-54).
-- Batch 14: grading built from C, one object with `drive_msg` (`NAOMI_CHANGE_ARCADE_PENALTIES`, `NAOMI_CHANGE_LATE_DRAIN`, `NAOMI_CHANGE_FIRST_SEGMENT_FREE`, `NAOMI_CHANGE_LOST_POINTS_TALLY`, `NAOMI_CHANGE_BUMP_COOLDOWN`, `NAOMI_CHANGE_NO_BLOCKING_PENALTIES`, `NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS`, `NAOMI_CHANGE_RUN_PASSED_SPRITE`, `NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR`, reused six; Taken 55-63, `runPhaseTask`'s shim).
+- Batch 11: route built from C, one object with `unused_load` (`NAOMI_USE_ARCADE_COURSES`, `NAOMI_DROP_INTERIOR_TEXTURE_CACHE`, `NAOMI_USE_COMMON_DIR`, `NAOMI_LOAD_ARCADE_MAC_FILES`, `NAOMI_READ_SEGMENT_REFUND_SETTING`, reused six; Taken 43-47); `requestCourseAssets` untested (struct return).
+- Batch 12: stop built from C (`NAOMI_FILL_ALL_STOP_CANDIDATES`, `NAOMI_DROP_EVENT_STOPS`, `NAOMI_REVISE_STOP_SETUP_SCHEDULE`, `NAOMI_WIDEN_STOP_ARRIVAL_RADIUS_5`, `NAOMI_ADD_UNUSED_STOP_ADVANCE_ATAN2F`, reused `NAOMI_ADD_RELINE_BUS`; Taken 48-49, `StopSetup`'s shim).
+- Batch 13: game built from C (`NAOMI_CHANGE_ARCADE_SYSTEM` split into `NAOMI_RUN_ARCADE_IO`, `NAOMI_TAKE_COIN_CREDITS`, `NAOMI_SEED_RANDOM_AT_BOOT`, `NAOMI_RESET_COURSE_VARIANTS`, `NAOMI_READ_TITLE_ROM_TEXTURE` and reused `NAOMI_ADD_MOTOR_STATUS`; added `NAOMI_DROP_PAUSE`, `NAOMI_START_COURSE_IN_MANUAL_DRIVE`, `NAOMI_GROW_GRAPHICS_MEMORY`, `NAOMI_INIT_PRINT`, `NAOMI_LOAD_BOOT_ASSETS`; Taken 50-54).
+- Batch 14: grading built from C, one object with `drive_msg` (`NAOMI_USE_ARCADE_PENALTIES`, `NAOMI_DRAIN_LATE_POINTS`, `NAOMI_FREE_FIRST_SEGMENT`, `NAOMI_TALLY_LOST_POINTS`, `NAOMI_COOL_DOWN_BUMPS`, `NAOMI_DROP_BLOCKING_PENALTIES`, `NAOMI_ENFORCE_ANNOUNCE_RULE_ALWAYS`, `NAOMI_REPLACE_RUN_PASSED_SPRITE`, `NAOMI_SET_DRIVE_MSG_QUAD_ATTR`, reused six; Taken 55-63, `runPhaseTask`'s shim).
 - naomi/src: `check_naming`/`check_private_decls` cover it (Taken 64).
 - naomi/src: `quad_sprite` (0275ac) built from C (Taken 65).
 - naomi/src: `cart` (0474b0) in C, not built from it (two functions unmatched, see Open; Taken 66).
@@ -3547,7 +3547,7 @@ Each one says what was done and how to undo it.
 - naomi/asm: library-side SDK names, second tier: 39 labels named from table or relocation evidence (`gdfs_`'s 13 table slots, `gdFsOpenRange`, `pdmain_`'s two statics, `mpdrv_init`, seven `sdPstmGet*`, the ADXT and `mw_rna` data), `10a94c` and `112cc0` `@library` (Taken 102).
 - naomi/asm: library layout fixes, no byte moved: 8C0B8E60 and 8C0F3F80-8C0F6004 are NAOMI kamui's `kmsrvice_`/`kmasm_` (two R10.1 `kamui2` members out of the layout, their bytes in `0b7238`/`0f0320`), `kmiInitTimer` at 8C0B7240, 163 labels folded into `_kmiDeviceExtension`, `__nj_screen_`, `__nj_texerr_`, `__nj_SystemConfigStruct_`, `_kmiIntStatisticData` (Taken 103).
 - build.py: a unit can name the SDK whose SHC compiles its C (`UNIT_SDKS`); `cart` uses 1.00J's SHC 5.0 (`DC_SDK_100J`): Request matches, Read 71 -> 55; still built from asm in the matching build (Taken 104).
-- src: `cabinet`'s code in `input`'s source behind `NAOMI_CHANGE_CABINET_IO`, the NAOMI `.c` wrapper gone; NAOMI's `023468_input` compiles the DC source (`build.py`); the C object unchanged, the seven misses as they were (Taken 105).
+- src: `cabinet`'s code in `input`'s source behind `NAOMI_ADD_CABINET_IO`, the NAOMI `.c` wrapper gone; NAOMI's `023468_input` compiles the DC source (`build.py`); the C object unchanged, the seven misses as they were (Taken 105).
 - src, naomi: `input` -> `io` (`012324_io`, NAOMI `023468_io`), 39 functions `Input*`/`Cabinet*` -> `Io*` (Taken 106).
 - scripts: `dcdiff.py` compares every data section, code told by the object's section attribute (`BSG`, `DSG`, `CSG`, ... were skipped), an empty data section is an error; `dcdiff_test.py` (Taken 107).
 - naomi/asm: library labels spanning several SDK variables split at the members' exports (`kdapi_`, `njGlobal_`, `njModelGlobal_`, `sd_buffer_`, `sd_global_variable_`/`syCache_`): 16 labels, 69 new, six placeholders renamed; no byte moved (Taken 108).
@@ -3639,3 +3639,4 @@ Each one says what was done and how to undo it.
 - naomi: `0c1fbc` and `1195a8` carved into `0c1fbc_sd_memblk_dma_transfer` (sg_sd 2.02.01's member), built from C, written from the ROM; `0c1fbc.h` retired (Taken 177).
 - naomi: `04b1ac` (NAOMI's own, `syBtExit`'s routine copier) builds from C, its routine kept as data (Taken 178).
 - naomi: library units build from asm again; their C ports backed up in `../tbg-experiments/naomi-lib-c` (Taken 179).
+- flags: `version.h` defines each Rev A/NAOMI flag only for the versions that have it (units test `#ifdef`); the CHANGE flags renamed verb first (`NAOMI_CHANGE_NO_PAUSE` -> `NAOMI_DROP_PAUSE`), here too.

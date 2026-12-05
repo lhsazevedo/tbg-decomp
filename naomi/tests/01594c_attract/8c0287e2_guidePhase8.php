@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: a bobbing arrow at the signal lever, sprites 7 and 6 alternating, the prompt scrolling; once wrapped, the brake prompt.
+// NAOMI_ADD_ATTRACT_GUIDE: a bobbing arrow at the signal lever, sprites 7 and 6 alternating, the prompt scrolling; once wrapped, the brake prompt.
 return new class extends TestCase {
     private function res(): int
     {

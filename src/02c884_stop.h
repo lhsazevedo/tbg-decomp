@@ -16,7 +16,7 @@ void StopSetup_8c02caba(void);
 /* Makes the next stop's segment current and finds the stop after it. */
 void StopAdvance_8c02ccc6(void);
 
-#if NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F
+#ifdef NAOMI_ADD_UNUSED_STOP_ADVANCE_ATAN2F
 /* StopAdvance's headings through atan2f; nothing calls it. */
 void FUN_8c044618(void);
 #endif
@@ -27,7 +27,7 @@ CourseSegment *StopGetSegment_8c02cd6a(int segmentIndex);
  * pulls up. */
 PathRecord *StopGetArea_8c02cd7a(int segmentIndex);
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
 /* From CurrentCourse.relineBus_0x50; 99 is the first stop's area. */
 PathRecord *StopGetRelineArea_8c0446de(int relinePoint);
 #endif

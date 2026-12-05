@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_BUMP_COOLDOWN: a queued pedestrian near miss is checked only
+ * NAOMI_COOL_DOWN_BUMPS: a queued pedestrian near miss is checked only
  * once the collision cooldown has run out, and arms the cooldowns (DC: every
- * frame, locking collision penalties out). NAOMI_CHANGE_ARCADE_PENALTIES: -30
+ * frame, locking collision penalties out). NAOMI_USE_ARCADE_PENALTIES: -30
  * (DC -200).
  */
 return new class extends TestCase {

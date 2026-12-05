@@ -18,8 +18,8 @@ if (!function_exists('fdec')) {
 }
 
 /*
- * NAOMI_CHANGE_ARCADE_BUS_CONTROLS (driving, doors open, speed 0, no line
- * following) and NAOMI_CHANGE_DEMO_BUS_CAMERA (boarding in the demo play
+ * NAOMI_USE_ARCADE_BUS_CONTROLS (driving, doors open, speed 0, no line
+ * following) and NAOMI_ENABLE_DEMO_BUS_CAMERA (boarding in the demo play
  * mode). The rest of the frame is the DC test's simplest path.
  */
 return new class extends TestCase {

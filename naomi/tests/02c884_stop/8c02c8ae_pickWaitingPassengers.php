@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT: every candidate spot gets a
+ * NAOMI_FILL_ALL_STOP_CANDIDATES: every candidate spot gets a
  * passenger (DC: a random 1..candidates), so there is no count draw. The
  * rest is the DC test's.
  */

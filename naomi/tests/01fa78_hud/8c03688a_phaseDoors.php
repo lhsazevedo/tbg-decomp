@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_HUD_OVERLAY: the doors phase. Stopped with the doors open:
+// NAOMI_ADD_HUD_OVERLAY: the doors phase. Stopped with the doors open:
 // prompt 0 and the door switch's lamp; stopped with them shut, before the bus
 // first moves: prompt 1. The door switch turns the lamps off.
 return new class extends TestCase {

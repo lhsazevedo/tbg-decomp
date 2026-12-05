@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_LOST_POINTS_TALLY: each penalty also goes to 023be8's
- * IoSubtractTally_8c0246ea. NAOMI_CHANGE_FIRST_SEGMENT_FREE: a day course's first
- * segment leaves the points alone. NAOMI_CHANGE_ARCADE_PENALTIES: msgSet 0's
+ * NAOMI_TALLY_LOST_POINTS: each penalty also goes to 023be8's
+ * IoSubtractTally_8c0246ea. NAOMI_FREE_FIRST_SEGMENT: a day course's first
+ * segment leaves the points alone. NAOMI_USE_ARCADE_PENALTIES: msgSet 0's
  * banner has 9 glyphs.
  */
 return new class extends TestCase {

@@ -182,7 +182,7 @@ int FileSelectIsSaveValid_8c018804(PlayerProgress *save)
 {
     int i;
 
-#if REV_A_CHANGE_SAVE_DAYS_CLAMP
+#ifdef REV_A_CLAMP_SAVE_DAYS
     if (save->days_0x00 < 1) {
         return 0;
     }
@@ -213,7 +213,7 @@ void FileSelectResetSettingDefaults_8c018862(void)
 
     var_progress_8c1ba1cc.difficulty_0xc4 = 1;
     var_progress_8c1ba1cc.driveMode_0xc5 = 0;
-#if NAOMI_CHANGE_DEFAULT_VIEW_COCKPIT
+#ifdef NAOMI_DEFAULT_TO_COCKPIT_VIEW
     var_progress_8c1ba1cc.defaultView_0xc6 = 0;
 #else
     var_progress_8c1ba1cc.defaultView_0xc6 = 2;
@@ -336,7 +336,7 @@ STATIC void buildFileList_8c018a22(void)
     LOG_DEBUG(("[FILE_SELECT] buildFileList_8c018a22: built file list (%d cards)\n", var_fileCardCount_8c226014))
 }
 
-#if !NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING
+#ifndef NAOMI_DROP_VM_SCREENS_DRAW
 /* Draws value right to left from (x, y). */
 STATIC void drawNumber_8c018aa2(float x, float y, int value)
 {
@@ -563,7 +563,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             var_menuState_8c1bc7a8.cursorRow_0x40 = 0;
             var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_CONFIRM;
         }
-#if !NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING
+#ifndef NAOMI_DROP_VM_SCREENS_DRAW
         drawFileSelect_8c018d46();
 #endif
         break;
@@ -609,7 +609,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             MessageBoxSetText_8c02aefc("");
             sdMidiPlay(var_midiHandles_8c0fcd28[0], 1, 1, 0);
         }
-#if !NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING
+#ifndef NAOMI_DROP_VM_SCREENS_DRAW
         drawFileSelect_8c018d46();
 #endif
         MessageBoxDrawText_8c02af1c(0xff);
@@ -622,7 +622,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             var_menuState_8c1bc7a8.state_0x18 = FILE_SELECT_STATE_UNMOUNT_TO_MAIN;
             return;
         }
-#if !NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING
+#ifndef NAOMI_DROP_VM_SCREENS_DRAW
         drawFileSelect_8c018d46();
 #endif
         break;
@@ -641,7 +641,7 @@ STATIC void fileSelectTask_8c018e7e(Task *task)
             VmSelectEnter_8c019e44(task);
             return;
         }
-#if !NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING
+#ifndef NAOMI_DROP_VM_SCREENS_DRAW
         drawFileSelect_8c018d46();
 #endif
         break;

@@ -64,7 +64,7 @@ ModelSlot var_pedestrianAssets_8c1bbfdc[0x41];
 LoadedModel *var_routeModels_8c1bc3ec;
 LoadedModel *var_segmentModels_8c1bc3f0;
 LoadedModel *var_trafficModels_8c1bc3f4;
-#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifndef NAOMI_USE_ARCADE_LOADING_SCREEN
 ResourceGroup var_loadingResourceGroup_8c1bc3f8;
 #endif
 TextBox *var_messageTextBoxes_8c1bc404[2];
@@ -92,12 +92,12 @@ float var_crossingIntersectPointZ_8c1bc45c;
 NJS_POINT3 var_groundQueryPoint_8c1bc460;
 NJS_MATRIX var_scratchMatrix_8c1bc46c;
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
 int var_relining_8c1d8d1c;
 #endif
-#if NAOMI_CHANGE_ATTRACT_GUIDE
+#ifdef NAOMI_ADD_ATTRACT_GUIDE
 CreditInfo var_creditInfo_8c1d8d20;
 #endif
-#if NAOMI_CHANGE_SEGMENT_START_CARDS || NAOMI_CHANGE_HUD_OVERLAY || NAOMI_CHANGE_BOOT_ASSETS
+#if defined(NAOMI_ADD_SEGMENT_START_CARDS) || defined(NAOMI_ADD_HUD_OVERLAY) || defined(NAOMI_LOAD_BOOT_ASSETS)
 ResourceGroup var_8c1d8d8c;
 #endif

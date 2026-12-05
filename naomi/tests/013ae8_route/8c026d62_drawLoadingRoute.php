@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: the route's map, at the current segment
+// NAOMI_USE_ARCADE_LOADING_SCREEN: the route's map, at the current segment
 // on a segment reload.
 return new class extends TestCase {
     private const SHEET = 0x8c300000;

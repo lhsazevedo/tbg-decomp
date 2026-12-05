@@ -17,7 +17,7 @@
  */
 
 #define WKSIZE 184516
-#if NAOMI_CHANGE_VOICE_AFS_ONLY
+#ifdef NAOMI_DROP_BGM_AFS
 #define	MAX_NFILES (56)
 #else
 #define	MAX_NFILES (1424)
@@ -74,7 +74,7 @@ typedef struct {
 /* [0] carries music, [1] the spoken announcements and dialogue. */
 ADXT var_adxtHandles_8c0fcd20[2];
 SDMIDI var_midiHandles_8c0fcd28[8];
-#if !NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
+#ifndef NAOMI_LOAD_SOUND_FILES_IN_SOUND
 /* manatee.drv and bus.mlt; freed once downloaded to the AICA. */
 void* var_sndDrvData_8c0fcd48;
 void* var_sndBankData_8c0fcd4c;
@@ -104,7 +104,7 @@ int init_midiVol_8c03bd90 = 127;
  * streams -- 0-16 music, 17-79 announcements -- and voice.afs the 1326
  * dialogue lines. */
 AdxfPartitionInfo init_adxfPartitionInfo_8c03bd94[] = {
-#if NAOMI_CHANGE_VOICE_AFS_ONLY
+#ifdef NAOMI_DROP_BGM_AFS
     { "voice.afs", 0x32 },
 #else
     { "bgm.afs", 0x50 },
@@ -273,7 +273,7 @@ NM_STATIC Sint32 unusedSectorAlign_8c0104bc(Sint32 fsize)
     return (fsize / 2048) * 2048;
 }
 
-#if NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
+#ifdef NAOMI_LOAD_SOUND_FILES_IN_SOUND
 /* kind 0 starts the driver with the file, 1 downloads it as a tone bank. */
 STATIC Bool loadSoundFile_8c0215d2(char *fname, int kind)
 {
@@ -363,7 +363,7 @@ STATIC void loadAdxPartitions_8c01057a()
  * NAOMI. */
 NM_STATIC void downloadSoundBank_8c010614()
 {
-#if !NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
+#ifndef NAOMI_LOAD_SOUND_FILES_IN_SOUND
     SDMEMBLK memblk;
 
     sdMemBlkCreate(&memblk);
@@ -382,7 +382,7 @@ STATIC void adxInit_8c01064c()
 
 STATIC void initSoundDriver_8c01065e()
 {
-#if NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
+#ifdef NAOMI_LOAD_SOUND_FILES_IN_SOUND
     sdLibInit(NULL, 0, 0);
     sdMemBlkSetTransferMode(SDE_MEMBLK_TRANSFER_MODE_DMA);
     loadSoundFile_8c0215d2("manatee.drv", 0);
@@ -493,7 +493,7 @@ void SndMidiResetFxAndPlay_8c010846(int hld_idx, int data_num)
 /* Also saves the mode to the console's system config. */
 Bool SndSetSoundMode_8c0108c0(Sint32 mode)
 {
-#if !NAOMI_CHANGE_NO_SOUND_MODE_CONFIG
+#ifndef NAOMI_DROP_SOUND_MODE_CONFIG
     void *dat;
     int r;
 
@@ -524,7 +524,7 @@ Bool SndSetSoundMode_8c0108c0(Sint32 mode)
 }
 
 int SndGetSoundMode_8c010924() {
-#if !NAOMI_CHANGE_NO_SOUND_MODE_CONFIG
+#ifndef NAOMI_DROP_SOUND_MODE_CONFIG
     void* dat;
     int r;
     Sint32 mode;
@@ -580,7 +580,7 @@ void SndSetAdxVol_8c010972(int volNo, int handle) {
 void SndSetMidiVol_8c0109f4(int volNo) {
     int i;
     int midiVols[10] = {
-#if NAOMI_CHANGE_MIDI_VOL_STEPS
+#ifdef NAOMI_LOWER_MIDI_VOL_STEPS
         0, 14, 28, 42, 56, 70, 84, 98, 112, 127
 #else
         0,
@@ -808,7 +808,7 @@ void SndInit_8c010e18(char *dirname) {
     adxInit_8c01064c();
     createAdxAndMidiHandles_8c01048e();
     loadAdxPartitions_8c01057a();
-#if NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
+#ifdef NAOMI_LOAD_SOUND_FILES_IN_SOUND
     loadSoundFile_8c0215d2("bus.mlt", 1);
 #else
     downloadSoundBank_8c010614();

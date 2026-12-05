@@ -43,7 +43,7 @@ char *DEBUG_routeLoadStateNames[] = {
     "WAIT",
     "IDLE",
     "DONE",
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
     "EXIT",
 #endif
 };
@@ -52,7 +52,7 @@ char *DEBUG_segmentReloadStateNames[] = {
     "POST_LOAD",
     "WAIT",
     "IDLE",
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
     "HOLD",
 #endif
     "DONE",
@@ -68,7 +68,7 @@ typedef enum {
     SEGMENT_RELOAD_STATE_POST_LOAD = 0,
     SEGMENT_RELOAD_STATE_WAIT      = 1,
     SEGMENT_RELOAD_STATE_IDLE      = 2,
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
     SEGMENT_RELOAD_STATE_HOLD      = 3,
     SEGMENT_RELOAD_STATE_DONE      = 4,
 #else
@@ -96,18 +96,18 @@ typedef struct { char *a, *b; int n; float f0, f1; } Rec_ssiff;
 typedef struct { char *a, *b; int n; char *c; } Rec_ssis;
 typedef struct {
     char *a, *b; int n; Uint8 flags[4];
-#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+#ifdef NAOMI_ADD_SCENE_OBJECT_START_PHASE
     Sint8 startPhase;
 #endif
 } Rec_ssib; /* scene-object type 2 */
 typedef struct {
     char *a, *b; int n; char *c; Uint8 flags[4];
-#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+#ifdef NAOMI_ADD_SCENE_OBJECT_START_PHASE
     Sint8 startPhase;
 #endif
 } Rec_ssisb; /* scene-object type 3 */
 
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
 typedef struct {
     void *sheet_0x00; /* load_arcade.bin */
     NJS_TEXLIST *texlist_0x04;
@@ -148,11 +148,11 @@ Sint8 *var_routeModelIndexes_8c18adb0;
 
 void *var_datFiles_8c18adb4[4];
 
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
 STATIC LoadingScreen var_loadingScreen_8c1a7624;
 #endif
 
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
 STATIC void drawLoadingDemo_8c026cf8(int arg);
 STATIC void drawLoadingRoute_8c026d62(int arg);
 #endif
@@ -171,7 +171,7 @@ STATIC void drawLoadingRoute_8c026d62(int arg);
 
 void RouteSetLatch_8c014330(void);
 void RouteClearLatch_8c014322(void);
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
 STATIC int loadingHoldDone_8c026b98(void);
 STATIC void endLoadingScreen_8c026dc0(void);
 STATIC void startLoadingScreen_8c026dca(void);
@@ -197,7 +197,7 @@ STATIC void requestVehicleAssets_8c013ae8(void)
     AsqRequestPvm_8c011ac0(var_commonDir_8c18ad6c, "mark.pvm", &var_markTexlist_8c1bc418, 3, 0);
     AsqRequestPvm_8c011ac0(var_commonDir_8c18ad6c, "busstop.pvm", &var_busStopTexlist_8c1bc424, 1, 0);
 
-#if NAOMI_CHANGE_ATTRACT_GUIDE
+#ifdef NAOMI_ADD_ATTRACT_GUIDE
     if (var_isAttractDemo_8c1bb8d4 != 0) {
         AttractRequestAssets_8c02817c();
     }
@@ -213,7 +213,7 @@ void RouteFreeVehicleAssets_8c013b5a(void)
     if (var_interiorTexlist_8c1bc438 != (NJS_TEXLIST *) -1) {
         LOG_DEBUG(("[ROUTE] freeing vehicle assets\n"))
 
-#if !NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE
+#ifndef NAOMI_DROP_INTERIOR_TEXTURE_CACHE
         njSetTexture(var_interiorTexlist_8c1bc438);
         for (i = 0; i < var_interiorTexlist_8c1bc438->nbTexture; i++) {
             njReleaseCacheTextureNum(i);
@@ -433,7 +433,7 @@ STATIC void syncSegmentAssets_8c013f78(void)
 /* Also selects the course's config. */
 STATIC void requestCourseAssets_8c014088(void)
 {
-#if NAOMI_CHANGE_ARCADE_COURSES
+#ifdef NAOMI_USE_ARCADE_COURSES
     OperatorSettings settings;
 #endif
 
@@ -443,7 +443,7 @@ STATIC void requestCourseAssets_8c014088(void)
     var_route_8c18ad1c = var_currentCourseConfig_8c18ad18->route_0x00;
     var_timeOfDay_8c18ad20 = var_currentCourseConfig_8c18ad18->timeOfDay_0x04;
     var_sceneParams_8c18ad24 = var_currentCourseConfig_8c18ad18->sceneParams_0x10;
-#if NAOMI_CHANGE_ARCADE_COURSES
+#ifdef NAOMI_USE_ARCADE_COURSES
     settings = IoGetOperatorSettings_8c0249be();
     var_currentCourseConfig_8c18ad18->ukn_0x0c = var_currentCourseConfig_8c18ad18->schedules_0x68[settings.schedule_0x00];
 #endif
@@ -453,7 +453,7 @@ STATIC void requestCourseAssets_8c014088(void)
             switch (var_timeOfDay_8c18ad20) {
                 case TIME_OF_DAY_DAY:
                 case TIME_OF_DAY_EVENING: {
-#if NAOMI_CHANGE_COMMON_DIR
+#ifdef NAOMI_USE_COMMON_DIR
                     strcpy(var_commonDir_8c18ad6c, "\\COMMON");
 #else
                     strcpy(var_commonDir_8c18ad6c, "\\SD_COMMON");
@@ -462,7 +462,7 @@ STATIC void requestCourseAssets_8c014088(void)
                     break;
                 }
                 case TIME_OF_DAY_NIGHT: {
-#if NAOMI_CHANGE_COMMON_DIR
+#ifdef NAOMI_USE_COMMON_DIR
                     strcpy(var_commonDir_8c18ad6c, "\\COMMON");
 #else
                     strcpy(var_commonDir_8c18ad6c, "\\SN_COMMON");
@@ -477,7 +477,7 @@ STATIC void requestCourseAssets_8c014088(void)
             switch (var_timeOfDay_8c18ad20) {
                 case TIME_OF_DAY_DAY:
                 case TIME_OF_DAY_EVENING: {
-#if NAOMI_CHANGE_COMMON_DIR
+#ifdef NAOMI_USE_COMMON_DIR
                     strcpy(var_commonDir_8c18ad6c, "\\COMMON");
 #else
                     strcpy(var_commonDir_8c18ad6c, "\\WD_COMMON");
@@ -486,7 +486,7 @@ STATIC void requestCourseAssets_8c014088(void)
                     break;
                 }
                 case TIME_OF_DAY_NIGHT: {
-#if NAOMI_CHANGE_COMMON_DIR
+#ifdef NAOMI_USE_COMMON_DIR
                     strcpy(var_commonDir_8c18ad6c, "\\COMMON");
 #else
                     strcpy(var_commonDir_8c18ad6c, "\\WN_COMMON");
@@ -520,7 +520,7 @@ STATIC void requestCourseAssets_8c014088(void)
 
     AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->atariBusFile_0x1c, &var_currentCourse_8c1bb868.atariBus_0x04, 0);
     AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->lineBusFile_0x20, &var_currentCourse_8c1bb868.lineBus_0x08, 0);
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
     if (var_isAttractDemo_8c1bb8d4 == 0) {
         switch (var_route_8c18ad1c) {
             case ROUTE_SHINJUKU:
@@ -538,7 +538,7 @@ STATIC void requestCourseAssets_8c014088(void)
     AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->atariCpuFile_0x30, &var_currentCourse_8c1bb868.atariCpu_0x18, 0);
     AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->lineCpuFile_0x34, &var_currentCourse_8c1bb868.lineCpu_0x1c, 0);
     AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->attrCpuFile_0x38, &var_currentCourse_8c1bb868.attrCpu_0x20, 0);
-#if NAOMI_CHANGE_ARCADE_MAC_FILES
+#ifdef NAOMI_LOAD_ARCADE_MAC_FILES
     if (var_isAttractDemo_8c1bb8d4 != 0) {
         AsqRequestDat_8c011182(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->macCpu1File_0x3c, &var_currentCourse_8c1bb868.macCpu1_0x24);
         AsqRequestDat_8c011182(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->macSignalFile_0x50, &var_currentCourse_8c1bb868.macSignal_0x38);
@@ -550,7 +550,7 @@ STATIC void requestCourseAssets_8c014088(void)
 #endif
     AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->atariHumFile_0x40, &var_currentCourse_8c1bb868.atariHum_0x28, 0);
     AsqRequestNj_8c011492(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->lineHumFile_0x44, 0, &var_currentCourse_8c1bb868.lineHum_0x2c);
-#if !NAOMI_CHANGE_ARCADE_MAC_FILES
+#ifndef NAOMI_LOAD_ARCADE_MAC_FILES
     AsqRequestDat_8c011182(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->macHumG0File_0x48, &var_currentCourse_8c1bb868.macHumG0_0x30);
     AsqRequestDat_8c011182(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->macHumM0File_0x4c, &var_currentCourse_8c1bb868.macHumM0_0x34);
     AsqRequestDat_8c011182(var_commonDir_8c18ad6c, var_currentCourseConfig_8c18ad18->macSignalFile_0x50, &var_currentCourse_8c1bb868.macSignal_0x38);
@@ -591,18 +591,18 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
 {
     switch (task->stage_0x08) {
         case ROUTE_LOAD_STATE_INIT:
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
             startLoadingScreen_8c026dca();
 #endif
             AsqResetQueues_8c011f6c();
-#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifndef NAOMI_USE_ARCADE_LOADING_SCREEN
             njSetTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
             njLoadCacheTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
 #endif
             requestCourseAssets_8c014088();
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, 0, 0, 0, RouteSetLatch_8c014330);
-#if NAOMI_CHANGE_CABINET_VIB_PLAYER
+#ifdef NAOMI_ADD_CABINET_VIB_PLAYER
             IoVibReset_8c0243a2();
 #endif
             task->stage_0x08++;
@@ -611,7 +611,7 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
 
         case ROUTE_LOAD_STATE_POST_LOAD:
             if (RouteGetLatch_8c01432a() != 0) {
-#if NAOMI_CHANGE_ARCADE_MAC_FILES
+#ifdef NAOMI_LOAD_ARCADE_MAC_FILES
                 IoLoadMacFiles_8c024012();
 #endif
                 TileStreamInit_8c02175a();
@@ -634,7 +634,7 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
             if (RouteGetLatch_8c01432a() != 0) {
                 task->stage_0x08++;
                 LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]))
-#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifndef NAOMI_USE_ARCADE_LOADING_SCREEN
                 return;
 #endif
             }
@@ -643,7 +643,7 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
         case ROUTE_LOAD_STATE_IDLE:
             task->stage_0x08++;
             LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_routeLoadStateNames[task->stage_0x08]))
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
             break;
 
         case ROUTE_LOAD_STATE_DONE:
@@ -661,18 +661,18 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
             TaskUninstall_8c014b66((Task *) task);
             AsqFreeQueues_8c011f7e();
             var_loadScreenActive_8c157a6c = 0;
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
             var_hudState_8c22643c.relinePoint_0x3c = 0;
 #endif
-#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifndef NAOMI_USE_ARCADE_LOADING_SCREEN
             njReleaseTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
 #endif
-#if NAOMI_CHANGE_SEGMENT_START_CARDS
+#ifdef NAOMI_ADD_SEGMENT_START_CARDS
             if (var_isAttractDemo_8c1bb8d4 == 0) {
                 FUN_8c0365e4();
             } else
 #endif
-#if NAOMI_CHANGE_ATTRACT_GUIDE
+#ifdef NAOMI_ADD_ATTRACT_GUIDE
             /* The start switch went down during the demo's loading screen. */
             if (var_loadingStarted_8c1d90a4 != 0) {
                 RenderQueueReset_8c02239c();
@@ -687,13 +687,13 @@ STATIC void routeLoadTask_8c014338(RouteLoadTask *task, void *state)
                 GameEnterDrive_8c01306e();
                 IoPollDrive_8c012970();
             }
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
             endLoadingScreen_8c026dc0();
 #endif
             return;
     }
 
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
     drawLoadingScreen_8c026e2c(0);
 #else
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
@@ -708,12 +708,12 @@ void RouteInstallLoad_8c0144fc(void)
 
     LOG_DEBUG(("[ROUTE] installing routeLoadTask_8c014338\n"))
 
-#if REV_A_FIX_ROUTE_LOAD_STALE_POINTERS
+#ifdef REV_A_FIX_ROUTE_LOAD_STALE_POINTERS
     var_routeModelIndexes_8c18adb0 = NULL;
     var_viewParams_8c18ad28 = NULL;
 #endif
 
-#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifndef NAOMI_USE_ARCADE_LOADING_SCREEN
     njSetBackColor(0xff418dff, 0xff418dff, 0xff418dff);
 #endif
     var_loadScreenActive_8c157a6c = 1;
@@ -731,7 +731,7 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
 {
     switch (task->stage_0x08) {
         case SEGMENT_RELOAD_STATE_POST_LOAD:
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
             startLoadingScreen_8c026dca();
 #endif
             // Arm this segment's cutscene first: syncSegmentAssets reads cutsceneActive.
@@ -740,7 +740,7 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
             syncSegmentAssets_8c013f78();
             RouteClearLatch_8c014322();
             AsqProcessQueues_8c011fe0(AsqNop_8c011120, TileStreamLoad_8c021810, TileStreamRequestUpload_8c02190a, 0, RouteSetLatch_8c014330);
-#if NAOMI_CHANGE_CABINET_VIB_PLAYER
+#ifdef NAOMI_ADD_CABINET_VIB_PLAYER
             IoVibReset_8c0243a2();
 #endif
             task->stage_0x08++;
@@ -751,7 +751,7 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
             if (RouteGetLatch_8c01432a() != 0) {
                 task->stage_0x08++;
                 LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[task->stage_0x08]))
-#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifndef NAOMI_USE_ARCADE_LOADING_SCREEN
                 return;
 #endif
             }
@@ -760,7 +760,7 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
         case SEGMENT_RELOAD_STATE_IDLE:
             task->stage_0x08++;
             LOG_DEBUG(("[ROUTE] State changed: %s\n", DEBUG_segmentReloadStateNames[task->stage_0x08]))
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
             break;
 
         case SEGMENT_RELOAD_STATE_HOLD:
@@ -776,18 +776,18 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
             TaskUninstall_8c014b66((Task *) task);
             AsqFreeQueues_8c011f7e();
             var_loadScreenActive_8c157a6c = 0;
-#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifndef NAOMI_USE_ARCADE_LOADING_SCREEN
             njReleaseTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
 #endif
-#if NAOMI_CHANGE_SEGMENT_START_CARDS
+#ifdef NAOMI_ADD_SEGMENT_START_CARDS
             /* The cast is a no-op; without it SHC folds the + 1 into the load. */
             var_runState_8c2285c4.scheduleTime_0x14 = ((int *) var_currentCourseConfig_8c18ad18->ukn_0x0c)[(int)(var_prevStopSegment_8c22870c + 1)];
 #endif
-#if !NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE
+#ifndef NAOMI_DROP_INTERIOR_TEXTURE_CACHE
             njSetTexture(var_interiorTexlist_8c1bc438);
             njLoadCacheTexture(var_interiorTexlist_8c1bc438);
 #endif
-#if NAOMI_CHANGE_SEGMENT_START_CARDS
+#ifdef NAOMI_ADD_SEGMENT_START_CARDS
             if (var_isAttractDemo_8c1bb8d4 == 0) {
                 FUN_8c0366f4();
             } else
@@ -797,13 +797,13 @@ STATIC void segmentReloadTask_8c014550(SegmentReloadTask *task, void *state)
                 IoPollDrive_8c012970();
                 return;
             }
-#if NAOMI_CHANGE_SEGMENT_START_CARDS && NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#if defined(NAOMI_ADD_SEGMENT_START_CARDS) && defined(NAOMI_USE_ARCADE_LOADING_SCREEN)
             endLoadingScreen_8c026dc0();
             break;
 #endif
     }
 
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
     drawLoadingScreen_8c026e2c(1);
 #else
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
@@ -819,7 +819,7 @@ void RouteInstallSegmentReload_8c01468e(void)
     /* Below hard, and in practice, each segment boundary refunds 30 driver
      * points. */
     if (var_progress_8c1ba1cc.difficulty_0xc4 < 2 || var_playMode_8c1bb8d0 == PLAY_MODE_PRACTICE) {
-#if NAOMI_CHANGE_SEGMENT_REFUND_SETTING
+#ifdef NAOMI_READ_SEGMENT_REFUND_SETTING
         var_runState_8c2285c4.driverPoints_0x0c += IoGetSegmentRefund_8c0249b8();
 #else
         var_runState_8c2285c4.driverPoints_0x0c += 0x1e;
@@ -839,7 +839,7 @@ void RouteInstallSegmentReload_8c01468e(void)
 
     njGarbageTexture(var_tex_8c157af8, 0xc00);
     AsqInitQueues_8c011f36(0x20, 0x800, 0x800, 0x40);
-#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifndef NAOMI_USE_ARCADE_LOADING_SCREEN
     njSetTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
     njLoadCacheTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
     njSetBackColor(0xff418dff, 0xff418dff, 0xff418dff);
@@ -853,11 +853,11 @@ STATIC void unusedLoadTask_8c014784(RouteLoadTask *task, void *state)
 {
     switch (task->stage_0x08) {
         case ROUTE_LOAD_STATE_INIT:
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
             startLoadingScreen_8c026dca();
 #endif
             AsqResetQueues_8c011f6c();
-#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifndef NAOMI_USE_ARCADE_LOADING_SCREEN
             njSetTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
             njLoadCacheTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
 #endif
@@ -903,20 +903,20 @@ STATIC void unusedLoadTask_8c014784(RouteLoadTask *task, void *state)
             TaskUninstall_8c014b66((Task *) task);
             AsqFreeQueues_8c011f7e();
             var_loadScreenActive_8c157a6c = 0;
-#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifndef NAOMI_USE_ARCADE_LOADING_SCREEN
             njReleaseTexture(var_loadingResourceGroup_8c1bc3f8.tlist_0x00);
 #endif
             njSetTexture(var_interiorTexlist_8c1bc438);
             njLoadCacheTexture(var_interiorTexlist_8c1bc438);
             GameEnterDrive_8c01306e();
             IoPollDrive_8c012970();
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
             endLoadingScreen_8c026dc0();
 #endif
             return;
     }
 
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
     drawLoadingScreen_8c026e2c();
 #else
     SpriteDraw_8c014f54(0.0f, 0.0f, -5.0f, &var_loadingResourceGroup_8c1bc3f8, 0);
@@ -930,7 +930,7 @@ void RouteInstallUnusedLoad_8c014934()
     RouteLoadTask *task;
     void *state;
 
-#if REV_A_FIX_ROUTE_LOAD_STALE_POINTERS
+#ifdef REV_A_FIX_ROUTE_LOAD_STALE_POINTERS
     var_routeModelIndexes_8c18adb0 = NULL;
     var_viewParams_8c18ad28 = NULL;
 #endif
@@ -954,7 +954,7 @@ void RouteInstallUnusedLoad_8c014934()
     AsqInitQueues_8c011f36(0x20, 0x400, 0x400, 0x40);
 }
 
-#if NAOMI_CHANGE_QUAD_SPRITE_SHEETS
+#ifdef NAOMI_ADD_QUAD_SPRITE_SHEETS
 void RouteFreeQuadSheet_8c026a3c(QuadSheet *sheet)
 {
     if (sheet->texlist_0x00 != NULL) {
@@ -993,7 +993,7 @@ int RouteRequestQuadSheet_8c026a7a(QuadSheet *sheet, char **names, char *datFile
 }
 #endif
 
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
 void RouteRequestLoadingScreen_8c026b54(void)
 {
     var_loadingScreen_8c1a7624.texlist_0x04 = syMalloc(sizeof(NJS_TEXLIST));

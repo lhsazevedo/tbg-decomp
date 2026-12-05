@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// NAOMI_CHANGE_MOTOR_STATUS: the status byte is the inverse of bits 15-12 of
+// NAOMI_ADD_MOTOR_STATUS: the status byte is the inverse of bits 15-12 of
 // the two I/O words (in: bits 0-3, out: bits 4-7).
 
 use Lhsazevedo\Sh4ObjTest\TestCase;

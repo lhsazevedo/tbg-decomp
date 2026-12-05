@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_LATE_DRAIN: cleared once the bus is back on time.
+ * NAOMI_DRAIN_LATE_POINTS: cleared once the bus is back on time.
  */
 return new class extends TestCase {
     public function test_clears_the_flag(): void

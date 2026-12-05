@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_ARCADE_PENALTIES: -20/-10 (DC -40/-15).
+ * NAOMI_USE_ARCADE_PENALTIES: -20/-10 (DC -40/-15).
  */
 return new class extends TestCase {
     public function test_offense_code_0x20000_applies_penalty(): void

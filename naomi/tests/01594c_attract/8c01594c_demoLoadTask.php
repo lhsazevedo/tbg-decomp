@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_DEMO_QUEUES: the queues are freed once the demo is unpacked.
+// NAOMI_RESIZE_DEMO_QUEUES: the queues are freed once the demo is unpacked.
 return new class extends TestCase {
     public function test_unpacks_the_demo_and_frees_the_queues(): void
     {

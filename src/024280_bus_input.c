@@ -12,10 +12,10 @@
 #include "024280_bus_input.h"
 #include "02b2f0_grading.h"
 #include "version.h"
-#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS || NAOMI_CHANGE_CABINET_VIB_PLAYER
+#if defined(NAOMI_USE_ARCADE_BUS_CONTROLS) || defined(NAOMI_ADD_CABINET_VIB_PLAYER)
 #include "0129cc_game.h"
 #endif
-#if NAOMI_CHANGE_REVERSE_BEEP
+#ifdef NAOMI_ADD_REVERSE_BEEP
 #include "020214_drive_cue.h"
 #include "012324_io.h"
 #endif
@@ -127,17 +127,17 @@ void BusInputCapMirrorTraffic_8c024280(void)
  * this through inputManualTask_8c012504's Y-button remap. */
 STATIC void updateGearSelector_8c0242ce(void)
 {
-#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+#ifdef NAOMI_USE_ARCADE_BUS_CONTROLS
     /* The cabinet's reverse lever: switch 0x2000 out of reverse, 0x1000 in. */
     if (var_driveMode_8c1bb8c8 == 0 && !var_isAttractDemo_8c1bb8d4) {
         if (IoGetSwitches_8c024c7e(0, 0x2000) && var_busState_8c1bb9d0.gear_0x2f4 == 5) {
             var_busState_8c1bb9d0.gear_0x2f4 = 0;
-#if NAOMI_CHANGE_REVERSE_BEEP
+#ifdef NAOMI_ADD_REVERSE_BEEP
             DriveCueStopReverseBeep_8c0370c8();
 #endif
         } else if (IoGetSwitches_8c024c7e(0, 0x1000) && var_busState_8c1bb9d0.gear_0x2f4 == 0) {
             var_busState_8c1bb9d0.gear_0x2f4 = 5;
-#if NAOMI_CHANGE_REVERSE_BEEP
+#ifdef NAOMI_ADD_REVERSE_BEEP
             DriveCueStartReverseBeep_8c0370e4();
 #endif
         }
@@ -284,7 +284,7 @@ void BusInputUpdate_8c0246b2(void)
             if (var_peripherals_8c1ba35c.r > var_progress_8c1ba1cc.accelSensitivity_0xd0 / 2) {
                 var_busState_8c1bb9d0.idleFrameCounter_0x2ec = 0;
                 var_busState_8c1bb9d0.engineState_0x2e0 = 1;
-#if NAOMI_CHANGE_CABINET_VIB_PLAYER
+#ifdef NAOMI_ADD_CABINET_VIB_PLAYER
                 IoVibStart_8c0242f4(1);
 #else
                 VibStart_8c010f7a(0);
@@ -381,7 +381,7 @@ void BusInputUpdate_8c0246b2(void)
             } else {
                 var_busState_8c1bb9d0.engineState_0x2e0 = 1;
                 var_busState_8c1bb9d0.idleFrameCounter_0x2ec = 0;
-#if NAOMI_CHANGE_CABINET_VIB_PLAYER
+#ifdef NAOMI_ADD_CABINET_VIB_PLAYER
                 IoVibStart_8c0242f4(1);
 #else
                 VibStart_8c010f7a(0);
@@ -404,7 +404,7 @@ void BusInputUpdate_8c0246b2(void)
                 switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
                 case 0:
                     var_busState_8c1bb9d0.base.signalSide_0x25c = 1;
-#if REV_A_FIX_MIRROR_ODD_LANE
+#ifdef REV_A_FIX_MIRROR_ODD_LANE
                     if ((var_runState_8c2285c4.lane_0x6c & 1) != 0 || var_runState_8c2285c4.lane_0x6c != 0x10000000) {
 #else
                     if (var_runState_8c2285c4.lane_0x6c != 0x10000000) {
@@ -424,7 +424,7 @@ void BusInputUpdate_8c0246b2(void)
                 switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
                 case 0:
                     var_busState_8c1bb9d0.base.signalSide_0x25c = 2;
-#if REV_A_FIX_MIRROR_ODD_LANE
+#ifdef REV_A_FIX_MIRROR_ODD_LANE
                     if ((var_runState_8c2285c4.lane_0x6c & 1) != 0 || var_runState_8c2285c4.lane_0x6c != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
 #else
                     if ((var_runState_8c2285c4.lane_0x6c & ~1) != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
@@ -450,7 +450,7 @@ void BusInputUpdate_8c0246b2(void)
             switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
             case 0:
                 var_busState_8c1bb9d0.base.signalSide_0x25c = 1;
-#if REV_A_FIX_MIRROR_ODD_LANE
+#ifdef REV_A_FIX_MIRROR_ODD_LANE
                 if ((var_runState_8c2285c4.lane_0x6c & 1) != 0 || var_runState_8c2285c4.lane_0x6c != 0x10000000) {
 #else
                 if (var_runState_8c2285c4.lane_0x6c != 0x10000000) {
@@ -471,7 +471,7 @@ void BusInputUpdate_8c0246b2(void)
             switch (var_busState_8c1bb9d0.base.signalSide_0x25c) {
             case 0:
                 var_busState_8c1bb9d0.base.signalSide_0x25c = 2;
-#if REV_A_FIX_MIRROR_ODD_LANE
+#ifdef REV_A_FIX_MIRROR_ODD_LANE
                 if ((var_runState_8c2285c4.lane_0x6c & 1) != 0 || var_runState_8c2285c4.lane_0x6c != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
 #else
                 if ((var_runState_8c2285c4.lane_0x6c & ~1) != (var_runState_8c2285c4.laneFlags_0x70 << 4)) {
@@ -552,7 +552,7 @@ void BusInputUpdate_8c0246b2(void)
     }
 }
 
-#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+#ifdef NAOMI_USE_ARCADE_BUS_CONTROLS
 STATIC void applyThrottleCabinet_8c03b816(int max, int min)
 {
     int step;

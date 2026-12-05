@@ -15,7 +15,7 @@ return new class extends TestCase {
 
         $this->shouldWriteByte($base + 0xc4, 1);
         $this->shouldWriteByte($base + 0xc5, 0);
-        $this->shouldWriteByte($base + 0xc6, 0); // NAOMI_CHANGE_DEFAULT_VIEW_COCKPIT
+        $this->shouldWriteByte($base + 0xc6, 0); // NAOMI_DEFAULT_TO_COCKPIT_VIEW
         $this->shouldWriteByte($base + 0xc7, 0);
         $this->shouldWriteByte($base + 0xc8, 0);
     }

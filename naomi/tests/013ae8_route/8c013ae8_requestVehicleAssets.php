@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: the attract demo also requests the guide's assets.
+// NAOMI_ADD_ATTRACT_GUIDE: the attract demo also requests the guide's assets.
 return new class extends TestCase {
     public function test_requests_route_assets()
     {

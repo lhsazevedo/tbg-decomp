@@ -190,7 +190,7 @@ STATIC void drawLayer_8c022464(RenderLayer layer)
         case DRAW_CMD_CALL2:
           cmd->u.call2.fn(cmd->u.call2.arg0, cmd->u.call2.arg1);
           break;
-#if NAOMI_CHANGE_DRAW_CMD_CALL_ALT
+#ifdef NAOMI_ADD_DRAW_CMD_CALL_ALT
         case DRAW_CMD_CALL_ALT:
           cmd->u.call.fn(cmd->u.call.arg0);
           break;
@@ -479,7 +479,7 @@ STATIC void fadeOutTask_8c022ad0(FadeOutTask *task, void *state)
       if (var_fadeProgress_8c227d80 >= 0x1000000) {
         var_fadeProgress_8c227d80 = 0xff0000;
         njSetBackColor(0, 0, 0);
-#if NAOMI_CHANGE_FADE_OUT_HIDES_SCENE
+#ifdef NAOMI_HIDE_SCENE_ON_FADE_OUT
         /* NAOMI has dead code here (it shapes the code); the statement is a
          * guess. */
         if (0) {
@@ -495,7 +495,7 @@ STATIC void fadeOutTask_8c022ad0(FadeOutTask *task, void *state)
         var_isFading_8c226568 = 0;
         TaskUninstall_8c014b66((Task *)task);
         njSetBackColor(0, 0, 0);
-#if NAOMI_CHANGE_FADE_OUT_HIDES_SCENE
+#ifdef NAOMI_HIDE_SCENE_ON_FADE_OUT
         var_sceneVisible_8c226560 = 0;
 #endif
       }

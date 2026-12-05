@@ -3,7 +3,7 @@
 use Lhsazevedo\Sh4ObjTest\TestCase;
 use Lhsazevedo\Sh4ObjTest\Simulator\CallingConventions\RiroCallingConvention;
 
-// NAOMI_CHANGE_HUD_OVERLAY: once the run clock reaches the schedule, game's
+// NAOMI_ADD_HUD_OVERLAY: once the run clock reaches the schedule, game's
 // drain comes off the driver points every 30 frames, floored at 0.
 return new class extends TestCase {
     private function setup(int $points, int $clock): int

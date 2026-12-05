@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_HUD_OVERLAY: prompt 5 on backdrop 1.
+// NAOMI_ADD_HUD_OVERLAY: prompt 5 on backdrop 1.
 return new class extends TestCase {
     public function test_draws_prompt_5(): void
     {

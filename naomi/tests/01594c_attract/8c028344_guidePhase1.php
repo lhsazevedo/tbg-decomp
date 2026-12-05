@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: after 3 frames the demo stands still.
+// NAOMI_ADD_ATTRACT_GUIDE: after 3 frames the demo stands still.
 return new class extends TestCase {
     private function res(): int
     {

@@ -15,7 +15,7 @@
 
 void ResGroupFreeAll_8c016108()
 {
-#if !NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT
+#ifndef NAOMI_KEEP_COMMON_RESOURCES_RESIDENT
     CourseMenuFreeResourceGroup_8c0185c4(&var_menuState_8c1bc7a8.resourceGroupA_0x00);
 #endif
     CourseMenuFreeResourceGroup_8c0185c4(&var_menuState_8c1bc7a8.resourceGroupB_0x0c);

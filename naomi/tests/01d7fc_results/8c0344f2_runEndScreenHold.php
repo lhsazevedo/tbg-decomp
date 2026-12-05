@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_RUN_END_SCREEN: the sprite holds for 60 frames, then
+// NAOMI_ADD_ARCADE_RUN_END_SCREEN: the sprite holds for 60 frames, then
 // the screen fades out.
 return new class extends TestCase {
     public function test_draws_while_holding(): void

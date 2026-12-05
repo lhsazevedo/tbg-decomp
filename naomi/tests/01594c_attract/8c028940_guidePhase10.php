@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: next phase, both ADX streams and the screen fade out.
+// NAOMI_ADD_ATTRACT_GUIDE: next phase, both ADX streams and the screen fade out.
 return new class extends TestCase {
     private function res(): int
     {

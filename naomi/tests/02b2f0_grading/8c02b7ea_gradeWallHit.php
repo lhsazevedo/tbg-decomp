@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_ARCADE_PENALTIES: -20/-25/-30 (DC -30/-60/-200).
+ * NAOMI_USE_ARCADE_PENALTIES: -20/-25/-30 (DC -30/-60/-200).
  */
 return new class extends TestCase {
     public function test_no_flags_set_is_a_no_op(): void

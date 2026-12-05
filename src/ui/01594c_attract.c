@@ -12,7 +12,7 @@
 #include "1ba1c8_globals.h"
 #include "includes.h" /* STATIC */
 #include "version.h"
-#if NAOMI_CHANGE_ATTRACT_GUIDE
+#ifdef NAOMI_ADD_ATTRACT_GUIDE
 #include <string.h>
 #include "0100bc_sound.h"
 #include "0129cc_game.h"
@@ -36,7 +36,7 @@
  * ====================
  */
 
-#if NAOMI_CHANGE_ATTRACT_DEMOS
+#ifdef NAOMI_REPLACE_ATTRACT_DEMOS
 #define DEMO_COUNT 2
 #else
 #define DEMO_COUNT 10
@@ -53,7 +53,7 @@ typedef struct {
     int pedPresetId_0x08;
 } DemoEntry;
 
-#if NAOMI_CHANGE_ATTRACT_GUIDE
+#ifdef NAOMI_ADD_ATTRACT_GUIDE
 typedef struct {
     /* An index into init_guideModes_8c062024: 0 the tour, 1 the guide. */
     int mode_0x00;
@@ -77,7 +77,7 @@ typedef int (*GuidePhaseFn)(AttractGuideState *state);
 typedef int (*GuideModeFn)(Task *task, AttractGuideState *state);
 #endif
 
-#if NAOMI_CHANGE_DEMO_BUS_CAMERA || NAOMI_CHANGE_ATTRACT_GUIDE
+#if defined(NAOMI_ENABLE_DEMO_BUS_CAMERA) || defined(NAOMI_ADD_ATTRACT_GUIDE)
 /* ====================
  * Non-initialized Globals
  * ====================
@@ -91,7 +91,7 @@ AttractOverlay var_8c1d9094;
  * ====================
  */
 
-#if NAOMI_CHANGE_ATTRACT_DEMOS
+#ifdef NAOMI_REPLACE_ATTRACT_DEMOS
 /* AttractStart_8c0159ac plays only entries 1 and 0. */
 STATIC DemoEntry init_demos_8c044154[14] = {
     { "demo10.bin", 0x00, 0x00 },
@@ -141,7 +141,7 @@ STATIC DemoEntry init_demos_8c044154[20] = {
 };
 #endif
 
-#if NAOMI_CHANGE_ATTRACT_GUIDE
+#ifdef NAOMI_ADD_ATTRACT_GUIDE
 STATIC int tourWaitPhase_8c0281de(AttractGuideState *state);
 STATIC int tourFadePhase_8c028260(AttractGuideState *state);
 STATIC int guidePhase0_8c0282ea(AttractGuideState *state);
@@ -227,7 +227,7 @@ reread:
     ReplayCodecUnpack_8c02fa14(data, &local, size);
     syFree(var_demoBuf_8c1ba3c4);
     var_demoBuf_8c1ba3c4 = (int *) -1;
-#if NAOMI_CHANGE_DEMO_QUEUES
+#ifdef NAOMI_RESIZE_DEMO_QUEUES
     AsqFreeQueues_8c011f7e();
 #endif
     TaskUninstall_8c014b66(task);
@@ -247,7 +247,7 @@ void AttractStart_8c0159ac()
     if (++var_demoIndex_8c1bb8d8 >= DEMO_COUNT) {
         var_demoIndex_8c1bb8d8 = 0;
     }
-#if NAOMI_CHANGE_DEMO_QUEUES
+#ifdef NAOMI_RESIZE_DEMO_QUEUES
     njGarbageTexture(var_tex_8c157af8, 0xc00);
     AsqInitQueues_8c011f36(3, 0, 0, 1);
 #else
@@ -268,7 +268,7 @@ void AttractStart_8c0159ac()
     return;
 }
 
-#if NAOMI_CHANGE_ATTRACT_GUIDE
+#ifdef NAOMI_ADD_ATTRACT_GUIDE
 /* Empty and uncalled. */
 NM_STATIC void FUN_8c0280f8(void)
 {

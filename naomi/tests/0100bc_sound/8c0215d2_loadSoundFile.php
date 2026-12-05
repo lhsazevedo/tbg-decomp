@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 
-// NAOMI_CHANGE_SOUND_LOADS_OWN_FILES.
+// NAOMI_LOAD_SOUND_FILES_IN_SOUND.
 return new class extends TestCase {
     private const MEMBLK_LOCAL = 0xffffe0;
     private const FSIZE_LOCAL = 0xffffe4;

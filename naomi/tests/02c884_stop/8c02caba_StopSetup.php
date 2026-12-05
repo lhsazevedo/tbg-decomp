@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_NO_EVENT_STOPS: no event scan, so story events force no
- * stop. NAOMI_CHANGE_STOP_SETUP_SCHEDULE: the run clock starts 0x1c2 before
+ * NAOMI_DROP_EVENT_STOPS: no event scan, so story events force no
+ * stop. NAOMI_REVISE_STOP_SETUP_SCHEDULE: the run clock starts 0x1c2 before
  * the course schedule's entry for the previous stop segment, and the schedule
  * time is entry 1, practice mode or not. The extra picks index the table
  * from its start (Rev A's REV_A_FIX_STOP_SETUP_SEGMENT_REREAD).

@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_SEGMENT_START_CARDS: card 14 for its timer, then a fade out;
+// NAOMI_ADD_SEGMENT_START_CARDS: card 14 for its timer, then a fade out;
 // once faded the drive starts.
 return new class extends TestCase {
     private function runCard(int $phase, int $timer, int $fading): array

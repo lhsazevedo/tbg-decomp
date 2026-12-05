@@ -66,14 +66,14 @@
 
 /* The accelerator pressed all the way: the pad's R trigger, or the
  * cabinet's pedal axis. */
-#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+#ifdef NAOMI_USE_ARCADE_BUS_CONTROLS
 #define FULL_THROTTLE() (IoGetAxis_8c024c26(1) >= 0xfa)
 #else
 #define FULL_THROTTLE() (var_peripherals_8c1ba35c.r >= 0xff)
 #endif
 
 /* A penalty's points: DC's, or NAOMI's (whose banners print the number). */
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
 #define PENALTY(dc, arcade) (arcade)
 #else
 #define PENALTY(dc, arcade) (dc)
@@ -96,7 +96,7 @@ typedef struct {
     int field_0x1c;
 } DriveEndFadeTask;
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
 /* What a reline restores after GameEnterDrive_8c01306e re-enters the drive. */
 typedef struct {
     int driveMarkIcon_0x00;
@@ -111,7 +111,7 @@ typedef struct {
  */
 
 STATIC int init_8c04bef0[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     9, 32, 33, 34, 35, 36, 37, 26,
     18, 16,
 #else
@@ -120,7 +120,7 @@ STATIC int init_8c04bef0[] = {
 };
 
 STATIC int init_8c04bf0c[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     9, 32, 33, 34, 35, 36, 37, 26,
     18, 21,
 #else
@@ -130,7 +130,7 @@ STATIC int init_8c04bf0c[] = {
 };
 
 STATIC int init_8c04bf34[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     9, 32, 33, 34, 35, 36, 37, 26,
     19, 16,
 #else
@@ -140,7 +140,7 @@ STATIC int init_8c04bf34[] = {
 };
 
 STATIC int init_8c04bf5c[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     7, 34, 35, 36, 37, 26, 18, 16,
 #else
     7, 34, 35, 36, 37, 26, 19, 16,
@@ -148,7 +148,7 @@ STATIC int init_8c04bf5c[] = {
 };
 
 STATIC int init_8c04bf7c[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     7, 34, 35, 36, 37, 26, 18, 21,
 #else
     7, 34, 35, 36, 37, 26, 22, 16,
@@ -156,7 +156,7 @@ STATIC int init_8c04bf7c[] = {
 };
 
 STATIC int init_8c04bf9c[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     7, 34, 35, 36, 37, 26, 19, 16,
 #else
     4, 34, 35, 36, 37,
@@ -164,7 +164,7 @@ STATIC int init_8c04bf9c[] = {
 };
 
 STATIC int init_8c04bfb0[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     8, 43, 50, 48, 52, 47, 26, 17,
     16,
 #else
@@ -174,7 +174,7 @@ STATIC int init_8c04bfb0[] = {
 };
 
 STATIC int init_8c04bfd4[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     8, 43, 50, 48, 52, 47, 26, 18,
     16,
 #else
@@ -184,7 +184,7 @@ STATIC int init_8c04bfd4[] = {
 };
 
 STATIC int init_8c04bff8[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     8, 43, 50, 48, 52, 47, 26, 19,
     16,
 #else
@@ -208,7 +208,7 @@ STATIC int init_8c04c060[] = {
 };
 
 STATIC int init_8c04c088[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     9, 44, 45, 32, 57, 58, 59, 26,
     18, 16,
 #else
@@ -223,7 +223,7 @@ STATIC int init_8c04c0b0[] = {
 };
 
 STATIC int init_8c04c0d8[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     9, 58, 59, 32, 57, 52, 53, 26,
     17, 16,
 #else
@@ -233,7 +233,7 @@ STATIC int init_8c04c0d8[] = {
 };
 
 STATIC int init_8c04c100[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     8, 54, 55, 56, 46, 39, 26, 17,
     16,
 #else
@@ -242,7 +242,7 @@ STATIC int init_8c04c100[] = {
 };
 
 STATIC int init_8c04c120[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     7, 60, 61, 62, 63, 26, 19, 16,
 #else
     7, 60, 61, 62, 63, 26, 23, 16,
@@ -250,7 +250,7 @@ STATIC int init_8c04c120[] = {
 };
 
 STATIC int init_8c04c140[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     9, 64, 65, 66, 67, 52, 53, 26,
     17, 16,
 #else
@@ -279,7 +279,7 @@ STATIC int init_8c04c1d4[] = {
 };
 
 STATIC int init_8c04c1f8[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     5, 77, 58, 26, 19, 16,
 #else
     5, 77, 58, 26, 21, 16,
@@ -287,7 +287,7 @@ STATIC int init_8c04c1f8[] = {
 };
 
 STATIC int init_8c04c210[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     6, 78, 79, 80, 26, 17, 16,
 #else
     5, 78, 79, 80, 26, 21,
@@ -295,7 +295,7 @@ STATIC int init_8c04c210[] = {
 };
 
 STATIC int init_8c04c228[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     8, 78, 81, 82, 50, 83, 26, 17,
     16,
 #else
@@ -304,7 +304,7 @@ STATIC int init_8c04c228[] = {
 };
 
 STATIC int init_8c04c248[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     8, 78, 84, 85, 51, 86, 26, 17,
     16,
 #else
@@ -318,7 +318,7 @@ STATIC int init_8c04c268[] = {
 };
 
 STATIC int init_8c04c28c[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     7, 89, 90, 91, 48, 26, 17, 16,
 #else
     6, 89, 90, 91, 48, 26, 19,
@@ -338,7 +338,7 @@ STATIC int init_8c04c2dc[] = {
 };
 
 STATIC int init_8c04c2f0[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     8, 38, 39, 40, 41, 42, 26, 19,
     16,
 #else
@@ -347,7 +347,7 @@ STATIC int init_8c04c2f0[] = {
 };
 
 STATIC int init_8c04c308[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     10, 28, 29, 30, 85, 48, 91, 48,
     26, 17, 16,
 #else
@@ -357,7 +357,7 @@ STATIC int init_8c04c308[] = {
 };
 
 STATIC int init_8c04c330[] = {
-#if NAOMI_CHANGE_ARCADE_PENALTIES
+#ifdef NAOMI_USE_ARCADE_PENALTIES
     10, 51, 28, 14, 31, 15, 105, 106,
     26, 18, 16,
 #else
@@ -392,7 +392,7 @@ RunState var_runState_8c2285c4;
 
 int var_wallHitBits_8c228660;
 
-#if NAOMI_CHANGE_LATE_DRAIN
+#ifdef NAOMI_DRAIN_LATE_POINTS
 /* Set by each late drain, cleared on time; while set, msgSet 0x1d's banner
  * blinks. */
 STATIC int var_lateBlinkOn_8c245028;
@@ -428,7 +428,7 @@ STATIC int var_cooldownSignal_8c228698;
 STATIC int var_cooldownLane_8c22869c;
 STATIC int var_cooldownIntersection_8c2286a0;
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
 STATIC RelineSave var_relineSave_8c245070;
 #endif
 
@@ -439,10 +439,10 @@ STATIC RelineSave var_relineSave_8c245070;
 
 STATIC void onFadeStopEnded_8c02c624(void);
 STATIC void onFadeRunFailed_8c02c76a(void);
-#if NAOMI_CHANGE_LATE_DRAIN
+#ifdef NAOMI_DRAIN_LATE_POINTS
 STATIC int isLateBlinkOn_8c042cfc(void);
 #endif
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
 STATIC void onFadeReline_8c044114(void);
 #endif
 
@@ -485,7 +485,7 @@ STATIC void driveMsgDraw_8c02b388(int unused)
     if (var_runState_8c2285c4.runPassed_0x04 == 0) {
         njSetTexture(var_markTexlist_8c1bc418);
         njQuadTextureStart(1);
-#if NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR
+#ifdef NAOMI_SET_DRIVE_MSG_QUAD_ATTR
         njSetQuadTextureG(0x0a8f, 0xffffffff);
 #else
         njSetQuadTextureG(0x0a8d, 0xffffffff);
@@ -500,7 +500,7 @@ STATIC void driveMsgDraw_8c02b388(int unused)
 
         njQuadTextureEnd();
     } else {
-#if NAOMI_CHANGE_RUN_PASSED_SPRITE
+#ifdef NAOMI_REPLACE_RUN_PASSED_SPRITE
         SpriteDraw_8c014f54(160.0f, 160.0f, MARK_Z_RUN_PASSED,
                             &var_menuState_8c1bc7a8.resourceGroupA_0x00, 2);
 #else
@@ -512,7 +512,7 @@ STATIC void driveMsgDraw_8c02b388(int unused)
 #endif
     }
 
-#if NAOMI_CHANGE_LATE_DRAIN
+#ifdef NAOMI_DRAIN_LATE_POINTS
     if (isLateBlinkOn_8c042cfc()) {
         GradeDrawLateBlink_8c042c94();
     }
@@ -532,12 +532,12 @@ STATIC void adjustPoints_8c02b464(int msgSet, int delta) {
             return;
         }
 
-#if NAOMI_CHANGE_FIRST_SEGMENT_FREE
+#ifdef NAOMI_FREE_FIRST_SEGMENT
         if (var_currentSegment_8c228708 != 0 || var_currentCourseConfig_8c18ad18->timeOfDay_0x04 != 0)
 #endif
         {
             var_runState_8c2285c4.driverPoints_0x0c += delta;
-#if NAOMI_CHANGE_LOST_POINTS_TALLY
+#ifdef NAOMI_TALLY_LOST_POINTS
             if (delta < 0) {
                 IoSubtractTally_8c0246ea(delta);
             }
@@ -577,7 +577,7 @@ STATIC void adjustPoints_8c02b464(int msgSet, int delta) {
     }
 }
 
-#if NAOMI_CHANGE_LATE_DRAIN
+#ifdef NAOMI_DRAIN_LATE_POINTS
 STATIC void resetLateBlink_8c042c86(void) {
     var_lateBlinkOn_8c245028 = 0;
     var_lateBlinkTimer_8c24502c = 60;
@@ -651,7 +651,7 @@ STATIC void knockBackPlayer_8c02b5d0(void) {
     var_playerBus_8c1bbd9c->dirX2_0x2ac = -var_hitVehicle_8c228668->base.dirX_0x29c;
     var_playerBus_8c1bbd9c->dirZ2_0x2b0 = -var_hitVehicle_8c228668->base.dirZ_0x2a0;
 
-#if NAOMI_CHANGE_CABINET_VIB_PLAYER
+#ifdef NAOMI_ADD_CABINET_VIB_PLAYER
     if (var_frameSpeed_8c22866c < 0.1388889f) {
         IoVibStart_8c0242f4(3);
     } else if (var_frameSpeed_8c22866c < 0.2777778f) {
@@ -685,12 +685,12 @@ STATIC void handleBump_8c02b6d4(void) {
     float dx, dz, dist;
 
     if (
-#if NAOMI_CHANGE_BUMP_COOLDOWN
+#ifdef NAOMI_COOL_DOWN_BUMPS
         var_cooldownCollision_8c228690 < 0 &&
 #endif
         CollisionQueueTest_8c02e4ac() != NULL) {
         adjustPoints_8c02b464(0x1f, PENALTY(-200, -30)); /* -> INSTR_NEAR_MISS_PEDESTRIAN */
-#if NAOMI_CHANGE_BUMP_COOLDOWN
+#ifdef NAOMI_COOL_DOWN_BUMPS
         armCooldowns_8c02b578(1);
 #else
         var_cooldownCollision_8c228690 = 0x7fff;
@@ -756,7 +756,7 @@ STATIC void gradeOffCourseSevere_8c02b864(void) {
     if (var_offCourseBits_8c228680 == 0x30000) {
         adjustPoints_8c02b464(8, PENALTY(-200, -30)); /* -> INSTR_OFF_COURSE_MEDIUM */
         armCooldowns_8c02b578(2);
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
         var_runState_8c2285c4.runPhase_0x00 = 6;
         if (var_hudState_8c22643c.relinePoint_0x3c == 99) {
             adjustPoints_8c02b464(8, -30); /* -> INSTR_OFF_COURSE_MEDIUM */
@@ -842,7 +842,7 @@ STATIC void gradeLaneUse_8c02b986(void) {
         adjustPoints_8c02b464(0x12, -10); /* -> INSTR_ILLEGAL_LANE_CHANGE */
         armCooldowns_8c02b578(4);
     } else if (var_driveMode_8c1bb8c8 == 0) {
-#if REV_A_CHANGE_LANE_STRADDLE_RULE
+#ifdef REV_A_REVISE_LANE_STRADDLE_RULE
         if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) != 0
             && (var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 & 0xf000000) != 0
             && (var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & 0xf000000) != 0
@@ -936,7 +936,7 @@ STATIC void gradeIntersection_8c02bb1c(void) {
     Vehicle *player;
     float speedLimit;
 
-#if !NAOMI_CHANGE_NO_BLOCKING_PENALTIES
+#ifndef NAOMI_DROP_BLOCKING_PENALTIES
     if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0
         && (var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000) != 0) {
         if (SignalGetFrame_8c028900(var_runState_8c2285c4.lastSignalId_0x3c & 0xffff) == 0) {
@@ -1011,7 +1011,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
     int laneDelta;
     unsigned int turn;
     unsigned int crossingZone;
-#if NAOMI_CHANGE_LATE_DRAIN
+#ifdef NAOMI_DRAIN_LATE_POINTS
     Sint16 drain = IoGetLateDrain_8c0249ac();
 #endif
 
@@ -1109,7 +1109,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
         adjustPoints_8c02b464(0x18, PENALTY(-5, -10)); /* -> INSTR_HARD_BRAKE */
         var_runState_8c2285c4.brakeAverage_0x90 = 0.0f;
         var_runState_8c2285c4.hardBrakeCooldown_0x94 = 0x3c;
-#if NAOMI_CHANGE_CABINET_VIB_PLAYER
+#ifdef NAOMI_ADD_CABINET_VIB_PLAYER
         IoVibStart_8c0242f4(2);
 #else
         VibStart_8c010f7a(3);
@@ -1137,7 +1137,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
         var_runState_8c2285c4.signalHeldFrames_0x58++;
     }
 
-#if NAOMI_CHANGE_NO_BLOCKING_PENALTIES
+#ifdef NAOMI_DROP_BLOCKING_PENALTIES
     var_runState_8c2285c4.hasMoved_0x5c = 1;
 #else
     if (var_runState_8c2285c4.hasMoved_0x5c == 0) {
@@ -1153,7 +1153,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
     StopUpdateArrival_8c02ce48();
 
     if (
-#if !NAOMI_CHANGE_ANNOUNCE_RULE_ALWAYS
+#ifndef NAOMI_ENFORCE_ANNOUNCE_RULE_ALWAYS
         (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 1) == 1) &&
 #endif
         var_runState_8c2285c4.stopPhase_0x20 != 0
@@ -1161,7 +1161,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
         adjustPoints_8c02b464(0x20, PENALTY(-5, -10)); /* -> INSTR_ANNOUNCEMENT */
         var_driveCueState_8c2264b8.announceRequested_0x0c = 1;
     } else if (var_runState_8c2285c4.instructionBonusPending_0x7c != 0) {
-#if NAOMI_CHANGE_SEGMENT_REFUND_SETTING
+#ifdef NAOMI_READ_SEGMENT_REFUND_SETTING
         adjustPoints_8c02b464(0x1e, IoGetSegmentRefund_8c0249b8()); /* -> INSTR_BLANK */
 #else
         adjustPoints_8c02b464(0x1e, 20); /* -> INSTR_BLANK */
@@ -1176,7 +1176,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
 
     if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 2) == 2) {
         var_runState_8c2285c4.runClock_0x18++;
-#if NAOMI_CHANGE_LATE_DRAIN
+#ifdef NAOMI_DRAIN_LATE_POINTS
         if (var_runState_8c2285c4.runClock_0x18 > var_runState_8c2285c4.scheduleTime_0x14) {
             if (var_runState_8c2285c4.runClock_0x18 % 30 == 0) {
                 setLateBlink_8c042cf4();
@@ -1206,7 +1206,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
 /* Grades each frame of run phase 2 and the stop arrival in phase 3; both
  * end in phase 4 with a fade-complete callback picked. Ticks the banners in
  * every phase. */
-#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN || NAOMI_CHANGE_RELINE_BUS
+#if defined(NAOMI_ADD_ARCADE_RUN_END_SCREEN) || defined(NAOMI_ADD_RELINE_BUS)
 STATIC void runPhaseTask_8c02c072(Task *task) {
 #else
 STATIC void runPhaseTask_8c02c072() {
@@ -1248,7 +1248,7 @@ STATIC void runPhaseTask_8c02c072() {
         if (var_laneA_8c228674 == var_laneB_8c228678) {
             var_runState_8c2285c4.lane_0x6c = var_laneA_8c228674;
             var_runState_8c2285c4.laneFlags_0x70 = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000;
-#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+#ifdef NAOMI_ADD_ARCADE_RUN_END_SCREEN
             /* Placeholder for an unknown NAOMI reference to laneB (docs/naomi_decisions.md). */
             if (0) {
                 var_laneB_8c228678 = i;
@@ -1260,7 +1260,7 @@ STATIC void runPhaseTask_8c02c072() {
 
         if ((flags = var_wallHitBits_8c228660 & 6) != 0) {
             switch (flags) {
-#if NAOMI_CHANGE_CABINET_VIB_PLAYER
+#ifdef NAOMI_ADD_CABINET_VIB_PLAYER
             case 2:
                 IoVibStart_8c0242f4(3);
                 break;
@@ -1312,7 +1312,7 @@ STATIC void runPhaseTask_8c02c072() {
             var_runState_8c2285c4.runPhase_0x00 = 4;
             var_runState_8c2285c4.driveEndHold_0x08 = 0x1e;
             var_messageBoxActive_8c22847c = 1;
-#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+#ifdef NAOMI_ADD_ARCADE_RUN_END_SCREEN
             var_fadeCompleteCallback_8c22656c = FADE_NO_CALLBACK;
 #else
             if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE) {
@@ -1348,7 +1348,7 @@ STATIC void runPhaseTask_8c02c072() {
         var_runState_8c2285c4.runPhase_0x00 = 4;
         var_runState_8c2285c4.driveEndHold_0x08 = 0x1e;
         var_messageBoxActive_8c22847c = 1;
-#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+#ifdef NAOMI_ADD_ARCADE_RUN_END_SCREEN
         /* Case 2's block: NAOMI repeats its stores. The second runPhase store
          * is folded away but needed for the register choice. */
         if (var_runState_8c2285c4.driverPoints_0x0c == 0) {
@@ -1381,7 +1381,7 @@ STATIC void runPhaseTask_8c02c072() {
     case 4:
         if (--var_runState_8c2285c4.driveEndHold_0x08 < 0 && init_adxPlaying_8c03bd80 == 0) {
             sdMidiStopAll();
-#if NAOMI_CHANGE_NO_PAD_VIB_PORT
+#ifdef NAOMI_DROP_PAD_VIB_PORT
             /* NAOMI's compare is left without a branch and the stop is
              * unconditional. (An if/else with the same call in both arms
              * compiles to the same code, but its tail merge moves
@@ -1396,11 +1396,11 @@ STATIC void runPhaseTask_8c02c072() {
 #endif
             var_runState_8c2285c4.runPhase_0x00 = 5;
             var_fadeRequest_8c226564 = FADE_REQUEST_OUT;
-#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+#ifdef NAOMI_ADD_ARCADE_RUN_END_SCREEN
             TaskUninstall_8c014b66(task);
 #endif
             BusCameraSaveState_8c024b4c();
-#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+#ifdef NAOMI_ADD_ARCADE_RUN_END_SCREEN
             if (var_fadeCompleteCallback_8c22656c == FADE_NO_CALLBACK) {
                 ResultsShowRunEndScreen_8c034580(0);
             }
@@ -1411,7 +1411,7 @@ STATIC void runPhaseTask_8c02c072() {
         break;
     case 5:
         break;
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
     case 6:
         var_busState_8c1bb9d0.base.driveState_0x2b4 = 4;
         var_runState_8c2285c4.runPhase_0x00 = 7;
@@ -1494,7 +1494,7 @@ void GradeInstall_8c02c46a(void) {
     var_cooldownSignal_8c228698 = 0;
     var_cooldownLane_8c22869c = 0;
     var_cooldownIntersection_8c2286a0 = 0;
-#if NAOMI_CHANGE_LATE_DRAIN
+#ifdef NAOMI_DRAIN_LATE_POINTS
     resetLateBlink_8c042c86();
 #endif
 
@@ -1562,11 +1562,11 @@ STATIC void onFadeStopEnded_8c02c624(void) {
         if (var_gameMode_8c1bb8fc == 0) {
             var_progress_8c1ba1cc.days_0x00++;
             var_runSucceeded_8c1bb8dc = 1;
-#if !NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+#ifndef NAOMI_ADD_ARCADE_RUN_END_SCREEN
             ResultsShowPassedRun_8c01e0b4();
 #endif
         } else {
-#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+#ifdef NAOMI_ADD_ARCADE_RUN_END_SCREEN
             TitleShowStopMap_8c02ad5c(2);
 #else
             CourseMenuReturn_8c017ef2();
@@ -1593,7 +1593,7 @@ STATIC void driveEndFadeTask_8c02c69a(DriveEndFadeTask *task, void *state) {
         if (var_isFading_8c226568 == 0) {
             ReplayMenuFreeSessionAssets_8c016182();
             if (var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE) {
-#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+#ifdef NAOMI_ADD_ARCADE_RUN_END_SCREEN
                 if (var_gameMode_8c1bb8fc != 0) {
                     var_shouldShowFreeRunIntro_8c1bb8c0 = 0;
                     var_runWasPractice_8c1bb8bc = 0;
@@ -1631,7 +1631,7 @@ STATIC void enterDriveEnd_8c02c738(void) {
 
 /* Fade-complete callback for a non-practice run that ran out of points. */
 STATIC void onFadeRunFailed_8c02c76a(void) {
-#if REV_A_FIX_FAILED_RUN_DAY_GAME_MODE
+#ifdef REV_A_FIX_FAILED_RUN_DAY_GAME_MODE
     if (var_gameMode_8c1bb8fc == 0) {
         var_progress_8c1ba1cc.days_0x00++;
     }
@@ -1670,7 +1670,7 @@ void GradeOnFadePracticeEnd_8c02c784(void) {
     }
 }
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
 void GradeRestoreReline_8c044042(void) {
     var_hudState_8c22643c.driveMarkIcon_0x14 = var_relineSave_8c245070.driveMarkIcon_0x00;
     var_runState_8c2285c4.stopPhase_0x20 = var_relineSave_8c245070.stopPhase_0x04;

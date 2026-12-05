@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_RELINE_BUS: keeps the drive mark, stop phase and announcement
+ * NAOMI_ADD_RELINE_BUS: keeps the drive mark, stop phase and announcement
  * state across a reline.
  */
 return new class extends TestCase {

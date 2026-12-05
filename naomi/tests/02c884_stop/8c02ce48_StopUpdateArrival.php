@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5: stopping within 5.0 of the stop arrives
+ * NAOMI_WIDEN_STOP_ARRIVAL_RADIUS_5: stopping within 5.0 of the stop arrives
  * (DC 3.0). The DC test covers the rest.
  */
 return new class extends TestCase {

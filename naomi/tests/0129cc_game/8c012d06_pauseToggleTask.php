@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_NO_PAUSE: Start no longer toggles the freeze and a soft reset
+ * NAOMI_DROP_PAUSE: Start no longer toggles the freeze and a soft reset
  * no longer returns to the title; var_pauseActive_8c1bb8cc still gates the
  * tasks.
  */

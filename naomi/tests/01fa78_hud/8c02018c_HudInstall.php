@@ -3,7 +3,7 @@
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 // The DC test with Rev A's hudMark timer init (REV_A_FIX_HUD_MARK_TIMER_INIT)
-// and HudState's relinePoint_0x3c (NAOMI_CHANGE_RELINE_BUS), which moves the
+// and HudState's relinePoint_0x3c (NAOMI_ADD_RELINE_BUS), which moves the
 // tachometer verts.
 return new class extends TestCase {
     private function taskInstallCheck(int $tasksAddr, int $actionAddr): callable

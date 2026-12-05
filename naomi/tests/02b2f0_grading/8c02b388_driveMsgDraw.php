@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_RUN_PASSED_SPRITE: a passed run draws the common sprite 2 at
- * (160, 160). NAOMI_CHANGE_DRIVE_MSG_QUAD_ATTR: attribute 0x0a8f.
- * NAOMI_CHANGE_LATE_DRAIN: either way, the late banner blinks while set.
+ * NAOMI_REPLACE_RUN_PASSED_SPRITE: a passed run draws the common sprite 2 at
+ * (160, 160). NAOMI_SET_DRIVE_MSG_QUAD_ATTR: attribute 0x0a8f.
+ * NAOMI_DRAIN_LATE_POINTS: either way, the late banner blinks while set.
  */
 
 return new class extends TestCase {

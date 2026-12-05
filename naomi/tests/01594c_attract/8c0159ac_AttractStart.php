@@ -3,8 +3,8 @@
 use Lhsazevedo\Sh4ObjTest\TestCase;
 use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 
-// NAOMI_CHANGE_ATTRACT_DEMOS: two demos from NAOMI's table;
-// NAOMI_CHANGE_DEMO_QUEUES: texture garbage collection and the queue sizes.
+// NAOMI_REPLACE_ATTRACT_DEMOS: two demos from NAOMI's table;
+// NAOMI_RESIZE_DEMO_QUEUES: texture garbage collection and the queue sizes.
 return new class extends TestCase {
     private function playNext(int $current, int $next, string $file, int $traffic, int $ped): void
     {

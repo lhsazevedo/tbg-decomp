@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_SEGMENT_START_CARDS: the second segment of a day or night
+// NAOMI_ADD_SEGMENT_START_CARDS: the second segment of a day or night
 // course starts behind card 13, its clock 450 frames before the segment's
 // time in the course config's table.
 return new class extends TestCase {

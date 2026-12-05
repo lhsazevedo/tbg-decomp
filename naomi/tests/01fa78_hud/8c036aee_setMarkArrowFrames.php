@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_HUD_OVERLAY.
+// NAOMI_ADD_HUD_OVERLAY.
 return new class extends TestCase {
     public function test_stores_the_frames(): void
     {

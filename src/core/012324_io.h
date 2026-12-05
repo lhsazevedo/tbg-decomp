@@ -32,17 +32,17 @@ typedef struct {
 } KeyRepeat;
 
 /* Only the pad input uses these. Declared ahead of the cabinet's B
- * (NAOMI_CHANGE_CABINET_IO): SHC lays B out by first declaration. */
+ * (NAOMI_ADD_CABINET_IO): SHC lays B out by first declaration. */
 extern KeyRepeat var_keyRepeat_8c157ad4;
 extern Uint32 var_stickLatchX_8c157ae4;
 extern Uint32 var_stickLatchY_8c157ae8;
-#if NAOMI_CHANGE_BOOT_SENTINEL_8_BYTES
+#ifdef NAOMI_SIZE_BOOT_SENTINEL_8_BYTES
 extern char var_bootSentinel_8c157aec[8];
 #else
 extern char var_bootSentinel_8c157aec[12];
 #endif
 
-#if NAOMI_CHANGE_CABINET_IO
+#ifdef NAOMI_ADD_CABINET_IO
 /* The cabinet's I/O, NAOMI's from 8c023be8: switches, axes, lamps, the motor
    board and its vibration patterns, operator settings and rankings. */
 
@@ -227,7 +227,7 @@ void IoInstall_8c0128cc(int mode);
 void IoPollDrive_8c012970(void);
 int IoCheckColdBoot_8c012984(void);
 
-#if NAOMI_CHANGE_MOTOR_STATUS
+#ifdef NAOMI_ADD_MOTOR_STATUS
 /* NAOMI's own: game's motor state machine runs them. */
 void FUN_8c023b74(void);
 void FUN_8c023b84(MotorLink *link, Uint8 status);

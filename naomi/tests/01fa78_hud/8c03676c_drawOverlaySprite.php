@@ -3,7 +3,7 @@
 use Lhsazevedo\Sh4ObjTest\TestCase;
 use Lhsazevedo\Sh4ObjTest\Simulator\CallingConventions\RiroCallingConvention;
 
-// NAOMI_CHANGE_HUD_OVERLAY: a prompt blinks (3 frames on, 3 off) for its
+// NAOMI_ADD_HUD_OVERLAY: a prompt blinks (3 frames on, 3 off) for its
 // first 60 frames, then stays on.
 return new class extends TestCase {
     private int $overlay;

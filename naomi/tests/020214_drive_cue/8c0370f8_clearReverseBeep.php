@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_REVERSE_BEEP
+// NAOMI_ADD_REVERSE_BEEP
 return new class extends TestCase {
     public function test_clears_the_flag(): void
     {

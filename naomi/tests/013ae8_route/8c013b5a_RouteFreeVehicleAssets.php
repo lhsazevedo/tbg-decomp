@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE: no texture cache to release.
+// NAOMI_DROP_INTERIOR_TEXTURE_CACHE: no texture cache to release.
 return new class extends TestCase {
     public function test_releases_when_loaded()
     {

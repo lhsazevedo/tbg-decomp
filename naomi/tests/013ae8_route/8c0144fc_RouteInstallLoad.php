@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: the back color is set when the task starts.
+// NAOMI_USE_ARCADE_LOADING_SCREEN: the back color is set when the task starts.
 // REV_A_FIX_ROUTE_LOAD_STALE_POINTERS: NAOMI clears the two pointers.
 return new class extends TestCase {
     /** Install routeLoadTask_8c014338 and prime the asset queues for the load screen. */

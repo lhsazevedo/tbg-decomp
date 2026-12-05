@@ -9,7 +9,7 @@ if (!function_exists('fdec')) {
 }
 
 /*
- * NAOMI (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT): the common menu resources
+ * NAOMI (NAOMI_KEEP_COMMON_RESOURCES_RESIDENT): the common menu resources
  * (resourceGroupA_0x00) are not freed first.
  */
 return new class extends TestCase {

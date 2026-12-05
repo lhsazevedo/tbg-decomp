@@ -154,7 +154,7 @@ STATIC int init_drvStatPending_8c03bfa8 = 0;
  * ==========
  */
 
-#if !NAOMI_CHANGE_NO_PAUSE
+#ifndef NAOMI_DROP_PAUSE
 /* CONTINUE / RETIRE, RETIRE guarded by a YES/NO confirm. Returns nonzero
  * while closed. */
 STATIC int pauseUpdate_8c0129cc(void)
@@ -305,7 +305,7 @@ STATIC void pauseTask_8c012cbc()
 {
     LOG_TRACE(("[PAUSE] pauseTask_8c012cbc\n"))
 
-#if !NAOMI_CHANGE_NO_PAUSE
+#ifndef NAOMI_DROP_PAUSE
     if (var_resetRequested_8c157a78 != 0 && var_vmBusy_8c157a7c == 0
         && var_queuesAreInitialized_8c157a60 == 0) {
         ReplayMenuFreeSessionAssets_8c016182();
@@ -328,7 +328,7 @@ STATIC void pauseToggleTask_8c012d06()
 {
     LOG_TRACE(("[PAUSE] pauseToggleTask_8c012d06\n"))
 
-#if !NAOMI_CHANGE_NO_PAUSE
+#ifndef NAOMI_DROP_PAUSE
     if (var_resetRequested_8c157a78 != 0 && var_vmBusy_8c157a7c == 0
         && var_queuesAreInitialized_8c157a60 == 0) {
         ReplayMenuFreeSessionAssets_8c016182();
@@ -350,7 +350,7 @@ STATIC void pauseToggleTask_8c012d06()
     RenderDrawFrameMainOnly_8c022910();
 }
 
-#if !NAOMI_CHANGE_ATTRACT_GUIDE
+#ifndef NAOMI_ADD_ATTRACT_GUIDE
 /* Root task of the attract demo. Back on the title, Start skips the FortyFive
  * logo; a timeout replays it. */
 STATIC void attractDemoTask_8c012d5a(AttractDemoTaskData *task)
@@ -455,7 +455,7 @@ STATIC void runStartViewTask_8c012f9c(Task *task, void* state) {
             case 0:
                 if (var_busState_8c1bb9d0.doorState_0x3c0 == 0) {
                     var_viewLayout_8c22655c = 0;
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
                     /* A reline start ends the reline. */
                     if (omeStart == FALSE && var_relining_8c1d8d1c == 0) {
                         var_busState_8c1bb9d0.base.mirror_0x268 = MIRROR_RIGHT;
@@ -532,7 +532,7 @@ void GameEnterDrive_8c01306e(void)
         TaskInstall_8c014ae8(var_tasks_8c1ba3c8, &pauseTask_8c012cbc, &installed_task, &installed_state, 0);
         TaskInstall_8c014ae8(var_tasks_8c1ba5e8, &ReplayMenuDemoRecordTask_8c01677e, &installed_task, &installed_state, 0);
     } else {
-#if NAOMI_CHANGE_ATTRACT_GUIDE
+#ifdef NAOMI_ADD_ATTRACT_GUIDE
         if (var_isAttractDemo_8c1bb8d4 == 0) {
             TaskInstall_8c014ae8(var_tasks_8c1ba3c8, &pauseToggleTask_8c012d06, &installed_task, &installed_state, 0);
             TaskInstall_8c014ae8(var_tasks_8c1ba5e8, &ReplayMenuDemoPlayTask_8c016bf4, &installed_task, &installed_state, 0);
@@ -574,12 +574,12 @@ void GameEnterDrive_8c01306e(void)
     TaskInstall_8c014ae8(var_tasks_8c1ba5e8, &runStartViewTask_8c012f9c, &installed_task, &installed_state, 0);
     installed_task->field_0x08 = 0;
     RenderStartRunFade_8c0228a2();
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
     if (var_relining_8c1d8d1c != 0) {
         GradeRestoreReline_8c044042();
     }
 #endif
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
     if (var_currentSegment_8c228708 == 0 && var_currentCourseConfig_8c18ad18->timeOfDay_0x04 == TIME_OF_DAY_DAY
         && var_isAttractDemo_8c1bb8d4 == 0) {
         HudInstallOverlay_8c036d0e(var_route_8c18ad1c);
@@ -597,7 +597,7 @@ void GameStartSelectedCourse_8c01328c() {
         var_driveMode_8c1bb8c8 = var_replayMenuCourseSel_8c1bc824->driveMode_0x08;
         var_seed_8c157a64 = AsqGetRandomA_8c012166();
     } else {
-#if REV_A_FIX_START_STOP_INDEX_RESET
+#ifdef REV_A_FIX_START_STOP_INDEX_RESET
         var_startStopIndex_8c228704 = 0;
 #endif
         if ((var_playMode_8c1bb8d0 == PLAY_MODE_DEMO) && (var_isAttractDemo_8c1bb8d4 != 0)) {
@@ -625,7 +625,7 @@ void GameStartCourse_8c013310(int courseId) {
     if (var_playMode_8c1bb8d0 != PLAY_MODE_DEMO) {
         var_currentCourse_8c1bb868.courseId_0x00 = courseId;
         var_startStopIndex_8c228704 = 0;
-#if NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE
+#ifdef NAOMI_START_COURSE_IN_MANUAL_DRIVE
         var_driveMode_8c1bb8c8 = 0;
 #else
         var_driveMode_8c1bb8c8 = var_progress_8c1ba1cc.driveMode_0xc5;
@@ -656,9 +656,9 @@ STATIC void bootTask_8c013388(Task *task, void *state) {
                 task->field_0x08++;
                 var_fuuLastFrame_8c1bc450 = (Float) var_fuuNjm_8c1bc448->nbFrame - 1;
 
-#if NAOMI_CHANGE_SOUND_LOADS_OWN_FILES
+#ifdef NAOMI_LOAD_SOUND_FILES_IN_SOUND
                 /* Nothing more to load: hand over now. */
-#if NAOMI_CHANGE_TITLE_ROM_TEXTURE
+#ifdef NAOMI_READ_TITLE_ROM_TEXTURE
                 TitleLoadPromptTexture_8c02b8a4();
 #endif
                 TaskUninstall_8c014b66(task);
@@ -712,11 +712,11 @@ void GameInit_8c0134ec() {
     scif_init(57600);
 #endif
 
-#if NAOMI_CHANGE_ARCADE_IO
+#ifdef NAOMI_RUN_ARCADE_IO
     IoInit_8c024e8e();
 #endif
 
-#if NAOMI_CHANGE_GRAPHICS_MEMORY
+#ifdef NAOMI_GROW_GRAPHICS_MEMORY
     njSetTextureMemorySize(0x2c0000);
 #else
     njSetTextureMemorySize(0x100000);
@@ -731,7 +731,7 @@ void GameInit_8c0134ec() {
 
     njInitMatrix(var_matrix_8c2f8ca0, 16, 0);
     njInit3D(var_vbuf_8c255ca0, 2048);
-#if NAOMI_CHANGE_GRAPHICS_MEMORY
+#ifdef NAOMI_GROW_GRAPHICS_MEMORY
     njInitVertexBuffer(960000, 320000, 320000, 480000, 30000);
 #else
     njInitVertexBuffer(800000, 320000, 320000, 320000, 20000);
@@ -753,13 +753,13 @@ void GameInit_8c0134ec() {
         SndSetSoundMode_8c0108c0(SYD_CFG_STEREO);
     }
 
-#if NAOMI_CHANGE_CABINET_VIB_PLAYER
+#ifdef NAOMI_ADD_CABINET_VIB_PLAYER
     IoVibReset_8c0243a2();
 #else
     VibClear_8c010fbe();
 #endif
     BupInit_8c014b8c();
-#if NAOMI_CHANGE_INIT_PRINT
+#ifdef NAOMI_INIT_PRINT
     njInitPrint(NULL, 0x80, 0);
     njPrintSize(16);
 #endif
@@ -790,7 +790,7 @@ void GameInit_8c0134ec() {
     MessageBoxClearAssets_8c02aa28();
 
     var_messageTextBoxes_8c1bc404[0] = (TextBox *) -1;
-#if !REV_A_CHANGE_GAME_INIT_SKIP_UNUSED_VARS
+#ifndef REV_A_SKIP_GAME_INIT_UNUSED_VARS
     var_8c226434 = (void *) -1;
     var_8c226438 = (void *) -1;
 #endif
@@ -826,7 +826,7 @@ void GameInit_8c0134ec() {
     TaskInstall_8c014ae8(var_tasks_8c1ba3c8, &bootTask_8c013388, &installed_task, &installed_state, 0);
     installed_task->field_0x08 = 0;
 
-#if NAOMI_CHANGE_BOOT_ASSETS
+#ifdef NAOMI_LOAD_BOOT_ASSETS
     AsqInitQueues_8c011f36(19, 8, 1, 9);
 #else
     AsqInitQueues_8c011f36(16, 8, 0, 8);
@@ -838,7 +838,7 @@ void GameInit_8c0134ec() {
     AsqRequestDat_8c011182("\\SYSTEM", "busstop_parts.dat", &var_busstopPartsDat_8c1bc428);
     AsqRequestDat_8c011182("\\SYSTEM", "busstop.dat", &var_busstopDat_8c1bc42c);
 
-#if !NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifndef NAOMI_USE_ARCADE_LOADING_SCREEN
     AsqRequestPvm_8c011ac0("\\SYSTEM", "loading.pvm", &var_loadingResourceGroup_8c1bc3f8.tlist_0x00, 1, 0x80000000);
     AsqRequestDat_8c011182("\\SYSTEM", "load_parts.dat", &var_loadingResourceGroup_8c1bc3f8.tanim_0x04);
     AsqRequestDat_8c011182("\\SYSTEM", "loading.dat", &var_loadingResourceGroup_8c1bc3f8.contents_0x08);
@@ -853,7 +853,7 @@ void GameInit_8c0134ec() {
     AsqRequestNj_8c011492("\\SYSTEM", "fuu.njd", &var_fuuNj_8c1bc444, 0);
     AsqRequestNj_8c011492("\\SYSTEM", "fuu.njm", &var_fuuNjm_8c1bc448, 0);
 
-#if NAOMI_CHANGE_BOOT_ASSETS
+#ifdef NAOMI_LOAD_BOOT_ASSETS
     AsqRequestNj_8c011492("\\COMMON","3s_bus_m2.njm", &var_busDoorMotion_8c1bc410, 0);
     AsqRequestNj_8c011492("\\COMMON","3s_bus_m2.njs", &var_busDoorShape_8c1bc414, 0);
 
@@ -864,10 +864,10 @@ void GameInit_8c0134ec() {
     AsqRequestNj_8c011492("\\SD_COMMON","3s_bus_m2.njm", &var_busDoorMotion_8c1bc410, 0);
     AsqRequestNj_8c011492("\\SD_COMMON","3s_bus_m2.njs", &var_busDoorShape_8c1bc414, 0);
 #endif
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
     RouteRequestLoadingScreen_8c026b54();
 #endif
-#if NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT
+#ifdef NAOMI_KEEP_COMMON_RESOURCES_RESIDENT
     CourseMenuRequestCommonResources_8c01852c();
 #endif
 
@@ -875,19 +875,19 @@ void GameInit_8c0134ec() {
     AsqProcessQueues_8c011fe0(&AsqNop_8c011120, 0, 0, 0, &RouteSetLatch_8c014330);
     var_gdErr_8c18ad14 = 0;
     gdFsEntryErrFuncAll(&usrGdErrFunc_8c0134d6, (void *) 0);
-#if NAOMI_CHANGE_ARCADE_IO
+#ifdef NAOMI_RUN_ARCADE_IO
     IoStart_8c024e4c();
 #endif
-#if NAOMI_CHANGE_ATTRACT_GUIDE
+#ifdef NAOMI_ADD_ATTRACT_GUIDE
     AttractClearBusCamera_8c0281ba();
 #endif
-#if NAOMI_CHANGE_COURSE_VARIANTS
+#ifdef NAOMI_RESET_COURSE_VARIANTS
     TitleResetCourseVariants_8c02a2ce();
 #endif
-#if NAOMI_CHANGE_BOOT_RANDOM_SEED
+#ifdef NAOMI_SEED_RANDOM_AT_BOOT
     njRandomSeed(nlaGetTotalTime());
 #endif
-#if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
+#ifdef NAOMI_CORRUPT_LOADS_ON_CHECKSUM_FAIL
     var_checksumFailed_8c173cac = 0;
     var_8c173cb4 = NULL;
 #endif
@@ -895,19 +895,19 @@ void GameInit_8c0134ec() {
 
 int GameMain_8c01392e(void) {
     Sint32 stat;
-#if NAOMI_CHANGE_ARCADE_IO
+#ifdef NAOMI_RUN_ARCADE_IO
     /* Unused: the frame NAOMI's GameMain reserves (removed debug code?). */
     char unused[0xe0];
 
     nlaVblankFunction();
     IoReadSwitches_8c024dd4();
 #endif
-#if NAOMI_CHANGE_COIN_CREDITS
+#ifdef NAOMI_TAKE_COIN_CREDITS
     if (var_midiHandles_8c0fcd28[0] != NULL) {
         IoUpdateCredits_8c024ba0();
     }
 #endif
-#if NAOMI_CHANGE_ARCADE_IO
+#ifdef NAOMI_RUN_ARCADE_IO
     IoCheckLink_8c023d52();
     IoSendOutputs_8c0245a0();
     nlaUpdateSystemBackup();
@@ -916,7 +916,7 @@ int GameMain_8c01392e(void) {
     if (init_adxPlaying_8c03bd80 != 0) {
         if (init_soundOk_8c03bd84 != 0) {
             TaskRunGroup_8c014b42(var_tasks_8c1ba3c8);
-#if NAOMI_CHANGE_MOTOR_STATUS
+#ifdef NAOMI_ADD_MOTOR_STATUS
             if (IoGetMotorType_8c0249b2() < 3) {
                 IoMotorUpdate_8c023d34();
             }
@@ -963,7 +963,7 @@ int GameMain_8c01392e(void) {
     };
 
     TaskRunGroup_8c014b42(var_tasks_8c1ba3c8);
-#if NAOMI_CHANGE_MOTOR_STATUS
+#ifdef NAOMI_ADD_MOTOR_STATUS
     if (IoGetMotorType_8c0249b2() < 3) {
         IoMotorUpdate_8c023d34();
     }

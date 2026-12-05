@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_RUN_END_SCREEN: once the fade out ends, back to the
+// NAOMI_ADD_ARCADE_RUN_END_SCREEN: once the fade out ends, back to the
 // title.
 return new class extends TestCase {
     public function test_draws_while_fading(): void

@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: once the accelerator prompt has scrolled past (60 frames at least), the safe-driving one, scrolling the other way.
+// NAOMI_ADD_ATTRACT_GUIDE: once the accelerator prompt has scrolled past (60 frames at least), the safe-driving one, scrolling the other way.
 return new class extends TestCase {
     private function res(): int
     {

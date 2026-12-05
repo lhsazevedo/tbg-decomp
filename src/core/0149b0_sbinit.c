@@ -11,7 +11,7 @@
 #include "0149b0_sbinit.h"
 
 #define WORK_TOP 0x8c000000
-#if NAOMI_CHANGE_WORK_RAM_32MB
+#ifdef NAOMI_USE_WORK_RAM_32MB
 #define WORK_END 0x8dffffff
 #else
 #define WORK_END 0x8d000000

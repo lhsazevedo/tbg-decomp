@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// NAOMI_CHANGE_NO_PAD_VIB_PORT: no vibration pack lookup; var_vibport is -1 every frame, and no controller leaves the pad state alone.
+// NAOMI_DROP_PAD_VIB_PORT: no vibration pack lookup; var_vibport is -1 every frame, and no controller leaves the pad state alone.
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 

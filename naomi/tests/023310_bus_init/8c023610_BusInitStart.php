@@ -23,7 +23,7 @@ if (!function_exists('f32')) {
  * copying each 4-word hit into junctionARoadFlags_0x34c/0x368/0x384 or zeroing on a miss.
  * placeBus_8c023310 is mocked here; its own test covers its body.
  *
- * NAOMI (NAOMI_CHANGE_RELINE_BUS): var_relining_8c1d8d1c == 1 keeps
+ * NAOMI (NAOMI_ADD_RELINE_BUS): var_relining_8c1d8d1c == 1 keeps
  * doorRequest_0x3c4 at 0, and any nonzero mode ends with
  * BusCameraRestoreState_8c024b86.
  */

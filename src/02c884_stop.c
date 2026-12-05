@@ -132,7 +132,7 @@ STATIC void pickWaitingPassengers_8c02c8ae(void)
         if (candidateCount != 0) {
             var_nextStopArea_8c22890c = ((PedPathInfo *)var_currentCourse_8c1bb868.lineHum_0x2c)[seg->ukn_0x06].pFirst_0x00;
 
-#if NAOMI_CHANGE_ALL_STOP_CANDIDATES_WAIT
+#ifdef NAOMI_FILL_ALL_STOP_CANDIDATES
             var_waitingPassengerCount_8c228794 = candidateCount;
 #else
             var_waitingPassengerCount_8c228794 = AsqGetRandomInRangeA_8c012178(candidateCount) + 1;
@@ -202,7 +202,7 @@ void StopSetup_8c02caba(void)
         var_segmentHasStop_8c2286a4[i] = 0;
     }
 
-#if !NAOMI_CHANGE_NO_EVENT_STOPS
+#ifndef NAOMI_DROP_EVENT_STOPS
     EventScanCandidates_8c02b03c();
     candidate = var_eventCandidates_8c228520;
     for (i = 0; i < var_eventCandidateCount_8c228560; i++, candidate++) {
@@ -230,7 +230,7 @@ void StopSetup_8c02caba(void)
                      var_currentCourseConfig_8c18ad18->randomStopCountMin_0x14 -
                      activeStopCount;
 
-#if NAOMI_CHANGE_NO_EVENT_STOPS
+#ifdef NAOMI_DROP_EVENT_STOPS
     /* Shim: a placeholder for an unknown NAOMI edit (docs/naomi_decisions.md). */
     if (0) {
         totalSegments = 1;
@@ -239,7 +239,7 @@ void StopSetup_8c02caba(void)
 
     /* Original bug: segments is left at the terminator, so the type-3 check
      * below reads past the end of the table. Fixed in Rev A. */
-#if REV_A_FIX_STOP_SETUP_SEGMENT_REREAD
+#ifdef REV_A_FIX_STOP_SETUP_SEGMENT_REREAD
     segments = var_currentCourseConfig_8c18ad18->segments_0x08;
 #endif
     if (extraStopCount > 0) {
@@ -276,7 +276,7 @@ void StopSetup_8c02caba(void)
     }
     var_runState_8c2285c4.driverPoints_0x0c = var_runState_8c2285c4.driverPointsMax_0x10;
 
-#if NAOMI_CHANGE_STOP_SETUP_SCHEDULE
+#ifdef NAOMI_REVISE_STOP_SETUP_SCHEDULE
     var_runState_8c2285c4.runClock_0x18 = ((int *)var_currentCourseConfig_8c18ad18->ukn_0x0c)[var_prevStopSegment_8c22870c] - 0x1c2;
     var_runState_8c2285c4.scheduleTime_0x14 = ((int *)var_currentCourseConfig_8c18ad18->ukn_0x0c)[1];
 #else
@@ -319,7 +319,7 @@ void StopAdvance_8c02ccc6(void)
     }
 }
 
-#if NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F
+#ifdef NAOMI_ADD_UNUSED_STOP_ADVANCE_ATAN2F
 void FUN_8c044618(void)
 {
     PathRecord *rec;
@@ -356,7 +356,7 @@ PathRecord *StopGetArea_8c02cd7a(int segmentIndex)
     return *(PathRecord **)((char *)var_currentCourse_8c1bb868.lineBus_0x08 + seg->stopAreaId_0x02 * 8);
 }
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
 /* 99 is the course's first stop. */
 PathRecord *StopGetRelineArea_8c0446de(int relinePoint)
 {
@@ -426,7 +426,7 @@ void StopUpdateArrival_8c02ce48(void)
         if (distance < var_runState_8c2285c4.stopMinDistance_0x28) {
             var_runState_8c2285c4.stopMinDistance_0x28 = distance;
         }
-#if NAOMI_CHANGE_STOP_ARRIVAL_RADIUS_5
+#ifdef NAOMI_WIDEN_STOP_ARRIVAL_RADIUS_5
         if (distance < 5.0f && var_busState_8c1bb9d0.base.speed_0x27c == 0.0f) {
 #else
         if (distance < 3.0f && var_busState_8c1bb9d0.base.speed_0x27c == 0.0f) {

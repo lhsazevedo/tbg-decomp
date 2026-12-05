@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 
-// NAOMI_CHANGE_SEGMENT_REFUND_SETTING: the refund is an operator setting.
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: no texture to bind or back color to set.
+// NAOMI_READ_SEGMENT_REFUND_SETTING: the refund is an operator setting.
+// NAOMI_USE_ARCADE_LOADING_SCREEN: no texture to bind or back color to set.
 return new class extends TestCase {
     /** Below the hardest difficulty: the segment boundary refunds the operator's setting. */
     public function test_refunds_driver_points_then_installs_task(): void

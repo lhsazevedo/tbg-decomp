@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE.
+// NAOMI_ADD_ATTRACT_GUIDE.
 return new class extends TestCase {
     public function test_clears_the_bus_camera_flag(): void
     {

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: the arcade screen, drawn every frame, and
-// a hold state that waits out its timer. NAOMI_CHANGE_SEGMENT_START_CARDS: the
+// NAOMI_USE_ARCADE_LOADING_SCREEN: the arcade screen, drawn every frame, and
+// a hold state that waits out its timer. NAOMI_ADD_SEGMENT_START_CARDS: the
 // teardown sets the segment's schedule time and, in a run, shows its start
-// card. NAOMI_CHANGE_NO_INTERIOR_TEXTURE_CACHE: no interior texture to bind.
-// NAOMI_CHANGE_CABINET_VIB_PLAYER: IoVibReset_8c0243a2 after the pass starts.
+// card. NAOMI_DROP_INTERIOR_TEXTURE_CACHE: no interior texture to bind.
+// NAOMI_ADD_CABINET_VIB_PLAYER: IoVibReset_8c0243a2 after the pass starts.
 return new class extends TestCase {
     /** State 0: start the screen, arm the segment's cutscene, sync its assets, start the pass, draw. */
     public function test_state0_starts_pass(): void

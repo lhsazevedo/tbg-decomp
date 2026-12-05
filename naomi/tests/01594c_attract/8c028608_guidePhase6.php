@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: a bobbing arrow at the announce switch, blinking sprite 10, the prompt scrolling; once wrapped, the safe-driving prompt again.
+// NAOMI_ADD_ATTRACT_GUIDE: a bobbing arrow at the announce switch, blinking sprite 10, the prompt scrolling; once wrapped, the safe-driving prompt again.
 return new class extends TestCase {
     private function res(): int
     {

@@ -27,7 +27,7 @@ if (!function_exists('fdec')) {
  * light direction, and queues the bus draw callback for modes 0/2/3.
  */
 return new class extends TestCase {
-    // The cabinet's view switch (NAOMI_CHANGE_ARCADE_VIEW_BUTTON).
+    // The cabinet's view switch (NAOMI_USE_ARCADE_VIEW_BUTTON).
     private const VIEW_SWITCH = 0x10;
 
     private function resolveSymbols(): void
@@ -392,7 +392,7 @@ return new class extends TestCase {
 
         $this->expectAlwaysAndTail();
 
-        // NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME: (0, 2 + pitch offset, 0) in the bus's frame.
+        // NAOMI_PLACE_COCKPIT_CAMERA_IN_BUS_FRAME: (0, 2 + pitch offset, 0) in the bus's frame.
         $this->shouldWriteFloat($this->addressOf('_var_groundQueryPoint_8c1bc460'), 0.0);
         $this->shouldWriteFloat($this->addressOf('_var_groundQueryPoint_8c1bc460') + 8, 0.0);
         $this->shouldWriteFloat($this->addressOf('_var_groundQueryPoint_8c1bc460') + 4, 2.0);
@@ -434,7 +434,7 @@ return new class extends TestCase {
         $this->expectTail('_drawFrontBusModel_8c024cc8');
     }
 
-    // NAOMI_CHANGE_ARCADE_VIEW_BUTTON: the view never changes in the attract demo.
+    // NAOMI_USE_ARCADE_VIEW_BUTTON: the view never changes in the attract demo.
     public function test_view_switch_ignored_in_attract_demo(): void
     {
         $this->resolveSymbols();
@@ -500,7 +500,7 @@ return new class extends TestCase {
         $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
 
-        // NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME: (0, 2 + pitch offset, 0) in the bus's frame.
+        // NAOMI_PLACE_COCKPIT_CAMERA_IN_BUS_FRAME: (0, 2 + pitch offset, 0) in the bus's frame.
         $this->shouldWriteFloat($this->addressOf('_var_groundQueryPoint_8c1bc460'), 0.0);
         $this->shouldWriteFloat($this->addressOf('_var_groundQueryPoint_8c1bc460') + 8, 0.0);
         $this->shouldWriteFloat($this->addressOf('_var_groundQueryPoint_8c1bc460') + 4, 2.0);
@@ -568,7 +568,7 @@ return new class extends TestCase {
         $this->shouldCall('_IoGetSwitches_8c024c7e')->with(1, self::VIEW_SWITCH)->andReturn(0);
         $this->expectAlwaysAndTail();
 
-        // NAOMI_CHANGE_COCKPIT_CAMERA_IN_BUS_FRAME: (0, 2 + pitch offset, 0) in the bus's frame.
+        // NAOMI_PLACE_COCKPIT_CAMERA_IN_BUS_FRAME: (0, 2 + pitch offset, 0) in the bus's frame.
         $this->shouldWriteFloat($this->addressOf('_var_groundQueryPoint_8c1bc460'), 0.0);
         $this->shouldWriteFloat($this->addressOf('_var_groundQueryPoint_8c1bc460') + 8, 0.0);
         $this->shouldWriteFloat($this->addressOf('_var_groundQueryPoint_8c1bc460') + 4, 2.0);

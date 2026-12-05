@@ -81,12 +81,12 @@ int AsqGetRandomInRangeB_8c0121be(unsigned int p1);
 
 void AsqApplyButtonConfig_8c0121e8();
 
-#if NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE
+#ifdef NAOMI_OVERRIDE_TRAFFIC_SPEED
 /* NAOMI's own; 1 sets every traffic script's cruise speed to 100. */
 extern int var_tampered_8c173ca8;
 #endif
 
-#if NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
+#ifdef NAOMI_CORRUPT_LOADS_ON_CHECKSUM_FAIL
 /* title sets it to 1 when a checksum fails; route's GameMain clears it. */
 extern int var_checksumFailed_8c173cac;
 /* Unreferenced; declared here for its place in B. */

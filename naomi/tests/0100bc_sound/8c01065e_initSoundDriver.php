@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_SOUND_LOADS_OWN_FILES: the driver comes from manatee.drv.
+// NAOMI_LOAD_SOUND_FILES_IN_SOUND: the driver comes from manatee.drv.
 return new class extends TestCase {
     public function test_loads_the_driver_file()
     {

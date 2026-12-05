@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_HUD_OVERLAY: sprite 11, with 12 for 20 frames of every 31.
+// NAOMI_ADD_HUD_OVERLAY: sprite 11, with 12 for 20 frames of every 31.
 return new class extends TestCase {
     private function draw(int $blink): int
     {

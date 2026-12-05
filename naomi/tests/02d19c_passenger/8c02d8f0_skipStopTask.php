@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_SKIP_STOP_PLAYS_BGM: the route's BGM instead of the camera
+// NAOMI_PLAY_BGM_ON_SKIP_STOP: the route's BGM instead of the camera
 // mode. Ome's case sets no track (an uninitialized argument): left untested.
 return new class extends TestCase {
     private function resolveSymbols(): void

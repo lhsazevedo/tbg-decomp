@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_ARCADE_RUN_END_SCREEN: outside practice the drive ends in
+ * NAOMI_ADD_ARCADE_RUN_END_SCREEN: outside practice the drive ends in
  * results' run end screen (DC: the passed-run results or the course menu).
  */
 return new class extends TestCase {

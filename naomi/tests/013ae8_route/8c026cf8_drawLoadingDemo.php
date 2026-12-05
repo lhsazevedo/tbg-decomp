@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: the attract demo's panel, where the
+// NAOMI_USE_ARCADE_LOADING_SCREEN: the attract demo's panel, where the
 // start switch can begin a game once credits allow it.
 return new class extends TestCase {
     private const SHEET = 0x8c300000;

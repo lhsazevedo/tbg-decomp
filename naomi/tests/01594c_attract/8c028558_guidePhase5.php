@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: sprites 14 and 15 alternating; past 159 frames, the announcement prompt with the demo still.
+// NAOMI_ADD_ATTRACT_GUIDE: sprites 14 and 15 alternating; past 159 frames, the announcement prompt with the demo still.
 return new class extends TestCase {
     private function res(): int
     {

@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: after 60 frames, the accelerator prompt.
+// NAOMI_ADD_ATTRACT_GUIDE: after 60 frames, the accelerator prompt.
 return new class extends TestCase {
     private function res(): int
     {

@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_RELINE_BUS: once the doors shut, a reline start takes no
+ * NAOMI_ADD_RELINE_BUS: once the doors shut, a reline start takes no
  * mirror, as an Ome start does, and ends the reline.
  */
 return new class extends TestCase {

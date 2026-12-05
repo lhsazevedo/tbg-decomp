@@ -12,7 +12,7 @@
 #include "includes.h" /* STATIC */
 #include "serial_debug.h"
 #include "version.h"
-#if NAOMI_CHANGE_SEGMENT_START_CARDS || NAOMI_CHANGE_HUD_OVERLAY
+#if defined(NAOMI_ADD_SEGMENT_START_CARDS) || defined(NAOMI_ADD_HUD_OVERLAY)
 #include <string.h>
 #include "0129cc_game.h"
 #include "012324_io.h"
@@ -36,14 +36,14 @@ typedef struct {
     int blinkCounter_0x0c;
 } HudMarkState;
 
-#if NAOMI_CHANGE_SEGMENT_START_CARDS
+#ifdef NAOMI_ADD_SEGMENT_START_CARDS
 typedef struct {
     int phase_0x00; /* 0 = showing, 1 = fading out */
     int timer_0x04;
 } StartCardState;
 #endif
 
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
 typedef struct {
     int flags_0x00; /* 1: the announcement was requested; 2: drive-mark arrow armed */
     int flags_0x04; /* 1: the bus has moved */
@@ -71,7 +71,7 @@ void* var_8c226438;
 HudState var_hudState_8c22643c;
 STATIC NJS_POLYGON_VTX var_tachoNeedleVerts_8c226478[3];
 STATIC HudMarkState var_hudMark_8c2264a8;
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
 /* drawOverlaySprite_8c03676c's blink, restarted when its sprite changes. */
 STATIC int var_spriteBlinkOn_8c242e24;
 STATIC int var_spriteFrames_8c242e28;
@@ -105,7 +105,7 @@ STATIC NJS_POLYGON_VTX init_pointsMeterTrack_8c045374[4] = {
 
 /* Half-transparent backdrop under the bottom HUD strip. */
 STATIC NJS_POLYGON_VTX init_hudPanel_8c0453b4[6] = {
-#if NAOMI_FIX_HUD_PANEL_SCREEN_EDGE
+#ifdef NAOMI_FIX_HUD_PANEL_SCREEN_EDGE
     { 0.0f, 425.0f, 0.8064516f, 0x80000000 },
     { 0.0f, 480.0f, 0.8064516f, 0x80000000 },
     { 242.0f, 425.0f, 0.8064516f, 0x80000000 },
@@ -129,7 +129,7 @@ STATIC NJS_POINT3 init_tachoNeedle_8c045414[3] = {
     { -40.0f, 0.0f, 0.8196721f },
 };
 
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
 /* Translucent octagons behind the guide's prompts. */
 STATIC NJS_POLYGON_VTX init_overlayBackdrop0_8c063388[8] = {
     { 150.0f, 298.0f, 1.0f, 0x64000000 },
@@ -190,7 +190,7 @@ STATIC DrawFn *init_phaseTables_8c0634c0[2] = {
 };
 #endif
 
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
 /* ====================
  * Forward Declarations
  * ====================
@@ -387,19 +387,19 @@ STATIC void updateTask_8c01ff48() {
         switch (wiper) {
         case 0x20000:
             showMark_8c01fa78(0x18, 300);
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
             setMarkArrowFrames_8c036aee(300);
 #endif
             break;
         case 0x30000:
             showMark_8c01fa78(0x19, 300);
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
             setMarkArrowFrames_8c036aee(300);
 #endif
             break;
         case 0x10000:
             showMark_8c01fa78(0x17, 300);
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
             setMarkArrowFrames_8c036aee(300);
 #endif
             break;
@@ -414,13 +414,13 @@ STATIC void updateTask_8c01ff48() {
             switch (gear) {
             case 0x40000:
                 showMark_8c01fa78(0x1c, 0xb4);
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
                 setMarkArrowFrames_8c036aee(0xb4);
 #endif
                 break;
             case 0x80000:
                 showMark_8c01fa78(0x1d, 0xb4);
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
                 setMarkArrowFrames_8c036aee(0xb4);
 #endif
                 break;
@@ -441,7 +441,7 @@ STATIC void updateTask_8c01ff48() {
         if (lane != 0) {
             lane >>= 0x10;
             showMark_8c01fa78(lane + 0x1e, 0x78);
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
             setMarkArrowFrames_8c036aee(0x78);
 #endif
             var_hudState_8c22643c.laneLatch_0x38 = 1;
@@ -515,13 +515,13 @@ blink:
         }
     }
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
     /* The cue's low byte: the reline point being passed. */
     if ((Uint8)var_busState_8c1bb9d0.markAudioCue_0x3b8 != 0) {
         var_hudState_8c22643c.relinePoint_0x3c = (Uint8)var_busState_8c1bb9d0.markAudioCue_0x3b8;
     }
 #endif
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
     setPhaseFromCue_8c036ace(var_busState_8c1bb9d0.markAudioCue_0x3b8);
 #endif
 
@@ -549,7 +549,7 @@ void HudInstall_8c02018c(void) {
     var_hudState_8c22643c.field_0x30 = 0;
     var_hudState_8c22643c.gearLatch_0x34 = 0;
     var_hudState_8c22643c.laneLatch_0x38 = 0;
-#if REV_A_FIX_HUD_MARK_TIMER_INIT
+#ifdef REV_A_FIX_HUD_MARK_TIMER_INIT
     var_hudMark_8c2264a8.displayTimer_0x08 = 0;
 #endif
 
@@ -558,7 +558,7 @@ void HudInstall_8c02018c(void) {
     var_tachoNeedleVerts_8c226478[2].col = 0xffff0000;
 }
 
-#if NAOMI_CHANGE_SEGMENT_START_CARDS
+#ifdef NAOMI_ADD_SEGMENT_START_CARDS
 STATIC void FUN_8c036578(Task *task, void *state)
 {
     StartCardState *card = state;
@@ -642,7 +642,7 @@ void FUN_8c0366f4(void)
 }
 #endif
 
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
 /* Blinks for its first 60 frames on screen. */
 STATIC void drawOverlaySprite_8c03676c(HudOverlayState **overlay, int spriteId, float x, float y)
 {

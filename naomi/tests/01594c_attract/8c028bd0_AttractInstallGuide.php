@@ -3,7 +3,7 @@
 use Lhsazevedo\Sh4ObjTest\TestCase;
 use Lhsazevedo\Sh4ObjTest\Simulator\Types\U32;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: the overlay task, with the demo player under it;
+// NAOMI_ADD_ATTRACT_GUIDE: the overlay task, with the demo player under it;
 // demo 1 gets the tour, demo 0 the guide's textbox.
 return new class extends TestCase {
     private function install(int $demo, int $mode): int

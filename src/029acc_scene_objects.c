@@ -38,7 +38,7 @@ typedef struct {
     Sint8 taskFlag;
     Uint8 fogEnable;
     Uint8 control3DEnable;
-#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+#ifdef NAOMI_ADD_SCENE_OBJECT_START_PHASE
     Sint8 startPhase;
 #endif
 } SceneObjectFlags;
@@ -71,7 +71,7 @@ typedef struct {
     Sint8 taskFlag_0x15;            /* type 3: loop the motion; type 4: fog enable */
     Uint8 fogEnable_0x16;            /* types 2/3 */
     Uint8 control3DEnable_0x17;      /* types 2/3 */
-#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+#ifdef NAOMI_ADD_SCENE_OBJECT_START_PHASE
     Sint8 startPhase_0x18;          /* types 2/3 */
 #endif
 } AssetRequestSlot;
@@ -177,7 +177,7 @@ void SceneObjectsStartAssetRequests_8c029ad4(int *table)
                     slot->taskFlag_0x15 = row->ext_0x0c.flags.taskFlag;
                     slot->fogEnable_0x16 = row->ext_0x0c.flags.fogEnable;
                     slot->control3DEnable_0x17 = row->ext_0x0c.flags.control3DEnable;
-#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+#ifdef NAOMI_ADD_SCENE_OBJECT_START_PHASE
                     slot->startPhase_0x18 = row->ext_0x0c.flags.startPhase;
 #endif
                     break;
@@ -190,7 +190,7 @@ void SceneObjectsStartAssetRequests_8c029ad4(int *table)
                     slot->taskFlag_0x15 = row->ext_0x0c.motion.flags.taskFlag;
                     slot->fogEnable_0x16 = row->ext_0x0c.motion.flags.fogEnable;
                     slot->control3DEnable_0x17 = row->ext_0x0c.motion.flags.control3DEnable;
-#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+#ifdef NAOMI_ADD_SCENE_OBJECT_START_PHASE
                     slot->startPhase_0x18 = row->ext_0x0c.motion.flags.startPhase;
 #endif
                     break;
@@ -674,7 +674,7 @@ void SceneObjectsInstall_8c02a6ac(void)
 
     for (entry = var_assetRequestTable_8c228408, rowIndex = 0; *entry != -1; entry += 2, rowIndex++) {
         switch (*entry) {
-#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+#ifdef NAOMI_ADD_SCENE_OBJECT_START_PHASE
         default: /* a guess; shapes the scratch registers */
             break;
 #endif
@@ -691,7 +691,7 @@ void SceneObjectsInstall_8c02a6ac(void)
             break;
         case 2:
             TaskInstall_8c014ae8(var_tasks_8c1bb448, &rowModelTask_8c02a08a, &task, (void **)&state, sizeof(RowTaskState));
-#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+#ifdef NAOMI_ADD_SCENE_OBJECT_START_PHASE
             state->phase_0x54 = var_assetRequestSlots_8c228288[rowIndex].startPhase_0x18;
 #else
             state->phase_0x54 = 0;
@@ -705,7 +705,7 @@ void SceneObjectsInstall_8c02a6ac(void)
             break;
         case 3:
             TaskInstall_8c014ae8(var_tasks_8c1bb448, &rowMotionModelTask_8c02a120, &task, (void **)&state, sizeof(RowTaskState));
-#if NAOMI_CHANGE_SCENE_OBJECT_START_PHASE
+#ifdef NAOMI_ADD_SCENE_OBJECT_START_PHASE
             state->phase_0x54 = var_assetRequestSlots_8c228288[rowIndex].startPhase_0x18;
 #else
             state->phase_0x54 = 0;

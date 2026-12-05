@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_MIDI_VOL_STEPS: steps of 14, up to 127.
+// NAOMI_LOWER_MIDI_VOL_STEPS: steps of 14, up to 127.
 return new class extends TestCase {
     public function test_step_3()
     {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+// NAOMI_USE_ARCADE_LOADING_SCREEN
 return new class extends TestCase {
     public function test_clears_the_back_color(): void
     {

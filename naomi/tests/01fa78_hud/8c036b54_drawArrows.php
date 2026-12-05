@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_HUD_OVERLAY: arrows blinking on a 13-frame cycle (drawn while
+// NAOMI_ADD_HUD_OVERLAY: arrows blinking on a 13-frame cycle (drawn while
 // the count is at most 6) at the signal mark, at a popup while its frames
 // last, and at the drive instruction for 150 frames after one appears.
 return new class extends TestCase {

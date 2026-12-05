@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 use Lhsazevedo\Sh4ObjTest\Simulator\CallingConventions\RiroCallingConvention;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: nine dots, a gap stepping along them
+// NAOMI_USE_ARCADE_LOADING_SCREEN: nine dots, a gap stepping along them
 // every 3 frames.
 return new class extends TestCase {
     private const SHEET = 0x8c300000;

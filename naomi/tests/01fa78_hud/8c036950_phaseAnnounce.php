@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_HUD_OVERLAY: until the stop is announced, prompt 2 and the
+// NAOMI_ADD_HUD_OVERLAY: until the stop is announced, prompt 2 and the
 // announce switch's lamp; once it is, the lamps go off, once.
 return new class extends TestCase {
     private const REF = 0xfffff0;

@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_RELINE_BUS: GameEnterDrive's reline re-entry restores what
+ * NAOMI_ADD_RELINE_BUS: GameEnterDrive's reline re-entry restores what
  * saveReline kept.
  */
 return new class extends TestCase {

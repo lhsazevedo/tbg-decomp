@@ -5,7 +5,7 @@
 #include <shinobi.h>
 #include "version.h"
 
-#if NAOMI_CHANGE_QUAD_SPRITE_SHEETS
+#ifdef NAOMI_ADD_QUAD_SPRITE_SHEETS
 /* An entry of a sheet's .bin (whose words are byte offsets to the entries). */
 typedef struct {
     Uint32 field_0x00;

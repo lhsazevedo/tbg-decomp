@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_RELINE_BUS: the fade-complete callback of an off-course run
+ * NAOMI_ADD_RELINE_BUS: the fade-complete callback of an off-course run
  * tears the drive down and re-enters it at the reline point.
  */
 return new class extends TestCase {

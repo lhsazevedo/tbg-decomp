@@ -57,7 +57,7 @@ return new class extends TestCase {
         $this->shouldReturn(0);
     }
 
-    /* Day 31 is clamped to 30 (REV_A_CHANGE_SAVE_DAYS_CLAMP). */
+    /* Day 31 is clamped to 30 (REV_A_CLAMP_SAVE_DAYS). */
     public function test_day_too_high_is_clamped(): void
     {
         $this->doNotRandomizeMemory();

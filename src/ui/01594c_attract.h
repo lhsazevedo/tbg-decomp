@@ -6,7 +6,7 @@
 
 void AttractStart_8c0159ac();
 
-#if NAOMI_CHANGE_DEMO_BUS_CAMERA || NAOMI_CHANGE_ATTRACT_GUIDE
+#if defined(NAOMI_ENABLE_DEMO_BUS_CAMERA) || defined(NAOMI_ADD_ATTRACT_GUIDE)
 #include "015ab8_title.h"
 
 /* NAOMI's own. */
@@ -20,7 +20,7 @@ typedef struct {
 extern AttractOverlay var_8c1d9094;
 #endif
 
-#if NAOMI_CHANGE_ATTRACT_GUIDE
+#ifdef NAOMI_ADD_ATTRACT_GUIDE
 
 void AttractRequestAssets_8c02817c(void);
 void AttractClearBusCamera_8c0281ba(void);

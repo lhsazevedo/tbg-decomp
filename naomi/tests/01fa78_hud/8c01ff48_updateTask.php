@@ -2,8 +2,8 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_RELINE_BUS: a nonzero low byte of markAudioCue_0x3b8 is the
-// reline point being passed. NAOMI_CHANGE_HUD_OVERLAY: every popup also arms
+// NAOMI_ADD_RELINE_BUS: a nonzero low byte of markAudioCue_0x3b8 is the
+// reline point being passed. NAOMI_ADD_HUD_OVERLAY: every popup also arms
 // the overlay's arrow for its frames, and the cue sets the overlay's phase.
 return new class extends TestCase {
     private function setup(): int

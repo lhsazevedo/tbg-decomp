@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_RELINE_BUS: the PathRecord of a reline point, from
+ * NAOMI_ADD_RELINE_BUS: the PathRecord of a reline point, from
  * CurrentCourse.relineBus_0x50 (8-byte slots); 99 is the first stop's area,
  * as StopGetArea gives it.
  */

@@ -25,7 +25,7 @@ typedef enum {
     ROUTE_LOAD_STATE_WAIT      = 2,
     ROUTE_LOAD_STATE_IDLE      = 3,
     ROUTE_LOAD_STATE_DONE      = 4,
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
     /* routeLoadTask_8c014338 only: DONE waits out the loading screen */
     ROUTE_LOAD_STATE_EXIT      = 5,
 #endif
@@ -116,7 +116,7 @@ typedef struct {
     /* road_x, machi_x (town), uv_x, shadow_x -- Ome splits uv into uv1/uv2,
      * Shinjuku and Wangan repeat shadow_x for the model-only 5th layer. */
     TileIndex *tileLayers_0x3c[5];
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
     /* s_/w_reline_bus.dat; Ome and the attract demo load none */
     void *relineBus_0x50;
 #endif
@@ -185,7 +185,7 @@ typedef struct {
     char *tileLayer2File_0x5c;
     char *tileLayer3File_0x60;
     char *tileLayer4File_0x64;
-#if NAOMI_CHANGE_ARCADE_COURSES
+#ifdef NAOMI_USE_ARCADE_COURSES
     /* ukn_0x0c's alternatives; requestCourseAssets_8c014088 picks one */
     Uint8 **schedules_0x68;
 #endif
@@ -226,7 +226,7 @@ int RouteGetLatch_8c01432a(void);
 /* Nothing calls it. */
 void RouteInstallUnusedLoad_8c014934();
 
-#if NAOMI_CHANGE_QUAD_SPRITE_SHEETS
+#ifdef NAOMI_ADD_QUAD_SPRITE_SHEETS
 /* A quad-texture sprite sheet: its texlist and names, and the .bin of
    entries (SpriteGetQuadSize_8c027570 reads it). */
 typedef struct {
@@ -241,7 +241,7 @@ void RouteFreeQuadSheet_8c026a3c(QuadSheet *sheet);
 int RouteRequestQuadSheet_8c026a7a(QuadSheet *sheet, char **names, char *datFile, int count);
 #endif
 
-#if NAOMI_CHANGE_ARCADE_LOADING_SCREEN
+#ifdef NAOMI_USE_ARCADE_LOADING_SCREEN
 void RouteRequestLoadingScreen_8c026b54(void);
 #endif
 

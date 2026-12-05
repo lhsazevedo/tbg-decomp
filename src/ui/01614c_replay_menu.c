@@ -141,7 +141,7 @@ void ReplayMenuFreeSessionAssets_8c016182(void)
     if (var_vibport_8c1ba354 != -1) {
         pdVibMxStop(var_vibport_8c1ba354);
     }
-#if NAOMI_CHANGE_CABINET_VIB_PLAYER
+#ifdef NAOMI_ADD_CABINET_VIB_PLAYER
     IoVibReset_8c0243a2();
 #else
     VibClear_8c010fbe();
@@ -178,7 +178,7 @@ void ReplayMenuFreeSessionAssets_8c016182(void)
         syFree(var_currentCourse_8c1bb868.tileLayers_0x3c[2]);
         syFree(var_currentCourse_8c1bb868.tileLayers_0x3c[3]);
         syFree(var_currentCourse_8c1bb868.tileLayers_0x3c[4]);
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
         if (!var_isAttractDemo_8c1bb8d4) {
             syFree(var_currentCourse_8c1bb868.relineBus_0x50);
         }

@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_SEGMENT_START_CARDS: the first segment of a day or night
+// NAOMI_ADD_SEGMENT_START_CARDS: the first segment of a day or night
 // course starts behind card 14.
 return new class extends TestCase {
     private function setup(int $segment, int $timeOfDay): void

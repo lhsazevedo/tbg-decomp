@@ -41,7 +41,7 @@ return new class extends TestCase {
         $this->shouldWriteLong($state + 0x0c, 1);
         $this->shouldWriteLong($state + 0x14, 0);
         $this->shouldWriteLong($state + 0x18, 0);
-        // NAOMI_CHANGE_REVERSE_BEEP
+        // NAOMI_ADD_REVERSE_BEEP
         $this->shouldCall('_clearReverseBeep_8c0370f8');
     }
 };

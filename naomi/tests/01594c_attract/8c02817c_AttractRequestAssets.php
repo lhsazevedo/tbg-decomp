@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: add_demo's parts, contents and textures.
+// NAOMI_ADD_ATTRACT_GUIDE: add_demo's parts, contents and textures.
 return new class extends TestCase {
     public function test_requests_the_add_demo_files(): void
     {

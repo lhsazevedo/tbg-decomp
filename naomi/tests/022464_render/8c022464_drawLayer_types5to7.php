@@ -64,7 +64,7 @@ return new class extends TestCase {
         $this->shouldCall('_callback')->with(0x33333333, 0x44444444);
     }
 
-    // NAOMI_CHANGE_DRAW_CMD_CALL_ALT: type 7 is drawn as type 5.
+    // NAOMI_ADD_DRAW_CMD_CALL_ALT: type 7 is drawn as type 5.
     public function test_type7_calls_the_function_pointer(): void {
         $this->resolveSymbols();
         $this->setSize('_callback', 4);

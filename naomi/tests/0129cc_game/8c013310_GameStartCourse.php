@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_COURSE_START_MANUAL_DRIVE: a course starts in manual drive
+ * NAOMI_START_COURSE_IN_MANUAL_DRIVE: a course starts in manual drive
  * mode, whatever the saved setting.
  */
 return new class extends TestCase {

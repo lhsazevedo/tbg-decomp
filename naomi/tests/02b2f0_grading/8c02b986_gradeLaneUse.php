@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_ARCADE_PENALTIES: a repeated wrong lane -20 (DC -50), a
+ * NAOMI_USE_ARCADE_PENALTIES: a repeated wrong lane -20 (DC -50), a
  * repeated straddle -10 (DC -20). NAOMI has Rev A's straddle rule
- * (REV_A_CHANGE_LANE_STRADDLE_RULE), which the DC tests do not cover.
+ * (REV_A_REVISE_LANE_STRADDLE_RULE), which the DC tests do not cover.
  */
 return new class extends TestCase {
     private function resolveSymbols(): int

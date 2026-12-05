@@ -24,7 +24,7 @@ void BusInputUpdate_8c0246b2(void);
  * bus. */
 void BusInputCapMirrorTraffic_8c024280(void);
 
-#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+#ifdef NAOMI_USE_ARCADE_BUS_CONTROLS
 /* NAOMI's own: drives the bus from the cabinet's controls. */
 void BusInputUpdateCabinet_8c03bbaa(void);
 #endif

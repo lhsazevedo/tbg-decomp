@@ -1,6 +1,6 @@
 <?php
 
-// NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS: the cases that end in WhileChecksumFailed.
+// NAOMI_CORRUPT_LOADS_ON_CHECKSUM_FAIL: the cases that end in WhileChecksumFailed.
 
 declare(strict_types=1);
 
@@ -715,7 +715,7 @@ return new class extends TestCase {
 
     public function test_case0_failedReadZeroesTwoBytesWhileChecksumFailed()
     {
-        // NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS: 13107 / 32768 * 50 = 19
+        // NAOMI_CORRUPT_LOADS_ON_CHECKSUM_FAIL: 13107 / 32768 * 50 = 19
         $this->readFailsWhileChecksumFailed(13107);
         $this->shouldCall('__modls')->with(19, 10)->using(new RiroCallingConvention())->andReturn(9);
         $this->shouldWriteByte($this->addressOf('_var_texbuf_8c277ca0') + 19, 0);
@@ -725,7 +725,7 @@ return new class extends TestCase {
 
     public function test_case0_failedReadLeavesTheBufferOnAMultipleOfTen()
     {
-        // NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS: 6554 / 32768 * 50 = 10
+        // NAOMI_CORRUPT_LOADS_ON_CHECKSUM_FAIL: 6554 / 32768 * 50 = 10
         $this->readFailsWhileChecksumFailed(6554);
         $this->shouldCall('__modls')->with(10, 10)->using(new RiroCallingConvention())->andReturn(0);
         $this->failsCurrentItem();

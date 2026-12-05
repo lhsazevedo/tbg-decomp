@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// NAOMI_CHANGE_MOTOR_STATUS: the link's phase picks the check.
+// NAOMI_ADD_MOTOR_STATUS: the link's phase picks the check.
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 

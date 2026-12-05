@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_LATE_DRAIN: also resets the late banner's blink. The out-params
+ * NAOMI_DRAIN_LATE_POINTS: also resets the late banner's blink. The out-params
  * sit 4 bytes lower than DC's.
  */
 return new class extends TestCase {

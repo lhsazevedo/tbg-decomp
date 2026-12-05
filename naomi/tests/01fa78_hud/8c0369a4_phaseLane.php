@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_HUD_OVERLAY: while junction A's lane field is below junction
+// NAOMI_ADD_HUD_OVERLAY: while junction A's lane field is below junction
 // C's, prompt 4 with signalSide_0x25c 2, else prompt 3.
 return new class extends TestCase {
     private const REF = 0xfffff0;

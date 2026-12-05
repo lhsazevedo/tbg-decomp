@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_COURSES: the operator's schedule picks the config's
-// ukn_0x0c; NAOMI_CHANGE_COMMON_DIR: Shinjuku and Wangan share \COMMON;
-// NAOMI_CHANGE_RELINE_BUS: outside the attract demo, Shinjuku and Wangan
-// request their reline bus; NAOMI_CHANGE_ARCADE_MAC_FILES: only the demo
+// NAOMI_USE_ARCADE_COURSES: the operator's schedule picks the config's
+// ukn_0x0c; NAOMI_USE_COMMON_DIR: Shinjuku and Wangan share \COMMON;
+// NAOMI_ADD_RELINE_BUS: outside the attract demo, Shinjuku and Wangan
+// request their reline bus; NAOMI_LOAD_ARCADE_MAC_FILES: only the demo
 // requests the mac files.
 return new class extends TestCase {
     /** CourseConfig's filename fields from atariBusFile_0x1c on; null is lineNodes_0x24. */

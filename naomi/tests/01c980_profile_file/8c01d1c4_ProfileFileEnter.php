@@ -9,7 +9,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
  * resets the grid cursor to slot (0,0), refreshes unlock flags, and kicks
  * off the async load of the overview page's resource group.
  *
- * NAOMI (NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT): the common menu resources
+ * NAOMI (NAOMI_KEEP_COMMON_RESOURCES_RESIDENT): the common menu resources
  * (resourceGroupA_0x00) are not freed first.
  */
 return new class extends TestCase {

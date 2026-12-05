@@ -20,7 +20,7 @@ void SpriteDraw_8c014f54(
     Sint32 texture_id
 );
 
-#if NAOMI_CHANGE_QUAD_SPRITE_SHEETS
+#ifdef NAOMI_ADD_QUAD_SPRITE_SHEETS
 typedef struct {
     Uint16 width_0x00;
     Uint16 height_0x02;

@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: runs the tour's phase; 1 once it is done.
+// NAOMI_ADD_ATTRACT_GUIDE: runs the tour's phase; 1 once it is done.
 return new class extends TestCase {
     private function runPhase(int $phase, string $fn, int $result): void
     {

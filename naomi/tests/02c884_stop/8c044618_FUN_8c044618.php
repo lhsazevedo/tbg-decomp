@@ -12,7 +12,7 @@ if (!function_exists('f32')) {
 }
 
 /*
- * NAOMI_CHANGE_UNUSED_STOP_ADVANCE_ATAN2F: StopAdvance from the current
+ * NAOMI_ADD_UNUSED_STOP_ADVANCE_ATAN2F: StopAdvance from the current
  * segment, with headings from atan2f (radians scaled by 65536 / TWO_PI)
  * instead of njArcTan2. Nothing calls it.
  */

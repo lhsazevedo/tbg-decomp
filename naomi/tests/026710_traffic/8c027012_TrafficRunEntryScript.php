@@ -107,7 +107,7 @@ return new class extends TestCase {
         $this->shouldReturn(1);
     }
 
-    // NAOMI_CHANGE_TRAFFIC_SPEED_OVERRIDE: while var_tampered_8c173ca8 is 1, opcode 1
+    // NAOMI_OVERRIDE_TRAFFIC_SPEED: while var_tampered_8c173ca8 is 1, opcode 1
     // sets the cruise speed to 100.
     public function test_opcode1SpeedOverride(): void {
         $this->allocEntry();

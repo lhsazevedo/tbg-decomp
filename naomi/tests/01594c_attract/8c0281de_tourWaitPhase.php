@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: the tour ends after 1800 frames, on switch 0x80
+// NAOMI_ADD_ATTRACT_GUIDE: the tour ends after 1800 frames, on switch 0x80
 // (on free play; else only if nlaCheckCreditEnough agrees, starting a game),
 // or when player 0's credit or remain grows past the task's start.
 return new class extends TestCase {

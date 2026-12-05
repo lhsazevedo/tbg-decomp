@@ -30,7 +30,7 @@ DriveCueState var_driveCueState_8c2264b8;
  * ====================
  */
 
-#if NAOMI_CHANGE_REVERSE_BEEP
+#ifdef NAOMI_ADD_REVERSE_BEEP
 STATIC void clearReverseBeep_8c0370f8(void);
 #endif
 
@@ -64,14 +64,14 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
                    --var_driveCueState_8c2264b8.ambientChimeTimer_0x04 < 0) {
             if (AsqGetRandomB_8c0121a8() & 1) {
                 sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x3b, 0);
-#if NAOMI_CHANGE_CABINET_VIB_PLAYER
+#ifdef NAOMI_ADD_CABINET_VIB_PLAYER
                 IoVibStart_8c0242f4(0);
 #else
                 VibStart_8c010f7a(1);
 #endif
             } else {
                 sdMidiPlay(var_midiHandles_8c0fcd28[3], 1, 0x3c, 0);
-#if NAOMI_CHANGE_CABINET_VIB_PLAYER
+#ifdef NAOMI_ADD_CABINET_VIB_PLAYER
                 IoVibStart_8c0242f4(0);
 #else
                 VibStart_8c010f7a(2);
@@ -145,7 +145,7 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
                 }
             }
 
-#if NAOMI_CHANGE_STOP_NAME_ADX
+#ifdef NAOMI_RENUMBER_STOP_NAME_ADX
             switch (var_route_8c18ad1c) {
             case ROUTE_WANGAN:
                 local1 = var_prevStopSegment_8c22870c + 30;
@@ -247,7 +247,7 @@ STATIC void driveCueTask_8c020214(Task *task, void *state)
         var_driveCueState_8c2264b8.segmentChimeLatch_0x14 = 0;
     }
 
-#if NAOMI_CHANGE_CABINET_VIB_PLAYER
+#ifdef NAOMI_ADD_CABINET_VIB_PLAYER
     IoVibStep_8c024332();
 #else
     if (var_vibport_8c1ba354 != (Uint32)-1 && var_progress_8c1ba1cc.vibration_0xc7 == 0) {
@@ -269,13 +269,13 @@ void DriveCueInit_8c020528()
         var_driveCueState_8c2264b8.announceRequested_0x0c = 1;
         var_driveCueState_8c2264b8.segmentChimeLatch_0x14 = 0;
         var_driveCueState_8c2264b8.trafficChimeArmed_0x18 = 0;
-#if NAOMI_CHANGE_REVERSE_BEEP
+#ifdef NAOMI_ADD_REVERSE_BEEP
         clearReverseBeep_8c0370f8();
 #endif
     }
 }
 
-#if NAOMI_CHANGE_REVERSE_BEEP
+#ifdef NAOMI_ADD_REVERSE_BEEP
 void DriveCueStopReverseBeep_8c0370c8(void)
 {
     if (var_driveCueState_8c2264b8.reverseBeepOn_0x1c == 1) {

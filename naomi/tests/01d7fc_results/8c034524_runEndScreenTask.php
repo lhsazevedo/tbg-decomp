@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_RUN_END_SCREEN: the phase picks the action.
+// NAOMI_ADD_ARCADE_RUN_END_SCREEN: the phase picks the action.
 return new class extends TestCase {
     public function test_phase_0_holds(): void
     {

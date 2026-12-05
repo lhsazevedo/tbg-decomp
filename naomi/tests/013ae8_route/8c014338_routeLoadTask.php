@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: the arcade screen, and a hold state that
-// waits out its timer. NAOMI_CHANGE_CABINET_VIB_PLAYER, NAOMI_CHANGE_ARCADE_MAC_FILES,
-// NAOMI_CHANGE_RELINE_BUS, NAOMI_CHANGE_SEGMENT_START_CARDS and
-// NAOMI_CHANGE_ATTRACT_GUIDE add calls and the teardown's other handoffs.
+// NAOMI_USE_ARCADE_LOADING_SCREEN: the arcade screen, and a hold state that
+// waits out its timer. NAOMI_ADD_CABINET_VIB_PLAYER, NAOMI_LOAD_ARCADE_MAC_FILES,
+// NAOMI_ADD_RELINE_BUS, NAOMI_ADD_SEGMENT_START_CARDS and
+// NAOMI_ADD_ATTRACT_GUIDE add calls and the teardown's other handoffs.
 return new class extends TestCase {
     /** State 0: start the screen, reset queues, request the course, start the first pass. */
     public function test_state0_starts_load_pass(): void

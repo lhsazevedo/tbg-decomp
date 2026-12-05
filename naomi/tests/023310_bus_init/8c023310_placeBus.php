@@ -21,7 +21,7 @@ if (!function_exists('fdec')) {
  * direction vector via acosf, and (re)arms the debug/practice replay flags
  * (var_cameraMode_8c227d9c / var_cameraCueBusy_8c227dac) depending on var_playMode_8c1bb8d0.
  *
- * NAOMI (NAOMI_CHANGE_RELINE_BUS): with var_relining_8c1d8d1c set, the
+ * NAOMI (NAOMI_ADD_RELINE_BUS): with var_relining_8c1d8d1c set, the
  * spawn strip is
  * StopGetRelineArea_8c0446de(var_hudState_8c22643c.relinePoint_0x3c) instead.
  */

@@ -78,7 +78,7 @@ void BusTask_8c022bdc(Task *task, void *state)
         /* A, or a scripted request, closes the doors. */
         switch (var_busState_8c1bb9d0.doorState_0x3c0) {
         case 2:
-#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+#ifdef NAOMI_USE_ARCADE_BUS_CONTROLS
             if (var_isAttractDemo_8c1bb8d4) {
                 if ((var_peripherals_8c1ba35c.press & PDD_DGT_TA) != 0) {
                     var_busState_8c1bb9d0.doorRequest_0x3c4 = 1;
@@ -105,7 +105,7 @@ void BusTask_8c022bdc(Task *task, void *state)
             break;
         }
 
-#if NAOMI_CHANGE_ARCADE_BUS_CONTROLS
+#ifdef NAOMI_USE_ARCADE_BUS_CONTROLS
         if (var_isAttractDemo_8c1bb8d4) {
             BusInputUpdate_8c0246b2();
         } else if (!var_isAttractDemo_8c1bb8d4) {
@@ -367,7 +367,7 @@ void BusTask_8c022bdc(Task *task, void *state)
 
     VehicleModelPlace_8c020594(var_busState_8c1bb9d0.base.worldMatrix_0x084, var_playerBus_8c1bbd9c);
 
-#if NAOMI_CHANGE_DEMO_BUS_CAMERA
+#ifdef NAOMI_ENABLE_DEMO_BUS_CAMERA
     if (var_playMode_8c1bb8d0 != PLAY_MODE_DEMO || var_8c1d9094.busCamera_0x00 == 1) {
 #else
     if (var_playMode_8c1bb8d0 != PLAY_MODE_DEMO) {

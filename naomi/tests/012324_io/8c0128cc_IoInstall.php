@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// NAOMI_CHANGE_INPUT_RAW_TASK: mode 2 installs inputRawTask.
+// NAOMI_ADD_INPUT_RAW_TASK: mode 2 installs inputRawTask.
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 

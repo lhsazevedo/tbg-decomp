@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: the arcade screen. drawLoadingScreen
+// NAOMI_USE_ARCADE_LOADING_SCREEN: the arcade screen. drawLoadingScreen
 // is called without its argument, so r4 is left unasserted.
 return new class extends TestCase {
     /** State 0: reset queues, load the route models, start the first pass. */

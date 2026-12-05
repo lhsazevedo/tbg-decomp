@@ -79,7 +79,7 @@ NM_STATIC void drawSpriteLerp_8c014ff6(
     SpriteDraw_8c014f54(x, y, priority, res_group, texture_id);
 }
 
-#if NAOMI_CHANGE_QUAD_SPRITE_SHEETS
+#ifdef NAOMI_ADD_QUAD_SPRITE_SHEETS
 /* sheet: byte offsets to the entries; an entry is 4 bytes, the size, then its
    UVs. */
 QuadSpriteSize SpriteGetQuadSize_8c027570(Uint32 *sheet, int sprite_no) {

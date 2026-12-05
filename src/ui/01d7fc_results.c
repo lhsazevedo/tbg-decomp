@@ -43,7 +43,7 @@ STATIC int var_scoreEventBonus_8c226400;
 STATIC int var_scoreTotal_8c226404;
 STATIC int var_runFailed_8c226408;
 
-#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+#ifdef NAOMI_ADD_ARCADE_RUN_END_SCREEN
 typedef struct {
     int phase_0x00;
     int timer_0x04;
@@ -62,7 +62,7 @@ STATIC Uint16 init_finishBonusTable_8c0451a0[10] = {
     240, 320, 340, 200, 280, 300, 200, 220, 260, 0,
 };
 
-#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+#ifdef NAOMI_ADD_ARCADE_RUN_END_SCREEN
 STATIC void runEndScreenHold_8c0344f2(Task *task, void *state);
 STATIC void runEndScreenExit_8c0344ba(Task *task, void *state);
 
@@ -414,7 +414,7 @@ STATIC void installResults_8c01df8e(void)
     AsqInitQueues_8c011f36(8, 0, 0, 8);
     AsqResetQueues_8c011f6c();
     CourseMenuRequestSysResgrp_8c018568(&var_menuState_8c1bc7a8.resourceGroupB_0x0c, &init_titleResourceGroup_8c044254);
-#if !NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT
+#ifndef NAOMI_KEEP_COMMON_RESOURCES_RESIDENT
     CourseMenuRequestCommonResources_8c01852c();
 #endif
     AsqRequestDat_8c011182("\\SYSTEM", "bus_mem.VMI", &var_vmuIconFileBuf_8c1ba344);
@@ -501,7 +501,7 @@ void ResultsShowFailedRun_8c01e24e(void)
     installResults_8c01df8e();
 }
 
-#if NAOMI_CHANGE_ARCADE_RUN_END_SCREEN
+#ifdef NAOMI_ADD_ARCADE_RUN_END_SCREEN
 STATIC void runEndScreenExit_8c0344ba(Task *task, void *state)
 {
     if (var_isFading_8c226568 == 0) {

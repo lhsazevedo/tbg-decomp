@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: while the mode runs, the demo's tasks (unless
+// NAOMI_ADD_ATTRACT_GUIDE: while the mode runs, the demo's tasks (unless
 // frozen) and the frame; once it is done, the overlay's assets go and the exit
 // code picks the title (0, 1) or a game (2).
 return new class extends TestCase {

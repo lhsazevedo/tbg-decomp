@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 use Lhsazevedo\Sh4ObjTest\Simulator\CallingConventions\RiroCallingConvention;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: the timer counts down as its bar, which
+// NAOMI_USE_ARCADE_LOADING_SCREEN: the timer counts down as its bar, which
 // blinks every 10 frames.
 return new class extends TestCase {
     private const SHEET = 0x8c300000;

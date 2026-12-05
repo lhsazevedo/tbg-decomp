@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: the screen's frame, then the route's map
+// NAOMI_USE_ARCADE_LOADING_SCREEN: the screen's frame, then the route's map
 // or, in the attract demo, its panel (init_8c061edc).
 return new class extends TestCase {
     private const SHEET = 0x8c300000;

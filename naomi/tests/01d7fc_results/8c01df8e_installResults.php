@@ -46,7 +46,7 @@ return new class extends TestCase {
             $this->addressOf('_init_titleResourceGroup_8c044254'),
         );
 
-        // NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT: no common resource request.
+        // NAOMI_KEEP_COMMON_RESOURCES_RESIDENT: no common resource request.
 
         $this->shouldCall('_AsqRequestDat_8c011182')->with(
             '\\SYSTEM',

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_VOICE_AFS_ONLY: one partition.
+// NAOMI_DROP_BGM_AFS: one partition.
 return new class extends TestCase {
     public function test_loads_voice_afs_only()
     {

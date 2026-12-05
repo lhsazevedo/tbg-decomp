@@ -1,6 +1,6 @@
 <?php
 
-// NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS: the cases that end in WhileChecksumFailed.
+// NAOMI_CORRUPT_LOADS_ON_CHECKSUM_FAIL: the cases that end in WhileChecksumFailed.
 
 declare(strict_types=1);
 
@@ -82,7 +82,7 @@ return new class extends TestCase {
     public function test_loadSingleItemDrawsAndDropsARandomWhileChecksumFailed()
     {
         $this->allocDataEmpty();
-        // NAOMI_CHANGE_CHECKSUM_FAIL_CORRUPTS_LOADS
+        // NAOMI_CORRUPT_LOADS_ON_CHECKSUM_FAIL
         $this->initUint32($this->addressOf('_var_checksumFailed_8c173cac'), 1);
         $this->addressOf('_rand');
         $itemSize = 8;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: done once the screen's timer runs out.
+// NAOMI_USE_ARCADE_LOADING_SCREEN: done once the screen's timer runs out.
 return new class extends TestCase {
     public function test_holds_while_the_timer_runs(): void
     {

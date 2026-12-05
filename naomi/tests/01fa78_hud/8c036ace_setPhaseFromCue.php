@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_HUD_OVERLAY: bits 8-11 of the map's cue, when set, are the
+// NAOMI_ADD_HUD_OVERLAY: bits 8-11 of the map's cue, when set, are the
 // overlay's next phase; the lamps go off.
 return new class extends TestCase {
     public function test_sets_the_phase(): void

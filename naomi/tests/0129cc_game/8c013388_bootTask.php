@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_SOUND_LOADS_OWN_FILES: once GameInit's assets are in, the task
+ * NAOMI_LOAD_SOUND_FILES_IN_SOUND: once GameInit's assets are in, the task
  * hands over at once (sound loads its own files), after title's ROM texture
- * (NAOMI_CHANGE_TITLE_ROM_TEXTURE). State 1 is DC's, now unreachable.
+ * (NAOMI_READ_TITLE_ROM_TEXTURE). State 1 is DC's, now unreachable.
  */
 return new class extends TestCase {
     public function test_state0_waits_for_the_latch(): void

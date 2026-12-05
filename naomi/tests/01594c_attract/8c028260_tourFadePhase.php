@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: done once the fade has finished.
+// NAOMI_ADD_ATTRACT_GUIDE: done once the fade has finished.
 return new class extends TestCase {
     public function test_fading(): void
     {

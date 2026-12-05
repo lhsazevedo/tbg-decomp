@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// NAOMI_CHANGE_SCENE_OBJECT_START_PHASE: the slots are 0x1c bytes.
+// NAOMI_ADD_SCENE_OBJECT_START_PHASE: the slots are 0x1c bytes.
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 

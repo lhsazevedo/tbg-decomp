@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// NAOMI_CHANGE_INPUT_RAW_TASK.
+// NAOMI_ADD_INPUT_RAW_TASK.
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 

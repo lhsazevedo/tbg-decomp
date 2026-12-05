@@ -293,7 +293,7 @@ void AlbumEnter_8c01d6e2(Task *task)
         task->field_0x08 = 1;
     }
 
-#if !NAOMI_CHANGE_COMMON_RESOURCES_RESIDENT
+#ifndef NAOMI_KEEP_COMMON_RESOURCES_RESIDENT
     CourseMenuFreeResourceGroup_8c0185c4(&var_menuState_8c1bc7a8.resourceGroupA_0x00);
 #endif
     njGarbageTexture(var_tex_8c157af8, 0xc00);

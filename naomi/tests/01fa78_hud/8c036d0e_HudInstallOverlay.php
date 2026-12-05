@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_HUD_OVERLAY: on the first segment only.
+// NAOMI_ADD_HUD_OVERLAY: on the first segment only.
 return new class extends TestCase {
     private function setup(int $segment): void
     {

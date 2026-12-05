@@ -38,7 +38,7 @@ typedef struct {
     int gearLatch_0x34;
     int laneLatch_0x38;
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
     /* An index into CurrentCourse.relineBus_0x50, or 99 for the course
      * start. */
     int relinePoint_0x3c;
@@ -53,7 +53,7 @@ extern HudState var_hudState_8c22643c;
 /* Also resets the HUD state for a new run. */
 void HudInstall_8c02018c(void);
 
-#if NAOMI_CHANGE_SEGMENT_START_CARDS
+#ifdef NAOMI_ADD_SEGMENT_START_CARDS
 /* Start the drive (GameEnterDrive_8c01306e, then IoPollDrive_8c012970), on
  * the first segment of a day or night course only after a card. */
 void FUN_8c0365e4(void);
@@ -62,7 +62,7 @@ void FUN_8c0365e4(void);
 void FUN_8c0366f4(void);
 #endif
 
-#if NAOMI_CHANGE_HUD_OVERLAY
+#ifdef NAOMI_ADD_HUD_OVERLAY
 /* On the first segment only; mode picks the guide's phase table. */
 void HudInstallOverlay_8c036d0e(int mode);
 #endif

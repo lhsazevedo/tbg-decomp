@@ -41,7 +41,7 @@ STATIC void placeBus_8c023310(void)
     int ang;
     int i;
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
     if (var_relining_8c1d8d1c == 0) {
         stopArea = StopGetArea_8c02cd7a(var_currentSegment_8c228708);
     } else {
@@ -308,7 +308,7 @@ void BusInitStart_8c023610(void)
     var_busState_8c1bb9d0.doorState_0x3c0 = 0;
 
     if ((var_playMode_8c1bb8d0 != PLAY_MODE_PRACTICE || (var_practiceRules_8c226410 & 8) == 8)
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
         && var_relining_8c1d8d1c != 1
 #endif
     ) {
@@ -322,7 +322,7 @@ void BusInitStart_8c023610(void)
     var_busState_8c1bb9d0.targetRpm_0x2e8 = 0.0f;
     var_busState_8c1bb9d0.cameraYawEase_0x3c8 = 0;
 
-#if NAOMI_CHANGE_RELINE_BUS
+#ifdef NAOMI_ADD_RELINE_BUS
     if (var_relining_8c1d8d1c != 0) {
         BusCameraRestoreState_8c024b86();
     }

@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_NO_PAUSE: no pause menu and no soft-reset return; the task
+ * NAOMI_DROP_PAUSE: no pause menu and no soft-reset return; the task
  * runs the frame.
  */
 return new class extends TestCase {

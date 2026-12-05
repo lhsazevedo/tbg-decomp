@@ -10,8 +10,8 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
  *
  * NAOMI: vibration goes through game's pattern player (IoVibStart_8c0242f4 starts
  * pattern 0 after the moving chime, IoVibStep_8c024332 steps it every frame;
- * NAOMI_CHANGE_CABINET_VIB_PLAYER), and the stop-name ADX is 30/8/17 +
- * segment with no practice-lesson offset (NAOMI_CHANGE_STOP_NAME_ADX).
+ * NAOMI_ADD_CABINET_VIB_PLAYER), and the stop-name ADX is 30/8/17 +
+ * segment with no practice-lesson offset (NAOMI_RENUMBER_STOP_NAME_ADX).
  */
 return new class extends TestCase {
     private function resolveSymbols(): void

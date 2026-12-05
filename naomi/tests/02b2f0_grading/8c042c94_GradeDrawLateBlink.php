@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * NAOMI_CHANGE_LATE_DRAIN: msgSet 0x1d's banner, drawn for frames 0-14 of a
+ * NAOMI_DRAIN_LATE_POINTS: msgSet 0x1d's banner, drawn for frames 0-14 of a
  * 28-frame cycle.
  */
 return new class extends TestCase {

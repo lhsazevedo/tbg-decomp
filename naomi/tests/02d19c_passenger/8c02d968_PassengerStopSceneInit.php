@@ -22,7 +22,7 @@ return new class extends TestCase {
         // object even though this test's path never uses it.
     }
 
-    // NAOMI_CHANGE_RELINE_BUS: relining (not practice mode) installs
+    // NAOMI_ADD_RELINE_BUS: relining (not practice mode) installs
     // skipStopTask and sets var_runState_8c2285c4.runPhase_0x00 = 2, without
     // any of the normal course-start spawning.
     public function test_relining1EarlyReturn(): void {

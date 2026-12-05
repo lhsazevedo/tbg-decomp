@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_COMMON_RESOURCES: the arcade_common_* files.
+// NAOMI_LOAD_ARCADE_COMMON_RESOURCES: the arcade_common_* files.
 return new class extends TestCase {
     public function test_loads_arcade_common_resources()
     {

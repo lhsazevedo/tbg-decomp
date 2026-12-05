@@ -4,7 +4,7 @@
 
 #include "version.h"
 
-#if NAOMI_CHANGE_ARCADE_IO
+#ifdef NAOMI_RUN_ARCADE_IO
 void nlaJAMMACreditInit(void);
 /* GameMain's first and last I/O calls each frame. */
 void nlaVblankFunction(void);

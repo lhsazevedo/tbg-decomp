@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_BUS_CONTROLS: BusInputUpdate_8c0246b2 on the cabinet's
+// NAOMI_USE_ARCADE_BUS_CONTROLS: BusInputUpdate_8c0246b2 on the cabinet's
 // pedals. The rest points are the axis ranges' min + 16 (accel 0x30, brake
 // 0x20); auto drive mode leaves the signal switches alone.
 return new class extends TestCase {

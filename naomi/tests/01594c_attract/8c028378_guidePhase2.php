@@ -2,7 +2,7 @@
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ATTRACT_GUIDE: a bobbing arrow at the door switch, blinking sprite 11, the prompt scrolling; once it has wrapped, the demo moves on.
+// NAOMI_ADD_ATTRACT_GUIDE: a bobbing arrow at the door switch, blinking sprite 11, the prompt scrolling; once it has wrapped, the demo moves on.
 return new class extends TestCase {
     private function res(): int
     {

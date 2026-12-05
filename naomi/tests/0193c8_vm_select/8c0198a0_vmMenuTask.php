@@ -1,7 +1,7 @@
 <?php
 
-// bupInfo is at 0x7c (NAOMI_CHANGE_MENU_STATE_WORD_0X78) and the fade out to
-// file select does not enter it (NAOMI_CHANGE_VM_SELECT_SKIPS_FILE_SELECT).
+// bupInfo is at 0x7c (NAOMI_ADD_MENU_STATE_WORD_0X78) and the fade out to
+// file select does not enter it (NAOMI_SKIP_FILE_SELECT).
 
 declare(strict_types=1);
 

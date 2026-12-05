@@ -5,10 +5,10 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 /*
- * GameMain runs NAOMI's I/O first every frame (NAOMI_CHANGE_ARCADE_IO), the
- * credits once sound is up (NAOMI_CHANGE_COIN_CREDITS), and after the tasks
+ * GameMain runs NAOMI's I/O first every frame (NAOMI_RUN_ARCADE_IO), the
+ * credits once sound is up (NAOMI_TAKE_COIN_CREDITS), and after the tasks
  * steps the motor link unless io's setting is 3 or more
- * (NAOMI_CHANGE_MOTOR_STATUS).
+ * (NAOMI_ADD_MOTOR_STATUS).
  */
 return new class extends TestCase {
     public function test_drive_status_path_without_sound_or_motor(): void

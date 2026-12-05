@@ -1,6 +1,6 @@
 <?php
 
-// No drawFileSelect (NAOMI_CHANGE_VM_SCREENS_DRAW_NOTHING).
+// No drawFileSelect (NAOMI_DROP_VM_SCREENS_DRAW).
 
 declare(strict_types=1);
 

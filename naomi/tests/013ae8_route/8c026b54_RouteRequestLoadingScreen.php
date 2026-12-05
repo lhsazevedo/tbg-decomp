@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
-// NAOMI_CHANGE_ARCADE_LOADING_SCREEN: the screen's one texture and its sheet.
+// NAOMI_USE_ARCADE_LOADING_SCREEN: the screen's one texture and its sheet.
 return new class extends TestCase {
     public function test_queues_the_screen(): void
     {

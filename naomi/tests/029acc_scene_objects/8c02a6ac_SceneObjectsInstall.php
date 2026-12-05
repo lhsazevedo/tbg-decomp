@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// NAOMI_CHANGE_SCENE_OBJECT_START_PHASE: the slots are 0x1c bytes and type-2/3
+// NAOMI_ADD_SCENE_OBJECT_START_PHASE: the slots are 0x1c bytes and type-2/3
 // tasks start in the slot's phase byte (0x18), sign-extended.
 
 use Lhsazevedo\Sh4ObjTest\TestCase;
