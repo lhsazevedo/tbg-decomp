@@ -158,7 +158,7 @@
           .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _kdVbInHandler:
-          MOV.L       LP_8c0a77cc,R3
+          MOV.L       LP_8c0a77c0+12,R3   ; _kdgSystemInfo+H'8
           MOV.L       @R3,R2
           ADD         #1,R2
           MOV.L       R2,@R3
@@ -169,17 +169,17 @@ _kdDmaEndHandler0:
           MOV.L       R13,@-R15
           STC         sr,R0
           MOV.L       R12,@-R15
-          MOV.W       LP_8c0a77c0,R3
+          MOV.W       LP_8c0a77c0,R3      ; H'FF0F
           MOV.L       R11,@-R15
           STS.L       PR,@-R15
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c0a77d0,R4
+          MOV.L       LP_8c0a77c0+16,R4   ; _kdgDmaType
           MOV.L       @R4,R2
           TST         R2,R2
           BF          LAB_8c0a770c
-          MOV.L       LP_8c0a77d4,R3
+          MOV.L       LP_8c0a77c0+20,R3   ; _kdgSystemInfo+H'C
           MOV.L       @R3,R2
           ADD         #1,R2
           MOV.L       R2,@R3
@@ -187,8 +187,8 @@ _kdDmaEndHandler0:
           NOP
           BSR         _kdExecGun
           NOP
-          MOV.W       LP_8c0a77c2,R11
-          MOV.L       LP_8c0a77d8,R5
+          MOV.W       LP_8c0a77c0+2,R11   ; H'0080
+          MOV.L       LP_8c0a77c0+24,R5   ; _kdgHandler
           ADD         R5,R11
           MOV         R5,R14
           MOV         R5,R4
@@ -210,7 +210,7 @@ LAB_8c0a7700:
 LAB_8c0a770c:
           MOV         #0,R3
           MOV.L       R3,@R4
-          MOV.L       LP_8c0a77dc,R4
+          MOV.L       LP_8c0a77c0+28,R4   ; _kdgSDCKBCount
           MOV.L       @R4,R2
           ADD         #1,R2
           MOV.L       R2,@R4
@@ -226,27 +226,27 @@ _kdExecGun:
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a77e0,R3
+          MOV.L       LP_8c0a77c0+32,R3   ; _kdgGunReadPort
           MOV.L       @R3,R4
           TST         R4,R4
           BT          LAB_8c0a778c
           MOV         R4,R13
-          MOV.L       LP_8c0a77e8,R4
-          MOV.L       LP_8c0a77e4,R3
+          MOV.L       LP_8c0a77c0+40,R4   ; _kdgSDCKBEnableWork
+          MOV.L       LP_8c0a77c0+36,R3   ; H'1FFFFFE0
           ADD         #-1,R13
-          MOV.L       LP_8c0a77ec,R5
+          MOV.L       LP_8c0a77c0+44,R5   ; H'A0000000
           MOV         R13,R2
           AND         R3,R4
-          MOV.L       LP_8c0a77f0,R1
+          MOV.L       LP_8c0a77c0+48,R1   ; H'80000200
           SHLL16      R2
-          MOV.W       LP_8c0a77c4,R0
+          MOV.W       LP_8c0a77c0+4,R0    ; H'10F4
           ADD         #32,R4
           OR          R1,R2
           OR          R4,R5
           MOV.L       R2,@R5
           MOV         #1,R14
-          MOV.L       LP_8c0a77f4,R5
-          MOV.L       LP_8c0a77d0,R2
+          MOV.L       LP_8c0a77c0+52,R5   ; __mp
+          MOV.L       LP_8c0a77c0+16,R2   ; _kdgDmaType
           MOV.L       R14,@R2
           MOV.L       @R5,R3
           MOV.L       @(R0,R3),R3
@@ -263,15 +263,15 @@ _kdExecGun:
           SHLL2       R1
           MOV.L       R3,@-R15
           ADD         R1,R4
-          MOV.L       LP_8c0a77f8,R1
+          MOV.L       LP_8c0a77c0+56,R1   ; _mpdrv_setcmd_force
           MOV         R15,R6
           MOV         R14,R7
           ADD         #8,R6
           JSR         @R1
           MOV         #9,R5
           ADD         #8,R15
-          MOV.L       LP_8c0a77e0,R2
-          MOV.L       LP_8c0a77fc,R1
+          MOV.L       LP_8c0a77c0+32,R2   ; _kdgGunReadPort
+          MOV.L       LP_8c0a77c0+60,R1   ; _kdgGunReqPort
           MOV.L       @R2,R3
           MOV.L       R3,@R1
 LAB_8c0a778c:
@@ -281,13 +281,13 @@ LAB_8c0a778c:
           RTS
           MOV.L       @R15+,R14
 _kdDmaEndHandler1:
-          MOV.L       LP_8c0a7800,R3
-          MOV.W       LP_8c0a77c6,R0
+          MOV.L       LP_8c0a77c0+64,R3   ; H'A05F6900
+          MOV.W       LP_8c0a77c0+6,R0    ; H'1000
           RTS
           MOV.L       R0,@R3
 _kdVbOverHandler:
-          MOV.L       LP_8c0a7804,R4
-          MOV.L       LP_8c0a7808,R1
+          MOV.L       LP_8c0a77c0+68,R4   ; _kdgSystemInfo
+          MOV.L       LP_8c0a77c0+72,R1   ; _kdgSurface
           MOV.L       @(24,R4),R3
           ADD         #1,R3
           MOV.L       R3,@(24,R4)
@@ -296,60 +296,40 @@ _kdVbOverHandler:
           ADD         #52,R3
           SHLL        R2
           ADD         R3,R2
-          MOV.W       LP_8c0a77c8,R3
+          MOV.W       LP_8c0a77c0+8,R3    ; H'2000
           MOV.W       @R2,R0
           ADD         #1,R0
           MOV.W       R0,@R2
-          MOV.L       LP_8c0a7800,R2
+          MOV.L       LP_8c0a77c0+64,R2   ; H'A05F6900
           RTS
           MOV.L       R3,@R2
 LP_8c0a77c0:
           .DATA.W     H'FF0F
-LP_8c0a77c2:
           .DATA.W     H'0080
-LP_8c0a77c4:
           .DATA.W     H'10F4
-LP_8c0a77c6:
           .DATA.W     H'1000
-LP_8c0a77c8:
           .DATA.W     H'2000
           .DATA.W     H'0000
-LP_8c0a77cc:
           .DATA.L     _kdgSystemInfo+H'8
-LP_8c0a77d0:
           .DATA.L     _kdgDmaType
-LP_8c0a77d4:
           .DATA.L     _kdgSystemInfo+H'C
-LP_8c0a77d8:
           .DATA.L     _kdgHandler
-LP_8c0a77dc:
           .DATA.L     _kdgSDCKBCount
-LP_8c0a77e0:
           .DATA.L     _kdgGunReadPort
-LP_8c0a77e4:
           .DATA.L     H'1FFFFFE0
-LP_8c0a77e8:
           .DATA.L     _kdgSDCKBEnableWork
-LP_8c0a77ec:
           .DATA.L     H'A0000000
-LP_8c0a77f0:
           .DATA.L     H'80000200
-LP_8c0a77f4:
           .DATA.L     __mp
-LP_8c0a77f8:
           .DATA.L     _mpdrv_setcmd_force
-LP_8c0a77fc:
           .DATA.L     _kdgGunReqPort
-LP_8c0a7800:
           .DATA.L     H'A05F6900
-LP_8c0a7804:
           .DATA.L     _kdgSystemInfo
-LP_8c0a7808:
           .DATA.L     _kdgSurface
 _copy_device:
-          MOV.L       LP_8c0a7900,R3
+          MOV.L       LP_8c0a78f2+14,R3   ; __mp
           MOV         #0,R6
-          MOV.L       LP_8c0a78fc,R5
+          MOV.L       LP_8c0a78f2+10,R5   ; _kdgDevice
           MOV         #24,R7
           MOV.L       @R3,R4
           ADD         #40,R4
@@ -387,76 +367,76 @@ _init_sub:
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
           STS.L       PR,@-R15
-          MOV.L       LP_8c0a7910,R5
-          MOV.W       LP_8c0a78f2,R4
-          MOV.L       LP_8c0a790c,R14
-          MOV.L       LP_8c0a7904,R12
-          MOV.L       LP_8c0a7908,R13
+          MOV.L       LP_8c0a78f2+30,R5   ; _kdVbInHandler
+          MOV.W       LP_8c0a78f2,R4      ; H'0900
+          MOV.L       LP_8c0a78f2+26,R14  ; _kdgChID
+          MOV.L       LP_8c0a78f2+18,R12  ; _kdgChLevel
+          MOV.L       LP_8c0a78f2+22,R13  ; _syChainAddHandler
           JSR         @R13
           MOV.L       @R12,R6
-          MOV.L       LP_8c0a7914,R5
+          MOV.L       LP_8c0a78f2+34,R5   ; _kdDmaEndHandler0
           MOV         #0,R7
-          MOV.W       LP_8c0a78f4,R4
+          MOV.W       LP_8c0a78f2+2,R4    ; H'0A00
           MOV.L       R0,@R14
           JSR         @R13
           MOV.L       @(4,R12),R6
-          MOV.L       LP_8c0a7918,R5
+          MOV.L       LP_8c0a78f2+38,R5   ; _kdDmaEndHandler1
           MOV         #0,R7
-          MOV.W       LP_8c0a78f4,R4
+          MOV.W       LP_8c0a78f2+2,R4    ; H'0A00
           MOV.L       R0,@(4,R14)
           JSR         @R13
           MOV.L       @(8,R12),R6
-          MOV.L       LP_8c0a791c,R5
+          MOV.L       LP_8c0a78f2+42,R5   ; _kdVbOverHandler
           MOV         #0,R7
-          MOV.W       LP_8c0a78f6,R4
+          MOV.W       LP_8c0a78f2+4,R4    ; H'0A20
           MOV.L       R0,@(8,R14)
           JSR         @R13
           MOV.L       @(12,R12),R6
-          MOV.L       LP_8c0a7920,R2
+          MOV.L       LP_8c0a78f2+46,R2   ; _kdgErrFunc
           MOV         #0,R3
           MOV.L       R0,@(12,R14)
           MOV         R3,R1
-          MOV.L       LP_8c0a7924,R0
+          MOV.L       LP_8c0a78f2+50,R0   ; _kdgSurface
           MOV         #56,R6
-          MOV.L       LP_8c0a7928,R1
+          MOV.L       LP_8c0a78f2+54,R1   ; _kdgBorder
           MOV.L       R3,@R2
           MOV         R3,R2
           MOV.L       R3,@R0
           MOV         #0,R0
           MOV.L       R3,@R1
           MOV         R0,R1
-          MOV.L       LP_8c0a792c,R3
-          MOV.L       LP_8c0a7948,R14
+          MOV.L       LP_8c0a78f2+58,R3   ; _kdgFlashFlag
+          MOV.L       LP_8c0a78f2+86,R14  ; _memset
           MOV.L       R2,@R3
           MOV         #-1,R3
-          MOV.L       LP_8c0a7930,R2
+          MOV.L       LP_8c0a78f2+62,R2   ; _kdgGunReadPort
           MOV.L       R0,@R2
           MOV         #0,R2
-          MOV.L       LP_8c0a7934,R0
+          MOV.L       LP_8c0a78f2+66,R0   ; _kdgGunReqPort
           MOV.L       R1,@R0
           MOV         R2,R0
-          MOV.L       LP_8c0a7938,R1
+          MOV.L       LP_8c0a78f2+70,R1   ; _kdgGunLatchedPort
           MOV.L       R3,@R1
           MOV         #0,R1
-          MOV.L       LP_8c0a793c,R3
+          MOV.L       LP_8c0a78f2+74,R3   ; _kdgGunFlashCount
           MOV.L       R2,@R3
-          MOV.L       LP_8c0a7940,R2
+          MOV.L       LP_8c0a78f2+78,R2   ; _kdgDmaType
           MOV.L       R0,@R2
-          MOV.L       LP_8c0a7944,R0
+          MOV.L       LP_8c0a78f2+82,R0   ; _kdgSDCKBCount
           MOV.L       R1,@R0
-          MOV.L       LP_8c0a794c,R4
+          MOV.L       LP_8c0a78f2+90,R4   ; _kdgSystemInfo
           JSR         @R14
           MOV         R1,R5
-          MOV.L       LP_8c0a78fc,R4
-          MOV.W       LP_8c0a78f8,R6
+          MOV.L       LP_8c0a78f2+10,R4   ; _kdgDevice
+          MOV.W       LP_8c0a78f2+6,R6    ; H'0240
           JSR         @R14
           MOV         #0,R5
-          MOV.L       LP_8c0a7950,R4
-          MOV.W       LP_8c0a78f8,R6
+          MOV.L       LP_8c0a78f2+94,R4   ; _kdgCbTbl
+          MOV.W       LP_8c0a78f2+6,R6    ; H'0240
           JSR         @R14
           MOV         #0,R5
-          MOV.L       LP_8c0a7954,R4
-          MOV.W       LP_8c0a78fa,R6
+          MOV.L       LP_8c0a78f2+98,R4   ; _kdgHandler
+          MOV.W       LP_8c0a78f2+8,R6    ; H'0080
           JSR         @R14
           MOV         #0,R5
           LDS.L       @R15+,PR
@@ -466,65 +446,38 @@ _init_sub:
           MOV.L       @R15+,R14
 LP_8c0a78f2:
           .DATA.W     H'0900
-LP_8c0a78f4:
           .DATA.W     H'0A00
-LP_8c0a78f6:
           .DATA.W     H'0A20
-LP_8c0a78f8:
           .DATA.W     H'0240
-LP_8c0a78fa:
           .DATA.W     H'0080
-LP_8c0a78fc:
           .DATA.L     _kdgDevice
-LP_8c0a7900:
           .DATA.L     __mp
-LP_8c0a7904:
           .DATA.L     _kdgChLevel
-LP_8c0a7908:
           .DATA.L     _syChainAddHandler
-LP_8c0a790c:
           .DATA.L     _kdgChID
-LP_8c0a7910:
           .DATA.L     _kdVbInHandler
-LP_8c0a7914:
           .DATA.L     _kdDmaEndHandler0
-LP_8c0a7918:
           .DATA.L     _kdDmaEndHandler1
-LP_8c0a791c:
           .DATA.L     _kdVbOverHandler
-LP_8c0a7920:
           .DATA.L     _kdgErrFunc
-LP_8c0a7924:
           .DATA.L     _kdgSurface
-LP_8c0a7928:
           .DATA.L     _kdgBorder
-LP_8c0a792c:
           .DATA.L     _kdgFlashFlag
-LP_8c0a7930:
           .DATA.L     _kdgGunReadPort
-LP_8c0a7934:
           .DATA.L     _kdgGunReqPort
-LP_8c0a7938:
           .DATA.L     _kdgGunLatchedPort
-LP_8c0a793c:
           .DATA.L     _kdgGunFlashCount
-LP_8c0a7940:
           .DATA.L     _kdgDmaType
-LP_8c0a7944:
           .DATA.L     _kdgSDCKBCount
-LP_8c0a7948:
           .DATA.L     _memset
-LP_8c0a794c:
           .DATA.L     _kdgSystemInfo
-LP_8c0a7950:
           .DATA.L     _kdgCbTbl
-LP_8c0a7954:
           .DATA.L     _kdgHandler
 _kdInitSystem:
           STS.L       PR,@-R15
           ADD         #-12,R15
           STC         sr,R0
-          MOV.W       LP_8c0a7a28,R3
+          MOV.W       LP_8c0a7a28,R3      ; H'FF0F
           MOV.L       R4,@R15
           SHLR2       R0
           MOV.L       R5,@(4,R15)
@@ -535,26 +488,26 @@ _kdInitSystem:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c0a7a2c,R4
-          MOV.L       LP_8c0a7a30,R3
+          MOV.L       LP_8c0a7a28+4,R4    ; __mp_SemaphoreAddress
+          MOV.L       LP_8c0a7a28+8,R3    ; H'A0000000
           MOV.L       @R4,R2
           OR          R3,R2
           BSR         _init_sub
           MOV.L       R2,@R4
-          MOV.L       LP_8c0a7a34,R7
-          MOV.L       LP_8c0a7a38,R3
+          MOV.L       LP_8c0a7a28+12,R7   ; H'0000C000
+          MOV.L       LP_8c0a7a28+16,R3   ; _mpdrv_init
           MOV.L       @R15,R6
           MOV         R7,R5
           JSR         @R3
           MOV.L       @(4,R15),R4
           BSR         _copy_device
           MOV.L       R0,@R15
-          MOV.L       LP_8c0a7a3c,R3
+          MOV.L       LP_8c0a7a28+20,R3   ; _kdgInitialized
           MOV         #1,R2
           STC         sr,R1
           MOV.L       R2,@R3
           MOV.L       @(8,R15),R0
-          MOV.W       LP_8c0a7a28,R2
+          MOV.W       LP_8c0a7a28,R2      ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R2,R1
@@ -570,7 +523,7 @@ _kdInitSystemEx:
           STS.L       PR,@-R15
           ADD         #-20,R15
           STC         sr,R0
-          MOV.W       LP_8c0a7a28,R3
+          MOV.W       LP_8c0a7a28,R3      ; H'FF0F
           MOV.L       R4,@(12,R15)
           SHLR2       R0
           MOV.L       R5,@(8,R15)
@@ -583,26 +536,26 @@ _kdInitSystemEx:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c0a7a2c,R4
-          MOV.L       LP_8c0a7a30,R3
+          MOV.L       LP_8c0a7a28+4,R4    ; __mp_SemaphoreAddress
+          MOV.L       LP_8c0a7a28+8,R3    ; H'A0000000
           MOV.L       @R4,R2
           OR          R3,R2
           BSR         _init_sub
           MOV.L       R2,@R4
           MOV.L       @(8,R15),R5
-          MOV.L       LP_8c0a7a40,R3
+          MOV.L       LP_8c0a7a28+24,R3   ; _mpdrv_init_ex
           MOV.L       @R15,R7
           MOV.L       @(4,R15),R6
           JSR         @R3
           MOV.L       @(12,R15),R4
           BSR         _copy_device
           MOV.L       R0,@R15
-          MOV.L       LP_8c0a7a3c,R3
+          MOV.L       LP_8c0a7a28+20,R3   ; _kdgInitialized
           MOV         #1,R2
           STC         sr,R1
           MOV.L       R2,@R3
           MOV.L       @(16,R15),R0
-          MOV.W       LP_8c0a7a28,R2
+          MOV.W       LP_8c0a7a28,R2      ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R2,R1
@@ -618,7 +571,7 @@ _kdSendFrame:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
-          MOV.L       LP_8c0a7a3c,R2
+          MOV.L       LP_8c0a7a28+20,R2   ; _kdgInitialized
           MOV.L       R11,@-R15
           MOV.L       R10,@-R15
           STS.L       PR,@-R15
@@ -630,33 +583,27 @@ _kdSendFrame:
 LP_8c0a7a28:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
-LP_8c0a7a2c:
           .DATA.L     __mp_SemaphoreAddress
-LP_8c0a7a30:
           .DATA.L     H'A0000000
-LP_8c0a7a34:
           .DATA.L     H'0000C000
-LP_8c0a7a38:
           .DATA.L     _mpdrv_init
-LP_8c0a7a3c:
           .DATA.L     _kdgInitialized
-LP_8c0a7a40:
           .DATA.L     _mpdrv_init_ex
 LAB_8c0a7a44:
-          MOV.L       LP_8c0a7b44,R4
+          MOV.L       LP_8c0a7b36+14,R4   ; _kdgGunReqPort
           MOV         #0,R11
-          MOV.L       LP_8c0a7b48,R2
+          MOV.L       LP_8c0a7b36+18,R2   ; _kdgGunLatchedPort
           MOV.L       @R4,R3
-          MOV.L       LP_8c0a7b4c,R6
+          MOV.L       LP_8c0a7b36+22,R6   ; _kdgGunReadPort
           ADD         #-1,R3
-          MOV.W       LP_8c0a7b36,R10
+          MOV.W       LP_8c0a7b36,R10     ; H'03FF
           MOV.L       R3,@R2
           MOV.L       R11,@R4
           MOV.L       @R6,R3
           TST         R3,R3
           BT          LAB_8c0a7a70
-          MOV.L       LP_8c0a7b54,R4
-          MOV.L       LP_8c0a7b50,R5
+          MOV.L       LP_8c0a7b36+30,R4   ; _kdgGunPosition
+          MOV.L       LP_8c0a7b36+26,R5   ; H'A05F80C4
           MOV.L       @R5,R3
           AND         R10,R3
           MOV.L       R3,@R4
@@ -666,30 +613,30 @@ LAB_8c0a7a44:
           AND         R10,R1
           MOV.L       R1,@(4,R4)
 LAB_8c0a7a70:
-          MOV.L       LP_8c0a7b58,R4
+          MOV.L       LP_8c0a7b36+34,R4   ; _kdgFlashFlag
           MOV.L       R11,@R6
           MOV.L       @R4,R2
           TST         R2,R2
           BT          LAB_8c0a7a8e
-          MOV.L       LP_8c0a7b5c,R2
-          MOV.L       LP_8c0a7b60,R1
+          MOV.L       LP_8c0a7b36+38,R2   ; _kdgBorder
+          MOV.L       LP_8c0a7b36+42,R1   ; H'A05F8040
           MOV.L       @R2,R3
           MOV.L       R3,@R1
-          MOV.L       LP_8c0a7b64,R3
+          MOV.L       LP_8c0a7b36+46,R3   ; H'A05F80E8
           MOV         #-9,R0
           MOV.L       @R3,R2
           AND         R0,R2
           MOV.L       R2,@R3
           MOV.L       R11,@R4
 LAB_8c0a7a8e:
-          MOV.L       LP_8c0a7b70,R14
-          MOV.W       LP_8c0a7b38,R3
-          MOV.L       LP_8c0a7b68,R12
-          MOV.L       LP_8c0a7b6c,R13
+          MOV.L       LP_8c0a7b36+58,R14  ; _kdgSystemInfo
+          MOV.W       LP_8c0a7b36+2,R3    ; H'0F00
+          MOV.L       LP_8c0a7b36+50,R12  ; H'A05F6908
+          MOV.L       LP_8c0a7b36+54,R13  ; _kdgErrFunc
           MOV.L       @R12,R2
           TST         R3,R2
           BT          LAB_8c0a7b8e
-          MOV.W       LP_8c0a7b3a,R2
+          MOV.W       LP_8c0a7b36+4,R2    ; H'0800
           MOV.L       @R12,R1
           TST         R2,R1
           BT          LAB_8c0a7abc
@@ -706,7 +653,7 @@ LAB_8c0a7a8e:
           JSR         @R0
           MOV         #1,R4
 LAB_8c0a7abc:
-          MOV.W       LP_8c0a7b3c,R3
+          MOV.W       LP_8c0a7b36+6,R3    ; H'0400
           MOV.L       @R12,R2
           TST         R3,R2
           BT          LAB_8c0a7adc
@@ -723,7 +670,7 @@ LAB_8c0a7abc:
           JSR         @R2
           MOV         #1,R4
 LAB_8c0a7adc:
-          MOV.W       LP_8c0a7b3e,R3
+          MOV.W       LP_8c0a7b36+8,R3    ; H'0200
           MOV.L       @R12,R2
           TST         R3,R2
           BT          LAB_8c0a7afc
@@ -740,7 +687,7 @@ LAB_8c0a7adc:
           JSR         @R2
           MOV         #1,R4
 LAB_8c0a7afc:
-          MOV.W       LP_8c0a7b40,R3
+          MOV.W       LP_8c0a7b36+10,R3   ; H'0100
           MOV.L       @R12,R2
           TST         R3,R2
           BT          LAB_8c0a7b1c
@@ -757,10 +704,10 @@ LAB_8c0a7afc:
           JSR         @R2
           MOV         #1,R4
 LAB_8c0a7b1c:
-          MOV.W       LP_8c0a7b38,R3
+          MOV.W       LP_8c0a7b36+2,R3    ; H'0F00
           BSR         _kdRecvFrame
           MOV.L       R3,@R12
-          MOV.L       LP_8c0a7b74,R1
+          MOV.L       LP_8c0a7b36+62,R1   ; _mpdrv_frame_send
           JSR         @R1
           NOP
           MOV         R0,R12
@@ -772,42 +719,24 @@ LAB_8c0a7b1c:
           NOP
 LP_8c0a7b36:
           .DATA.W     H'03FF
-LP_8c0a7b38:
           .DATA.W     H'0F00
-LP_8c0a7b3a:
           .DATA.W     H'0800
-LP_8c0a7b3c:
           .DATA.W     H'0400
-LP_8c0a7b3e:
           .DATA.W     H'0200
-LP_8c0a7b40:
           .DATA.W     H'0100
           .DATA.W     H'0000
-LP_8c0a7b44:
           .DATA.L     _kdgGunReqPort
-LP_8c0a7b48:
           .DATA.L     _kdgGunLatchedPort
-LP_8c0a7b4c:
           .DATA.L     _kdgGunReadPort
-LP_8c0a7b50:
           .DATA.L     H'A05F80C4
-LP_8c0a7b54:
           .DATA.L     _kdgGunPosition
-LP_8c0a7b58:
           .DATA.L     _kdgFlashFlag
-LP_8c0a7b5c:
           .DATA.L     _kdgBorder
-LP_8c0a7b60:
           .DATA.L     H'A05F8040
-LP_8c0a7b64:
           .DATA.L     H'A05F80E8
-LP_8c0a7b68:
           .DATA.L     H'A05F6908
-LP_8c0a7b6c:
           .DATA.L     _kdgErrFunc
-LP_8c0a7b70:
           .DATA.L     _kdgSystemInfo
-LP_8c0a7b74:
           .DATA.L     _mpdrv_frame_send
 LAB_8c0a7b78:
           MOV.L       @R13,R2
@@ -822,16 +751,16 @@ LAB_8c0a7b78:
           BRA         LAB_8c0a7be6
           NOP
 LAB_8c0a7b8e:
-          MOV.L       LP_8c0a7c84,R1
+          MOV.L       LP_8c0a7c82+2,R1    ; _mpdrv_frame_send
           JSR         @R1
           NOP
           MOV         R0,R12
           CMP/PZ      R12
           BF          LAB_8c0a7bca
-          MOV.L       LP_8c0a7c8c,R4
+          MOV.L       LP_8c0a7c82+10,R4   ; _kdgSurface
           MOV         R14,R1
           ADD         #52,R1
-          MOV.L       LP_8c0a7c88,R2
+          MOV.L       LP_8c0a7c82+6,R2    ; _kdgDmaType
           MOV.L       R11,@R2
           MOV.L       @R4,R3
           SHLL        R3
@@ -842,7 +771,7 @@ LAB_8c0a7b8e:
           MOV.L       @R4,R3
           SHLL        R3
           ADD         R1,R3
-          MOV.L       LP_8c0a7c90,R1
+          MOV.L       LP_8c0a7c82+14,R1   ; H'A05F810C
           MOV.L       @R1,R0
           AND         R10,R0
           MOV.W       R0,@R3
@@ -887,16 +816,16 @@ _trigger:
           MOV.L       R8,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c0a7c94,R2
+          MOV.L       LP_8c0a7c82+18,R2   ; __mp
           MOV         #4,R8
-          MOV.W       LP_8c0a7c82,R0
+          MOV.W       LP_8c0a7c82,R0      ; H'0FB0
           MOV         R8,R10
           MOV.L       @R2,R3
           MOV         #1,R9
-          MOV.L       LP_8c0a7c98,R11
+          MOV.L       LP_8c0a7c82+22,R11  ; _kdgTriggerNew
           ADD         #124,R10
           MOV.B       @(R0,R3),R1
-          MOV.L       LP_8c0a7c9c,R12
+          MOV.L       LP_8c0a7c82+26,R12  ; _kdgTriggerOld
           MOV.B       R1,@R15
           BRA         LAB_8c0a7ca6
           MOV         #0,R14
@@ -907,7 +836,7 @@ LAB_8c0a7c22:
           EXTU.B      R3,R3
           TST         R3,R2
           BT          LAB_8c0a7ca4
-          MOV.L       LP_8c0a7ca0,R4
+          MOV.L       LP_8c0a7c82+30,R4   ; _const_8c10d0f4
           ADD         R14,R4
           MOV.L       R4,@(4,R15)
           MOV.B       @R4,R4
@@ -951,21 +880,13 @@ LAB_8c0a7c22:
           ADD         #1,R0
 LP_8c0a7c82:
           .DATA.W     H'0FB0
-LP_8c0a7c84:
           .DATA.L     _mpdrv_frame_send
-LP_8c0a7c88:
           .DATA.L     _kdgDmaType
-LP_8c0a7c8c:
           .DATA.L     _kdgSurface
-LP_8c0a7c90:
           .DATA.L     H'A05F810C
-LP_8c0a7c94:
           .DATA.L     __mp
-LP_8c0a7c98:
           .DATA.L     _kdgTriggerNew
-LP_8c0a7c9c:
           .DATA.L     _kdgTriggerOld
-LP_8c0a7ca0:
           .DATA.L     _const_8c10d0f4
 LAB_8c0a7ca4:
           ADD         #1,R14
@@ -995,11 +916,11 @@ _kdRecvFrame:
           STS.L       PR,@-R15
           ADD         #-8,R15
           STC         sr,R0
-          MOV.W       LP_8c0a7da4,R3
+          MOV.W       LP_8c0a7da4,R3      ; H'FF0F
           MOV         #1,R8
-          MOV.L       LP_8c0a7dac,R9
+          MOV.L       LP_8c0a7da4+8,R9    ; __mp
           SHLR2       R0
-          MOV.L       LP_8c0a7db0,R10
+          MOV.L       LP_8c0a7da4+12,R10  ; _kdgSystemInfo
           SHLR2       R0
           AND         #15,R0
           MOV.L       R0,@(4,R15)
@@ -1007,13 +928,13 @@ _kdRecvFrame:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c0a7db4,R2
+          MOV.L       LP_8c0a7da4+16,R2   ; _mpdrv_frame_recv_pre
           JSR         @R2
           NOP
           CMP/EQ      #-2,R0
           BF/S        LAB_8c0a7d00
           MOV         R0,R13
-          MOV.W       LP_8c0a7da6,R0
+          MOV.W       LP_8c0a7da4+2,R0    ; H'10E8
           MOV.L       @R9,R2
           BRA         LAB_8c0a7e52
           MOV.L       R8,@(R0,R2)
@@ -1023,21 +944,21 @@ LAB_8c0a7d00:
           BRA         LAB_8c0a7e40
           NOP
 LAB_8c0a7d08:
-          MOV.L       LP_8c0a7db8,R3
+          MOV.L       LP_8c0a7da4+20,R3   ; _mpdrv_frame_recv_main
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a7dbc,R2
+          MOV.L       LP_8c0a7da4+24,R2   ; _kdgSurface
           MOV         R10,R3
           ADD         #48,R3
-          MOV.L       LP_8c0a7dc0,R0
+          MOV.L       LP_8c0a7da4+28,R0   ; H'A05F810C
           MOV.L       @R2,R4
-          MOV.W       LP_8c0a7da8,R5
+          MOV.W       LP_8c0a7da4+4,R5    ; H'03FF
           SHLL        R4
           ADD         R4,R3
           MOV.L       R3,@-R15
           MOV.L       @R0,R1
           MOV         R10,R2
-          MOV.L       LP_8c0a7dc4,R3
+          MOV.L       LP_8c0a7da4+32,R3   ; H'A05F80DC
           ADD         #52,R2
           AND         R5,R1
           ADD         R4,R2
@@ -1050,15 +971,15 @@ LAB_8c0a7d08:
           MOV.L       @R15+,R0
           BSR         _copy_device
           MOV.W       R1,@R0
-          MOV.L       LP_8c0a7dc8,R3
+          MOV.L       LP_8c0a7da4+36,R3   ; _mpdrv_frame_recv_post
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a7dcc,R2
+          MOV.L       LP_8c0a7da4+40,R2   ; _mpdrv_get_gunmode
           JSR         @R2
           NOP
           TST         R0,R0
           BT          LAB_8c0a7d9c
-          MOV.L       LP_8c0a7dd0,R2
+          MOV.L       LP_8c0a7da4+44,R2   ; _kdgGunCallback
           MOV.L       @R2,R14
           TST         R14,R14
           BT          LAB_8c0a7d5e
@@ -1069,82 +990,62 @@ LAB_8c0a7d08:
 LAB_8c0a7d5e:
           BSR         _trigger
           NOP
-          MOV.L       LP_8c0a7dd4,R1
+          MOV.L       LP_8c0a7da4+48,R1   ; _kdgGunReadPort
           MOV.L       R0,@R1
 LAB_8c0a7d66:
-          MOV.W       LP_8c0a7daa,R0
+          MOV.W       LP_8c0a7da4+6,R0    ; H'0FBC
           MOV.L       @R9,R3
           MOV.L       @(R0,R3),R2
           TST         R2,R2
           BT          LAB_8c0a7d9c
-          MOV.L       LP_8c0a7dd4,R1
+          MOV.L       LP_8c0a7da4+48,R1   ; _kdgGunReadPort
           MOV.L       @R1,R2
           TST         R2,R2
           BT          LAB_8c0a7d9c
-          MOV.L       LP_8c0a7dd8,R4
+          MOV.L       LP_8c0a7da4+52,R4   ; H'A05F8040
           MOV.L       @R4,R3
-          MOV.L       LP_8c0a7ddc,R2
+          MOV.L       LP_8c0a7da4+56,R2   ; _kdgBorder
           MOV.L       R3,@R2
-          MOV.W       LP_8c0a7daa,R3
+          MOV.W       LP_8c0a7da4+6,R3    ; H'0FBC
           MOV.L       @R9,R0
           MOV.L       @(R0,R3),R3
           MOV.L       R3,@R4
-          MOV.L       LP_8c0a7de0,R3
+          MOV.L       LP_8c0a7da4+60,R3   ; H'A05F80E8
           MOV.L       @R3,R0
           OR          #8,R0
           MOV.L       R0,@R3
-          MOV.L       LP_8c0a7de8,R4
-          MOV.L       LP_8c0a7de4,R1
+          MOV.L       LP_8c0a7da4+68,R4   ; _kdgGunFlashCount
+          MOV.L       LP_8c0a7da4+64,R1   ; _kdgFlashFlag
           MOV.L       R8,@R1
           MOV.L       @R4,R3
           ADD         #1,R3
           MOV.L       R3,@R4
 LAB_8c0a7d9c:
-          MOV.L       LP_8c0a7dec,R14
+          MOV.L       LP_8c0a7da4+72,R14  ; _kdgCbTbl
           MOV         #0,R12
           BRA         LAB_8c0a7e24
           MOV         R12,R11
 LP_8c0a7da4:
           .DATA.W     H'FF0F
-LP_8c0a7da6:
           .DATA.W     H'10E8
-LP_8c0a7da8:
           .DATA.W     H'03FF
-LP_8c0a7daa:
           .DATA.W     H'0FBC
-LP_8c0a7dac:
           .DATA.L     __mp
-LP_8c0a7db0:
           .DATA.L     _kdgSystemInfo
-LP_8c0a7db4:
           .DATA.L     _mpdrv_frame_recv_pre
-LP_8c0a7db8:
           .DATA.L     _mpdrv_frame_recv_main
-LP_8c0a7dbc:
           .DATA.L     _kdgSurface
-LP_8c0a7dc0:
           .DATA.L     H'A05F810C
-LP_8c0a7dc4:
           .DATA.L     H'A05F80DC
-LP_8c0a7dc8:
           .DATA.L     _mpdrv_frame_recv_post
-LP_8c0a7dcc:
           .DATA.L     _mpdrv_get_gunmode
-LP_8c0a7dd0:
           .DATA.L     _kdgGunCallback
-LP_8c0a7dd4:
           .DATA.L     _kdgGunReadPort
-LP_8c0a7dd8:
           .DATA.L     H'A05F8040
-LP_8c0a7ddc:
           .DATA.L     _kdgBorder
-LP_8c0a7de0:
           .DATA.L     H'A05F80E8
-LP_8c0a7de4:
           .DATA.L     _kdgFlashFlag
-LP_8c0a7de8:
           .DATA.L     _kdgGunFlashCount
-LP_8c0a7dec:
           .DATA.L     _kdgCbTbl
 LAB_8c0a7df0:
           MOV.L       @(8,R14),R3
@@ -1178,8 +1079,8 @@ LAB_8c0a7e24:
           MOV         #48,R3
           CMP/GE      R3,R11
           BF          LAB_8c0a7df0
-          MOV.L       LP_8c0a7f1c,R3
-          MOV.W       LP_8c0a7f14,R0
+          MOV.L       LP_8c0a7f14+8,R3    ; _kdgSurface
+          MOV.W       LP_8c0a7f14,R0      ; H'10E8
           MOV.L       @R9,R1
           MOV.L       R12,@(R0,R1)
           MOV.L       @R3,R2
@@ -1190,7 +1091,7 @@ LAB_8c0a7e24:
           BRA         LAB_8c0a7e52
           MOV.L       R3,@(4,R10)
 LAB_8c0a7e40:
-          MOV.L       LP_8c0a7f20,R1
+          MOV.L       LP_8c0a7f14+12,R1   ; _kdgErrFunc
           MOV.L       @R1,R14
           TST         R14,R14
           BT          LAB_8c0a7e52
@@ -1202,7 +1103,7 @@ LAB_8c0a7e40:
 LAB_8c0a7e52:
           MOV.L       @(4,R15),R0
           STC         sr,R2
-          MOV.W       LP_8c0a7f16,R3
+          MOV.W       LP_8c0a7f14+2,R3    ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R3,R2
@@ -1226,7 +1127,7 @@ _kdExitSystem:
           STS.L       PR,@-R15
           ADD         #-4,R15
           STC         sr,R0
-          MOV.W       LP_8c0a7f16,R3
+          MOV.W       LP_8c0a7f14+2,R3    ; H'FF0F
           SHLR2       R0
           SHLR2       R0
           AND         #15,R0
@@ -1235,13 +1136,13 @@ _kdExitSystem:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.W       LP_8c0a7f18,R2
-          MOV.L       LP_8c0a7f24,R3
+          MOV.W       LP_8c0a7f14+4,R2    ; H'CFFF
+          MOV.L       LP_8c0a7f14+16,R3   ; H'A05F6920
           MOV.L       @R3,R1
           AND         R2,R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c0a7f2c,R14
-          MOV.L       LP_8c0a7f28,R13
+          MOV.L       LP_8c0a7f14+24,R14  ; _kdgChID
+          MOV.L       LP_8c0a7f14+20,R13  ; _syChainDeleteHandler
           JSR         @R13
           MOV.L       @(12,R14),R4
           JSR         @R13
@@ -1250,17 +1151,17 @@ _kdExitSystem:
           MOV.L       @(8,R14),R4
           JSR         @R13
           MOV.L       @(4,R14),R4
-          MOV.L       LP_8c0a7f30,R3
+          MOV.L       LP_8c0a7f14+28,R3   ; _mpdrv_exit
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a7f38,R2
-          MOV.L       LP_8c0a7f34,R4
-          MOV.W       LP_8c0a7f1a,R6
+          MOV.L       LP_8c0a7f14+36,R2   ; _memset
+          MOV.L       LP_8c0a7f14+32,R4   ; _kdgDevice
+          MOV.W       LP_8c0a7f14+6,R6    ; H'0240
           JSR         @R2
           MOV         #0,R5
           MOV.L       @R15,R0
           STC         sr,R3
-          MOV.W       LP_8c0a7f16,R2
+          MOV.W       LP_8c0a7f14+2,R2    ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R2,R3
@@ -1277,14 +1178,14 @@ _kdGetDevice:
           SHLL        R0
           MOV         R4,R3
           ADD         R3,R0
-          MOV.L       LP_8c0a7f34,R2
+          MOV.L       LP_8c0a7f14+32,R2   ; _kdgDevice
           SHLL2       R0
           SHLL        R0
           RTS
           ADD         R2,R0
 _kdGetDeviceInfo:
           STS.L       PR,@-R15
-          MOV.L       LP_8c0a7f3c,R3
+          MOV.L       LP_8c0a7f14+40,R3   ; _mpdrv_get_deviceinfo
           JSR         @R3
           NOP
           LDS.L       @R15+,PR
@@ -1292,55 +1193,41 @@ _kdGetDeviceInfo:
           NOP
 _kdGetPortStatus:
           STS.L       PR,@-R15
-          MOV.L       LP_8c0a7f40,R3
+          MOV.L       LP_8c0a7f14+44,R3   ; _mpdrv_get_portstatus
           JSR         @R3
           NOP
           LDS.L       @R15+,PR
           RTS
           NOP
 _kdGetStatus:
-          MOV.L       LP_8c0a7f44,R3
+          MOV.L       LP_8c0a7f14+48,R3   ; _mpdrv_stat
           JMP         @R3
           NOP
 LP_8c0a7f14:
           .DATA.W     H'10E8
-LP_8c0a7f16:
           .DATA.W     H'FF0F
-LP_8c0a7f18:
           .DATA.W     H'CFFF
-LP_8c0a7f1a:
           .DATA.W     H'0240
-LP_8c0a7f1c:
           .DATA.L     _kdgSurface
-LP_8c0a7f20:
           .DATA.L     _kdgErrFunc
-LP_8c0a7f24:
           .DATA.L     H'A05F6920
-LP_8c0a7f28:
           .DATA.L     _syChainDeleteHandler
-LP_8c0a7f2c:
           .DATA.L     _kdgChID
-LP_8c0a7f30:
           .DATA.L     _mpdrv_exit
-LP_8c0a7f34:
           .DATA.L     _kdgDevice
-LP_8c0a7f38:
           .DATA.L     _memset
-LP_8c0a7f3c:
           .DATA.L     _mpdrv_get_deviceinfo
-LP_8c0a7f40:
           .DATA.L     _mpdrv_get_portstatus
-LP_8c0a7f44:
           .DATA.L     _mpdrv_stat
 _kdSetDeviceRequest:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a8030,R3
+          MOV.L       LP_8c0a802c+4,R3    ; _mpdrv_set_dreq
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a8034,R2
+          MOV.L       LP_8c0a802c+8,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a802c,R0
+          MOV.W       LP_8c0a802c,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1356,12 +1243,12 @@ LAB_8c0a7f64:
 _kdSetAllStatusRequest:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a8038,R3
+          MOV.L       LP_8c0a802c+12,R3   ; _mpdrv_set_allstatreq
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a8034,R2
+          MOV.L       LP_8c0a802c+8,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a802c,R0
+          MOV.W       LP_8c0a802c,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1377,12 +1264,12 @@ LAB_8c0a7f8a:
 _kdSetDeviceReset:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a803c,R3
+          MOV.L       LP_8c0a802c+16,R3   ; _mpdrv_set_dreset
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a8034,R2
+          MOV.L       LP_8c0a802c+8,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a802c,R0
+          MOV.W       LP_8c0a802c,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1398,12 +1285,12 @@ LAB_8c0a7fb0:
 _kdSetDeviceKill:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a8040,R3
+          MOV.L       LP_8c0a802c+20,R3   ; _mpdrv_set_dkill
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a8034,R2
+          MOV.L       LP_8c0a802c+8,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a802c,R0
+          MOV.W       LP_8c0a802c,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1419,12 +1306,12 @@ LAB_8c0a7fd6:
 _kdSetGetCondition:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a8044,R3
+          MOV.L       LP_8c0a802c+24,R3   ; _mpdrv_set_getcond
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a8034,R2
+          MOV.L       LP_8c0a802c+8,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a802c,R0
+          MOV.W       LP_8c0a802c,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1440,12 +1327,12 @@ LAB_8c0a7ffc:
 _kdSetGetMediaInfo:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a8048,R3
+          MOV.L       LP_8c0a802c+28,R3   ; _mpdrv_set_getminfo
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a8034,R2
+          MOV.L       LP_8c0a802c+8,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a802c,R0
+          MOV.W       LP_8c0a802c,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1461,32 +1348,25 @@ LAB_8c0a8022:
 LP_8c0a802c:
           .DATA.W     H'10E8
           .DATA.W     H'0000
-LP_8c0a8030:
           .DATA.L     _mpdrv_set_dreq
-LP_8c0a8034:
           .DATA.L     __mp
-LP_8c0a8038:
           .DATA.L     _mpdrv_set_allstatreq
-LP_8c0a803c:
           .DATA.L     _mpdrv_set_dreset
-LP_8c0a8040:
           .DATA.L     _mpdrv_set_dkill
-LP_8c0a8044:
           .DATA.L     _mpdrv_set_getcond
-LP_8c0a8048:
           .DATA.L     _mpdrv_set_getminfo
 _kdSetBlockRead:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV.L       @(8,R15),R3
           MOV.L       R3,@-R15
-          MOV.L       LP_8c0a814c,R3
+          MOV.L       LP_8c0a814a+2,R3    ; _mpdrv_set_bread
           JSR         @R3
           NOP
           ADD         #4,R15
-          MOV.L       LP_8c0a8150,R2
+          MOV.L       LP_8c0a814a+6,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a814a,R0
+          MOV.W       LP_8c0a814a,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1508,13 +1388,13 @@ _kdSetBlockWrite:
           MOV.L       R2,@-R15
           MOV.L       @(16,R15),R3
           MOV.L       R3,@-R15
-          MOV.L       LP_8c0a8154,R3
+          MOV.L       LP_8c0a814a+10,R3   ; _mpdrv_set_bwrite
           JSR         @R3
           NOP
           ADD         #12,R15
-          MOV.L       LP_8c0a8150,R2
+          MOV.L       LP_8c0a814a+6,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a814a,R0
+          MOV.W       LP_8c0a814a,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1532,13 +1412,13 @@ _kdSetGetLastError:
           ADD         #-4,R15
           MOV.L       @(8,R15),R3
           MOV.L       R3,@-R15
-          MOV.L       LP_8c0a8158,R3
+          MOV.L       LP_8c0a814a+14,R3   ; _mpdrv_set_getlerr
           JSR         @R3
           NOP
           ADD         #4,R15
-          MOV.L       LP_8c0a8150,R2
+          MOV.L       LP_8c0a814a+6,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a814a,R0
+          MOV.W       LP_8c0a814a,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1554,12 +1434,12 @@ LAB_8c0a80ce:
 _kdSetARControl:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a815c,R3
+          MOV.L       LP_8c0a814a+18,R3   ; _mpdrv_set_arctrl
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a8150,R2
+          MOV.L       LP_8c0a814a+6,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a814a,R0
+          MOV.W       LP_8c0a814a,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1575,12 +1455,12 @@ LAB_8c0a80f4:
 _kdSetFT4Control:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a8160,R3
+          MOV.L       LP_8c0a814a+22,R3   ; _mpdrv_set_ft4ctrl
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a8150,R2
+          MOV.L       LP_8c0a814a+6,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a814a,R0
+          MOV.W       LP_8c0a814a,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1596,12 +1476,12 @@ LAB_8c0a811a:
 _kdSetSetCondition:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a8164,R3
+          MOV.L       LP_8c0a814a+26,R3   ; _mpdrv_set_setcond
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a8150,R2
+          MOV.L       LP_8c0a814a+6,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a814a,R0
+          MOV.W       LP_8c0a814a,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1616,29 +1496,22 @@ LAB_8c0a8140:
           NOP
 LP_8c0a814a:
           .DATA.W     H'10E8
-LP_8c0a814c:
           .DATA.L     _mpdrv_set_bread
-LP_8c0a8150:
           .DATA.L     __mp
-LP_8c0a8154:
           .DATA.L     _mpdrv_set_bwrite
-LP_8c0a8158:
           .DATA.L     _mpdrv_set_getlerr
-LP_8c0a815c:
           .DATA.L     _mpdrv_set_arctrl
-LP_8c0a8160:
           .DATA.L     _mpdrv_set_ft4ctrl
-LP_8c0a8164:
           .DATA.L     _mpdrv_set_setcond
 _kdSetTransmitAgain:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a82a8,R3
+          MOV.L       LP_8c0a82a4+4,R3    ; _mpdrv_set_transagain
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a82ac,R2
+          MOV.L       LP_8c0a82a4+8,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a82a4,R0
+          MOV.W       LP_8c0a82a4,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1654,12 +1527,12 @@ LAB_8c0a8184:
 _kdSetResetPattern:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a82b0,R3
+          MOV.L       LP_8c0a82a4+12,R3   ; _mpdrv_set_hreset
           JSR         @R3
           NOP
-          MOV.L       LP_8c0a82ac,R2
+          MOV.L       LP_8c0a82a4+8,R2    ; __mp
           MOV.L       R0,@R15
-          MOV.W       LP_8c0a82a4,R0
+          MOV.W       LP_8c0a82a4,R0      ; H'10E8
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           TST         R1,R1
@@ -1673,21 +1546,21 @@ LAB_8c0a81aa:
           RTS
           NOP
 _kdGetVersion:
-          MOV.L       LP_8c0a82b4,R3
+          MOV.L       LP_8c0a82a4+16,R3   ; _mpdrv_get_version
           JMP         @R3
           NOP
 _kdIsChanged:
-          MOV.L       LP_8c0a82b8,R3
+          MOV.L       LP_8c0a82a4+20,R3   ; _mpdrv_ischanged
           JMP         @R3
           NOP
 _kdRecognizeChanged:
-          MOV.L       LP_8c0a82bc,R3
+          MOV.L       LP_8c0a82a4+24,R3   ; _mpdrv_recognize
           JMP         @R3
           NOP
 _kdDevGetFD:
           MOV         R4,R7
           MOV.L       R12,@-R15
-          MOV.L       LP_8c0a82c0,R6
+          MOV.L       LP_8c0a82a4+28,R6   ; H'80000000
           MOV         #32,R0
           MOV.L       @R4+,R12
           ADD         #4,R7
@@ -1806,19 +1679,12 @@ LAB_8c0a8260:
 LP_8c0a82a4:
           .DATA.W     H'10E8
           .DATA.W     H'0000
-LP_8c0a82a8:
           .DATA.L     _mpdrv_set_transagain
-LP_8c0a82ac:
           .DATA.L     __mp
-LP_8c0a82b0:
           .DATA.L     _mpdrv_set_hreset
-LP_8c0a82b4:
           .DATA.L     _mpdrv_get_version
-LP_8c0a82b8:
           .DATA.L     _mpdrv_ischanged
-LP_8c0a82bc:
           .DATA.L     _mpdrv_recognize
-LP_8c0a82c0:
           .DATA.L     H'80000000
 _kdDevGetSIPInfo:
           STS.L       PR,@-R15
@@ -1990,7 +1856,7 @@ _kdDevGetVibrationInfo:
           ADD         #-8,R15
           MOV.L       R4,@R15
           MOV.L       R5,@(4,R15)
-          MOV.W       LP_8c0a8434,R5
+          MOV.W       LP_8c0a8434,R5      ; H'0100
           BSR         _kdDevGetFD
           MOV.L       @(4,R15),R4
           MOV         R0,R4
@@ -2044,61 +1910,61 @@ _kdSetDriverMode:
           BRA         LAB_8c0a84ce
           NOP
 LAB_8c0a846a:
-          MOV.L       LP_8c0a8584,R3
+          MOV.L       LP_8c0a8582+2,R3    ; _mpdrv_nopcount
           JSR         @R3
           MOV         R14,R4
           BRA         LAB_8c0a84d6
           NOP
 LAB_8c0a8474:
-          MOV.L       LP_8c0a8588,R3
+          MOV.L       LP_8c0a8582+6,R3    ; _mpdrv_timeout
           JSR         @R3
           MOV         R14,R4
           BRA         LAB_8c0a84d6
           NOP
 LAB_8c0a847e:
-          MOV.L       LP_8c0a858c,R3
+          MOV.L       LP_8c0a8582+10,R3   ; _mpdrv_dreqcount
           JSR         @R3
           MOV         R14,R4
           BRA         LAB_8c0a84d6
           NOP
 LAB_8c0a8488:
-          MOV.L       LP_8c0a8590,R3
+          MOV.L       LP_8c0a8582+14,R3   ; _mpdrv_speed
           JSR         @R3
           MOV         R14,R4
           BRA         LAB_8c0a84d6
           NOP
 LAB_8c0a8492:
-          MOV.L       LP_8c0a8594,R3
+          MOV.L       LP_8c0a8582+18,R3   ; _mpdrv_debugmode
           JSR         @R3
           MOV         R14,R4
           BRA         LAB_8c0a84d6
           NOP
 LAB_8c0a849c:
-          MOV.L       LP_8c0a8598,R3
+          MOV.L       LP_8c0a8582+22,R3   ; _mpdrv_swapmode
           JSR         @R3
           MOV         R14,R4
           BRA         LAB_8c0a84d6
           NOP
 LAB_8c0a84a6:
-          MOV.L       LP_8c0a859c,R3
+          MOV.L       LP_8c0a8582+26,R3   ; _mpdrv_optimize
           JSR         @R3
           MOV         R14,R4
           BRA         LAB_8c0a84d6
           NOP
 LAB_8c0a84b0:
-          MOV.L       LP_8c0a85a0,R3
+          MOV.L       LP_8c0a8582+30,R3   ; _mpdrv_rootplay
           JSR         @R3
           MOV         R14,R4
           BRA         LAB_8c0a84d6
           NOP
 LAB_8c0a84ba:
-          MOV.L       LP_8c0a85a4,R3
+          MOV.L       LP_8c0a8582+34,R3   ; _mpdrv_gunmode
           JSR         @R3
           MOV         R14,R4
           BRA         LAB_8c0a84d6
           NOP
 LAB_8c0a84c4:
-          MOV.L       LP_8c0a85a8,R3
+          MOV.L       LP_8c0a8582+38,R3   ; _mpdrv_autoflash
           JSR         @R3
           MOV         R14,R4
           BRA         LAB_8c0a84d6
@@ -2138,144 +2004,119 @@ _kdGetDriverMode:
           BRA         LAB_8c0a8548
           NOP
 LAB_8c0a850c:
-          MOV.L       LP_8c0a85ac,R3
+          MOV.L       LP_8c0a8582+42,R3   ; _mpdrv_get_nopcount
           JMP         @R3
           NOP
 LAB_8c0a8512:
-          MOV.L       LP_8c0a85b0,R2
+          MOV.L       LP_8c0a8582+46,R2   ; _mpdrv_get_timeout
           JMP         @R2
           NOP
 LAB_8c0a8518:
-          MOV.L       LP_8c0a85b4,R3
+          MOV.L       LP_8c0a8582+50,R3   ; _mpdrv_get_dreqcount
           JMP         @R3
           NOP
 LAB_8c0a851e:
-          MOV.L       LP_8c0a85b8,R2
+          MOV.L       LP_8c0a8582+54,R2   ; _mpdrv_get_speed
           JMP         @R2
           NOP
 LAB_8c0a8524:
-          MOV.L       LP_8c0a85bc,R3
+          MOV.L       LP_8c0a8582+58,R3   ; _mpdrv_get_debugmode
           JMP         @R3
           NOP
 LAB_8c0a852a:
-          MOV.L       LP_8c0a85c0,R2
+          MOV.L       LP_8c0a8582+62,R2   ; _mpdrv_get_swapmode
           JMP         @R2
           NOP
 LAB_8c0a8530:
-          MOV.L       LP_8c0a85c4,R3
+          MOV.L       LP_8c0a8582+66,R3   ; _mpdrv_get_optimize
           JMP         @R3
           NOP
 LAB_8c0a8536:
-          MOV.L       LP_8c0a85c8,R2
+          MOV.L       LP_8c0a8582+70,R2   ; _mpdrv_get_rootplay
           JMP         @R2
           NOP
 LAB_8c0a853c:
-          MOV.L       LP_8c0a85cc,R3
+          MOV.L       LP_8c0a8582+74,R3   ; _mpdrv_get_gunmode
           JMP         @R3
           NOP
 LAB_8c0a8542:
-          MOV.L       LP_8c0a85d0,R2
+          MOV.L       LP_8c0a8582+78,R2   ; _mpdrv_get_autoflash
           JMP         @R2
           NOP
 LAB_8c0a8548:
           RTS
           MOV         #-1,R0
 _kdGetSystemInfo:
-          MOV.L       LP_8c0a85d4,R0
+          MOV.L       LP_8c0a8582+82,R0   ; _kdgSystemInfo
           RTS
           NOP
 _kdGetGunPosition:
-          MOV.L       LP_8c0a85d8,R6
+          MOV.L       LP_8c0a8582+86,R6   ; _kdgGunPosition
           MOV.L       @R6,R3
           MOV.L       R3,@R4
           MOV.L       @(4,R6),R2
           RTS
           MOV.L       R2,@R5
 _kdGetGunLatchedPort:
-          MOV.L       LP_8c0a85dc,R3
+          MOV.L       LP_8c0a8582+90,R3   ; _kdgGunLatchedPort
           RTS
           MOV.L       @R3,R0
 _kdSetGunTrigger:
-          MOV.L       LP_8c0a85e0,R3
+          MOV.L       LP_8c0a8582+94,R3   ; _kdgGunReadPort
           ADD         #1,R4
           RTS
           MOV.L       R4,@R3
 _kdSetGunCallback:
-          MOV.L       LP_8c0a85e4,R2
+          MOV.L       LP_8c0a8582+98,R2   ; _kdgGunCallback
           RTS
           MOV.L       R4,@R2
 _kdSetHandler:
           MOV         #31,R3
           CMP/HI      R3,R4
           BT          LAB_8c0a857e
-          MOV.L       LP_8c0a85e8,R0
+          MOV.L       LP_8c0a8582+102,R0  ; _kdgHandler
           SHLL2       R4
           MOV.L       R5,@(R0,R4)
 LAB_8c0a857e:
           RTS
           NOP
+LP_8c0a8582:
           .DATA.W     H'0000
-LP_8c0a8584:
           .DATA.L     _mpdrv_nopcount
-LP_8c0a8588:
           .DATA.L     _mpdrv_timeout
-LP_8c0a858c:
           .DATA.L     _mpdrv_dreqcount
-LP_8c0a8590:
           .DATA.L     _mpdrv_speed
-LP_8c0a8594:
           .DATA.L     _mpdrv_debugmode
-LP_8c0a8598:
           .DATA.L     _mpdrv_swapmode
-LP_8c0a859c:
           .DATA.L     _mpdrv_optimize
-LP_8c0a85a0:
           .DATA.L     _mpdrv_rootplay
-LP_8c0a85a4:
           .DATA.L     _mpdrv_gunmode
-LP_8c0a85a8:
           .DATA.L     _mpdrv_autoflash
-LP_8c0a85ac:
           .DATA.L     _mpdrv_get_nopcount
-LP_8c0a85b0:
           .DATA.L     _mpdrv_get_timeout
-LP_8c0a85b4:
           .DATA.L     _mpdrv_get_dreqcount
-LP_8c0a85b8:
           .DATA.L     _mpdrv_get_speed
-LP_8c0a85bc:
           .DATA.L     _mpdrv_get_debugmode
-LP_8c0a85c0:
           .DATA.L     _mpdrv_get_swapmode
-LP_8c0a85c4:
           .DATA.L     _mpdrv_get_optimize
-LP_8c0a85c8:
           .DATA.L     _mpdrv_get_rootplay
-LP_8c0a85cc:
           .DATA.L     _mpdrv_get_gunmode
-LP_8c0a85d0:
           .DATA.L     _mpdrv_get_autoflash
-LP_8c0a85d4:
           .DATA.L     _kdgSystemInfo
-LP_8c0a85d8:
           .DATA.L     _kdgGunPosition
-LP_8c0a85dc:
           .DATA.L     _kdgGunLatchedPort
-LP_8c0a85e0:
           .DATA.L     _kdgGunReadPort
-LP_8c0a85e4:
           .DATA.L     _kdgGunCallback
-LP_8c0a85e8:
           .DATA.L     _kdgHandler
 _kdSetCallback:
-          MOV.L       LP_8c0a86f4,R2
+          MOV.L       LP_8c0a86ee+6,R2    ; __mp
           MOV         R4,R7
-          MOV.W       LP_8c0a86ee,R0
+          MOV.W       LP_8c0a86ee,R0      ; H'0FC0
           SHLL        R7
           MOV.L       @R2,R3
           MOV.L       @(R0,R3),R1
           ADD         R1,R7
-          MOV.L       LP_8c0a86f8,R1
+          MOV.L       LP_8c0a86ee+10,R1   ; _kdgCbTbl
           MOV         R7,R3
           SHLL        R7
           ADD         R3,R7
@@ -2290,14 +2131,14 @@ _kdSetDeviceRequestEx:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c0a86fc,R3
+          MOV.L       LP_8c0a86ee+14,R3   ; __mp_SemaphoreAddress
           MOV.L       R4,@R15
           MOV.L       R5,@(4,R15)
           MOV.L       @R3,R0
           TAS.B       @R0
           BT          LAB_8c0a8636
-          MOV.L       LP_8c0a8704,R2
-          MOV.L       LP_8c0a8700,R1
+          MOV.L       LP_8c0a86ee+22,R2   ; _mpdrv_dpf
+          MOV.L       LP_8c0a86ee+18,R1   ; _const_8c10d0f8
           JSR         @R2
           MOV.L       R1,@-R15
           ADD         #4,R15
@@ -2307,7 +2148,7 @@ _kdSetDeviceRequestEx:
           RTS
           MOV.L       @R15+,R14
 LAB_8c0a8636:
-          MOV.L       LP_8c0a8708,R3
+          MOV.L       LP_8c0a86ee+26,R3   ; _mpdrv_set_dreq_ns
           JSR         @R3
           MOV.L       @R15,R4
           MOV         R0,R14
@@ -2318,13 +2159,13 @@ LAB_8c0a8636:
           BSR         _kdSetCallback
           MOV.L       @R15,R4
 LAB_8c0a864a:
-          MOV.L       LP_8c0a86fc,R3
+          MOV.L       LP_8c0a86ee+14,R3   ; __mp_SemaphoreAddress
           MOV         #0,R1
-          MOV.L       LP_8c0a86f4,R0
+          MOV.L       LP_8c0a86ee+6,R0    ; __mp
           MOV.L       @R3,R2
           MOV.B       R1,@R2
           MOV.L       @R0,R2
-          MOV.W       LP_8c0a86f0,R0
+          MOV.W       LP_8c0a86ee+2,R0    ; H'10E8
           MOV.L       @(R0,R2),R1
           TST         R1,R1
           BT          LAB_8c0a8662
@@ -2340,14 +2181,14 @@ _kdSetAllStatusRequestEx:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c0a86fc,R3
+          MOV.L       LP_8c0a86ee+14,R3   ; __mp_SemaphoreAddress
           MOV.L       R4,@R15
           MOV.L       R5,@(4,R15)
           MOV.L       @R3,R0
           TAS.B       @R0
           BT          LAB_8c0a8692
-          MOV.L       LP_8c0a8704,R2
-          MOV.L       LP_8c0a8700,R1
+          MOV.L       LP_8c0a86ee+22,R2   ; _mpdrv_dpf
+          MOV.L       LP_8c0a86ee+18,R1   ; _const_8c10d0f8
           JSR         @R2
           MOV.L       R1,@-R15
           ADD         #4,R15
@@ -2357,7 +2198,7 @@ _kdSetAllStatusRequestEx:
           RTS
           MOV.L       @R15+,R14
 LAB_8c0a8692:
-          MOV.L       LP_8c0a870c,R3
+          MOV.L       LP_8c0a86ee+30,R3   ; _mpdrv_set_allstatreq_ns
           JSR         @R3
           MOV.L       @R15,R4
           MOV         R0,R14
@@ -2368,13 +2209,13 @@ LAB_8c0a8692:
           BSR         _kdSetCallback
           MOV.L       @R15,R4
 LAB_8c0a86a6:
-          MOV.L       LP_8c0a86fc,R3
+          MOV.L       LP_8c0a86ee+14,R3   ; __mp_SemaphoreAddress
           MOV         #0,R1
-          MOV.L       LP_8c0a86f4,R0
+          MOV.L       LP_8c0a86ee+6,R0    ; __mp
           MOV.L       @R3,R2
           MOV.B       R1,@R2
           MOV.L       @R0,R2
-          MOV.W       LP_8c0a86f0,R0
+          MOV.W       LP_8c0a86ee+2,R0    ; H'10E8
           MOV.L       @(R0,R2),R1
           TST         R1,R1
           BT          LAB_8c0a86be
@@ -2390,14 +2231,14 @@ _kdSetDeviceResetEx:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c0a86fc,R3
+          MOV.L       LP_8c0a86ee+14,R3   ; __mp_SemaphoreAddress
           MOV.L       R4,@R15
           MOV.L       R5,@(4,R15)
           MOV.L       @R3,R0
           TAS.B       @R0
           BT          LAB_8c0a8710
-          MOV.L       LP_8c0a8704,R2
-          MOV.L       LP_8c0a8700,R1
+          MOV.L       LP_8c0a86ee+22,R2   ; _mpdrv_dpf
+          MOV.L       LP_8c0a86ee+18,R1   ; _const_8c10d0f8
           JSR         @R2
           MOV.L       R1,@-R15
           ADD         #4,R15
@@ -2408,25 +2249,17 @@ _kdSetDeviceResetEx:
           MOV.L       @R15+,R14
 LP_8c0a86ee:
           .DATA.W     H'0FC0
-LP_8c0a86f0:
           .DATA.W     H'10E8
           .DATA.W     H'0000
-LP_8c0a86f4:
           .DATA.L     __mp
-LP_8c0a86f8:
           .DATA.L     _kdgCbTbl
-LP_8c0a86fc:
           .DATA.L     __mp_SemaphoreAddress
-LP_8c0a8700:
           .DATA.L     _const_8c10d0f8
-LP_8c0a8704:
           .DATA.L     _mpdrv_dpf
-LP_8c0a8708:
           .DATA.L     _mpdrv_set_dreq_ns
-LP_8c0a870c:
           .DATA.L     _mpdrv_set_allstatreq_ns
 LAB_8c0a8710:
-          MOV.L       LP_8c0a8800,R3
+          MOV.L       LP_8c0a87fe+2,R3    ; _mpdrv_set_dreset_ns
           JSR         @R3
           MOV.L       @R15,R4
           MOV         R0,R14
@@ -2437,13 +2270,13 @@ LAB_8c0a8710:
           BSR         _kdSetCallback
           MOV.L       @R15,R4
 LAB_8c0a8724:
-          MOV.L       LP_8c0a8804,R3
+          MOV.L       LP_8c0a87fe+6,R3    ; __mp_SemaphoreAddress
           MOV         #0,R1
-          MOV.L       LP_8c0a8808,R0
+          MOV.L       LP_8c0a87fe+10,R0   ; __mp
           MOV.L       @R3,R2
           MOV.B       R1,@R2
           MOV.L       @R0,R2
-          MOV.W       LP_8c0a87fe,R0
+          MOV.W       LP_8c0a87fe,R0      ; H'10E8
           MOV.L       @(R0,R2),R1
           TST         R1,R1
           BT          LAB_8c0a873c
@@ -2459,14 +2292,14 @@ _kdSetDeviceKillEx:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c0a8804,R3
+          MOV.L       LP_8c0a87fe+6,R3    ; __mp_SemaphoreAddress
           MOV.L       R4,@R15
           MOV.L       R5,@(4,R15)
           MOV.L       @R3,R0
           TAS.B       @R0
           BT          LAB_8c0a876c
-          MOV.L       LP_8c0a8810,R2
-          MOV.L       LP_8c0a880c,R1
+          MOV.L       LP_8c0a87fe+18,R2   ; _mpdrv_dpf
+          MOV.L       LP_8c0a87fe+14,R1   ; _const_8c10d0f8
           JSR         @R2
           MOV.L       R1,@-R15
           ADD         #4,R15
@@ -2476,7 +2309,7 @@ _kdSetDeviceKillEx:
           RTS
           MOV.L       @R15+,R14
 LAB_8c0a876c:
-          MOV.L       LP_8c0a8814,R3
+          MOV.L       LP_8c0a87fe+22,R3   ; _mpdrv_set_dkill_ns
           JSR         @R3
           MOV.L       @R15,R4
           MOV         R0,R14
@@ -2487,13 +2320,13 @@ LAB_8c0a876c:
           BSR         _kdSetCallback
           MOV.L       @R15,R4
 LAB_8c0a8780:
-          MOV.L       LP_8c0a8804,R3
+          MOV.L       LP_8c0a87fe+6,R3    ; __mp_SemaphoreAddress
           MOV         #0,R1
-          MOV.L       LP_8c0a8808,R0
+          MOV.L       LP_8c0a87fe+10,R0   ; __mp
           MOV.L       @R3,R2
           MOV.B       R1,@R2
           MOV.L       @R0,R2
-          MOV.W       LP_8c0a87fe,R0
+          MOV.W       LP_8c0a87fe,R0      ; H'10E8
           MOV.L       @(R0,R2),R1
           TST         R1,R1
           BT          LAB_8c0a8798
@@ -2509,14 +2342,14 @@ _kdSetGetConditionEx:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c0a8804,R3
+          MOV.L       LP_8c0a87fe+6,R3    ; __mp_SemaphoreAddress
           MOV.L       R4,@R15
           MOV.L       R6,@(4,R15)
           MOV.L       @R3,R0
           TAS.B       @R0
           BT          LAB_8c0a87c8
-          MOV.L       LP_8c0a8810,R2
-          MOV.L       LP_8c0a880c,R1
+          MOV.L       LP_8c0a87fe+18,R2   ; _mpdrv_dpf
+          MOV.L       LP_8c0a87fe+14,R1   ; _const_8c10d0f8
           JSR         @R2
           MOV.L       R1,@-R15
           ADD         #4,R15
@@ -2526,7 +2359,7 @@ _kdSetGetConditionEx:
           RTS
           MOV.L       @R15+,R14
 LAB_8c0a87c8:
-          MOV.L       LP_8c0a8818,R3
+          MOV.L       LP_8c0a87fe+26,R3   ; _mpdrv_set_getcond_ns
           JSR         @R3
           MOV.L       @R15,R4
           MOV         R0,R14
@@ -2537,13 +2370,13 @@ LAB_8c0a87c8:
           BSR         _kdSetCallback
           MOV.L       @R15,R4
 LAB_8c0a87dc:
-          MOV.L       LP_8c0a8804,R3
+          MOV.L       LP_8c0a87fe+6,R3    ; __mp_SemaphoreAddress
           MOV         #0,R1
-          MOV.L       LP_8c0a8808,R0
+          MOV.L       LP_8c0a87fe+10,R0   ; __mp
           MOV.L       @R3,R2
           MOV.B       R1,@R2
           MOV.L       @R0,R2
-          MOV.W       LP_8c0a87fe,R0
+          MOV.W       LP_8c0a87fe,R0      ; H'10E8
           MOV.L       @(R0,R2),R1
           TST         R1,R1
           BT          LAB_8c0a87f4
@@ -2557,32 +2390,25 @@ LAB_8c0a87f4:
           MOV.L       @R15+,R14
 LP_8c0a87fe:
           .DATA.W     H'10E8
-LP_8c0a8800:
           .DATA.L     _mpdrv_set_dreset_ns
-LP_8c0a8804:
           .DATA.L     __mp_SemaphoreAddress
-LP_8c0a8808:
           .DATA.L     __mp
-LP_8c0a880c:
           .DATA.L     _const_8c10d0f8
-LP_8c0a8810:
           .DATA.L     _mpdrv_dpf
-LP_8c0a8814:
           .DATA.L     _mpdrv_set_dkill_ns
-LP_8c0a8818:
           .DATA.L     _mpdrv_set_getcond_ns
 _kdSetGetMediaInfoEx:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c0a8900,R3
+          MOV.L       LP_8c0a88fc+4,R3    ; __mp_SemaphoreAddress
           MOV.L       R4,@R15
           MOV.L       R7,@(4,R15)
           MOV.L       @R3,R0
           TAS.B       @R0
           BT          LAB_8c0a8842
-          MOV.L       LP_8c0a8908,R2
-          MOV.L       LP_8c0a8904,R1
+          MOV.L       LP_8c0a88fc+12,R2   ; _mpdrv_dpf
+          MOV.L       LP_8c0a88fc+8,R1    ; _const_8c10d0f8
           JSR         @R2
           MOV.L       R1,@-R15
           ADD         #4,R15
@@ -2592,7 +2418,7 @@ _kdSetGetMediaInfoEx:
           RTS
           MOV.L       @R15+,R14
 LAB_8c0a8842:
-          MOV.L       LP_8c0a890c,R3
+          MOV.L       LP_8c0a88fc+16,R3   ; _mpdrv_set_getminfo_ns
           JSR         @R3
           MOV.L       @R15,R4
           MOV         R0,R14
@@ -2603,13 +2429,13 @@ LAB_8c0a8842:
           BSR         _kdSetCallback
           MOV.L       @R15,R4
 LAB_8c0a8856:
-          MOV.L       LP_8c0a8900,R3
+          MOV.L       LP_8c0a88fc+4,R3    ; __mp_SemaphoreAddress
           MOV         #0,R1
-          MOV.L       LP_8c0a8910,R0
+          MOV.L       LP_8c0a88fc+20,R0   ; __mp
           MOV.L       @R3,R2
           MOV.B       R1,@R2
           MOV.L       @R0,R2
-          MOV.W       LP_8c0a88fc,R0
+          MOV.W       LP_8c0a88fc,R0      ; H'10E8
           MOV.L       @(R0,R2),R1
           TST         R1,R1
           BT          LAB_8c0a886e
@@ -2625,13 +2451,13 @@ _kdSetBlockReadEx:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a8900,R3
+          MOV.L       LP_8c0a88fc+4,R3    ; __mp_SemaphoreAddress
           MOV.L       R4,@R15
           MOV.L       @R3,R0
           TAS.B       @R0
           BT          LAB_8c0a889c
-          MOV.L       LP_8c0a8908,R2
-          MOV.L       LP_8c0a8904,R1
+          MOV.L       LP_8c0a88fc+12,R2   ; _mpdrv_dpf
+          MOV.L       LP_8c0a88fc+8,R1    ; _const_8c10d0f8
           JSR         @R2
           MOV.L       R1,@-R15
           ADD         #4,R15
@@ -2643,7 +2469,7 @@ _kdSetBlockReadEx:
 LAB_8c0a889c:
           MOV.L       @(12,R15),R3
           MOV.L       R3,@-R15
-          MOV.L       LP_8c0a8914,R3
+          MOV.L       LP_8c0a88fc+24,R3   ; _mpdrv_set_bread_ns
           JSR         @R3
           MOV.L       @(4,R15),R4
           MOV         R0,R14
@@ -2655,13 +2481,13 @@ LAB_8c0a889c:
           BSR         _kdSetCallback
           MOV.L       @R15,R4
 LAB_8c0a88b6:
-          MOV.L       LP_8c0a8900,R3
+          MOV.L       LP_8c0a88fc+4,R3    ; __mp_SemaphoreAddress
           MOV         #0,R1
-          MOV.L       LP_8c0a8910,R0
+          MOV.L       LP_8c0a88fc+20,R0   ; __mp
           MOV.L       @R3,R2
           MOV.B       R1,@R2
           MOV.L       @R0,R2
-          MOV.W       LP_8c0a88fc,R0
+          MOV.W       LP_8c0a88fc,R0      ; H'10E8
           MOV.L       @(R0,R2),R1
           TST         R1,R1
           BT          LAB_8c0a88ce
@@ -2677,13 +2503,13 @@ _kdSetBlockWriteEx:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a8900,R3
+          MOV.L       LP_8c0a88fc+4,R3    ; __mp_SemaphoreAddress
           MOV.L       R4,@R15
           MOV.L       @R3,R0
           TAS.B       @R0
           BT          LAB_8c0a8918
-          MOV.L       LP_8c0a8908,R2
-          MOV.L       LP_8c0a8904,R1
+          MOV.L       LP_8c0a88fc+12,R2   ; _mpdrv_dpf
+          MOV.L       LP_8c0a88fc+8,R1    ; _const_8c10d0f8
           JSR         @R2
           MOV.L       R1,@-R15
           ADD         #4,R15
@@ -2695,17 +2521,11 @@ _kdSetBlockWriteEx:
 LP_8c0a88fc:
           .DATA.W     H'10E8
           .DATA.W     H'0000
-LP_8c0a8900:
           .DATA.L     __mp_SemaphoreAddress
-LP_8c0a8904:
           .DATA.L     _const_8c10d0f8
-LP_8c0a8908:
           .DATA.L     _mpdrv_dpf
-LP_8c0a890c:
           .DATA.L     _mpdrv_set_getminfo_ns
-LP_8c0a8910:
           .DATA.L     __mp
-LP_8c0a8914:
           .DATA.L     _mpdrv_set_bread_ns
 LAB_8c0a8918:
           MOV.L       @(20,R15),R3
@@ -2714,7 +2534,7 @@ LAB_8c0a8918:
           MOV.L       R2,@-R15
           MOV.L       @(20,R15),R3
           MOV.L       R3,@-R15
-          MOV.L       LP_8c0a8a1c,R3
+          MOV.L       LP_8c0a8a18+4,R3    ; _mpdrv_set_bwrite_ns
           JSR         @R3
           MOV.L       @(12,R15),R4
           MOV         R0,R14
@@ -2726,13 +2546,13 @@ LAB_8c0a8918:
           BSR         _kdSetCallback
           MOV.L       @R15,R4
 LAB_8c0a893a:
-          MOV.L       LP_8c0a8a20,R3
+          MOV.L       LP_8c0a8a18+8,R3    ; __mp_SemaphoreAddress
           MOV         #0,R1
-          MOV.L       LP_8c0a8a24,R0
+          MOV.L       LP_8c0a8a18+12,R0   ; __mp
           MOV.L       @R3,R2
           MOV.B       R1,@R2
           MOV.L       @R0,R2
-          MOV.W       LP_8c0a8a18,R0
+          MOV.W       LP_8c0a8a18,R0      ; H'10E8
           MOV.L       @(R0,R2),R1
           TST         R1,R1
           BT          LAB_8c0a8952
@@ -2748,13 +2568,13 @@ _kdSetGetLastErrorEx:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a8a20,R3
+          MOV.L       LP_8c0a8a18+8,R3    ; __mp_SemaphoreAddress
           MOV.L       R4,@R15
           MOV.L       @R3,R0
           TAS.B       @R0
           BT          LAB_8c0a8980
-          MOV.L       LP_8c0a8a2c,R2
-          MOV.L       LP_8c0a8a28,R1
+          MOV.L       LP_8c0a8a18+20,R2   ; _mpdrv_dpf
+          MOV.L       LP_8c0a8a18+16,R1   ; _const_8c10d0f8
           JSR         @R2
           MOV.L       R1,@-R15
           ADD         #4,R15
@@ -2766,7 +2586,7 @@ _kdSetGetLastErrorEx:
 LAB_8c0a8980:
           MOV.L       @(12,R15),R3
           MOV.L       R3,@-R15
-          MOV.L       LP_8c0a8a30,R3
+          MOV.L       LP_8c0a8a18+24,R3   ; _mpdrv_set_getlerr_ns
           JSR         @R3
           MOV.L       @(4,R15),R4
           MOV         R0,R14
@@ -2778,13 +2598,13 @@ LAB_8c0a8980:
           BSR         _kdSetCallback
           MOV.L       @R15,R4
 LAB_8c0a899a:
-          MOV.L       LP_8c0a8a20,R3
+          MOV.L       LP_8c0a8a18+8,R3    ; __mp_SemaphoreAddress
           MOV         #0,R1
-          MOV.L       LP_8c0a8a24,R0
+          MOV.L       LP_8c0a8a18+12,R0   ; __mp
           MOV.L       @R3,R2
           MOV.B       R1,@R2
           MOV.L       @R0,R2
-          MOV.W       LP_8c0a8a18,R0
+          MOV.W       LP_8c0a8a18,R0      ; H'10E8
           MOV.L       @(R0,R2),R1
           TST         R1,R1
           BT          LAB_8c0a89b2
@@ -2800,14 +2620,14 @@ _kdSetARControlEx:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c0a8a20,R3
+          MOV.L       LP_8c0a8a18+8,R3    ; __mp_SemaphoreAddress
           MOV.L       R4,@R15
           MOV.L       R6,@(4,R15)
           MOV.L       @R3,R0
           TAS.B       @R0
           BT          LAB_8c0a89e2
-          MOV.L       LP_8c0a8a2c,R2
-          MOV.L       LP_8c0a8a28,R1
+          MOV.L       LP_8c0a8a18+20,R2   ; _mpdrv_dpf
+          MOV.L       LP_8c0a8a18+16,R1   ; _const_8c10d0f8
           JSR         @R2
           MOV.L       R1,@-R15
           ADD         #4,R15
@@ -2817,7 +2637,7 @@ _kdSetARControlEx:
           RTS
           MOV.L       @R15+,R14
 LAB_8c0a89e2:
-          MOV.L       LP_8c0a8a34,R3
+          MOV.L       LP_8c0a8a18+28,R3   ; _mpdrv_set_arctrl_ns
           JSR         @R3
           MOV.L       @R15,R4
           MOV         R0,R14
@@ -2828,13 +2648,13 @@ LAB_8c0a89e2:
           BSR         _kdSetCallback
           MOV.L       @R15,R4
 LAB_8c0a89f6:
-          MOV.L       LP_8c0a8a20,R3
+          MOV.L       LP_8c0a8a18+8,R3    ; __mp_SemaphoreAddress
           MOV         #0,R1
-          MOV.L       LP_8c0a8a24,R0
+          MOV.L       LP_8c0a8a18+12,R0   ; __mp
           MOV.L       @R3,R2
           MOV.B       R1,@R2
           MOV.L       @R0,R2
-          MOV.W       LP_8c0a8a18,R0
+          MOV.W       LP_8c0a8a18,R0      ; H'10E8
           MOV.L       @(R0,R2),R1
           TST         R1,R1
           BT          LAB_8c0a8a0e
@@ -2849,32 +2669,25 @@ LAB_8c0a8a0e:
 LP_8c0a8a18:
           .DATA.W     H'10E8
           .DATA.W     H'0000
-LP_8c0a8a1c:
           .DATA.L     _mpdrv_set_bwrite_ns
-LP_8c0a8a20:
           .DATA.L     __mp_SemaphoreAddress
-LP_8c0a8a24:
           .DATA.L     __mp
-LP_8c0a8a28:
           .DATA.L     _const_8c10d0f8
-LP_8c0a8a2c:
           .DATA.L     _mpdrv_dpf
-LP_8c0a8a30:
           .DATA.L     _mpdrv_set_getlerr_ns
-LP_8c0a8a34:
           .DATA.L     _mpdrv_set_arctrl_ns
 _kdSetFT4ControlEx:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c0a8af0,R3
+          MOV.L       LP_8c0a8aee+2,R3    ; __mp_SemaphoreAddress
           MOV.L       R4,@R15
           MOV.L       R6,@(4,R15)
           MOV.L       @R3,R0
           TAS.B       @R0
           BT          LAB_8c0a8a5e
-          MOV.L       LP_8c0a8af8,R2
-          MOV.L       LP_8c0a8af4,R1
+          MOV.L       LP_8c0a8aee+10,R2   ; _mpdrv_dpf
+          MOV.L       LP_8c0a8aee+6,R1    ; _const_8c10d0f8
           JSR         @R2
           MOV.L       R1,@-R15
           ADD         #4,R15
@@ -2884,7 +2697,7 @@ _kdSetFT4ControlEx:
           RTS
           MOV.L       @R15+,R14
 LAB_8c0a8a5e:
-          MOV.L       LP_8c0a8afc,R3
+          MOV.L       LP_8c0a8aee+14,R3   ; _mpdrv_set_ft4ctrl_ns
           JSR         @R3
           MOV.L       @R15,R4
           MOV         R0,R14
@@ -2895,13 +2708,13 @@ LAB_8c0a8a5e:
           BSR         _kdSetCallback
           MOV.L       @R15,R4
 LAB_8c0a8a72:
-          MOV.L       LP_8c0a8af0,R3
+          MOV.L       LP_8c0a8aee+2,R3    ; __mp_SemaphoreAddress
           MOV         #0,R1
-          MOV.L       LP_8c0a8b00,R0
+          MOV.L       LP_8c0a8aee+18,R0   ; __mp
           MOV.L       @R3,R2
           MOV.B       R1,@R2
           MOV.L       @R0,R2
-          MOV.W       LP_8c0a8aee,R0
+          MOV.W       LP_8c0a8aee,R0      ; H'10E8
           MOV.L       @(R0,R2),R1
           TST         R1,R1
           BT          LAB_8c0a8a8a
@@ -2917,13 +2730,13 @@ _kdSetSetConditionEx:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a8af0,R3
+          MOV.L       LP_8c0a8aee+2,R3    ; __mp_SemaphoreAddress
           MOV.L       R4,@R15
           MOV.L       @R3,R0
           TAS.B       @R0
           BT          LAB_8c0a8ab8
-          MOV.L       LP_8c0a8af8,R2
-          MOV.L       LP_8c0a8af4,R1
+          MOV.L       LP_8c0a8aee+10,R2   ; _mpdrv_dpf
+          MOV.L       LP_8c0a8aee+6,R1    ; _const_8c10d0f8
           JSR         @R2
           MOV.L       R1,@-R15
           ADD         #4,R15
@@ -2933,7 +2746,7 @@ _kdSetSetConditionEx:
           RTS
           MOV.L       @R15+,R14
 LAB_8c0a8ab8:
-          MOV.L       LP_8c0a8b04,R3
+          MOV.L       LP_8c0a8aee+22,R3   ; _mpdrv_set_setcond_ns
           JSR         @R3
           MOV.L       @R15,R4
           MOV         R0,R14
@@ -2944,13 +2757,13 @@ LAB_8c0a8ab8:
           BSR         _kdSetCallback
           MOV.L       @R15,R4
 LAB_8c0a8acc:
-          MOV.L       LP_8c0a8af0,R3
+          MOV.L       LP_8c0a8aee+2,R3    ; __mp_SemaphoreAddress
           MOV         #0,R1
-          MOV.L       LP_8c0a8b00,R0
+          MOV.L       LP_8c0a8aee+18,R0   ; __mp
           MOV.L       @R3,R2
           MOV.B       R1,@R2
           MOV.L       @R0,R2
-          MOV.W       LP_8c0a8aee,R0
+          MOV.W       LP_8c0a8aee,R0      ; H'10E8
           MOV.L       @(R0,R2),R1
           TST         R1,R1
           BT          LAB_8c0a8ae4
@@ -2964,17 +2777,11 @@ LAB_8c0a8ae4:
           MOV.L       @R15+,R14
 LP_8c0a8aee:
           .DATA.W     H'10E8
-LP_8c0a8af0:
           .DATA.L     __mp_SemaphoreAddress
-LP_8c0a8af4:
           .DATA.L     _const_8c10d0f8
-LP_8c0a8af8:
           .DATA.L     _mpdrv_dpf
-LP_8c0a8afc:
           .DATA.L     _mpdrv_set_ft4ctrl_ns
-LP_8c0a8b00:
           .DATA.L     __mp
-LP_8c0a8b04:
           .DATA.L     _mpdrv_set_setcond_ns
           .SECTION    CSG, DATA, ALIGN=4
 _kdgChLevel:

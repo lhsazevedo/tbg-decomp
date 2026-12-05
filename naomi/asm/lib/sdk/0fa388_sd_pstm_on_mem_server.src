@@ -20,56 +20,56 @@ _sdPstmOnMemServer:
           MOV.L       R8,@-R15
           STS.L       PR,@-R15
           ADD         #-12,R15
-          MOV.L       LP_8c0fa428,R3
+          MOV.L       LP_8c0fa41c+12,R3   ; _sdgWrkPtr
           MOV         R4,R11
           MOV         #0,R13
           MOV.L       @R3,R4
           TST         R4,R4
           BF/S        LAB_8c0fa3ae
           MOV         R13,R10
-          MOV.L       LP_8c0fa42c,R10
+          MOV.L       LP_8c0fa41c+16,R10  ; H'0D000001
           BRA         LAB_8c0fa4c0
           NOP
 LAB_8c0fa3ae:
           TST         R11,R11
           BF          LAB_8c0fa3b8
-          MOV.L       LP_8c0fa430,R10
+          MOV.L       LP_8c0fa41c+20,R10  ; H'07000103
           BRA         LAB_8c0fa4c0
           NOP
 LAB_8c0fa3b8:
-          MOV.W       LP_8c0fa41c,R3
+          MOV.W       LP_8c0fa41c,R3      ; H'02A0
           MOV.B       @R11,R5
           MOV.L       @(4,R4),R2
           MULS.W      R3,R5
-          MOV.W       LP_8c0fa41e,R0
+          MOV.W       LP_8c0fa41c+2,R0    ; H'0264
           STS         MACL,R14
           ADD         R2,R14
           MOV.L       @(R0,R14),R0
           CMP/EQ      #1,R0
           BF          LAB_8c0fa4c0
-          MOV.L       LP_8c0fa434,R3
-          MOV.W       LP_8c0fa420,R0
+          MOV.L       LP_8c0fa41c+24,R3   ; _sdMemBlkCheck
+          MOV.W       LP_8c0fa41c+4,R0    ; H'0290
           JSR         @R3
           MOV.L       @(R0,R14),R4
           TST         R0,R0
           BF          LAB_8c0fa4c0
-          MOV.W       LP_8c0fa420,R0
+          MOV.W       LP_8c0fa41c+4,R0    ; H'0290
           MOV.L       @(R0,R14),R2
-          MOV.W       LP_8c0fa422,R0
+          MOV.W       LP_8c0fa41c+6,R0    ; H'0280
           MOV.L       @(16,R2),R3
           MOV         R3,R1
           MOV.L       R3,@(8,R15)
           MOV.L       @(R0,R14),R2
           CMP/GT      R2,R1
           BT          LAB_8c0fa418
-          MOV.W       LP_8c0fa424,R0
+          MOV.W       LP_8c0fa41c+8,R0    ; H'026C
           MOV.L       @(R0,R14),R0
           CMP/EQ      #1,R0
           BF          LAB_8c0fa40e
           BRA         LAB_8c0fa404
           MOV         R13,R4
 LAB_8c0fa3f6:
-          MOV.W       LP_8c0fa422,R2
+          MOV.W       LP_8c0fa41c+6,R2    ; H'0280
           MOV         R4,R3
           SHLL2       R3
           ADD         R14,R2
@@ -83,7 +83,7 @@ LAB_8c0fa404:
           BRA         LAB_8c0fa4c0
           NOP
 LAB_8c0fa40e:
-          MOV.L       LP_8c0fa438,R2
+          MOV.L       LP_8c0fa41c+28,R2   ; _sdPstmStop
           JSR         @R2
           MOV         R11,R4
           BRA         LAB_8c0fa4c0
@@ -93,29 +93,20 @@ LAB_8c0fa418:
           MOV         R13,R12
 LP_8c0fa41c:
           .DATA.W     H'02A0
-LP_8c0fa41e:
           .DATA.W     H'0264
-LP_8c0fa420:
           .DATA.W     H'0290
-LP_8c0fa422:
           .DATA.W     H'0280
-LP_8c0fa424:
           .DATA.W     H'026C
           .DATA.W     H'0000
-LP_8c0fa428:
           .DATA.L     _sdgWrkPtr
-LP_8c0fa42c:
           .DATA.L     H'0D000001
-LP_8c0fa430:
           .DATA.L     H'07000103
-LP_8c0fa434:
           .DATA.L     _sdMemBlkCheck
-LP_8c0fa438:
           .DATA.L     _sdPstmStop
 LAB_8c0fa43c:
-          MOV.W       LP_8c0fa4e2,R0
+          MOV.W       LP_8c0fa4e2,R0      ; H'0268
           MOV         R15,R7
-          MOV.L       LP_8c0fa4ec,R3
+          MOV.L       LP_8c0fa4e2+10,R3   ; _sdPstmIsTransferWaveData
           ADD         #4,R7
           MOV.L       @(R0,R14),R6
           MOV         R12,R5
@@ -124,12 +115,12 @@ LAB_8c0fa43c:
           MOV.L       @(4,R15),R0
           CMP/EQ      #1,R0
           BF          LAB_8c0fa498
-          MOV.W       LP_8c0fa4e4,R9
+          MOV.W       LP_8c0fa4e2+2,R9    ; H'0290
           MOV         R12,R8
           SHLL2       R8
-          MOV.W       LP_8c0fa4e6,R5
+          MOV.W       LP_8c0fa4e2+4,R5    ; H'0280
           ADD         R14,R9
-          MOV.W       LP_8c0fa4e2,R0
+          MOV.W       LP_8c0fa4e2,R0      ; H'0268
           ADD         R8,R9
           MOV.L       @R9,R9
           ADD         R14,R5
@@ -142,17 +133,17 @@ LAB_8c0fa43c:
           MOV.L       @(4,R15),R5
           MOV.L       @(R0,R14),R6
           ADD         R3,R5
-          MOV.L       LP_8c0fa4f0,R3
+          MOV.L       LP_8c0fa4e2+14,R3   ; _sdMemBlkSetRealUsePrm
           JSR         @R3
           MOV         R9,R4
           ADD         #4,R15
-          MOV.L       LP_8c0fa4f4,R2
+          MOV.L       LP_8c0fa4e2+18,R2   ; _sdPstmTransferWaveData
           MOV         R12,R5
           MOV         R9,R6
           JSR         @R2
           MOV         R11,R4
-          MOV.W       LP_8c0fa4e6,R3
-          MOV.W       LP_8c0fa4e2,R0
+          MOV.W       LP_8c0fa4e2+4,R3    ; H'0280
+          MOV.W       LP_8c0fa4e2,R0      ; H'0268
           ADD         R14,R3
           ADD         R3,R8
           MOV.L       @(R0,R14),R3
@@ -165,12 +156,12 @@ LAB_8c0fa49a:
           MOV.B       @(9,R14),R0
           CMP/GE      R0,R12
           BF          LAB_8c0fa43c
-          MOV.W       LP_8c0fa4e8,R0
+          MOV.W       LP_8c0fa4e2+6,R0    ; H'0260
           MOV.L       @(R0,R14),R0
           CMP/EQ      #1,R0
           BF          LAB_8c0fa4c0
-          MOV.W       LP_8c0fa4ea,R0
-          MOV.L       LP_8c0fa4f8,R3
+          MOV.W       LP_8c0fa4e2+8,R0    ; H'025C
+          MOV.L       LP_8c0fa4e2+22,R3   ; _sdPstmPlay
           MOV.L       @(R0,R14),R6
           ADD         #-4,R0
           MOV.L       @(R0,R14),R5
@@ -179,13 +170,13 @@ LAB_8c0fa49a:
           MOV         R0,R10
           TST         R10,R10
           BF          LAB_8c0fa4c0
-          MOV.W       LP_8c0fa4e8,R0
+          MOV.W       LP_8c0fa4e2+6,R0    ; H'0260
           MOV.L       R13,@(R0,R14)
 LAB_8c0fa4c0:
           TST         R10,R10
           BT          LAB_8c0fa4cc
-          MOV.L       LP_8c0fa500,R2
-          MOV.L       LP_8c0fa4fc,R4
+          MOV.L       LP_8c0fa4e2+30,R2   ; _sdSysErrTrap
+          MOV.L       LP_8c0fa4e2+26,R4   ; _sdPstmOnMemServer
           JSR         @R2
           MOV         R10,R5
 LAB_8c0fa4cc:
@@ -202,24 +193,14 @@ LAB_8c0fa4cc:
           MOV.L       @R15+,R14
 LP_8c0fa4e2:
           .DATA.W     H'0268
-LP_8c0fa4e4:
           .DATA.W     H'0290
-LP_8c0fa4e6:
           .DATA.W     H'0280
-LP_8c0fa4e8:
           .DATA.W     H'0260
-LP_8c0fa4ea:
           .DATA.W     H'025C
-LP_8c0fa4ec:
           .DATA.L     _sdPstmIsTransferWaveData
-LP_8c0fa4f0:
           .DATA.L     _sdMemBlkSetRealUsePrm
-LP_8c0fa4f4:
           .DATA.L     _sdPstmTransferWaveData
-LP_8c0fa4f8:
           .DATA.L     _sdPstmPlay
-LP_8c0fa4fc:
           .DATA.L     _sdPstmOnMemServer
-LP_8c0fa500:
           .DATA.L     _sdSysErrTrap
           .END

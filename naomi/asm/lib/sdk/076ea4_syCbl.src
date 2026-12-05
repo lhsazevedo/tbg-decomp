@@ -9,10 +9,10 @@
           .SECTION    PSG, CODE, ALIGN=4
 _syCblCheckCable:
           STS.L       PR,@-R15
-          MOV.L       LP_8c076f10,R3
+          MOV.L       LP_8c076f0e+2,R3    ; _nlaGetBootFlag
           JSR         @R3
           NOP
-          MOV.L       LP_8c076f14,R2
+          MOV.L       LP_8c076f0e+6,R2    ; _nlaGetSystemFlag
           JSR         @R2
           NOP
           MOV         R0,R4
@@ -68,10 +68,9 @@ LAB_8c076f04:
           LDS.L       @R15+,PR
           RTS
           NOP
+LP_8c076f0e:
           .DATA.W     H'0000
-LP_8c076f10:
           .DATA.L     _nlaGetBootFlag
-LP_8c076f14:
           .DATA.L     _nlaGetSystemFlag
           .SECTION    DSG, DATA, ALIGN=4
 _sygCblBuild:

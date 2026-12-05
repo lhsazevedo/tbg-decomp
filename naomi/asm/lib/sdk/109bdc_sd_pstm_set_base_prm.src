@@ -9,7 +9,7 @@ _sdPstmSetBasePrm:
           MOV.L       R12,@-R15
           MOV.L       R11,@-R15
           MOV.L       R10,@-R15
-          MOV.L       LP_8c109cd8,R3
+          MOV.L       LP_8c109cd0+8,R3    ; _sdgWrkPtr
           MOV.L       R9,@-R15
           MOV.L       R8,@-R15
           STS.L       PR,@-R15
@@ -17,13 +17,13 @@ _sdPstmSetBasePrm:
           TST         R1,R1
           BF/S        LAB_8c109bfa
           MOV         #0,R12
-          MOV.L       LP_8c109cdc,R12
+          MOV.L       LP_8c109cd0+12,R12  ; H'0D000001
           BRA         LAB_8c109cb2
           NOP
 LAB_8c109bfa:
           TST         R4,R4
           BF          LAB_8c109c04
-          MOV.L       LP_8c109ce0,R12
+          MOV.L       LP_8c109cd0+16,R12  ; H'07000103
           BRA         LAB_8c109cb2
           NOP
 LAB_8c109c04:
@@ -37,11 +37,11 @@ LAB_8c109c04:
           CMP/GE      R2,R13
           BF          LAB_8c109c1c
 LAB_8c109c16:
-          MOV.L       LP_8c109ce4,R12
+          MOV.L       LP_8c109cd0+20,R12  ; H'03000001
           BRA         LAB_8c109cb2
           NOP
 LAB_8c109c1c:
-          MOV.W       LP_8c109cd0,R3
+          MOV.W       LP_8c109cd0,R3      ; H'02A0
           MOV         #40,R0
           MOV.B       @R4,R4
           MOV         #-1,R10
@@ -100,18 +100,18 @@ LAB_8c109c44:
           SHLL        R1
           CMP/EQ      #-1,R0
           BF          LAB_8c109c98
-          MOV.W       LP_8c109cd2,R2
+          MOV.W       LP_8c109cd0+2,R2    ; H'020C
           ADD         R4,R2
           ADD         R2,R1
           BRA         LAB_8c109ca0
           MOV.W       R10,@R1
 LAB_8c109c98:
-          MOV.W       LP_8c109cd2,R2
+          MOV.W       LP_8c109cd0+2,R2    ; H'020C
           ADD         R4,R2
           ADD         R2,R1
           MOV.W       R8,@R1
 LAB_8c109ca0:
-          MOV.W       LP_8c109cd4,R3
+          MOV.W       LP_8c109cd0+4,R3    ; H'0214
           MOV         #44,R0
           MOV.B       @(R0,R15),R2
           ADD         R4,R3
@@ -125,8 +125,8 @@ LAB_8c109cae:
 LAB_8c109cb2:
           TST         R12,R12
           BT          LAB_8c109cbe
-          MOV.L       LP_8c109cec,R3
-          MOV.L       LP_8c109ce8,R4
+          MOV.L       LP_8c109cd0+28,R3   ; _sdSysErrTrap
+          MOV.L       LP_8c109cd0+24,R4   ; _sdPstmSetBasePrm
           JSR         @R3
           MOV         R12,R5
 LAB_8c109cbe:
@@ -141,21 +141,13 @@ LAB_8c109cbe:
           MOV.L       @R15+,R13
 LP_8c109cd0:
           .DATA.W     H'02A0
-LP_8c109cd2:
           .DATA.W     H'020C
-LP_8c109cd4:
           .DATA.W     H'0214
           .DATA.W     H'0000
-LP_8c109cd8:
           .DATA.L     _sdgWrkPtr
-LP_8c109cdc:
           .DATA.L     H'0D000001
-LP_8c109ce0:
           .DATA.L     H'07000103
-LP_8c109ce4:
           .DATA.L     H'03000001
-LP_8c109ce8:
           .DATA.L     _sdPstmSetBasePrm
-LP_8c109cec:
           .DATA.L     _sdSysErrTrap
           .END

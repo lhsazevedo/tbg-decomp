@@ -26,19 +26,19 @@ _njLoadPvrHeader:
           STS.L       PR,@-R15
           ADD         #-4,R15
           MOV         #-1,R3
-          MOV.L       LP_8c0c53c8,R10
-          MOV.L       LP_8c0c53cc,R12
+          MOV.L       LP_8c0c53c8,R10     ; _njMemCopy
+          MOV.L       LP_8c0c53c8+4,R12   ; H'54525650
           MOV         R5,R11
           MOV.L       R4,@R15
           MOV         R6,R14
           MOV.L       R3,@R11
 LAB_8c0c5278:
           MOV.L       @R14+,R13
-          MOV.L       LP_8c0c53cc,R1
+          MOV.L       LP_8c0c53c8+4,R1    ; H'54525650
           MOV         R13,R0
           CMP/EQ      R1,R0
           BT          LAB_8c0c528c
-          MOV.L       LP_8c0c53d0,R1
+          MOV.L       LP_8c0c53c8+8,R1    ; H'58494247
           CMP/EQ      R1,R0
           BT          LAB_8c0c529a
           BRA         LAB_8c0c52a8
@@ -82,7 +82,7 @@ _njGetTexSurface:
           ADD         #24,R3
           MOV.L       R3,@(8,R15)
           MOV.W       @(4,R5),R0
-          MOV.L       LP_8c0c53d4,R3
+          MOV.L       LP_8c0c53c8+12,R3   ; _njCreateTextureSurface
           EXTU.W      R0,R0
           MOV.L       R0,@R15
           MOV.W       @(6,R5),R0
@@ -95,7 +95,7 @@ _njGetTexSurface:
           MOV.L       @(8,R15),R4
           TST         R0,R0
           BT          LAB_8c0c52f6
-          MOV.L       LP_8c0c53d8,R2
+          MOV.L       LP_8c0c53c8+16,R2   ; __nj_texerr_+H'8
           MOV         #6,R3
           MOV.L       R3,@R2
           ADD         #12,R15
@@ -111,13 +111,13 @@ LAB_8c0c52f6:
 _njLoadTexturePartLow:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0c53dc,R3
+          MOV.L       LP_8c0c53c8+20,R3   ; _njLoadTexturePart
           MOV.L       R4,@R15
           JSR         @R3
           ADD         #24,R4
           TST         R0,R0
           BT          LAB_8c0c531e
-          MOV.L       LP_8c0c53d8,R2
+          MOV.L       LP_8c0c53c8+16,R2   ; __nj_texerr_+H'8
           MOV         #8,R3
           MOV.L       R3,@R2
           ADD         #4,R15
@@ -133,21 +133,21 @@ LAB_8c0c531e:
 _njLoadTexturePartLowOld:
           MOV.L       R14,@-R15
           MOV         R4,R14
-          MOV.L       LP_8c0c53e0,R3
+          MOV.L       LP_8c0c53c8+24,R3   ; H'10000000
           STS.L       PR,@-R15
           MOV.L       @(24,R14),R4
           TST         R4,R3
           BF          LAB_8c0c533c
-          MOV.L       LP_8c0c53e4,R1
+          MOV.L       LP_8c0c53c8+28,R1   ; H'11000000
           TST         R4,R1
           BT          LAB_8c0c5354
 LAB_8c0c533c:
           MOV.L       @(52,R14),R2
-          MOV.L       LP_8c0c53e8,R3
+          MOV.L       LP_8c0c53c8+32,R3   ; __nj_dummy_texsurface+H'1C
           ADD         #-4,R2
-          MOV.L       LP_8c0c53ec,R4
+          MOV.L       LP_8c0c53c8+36,R4   ; __nj_dummy_texsurface
           MOV.L       R2,@R3
-          MOV.L       LP_8c0c53f0,R2
+          MOV.L       LP_8c0c53c8+40,R2   ; _kmLoadTexturePart
           JSR         @R2
           NOP
           TST         R0,R0
@@ -155,14 +155,14 @@ LAB_8c0c533c:
           BRA         LAB_8c0c536e
           NOP
 LAB_8c0c5354:
-          MOV.L       LP_8c0c53f0,R2
+          MOV.L       LP_8c0c53c8+40,R2   ; _kmLoadTexturePart
           MOV         R14,R4
           JSR         @R2
           ADD         #24,R4
           TST         R0,R0
           BT          LAB_8c0c536e
 LAB_8c0c5360:
-          MOV.L       LP_8c0c53d8,R3
+          MOV.L       LP_8c0c53c8+16,R3   ; __nj_texerr_+H'8
           MOV         #8,R2
           MOV         #-1,R0
           MOV.L       R2,@R3
@@ -187,8 +187,8 @@ _njReadTexturePartLow:
           MOV         #-1,R0
 LAB_8c0c538a:
           MOV.L       @(52,R4),R5
-          MOV.L       LP_8c0c53f4,R3
-          MOV.L       LP_8c0c53f8,R2
+          MOV.L       LP_8c0c53c8+44,R3   ; H'A4000000
+          MOV.L       LP_8c0c53c8+48,R2   ; _njTexMemCopy
           OR          R3,R5
           ADD         R6,R5
           MOV.L       @(4,R15),R6
@@ -200,14 +200,14 @@ LAB_8c0c538a:
           RTS
           NOP
 _njReleaseTextureLow:
-          MOV.L       LP_8c0c53fc,R3
+          MOV.L       LP_8c0c53c8+52,R3   ; _kmFreeTexture
           MOV.L       R4,@-R15
           ADD         #24,R4
           JMP         @R3
           ADD         #4,R15
 _njLoadTextureFinishDMA:
           STS.L       PR,@-R15
-          MOV.L       LP_8c0c5400,R3
+          MOV.L       LP_8c0c53c8+56,R3   ; _kmQueryFinishLastTextureDMA
           JSR         @R3
           NOP
           TST         R0,R0
@@ -222,33 +222,19 @@ LAB_8c0c53c0:
           NOP
 LP_8c0c53c8:
           .DATA.L     _njMemCopy
-LP_8c0c53cc:
           .DATA.L     H'54525650
-LP_8c0c53d0:
           .DATA.L     H'58494247
-LP_8c0c53d4:
           .DATA.L     _njCreateTextureSurface
-LP_8c0c53d8:
           .DATA.L     __nj_texerr_+H'8
-LP_8c0c53dc:
           .DATA.L     _njLoadTexturePart
-LP_8c0c53e0:
           .DATA.L     H'10000000
-LP_8c0c53e4:
           .DATA.L     H'11000000
-LP_8c0c53e8:
           .DATA.L     __nj_dummy_texsurface+H'1C
-LP_8c0c53ec:
           .DATA.L     __nj_dummy_texsurface
-LP_8c0c53f0:
           .DATA.L     _kmLoadTexturePart
-LP_8c0c53f4:
           .DATA.L     H'A4000000
-LP_8c0c53f8:
           .DATA.L     _njTexMemCopy
-LP_8c0c53fc:
           .DATA.L     _kmFreeTexture
-LP_8c0c5400:
           .DATA.L     _kmQueryFinishLastTextureDMA
           .SECTION    DSG, DATA, ALIGN=4
 __nj_dummy_texsurface:

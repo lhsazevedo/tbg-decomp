@@ -28,7 +28,7 @@
           .AENDI
           .SECTION    PSG, CODE, ALIGN=4
 _gdFsReadW:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -41,7 +41,7 @@ LAB_8c076b6c:
           RTS
           MOV.L       @R15+,R14
 _gdFsSetGlobalErr:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -54,7 +54,7 @@ LAB_8c076b82:
           RTS
           MOV.L       @R15+,R14
 _gdFsGetGlobalErr:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -69,8 +69,8 @@ LAB_8c076b9a:
           MOV.L       @R15+,R14
 _gdFsInitOvl:
           MOV.L       R14,@-R15
-          MOV.L       LP_8c076d48,R3
-          MOV.L       LP_8c076d44,R14
+          MOV.L       LP_8c076d44+4,R3    ; _gdg_fs_lif_tbl
+          MOV.L       LP_8c076d44,R14     ; _gdl_fs_lif
           MOV         R3,R2
           MOV         R2,R1
           STS.L       PR,@-R15
@@ -83,7 +83,7 @@ _gdFsInitOvl:
           RTS
           MOV.L       @R15+,R14
 _gdFsReinit:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -96,7 +96,7 @@ LAB_8c076bcc:
           RTS
           MOV.L       @R15+,R14
 _gdFsFinish:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           MOV.L       @R3,R14
@@ -105,7 +105,7 @@ _gdFsFinish:
           MOV.L       @(20,R14),R1
           JSR         @R1
           NOP
-          MOV.L       LP_8c076d44,R2
+          MOV.L       LP_8c076d44,R2      ; _gdl_fs_lif
           MOV         #0,R3
           MOV.L       R3,@R2
 LAB_8c076bea:
@@ -113,7 +113,7 @@ LAB_8c076bea:
           RTS
           MOV.L       @R15+,R14
 _gdFsCreateHn:
-          MOV.L       LP_8c076d44,R1
+          MOV.L       LP_8c076d44,R1      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R1,R14
           TST         R14,R14
@@ -126,7 +126,7 @@ LAB_8c076c00:
           RTS
           MOV.L       @R15+,R14
 _gdFsLoadDir:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -139,7 +139,7 @@ LAB_8c076c16:
           RTS
           MOV.L       @R15+,R14
 _gdFsLoadDirFast:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -152,7 +152,7 @@ LAB_8c076c2c:
           RTS
           MOV.L       @R15+,R14
 _gdFsSetDir:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -165,7 +165,7 @@ LAB_8c076c42:
           RTS
           MOV.L       @R15+,R14
 _gdFsGetDirInfo:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -178,7 +178,7 @@ LAB_8c076c58:
           RTS
           MOV.L       @R15+,R14
 _gdFsOpen:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -191,7 +191,7 @@ LAB_8c076c6e:
           RTS
           MOV.L       @R15+,R14
 _gdFsOpenFast:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -205,7 +205,7 @@ LAB_8c076c86:
           RTS
           MOV.L       @R15+,R14
 _gdFsOpenRange:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -219,7 +219,7 @@ LAB_8c076c9e:
           RTS
           MOV.L       @R15+,R14
 _gdFsGetWorkHn:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -232,7 +232,7 @@ LAB_8c076cb4:
           RTS
           MOV.L       @R15+,R14
 _gdFsGetSysHn:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -245,7 +245,7 @@ LAB_8c076cca:
           RTS
           MOV.L       @R15+,R14
 _gdFsExecServer:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -258,7 +258,7 @@ LAB_8c076ce2:
           RTS
           MOV.L       @R15+,R14
 _gdFsEntryErrFuncAll:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -271,7 +271,7 @@ LAB_8c076cf8:
           RTS
           MOV.L       @R15+,R14
 _gdFsGetDrvStat:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -285,7 +285,7 @@ LAB_8c076d0e:
           RTS
           MOV.L       @R15+,R14
 _gdFsReqDrvStat:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -299,7 +299,7 @@ LAB_8c076d26:
           RTS
           MOV.L       @R15+,R14
 _gdFsIsTrayOpen:
-          MOV.L       LP_8c076d44,R3
+          MOV.L       LP_8c076d44,R3      ; _gdl_fs_lif
           MOV.L       R14,@-R15
           MOV.L       @R3,R14
           TST         R14,R14
@@ -314,7 +314,6 @@ LAB_8c076d3e:
           MOV.L       @R15+,R14
 LP_8c076d44:
           .DATA.L     _gdl_fs_lif
-LP_8c076d48:
           .DATA.L     _gdg_fs_lif_tbl
           .SECTION    CSG, DATA, ALIGN=4
 _gdl_fs_lid:

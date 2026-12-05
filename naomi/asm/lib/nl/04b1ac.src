@@ -9,33 +9,27 @@
           .SECTION    P, CODE, ALIGN=4
 _FUN_8c04b1ac:
           STS.L       PR,@-R15
-          MOV.L       LP_8c04b1d0,R4
-          MOV.L       LP_8c04b1d4,R3
-          MOV.W       LP_8c04b1ca,R6
-          MOV.L       LP_8c04b1cc,R5
+          MOV.L       LP_8c04b1ca+6,R4    ; H'ADFFF000
+          MOV.L       LP_8c04b1ca+10,R3   ; _memcpy
+          MOV.W       LP_8c04b1ca,R6      ; H'060C
+          MOV.L       LP_8c04b1ca+2,R5    ; _init_8c06fbac
           JSR         @R3
           NOP
-          MOV.L       LP_8c04b1dc,R2
-          MOV.L       LP_8c04b1d8,R3
+          MOV.L       LP_8c04b1ca+18,R2   ; _syCacheICI_P2_
+          MOV.L       LP_8c04b1ca+14,R3   ; H'A0000000
           OR          R3,R2
           JSR         @R2
           NOP
-          MOV.L       LP_8c04b1e0,R1
+          MOV.L       LP_8c04b1ca+22,R1   ; H'8DFFF000
           JMP         @R1
           LDS.L       @R15+,PR
 LP_8c04b1ca:
           .DATA.W     H'060C
-LP_8c04b1cc:
           .DATA.L     _init_8c06fbac
-LP_8c04b1d0:
           .DATA.L     H'ADFFF000
-LP_8c04b1d4:
           .DATA.L     _memcpy
-LP_8c04b1d8:
           .DATA.L     H'A0000000
-LP_8c04b1dc:
           .DATA.L     _syCacheICI_P2_
-LP_8c04b1e0:
           .DATA.L     H'8DFFF000
           .SECTION    D, DATA, ALIGN=4
 _init_8c06fbac:

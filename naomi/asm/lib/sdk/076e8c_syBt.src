@@ -7,16 +7,15 @@
           .SECTION    PSG, CODE, ALIGN=4
 _syBtExit:
           STS.L       PR,@-R15
-          MOV.L       LP_8c076e9c,R3
+          MOV.L       LP_8c076e9a+2,R3    ; _FUN_8c04b1ac
           JSR         @R3
           NOP
-          MOV.L       LP_8c076ea0,R2
+          MOV.L       LP_8c076e9a+6,R2    ; _nlaJumpTestMode
           JMP         @R2
           LDS.L       @R15+,PR
+LP_8c076e9a:
           .DATA.W     H'0000
-LP_8c076e9c:
           .DATA.L     _FUN_8c04b1ac
-LP_8c076ea0:
           .DATA.L     _nlaJumpTestMode
           .SECTION    CSG, DATA, ALIGN=4
 _sygBtBuild:

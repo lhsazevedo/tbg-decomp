@@ -23,7 +23,7 @@ _FUN_8c0c1fbc:
           STS.L       PR,@-R15
           ADD         #-8,R15
           STC         sr,R0
-          MOV.W       LP_8c0c20a2,R3
+          MOV.W       LP_8c0c20a2,R3      ; H'FF0F
           MOV         R4,R10
           MOV.L       R5,@R15
           SHLR2       R0
@@ -34,7 +34,7 @@ _FUN_8c0c1fbc:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c0c20a4,R2
+          MOV.L       LP_8c0c20a2+2,R2    ; _sdMemBlkCheck
           JSR         @R2
           MOV         R10,R4
           MOV         R0,R13
@@ -44,17 +44,17 @@ _FUN_8c0c1fbc:
           MOV.L       @(32,R14),R0
           TST         #31,R0
           BT          LAB_8c0c1ffe
-          MOV.L       LP_8c0c20a8,R13
+          MOV.L       LP_8c0c20a2+6,R13   ; H'03000002
           BRA         LAB_8c0c2066
           NOP
 LAB_8c0c1ffe:
-          MOV.L       LP_8c0c20b4,R3
+          MOV.L       LP_8c0c20a2+18,R3   ; _sdMemBlkEndTransferHandller
           MOV         #1,R2
           MOV         #0,R9
-          MOV.L       LP_8c0c20b8,R1
-          MOV.L       LP_8c0c20b0,R11
+          MOV.L       LP_8c0c20a2+22,R1   ; H'A0800000
+          MOV.L       LP_8c0c20a2+14,R11  ; _sdgWrkPtr
           MOV         #96,R0
-          MOV.L       LP_8c0c20ac,R12
+          MOV.L       LP_8c0c20a2+10,R12  ; _sdgG2LibResult
           MOV.L       R9,@R12
           MOV.L       R9,@(8,R14)
           MOV.L       R14,@-R15
@@ -65,7 +65,7 @@ LAB_8c0c1ffe:
           MOV.L       @(20,R15),R5
           MOV.L       @R11,R4
           ADD         R1,R5
-          MOV.L       LP_8c0c20bc,R1
+          MOV.L       LP_8c0c20a2+26,R1   ; _syG2DmaSetPrm
           MOV.L       @(32,R14),R7
           MOV.L       @(28,R14),R6
           JSR         @R1
@@ -89,7 +89,7 @@ LAB_8c0c2038:
           MOV.L       R2,@(R0,R3)
           MOV         #96,R0
           MOV.L       @R11,R4
-          MOV.L       LP_8c0c20c0,R3
+          MOV.L       LP_8c0c20a2+30,R3   ; _syG2DmaTrigger
           JSR         @R3
           MOV.L       @(R0,R4),R4
           MOV         R0,R2
@@ -105,14 +105,14 @@ LAB_8c0c2060:
 LAB_8c0c2066:
           TST         R13,R13
           BT          LAB_8c0c2072
-          MOV.L       LP_8c0c20c8,R2
-          MOV.L       LP_8c0c20c4,R4
+          MOV.L       LP_8c0c20a2+38,R2   ; _sdSysErrTrap
+          MOV.L       LP_8c0c20a2+34,R4   ; _FUN_8c0c1fbc
           JSR         @R2
           MOV         R13,R5
 LAB_8c0c2072:
           MOV.L       @(4,R15),R0
           STC         sr,R3
-          MOV.W       LP_8c0c20a2,R2
+          MOV.W       LP_8c0c20a2,R2      ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R2,R3
@@ -130,34 +130,23 @@ LAB_8c0c2072:
           RTS
           MOV.L       @R15+,R14
 _FUN_8c0c2098:
-          MOV.L       LP_8c0c20cc,R4
+          MOV.L       LP_8c0c20a2+42,R4   ; _init_8c1195a8
           MOV.L       @R4,R3
           ADD         #1,R3
           RTS
           MOV.L       R3,@R4
 LP_8c0c20a2:
           .DATA.W     H'FF0F
-LP_8c0c20a4:
           .DATA.L     _sdMemBlkCheck
-LP_8c0c20a8:
           .DATA.L     H'03000002
-LP_8c0c20ac:
           .DATA.L     _sdgG2LibResult
-LP_8c0c20b0:
           .DATA.L     _sdgWrkPtr
-LP_8c0c20b4:
           .DATA.L     _sdMemBlkEndTransferHandller
-LP_8c0c20b8:
           .DATA.L     H'A0800000
-LP_8c0c20bc:
           .DATA.L     _syG2DmaSetPrm
-LP_8c0c20c0:
           .DATA.L     _syG2DmaTrigger
-LP_8c0c20c4:
           .DATA.L     _FUN_8c0c1fbc
-LP_8c0c20c8:
           .DATA.L     _sdSysErrTrap
-LP_8c0c20cc:
           .DATA.L     _init_8c1195a8
           .SECTION    DSG, DATA, ALIGN=4
 _init_8c1195a8:

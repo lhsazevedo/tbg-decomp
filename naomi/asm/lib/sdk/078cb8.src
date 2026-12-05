@@ -47,9 +47,9 @@
           .EXPORT     _njLoadTexturePvmMemory
           .SECTION    PSG, CODE, ALIGN=4
 _njMemOpen:
-          MOV.L       LP_8c078da0,R5
+          MOV.L       LP_8c078d9e+2,R5    ; _var_8c332310
           MOV         R4,R3
-          MOV.L       LP_8c078da4,R2
+          MOV.L       LP_8c078d9e+6,R2    ; _var_8c332314
           MOV.L       R4,@R5
           RTS
           MOV.L       R4,@R2
@@ -57,9 +57,9 @@ _njMemRead:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c078da8,R3
+          MOV.L       LP_8c078d9e+10,R3   ; _njMemCopy
           MOV         R5,R6
-          MOV.L       LP_8c078da4,R14
+          MOV.L       LP_8c078d9e+6,R14   ; _var_8c332314
           MOV.L       R5,@R15
           JSR         @R3
           MOV.L       @R14,R5
@@ -73,7 +73,7 @@ _njMemRead:
           MOV.L       @R15+,R14
 _njMemFseek:
           MOV         R5,R0
-          MOV.L       LP_8c078da4,R6
+          MOV.L       LP_8c078d9e+6,R6    ; _var_8c332314
           CMP/EQ      #1,R0
           BT          LAB_8c078cf6
           CMP/EQ      #0,R0
@@ -86,7 +86,7 @@ LAB_8c078cf6:
           BRA         LAB_8c078d06
           MOV.L       R3,@R6
 LAB_8c078cfe:
-          MOV.L       LP_8c078da0,R2
+          MOV.L       LP_8c078d9e+2,R2    ; _var_8c332310
           MOV.L       @R2,R1
           ADD         R1,R4
           MOV.L       R4,@R6
@@ -168,7 +168,7 @@ _FUN_8c078d56:
           BF/S        LAB_8c078e28
           MOV.L       R5,@(8,R15)
 LAB_8c078d8e:
-          MOV.L       LP_8c078dac,R3
+          MOV.L       LP_8c078d9e+14,R3   ; _njTexFread
           MOV.L       @(12,R15),R5
           JSR         @R3
           MOV         R12,R4
@@ -176,14 +176,11 @@ LAB_8c078d8e:
           BT          LAB_8c078db0
           BRA         LAB_8c078e2a
           MOV         #-1,R0
+LP_8c078d9e:
           .DATA.W     H'0000
-LP_8c078da0:
           .DATA.L     _var_8c332310
-LP_8c078da4:
           .DATA.L     _var_8c332314
-LP_8c078da8:
           .DATA.L     _njMemCopy
-LP_8c078dac:
           .DATA.L     _njTexFread
 LAB_8c078db0:
           MOV         R12,R5
@@ -192,7 +189,7 @@ LAB_8c078db0:
           MOV         R15,R4
           MOV.W       @R15,R1
           MOV.L       @(4,R14),R2
-          MOV.L       LP_8c078e94,R3
+          MOV.L       LP_8c078e90+4,R3    ; H'FFFF0000
           EXTU.W      R1,R1
           AND         R3,R2
           OR          R1,R2
@@ -204,10 +201,10 @@ LAB_8c078db0:
           TST         R13,R2
           BT/S        LAB_8c078de6
           MOV         R11,R4
-          MOV.L       LP_8c078e98,R2
+          MOV.L       LP_8c078e90+8,R2    ; _strlen
           JSR         @R2
           MOV.L       @(4,R15),R4
-          MOV.L       LP_8c078e9c,R3
+          MOV.L       LP_8c078e90+12,R3   ; _njMemCopy
           MOV         R0,R6
           MOV.L       @(4,R15),R5
           JSR         @R3
@@ -224,7 +221,7 @@ LAB_8c078df0:
           BT          LAB_8c078df6
           ADD         #2,R4
 LAB_8c078df6:
-          MOV.W       LP_8c078e90,R2
+          MOV.W       LP_8c078e90,R2      ; H'0400
           MOV         R4,R5
           TST         R13,R2
           BT/S        LAB_8c078e14
@@ -235,7 +232,7 @@ LAB_8c078df6:
           BSR         _get_l
           ADD         #8,R4
           MOV.L       @(4,R14),R2
-          MOV.L       LP_8c078ea0,R3
+          MOV.L       LP_8c078e90+16,R3   ; H'01000000
           OR          R3,R2
           BRA         LAB_8c078e1e
           MOV.L       R2,@(4,R14)
@@ -270,11 +267,11 @@ _FUN_8c078e3e:
           MOV.L       R12,@-R15
           MOV.L       R11,@-R15
           STS.L       PR,@-R15
-          MOV.W       LP_8c078e92,R0
+          MOV.W       LP_8c078e90+2,R0    ; H'EFE0
           ADD         R0,R15
-          MOV.L       LP_8c078ea4,R13
+          MOV.L       LP_8c078e90+20,R13  ; _njTexFseek
 LAB_8c078e4e:
-          MOV.L       LP_8c078ea8,R14
+          MOV.L       LP_8c078e90+24,R14  ; _njTexFread
           MOV         R15,R4
           MOV         #4,R5
           JSR         @R14
@@ -284,73 +281,59 @@ LAB_8c078e4e:
           BRA         LAB_8c078f52
           NOP
 LAB_8c078e60:
-          MOV.L       LP_8c078eac,R1
+          MOV.L       LP_8c078e90+28,R1   ; H'4E4C444D
           MOV.L       @(4,R15),R0
           CMP/EQ      R1,R0
           BT          LAB_8c078f48
-          MOV.L       LP_8c078eb0,R1
+          MOV.L       LP_8c078e90+32,R1   ; H'564E4F43
           CMP/EQ      R1,R0
           BT          LAB_8c078f48
-          MOV.L       LP_8c078eb4,R1
+          MOV.L       LP_8c078e90+36,R1   ; H'494D5650
           CMP/EQ      R1,R0
           BT          LAB_8c078f48
-          MOV.L       LP_8c078eb8,R1
+          MOV.L       LP_8c078e90+40,R1   ; H'43474D49
           CMP/EQ      R1,R0
           BT          LAB_8c078f48
-          MOV.L       LP_8c078ebc,R1
+          MOV.L       LP_8c078e90+44,R1   ; H'4D4D4F43
           CMP/EQ      R1,R0
           BT          LAB_8c078f48
-          MOV.L       LP_8c078ec0,R1
+          MOV.L       LP_8c078e90+48,R1   ; H'4C505650
           CMP/EQ      R1,R0
           BT          LAB_8c078ec8
-          MOV.L       LP_8c078ec4,R1
+          MOV.L       LP_8c078e90+52,R1   ; H'54525650
           CMP/EQ      R1,R0
           BT          LAB_8c078f42
           BRA         LAB_8c078f48
           NOP
 LP_8c078e90:
           .DATA.W     H'0400
-LP_8c078e92:
           .DATA.W     H'EFE0
-LP_8c078e94:
           .DATA.L     H'FFFF0000
-LP_8c078e98:
           .DATA.L     _strlen
-LP_8c078e9c:
           .DATA.L     _njMemCopy
-LP_8c078ea0:
           .DATA.L     H'01000000
-LP_8c078ea4:
           .DATA.L     _njTexFseek
-LP_8c078ea8:
           .DATA.L     _njTexFread
-LP_8c078eac:
           .DATA.L     H'4E4C444D
-LP_8c078eb0:
           .DATA.L     H'564E4F43
-LP_8c078eb4:
           .DATA.L     H'494D5650
-LP_8c078eb8:
           .DATA.L     H'43474D49
-LP_8c078ebc:
           .DATA.L     H'4D4D4F43
-LP_8c078ec0:
           .DATA.L     H'4C505650
-LP_8c078ec4:
           .DATA.L     H'54525650
 LAB_8c078ec8:
-          MOV.W       LP_8c078fb6,R4
+          MOV.W       LP_8c078fb6,R4      ; H'1014
           MOV         #12,R5
           JSR         @R14
           ADD         R15,R4
           CMP/EQ      #1,R0
           BF          LAB_8c078f52
-          MOV.W       LP_8c078fb8,R0
-          MOV.L       LP_8c078fc4,R12
+          MOV.W       LP_8c078fb6+2,R0    ; H'1018
+          MOV.L       LP_8c078fb6+14,R12  ; _njSetPaletteBank
           MOV.W       @(R0,R15),R4
           JSR         @R12
           EXTU.W      R4,R4
-          MOV.W       LP_8c078fb8,R0
+          MOV.W       LP_8c078fb6+2,R0    ; H'1018
           MOV.W       @(R0,R15),R0
           EXTU.W      R0,R0
           CMP/EQ      #6,R0
@@ -360,7 +343,7 @@ LAB_8c078ec8:
 LAB_8c078eec:
           MOV         #2,R4
 LAB_8c078eee:
-          MOV.W       LP_8c078fba,R0
+          MOV.W       LP_8c078fb6+4,R0    ; H'101E
           MOV         R4,R12
           MOV         R15,R11
           ADD         #20,R11
@@ -371,10 +354,10 @@ LAB_8c078eee:
           MOV         R11,R4
           CMP/PZ      R0
           BF          LAB_8c078f52
-          MOV.W       LP_8c078fba,R0
+          MOV.W       LP_8c078fb6+4,R0    ; H'101E
           MOV         #1,R5
           MOV.W       @(R0,R15),R3
-          MOV.W       LP_8c078fb6,R0
+          MOV.W       LP_8c078fb6,R0      ; H'1014
           MUL.L       R12,R3
           MOV.L       @(R0,R15),R2
           STS         MACL,R3
@@ -383,18 +366,18 @@ LAB_8c078eee:
           MOV.L       R2,@R15
           JSR         @R13
           MOV         R2,R4
-          MOV.W       LP_8c078fb8,R0
-          MOV.L       LP_8c078fc8,R14
+          MOV.W       LP_8c078fb6+2,R0    ; H'1018
+          MOV.L       LP_8c078fb6+18,R14  ; _njSetPaletteMode
           MOV.W       @(R0,R15),R4
           JSR         @R14
           EXTU.W      R4,R4
-          MOV.W       LP_8c078fba,R0
+          MOV.W       LP_8c078fb6+4,R0    ; H'101E
           MOV         R11,R6
-          MOV.L       LP_8c078fcc,R14
+          MOV.L       LP_8c078fb6+22,R14  ; _njSetPaletteData
           MOV.W       @(R0,R15),R5
-          MOV.W       LP_8c078fbc,R0
+          MOV.W       LP_8c078fb6+6,R0    ; H'101C
           MOV.W       @(R0,R15),R4
-          MOV.W       LP_8c078fbe,R0
+          MOV.W       LP_8c078fb6+8,R0    ; H'101A
           MOV.W       @(R0,R15),R3
           SHLL2       R3
           SHLL2       R3
@@ -423,7 +406,7 @@ LAB_8c078f5a:
           NOP
 LAB_8c078f5e:
           MOV.L       @(4,R15),R2
-          MOV.L       LP_8c078fd0,R4
+          MOV.L       LP_8c078fb6+26,R4   ; H'54525650
           CMP/EQ      R4,R2
           BT          LAB_8c078f6a
           BRA         LAB_8c078e4e
@@ -431,7 +414,7 @@ LAB_8c078f5e:
 LAB_8c078f6a:
           MOV         #1,R0
 LAB_8c078f6c:
-          MOV.W       LP_8c078fc0,R1
+          MOV.W       LP_8c078fb6+10,R1   ; H'1020
           ADD         R1,R15
           LDS.L       @R15+,PR
           MOV.L       @R15+,R11
@@ -475,39 +458,30 @@ LAB_8c078fb2:
           MOV.L       R5,@R4
 LP_8c078fb6:
           .DATA.W     H'1014
-LP_8c078fb8:
           .DATA.W     H'1018
-LP_8c078fba:
           .DATA.W     H'101E
-LP_8c078fbc:
           .DATA.W     H'101C
-LP_8c078fbe:
           .DATA.W     H'101A
-LP_8c078fc0:
           .DATA.W     H'1020
           .DATA.W     H'0000
-LP_8c078fc4:
           .DATA.L     _njSetPaletteBank
-LP_8c078fc8:
           .DATA.L     _njSetPaletteMode
-LP_8c078fcc:
           .DATA.L     _njSetPaletteData
-LP_8c078fd0:
           .DATA.L     H'54525650
 _FUN_8c078fd4:
           STS.L       PR,@-R15
           ADD         #-16,R15
-          MOV.L       LP_8c0790c8,R3
+          MOV.L       LP_8c0790ba+14,R3   ; _njTexFread
           MOV         #4,R5
           JSR         @R3
           MOV         R15,R4
           CMP/PZ      R0
           BF          LAB_8c078ffa
           MOV.L       @R15,R2
-          MOV.L       LP_8c0790cc,R3
+          MOV.L       LP_8c0790ba+18,R3   ; H'54525650
           CMP/EQ      R3,R2
           BF          LAB_8c078ffa
-          MOV.L       LP_8c0790c8,R2
+          MOV.L       LP_8c0790ba+14,R2   ; _njTexFread
           MOV         R15,R4
           MOV         #12,R5
           JSR         @R2
@@ -520,23 +494,23 @@ LAB_8c078ffa:
           RTS
           MOV         #-4,R0
 LAB_8c079002:
-          MOV.L       LP_8c0790d0,R2
+          MOV.L       LP_8c0790ba+22,R2   ; _njTexFseek
           MOV         #1,R5
           JSR         @R2
           MOV         #-16,R4
-          MOV.L       LP_8c0790d4,R0
+          MOV.L       LP_8c0790ba+26,R0   ; H'0000FF00
           MOV.L       @(8,R15),R4
-          MOV.W       LP_8c0790ba,R1
+          MOV.W       LP_8c0790ba,R1      ; H'0500
           AND         R4,R0
           CMP/EQ      R1,R0
           BT          LAB_8c07902c
-          MOV.W       LP_8c0790bc,R1
+          MOV.W       LP_8c0790ba+2,R1    ; H'0600
           CMP/EQ      R1,R0
           BT          LAB_8c07902c
-          MOV.W       LP_8c0790be,R1
+          MOV.W       LP_8c0790ba+4,R1    ; H'0700
           CMP/EQ      R1,R0
           BT          LAB_8c07902c
-          MOV.W       LP_8c0790c0,R1
+          MOV.W       LP_8c0790ba+6,R1    ; H'0800
           CMP/EQ      R1,R0
           BT          LAB_8c07902c
           BRA         LAB_8c079034
@@ -554,10 +528,10 @@ LAB_8c079034:
           NOP
 _FUN_8c07903e:
           STS.L       PR,@-R15
-          MOV.W       LP_8c0790c2,R0
+          MOV.W       LP_8c0790ba+8,R0    ; H'FE7C
           ADD         R0,R15
-          MOV.W       LP_8c0790c4,R3
-          MOV.W       LP_8c0790c6,R2
+          MOV.W       LP_8c0790ba+10,R3   ; H'0180
+          MOV.W       LP_8c0790ba+12,R2   ; H'017C
           ADD         R15,R3
           MOV.L       R4,@R3
           MOV         #-1,R3
@@ -565,17 +539,17 @@ _FUN_8c07903e:
           MOV.L       R5,@R2
           MOV         #0,R2
           MOV.L       R3,@(56,R15)
-          MOV.L       LP_8c0790d8,R3
+          MOV.L       LP_8c0790ba+30,R3   ; _njInitTextureErrStat
           JSR         @R3
           MOV.L       R2,@(52,R15)
-          MOV.W       LP_8c0790c4,R0
+          MOV.W       LP_8c0790ba+10,R0   ; H'0180
           MOV         R15,R4
-          MOV.L       LP_8c0790e0,R3
+          MOV.L       LP_8c0790ba+38,R3   ; _njCheckFileName
           MOV.L       @(R0,R15),R5
-          MOV.L       LP_8c0790dc,R6
+          MOV.L       LP_8c0790ba+34,R6   ; _const_8c10c690
           JSR         @R3
           ADD         #124,R4
-          MOV.L       LP_8c0790e4,R2
+          MOV.L       LP_8c0790ba+42,R2   ; _njTexFopen
           MOV         R15,R4
           JSR         @R2
           ADD         #124,R4
@@ -587,69 +561,53 @@ _FUN_8c07903e:
           BRA         LAB_8c079d34
           NOP
 LAB_8c079080:
-          MOV.L       LP_8c0790c8,R2
+          MOV.L       LP_8c0790ba+14,R2   ; _njTexFread
           MOV         R15,R4
           MOV         #4,R5
           JSR         @R2
           ADD         #120,R4
           CMP/PZ      R0
           BT          LAB_8c079098
-          MOV.L       LP_8c0790e8,R2
+          MOV.L       LP_8c0790ba+46,R2   ; _njTexFclose
           JSR         @R2
           NOP
           BRA         LAB_8c079d34
           NOP
 LAB_8c079098:
           MOV         #120,R0
-          MOV.L       LP_8c0790ec,R3
+          MOV.L       LP_8c0790ba+50,R3   ; H'484D5650
           MOV.L       @(R0,R15),R2
           CMP/EQ      R3,R2
           BF          LAB_8c07913a
-          MOV.L       LP_8c0790c8,R2
+          MOV.L       LP_8c0790ba+14,R2   ; _njTexFread
           MOV         R15,R4
           MOV         #8,R5
           JSR         @R2
           ADD         #108,R4
           CMP/PZ      R0
           BT          LAB_8c0790f0
-          MOV.L       LP_8c0790e8,R2
+          MOV.L       LP_8c0790ba+46,R2   ; _njTexFclose
           JSR         @R2
           NOP
           BRA         LAB_8c079d34
           NOP
 LP_8c0790ba:
           .DATA.W     H'0500
-LP_8c0790bc:
           .DATA.W     H'0600
-LP_8c0790be:
           .DATA.W     H'0700
-LP_8c0790c0:
           .DATA.W     H'0800
-LP_8c0790c2:
           .DATA.W     H'FE7C
-LP_8c0790c4:
           .DATA.W     H'0180
-LP_8c0790c6:
           .DATA.W     H'017C
-LP_8c0790c8:
           .DATA.L     _njTexFread
-LP_8c0790cc:
           .DATA.L     H'54525650
-LP_8c0790d0:
           .DATA.L     _njTexFseek
-LP_8c0790d4:
           .DATA.L     H'0000FF00
-LP_8c0790d8:
           .DATA.L     _njInitTextureErrStat
-LP_8c0790dc:
           .DATA.L     _const_8c10c690
-LP_8c0790e0:
           .DATA.L     _njCheckFileName
-LP_8c0790e4:
           .DATA.L     _njTexFopen
-LP_8c0790e8:
           .DATA.L     _njTexFclose
-LP_8c0790ec:
           .DATA.L     H'484D5650
 LAB_8c0790f0:
           MOV         #112,R0
@@ -660,7 +618,7 @@ LAB_8c0790f0:
           MOV.W       @(R0,R15),R2
           MOV         #118,R0
           MOV.W       R2,@(R0,R15)
-          MOV.W       LP_8c0791c4,R0
+          MOV.W       LP_8c0791c4,R0      ; H'017C
           MOV.L       @(R0,R15),R3
           MOV         #118,R0
           MOV.W       @(R0,R15),R2
@@ -672,17 +630,17 @@ LAB_8c0790f0:
           ADD         #64,R1
           MOV         R0,R5
           MOV.L       R0,@R1
-          MOV.W       LP_8c0791c4,R0
+          MOV.W       LP_8c0791c4,R0      ; H'017C
           MOV         R15,R6
           ADD         #108,R6
           BSR         _FUN_8c078d56
           MOV.L       @(R0,R15),R4
-          MOV.L       LP_8c0791c8,R2
+          MOV.L       LP_8c0791c4+4,R2    ; _njTexFseek
           MOV         #0,R5
           JSR         @R2
           MOV         R5,R4
           MOV         #108,R0
-          MOV.L       LP_8c0791c8,R3
+          MOV.L       LP_8c0791c4+4,R3    ; _njTexFseek
           MOV.L       @(R0,R15),R4
           MOV         #1,R5
           JSR         @R3
@@ -690,10 +648,10 @@ LAB_8c0790f0:
           BRA         LAB_8c07914a
           NOP
 LAB_8c07913a:
-          MOV.L       LP_8c0791cc,R2
+          MOV.L       LP_8c0791c4+8,R2    ; __nj_texerr_+H'8
           MOV         #4,R1
           MOV.L       R1,@R2
-          MOV.L       LP_8c0791d0,R1
+          MOV.L       LP_8c0791c4+12,R1   ; _njTexFclose
           JSR         @R1
           NOP
           BRA         LAB_8c079d34
@@ -703,13 +661,13 @@ LAB_8c07914a:
           NOP
           CMP/PZ      R0
           BT          LAB_8c07915c
-          MOV.L       LP_8c0791d0,R3
+          MOV.L       LP_8c0791c4+12,R3   ; _njTexFclose
           JSR         @R3
           NOP
           BRA         LAB_8c079d34
           NOP
 LAB_8c07915c:
-          MOV.W       LP_8c0791c4,R0
+          MOV.W       LP_8c0791c4,R0      ; H'017C
           MOV.L       @(R0,R15),R2
           MOV         #118,R0
           MOV.W       @(R0,R15),R3
@@ -719,13 +677,13 @@ LAB_8c07915c:
 LAB_8c07916a:
           MOV         #72,R0
           MOV.L       @(R0,R15),R5
-          MOV.W       LP_8c0791c4,R0
+          MOV.W       LP_8c0791c4,R0      ; H'017C
           BSR         _njSearchEntryCount
           MOV.L       @(R0,R15),R4
           MOV         R15,R1
           ADD         #68,R1
           MOV.L       R0,@R1
-          MOV.W       LP_8c0791c4,R0
+          MOV.W       LP_8c0791c4,R0      ; H'017C
           MOV.L       @(R0,R15),R3
           MOV         #68,R0
           MOV.L       @(R0,R15),R2
@@ -745,7 +703,7 @@ LAB_8c07916a:
           MOV         #0,R2
           MOV.L       R2,@(52,R15)
           MOV.L       @(R0,R15),R3
-          MOV.L       LP_8c0791d4,R2
+          MOV.L       LP_8c0791c4+16,R2   ; H'01000000
           MOV.L       @(4,R3),R1
           TST         R2,R1
           BF          LAB_8c079270
@@ -755,8 +713,8 @@ LAB_8c07916a:
           BT/S        LAB_8c0791dc
           MOV.L       R0,@(52,R15)
           MOV         #68,R0
-          MOV.L       LP_8c0791d0,R1
-          MOV.L       LP_8c0791d8,R2
+          MOV.L       LP_8c0791c4+12,R1   ; _njTexFclose
+          MOV.L       LP_8c0791c4+20,R2   ; __nj_texerr_
           MOV.L       @(R0,R15),R3
           JSR         @R1
           MOV.L       R3,@R2
@@ -765,40 +723,35 @@ LAB_8c07916a:
 LP_8c0791c4:
           .DATA.W     H'017C
           .DATA.W     H'0000
-LP_8c0791c8:
           .DATA.L     _njTexFseek
-LP_8c0791cc:
           .DATA.L     __nj_texerr_+H'8
-LP_8c0791d0:
           .DATA.L     _njTexFclose
-LP_8c0791d4:
           .DATA.L     H'01000000
-LP_8c0791d8:
           .DATA.L     __nj_texerr_
 LAB_8c0791dc:
           MOV.L       @(52,R15),R0
           CMP/EQ      #1,R0
           BF          LAB_8c079242
           MOV         #96,R0
-          MOV.L       LP_8c0793d8,R3
+          MOV.L       LP_8c0793d8,R3      ; H'03FFFFFF
           MOV.L       @(R0,R15),R2
           MOV         #80,R0
           MOV.L       @(8,R2),R1
           AND         R3,R1
-          MOV.L       LP_8c0793e0,R3
+          MOV.L       LP_8c0793d8+8,R3    ; __nj_texmemsize
           MOV.L       R1,@(R0,R15)
           MOV         #96,R0
           MOV.L       @(R0,R15),R2
           MOV         #80,R0
-          MOV.L       LP_8c0793dc,R1
+          MOV.L       LP_8c0793d8+4,R1    ; H'FC000000
           MOV.L       @(8,R2),R2
           AND         R1,R2
-          MOV.L       LP_8c0793e8,R1
+          MOV.L       LP_8c0793d8+16,R1   ; _njSearchTexList
           SHLR16      R2
           SHLR8       R2
           SHLR2       R2
           MOV.L       R2,@(56,R15)
-          MOV.L       LP_8c0793e4,R2
+          MOV.L       LP_8c0793d8+12,R2   ; __nj_texmemlist
           MOV.L       @(R0,R15),R6
           MOV.L       @R3,R5
           JSR         @R1
@@ -808,10 +761,10 @@ LAB_8c0791dc:
           ADD         #88,R1
           BF/S        LAB_8c079264
           MOV.L       R0,@R1
-          MOV.L       LP_8c0793e0,R3
+          MOV.L       LP_8c0793d8+8,R3    ; __nj_texmemsize
           MOV         #80,R0
-          MOV.L       LP_8c0793e4,R2
-          MOV.L       LP_8c0793ec,R1
+          MOV.L       LP_8c0793d8+12,R2   ; __nj_texmemlist
+          MOV.L       LP_8c0793d8+20,R1   ; _njSearchTexList3
           MOV.L       @R3,R5
           MOV.L       @(R0,R15),R6
           MOV.L       @(56,R15),R7
@@ -830,14 +783,14 @@ LAB_8c07923c:
           MOV.L       R1,@(48,R15)
 LAB_8c079242:
           MOV         #96,R0
-          MOV.L       LP_8c0793e8,R1
+          MOV.L       LP_8c0793d8+16,R1   ; _njSearchTexList
           MOV.L       @(R0,R15),R2
           MOV         #80,R0
           MOV.L       @(8,R2),R3
-          MOV.L       LP_8c0793e4,R2
+          MOV.L       LP_8c0793d8+12,R2   ; __nj_texmemlist
           MOV         R3,R6
           MOV.L       R3,@(R0,R15)
-          MOV.L       LP_8c0793e0,R3
+          MOV.L       LP_8c0793d8+8,R3    ; __nj_texmemsize
           MOV.L       @R3,R5
           JSR         @R1
           MOV.L       @R2,R4
@@ -857,25 +810,25 @@ LAB_8c07926a:
           MOV.L       R1,@(48,R15)
 LAB_8c079270:
           MOV         #96,R0
-          MOV.L       LP_8c0793d8,R1
+          MOV.L       LP_8c0793d8,R1      ; H'03FFFFFF
           MOV.L       @(R0,R15),R3
           MOV         #80,R0
           MOV.L       @(8,R3),R3
           AND         R1,R3
-          MOV.L       LP_8c0793e0,R1
+          MOV.L       LP_8c0793d8+8,R1    ; __nj_texmemsize
           MOV.L       R3,@(R0,R15)
           MOV         #96,R0
           MOV.L       @(R0,R15),R2
           MOV         #80,R0
-          MOV.L       LP_8c0793dc,R3
+          MOV.L       LP_8c0793d8+4,R3    ; H'FC000000
           MOV.L       @(8,R2),R2
           AND         R3,R2
-          MOV.L       LP_8c0793e4,R3
+          MOV.L       LP_8c0793d8+12,R3   ; __nj_texmemlist
           SHLR16      R2
           SHLR8       R2
           SHLR2       R2
           MOV.L       R2,@(56,R15)
-          MOV.L       LP_8c0793e8,R2
+          MOV.L       LP_8c0793d8+16,R2   ; _njSearchTexList
           MOV.L       @(R0,R15),R6
           MOV.L       @R1,R5
           JSR         @R2
@@ -888,10 +841,10 @@ LAB_8c079270:
           BRA         LAB_8c0792cc
           MOV         #2,R2
 LAB_8c0792ae:
-          MOV.L       LP_8c0793e0,R3
+          MOV.L       LP_8c0793d8+8,R3    ; __nj_texmemsize
           MOV         #80,R0
-          MOV.L       LP_8c0793e4,R2
-          MOV.L       LP_8c0793ec,R1
+          MOV.L       LP_8c0793d8+12,R2   ; __nj_texmemlist
+          MOV.L       LP_8c0793d8+20,R1   ; _njSearchTexList3
           MOV.L       @R3,R5
           MOV.L       @(R0,R15),R6
           MOV.L       @(56,R15),R7
@@ -937,15 +890,15 @@ LAB_8c0792f2:
           SHLL2       R3
           SHLL2       R3
           ADD         R2,R3
-          MOV.L       LP_8c0793e4,R2
+          MOV.L       LP_8c0793d8+12,R2   ; __nj_texmemlist
           SHLL2       R3
           MOV.L       @R2,R1
-          MOV.L       LP_8c0793f0,R2
+          MOV.L       LP_8c0793d8+24,R2   ; _njTexFseek
           ADD         R1,R3
           MOV.L       R3,@(R0,R15)
           JSR         @R2
           MOV         #4,R4
-          MOV.L       LP_8c0793f4,R3
+          MOV.L       LP_8c0793d8+28,R3   ; _njTexFread
           MOV         R15,R4
           MOV         #4,R5
           JSR         @R3
@@ -960,7 +913,7 @@ LAB_8c0792f2:
           MOV         #104,R0
           MOV.L       @(R0,R15),R5
           MOV         #108,R0
-          MOV.L       LP_8c0793f8,R3
+          MOV.L       LP_8c0793d8+32,R3   ; _njEntryTexMemList
           ADD         #20,R5
           JSR         @R3
           MOV.L       @(R0,R15),R4
@@ -972,22 +925,22 @@ LAB_8c0792f2:
           MOV         #66,R0
           MOV.L       @R2,R3
           NEG         R1,R1
-          MOV.L       LP_8c0793fc,R2
+          MOV.L       LP_8c0793d8+36,R2   ; __nj_texerr_
           MOV.W       R1,@(R0,R3)
           MOV         #68,R0
           MOV.L       @(R0,R15),R3
           MOV         #80,R0
           MOV.L       R3,@R2
-          MOV.L       LP_8c079400,R3
+          MOV.L       LP_8c0793d8+40,R3   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c079404,R1
+          MOV.L       LP_8c0793d8+44,R1   ; _njTexFclose
           JSR         @R1
           NOP
           BRA         LAB_8c079d34
           NOP
 LAB_8c079364:
-          MOV.L       LP_8c0793f0,R3
+          MOV.L       LP_8c0793d8+24,R3   ; _njTexFseek
           MOV         #1,R5
           JSR         @R3
           MOV.L       @(60,R15),R4
@@ -1000,16 +953,16 @@ LAB_8c079364:
           NOP
 LAB_8c07937a:
           MOV         #96,R0
-          MOV.L       LP_8c079408,R3
+          MOV.L       LP_8c0793d8+48,R3   ; H'A0000000
           MOV.L       @(R0,R15),R0
           MOV.L       @(4,R0),R0
           AND         R3,R0
           CMP/EQ      #0,R0
           BT          LAB_8c07939c
-          MOV.L       LP_8c07940c,R1
+          MOV.L       LP_8c0793d8+52,R1   ; H'80000000
           CMP/EQ      R1,R0
           BT          LAB_8c079414
-          MOV.L       LP_8c079410,R1
+          MOV.L       LP_8c0793d8+56,R1   ; H'20000000
           CMP/EQ      R1,R0
           BF          LAB_8c079398
           BRA         LAB_8c079510
@@ -1027,7 +980,7 @@ LAB_8c07939c:
           MOV         #104,R0
           MOV.L       @(R0,R15),R5
           MOV         #108,R0
-          MOV.L       LP_8c0793f8,R2
+          MOV.L       LP_8c0793d8+32,R2   ; _njEntryTexMemList
           MOV.L       @(16,R7),R7
           ADD         #20,R5
           JSR         @R2
@@ -1050,33 +1003,19 @@ LAB_8c07939c:
           MOV.W       R1,@(R0,R3)
 LP_8c0793d8:
           .DATA.L     H'03FFFFFF
-LP_8c0793dc:
           .DATA.L     H'FC000000
-LP_8c0793e0:
           .DATA.L     __nj_texmemsize
-LP_8c0793e4:
           .DATA.L     __nj_texmemlist
-LP_8c0793e8:
           .DATA.L     _njSearchTexList
-LP_8c0793ec:
           .DATA.L     _njSearchTexList3
-LP_8c0793f0:
           .DATA.L     _njTexFseek
-LP_8c0793f4:
           .DATA.L     _njTexFread
-LP_8c0793f8:
           .DATA.L     _njEntryTexMemList
-LP_8c0793fc:
           .DATA.L     __nj_texerr_
-LP_8c079400:
           .DATA.L     __nj_texerr_+H'4
-LP_8c079404:
           .DATA.L     _njTexFclose
-LP_8c079408:
           .DATA.L     H'A0000000
-LP_8c07940c:
           .DATA.L     H'80000000
-LP_8c079410:
           .DATA.L     H'20000000
 LAB_8c079414:
           MOV         #100,R0
@@ -1085,7 +1024,7 @@ LAB_8c079414:
           TST         #1,R0
           BF          LAB_8c0794d6
           MOV         #100,R0
-          MOV.L       LP_8c0796d0,R2
+          MOV.L       LP_8c0796d0,R2      ; _njLoadCacheFromFile
           MOV.L       @(R0,R15),R5
           MOV         #96,R0
           ADD         #20,R5
@@ -1098,7 +1037,7 @@ LAB_8c079414:
           MOV.L       R0,@R1
           MOV.L       @(56,R15),R2
           MOV         #84,R0
-          MOV.L       LP_8c0796d4,R3
+          MOV.L       LP_8c0796d0+4,R3    ; _njEntryTexMemList
           MOV         #2,R7
           MOV.L       R2,@-R15
           MOV.L       @(R0,R15),R6
@@ -1126,14 +1065,14 @@ LAB_8c079414:
           NEG         R1,R1
           MOV.W       R1,@(R0,R2)
           MOV         #68,R0
-          MOV.L       LP_8c0796d8,R2
+          MOV.L       LP_8c0796d0+8,R2    ; __nj_texerr_
           MOV.L       @(R0,R15),R3
           MOV         #80,R0
           MOV.L       R3,@R2
-          MOV.L       LP_8c0796dc,R3
+          MOV.L       LP_8c0796d0+12,R3   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c0796e0,R1
+          MOV.L       LP_8c0796d0+16,R1   ; _njTexFclose
           JSR         @R1
           NOP
           BRA         LAB_8c079d34
@@ -1141,7 +1080,7 @@ LAB_8c079414:
 LAB_8c07948a:
           MOV.L       @(56,R15),R2
           MOV         #84,R0
-          MOV.L       LP_8c0796d4,R3
+          MOV.L       LP_8c0796d0+4,R3    ; _njEntryTexMemList
           MOV         #2,R7
           MOV.L       R2,@-R15
           MOV.L       @(R0,R15),R6
@@ -1166,7 +1105,7 @@ LAB_8c07948a:
           MOV.L       @(R0,R15),R3
           MOV         #66,R0
           MOV.L       @R3,R2
-          MOV.L       LP_8c0796e4,R3
+          MOV.L       LP_8c0796d0+20,R3   ; _njSetFlagAddrAllTexture
           MOV.W       R1,@(R0,R2)
           MOV         #104,R0
           MOV.L       @(R0,R15),R6
@@ -1180,7 +1119,7 @@ LAB_8c07948a:
 LAB_8c0794d6:
           MOV.L       @(56,R15),R1
           MOV         #84,R0
-          MOV.L       LP_8c0796d4,R2
+          MOV.L       LP_8c0796d0+4,R2    ; _njEntryTexMemList
           MOV         #3,R7
           MOV.L       R1,@-R15
           MOV.L       @(R0,R15),R6
@@ -1214,7 +1153,7 @@ LAB_8c079510:
           TST         #1,R0
           BF          LAB_8c0795d0
           MOV         #100,R0
-          MOV.L       LP_8c0796d0,R2
+          MOV.L       LP_8c0796d0,R2      ; _njLoadCacheFromFile
           MOV.L       @(R0,R15),R5
           MOV         #96,R0
           ADD         #20,R5
@@ -1227,7 +1166,7 @@ LAB_8c079510:
           MOV.L       R0,@R1
           MOV.L       @(56,R15),R2
           MOV         #84,R0
-          MOV.L       LP_8c0796d4,R3
+          MOV.L       LP_8c0796d0+4,R3    ; _njEntryTexMemList
           MOV         #2,R7
           MOV.L       R2,@-R15
           MOV.L       @(R0,R15),R6
@@ -1255,14 +1194,14 @@ LAB_8c079510:
           NEG         R1,R1
           MOV.W       R1,@(R0,R2)
           MOV         #68,R0
-          MOV.L       LP_8c0796d8,R2
+          MOV.L       LP_8c0796d0+8,R2    ; __nj_texerr_
           MOV.L       @(R0,R15),R3
           MOV         #80,R0
           MOV.L       R3,@R2
-          MOV.L       LP_8c0796dc,R3
+          MOV.L       LP_8c0796d0+12,R3   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c0796e0,R1
+          MOV.L       LP_8c0796d0+16,R1   ; _njTexFclose
           JSR         @R1
           NOP
           BRA         LAB_8c079d34
@@ -1270,7 +1209,7 @@ LAB_8c079510:
 LAB_8c079586:
           MOV.L       @(56,R15),R2
           MOV         #84,R0
-          MOV.L       LP_8c0796d4,R3
+          MOV.L       LP_8c0796d0+4,R3    ; _njEntryTexMemList
           MOV         #2,R7
           MOV.L       R2,@-R15
           MOV.L       @(R0,R15),R6
@@ -1295,7 +1234,7 @@ LAB_8c079586:
           MOV.L       @(R0,R15),R3
           MOV         #66,R0
           MOV.L       @R3,R2
-          MOV.L       LP_8c0796e4,R3
+          MOV.L       LP_8c0796d0+20,R3   ; _njSetFlagAddrAllTexture
           MOV.W       R1,@(R0,R2)
           MOV         #100,R0
           MOV.L       @(R0,R15),R6
@@ -1308,7 +1247,7 @@ LAB_8c079586:
 LAB_8c0795d0:
           MOV.L       @(56,R15),R1
           MOV         #84,R0
-          MOV.L       LP_8c0796d4,R2
+          MOV.L       LP_8c0796d0+4,R2    ; _njEntryTexMemList
           MOV         #3,R7
           MOV.L       R1,@-R15
           MOV.L       @(R0,R15),R6
@@ -1334,30 +1273,30 @@ LAB_8c0795d0:
           MOV.L       @R2,R3
           MOV.W       R1,@(R0,R3)
           MOV         #80,R0
-          MOV.L       LP_8c0796e8,R3
+          MOV.L       LP_8c0796d0+24,R3   ; _njAddTextureCount
           JSR         @R3
           MOV.L       @(R0,R15),R4
           BRA         LAB_8c079d72
           NOP
 LAB_8c079612:
           MOV         #96,R0
-          MOV.L       LP_8c0796ec,R3
+          MOV.L       LP_8c0796d0+28,R3   ; H'A0000000
           MOV.L       @(R0,R15),R0
           MOV.L       @(4,R0),R0
           AND         R3,R0
           CMP/EQ      #0,R0
           BT          LAB_8c079630
-          MOV.L       LP_8c0796f0,R1
+          MOV.L       LP_8c0796d0+32,R1   ; H'20000000
           CMP/EQ      R1,R0
           BT          LAB_8c079630
-          MOV.L       LP_8c0796f4,R1
+          MOV.L       LP_8c0796d0+36,R1   ; H'80000000
           CMP/EQ      R1,R0
           BT          LAB_8c0796fc
           BRA         LAB_8c079d72
           NOP
 LAB_8c079630:
           MOV         #100,R0
-          MOV.L       LP_8c0796f8,R2
+          MOV.L       LP_8c0796d0+40,R2   ; _njLoadTexMemFromMemory
           MOV.L       @(R0,R15),R5
           MOV         #96,R0
           ADD         #20,R5
@@ -1370,7 +1309,7 @@ LAB_8c079630:
           MOV.L       R0,@R1
           MOV.L       @(56,R15),R2
           MOV         #84,R0
-          MOV.L       LP_8c0796d4,R3
+          MOV.L       LP_8c0796d0+4,R3    ; _njEntryTexMemList
           MOV         #1,R7
           MOV.L       R2,@-R15
           MOV.L       @(R0,R15),R6
@@ -1388,16 +1327,16 @@ LAB_8c079630:
           MOV         #66,R0
           MOV.L       @R2,R3
           NEG         R1,R1
-          MOV.L       LP_8c0796d8,R2
+          MOV.L       LP_8c0796d0+8,R2    ; __nj_texerr_
           MOV.W       R1,@(R0,R3)
           MOV         #68,R0
           MOV.L       @(R0,R15),R3
           MOV         #80,R0
           MOV.L       R3,@R2
-          MOV.L       LP_8c0796dc,R3
+          MOV.L       LP_8c0796d0+12,R3   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c0796e0,R1
+          MOV.L       LP_8c0796d0+16,R1   ; _njTexFclose
           JSR         @R1
           NOP
           BRA         LAB_8c079d34
@@ -1405,7 +1344,7 @@ LAB_8c079630:
 LAB_8c07968c:
           MOV.L       @(56,R15),R2
           MOV         #84,R0
-          MOV.L       LP_8c0796d4,R3
+          MOV.L       LP_8c0796d0+4,R3    ; _njEntryTexMemList
           MOV         #1,R7
           MOV.L       R2,@-R15
           MOV.L       @(R0,R15),R6
@@ -1426,7 +1365,7 @@ LAB_8c07968c:
           MOV         #100,R0
           MOV.L       @(R0,R15),R6
           MOV         #80,R0
-          MOV.L       LP_8c0796e4,R3
+          MOV.L       LP_8c0796d0+20,R3   ; _njSetFlagAddrAllTexture
           MOV.L       @(20,R6),R6
           JSR         @R3
           MOV.L       @(R0,R15),R4
@@ -1439,25 +1378,15 @@ LAB_8c07968c:
           NOP
 LP_8c0796d0:
           .DATA.L     _njLoadCacheFromFile
-LP_8c0796d4:
           .DATA.L     _njEntryTexMemList
-LP_8c0796d8:
           .DATA.L     __nj_texerr_
-LP_8c0796dc:
           .DATA.L     __nj_texerr_+H'4
-LP_8c0796e0:
           .DATA.L     _njTexFclose
-LP_8c0796e4:
           .DATA.L     _njSetFlagAddrAllTexture
-LP_8c0796e8:
           .DATA.L     _njAddTextureCount
-LP_8c0796ec:
           .DATA.L     H'A0000000
-LP_8c0796f0:
           .DATA.L     H'20000000
-LP_8c0796f4:
           .DATA.L     H'80000000
-LP_8c0796f8:
           .DATA.L     _njLoadTexMemFromMemory
 LAB_8c0796fc:
           MOV.L       @(56,R15),R2
@@ -1468,7 +1397,7 @@ LAB_8c0796fc:
           MOV         #104,R0
           MOV.L       @(R0,R15),R5
           MOV         #108,R0
-          MOV.L       LP_8c079918,R2
+          MOV.L       LP_8c079916+2,R2    ; _njEntryTexMemList
           ADD         #20,R5
           JSR         @R2
           MOV.L       @(R0,R15),R4
@@ -1489,7 +1418,7 @@ LAB_8c079726:
           SHLL2       R3
           SHLL2       R3
           ADD         R2,R3
-          MOV.L       LP_8c07991c,R2
+          MOV.L       LP_8c079916+6,R2    ; __nj_texmemlist
           SHLL2       R3
           MOV.L       @R2,R1
           ADD         R1,R3
@@ -1499,18 +1428,18 @@ LAB_8c079726:
           MOV         #96,R0
           MOV.L       R3,@(8,R2)
           MOV.L       @(R0,R15),R0
-          MOV.L       LP_8c079920,R3
+          MOV.L       LP_8c079916+10,R3   ; H'A0000000
           MOV.L       @(4,R0),R0
           AND         R3,R0
           CMP/EQ      #0,R0
           BT          LAB_8c07976a
-          MOV.L       LP_8c079924,R1
+          MOV.L       LP_8c079916+14,R1   ; H'80000000
           CMP/EQ      R1,R0
           BF          LAB_8c07975c
           BRA         LAB_8c07985e
           NOP
 LAB_8c07975c:
-          MOV.L       LP_8c079928,R1
+          MOV.L       LP_8c079916+18,R1   ; H'20000000
           CMP/EQ      R1,R0
           BF          LAB_8c079766
           BRA         LAB_8c079954
@@ -1519,11 +1448,11 @@ LAB_8c079766:
           BRA         LAB_8c079d72
           NOP
 LAB_8c07976a:
-          MOV.L       LP_8c07992c,R2
+          MOV.L       LP_8c079916+22,R2   ; _njTexFseek
           MOV         #1,R5
           JSR         @R2
           MOV         #4,R4
-          MOV.L       LP_8c079930,R3
+          MOV.L       LP_8c079916+26,R3   ; _njTexFread
           MOV         R15,R4
           MOV         #4,R5
           JSR         @R3
@@ -1531,20 +1460,20 @@ LAB_8c07976a:
           CMP/PZ      R0
           BT          LAB_8c07979a
           MOV         #68,R0
-          MOV.L       LP_8c079934,R2
+          MOV.L       LP_8c079916+30,R2   ; __nj_texerr_
           MOV.L       @(R0,R15),R3
           MOV         #80,R0
           MOV.L       R3,@R2
-          MOV.L       LP_8c079938,R3
+          MOV.L       LP_8c079916+34,R3   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c07993c,R1
+          MOV.L       LP_8c079916+38,R1   ; _njTexFclose
           JSR         @R1
           NOP
           BRA         LAB_8c079d34
           NOP
 LAB_8c07979a:
-          MOV.L       LP_8c07992c,R3
+          MOV.L       LP_8c079916+22,R3   ; _njTexFseek
           MOV         #1,R5
           JSR         @R3
           MOV.L       @(60,R15),R4
@@ -1557,7 +1486,7 @@ LAB_8c07979a:
           TST         R2,R2
           BT          LAB_8c0797be
 LAB_8c0797b2:
-          MOV.L       LP_8c079940,R3
+          MOV.L       LP_8c079916+42,R3   ; _njAddTextureCount
           MOV         #80,R0
           JSR         @R3
           MOV.L       @(R0,R15),R4
@@ -1574,7 +1503,7 @@ LAB_8c0797be:
           NOP
 LAB_8c0797ce:
           MOV         #100,R0
-          MOV.L       LP_8c079944,R3
+          MOV.L       LP_8c079916+46,R3   ; _njLoadTexMemFromMemory
           MOV.L       @(R0,R15),R5
           MOV         #96,R0
           ADD         #20,R5
@@ -1586,7 +1515,7 @@ LAB_8c0797ce:
           BT/S        LAB_8c07980e
           MOV.L       R0,@R1
           MOV         #100,R0
-          MOV.L       LP_8c079934,R1
+          MOV.L       LP_8c079916+30,R1   ; __nj_texerr_
           MOV.L       @(R0,R15),R2
           MOV         #76,R0
           MOV.W       @(R0,R15),R3
@@ -1597,10 +1526,10 @@ LAB_8c0797ce:
           MOV.L       @(R0,R15),R2
           MOV         #80,R0
           MOV.L       R2,@R1
-          MOV.L       LP_8c079938,R2
+          MOV.L       LP_8c079916+34,R2   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R3
           MOV.L       R3,@R2
-          MOV.L       LP_8c07993c,R3
+          MOV.L       LP_8c079916+38,R3   ; _njTexFclose
           JSR         @R3
           NOP
           BRA         LAB_8c079d34
@@ -1615,7 +1544,7 @@ LAB_8c07980e:
           TST         R3,R3
           BT          LAB_8c07983c
           MOV         #100,R0
-          MOV.L       LP_8c079948,R3
+          MOV.L       LP_8c079916+50,R3   ; _njSetFlagAddrAllTexture
           MOV.L       @(R0,R15),R6
           MOV         #80,R0
           MOV         #2,R5
@@ -1630,7 +1559,7 @@ LAB_8c07980e:
           BRA         LAB_8c079d72
           NOP
 LAB_8c07983c:
-          MOV.L       LP_8c07994c,R3
+          MOV.L       LP_8c079916+54,R3   ; _njSetTextureParam
           MOV         #100,R0
           JSR         @R3
           MOV.L       @(R0,R15),R4
@@ -1654,7 +1583,7 @@ LAB_8c07985e:
           TST         #1,R0
           BF          LAB_8c0798da
           MOV         #100,R0
-          MOV.L       LP_8c079950,R2
+          MOV.L       LP_8c079916+58,R2   ; _njLoadCacheFromFile
           MOV.L       @(R0,R15),R5
           MOV         #96,R0
           ADD         #20,R5
@@ -1666,7 +1595,7 @@ LAB_8c07985e:
           BT/S        LAB_8c0798a8
           MOV.L       R0,@R1
           MOV         #100,R0
-          MOV.L       LP_8c079934,R1
+          MOV.L       LP_8c079916+30,R1   ; __nj_texerr_
           MOV.L       @(R0,R15),R2
           MOV         #76,R0
           MOV.W       @(R0,R15),R3
@@ -1677,10 +1606,10 @@ LAB_8c07985e:
           MOV.L       @(R0,R15),R2
           MOV         #80,R0
           MOV.L       R2,@R1
-          MOV.L       LP_8c079938,R2
+          MOV.L       LP_8c079916+34,R2   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R3
           MOV.L       R3,@R2
-          MOV.L       LP_8c07993c,R3
+          MOV.L       LP_8c079916+38,R3   ; _njTexFclose
           JSR         @R3
           NOP
           BRA         LAB_8c079d34
@@ -1695,7 +1624,7 @@ LAB_8c0798a8:
           TST         R3,R3
           BT          LAB_8c0798cc
           MOV         #100,R0
-          MOV.L       LP_8c079948,R3
+          MOV.L       LP_8c079916+50,R3   ; _njSetFlagAddrAllTexture
           MOV.L       @(R0,R15),R6
           MOV         #80,R0
           MOV         #1,R5
@@ -1713,11 +1642,11 @@ LAB_8c0798cc:
           BRA         LAB_8c079d72
           NOP
 LAB_8c0798da:
-          MOV.L       LP_8c07992c,R2
+          MOV.L       LP_8c079916+22,R2   ; _njTexFseek
           MOV         #1,R5
           JSR         @R2
           MOV         #4,R4
-          MOV.L       LP_8c079930,R3
+          MOV.L       LP_8c079916+26,R3   ; _njTexFread
           MOV         R15,R4
           MOV         #4,R5
           JSR         @R3
@@ -1725,55 +1654,41 @@ LAB_8c0798da:
           CMP/PZ      R0
           BT          LAB_8c07990a
           MOV         #68,R0
-          MOV.L       LP_8c079934,R2
+          MOV.L       LP_8c079916+30,R2   ; __nj_texerr_
           MOV.L       @(R0,R15),R3
           MOV         #80,R0
           MOV.L       R3,@R2
-          MOV.L       LP_8c079938,R3
+          MOV.L       LP_8c079916+34,R3   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c07993c,R1
+          MOV.L       LP_8c079916+38,R1   ; _njTexFclose
           JSR         @R1
           NOP
           BRA         LAB_8c079d34
           NOP
 LAB_8c07990a:
-          MOV.L       LP_8c07992c,R3
+          MOV.L       LP_8c079916+22,R3   ; _njTexFseek
           MOV         #1,R5
           JSR         @R3
           MOV.L       @(60,R15),R4
           BRA         LAB_8c079d72
           NOP
+LP_8c079916:
           .DATA.W     H'0000
-LP_8c079918:
           .DATA.L     _njEntryTexMemList
-LP_8c07991c:
           .DATA.L     __nj_texmemlist
-LP_8c079920:
           .DATA.L     H'A0000000
-LP_8c079924:
           .DATA.L     H'80000000
-LP_8c079928:
           .DATA.L     H'20000000
-LP_8c07992c:
           .DATA.L     _njTexFseek
-LP_8c079930:
           .DATA.L     _njTexFread
-LP_8c079934:
           .DATA.L     __nj_texerr_
-LP_8c079938:
           .DATA.L     __nj_texerr_+H'4
-LP_8c07993c:
           .DATA.L     _njTexFclose
-LP_8c079940:
           .DATA.L     _njAddTextureCount
-LP_8c079944:
           .DATA.L     _njLoadTexMemFromMemory
-LP_8c079948:
           .DATA.L     _njSetFlagAddrAllTexture
-LP_8c07994c:
           .DATA.L     _njSetTextureParam
-LP_8c079950:
           .DATA.L     _njLoadCacheFromFile
 LAB_8c079954:
           MOV         #100,R0
@@ -1787,7 +1702,7 @@ LAB_8c079954:
           TST         #1,R0
           BF          LAB_8c0799e6
           MOV         #100,R0
-          MOV.L       LP_8c079b88,R2
+          MOV.L       LP_8c079b86+2,R2    ; _njLoadCacheFromFile
           MOV.L       @(R0,R15),R5
           MOV         #96,R0
           ADD         #20,R5
@@ -1799,7 +1714,7 @@ LAB_8c079954:
           BT/S        LAB_8c0799a8
           MOV.L       R0,@R1
           MOV         #100,R0
-          MOV.L       LP_8c079b8c,R1
+          MOV.L       LP_8c079b86+6,R1    ; __nj_texerr_
           MOV.L       @(R0,R15),R2
           MOV         #76,R0
           MOV.W       @(R0,R15),R3
@@ -1810,10 +1725,10 @@ LAB_8c079954:
           MOV.L       @(R0,R15),R2
           MOV         #80,R0
           MOV.L       R2,@R1
-          MOV.L       LP_8c079b90,R2
+          MOV.L       LP_8c079b86+10,R2   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R3
           MOV.L       R3,@R2
-          MOV.L       LP_8c079b94,R3
+          MOV.L       LP_8c079b86+14,R3   ; _njTexFclose
           JSR         @R3
           NOP
           BRA         LAB_8c079d34
@@ -1828,7 +1743,7 @@ LAB_8c0799a8:
           TST         R3,R3
           BT          LAB_8c0799cc
           MOV         #100,R0
-          MOV.L       LP_8c079b98,R3
+          MOV.L       LP_8c079b86+18,R3   ; _njSetFlagAddrAllTexture
           MOV.L       @(R0,R15),R6
           MOV         #80,R0
           MOV         #3,R5
@@ -1855,7 +1770,7 @@ LAB_8c0799e6:
           MOV.L       @(52,R15),R1
           TST         R1,R1
           BT          LAB_8c0799f8
-          MOV.L       LP_8c079b9c,R2
+          MOV.L       LP_8c079b86+22,R2   ; _njAddTextureCount
           MOV         #80,R0
           JSR         @R2
           MOV.L       @(R0,R15),R4
@@ -1869,11 +1784,11 @@ LAB_8c0799f8:
           ADD         #1,R1
           MOV.W       R1,@(R0,R2)
 LAB_8c079a04:
-          MOV.L       LP_8c079ba0,R3
+          MOV.L       LP_8c079b86+26,R3   ; _njTexFseek
           MOV         #1,R5
           JSR         @R3
           MOV         #4,R4
-          MOV.L       LP_8c079ba4,R2
+          MOV.L       LP_8c079b86+30,R2   ; _njTexFread
           MOV         R15,R4
           MOV         #4,R5
           JSR         @R2
@@ -1881,31 +1796,31 @@ LAB_8c079a04:
           CMP/PZ      R0
           BT          LAB_8c079a34
           MOV         #68,R0
-          MOV.L       LP_8c079b8c,R3
+          MOV.L       LP_8c079b86+6,R3    ; __nj_texerr_
           MOV.L       @(R0,R15),R2
           MOV         #80,R0
           MOV.L       R2,@R3
-          MOV.L       LP_8c079b90,R2
+          MOV.L       LP_8c079b86+10,R2   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R1
           MOV.L       R1,@R2
-          MOV.L       LP_8c079b94,R1
+          MOV.L       LP_8c079b86+14,R1   ; _njTexFclose
           JSR         @R1
           NOP
           BRA         LAB_8c079d34
           NOP
 LAB_8c079a34:
-          MOV.L       LP_8c079ba0,R3
+          MOV.L       LP_8c079b86+26,R3   ; _njTexFseek
           MOV         #1,R5
           JSR         @R3
           MOV.L       @(60,R15),R4
           BRA         LAB_8c079d72
           NOP
 LAB_8c079a40:
-          MOV.L       LP_8c079ba0,R1
+          MOV.L       LP_8c079b86+26,R1   ; _njTexFseek
           MOV         #1,R5
           JSR         @R1
           MOV         #4,R4
-          MOV.L       LP_8c079ba4,R3
+          MOV.L       LP_8c079b86+30,R3   ; _njTexFread
           MOV         R15,R4
           MOV         #4,R5
           JSR         @R3
@@ -1913,25 +1828,25 @@ LAB_8c079a40:
           CMP/PZ      R0
           BT          LAB_8c079a70
           MOV         #68,R0
-          MOV.L       LP_8c079b8c,R2
+          MOV.L       LP_8c079b86+6,R2    ; __nj_texerr_
           MOV.L       @(R0,R15),R3
           MOV         #80,R0
           MOV.L       R3,@R2
-          MOV.L       LP_8c079b90,R3
+          MOV.L       LP_8c079b86+10,R3   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c079b94,R1
+          MOV.L       LP_8c079b86+14,R1   ; _njTexFclose
           JSR         @R1
           NOP
           BRA         LAB_8c079d34
           NOP
 LAB_8c079a70:
-          MOV.L       LP_8c079ba0,R3
+          MOV.L       LP_8c079b86+26,R3   ; _njTexFseek
           MOV         #1,R5
           JSR         @R3
           MOV.L       @(60,R15),R4
           MOV         #100,R0
-          MOV.L       LP_8c079ba8,R3
+          MOV.L       LP_8c079b86+34,R3   ; _njLoadTexMemFromMemory
           MOV.L       @(R0,R15),R5
           MOV         #96,R0
           ADD         #20,R5
@@ -1943,7 +1858,7 @@ LAB_8c079a70:
           BT/S        LAB_8c079ab8
           MOV.L       R0,@R1
           MOV         #100,R0
-          MOV.L       LP_8c079b8c,R1
+          MOV.L       LP_8c079b86+6,R1    ; __nj_texerr_
           MOV.L       @(R0,R15),R2
           MOV         #76,R0
           MOV.W       @(R0,R15),R3
@@ -1954,10 +1869,10 @@ LAB_8c079a70:
           MOV.L       @(R0,R15),R2
           MOV         #80,R0
           MOV.L       R2,@R1
-          MOV.L       LP_8c079b90,R2
+          MOV.L       LP_8c079b86+10,R2   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R3
           MOV.L       R3,@R2
-          MOV.L       LP_8c079b94,R3
+          MOV.L       LP_8c079b86+14,R3   ; _njTexFclose
           JSR         @R3
           NOP
           BRA         LAB_8c079d34
@@ -1972,7 +1887,7 @@ LAB_8c079ab8:
           TST         R3,R3
           BT          LAB_8c079ae6
           MOV         #100,R0
-          MOV.L       LP_8c079b98,R3
+          MOV.L       LP_8c079b86+18,R3   ; _njSetFlagAddrAllTexture
           MOV.L       @(R0,R15),R6
           MOV         #80,R0
           MOV         #2,R5
@@ -1987,7 +1902,7 @@ LAB_8c079ab8:
           BRA         LAB_8c079d72
           NOP
 LAB_8c079ae6:
-          MOV.L       LP_8c079bac,R3
+          MOV.L       LP_8c079b86+38,R3   ; _njSetTextureParam
           MOV         #100,R0
           JSR         @R3
           MOV.L       @(R0,R15),R4
@@ -2004,22 +1919,22 @@ LAB_8c079ae6:
           BRA         LAB_8c079d72
           NOP
 LAB_8c079b06:
-          MOV.L       LP_8c079bb0,R3
+          MOV.L       LP_8c079b86+42,R3   ; _njTexMemList
           MOV         #80,R0
           JSR         @R3
           MOV.L       @(R0,R15),R4
           MOV.L       R0,@R15
           MOV         #96,R0
           MOV.L       @(R0,R15),R0
-          MOV.L       LP_8c079bb4,R3
+          MOV.L       LP_8c079b86+46,R3   ; H'A0000000
           MOV.L       @(4,R0),R0
           AND         R3,R0
           CMP/EQ      #0,R0
           BT          LAB_8c079b32
-          MOV.L       LP_8c079bb8,R1
+          MOV.L       LP_8c079b86+50,R1   ; H'80000000
           CMP/EQ      R1,R0
           BT          LAB_8c079c02
-          MOV.L       LP_8c079bbc,R1
+          MOV.L       LP_8c079b86+54,R1   ; H'20000000
           CMP/EQ      R1,R0
           BF          LAB_8c079b2e
           BRA         LAB_8c079c7c
@@ -2028,7 +1943,7 @@ LAB_8c079b2e:
           BRA         LAB_8c079d72
           NOP
 LAB_8c079b32:
-          MOV.L       LP_8c079bc0,R2
+          MOV.L       LP_8c079b86+58,R2   ; _njLoadTexMemFromFile
           MOV         #96,R0
           MOV.L       @R15,R5
           JSR         @R2
@@ -2040,7 +1955,7 @@ LAB_8c079b32:
           MOV.L       R0,@R1
           MOV.L       @(56,R15),R2
           MOV         #84,R0
-          MOV.L       LP_8c079bc4,R3
+          MOV.L       LP_8c079b86+62,R3   ; _njEntryTexMemList
           MOV         #0,R7
           MOV.L       R2,@-R15
           MOV.L       @(4,R15),R5
@@ -2056,57 +1971,42 @@ LAB_8c079b32:
           MOV         #66,R0
           MOV.L       @R2,R3
           NEG         R1,R1
-          MOV.L       LP_8c079b8c,R2
+          MOV.L       LP_8c079b86+6,R2    ; __nj_texerr_
           MOV.W       R1,@(R0,R3)
           MOV         #68,R0
           MOV.L       @(R0,R15),R3
           MOV         #80,R0
           MOV.L       R3,@R2
-          MOV.L       LP_8c079b90,R3
+          MOV.L       LP_8c079b86+10,R3   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c079b94,R1
+          MOV.L       LP_8c079b86+14,R1   ; _njTexFclose
           JSR         @R1
           NOP
           BRA         LAB_8c079d34
           NOP
+LP_8c079b86:
           .DATA.W     H'0000
-LP_8c079b88:
           .DATA.L     _njLoadCacheFromFile
-LP_8c079b8c:
           .DATA.L     __nj_texerr_
-LP_8c079b90:
           .DATA.L     __nj_texerr_+H'4
-LP_8c079b94:
           .DATA.L     _njTexFclose
-LP_8c079b98:
           .DATA.L     _njSetFlagAddrAllTexture
-LP_8c079b9c:
           .DATA.L     _njAddTextureCount
-LP_8c079ba0:
           .DATA.L     _njTexFseek
-LP_8c079ba4:
           .DATA.L     _njTexFread
-LP_8c079ba8:
           .DATA.L     _njLoadTexMemFromMemory
-LP_8c079bac:
           .DATA.L     _njSetTextureParam
-LP_8c079bb0:
           .DATA.L     _njTexMemList
-LP_8c079bb4:
           .DATA.L     H'A0000000
-LP_8c079bb8:
           .DATA.L     H'80000000
-LP_8c079bbc:
           .DATA.L     H'20000000
-LP_8c079bc0:
           .DATA.L     _njLoadTexMemFromFile
-LP_8c079bc4:
           .DATA.L     _njEntryTexMemList
 LAB_8c079bc8:
           MOV.L       @(56,R15),R2
           MOV         #84,R0
-          MOV.L       LP_8c079cd0,R3
+          MOV.L       LP_8c079cd0,R3      ; _njEntryTexMemList
           MOV         #2,R7
           MOV.L       R2,@-R15
           MOV.L       @(4,R15),R5
@@ -2135,7 +2035,7 @@ LAB_8c079bf4:
           BRA         LAB_8c079d72
           MOV.L       R0,@(16,R3)
 LAB_8c079c02:
-          MOV.L       LP_8c079cd4,R2
+          MOV.L       LP_8c079cd0+4,R2    ; _njLoadCacheFromFile
           MOV         #96,R0
           MOV.L       @R15,R5
           JSR         @R2
@@ -2147,7 +2047,7 @@ LAB_8c079c02:
           MOV.L       R0,@R1
           MOV.L       @(56,R15),R2
           MOV         #84,R0
-          MOV.L       LP_8c079cd0,R3
+          MOV.L       LP_8c079cd0,R3      ; _njEntryTexMemList
           MOV         #0,R7
           MOV.L       R2,@-R15
           MOV.L       @(4,R15),R5
@@ -2163,16 +2063,16 @@ LAB_8c079c02:
           MOV         #66,R0
           MOV.L       @R2,R3
           NEG         R1,R1
-          MOV.L       LP_8c079cd8,R2
+          MOV.L       LP_8c079cd0+8,R2    ; __nj_texerr_
           MOV.W       R1,@(R0,R3)
           MOV         #68,R0
           MOV.L       @(R0,R15),R3
           MOV         #80,R0
           MOV.L       R3,@R2
-          MOV.L       LP_8c079cdc,R3
+          MOV.L       LP_8c079cd0+12,R3   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c079ce0,R1
+          MOV.L       LP_8c079cd0+16,R1   ; _njTexFclose
           JSR         @R1
           NOP
           BRA         LAB_8c079d34
@@ -2180,7 +2080,7 @@ LAB_8c079c02:
 LAB_8c079c56:
           MOV.L       @(56,R15),R2
           MOV         #84,R0
-          MOV.L       LP_8c079cd0,R3
+          MOV.L       LP_8c079cd0,R3      ; _njEntryTexMemList
           MOV         #1,R7
           MOV.L       R2,@-R15
           MOV.L       @(4,R15),R5
@@ -2198,7 +2098,7 @@ LAB_8c079c56:
           BRA         LAB_8c079d72
           NOP
 LAB_8c079c7c:
-          MOV.L       LP_8c079cd4,R2
+          MOV.L       LP_8c079cd0+4,R2    ; _njLoadCacheFromFile
           MOV         #96,R0
           MOV.L       @R15,R5
           JSR         @R2
@@ -2210,7 +2110,7 @@ LAB_8c079c7c:
           MOV.L       R0,@R1
           MOV.L       @(56,R15),R2
           MOV         #84,R0
-          MOV.L       LP_8c079cd0,R3
+          MOV.L       LP_8c079cd0,R3      ; _njEntryTexMemList
           MOV         #0,R7
           MOV.L       R2,@-R15
           MOV.L       @(4,R15),R5
@@ -2226,32 +2126,28 @@ LAB_8c079c7c:
           MOV         #66,R0
           MOV.L       @R2,R3
           NEG         R1,R1
-          MOV.L       LP_8c079cd8,R2
+          MOV.L       LP_8c079cd0+8,R2    ; __nj_texerr_
           MOV.W       R1,@(R0,R3)
           MOV         #68,R0
           MOV.L       @(R0,R15),R3
           MOV         #80,R0
           MOV.L       R3,@R2
-          MOV.L       LP_8c079cdc,R3
+          MOV.L       LP_8c079cd0+12,R3   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c079ce0,R1
+          MOV.L       LP_8c079cd0+16,R1   ; _njTexFclose
           JSR         @R1
           NOP
           BRA         LAB_8c079d34
           NOP
 LP_8c079cd0:
           .DATA.L     _njEntryTexMemList
-LP_8c079cd4:
           .DATA.L     _njLoadCacheFromFile
-LP_8c079cd8:
           .DATA.L     __nj_texerr_
-LP_8c079cdc:
           .DATA.L     __nj_texerr_+H'4
-LP_8c079ce0:
           .DATA.L     _njTexFclose
 LAB_8c079ce4:
-          MOV.L       LP_8c079d9c,R3
+          MOV.L       LP_8c079d9a+2,R3    ; _njLoadTexMemFromMemory
           MOV         #96,R0
           MOV.L       @R15,R5
           JSR         @R3
@@ -2263,7 +2159,7 @@ LAB_8c079ce4:
           MOV.L       R0,@R1
           MOV.L       @(56,R15),R2
           MOV         #84,R0
-          MOV.L       LP_8c079da0,R3
+          MOV.L       LP_8c079d9a+6,R3    ; _njEntryTexMemList
           MOV         #1,R7
           MOV.L       R2,@-R15
           MOV.L       @(4,R15),R5
@@ -2279,20 +2175,20 @@ LAB_8c079ce4:
           MOV         #66,R0
           MOV.L       @R2,R3
           NEG         R1,R1
-          MOV.L       LP_8c079da4,R2
+          MOV.L       LP_8c079d9a+10,R2   ; __nj_texerr_
           MOV.W       R1,@(R0,R3)
           MOV         #68,R0
           MOV.L       @(R0,R15),R3
           MOV         #80,R0
           MOV.L       R3,@R2
-          MOV.L       LP_8c079da8,R3
+          MOV.L       LP_8c079d9a+14,R3   ; __nj_texerr_+H'4
           MOV.L       @(R0,R15),R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c079dac,R1
+          MOV.L       LP_8c079d9a+18,R1   ; _njTexFclose
           JSR         @R1
           NOP
 LAB_8c079d34:
-          MOV.W       LP_8c079d9a,R1
+          MOV.W       LP_8c079d9a,R1      ; H'0184
           ADD         R1,R15
           LDS.L       @R15+,PR
           RTS
@@ -2303,7 +2199,7 @@ LAB_8c079d3e:
           MOV         #3,R7
           MOV.L       R3,@-R15
           MOV.L       @(4,R15),R5
-          MOV.L       LP_8c079da0,R3
+          MOV.L       LP_8c079d9a+6,R3    ; _njEntryTexMemList
           MOV.L       @(R0,R15),R6
           MOV         #108,R0
           JSR         @R3
@@ -2338,26 +2234,21 @@ LAB_8c079d78:
           BRA         LAB_8c07916a
           NOP
 LAB_8c079d88:
-          MOV.L       LP_8c079dac,R1
+          MOV.L       LP_8c079d9a+18,R1   ; _njTexFclose
           JSR         @R1
           NOP
           MOV         #1,R0
-          MOV.W       LP_8c079d9a,R1
+          MOV.W       LP_8c079d9a,R1      ; H'0184
           ADD         R1,R15
           LDS.L       @R15+,PR
           RTS
           NOP
 LP_8c079d9a:
           .DATA.W     H'0184
-LP_8c079d9c:
           .DATA.L     _njLoadTexMemFromMemory
-LP_8c079da0:
           .DATA.L     _njEntryTexMemList
-LP_8c079da4:
           .DATA.L     __nj_texerr_
-LP_8c079da8:
           .DATA.L     __nj_texerr_+H'4
-LP_8c079dac:
           .DATA.L     _njTexFclose
 _FUN_8c079db0:
           MOV.L       R14,@-R15
@@ -2390,18 +2281,18 @@ _FUN_8c079db0:
           BF/S        LAB_8c079e72
           EXTU.W      R5,R13
 LAB_8c079dea:
-          MOV.L       LP_8c079e88,R3
+          MOV.L       LP_8c079e86+2,R3    ; _njMemRead
           MOV.L       @(12,R15),R5
           JSR         @R3
           MOV         R12,R4
-          MOV.L       LP_8c079e8c,R2
+          MOV.L       LP_8c079e86+6,R2    ; _get_w
           MOV         R12,R5
           MOV         R9,R14
           JSR         @R2
           MOV         R15,R4
           MOV.W       @R15,R1
           MOV.L       @(4,R14),R2
-          MOV.L       LP_8c079e90,R3
+          MOV.L       LP_8c079e86+10,R3   ; H'FFFF0000
           EXTU.W      R1,R1
           AND         R3,R2
           OR          R1,R2
@@ -2410,10 +2301,10 @@ LAB_8c079dea:
           TST         R13,R2
           BT/S        LAB_8c079e24
           MOV         R11,R4
-          MOV.L       LP_8c079e94,R2
+          MOV.L       LP_8c079e86+14,R2   ; _strlen
           JSR         @R2
           MOV         R8,R4
-          MOV.L       LP_8c079e98,R3
+          MOV.L       LP_8c079e86+18,R3   ; _njMemCopy
           MOV         R8,R5
           MOV         R0,R6
           JSR         @R3
@@ -2430,7 +2321,7 @@ LAB_8c079e2e:
           BT          LAB_8c079e34
           ADD         #2,R4
 LAB_8c079e34:
-          MOV.W       LP_8c079e86,R2
+          MOV.W       LP_8c079e86,R2      ; H'0400
           MOV         R4,R5
           TST         R13,R2
           BT/S        LAB_8c079e56
@@ -2438,12 +2329,12 @@ LAB_8c079e34:
           MOV         R13,R1
           TST         R10,R1
           BT          LAB_8c079e64
-          MOV.L       LP_8c079e9c,R2
+          MOV.L       LP_8c079e86+22,R2   ; _get_l
           MOV         R14,R4
           JSR         @R2
           ADD         #8,R4
           MOV.L       @(4,R14),R2
-          MOV.L       LP_8c079ea0,R3
+          MOV.L       LP_8c079e86+26,R3   ; H'01000000
           OR          R3,R2
           BRA         LAB_8c079e64
           MOV.L       R2,@(4,R14)
@@ -2451,7 +2342,7 @@ LAB_8c079e56:
           MOV         R13,R0
           TST         R10,R0
           BT          LAB_8c079e64
-          MOV.L       LP_8c079e9c,R2
+          MOV.L       LP_8c079e86+22,R2   ; _get_l
           MOV         R14,R4
           JSR         @R2
           ADD         #8,R4
@@ -2476,75 +2367,68 @@ LAB_8c079e72:
           MOV.L       @R15+,R14
 LP_8c079e86:
           .DATA.W     H'0400
-LP_8c079e88:
           .DATA.L     _njMemRead
-LP_8c079e8c:
           .DATA.L     _get_w
-LP_8c079e90:
           .DATA.L     H'FFFF0000
-LP_8c079e94:
           .DATA.L     _strlen
-LP_8c079e98:
           .DATA.L     _njMemCopy
-LP_8c079e9c:
           .DATA.L     _get_l
-LP_8c079ea0:
           .DATA.L     H'01000000
 _njSearchPvrChunkM:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
-          MOV.W       LP_8c079f76,R0
+          MOV.W       LP_8c079f76,R0      ; H'EFEC
           ADD         R0,R15
 LAB_8c079eae:
-          MOV.L       LP_8c079f84,R3
+          MOV.L       LP_8c079f76+14,R3   ; _njMemRead
           MOV         R15,R4
           MOV         #4,R5
           JSR         @R3
           ADD         #4,R4
-          MOV.L       LP_8c079f88,R1
+          MOV.L       LP_8c079f76+18,R1   ; H'4E4C444D
           MOV.L       @(4,R15),R0
           CMP/EQ      R1,R0
           BT          LAB_8c079ee8
-          MOV.L       LP_8c079f8c,R1
+          MOV.L       LP_8c079f76+22,R1   ; H'564E4F43
           CMP/EQ      R1,R0
           BT          LAB_8c079ee8
-          MOV.L       LP_8c079f90,R1
+          MOV.L       LP_8c079f76+26,R1   ; H'494D5650
           CMP/EQ      R1,R0
           BT          LAB_8c079ee8
-          MOV.L       LP_8c079f94,R1
+          MOV.L       LP_8c079f76+30,R1   ; H'43474D49
           CMP/EQ      R1,R0
           BT          LAB_8c079ee8
-          MOV.L       LP_8c079f98,R1
+          MOV.L       LP_8c079f76+34,R1   ; H'4D4D4F43
           CMP/EQ      R1,R0
           BT          LAB_8c079ee8
-          MOV.L       LP_8c079f9c,R1
+          MOV.L       LP_8c079f76+38,R1   ; H'4C505650
           CMP/EQ      R1,R0
           BT          LAB_8c079ef4
-          MOV.L       LP_8c079fa0,R1
+          MOV.L       LP_8c079f76+42,R1   ; H'54525650
           CMP/EQ      R1,R0
           BT          LAB_8c079f6a
           BRA         LAB_8c079fb4
           NOP
 LAB_8c079ee8:
-          MOV.L       LP_8c079f84,R3
+          MOV.L       LP_8c079f76+14,R3   ; _njMemRead
           MOV         #4,R5
           JSR         @R3
           MOV         R15,R4
           BRA         LAB_8c079fbc
           NOP
 LAB_8c079ef4:
-          MOV.L       LP_8c079f84,R2
+          MOV.L       LP_8c079f76+14,R2   ; _njMemRead
           MOV         #12,R5
-          MOV.W       LP_8c079f78,R4
+          MOV.W       LP_8c079f76+2,R4    ; H'1008
           JSR         @R2
           ADD         R15,R4
-          MOV.W       LP_8c079f7a,R0
-          MOV.L       LP_8c079fa4,R14
+          MOV.W       LP_8c079f76+4,R0    ; H'100C
+          MOV.L       LP_8c079f76+46,R14  ; _njSetPaletteBank
           MOV.W       @(R0,R15),R4
           JSR         @R14
           EXTU.W      R4,R4
-          MOV.W       LP_8c079f7c,R0
+          MOV.W       LP_8c079f76+6,R0    ; H'100E
           MOV.W       @(R0,R15),R0
           CMP/EQ      #6,R0
           BF          LAB_8c079f14
@@ -2553,9 +2437,9 @@ LAB_8c079ef4:
 LAB_8c079f14:
           MOV         #2,R4
 LAB_8c079f16:
-          MOV.W       LP_8c079f7e,R0
+          MOV.W       LP_8c079f76+8,R0    ; H'1012
           MOV         R4,R14
-          MOV.L       LP_8c079f84,R3
+          MOV.L       LP_8c079f76+14,R3   ; _njMemRead
           MOV         R15,R13
           MOV.W       @(R0,R15),R5
           ADD         #8,R13
@@ -2563,31 +2447,31 @@ LAB_8c079f16:
           STS         MACL,R5
           JSR         @R3
           MOV         R13,R4
-          MOV.W       LP_8c079f7e,R0
+          MOV.W       LP_8c079f76+8,R0    ; H'1012
           MOV         #1,R5
           MOV.W       @(R0,R15),R2
-          MOV.W       LP_8c079f78,R0
+          MOV.W       LP_8c079f76+2,R0    ; H'1008
           MUL.L       R14,R2
           MOV.L       @(R0,R15),R3
           STS         MACL,R2
           SUB         R2,R3
-          MOV.L       LP_8c079fa8,R2
+          MOV.L       LP_8c079f76+50,R2   ; _njMemFseek
           ADD         #-8,R3
           MOV.L       R3,@R15
           JSR         @R2
           MOV         R3,R4
-          MOV.W       LP_8c079f7a,R0
-          MOV.L       LP_8c079fac,R14
+          MOV.W       LP_8c079f76+4,R0    ; H'100C
+          MOV.L       LP_8c079f76+54,R14  ; _njSetPaletteMode
           MOV.W       @(R0,R15),R4
           JSR         @R14
           EXTU.W      R4,R4
-          MOV.W       LP_8c079f7e,R0
+          MOV.W       LP_8c079f76+8,R0    ; H'1012
           MOV         R13,R6
-          MOV.L       LP_8c079fb0,R14
+          MOV.L       LP_8c079f76+58,R14  ; _njSetPaletteData
           MOV.W       @(R0,R15),R5
-          MOV.W       LP_8c079f80,R0
+          MOV.W       LP_8c079f76+10,R0   ; H'1010
           MOV.W       @(R0,R15),R4
-          MOV.W       LP_8c079f7c,R0
+          MOV.W       LP_8c079f76+6,R0    ; H'100E
           MOV.W       @(R0,R15),R3
           SHLL2       R3
           SHLL2       R3
@@ -2596,7 +2480,7 @@ LAB_8c079f16:
           BRA         LAB_8c079fc4
           NOP
 LAB_8c079f6a:
-          MOV.L       LP_8c079fa8,R2
+          MOV.L       LP_8c079f76+50,R2   ; _njMemFseek
           MOV         #1,R5
           JSR         @R2
           MOV         #-4,R4
@@ -2604,60 +2488,43 @@ LAB_8c079f6a:
           NOP
 LP_8c079f76:
           .DATA.W     H'EFEC
-LP_8c079f78:
           .DATA.W     H'1008
-LP_8c079f7a:
           .DATA.W     H'100C
-LP_8c079f7c:
           .DATA.W     H'100E
-LP_8c079f7e:
           .DATA.W     H'1012
-LP_8c079f80:
           .DATA.W     H'1010
           .DATA.W     H'0000
-LP_8c079f84:
           .DATA.L     _njMemRead
-LP_8c079f88:
           .DATA.L     H'4E4C444D
-LP_8c079f8c:
           .DATA.L     H'564E4F43
-LP_8c079f90:
           .DATA.L     H'494D5650
-LP_8c079f94:
           .DATA.L     H'43474D49
-LP_8c079f98:
           .DATA.L     H'4D4D4F43
-LP_8c079f9c:
           .DATA.L     H'4C505650
-LP_8c079fa0:
           .DATA.L     H'54525650
-LP_8c079fa4:
           .DATA.L     _njSetPaletteBank
-LP_8c079fa8:
           .DATA.L     _njMemFseek
-LP_8c079fac:
           .DATA.L     _njSetPaletteMode
-LP_8c079fb0:
           .DATA.L     _njSetPaletteData
 LAB_8c079fb4:
-          MOV.L       LP_8c07a0b4,R2
+          MOV.L       LP_8c07a0aa+10,R2   ; _njMemRead
           MOV         #4,R5
           JSR         @R2
           MOV         R15,R4
 LAB_8c079fbc:
-          MOV.L       LP_8c07a0b8,R3
+          MOV.L       LP_8c07a0aa+14,R3   ; _njMemFseek
           MOV         #1,R5
           JSR         @R3
           MOV.L       @R15,R4
 LAB_8c079fc4:
           MOV.L       @(4,R15),R3
-          MOV.L       LP_8c07a0bc,R4
+          MOV.L       LP_8c07a0aa+18,R4   ; H'54525650
           CMP/EQ      R4,R3
           BT          LAB_8c079fd0
           BRA         LAB_8c079eae
           NOP
 LAB_8c079fd0:
-          MOV.W       LP_8c07a0aa,R1
+          MOV.W       LP_8c07a0aa,R1      ; H'1014
           ADD         R1,R15
           LDS.L       @R15+,PR
           MOV.L       @R15+,R13
@@ -2668,18 +2535,18 @@ _njSetInfo:
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
           ADD         #-20,R15
-          MOV.L       LP_8c07a0bc,R13
+          MOV.L       LP_8c07a0aa+18,R13  ; H'54525650
           MOV         R4,R14
 LAB_8c079fe8:
-          MOV.L       LP_8c07a0b4,R3
+          MOV.L       LP_8c07a0aa+10,R3   ; _njMemRead
           MOV         #4,R5
           JSR         @R3
           MOV         R15,R4
-          MOV.L       LP_8c07a0bc,R1
+          MOV.L       LP_8c07a0aa+18,R1   ; H'54525650
           MOV.L       @R15,R0
           CMP/EQ      R1,R0
           BF          LAB_8c07a016
-          MOV.L       LP_8c07a0b4,R3
+          MOV.L       LP_8c07a0aa+10,R3   ; _njMemRead
           MOV         R15,R4
           MOV         #12,R5
           JSR         @R3
@@ -2695,12 +2562,12 @@ LAB_8c079fe8:
           BRA         LAB_8c07a028
           MOV.L       R3,@(4,R14)
 LAB_8c07a016:
-          MOV.L       LP_8c07a0b4,R3
+          MOV.L       LP_8c07a0aa+10,R3   ; _njMemRead
           MOV         R15,R4
           MOV         #4,R5
           JSR         @R3
           ADD         #4,R4
-          MOV.L       LP_8c07a0b8,R3
+          MOV.L       LP_8c07a0aa+14,R3   ; _njMemFseek
           MOV         #1,R5
           JSR         @R3
           MOV.L       @(4,R15),R4
@@ -2708,9 +2575,9 @@ LAB_8c07a028:
           MOV.L       @R15,R2
           CMP/EQ      R13,R2
           BF          LAB_8c079fe8
-          MOV.L       LP_8c07a0c0,R3
+          MOV.L       LP_8c07a0aa+22,R3   ; _var_8c332314
           MOV         #1,R5
-          MOV.L       LP_8c07a0b8,R2
+          MOV.L       LP_8c07a0aa+14,R2   ; _njMemFseek
           MOV.L       @R3,R1
           MOV.L       R1,@R14
           MOV.L       @(8,R15),R4
@@ -2724,12 +2591,12 @@ LAB_8c07a028:
 _njCheckFileInfoPVMM:
           STS.L       PR,@-R15
           ADD         #-16,R15
-          MOV.L       LP_8c07a0b4,R3
+          MOV.L       LP_8c07a0aa+10,R3   ; _njMemRead
           MOV         #4,R5
           JSR         @R3
           MOV         R15,R4
           MOV.L       @R15,R3
-          MOV.L       LP_8c07a0bc,R2
+          MOV.L       LP_8c07a0aa+18,R2   ; H'54525650
           CMP/EQ      R2,R3
           BT          LAB_8c07a064
           ADD         #16,R15
@@ -2737,28 +2604,28 @@ _njCheckFileInfoPVMM:
           RTS
           MOV         #-4,R0
 LAB_8c07a064:
-          MOV.L       LP_8c07a0b4,R3
+          MOV.L       LP_8c07a0aa+10,R3   ; _njMemRead
           MOV         R15,R4
           MOV         #12,R5
           JSR         @R3
           ADD         #4,R4
-          MOV.L       LP_8c07a0b8,R2
+          MOV.L       LP_8c07a0aa+14,R2   ; _njMemFseek
           MOV         #1,R5
           JSR         @R2
           MOV         #-16,R4
-          MOV.L       LP_8c07a0c4,R0
+          MOV.L       LP_8c07a0aa+26,R0   ; H'0000FF00
           MOV.L       @(8,R15),R4
-          MOV.W       LP_8c07a0ac,R1
+          MOV.W       LP_8c07a0aa+2,R1    ; H'0500
           AND         R4,R0
           CMP/EQ      R1,R0
           BT          LAB_8c07a098
-          MOV.W       LP_8c07a0ae,R1
+          MOV.W       LP_8c07a0aa+4,R1    ; H'0600
           CMP/EQ      R1,R0
           BT          LAB_8c07a098
-          MOV.W       LP_8c07a0b0,R1
+          MOV.W       LP_8c07a0aa+6,R1    ; H'0700
           CMP/EQ      R1,R0
           BT          LAB_8c07a098
-          MOV.W       LP_8c07a0b2,R1
+          MOV.W       LP_8c07a0aa+8,R1    ; H'0800
           CMP/EQ      R1,R0
           BT          LAB_8c07a098
           BRA         LAB_8c07a0a0
@@ -2776,23 +2643,14 @@ LAB_8c07a0a0:
           NOP
 LP_8c07a0aa:
           .DATA.W     H'1014
-LP_8c07a0ac:
           .DATA.W     H'0500
-LP_8c07a0ae:
           .DATA.W     H'0600
-LP_8c07a0b0:
           .DATA.W     H'0700
-LP_8c07a0b2:
           .DATA.W     H'0800
-LP_8c07a0b4:
           .DATA.L     _njMemRead
-LP_8c07a0b8:
           .DATA.L     _njMemFseek
-LP_8c07a0bc:
           .DATA.L     H'54525650
-LP_8c07a0c0:
           .DATA.L     _var_8c332314
-LP_8c07a0c4:
           .DATA.L     H'0000FF00
 _njLoadTexturePvmMemory:
           MOV.L       R14,@-R15
@@ -2804,26 +2662,26 @@ _njLoadTexturePvmMemory:
           MOV.L       R8,@-R15
           STS.L       PR,@-R15
           ADD         #-80,R15
-          MOV.L       LP_8c07a2f0,R3
+          MOV.L       LP_8c07a2f0,R3      ; _njInitTextureErrStat
           MOV         #1,R8
           MOV.L       R4,@R15
           MOV         #0,R11
           MOV.L       R5,@(4,R15)
           JSR         @R3
           MOV         #-1,R9
-          MOV.L       LP_8c07a2f4,R3
+          MOV.L       LP_8c07a2f0+4,R3    ; _njMemOpen
           JSR         @R3
           MOV.L       @R15,R4
-          MOV.L       LP_8c07a2f8,R2
+          MOV.L       LP_8c07a2f0+8,R2    ; _njMemRead
           MOV         R15,R4
           MOV         #4,R5
           JSR         @R2
           ADD         #24,R4
           MOV.L       @(24,R15),R2
-          MOV.L       LP_8c07a2fc,R3
+          MOV.L       LP_8c07a2f0+12,R3   ; H'484D5650
           CMP/EQ      R3,R2
           BF          LAB_8c07a144
-          MOV.L       LP_8c07a2f8,R2
+          MOV.L       LP_8c07a2f0+8,R2    ; _njMemRead
           MOV         R15,R4
           MOV         #8,R5
           JSR         @R2
@@ -2837,7 +2695,7 @@ _njLoadTexturePvmMemory:
           MOV.L       @(4,R15),R3
           MOV.L       R0,@R15
           MOV.L       R0,@(4,R3)
-          MOV.L       LP_8c07a300,R3
+          MOV.L       LP_8c07a2f0+16,R3   ; _njCalcPvmStatusSize
           JSR         @R3
           NOP
           MOV         R15,R6
@@ -2845,12 +2703,12 @@ _njLoadTexturePvmMemory:
           MOV         R0,R5
           BSR         _FUN_8c079db0
           MOV.L       @(4,R15),R4
-          MOV.L       LP_8c07a304,R2
+          MOV.L       LP_8c07a2f0+20,R2   ; _njMemFseek
           MOV         #0,R5
           JSR         @R2
           MOV         R5,R4
           MOV         #72,R0
-          MOV.L       LP_8c07a304,R3
+          MOV.L       LP_8c07a2f0+20,R3   ; _njMemFseek
           MOV.L       @(R0,R15),R4
           MOV         #1,R5
           JSR         @R3
@@ -2858,7 +2716,7 @@ _njLoadTexturePvmMemory:
           BRA         LAB_8c07a14c
           NOP
 LAB_8c07a144:
-          MOV.L       LP_8c07a308,R2
+          MOV.L       LP_8c07a2f0+24,R2   ; __nj_texerr_+H'8
           MOV         #4,R1
           BRA         LAB_8c07a656
           MOV.L       R1,@R2
@@ -2875,13 +2733,13 @@ LAB_8c07a14c:
           BRA         LAB_8c07a68e
           NOP
 LAB_8c07a162:
-          MOV.L       LP_8c07a30c,R3
+          MOV.L       LP_8c07a2f0+28,R3   ; _njSearchEntryCount
           MOV.L       @(20,R15),R5
           JSR         @R3
           MOV.L       @(4,R15),R4
-          MOV.L       LP_8c07a310,R5
-          MOV.L       LP_8c07a318,R14
-          MOV.L       LP_8c07a314,R13
+          MOV.L       LP_8c07a2f0+32,R5   ; H'01000000
+          MOV.L       LP_8c07a2f0+40,R14  ; __nj_texmemsize
+          MOV.L       LP_8c07a2f0+36,R13  ; H'03FFFFFF
           MOV.L       R0,@(16,R15)
           MOV.L       @(16,R15),R4
           MOV.L       @(4,R15),R10
@@ -2901,13 +2759,13 @@ LAB_8c07a162:
           CMP/EQ      #1,R0
           BF/S        LAB_8c07a1ce
           MOV.L       R0,@R15
-          MOV.L       LP_8c07a31c,R9
+          MOV.L       LP_8c07a2f0+44,R9   ; H'FC000000
           MOV.L       @(8,R10),R4
           MOV.L       @R14,R5
           AND         R4,R9
-          MOV.L       LP_8c07a320,R2
+          MOV.L       LP_8c07a2f0+48,R2   ; __nj_texmemlist
           SHLR16      R9
-          MOV.L       LP_8c07a324,R3
+          MOV.L       LP_8c07a2f0+52,R3   ; _njSearchTexList
           SHLR8       R9
           AND         R4,R13
           MOV         R13,R6
@@ -2917,9 +2775,9 @@ LAB_8c07a162:
           CMP/PZ      R0
           BF/S        LAB_8c07a1e2
           MOV.L       R0,@(8,R15)
-          MOV.L       LP_8c07a320,R2
+          MOV.L       LP_8c07a2f0+48,R2   ; __nj_texmemlist
           MOV         R9,R7
-          MOV.L       LP_8c07a328,R3
+          MOV.L       LP_8c07a2f0+56,R3   ; _njSearchTexList3
           MOV         R13,R6
           MOV.L       @R14,R5
           JSR         @R3
@@ -2931,8 +2789,8 @@ LAB_8c07a162:
           MOV         R11,R4
 LAB_8c07a1ce:
           MOV.L       @(8,R10),R13
-          MOV.L       LP_8c07a320,R2
-          MOV.L       LP_8c07a324,R3
+          MOV.L       LP_8c07a2f0+48,R2   ; __nj_texmemlist
+          MOV.L       LP_8c07a2f0+52,R3   ; _njSearchTexList
           MOV         R13,R6
           MOV.L       @R14,R5
           JSR         @R3
@@ -2950,15 +2808,15 @@ LAB_8c07a1ea:
           MOV.L       @(4,R15),R2
           MOV.L       @(8,R10),R9
           MOV.L       @R2,R3
-          MOV.L       LP_8c07a320,R1
+          MOV.L       LP_8c07a2f0+48,R1   ; __nj_texmemlist
           ADD         R3,R4
-          MOV.L       LP_8c07a31c,R3
+          MOV.L       LP_8c07a2f0+44,R3   ; H'FC000000
           MOV.L       @(8,R4),R2
           AND         R3,R9
           MOV.L       @R14,R5
           SHLR16      R9
           AND         R2,R13
-          MOV.L       LP_8c07a324,R2
+          MOV.L       LP_8c07a2f0+52,R2   ; _njSearchTexList
           SHLR8       R9
           MOV         R13,R6
           SHLR2       R9
@@ -2970,9 +2828,9 @@ LAB_8c07a1ea:
           BRA         LAB_8c07a230
           MOV         #2,R4
 LAB_8c07a216:
-          MOV.L       LP_8c07a320,R3
+          MOV.L       LP_8c07a2f0+48,R3   ; __nj_texmemlist
           MOV         R9,R7
-          MOV.L       LP_8c07a328,R2
+          MOV.L       LP_8c07a2f0+56,R2   ; _njSearchTexList3
           MOV         R13,R6
           MOV.L       @R14,R5
           JSR         @R2
@@ -3009,7 +2867,7 @@ LAB_8c07a254:
           BRA         LAB_8c07a67e
           NOP
 LAB_8c07a258:
-          MOV.L       LP_8c07a320,R2
+          MOV.L       LP_8c07a2f0+48,R2   ; __nj_texmemlist
           MOV         R15,R4
           MOV.L       @R2,R3
           ADD         R3,R14
@@ -3022,21 +2880,21 @@ LAB_8c07a258:
           NOP
 LAB_8c07a26e:
           MOV.L       @(4,R10),R0
-          MOV.L       LP_8c07a32c,R3
+          MOV.L       LP_8c07a2f0+60,R3   ; H'A0000000
           AND         R3,R0
           CMP/EQ      #0,R0
           BT          LAB_8c07a288
-          MOV.L       LP_8c07a330,R1
+          MOV.L       LP_8c07a2f0+64,R1   ; H'80000000
           CMP/EQ      R1,R0
           BT          LAB_8c07a29c
-          MOV.L       LP_8c07a334,R1
+          MOV.L       LP_8c07a2f0+68,R1   ; H'20000000
           CMP/EQ      R1,R0
           BT          LAB_8c07a340
           BRA         LAB_8c07a67e
           NOP
 LAB_8c07a288:
           MOV         R14,R5
-          MOV.L       LP_8c07a338,R2
+          MOV.L       LP_8c07a2f0+72,R2   ; _njEntryTexMemList
           ADD         #20,R5
           MOV.L       R9,@-R15
           MOV.L       @(16,R14),R7
@@ -3049,7 +2907,7 @@ LAB_8c07a29c:
           MOV.L       @(16,R14),R1
           TST         R8,R1
           BF          LAB_8c07a2d4
-          MOV.L       LP_8c07a33c,R1
+          MOV.L       LP_8c07a2f0+76,R1   ; _njLoadCacheFromMemory
           MOV         R14,R5
           ADD         #20,R5
           JSR         @R1
@@ -3058,7 +2916,7 @@ LAB_8c07a29c:
           BF/S        LAB_8c07a356
           MOV.L       R0,@(8,R15)
           MOV         R14,R5
-          MOV.L       LP_8c07a338,R2
+          MOV.L       LP_8c07a2f0+72,R2   ; _njEntryTexMemList
           ADD         #20,R5
           MOV.L       R9,@-R15
           MOV         #2,R7
@@ -3076,7 +2934,7 @@ LAB_8c07a29c:
           ADD         #4,R15
 LAB_8c07a2d4:
           MOV         R14,R5
-          MOV.L       LP_8c07a338,R1
+          MOV.L       LP_8c07a2f0+72,R1   ; _njEntryTexMemList
           ADD         #20,R5
           MOV.L       R9,@-R15
           MOV         #3,R7
@@ -3091,49 +2949,30 @@ LAB_8c07a2d4:
           ADD         #4,R15
 LP_8c07a2f0:
           .DATA.L     _njInitTextureErrStat
-LP_8c07a2f4:
           .DATA.L     _njMemOpen
-LP_8c07a2f8:
           .DATA.L     _njMemRead
-LP_8c07a2fc:
           .DATA.L     H'484D5650
-LP_8c07a300:
           .DATA.L     _njCalcPvmStatusSize
-LP_8c07a304:
           .DATA.L     _njMemFseek
-LP_8c07a308:
           .DATA.L     __nj_texerr_+H'8
-LP_8c07a30c:
           .DATA.L     _njSearchEntryCount
-LP_8c07a310:
           .DATA.L     H'01000000
-LP_8c07a314:
           .DATA.L     H'03FFFFFF
-LP_8c07a318:
           .DATA.L     __nj_texmemsize
-LP_8c07a31c:
           .DATA.L     H'FC000000
-LP_8c07a320:
           .DATA.L     __nj_texmemlist
-LP_8c07a324:
           .DATA.L     _njSearchTexList
-LP_8c07a328:
           .DATA.L     _njSearchTexList3
-LP_8c07a32c:
           .DATA.L     H'A0000000
-LP_8c07a330:
           .DATA.L     H'80000000
-LP_8c07a334:
           .DATA.L     H'20000000
-LP_8c07a338:
           .DATA.L     _njEntryTexMemList
-LP_8c07a33c:
           .DATA.L     _njLoadCacheFromMemory
 LAB_8c07a340:
           MOV.L       @(16,R14),R1
           TST         R8,R1
           BF          LAB_8c07a394
-          MOV.L       LP_8c07a530,R1
+          MOV.L       LP_8c07a52e+2,R1    ; _njLoadCacheFromMemory
           MOV         R14,R5
           ADD         #20,R5
           JSR         @R1
@@ -3143,7 +2982,7 @@ LAB_8c07a340:
           MOV.L       R0,@(8,R15)
 LAB_8c07a356:
           MOV         R14,R5
-          MOV.L       LP_8c07a534,R2
+          MOV.L       LP_8c07a52e+6,R2    ; _njEntryTexMemList
           ADD         #20,R5
           MOV.L       R9,@-R15
           MOV         #2,R7
@@ -3158,7 +2997,7 @@ LAB_8c07a356:
           ADD         #4,R15
 LAB_8c07a372:
           MOV         R14,R5
-          MOV.L       LP_8c07a534,R2
+          MOV.L       LP_8c07a52e+6,R2    ; _njEntryTexMemList
           ADD         #20,R5
           MOV.L       R9,@-R15
           MOV         #2,R7
@@ -3176,7 +3015,7 @@ LAB_8c07a372:
           ADD         #4,R15
 LAB_8c07a394:
           MOV         R14,R5
-          MOV.L       LP_8c07a534,R1
+          MOV.L       LP_8c07a52e+6,R1    ; _njEntryTexMemList
           ADD         #20,R5
           MOV.L       R9,@-R15
           MOV         #3,R7
@@ -3195,20 +3034,20 @@ LAB_8c07a3a4:
           ADD         #4,R15
 LAB_8c07a3b6:
           MOV.L       @(4,R10),R0
-          MOV.L       LP_8c07a538,R3
+          MOV.L       LP_8c07a52e+10,R3   ; H'A0000000
           AND         R3,R0
           CMP/EQ      #0,R0
           BT          LAB_8c07a3d0
-          MOV.L       LP_8c07a53c,R1
+          MOV.L       LP_8c07a52e+14,R1   ; H'20000000
           CMP/EQ      R1,R0
           BT          LAB_8c07a3d0
-          MOV.L       LP_8c07a540,R1
+          MOV.L       LP_8c07a52e+18,R1   ; H'80000000
           CMP/EQ      R1,R0
           BT          LAB_8c07a40e
           BRA         LAB_8c07a67e
           NOP
 LAB_8c07a3d0:
-          MOV.L       LP_8c07a544,R2
+          MOV.L       LP_8c07a52e+22,R2   ; _njLoadTexMemFromMemory
           MOV         R14,R5
           ADD         #20,R5
           JSR         @R2
@@ -3217,7 +3056,7 @@ LAB_8c07a3d0:
           BT/S        LAB_8c07a3f4
           MOV.L       R0,@(8,R15)
           MOV         R14,R5
-          MOV.L       LP_8c07a534,R2
+          MOV.L       LP_8c07a52e+6,R2    ; _njEntryTexMemList
           ADD         #20,R5
           MOV.L       R9,@-R15
           MOV         #1,R7
@@ -3228,7 +3067,7 @@ LAB_8c07a3d0:
           ADD         #4,R15
 LAB_8c07a3f4:
           MOV         R14,R5
-          MOV.L       LP_8c07a534,R2
+          MOV.L       LP_8c07a52e+6,R2    ; _njEntryTexMemList
           ADD         #20,R5
           MOV.L       R9,@-R15
           MOV         #1,R7
@@ -3242,7 +3081,7 @@ LAB_8c07a3f4:
           ADD         #4,R15
 LAB_8c07a40e:
           MOV         R14,R5
-          MOV.L       LP_8c07a534,R2
+          MOV.L       LP_8c07a52e+6,R2    ; _njEntryTexMemList
           ADD         #20,R5
           MOV.L       R9,@-R15
           MOV         #1,R7
@@ -3255,19 +3094,19 @@ LAB_8c07a422:
           MOV         R15,R4
           BSR         _njSetInfo
           ADD         #28,R4
-          MOV.L       LP_8c07a548,R2
+          MOV.L       LP_8c07a52e+26,R2   ; __nj_texmemlist
           MOV.L       @R2,R3
           ADD         R3,R14
-          MOV.L       LP_8c07a538,R3
+          MOV.L       LP_8c07a52e+10,R3   ; H'A0000000
           MOV.L       R14,@(8,R10)
           MOV.L       @(4,R10),R0
           AND         R3,R0
           CMP/EQ      #0,R0
           BT          LAB_8c07a44a
-          MOV.L       LP_8c07a540,R1
+          MOV.L       LP_8c07a52e+18,R1   ; H'80000000
           CMP/EQ      R1,R0
           BT          LAB_8c07a47c
-          MOV.L       LP_8c07a53c,R1
+          MOV.L       LP_8c07a52e+14,R1   ; H'20000000
           CMP/EQ      R1,R0
           BT          LAB_8c07a4ae
           BRA         LAB_8c07a67e
@@ -3285,7 +3124,7 @@ LAB_8c07a45a:
           BRA         LAB_8c07a4f0
           NOP
 LAB_8c07a45e:
-          MOV.L       LP_8c07a544,R1
+          MOV.L       LP_8c07a52e+22,R1   ; _njLoadTexMemFromMemory
           MOV         R14,R5
           ADD         #20,R5
           JSR         @R1
@@ -3307,7 +3146,7 @@ LAB_8c07a47c:
           BRA         LAB_8c07a67e
           NOP
 LAB_8c07a486:
-          MOV.L       LP_8c07a530,R1
+          MOV.L       LP_8c07a52e+2,R1    ; _njLoadCacheFromMemory
           MOV         R14,R5
           ADD         #20,R5
           JSR         @R1
@@ -3336,7 +3175,7 @@ LAB_8c07a4ae:
           MOV.L       @(16,R14),R1
           TST         R8,R1
           BF          LAB_8c07a4ea
-          MOV.L       LP_8c07a530,R1
+          MOV.L       LP_8c07a52e+2,R1    ; _njLoadCacheFromMemory
           MOV         R14,R5
           ADD         #20,R5
           JSR         @R1
@@ -3353,7 +3192,7 @@ LAB_8c07a4d4:
           MOV.L       @(20,R14),R6
           MOV         #3,R5
 LAB_8c07a4d8:
-          MOV.L       LP_8c07a54c,R3
+          MOV.L       LP_8c07a52e+30,R3   ; _njSetFlagAddrAllTexture
           JSR         @R3
           MOV         R13,R4
           BRA         LAB_8c07a67e
@@ -3368,13 +3207,13 @@ LAB_8c07a4ea:
           TST         R1,R1
           BT          LAB_8c07a560
 LAB_8c07a4f0:
-          MOV.L       LP_8c07a550,R14
+          MOV.L       LP_8c07a52e+34,R14  ; _njAddTextureCount
           JSR         @R14
           MOV         R13,R4
           BRA         LAB_8c07a67e
           NOP
 LAB_8c07a4fa:
-          MOV.L       LP_8c07a544,R1
+          MOV.L       LP_8c07a52e+22,R1   ; _njLoadTexMemFromMemory
           MOV         R14,R5
           ADD         #20,R5
           JSR         @R1
@@ -3394,7 +3233,7 @@ LAB_8c07a512:
           TST         R3,R3
           BT          LAB_8c07a554
 LAB_8c07a51c:
-          MOV.L       LP_8c07a54c,R3
+          MOV.L       LP_8c07a52e+30,R3   ; _njSetFlagAddrAllTexture
           MOV         #2,R5
           MOV.L       @(20,R14),R6
           JSR         @R3
@@ -3403,27 +3242,19 @@ LAB_8c07a51c:
           OR          #8,R0
           BRA         LAB_8c07a67e
           MOV.L       R0,@(16,R14)
+LP_8c07a52e:
           .DATA.W     H'0000
-LP_8c07a530:
           .DATA.L     _njLoadCacheFromMemory
-LP_8c07a534:
           .DATA.L     _njEntryTexMemList
-LP_8c07a538:
           .DATA.L     H'A0000000
-LP_8c07a53c:
           .DATA.L     H'20000000
-LP_8c07a540:
           .DATA.L     H'80000000
-LP_8c07a544:
           .DATA.L     _njLoadTexMemFromMemory
-LP_8c07a548:
           .DATA.L     __nj_texmemlist
-LP_8c07a54c:
           .DATA.L     _njSetFlagAddrAllTexture
-LP_8c07a550:
           .DATA.L     _njAddTextureCount
 LAB_8c07a554:
-          MOV.L       LP_8c07a6a4,R13
+          MOV.L       LP_8c07a6a4,R13     ; _njSetTextureParam
           JSR         @R13
           MOV         R14,R4
           MOV.L       @(16,R14),R0
@@ -3439,38 +3270,38 @@ LAB_8c07a56a:
           MOV         R15,R4
           BSR         _njSetInfo
           ADD         #28,R4
-          MOV.L       LP_8c07a6a8,R14
+          MOV.L       LP_8c07a6a4+4,R14   ; _njTexMemList
           JSR         @R14
           MOV         R13,R4
           MOV         R15,R5
-          MOV.L       LP_8c07a6ac,R2
+          MOV.L       LP_8c07a6a4+8,R2    ; _njMemCopy
           MOV         R0,R14
           ADD         #28,R5
           MOV         #44,R6
           JSR         @R2
           MOV         R0,R4
           MOV.L       @(4,R10),R0
-          MOV.L       LP_8c07a6b0,R3
+          MOV.L       LP_8c07a6a4+12,R3   ; H'A0000000
           AND         R3,R0
           CMP/EQ      #0,R0
           BT          LAB_8c07a59e
-          MOV.L       LP_8c07a6b4,R1
+          MOV.L       LP_8c07a6a4+16,R1   ; H'80000000
           CMP/EQ      R1,R0
           BT          LAB_8c07a5ce
-          MOV.L       LP_8c07a6b8,R1
+          MOV.L       LP_8c07a6a4+20,R1   ; H'20000000
           CMP/EQ      R1,R0
           BT          LAB_8c07a5f6
           BRA         LAB_8c07a67e
           NOP
 LAB_8c07a59e:
-          MOV.L       LP_8c07a6bc,R2
+          MOV.L       LP_8c07a6a4+24,R2   ; _njLoadTexMemFromMemory
           MOV         R14,R5
           JSR         @R2
           MOV         R10,R4
           CMP/PZ      R0
           BF/S        LAB_8c07a604
           MOV.L       R0,@(8,R15)
-          MOV.L       LP_8c07a6c0,R2
+          MOV.L       LP_8c07a6a4+28,R2   ; _njEntryTexMemList
           MOV         R14,R5
           MOV         R10,R4
           MOV.L       R9,@-R15
@@ -3488,14 +3319,14 @@ LAB_8c07a59e:
           BRA         LAB_8c07a67e
           NOP
 LAB_8c07a5ce:
-          MOV.L       LP_8c07a6c4,R1
+          MOV.L       LP_8c07a6a4+32,R1   ; _njLoadCacheFromMemory
           MOV         R14,R5
           JSR         @R1
           MOV         R10,R4
           CMP/PZ      R0
           BF/S        LAB_8c07a604
           MOV.L       R0,@(8,R15)
-          MOV.L       LP_8c07a6c0,R2
+          MOV.L       LP_8c07a6a4+28,R2   ; _njEntryTexMemList
           MOV         R14,R5
           MOV         R13,R6
           MOV.L       R9,@-R15
@@ -3510,7 +3341,7 @@ LAB_8c07a5ec:
           BRA         LAB_8c07a67e
           NOP
 LAB_8c07a5f6:
-          MOV.L       LP_8c07a6bc,R2
+          MOV.L       LP_8c07a6a4+24,R2   ; _njLoadTexMemFromMemory
           MOV         R14,R5
           JSR         @R2
           MOV         R10,R4
@@ -3518,7 +3349,7 @@ LAB_8c07a5f6:
           BT/S        LAB_8c07a624
           MOV.L       R0,@(8,R15)
 LAB_8c07a604:
-          MOV.L       LP_8c07a6c0,R2
+          MOV.L       LP_8c07a6a4+28,R2   ; _njEntryTexMemList
           MOV         R14,R5
           MOV         R13,R6
           MOV.L       R9,@-R15
@@ -3528,22 +3359,22 @@ LAB_8c07a604:
           BRA         LAB_8c07a642
           ADD         #4,R15
 LAB_8c07a616:
-          MOV.L       LP_8c07a6cc,R1
-          MOV.L       LP_8c07a6c8,R3
+          MOV.L       LP_8c07a6a4+40,R1   ; __nj_texerr_+H'4
+          MOV.L       LP_8c07a6a4+36,R3   ; __nj_texerr_
           MOV.L       @(16,R15),R2
           MOV.L       R2,@R3
           MOV.L       R13,@R1
           BRA         LAB_8c07a656
           NOP
 LAB_8c07a624:
-          MOV.L       LP_8c07a6c4,R2
+          MOV.L       LP_8c07a6a4+32,R2   ; _njLoadCacheFromMemory
           MOV         R14,R5
           JSR         @R2
           MOV         R10,R4
           CMP/PZ      R0
           BT/S        LAB_8c07a65a
           MOV.L       R0,@(8,R15)
-          MOV.L       LP_8c07a6c0,R2
+          MOV.L       LP_8c07a6a4+28,R2   ; _njEntryTexMemList
           MOV         R14,R5
           MOV         R13,R6
           MOV.L       R9,@-R15
@@ -3556,9 +3387,9 @@ LAB_8c07a642:
           MOV         #66,R0
           MOV.L       @R12,R3
           NEG         R2,R2
-          MOV.L       LP_8c07a6c8,R1
+          MOV.L       LP_8c07a6a4+36,R1   ; __nj_texerr_
           MOV.W       R2,@(R0,R3)
-          MOV.L       LP_8c07a6cc,R2
+          MOV.L       LP_8c07a6a4+40,R2   ; __nj_texerr_+H'4
           MOV.L       @(16,R15),R3
           MOV.L       R3,@R1
           MOV.L       R13,@R2
@@ -3566,7 +3397,7 @@ LAB_8c07a656:
           BRA         LAB_8c07a690
           MOV         #-1,R0
 LAB_8c07a65a:
-          MOV.L       LP_8c07a6c0,R3
+          MOV.L       LP_8c07a6a4+28,R3   ; _njEntryTexMemList
           MOV         R14,R5
           MOV         R13,R6
           MOV.L       R9,@-R15
@@ -3609,24 +3440,14 @@ LAB_8c07a690:
           MOV.L       @R15+,R14
 LP_8c07a6a4:
           .DATA.L     _njSetTextureParam
-LP_8c07a6a8:
           .DATA.L     _njTexMemList
-LP_8c07a6ac:
           .DATA.L     _njMemCopy
-LP_8c07a6b0:
           .DATA.L     H'A0000000
-LP_8c07a6b4:
           .DATA.L     H'80000000
-LP_8c07a6b8:
           .DATA.L     H'20000000
-LP_8c07a6bc:
           .DATA.L     _njLoadTexMemFromMemory
-LP_8c07a6c0:
           .DATA.L     _njEntryTexMemList
-LP_8c07a6c4:
           .DATA.L     _njLoadCacheFromMemory
-LP_8c07a6c8:
           .DATA.L     __nj_texerr_
-LP_8c07a6cc:
           .DATA.L     __nj_texerr_+H'4
           .END

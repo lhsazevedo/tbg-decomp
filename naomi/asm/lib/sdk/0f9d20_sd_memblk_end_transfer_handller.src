@@ -13,7 +13,7 @@ _sdMemBlkEndTransferHandller:
           STS.L       PR,@-R15
           ADD         #-16,R15
           STC         sr,R0
-          MOV.W       LP_8c0f9db4,R3
+          MOV.W       LP_8c0f9db4,R3      ; H'FF0F
           SHLR2       R0
           SHLR2       R0
           AND         #15,R0
@@ -25,11 +25,11 @@ _sdMemBlkEndTransferHandller:
           MOV.L       @(4,R4),R0
           CMP/EQ      #1,R0
           BT          LAB_8c0f9d9a
-          MOV.L       LP_8c0f9db8,R3
+          MOV.L       LP_8c0f9db4+4,R3    ; _sdMemBlkExecuteCallback
           MOV         #1,R2
           JSR         @R3
           MOV.L       R2,@(4,R4)
-          MOV.L       LP_8c0f9dbc,R14
+          MOV.L       LP_8c0f9db4+8,R14   ; _sdgWrkPtr
           MOV         #100,R0
           MOV         #0,R3
           MOV         R15,R4
@@ -40,13 +40,13 @@ _sdMemBlkEndTransferHandller:
           MOV.L       @(R0,R2),R3
           ADD         #1,R3
           MOV.L       R3,@(R0,R2)
-          MOV.L       LP_8c0f9dc0,R2
+          MOV.L       LP_8c0f9db4+12,R2   ; _sdMemBlkQueueGetPushNum
           JSR         @R2
           ADD         #8,R4
           MOV.L       @(8,R15),R3
           CMP/PL      R3
           BF          LAB_8c0f9d9a
-          MOV.L       LP_8c0f9dc4,R3
+          MOV.L       LP_8c0f9db4+16,R3   ; _sdMemBlkQueuePop
           MOV         R15,R5
           ADD         #4,R5
           JSR         @R3
@@ -61,21 +61,21 @@ _sdMemBlkEndTransferHandller:
           BRA         LAB_8c0f9d9a
           NOP
 LAB_8c0f9d86:
-          MOV.L       LP_8c0f9dc8,R3
+          MOV.L       LP_8c0f9db4+20,R3   ; _sdMemBlkCpuTransfer
           MOV.L       @(4,R15),R5
           JSR         @R3
           MOV.L       @R15,R4
           BRA         LAB_8c0f9d9a
           NOP
 LAB_8c0f9d92:
-          MOV.L       LP_8c0f9dcc,R3
+          MOV.L       LP_8c0f9db4+24,R3   ; _FUN_8c0c1fbc
           MOV.L       @(4,R15),R5
           JSR         @R3
           MOV.L       @R15,R4
 LAB_8c0f9d9a:
           MOV.L       @(12,R15),R0
           STC         sr,R3
-          MOV.W       LP_8c0f9db4,R2
+          MOV.W       LP_8c0f9db4,R2      ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R2,R3
@@ -89,16 +89,10 @@ LAB_8c0f9d9a:
 LP_8c0f9db4:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
-LP_8c0f9db8:
           .DATA.L     _sdMemBlkExecuteCallback
-LP_8c0f9dbc:
           .DATA.L     _sdgWrkPtr
-LP_8c0f9dc0:
           .DATA.L     _sdMemBlkQueueGetPushNum
-LP_8c0f9dc4:
           .DATA.L     _sdMemBlkQueuePop
-LP_8c0f9dc8:
           .DATA.L     _sdMemBlkCpuTransfer
-LP_8c0f9dcc:
           .DATA.L     _FUN_8c0c1fbc
           .END

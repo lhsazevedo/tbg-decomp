@@ -4,8 +4,8 @@
 The bootstrap emitted code no function start reaches as raw words. Each START END
 range (NAOMI addresses, hex, END exclusive; the unit's P starts at the address in
 its file name) is disassembled with sh-elf-objdump: words a decoded PC-relative
-load or `mova` reaches become pool data (`LP_<addr>`), the rest code; branch
-targets get `LAB_<addr>` labels, inserted outside the range too where the file
+load or `mova` reaches become pool data (one label per pool, by merge_pools.py),
+the rest code; branch targets get `LAB_<addr>` labels, inserted outside the range too where the file
 has none. Pool words that point into a known section are named from
 build/output_matching_naomi/tbg.map (so it needs a matching NAOMI build) and
 imported. `--data START END ...` marks ranges that are all pool data.
@@ -223,3 +223,4 @@ if add:
     for s in reversed(add): new.insert(k, f"          .IMPORT     {s}")
 print("new imports:", add, "outside labels:", {hex(a): l for a, l in need_outside.items()})
 open(path, "w", encoding="ascii").write("\n".join(new))
+subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "merge_pools.py"), path], check=True)

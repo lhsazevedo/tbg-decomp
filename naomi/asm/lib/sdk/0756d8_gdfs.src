@@ -77,7 +77,7 @@ _gdFsGetLE4:
           MOV         R4,R0
 _gdFsCheckMedia:
           MOV         R4,R6
-          MOV.L       LP_8c0758d8,R7
+          MOV.L       LP_8c0758d6+2,R7    ; _const_8c10c108
           MOV         #5,R5
           MOV         #0,R4
           ADD         #1,R6
@@ -96,7 +96,7 @@ LAB_8c075714:
           RTS
           NOP
 _gdFsSetGlobalErrG:
-          MOV.L       LP_8c0758dc,R2
+          MOV.L       LP_8c0758d6+6,R2    ; _gd_wk
           MOV.L       @R2,R3
           MOV.L       R4,@(48,R3)
           RTS
@@ -110,7 +110,7 @@ _gdFsGetStatG:
           MOV.L       R9,@-R15
           STS.L       PR,@-R15
           ADD         #-40,R15
-          MOV.L       LP_8c0758dc,R13
+          MOV.L       LP_8c0758d6+6,R13   ; _gd_wk
           MOV         #1,R2
           MOV.L       @R13,R3
           MOV.L       R2,@(32,R3)
@@ -229,7 +229,7 @@ LAB_8c075800:
 LAB_8c075808:
           MOV.L       @R13,R4
           MOV         R15,R5
-          MOV.L       LP_8c0758e0,R3
+          MOV.L       LP_8c0758d6+10,R3   ; _gdDecSubcode
           ADD         #4,R5
           JSR         @R3
           ADD         #64,R4
@@ -258,7 +258,7 @@ LAB_8c07582c:
           MOV.L       @(16,R15),R2
           MOV.L       @(8,R14),R3
           MOV.L       R2,@(12,R3)
-          MOV.L       LP_8c0758e4,R2
+          MOV.L       LP_8c0758d6+14,R2   ; H'00FFFFFF
           MOV.L       @(20,R15),R1
           MOV.L       @(8,R14),R3
           AND         R2,R1
@@ -338,18 +338,15 @@ LAB_8c0758ce:
           MOV         #-23,R3
           BRA         LAB_8c0758f8
           MOV.W       R3,@(R0,R14)
+LP_8c0758d6:
           .DATA.W     H'0000
-LP_8c0758d8:
           .DATA.L     _const_8c10c108
-LP_8c0758dc:
           .DATA.L     _gd_wk
-LP_8c0758e0:
           .DATA.L     _gdDecSubcode
-LP_8c0758e4:
           .DATA.L     H'00FFFFFF
 LAB_8c0758e8:
           MOV         #68,R0
-          MOV.W       LP_8c0759c2,R1
+          MOV.W       LP_8c0759c2,R1      ; H'0104
           MOV.L       @(R0,R14),R2
           CMP/EQ      R1,R2
           BF          LAB_8c0758f8
@@ -415,9 +412,9 @@ LAB_8c075944:
 _gdFsReadWG:
           STS.L       PR,@-R15
           ADD         #-12,R15
-          MOV.L       LP_8c0759c4,R3
+          MOV.L       LP_8c0759c2+2,R3    ; _gd_wk
           MOV.L       R4,@(8,R15)
-          MOV.L       LP_8c0759c8,R2
+          MOV.L       LP_8c0759c2+6,R2    ; _gdFsReopenHn
           MOV.L       R5,@R15
           MOV         #0,R5
           MOV.L       R6,@(4,R15)
@@ -437,7 +434,7 @@ _gdFsReadWG:
           RTS
           MOV         #-13,R0
 LAB_8c07598a:
-          MOV.L       LP_8c0759cc,R3
+          MOV.L       LP_8c0759c2+10,R3   ; _gdFsRead
           MOV.L       @(4,R15),R6
           JSR         @R3
           MOV.L       @R15,R5
@@ -457,7 +454,7 @@ _gdFsHdlG1DmaEnd:
           MOV.L       @(48,R6),R5
           MOV.L       @(44,R6),R4
 LAB_8c0759ae:
-          MOV.L       LP_8c0759d0,R3
+          MOV.L       LP_8c0759c2+14,R3   ; _FUN_8c0a69e2
           JMP         @R3
           NOP
 _gdFsHdlExecServer:
@@ -471,13 +468,9 @@ LAB_8c0759be:
           NOP
 LP_8c0759c2:
           .DATA.W     H'0104
-LP_8c0759c4:
           .DATA.L     _gd_wk
-LP_8c0759c8:
           .DATA.L     _gdFsReopenHn
-LP_8c0759cc:
           .DATA.L     _gdFsRead
-LP_8c0759d0:
           .DATA.L     _FUN_8c0a69e2
 _gdFsInitSub:
           MOV.L       R14,@-R15
@@ -495,12 +488,12 @@ _gdFsInitSub:
           MOV         R9,R3
           ADD         #4,R3
           SHLR2       R0
-          MOV.L       LP_8c075ad8,R10
+          MOV.L       LP_8c075ace+10,R10  ; _gdg_gdcver
           SHLR2       R0
           MOV.L       R3,@(12,R15)
           AND         #15,R0
           MOV         R10,R4
-          MOV.W       LP_8c075ace,R3
+          MOV.W       LP_8c075ace,R3      ; H'FF0F
           MOV         R10,R2
           MOV         R4,R1
           ADD         #14,R1
@@ -514,35 +507,35 @@ _gdFsInitSub:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c075adc,R12
-          MOV.L       LP_8c075ae4,R14
+          MOV.L       LP_8c075ace+14,R12  ; _gdl_chid_vblk
+          MOV.L       LP_8c075ace+22,R14  ; _gd_wk
           MOV.L       @R12,R2
-          MOV.L       LP_8c075ae0,R13
+          MOV.L       LP_8c075ace+18,R13  ; _syChainAddHandler
           TST         R2,R2
           BF          LAB_8c075a32
-          MOV.L       LP_8c075ae8,R5
+          MOV.L       LP_8c075ace+26,R5   ; _gdFsHdlExecServer
           MOV         #80,R6
           MOV.L       @R14,R7
-          MOV.W       LP_8c075ad0,R11
+          MOV.W       LP_8c075ace+2,R11   ; H'0900
           JSR         @R13
           MOV         R11,R4
           MOV.L       R0,@R12
 LAB_8c075a32:
-          MOV.L       LP_8c075aec,R12
+          MOV.L       LP_8c075ace+30,R12  ; _gdl_chid_g1dmae
           MOV.L       @R12,R3
           TST         R3,R3
           BF          LAB_8c075a48
-          MOV.L       LP_8c075af0,R5
+          MOV.L       LP_8c075ace+34,R5   ; _gdFsHdlG1DmaEnd
           MOV         #16,R6
           MOV.L       @R14,R7
-          MOV.W       LP_8c075ad2,R11
+          MOV.W       LP_8c075ace+4,R11   ; H'0A40
           JSR         @R13
           MOV         R11,R4
           MOV.L       R0,@R12
 LAB_8c075a48:
           MOV.L       @R14,R4
           MOV         #0,R7
-          MOV.L       LP_8c075af4,R8
+          MOV.L       LP_8c075ace+38,R8   ; _gdFsReopenHn
           MOV         R7,R5
           MOV         R7,R6
           JSR         @R8
@@ -564,7 +557,7 @@ LAB_8c075a48:
           MOV.W       R11,@(R0,R13)
           MOV.L       @R13,R3
           MOV.L       R13,@(28,R3)
-          MOV.L       LP_8c075af8,R2
+          MOV.L       LP_8c075ace+42,R2   ; _gdFsWaitCompleteReq
           JSR         @R2
           MOV         R13,R4
           MOV.L       @R14,R3
@@ -593,7 +586,7 @@ LAB_8c075aa6:
           MOV         #-23,R5
 LAB_8c075aaa:
           MOV.L       @(12,R15),R3
-          MOV.W       LP_8c075ad4,R4
+          MOV.W       LP_8c075ace+6,R4    ; H'0080
           MOV.L       @R3,R2
           CMP/EQ      R4,R2
           BT          LAB_8c075ab8
@@ -614,30 +607,18 @@ LAB_8c075aca:
           MOV         #-2,R5
 LP_8c075ace:
           .DATA.W     H'FF0F
-LP_8c075ad0:
           .DATA.W     H'0900
-LP_8c075ad2:
           .DATA.W     H'0A40
-LP_8c075ad4:
           .DATA.W     H'0080
           .DATA.W     H'0000
-LP_8c075ad8:
           .DATA.L     _gdg_gdcver
-LP_8c075adc:
           .DATA.L     _gdl_chid_vblk
-LP_8c075ae0:
           .DATA.L     _syChainAddHandler
-LP_8c075ae4:
           .DATA.L     _gd_wk
-LP_8c075ae8:
           .DATA.L     _gdFsHdlExecServer
-LP_8c075aec:
           .DATA.L     _gdl_chid_g1dmae
-LP_8c075af0:
           .DATA.L     _gdFsHdlG1DmaEnd
-LP_8c075af4:
           .DATA.L     _gdFsReopenHn
-LP_8c075af8:
           .DATA.L     _gdFsWaitCompleteReq
 LAB_8c075afc:
           MOV.L       @R14,R3
@@ -657,7 +638,7 @@ LAB_8c075afc:
           MOV.W       R11,@(R0,R12)
           MOV.L       @R12,R3
           MOV.L       R12,@(28,R3)
-          MOV.L       LP_8c075c38,R2
+          MOV.L       LP_8c075c30+8,R2    ; _gdFsWaitCompleteReq
           JSR         @R2
           MOV         R12,R4
           MOV         R0,R4
@@ -689,7 +670,7 @@ LAB_8c075afc:
 LAB_8c075b58:
           MOV.L       @R14,R6
           MOV         #1,R5
-          MOV.L       LP_8c075c3c,R12
+          MOV.L       LP_8c075c30+12,R12  ; _gdg_fs_pvd
           ADD         #64,R6
           BSR         _gdFsReadWG
           MOV.L       @R12,R4
@@ -703,7 +684,7 @@ LAB_8c075b58:
           BT          LAB_8c075bf4
           MOV.L       @R14,R3
           MOV         #4,R2
-          MOV.W       LP_8c075c30,R12
+          MOV.W       LP_8c075c30,R12     ; H'008C
           ADD         R3,R2
           MOV.L       R2,@-R15
           MOV.L       @R14,R4
@@ -712,7 +693,7 @@ LAB_8c075b58:
           ADD         R12,R4
           ADD         #10,R12
           MOV.L       @R15+,R1
-          MOV.W       LP_8c075c32,R11
+          MOV.W       LP_8c075c30+2,R11   ; H'0084
           MOV.L       R0,@R1
           MOV.L       @R14,R3
           MOV.L       @(4,R3),R2
@@ -742,7 +723,7 @@ LAB_8c075b58:
           ADD         R12,R4
           MOV.L       @R14,R2
           MOV         R0,R7
-          MOV.L       LP_8c075c40,R12
+          MOV.L       LP_8c075c30+16,R12  ; _gdFsGetDirEnt
           MOV         R11,R5
           MOV.L       @(16,R2),R3
           MOV.L       R13,@(8,R3)
@@ -782,7 +763,7 @@ LAB_8c075bfa:
 LAB_8c075c02:
           MOV.L       @(16,R15),R0
           STC         sr,R3
-          MOV.W       LP_8c075c34,R2
+          MOV.W       LP_8c075c30+4,R2    ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R2,R3
@@ -801,23 +782,17 @@ LAB_8c075c02:
           RTS
           MOV.L       @R15+,R14
 _gdFsInit:
-          MOV.L       LP_8c075c44,R3
+          MOV.L       LP_8c075c30+20,R3   ; _gdFsInitOvl
           JMP         @R3
           NOP
 LP_8c075c30:
           .DATA.W     H'008C
-LP_8c075c32:
           .DATA.W     H'0084
-LP_8c075c34:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
-LP_8c075c38:
           .DATA.L     _gdFsWaitCompleteReq
-LP_8c075c3c:
           .DATA.L     _gdg_fs_pvd
-LP_8c075c40:
           .DATA.L     _gdFsGetDirEnt
-LP_8c075c44:
           .DATA.L     _gdFsInitOvl
 _gdFsInitG:
           MOV.L       R14,@-R15
@@ -826,7 +801,7 @@ _gdFsInitG:
           MOV.L       R8,@-R15
           STS.L       PR,@-R15
           ADD         #-20,R15
-          MOV.L       LP_8c075d78,R14
+          MOV.L       LP_8c075d72+6,R14   ; _gd_wk
           MOV.L       R4,@(4,R15)
           MOV.L       R5,@R15
           MOV.L       R6,@(16,R15)
@@ -847,7 +822,7 @@ LAB_8c075c70:
           BRA         LAB_8c075d3e
           MOV         #-14,R0
 LAB_8c075c7a:
-          MOV.L       LP_8c075d7c,R2
+          MOV.L       LP_8c075d72+10,R2   ; _FUN_8c0a7084
           JSR         @R2
           NOP
           MOV         R0,R12
@@ -855,7 +830,7 @@ LAB_8c075c7a:
           JSR         @R3
           NOP
           STC         sr,R0
-          MOV.W       LP_8c075d72,R3
+          MOV.W       LP_8c075d72,R3      ; H'FF0F
           SHLR2       R0
           SHLR2       R0
           AND         #15,R0
@@ -877,7 +852,7 @@ LAB_8c075c7a:
           MOV.L       R3,@R2
           MOV.L       @R14,R8
           MOV.L       @(16,R15),R5
-          MOV.L       LP_8c075d80,R3
+          MOV.L       LP_8c075d72+14,R3   ; _gdFsCreateDirhn
           ADD         #16,R8
           JSR         @R3
           MOV.L       @(12,R15),R4
@@ -897,7 +872,7 @@ LAB_8c075c7a:
           MOV.L       @(40,R15),R2
           MOV.L       @R14,R3
           MOV.L       R2,@(60,R3)
-          MOV.W       LP_8c075d74,R3
+          MOV.W       LP_8c075d72+2,R3    ; H'1080
           MOV.L       @R14,R4
           BRA         LAB_8c075cf2
           ADD         R3,R4
@@ -916,14 +891,14 @@ LAB_8c075cf2:
           BF          LAB_8c075ce6
           MOV.L       @R14,R3
           MOV         #0,R7
-          MOV.W       LP_8c075d74,R1
+          MOV.W       LP_8c075d72+2,R1    ; H'1080
           MOV         R7,R5
           MOV         R3,R2
           MOV         R7,R6
           ADD         R2,R1
           MOV.L       R1,@(20,R3)
           MOV.L       @R14,R3
-          MOV.W       LP_8c075d74,R1
+          MOV.W       LP_8c075d72+2,R1    ; H'1080
           MOV         R3,R2
           ADD         R2,R1
           ADD         #84,R1
@@ -933,7 +908,7 @@ LAB_8c075cf2:
           MOV.L       @(20,R4),R4
           MOV.L       @(8,R15),R0
           STC         sr,R2
-          MOV.W       LP_8c075d72,R3
+          MOV.W       LP_8c075d72,R3      ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R3,R2
@@ -963,31 +938,26 @@ _gdFsReinitG:
           MOV.L       R10,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c075d78,R14
+          MOV.L       LP_8c075d72+6,R14   ; _gd_wk
           MOV.L       @R14,R4
           TST         R4,R4
           BF          LAB_8c075d66
           BRA         LAB_8c075e30
           MOV         #-1,R0
 LAB_8c075d66:
-          MOV.W       LP_8c075d74,R12
+          MOV.W       LP_8c075d72+2,R12   ; H'1080
           MOV         #0,R13
-          MOV.L       LP_8c075d84,R10
+          MOV.L       LP_8c075d72+18,R10  ; _gdFsClose
           MOV         R13,R11
           BRA         LAB_8c075d90
           ADD         R4,R12
 LP_8c075d72:
           .DATA.W     H'FF0F
-LP_8c075d74:
           .DATA.W     H'1080
           .DATA.W     H'0000
-LP_8c075d78:
           .DATA.L     _gd_wk
-LP_8c075d7c:
           .DATA.L     _FUN_8c0a7084
-LP_8c075d80:
           .DATA.L     _gdFsCreateDirhn
-LP_8c075d84:
           .DATA.L     _gdFsClose
 LAB_8c075d88:
           JSR         @R10
@@ -1001,7 +971,7 @@ LAB_8c075d90:
           CMP/GE      R2,R11
           BF          LAB_8c075d88
           STC         sr,R0
-          MOV.W       LP_8c075ea2,R3
+          MOV.W       LP_8c075ea2,R3      ; H'FF0F
           SHLR2       R0
           SHLR2       R0
           AND         #15,R0
@@ -1026,7 +996,7 @@ LAB_8c075d90:
           MOV         #58,R0
           MOV         R13,R5
           MOV.W       R13,@(R0,R3)
-          MOV.W       LP_8c075ea4,R3
+          MOV.W       LP_8c075ea2+2,R3    ; H'1080
           MOV.L       @R14,R4
           BRA         LAB_8c075de2
           ADD         R3,R4
@@ -1045,14 +1015,14 @@ LAB_8c075de2:
           BF          LAB_8c075dd6
           MOV.L       @R14,R3
           MOV         #0,R7
-          MOV.W       LP_8c075ea4,R1
+          MOV.W       LP_8c075ea2+2,R1    ; H'1080
           MOV         R7,R5
           MOV         R3,R2
           MOV         R7,R6
           ADD         R2,R1
           MOV.L       R1,@(20,R3)
           MOV.L       @R14,R3
-          MOV.W       LP_8c075ea4,R1
+          MOV.W       LP_8c075ea2+2,R1    ; H'1080
           MOV         R3,R2
           ADD         R2,R1
           ADD         #84,R1
@@ -1062,7 +1032,7 @@ LAB_8c075de2:
           MOV.L       @(20,R4),R4
           MOV.L       @R15,R0
           STC         sr,R2
-          MOV.W       LP_8c075ea2,R3
+          MOV.W       LP_8c075ea2,R3      ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R3,R2
@@ -1090,32 +1060,32 @@ _gdFsFinishG:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
-          MOV.L       LP_8c075ea8,R1
+          MOV.L       LP_8c075ea2+6,R1    ; _gdl_chid_vblk
           MOV.L       R11,@-R15
           MOV.L       R10,@-R15
           STS.L       PR,@-R15
           MOV.L       @R1,R4
           TST         R4,R4
           BT          LAB_8c075e5a
-          MOV.L       LP_8c075eac,R2
+          MOV.L       LP_8c075ea2+10,R2   ; _syChainDeleteHandler
           JSR         @R2
           NOP
 LAB_8c075e5a:
-          MOV.L       LP_8c075eb0,R3
+          MOV.L       LP_8c075ea2+14,R3   ; _gdl_chid_g1dmae
           MOV.L       @R3,R4
           TST         R4,R4
           BT          LAB_8c075e68
-          MOV.L       LP_8c075eac,R1
+          MOV.L       LP_8c075ea2+10,R1   ; _syChainDeleteHandler
           JSR         @R1
           NOP
 LAB_8c075e68:
-          MOV.L       LP_8c075eb8,R11
+          MOV.L       LP_8c075ea2+22,R11  ; _gd_wk
           MOV         #0,R12
-          MOV.L       LP_8c075eb0,R2
+          MOV.L       LP_8c075ea2+14,R2   ; _gdl_chid_g1dmae
           MOV         R12,R14
-          MOV.L       LP_8c075ea8,R3
-          MOV.L       LP_8c075eb4,R10
-          MOV.W       LP_8c075ea4,R1
+          MOV.L       LP_8c075ea2+6,R3    ; _gdl_chid_vblk
+          MOV.L       LP_8c075ea2+18,R10  ; _gdFsClose
+          MOV.W       LP_8c075ea2+2,R1    ; H'1080
           MOV.L       R12,@R3
           MOV.L       R12,@R2
           MOV.L       @R11,R13
@@ -1142,18 +1112,12 @@ LAB_8c075e88:
           MOV.L       @R15+,R14
 LP_8c075ea2:
           .DATA.W     H'FF0F
-LP_8c075ea4:
           .DATA.W     H'1080
           .DATA.W     H'0000
-LP_8c075ea8:
           .DATA.L     _gdl_chid_vblk
-LP_8c075eac:
           .DATA.L     _syChainDeleteHandler
-LP_8c075eb0:
           .DATA.L     _gdl_chid_g1dmae
-LP_8c075eb4:
           .DATA.L     _gdFsClose
-LP_8c075eb8:
           .DATA.L     _gd_wk
 _gdFsLoadDirG:
           MOV.L       R14,@-R15
@@ -1164,7 +1128,7 @@ _gdFsLoadDirG:
           MOV.L       R11,@-R15
           MOV         R4,R11
           STS.L       PR,@-R15
-          MOV.L       LP_8c075fc0,R12
+          MOV.L       LP_8c075fba+6,R12   ; _gd_wk
           BF/S        LAB_8c075ed4
           MOV.L       @R12,R14
           MOV.L       @(16,R14),R13
@@ -1178,7 +1142,7 @@ LAB_8c075ed4:
           BF          LAB_8c075f00
 LAB_8c075ee2:
           MOV         R14,R4
-          MOV.L       LP_8c075fc4,R2
+          MOV.L       LP_8c075fba+10,R2   ; _gdFsSearchPath
           MOV.L       @(4,R14),R5
           MOV         R11,R7
           MOV.L       @(8,R14),R6
@@ -1188,12 +1152,12 @@ LAB_8c075ee2:
           MOV         R0,R4
           TST         R4,R4
           BT          LAB_8c075f10
-          MOV.W       LP_8c075fbc,R7
-          MOV.W       LP_8c075fba,R5
+          MOV.W       LP_8c075fba+2,R7    ; H'0800
+          MOV.W       LP_8c075fba,R5      ; H'0096
           BRA         LAB_8c075f38
           ADD         R4,R5
 LAB_8c075f00:
-          MOV.L       LP_8c075fc8,R2
+          MOV.L       LP_8c075fba+14,R2   ; _gdFsSearchName
           MOV         #0,R6
           MOV.L       @(16,R14),R5
           JSR         @R2
@@ -1221,11 +1185,11 @@ LAB_8c075f14:
           MOV         #-11,R0
 LAB_8c075f30:
           MOV.L       @R4,R5
-          MOV.W       LP_8c075fba,R3
+          MOV.W       LP_8c075fba,R3      ; H'0096
           MOV.L       @(4,R4),R7
           ADD         R3,R5
 LAB_8c075f38:
-          MOV.L       LP_8c075fcc,R3
+          MOV.L       LP_8c075fba+18,R3   ; _gdFsGetDirEnt
           MOV         R13,R6
           MOV.L       @R12,R4
           JSR         @R3
@@ -1242,7 +1206,7 @@ _gdFsLoadDirFastG:
           NOP
 _gdFsSetDirG:
           MOV.L       R14,@-R15
-          MOV.L       LP_8c075fc0,R3
+          MOV.L       LP_8c075fba+6,R3    ; _gd_wk
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15
           MOV.L       R11,@-R15
@@ -1272,7 +1236,7 @@ LAB_8c075f78:
           ADD         #16,R9
 LAB_8c075f88:
           MOV         R9,R5
-          MOV.L       LP_8c075fd0,R2
+          MOV.L       LP_8c075fba+22,R2   ; _gdFsMemcpy
           MOV         R8,R4
           MOV         #44,R6
           ADD         #44,R9
@@ -1301,27 +1265,21 @@ LAB_8c075fa8:
           MOV.L       @R15+,R14
 LP_8c075fba:
           .DATA.W     H'0096
-LP_8c075fbc:
           .DATA.W     H'0800
           .DATA.W     H'0000
-LP_8c075fc0:
           .DATA.L     _gd_wk
-LP_8c075fc4:
           .DATA.L     _gdFsSearchPath
-LP_8c075fc8:
           .DATA.L     _gdFsSearchName
-LP_8c075fcc:
           .DATA.L     _gdFsGetDirEnt
-LP_8c075fd0:
           .DATA.L     _gdFsMemcpy
 _gdFsGetDirInfoG:
-          MOV.L       LP_8c0760fc,R3
+          MOV.L       LP_8c0760f6+6,R3    ; _gd_wk
           MOV         #0,R6
           MOV.L       R14,@-R15
           MOV         R5,R14
           STS.L       PR,@-R15
           MOV.L       @R3,R5
-          MOV.L       LP_8c076100,R2
+          MOV.L       LP_8c0760f6+10,R2   ; _gdFsSearchName
           JSR         @R2
           MOV.L       @(16,R5),R5
           MOV         R0,R5
@@ -1333,9 +1291,9 @@ _gdFsGetDirInfoG:
           MOV.L       @R15+,R14
 LAB_8c075ff4:
           MOV         #44,R2
-          MOV.L       LP_8c0760fc,R3
+          MOV.L       LP_8c0760f6+6,R3    ; _gd_wk
           ADD         #-1,R5
-          MOV.W       LP_8c0760f6,R1
+          MOV.W       LP_8c0760f6,R1      ; H'0096
           MUL.L       R2,R5
           MOV.L       @R3,R4
           MOV.L       @(16,R4),R4
@@ -1361,7 +1319,7 @@ _gdFsCreateHnG:
           RTS
           MOV         #0,R0
 LAB_8c07602a:
-          MOV.W       LP_8c0760f8,R3
+          MOV.W       LP_8c0760f6+2,R3    ; H'07FF
           MOV         R7,R2
           MOV         #-11,R1
           MOV.L       R5,@(4,R4)
@@ -1391,7 +1349,7 @@ LAB_8c07602a:
           MOV         #1,R2
           MOV.W       R2,@(R0,R4)
           MOV         #78,R0
-          MOV.L       LP_8c076104,R2
+          MOV.L       LP_8c0760f6+14,R2   ; _gdg_fs_def_tmode
           MOV.W       @R2,R1
           MOV.W       R1,@(R0,R4)
           MOV         #80,R0
@@ -1410,11 +1368,11 @@ _gdFsOpenG:
           STS.L       PR,@-R15
           BF/S        LAB_8c076090
           MOV         #0,R6
-          MOV.L       LP_8c0760fc,R3
+          MOV.L       LP_8c0760f6+6,R3    ; _gd_wk
           MOV.L       @R3,R13
           MOV.L       @(16,R13),R13
 LAB_8c076090:
-          MOV.L       LP_8c076100,R2
+          MOV.L       LP_8c0760f6+10,R2   ; _gdFsSearchName
           JSR         @R2
           MOV         R13,R5
           MOV         R0,R5
@@ -1426,9 +1384,9 @@ LAB_8c076090:
           NOP
 LAB_8c0760a4:
           MOV         R5,R7
-          MOV.L       LP_8c0760fc,R2
+          MOV.L       LP_8c0760f6+6,R2    ; _gd_wk
           ADD         #-1,R7
-          MOV.W       LP_8c0760f6,R12
+          MOV.W       LP_8c0760f6,R12     ; H'0096
           MOV         #44,R3
           MOV.L       @R2,R6
           MUL.L       R3,R7
@@ -1474,21 +1432,17 @@ _gdFsOpenFastG:
           NOP
 LP_8c0760f6:
           .DATA.W     H'0096
-LP_8c0760f8:
           .DATA.W     H'07FF
           .DATA.W     H'0000
-LP_8c0760fc:
           .DATA.L     _gd_wk
-LP_8c076100:
           .DATA.L     _gdFsSearchName
-LP_8c076104:
           .DATA.L     _gdg_fs_def_tmode
 _gdFsOpenRangeG:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV         R4,R13
           MOV.L       R12,@-R15
-          MOV.L       LP_8c076234,R3
+          MOV.L       LP_8c076232+2,R3    ; H'0000B05E
           STS.L       PR,@-R15
           CMP/GE      R3,R13
           BT          LAB_8c076120
@@ -1497,7 +1451,7 @@ _gdFsOpenRangeG:
           BRA         LAB_8c07615a
           NOP
 LAB_8c076120:
-          MOV.L       LP_8c076238,R2
+          MOV.L       LP_8c076232+6,R2    ; _gd_wk
           MOV         R5,R12
           SHLL8       R12
           MOV.L       @R2,R6
@@ -1538,7 +1492,7 @@ LAB_8c07615c:
           RTS
           MOV.L       @R15+,R14
 _gdFsExecServerG:
-          MOV.L       LP_8c076238,R2
+          MOV.L       LP_8c076232+6,R2    ; _gd_wk
           MOV         #64,R0
           STS.L       PR,@-R15
           MOV.L       @R2,R3
@@ -1546,7 +1500,7 @@ _gdFsExecServerG:
           MOV.L       @(R0,R1),R0
           JSR         @R0
           NOP
-          MOV.L       LP_8c076238,R2
+          MOV.L       LP_8c076232+6,R2    ; _gd_wk
           MOV.L       @R2,R3
           MOV.L       @(28,R3),R1
           TST         R1,R1
@@ -1558,24 +1512,24 @@ LAB_8c076184:
           RTS
           NOP
 _gdFsGetGlobalErrG:
-          MOV.L       LP_8c076238,R1
+          MOV.L       LP_8c076232+6,R1    ; _gd_wk
           MOV.L       @R1,R0
           RTS
           MOV.L       @(48,R0),R0
 _gdFsGetWorkHnG:
-          MOV.L       LP_8c076238,R3
+          MOV.L       LP_8c076232+6,R3    ; _gd_wk
           MOV.L       @R3,R0
           RTS
           MOV.L       @(28,R0),R0
 _gdFsGetSysHnG:
-          MOV.L       LP_8c076238,R3
+          MOV.L       LP_8c076232+6,R3    ; _gd_wk
           MOV.L       @R3,R0
           RTS
           MOV.L       @(20,R0),R0
 _gdFsGetDrvStatG:
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c076238,R2
+          MOV.L       LP_8c076232+6,R2    ; _gd_wk
           MOV.L       @R2,R3
           MOV.L       @(12,R3),R1
           MOV.L       @(32,R1),R0
@@ -1595,12 +1549,12 @@ LAB_8c0761c0:
           RTS
           NOP
 _gdFsReqDrvStatG:
-          MOV.L       LP_8c076238,R3
+          MOV.L       LP_8c076232+6,R3    ; _gd_wk
           MOV         #0,R7
           STS.L       PR,@-R15
           MOV.L       @R3,R4
           MOV         R7,R6
-          MOV.L       LP_8c07623c,R2
+          MOV.L       LP_8c076232+10,R2   ; _gdFsReopenHn
           MOV         R7,R5
           JSR         @R2
           MOV.L       @(20,R4),R4
@@ -1624,7 +1578,7 @@ LAB_8c0761e8:
           NOP
 _gdFsEntryErrFuncAllG:
           STC         sr,R0
-          MOV.W       LP_8c076232,R3
+          MOV.W       LP_8c076232,R3      ; H'FF0F
           SHLR2       R0
           SHLR2       R0
           AND         #15,R0
@@ -1633,7 +1587,7 @@ _gdFsEntryErrFuncAllG:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c076238,R7
+          MOV.L       LP_8c076232+6,R7    ; _gd_wk
           MOV         R6,R0
           AND         #15,R0
           MOV.L       @R7,R2
@@ -1643,7 +1597,7 @@ _gdFsEntryErrFuncAllG:
           MOV.L       @R7,R3
           STC         sr,R2
           MOV.L       R5,@(40,R3)
-          MOV.W       LP_8c076232,R3
+          MOV.W       LP_8c076232,R3      ; H'FF0F
           AND         R3,R2
           OR          R2,R0
           LDC         R0,sr
@@ -1651,14 +1605,11 @@ _gdFsEntryErrFuncAllG:
           NOP
 LP_8c076232:
           .DATA.W     H'FF0F
-LP_8c076234:
           .DATA.L     H'0000B05E
-LP_8c076238:
           .DATA.L     _gd_wk
-LP_8c07623c:
           .DATA.L     _gdFsReopenHn
 _gdFsIsTrayOpenG:
-          MOV.L       LP_8c076274,R1
+          MOV.L       LP_8c076274,R1      ; _gd_wk
           STS.L       PR,@-R15
           MOV.L       @R1,R0
           MOV.L       @(52,R0),R0
@@ -1669,7 +1620,7 @@ _gdFsIsTrayOpenG:
           CMP/EQ      #6,R0
           BF/S        LAB_8c076264
           MOV         R0,R4
-          MOV.L       LP_8c076274,R2
+          MOV.L       LP_8c076274,R2      ; _gd_wk
           MOV         #1,R1
           MOV.L       @R2,R3
           MOV.L       R1,@(52,R3)

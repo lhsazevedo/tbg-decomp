@@ -62,10 +62,10 @@ _nlaJAMMAMakeAcknowledgeIndex:
           TST         R3,R3
           BT/S        LAB_8c049de2
           MOV         R6,R12
-          MOV.L       LP_8c049e9c,R3
+          MOV.L       LP_8c049e9c,R3      ; _nlaJAMMAAckBytes
           MOV         R4,R13
           SHLL8       R13
-          MOV.L       LP_8c049ea0,R2
+          MOV.L       LP_8c049e9c+4,R2    ; _nlaJAMMAAcknowledgeIndex
           SHLL2       R13
           MOV.L       R5,@R15
           MOV.L       R12,@(12,R15)
@@ -76,7 +76,7 @@ _nlaJAMMAMakeAcknowledgeIndex:
 LAB_8c049db8:
           MOV.L       @(8,R15),R4
           MOV         #-1,R5
-          MOV.L       LP_8c049ea4,R10
+          MOV.L       LP_8c049e9c+8,R10   ; _nlaJAMMAAckFunctionTable
           MOV.B       @R4,R4
           MOV.L       @(12,R15),R11
           EXTU.B      R4,R4
@@ -91,7 +91,7 @@ LAB_8c049db8:
           CMP/EQ      #1,R0
           BT/S        LAB_8c049de6
           MOV         R0,R4
-          MOV.L       LP_8c049ea8,R4
+          MOV.L       LP_8c049e9c+12,R4   ; _nlaJAMMAErrorReport
           MOV.L       @R4,R3
           ADD         #1,R3
           MOV.L       R3,@R4
@@ -121,11 +121,11 @@ _nlaJAMMAKeepCommandTail:
           MOV.L       R13,@-R15
           MOV         R4,R13
           SHLL2       R13
-          MOV.L       LP_8c049eb0,R2
+          MOV.L       LP_8c049e9c+20,R2   ; _nlaJAMMAAutoCommand
           SHLL2       R14
-          MOV.L       LP_8c049eac,R3
+          MOV.L       LP_8c049e9c+16,R3   ; _nlaJAMMARecentAutoCommand
           SHLL2       R13
-          MOV.L       LP_8c049eb4,R1
+          MOV.L       LP_8c049e9c+24,R1   ; _nlaJAMMAAutoCommandBytes
           SHLL2       R14
           MOV         R4,R0
           SHLL2       R14
@@ -163,7 +163,7 @@ LAB_8c049e4c:
 _nlaJAMMAKeepCommandHead:
           MOV         R4,R7
           SHLL2       R7
-          MOV.L       LP_8c049eac,R3
+          MOV.L       LP_8c049e9c+16,R3   ; _nlaJAMMARecentAutoCommand
           SHLL2       R7
           SHLL2       R7
           CMP/PL      R5
@@ -181,10 +181,10 @@ LAB_8c049e66:
 LAB_8c049e72:
           MOV         R4,R6
           SHLL2       R6
-          MOV.L       LP_8c049eb0,R3
+          MOV.L       LP_8c049e9c+20,R3   ; _nlaJAMMAAutoCommand
           SHLL2       R6
           MOV         R4,R0
-          MOV.L       LP_8c049eb4,R2
+          MOV.L       LP_8c049e9c+24,R2   ; _nlaJAMMAAutoCommandBytes
           SHLL        R6
           SHLL2       R0
           ADD         R3,R6
@@ -204,17 +204,11 @@ LAB_8c049e92:
           NOP
 LP_8c049e9c:
           .DATA.L     _nlaJAMMAAckBytes
-LP_8c049ea0:
           .DATA.L     _nlaJAMMAAcknowledgeIndex
-LP_8c049ea4:
           .DATA.L     _nlaJAMMAAckFunctionTable
-LP_8c049ea8:
           .DATA.L     _nlaJAMMAErrorReport
-LP_8c049eac:
           .DATA.L     _nlaJAMMARecentAutoCommand
-LP_8c049eb0:
           .DATA.L     _nlaJAMMAAutoCommand
-LP_8c049eb4:
           .DATA.L     _nlaJAMMAAutoCommandBytes
 _nlaJAMMAAcknowledgeCheckSub:
           MOV.L       R14,@-R15
@@ -226,10 +220,10 @@ _nlaJAMMAAcknowledgeCheckSub:
           MOV.L       R11,@-R15
           MOV         R5,R12
           STS.L       PR,@-R15
-          MOV.L       LP_8c049fb8,R4
+          MOV.L       LP_8c049fb2+6,R4    ; _nlaJAMMAErrorAcknowledge
           BF/S        LAB_8c049ee0
           MOV         #1,R11
-          MOV.W       LP_8c049fb2,R0
+          MOV.W       LP_8c049fb2,R0      ; H'0088
           MOV.L       R11,@(R0,R12)
           ADD         #4,R0
           MOV.L       R11,@(R0,R12)
@@ -248,7 +242,7 @@ LAB_8c049ee0:
           TST         R0,R0
           BF          LAB_8c049f36
 LAB_8c049ef2:
-          MOV.W       LP_8c049fb2,R0
+          MOV.W       LP_8c049fb2,R0      ; H'0088
           MOV.L       R11,@(R0,R12)
           ADD         #4,R0
           MOV.L       R11,@(R0,R12)
@@ -262,7 +256,7 @@ LAB_8c049ef2:
           SHLL        R4
           TST         R0,R0
           BT          LAB_8c049f1e
-          MOV.L       LP_8c049fbc,R3
+          MOV.L       LP_8c049fb2+10,R3   ; _nlaJAMMAAcknowError
           MOV.B       @(3,R14),R0
           ADD         R4,R3
           SHLL2       R0
@@ -274,7 +268,7 @@ LAB_8c049f1e:
           MOV.B       @(8,R14),R0
           CMP/EQ      #1,R0
           BT          LAB_8c049f86
-          MOV.L       LP_8c049fc0,R3
+          MOV.L       LP_8c049fb2+14,R3   ; _nlaJAMMAStatusError
           MOV.B       @(8,R14),R0
           ADD         R4,R3
           SHLL2       R0
@@ -289,7 +283,7 @@ LAB_8c049f36:
           BF          LAB_8c049f86
           MOV         R13,R5
           SHLL8       R5
-          MOV.L       LP_8c049fc4,R3
+          MOV.L       LP_8c049fb2+18,R3   ; _nlaJAMMAInput
           MOV         R14,R6
           SHLL        R5
           ADD         R3,R5
@@ -310,9 +304,9 @@ LAB_8c049f56:
           MOV.B       @(7,R14),R0
           SHLL2       R7
           SHLL8       R6
-          MOV.L       LP_8c049fc4,R2
+          MOV.L       LP_8c049fb2+18,R2   ; _nlaJAMMAInput
           SHLL2       R7
-          MOV.L       LP_8c049fc8,R3
+          MOV.L       LP_8c049fb2+22,R3   ; _nlaJAMMARecentAutoCommand
           MOV         R0,R5
           SHLL2       R7
           SHLL        R6
@@ -324,7 +318,7 @@ LAB_8c049f56:
           CMP/EQ      #1,R0
           BT/S        LAB_8c049f8a
           MOV         R0,R4
-          MOV.W       LP_8c049fb4,R0
+          MOV.W       LP_8c049fb2+2,R0    ; H'008C
           MOV.L       R11,@(R0,R12)
 LAB_8c049f86:
           BRA         LAB_8c049f8c
@@ -341,10 +335,10 @@ LAB_8c049f8c:
 _nlaJAMMAAcknowledgeCheckSub2:
           MOV.L       R14,@-R15
           TST         R6,R6
-          MOV.L       LP_8c049fb8,R14
+          MOV.L       LP_8c049fb2+6,R14   ; _nlaJAMMAErrorAcknowledge
           BF/S        LAB_8c049fcc
           MOV         #1,R7
-          MOV.W       LP_8c049fb2,R0
+          MOV.W       LP_8c049fb2,R0      ; H'0088
           MOV.L       R7,@(R0,R5)
           ADD         #4,R0
           MOV.L       R7,@(R0,R5)
@@ -354,18 +348,12 @@ _nlaJAMMAAcknowledgeCheckSub2:
           MOV.L       R3,@R14
 LP_8c049fb2:
           .DATA.W     H'0088
-LP_8c049fb4:
           .DATA.W     H'008C
           .DATA.W     H'0000
-LP_8c049fb8:
           .DATA.L     _nlaJAMMAErrorAcknowledge
-LP_8c049fbc:
           .DATA.L     _nlaJAMMAAcknowError
-LP_8c049fc0:
           .DATA.L     _nlaJAMMAStatusError
-LP_8c049fc4:
           .DATA.L     _nlaJAMMAInput
-LP_8c049fc8:
           .DATA.L     _nlaJAMMARecentAutoCommand
 LAB_8c049fcc:
           MOV.B       @(3,R6),R0
@@ -378,7 +366,7 @@ LAB_8c049fcc:
           TST         R0,R0
           BF          LAB_8c04a022
 LAB_8c049fde:
-          MOV.W       LP_8c04a0d8,R0
+          MOV.W       LP_8c04a0d8,R0      ; H'0088
           MOV.L       R7,@(R0,R5)
           ADD         #4,R0
           MOV.L       R7,@(R0,R5)
@@ -392,7 +380,7 @@ LAB_8c049fde:
           MOV.B       @(3,R6),R0
           TST         R0,R0
           BT          LAB_8c04a00a
-          MOV.L       LP_8c04a0e0,R3
+          MOV.L       LP_8c04a0d8+8,R3    ; _nlaJAMMAAcknowError
           MOV.B       @(3,R6),R0
           ADD         R5,R3
           SHLL2       R0
@@ -404,7 +392,7 @@ LAB_8c04a00a:
           MOV.B       @(8,R6),R0
           CMP/EQ      #1,R0
           BT          LAB_8c04a028
-          MOV.L       LP_8c04a0e4,R3
+          MOV.L       LP_8c04a0d8+12,R3   ; _nlaJAMMAStatusError
           MOV.B       @(8,R6),R0
           ADD         R5,R3
           SHLL2       R0
@@ -435,11 +423,11 @@ _nlaJAMMACheckCoinCount:
           MOV.L       R8,@-R15
           ADD         #-12,R15
           MOV         R4,R14
-          MOV.L       LP_8c04a0e8,R0
+          MOV.L       LP_8c04a0d8+16,R0   ; _nlaJAMMAAcknowledgeIndex+H'84
           SHLL8       R14
           MOV         R4,R7
           SHLL2       R14
-          MOV.L       LP_8c04a0ec,R3
+          MOV.L       LP_8c04a0d8+20,R3   ; _nlaJAMMAInput
           MOV.L       @(R0,R14),R14
           SHLL8       R7
           SHLL        R7
@@ -456,7 +444,7 @@ LAB_8c04a068:
           BRA         LAB_8c04a176
           MOV         #0,R0
 LAB_8c04a06c:
-          MOV.W       LP_8c04a0da,R0
+          MOV.W       LP_8c04a0d8+2,R0    ; H'0097
           MOV         #4,R3
           MOV.B       @(R0,R5),R8
           EXTU.B      R8,R8
@@ -468,17 +456,17 @@ LAB_8c04a07c:
           MOV         R4,R10
           SHLL2       R10
           SHLL2       R10
-          MOV.L       LP_8c04a0f0,R3
+          MOV.L       LP_8c04a0d8+24,R3   ; _nlaJAMMACoinFlg
           MOV         R4,R1
           MOV.L       R10,@R15
           ADD         R3,R10
-          MOV.L       LP_8c04a0f8,R0
+          MOV.L       LP_8c04a0d8+32,R0   ; _nlaJAMMAAddCommandBytes
           SHLL2       R4
-          MOV.L       LP_8c04a0fc,R3
+          MOV.L       LP_8c04a0d8+36,R3   ; _nlaJAMMAAddCommand
           SHLL2       R4
           MOV.L       @R15,R9
           SHLL2       R1
-          MOV.L       LP_8c04a0f4,R2
+          MOV.L       LP_8c04a0d8+28,R2   ; _nlaJAMMACoinOld
           SHLL        R4
           ADD         R4,R3
           MOV         #0,R12
@@ -492,7 +480,7 @@ LAB_8c04a0aa:
           MOV.B       @R7,R4
           MOV.B       @(1,R7),R0
           EXTU.B      R4,R4
-          MOV.L       LP_8c04a100,R14
+          MOV.L       LP_8c04a0d8+40,R14  ; H'0000C000
           EXTU.B      R0,R0
           SHLL8       R4
           OR          R0,R4
@@ -500,7 +488,7 @@ LAB_8c04a0aa:
           TST         R14,R14
           BT/S        LAB_8c04a0ca
           ADD         #2,R7
-          MOV.W       LP_8c04a0dc,R0
+          MOV.W       LP_8c04a0d8+4,R0    ; H'0090
           MOV.L       @(R0,R5),R2
           OR          R14,R2
           BRA         LAB_8c04a16e
@@ -515,31 +503,20 @@ LAB_8c04a0ca:
           MOV.L       R12,@(R0,R10)
 LP_8c04a0d8:
           .DATA.W     H'0088
-LP_8c04a0da:
           .DATA.W     H'0097
-LP_8c04a0dc:
           .DATA.W     H'0090
           .DATA.W     H'0000
-LP_8c04a0e0:
           .DATA.L     _nlaJAMMAAcknowError
-LP_8c04a0e4:
           .DATA.L     _nlaJAMMAStatusError
-LP_8c04a0e8:
           .DATA.L     _nlaJAMMAAcknowledgeIndex+H'84 ; [0][33]
-LP_8c04a0ec:
           .DATA.L     _nlaJAMMAInput
-LP_8c04a0f0:
           .DATA.L     _nlaJAMMACoinFlg
-LP_8c04a0f4:
           .DATA.L     _nlaJAMMACoinOld
-LP_8c04a0f8:
           .DATA.L     _nlaJAMMAAddCommandBytes
-LP_8c04a0fc:
           .DATA.L     _nlaJAMMAAddCommand
-LP_8c04a100:
           .DATA.L     H'0000C000
 LAB_8c04a104:
-          MOV.W       LP_8c04a1f4,R2
+          MOV.W       LP_8c04a1f4,R2      ; H'1000
           CMP/GT      R2,R4
           BF          LAB_8c04a156
           MOV         R14,R0
@@ -613,11 +590,11 @@ LAB_8c04a176:
 _nlaJAMMACheckServiceButton:
           MOV.L       R14,@-R15
           MOV         R4,R14
-          MOV.L       LP_8c04a1f8,R0
+          MOV.L       LP_8c04a1f4+4,R0    ; _nlaJAMMAAcknowledgeIndex+H'80
           SHLL8       R14
           SHLL2       R14
           MOV         R4,R7
-          MOV.L       LP_8c04a1fc,R3
+          MOV.L       LP_8c04a1f4+8,R3    ; _nlaJAMMAInput
           SHLL8       R7
           SHLL        R7
           MOV.L       R13,@-R15
@@ -630,7 +607,7 @@ _nlaJAMMACheckServiceButton:
           MOV.B       @R7,R0
           CMP/EQ      #1,R0
           BF          LAB_8c04a1ee
-          MOV.W       LP_8c04a1f6,R4
+          MOV.W       LP_8c04a1f4+2,R4    ; H'0094
           MOV         #4,R14
           MOV         #0,R1
           ADD         R5,R4
@@ -671,11 +648,8 @@ LAB_8c04a1ee:
           MOV.L       @R15+,R14
 LP_8c04a1f4:
           .DATA.W     H'1000
-LP_8c04a1f6:
           .DATA.W     H'0094
-LP_8c04a1f8:
           .DATA.L     _nlaJAMMAAcknowledgeIndex+H'80 ; [0][32]
-LP_8c04a1fc:
           .DATA.L     _nlaJAMMAInput
 _nlaJAMMAReadNoWait:
           MOV.L       R14,@-R15
@@ -684,15 +658,15 @@ _nlaJAMMAReadNoWait:
           MOV.L       R11,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c04a334,R3
+          MOV.L       LP_8c04a330+4,R3    ; _nlaJAMMAAcknowledge
           MOV         R4,R14
           MOV.L       R5,@R15
           MOV.L       R6,@(4,R15)
           JSR         @R3
           MOV         #0,R4
-          MOV.W       LP_8c04a330,R13
+          MOV.W       LP_8c04a330,R13     ; H'00AC
           MOV         R0,R6
-          MOV.L       LP_8c04a338,R3
+          MOV.L       LP_8c04a330+8,R3    ; _nlaJAMMAInfo
           MUL.L       R13,R14
           STS         MACL,R13
           ADD         R3,R13
@@ -717,15 +691,15 @@ _nlaJAMMAReadNoWait:
           BSR         _nlaJAMMACheckServiceButton
           MOV         R14,R4
 LAB_8c04a24c:
-          MOV.L       LP_8c04a340,R13
-          MOV.L       LP_8c04a33c,R6
+          MOV.L       LP_8c04a330+16,R13  ; _nlaJAMMAAddCommandBytes
+          MOV.L       LP_8c04a330+12,R6   ; _nlaJAMMAAddCommand
           ADD         R11,R13
           ADD         R12,R6
           MOV.L       R6,@R15
           MOV.L       @R13,R5
           BSR         _nlaJAMMAKeepCommandHead
           MOV         R14,R4
-          MOV.L       LP_8c04a344,R3
+          MOV.L       LP_8c04a330+20,R3   ; _nlaJAMMAAutoCommandHeadRequest
           MOV         R14,R5
           MOV.L       @R13,R6
           MOV.L       @R15,R7
@@ -747,9 +721,9 @@ _nlaJAMMARead:
           ADD         #-12,R15
           MOV         R4,R14
           MOV         R14,R13
-          MOV.L       LP_8c04a340,R2
+          MOV.L       LP_8c04a330+16,R2   ; _nlaJAMMAAddCommandBytes
           SHLL2       R13
-          MOV.L       LP_8c04a33c,R3
+          MOV.L       LP_8c04a330+12,R3   ; _nlaJAMMAAddCommand
           ADD         R2,R13
           MOV.L       R5,@R15
           MOV.L       R6,@(4,R15)
@@ -762,17 +736,17 @@ _nlaJAMMARead:
           MOV.L       @R13,R5
           BSR         _nlaJAMMAKeepCommandHead
           MOV         R14,R4
-          MOV.L       LP_8c04a348,R3
+          MOV.L       LP_8c04a330+24,R3   ; _nlaJAMMAAcknowledge2
           MOV         R14,R5
           MOV.L       @R13,R6
           MOV.L       @(8,R15),R7
           JSR         @R3
           MOV         #0,R4
           MOV         #0,R2
-          MOV.L       LP_8c04a338,R3
+          MOV.L       LP_8c04a330+8,R3    ; _nlaJAMMAInfo
           MOV.L       R2,@R13
           MOV         R0,R6
-          MOV.W       LP_8c04a330,R13
+          MOV.W       LP_8c04a330,R13     ; H'00AC
           MUL.L       R13,R14
           STS         MACL,R13
           ADD         R3,R13
@@ -813,9 +787,9 @@ _nlaJAMMAMakeDoubleCommand:
           SHLL2       R11
           MOV         R13,R10
           SHLL2       R10
-          MOV.L       LP_8c04a340,R2
+          MOV.L       LP_8c04a330+16,R2   ; _nlaJAMMAAddCommandBytes
           SHLL2       R11
-          MOV.L       LP_8c04a33c,R3
+          MOV.L       LP_8c04a330+12,R3   ; _nlaJAMMAAddCommand
           SHLL        R11
           MOV         R5,R12
           MOV.L       R11,@(12,R15)
@@ -824,7 +798,7 @@ _nlaJAMMAMakeDoubleCommand:
           ADD         R2,R10
           MOV.L       @R10,R5
           MOV         R11,R6
-          MOV.L       LP_8c04a34c,R14
+          MOV.L       LP_8c04a330+28,R14  ; _addcmd
           BSR         _nlaJAMMAKeepCommandHead
           MOV         R13,R4
           MOV.B       R13,@R14
@@ -837,19 +811,12 @@ _nlaJAMMAMakeDoubleCommand:
 LP_8c04a330:
           .DATA.W     H'00AC
           .DATA.W     H'0000
-LP_8c04a334:
           .DATA.L     _nlaJAMMAAcknowledge
-LP_8c04a338:
           .DATA.L     _nlaJAMMAInfo
-LP_8c04a33c:
           .DATA.L     _nlaJAMMAAddCommand
-LP_8c04a340:
           .DATA.L     _nlaJAMMAAddCommandBytes
-LP_8c04a344:
           .DATA.L     _nlaJAMMAAutoCommandHeadRequest
-LP_8c04a348:
           .DATA.L     _nlaJAMMAAcknowledge2
-LP_8c04a34c:
           .DATA.L     _addcmd
 LAB_8c04a350:
           MOV.B       @(R0,R11),R2
@@ -863,9 +830,9 @@ LAB_8c04a358:
           MOV         R12,R11
           MOV         R12,R13
           SHLL2       R11
-          MOV.L       LP_8c04a44c,R2
+          MOV.L       LP_8c04a446+6,R2    ; _nlaJAMMAAddCommandBytes
           SHLL2       R13
-          MOV.L       LP_8c04a448,R3
+          MOV.L       LP_8c04a446+2,R3    ; _nlaJAMMAAddCommand
           SHLL2       R11
           SHLL        R11
           MOV.L       R11,@(4,R15)
@@ -892,7 +859,7 @@ LAB_8c04a394:
           MOV.L       @R13,R3
           CMP/GE      R3,R0
           BF          LAB_8c04a38c
-          MOV.L       LP_8c04a450,R3
+          MOV.L       LP_8c04a446+10,R3   ; _addcmd
           MOV         R14,R0
           SUB         R3,R0
           ADD         #16,R15
@@ -910,16 +877,16 @@ _nlaJAMMAReadDoubleNoWait:
           MOV.L       R11,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c04a454,R3
+          MOV.L       LP_8c04a446+14,R3   ; _nlaJAMMAAcknowledge
           MOV         R7,R13
           MOV         R4,R14
           MOV.L       R5,@R15
           MOV.L       R6,@(4,R15)
           JSR         @R3
           MOV         #0,R4
-          MOV.W       LP_8c04a446,R11
+          MOV.W       LP_8c04a446,R11     ; H'00AC
           MOV         R0,R6
-          MOV.L       LP_8c04a458,R3
+          MOV.L       LP_8c04a446+18,R3   ; _nlaJAMMAInfo
           MOV         R0,R12
           MUL.L       R11,R14
           STS         MACL,R11
@@ -940,8 +907,8 @@ _nlaJAMMAReadDoubleNoWait:
           MOV         R14,R4
           MOV         R12,R6
           MOV.B       @(4,R12),R0
-          MOV.W       LP_8c04a446,R12
-          MOV.L       LP_8c04a458,R3
+          MOV.W       LP_8c04a446,R12     ; H'00AC
+          MOV.L       LP_8c04a446+18,R3   ; _nlaJAMMAInfo
           ADD         R0,R6
           MUL.L       R12,R13
           ADD         #3,R6
@@ -966,7 +933,7 @@ LAB_8c04a422:
           BSR         _nlaJAMMAMakeDoubleCommand
           MOV         R14,R4
           MOV         R14,R0
-          MOV.L       LP_8c04a44c,R5
+          MOV.L       LP_8c04a446+6,R5    ; _nlaJAMMAAddCommandBytes
           SHLL2       R0
           MOV         #0,R4
           MOV.L       R4,@(R0,R5)
@@ -982,15 +949,10 @@ LAB_8c04a422:
           MOV.L       @R15+,R14
 LP_8c04a446:
           .DATA.W     H'00AC
-LP_8c04a448:
           .DATA.L     _nlaJAMMAAddCommand
-LP_8c04a44c:
           .DATA.L     _nlaJAMMAAddCommandBytes
-LP_8c04a450:
           .DATA.L     _addcmd
-LP_8c04a454:
           .DATA.L     _nlaJAMMAAcknowledge
-LP_8c04a458:
           .DATA.L     _nlaJAMMAInfo
 _nlaJAMMAReadDouble:
           MOV.L       R14,@-R15
@@ -1006,16 +968,16 @@ _nlaJAMMAReadDouble:
           MOV.L       R6,@R15
           BSR         _nlaJAMMAMakeDoubleCommand
           MOV         R13,R4
-          MOV.L       LP_8c04a520,R2
+          MOV.L       LP_8c04a518+8,R2    ; _nlaJAMMAAcknowledge2Double
           MOV         R0,R6
-          MOV.L       LP_8c04a51c,R7
+          MOV.L       LP_8c04a518+4,R7    ; _addcmd
           MOV         #2,R5
           JSR         @R2
           MOV         #0,R4
-          MOV.W       LP_8c04a518,R11
+          MOV.W       LP_8c04a518,R11     ; H'00AC
           MOV         R0,R12
           MOV         R13,R0
-          MOV.L       LP_8c04a524,R4
+          MOV.L       LP_8c04a518+12,R4   ; _nlaJAMMAAddCommandBytes
           MUL.L       R11,R13
           MOV         #0,R3
           MOV         R12,R6
@@ -1025,7 +987,7 @@ _nlaJAMMAReadDouble:
           SHLL2       R0
           STS         MACL,R11
           MOV.L       R3,@(R0,R4)
-          MOV.L       LP_8c04a528,R3
+          MOV.L       LP_8c04a518+16,R3   ; _nlaJAMMAInfo
           ADD         R3,R11
           MOV         R11,R5
           BSR         _nlaJAMMAAcknowledgeCheckSub
@@ -1041,11 +1003,11 @@ _nlaJAMMAReadDouble:
           MOV         R11,R5
           BSR         _nlaJAMMACheckServiceButton
           MOV         R13,R4
-          MOV.W       LP_8c04a518,R13
+          MOV.W       LP_8c04a518,R13     ; H'00AC
           MOV         R12,R6
           MOV.B       @(4,R12),R0
           MUL.L       R13,R14
-          MOV.L       LP_8c04a528,R3
+          MOV.L       LP_8c04a518+16,R3   ; _nlaJAMMAInfo
           ADD         R0,R6
           ADD         #3,R6
           STS         MACL,R13
@@ -1079,31 +1041,25 @@ LAB_8c04a4f6:
           RTS
           MOV.L       @R15+,R14
 _nlaJAMMASetPrimaryNode:
-          MOV.L       LP_8c04a52c,R3
+          MOV.L       LP_8c04a518+20,R3   ; _nlaJAMMAPrimaryNode
           RTS
           MOV.L       R4,@R3
 _jammaAccessWait:
           STS.L       PR,@-R15
-          MOV.L       LP_8c04a530,R2
+          MOV.L       LP_8c04a518+24,R2   ; _njWaitVSync
           JSR         @R2
           NOP
-          MOV.L       LP_8c04a530,R1
+          MOV.L       LP_8c04a518+24,R1   ; _njWaitVSync
           JMP         @R1
           LDS.L       @R15+,PR
 LP_8c04a518:
           .DATA.W     H'00AC
           .DATA.W     H'0000
-LP_8c04a51c:
           .DATA.L     _addcmd
-LP_8c04a520:
           .DATA.L     _nlaJAMMAAcknowledge2Double
-LP_8c04a524:
           .DATA.L     _nlaJAMMAAddCommandBytes
-LP_8c04a528:
           .DATA.L     _nlaJAMMAInfo
-LP_8c04a52c:
           .DATA.L     _nlaJAMMAPrimaryNode
-LP_8c04a530:
           .DATA.L     _njWaitVSync
 _nlaJAMMASearchNodes:
           MOV.L       R14,@-R15
@@ -1117,15 +1073,15 @@ _nlaJAMMASearchNodes:
           ADD         #-8,R15
           BSR         _jammaAccessWait
           NOP
-          MOV.L       LP_8c04a5f4,R1
+          MOV.L       LP_8c04a5f0+4,R1    ; _nlaJAMMAResetRequest
           JSR         @R1
           NOP
           BSR         _jammaAccessWait
           NOP
-          MOV.L       LP_8c04a5f4,R1
+          MOV.L       LP_8c04a5f0+4,R1    ; _nlaJAMMAResetRequest
           JSR         @R1
           NOP
-          MOV.L       LP_8c04a5f8,R13
+          MOV.L       LP_8c04a5f0+8,R13   ; _njWaitVSync
           MOV         #120,R14
 LAB_8c04a55e:
           JSR         @R13
@@ -1136,9 +1092,9 @@ LAB_8c04a55e:
           ADD         #4,R13
           MOV         R13,R2
           MOV         R2,R9
-          MOV.L       LP_8c04a5fc,R8
+          MOV.L       LP_8c04a5f0+12,R8   ; _nlaJAMMARequest
           MOV         #1,R4
-          MOV.W       LP_8c04a5f0,R11
+          MOV.W       LP_8c04a5f0,R11     ; H'00FF
           TST         R4,R4
           MOV         #31,R10
           MOV         R4,R14
@@ -1158,12 +1114,12 @@ LAB_8c04a582:
           MOV         #0,R4
           BSR         _jammaAccessWait
           NOP
-          MOV.L       LP_8c04a600,R3
+          MOV.L       LP_8c04a5f0+16,R3   ; _nlaJAMMAAcknowledgeRequest
           JSR         @R3
           MOV         #0,R4
           BSR         _jammaAccessWait
           NOP
-          MOV.L       LP_8c04a604,R3
+          MOV.L       LP_8c04a5f0+20,R3   ; _nlaJAMMAAcknowledge
           JSR         @R3
           MOV         #0,R4
           MOV         R0,R4
@@ -1210,15 +1166,10 @@ LAB_8c04a5dc:
 LP_8c04a5f0:
           .DATA.W     H'00FF
           .DATA.W     H'0000
-LP_8c04a5f4:
           .DATA.L     _nlaJAMMAResetRequest
-LP_8c04a5f8:
           .DATA.L     _njWaitVSync
-LP_8c04a5fc:
           .DATA.L     _nlaJAMMARequest
-LP_8c04a600:
           .DATA.L     _nlaJAMMAAcknowledgeRequest
-LP_8c04a604:
           .DATA.L     _nlaJAMMAAcknowledge
 _nlaJAMMAFunctionCheck:
           MOV.L       R14,@-R15
@@ -1230,10 +1181,10 @@ _nlaJAMMAFunctionCheck:
           MOV.L       R8,@-R15
           STS.L       PR,@-R15
           ADD         #-24,R15
-          MOV.W       LP_8c04a67a,R14
+          MOV.W       LP_8c04a67a,R14     ; H'00AC
           MOV         R4,R12
           MOV         R15,R10
-          MOV.L       LP_8c04a67c,R3
+          MOV.L       LP_8c04a67a+2,R3    ; _nlaJAMMAInfo
           MUL.L       R14,R12
           ADD         #8,R10
           MOV         R10,R9
@@ -1245,7 +1196,7 @@ _nlaJAMMAFunctionCheck:
           ADD         R3,R14
           BSR         _jammaAccessWait
           MOV.B       R2,@R9
-          MOV.L       LP_8c04a680,R3
+          MOV.L       LP_8c04a67a+6,R3    ; _nlaJAMMARequest
           MOV         R12,R5
           MOV         R9,R7
           MOV         #1,R6
@@ -1253,12 +1204,12 @@ _nlaJAMMAFunctionCheck:
           MOV         R13,R4
           BSR         _jammaAccessWait
           NOP
-          MOV.L       LP_8c04a684,R3
+          MOV.L       LP_8c04a67a+10,R3   ; _nlaJAMMAAcknowledgeRequest
           JSR         @R3
           MOV         R13,R4
           BSR         _jammaAccessWait
           NOP
-          MOV.L       LP_8c04a688,R8
+          MOV.L       LP_8c04a67a+14,R8   ; _nlaJAMMAAcknowledge
           JSR         @R8
           MOV         R13,R4
           MOV         R14,R5
@@ -1274,20 +1225,16 @@ _nlaJAMMAFunctionCheck:
 LAB_8c04a66c:
           MOV.L       @R15,R6
           MOV         R13,R4
-          MOV.L       LP_8c04a67c,R3
+          MOV.L       LP_8c04a67a+2,R3    ; _nlaJAMMAInfo
           MOV.L       @(4,R15),R5
           ADD         #10,R6
           BRA         LAB_8c04a698
           ADD         R3,R5
 LP_8c04a67a:
           .DATA.W     H'00AC
-LP_8c04a67c:
           .DATA.L     _nlaJAMMAInfo
-LP_8c04a680:
           .DATA.L     _nlaJAMMARequest
-LP_8c04a684:
           .DATA.L     _nlaJAMMAAcknowledgeRequest
-LP_8c04a688:
           .DATA.L     _nlaJAMMAAcknowledge
 LAB_8c04a68c:
           MOV         R5,R1
@@ -1305,7 +1252,7 @@ LAB_8c04a698:
           MOV         #17,R2
           BSR         _jammaAccessWait
           MOV.B       R2,@R9
-          MOV.L       LP_8c04a7bc,R2
+          MOV.L       LP_8c04a7b6+6,R2    ; _nlaJAMMARequest
           MOV         R12,R5
           MOV         R10,R7
           MOV         #1,R6
@@ -1313,7 +1260,7 @@ LAB_8c04a698:
           MOV         #0,R4
           BSR         _jammaAccessWait
           NOP
-          MOV.L       LP_8c04a7c0,R2
+          MOV.L       LP_8c04a7b6+10,R2   ; _nlaJAMMAAcknowledgeRequest
           JSR         @R2
           MOV         #0,R4
           BSR         _jammaAccessWait
@@ -1330,16 +1277,16 @@ LAB_8c04a698:
           BT          LAB_8c04a7a2
           MOV.L       @R15,R4
           MOV.L       @(4,R15),R2
-          MOV.L       LP_8c04a7c4,R3
+          MOV.L       LP_8c04a7b6+14,R3   ; _nlaJAMMAInfo
           ADD         #10,R4
           MOV.B       @R4,R1
-          MOV.W       LP_8c04a7b6,R0
+          MOV.W       LP_8c04a7b6,R0      ; H'0084
           ADD         R3,R2
           MOV         #18,R3
           MOV.B       R1,@(R0,R2)
           BSR         _jammaAccessWait
           MOV.B       R3,@R9
-          MOV.L       LP_8c04a7bc,R3
+          MOV.L       LP_8c04a7b6+6,R3    ; _nlaJAMMARequest
           MOV         R12,R5
           MOV         R10,R7
           MOV         #1,R6
@@ -1347,7 +1294,7 @@ LAB_8c04a698:
           MOV         #0,R4
           BSR         _jammaAccessWait
           NOP
-          MOV.L       LP_8c04a7c0,R3
+          MOV.L       LP_8c04a7b6+10,R3   ; _nlaJAMMAAcknowledgeRequest
           JSR         @R3
           MOV         #0,R4
           BSR         _jammaAccessWait
@@ -1364,16 +1311,16 @@ LAB_8c04a698:
           BT          LAB_8c04a7a2
           MOV.L       @R15,R4
           MOV.L       @(4,R15),R2
-          MOV.L       LP_8c04a7c4,R3
+          MOV.L       LP_8c04a7b6+14,R3   ; _nlaJAMMAInfo
           ADD         #10,R4
           MOV.B       @R4,R1
-          MOV.W       LP_8c04a7b8,R0
+          MOV.W       LP_8c04a7b6+2,R0    ; H'0085
           ADD         R3,R2
           MOV         #19,R3
           MOV.B       R1,@(R0,R2)
           BSR         _jammaAccessWait
           MOV.B       R3,@R9
-          MOV.L       LP_8c04a7bc,R3
+          MOV.L       LP_8c04a7b6+6,R3    ; _nlaJAMMARequest
           MOV         R12,R5
           MOV         R10,R7
           MOV         #1,R6
@@ -1381,7 +1328,7 @@ LAB_8c04a698:
           MOV         #0,R4
           BSR         _jammaAccessWait
           NOP
-          MOV.L       LP_8c04a7c0,R3
+          MOV.L       LP_8c04a7b6+10,R3   ; _nlaJAMMAAcknowledgeRequest
           JSR         @R3
           MOV         #0,R4
           BSR         _jammaAccessWait
@@ -1398,16 +1345,16 @@ LAB_8c04a698:
           BT          LAB_8c04a7a2
           MOV.L       @R15,R4
           MOV.L       @(4,R15),R2
-          MOV.L       LP_8c04a7c4,R3
+          MOV.L       LP_8c04a7b6+14,R3   ; _nlaJAMMAInfo
           ADD         #10,R4
           MOV.B       @R4,R1
-          MOV.W       LP_8c04a7ba,R0
+          MOV.W       LP_8c04a7b6+4,R0    ; H'0086
           ADD         R3,R2
           MOV         #20,R3
           MOV.B       R1,@(R0,R2)
           BSR         _jammaAccessWait
           MOV.B       R3,@R9
-          MOV.L       LP_8c04a7bc,R3
+          MOV.L       LP_8c04a7b6+6,R3    ; _nlaJAMMARequest
           MOV         R12,R5
           MOV         R10,R7
           MOV         #1,R6
@@ -1415,7 +1362,7 @@ LAB_8c04a698:
           MOV         #0,R4
           BSR         _jammaAccessWait
           NOP
-          MOV.L       LP_8c04a7c0,R3
+          MOV.L       LP_8c04a7b6+10,R3   ; _nlaJAMMAAcknowledgeRequest
           JSR         @R3
           MOV         #0,R4
           BSR         _jammaAccessWait
@@ -1436,7 +1383,7 @@ LAB_8c04a7a2:
 LAB_8c04a7a6:
           MOV         R12,R5
           SHLL2       R5
-          MOV.L       LP_8c04a7c8,R3
+          MOV.L       LP_8c04a7b6+18,R3   ; _nlaJAMMAAutoCommand
           SHLL2       R5
           SHLL        R5
           ADD         R3,R5
@@ -1444,17 +1391,11 @@ LAB_8c04a7a6:
           MOV         R11,R4
 LP_8c04a7b6:
           .DATA.W     H'0084
-LP_8c04a7b8:
           .DATA.W     H'0085
-LP_8c04a7ba:
           .DATA.W     H'0086
-LP_8c04a7bc:
           .DATA.L     _nlaJAMMARequest
-LP_8c04a7c0:
           .DATA.L     _nlaJAMMAAcknowledgeRequest
-LP_8c04a7c4:
           .DATA.L     _nlaJAMMAInfo
-LP_8c04a7c8:
           .DATA.L     _nlaJAMMAAutoCommand
 LAB_8c04a7cc:
           MOV.B       R13,@R5
@@ -1465,9 +1406,9 @@ LAB_8c04a7d2:
           BF          LAB_8c04a7cc
           MOV         R12,R5
           SHLL2       R5
-          MOV.L       LP_8c04a898,R3
+          MOV.L       LP_8c04a890+8,R3    ; _nlaJAMMAAutoCommand
           SHLL2       R5
-          MOV.L       LP_8c04a89c,R2
+          MOV.L       LP_8c04a890+12,R2   ; _nlaJAMMAInfo
           MOV         R10,R6
           MOV.L       @(4,R15),R14
           SHLL        R5
@@ -1512,7 +1453,7 @@ LAB_8c04a802:
           BRA         LAB_8c04a912
           NOP
 LAB_8c04a832:
-          MOV.W       LP_8c04a890,R0
+          MOV.W       LP_8c04a890,R0      ; H'0094
           TST         R7,R7
           MOV.B       R4,@(R0,R14)
           ADD         #1,R0
@@ -1521,7 +1462,7 @@ LAB_8c04a832:
           BRA         LAB_8c04a852
           MOV         R13,R10
 LAB_8c04a842:
-          MOV.L       LP_8c04a8a0,R3
+          MOV.L       LP_8c04a890+16,R3   ; __divls
           MOV         R7,R1
           MOV         #8,R9
           ADD         #-1,R1
@@ -1530,7 +1471,7 @@ LAB_8c04a842:
           MOV         R0,R10
           ADD         #1,R10
 LAB_8c04a852:
-          MOV.W       LP_8c04a892,R0
+          MOV.W       LP_8c04a890+2,R0    ; H'0096
           TST         R4,R4
           BT/S        LAB_8c04a866
           MOV.B       R10,@(R0,R14)
@@ -1550,14 +1491,14 @@ LAB_8c04a870:
           BRA         LAB_8c04a912
           ADD         #1,R5
 LAB_8c04a874:
-          MOV.W       LP_8c04a894,R0
+          MOV.W       LP_8c04a890+4,R0    ; H'0097
           TST         R4,R4
           BT/S        LAB_8c04a912
           MOV.B       R4,@(R0,R14)
           BRA         LAB_8c04a88a
           MOV         #33,R7
 LAB_8c04a880:
-          MOV.W       LP_8c04a896,R0
+          MOV.W       LP_8c04a890+6,R0    ; H'0098
           TST         R4,R4
           BT/S        LAB_8c04a912
           MOV.B       R4,@(R0,R14)
@@ -1568,20 +1509,14 @@ LAB_8c04a88a:
           ADD         #1,R5
 LP_8c04a890:
           .DATA.W     H'0094
-LP_8c04a892:
           .DATA.W     H'0096
-LP_8c04a894:
           .DATA.W     H'0097
-LP_8c04a896:
           .DATA.W     H'0098
-LP_8c04a898:
           .DATA.L     _nlaJAMMAAutoCommand
-LP_8c04a89c:
           .DATA.L     _nlaJAMMAInfo
-LP_8c04a8a0:
           .DATA.L     __divls
 LAB_8c04a8a4:
-          MOV.W       LP_8c04a948,R0
+          MOV.W       LP_8c04a948,R0      ; H'0099
           TST         R4,R4
           BT/S        LAB_8c04a912
           MOV.B       R4,@(R0,R14)
@@ -1590,14 +1525,14 @@ LAB_8c04a8a4:
           BRA         LAB_8c04a8f8
           ADD         #1,R5
 LAB_8c04a8b4:
-          MOV.W       LP_8c04a94a,R0
+          MOV.W       LP_8c04a948+2,R0    ; H'009A
           MOV         #36,R4
           MOV.B       R10,@(R0,R14)
           MOV.B       R4,@R5
           BRA         LAB_8c04a912
           ADD         #1,R5
 LAB_8c04a8c0:
-          MOV.W       LP_8c04a94c,R0
+          MOV.W       LP_8c04a948+4,R0    ; H'009B
           TST         R4,R4
           MOV.B       R4,@(R0,R14)
           ADD         #1,R0
@@ -1616,11 +1551,11 @@ LAB_8c04a8c0:
           BRA         LAB_8c04a912
           ADD         #1,R5
 LAB_8c04a8e4:
-          MOV.W       LP_8c04a94e,R0
+          MOV.W       LP_8c04a948+6,R0    ; H'009E
           BRA         LAB_8c04a900
           NOP
 LAB_8c04a8ea:
-          MOV.W       LP_8c04a950,R0
+          MOV.W       LP_8c04a948+8,R0    ; H'009F
           TST         R4,R4
           BT/S        LAB_8c04a912
           MOV.B       R4,@(R0,R14)
@@ -1632,18 +1567,18 @@ LAB_8c04a8f8:
           BRA         LAB_8c04a912
           ADD         #1,R5
 LAB_8c04a8fe:
-          MOV.W       LP_8c04a952,R0
+          MOV.W       LP_8c04a948+10,R0   ; H'00A0
 LAB_8c04a900:
           BRA         LAB_8c04a912
           MOV.B       R4,@(R0,R14)
 LAB_8c04a904:
-          MOV.W       LP_8c04a954,R0
+          MOV.W       LP_8c04a948+12,R0   ; H'00A2
           MOV.B       R4,@(R0,R14)
           ADD         #1,R0
           BRA         LAB_8c04a912
           MOV.B       R7,@(R0,R14)
 LAB_8c04a90e:
-          MOV.W       LP_8c04a956,R0
+          MOV.W       LP_8c04a948+14,R0   ; H'00A4
           MOV.B       R10,@(R0,R14)
 LAB_8c04a912:
           MOV.B       @R6,R3
@@ -1654,12 +1589,12 @@ LAB_8c04a912:
 LAB_8c04a91c:
           MOV         R12,R3
           SHLL2       R3
-          MOV.L       LP_8c04a95c,R2
+          MOV.L       LP_8c04a948+20,R2   ; _nlaJAMMAAutoCommand
           SHLL2       R3
           SHLL        R3
           MOV         R12,R1
           ADD         R3,R2
-          MOV.L       LP_8c04a958,R0
+          MOV.L       LP_8c04a948+16,R0   ; _nlaJAMMAAutoCommandBytes
           SUB         R2,R5
           SHLL2       R1
           MOV.L       R5,@(R0,R1)
@@ -1677,23 +1612,14 @@ LAB_8c04a934:
           MOV.L       @R15+,R14
 LP_8c04a948:
           .DATA.W     H'0099
-LP_8c04a94a:
           .DATA.W     H'009A
-LP_8c04a94c:
           .DATA.W     H'009B
-LP_8c04a94e:
           .DATA.W     H'009E
-LP_8c04a950:
           .DATA.W     H'009F
-LP_8c04a952:
           .DATA.W     H'00A0
-LP_8c04a954:
           .DATA.W     H'00A2
-LP_8c04a956:
           .DATA.W     H'00A4
-LP_8c04a958:
           .DATA.L     _nlaJAMMAAutoCommandBytes
-LP_8c04a95c:
           .DATA.L     _nlaJAMMAAutoCommand
 _nlaJAMMAInit:
           MOV.L       R14,@-R15
@@ -1704,17 +1630,17 @@ _nlaJAMMAInit:
           MOV.L       R9,@-R15
           MOV.L       R8,@-R15
           STS.L       PR,@-R15
-          MOV.W       LP_8c04aa3c,R0
+          MOV.W       LP_8c04aa3c,R0      ; H'FEEC
           ADD         R0,R15
-          MOV.L       LP_8c04aa48,R2
+          MOV.L       LP_8c04aa3c+12,R2   ; _nlaJAMMAErrorAcknowledge
           MOV         #0,R14
-          MOV.L       LP_8c04aa4c,R1
+          MOV.L       LP_8c04aa3c+16,R1   ; _nlaJAMMAErrorReport
           MOV         R14,R6
-          MOV.L       LP_8c04aa44,R3
+          MOV.L       LP_8c04aa3c+8,R3    ; _nlaSystemBackupUpdateFlag
           MOV         #31,R5
-          MOV.L       LP_8c04aa50,R11
+          MOV.L       LP_8c04aa3c+20,R11  ; _nlaJAMMAAcknowError
           MOV         #32,R7
-          MOV.L       LP_8c04aa54,R12
+          MOV.L       LP_8c04aa3c+24,R12  ; _nlaJAMMAStatusError
           MOV.L       R14,@R3
           MOV.L       R14,@R2
           MOV.L       R14,@R1
@@ -1737,9 +1663,9 @@ LAB_8c04a996:
           ADD         #1,R6
           CMP/GE      R5,R6
           BF          LAB_8c04a98c
-          MOV.L       LP_8c04aa5c,R11
+          MOV.L       LP_8c04aa3c+32,R11  ; _nlaJAMMACoinFlg
           MOV         R14,R6
-          MOV.L       LP_8c04aa58,R10
+          MOV.L       LP_8c04aa3c+28,R10  ; _nlaJAMMACoinOld
           MOV         #-1,R7
           MOV         #16,R12
 LAB_8c04a9b8:
@@ -1760,14 +1686,14 @@ LAB_8c04a9c0:
           ADD         #1,R6
           CMP/GE      R5,R6
           BF          LAB_8c04a9b8
-          MOV.W       LP_8c04aa3e,R9
+          MOV.W       LP_8c04aa3c+2,R9    ; H'0100
           MOV         R14,R4
-          MOV.L       LP_8c04aa60,R3
-          MOV.L       LP_8c04aa6c,R12
+          MOV.L       LP_8c04aa3c+36,R3   ; _nlaJAMMAPrimaryNode
+          MOV.L       LP_8c04aa3c+48,R12  ; _nlaJAMMAAutoCommandBytes
           MOV         R9,R6
-          MOV.L       LP_8c04aa68,R11
+          MOV.L       LP_8c04aa3c+44,R11  ; _nlaJAMMAInfo
           ADD         #-84,R6
-          MOV.L       LP_8c04aa64,R8
+          MOV.L       LP_8c04aa3c+40,R8   ; _nlaJAMMAAcknowledgeIndex
           MOV.L       R14,@R3
 LAB_8c04a9ea:
           MUL.L       R6,R4
@@ -1791,7 +1717,7 @@ LAB_8c04a9f8:
           ADD         R11,R1
           MOV.L       R4,@R1
           MOV.L       R14,@(R0,R12)
-          MOV.L       LP_8c04aa70,R0
+          MOV.L       LP_8c04aa3c+52,R0   ; _nlaJAMMAAddCommandBytes
           MOV.L       R14,@(R0,R13)
           MOV         R4,R13
           SHLL8       R13
@@ -1806,9 +1732,9 @@ LAB_8c04aa1c:
           ADD         #1,R4
           CMP/GE      R5,R4
           BF          LAB_8c04a9ea
-          MOV.W       LP_8c04aa42,R13
-          MOV.L       LP_8c04aa74,R6
-          MOV.W       LP_8c04aa40,R5
+          MOV.W       LP_8c04aa3c+6,R13   ; H'3E00
+          MOV.L       LP_8c04aa3c+56,R6   ; _nlaJAMMAInput
+          MOV.W       LP_8c04aa3c+4,R5    ; H'0200
           ADD         R6,R13
           MOV         R6,R4
 LAB_8c04aa36:
@@ -1817,37 +1743,21 @@ LAB_8c04aa36:
           MOV         R4,R6
 LP_8c04aa3c:
           .DATA.W     H'FEEC
-LP_8c04aa3e:
           .DATA.W     H'0100
-LP_8c04aa40:
           .DATA.W     H'0200
-LP_8c04aa42:
           .DATA.W     H'3E00
-LP_8c04aa44:
           .DATA.L     _nlaSystemBackupUpdateFlag
-LP_8c04aa48:
           .DATA.L     _nlaJAMMAErrorAcknowledge
-LP_8c04aa4c:
           .DATA.L     _nlaJAMMAErrorReport
-LP_8c04aa50:
           .DATA.L     _nlaJAMMAAcknowError
-LP_8c04aa54:
           .DATA.L     _nlaJAMMAStatusError
-LP_8c04aa58:
           .DATA.L     _nlaJAMMACoinOld
-LP_8c04aa5c:
           .DATA.L     _nlaJAMMACoinFlg
-LP_8c04aa60:
           .DATA.L     _nlaJAMMAPrimaryNode
-LP_8c04aa64:
           .DATA.L     _nlaJAMMAAcknowledgeIndex
-LP_8c04aa68:
           .DATA.L     _nlaJAMMAInfo
-LP_8c04aa6c:
           .DATA.L     _nlaJAMMAAutoCommandBytes
-LP_8c04aa70:
           .DATA.L     _nlaJAMMAAddCommandBytes
-LP_8c04aa74:
           .DATA.L     _nlaJAMMAInput
 LAB_8c04aa78:
           MOV.B       R14,@R6
@@ -1872,7 +1782,7 @@ LAB_8c04aa8e:
           CMP/GE      R9,R11
           BF          LAB_8c04aa8e
 LAB_8c04aa9e:
-          MOV.L       LP_8c04ab64,R4
+          MOV.L       LP_8c04ab62+2,R4    ; _nlaJAMMANodes
           CMP/GE      R10,R13
           BT/S        LAB_8c04aaaa
           MOV         #10,R8
@@ -1899,8 +1809,8 @@ LAB_8c04aac2:
 LAB_8c04aac4:
           CMP/GT      R13,R9
           BF          LAB_8c04aab0
-          MOV.L       LP_8c04ab6c,R9
-          MOV.L       LP_8c04ab68,R8
+          MOV.L       LP_8c04ab62+10,R9   ; _nlaJAMMAAutoCommandEntry
+          MOV.L       LP_8c04ab62+6,R8    ; _nlaJAMMAAutoCommand
           BRA         LAB_8c04ab0c
           MOV         R10,R14
 LAB_8c04aad0:
@@ -1927,7 +1837,7 @@ LAB_8c04aad0:
           MOV         R6,R5
           BSR         _nlaJAMMAKeepCommandHead
           MOV         R14,R4
-          MOV.L       LP_8c04ab70,R3
+          MOV.L       LP_8c04ab62+14,R3   ; _nlaJAMMAAutoCommandHeadRequest
           MOV         #0,R7
           MOV         R14,R5
           MOV         R7,R6
@@ -1942,12 +1852,12 @@ LAB_8c04ab0c:
           MOV         R15,R14
           BT/S        LAB_8c04ab30
           ADD         #4,R14
-          MOV.L       LP_8c04ab74,R2
+          MOV.L       LP_8c04ab62+18,R2   ; _nlaInitOldJAMMA
           JSR         @R2
           NOP
           BSR         _jammaAccessWait
           NOP
-          MOV.L       LP_8c04ab78,R2
+          MOV.L       LP_8c04ab62+22,R2   ; _nlaJAMMAOldRead
           MOV         R15,R5
           MOV         R14,R6
           JSR         @R2
@@ -1970,7 +1880,7 @@ LAB_8c04ab30:
           BSR         _jammaAccessWait
           NOP
 LAB_8c04ab4c:
-          MOV.W       LP_8c04ab62,R1
+          MOV.W       LP_8c04ab62,R1      ; H'0114
           ADD         R1,R15
           LDS.L       @R15+,PR
           MOV.L       @R15+,R8
@@ -1983,17 +1893,11 @@ LAB_8c04ab4c:
           MOV.L       @R15+,R14
 LP_8c04ab62:
           .DATA.W     H'0114
-LP_8c04ab64:
           .DATA.L     _nlaJAMMANodes
-LP_8c04ab68:
           .DATA.L     _nlaJAMMAAutoCommand
-LP_8c04ab6c:
           .DATA.L     _nlaJAMMAAutoCommandEntry
-LP_8c04ab70:
           .DATA.L     _nlaJAMMAAutoCommandHeadRequest
-LP_8c04ab74:
           .DATA.L     _nlaInitOldJAMMA
-LP_8c04ab78:
           .DATA.L     _nlaJAMMAOldRead
           .SECTION    B, DATA, ALIGN=4
 _nlaJAMMANodes:

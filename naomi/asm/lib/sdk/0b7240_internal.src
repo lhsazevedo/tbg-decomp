@@ -45,100 +45,100 @@ _kmiInitializeDriver:
           MOV.L       R8,@-R15
           STS.L       PR,@-R15
           ADD         #-12,R15
-          MOV.L       LP_8c0b7384,R2
+          MOV.L       LP_8c0b7380+4,R2    ; _kmiHardwareResource
           MOV.L       @R2,R3
           TST         R3,R3
           BF          LAB_8c0b726e
-          MOV.L       LP_8c0b7384,R1
-          MOV.L       LP_8c0b7388,R3
+          MOV.L       LP_8c0b7380+4,R1    ; _kmiHardwareResource
+          MOV.L       LP_8c0b7380+8,R3    ; _kmiDeviceExtension
           MOV.L       R3,@R1
-          MOV.L       LP_8c0b738c,R3
+          MOV.L       LP_8c0b7380+12,R3   ; _memset
           MOV         #0,R5
-          MOV.W       LP_8c0b7380,R6
+          MOV.W       LP_8c0b7380,R6      ; H'04F8
           JSR         @R3
           MOV.L       @R1,R4
 LAB_8c0b726e:
-          MOV.L       LP_8c0b7390,R4
+          MOV.L       LP_8c0b7380+16,R4   ; _kmiVersionInfo
           MOV         #2,R2
           MOV         #3,R3
-          MOV.L       LP_8c0b7388,R1
+          MOV.L       LP_8c0b7380+8,R1    ; _kmiDeviceExtension
           MOV.L       R3,@R4
           MOV         #6,R3
           MOV.L       R2,@(4,R4)
           MOV         #0,R14
-          MOV.L       LP_8c0b7394,R2
+          MOV.L       LP_8c0b7380+20,R2   ; _init_8c119058
           MOV.L       R3,@(8,R4)
           MOV         R4,R3
           MOV.L       R14,@(12,R4)
           MOV.L       R2,@(16,R4)
           MOV.L       R4,@R1
-          MOV.L       LP_8c0b7398,R2
+          MOV.L       LP_8c0b7380+24,R2   ; _kmiDeviceExtension+H'38
           MOV.L       R14,@R2
-          MOV.L       LP_8c0b739c,R3
+          MOV.L       LP_8c0b7380+28,R3   ; _kmiDeviceExtension+H'3C
           MOV.L       R14,@R3
-          MOV.L       LP_8c0b73a0,R1
+          MOV.L       LP_8c0b7380+32,R1   ; _kmiDeviceExtension+H'40
           MOV.L       R14,@R1
           ADD         #28,R2
           MOV.L       R14,@R2
-          MOV.L       LP_8c0b73a4,R1
+          MOV.L       LP_8c0b7380+36,R1   ; _kmiInitCallback
           ADD         #28,R3
           JSR         @R1
           MOV.L       R14,@R3
-          MOV.L       LP_8c0b73a8,R2
+          MOV.L       LP_8c0b7380+40,R2   ; _kmiDeviceExtension+H'20C
           MOV.L       R14,@R2
-          MOV.L       LP_8c0b73ac,R3
+          MOV.L       LP_8c0b7380+44,R3   ; _kmiDeviceExtension+H'210
           MOV.L       R14,@R3
-          MOV.L       LP_8c0b73b8,R5
+          MOV.L       LP_8c0b7380+56,R5   ; _const_8c10d1dc
           MOV         #1,R6
-          MOV.L       LP_8c0b73b4,R13
-          MOV.L       LP_8c0b73b0,R12
+          MOV.L       LP_8c0b7380+52,R13  ; _kmiGetProfileInt
+          MOV.L       LP_8c0b7380+48,R12  ; _const_8c10d1d4
           JSR         @R13
           MOV         R12,R4
-          MOV.L       LP_8c0b73bc,R2
+          MOV.L       LP_8c0b7380+60,R2   ; _kmiDeviceExtension+H'1E8
           ADD         #-1,R0
           MOV.L       R0,@R2
           MOV         R2,R1
           MOV.L       @R1,R3
-          MOV.L       LP_8c0b73c0,R0
+          MOV.L       LP_8c0b7380+64,R0   ; _kmiDeviceExtension+H'1E4
           MOV.L       R3,@R0
-          MOV.L       LP_8c0b73c8,R3
-          MOV.L       LP_8c0b73c4,R2
+          MOV.L       LP_8c0b7380+72,R3   ; _kmiDeviceExtension+H'14
+          MOV.L       LP_8c0b7380+68,R2   ; H'00010000
           MOV.L       R2,@R3
-          MOV.L       LP_8c0b73d0,R2
-          MOV.L       LP_8c0b73cc,R4
+          MOV.L       LP_8c0b7380+80,R2   ; _kmiDeviceExtension+H'18
+          MOV.L       LP_8c0b7380+76,R4   ; H'00800000
           MOV.L       R4,@R2
-          MOV.L       LP_8c0b73d4,R1
+          MOV.L       LP_8c0b7380+84,R1   ; _kmiDeviceExtension+H'1C
           MOV.L       R4,@R1
-          MOV.L       LP_8c0b73d8,R3
+          MOV.L       LP_8c0b7380+88,R3   ; _kmiDeviceExtension+H'1CC
           MOV.L       R14,@R3
-          MOV.L       LP_8c0b73dc,R2
+          MOV.L       LP_8c0b7380+92,R2   ; _kmiDeviceExtension+H'1C8
           MOV.L       R14,@R2
-          MOV.L       LP_8c0b73e0,R1
+          MOV.L       LP_8c0b7380+96,R1   ; _kmiDeviceExtension+H'1C4
           MOV.L       R14,@R1
-          MOV.L       LP_8c0b73e4,R0
+          MOV.L       LP_8c0b7380+100,R0  ; _kmiDeviceExtension+H'1E0
           MOV         #3,R3
           MOV.L       R3,@R0
-          MOV.L       LP_8c0b73ec,R1
+          MOV.L       LP_8c0b7380+108,R1  ; _kmiInitializeBackGroundPlane
           MOV         #1,R2
-          MOV.L       LP_8c0b73e8,R3
+          MOV.L       LP_8c0b7380+104,R3  ; _kmiDeviceExtension+H'2AC
           JSR         @R1
           MOV.L       R2,@R3
-          MOV.L       LP_8c0b73f0,R5
-          MOV.W       LP_8c0b7382,R6
+          MOV.L       LP_8c0b7380+112,R5  ; _const_8c10d1e8
+          MOV.W       LP_8c0b7380+2,R6    ; H'6000
           JSR         @R13
           MOV         R12,R4
-          MOV.L       LP_8c0b73f8,R5
-          MOV.L       LP_8c0b73f4,R6
+          MOV.L       LP_8c0b7380+120,R5  ; _const_8c10d1f4
+          MOV.L       LP_8c0b7380+116,R6  ; H'0007A000
           MOV.L       R0,@(8,R15)
           JSR         @R13
           MOV         R12,R4
-          MOV.L       LP_8c0b7400,R5
-          MOV.L       LP_8c0b73fc,R6
+          MOV.L       LP_8c0b7380+128,R5  ; _const_8c10d200
+          MOV.L       LP_8c0b7380+124,R6  ; H'00180000
           MOV.L       R0,@(4,R15)
           JSR         @R13
           MOV         R12,R4
-          MOV.L       LP_8c0b7404,R5
-          MOV.L       LP_8c0b73fc,R6
+          MOV.L       LP_8c0b7380+132,R5  ; _const_8c10d210
+          MOV.L       LP_8c0b7380+124,R6  ; H'00180000
           MOV.L       R0,@R15
           JSR         @R13
           MOV         R12,R4
@@ -149,7 +149,7 @@ LAB_8c0b726e:
           MOV.L       @(8,R15),R11
           SHLR8       R6
           SHLR8       R4
-          MOV.L       LP_8c0b7408,R2
+          MOV.L       LP_8c0b7380+136,R2  ; _kmiDeviceExtension+H'98
           SHLR8       R11
           SHLR2       R6
           SHLR2       R11
@@ -172,13 +172,13 @@ LAB_8c0b726e:
           SHLL2       R5
           SHLL        R5
           MOV.L       R4,@R2
-          MOV.L       LP_8c0b740c,R3
+          MOV.L       LP_8c0b7380+140,R3  ; _kmiDeviceExtension+H'9C
           MOV.L       R5,@R3
           MOV         R11,R7
           ADD         R6,R7
           ADD         R7,R4
-          MOV.L       LP_8c0b7410,R9
-          MOV.L       LP_8c0b7414,R10
+          MOV.L       LP_8c0b7380+144,R9  ; H'007D0000
+          MOV.L       LP_8c0b7380+148,R10 ; H'00400000
           MOV         R14,R6
           MOV.L       R4,@R15
           MOV         R14,R4
@@ -192,86 +192,48 @@ LAB_8c0b726e:
           .DATA.L     H'00090009
 LP_8c0b7380:
           .DATA.W     H'04F8
-LP_8c0b7382:
           .DATA.W     H'6000
-LP_8c0b7384:
           .DATA.L     _kmiHardwareResource
-LP_8c0b7388:
           .DATA.L     _kmiDeviceExtension
-LP_8c0b738c:
           .DATA.L     _memset
-LP_8c0b7390:
           .DATA.L     _kmiVersionInfo
-LP_8c0b7394:
           .DATA.L     _init_8c119058
-LP_8c0b7398:
           .DATA.L     _kmiDeviceExtension+H'38
-LP_8c0b739c:
           .DATA.L     _kmiDeviceExtension+H'3C
-LP_8c0b73a0:
           .DATA.L     _kmiDeviceExtension+H'40
-LP_8c0b73a4:
           .DATA.L     _kmiInitCallback
-LP_8c0b73a8:
           .DATA.L     _kmiDeviceExtension+H'20C
-LP_8c0b73ac:
           .DATA.L     _kmiDeviceExtension+H'210
-LP_8c0b73b0:
           .DATA.L     _const_8c10d1d4
-LP_8c0b73b4:
           .DATA.L     _kmiGetProfileInt
-LP_8c0b73b8:
           .DATA.L     _const_8c10d1dc
-LP_8c0b73bc:
           .DATA.L     _kmiDeviceExtension+H'1E8
-LP_8c0b73c0:
           .DATA.L     _kmiDeviceExtension+H'1E4
-LP_8c0b73c4:
           .DATA.L     H'00010000
-LP_8c0b73c8:
           .DATA.L     _kmiDeviceExtension+H'14
-LP_8c0b73cc:
           .DATA.L     H'00800000
-LP_8c0b73d0:
           .DATA.L     _kmiDeviceExtension+H'18
-LP_8c0b73d4:
           .DATA.L     _kmiDeviceExtension+H'1C
-LP_8c0b73d8:
           .DATA.L     _kmiDeviceExtension+H'1CC
-LP_8c0b73dc:
           .DATA.L     _kmiDeviceExtension+H'1C8
-LP_8c0b73e0:
           .DATA.L     _kmiDeviceExtension+H'1C4
-LP_8c0b73e4:
           .DATA.L     _kmiDeviceExtension+H'1E0
-LP_8c0b73e8:
           .DATA.L     _kmiDeviceExtension+H'2AC
-LP_8c0b73ec:
           .DATA.L     _kmiInitializeBackGroundPlane
-LP_8c0b73f0:
           .DATA.L     _const_8c10d1e8
-LP_8c0b73f4:
           .DATA.L     H'0007A000
-LP_8c0b73f8:
           .DATA.L     _const_8c10d1f4
-LP_8c0b73fc:
           .DATA.L     H'00180000
-LP_8c0b7400:
           .DATA.L     _const_8c10d200
-LP_8c0b7404:
           .DATA.L     _const_8c10d210
-LP_8c0b7408:
           .DATA.L     _kmiDeviceExtension+H'98
-LP_8c0b740c:
           .DATA.L     _kmiDeviceExtension+H'9C
-LP_8c0b7410:
           .DATA.L     H'007D0000
-LP_8c0b7414:
           .DATA.L     H'00400000
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 LAB_8c0b7420:
-          MOV.L       LP_8c0b75c0,R0
+          MOV.L       LP_8c0b75c0,R0      ; _kmiDeviceExtension+H'70
           MOV.L       R5,@(R0,R4)
           MOV         R5,R2
           MOV         R0,R3
@@ -289,7 +251,7 @@ LAB_8c0b7420:
           ADD         R5,R2
           MOV.L       R2,@(12,R3)
           MOV         R9,R3
-          MOV.L       LP_8c0b75c4,R0
+          MOV.L       LP_8c0b75c0+4,R0    ; _kmiDeviceExtension+H'90
           SUB         R5,R3
           MOV.L       R3,@(R0,R6)
           ADD         #16,R4
@@ -298,16 +260,16 @@ LAB_8c0b7420:
 LAB_8c0b7450:
           CMP/HS      R8,R4
           BF          LAB_8c0b7420
-          MOV.L       LP_8c0b75c8,R3
+          MOV.L       LP_8c0b75c0+8,R3    ; _kmiDeviceExtension+H'34C
           MOV.L       R14,@R3
-          MOV.L       LP_8c0b75cc,R2
+          MOV.L       LP_8c0b75c0+12,R2   ; _kmiDeviceExtension+H'428
           MOV.L       R14,@R2
-          MOV.L       LP_8c0b75d0,R1
+          MOV.L       LP_8c0b75c0+16,R1   ; _kmiDeviceExtension+H'354
           MOV.L       R14,@R1
           ADD         #12,R3
           MOV         #-1,R4
           MOV.L       R4,@R3
-          MOV.L       LP_8c0b75d4,R2
+          MOV.L       LP_8c0b75c0+20,R2   ; _kmiDeviceExtension+H'35C
           MOV.L       R4,@R2
           ADD         #12,R1
           MOV.L       R4,@R1
@@ -317,65 +279,65 @@ LAB_8c0b7450:
           MOV.L       R14,@R2
           ADD         #12,R1
           MOV.L       R14,@R1
-          MOV.L       LP_8c0b75d8,R3
+          MOV.L       LP_8c0b75c0+24,R3   ; _kmiDeviceExtension+H'434
           MOV.L       R14,@R3
-          MOV.L       LP_8c0b75dc,R2
+          MOV.L       LP_8c0b75c0+28,R2   ; _kmiDeviceExtension+H'43C
           MOV.L       R14,@R2
-          MOV.L       LP_8c0b75e8,R5
+          MOV.L       LP_8c0b75c0+40,R5   ; _const_8c10d230
           MOV         #1,R1
-          MOV.L       LP_8c0b75ec,R4
-          MOV.L       LP_8c0b75e4,R6
-          MOV.L       LP_8c0b75e0,R0
+          MOV.L       LP_8c0b75c0+44,R4   ; _const_8c10d220
+          MOV.L       LP_8c0b75c0+36,R6   ; H'ACC00000
+          MOV.L       LP_8c0b75c0+32,R0   ; _kmiDeviceExtension+H'438
           JSR         @R13
           MOV.L       R1,@R0
-          MOV.L       LP_8c0b75f0,R3
+          MOV.L       LP_8c0b75c0+48,R3   ; _kmiDeviceExtension+H'448
           MOV.L       R0,@R3
-          MOV.L       LP_8c0b75ec,R4
-          MOV.L       LP_8c0b75f4,R5
+          MOV.L       LP_8c0b75c0+44,R4   ; _const_8c10d220
+          MOV.L       LP_8c0b75c0+52,R5   ; _const_8c10d23c
           JSR         @R13
           MOV         R10,R6
-          MOV.L       LP_8c0b75f8,R2
+          MOV.L       LP_8c0b75c0+56,R2   ; _kmiDeviceExtension+H'44C
           MOV.L       R0,@R2
-          MOV.L       LP_8c0b75fc,R5
+          MOV.L       LP_8c0b75c0+60,R5   ; _const_8c10d248
           MOV         #0,R6
           JSR         @R13
           MOV         R12,R4
-          MOV.L       LP_8c0b7600,R3
+          MOV.L       LP_8c0b75c0+64,R3   ; _kmiDeviceExtension+H'68
           MOV.L       R0,@R3
-          MOV.L       LP_8c0b7604,R5
+          MOV.L       LP_8c0b75c0+68,R5   ; _const_8c10d258
           MOV         #10,R6
           JSR         @R13
           MOV         R12,R4
-          MOV.L       LP_8c0b7608,R2
+          MOV.L       LP_8c0b75c0+72,R2   ; _kmiDeviceExtension+H'228
           MOV.L       R0,@R2
-          MOV.L       LP_8c0b760c,R5
+          MOV.L       LP_8c0b75c0+76,R5   ; _const_8c10d268
           MOV         #10,R6
           JSR         @R13
           MOV         R12,R4
-          MOV.L       LP_8c0b7610,R3
+          MOV.L       LP_8c0b75c0+80,R3   ; _kmiDeviceExtension+H'22C
           MOV.L       R0,@R3
-          MOV.L       LP_8c0b7614,R5
+          MOV.L       LP_8c0b75c0+84,R5   ; _const_8c10d278
           MOV         #10,R6
           JSR         @R13
           MOV         R12,R4
-          MOV.L       LP_8c0b7618,R2
+          MOV.L       LP_8c0b75c0+88,R2   ; _kmiDeviceExtension+H'230
           MOV.L       R0,@R2
-          MOV.L       LP_8c0b761c,R3
+          MOV.L       LP_8c0b75c0+92,R3   ; _kmiDeviceExtension+H'1D8
           MOV.L       R14,@R3
-          MOV.L       LP_8c0b7620,R0
+          MOV.L       LP_8c0b75c0+96,R0   ; _kmiDeviceExtension+H'1DC
           MOV         #1,R1
           MOV.L       R1,@R0
-          MOV.L       LP_8c0b7624,R1
+          MOV.L       LP_8c0b75c0+100,R1  ; _kmiDeviceExtension+H'6C
           MOV         #15,R2
           MOV.L       R2,@R1
           MOV.L       @R1,R3
           OR          R14,R3
           MOV.L       R3,@R1
-          MOV.L       LP_8c0b7628,R2
+          MOV.L       LP_8c0b75c0+104,R2  ; _kmiDeviceExtension+H'21C
           MOV.L       R14,@R2
-          MOV.L       LP_8c0b762c,R3
+          MOV.L       LP_8c0b75c0+108,R3  ; _kmiDeviceExtension+H'220
           MOV.L       R14,@R3
-          MOV.L       LP_8c0b7630,R3
+          MOV.L       LP_8c0b75c0+112,R3  ; _kmiInitRenderer
           JSR         @R3
           NOP
           ADD         #12,R15
@@ -390,14 +352,14 @@ LAB_8c0b7450:
           MOV.L       @R15+,R14
 _kmiReleaseHardware:
           STS.L       PR,@-R15
-          MOV.L       LP_8c0b7634,R2
+          MOV.L       LP_8c0b75c0+116,R2  ; _kmiHardwareResource
           MOV.L       @R2,R3
           TST         R3,R3
           BT          LAB_8c0b751e
-          MOV.L       LP_8c0b7638,R3
+          MOV.L       LP_8c0b75c0+120,R3  ; _kmiUnloadDevice
           JSR         @R3
           NOP
-          MOV.L       LP_8c0b7634,R3
+          MOV.L       LP_8c0b75c0+116,R3  ; _kmiHardwareResource
           MOV         #0,R2
           MOV.L       R2,@R3
 LAB_8c0b751e:
@@ -407,51 +369,51 @@ LAB_8c0b751e:
 _kmiInitializeHardware:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
-          MOV.L       LP_8c0b763c,R1
+          MOV.L       LP_8c0b75c0+124,R1  ; _kmiModuleInitialize
           JSR         @R1
           NOP
-          MOV.L       LP_8c0b7640,R3
+          MOV.L       LP_8c0b75c0+128,R3  ; _kmiInitializeDevice
           JSR         @R3
           NOP
-          MOV.L       LP_8c0b7644,R1
+          MOV.L       LP_8c0b75c0+132,R1  ; _kmiInitializeTA
           JSR         @R1
           NOP
-          MOV.L       LP_8c0b7648,R3
+          MOV.L       LP_8c0b75c0+136,R3  ; _kmiFBinit
           JSR         @R3
           NOP
-          MOV.L       LP_8c0b764c,R1
+          MOV.L       LP_8c0b75c0+140,R1  ; _kmiInitInterrupt
           JSR         @R1
           NOP
-          MOV.L       LP_8c0b7650,R3
+          MOV.L       LP_8c0b75c0+144,R3  ; _kmiInitializeFog
           JSR         @R3
           NOP
-          MOV.L       LP_8c0b7658,R0
-          MOV.L       LP_8c0b7654,R1
+          MOV.L       LP_8c0b75c0+152,R0  ; _kmiDeviceExtension+H'460
+          MOV.L       LP_8c0b75c0+148,R1  ; H'00100000
           MOV.L       R1,@R0
-          MOV.L       LP_8c0b765c,R3
+          MOV.L       LP_8c0b75c0+156,R3  ; _kmiDeviceExtension+H'464
           MOV         #0,R14
           MOV.L       R14,@R3
-          MOV.L       LP_8c0b7660,R2
+          MOV.L       LP_8c0b75c0+160,R2  ; _kmiDeviceExtension+H'468
           MOV.L       R14,@R2
-          MOV.L       LP_8c0b7664,R1
+          MOV.L       LP_8c0b75c0+164,R1  ; _kmiDeviceExtension+H'46C
           MOV.L       R14,@R1
-          MOV.L       LP_8c0b7624,R0
+          MOV.L       LP_8c0b75c0+100,R0  ; _kmiDeviceExtension+H'6C
           MOV.L       R14,@-R15
           MOV.L       @R0,R3
-          MOV.L       LP_8c0b75c0,R7
+          MOV.L       LP_8c0b75c0,R7      ; _kmiDeviceExtension+H'70
           MOV.L       R3,@-R15
           MOV.L       @(12,R7),R7
-          MOV.L       LP_8c0b75c0,R6
+          MOV.L       LP_8c0b75c0,R6      ; _kmiDeviceExtension+H'70
           MOV         #-7,R3
           SHLD        R3,R7
           MOV.L       @(8,R6),R6
-          MOV.L       LP_8c0b75c0,R5
+          MOV.L       LP_8c0b75c0,R5      ; _kmiDeviceExtension+H'70
           SHLD        R3,R6
           MOV.L       @(4,R5),R5
-          MOV.L       LP_8c0b75c0,R4
+          MOV.L       LP_8c0b75c0,R4      ; _kmiDeviceExtension+H'70
           SHLD        R3,R5
           MOV.L       @R4,R4
-          MOV.L       LP_8c0b7668,R2
+          MOV.L       LP_8c0b75c0+168,R2  ; _kmiSetTAEnvironment
           JSR         @R2
           SHLD        R3,R4
           ADD         #8,R15
@@ -459,12 +421,12 @@ _kmiInitializeHardware:
           RTS
           MOV.L       @R15+,R14
 _kmiVerifyWriteRegister:
-          MOV.L       LP_8c0b766c,R3
+          MOV.L       LP_8c0b75c0+172,R3  ; _kmiWriteRegister
           JMP         @R3
           NOP
 _kmiWaitAccurate:
           ADD         #-4,R15
-          MOVA        LP_8c0b7670,R0
+          MOVA        LP_8c0b75c0+176,R0
           FMOV        FR4,FR2
           MOV         #0,R3
           MOV.L       R3,@R15
@@ -488,99 +450,55 @@ LAB_8c0b75b8:
           .DATA.L     H'00090009
 LP_8c0b75c0:
           .DATA.L     _kmiDeviceExtension+H'70
-LP_8c0b75c4:
           .DATA.L     _kmiDeviceExtension+H'90
-LP_8c0b75c8:
           .DATA.L     _kmiDeviceExtension+H'34C
-LP_8c0b75cc:
           .DATA.L     _kmiDeviceExtension+H'428
-LP_8c0b75d0:
           .DATA.L     _kmiDeviceExtension+H'354
-LP_8c0b75d4:
           .DATA.L     _kmiDeviceExtension+H'35C
-LP_8c0b75d8:
           .DATA.L     _kmiDeviceExtension+H'434
-LP_8c0b75dc:
           .DATA.L     _kmiDeviceExtension+H'43C
-LP_8c0b75e0:
           .DATA.L     _kmiDeviceExtension+H'438
-LP_8c0b75e4:
           .DATA.L     H'ACC00000
-LP_8c0b75e8:
           .DATA.L     _const_8c10d230
-LP_8c0b75ec:
           .DATA.L     _const_8c10d220
-LP_8c0b75f0:
           .DATA.L     _kmiDeviceExtension+H'448
-LP_8c0b75f4:
           .DATA.L     _const_8c10d23c
-LP_8c0b75f8:
           .DATA.L     _kmiDeviceExtension+H'44C
-LP_8c0b75fc:
           .DATA.L     _const_8c10d248
-LP_8c0b7600:
           .DATA.L     _kmiDeviceExtension+H'68
-LP_8c0b7604:
           .DATA.L     _const_8c10d258
-LP_8c0b7608:
           .DATA.L     _kmiDeviceExtension+H'228
-LP_8c0b760c:
           .DATA.L     _const_8c10d268
-LP_8c0b7610:
           .DATA.L     _kmiDeviceExtension+H'22C
-LP_8c0b7614:
           .DATA.L     _const_8c10d278
-LP_8c0b7618:
           .DATA.L     _kmiDeviceExtension+H'230
-LP_8c0b761c:
           .DATA.L     _kmiDeviceExtension+H'1D8
-LP_8c0b7620:
           .DATA.L     _kmiDeviceExtension+H'1DC
-LP_8c0b7624:
           .DATA.L     _kmiDeviceExtension+H'6C
-LP_8c0b7628:
           .DATA.L     _kmiDeviceExtension+H'21C
-LP_8c0b762c:
           .DATA.L     _kmiDeviceExtension+H'220
-LP_8c0b7630:
           .DATA.L     _kmiInitRenderer
-LP_8c0b7634:
           .DATA.L     _kmiHardwareResource
-LP_8c0b7638:
           .DATA.L     _kmiUnloadDevice
-LP_8c0b763c:
           .DATA.L     _kmiModuleInitialize
-LP_8c0b7640:
           .DATA.L     _kmiInitializeDevice
-LP_8c0b7644:
           .DATA.L     _kmiInitializeTA
-LP_8c0b7648:
           .DATA.L     _kmiFBinit
-LP_8c0b764c:
           .DATA.L     _kmiInitInterrupt
-LP_8c0b7650:
           .DATA.L     _kmiInitializeFog
-LP_8c0b7654:
           .DATA.L     H'00100000
-LP_8c0b7658:
           .DATA.L     _kmiDeviceExtension+H'460
-LP_8c0b765c:
           .DATA.L     _kmiDeviceExtension+H'464
-LP_8c0b7660:
           .DATA.L     _kmiDeviceExtension+H'468
-LP_8c0b7664:
           .DATA.L     _kmiDeviceExtension+H'46C
-LP_8c0b7668:
           .DATA.L     _kmiSetTAEnvironment
-LP_8c0b766c:
           .DATA.L     _kmiWriteRegister
-LP_8c0b7670:
           .DATA.L     H'44FA0000
           .DATA.L     H'00090009
           .DATA.L     H'00090009
           .DATA.L     H'00090009
 _kmiFatalErrorEntry:
-          MOV.L       LP_8c0b76a0,R3
+          MOV.L       LP_8c0b76a0,R3      ; _kmiDeviceExtension+H'274
           MOV.L       R4,@-R15
           MOV.L       @R3,R2
           JMP         @R2

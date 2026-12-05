@@ -4,13 +4,12 @@
           .EXPORT     _sdSysSetErrCallback
           .SECTION    PSG, CODE, ALIGN=4
 _sdSysSetErrCallback:
-          MOV.L       LP_8c0c2f78,R2
-          MOV.W       LP_8c0c2f76,R0
+          MOV.L       LP_8c0c2f76+2,R2    ; _sdgWrkPtr
+          MOV.W       LP_8c0c2f76,R0      ; H'0438
           MOV.L       @R2,R3
           RTS
           MOV.L       R4,@(R0,R3)
 LP_8c0c2f76:
           .DATA.W     H'0438
-LP_8c0c2f78:
           .DATA.L     _sdgWrkPtr
           .END

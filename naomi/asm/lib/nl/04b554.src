@@ -23,12 +23,12 @@ _nlaJAMMAOldRead:
           MOV.L       R8,@-R15
           STS.L       PR,@-R15
           ADD         #-16,R15
-          MOV.L       LP_8c04b710,R3
+          MOV.L       LP_8c04b70a+6,R3    ; _nlaOldJAMMAAccess
           JSR         @R3
           MOV.L       R5,@(4,R15)
-          MOV.L       LP_8c04b714,R6
+          MOV.L       LP_8c04b70a+10,R6   ; _nlaInput6149
           MOV         #6,R3
-          MOV.W       LP_8c04b70a,R12
+          MOV.W       LP_8c04b70a,R12     ; H'0080
           MOV         #11,R2
           MOV.B       @(1,R6),R0
           MOV         #4,R9
@@ -45,13 +45,13 @@ _nlaJAMMAOldRead:
           MOV         R12,R0
           MOV.B       R4,@R15
           MOV         #0,R5
-          MOV.L       LP_8c04b718,R4
+          MOV.L       LP_8c04b70a+14,R4   ; _nlaJAMMAAcknowledgeIndex
           MOV.L       R5,@(R0,R4)
-          MOV.W       LP_8c04b70c,R0
+          MOV.W       LP_8c04b70a+2,R0    ; H'0084
           MOV.L       R3,@(R0,R4)
           ADD         #4,R0
           MOV.L       R2,@(R0,R4)
-          MOV.L       LP_8c04b71c,R4
+          MOV.L       LP_8c04b70a+18,R4   ; _nlaJAMMAInput
           MOV.B       R13,@R4
           MOV.B       @R15,R7
           EXTU.B      R7,R7
@@ -235,16 +235,11 @@ _nlaJAMMAOldRead:
           NOP
 LP_8c04b70a:
           .DATA.W     H'0080
-LP_8c04b70c:
           .DATA.W     H'0084
           .DATA.W     H'0000
-LP_8c04b710:
           .DATA.L     _nlaOldJAMMAAccess
-LP_8c04b714:
           .DATA.L     _nlaInput6149
-LP_8c04b718:
           .DATA.L     _nlaJAMMAAcknowledgeIndex
-LP_8c04b71c:
           .DATA.L     _nlaJAMMAInput
 LAB_8c04b720:
           MOV.B       R0,@(12,R4)
@@ -308,19 +303,19 @@ LAB_8c04b720:
           RTS
           MOV.L       @R15+,R14
 _nlaInitOldJAMMA:
-          MOV.L       LP_8c04b7f8,R3
+          MOV.L       LP_8c04b7f2+6,R3    ; _nlaOutput6149PortD
           MOV         #0,R7
-          MOV.L       LP_8c04b804,R0
+          MOV.L       LP_8c04b7f2+18,R0   ; _nlaOutput6149DirC
           MOV.B       R7,@R3
           MOV         #119,R3
-          MOV.L       LP_8c04b800,R1
-          MOV.L       LP_8c04b7fc,R2
-          MOV.L       LP_8c04b808,R4
-          MOV.W       LP_8c04b7f2,R6
+          MOV.L       LP_8c04b7f2+14,R1   ; _nlaOutput6149PortF
+          MOV.L       LP_8c04b7f2+10,R2   ; _nlaOutput6149PortE
+          MOV.L       LP_8c04b7f2+22,R4   ; _nlaOldJAMMAIOID
+          MOV.W       LP_8c04b7f2,R6      ; H'0080
           MOV.B       R7,@R2
           MOV.B       R7,@R1
           MOV.B       R3,@R0
-          MOV.L       LP_8c04b80c,R0
+          MOV.L       LP_8c04b7f2+26,R0   ; _nlaJAMMAInfo
           MOV         R0,R5
           BRA         LAB_8c04b7c6
           ADD         #4,R5
@@ -339,9 +334,9 @@ LAB_8c04b7c6:
           CMP/HS      R3,R5
           BF          LAB_8c04b7b8
 LAB_8c04b7d0:
-          MOV.W       LP_8c04b7f4,R0
+          MOV.W       LP_8c04b7f2+2,R0    ; H'0094
           MOV         #2,R5
-          MOV.L       LP_8c04b80c,R4
+          MOV.L       LP_8c04b7f2+26,R4   ; _nlaJAMMAInfo
           MOV         #11,R3
           MOV.B       R5,@(R0,R4)
           ADD         #1,R0
@@ -358,19 +353,12 @@ LAB_8c04b7d0:
           MOV.B       R7,@(R0,R4)
 LP_8c04b7f2:
           .DATA.W     H'0080
-LP_8c04b7f4:
           .DATA.W     H'0094
           .DATA.W     H'0000
-LP_8c04b7f8:
           .DATA.L     _nlaOutput6149PortD
-LP_8c04b7fc:
           .DATA.L     _nlaOutput6149PortE
-LP_8c04b800:
           .DATA.L     _nlaOutput6149PortF
-LP_8c04b804:
           .DATA.L     _nlaOutput6149DirC
-LP_8c04b808:
           .DATA.L     _nlaOldJAMMAIOID
-LP_8c04b80c:
           .DATA.L     _nlaJAMMAInfo
           .END

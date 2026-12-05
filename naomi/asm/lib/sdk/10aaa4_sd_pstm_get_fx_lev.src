@@ -10,7 +10,7 @@ _sdPstmGetFxLev:
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
           ADD         #-16,R15
-          MOV.L       LP_8c10ab30,R3
+          MOV.L       LP_8c10ab28+8,R3    ; _sdgWrkPtr
           MOV         R5,R0
           MOV.B       R0,@(8,R15)
           MOV.L       R6,@(4,R15)
@@ -18,45 +18,45 @@ _sdPstmGetFxLev:
           TST         R13,R13
           BF/S        LAB_8c10aac2
           MOV         #0,R14
-          MOV.L       LP_8c10ab34,R14
+          MOV.L       LP_8c10ab28+12,R14  ; H'0D000001
           BRA         LAB_8c10ab10
           NOP
 LAB_8c10aac2:
           TST         R4,R4
           BF          LAB_8c10aacc
-          MOV.L       LP_8c10ab38,R14
+          MOV.L       LP_8c10ab28+16,R14  ; H'07000103
           BRA         LAB_8c10ab10
           NOP
 LAB_8c10aacc:
           MOV.L       @(4,R15),R2
           TST         R2,R2
           BF          LAB_8c10aad8
-          MOV.L       LP_8c10ab3c,R14
+          MOV.L       LP_8c10ab28+20,R14  ; H'07000203
           BRA         LAB_8c10ab10
           NOP
 LAB_8c10aad8:
-          MOV.W       LP_8c10ab28,R2
+          MOV.W       LP_8c10ab28,R2      ; H'02A0
           MOV         R15,R5
           MOV.B       @R4,R4
           MOV.L       @(4,R13),R3
           MUL.L       R2,R4
-          MOV.W       LP_8c10ab2a,R0
+          MOV.W       LP_8c10ab28+2,R0    ; H'0088
           STS         MACL,R4
           ADD         R3,R4
-          MOV.W       LP_8c10ab2c,R3
+          MOV.W       LP_8c10ab28+4,R3    ; H'021C
           MOV.L       R4,@(12,R15)
           MOV.L       @(R0,R13),R4
           MOV.L       @(12,R15),R0
           ADD         R0,R3
           MOV.B       @(8,R15),R0
           MOV.B       @(R0,R3),R1
-          MOV.W       LP_8c10ab2e,R3
+          MOV.W       LP_8c10ab28+6,R3    ; H'1200
           SHLL2       R1
           SHLL2       R1
           ADD         R3,R4
           SHLL2       R1
           ADD         R1,R4
-          MOV.L       LP_8c10ab40,R1
+          MOV.L       LP_8c10ab28+24,R1   ; _sdSndMemReadSint8
           JSR         @R1
           ADD         #10,R4
           MOV.B       @R15,R2
@@ -66,8 +66,8 @@ LAB_8c10aad8:
 LAB_8c10ab10:
           TST         R14,R14
           BT          LAB_8c10ab1c
-          MOV.L       LP_8c10ab48,R2
-          MOV.L       LP_8c10ab44,R4
+          MOV.L       LP_8c10ab28+32,R2   ; _sdSysErrTrap
+          MOV.L       LP_8c10ab28+28,R4   ; _sdPstmGetFxLev
           JSR         @R2
           MOV         R14,R5
 LAB_8c10ab1c:
@@ -79,24 +79,14 @@ LAB_8c10ab1c:
           MOV.L       @R15+,R14
 LP_8c10ab28:
           .DATA.W     H'02A0
-LP_8c10ab2a:
           .DATA.W     H'0088
-LP_8c10ab2c:
           .DATA.W     H'021C
-LP_8c10ab2e:
           .DATA.W     H'1200
-LP_8c10ab30:
           .DATA.L     _sdgWrkPtr
-LP_8c10ab34:
           .DATA.L     H'0D000001
-LP_8c10ab38:
           .DATA.L     H'07000103
-LP_8c10ab3c:
           .DATA.L     H'07000203
-LP_8c10ab40:
           .DATA.L     _sdSndMemReadSint8
-LP_8c10ab44:
           .DATA.L     _sdPstmGetFxLev
-LP_8c10ab48:
           .DATA.L     _sdSysErrTrap
           .END

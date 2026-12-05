@@ -24,10 +24,10 @@
           .EXPORT     _vblankTime
           .SECTION    P, CODE, ALIGN=4
 _nlaJAMMACreditInit:
-          MOV.L       LP_8c049cbc,R7
+          MOV.L       LP_8c049cb4+8,R7    ; _meterCount
           MOV         #0,R5
-          MOV.L       LP_8c049cb8,R2
-          MOV.L       LP_8c049cb4,R3
+          MOV.L       LP_8c049cb4+4,R2    ; _nlaCoinSwitch2
+          MOV.L       LP_8c049cb4,R3      ; _nlaCoinSwitch1
           MOV         R7,R6
           ADD         #16,R6
           MOV         R7,R4
@@ -47,12 +47,12 @@ _nlaOldJAMMACoinCounter:
           MOV.L       R9,@-R15
           MOV.L       R8,@-R15
           STS.L       PR,@-R15
-          MOV.L       LP_8c049cc0,R3
+          MOV.L       LP_8c049cb4+12,R3   ; _nlaGetCoinMeterCount
           JSR         @R3
           NOP
-          MOV.L       LP_8c049cc4,R6
+          MOV.L       LP_8c049cb4+16,R6   ; _nlaOutput6149PortD
           MOV         #0,R7
-          MOV.L       LP_8c049cbc,R1
+          MOV.L       LP_8c049cb4+8,R1    ; _meterCount
           MOV         #1,R10
           MOV         #4,R11
           MOV         R7,R5
@@ -122,14 +122,14 @@ LAB_8c049c08:
           MOV.L       R5,@(R0,R14)
           BF/S        LAB_8c049c08
           MOV.L       R5,@(R0,R11)
-          MOV.L       LP_8c049cc8,R2
-          MOV.L       LP_8c049cb4,R13
+          MOV.L       LP_8c049cb4+20,R2   ; _nlaJAMMANodes
+          MOV.L       LP_8c049cb4,R13     ; _nlaCoinSwitch1
           MOV.L       @R2,R4
           TST         R4,R4
           BF          LAB_8c049c2c
-          MOV.L       LP_8c049ccc,R1
+          MOV.L       LP_8c049cb4+24,R1   ; _nlaJAMMAOldRead
           MOV         R14,R6
-          MOV.L       LP_8c049cb4,R5
+          MOV.L       LP_8c049cb4,R5      ; _nlaCoinSwitch1
           JSR         @R1
           MOV         #0,R4
           BRA         LAB_8c049c8a
@@ -138,9 +138,9 @@ LAB_8c049c2c:
           MOV         R4,R0
           CMP/EQ      #1,R0
           BF          LAB_8c049c40
-          MOV.L       LP_8c049cd0,R3
+          MOV.L       LP_8c049cb4+28,R3   ; _nlaJAMMARead
           MOV         R14,R6
-          MOV.L       LP_8c049cb4,R5
+          MOV.L       LP_8c049cb4,R5      ; _nlaCoinSwitch1
           JSR         @R3
           MOV         #1,R4
           BRA         LAB_8c049c8a
@@ -148,16 +148,16 @@ LAB_8c049c2c:
 LAB_8c049c40:
           CMP/EQ      #2,R0
           BF          LAB_8c049c7e
-          MOV.L       LP_8c049cb8,R1
+          MOV.L       LP_8c049cb4+4,R1    ; _nlaCoinSwitch2
           MOV         R14,R6
-          MOV.L       LP_8c049cb4,R5
+          MOV.L       LP_8c049cb4,R5      ; _nlaCoinSwitch1
           MOV         #1,R7
-          MOV.L       LP_8c049cd4,R3
+          MOV.L       LP_8c049cb4+32,R3   ; _nlaJAMMAReadDouble
           MOV.L       R11,@-R15
           MOV.L       R1,@-R15
           JSR         @R3
           MOV         #2,R4
-          MOV.L       LP_8c049cb8,R4
+          MOV.L       LP_8c049cb4+4,R4    ; _nlaCoinSwitch2
           MOV.L       @R13,R2
           AND         R12,R2
           MOV.L       R2,@R13
@@ -178,22 +178,22 @@ LAB_8c049c40:
           BRA         LAB_8c049c8a
           ADD         #8,R15
 LAB_8c049c7e:
-          MOV.L       LP_8c049cd8,R1
+          MOV.L       LP_8c049cb4+36,R1   ; _nlaJAMMAPrimaryNode
           MOV         R14,R6
-          MOV.L       LP_8c049cdc,R3
-          MOV.L       LP_8c049cb4,R5
+          MOV.L       LP_8c049cb4+40,R3   ; _nlaJAMMAReadNoWait
+          MOV.L       LP_8c049cb4,R5      ; _nlaCoinSwitch1
           JSR         @R3
           MOV.L       @R1,R4
 LAB_8c049c8a:
-          MOV.L       LP_8c049ce0,R3
+          MOV.L       LP_8c049cb4+44,R3   ; _nlaTestMode
           MOV.L       @R3,R2
           TST         R2,R2
           BF          LAB_8c049ca6
-          MOV.L       LP_8c049ce4,R2
+          MOV.L       LP_8c049cb4+48,R2   ; _nlaCreditServiceRoutine
           MOV         R14,R5
           JSR         @R2
           MOV.L       @R13,R4
-          MOV.L       LP_8c049ce8,R3
+          MOV.L       LP_8c049cb4+52,R3   ; _nlaSystemBackupUpdateFlag
           MOV.L       @R3,R2
           ADD         R0,R2
           MOV.L       R2,@R3
@@ -209,52 +209,39 @@ LAB_8c049ca6:
           MOV.L       @R15+,R14
 LP_8c049cb4:
           .DATA.L     _nlaCoinSwitch1
-LP_8c049cb8:
           .DATA.L     _nlaCoinSwitch2
-LP_8c049cbc:
           .DATA.L     _meterCount
-LP_8c049cc0:
           .DATA.L     _nlaGetCoinMeterCount
-LP_8c049cc4:
           .DATA.L     _nlaOutput6149PortD
-LP_8c049cc8:
           .DATA.L     _nlaJAMMANodes
-LP_8c049ccc:
           .DATA.L     _nlaJAMMAOldRead
-LP_8c049cd0:
           .DATA.L     _nlaJAMMARead
-LP_8c049cd4:
           .DATA.L     _nlaJAMMAReadDouble
-LP_8c049cd8:
           .DATA.L     _nlaJAMMAPrimaryNode
-LP_8c049cdc:
           .DATA.L     _nlaJAMMAReadNoWait
-LP_8c049ce0:
           .DATA.L     _nlaTestMode
-LP_8c049ce4:
           .DATA.L     _nlaCreditServiceRoutine
-LP_8c049ce8:
           .DATA.L     _nlaSystemBackupUpdateFlag
 _nlaUpdateSystemBackup:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c049d74,R1
+          MOV.L       LP_8c049d70+4,R1    ; _nlaTestMode
           MOV.L       @R1,R3
           TST         R3,R3
           BF          LAB_8c049d68
-          MOV.L       LP_8c049d78,R1
+          MOV.L       LP_8c049d70+8,R1    ; _nlaSystemBackupUpdateFlag
           MOV.L       @R1,R3
           TST         R3,R3
           BT          LAB_8c049d40
-          MOV.L       LP_8c049d7c,R3
+          MOV.L       LP_8c049d70+12,R3   ; _nlaGetROMDMAStatus
           JSR         @R3
           NOP
           MOV         R0,R4
           TST         R4,R4
           BF          LAB_8c049d40
           STC         sr,R0
-          MOV.W       LP_8c049d70,R3
+          MOV.W       LP_8c049d70,R3      ; H'FF0F
           SHLR2       R0
           SHLR2       R0
           AND         #15,R0
@@ -263,15 +250,15 @@ _nlaUpdateSystemBackup:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c049d80,R2
+          MOV.L       LP_8c049d70+16,R2   ; _nlaUpdateCreditData
           JSR         @R2
           NOP
-          MOV.L       LP_8c049d78,R2
+          MOV.L       LP_8c049d70+8,R2    ; _nlaSystemBackupUpdateFlag
           MOV         #0,R1
           STC         sr,R3
           MOV.L       R1,@R2
           MOV.L       @R15,R0
-          MOV.W       LP_8c049d70,R1
+          MOV.W       LP_8c049d70,R1      ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R1,R3
@@ -279,14 +266,14 @@ _nlaUpdateSystemBackup:
           OR          R3,R0
           LDC         R0,sr
 LAB_8c049d40:
-          MOV.L       LP_8c049d84,R14
+          MOV.L       LP_8c049d70+20,R14  ; _vblankTime
           MOV.L       @R14,R3
           ADD         #1,R3
           MOV         R3,R0
           TST         #15,R0
           BF/S        LAB_8c049d68
           MOV.L       R3,@R14
-          MOV.L       LP_8c049d7c,R3
+          MOV.L       LP_8c049d70+12,R3   ; _nlaGetROMDMAStatus
           JSR         @R3
           NOP
           MOV         R0,R4
@@ -294,7 +281,7 @@ LAB_8c049d40:
           BF          LAB_8c049d64
           ADD         #4,R15
           LDS.L       @R15+,PR
-          MOV.L       LP_8c049d88,R3
+          MOV.L       LP_8c049d70+24,R3   ; _nlaUpdateTotalTime
           JMP         @R3
           MOV.L       @R15+,R14
 LAB_8c049d64:
@@ -308,17 +295,11 @@ LAB_8c049d68:
 LP_8c049d70:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
-LP_8c049d74:
           .DATA.L     _nlaTestMode
-LP_8c049d78:
           .DATA.L     _nlaSystemBackupUpdateFlag
-LP_8c049d7c:
           .DATA.L     _nlaGetROMDMAStatus
-LP_8c049d80:
           .DATA.L     _nlaUpdateCreditData
-LP_8c049d84:
           .DATA.L     _vblankTime
-LP_8c049d88:
           .DATA.L     _nlaUpdateTotalTime
           .SECTION    B, DATA, ALIGN=4
 _meterCount:

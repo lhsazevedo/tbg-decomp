@@ -6,43 +6,43 @@
           .EXPORT     _nlaPFSBBank
           .SECTION    P, CODE, ALIGN=4
 _nlaPFSBAccessBank:
-          MOV.L       LP_8c047594,R5
+          MOV.L       LP_8c04758e+6,R5    ; _nlaPFSBBank
           TST         R4,R4
           BF          LAB_8c0474bc
           MOV         #0,R2
           BRA         LAB_8c0474c0
           MOV.L       R2,@R5
 LAB_8c0474bc:
-          MOV.W       LP_8c04758e,R1
+          MOV.W       LP_8c04758e,R1      ; H'1000
           MOV.L       R1,@R5
 LAB_8c0474c0:
           RTS
           NOP
 _nlaPFSBDecodeRequest:
-          MOV.L       LP_8c047598,R3
+          MOV.L       LP_8c04758e+10,R3   ; H'00010000
           CMP/HI      R3,R6
           BF          LAB_8c0474ce
           RTS
           MOV         #0,R0
 LAB_8c0474ce:
-          MOV.L       LP_8c04759c,R7
-          MOV.L       LP_8c0475a0,R2
+          MOV.L       LP_8c04758e+14,R7   ; H'00020000
+          MOV.L       LP_8c04758e+18,R2   ; H'A05F7004
           ADD         R4,R7
           EXTU.W      R7,R3
           MOV.L       R3,@R2
-          MOV.L       LP_8c047594,R1
+          MOV.L       LP_8c04758e+6,R1    ; _nlaPFSBBank
           SHLR16      R7
-          MOV.L       LP_8c0475a4,R0
+          MOV.L       LP_8c04758e+22,R0   ; H'0000C000
           MOV.W       @R1,R3
           OR          R3,R7
-          MOV.L       LP_8c0475a8,R3
+          MOV.L       LP_8c04758e+26,R3   ; H'A05F7000
           OR          R0,R7
           EXTU.W      R7,R7
           MOV.L       R7,@R3
           MOV         R6,R7
           MOV         #0,R4
           MOV         R4,R2
-          MOV.L       LP_8c0475ac,R6
+          MOV.L       LP_8c04758e+30,R6   ; H'A05F7008
           SHLR        R7
           CMP/HS      R7,R2
           BT          LAB_8c047502
@@ -61,33 +61,33 @@ _nlaPFSBDecodeRead:
           MOV.L       R13,@-R15
           MOV.L       R11,@-R15
           MOV.L       R10,@-R15
-          MOV.L       LP_8c0475a0,R13
-          MOV.L       LP_8c0475b0,R3
+          MOV.L       LP_8c04758e+18,R13  ; H'A05F7004
+          MOV.L       LP_8c04758e+34,R3   ; H'0000FFF8
           MOV.L       R3,@R13
-          MOV.L       LP_8c047594,R0
-          MOV.W       LP_8c047590,R11
+          MOV.L       LP_8c04758e+6,R0    ; _nlaPFSBBank
+          MOV.W       LP_8c04758e+2,R11   ; H'4001
           MOV.L       @R0,R2
-          MOV.L       LP_8c0475a8,R10
+          MOV.L       LP_8c04758e+26,R10  ; H'A05F7000
           OR          R11,R2
           EXTU.W      R2,R2
           MOV.L       R2,@R10
-          MOV.L       LP_8c0475b4,R3
-          MOV.L       LP_8c0475ac,R14
+          MOV.L       LP_8c04758e+38,R3   ; H'0001FFFF
+          MOV.L       LP_8c04758e+30,R14  ; H'A05F7008
           AND         R4,R3
           SHLR        R3
           MOV.L       R3,@R14
-          MOV.L       LP_8c0475b8,R2
+          MOV.L       LP_8c04758e+42,R2   ; H'0000FFFA
           MOV.L       R2,@R13
           MOV.L       @R0,R3
           OR          R11,R3
           EXTU.W      R3,R3
           MOV.L       R3,@R10
-          MOV.L       LP_8c0475bc,R2
+          MOV.L       LP_8c04758e+46,R2   ; H'FFFF0000
           AND         R2,R4
           SHLR16      R4
           SHLR        R4
           MOV.L       R4,@R14
-          MOV.L       LP_8c0475c0,R3
+          MOV.L       LP_8c04758e+50,R3   ; H'0000FFFC
           MOV.L       R3,@R13
           MOV.L       @R0,R1
           OR          R11,R1
@@ -128,32 +128,19 @@ LAB_8c047584:
           MOV.L       @R15+,R14
 LP_8c04758e:
           .DATA.W     H'1000
-LP_8c047590:
           .DATA.W     H'4001
           .DATA.W     H'0000
-LP_8c047594:
           .DATA.L     _nlaPFSBBank
-LP_8c047598:
           .DATA.L     H'00010000
-LP_8c04759c:
           .DATA.L     H'00020000
-LP_8c0475a0:
           .DATA.L     H'A05F7004
-LP_8c0475a4:
           .DATA.L     H'0000C000
-LP_8c0475a8:
           .DATA.L     H'A05F7000
-LP_8c0475ac:
           .DATA.L     H'A05F7008
-LP_8c0475b0:
           .DATA.L     H'0000FFF8
-LP_8c0475b4:
           .DATA.L     H'0001FFFF
-LP_8c0475b8:
           .DATA.L     H'0000FFFA
-LP_8c0475bc:
           .DATA.L     H'FFFF0000
-LP_8c0475c0:
           .DATA.L     H'0000FFFC
           .SECTION    B, DATA, ALIGN=4
 _nlaPFSBBank:

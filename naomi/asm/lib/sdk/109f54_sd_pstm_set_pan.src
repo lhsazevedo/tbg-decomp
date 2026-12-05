@@ -16,7 +16,7 @@ _sdPstmSetPan:
           MOV.L       R8,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c10a028,R3
+          MOV.L       LP_8c10a020+8,R3    ; _sdgWrkPtr
           MOV         R4,R9
           MOV.B       R5,@R15
           MOV         R7,R11
@@ -25,17 +25,17 @@ _sdPstmSetPan:
           TST         R4,R4
           BF/S        LAB_8c109f7e
           MOV         R10,R13
-          MOV.L       LP_8c10a02c,R13
+          MOV.L       LP_8c10a020+12,R13  ; H'0D000001
           BRA         LAB_8c10a076
           NOP
 LAB_8c109f7e:
           TST         R9,R9
           BF          LAB_8c109f88
-          MOV.L       LP_8c10a030,R13
+          MOV.L       LP_8c10a020+16,R13  ; H'07000103
           BRA         LAB_8c10a076
           NOP
 LAB_8c109f88:
-          MOV.W       LP_8c10a020,R14
+          MOV.W       LP_8c10a020,R14     ; H'02A0
           EXTS.B      R6,R8
           MOV.B       @R9,R5
           SHLL8       R8
@@ -53,7 +53,7 @@ LAB_8c109f9a:
           BF          LAB_8c10a06e
 LAB_8c109fa6:
           MOV         R12,R13
-          MOV.W       LP_8c10a022,R3
+          MOV.W       LP_8c10a020+2,R3    ; H'008C
           SHLL2       R13
           SHLL2       R13
           ADD         R14,R3
@@ -62,15 +62,15 @@ LAB_8c109fa6:
           ADD         R13,R3
           BF/S        LAB_8c109fd4
           MOV.L       R8,@(4,R3)
-          MOV.W       LP_8c10a022,R2
-          MOV.W       LP_8c10a024,R3
+          MOV.W       LP_8c10a020+2,R2    ; H'008C
+          MOV.W       LP_8c10a020+4,R3    ; H'010C
           ADD         R14,R2
           ADD         R13,R2
           MOV.L       @(4,R2),R1
           ADD         R14,R3
           ADD         R13,R3
           MOV.L       R1,@(4,R3)
-          MOV.W       LP_8c10a026,R3
+          MOV.W       LP_8c10a020+6,R3    ; H'018C
           ADD         R14,R3
           ADD         R13,R3
           BRA         LAB_8c10a04c
@@ -78,17 +78,17 @@ LAB_8c109fa6:
 LAB_8c109fd4:
           CMP/PZ      R11
           BT          LAB_8c109fde
-          MOV.L       LP_8c10a034,R4
+          MOV.L       LP_8c10a020+20,R4   ; H'03000001
           BRA         LAB_8c10a076
           MOV         R4,R13
 LAB_8c109fde:
-          MOV.W       LP_8c10a022,R5
+          MOV.W       LP_8c10a020+2,R5    ; H'008C
           MOV         R11,R6
-          MOV.W       LP_8c10a026,R7
+          MOV.W       LP_8c10a020+6,R7    ; H'018C
           ADD         R14,R5
-          MOV.W       LP_8c10a024,R4
+          MOV.W       LP_8c10a020+4,R4    ; H'010C
           ADD         R14,R7
-          MOV.L       LP_8c10a038,R3
+          MOV.L       LP_8c10a020+24,R3   ; _sdUtilCalculationFade
           ADD         R13,R5
           ADD         R14,R4
           MOV.L       @(4,R5),R5
@@ -97,14 +97,14 @@ LAB_8c109fde:
           ADD         #4,R7
           JSR         @R3
           MOV.L       @(4,R4),R4
-          MOV.W       LP_8c10a026,R2
+          MOV.W       LP_8c10a020+6,R2    ; H'018C
           ADD         R14,R2
           ADD         R13,R2
           MOV.L       @(4,R2),R3
           TST         R3,R3
           BT          LAB_8c10a03c
-          MOV.W       LP_8c10a026,R2
-          MOV.W       LP_8c10a024,R3
+          MOV.W       LP_8c10a020+6,R2    ; H'018C
+          MOV.W       LP_8c10a020+4,R3    ; H'010C
           ADD         R14,R2
           ADD         R14,R3
           ADD         R13,R2
@@ -117,25 +117,17 @@ LAB_8c109fde:
           NOP
 LP_8c10a020:
           .DATA.W     H'02A0
-LP_8c10a022:
           .DATA.W     H'008C
-LP_8c10a024:
           .DATA.W     H'010C
-LP_8c10a026:
           .DATA.W     H'018C
-LP_8c10a028:
           .DATA.L     _sdgWrkPtr
-LP_8c10a02c:
           .DATA.L     H'0D000001
-LP_8c10a030:
           .DATA.L     H'07000103
-LP_8c10a034:
           .DATA.L     H'03000001
-LP_8c10a038:
           .DATA.L     _sdUtilCalculationFade
 LAB_8c10a03c:
-          MOV.W       LP_8c10a09a,R3
-          MOV.W       LP_8c10a098,R0
+          MOV.W       LP_8c10a098+2,R3    ; H'008C
+          MOV.W       LP_8c10a098,R0      ; H'010C
           ADD         R14,R3
           ADD         R13,R3
           MOV.L       @(4,R3),R2
@@ -143,16 +135,16 @@ LAB_8c10a03c:
           ADD         R13,R0
           MOV.L       R2,@(4,R0)
 LAB_8c10a04c:
-          MOV.W       LP_8c10a098,R6
+          MOV.W       LP_8c10a098,R6      ; H'010C
           ADD         R14,R6
           ADD         R13,R6
           MOV.L       @(4,R6),R6
           CMP/PZ      R6
           BT          LAB_8c10a05c
-          MOV.W       LP_8c10a09c,R3
+          MOV.W       LP_8c10a098+4,R3    ; H'00FF
           ADD         R3,R6
 LAB_8c10a05c:
-          MOV.L       LP_8c10a0a0,R2
+          MOV.L       LP_8c10a098+8,R2    ; _sdDrvPstmSetPan
           MOV         #-8,R3
           MOV         R12,R5
           SHAD        R3,R6
@@ -169,8 +161,8 @@ LAB_8c10a06e:
 LAB_8c10a076:
           TST         R13,R13
           BT          LAB_8c10a082
-          MOV.L       LP_8c10a0a8,R3
-          MOV.L       LP_8c10a0a4,R4
+          MOV.L       LP_8c10a098+16,R3   ; _sdSysErrTrap
+          MOV.L       LP_8c10a098+12,R4   ; _sdPstmSetPan
           JSR         @R3
           MOV         R13,R5
 LAB_8c10a082:
@@ -187,16 +179,11 @@ LAB_8c10a082:
           MOV.L       @R15+,R14
 LP_8c10a098:
           .DATA.W     H'010C
-LP_8c10a09a:
           .DATA.W     H'008C
-LP_8c10a09c:
           .DATA.W     H'00FF
           .DATA.W     H'0000
-LP_8c10a0a0:
           .DATA.L     _sdDrvPstmSetPan
-LP_8c10a0a4:
           .DATA.L     _sdPstmSetPan
-LP_8c10a0a8:
           .DATA.L     _sdSysErrTrap
           .SECTION    BSG, DATA, ALIGN=4
 _hostCmd:

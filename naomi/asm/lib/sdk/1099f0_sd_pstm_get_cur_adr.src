@@ -12,53 +12,53 @@ _sdPstmGetCurAdr:
           MOV.L       R12,@-R15
           STS.L       PR,@-R15
           ADD         #-24,R15
-          MOV.L       LP_8c109ac8,R3
+          MOV.L       LP_8c109abc+12,R3   ; _sdgWrkPtr
           MOV.L       R6,@(4,R15)
           MOV.L       @R3,R13
           TST         R13,R13
           BF/S        LAB_8c109a0c
           MOV         #0,R14
-          MOV.L       LP_8c109acc,R14
+          MOV.L       LP_8c109abc+16,R14  ; H'0D000001
           BRA         LAB_8c109aa2
           NOP
 LAB_8c109a0c:
           TST         R4,R4
           BF          LAB_8c109a16
-          MOV.L       LP_8c109ad0,R14
+          MOV.L       LP_8c109abc+20,R14  ; H'07000103
           BRA         LAB_8c109aa2
           NOP
 LAB_8c109a16:
           MOV.L       @(4,R15),R2
           TST         R2,R2
           BF          LAB_8c109a22
-          MOV.L       LP_8c109ad4,R14
+          MOV.L       LP_8c109abc+24,R14  ; H'07000203
           BRA         LAB_8c109aa2
           NOP
 LAB_8c109a22:
-          MOV.W       LP_8c109abc,R3
+          MOV.W       LP_8c109abc,R3      ; H'02A0
           EXTS.B      R5,R5
           MOV.B       @R4,R12
           MOV         #16,R0
           MOV.L       @(4,R13),R2
           MULS.W      R3,R12
           MOV.L       R5,@(20,R15)
-          MOV.L       LP_8c109ad8,R3
+          MOV.L       LP_8c109abc+28,R3   ; _sdSndMemReadSint32
           STS         MACL,R12
           ADD         R2,R12
-          MOV.W       LP_8c109abe,R2
+          MOV.W       LP_8c109abc+2,R2    ; H'0218
           ADD         R12,R2
           ADD         R2,R5
           MOV.B       @R5,R1
           MOV         R15,R5
           MOV.B       R1,@(R0,R15)
-          MOV.W       LP_8c109ac2,R1
+          MOV.W       LP_8c109abc+6,R1    ; H'021C
           MOV.L       @(20,R15),R2
           ADD         R12,R1
-          MOV.W       LP_8c109ac0,R0
+          MOV.W       LP_8c109abc+4,R0    ; H'0088
           ADD         R2,R1
           MOV.B       @R1,R1
           MOV.L       @(R0,R13),R4
-          MOV.W       LP_8c109ac4,R0
+          MOV.W       LP_8c109abc+8,R0    ; H'1200
           SHLL2       R1
           SHLL2       R1
           ADD         R0,R4
@@ -67,15 +67,15 @@ LAB_8c109a22:
           JSR         @R3
           ADD         #28,R4
           MOV         R15,R6
-          MOV.L       LP_8c109adc,R4
+          MOV.L       LP_8c109abc+32,R4   ; H'52535053
           MOV         R15,R7
-          MOV.L       LP_8c109ae0,R3
+          MOV.L       LP_8c109abc+36,R3   ; _sdSndMemGetBankStat
           MOV         #16,R0
           ADD         #12,R7
           ADD         #8,R6
           JSR         @R3
           MOV.B       @(R0,R15),R5
-          MOV.W       LP_8c109ac6,R0
+          MOV.W       LP_8c109abc+10,R0   ; H'0220
           MOV.L       @(R0,R12),R0
           CMP/EQ      #1,R0
           BT          LAB_8c109a86
@@ -105,8 +105,8 @@ LAB_8c109a9c:
 LAB_8c109aa2:
           TST         R14,R14
           BT          LAB_8c109aae
-          MOV.L       LP_8c109ae8,R2
-          MOV.L       LP_8c109ae4,R4
+          MOV.L       LP_8c109abc+44,R2   ; _sdSysErrTrap
+          MOV.L       LP_8c109abc+40,R4   ; _sdPstmGetCurAdr
           JSR         @R2
           MOV         R14,R5
 LAB_8c109aae:
@@ -119,32 +119,18 @@ LAB_8c109aae:
           MOV.L       @R15+,R14
 LP_8c109abc:
           .DATA.W     H'02A0
-LP_8c109abe:
           .DATA.W     H'0218
-LP_8c109ac0:
           .DATA.W     H'0088
-LP_8c109ac2:
           .DATA.W     H'021C
-LP_8c109ac4:
           .DATA.W     H'1200
-LP_8c109ac6:
           .DATA.W     H'0220
-LP_8c109ac8:
           .DATA.L     _sdgWrkPtr
-LP_8c109acc:
           .DATA.L     H'0D000001
-LP_8c109ad0:
           .DATA.L     H'07000103
-LP_8c109ad4:
           .DATA.L     H'07000203
-LP_8c109ad8:
           .DATA.L     _sdSndMemReadSint32
-LP_8c109adc:
           .DATA.L     H'52535053
-LP_8c109ae0:
           .DATA.L     _sdSndMemGetBankStat
-LP_8c109ae4:
           .DATA.L     _sdPstmGetCurAdr
-LP_8c109ae8:
           .DATA.L     _sdSysErrTrap
           .END

@@ -11,7 +11,7 @@
           .SECTION    PSG, CODE, ALIGN=4
 _FUN_8c0a75f4:
           STC         sr,R0
-          MOV.W       LP_8c0a76a8,R3
+          MOV.W       LP_8c0a76a8,R3      ; H'FF0F
           SHLR2       R0
           SHLR2       R0
           AND         #15,R0
@@ -24,7 +24,7 @@ _FUN_8c0a75f4:
           AND         #15,R0
           STC         sr,R2
           SHLL2       R0
-          MOV.L       LP_8c0a76ac,R6
+          MOV.L       LP_8c0a76a8+4,R6    ; _var_8c341f24
           SHLL2       R0
           AND         R3,R2
           MOV         #0,R5
@@ -36,7 +36,7 @@ _FUN_8c0a75f4:
           NOP
 _FUN_8c0a7624:
           STC         sr,R0
-          MOV.W       LP_8c0a76a8,R3
+          MOV.W       LP_8c0a76a8,R3      ; H'FF0F
           SHLR2       R0
           SHLR2       R0
           AND         #15,R0
@@ -45,7 +45,7 @@ _FUN_8c0a7624:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c0a76ac,R5
+          MOV.L       LP_8c0a76a8+4,R5    ; _var_8c341f24
           MOV.L       @R5,R2
           TST         R2,R2
           BF/S        LAB_8c0a7652
@@ -63,7 +63,7 @@ LAB_8c0a7652:
 LAB_8c0a7654:
           STC         sr,R2
           AND         #15,R0
-          MOV.W       LP_8c0a76a8,R3
+          MOV.W       LP_8c0a76a8,R3      ; H'FF0F
           SHLL2       R0
           AND         R3,R2
           SHLL2       R0
@@ -73,7 +73,7 @@ LAB_8c0a7654:
           MOV         R4,R0
 _FUN_8c0a7668:
           STC         sr,R0
-          MOV.W       LP_8c0a76a8,R3
+          MOV.W       LP_8c0a76a8,R3      ; H'FF0F
           SHLR2       R0
           SHLR2       R0
           AND         #15,R0
@@ -82,7 +82,7 @@ _FUN_8c0a7668:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c0a76ac,R5
+          MOV.L       LP_8c0a76a8+4,R5    ; _var_8c341f24
           MOV.L       @(4,R5),R2
           CMP/EQ      R2,R4
           BF/S        LAB_8c0a768e
@@ -96,7 +96,7 @@ LAB_8c0a768e:
 LAB_8c0a7690:
           STC         sr,R3
           AND         #15,R0
-          MOV.W       LP_8c0a76a8,R2
+          MOV.W       LP_8c0a76a8,R2      ; H'FF0F
           SHLL2       R0
           AND         R2,R3
           SHLL2       R0
@@ -110,7 +110,6 @@ _FUN_8c0a76a4:
 LP_8c0a76a8:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
-LP_8c0a76ac:
           .DATA.L     _var_8c341f24
           .SECTION    CSG, DATA, ALIGN=4
 _const_8c10d0ac:

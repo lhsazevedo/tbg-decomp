@@ -28,45 +28,45 @@ _syHwInit:
           STS.L       PR,@-R15
           BSR         _hwInit
           NOP
-          MOV.L       LP_8c076e2c,R2
-          MOV.L       LP_8c076e34,R1
-          MOV.L       LP_8c076e30,R3
+          MOV.L       LP_8c076e28+4,R2    ; _sygIntStack
+          MOV.L       LP_8c076e28+12,R1   ; _syIntInit
+          MOV.L       LP_8c076e28+8,R3    ; _sygIntMode
           MOV.L       @R2,R5
           JSR         @R1
           MOV.L       @R3,R4
-          MOV.L       LP_8c076e38,R2
+          MOV.L       LP_8c076e28+16,R2   ; _sySqInit
           JSR         @R2
           NOP
-          MOV.L       LP_8c076e40,R2
-          MOV.L       LP_8c076e3c,R3
-          MOV.L       LP_8c076e44,R1
+          MOV.L       LP_8c076e28+24,R2   ; _syCacheInit_P2_
+          MOV.L       LP_8c076e28+20,R3   ; H'A0000000
+          MOV.L       LP_8c076e28+28,R1   ; _sygCacheForm
           OR          R3,R2
           JSR         @R2
           MOV.L       @R1,R4
-          MOV.L       LP_8c076e48,R3
+          MOV.L       LP_8c076e28+32,R3   ; _FUN_8c0a75f4
           JSR         @R3
           NOP
-          MOV.L       LP_8c076e4c,R2
+          MOV.L       LP_8c076e28+36,R2   ; _syTmrInit
           JMP         @R2
           LDS.L       @R15+,PR
 _syHwInit2:
           STS.L       PR,@-R15
-          MOV.L       LP_8c076e50,R3
+          MOV.L       LP_8c076e28+40,R3   ; _syChainInit
           JSR         @R3
           NOP
-          MOV.L       LP_8c076e54,R2
+          MOV.L       LP_8c076e28+44,R2   ; _syG2SysInit
           JSR         @R2
           MOV         #0,R4
-          MOV.L       LP_8c076e60,R3
-          MOV.L       LP_8c076e5c,R4
-          MOV.L       LP_8c076e58,R5
+          MOV.L       LP_8c076e28+56,R3   ; _syG2DmaSetProtect
+          MOV.L       LP_8c076e28+52,R4   ; H'0C000000
+          MOV.L       LP_8c076e28+48,R5   ; H'0DFFFFFF
           JMP         @R3
           LDS.L       @R15+,PR
 _syHwFinish:
           STS.L       PR,@-R15
           ADD         #-4,R15
           STC         sr,R0
-          MOV.W       LP_8c076e28,R3
+          MOV.W       LP_8c076e28,R3      ; H'FF0F
           SHLR2       R0
           SHLR2       R0
           AND         #15,R0
@@ -75,17 +75,17 @@ _syHwFinish:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c076e64,R2
+          MOV.L       LP_8c076e28+60,R2   ; _FUN_8c0a76a4
           JSR         @R2
           NOP
-          MOV.L       LP_8c076e68,R1
+          MOV.L       LP_8c076e28+64,R1   ; _sySqFinish
           JSR         @R1
           NOP
           BSR         _syHwCacheFinish
           NOP
           MOV.L       @R15,R0
           STC         sr,R1
-          MOV.W       LP_8c076e28,R2
+          MOV.W       LP_8c076e28,R2      ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R2,R1
@@ -98,39 +98,39 @@ _syHwFinish:
           NOP
 _syHwCacheFinish:
           ADD         #-4,R15
-          MOV.L       LP_8c076e3c,R3
-          MOV.L       LP_8c076e6c,R4
+          MOV.L       LP_8c076e28+20,R3   ; H'A0000000
+          MOV.L       LP_8c076e28+68,R4   ; _p2_cache_set
           OR          R3,R4
           MOV         R4,R2
           MOV.L       R4,@R15
           JMP         @R2
           ADD         #4,R15
 _p2_cache_set:
-          MOV.L       LP_8c076e70,R7
+          MOV.L       LP_8c076e28+72,R7   ; H'FF00001C
           MOV         #0,R5
           MOV.L       R5,@R7
-          MOV.L       LP_8c076e78,R4
-          MOV.L       LP_8c076e74,R6
+          MOV.L       LP_8c076e28+80,R4   ; H'F4000000
+          MOV.L       LP_8c076e28+76,R6   ; H'F4004000
 LAB_8c076df0:
           MOV.L       R5,@R4
           ADD         #32,R4
           CMP/GE      R6,R4
           BF          LAB_8c076df0
-          MOV.W       LP_8c076e2a,R2
+          MOV.W       LP_8c076e28+2,R2    ; H'0800
           MOV.L       R2,@R7
           RTS
           MOV.L       R5,@R7
 _hwInit:
-          MOV.L       LP_8c076e7c,R3
+          MOV.L       LP_8c076e28+84,R3   ; H'FFD00000
           MOV         #0,R4
           MOV.W       R4,@R3
-          MOV.L       LP_8c076e80,R2
+          MOV.L       LP_8c076e28+88,R2   ; H'FFD00004
           MOV.W       R4,@R2
-          MOV.L       LP_8c076e84,R1
+          MOV.L       LP_8c076e28+92,R1   ; H'FFD00008
           MOV.W       R4,@R1
           ADD         #12,R3
           MOV.W       R4,@R3
-          MOV.L       LP_8c076e88,R4
+          MOV.L       LP_8c076e28+96,R4   ; _sygHwRegs
 LAB_8c076e14:
           MOV.L       @R4,R3
           TST         R3,R3
@@ -145,55 +145,30 @@ LAB_8c076e24:
           NOP
 LP_8c076e28:
           .DATA.W     H'FF0F
-LP_8c076e2a:
           .DATA.W     H'0800
-LP_8c076e2c:
           .DATA.L     _sygIntStack
-LP_8c076e30:
           .DATA.L     _sygIntMode
-LP_8c076e34:
           .DATA.L     _syIntInit
-LP_8c076e38:
           .DATA.L     _sySqInit
-LP_8c076e3c:
           .DATA.L     H'A0000000
-LP_8c076e40:
           .DATA.L     _syCacheInit_P2_
-LP_8c076e44:
           .DATA.L     _sygCacheForm
-LP_8c076e48:
           .DATA.L     _FUN_8c0a75f4
-LP_8c076e4c:
           .DATA.L     _syTmrInit
-LP_8c076e50:
           .DATA.L     _syChainInit
-LP_8c076e54:
           .DATA.L     _syG2SysInit
-LP_8c076e58:
           .DATA.L     H'0DFFFFFF
-LP_8c076e5c:
           .DATA.L     H'0C000000
-LP_8c076e60:
           .DATA.L     _syG2DmaSetProtect
-LP_8c076e64:
           .DATA.L     _FUN_8c0a76a4
-LP_8c076e68:
           .DATA.L     _sySqFinish
-LP_8c076e6c:
           .DATA.L     _p2_cache_set
-LP_8c076e70:
           .DATA.L     H'FF00001C
-LP_8c076e74:
           .DATA.L     H'F4004000
-LP_8c076e78:
           .DATA.L     H'F4000000
-LP_8c076e7c:
           .DATA.L     H'FFD00000
-LP_8c076e80:
           .DATA.L     H'FFD00004
-LP_8c076e84:
           .DATA.L     H'FFD00008
-LP_8c076e88:
           .DATA.L     _sygHwRegs
           .SECTION    CSG, DATA, ALIGN=4
 _sygHwBuild:

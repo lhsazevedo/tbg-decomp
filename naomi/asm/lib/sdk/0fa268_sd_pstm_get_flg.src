@@ -11,7 +11,7 @@ _sdPstmGetFlg:
           MOV.L       R12,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c0fa36c,R3
+          MOV.L       LP_8c0fa360+12,R3   ; _sdgWrkPtr
           MOV         R5,R0
           MOV.B       R0,@(4,R15)
           MOV         R6,R14
@@ -19,48 +19,48 @@ _sdPstmGetFlg:
           TST         R5,R5
           BF/S        LAB_8c0fa288
           MOV         #0,R13
-          MOV.L       LP_8c0fa370,R13
+          MOV.L       LP_8c0fa360+16,R13  ; H'0D000001
           BRA         LAB_8c0fa346
           NOP
 LAB_8c0fa288:
           TST         R4,R4
           BF          LAB_8c0fa292
-          MOV.L       LP_8c0fa374,R13
+          MOV.L       LP_8c0fa360+20,R13  ; H'07000103
           BRA         LAB_8c0fa346
           NOP
 LAB_8c0fa292:
           TST         R14,R14
           BF          LAB_8c0fa29c
-          MOV.L       LP_8c0fa378,R13
+          MOV.L       LP_8c0fa360+24,R13  ; H'07000203
           BRA         LAB_8c0fa346
           NOP
 LAB_8c0fa29c:
-          MOV.W       LP_8c0fa360,R12
+          MOV.W       LP_8c0fa360,R12     ; H'02A0
           MOV.B       @R4,R4
           MOV.L       @(4,R5),R3
           MUL.L       R12,R4
-          MOV.W       LP_8c0fa362,R0
+          MOV.W       LP_8c0fa360+2,R0    ; H'0088
           MOV.L       @(R0,R5),R4
           STS         MACL,R12
           MOV.B       @(4,R15),R0
           ADD         R3,R12
-          MOV.W       LP_8c0fa364,R3
+          MOV.W       LP_8c0fa360+4,R3    ; H'021C
           ADD         R12,R3
           MOV.B       @(R0,R3),R2
-          MOV.W       LP_8c0fa366,R3
+          MOV.W       LP_8c0fa360+6,R3    ; H'1200
           SHLL2       R2
           SHLL2       R2
           ADD         R3,R4
           SHLL2       R2
           ADD         R2,R4
-          MOV.L       LP_8c0fa37c,R2
+          MOV.L       LP_8c0fa360+28,R2   ; _sdSndMemReadUint8
           JSR         @R2
           MOV         R15,R5
           MOV.B       @R15,R3
           EXTU.B      R3,R3
           MOV.L       R3,@R14
           MOV.B       @(4,R15),R0
-          MOV.W       LP_8c0fa368,R3
+          MOV.W       LP_8c0fa360+8,R3    ; H'018C
           MOV         R0,R4
           SHLL2       R4
           SHLL2       R4
@@ -80,7 +80,7 @@ LAB_8c0fa2ea:
           AND         R3,R2
           MOV.L       R2,@R14
 LAB_8c0fa2f2:
-          MOV.W       LP_8c0fa368,R1
+          MOV.W       LP_8c0fa360+8,R1    ; H'018C
           ADD         R12,R1
           ADD         R4,R1
           MOV.L       @(4,R1),R3
@@ -96,7 +96,7 @@ LAB_8c0fa306:
           AND         R3,R2
           MOV.L       R2,@R14
 LAB_8c0fa30e:
-          MOV.W       LP_8c0fa368,R1
+          MOV.W       LP_8c0fa360+8,R1    ; H'018C
           ADD         R12,R1
           ADD         R4,R1
           MOV.L       @(28,R1),R3
@@ -112,7 +112,7 @@ LAB_8c0fa322:
           AND         R3,R2
           MOV.L       R2,@R14
 LAB_8c0fa32a:
-          MOV.W       LP_8c0fa368,R1
+          MOV.W       LP_8c0fa360+8,R1    ; H'018C
           ADD         R12,R1
           ADD         R1,R4
           MOV.L       @(24,R4),R3
@@ -130,8 +130,8 @@ LAB_8c0fa33e:
 LAB_8c0fa346:
           TST         R13,R13
           BT          LAB_8c0fa352
-          MOV.L       LP_8c0fa384,R3
-          MOV.L       LP_8c0fa380,R4
+          MOV.L       LP_8c0fa360+36,R3   ; _sdSysErrTrap
+          MOV.L       LP_8c0fa360+32,R4   ; _sdPstmGetFlg
           JSR         @R3
           MOV         R13,R5
 LAB_8c0fa352:
@@ -144,27 +144,16 @@ LAB_8c0fa352:
           MOV.L       @R15+,R14
 LP_8c0fa360:
           .DATA.W     H'02A0
-LP_8c0fa362:
           .DATA.W     H'0088
-LP_8c0fa364:
           .DATA.W     H'021C
-LP_8c0fa366:
           .DATA.W     H'1200
-LP_8c0fa368:
           .DATA.W     H'018C
           .DATA.W     H'0000
-LP_8c0fa36c:
           .DATA.L     _sdgWrkPtr
-LP_8c0fa370:
           .DATA.L     H'0D000001
-LP_8c0fa374:
           .DATA.L     H'07000103
-LP_8c0fa378:
           .DATA.L     H'07000203
-LP_8c0fa37c:
           .DATA.L     _sdSndMemReadUint8
-LP_8c0fa380:
           .DATA.L     _sdPstmGetFlg
-LP_8c0fa384:
           .DATA.L     _sdSysErrTrap
           .END

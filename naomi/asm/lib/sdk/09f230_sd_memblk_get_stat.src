@@ -11,7 +11,7 @@ _sdMemBlkGetStat:
           STS.L       PR,@-R15
           ADD         #-8,R15
           STC         sr,R0
-          MOV.W       LP_8c09f2a6,R3
+          MOV.W       LP_8c09f2a6,R3      ; H'FF0F
           MOV.L       R4,@(4,R15)
           SHLR2       R0
           MOV.L       R5,@R15
@@ -25,11 +25,11 @@ _sdMemBlkGetStat:
           MOV         R13,R0
           CMP/EQ      #15,R0
           BF          LAB_8c09f25c
-          MOV.L       LP_8c09f2a8,R3
+          MOV.L       LP_8c09f2a6+2,R3    ; _sdMemBlkServer
           JSR         @R3
           NOP
 LAB_8c09f25c:
-          MOV.L       LP_8c09f2ac,R3
+          MOV.L       LP_8c09f2a6+6,R3    ; _sdMemBlkCheck
           JSR         @R3
           MOV.L       @(4,R15),R4
           MOV         R0,R14
@@ -38,7 +38,7 @@ LAB_8c09f25c:
           MOV.L       @R15,R2
           TST         R2,R2
           BF          LAB_8c09f274
-          MOV.L       LP_8c09f2b0,R14
+          MOV.L       LP_8c09f2a6+10,R14  ; H'07000203
           BRA         LAB_8c09f27c
           NOP
 LAB_8c09f274:
@@ -49,7 +49,7 @@ LAB_8c09f274:
 LAB_8c09f27c:
           STC         sr,R3
           MOV         R13,R0
-          MOV.W       LP_8c09f2a6,R2
+          MOV.W       LP_8c09f2a6,R2      ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R2,R3
@@ -58,8 +58,8 @@ LAB_8c09f27c:
           LDC         R0,sr
           TST         R14,R14
           BT          LAB_8c09f29a
-          MOV.L       LP_8c09f2b8,R3
-          MOV.L       LP_8c09f2b4,R4
+          MOV.L       LP_8c09f2a6+18,R3   ; _sdSysErrTrap
+          MOV.L       LP_8c09f2a6+14,R4   ; _sdMemBlkGetStat
           JSR         @R3
           MOV         R14,R5
 LAB_8c09f29a:
@@ -71,14 +71,9 @@ LAB_8c09f29a:
           MOV.L       @R15+,R14
 LP_8c09f2a6:
           .DATA.W     H'FF0F
-LP_8c09f2a8:
           .DATA.L     _sdMemBlkServer
-LP_8c09f2ac:
           .DATA.L     _sdMemBlkCheck
-LP_8c09f2b0:
           .DATA.L     H'07000203
-LP_8c09f2b4:
           .DATA.L     _sdMemBlkGetStat
-LP_8c09f2b8:
           .DATA.L     _sdSysErrTrap
           .END

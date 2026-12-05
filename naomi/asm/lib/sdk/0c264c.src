@@ -15,18 +15,18 @@ _FUN_8c0c264c:
           MOV         #0,R12
           BT/S        LAB_8c0c266a
           MOV         R12,R13
-          MOV.L       LP_8c0c2694,R13
+          MOV.L       LP_8c0c2694,R13     ; H'0F010101
           BRA         LAB_8c0c2686
           NOP
 LAB_8c0c266a:
-          MOV.L       LP_8c0c2698,R3
+          MOV.L       LP_8c0c2694+4,R3    ; H'00200000
           CMP/GE      R3,R14
           BT          LAB_8c0c2686
-          MOV.L       LP_8c0c269c,R5
+          MOV.L       LP_8c0c2694+8,R5    ; H'A0800000
           MOV         #1,R7
           MOV.L       R12,@-R15
           MOV         #4,R6
-          MOV.L       LP_8c0c26a0,R1
+          MOV.L       LP_8c0c2694+12,R1   ; _syG2Write
           ADD         R14,R5
           MOV.L       R12,@-R15
           MOV         R15,R4
@@ -43,10 +43,7 @@ LAB_8c0c2686:
           MOV.L       @R15+,R14
 LP_8c0c2694:
           .DATA.L     H'0F010101
-LP_8c0c2698:
           .DATA.L     H'00200000
-LP_8c0c269c:
           .DATA.L     H'A0800000
-LP_8c0c26a0:
           .DATA.L     _syG2Write
           .END

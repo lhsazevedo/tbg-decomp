@@ -6,7 +6,7 @@
 _sdSndMemGetBankStat:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
-          MOV.L       LP_8c09f880,R3
+          MOV.L       LP_8c09f878+8,R3    ; _sdgWrkPtr
           MOV.L       R12,@-R15
           MOV.L       R11,@-R15
           MOV.L       R10,@-R15
@@ -16,7 +16,7 @@ _sdSndMemGetBankStat:
           TST         R13,R13
           BF/S        LAB_8c09f7f2
           MOV         R9,R12
-          MOV.L       LP_8c09f884,R12
+          MOV.L       LP_8c09f878+12,R12  ; H'0D000001
           BRA         LAB_8c09f90e
           NOP
 LAB_8c09f7f2:
@@ -27,7 +27,7 @@ LAB_8c09f7f2:
           OR          R1,R0
           TST         R0,R0
           BT          LAB_8c09f806
-          MOV.L       LP_8c09f888,R12
+          MOV.L       LP_8c09f878+16,R12  ; H'03000001
           BRA         LAB_8c09f90e
           NOP
 LAB_8c09f806:
@@ -37,7 +37,7 @@ LAB_8c09f806:
           BRA         LAB_8c09f8e2
           NOP
 LAB_8c09f810:
-          MOV.L       LP_8c09f88c,R1
+          MOV.L       LP_8c09f878+20,R1   ; H'42534D53
           EXTS.B      R5,R11
           MOV         R4,R0
           SHLL2       R11
@@ -45,31 +45,31 @@ LAB_8c09f810:
           CMP/EQ      R1,R0
           BT/S        LAB_8c09f85a
           MOV         #16,R10
-          MOV.L       LP_8c09f890,R1
+          MOV.L       LP_8c09f878+24,R1   ; H'42504D53
           CMP/EQ      R1,R0
           BT          LAB_8c09f864
-          MOV.L       LP_8c09f894,R1
+          MOV.L       LP_8c09f878+28,R1   ; H'42444D53
           CMP/EQ      R1,R0
           BT          LAB_8c09f86e
-          MOV.L       LP_8c09f898,R1
+          MOV.L       LP_8c09f878+32,R1   ; H'42534F53
           CMP/EQ      R1,R0
           BT          LAB_8c09f8b4
-          MOV.L       LP_8c09f89c,R1
+          MOV.L       LP_8c09f878+36,R1   ; H'52535053
           CMP/EQ      R1,R0
           BT          LAB_8c09f8be
-          MOV.L       LP_8c09f8a0,R1
+          MOV.L       LP_8c09f878+40,R1   ; H'42504653
           CMP/EQ      R1,R0
           BT          LAB_8c09f8ca
-          MOV.L       LP_8c09f8a4,R1
+          MOV.L       LP_8c09f878+44,R1   ; H'424F4653
           CMP/EQ      R1,R0
           BT          LAB_8c09f8d4
-          MOV.L       LP_8c09f8a8,R1
+          MOV.L       LP_8c09f878+48,R1   ; H'57504653
           CMP/EQ      R1,R0
           BT          LAB_8c09f8de
-          MOV.L       LP_8c09f8ac,R1
+          MOV.L       LP_8c09f878+52,R1   ; H'56524453
           CMP/EQ      R1,R0
           BT          LAB_8c09f8ee
-          MOV.L       LP_8c09f8b0,R1
+          MOV.L       LP_8c09f878+56,R1   ; H'544C4D53
           CMP/EQ      R1,R0
           BT          LAB_8c09f8ee
           BRA         LAB_8c09f8ee
@@ -77,64 +77,49 @@ LAB_8c09f810:
 LAB_8c09f85a:
           CMP/GE      R10,R14
           BT          LAB_8c09f8e2
-          MOV.W       LP_8c09f878,R4
+          MOV.W       LP_8c09f878,R4      ; H'00A4
           BRA         LAB_8c09f8c4
           NOP
 LAB_8c09f864:
           CMP/GE      R10,R14
           BT          LAB_8c09f8e2
-          MOV.W       LP_8c09f87a,R4
+          MOV.W       LP_8c09f878+2,R4    ; H'0124
           BRA         LAB_8c09f8c4
           NOP
 LAB_8c09f86e:
           CMP/GE      R10,R14
           BT          LAB_8c09f8e2
-          MOV.W       LP_8c09f87c,R4
+          MOV.W       LP_8c09f878+4,R4    ; H'0334
           BRA         LAB_8c09f8c4
           NOP
 LP_8c09f878:
           .DATA.W     H'00A4
-LP_8c09f87a:
           .DATA.W     H'0124
-LP_8c09f87c:
           .DATA.W     H'0334
           .DATA.W     H'0000
-LP_8c09f880:
           .DATA.L     _sdgWrkPtr
-LP_8c09f884:
           .DATA.L     H'0D000001
-LP_8c09f888:
           .DATA.L     H'03000001
-LP_8c09f88c:
           .DATA.L     H'42534D53
-LP_8c09f890:
           .DATA.L     H'42504D53
-LP_8c09f894:
           .DATA.L     H'42444D53
-LP_8c09f898:
           .DATA.L     H'42534F53
-LP_8c09f89c:
           .DATA.L     H'52535053
-LP_8c09f8a0:
           .DATA.L     H'42504653
-LP_8c09f8a4:
           .DATA.L     H'424F4653
-LP_8c09f8a8:
           .DATA.L     H'57504653
-LP_8c09f8ac:
           .DATA.L     H'56524453
-LP_8c09f8b0:
           .DATA.L     H'544C4D53
 LAB_8c09f8b4:
           CMP/GE      R10,R14
           BT          LAB_8c09f8e2
-          MOV.W       LP_8c09f91e,R4
+          MOV.W       LP_8c09f91e,R4      ; H'01A4
           BRA         LAB_8c09f8c4
           NOP
 LAB_8c09f8be:
           CMP/GE      R10,R14
           BT          LAB_8c09f8e2
-          MOV.W       LP_8c09f920,R4
+          MOV.W       LP_8c09f91e+2,R4    ; H'0224
 LAB_8c09f8c4:
           ADD         R13,R4
           BRA         LAB_8c09f8f2
@@ -142,29 +127,29 @@ LAB_8c09f8c4:
 LAB_8c09f8ca:
           TST         R14,R14
           BF          LAB_8c09f8e2
-          MOV.W       LP_8c09f922,R4
+          MOV.W       LP_8c09f91e+4,R4    ; H'02A4
           BRA         LAB_8c09f8ea
           NOP
 LAB_8c09f8d4:
           TST         R14,R14
           BF          LAB_8c09f8e2
-          MOV.W       LP_8c09f924,R4
+          MOV.W       LP_8c09f91e+6,R4    ; H'0324
           BRA         LAB_8c09f8ea
           NOP
 LAB_8c09f8de:
           TST         R14,R14
           BT          LAB_8c09f8e8
 LAB_8c09f8e2:
-          MOV.L       LP_8c09f928,R12
+          MOV.L       LP_8c09f91e+10,R12  ; H'09000004
           BRA         LAB_8c09f90e
           NOP
 LAB_8c09f8e8:
-          MOV.W       LP_8c09f926,R4
+          MOV.W       LP_8c09f91e+8,R4    ; H'032C
 LAB_8c09f8ea:
           BRA         LAB_8c09f8f2
           ADD         R13,R4
 LAB_8c09f8ee:
-          MOV.L       LP_8c09f92c,R12
+          MOV.L       LP_8c09f91e+14,R12  ; H'09000101
           MOV         R9,R4
 LAB_8c09f8f2:
           TST         R4,R4
@@ -194,16 +179,10 @@ LAB_8c09f90e:
           MOV.L       @R15+,R14
 LP_8c09f91e:
           .DATA.W     H'01A4
-LP_8c09f920:
           .DATA.W     H'0224
-LP_8c09f922:
           .DATA.W     H'02A4
-LP_8c09f924:
           .DATA.W     H'0324
-LP_8c09f926:
           .DATA.W     H'032C
-LP_8c09f928:
           .DATA.L     H'09000004
-LP_8c09f92c:
           .DATA.L     H'09000101
           .END

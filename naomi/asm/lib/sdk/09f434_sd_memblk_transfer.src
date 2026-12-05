@@ -24,7 +24,7 @@ _sdMemBlkTransfer:
           STS.L       PR,@-R15
           ADD         #-20,R15
           STC         sr,R0
-          MOV.W       LP_8c09f4ba,R3
+          MOV.W       LP_8c09f4ba,R3      ; H'FF0F
           MOV         R4,R13
           MOV.L       R5,@(16,R15)
           MOV         R13,R10
@@ -36,13 +36,13 @@ _sdMemBlkTransfer:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c09f4bc,R2
+          MOV.L       LP_8c09f4ba+2,R2    ; _sdMemBlkCheck
           JSR         @R2
           MOV         R13,R4
           MOV         R0,R14
           TST         R14,R14
           BF          LAB_8c09f53a
-          MOV.L       LP_8c09f4c0,R3
+          MOV.L       LP_8c09f4ba+6,R3    ; _sdMemBlkGetStat
           MOV         R15,R5
           ADD         #12,R5
           JSR         @R3
@@ -50,13 +50,13 @@ _sdMemBlkTransfer:
           MOV.L       @(12,R15),R0
           CMP/EQ      #2,R0
           BF          LAB_8c09f47e
-          MOV.L       LP_8c09f4c4,R14
+          MOV.L       LP_8c09f4ba+10,R14  ; H'06000001
           BRA         LAB_8c09f53a
           NOP
 LAB_8c09f47e:
-          MOV.L       LP_8c09f4c8,R2
+          MOV.L       LP_8c09f4ba+14,R2   ; _sdgG2LibResult
           MOV         #0,R4
-          MOV.L       LP_8c09f4cc,R3
+          MOV.L       LP_8c09f4ba+18,R3   ; _sdMemBlkSetStat
           MOV         #2,R5
           MOV.L       R4,@R2
           MOV.L       R4,@(8,R10)
@@ -65,7 +65,7 @@ LAB_8c09f47e:
           MOV         R0,R14
           TST         R14,R14
           BF          LAB_8c09f53a
-          MOV.L       LP_8c09f4d0,R11
+          MOV.L       LP_8c09f4ba+22,R11  ; _sdgWrkPtr
           MOV         #124,R1
           MOV.L       @R11,R0
           MOV.L       @(R0,R1),R0
@@ -76,7 +76,7 @@ LAB_8c09f47e:
           BRA         LAB_8c09f53a
           NOP
 LAB_8c09f4a8:
-          MOV.L       LP_8c09f4d4,R3
+          MOV.L       LP_8c09f4ba+26,R3   ; _sdMemBlkCpuTransfer
           MOV.L       @(16,R15),R5
           JSR         @R3
           MOV         R13,R4
@@ -87,22 +87,15 @@ LAB_8c09f4a8:
           NOP
 LP_8c09f4ba:
           .DATA.W     H'FF0F
-LP_8c09f4bc:
           .DATA.L     _sdMemBlkCheck
-LP_8c09f4c0:
           .DATA.L     _sdMemBlkGetStat
-LP_8c09f4c4:
           .DATA.L     H'06000001
-LP_8c09f4c8:
           .DATA.L     _sdgG2LibResult
-LP_8c09f4cc:
           .DATA.L     _sdMemBlkSetStat
-LP_8c09f4d0:
           .DATA.L     _sdgWrkPtr
-LP_8c09f4d4:
           .DATA.L     _sdMemBlkCpuTransfer
 LAB_8c09f4d8:
-          MOV.L       LP_8c09f578,R3
+          MOV.L       LP_8c09f574+4,R3    ; _sdMemBlkQueuePush
           MOV.L       @(16,R15),R5
           JSR         @R3
           MOV         R13,R4
@@ -114,13 +107,13 @@ LAB_8c09f4d8:
           MOV.L       @(R0,R2),R3
           TST         R3,R3
           BF          LAB_8c09f53a
-          MOV.L       LP_8c09f57c,R2
+          MOV.L       LP_8c09f574+8,R2    ; _sdMemBlkQueuePop
           MOV         R15,R5
           MOV         R15,R4
           ADD         #8,R5
           JSR         @R2
           ADD         #4,R4
-          MOV.L       LP_8c09f580,R3
+          MOV.L       LP_8c09f574+12,R3   ; _FUN_8c0c1fbc
           MOV.L       @(8,R15),R5
           JSR         @R3
           MOV.L       @(4,R15),R4
@@ -130,7 +123,7 @@ LAB_8c09f4d8:
           MOV.L       @(36,R10),R0
           CMP/EQ      #-1,R0
           BF          LAB_8c09f526
-          MOV.L       LP_8c09f584,R13
+          MOV.L       LP_8c09f574+16,R13  ; _syG2DmaIsBusy
 LAB_8c09f512:
           MOV.L       @R11,R4
           MOV         #96,R0
@@ -145,7 +138,7 @@ LAB_8c09f512:
 LAB_8c09f526:
           STC         sr,R2
           MOV         R12,R0
-          MOV.W       LP_8c09f574,R3
+          MOV.W       LP_8c09f574,R3      ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R3,R2
@@ -158,7 +151,7 @@ LAB_8c09f53a:
           BF          LAB_8c09f550
           STC         sr,R2
           MOV         R12,R0
-          MOV.W       LP_8c09f574,R3
+          MOV.W       LP_8c09f574,R3      ; H'FF0F
           AND         #15,R0
           SHLL2       R0
           AND         R3,R2
@@ -168,8 +161,8 @@ LAB_8c09f53a:
 LAB_8c09f550:
           TST         R14,R14
           BT          LAB_8c09f55c
-          MOV.L       LP_8c09f58c,R3
-          MOV.L       LP_8c09f588,R4
+          MOV.L       LP_8c09f574+24,R3   ; _sdSysErrTrap
+          MOV.L       LP_8c09f574+20,R4   ; _sdMemBlkTransfer
           JSR         @R3
           MOV         R14,R5
 LAB_8c09f55c:
@@ -183,24 +176,17 @@ LAB_8c09f55c:
           RTS
           MOV.L       @R15+,R14
 _FUN_8c09f56e:
-          MOV.L       LP_8c09f590,R3
+          MOV.L       LP_8c09f574+28,R3   ; _sdSysServer
           JMP         @R3
           NOP
 LP_8c09f574:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
-LP_8c09f578:
           .DATA.L     _sdMemBlkQueuePush
-LP_8c09f57c:
           .DATA.L     _sdMemBlkQueuePop
-LP_8c09f580:
           .DATA.L     _FUN_8c0c1fbc
-LP_8c09f584:
           .DATA.L     _syG2DmaIsBusy
-LP_8c09f588:
           .DATA.L     _sdMemBlkTransfer
-LP_8c09f58c:
           .DATA.L     _sdSysErrTrap
-LP_8c09f590:
           .DATA.L     _sdSysServer
           .END
