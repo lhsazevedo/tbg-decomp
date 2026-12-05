@@ -42,9 +42,7 @@ anywhere, but don't call its folder something like `dc-sdk-155j`.
    $env:DC_SDK = "C:\path\to\sdk"      # Windows (PowerShell)
    ```
    The NAOMI build (`--version naomi`) uses Katana R10.1 instead, from
-   `DC_SDK_R10_1` (tools in `UtlDevHitachi/`, libraries in `Libraries/`),
-   and its `cart` unit compiles with SDK 1.00J's SHC 5.0, from `DC_SDK_100J`
-   (laid out as `DC_SDK`).
+   `DC_SDK_R10_1` (tools in `UtlDevHitachi/`, libraries in `Libraries/`).
    Its link also takes stock library members from SDK 1.55J (`DC_SDK`) and
    from the NAOMI SDK, from `NAOMI_SDK` (its `libwin/`, with `lib/` in it).
 

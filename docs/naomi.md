@@ -10,7 +10,7 @@ program; the test-mode program after it is ignored). It derives from Rev A
 | Load | 8C020000 (entry 8C021000); 8C020000-8C021000 is the cart header |
 | SDK | Katana R10.1: SHC 5.1 Release11, `strt1.obj`, libraries |
 | Game code | 8C02117C-8C04AB7C, then the SHC runtime from `__divls` |
-| Units | 77 game objects: 71 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags; `io` holds NAOMI's cabinet I/O), 6 NAOMI-only (3 built from `naomi/src`) |
+| Units | 77 game objects: 71 shared with the DC build (the 35 whole matches, `line_nodes`, `nj_buffers`, and the ones ported with NAOMI flags; `io` holds NAOMI's cabinet I/O), 6 NAOMI-only (`quad_sprite` and `title` built from `naomi/src`) |
 
 ## Building
 
@@ -45,13 +45,14 @@ the test build); there is no regular build.
   (`naomi/023468_io` compiles `src/core/012324_io.c`). The test build
   compiles every `src` and `naomi/src` file and assembles the `naomi/asm` of
   the units whose C is still in progress.
-  `naomi/src` and its `lib/nl`, `lib/sdk` are on every build's include path.
-- Library code sits under `lib/` in each of `naomi/asm`, `naomi/asm/matched`,
-  `naomi/src` and `naomi/tests`: `lib/nl/` the NAOMI Library (libam's
-  `0475c4`, libjamma's `coin`, `jvs`, `04b1e4`, `04b554`, nlasec's `cart`,
-  and `04b1ac`), `lib/sdk/` the Katana SDK's (Shinobi, Ninja, Kamui, sg_sd,
-  CRI, the C runtime). The unit's name carries the path:
-  `naomi/lib/nl/049b60_coin` is `naomi/src/lib/nl/049b60_coin.c`.
+  `naomi/src` and `naomi/src/lib/nl` are on every build's include path.
+- Library code sits under `lib/` in `naomi/asm`: `lib/nl/` the NAOMI
+  Library (libam's `0475c4`, libjamma's `coin`, `jvs`, `04b1e4`, `04b554`,
+  nlasec's `cart`, and `04b1ac`), `lib/sdk/` the Katana SDK's (Shinobi, Ninja,
+  Kamui, sg_sd, CRI, the C runtime). The unit's name carries the path:
+  `naomi/lib/nl/049b60_coin` is `naomi/asm/lib/nl/049b60_coin.src`. Library
+  units stay asm (Taken 179); `naomi/src/lib/nl` holds only the headers the
+  game's C includes.
 - `build.py`'s `NAOMI_UNITS` is the game objects' link order (`naomi/<name>`
   for `naomi/asm`); `build/lnk_naomi.sub` is the rest: `strt1.obj` first,
   then the game, then 624 R10.1 library members named one by one
@@ -205,10 +206,10 @@ estimates.
 | 8C046C80-8C0474B0 | `02f320_replay_codec` | src (C) | same |
 | - | `04ce10_line_nodes` | asm/decompiled | same |
 | - | `235ca0_nj_buffers` | src (C) | same |
-| 8C0474B0-8C0475C4 | `0474b0_cart` | naomi/asm (B), C in progress | - |
-| 8C0475C4-8C049B60 | `0475c4` | naomi/asm (C D B), C in progress | - |
-| 8C049B60-8C049D8C | `049b60_coin` | naomi/src (C) | - |
-| 8C049D8C-8C04AB7C | `049d8c_jvs` | naomi/src (C) | - |
+| 8C0474B0-8C0475C4 | `0474b0_cart` | naomi/asm (library) | - |
+| 8C0475C4-8C049B60 | `0475c4` | naomi/asm (library) | - |
+| 8C049B60-8C049D8C | `049b60_coin` | naomi/asm (library) | - |
+| 8C049D8C-8C04AB7C | `049d8c_jvs` | naomi/asm (library) | - |
 
 Cuts the code settled, against the draft map: the bootstrap named the three
 units after `io` (then `input`) one off. `023be8_cabinet` is NAOMI's own (the arcade I/O:
@@ -294,6 +295,62 @@ Built from `naomi/src`:
   own size and with one of its UV sets: `QuadSpriteDraw` at a point (`route`'s
   loading screen, `title`), `QuadSpriteDrawPadded` from a `QuadSpritePadded`,
   grown on every side by its padding (`title`, with -10).
+- `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
+  Every function is in C: the rankings screen
+  (`showRanking` installs `rankingTask`, whose four modes fade in, slide the
+  10 rows in, show them for 300 frames and slide them out; a credit since the
+  start ends it, back to `TitleStart`), and the name entry (`showNameEntry`
+  loads `name_entry.bin` and installs `nameEntryTask`, whose five modes wait
+  for the load, fade in, take letters, confirm and fade out; without a place
+  it goes straight to the rankings): a wheel of 31 letters the steering
+  turns, the accelerator or the start switch taking the middle letter (END
+  accepts the name) and the brake taking one back, the three-letter name
+  with a blinking slot, a 31-second timer, the word filter and the finish
+  (`IoSetRankName`, then the rankings). Its sprites are
+  `QuadSpriteDraw`s from one sheet, `var_rankingSheet_8c1d912c`. Also
+  `queueCourseMacFiles`: each course rotates through three object layouts
+  (`io` ROM files 0-11), one byte of `var_courseVariants_8c1d9138` per
+  course, which `GameInit`'s `TitleResetCourseVariants` resets.
+  The stop map (`TitleShowStopMap`, `StopMap`): the course's stops on its
+  route map, in three kinds. Kind 0 comes before a run, blinks the first
+  stop and starts the course; kind 1 follows `results`' run-end screen and
+  shows the stops reached, the next one blinking; kind 2 follows an arcade
+  run's last stop (`grading`) and shows them all. Kinds 1 and 2 slide the
+  route map in (Shinjuku's for courses 0-1, Wangan's for 2-3) over their
+  last 120 frames, then go to the name entry with the stops as the rank. A
+  timer or the start switch ends each. Its loading mode: kind 1 reads a
+  checksummed 36-byte block from the cartridge, which kind 0 checks and
+  frees, setting `var_checksumFailed_8c173cac` on a bad sum; kinds 1 and 2 play MIDI 6
+  and 5.
+  The course select (`TitleShowCourseSelect`, `CourseSelect`), after
+  `io`'s motor setup: its `course.pvr` sheet and the cart's file 12,
+  its four modes (loading, fade in, input, fade out) drawing the panels,
+  a 16-second countdown and the cart texture's header, the cursor (steered
+  between four panels, sliding over 12 frames, the others shaded) and
+  `confirmCourse`, which ends it on its timer, the accelerator or start;
+  then the course's cart files are queued and its stop map (kind 0) shown.
+  The coin prompts the attract and `route`'s loading screen draw
+  (`TitleDrawCoinStatus`): with coins, `TitleDrawPrompt` (INSERT COIN,
+  the cart's file 15 texture, or PRESS START with the start lamp,
+  blinking) and `TitleDrawCredits`; on free play, "FreePlay" and PRESS
+  START.
+  The title (`TitleStart`, `titleTask`): one handler per `MenuState`
+  state (`init_titleStates_8c062168`, 19): the load; the export warning
+  (`njPrint`, 300 frames, once: `io`'s `IoMarkWarningShown_8c024996` marks it
+  shown); three logos of the title sheet (sprites 1, 5, 0), each faded in,
+  held and faded out; the title fading in on a 0xdcdcdc back colour, the
+  bus sliding in and the flag rising (a credit or a coin skips to PRESS
+  START); PRESS START, which takes a credit (`coin`'s `nlaCheckCreditEnough`) and
+  starts the game (`acceptStart`: `IoStartPlay`, then `io`'s
+  motor setup) or after 750 frames goes to the attract. On free play start
+  works from the first logo on. `TitleStart` (direct: straight to the
+  title) also reads a checksummed 52-byte block from the cartridge and
+  clears `var_tampered_8c173ca8` only on a good sum; while it is set, PRESS START
+  leaks `syMalloc(0x1400)` on about one frame in seven.
+
+Library units, asm (their C ports are backed up in
+`../tbg-experiments/naomi-lib-c`; Taken 179):
+
 - `049b60_coin` (library, libjamma's `nlacred.c`): the coin chutes and
   counters. `nlaVblankFunction` reads
   the chutes by `jvs`' board count (`nlaJAMMANodes`): none through
@@ -389,21 +446,6 @@ Built from `naomi/src`:
 - `09f7d4_sd_snd_mem_get_bank_stat` (library, sg_sd 2.02.01's member,
   written from the ROM; PSG): a bank's place (pointer, size) from the
   work's bank table, by data type and number.
-- `10a94c_sd_pstm_get_drct_lev`, `10a9e0_sd_pstm_get_err`,
-  `10aaa4_sd_pstm_get_fx_lev`, `10ab4c_sd_pstm_get_pan`,
-  `10abf4_sd_pstm_get_pitch`, `10aca0_sd_pstm_get_total_smp_frame`,
-  `10ad48_sd_pstm_get_vol` (library, sg_sd 2.02.01's members, written
-  from the ROM; PSG): a PCM stream slot's state, read from sound memory.
-- `0fa268_sd_pstm_get_flg`, `1099f0_sd_pstm_get_cur_adr`,
-  `109bdc_sd_pstm_set_base_prm`,
-  `109cf0_sd_pstm_set_drct_lev`, `109db0_sd_pstm_set_fx_ch`,
-  `109e94_sd_pstm_set_fx_lev`, `109f54_sd_pstm_set_pan`,
-  `10a0ac_sd_pstm_set_pitch`, `10a290_sd_pstm_set_vol` (library, sg_sd
-  2.02.01's members, written from the ROM; PSG, the Set ones but
-  `sdPstmSetBasePrm` a BSG host command each): the PCM stream port's
-  per-slot state and parameters; levels and FX channel go to the driver
-  as host commands, pan, volume and pitch (with fades) through the
-  `sdDrvPstm*` members.
 - `0a75f4_knG1Smph` (library, NAOMI's "knG1Smph Ver 1.00" lock, in no
   leak, written from the ROM; PSG/CSG/BSG): a lock taken with interrupts
   masked, handing out a fresh key each time it is taken; given back only
@@ -425,9 +467,6 @@ Built from `naomi/src`:
   kept as data; it ends in 1.42J's "syInt Ver 1.35" build string) to
   0xadfff000, invalidates the instruction cache and jumps to it at
   0x8dfff000.
-
-In progress (C in `naomi/src`, still built from `naomi/asm`):
-
 - `0475c4` (library, libam's `nlam`; all its code in C, 16 of 127 functions
   not matching yet): one object,
   `nlam.c` with the files its version table lists (`backup.c`, `eeprom.c`,
@@ -452,58 +491,21 @@ In progress (C in `naomi/src`, still built from `naomi/asm`):
   init (`nlaInitSystemBoot`: DIP switches, backups, EEPROM, the boot ROM's
   credit service) and the backups' and credits' API (`nlaGetCreditData`,
   `nlaCheckCreditEnough`, `nlaUpdateTotalTime`, ...).
-- `028ce4_title` (`Title`): the arcade front end, replacing DC's `title`.
-  Every function is in C: the rankings screen
-  (`showRanking` installs `rankingTask`, whose four modes fade in, slide the
-  10 rows in, show them for 300 frames and slide them out; a credit since the
-  start ends it, back to `TitleStart`), and the name entry (`showNameEntry`
-  loads `name_entry.bin` and installs `nameEntryTask`, whose five modes wait
-  for the load, fade in, take letters, confirm and fade out; without a place
-  it goes straight to the rankings): a wheel of 31 letters the steering
-  turns, the accelerator or the start switch taking the middle letter (END
-  accepts the name) and the brake taking one back, the three-letter name
-  with a blinking slot, a 31-second timer, the word filter and the finish
-  (`IoSetRankName`, then the rankings). Its sprites are
-  `QuadSpriteDraw`s from one sheet, `var_rankingSheet_8c1d912c`. Also
-  `queueCourseMacFiles`: each course rotates through three object layouts
-  (`io` ROM files 0-11), one byte of `var_courseVariants_8c1d9138` per
-  course, which `GameInit`'s `TitleResetCourseVariants` resets.
-  The stop map (`TitleShowStopMap`, `StopMap`): the course's stops on its
-  route map, in three kinds. Kind 0 comes before a run, blinks the first
-  stop and starts the course; kind 1 follows `results`' run-end screen and
-  shows the stops reached, the next one blinking; kind 2 follows an arcade
-  run's last stop (`grading`) and shows them all. Kinds 1 and 2 slide the
-  route map in (Shinjuku's for courses 0-1, Wangan's for 2-3) over their
-  last 120 frames, then go to the name entry with the stops as the rank. A
-  timer or the start switch ends each. Its loading mode: kind 1 reads a
-  checksummed 36-byte block from the cartridge, which kind 0 checks and
-  frees, setting `var_checksumFailed_8c173cac` on a bad sum; kinds 1 and 2 play MIDI 6
-  and 5.
-  The course select (`TitleShowCourseSelect`, `CourseSelect`), after
-  `io`'s motor setup: its `course.pvr` sheet and the cart's file 12,
-  its four modes (loading, fade in, input, fade out) drawing the panels,
-  a 16-second countdown and the cart texture's header, the cursor (steered
-  between four panels, sliding over 12 frames, the others shaded) and
-  `confirmCourse`, which ends it on its timer, the accelerator or start;
-  then the course's cart files are queued and its stop map (kind 0) shown.
-  The coin prompts the attract and `route`'s loading screen draw
-  (`TitleDrawCoinStatus`): with coins, `TitleDrawPrompt` (INSERT COIN,
-  the cart's file 15 texture, or PRESS START with the start lamp,
-  blinking) and `TitleDrawCredits`; on free play, "FreePlay" and PRESS
-  START.
-  The title (`TitleStart`, `titleTask`): one handler per `MenuState`
-  state (`init_titleStates_8c062168`, 19): the load; the export warning
-  (`njPrint`, 300 frames, once: `io`'s `IoMarkWarningShown_8c024996` marks it
-  shown); three logos of the title sheet (sprites 1, 5, 0), each faded in,
-  held and faded out; the title fading in on a 0xdcdcdc back colour, the
-  bus sliding in and the flag rising (a credit or a coin skips to PRESS
-  START); PRESS START, which takes a credit (`coin`'s `nlaCheckCreditEnough`) and
-  starts the game (`acceptStart`: `IoStartPlay`, then `io`'s
-  motor setup) or after 750 frames goes to the attract. On free play start
-  works from the first logo on. `TitleStart` (direct: straight to the
-  title) also reads a checksummed 52-byte block from the cartridge and
-  clears `var_tampered_8c173ca8` only on a good sum; while it is set, PRESS START
-  leaks `syMalloc(0x1400)` on about one frame in seven.
+- `10a94c_sd_pstm_get_drct_lev`, `10a9e0_sd_pstm_get_err`,
+  `10aaa4_sd_pstm_get_fx_lev`, `10ab4c_sd_pstm_get_pan`,
+  `10abf4_sd_pstm_get_pitch`, `10aca0_sd_pstm_get_total_smp_frame`,
+  `10ad48_sd_pstm_get_vol` (library, sg_sd 2.02.01's members, written
+  from the ROM; PSG): a PCM stream slot's state, read from sound memory.
+- `0fa268_sd_pstm_get_flg`, `1099f0_sd_pstm_get_cur_adr`,
+  `109bdc_sd_pstm_set_base_prm`,
+  `109cf0_sd_pstm_set_drct_lev`, `109db0_sd_pstm_set_fx_ch`,
+  `109e94_sd_pstm_set_fx_lev`, `109f54_sd_pstm_set_pan`,
+  `10a0ac_sd_pstm_set_pitch`, `10a290_sd_pstm_set_vol` (library, sg_sd
+  2.02.01's members, written from the ROM; PSG, the Set ones but
+  `sdPstmSetBasePrm` a BSG host command each): the PCM stream port's
+  per-slot state and parameters; levels and FX channel go to the driver
+  as host commands, pan, volume and pitch (with fades) through the
+  `sdDrvPstm*` members.
 
 - `023468_io`: DC `io`'s object and source, which carries the cabinet's
   I/O from 8C023BE8 on (`NAOMI_CHANGE_CABINET_IO`). The cabinet. `IoInit` clears the

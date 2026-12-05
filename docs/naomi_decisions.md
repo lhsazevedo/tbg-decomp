@@ -2930,6 +2930,25 @@ Each one says what was done and how to undo it.
     NAOMI matching build matches; dcdiff: P, D match. Undo: revert the
     commit.
 
+179. **NAOMI's library units build from asm; their C is moved out**
+    (2026-12-04, owner's call): the SDK and NAOMI Library code is not the
+    game, the matching build already proves its bytes, and its leaked or
+    SDK sources describe it. The 38 `lib/nl`, `lib/sdk` units built from C
+    (the library ports up to Taken 178: `0475c4`, `cart`, `coin`, `jvs`,
+    `04b1e4`, `04b1ac`, Shinobi's, sg_sd's, gdRmc, ...) build from their
+    `.src` again (`git mv` back from `naomi/asm/matched/lib/`, `; @library`
+    restored in `coin`, `jvs`, `04b1ac`); their C, headers and tests
+    (38 test groups) are backed up in `../tbg-experiments/naomi-lib-c`
+    with this commit's `build.py`, `tests.php` and checker allowlists.
+    Gone with them: per-unit SHC (`UNIT_SDKS`, SDK 1.00J for `cart`), the
+    `#pragma inline_asm` route, the library KEEP_PUBLIC and
+    NO_HEADER_ALLOWLIST entries and `naomi/src/lib/sdk` on the include
+    path. `0475c4.h`, `049b60_coin.h`, `049d8c_jvs.h` stay, trimmed to
+    what the game's C uses. Stock-member links (Taken 145-178) and carves
+    stay. NAOMI, original and Rev A matching builds match; NAOMI 1124/1124
+    and DC 488/488 tests pass; lint clean. Undo: revert the commit and
+    copy the backup back.
+
 ## Decided (2026-12-03)
 
 - **Guesses that match are committed**, each Taken entry marked "a guess, for
@@ -2965,8 +2984,7 @@ Each one says what was done and how to undo it.
   `0a6344.h`, `0a6e14.h`; `FUN_8c0a69e2` is `0a678c_gdRmc`'s since Taken
   170, which lists its siblings' `gdc.h` matches); naming them is one
   rename each.
-- **Name gdRmc's and `04bca4`'s functions `gdGdc*`, then port `0a6e14`
-  from `GDCTL_.C`?** (2026-12-03). `0a6e14` is NAOMI's build of Shinobi's
+- **Name gdRmc's and `04bca4`'s functions `gdGdc*`?** (2026-12-03). `0a6e14` is NAOMI's build of Shinobi's
   `GDCTL_` (`gdDcf*`, `gdFsGetGdDcf`): its first 0x214 bytes
   (`gdDcfInit_`..`gdDcfReset_`) are byte-identical to every 1.42J-R10.1
   `gdctl_` (NAOMI SDK's included), their relocations resolving
@@ -2977,22 +2995,7 @@ Each one says what was done and how to undo it.
   where the leak calls `gdGdcGetDrvStat`, `gdGdcCheckDmaTrans`,
   `gdGdcExecServer`, `gdGdcReset` and `gdGdcReqCmd`. Same compiled code
   with its relocation slots, so stronger than the call-site evidence above.
-  A port of `0a6e14` from the leak calls these by Sega's names: it waits on
-  this. `gdc.h` is Sega's private header (in no SDK): the names would be
-  declared by `0a678c_gdRmc.h` and `04bca4.h`.
-- **RMC (`0c3f50_rmc`) stays asm: a C draft matches 9 of 17 functions**
-  (2026-12-03). Draft, its fdiff and the variant script in
-  `naomi_wip/sdk_src_match/0c3f50_rmc_draft/`. Misses (normalised
-  instruction lines): `3f6c` 12, `3f8e` 9, `4022` 13, `4150` 32, `4214` 5,
-  `4244` 5, `433a` 6, `441a` 50, `4496` 26, `4510` 15. The ROM reloads
-  `drvstat` in `drvstat == 7 || drvstat == 6` (C keeps it in a register;
-  a `volatile` field matches RMC but breaks gdRmc's `694a`/`6b44`), does
-  not hoist the yield's address or constants out of `441a`/`4496`'s
-  loops, and picks other callee-saved registers in `4150`/`4510`. SHC
-  R10.1, R10, R11b, R9, 1.55J and 1.42J compile the draft the same;
-  `-nospeed`, `-speed`, `-loop`, `-inline`, no `-debug` do not help. The
-  draft also shows the state's fields (the last LBA at +8, sector size at
-  +0x84, bytes left to hand out at +0x74).
+  The labels are in the asm units (no port since Taken 179).
 - **`04bca4` is the Dreamcast boot ROM's GD server, hand-written asm**
   (2026-12-03). Its `FUN_8c04bd7c`..data (8C04BD7C-8C04BFB8) is
   byte-identical to the boot ROM images' (`btrf5011.bin` and others) but
@@ -3007,40 +3010,10 @@ Each one says what was done and how to undo it.
   on the two-symbol relocation: patch in
   `naomi_wip/sdk_src_match/04bca4_symbolic_table.patch`, for when
   sh4objtest reads them (yours: its release flow).
-- **kmutil and njTexLow_ from C?** (2026-12-03, Taken 174, 175). Both
-  stay asm. kmutil's C would need, besides its two register misses, what
-  the build does not have: per-unit SHC options (Kamui's `-speed
-  -extra=a=800`; every C unit now takes `shc.sub`'s `-size`) and Kamui 1's
-  headers (R9's `kamui.h`, `kmutil.h`; no SDK the build points at has
-  them: a `DC_SDK_R9` root, or the types the unit uses in its own header).
-  `njTexLow_` is one hand-edited instruction short of C
-  (`njReleaseTextureLow`'s push); as for `syCache_` (Taken 161), asm is
-  its source form.
-- **`04b554` (`nlajmold.c`): where `nlaOldJAMMAIOID` is declared**
-  (2026-12-03). The C byte-matches (`nlajmold.c` 1.2, P 700 bytes, 10
-  relocations) but for one declaration: `nlaInitOldJAMMA` reads
-  `0475c4`'s `nlaOldJAMMAIOID`, the last public B symbol before
-  `var_8c2535e0`, after ~50 statics. Any declaration in `0475c4.h` (`[128]`
-  or `[]`) moves it ahead of them, since B follows first declaration, and
-  the NAOMI build differs. Sega's `nlajmold.c` declares it locally
-  (`extern char nlaOldJAMMAIOID[];`), and no NAOMI SDK header declares it.
-  Options: (a) Sega's local extern in `04b554.c`, an exception to the
-  no-local-extern rule (check_naming flags it); (b) the B-layout pattern:
-  every B symbol from `var_8c252674` to `nlaOldJAMMAIOID` declared public
-  in `0475c4.h` in address order, with KEEP_PUBLIC entries (~50 symbols
-  of another unit for one extern). Draft without the declaration:
-  `naomi_wip/sdk_src_match/04b554_draft.c`; no tests yet, the unit still
-  builds from asm.
 - **For review: guesses committed on a match** (Decided 2026-12-03): Taken
-  126 (`var_8c2535e0` a one-member struct), 127 (the
-  `nlaJAMMAAcknowledge2` pair's unassigned `ret` and dead `continue`), 130
-  (`nlaCheckCreditEnough`'s unsequenced `coin` store), 136 (`var_8c253350`
-  a one-element array, or one buffer with `var_8c253354`), 137
-  (`nlaLoadBootService`'s empty dead `if (0)`), 139 (`TitleDrawPrompt`'s
-  unused `credit` local and one-element `anim`; replaces Taken 124), 140
-  (`FUN_8c047716`'s inline identity `backupId`), 142 (`FUN_8c0478ec`'s
-  `size` pointer set in its read and its `unsigned int` view), 177
-  (`FUN_8c0c1fbc`'s block fields read through a private-type local).
+  139 (`TitleDrawPrompt`'s unused `credit` local and one-element `anim`;
+  replaces Taken 124). The library ones (126, 127, 130, 136, 137, 140, 142,
+  177) went with their C (Taken 179).
 - **Revisit after the 100% match** (Decided 2026-12-02): the retail
   dead-code guesses that do not stand on a match or whose content is
   guessed, probably with a stronger agent: Taken 117 (`IoApplyVolume`,
@@ -3063,446 +3036,6 @@ Each one says what was done and how to undo it.
   between the load and the store clears the last and previous-node
   registers, so the word is picked into r3 again; the ROM's r2 means r3
   was still recent there.
-- **`0475c4`: every function matches and the unit builds from C** (Taken 143; 127; `FUN_8c0478ec` by Taken 142, `FUN_8c047716` by Taken 140, `nlaLoadBootService` by Taken 137, the CRC four by Taken 125, `nlaUpdateTotalTime` by Taken 126, the `nlaJAMMAAcknowledge2` pair by Taken 127, `FUN_8c048a20` by Taken 129, `nlaCheckCreditEnough` by Taken 130, `FUN_8c048492` by Taken 136); the unit was built
-  from `naomi/asm/0475c4.src` until Taken 143. Diff lines from
-  `~/code/tweaking/naomi_wip/helpers_0475c4/tcc.sh`:
-  Fourth pass: the counts reproduce (504 lines); the forcing oracle runs
-  through `helpers_0475c4/oracle.sh` (reference objects from
-  `build_objs.py 0475c4`). `libam.lib`'s later `nlam`, disassembled, has
-  the ROM's bytes for `nlaCheckCreditEnough`, `nlaLoadBootService`,
-  `nlaUpdateTotalTime` and `FUN_8c04761a`: the same source, nothing new
-  to read from it. `NLA_CREDIT_CONF`'s unsigned fields (nlam.h) in
-  `CreditConf`: neutral, not kept. No source change kept.
-  Declaration pass (2026-12-02, no change kept; variants in
-  `naomi_wip/decl/`, `vary.py`): every candidate global keeps its own
-  pool entry in the ROM, so none is a struct or array reached off one
-  base (as an array or struct, `var_8c252678`-`680`, `var_8c2526ac`-`bc`,
-  `var_8c2526c0`/`d2` and `var_8c253344`/`348` break matched functions:
-  +60 to +440).
-  - `var_8c252678` as `Uint8 *` (the backup area's base; the size then a
-    pointer difference): SHC no longer folds the stored constant, so
-    `FUN_8c04778c` reloads it as the ROM does, and the CRC functions get
-    the ROM's `sub; neg; add #0xf8` grouping. What is left is scratch
-    picks and the 0xa0200100 web: `FUN_8c04778c` 49 -> 37 with `b`
-    assigned with the store (`var_8c252680 = b = ...`), but
-    `FUN_8c04761a` 14 -> 16, `FUN_8c047678` 18 -> 20, `FUN_8c047750` 18
-    -> 30 (22 with `size` before `b`); best total 504 -> 498, nothing
-    reaches 0. `Uint32`/`int` (the size unsigned): the CRC functions 10,
-    14, 32, 10 but the old grouping, `FUN_8c04778c` 52. `Uint32 *`, `char
-    *`: as `Uint8 *` or no effect. A finding for the owner: the ROM's
-    size is a pointer difference against this base.
-  - `var_8c2526b4` (`FUN_8c0478ec`): `volatile` 13 (others +40), `int`
-    28, `unsigned long` and `var_8c2526ac` as `Uint32 *`: no effect.
-  - `var_8c252684` (`nlaUpdateTotalTime`) as a two-word struct pointer: no
-    effect; `int *` 14, `Uint32 (*)[2]` 25, `var_8c2535e0` `Uint32` 10.
-  - `var_8c2526c0`/`d2` (`FUN_8c048a20`) as `EepromRecord[2]`: 30.
-  - `var_8c253344`/`348` (`FUN_8c048492`) as `unsigned long *` or `int *`:
-    no effect (the `__divls` stays).
-  CRC pointer pass (2026-12-02, Taken 116; variants in
-  `naomi_wip/crcptr/`, `v1.py`..`v10.py` with their `.out`): 504 -> 449.
-  - The helper's body, `Uint8 *` in place: `0xf8 - (p->data_0x08 -
-    var_8c252678)` kept. Neutral: `(Uint32)`/`(int)` on the difference,
-    `0xf8U`, `sizeof(SystemBackup)`, `&p->data_0x08[0]`, `(Uint8 *)
-    &p->data_0x08`, `(Uint8 *)` on both operands, an `unsigned long`
-    return, `-(..) + 0xf8`, the result in a local. Worse or the grouping
-    lost: `var_8c252678 + 0xf8 - p->data_0x08` (fewer lines, but `sub`
-    without `neg`: not the ROM's), `(Uint8 *) p + 8` (514), an `int`
-    return (544), the difference in a local (542), the helper taking
-    `a->data_0x08` (542), written out at the call sites (560), a
-    no-argument helper reading `var_8c25267c` (523). The base as a
-    second parameter or a local in the helper (`backupSize(a,
-    var_8c252678)`): `FUN_8c047716` 20, `FUN_8c047750` 14, but
-    `FUN_8c04761a`/`678` 20-34 and `FUN_8c04778c` 10 under the kept
-    order: best total 459, not kept.
-  - `FUN_8c04761a` (14), `FUN_8c047678` (18): `a`, size, `b` 14/18 (was
-    16/20 with `a`, `b`, size); `b` first neutral; the size in the call
-    (29/27), `b` after the call (30/34, 49/45), the stores reordered
-    (26/30). Left: the ROM loads `b` before the size's `add #8` and holds
-    the base in r1, `a + 8` in r2; no order gives both (`a`, `b`, size
-    swaps the registers back).
-  - `FUN_8c047716` (24), `FUN_8c047750` (16): a `crc` local, each of the
-    three orders of `a`/`b`/size, initialisers or assignments
-    (identical), the size in the call (23-31). Left: 7716's two slots are
-    swapped (the ROM has `b` at 0, the size at 4); the oracle's `reg:`
-    and `order:` forces do not move slots. 7750: `b`'s load scheduled
-    after the size, the ROM's before.
-  - `FUN_8c04778c` (6): the store and read-back of `var_8c252680` with
-    `b` after `sumA`; `b` read with `a` (8), `b` first (12), `var_8c252680
-    = b = ..` (37), `b` a constant (37), the size before `b` (30) or the
-    sums (34), `sumB` first (30), 28 orders of the five stores (12 to
-    44). Left: the ROM loads 0xf8 early (with the stores) and 0xa0200000
-    before `var_8c252684`'s address.
-  - `FUN_8c04761a` (14), `FUN_8c047678` (18), `FUN_8c047716` (34),
-    `FUN_8c047750` (18): NAOMI computes the CRC's length as
-    `(a + 8) - base`, negated, plus 0xf8, and stores it to a stack slot
-    nothing reads (`FUN_8c047716`: a second slot holds `b`); ours folds it
-    to `-(a + 8) + base + 0xf8` with no slot. A `#pragma inline` helper
-    (`backupSize`) gives the slot in all four and is kept as a hypothesis:
-    with the expression written out instead they are 30, 28, 34 and 32
-    (`FUN_8c04778c` 53); what remains is the loads' order. No effect or
-    worse: `&a->data_0x08`, `(a + 1)`, `Uint8 *`/`int` differences,
-    `(Uint32) var + 0xf8 - ...`, a local for the offset, a second `base`
-    parameter, `volatile`, a `Uint16` return; the helper's difference in a
-    local (31), a `Uint8 *` pointer difference (16), two assignments (38);
-    the permuter on `FUN_8c04761a` (5 min): nothing.
-    Third pass (Taken 96), the helper's body: the difference in a local
-    (31), `-(..) + 0xf8` (15), a `Uint8 *` difference (16), an `(int)`
-    cast (20), `size = 0xf8; size -= ..` (27); the helper taking the
-    offset (`0xf8 - off`, 31) or `a->data_0x08` (27). None keeps the ROM's
-    `sub; neg` grouping.
-  - `FUN_8c04778c` (49): NAOMI reloads `var_8c252678` after storing
-    0xa0200008 into it; ours propagates the constant (the sum's length
-    becomes 0xa0200100 - (a + 8), CSE'd with `b`). `volatile` on the
-    pointer reloads it (47) but costs a second pool load. The ROM reloads
-    `var_8c25267c` too; the five stores in an inline helper: 50 and 62.
-    Third pass: `var_8c25267c = var_8c252678;` (52); the chain
-    `var_8c25267c = var_8c252678 = ...` (47, the base still folds: not
-    kept); the permuter (5 min, 4042 compiles): d3 32 -> 30 by swapping
-    the `sum` reads, the base still folded.
-  - `FUN_8c0478ec` (4, was 22; Taken 119): NAOMI reads `var_8c2526b4`
-    twice for the second copy (destination and count); ours CSEs it. All 36 orders of the six
-    assignments: no match (best 15). An inline word-copy helper for one or
-    both copies: 21, 25.
-    Third pass: `var_8c2526b4` `volatile` (13, but the unit +32); an
-    inline `copyOut(size, dst)` mirroring `FUN_8c0479f8` (33), one taking
-    only `dst` (23); `dst += size >> 2` (40); the permuter (5 min, 880
-    compiles): nothing.
-  Combination pass (2026-12-02, Taken 119; `naomi_wip/lib_combo`, the io
-  harness generalised: 493 recorded moves, about 10k scored subsets up to
-  three moves, `moves/` and `combos_*.jsonl`): 449 -> 431.
-  - CRC family, the helper's body (15 forms) against each function's read
-    orders and types: nothing reaches 0 or improves without others
-    getting worse. Integer operands (`(Uint32)`/`(int)` on both) give
-    `FUN_8c047716` 14 and, with `a`, `b`, size, `FUN_8c047750` 12: the
-    ROM's load order, but SHC reassociates the arithmetic (`neg; add base;
-    add 0xf8`, not the ROM's `sub; neg; add`), and `FUN_8c04778c` 37.
-    `FUN_8c047716`'s slots stay swapped in every variant. The size as a
-    plain local kept alive by dead code (before or after the call: 23-48)
-    and the call's data argument written apart (`&a->data_0x08[0]`, a
-    cast: neutral) do not replace the inline helper.
-  - `FUN_8c04761a`/`FUN_8c047678`, `a`, `b`, size (16/20): the oracle
-    reaches T1 dist 2 (was 6); left, base and `a + 8` swap r1/r2 (shcgen's
-    picks: the ROM evaluates the base first) and `b`'s load follows.
-    Scratch-pick pass (2026-12-02, R10.1 tools), `FUN_8c04761a` with `a`,
-    `b`, size: the swap is one pick, the helper's first (unit pick 19,
-    preferred any of r0..r3: r3 holds `&var_8c252680`, so the scan takes
-    r2). Forced to r1, every register is the ROM's; left, `add #8` before
-    `b`'s load (the ROM's after it), dist 2. For r1, r2 must be in use at
-    that pick in the ROM's source.
-    `FUN_8c04778c` with `a`, `b`, `sumA`, `sumB`, size (8, the forwarded
-    `b`): 0xf8 is the helper's third pick (unit pick 84); forced to r1, all
-    registers are the ROM's and the hoist follows, leaving the order of
-    the 0xa0200000 and `&var_8c252684` loads (dist 2). It takes r3 because
-    the pick before it is `a + 8`'s (r13), not the base's (r3). Read
-    together with `FUN_8c04761a`'s pick 19: in both, the ROM's picks fit
-    the helper generating `a + 8` before the base load, ours the base
-    first.
-    Helper forms for that order (the call sites as they are; `naomi_wip/
-    r10_picks/v_bs.py`): a `(Uint8 *)` cast on the base, `+ 0`, `(Uint8
-    *) &p->data_0x08`, an `(int)` difference, `0xf8 + -(..)`: 423, no
-    change; `end`/`base` locals 476-492, `(Uint8 *) p + 8` 458. Not yet
-    crossed with the `a`, `b`, size orders.
-    Superseded by Taken 125 for four of them. Agent pass (2026-12-03,
-    `naomi_wip/r10_picks/agent_d`) on what is left:
-  - `nlaLoadBootService` (8): the two constants tie in hash bucket 0 and
-    the tie follows creation order, the block walk over each block's use
-    list, which is in reverse statement order: the compare constant (the
-    later statement) is entered before the mask. Only 0x0c010000 -1 or
-    the mask +1 match (oracle); in the loop each occurrence weighs 4, so
-    no count reaches either. `(*p++ & m) != c` 24, `(v & m) != c` 16, `(v
-    = *p++ & m) != c` 24, the comma form 8, `(v &= m) != c` 16, `c != (v
-    &= m)` 16, `c != v` 8, `c != (v = *p++ & m)` 24.
-  - `FUN_8c047716` (6): slots are numbered by descending read frequency;
-    `size` shares slot -1 with the helper's return temporary (2 against
-    `b`'s 1), the ROM needs it at 1 or less (`slot:4=-2 slot:6=-1` gives
-    the ROM's bytes; `order:6,4` nothing). The size in the call gives `b`
-    `@R15` but drops the slot store (23); no `crc` local 10; `crc`
-    `Uint32`/`int` 6; `a->crc_0x00 = crc = ..` 10; a `Uint16` size 25;
-    the size assigned after the declarations 6.
-    Third look (2026-12-03, `naomi_wip/r10_picks/agent_k`): `size` alone
-    holds slot -1 with frequency 2 (the helper's return copy is its second
-    read), `b` slot -2 with 1; the ROM needs `size` at 1 or `b` at 2. Every
-    form dropping the helper's temp also drops `size`'s slot (23); every
-    dead read of `b` raises its priori (r13, 29); helper shapes (a local,
-    `+ 0`, a cast) 6, an out-pointer helper 14, `backupCrc(a,
-    backupSize(a))` 14. Resolved by Taken 140.
-  - `FUN_8c04778c`: `b` read before `sumA` (`a`, `b`, `sumA`, `sumB`,
-    size: 8) gives the ROM's `mov r3,r12` (the stored 0xa0200100
-    forwarded to `b`; any read through a pointer between the store and
-    `b` stops it). Left, 0xf8 picked into r3 after the `sub` (the ROM:
-    r1, hoisted into the stores) and the 0xa0200000 load's place; none
-    of 238 store orders under it, nor the helper forms, move them.
-  - `FUN_8c0478ec`: see Taken 119; left, the second loop's word
-    temporary (r3 vs r2), not moved by types, loop forms, the first
-    block's order or the dead store's place and content.
-    Agent pass (2026-12-03, `naomi_wip/r10_picks/agent_l`): the deciding
-    pick is the second loop's first body value (unit pick 154;
-    `scratch:154=r3` gives the ROM's bytes), the word then takes the next
-    free register. For 154 to be r3, r3 must hold a cache entry at the
-    while-entry jump's pick and not be in the `n` statement's node; the
-    dead `if` empties the cache, `n`'s pick takes r3, so the entry must be
-    created after the block, which only `src =` (its address load) can
-    do. Those orders (d,B,s,n; d,s,B,n; n,B,d,s; n,B,s,d: 14-22) give the
-    word r2 but swap the second copy's registers: the ROM's src r4, n r5,
-    dst r6 needs profits (n 0, d 0, s 1), which only `src`, `dst`, block,
-    `n` gives. The two contradict in all 24 orders x 3 contents; volatile
-    casts 15-27, `&&`/`?:`/comma dead forms 22, `while (0)` 16, `goto` 30,
-    a second dead block with `var_8c252674++` 7.
-  Second combination pass (2026-12-02, Taken 120-121; `naomi_wip/lib_combo`,
-  seeds `lbs*`, `utt*`, `cce*`, `a20*`, `ack*`: about 140 moves, 2.7k
-  subsets up to three): 431 -> 395.
-  - `nlaLoadBootService` (8): the oracle's table puts 0x0c010000 and the
-    mask in bucket 0 (both priori 4); 0x0c010000 at priori 3 matches.
-    `copyBoot(var_8c2528fc, ..)` (the global read back) gives the ROM's
-    registers (4; left, the load the ROM does not have): not kept, the
-    ROM copies to the constant. It drops 0xac018000 from the candidates,
-    so the quicksort's input changes. No effect: the copy's constants as
-    other types or forms, the helper's parameter types, the store's
-    place; worse: an inline validity helper (26-31), `src`/`dst`/`mask`/
-    magic locals (12-34), the read-back in a local or chain (15-16), the
-    copy written out (20).
-  - `nlaUpdateTotalTime` (6): an inline RTC helper (16-38), an inline
-    elapsed or store helper (16-25), a `start` or `base` local (14-30),
-    `now + (p[1] - start)` (10), comma form (31); `*(p + 1)`, `register`:
-    6.
-  - `nlaCheckCreditEnough` (16): the arms as the ROM has them: the second
-    a plain indexed store, the first `coin = &field_0x30[0]; coin[0] =
-    coin[1] = 0;` (`&..[0]`, not the array: with the plain arm the 0
-    stops being a candidate). Same count (16), but all of it is one
-    swap, `&var_8c252a40` and `sequence * 4` in r10/r11; the oracle
-    matches with `coin`'s priori -1 only (its three references to two).
-    `coin = &field_0x30[1]; field_0x30[0] = *coin = 0;` (two references)
-    gives the registers (12) but not the arm. No effect: block-scoped
-    `coin`, an inline helper, `+ 0`, declaration orders; worse: a `work`
-    pointer (24-54), the chute forms (20-42).
-  - `FUN_8c048a20` (12, Taken 120): the last copy's 6 assignment orders,
-    the second copy's 6, the 6 declaration orders of `src`/`dst`/`n`, an
-    inline copy helper (38), a `for` count (34), the copy through `p`:
-    none moves it.
-  - `nlaJAMMAAcknowledge2` pair (7 with Taken 121, since reverted): the
-    copy as pointer loops (`p`, `top`, `end`, `while`/`for`): 10-32 with
-    the `ret` loop.
-  Compiler pass after Taken 116 (2026-12-02, at 423 lines;
-  `naomi_wip/shcvers_crc`, the earlier sweep's `run.sh`/`vcc.py` plus the
-  katana SDKs): the CRC functions give 14, 18, 24, 16 and 6 under 120j's,
-  130j's, 142j's and 155j's SHC as under R10.1 (100j: 26, 24, 30, 26, 26).
-  R9's SHC (its own `shcfrt`/`shcgen`/`shcpep`, not tried before; R10 and
-  R11b's are R10.1's) compiles the unit byte for byte as R10.1. No 0475c4
-  function gets closer under any of them: the misses are not a compiler
-  version.
-  - Batch 2 (Taken 84), six more:
-    - `nlaLoadBootService` (8, was 16): `v &= 0x0fff0000;` as its own
-      statement gives the word r4 (the oracle's `v +2`). Left: 0x0c010000 and
-      the mask swap r0/r6; the oracle matches with 0x0c010000's count -1 (or
-      the mask and 8 +1), a tie of two bucket-0 numbers the statement order
-      does not move. No effect: `v = *p++ & mask`, the test without `v`,
-      operand orders, `v = v & mask`, `(v &= mask) != ..`, declaration orders.
-      Third pass: `p[i]` (12), `if (v == ..) continue; return;` (15),
-      `break` and a test of `i` after the loop (19, 20), a `do`/`while`
-      (8), the constant first (8).
-      Fourth pass: the oracle shows the tie (0x0c010000 and the mask both
-      priori 4, profit 1). No effect: `v` as `int`, `long` or `Sint32`,
-      `int *p`, a `U` on either constant, `p` set at its declaration or
-      before the global's store, the compare constant as `0x0c010000 &
-      0x0fff0000`, a `while` loop; worse: `i` unsigned (10), `p[i]` (12),
-      `<= 7` (12), the `continue` form (15), counting down (20).
-    - `FUN_8c048492` (439): ours calls `__divls` for the frame length's
-      pointer difference (NAOMI shifts), so it saves PR and the frame is
-      allocated differently; NAOMI also keeps the address's low byte in a
-      stack slot for the checksum. Not pursued further.
-    - `FUN_8c048a20` (12, was 20; Taken 120): NAOMI spills the frame pointer to a stack slot
-      once more and swaps the last copy's two registers. Tried: a second
-      pointer to the frame (83), statement orders of the last copy. Oracle:
-      the last copy's `src` +1 halves it (d3 13 -> 7); `src = var_8c2526e4;
-      src += 18` (34), `p = frame` for either reset (71), `&frame[0]` in the
-      calls (89), an inline byte-copy helper for the last two copies (36).
-      Third pass: the copies as counted `for (n = 0; n < N; n++)` loops
-      (the 0x80 one: 20; the 18s: 32-36); the permuter (5 min, 3427
-      compiles): nothing.
-      Fourth pass: the oracle again: `src`'s priori +1 (d3 13 -> 7), an
-      18-byte copy's `n` -1 worse (d3 18, 21).
-    - `FUN_8c048b1c` and `nlaVersionInfo`: match (Taken 96).
-  - Batch 3 (Taken 85), four more:
-    - `nlaJAMMAAcknowledge2` (25) and `nlaJAMMAAcknowledge2Double` (17): an
-      unassigned `ret` tested in the send loop gives 7 and 7 (Taken 121,
-      reverted 2026-12-02: not a match). SHC reads it as `mov r15,r0`, the
-      ROM's test, and the 68-byte frame follows; left, the copy loop's
-      `bra` entry. Owner (2026-12-02): keep this open, the function needs
-      more work; variables nothing reads do happen in this code, so the
-      store `top = nlaInput6149` alone (below) is no reason to drop a form.
-      The
-      ROM's send loop tests `r15 == -1` (the address of the frame slot that
-      holds `top` and later `nlaInput6149`), so it never retries. Ours keeps
-      that behaviour with `while ((int) &top == -1)` (commented), which costs
-      the shared slot (frame +4) and the copy loop's `bra` entry.
-      `while (mpdrv_setcmd(...) == -1)` is 16 but retries (a test shows it);
-      one plain call 59. Tried: a `ret` local's address (22), `top` reused as
-      the copy pointer (19), index and pointer copy loops.
-      Third pass: the permuter on `nlaJAMMAAcknowledge2Double` (5 min, 4077
-      compiles): nothing.
-      Fourth pass: the ROM's one slot (r15) holds `top`, then
-      `nlaInput6149` before the copy loop; ours stores that value to a
-      second slot (a spilled CSE, never read), hence 72 bytes. `top =
-      nlaInput6149;` plus the copy as `for (p = nlaInput6149; p <
-      nlaInput6149 + 16; p++) *p = *src++;` gives the ROM's 68-byte frame
-      and slot (`Double` 17 -> 13, `Acknowledge2` 25 -> 21); left, SHC
-      guards the loop's entry where the ROM branches to the test. Not
-      kept: the store's only reader would be the never-true `&top` test,
-      and the ROM's store reads as well as our spill sharing `top`'s slot,
-      which a spilled (not address-taken) `top` would do; then the `r15 ==
-      -1` test is not `&top`, and no C names that address. A finding for
-      the owner. Others: `top = nlaInput6149` with the index loop (18; 16
-      with the store between `src`'s two lines), `top` as the copy pointer
-      (31, 32), `p = top`-based loops (17-23: `p < top + 16` rereads the
-      slot), `p = top = ..` (23-29), a `while` (27).
-    - `nlaCheckCreditEnough` (16, was 55; 18 before Taken 96): a `coin` pointer local set in
-      each arm (`coin = field_0x30; coin[0] = coin[1] = 0;` /
-      `coin = &field_0x30[chute]; *coin = 0;`) gives the ROM's `work + 48`
-      and `@(4)`. Left: ours keeps 0 in r6 for `chute = 0` and both arms and
-      merges the arms' last store; the ROM loads 0 in each. The oracle cannot
-      drop 0's candidacy (0 -1: worse). No effect or worse: the pointer set
-      once before the `if` (37), only in the first arm (57), `coin += chute`
-      (52), separate zero stores (43), the arms swapped (37).
-      Third pass: `chute` as `== 0 ? 0 : pl` (16, kept: the ROM's `bra`
-      with `mov #0` in its slot); `chute ? pl : 0` (43), the `if` negated
-      (18), `chute = 0; if (..) chute = pl;` (19). With it: the second arm
-      as a plain indexed store (33), both arms plain (47), `coin =
-      field_0x30; coin[chute] = 0;` (17), separate stores (110), the arms
-      swapped (16). Left: both arms' zero still shares r6 and the last
-      store merges. The permuter (5 min, before the ternary): nothing.
-      Fourth pass: title's unsigned-zero rule does not reach it. The 0 is
-      an allocator candidate (priori 2, r6, hoisted into the `bf/s` slot)
-      whatever the zeros' types: `field_0x30` `Uint32`, `int *coin`, `0u`
-      in either arm, `chute` `Uint32`, `(Uint8)`/`(Uint16)` zeros: all 16.
-      The second arm as a plain indexed store (the ROM's shape there: an r1
-      temporary, no merged store) is 33 with each of them, the 0 still
-      hoisted. A `switch` (40-53), `else if (== 1)` (59), the `!= 0` arm
-      first (41).
-    - `nlaUpdateTotalTime` (6): `&var_8c2535e0` loaded before the `or` and
-      `p[1]` read after the subtraction. Tried: `int`/`Uint32` for the time,
-      `-=` first, operand orders, the global typed `Uint32 *` (kept: 10 -> 6).
-      Then: `hi`/`lo` locals (24), an `elapsed`/`total` local (15-16),
-      `p = var_8c252684` (25), every operand order of the sum (10-14), the
-      RTC in two statements (6); the permuter (5 min, 1092 evaluations)
-      found nothing. Oracle: only two lregs, the miss is a scratch pick (the
-      second word read into r0 after the `sub`); its scratch forcing did
-      not run under R10.1 then (it does since 2026-12-02: the scratch-pick tools entry at the top of Open).
-      Third pass: `(Uint16)` casts for the masks (6), `volatile Uint16`
-      reads (10), `* 0x10000` (6), `+` for the `|` (6). `libam.lib`'s later
-      `nlam` has the ROM's bytes for this function.
-      Fourth pass: `var_8c2535e0` `Uint32` (10), `now` `Uint32` (14),
-      both (14), `now -= ..` first (16), `p[1]` first (10), `now + p[1] -
-      start` (10), the RTC reads non-volatile (10), the RTC expression in
-      the sum (27, 29); `*p` for `p[0]`, explicit parentheses, `volatile
-      int`/`long` reads, a `(Uint16)` low half: 6.
-      Scratch-pick pass (2026-12-02, R10.1 tools): one pick. Forcing
-      `p[1]`'s pick (unit pick 1669) to r0 gives the ROM's listing, the
-      schedule included. It takes r1 because r0 holds `var_8c2535e0`'s
-      value as a cached variable (category 4; r1 is empty but the last
-      pick, 3); the ROM's source leaves r0 uncached there. `var_8c2535e0`
-      `volatile`: r0, but the address load stays after the `or` and
-      `nlaInitSystem`'s write moves (2, writer 4); a `volatile` cast at this
-      read 12; a one-element array 14 (writer 16); `now -= ..` first puts
-      the load before the `or` but rotates the registers (16).
-  - `FUN_8c048492` now 257 (was 439): `(addr & 0xff) << 24` in the frame
-    header (the ROM keeps `addr & 0xff` in a frame slot for the checksum)
-    and the checksum loop as `do {} while (--i)`. The `__divls` is not the
-    pointer types: SHC hoists the constant divisor 4 of
-    `var_8c253348 - var_8c253344` into a callee-saved register (r9), and a
-    register divisor is a call; the ROM has no register left for it (r8 holds
-    the checksum, which ours spills). `((int) p - (int) q) / 4` and
-    `(Uint8 *)` casts hoist it the same way; goto loops, `register`,
-    `char`/`Uint8` sums made it worse. Stopped there. Oracle (one run): 4 is
-    a candidate (priori 10, r9) and forcing cannot drop a candidate, so the
-    ROM's source must have fewer uses of 4 per block.
-    Third pass: the checksum as `for (i = 0; i < 24; i++)` (269).
-    Fourth pass: the frame length through a `#pragma inline` helper
-    (454-458, it moves the whole unit), an `(int)`, `(Uint32)` or `(long)`
-    cast of the difference (257), the `- 3` inside it (263).
-- **`cart`: every function matches and the unit builds from C** (Taken 144;
-  built with SHC 5.0 since Taken 104). Before Taken 144, one function did not
-  match (`nlaPFSBDecodeRead`), so the unit was built from `naomi/asm/0474b0_cart.src`.
-  Counts under SHC 5.0 (`naomi_wip/helpers_cart/tcc.sh`, now through
-  `UNIT_SDKS`): Request 0, Read 55. The passes below measured R10.1's SHC
-  unless they say otherwise. Both differed only in
-  registers: `nlaPFSBDecodeRequest` in three scratch picks (`&nlaPFSBBank` and
-  0xc000 swap r0/r1; the loop's index copy r1/r2), `nlaPFSBDecodeRead` in its
-  allocation (`&nlaPFSBBank`, 0x4001 and the port's low-half address tie at
-  priori 4; NAOMI holds the address in r0, the low half in r13 and reads the
-  data into r13). Measured without effect: the `|` operand orders, `& 0xffff`
-  for the casts, `0x4000 | 1`, a 32-bit offset with the flags in bits 31-30,
-  locals for the offset, the count and the read word (and their types and
-  declaration order), the parameters' types, `volatile` and `Uint16` flags,
-  the flags' name, the early return as `if`/`else`. The forcing oracle runs on
-  `naomi/src` units after two local patches (`fleet2/oracle/m`: `paths.py`
-  lists them, `force.py` links `naomi/`); its scratch-pick listing is wrong
-  under R10.1. Counts (`naomi_wip/helpers_cart/tcc.sh`): Request 12, Read 71.
-  Pass 2 (2026-11-30, no change kept):
-  - `nlasec.lib` (rev 1.4, Jan 2000; `nlasec.h` rev 1.3 added
-    `nlaNRSDecodeRead`, the ROM's is older): its `DecodeRequest` is byte for
-    byte our compile, picks included, so the ROM's rev differs in source (or
-    compiler) there. Its `DecodeRead` has the ROM's prologue allocation (LOW
-    r13, 0x4001 r11, `&nlaPFSBBank` r0) and reads into r13, but shifts the
-    size in place (word in r7); ours differs from both.
-  - Read, oracle: LOW, `&nlaPFSBBank`, 0x4001 and HIGH all tie at pr=4, so
-    their rank order follows the lreg set (any loop-local change reshuffles
-    it). The ROM's order is LOW > bank > 0x4001 > HIGH; the rank-2 callee-saved
-    lreg is renamed to r0 by a later pass unless its register is reused (the
-    ROM keeps r13 because the loop's read shares it, and renames bank's r12).
-    `reg:` forcing with a separate read local (`Uint32 data; int word`) gives
-    the ROM's loop (copied `size / 2` in r7, word r6, i r4, read r13); the
-    prologue then renames HIGH instead. Not reached from source.
-  - Read, measured: `Uint32 data` + `int word = (Uint16) data` 77;
-    `Uint16 word` 73 (`shlr8`, the ROM shifts with `shad`); `(Uint16) data`
-    at the uses 73; `& 0xffff` 71-77; `dst[0]`/`dst[1]`, `dst += 2` 81;
-    `Uint16 data` 77; `Sint32` 77. Permuter 5 min: only the last three port
-    stores moved into the `for` init (T1, not a source form).
-  - Request: a `bank` local 28; `(Uint16) nlaPFSBBank` 12; four more `|`
-    orders 12. Its picks fit `0xc000` being picked before `&nlaPFSBBank`
-    (r1, then r0); the ROM picks the bank first.
-  Pass 3 (2026-12-01, no change kept):
-  - **The ROM's nlasec was built with an older SHC.** The unit as it stands,
-    compiled with `dc_sdk/100j`'s SHC 5.0r28 (also 120j's 5.0r32, 130j's
-    5.1r01; matching options, the headers inlined since those SDKs choke on
-    `includes.h`): `nlaPFSBDecodeRequest` matches (12 -> 0, `AccessBank`
-    still does), and Read's push order and prologue scratch picks become the
-    ROM's (71 -> 55; 57 with 5.0r32/5.1r01). 142j's 5.1r04 and 155j/R10.1's
-    5.1r08 give 12/71. So Request's picks are a compiler difference, not
-    source; `cart` is built with SHC 5.0 (Decided 2026-12-01, Taken 104;
-    no other unit wants one, see the next item).
-    Script: `naomi_wip/matching/out/cart/vers/cc.sh VER FILE.c`.
-  - **The other units, same axis** (the C unchanged, `tcc.sh`'s options;
-    functions with a diff / diff lines; 142j's output is 155j's byte for
-    byte):
-
-    | unit | fns | R10.1, 142j | 130j (5.1r01) | 120j (5.0r32) | 100j (5.0r28) |
-    |---|---|---|---|---|---|
-    | `0475c4` | 127 | 13 / 504 | 36 / 1018 | 36 / 1018 | 72 / 1480 |
-    | `cabinet` | 57 | 9 / 411 | 14 / 507 | 14 / 507 | 30 / 655 |
-    | `title` | 100 | 8 / 267 | 15 / 544 | 35 / 1021 | 86 / 1647 |
-
-    (`cabinet`'s 9 count `compareStage`/`compareScore`'s trailing `RTS`.) No
-    function gets closer under an older SHC and many that match break, so
-    libam's `nlam` and the game were built with 5.1r04 or later; only
-    `nlasec` is old. Script: `naomi_wip/matching/out/shcvers/run.sh`.
-  - Read, under 5.0r28, what is left is allocation only: LOW must be the
-    rank-2 lreg (r13), the bank r12 (renamed to r0) and 0x4001 r11, with the
-    loop's read in its own lreg sharing r13. R10.1 oracle: `order:1,4,3,2`
-    gives that rank order; the late pass then renames LOW's r13 to r0, unless
-    the read is a separate local forced to r13 (`order:1,4,3,5,2 reg:10=r13`
-    on the `data` variant leaves only scratch picks).
-  - Read, measured (R10.1 / 5.0r28): the loop counter as the dead `addr`
-    parameter, `for (addr = 0; addr < size / 2; addr++)`, 58 / 38 (the ROM's
-    loop: `size / 2` copied to r7, the counter in r4); known, not applied
-    (Decided 2026-12-01). Also `key` reused as the word 65 / 49, `key` as the raw read
-    62 / 42, a `data` local 70-77 / 48-65, `Uint16 word` 42 (5.0r28), `&
-    0xffff` 38, the assignment inside the store 54, `nlasec.h`'s
-    prototype types (`char *`, `unsigned short passcode`) 71, `int`/`long`/
-    `unsigned int` bank 71 (`short` 73), `0x1fff8`-style register offsets
-    with `>> 16` and `| 0x4000`, a `#pragma inline` helper, port macros as
-    `base[n]` or `base + n`, `int i`, `i` declared second, `size >> 1`,
-    `size /= 2`, a `while` loop: 71. Request (R10.1): `addr += 0x20000` 41,
-    `src[i]` 25, `0x20000 + addr`, `0x8000 | 0x4000` 12.
 - **`io`'s cabinet part: every function matches** (57; `IoRankInsert` by Taken 134, `readReplies` by Taken 132, `IoSendOutputs` by Taken 131, `IoApplyVolume` by Taken 117), and `io`'s
   NAOMI object is built from C since Taken 135 (the archive in `naomi/asm/matched/023468_io.src`; the C is
   `src/core/012324_io.c` under `NAOMI_CHANGE_CABINET_IO`, Taken 105); its C, D and B match. Counts are diff lines (`cc.py`, `naomi_wip/helpers_cabinet`;
@@ -4105,3 +3638,4 @@ Each one says what was done and how to undo it.
 - naomi: `04c9ec` and `04cd50` were 1.55J's `Sh4nlfzn.lib` `_i_atans`, `_i_fmds`, `_in_coss`, now linked in their place (Taken 176).
 - naomi: `0c1fbc` and `1195a8` carved into `0c1fbc_sd_memblk_dma_transfer` (sg_sd 2.02.01's member), built from C, written from the ROM; `0c1fbc.h` retired (Taken 177).
 - naomi: `04b1ac` (NAOMI's own, `syBtExit`'s routine copier) builds from C, its routine kept as data (Taken 178).
+- naomi: library units build from asm again; their C ports backed up in `../tbg-experiments/naomi-lib-c` (Taken 179).

@@ -139,7 +139,6 @@ NO_ADDR_ALLOWLIST = {
 # not any project unit.
 NO_HEADER_ALLOWLIST = {
     "_BSG_END",
-    "syG2DmaSetProtect",  # shinobi.lib(sy_g2_dma_set_protect_); NAOMI's Syhw_ calls it
 }
 
 

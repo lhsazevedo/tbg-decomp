@@ -121,54 +121,6 @@ KEEP_PUBLIC = {
     # unreferenced tail after var_peripherals_8c1ba35c; SHC changes the data
     # layout otherwise
     "var_8c1ba390",
-    # NAOMI jvs (libjamma): uncalled library functions, which SHC drops when
-    # static
-    "nlaJAMMAKeepCommandTail", "nlaJAMMAReadDoubleNoWait",
-    # NAOMI jvs: B only it uses; SHC changes the data layout otherwise
-    "nlaJAMMAErrorAcknowledge", "nlaJAMMAErrorReport",
-    "nlaJAMMAStatusError", "nlaJAMMAAutoCommandBytes",
-    "nlaJAMMAAutoCommand", "nlaJAMMARecentAutoCommand",
-    "nlaJAMMACoinOld", "nlaJAMMACoinFlg",
-    "nlaJAMMAAckBytes", "addcmd",
-    # NAOMI nlasec (cart): an SDK function the game never calls, which SHC
-    # drops when static
-    "nlaPFSBAccessBank",
-    # NAOMI nlam (libam): SDK functions the game never calls, which SHC drops
-    # when static
-    "FUN_8c0489e2", "nlaBackupClear", "nlaBackupSystemDataClear",
-    "nlaChangeCreditSequence", "nlaCheckReleaseBootROM",
-    "nlaCheckUserEEPROMArea", "nlaCheckWaitROMDMA",
-    "nlaCredirServiceModeChange", "nlaCreditConfForce", "nlaCreditProcess",
-    "nlaExitTestMode", "nlaGetBackupData", "nlaGetBootFuncitonAddress",
-    "nlaGetCreditConf", "nlaGetCreditDataP", "nlaGetROMCRC", "nlaInTestMode",
-    "nlaInitCreditData", "nlaInitSystemBoot", "nlaInitSystemNoBoot",
-    "nlaInitUserEEPROM", "nlaJumpGameMode", "nlaJumpGameTestMode",
-    "nlaJumpMultiGame", "nlaLoadBootService", "nlaLoadBootServiceDebug",
-    "nlaLoadProgramMultiSlave", "nlaPutLED", "nlaROMTypeSet",
-    "nlaROMWaitInit", "nlaReadROMDMA", "nlaSetSystemFlagForce",
-    "nlaSetTestModeCount", "nlaUpdateUserBackupPart", "nlaUpdateUserEEPROM",
-    "nlaVersionInfo",
-    # Shinobi's MPAPI_ (KAEDE): uncalled SDK functions, which SHC drops when
-    # static
-    "mpdrv_get_lastsendaddr", "mpdrv_get_version",
-    # Shinobi's GDFSIF_ (SG_GD): uncalled functions no SDK header declares,
-    # which SHC drops when static
-    "gdFsReadW", "gdFsSetGlobalErr", "gdFsGetGlobalErr", "gdFsCreateHn",
-    "gdFsLoadDirFast", "gdFsOpenFast",
-    # Shinobi's GDFS_ (SG_GD): called only by shinobi.lib's gdfsdir_, a
-    # library member this check doesn't read
-    "gdFsGetLE4", "gdFsReadWG",
-    # Shinobi's KDAPI_: called only by shinobi.lib's pdvib_, a library
-    # member this check doesn't read
-    "kdDevGetVibrationInfo",
-    # sg_sd's sdPstmGet*: called only by sg_sd.lib's sd_pstm_get_stat_, a
-    # library member this check doesn't read
-    "sdPstmGetDrctLev", "sdPstmGetErr", "sdPstmGetFlg", "sdPstmGetFxLev",
-    "sdPstmGetPan", "sdPstmGetPitch", "sdPstmGetVol",
-    # NAOMI's gdRmc: uncalled, which SHC drops when static
-    "FUN_8c0a678c", "FUN_8c0a6794", "FUN_8c0a6b44",
-    # NAOMI's GD default handler: reached only by a raw offset in 04bca4's table
-    "FUN_8c0fb420",
 }
 
 # SDK-mirrored / infra names (scif_*, BupExit, main, serialprintf, ...) whose

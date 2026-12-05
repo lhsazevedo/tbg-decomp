@@ -3,16 +3,8 @@
 #define _0475C4_H
 
 #include <shinobi.h>
-#include "version.h"
 
-/* B, in address order (the unit's B layout follows it) */
-/* the 6149 I/O chip's input ports */
 extern Uint8 nlaInput6149[16];
-extern Uint8 nlaOutput6149PortD;
-extern Uint8 nlaOutput6149PortE;
-extern Uint8 nlaOutput6149PortF;
-extern Uint8 nlaOutput6149DirC;
-extern int nlaTestMode;
 
 /* NLA_SYSTEM_FLAG (nlam.h): the country, the advertise sound (cabinet's
    volumes), the monitor type, the display mode and the game ID. */
@@ -42,84 +34,21 @@ typedef struct {
     Uint32 sequence_0x4c[8];
 } CreditInfo;
 
-/* the boot ROM's services, through the table nlaLoadBootService sets */
-void nlaLoadBootService(void);
-void nlaLoadBootServiceDebug(Uint32 *src);
-void nlaInitCreditData(void *conf, void *work, void *backup, void *status);
-int nlaCredirServiceModeChange(int mode);
-int nlaCreditProcess(void *conf, void *work, void *status, Uint32 bits, Uint32 *coins, void *backup);
-int nlaGetTestModeCount(void);
-void nlaSetTestModeCount(int count);
-void nlaJumpGameMode(void);
-void nlaJumpTestMode(void);
-void nlaJumpGameTestMode(void);
-Uint32 nlaGetBootFuncitonAddress(int i);
-void nlaJumpMultiGame(void);
-void nlaLoadProgramMultiSlave(void);
 void nlaGetSerialID(char *mainId, char *romId);
-
-/* the cartridge ROM */
-void nlaROMWaitInit(int speed);
-int nlaGetROMDMAStatus(void);
-int nlaROMTypeSet(int type, int bank);
+int nlaGetTestModeCount(void);
+void nlaJumpTestMode(void);
 void nlaReadROM(Uint32 src, Uint16 *dst, Uint32 size);
-void nlaReadROMDMA(Uint32 src, void *dst, Uint32 size, int flag);
-int nlaCheckWaitROMDMA(void);
-Uint32 nlaGetROMCRC(Uint32 src, Uint32 size, char *buf, Uint32 bufSize);
-
 /* Loads the MIE's firmware over Maple. */
 void FUN_8c0487f8(void);
-float nlaVersionInfo(void);
-
-/* the system */
-int nlaCreditConfForce(int max, int cabi, int type, int num, int coinrate1, int coinrate2, int bonusadd,
-                       int creditrate, int start, int conti);
-int nlaSetSystemFlagForce(int country, int soundflag, int monitor, int display);
 SystemSettings *nlaGetSystemFlag(void);
-int nlaCheckReleaseBootROM(void);
 Uint32 nlaGetTotalTime(void);
-void nlaInitSystemBoot(int country, int boot);
 void nlaInitSystem(void);
-void nlaInitSystemNoBoot(void);
-void nlaGetBootFlag(void);
-
-/* the JVS link (jvs's) */
-void nlaJAMMAResetRequest(void);
-int nlaJAMMARequest(int id, int node, int bytes, char *command);
-void nlaJAMMAAcknowledgeRequest(int id);
-void *nlaJAMMAAcknowledge(int id);
-void *nlaJAMMAAcknowledge2(int id, int node, int bytes, char *command);
-void *nlaJAMMAAcknowledge2Double(int id, int nodes, int bytes, char *command);
-int nlaJAMMAAutoCommandEntry(int node, int bytes, char *command);
-int nlaJAMMAAutoCommandHeadRequest(int id, int node, int bytes, char *command);
 int nlaOldJAMMAAccess(void);
-
-/* the backups */
-void nlaGetBackupData(void *buffer);
-void nlaBackupSystemDataClear(void);
-void nlaBackupClear(void);
 int nlaInitUserBackup(int size, void *sdram);
-int nlaInitUserEEPROM(int size, void *sdram);
 void nlaUpdateUserBackup(void);
-void nlaUpdateUserEEPROM(void);
-void nlaUpdateUserBackupPart(Uint32 offset, Uint32 size);
 int nlaCheckUserBackupArea(void);
-int nlaCheckUserEEPROMArea(void);
-void nlaPutLED(Uint8 led);
-
-/* the credits (coin's) */
-void *nlaGetCreditConf(void);
 void nlaGetCreditData(CreditInfo *info);
-void nlaGetCreditDataP(CreditInfo *info);
 int nlaGetCreditSound(void);
-void nlaChangeCreditSequence(int pl, int sequence);
 int nlaCheckCreditEnough(int pl, int sequence);
-void nlaInTestMode(void);
-void nlaExitTestMode(void);
-Uint32 *nlaGetCoinMeterCount(void);
-int nlaCreditServiceRoutine(Uint32 bits, Uint32 *coins);
-void nlaUpdateTotalTime(void);
-void nlaUpdateCreditData(void);
-void FUN_8c0489e2(Uint8 cmd, int size, Uint8 *data);
 
 #endif /* _0475C4_H */
