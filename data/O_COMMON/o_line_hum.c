@@ -4445,7 +4445,7 @@ PedPathNode path47[] = {
     {   /* [55] */
         /* flLength_0x00              */ 6.32666f,
         /* flBaseX_0x04, flBaseZ_0x08 */    4934.6914f,       2544.674f,
-        /* flStepX_0x0c, flStepZ_0x10 */          1.0f, -0.00003858918f,
+        /* flStepX_0x0c, flStepZ_0x10 */          1.0f, -3.858918e-5f,
         /* nFlags_0x14                */ 0x30000000,
     },
     {   /* [56] */

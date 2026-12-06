@@ -4325,7 +4325,7 @@ PedPathNode path115[] = {
     {   /* [4] */
         /* flLength_0x00              */ 137.43042f,
         /* flBaseX_0x04, flBaseZ_0x08 */      782.2443f,     1814.3354f,
-        /* flStepX_0x0c, flStepZ_0x10 */ 0.00007860867f,          -1.0f,
+        /* flStepX_0x0c, flStepZ_0x10 */ 7.860867e-5f,          -1.0f,
         /* nFlags_0x14                */ 0x10000000,
     },
     {   /* [5] */
@@ -4358,7 +4358,7 @@ PedPathNode path116[] = {
     {   /* [0] */
         /* flLength_0x00              */ 63.724304f,
         /* flBaseX_0x04, flBaseZ_0x08 */     680.1904f,       1812.4873f,
-        /* flStepX_0x0c, flStepZ_0x10 */          1.0f, 0.0000019156005f,
+        /* flStepX_0x0c, flStepZ_0x10 */          1.0f, 1.9156005e-6f,
         /* nFlags_0x14                */ 0x30000000,
     },
     {   /* [1] */
@@ -6698,7 +6698,7 @@ PedPathNode path152[] = {
     {   /* [15] */
         /* flLength_0x00              */ 10.134277f,
         /* flBaseX_0x04, flBaseZ_0x08 */       2847.4136f,   4576.7666f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.000024090581f,        -1.0f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -2.4090581e-5f,        -1.0f,
         /* nFlags_0x14                */ 0x00000000,
     },
     {   /* [16] */
@@ -7964,7 +7964,7 @@ PedPathNode path164[] = {
     {   /* [1] */
         /* flLength_0x00              */ 33.840576f,
         /* flBaseX_0x04, flBaseZ_0x08 */    754.63434f,       1592.9258f,
-        /* flStepX_0x0c, flStepZ_0x10 */          1.0f, 0.0000036072174f,
+        /* flStepX_0x0c, flStepZ_0x10 */          1.0f, 3.6072174e-6f,
         /* nFlags_0x14                */ 0x30270043,
     },
     {   /* [2] */
@@ -8816,7 +8816,7 @@ PedPathNode path172[] = {
     {   /* [13] */
         /* flLength_0x00              */ 27.832428f,
         /* flBaseX_0x04, flBaseZ_0x08 */       945.8168f,      372.52f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.00003728017f,        -1.0f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -3.728017e-5f,        -1.0f,
         /* nFlags_0x14                */ 0x30350062,
     },
     {   /* [14] */

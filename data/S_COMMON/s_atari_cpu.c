@@ -8137,13 +8137,13 @@ GroundVertex verts[] = {
         /* x, y, z */  2354.4285f,             -0.0125f,  2008.0183f,
     },
     {   /* [758] */
-        /* x, y, z */  2623.2075f, 0.00000000018626452f,  1894.8489f,
+        /* x, y, z */  2623.2075f, 1.8626452e-10f,  1894.8489f,
     },
     {   /* [759] */
         /* x, y, z */  2418.8638f,             -0.0125f,   1980.667f,
     },
     {   /* [760] */
-        /* x, y, z */   2562.586f, 0.00000000018626452f,  1929.8489f,
+        /* x, y, z */   2562.586f, 1.8626452e-10f,  1929.8489f,
     },
     {   /* [761] */
         /* x, y, z */  2612.2075f,             -0.0125f,  1875.7964f,
@@ -8161,7 +8161,7 @@ GroundVertex verts[] = {
         /* x, y, z */  2435.8672f,             -0.0125f,  1969.5388f,
     },
     {   /* [766] */
-        /* x, y, z */  2547.0652f, 0.00000000018626452f,  1942.9666f,
+        /* x, y, z */  2547.0652f, 1.8626452e-10f,  1942.9666f,
     },
     {   /* [767] */
         /* x, y, z */  2534.2654f,             -0.0125f,  1920.7964f,
@@ -8170,19 +8170,19 @@ GroundVertex verts[] = {
         /* x, y, z */  2445.8699f,             -0.0125f,  1993.1035f,
     },
     {   /* [769] */
-        /* x, y, z */   2495.254f, 0.00000000018626452f,  2018.8167f,
+        /* x, y, z */   2495.254f, 1.8626452e-10f,  2018.8167f,
     },
     {   /* [770] */
         /* x, y, z */     2529.3f,                 0.0f,     2003.7f,
     },
     {   /* [771] */
-        /* x, y, z */  2529.2683f, 0.00000000018626452f,  2003.6704f,
+        /* x, y, z */  2529.2683f, 1.8626452e-10f,  2003.6704f,
     },
     {   /* [772] */
-        /* x, y, z */   2506.202f, 0.00000000018626452f,  2035.8198f,
+        /* x, y, z */   2506.202f, 1.8626452e-10f,  2035.8198f,
     },
     {   /* [773] */
-        /* x, y, z */   2537.362f, 0.00000000018626452f,   2021.908f,
+        /* x, y, z */   2537.362f, 1.8626452e-10f,   2021.908f,
     },
     {   /* [774] */
         /* x, y, z */  2504.6096f,             -0.0125f,  1937.9182f,
@@ -8191,10 +8191,10 @@ GroundVertex verts[] = {
         /* x, y, z */  2515.0305f,              0.0125f,  1961.4019f,
     },
     {   /* [776] */
-        /* x, y, z */  2466.3223f, 0.00000000018626452f,  1956.6113f,
+        /* x, y, z */  2466.3223f, 1.8626452e-10f,  1956.6113f,
     },
     {   /* [777] */
-        /* x, y, z */  2473.9756f, 0.00000000018626452f,  1981.1733f,
+        /* x, y, z */  2473.9756f, 1.8626452e-10f,  1981.1733f,
     },
     {   /* [778] */
         /* x, y, z */  2565.1885f,             -0.0125f,  1834.6487f,
@@ -8221,7 +8221,7 @@ GroundVertex verts[] = {
         /* x, y, z */  2498.9363f,       -0.0123563465f,  1935.6825f,
     },
     {   /* [786] */
-        /* x, y, z */  2513.1511f, 0.00000000018626452f,  1967.4282f,
+        /* x, y, z */  2513.1511f, 1.8626452e-10f,  1967.4282f,
     },
     {   /* [787] */
         /* x, y, z */  2513.1511f,                 0.0f,  1967.3533f,
@@ -8230,10 +8230,10 @@ GroundVertex verts[] = {
         /* x, y, z */  2468.3447f,                 0.0f,  1950.9346f,
     },
     {   /* [789] */
-        /* x, y, z */  2468.3696f, 0.00000000018626452f,  1950.8346f,
+        /* x, y, z */  2468.3696f, 1.8626452e-10f,  1950.8346f,
     },
     {   /* [790] */
-        /* x, y, z */  2479.4033f, 0.00000000018626452f,  1983.0764f,
+        /* x, y, z */  2479.4033f, 1.8626452e-10f,  1983.0764f,
     },
     {   /* [791] */
         /* x, y, z */  2479.3633f,                 0.0f,  1983.0564f,
@@ -8392,7 +8392,7 @@ GroundVertex verts[] = {
         /* x, y, z */     2418.9f,                 0.0f,     1754.9f,
     },
     {   /* [843] */
-        /* x, y, z */     2387.5f,     0.0000000001863f,     1769.1f,
+        /* x, y, z */     2387.5f,     1.863e-10f,     1769.1f,
     },
     {   /* [844] */
         /* x, y, z */     2428.9f,                 0.0f,     1862.2f,
@@ -9335,7 +9335,7 @@ GroundPoly polys[] = {
     {   /* [0] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds0,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */   0.000000000004938858f,        1.0f, -0.0000000000021986234f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */   4.938858e-12f,        1.0f, -2.1986234e-12f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [1] */
@@ -9461,25 +9461,25 @@ GroundPoly polys[] = {
     {   /* [21] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds21,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         0.000008520263f,        1.0f,        -0.000043231696f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         8.520263e-6f,        1.0f,        -4.3231696e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [22] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds22,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         0.000005646601f,        1.0f,         -0.00004423007f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         5.646601e-6f,        1.0f,         -4.423007e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [23] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds23,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         0.000010697632f,        1.0f,        -0.000043000644f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         1.0697632e-5f,        1.0f,        -4.3000644e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [24] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds24,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          0.00000863903f,        1.0f,        -0.000043914573f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          8.63903e-6f,        1.0f,        -4.3914573e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [25] */
@@ -10103,7 +10103,7 @@ GroundPoly polys[] = {
     {   /* [128] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds128,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */           -0.000061395f,        1.0f,        -0.000033028475f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */           -6.1395e-5f,        1.0f,        -3.3028475e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [129] */
@@ -10391,25 +10391,25 @@ GroundPoly polys[] = {
     {   /* [176] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds176,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        0.0000150018695f,        1.0f,        -0.000015534923f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        1.50018695e-5f,        1.0f,        -1.5534923e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [177] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds177,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          0.00007330607f,        1.0f,         0.000054973407f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          7.330607e-5f,        1.0f,         5.4973407e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [178] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds178,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          0.00007560983f,        1.0f,         0.000028577408f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          7.560983e-5f,        1.0f,         2.8577408e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [179] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds179,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         0.000018927733f,        1.0f,          0.00007914169f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         1.8927733e-5f,        1.0f,          7.914169e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [180] */
@@ -10475,7 +10475,7 @@ GroundPoly polys[] = {
     {   /* [190] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds190,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */ -0.0000000000019362498f,        1.0f, -0.0000000000043482995f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */ -1.9362498e-12f,        1.0f, -4.3482995e-12f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [191] */
@@ -10493,13 +10493,13 @@ GroundPoly polys[] = {
     {   /* [193] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds193,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */ 0.00000000000054680593f,        1.0f, 0.00000000000079726845f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */ 5.4680593e-13f,        1.0f, 7.9726845e-13f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [194] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds194,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */ 0.00000000000040029346f,        1.0f,  0.0000000000008965876f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */ 4.0029346e-13f,        1.0f,  8.965876e-13f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [195] */
@@ -10559,85 +10559,85 @@ GroundPoly polys[] = {
     {   /* [204] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds204,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */       0.00000038546528f, 0.99898636f,           -0.045015264f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */       3.8546528e-7f, 0.99898636f,           -0.045015264f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [205] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds205,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */     -0.000000115808184f,  0.9989865f,           -0.045011353f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */     -1.15808184e-7f,  0.9989865f,           -0.045011353f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [206] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds206,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */       -0.0000011248244f,  0.9989863f,            -0.04501421f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */       -1.1248244e-6f,  0.9989863f,            -0.04501421f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [207] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds207,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */      -0.00000023774548f, 0.99898654f,           -0.045010567f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */      -2.3774548e-7f, 0.99898654f,           -0.045010567f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [208] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds208,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000005045581f,  0.9989866f,            -0.04500996f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -5.045581e-6f,  0.9989866f,            -0.04500996f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [209] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds209,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         0.000007237863f,  0.9989866f,             -0.0450088f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         7.237863e-6f,  0.9989866f,             -0.0450088f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [210] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds210,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */       -0.0000028040029f,  0.9989867f,           -0.045006763f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */       -2.8040029e-6f,  0.9989867f,           -0.045006763f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [211] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds211,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         0.000013275453f, 0.99898314f,            -0.04508601f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         1.3275453e-5f, 0.99898314f,            -0.04508601f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [212] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds212,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */       -0.0000019191978f,  0.9989867f,           -0.045006767f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */       -1.9191978e-6f,  0.9989867f,           -0.045006767f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [213] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds213,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */       -0.0000052307737f,  0.9989865f,           -0.045010697f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */       -5.2307737e-6f,  0.9989865f,           -0.045010697f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [214] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds214,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        0.0000019459574f,  0.9989865f,            -0.04501041f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        1.9459574e-6f,  0.9989865f,            -0.04501041f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [215] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds215,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */      -0.00000064741715f, 0.99898654f,           -0.045009688f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */      -6.4741715e-7f, 0.99898654f,           -0.045009688f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [216] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds216,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */      -0.00000049466524f,  0.9989864f,           -0.045011807f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */      -4.9466524e-7f,  0.9989864f,           -0.045011807f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [217] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds217,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */      0.000000033375063f, 0.99898636f,           -0.045014292f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */      3.3375063e-8f, 0.99898636f,           -0.045014292f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [218] */
@@ -10757,61 +10757,61 @@ GroundPoly polys[] = {
     {   /* [237] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds237,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00002509845f,        1.0f,         0.000009856723f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -2.509845e-5f,        1.0f,         9.856723e-6f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [238] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds238,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000032086227f,        1.0f,        0.0000049981395f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -3.2086227e-5f,        1.0f,        4.9981395e-6f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [239] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds239,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000040779847f,        1.0f,        -0.000017530107f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -4.0779847e-5f,        1.0f,        -1.7530107e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [240] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds240,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000033560384f,        1.0f,         0.000054061384f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -3.3560384e-5f,        1.0f,         5.4061384e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [241] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds241,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000048171085f,        1.0f,          0.00000609175f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -4.8171085e-5f,        1.0f,          6.09175e-6f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [242] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds242,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000043144548f,        1.0f,         0.000016288568f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -4.3144548e-5f,        1.0f,         1.6288568e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [243] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds243,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00002756162f,        1.0f,         0.000009902888f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -2.756162e-5f,        1.0f,         9.902888e-6f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [244] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds244,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000023722596f,        1.0f,         0.000025885865f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -2.3722596e-5f,        1.0f,         2.5885865e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [245] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds245,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */                    0.0f,        1.0f,         0.000007123647f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */                    0.0f,        1.0f,         7.123647e-6f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [246] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds246,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000028008128f,        1.0f,         0.000004986237f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -2.8008128e-5f,        1.0f,         4.986237e-6f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [247] */
@@ -10841,7 +10841,7 @@ GroundPoly polys[] = {
     {   /* [251] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds251,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          0.00007341534f,        1.0f,         -0.00011867154f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          7.341534e-5f,        1.0f,         -0.00011867154f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [252] */
@@ -10859,7 +10859,7 @@ GroundPoly polys[] = {
     {   /* [254] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds254,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000012361287f,        1.0f,         -0.00016821102f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -1.2361287e-5f,        1.0f,         -0.00016821102f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [255] */
@@ -11411,7 +11411,7 @@ GroundPoly polys[] = {
     {   /* [346] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds346,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */           0.0000963894f,  0.9997848f,            0.020746255f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */           9.63894e-5f,  0.9997848f,            0.020746255f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [347] */
@@ -11423,7 +11423,7 @@ GroundPoly polys[] = {
     {   /* [348] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds348,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         0.000072327726f, 0.99987876f,            0.015567371f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         7.2327726e-5f, 0.99987876f,            0.015567371f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [349] */
@@ -13613,13 +13613,13 @@ GroundPoly polys[] = {
     {   /* [713] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds713,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          0.00067605317f,  0.9999997f,        0.0000092166165f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          0.00067605317f,  0.9999997f,        9.2166165e-6f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [714] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds714,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          0.00006382187f,        1.0f,         -0.00011366487f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          6.382187e-5f,        1.0f,         -0.00011366487f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [715] */
@@ -13631,25 +13631,25 @@ GroundPoly polys[] = {
     {   /* [716] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds716,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000033481985f,        1.0f,         -0.00013111695f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -3.3481985e-5f,        1.0f,         -0.00013111695f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [717] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds717,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000023193008f, 0.99999994f,          -0.0003346313f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -2.3193008e-5f, 0.99999994f,          -0.0003346313f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [718] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds718,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000011330675f,        1.0f,         -0.00010632242f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -1.1330675e-5f,        1.0f,         -0.00010632242f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [719] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds719,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          0.00001310082f,        1.0f,         -0.00014298895f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          1.310082e-5f,        1.0f,         -0.00014298895f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [720] */
@@ -13691,61 +13691,61 @@ GroundPoly polys[] = {
     {   /* [726] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds726,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000013493867f,        1.0f,        -0.000003027697f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -1.3493867e-5f,        1.0f,        -3.027697e-6f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [727] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds727,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          -0.0001368446f,        1.0f,        -0.000090232934f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          -0.0001368446f,        1.0f,        -9.0232934e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [728] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds728,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00003704335f,        1.0f,         -0.00013937562f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -3.704335e-5f,        1.0f,         -0.00013937562f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [729] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds729,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010534721f,        1.0f,         -0.00007232865f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010534721f,        1.0f,         -7.232865e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [730] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds730,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010022161f,        1.0f,         -0.00008250645f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010022161f,        1.0f,         -8.250645e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [731] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds731,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010534725f,        1.0f,         -0.00007232856f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010534725f,        1.0f,         -7.232856e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [732] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds732,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010534696f,        1.0f,          -0.0000723289f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010534696f,        1.0f,          -7.23289e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [733] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds733,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010534716f,        1.0f,        -0.000072328556f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010534716f,        1.0f,        -7.2328556e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [734] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds734,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010534721f,        1.0f,         -0.00007232868f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010534721f,        1.0f,         -7.232868e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [735] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds735,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010534727f,        1.0f,         -0.00007232903f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         -0.00010534727f,        1.0f,         -7.232903e-5f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [736] */
@@ -13763,19 +13763,19 @@ GroundPoly polys[] = {
     {   /* [738] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds738,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */       -0.0000075884946f, 0.99898803f,           -0.044978134f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */       -7.5884946e-6f, 0.99898803f,           -0.044978134f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [739] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds739,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -0.000048076006f, 0.99898785f,           -0.044981554f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */        -4.8076006e-5f, 0.99898785f,           -0.044981554f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [740] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds740,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          -0.0000716264f,  0.9989857f,            -0.04502833f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */          -7.16264e-5f,  0.9989857f,            -0.04502833f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [741] */
@@ -13937,13 +13937,13 @@ GroundPoly polys[] = {
     {   /* [767] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds767,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         0.000007907972f,        1.0f,        0.0000061759506f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         7.907972e-6f,        1.0f,        6.1759506e-6f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [768] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds768,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         0.000007910014f,        1.0f,         0.000006179737f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */         7.910014e-6f,        1.0f,         6.179737e-6f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [769] */
@@ -14015,7 +14015,7 @@ GroundPoly polys[] = {
     {   /* [780] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds780,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */   0.000000000000805533f,        1.0f,  0.0000000000016428686f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */   8.05533e-13f,        1.0f,  1.6428686e-12f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [781] */
@@ -14027,7 +14027,7 @@ GroundPoly polys[] = {
     {   /* [782] */
         /* vertexCount_0x00                         */ 3,
         /* vertexIds_0x04                           */ vertexIds782,
-        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */  0.0000000000041773863f,        1.0f,  -0.000000000003882442f,
+        /* normalX_0x08, normalY_0x0c, normalZ_0x10 */  4.1773863e-12f,        1.0f,  -3.882442e-12f,
         /* attr_0x14                                */ 0x00000001,
     },
     {   /* [783] */

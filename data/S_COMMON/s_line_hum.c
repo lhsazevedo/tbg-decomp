@@ -11948,7 +11948,7 @@ PedPathNode path192[] = {
     {   /* [0] */
         /* flLength_0x00              */ 4.23584f,
         /* flBaseX_0x04, flBaseZ_0x08 */    538.9811f,        176.70985f,
-        /* flStepX_0x0c, flStepZ_0x10 */        -1.0f, -0.0000036023055f,
+        /* flStepX_0x0c, flStepZ_0x10 */        -1.0f, -3.6023055e-6f,
         /* nFlags_0x14                */ 0x30000000,
     },
     {   /* [1] */
@@ -11993,7 +11993,7 @@ PedPathNode path193[] = {
     {   /* [0] */
         /* flLength_0x00              */ 4.23584f,
         /* flBaseX_0x04, flBaseZ_0x08 */   539.10565f,        175.98537f,
-        /* flStepX_0x0c, flStepZ_0x10 */        -1.0f, -0.0000036023055f,
+        /* flStepX_0x0c, flStepZ_0x10 */        -1.0f, -3.6023055e-6f,
         /* nFlags_0x14                */ 0x30000000,
     },
     {   /* [1] */
