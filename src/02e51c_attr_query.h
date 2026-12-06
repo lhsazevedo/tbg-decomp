@@ -26,8 +26,8 @@ typedef struct {
 typedef struct {
     int cellsX_0x00;
     int cellsZ_0x04;
-    int field_0x08;
-    int field_0x0c;
+    float cellSizeX_0x08;
+    float cellSizeZ_0x0c;
     AttrCell *cells_0x10;
     AttrPoly *polys_0x14;
     AttrVertex *verts_0x18;

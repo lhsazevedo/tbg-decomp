@@ -10,13 +10,22 @@
  * =================
  */
 
-/* Tile layer index file: tileOffsets are from the file base, 0 = no data.
- * The copies in CurrentCourse.tileLayers_0x3c are only read for their dims. */
+/* A layer's .PAC: tileOffsets are from the file base, 0 = no data. */
 typedef struct {
     int width;
     int height;
     int tileOffsets[1]; /* width * height */
 } TileIndex;
+
+/* A course's *_X.DAT: each tile's model file, "" for none. Only the dims
+ * are read. */
+typedef struct {
+    int width;
+    int height;
+    float tileSizeX;
+    float tileSizeZ;
+    char **models; /* width * height */
+} TileLayer;
 
 /* Inclusive, in tiles. A list ends at a rect with endCol and endRow both 0. */
 typedef struct {

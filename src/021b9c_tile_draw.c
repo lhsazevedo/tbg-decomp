@@ -8,7 +8,7 @@
 #include "013ae8_route.h"   /* CourseSceneParams */
 #include "014a9c_tasks.h"        /* Task */
 #include "021b9c_tile_draw.h"
-#include "02171c_tile_stream.h"  /* TileIndex, TileStreamDrawTile_8c021b34 */
+#include "02171c_tile_stream.h"  /* TileLayer, TileStreamDrawTile_8c021b34 */
 #include "02239c_render_queue.h"
 #include "022464_render.h"         /* RenderQueueDraw, RenderQueueDraw2 */
 
@@ -23,7 +23,7 @@ float var_simpleLightIntensity_8c2264f0[2];
 float var_simpleLightColor_8c2264f8[3];
 int var_tileDrawSpan_8c226504;
 int var_tileDrawRadius_8c226508;
-TileIndex *var_tileLayerIndexes_8c22650c[5];
+TileLayer *var_tileLayerIndexes_8c22650c[5];
 LoadedModel *var_tileLayerSlots_8c226520[5];
 TileRect *var_currentTileRegionList_8c226534;
 STATIC NJS_VECTOR var_easyLightDir_8c226538;

@@ -5,7 +5,7 @@
 #include <shinobi.h>
 #include "011120_asset_queues.h"
 #include "014a9c_tasks.h"
-#include "02171c_tile_stream.h" /* TileIndex */
+#include "02171c_tile_stream.h" /* TileLayer */
 #include "version.h"
 
 /* =================
@@ -115,7 +115,7 @@ typedef struct {
     void *macSignal_0x38; /* TrafficSignalDef table, terminated by type_0x00 == 0 */
     /* road_x, machi_x (town), uv_x, shadow_x -- Ome splits uv into uv1/uv2,
      * Shinjuku and Wangan repeat shadow_x for the model-only 5th layer. */
-    TileIndex *tileLayers_0x3c[5];
+    TileLayer *tileLayers_0x3c[5];
 #ifdef NAOMI_ADD_RELINE_BUS
     /* s_/w_reline_bus.dat; Ome and the attract demo load none */
     void *relineBus_0x50;

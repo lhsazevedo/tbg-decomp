@@ -3,7 +3,7 @@
 #define _021B9C_TILE_DRAW_H
 
 #include "011120_asset_queues.h" /* LoadedModel */
-#include "02171c_tile_stream.h"  /* TileIndex, TileRect */
+#include "02171c_tile_stream.h"  /* TileLayer, TileRect */
 
 /* =======================
  * Non-initialized Globals
@@ -16,7 +16,7 @@ extern float var_simpleLightIntensity_8c2264f0[2];
 extern float var_simpleLightColor_8c2264f8[3];
 extern int var_tileDrawSpan_8c226504;
 extern int var_tileDrawRadius_8c226508;
-extern TileIndex *var_tileLayerIndexes_8c22650c[5];
+extern TileLayer *var_tileLayerIndexes_8c22650c[5];
 /* Layers 0-3 hold texture+model pairs, layer 4 models only. [0] is -1 while
  * unallocated. */
 extern LoadedModel *var_tileLayerSlots_8c226520[5];

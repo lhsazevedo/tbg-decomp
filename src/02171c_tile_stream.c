@@ -139,10 +139,10 @@ void TileStreamReleaseAll_8c021a24(void)
     int width, height;
     int row, col, layer;
     int idx;
-    TileIndex *courseIndex = var_currentCourse_8c1bb868.tileLayers_0x3c[0];
+    TileLayer *courseLayer = var_currentCourse_8c1bb868.tileLayers_0x3c[0];
 
-    width = courseIndex->width;
-    height = courseIndex->height;
+    width = courseLayer->width;
+    height = courseLayer->height;
 
     for (row = 0; row < height; row++) {
         for (col = 0; col < width; col++) {

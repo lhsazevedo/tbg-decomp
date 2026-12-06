@@ -16,6 +16,12 @@ disc folder holding a copy:
   as it is sized for its own packing.
 - `asmsh`, then `lnk` with `build/lnk_data.sub`: section D at 0.
 - `elf2bin -s 0`.
+- For an `NJIN` entry (what the game loads with `AsqRequestNj_8c011492`:
+  the course's attr, atari, line and `*_X` grids), the image framed as a
+  Ninja chunk: `NJIN`, its size, the image, then `POF0`, its size and the
+  offsets of the image's pointers (the SDK's `libusers.pdf`, App. C). The
+  offsets are the object's internal relocations, read with
+  `sh4objtest inspect`.
 
 `scripts/check_disc_data.sh` compares the outputs byte for byte with the disc
 at `$TBG_DISC_ROOT` (skipped when unset); `scripts/build_gdi.sh` copies them
@@ -31,8 +37,8 @@ over the disc root.
    `offsetof(struct ending, g0) / 4`. A slot with no list (MARK.DAT) is an
    `int blankN[4]` member of -1s. A type ending in a variable-length
    array has a macro taking its length, e.g. `DAT_BLOB(n)` for the `*.BAD`s.
-2. Add it to `DATA_FILES` in `build.py` with its disc name and folders,
-   one entry per name if the disc has it under several (one source per
+2. Add it to `DATA_FILES` in `build.py` with its disc name, folders and
+   format (`RAW` or `NJIN`), one entry per name if the disc has it under several (one source per
    distinct content, named after all of them, e.g. `o_op_mac_signal`).
    Its `data/` folder is that of its disc folders: `SYSTEM`, `COMMON` (all
    six `*_COMMON`), or a route's pair (`S_COMMON` for `SD_`/`SN_COMMON`).

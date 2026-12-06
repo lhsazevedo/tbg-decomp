@@ -62,7 +62,7 @@ return new class extends TestCase {
      * strides each layer (0-3) by its own
      * var_tileLayerIndexes_8c22650c[layer]->width, and the model-only layer by
      * var_tileLayerIndexes_8c22650c[4]->width. Give every layer a different
-     * width than the outer row/col bound (from courseIndex =
+     * width than the outer row/col bound (from courseLayer =
      * tileLayers_0x3c[0]) to catch a collapse back to one shared width. */
     public function test_uses_each_layers_own_width(): void {
         $this->setSize('_var_currentCourse_8c1bb868', 0x50);
@@ -71,7 +71,7 @@ return new class extends TestCase {
         $this->setSize('_njReleaseTexture', 4);
         $this->setSize('_syFree', 4);
 
-        // outer bound: 2x2 (courseIndex = tileLayers_0x3c[0]) -- need row >= 1
+        // outer bound: 2x2 (courseLayer = tileLayers_0x3c[0]) -- need row >= 1
         // so a layer's stride actually affects idx = row*width + col
         $courseDims = $this->alloc(8);
         $this->initUint32($courseDims + 0, 2);
