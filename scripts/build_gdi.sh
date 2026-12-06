@@ -16,6 +16,7 @@ if [ ! -f build/output/tbg.bin ]; then
 fi
 
 cp build/output/tbg.bin /tbgdisc/root/1ST_READ.BIN
+cp -r build/output/disc/. /tbgdisc/root/
 rm -f /tbgoutput/tbg_t3.cooked.bin
 gdworkbench track build --output /tbgoutput/tbg_t3.cooked.bin /tbgdisc
 

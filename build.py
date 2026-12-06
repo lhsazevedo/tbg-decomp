@@ -2,7 +2,8 @@
 """Build the game or the unit-test objects.
 
 targets:
-  regular   the game from C, into build/output/tbg.bin (default)
+  regular   the game from C, into build/output/tbg.bin (default), and the
+            disc data files (data/) into build/output/disc/
   matching  the game from the archived asm, checked against the original binary
   test      every unit's C and archived asm, for scripts/run_tests.py;
             only the objects named, if any
@@ -108,6 +109,14 @@ EXTRA_UNITS = {"scif", "serial_debug"}
 
 DECOMPILED_ASM_DIR = Path("asm/decompiled")
 NAOMI_SRC_DIR = Path("naomi/src")
+
+# Disc files built from data/<source>.c: (source, file name, disc folders)
+COMMON_DIRS = ("SD_COMMON", "SN_COMMON", "WD_COMMON", "WN_COMMON", "OD_COMMON", "ON_COMMON")
+DATA_FILES = [
+    ("COMMON/s_text", "S_TEXT.DAT", COMMON_DIRS),
+    ("COMMON/w_text", "W_TEXT.DAT", COMMON_DIRS),
+    ("COMMON/o_text", "O_TEXT.DAT", COMMON_DIRS),
+]
 
 # NAOMI link order of the game objects (the libraries' is in
 # build/lnk_naomi.sub): the DC units it shares, and its own in naomi/asm
@@ -492,8 +501,27 @@ def build_regular(sdk, args):
         objs.append(obj)
     sdk.link(objs, out)
     sdk.elf2bin(out / "tbg.elf")
+    build_data(sdk, out)
     sdk.summary()
     banner("Project built :)")
+
+
+def build_data(sdk, out):
+    """Into <out>/disc/, as the original's were made: linked at 0, padded to 4."""
+    for source, name, dirs in DATA_FILES:
+        src = Path("data") / f"{source}.c"
+        obj = obj_path(out, src)
+        sdk.shc(src, obj, BUILD / "shc_data.sub")
+        work = obj.with_suffix("")
+        work.mkdir(exist_ok=True)
+        sdk.link([obj], work, "lnk_data.sub")
+        sdk.elf2bin(work / "data.elf", load=0)
+        image = (work / "data.bin").read_bytes()
+        image += bytes(-len(image) % 4)
+        for d in dirs:
+            path = out / "disc" / d / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(image)
 
 
 def build_matching(sdk, args):

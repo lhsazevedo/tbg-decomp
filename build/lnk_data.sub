@@ -1,0 +1,6 @@
+elf
+output @OUTPUT@\data.elf
+@INPUTS@
+form a
+start D(0)
+exit

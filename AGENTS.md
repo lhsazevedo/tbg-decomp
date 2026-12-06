@@ -48,6 +48,8 @@ asm/
   decompiled/<addr>.src      # Original assembly, decompiled (used for archival and unit tests)
   matched/<addr>.src         # Original assembly of units now matched from C (archival)
   reva/<addr>_name.src       # Rev A's assembly of the units it changed (generated; see docs/rev_a.md)
+data/
+  <DIR>/<file>.c             # A disc data file's C source (docs/data_files.md)
 tests/
   <unit>/<addr>_name.php     # One PHP test file per function
   AGENTS.md                  # ← DSL reference and test-writing guide
@@ -193,4 +195,5 @@ under `tests/<addr>/`, and register it in the matching group in `tests.php`
 - **Adding serial debug logging** → `.claude/skills/add-serial-logging/SKILL.md`
 - **Reshaping decompiled code** → `.claude/skills/code-shape-pass/SKILL.md`
 - **Reviewing names and trimming comments** → `.claude/skills/unit-pass/SKILL.md`
+- **Disc data files (`data/`)** → `docs/data_files.md`
 - **Environment setup** → `docs/setup.md`

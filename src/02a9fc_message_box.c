@@ -32,12 +32,6 @@ typedef struct {
     void *dat_0x08;
 } MessageAssetEntry;
 
-/* A list ends with an empty text_0x00. */
-typedef struct {
-    char *text_0x00;
-    int voiceId_0x04;
-} EventLine;
-
 typedef struct {
     int phase_0x00;
     int charCount_0x04;
@@ -3804,25 +3798,23 @@ void MessageBoxFreeTextboxes_8c02af32(void);
  * ====================
  */
 
-/* The text dat is a 0-terminated array of line-list offsets, each list
- * {text offset, voice id} pairs ending at an empty string. Offsets are
- * relative to the file start. */
-STATIC void relocateMessageText_8c02a9fc(void *handle)
+/* The DAT's pointers are offsets from its start. */
+STATIC void relocateMessageText_8c02a9fc(EventLine **lists)
 {
     int base;
-    int *group;
-    int *entry;
+    EventLine **list;
+    EventLine *line;
 
-    base = (int)handle;
-    for (group = (int *)handle; *group != 0; group++) {
-        *group += base;
-        entry = (int *)*group;
+    base = (int)lists;
+    for (list = lists; *list != NULL; list++) {
+        *list = (EventLine *)((int)*list + base);
+        line = *list;
         while (1) {
-            *entry += base;
-            if (*(char *)*entry == '\0') {
+            line->text_0x00 += base;
+            if (line->text_0x00[0] == '\0') {
                 break;
             }
-            entry += 2;
+            line++;
         }
     }
 }

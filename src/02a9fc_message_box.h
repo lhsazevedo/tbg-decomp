@@ -5,6 +5,13 @@
 #include <shinobi.h>
 #include "version.h"
 
+/* A text DAT (S/W/O_TEXT.DAT) is a NULL-terminated table of these lists.
+ * A list ends with an empty text_0x00. */
+typedef struct {
+    char *text_0x00;
+    int voiceId_0x04;
+} EventLine;
+
 /* Index into var_routeEvents_8c22851c. */
 extern int var_selectedEventEntry_8c228478;
 extern int var_messageBoxActive_8c22847c;
