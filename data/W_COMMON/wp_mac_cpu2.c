@@ -69,7 +69,7 @@ TrafficPlacement *table[] = {
 
 TrafficPlacement g0[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -78,7 +78,7 @@ TrafficPlacement g0[] = {
 
 TrafficPlacement g1[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -87,7 +87,7 @@ TrafficPlacement g1[] = {
 
 TrafficPlacement g2[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -96,7 +96,7 @@ TrafficPlacement g2[] = {
 
 TrafficPlacement g3[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -105,7 +105,7 @@ TrafficPlacement g3[] = {
 
 TrafficPlacement g4[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -114,7 +114,7 @@ TrafficPlacement g4[] = {
 
 TrafficPlacement g5[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -123,7 +123,7 @@ TrafficPlacement g5[] = {
 
 TrafficPlacement g6[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -132,7 +132,7 @@ TrafficPlacement g6[] = {
 
 TrafficPlacement g7[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -141,7 +141,7 @@ TrafficPlacement g7[] = {
 
 TrafficPlacement g8[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -150,7 +150,7 @@ TrafficPlacement g8[] = {
 
 TrafficPlacement g9[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -159,7 +159,7 @@ TrafficPlacement g9[] = {
 
 TrafficPlacement g10[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -168,7 +168,7 @@ TrafficPlacement g10[] = {
 
 TrafficPlacement g11[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -177,7 +177,7 @@ TrafficPlacement g11[] = {
 
 TrafficPlacement g12[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -186,7 +186,7 @@ TrafficPlacement g12[] = {
 
 TrafficPlacement g13[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -195,7 +195,7 @@ TrafficPlacement g13[] = {
 
 TrafficPlacement g14[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -204,7 +204,7 @@ TrafficPlacement g14[] = {
 
 TrafficPlacement g15[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -213,7 +213,7 @@ TrafficPlacement g15[] = {
 
 TrafficPlacement g16[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -222,7 +222,7 @@ TrafficPlacement g16[] = {
 
 TrafficPlacement g17[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -231,7 +231,7 @@ TrafficPlacement g17[] = {
 
 TrafficPlacement g18[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -240,7 +240,7 @@ TrafficPlacement g18[] = {
 
 TrafficPlacement g19[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -249,7 +249,7 @@ TrafficPlacement g19[] = {
 
 TrafficPlacement g20[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -258,7 +258,7 @@ TrafficPlacement g20[] = {
 
 TrafficPlacement g21[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -267,7 +267,7 @@ TrafficPlacement g21[] = {
 
 TrafficPlacement g22[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -276,7 +276,7 @@ TrafficPlacement g22[] = {
 
 TrafficPlacement g23[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -285,7 +285,7 @@ TrafficPlacement g23[] = {
 
 TrafficPlacement g24[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -294,7 +294,7 @@ TrafficPlacement g24[] = {
 
 TrafficPlacement g25[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -303,7 +303,7 @@ TrafficPlacement g25[] = {
 
 TrafficPlacement g26[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -312,7 +312,7 @@ TrafficPlacement g26[] = {
 
 TrafficPlacement g27[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -321,7 +321,7 @@ TrafficPlacement g27[] = {
 
 TrafficPlacement g28[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -330,7 +330,7 @@ TrafficPlacement g28[] = {
 
 TrafficPlacement g29[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,
@@ -339,7 +339,7 @@ TrafficPlacement g29[] = {
 
 TrafficPlacement g30[] = {
     {   /* [0] */
-        /* typeCode_0x00  */ 0,
+        /* typeCode_0x00  */ 0x000,
         /* threshold_0x02 */ 0,
         /* script_0x04    */ 0,
         /* progress_0x08  */ 0.0f,

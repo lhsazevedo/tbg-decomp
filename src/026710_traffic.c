@@ -663,13 +663,13 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint16 typeCode, Uint16 *script, float progres
     }
 
     v = &e->base;
-    if (typeCode & 0x8000) {
+    if (typeCode & TRAFFIC_TYPE_NO_LOOP) {
         e->animKind_0x48c = 4;
     } else {
         e->animKind_0x48c = 3;
     }
 
-    if (typeCode & 0x4000) {
+    if (typeCode & TRAFFIC_TYPE_ELEVATED) {
         v->groundProbeFn_0x2c8 = GroundProbeTrackPolygonAtHeight_8c021290;
         v->convexQueryFn_0x2cc = AttrQueryFindConvexPolygonAtHeight_8c02eab4;
     } else {
@@ -677,7 +677,7 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint16 typeCode, Uint16 *script, float progres
         v->convexQueryFn_0x2cc = AttrQueryFindConvexPolygon_8c02e51c;
     }
 
-    typeCode &= 0xfff;
+    typeCode &= TRAFFIC_TYPE_SLOT_MASK;
     e->variantIndex_0x2e0 = typeCode >> 1;
 
     if (var_routeModelSlots_8c1bbddc[typeCode].texlist_0x08 == (NJS_TEXLIST *)-1) {

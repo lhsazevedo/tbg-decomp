@@ -20,11 +20,18 @@ typedef struct {
     float dirZ_0x10;
 } PathRecord;
 
+/* TrafficPlacement typeCode bits. The slot indexes var_routeModelSlots_8c1bbddc
+ * (always even: the large LOD, slot + 1 the small one); halved, it is the
+ * variant index. */
+#define TRAFFIC_TYPE_NO_LOOP   0x8000 /* despawn at script end, never restart */
+#define TRAFFIC_TYPE_ELEVATED  0x4000 /* ground probes match polygon height */
+#define TRAFFIC_TYPE_SLOT_MASK 0x0fff
+
 /* One CPU-vehicle placement record from the course's *_MAC_CPU1.DAT; a run
  * of these is ended by script == NULL. `script` is stored as an offset from
  * the file base until relocated. */
 typedef struct {
-    Sint16 typeCode_0x00;
+    Uint16 typeCode_0x00;
     Uint16 threshold_0x02; /* frames after the previous record */
     Uint16 *script_0x04;
     float progress_0x08; /* start distance along the path */
