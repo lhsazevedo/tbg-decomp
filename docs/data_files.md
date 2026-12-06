@@ -29,7 +29,8 @@ over the disc root.
    Shift-JIS. A file indexed by word offsets rather than pointers (the
    sprite `*.DAT`s) is one struct, its indexes written as
    `offsetof(struct ending, g0) / 4`. A slot with no list (MARK.DAT) is an
-   `int blankN[4]` member of -1s.
+   `int blankN[4]` member of -1s. A type ending in a variable-length
+   array has a macro taking its length, e.g. `DAT_BLOB(n)` for the `*.BAD`s.
 2. Add it to `DATA_FILES` in `build.py` with its disc name and folders,
    one entry per name if the disc has it under several (one source per
    distinct content, named after all of them, e.g. `o_op_mac_signal`).
