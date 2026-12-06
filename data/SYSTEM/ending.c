@@ -12,12 +12,12 @@ struct ending {
 
 struct ending ending = {
     {
-        /* [0] */ offsetof(struct ending, g0) / 4,
-        /* [1] */ offsetof(struct ending, g1) / 4,
-        /* [2] */ offsetof(struct ending, g2) / 4,
-        /* [3] */ offsetof(struct ending, g3) / 4,
-        /* [4] */ offsetof(struct ending, g4) / 4,
-        /* [5] */ 0,
+        offsetof(struct ending, g0) / 4,
+        offsetof(struct ending, g1) / 4,
+        offsetof(struct ending, g2) / 4,
+        offsetof(struct ending, g3) / 4,
+        offsetof(struct ending, g4) / 4,
+        0,
     },
     {   /* g0 */
         {

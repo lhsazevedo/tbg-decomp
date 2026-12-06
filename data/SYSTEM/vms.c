@@ -17,17 +17,17 @@ struct vms {
 
 struct vms vms = {
     {
-        /* [0] */ offsetof(struct vms, g0) / 4,
-        /* [1] */ offsetof(struct vms, g1) / 4,
-        /* [2] */ offsetof(struct vms, g2) / 4,
-        /* [3] */ offsetof(struct vms, g3) / 4,
-        /* [4] */ offsetof(struct vms, g4) / 4,
-        /* [5] */ offsetof(struct vms, g5) / 4,
-        /* [6] */ offsetof(struct vms, g6) / 4,
-        /* [7] */ offsetof(struct vms, g7) / 4,
-        /* [8] */ offsetof(struct vms, g8) / 4,
-        /* [9] */ offsetof(struct vms, g9) / 4,
-        /* [10] */ 0,
+        offsetof(struct vms, g0) / 4,
+        offsetof(struct vms, g1) / 4,
+        offsetof(struct vms, g2) / 4,
+        offsetof(struct vms, g3) / 4,
+        offsetof(struct vms, g4) / 4,
+        offsetof(struct vms, g5) / 4,
+        offsetof(struct vms, g6) / 4,
+        offsetof(struct vms, g7) / 4,
+        offsetof(struct vms, g8) / 4,
+        offsetof(struct vms, g9) / 4,
+        0,
     },
     {   /* g0 */
         {

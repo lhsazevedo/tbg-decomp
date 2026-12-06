@@ -19,19 +19,19 @@ struct prof01 {
 
 struct prof01 prof01 = {
     {
-        /* [0] */ offsetof(struct prof01, g0) / 4,
-        /* [1] */ offsetof(struct prof01, g1) / 4,
-        /* [2] */ offsetof(struct prof01, g2) / 4,
-        /* [3] */ offsetof(struct prof01, g3) / 4,
-        /* [4] */ offsetof(struct prof01, g4) / 4,
-        /* [5] */ offsetof(struct prof01, g5) / 4,
-        /* [6] */ offsetof(struct prof01, g6) / 4,
-        /* [7] */ offsetof(struct prof01, g7) / 4,
-        /* [8] */ offsetof(struct prof01, g8) / 4,
-        /* [9] */ offsetof(struct prof01, g9) / 4,
-        /* [10] */ offsetof(struct prof01, g10) / 4,
-        /* [11] */ offsetof(struct prof01, g11) / 4,
-        /* [12] */ 0,
+        offsetof(struct prof01, g0) / 4,
+        offsetof(struct prof01, g1) / 4,
+        offsetof(struct prof01, g2) / 4,
+        offsetof(struct prof01, g3) / 4,
+        offsetof(struct prof01, g4) / 4,
+        offsetof(struct prof01, g5) / 4,
+        offsetof(struct prof01, g6) / 4,
+        offsetof(struct prof01, g7) / 4,
+        offsetof(struct prof01, g8) / 4,
+        offsetof(struct prof01, g9) / 4,
+        offsetof(struct prof01, g10) / 4,
+        offsetof(struct prof01, g11) / 4,
+        0,
     },
     {   /* g0 */
         {

@@ -12,12 +12,12 @@ struct prof07 {
 
 struct prof07 prof07 = {
     {
-        /* [0] */ offsetof(struct prof07, g0) / 4,
-        /* [1] */ offsetof(struct prof07, g1) / 4,
-        /* [2] */ offsetof(struct prof07, g2) / 4,
-        /* [3] */ offsetof(struct prof07, g3) / 4,
-        /* [4] */ offsetof(struct prof07, g4) / 4,
-        /* [5] */ 0,
+        offsetof(struct prof07, g0) / 4,
+        offsetof(struct prof07, g1) / 4,
+        offsetof(struct prof07, g2) / 4,
+        offsetof(struct prof07, g3) / 4,
+        offsetof(struct prof07, g4) / 4,
+        0,
     },
     {   /* g0 */
         {

@@ -17,17 +17,17 @@ struct prof04 {
 
 struct prof04 prof04 = {
     {
-        /* [0] */ offsetof(struct prof04, g0) / 4,
-        /* [1] */ offsetof(struct prof04, g1) / 4,
-        /* [2] */ offsetof(struct prof04, g2) / 4,
-        /* [3] */ offsetof(struct prof04, g3) / 4,
-        /* [4] */ offsetof(struct prof04, g4) / 4,
-        /* [5] */ offsetof(struct prof04, g5) / 4,
-        /* [6] */ offsetof(struct prof04, g6) / 4,
-        /* [7] */ offsetof(struct prof04, g7) / 4,
-        /* [8] */ offsetof(struct prof04, g8) / 4,
-        /* [9] */ offsetof(struct prof04, g9) / 4,
-        /* [10] */ 0,
+        offsetof(struct prof04, g0) / 4,
+        offsetof(struct prof04, g1) / 4,
+        offsetof(struct prof04, g2) / 4,
+        offsetof(struct prof04, g3) / 4,
+        offsetof(struct prof04, g4) / 4,
+        offsetof(struct prof04, g5) / 4,
+        offsetof(struct prof04, g6) / 4,
+        offsetof(struct prof04, g7) / 4,
+        offsetof(struct prof04, g8) / 4,
+        offsetof(struct prof04, g9) / 4,
+        0,
     },
     {   /* g0 */
         {

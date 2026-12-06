@@ -14,14 +14,14 @@ struct loading {
 
 struct loading loading = {
     {
-        /* [0] */ offsetof(struct loading, g0) / 4,
-        /* [1] */ offsetof(struct loading, g1) / 4,
-        /* [2] */ offsetof(struct loading, g2) / 4,
-        /* [3] */ offsetof(struct loading, g3) / 4,
-        /* [4] */ offsetof(struct loading, g4) / 4,
-        /* [5] */ offsetof(struct loading, g5) / 4,
-        /* [6] */ offsetof(struct loading, g6) / 4,
-        /* [7] */ 0,
+        offsetof(struct loading, g0) / 4,
+        offsetof(struct loading, g1) / 4,
+        offsetof(struct loading, g2) / 4,
+        offsetof(struct loading, g3) / 4,
+        offsetof(struct loading, g4) / 4,
+        offsetof(struct loading, g5) / 4,
+        offsetof(struct loading, g6) / 4,
+        0,
     },
     {   /* g0 */
         {
