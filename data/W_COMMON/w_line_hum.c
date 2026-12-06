@@ -1190,7 +1190,7 @@ PedPathNode path0[] = {
     {   /* [4] */
         /* flLength_0x00              */ 3.582678f,
         /* flBaseX_0x04, flBaseZ_0x08 */    3792.992f,   2860.0654f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.33302328f,  -0.9429186f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.33302328f, -0.9429186f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [5] */
@@ -1388,13 +1388,13 @@ PedPathNode path2[] = {
     {   /* [5] */
         /* flLength_0x00              */ 2.4475756f,
         /* flBaseX_0x04, flBaseZ_0x08 */   4081.5247f,    2954.5608f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.03241808f,   0.99947435f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.03241808f, 0.99947435f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [6] */
         /* flLength_0x00              */ 54.428436f,
         /* flBaseX_0x04, flBaseZ_0x08 */   4081.4453f,     2957.007f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.82933944f,    0.5587451f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.82933944f,  0.5587451f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [7] */
@@ -1454,7 +1454,7 @@ PedPathNode path4[] = {
     {   /* [3] */
         /* flLength_0x00              */ 4.750262f,
         /* flBaseX_0x04, flBaseZ_0x08 */   4134.5815f,    3039.557f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.18533106f,   0.9826761f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.18533106f, 0.9826761f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [4] */
@@ -1541,7 +1541,7 @@ PedPathNode path7[] = {
     {   /* [0] */
         /* flLength_0x00              */ 51.453674f,
         /* flBaseX_0x04, flBaseZ_0x08 */    4181.821f,   3119.1072f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.51774997f,   -0.855532f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.51774997f,  -0.855532f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [1] */
@@ -1553,7 +1553,7 @@ PedPathNode path7[] = {
     {   /* [2] */
         /* flLength_0x00              */ 50.182884f,
         /* flBaseX_0x04, flBaseZ_0x08 */   4149.5303f,   3073.6877f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.83458406f,  0.55088055f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.83458406f, 0.55088055f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [3] */
@@ -1565,25 +1565,25 @@ PedPathNode path7[] = {
     {   /* [4] */
         /* flLength_0x00              */ 30.654589f,
         /* flBaseX_0x04, flBaseZ_0x08 */   4104.2407f,   3106.0156f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.84162945f,   0.5400554f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.84162945f,  0.5400554f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [5] */
         /* flLength_0x00              */ 5.3415785f,
         /* flBaseX_0x04, flBaseZ_0x08 */    4078.441f,   3122.5708f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.99167675f,  0.12875298f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.99167675f, 0.12875298f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [6] */
         /* flLength_0x00              */ 224.21556f,
         /* flBaseX_0x04, flBaseZ_0x08 */   4073.1438f,   3123.2585f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.84065765f,   0.5415669f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.84065765f,  0.5415669f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [7] */
         /* flLength_0x00              */ 3.3635561f,
         /* flBaseX_0x04, flBaseZ_0x08 */   3884.6553f,   3244.6863f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.24678586f,     0.96907f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.24678586f,    0.96907f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [8] */
@@ -1724,13 +1724,13 @@ PedPathNode path10[] = {
     {   /* [1] */
         /* flLength_0x00              */ 3.5137494f,
         /* flBaseX_0x04, flBaseZ_0x08 */   3847.5796f,   3228.1206f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.16335104f,  0.98656803f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.16335104f, 0.98656803f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [2] */
         /* flLength_0x00              */ 8.887431f,
         /* flBaseX_0x04, flBaseZ_0x08 */   3847.0056f,   3231.5872f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.84364116f,   0.5369075f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.84364116f,  0.5369075f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [3] */
@@ -1742,7 +1742,7 @@ PedPathNode path10[] = {
     {   /* [4] */
         /* flLength_0x00              */ 134.94579f,
         /* flBaseX_0x04, flBaseZ_0x08 */   3837.1367f,   3236.4465f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.84072936f,   0.5414555f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.84072936f,  0.5414555f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [5] */
@@ -1754,7 +1754,7 @@ PedPathNode path10[] = {
     {   /* [6] */
         /* flLength_0x00              */ 76.79071f,
         /* flBaseX_0x04, flBaseZ_0x08 */   3720.1782f,    3308.685f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.53195715f,  -0.8467713f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.53195715f, -0.8467713f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [7] */
@@ -1853,7 +1853,7 @@ PedPathNode path11[] = {
     {   /* [14] */
         /* flLength_0x00              */ 73.57784f,
         /* flBaseX_0x04, flBaseZ_0x08 */    3598.7737f,   3432.8345f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.005043553f,  0.99998724f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.005043553f, 0.99998724f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [15] */
@@ -1952,7 +1952,7 @@ PedPathNode path14[] = {
     {   /* [1] */
         /* flLength_0x00              */ 32.50977f,
         /* flBaseX_0x04, flBaseZ_0x08 */    3566.8923f,   3485.6108f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.003905076f,  -0.9999924f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.003905076f, -0.9999924f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [2] */
@@ -2090,7 +2090,7 @@ PedPathNode path16[] = {
     {   /* [1] */
         /* flLength_0x00              */ 3.8767457f,
         /* flBaseX_0x04, flBaseZ_0x08 */    3134.8118f,   3694.2996f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.045090575f,   0.9989829f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.045090575f, 0.9989829f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [2] */
@@ -2210,7 +2210,7 @@ PedPathNode path18[] = {
     {   /* [1] */
         /* flLength_0x00              */ 10.463549f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2600.7354f,   4050.007f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.21514887f,  0.9765813f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.21514887f, 0.9765813f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [2] */
@@ -2261,7 +2261,7 @@ PedPathNode path19[] = {
     {   /* [5] */
         /* flLength_0x00              */ 3.63525f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2757.7786f,  4418.8687f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.21061137f,  0.9775699f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.21061137f, 0.9775699f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [6] */
@@ -2300,7 +2300,7 @@ PedPathNode path20[] = {
     {   /* [3] */
         /* flLength_0x00              */ 13.031257f,
         /* flBaseX_0x04, flBaseZ_0x08 */    2845.4458f,     4563.514f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.015025472f,   0.99988705f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.015025472f, 0.99988705f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [4] */
@@ -2531,7 +2531,7 @@ PedPathNode path25[] = {
     {   /* [1] */
         /* flLength_0x00              */ 5.260182f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2605.3538f,      4736.13f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.40829483f,   0.91285014f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.40829483f, 0.91285014f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [2] */
@@ -2543,7 +2543,7 @@ PedPathNode path25[] = {
     {   /* [3] */
         /* flLength_0x00              */ 15.563915f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2588.3428f,    4750.4263f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.96894425f,   0.24727921f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.96894425f, 0.24727921f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [4] */
@@ -2555,7 +2555,7 @@ PedPathNode path25[] = {
     {   /* [5] */
         /* flLength_0x00              */ 27.111061f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2552.1738f,     4752.863f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.96207994f,   -0.2727676f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.96207994f, -0.2727676f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [6] */
@@ -2567,7 +2567,7 @@ PedPathNode path25[] = {
     {   /* [7] */
         /* flLength_0x00              */ 48.44205f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2506.1726f,    4733.0654f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.66495264f,   -0.7468855f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.66495264f, -0.7468855f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [8] */
@@ -2612,7 +2612,7 @@ PedPathNode path26[] = {
     {   /* [2] */
         /* flLength_0x00              */ 11.629633f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2621.9146f,   4768.2974f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.82857186f,   0.5598827f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.82857186f,  0.5598827f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [3] */
@@ -2636,7 +2636,7 @@ PedPathNode path26[] = {
     {   /* [6] */
         /* flLength_0x00              */ 3.371886f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2531.2908f,     4786.04f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.92670864f,  0.37578076f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.92670864f, 0.37578076f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [7] */
@@ -3533,19 +3533,19 @@ PedPathNode path97[] = {
     {   /* [0] */
         /* flLength_0x00              */ 76.46966f,
         /* flBaseX_0x04, flBaseZ_0x08 */   1971.3813f,   3938.2188f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.53923327f,  -0.8421564f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.53923327f, -0.8421564f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [1] */
         /* flLength_0x00              */ 24.287853f,
         /* flBaseX_0x04, flBaseZ_0x08 */   1930.1464f,   3873.8193f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.35659343f,  -0.9342597f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.35659343f, -0.9342597f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [2] */
         /* flLength_0x00              */ 8.061153f,
         /* flBaseX_0x04, flBaseZ_0x08 */   1921.4855f,   3851.1282f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.10266976f,  -0.9947156f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.10266976f, -0.9947156f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [3] */
@@ -3704,13 +3704,13 @@ PedPathNode path100[] = {
     {   /* [0] */
         /* flLength_0x00              */ 73.5746f,
         /* flBaseX_0x04, flBaseZ_0x08 */  2120.2532f,   3774.6987f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.5428828f,  -0.8398085f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.5428828f, -0.8398085f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [1] */
         /* flLength_0x00              */ 3.1438117f,
         /* flBaseX_0x04, flBaseZ_0x08 */  2080.3108f,   3712.9102f,
-        /* flStepX_0x0c, flStepZ_0x10 */ 0.23320554f,  -0.9724275f,
+        /* flStepX_0x0c, flStepZ_0x10 */ 0.23320554f, -0.9724275f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [2] */
@@ -3800,13 +3800,13 @@ PedPathNode path102[] = {
     {   /* [3] */
         /* flLength_0x00              */ 5.162502f,
         /* flBaseX_0x04, flBaseZ_0x08 */    2342.357f,     3501.206f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.01570066f,   -0.9998767f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.01570066f,  -0.9998767f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [4] */
         /* flLength_0x00              */ 75.52936f,
         /* flBaseX_0x04, flBaseZ_0x08 */    2342.276f,    3496.0442f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.53124714f,  -0.84721684f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.53124714f, -0.84721684f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [5] */
@@ -3929,13 +3929,13 @@ PedPathNode path105[] = {
     {   /* [5] */
         /* flLength_0x00              */ 1.4454144f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2533.178f,   3377.1213f,
-        /* flStepX_0x0c, flStepZ_0x10 */ 0.35267782f,  -0.9357448f,
+        /* flStepX_0x0c, flStepZ_0x10 */ 0.35267782f, -0.9357448f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [6] */
         /* flLength_0x00              */ 79.7046f,
         /* flBaseX_0x04, flBaseZ_0x08 */  2533.6877f,   3375.7688f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.5450577f,  -0.8383986f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.5450577f, -0.8383986f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [7] */
@@ -4262,7 +4262,7 @@ PedPathNode path114[] = {
     {   /* [0] */
         /* flLength_0x00              */ 78.5854f,
         /* flBaseX_0x04, flBaseZ_0x08 */     739.3184f,      2005.793f,
-        /* flStepX_0x0c, flStepZ_0x10 */ 0.0013646143f,   -0.99999905f,
+        /* flStepX_0x0c, flStepZ_0x10 */ 0.0013646143f, -0.99999905f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [1] */
@@ -4274,7 +4274,7 @@ PedPathNode path114[] = {
     {   /* [2] */
         /* flLength_0x00              */ 66.4313f,
         /* flBaseX_0x04, flBaseZ_0x08 */     741.4064f,     1907.2205f,
-        /* flStepX_0x0c, flStepZ_0x10 */ 0.0007809554f,   -0.99999964f,
+        /* flStepX_0x0c, flStepZ_0x10 */ 0.0007809554f, -0.99999964f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [3] */
@@ -4313,7 +4313,7 @@ PedPathNode path115[] = {
     {   /* [2] */
         /* flLength_0x00              */ 72.580925f,
         /* flBaseX_0x04, flBaseZ_0x08 */     786.43115f,     1907.3044f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.0017995808f,   -0.99999845f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.0017995808f, -0.99999845f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [3] */
@@ -4325,7 +4325,7 @@ PedPathNode path115[] = {
     {   /* [4] */
         /* flLength_0x00              */ 137.43042f,
         /* flBaseX_0x04, flBaseZ_0x08 */      782.2443f,     1814.3354f,
-        /* flStepX_0x0c, flStepZ_0x10 */ 7.860867e-5f,          -1.0f,
+        /* flStepX_0x0c, flStepZ_0x10 */   7.860867e-5f,        -1.0f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [5] */
@@ -4370,7 +4370,7 @@ PedPathNode path116[] = {
     {   /* [2] */
         /* flLength_0x00              */ 132.28471f,
         /* flBaseX_0x04, flBaseZ_0x08 */     745.9078f,       1806.0354f,
-        /* flStepX_0x0c, flStepZ_0x10 */ 0.0008254309f,     -0.99999964f,
+        /* flStepX_0x0c, flStepZ_0x10 */ 0.0008254309f, -0.99999964f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [3] */
@@ -4496,7 +4496,7 @@ PedPathNode path118[] = {
     {   /* [5] */
         /* flLength_0x00              */ 1.5631076f,
         /* flBaseX_0x04, flBaseZ_0x08 */     645.8578f,      1600.1292f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.110191524f,     -0.9939104f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.110191524f, -0.9939104f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [6] */
@@ -4559,7 +4559,7 @@ PedPathNode path119[] = {
     {   /* [1] */
         /* flLength_0x00              */ 1.6413894f,
         /* flBaseX_0x04, flBaseZ_0x08 */     589.5317f,    1614.133f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.025174282f,  -0.9996831f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.025174282f, -0.9996831f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [2] */
@@ -4598,7 +4598,7 @@ PedPathNode path120[] = {
     {   /* [3] */
         /* flLength_0x00              */ 2.1578684f,
         /* flBaseX_0x04, flBaseZ_0x08 */    704.8011f,   1327.4889f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.46916214f,  -0.8831121f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.46916214f, -0.8831121f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [4] */
@@ -4832,7 +4832,7 @@ PedPathNode path124[] = {
     {   /* [1] */
         /* flLength_0x00              */ 11.56096f,
         /* flBaseX_0x04, flBaseZ_0x08 */      854.387f,   1382.6464f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.112979576f,  -0.9935973f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.112979576f, -0.9935973f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [2] */
@@ -5345,7 +5345,7 @@ PedPathNode path131[] = {
     {   /* [6] */
         /* flLength_0x00              */ 3.7754023f,
         /* flBaseX_0x04, flBaseZ_0x08 */   1158.2589f,    517.0835f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.03821768f,  -0.9992694f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.03821768f, -0.9992694f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [7] */
@@ -5357,7 +5357,7 @@ PedPathNode path131[] = {
     {   /* [8] */
         /* flLength_0x00              */ 2.367321f,
         /* flBaseX_0x04, flBaseZ_0x08 */   1131.3176f,   493.59018f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.91970885f,   0.3926011f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.91970885f,  0.3926011f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [9] */
@@ -5567,7 +5567,7 @@ PedPathNode path135[] = {
     {   /* [5] */
         /* flLength_0x00              */ 53.949196f,
         /* flBaseX_0x04, flBaseZ_0x08 */     993.1465f,   356.37997f,
-        /* flStepX_0x0c, flStepZ_0x10 */ 0.0022027288f,  -0.9999976f,
+        /* flStepX_0x0c, flStepZ_0x10 */ 0.0022027288f, -0.9999976f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [6] */
@@ -5651,7 +5651,7 @@ PedPathNode path137[] = {
     {   /* [4] */
         /* flLength_0x00              */ 46.32882f,
         /* flBaseX_0x04, flBaseZ_0x08 */      993.5528f,   396.83823f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.0039378097f,  0.99999225f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.0039378097f, 0.99999225f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [5] */
@@ -5690,7 +5690,7 @@ PedPathNode path138[] = {
     {   /* [4] */
         /* flLength_0x00              */ 46.14615f,
         /* flBaseX_0x04, flBaseZ_0x08 */     993.9858f,   397.52777f,
-        /* flStepX_0x0c, flStepZ_0x10 */ 0.0019760376f,  0.99999803f,
+        /* flStepX_0x0c, flStepZ_0x10 */ 0.0019760376f, 0.99999803f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [5] */
@@ -5705,7 +5705,7 @@ PedPathNode path139[] = {
     {   /* [0] */
         /* flLength_0x00              */ 66.31183f,
         /* flBaseX_0x04, flBaseZ_0x08 */     950.86554f,    444.2819f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.0009793337f,  -0.9999995f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.0009793337f, -0.9999995f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [1] */
@@ -5774,7 +5774,7 @@ PedPathNode path140[] = {
     {   /* [0] */
         /* flLength_0x00              */ 66.67842f,
         /* flBaseX_0x04, flBaseZ_0x08 */     949.9566f,   444.80966f,
-        /* flStepX_0x0c, flStepZ_0x10 */ 0.0017739792f,  -0.9999984f,
+        /* flStepX_0x0c, flStepZ_0x10 */ 0.0017739792f, -0.9999984f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [1] */
@@ -5843,7 +5843,7 @@ PedPathNode path141[] = {
     {   /* [0] */
         /* flLength_0x00              */ 48.74207f,
         /* flBaseX_0x04, flBaseZ_0x08 */     950.62714f,   292.24338f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.0056136437f,  0.99998426f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.0056136437f, 0.99998426f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [1] */
@@ -5888,7 +5888,7 @@ PedPathNode path142[] = {
     {   /* [0] */
         /* flLength_0x00              */ 48.65017f,
         /* flBaseX_0x04, flBaseZ_0x08 */     949.76733f,   292.24338f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.0018755856f,   0.9999983f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.0018755856f, 0.9999983f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [1] */
@@ -6458,7 +6458,7 @@ PedPathNode path150[] = {
     {   /* [10] */
         /* flLength_0x00              */ 2.6886225f,
         /* flBaseX_0x04, flBaseZ_0x08 */    3567.4775f,   3455.4668f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.037139285f,  -0.9993101f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.037139285f, -0.9993101f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [11] */
@@ -6476,7 +6476,7 @@ PedPathNode path150[] = {
     {   /* [13] */
         /* flLength_0x00              */ 35.480476f,
         /* flBaseX_0x04, flBaseZ_0x08 */     3561.011f,   3452.5942f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.055006593f,   -0.998486f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.055006593f,  -0.998486f,
         /* nFlags_0x14                */ PED_NODE(3, 8, 15),
     },
     {   /* [14] */
@@ -6698,7 +6698,7 @@ PedPathNode path152[] = {
     {   /* [15] */
         /* flLength_0x00              */ 10.134277f,
         /* flBaseX_0x04, flBaseZ_0x08 */       2847.4136f,   4576.7666f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -2.4090581e-5f,        -1.0f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -2.4090581e-5f, -1.0f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [16] */
@@ -6749,13 +6749,13 @@ PedPathNode path153[] = {
     {   /* [6] */
         /* flLength_0x00              */ 6.372862f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2650.1106f,    4747.4956f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.73703486f,   0.67585474f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.73703486f, 0.67585474f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [7] */
         /* flLength_0x00              */ 4.2804317f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2645.4136f,    4751.8027f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.34626827f,    0.9381355f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.34626827f,  0.9381355f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [8] */
@@ -6767,13 +6767,13 @@ PedPathNode path153[] = {
     {   /* [9] */
         /* flLength_0x00              */ 19.365713f,
         /* flBaseX_0x04, flBaseZ_0x08 */    2646.605f,     4761.045f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.82086974f,    0.5711155f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.82086974f,  0.5711155f,
         /* nFlags_0x14                */ PED_NODE(1, 15, 28),
     },
     {   /* [10] */
         /* flLength_0x00              */ 5.2079744f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2630.7083f,     4772.105f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.58996254f,   -0.8074306f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.58996254f, -0.8074306f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [11] */
@@ -6959,7 +6959,7 @@ PedPathNode path155[] = {
     {   /* [3] */
         /* flLength_0x00              */ 5.9468927f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2240.6711f,    4344.696f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.30317992f,   0.9529333f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.30317992f,  0.9529333f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [4] */
@@ -6971,7 +6971,7 @@ PedPathNode path155[] = {
     {   /* [5] */
         /* flLength_0x00              */ 31.3729f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2241.5085f,   4357.2876f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.94153154f,  0.33692494f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.94153154f, 0.33692494f,
         /* nFlags_0x14                */ PED_NODE(2, 20, 36),
     },
     {   /* [6] */
@@ -7058,13 +7058,13 @@ PedPathNode path156[] = {
     {   /* [6] */
         /* flLength_0x00              */ 29.824667f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2033.2926f,    4036.1353f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.82960033f,   0.55835766f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.82960033f,  0.55835766f,
         /* nFlags_0x14                */ PED_NODE(2, 22, 39),
     },
     {   /* [7] */
         /* flLength_0x00              */ 2.976307f,
         /* flBaseX_0x04, flBaseZ_0x08 */     2008.55f,     4052.788f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.74493766f,  -0.66713405f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.74493766f, -0.66713405f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [8] */
@@ -7127,13 +7127,13 @@ PedPathNode path157[] = {
     {   /* [0] */
         /* flLength_0x00              */ 48.16544f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2120.8994f,    3683.3545f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.84088737f,    0.5412102f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.84088737f,   0.5412102f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [1] */
         /* flLength_0x00              */ 2.3916852f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2080.3977f,     3709.422f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.23457734f,   0.97209746f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.23457734f,  0.97209746f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [2] */
@@ -7157,13 +7157,13 @@ PedPathNode path157[] = {
     {   /* [5] */
         /* flLength_0x00              */ 2.40873f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2067.9026f,    3719.1167f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.98386824f,  -0.17889436f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.98386824f, -0.17889436f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [6] */
         /* flLength_0x00              */ 6.50221f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2065.5327f,    3718.6858f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.88371396f,   0.46802747f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.88371396f,  0.46802747f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [7] */
@@ -7187,7 +7187,7 @@ PedPathNode path157[] = {
     {   /* [10] */
         /* flLength_0x00              */ 5.040161f,
         /* flBaseX_0x04, flBaseZ_0x08 */    2050.237f,     3690.033f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.41551018f,   -0.9095885f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.41551018f,  -0.9095885f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [11] */
@@ -7223,7 +7223,7 @@ PedPathNode path157[] = {
     {   /* [16] */
         /* flLength_0x00              */ 4.794059f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2101.9414f,     3654.486f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.38509986f,  -0.92287487f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.38509986f, -0.92287487f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [17] */
@@ -7259,7 +7259,7 @@ PedPathNode path157[] = {
     {   /* [22] */
         /* flLength_0x00              */ 7.3720293f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2138.5747f,    3670.6514f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.79034084f,    0.6126673f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.79034084f,   0.6126673f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [23] */
@@ -7277,7 +7277,7 @@ PedPathNode path157[] = {
     {   /* [25] */
         /* flLength_0x00              */ 8.776167f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2134.0408f,    3681.7517f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.83461344f,   0.55083597f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.83461344f,  0.55083597f,
         /* nFlags_0x14                */ PED_NODE(0, 26, 49),
     },
     {   /* [26] */
@@ -7304,13 +7304,13 @@ PedPathNode path158[] = {
     {   /* [0] */
         /* flLength_0x00              */ 47.266262f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2121.7944f,    3685.0696f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.84311366f,    0.5377355f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.84311366f,   0.5377355f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [1] */
         /* flLength_0x00              */ 2.2220464f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2081.9436f,    3710.4863f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.36960933f,    0.9291873f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.36960933f,   0.9291873f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [2] */
@@ -7334,7 +7334,7 @@ PedPathNode path158[] = {
     {   /* [5] */
         /* flLength_0x00              */ 2.40873f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2067.8862f,    3719.6602f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.98386824f,  -0.17889436f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.98386824f, -0.17889436f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [6] */
@@ -7400,7 +7400,7 @@ PedPathNode path158[] = {
     {   /* [16] */
         /* flLength_0x00              */ 5.0691724f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2100.6238f,    3653.3376f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.31285927f,   -0.9497995f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.31285927f,  -0.9497995f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [17] */
@@ -7454,7 +7454,7 @@ PedPathNode path158[] = {
     {   /* [25] */
         /* flLength_0x00              */ 8.776167f,
         /* flBaseX_0x04, flBaseZ_0x08 */    2135.196f,     3683.597f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.83461344f,   0.55083597f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.83461344f,  0.55083597f,
         /* nFlags_0x14                */ PED_NODE(0, 26, 49),
     },
     {   /* [26] */
@@ -7466,7 +7466,7 @@ PedPathNode path158[] = {
     {   /* [27] */
         /* flLength_0x00              */ 2.875635f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2124.5503f,    3685.8909f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.95834816f,   -0.2856027f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.95834816f,  -0.2856027f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [28] */
@@ -7553,7 +7553,7 @@ PedPathNode path159[] = {
     {   /* [12] */
         /* flLength_0x00              */ 5.1969223f,
         /* flBaseX_0x04, flBaseZ_0x08 */   2345.5923f,   3537.8784f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.91785467f,  0.39691648f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.91785467f, 0.39691648f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [13] */
@@ -7727,7 +7727,7 @@ PedPathNode path161[] = {
     {   /* [6] */
         /* flLength_0x00              */ 1.8194956f,
         /* flBaseX_0x04, flBaseZ_0x08 */    2565.8708f,     3393.321f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.021066321f,    0.9997781f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.021066321f, 0.9997781f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [7] */
@@ -7988,7 +7988,7 @@ PedPathNode path164[] = {
     {   /* [5] */
         /* flLength_0x00              */ 13.474443f,
         /* flBaseX_0x04, flBaseZ_0x08 */     796.8373f,       1601.0292f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.076991275f,      0.99703175f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.076991275f, 0.99703175f,
         /* nFlags_0x14                */ PED_NODE(0, 38, 104),
     },
     {   /* [6] */
@@ -8018,7 +8018,7 @@ PedPathNode path164[] = {
     {   /* [10] */
         /* flLength_0x00              */ 7.8132f,
         /* flBaseX_0x04, flBaseZ_0x08 */     751.6563f,       1626.4675f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.061392937f,      -0.9981137f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.061392937f, -0.9981137f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [11] */
@@ -8075,7 +8075,7 @@ PedPathNode path165[] = {
     {   /* [2] */
         /* flLength_0x00              */ 6.7494197f,
         /* flBaseX_0x04, flBaseZ_0x08 */   646.57684f,    1592.9374f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.21972737f,    0.9755613f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.21972737f,   0.9755613f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [3] */
@@ -8093,7 +8093,7 @@ PedPathNode path165[] = {
     {   /* [5] */
         /* flLength_0x00              */ 18.592487f,
         /* flBaseX_0x04, flBaseZ_0x08 */    651.6999f,    1601.4279f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.37912565f,    0.9253451f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.37912565f,   0.9253451f,
         /* nFlags_0x14                */ PED_NODE(2, 41, 69),
     },
     {   /* [6] */
@@ -8129,13 +8129,13 @@ PedPathNode path165[] = {
     {   /* [11] */
         /* flLength_0x00              */ 2.7059422f,
         /* flBaseX_0x04, flBaseZ_0x08 */    590.4079f,    1614.9435f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.18913183f,   -0.9819517f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.18913183f,  -0.9819517f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [12] */
         /* flLength_0x00              */ 3.169592f,
         /* flBaseX_0x04, flBaseZ_0x08 */    589.8961f,    1612.2864f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.88470006f,  -0.46616066f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.88470006f, -0.46616066f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [13] */
@@ -8501,31 +8501,31 @@ PedPathNode path169[] = {
     {   /* [4] */
         /* flLength_0x00              */ 8.15766f,
         /* flBaseX_0x04, flBaseZ_0x08 */   1198.3668f,   487.48373f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.47788677f,   0.8784214f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.47788677f,  0.8784214f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [5] */
         /* flLength_0x00              */ 3.3143606f,
         /* flBaseX_0x04, flBaseZ_0x08 */   1194.4684f,    494.6496f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.22488843f,  0.97438455f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.22488843f, 0.97438455f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [6] */
         /* flLength_0x00              */ 7.7625427f,
         /* flBaseX_0x04, flBaseZ_0x08 */    1193.723f,   497.87906f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.09572147f,   0.9954081f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.09572147f,  0.9954081f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [7] */
         /* flLength_0x00              */ 21.04332f,
         /* flBaseX_0x04, flBaseZ_0x08 */     1192.98f,   505.60596f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.22564363f,   0.9742099f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.22564363f,  0.9742099f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [8] */
         /* flLength_0x00              */ 6.060354f,
         /* flBaseX_0x04, flBaseZ_0x08 */   1188.2317f,   526.10657f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.52676505f,  0.85001093f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.52676505f, 0.85001093f,
         /* nFlags_0x14                */ PED_NODE(0, 0, 0),
     },
     {   /* [9] */
@@ -8711,7 +8711,7 @@ PedPathNode path171[] = {
     {   /* [13] */
         /* flLength_0x00              */ 29.10122f,
         /* flBaseX_0x04, flBaseZ_0x08 */     944.6314f,   373.14374f,
-        /* flStepX_0x0c, flStepZ_0x10 */ 0.0037668229f,  -0.9999929f,
+        /* flStepX_0x0c, flStepZ_0x10 */ 0.0037668229f, -0.9999929f,
         /* nFlags_0x14                */ PED_NODE(3, 53, 98),
     },
     {   /* [14] */
@@ -8816,7 +8816,7 @@ PedPathNode path172[] = {
     {   /* [13] */
         /* flLength_0x00              */ 27.832428f,
         /* flBaseX_0x04, flBaseZ_0x08 */       945.8168f,      372.52f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -3.728017e-5f,        -1.0f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -3.728017e-5f, -1.0f,
         /* nFlags_0x14                */ PED_NODE(3, 53, 98),
     },
     {   /* [14] */
@@ -8855,7 +8855,7 @@ PedPathNode path173[] = {
     {   /* [2] */
         /* flLength_0x00              */ 5.2436986f,
         /* flBaseX_0x04, flBaseZ_0x08 */    688.3379f,     327.6386f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.17759877f,   0.98410296f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.17759877f,  0.98410296f,
         /* nFlags_0x14                */ PED_NODE(2, 0, 0),
     },
     {   /* [3] */
@@ -8891,13 +8891,13 @@ PedPathNode path173[] = {
     {   /* [8] */
         /* flLength_0x00              */ 3.7281075f,
         /* flBaseX_0x04, flBaseZ_0x08 */    716.3029f,    305.42596f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.79636467f,  -0.60481673f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.79636467f, -0.60481673f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [9] */
         /* flLength_0x00              */ 455.81656f,
         /* flBaseX_0x04, flBaseZ_0x08 */     713.334f,    303.17114f,
-        /* flStepX_0x0c, flStepZ_0x10 */ -0.99043995f,  -0.13794495f,
+        /* flStepX_0x0c, flStepZ_0x10 */ -0.99043995f, -0.13794495f,
         /* nFlags_0x14                */ PED_NODE(1, 0, 0),
     },
     {   /* [10] */
@@ -8974,19 +8974,19 @@ PedPathNode path176[] = {
 PedPathNode path177[] = {
     {   /* [0] */
         /* flLength_0x00              */ 10.416205f,
-        /* flBaseX_0x04, flBaseZ_0x08 */ 3647.5732f,   3397.7903f,
+        /* flBaseX_0x04, flBaseZ_0x08 */ 3647.5732f, 3397.7903f,
         /* flStepX_0x0c, flStepZ_0x10 */ 0.8464593f, -0.53245324f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [1] */
         /* flLength_0x00              */ 10.492345f,
-        /* flBaseX_0x04, flBaseZ_0x08 */ 3656.3901f,   3392.2441f,
+        /* flBaseX_0x04, flBaseZ_0x08 */ 3656.3901f, 3392.2441f,
         /* flStepX_0x0c, flStepZ_0x10 */ 0.8402936f, -0.54213166f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [2] */
         /* flLength_0x00              */ 0.0f,
-        /* flBaseX_0x04, flBaseZ_0x08 */ 3665.2068f,    3386.556f,
+        /* flBaseX_0x04, flBaseZ_0x08 */ 3665.2068f,  3386.556f,
         /* flStepX_0x0c, flStepZ_0x10 */       0.0f,         0.0f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
@@ -9170,7 +9170,7 @@ PedPathNode path186[] = {
     {   /* [1] */
         /* flLength_0x00              */ 14.744647f,
         /* flBaseX_0x04, flBaseZ_0x08 */  1111.6254f,     585.824f,
-        /* flStepX_0x0c, flStepZ_0x10 */ 0.56710035f,  -0.8236487f,
+        /* flStepX_0x0c, flStepZ_0x10 */ 0.56710035f, -0.8236487f,
         /* nFlags_0x14                */ PED_NODE(3, 0, 0),
     },
     {   /* [2] */
