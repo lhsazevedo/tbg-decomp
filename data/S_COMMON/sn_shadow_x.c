@@ -4,7 +4,7 @@ extern char *models[];
 extern char empty[];
 
 TileLayer layer = {
-    /* width, height        */     34,     34,
+    /* width, height        */ 34, 34,
     /* tileSizeX, tileSizeZ */ 150.0f, 150.0f,
     /* models               */ models,
 };

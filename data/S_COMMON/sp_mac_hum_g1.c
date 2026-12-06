@@ -20,13 +20,13 @@ PedGroupSpawnSpec g0[] = {
         /* nKindId_0x00       */ 0,
         /* nKind_0x02         */ 0,
         /* nReverse_0x03      */ 0,
-        /* flX_0x04, flZ_0x08 */  0.0f, 0.0f,
+        /* flX_0x04, flZ_0x08 */ 0.0f, 0.0f,
     },
     {   /* [1] */
         /* nKindId_0x00       */ 2,
         /* nKind_0x02         */ 0,
         /* nReverse_0x03      */ 1,
-        /* flX_0x04, flZ_0x08 */  0.0f, 0.0f,
+        /* flX_0x04, flZ_0x08 */ 0.0f, 0.0f,
     },
     {   /* [2] */
         /* nKindId_0x00       */ 3,
@@ -62,6 +62,6 @@ PedGroupSpawnSpec g0[] = {
         /* nKindId_0x00       */ 0xffff,
         /* nKind_0x02         */ 0,
         /* nReverse_0x03      */ 0,
-        /* flX_0x04, flZ_0x08 */  0.0f, 0.0f,
+        /* flX_0x04, flZ_0x08 */ 0.0f, 0.0f,
     },
 };
