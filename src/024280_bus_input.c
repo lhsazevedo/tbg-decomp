@@ -25,14 +25,7 @@
  * ====================
  */
 
-#define PHYSICS_FPS 30
-
 #define MAX_RPM 6000.0f
-
-#define SPEED_PER_KMH (3.6f * PHYSICS_FPS)
-
-#define KMH_TO_SPEED(kmh) \
-    ((kmh) / SPEED_PER_KMH)
 
 #define TOP_SPEED_TO_RATIO(topSpeed) \
     (KMH_TO_SPEED(topSpeed) / MAX_RPM)

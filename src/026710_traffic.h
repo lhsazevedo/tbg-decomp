@@ -7,6 +7,12 @@
 #include "020914_ground_query.h" /* GroundQueryResult */
 #include "02e51c_attr_query.h" /* AttrQueryResult */
 
+/* Vehicle speeds are in metres per physics frame. */
+#define PHYSICS_FPS 30
+#define SPEED_PER_KMH (3.6f * PHYSICS_FPS)
+#define KMH_TO_SPEED(kmh) \
+    ((kmh) / SPEED_PER_KMH)
+
 typedef void *(*AttrQueryFn)(AttrQueryResult *out, float x, float y, float z);
 
 /* One straight piece of a course line (lineCpu_0x1c for traffic, lineBus_0x08
@@ -47,6 +53,8 @@ typedef struct {
 #define TRAFFIC_SPAWN() TRAFFIC_OP_SPAWN
 /* block indexes lineCpu_0x1c; speed is the cruise speed * 65536. */
 #define TRAFFIC_DRIVE(block, speed) TRAFFIC_OP_DRIVE, block, speed
+/* A DRIVE speed. The scripts were made with 65520, not 65536, per unit. */
+#define TRAFFIC_KMH(kmh) ((kmh) * 65520 / SPEED_PER_KMH)
 /* Blink from startSignalId until endSignalId. */
 #define TRAFFIC_TURN_LEFT(startSignalId, endSignalId) \
     TRAFFIC_OP_TURN_LEFT, startSignalId, endSignalId
