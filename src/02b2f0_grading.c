@@ -53,12 +53,6 @@
 /* Newest slot's top edge; each older one sits a row above. */
 #define FIRST_ROW_Y 192.0f
 
-/* Level-crossing zones in a road attribute word. Only the Ome route's
- * attribute map carries them, at its one railway crossing. */
-#define ROAD_CROSSING_MASK     0x30000000
-#define ROAD_CROSSING_APPROACH 0x10000000 /* full stop required */
-#define ROAD_CROSSING_TRACKS   0x20000000 /* no stopping */
-
 /* RunState.crossingState_0x64 */
 #define CROSSING_IDLE    1
 #define CROSSING_ARMED   2 /* in the approach, not yet stopped */
@@ -411,7 +405,7 @@ STATIC float var_bumpSpeed_8c228670;
 
 /* One frame's driving state, snapshotted before the graders run.
  * laneA/B/C are the three road probes' lanes. offCourseBits is the larger
- * of probes A and B's 0x30000 bits, 0x30000 being severe. headingVsRoad:
+ * of probes A and B's ATTR_BUS_OFF_COURSE_* levels. headingVsRoad:
  * 0 = no road data, 1 = along the road, 2 = against it. */
 STATIC int var_laneA_8c228674;
 STATIC int var_laneB_8c228678;
@@ -753,7 +747,7 @@ STATIC void gradeWallHit_8c02b7ea(void) {
 }
 
 STATIC void gradeOffCourseSevere_8c02b864(void) {
-    if (var_offCourseBits_8c228680 == 0x30000) {
+    if (var_offCourseBits_8c228680 == ATTR_BUS_OFF_COURSE_SEVERE) {
         adjustPoints_8c02b464(8, PENALTY(-200, -30)); /* -> INSTR_OFF_COURSE_MEDIUM */
         armCooldowns_8c02b578(2);
 #ifdef NAOMI_ADD_RELINE_BUS
@@ -776,7 +770,7 @@ STATIC void gradeOffCourseSevere_8c02b864(void) {
 STATIC void gradeOffCourse_8c02b886(void) {
     if (var_offCourseBits_8c228680 != 0) {
         if (var_headingVsRoad_8c22868c != 2) {
-            if (var_offCourseBits_8c228680 == 0x20000) {
+            if (var_offCourseBits_8c228680 == ATTR_BUS_OFF_COURSE_MEDIUM) {
                 adjustPoints_8c02b464(7, PENALTY(-40, -20)); /* -> INSTR_OFF_COURSE_MEDIUM */
             } else {
                 adjustPoints_8c02b464(6, PENALTY(-15, -10)); /* -> INSTR_OFF_COURSE_MINOR */
@@ -786,8 +780,7 @@ STATIC void gradeOffCourse_8c02b886(void) {
     }
 }
 
-/* Wrong way, running a red, and stopping past the line. The signal id is
- * junctionARoadFlags_0x34c's low 12 bits. */
+/* Wrong way, running a red, and stopping past the line. */
 STATIC void gradeSignals_8c02b8b8(void) {
     int signalId;
 
@@ -796,7 +789,7 @@ STATIC void gradeSignals_8c02b8b8(void) {
         armCooldowns_8c02b578(3);
     }
 
-    if ((signalId = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xfff) != 0) {
+    if ((signalId = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ATTR_BUS_SIGNAL_MASK) != 0) {
         var_runState_8c2285c4.lastSignalId_0x3c = var_runState_8c2285c4.signalId_0x38 = (Sint16)signalId;
         if (var_runState_8c2285c4.stopLineGraded_0x34 == 0) {
             if (var_frameSpeed_8c22866c == 0.0f && SignalGetFrame_8c028900(var_runState_8c2285c4.signalId_0x38) == 0) {
@@ -806,7 +799,7 @@ STATIC void gradeSignals_8c02b8b8(void) {
         }
     } else {
         if (var_runState_8c2285c4.signalId_0x38 != 0) {
-            if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0) {
+            if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & ATTR_BUS_LANE_COUNT_MASK) == 0) {
                 if (SignalGetFrame_8c028900(var_runState_8c2285c4.signalId_0x38 & 0xffff) == 0) {
                     adjustPoints_8c02b464(0x10, PENALTY(-70, -30)); /* -> INSTR_SIGNAL_VIOLATION */
                 }
@@ -818,9 +811,8 @@ STATIC void gradeSignals_8c02b8b8(void) {
     }
 }
 
-/* Wrong lane, an illegal lane change, and straddling lanes. 0x40000 in the
- * road flags marks a lane change as illegal; the straddle threshold depends
- * on the road's turn-direction bits. */
+/* Wrong lane, an illegal lane change, and straddling lanes. The straddle
+ * threshold depends on the road's turn lane. */
 STATIC void gradeLaneUse_8c02b986(void) {
     int n; /* straddle side (1 or 2; Rev A 0x40000000 or 0x80000000), then the frame limit */
 
@@ -836,18 +828,18 @@ STATIC void gradeLaneUse_8c02b986(void) {
         var_runState_8c2285c4.wrongLaneCount_0x2c = 0;
     }
 
-    if (var_runState_8c2285c4.lane_0x6c != var_prevLane_8c228684 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0x40000) != 0
-        && (var_busState_8c1bb9d0.junctionBRoadFlags_0x368 & 0x40000) != 0 && (var_runState_8c2285c4.prevJunctionARoadFlags_0x74 & 0x40000) != 0
-        && (var_runState_8c2285c4.prevJunctionBRoadFlags_0x78 & 0x40000) != 0) {
+    if (var_runState_8c2285c4.lane_0x6c != var_prevLane_8c228684 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ATTR_BUS_NO_LANE_CHANGE) != 0
+        && (var_busState_8c1bb9d0.junctionBRoadFlags_0x368 & ATTR_BUS_NO_LANE_CHANGE) != 0 && (var_runState_8c2285c4.prevJunctionARoadFlags_0x74 & ATTR_BUS_NO_LANE_CHANGE) != 0
+        && (var_runState_8c2285c4.prevJunctionBRoadFlags_0x78 & ATTR_BUS_NO_LANE_CHANGE) != 0) {
         adjustPoints_8c02b464(0x12, -10); /* -> INSTR_ILLEGAL_LANE_CHANGE */
         armCooldowns_8c02b578(4);
     } else if (var_driveMode_8c1bb8c8 == 0) {
 #ifdef REV_A_REVISE_LANE_STRADDLE_RULE
-        if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) != 0
-            && (var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 & 0xf000000) != 0
-            && (var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & 0xf000000) != 0
-            && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0x40000) == 0
-            && (var_busState_8c1bb9d0.junctionBRoadFlags_0x368 & 0x40000) == 0) {
+        if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & ATTR_BUS_LANE_COUNT_MASK) != 0
+            && (var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 & ATTR_BUS_LANE_COUNT_MASK) != 0
+            && (var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & ATTR_BUS_LANE_COUNT_MASK) != 0
+            && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ATTR_BUS_NO_LANE_CHANGE) == 0
+            && (var_busState_8c1bb9d0.junctionBRoadFlags_0x368 & ATTR_BUS_NO_LANE_CHANGE) == 0) {
             if (var_laneA_8c228674 == var_laneB_8c228678) {
                 if (var_laneA_8c228674 < var_laneC_8c22867c) {
                     n = 0x40000000;
@@ -856,7 +848,7 @@ STATIC void gradeLaneUse_8c02b986(void) {
                 } else {
                     n = 0;
                 }
-            } else if ((int)(var_prevLane_8c228684 & 0xf0000000) > (int)(var_laneA_8c228674 & 0xf0000000)) {
+            } else if ((int)(var_prevLane_8c228684 & ATTR_BUS_LANE_MASK) > (int)(var_laneA_8c228674 & ATTR_BUS_LANE_MASK)) {
                 n = 0x40000000;
             } else {
                 n = 0x80000000;
@@ -897,8 +889,8 @@ STATIC void gradeLaneUse_8c02b986(void) {
         if ((var_laneA_8c228674 != var_laneC_8c22867c && (n = (var_laneA_8c228674 < var_laneC_8c22867c) + 1))
             || (var_laneB_8c228678 != var_laneC_8c22867c && (n = (var_laneB_8c228678 < var_laneC_8c22867c) + 1))) {
             if (var_runState_8c2285c4.straddleCount_0x48 == 0) {
-                if ((n == 2 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) == 0x40000000)
-                    || (n == 1 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) == 0x80000000)) {
+                if ((n == 2 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ATTR_BUS_TURN_MASK) == ATTR_BUS_TURN_LEFT)
+                    || (n == 1 && (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ATTR_BUS_TURN_MASK) == ATTR_BUS_TURN_RIGHT)) {
                     n = 0xd2;
                 } else {
                     n = 0x3c;
@@ -928,17 +920,16 @@ STATIC void gradeLaneUse_8c02b986(void) {
 }
 
 /* Blocking an intersection, speeding, and changing lanes or turning at a
- * junction without the matching signal. The speed limit is
- * junctionARoadFlags_0x34c's 0xf00000 nibble, in tens of km/h. */
+ * junction without the matching signal. */
 STATIC void gradeIntersection_8c02bb1c(void) {
     int laneDelta;
-    int prevSignal;
+    int prevLaneCount;
     Vehicle *player;
     float speedLimit;
 
 #ifndef NAOMI_DROP_BLOCKING_PENALTIES
-    if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) == 0
-        && (var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000) != 0) {
+    if ((var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & ATTR_BUS_LANE_COUNT_MASK) == 0
+        && (var_busState_8c1bb9d0.markCueByte_0x3b4 & ATTR_MARK_SIGNAL_MASK) != 0) {
         if (SignalGetFrame_8c028900(var_runState_8c2285c4.lastSignalId_0x3c & 0xffff) == 0) {
             if (var_frameSpeed_8c22866c == 0.0f) {
                 adjustPoints_8c02b464(0x13, -80); /* -> INSTR_BLOCK_INTERSECTION */
@@ -948,7 +939,7 @@ STATIC void gradeIntersection_8c02bb1c(void) {
     }
 #endif
 
-    speedLimit = (float)(((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xf00000) >> 20) * 10) * 1000.0f / 108000.0f;
+    speedLimit = (float)(((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ATTR_BUS_SPEED_LIMIT_MASK) >> ATTR_BUS_SPEED_LIMIT_SHIFT) * 10) * 1000.0f / 108000.0f;
     if (var_frameSpeed_8c22866c > speedLimit + 0.055555556f) {
         if (--var_runState_8c2285c4.speedingCountdown_0x30 < 0) {
             var_runState_8c2285c4.speedingCountdown_0x30 = 0x78;
@@ -965,15 +956,15 @@ STATIC void gradeIntersection_8c02bb1c(void) {
     if (var_driveMode_8c1bb8c8 == 0) {
         laneDelta = (var_runState_8c2285c4.lane_0x6c & ~1) - (var_prevLane_8c228684 & ~1);
         player = var_playerBus_8c1bbd9c;
-        prevSignal = var_prevLaneFlags_8c228688 & 0xf000000;
+        prevLaneCount = var_prevLaneFlags_8c228688 & ATTR_BUS_LANE_COUNT_MASK;
         if (laneDelta < 0) {
-            if (player->signalSide_0x25c != 1 && prevSignal != 0
-                && (var_runState_8c2285c4.laneFlags_0x70 & 0xf000000) != 0) {
+            if (player->signalSide_0x25c != 1 && prevLaneCount != 0
+                && (var_runState_8c2285c4.laneFlags_0x70 & ATTR_BUS_LANE_COUNT_MASK) != 0) {
                 adjustPoints_8c02b464(0xf, PENALTY(-8, -10)); /* -> INSTR_NO_SIGNAL */
             }
         } else if (laneDelta > 0) {
-            if (player->signalSide_0x25c != 2 && prevSignal != 0
-                && (var_runState_8c2285c4.laneFlags_0x70 & 0xf000000) != 0) {
+            if (player->signalSide_0x25c != 2 && prevLaneCount != 0
+                && (var_runState_8c2285c4.laneFlags_0x70 & ATTR_BUS_LANE_COUNT_MASK) != 0) {
                 adjustPoints_8c02b464(0xf, PENALTY(-8, -10)); /* -> INSTR_NO_SIGNAL */
             }
         }
@@ -981,19 +972,19 @@ STATIC void gradeIntersection_8c02bb1c(void) {
 
     switch (var_runState_8c2285c4.junctionLatch_0x50) {
     case 0:
-        if (var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000) {
+        if (var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & ATTR_BUS_LANE_COUNT_MASK) {
             var_runState_8c2285c4.junctionLatch_0x50 = 1;
         }
         break;
     case 1:
-        if (!(var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000)) {
-            switch (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000) {
-            case 0x40000000:
+        if (!(var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & ATTR_BUS_LANE_COUNT_MASK)) {
+            switch (var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ATTR_BUS_TURN_MASK) {
+            case ATTR_BUS_TURN_LEFT:
                 if (var_busState_8c1bb9d0.base.signalSide_0x25c != 1) {
                     adjustPoints_8c02b464(0xf, PENALTY(-8, -10)); /* -> INSTR_NO_SIGNAL */
                 }
                 break;
-            case 0x80000000:
+            case ATTR_BUS_TURN_RIGHT:
                 if (var_busState_8c1bb9d0.base.signalSide_0x25c != 2) {
                     adjustPoints_8c02b464(0xf, PENALTY(-8, -10)); /* -> INSTR_NO_SIGNAL */
                 }
@@ -1028,7 +1019,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
         }
     }
 
-    turn = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0xc0000000;
+    turn = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ATTR_BUS_TURN_MASK;
     if (var_runState_8c2285c4.turnLaneLatch_0x4c != 0) {
         if (turn == 0) {
             var_busState_8c1bb9d0.base.signalSide_0x25c = 0;
@@ -1041,17 +1032,17 @@ STATIC void gradeFrame_8c02bcd8(void) {
 
     /* junctionA is sampled beside the bus's position (its front), junctionC
      * 4.9m behind it. */
-    crossingZone = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ROAD_CROSSING_MASK;
+    crossingZone = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ATTR_BUS_CROSSING_MASK;
     switch (var_runState_8c2285c4.crossingState_0x64) {
     case CROSSING_IDLE:
-        if (crossingZone != ROAD_CROSSING_APPROACH) {
+        if (crossingZone != ATTR_BUS_CROSSING_APPROACH) {
             break;
         } else {
             var_runState_8c2285c4.crossingState_0x64 = CROSSING_ARMED;
         }
         /* fall through */
     case CROSSING_ARMED:
-        if (crossingZone == ROAD_CROSSING_APPROACH) {
+        if (crossingZone == ATTR_BUS_CROSSING_APPROACH) {
             if (var_frameSpeed_8c22866c == 0.0f) {
                 var_runState_8c2285c4.crossingState_0x64 = CROSSING_STOPPED;
             }
@@ -1061,7 +1052,7 @@ STATIC void gradeFrame_8c02bcd8(void) {
         }
         break;
     case CROSSING_STOPPED:
-        if (crossingZone != ROAD_CROSSING_APPROACH) {
+        if (crossingZone != ATTR_BUS_CROSSING_APPROACH) {
             var_runState_8c2285c4.crossingState_0x64 = CROSSING_IDLE;
         }
         break;
@@ -1070,8 +1061,8 @@ STATIC void gradeFrame_8c02bcd8(void) {
     /* Starts at 0, so the first stationary frame on the tracks is already
      * penalised; 0x78 frames between repeats. */
     if (var_frameSpeed_8c22866c == 0.0f
-        && ((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ROAD_CROSSING_MASK) == ROAD_CROSSING_TRACKS
-            || (var_busState_8c1bb9d0.junctionCRoadFlags_0x384 & ROAD_CROSSING_MASK) == ROAD_CROSSING_TRACKS)) {
+        && ((var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ATTR_BUS_CROSSING_MASK) == ATTR_BUS_CROSSING_TRACKS
+            || (var_busState_8c1bb9d0.junctionCRoadFlags_0x384 & ATTR_BUS_CROSSING_MASK) == ATTR_BUS_CROSSING_TRACKS)) {
         if (--var_runState_8c2285c4.crossingStopTimer_0x68 < 0) {
             var_runState_8c2285c4.crossingStopTimer_0x68 = 0x78;
             adjustPoints_8c02b464(0x15, -50); /* -> INSTR_BLANK; banner: stopped in crossing */
@@ -1221,12 +1212,12 @@ STATIC void runPhaseTask_8c02c072() {
         break;
     case 2:
         var_frameSpeed_8c22866c = var_busState_8c1bb9d0.base.speed_0x27c;
-        offCourseA = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & 0x30000;
-        offCourseB = var_busState_8c1bb9d0.junctionBRoadFlags_0x368 & 0x30000;
+        offCourseA = var_busState_8c1bb9d0.junctionARoadFlags_0x34c & ATTR_BUS_OFF_COURSE_MASK;
+        offCourseB = var_busState_8c1bb9d0.junctionBRoadFlags_0x368 & ATTR_BUS_OFF_COURSE_MASK;
         var_offCourseBits_8c228680 = (offCourseA > offCourseB) ? offCourseA : offCourseB;
 
-        if ((var_busState_8c1bb9d0.junctionBAttr1_0x36c & 0x80) == 0) {
-            int roadAng = (var_busState_8c1bb9d0.junctionBAttr1_0x36c & 0xf) * 0x1000;
+        if ((var_busState_8c1bb9d0.junctionBAttr1_0x36c & ATTR_BUS_NO_HEADING) == 0) {
+            int roadAng = (var_busState_8c1bb9d0.junctionBAttr1_0x36c & ATTR_BUS_HEADING_MASK) * 0x1000;
             int ang = var_busState_8c1bb9d0.base.heading_0x250 - roadAng;
             if (var_busState_8c1bb9d0.base.heading_0x250 < 0) {
                 ang += 0x10000;
@@ -1242,12 +1233,12 @@ STATIC void runPhaseTask_8c02c072() {
 
         var_prevLane_8c228684 = var_runState_8c2285c4.lane_0x6c;
         var_prevLaneFlags_8c228688 = var_runState_8c2285c4.laneFlags_0x70;
-        var_laneA_8c228674 = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf0000001;
-        var_laneB_8c228678 = var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 & 0xf0000001;
-        var_laneC_8c22867c = var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & 0xf0000001;
+        var_laneA_8c228674 = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & (ATTR_BUS_LANE_MASK | 1);
+        var_laneB_8c228678 = var_busState_8c1bb9d0.junctionBRoadFlags2_0x374 & (ATTR_BUS_LANE_MASK | 1);
+        var_laneC_8c22867c = var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & (ATTR_BUS_LANE_MASK | 1);
         if (var_laneA_8c228674 == var_laneB_8c228678) {
             var_runState_8c2285c4.lane_0x6c = var_laneA_8c228674;
-            var_runState_8c2285c4.laneFlags_0x70 = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000;
+            var_runState_8c2285c4.laneFlags_0x70 = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & ATTR_BUS_LANE_COUNT_MASK;
 #ifdef NAOMI_ADD_ARCADE_RUN_END_SCREEN
             /* Placeholder for an unknown NAOMI reference to laneB (docs/naomi_decisions.md). */
             if (0) {
@@ -1480,8 +1471,8 @@ void GradeInstall_8c02c46a(void) {
     var_runState_8c2285c4.startIdleFrames_0x60 = 0;
     var_runState_8c2285c4.crossingState_0x64 = CROSSING_IDLE;
     var_runState_8c2285c4.crossingStopTimer_0x68 = 0;
-    var_runState_8c2285c4.lane_0x6c = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf0000000;
-    var_runState_8c2285c4.laneFlags_0x70 = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf000000;
+    var_runState_8c2285c4.lane_0x6c = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & ATTR_BUS_LANE_MASK;
+    var_runState_8c2285c4.laneFlags_0x70 = var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & ATTR_BUS_LANE_COUNT_MASK;
     var_runState_8c2285c4.prevJunctionARoadFlags_0x74 = var_busState_8c1bb9d0.junctionARoadFlags_0x34c;
     var_runState_8c2285c4.prevJunctionBRoadFlags_0x78 = var_busState_8c1bb9d0.junctionBRoadFlags_0x368;
     var_runState_8c2285c4.instructionBonusPending_0x7c = 0;

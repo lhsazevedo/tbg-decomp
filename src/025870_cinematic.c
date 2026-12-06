@@ -17,10 +17,6 @@
  * ====================
  */
 
-/* The camera cue painted on the road, in the top byte of markDriveFlags_0x3b0. */
-#define DEMO_CUE_MASK  0xff000000
-#define DEMO_CUE_SHIFT 24
-
 /* One caption glyph every two frames. */
 #define CAPTION_FRAMES_PER_GLYPH_SHIFT 1
 
@@ -278,9 +274,9 @@ STATIC void demoShotTask_8c0259e8(Task *task, DemoShotState *state)
 
     switch (state->phase_0x00) {
     case 0:
-        shotId = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & DEMO_CUE_MASK;
+        shotId = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & ATTR_MARK_DEMO_CUE_MASK;
         if (shotId != 0 || var_demoShotRearm_8c227e10 != 0) {
-            shotId >>= DEMO_CUE_SHIFT;
+            shotId >>= ATTR_MARK_DEMO_CUE_SHIFT;
 
             if (var_demoShotRearm_8c227e10 != 0) {
                 shotId = var_demoShotId_8c227dd4;
@@ -309,7 +305,7 @@ STATIC void demoShotTask_8c0259e8(Task *task, DemoShotState *state)
         break;
 
     case 1:
-        if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & DEMO_CUE_MASK) == 0) {
+        if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & ATTR_MARK_DEMO_CUE_MASK) == 0) {
             state->phase_0x00 = 0;
         }
         break;

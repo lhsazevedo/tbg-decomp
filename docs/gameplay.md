@@ -202,7 +202,7 @@ off-course case shows the same message as the medium one).
 
 **Railway crossings.** Graded, on the Ome route only. Its one crossing sits
 between stops 2 and 3, on every Ome course. The rules come from road attribute bits
-`0x30000000` (`ROAD_CROSSING_*`, `02b2f0_grading.c`), and only 4 polygons in
+`0x30000000` (`ATTR_BUS_CROSSING_*`, `02e51c_attr_query.h`), and only 4 polygons in
 the game's attribute maps carry them, all at the `O_FUMI` gate posts
 (~(7225, 6347)). `gradeFrame_8c02bcd8` enforces two rules:
 

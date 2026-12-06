@@ -366,7 +366,7 @@ STATIC void rowModelTask_8c02a08a(Task *task, RowTaskState *state)
 {
     switch (state->phase_0x54) {
     case 0:
-        if (task->field_0x08 == (int)(var_busState_8c1bb9d0.scenePresetIds_0x3bc & 0xff000000)) {
+        if (task->field_0x08 == (int)(var_busState_8c1bb9d0.scenePresetIds_0x3bc & ATTR_MARK_SCENE_GATE_MASK)) {
             state->phase_0x54 = state->phase_0x54 + 1;
         }
         break;
@@ -396,7 +396,7 @@ STATIC void rowMotionModelTask_8c02a120(Task *task, RowTaskState *state)
 {
     switch (state->phase_0x54) {
     case 0:
-        if (task->field_0x08 == (int)(var_busState_8c1bb9d0.scenePresetIds_0x3bc & 0xff000000)) {
+        if (task->field_0x08 == (int)(var_busState_8c1bb9d0.scenePresetIds_0x3bc & ATTR_MARK_SCENE_GATE_MASK)) {
             state->phase_0x54 = state->phase_0x54 + 1;
         }
         return;
@@ -599,7 +599,7 @@ STATIC void fumiCrossingTask_8c02a4f8(void *task, RowTaskState *state)
 {
     switch (state->phase_0x54) {
     case 0:
-        if (var_busState_8c1bb9d0.scenePresetIds_0x3bc & 0xff000000) {
+        if (var_busState_8c1bb9d0.scenePresetIds_0x3bc & ATTR_MARK_SCENE_GATE_MASK) {
             state->phase_0x54++;
             *var_trafficSignalFrames_8c227e24 = 0;
         }

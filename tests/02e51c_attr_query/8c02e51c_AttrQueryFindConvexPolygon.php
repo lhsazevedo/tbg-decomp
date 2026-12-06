@@ -10,7 +10,7 @@ use Lhsazevedo\Sh4ObjTest\TestCase;
 // convex cross-product walk, no concave path in this unit's simple pair);
 // only on a miss does it fall back to a 1x1-cell full search, which skips
 // the just-tested polygon by vertex-id pointer. On a hit it returns
-// &polys[*slot].attr_0x08; on a miss, NULL.
+// &polys[*slot].attr0_0x08; on a miss, NULL.
 
 return new class extends TestCase {
     private function f32(float $value): float
@@ -93,7 +93,7 @@ return new class extends TestCase {
     }
 
     // No previous match (count == 0); full-search finds quad 0 for an
-    // interior point. Returns &poly.attr_0x08 and fills *out.
+    // interior point. Returns &poly.attr0_0x08 and fills *out.
     public function test_noTrack_fullSearchHit(): void {
         $this->resolveSymbols();
         [$attr0, $ids0, , , $slotAddr0, ] = $this->makeGrid(0xabcd, 0xdead);

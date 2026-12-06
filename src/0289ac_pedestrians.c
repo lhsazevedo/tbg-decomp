@@ -49,7 +49,7 @@ typedef struct {
 
 typedef struct {
     PedPathNode *key;
-    int bucket; /* 0, 0x10000000, 0x20000000 or 0x30000000 */
+    int bucket; /* PED_NODE_FACING(0-3) */
 } DirCacheEntry;
 
 typedef struct {
@@ -471,18 +471,18 @@ STATIC void drawPedestriansMirror_8c028a38(int arg0)
 
             if (ped->nKind_0x3c != 2) {
                 if (ped->nReverse_0x40 == 1) {
-                    switch (ped->nNodeFlags_0x60 & 0x30000000) {
-                        case 0: spriteIndex = 0; break;
-                        case 0x10000000: spriteIndex = 8; break;
-                        case 0x20000000: spriteIndex = 0x10; break;
-                        case 0x30000000: spriteIndex = 0x18; break;
+                    switch (ped->nNodeFlags_0x60 & PED_NODE_FACING_MASK) {
+                        case PED_NODE_FACING(0): spriteIndex = 0; break;
+                        case PED_NODE_FACING(1): spriteIndex = 8; break;
+                        case PED_NODE_FACING(2): spriteIndex = 0x10; break;
+                        case PED_NODE_FACING(3): spriteIndex = 0x18; break;
                     }
                 } else {
-                    switch (ped->nNodeFlags_0x60 & 0x30000000) {
-                        case 0: spriteIndex = 8; break;
-                        case 0x10000000: spriteIndex = 0; break;
-                        case 0x20000000: spriteIndex = 0x18; break;
-                        case 0x30000000: spriteIndex = 0x10; break;
+                    switch (ped->nNodeFlags_0x60 & PED_NODE_FACING_MASK) {
+                        case PED_NODE_FACING(0): spriteIndex = 8; break;
+                        case PED_NODE_FACING(1): spriteIndex = 0; break;
+                        case PED_NODE_FACING(2): spriteIndex = 0x18; break;
+                        case PED_NODE_FACING(3): spriteIndex = 0x10; break;
                     }
                 }
                 spriteIndex += (ped->nAnimPhase_0x5c >> 2) & 7;
@@ -549,13 +549,13 @@ STATIC void drawPedestrians_8c028b74(int arg0)
                     targetAngle = njArcTan2(-key->flStepX_0x0c, -key->flStepZ_0x10);
                     diff = selfAngle - targetAngle;
                     if ((diff >= -0x2000 && diff < 0x2000) || diff >= 0xe000 || diff < -0xe000) {
-                        cacheEnd->bucket = 0;
+                        cacheEnd->bucket = PED_NODE_FACING(0);
                     } else if ((diff >= 0x2000 && diff < 0x6000) || (diff >= -0xe000 && diff < -0xa000)) {
-                        cacheEnd->bucket = 0x20000000;
+                        cacheEnd->bucket = PED_NODE_FACING(2);
                     } else if ((diff >= -0x6000 && diff < -0x2000) || (diff >= 0xa000 && diff < 0xe000)) {
-                        cacheEnd->bucket = 0x30000000;
+                        cacheEnd->bucket = PED_NODE_FACING(3);
                     } else {
-                        cacheEnd->bucket = 0x10000000;
+                        cacheEnd->bucket = PED_NODE_FACING(1);
                     }
                     cacheEnd = cacheEnd + 1;
                 }
@@ -563,17 +563,17 @@ STATIC void drawPedestrians_8c028b74(int arg0)
                 bucket = found->bucket;
                 if (ped->nReverse_0x40 == 0) {
                     switch (bucket) {
-                        case 0: spriteIndex = 0; break;
-                        case 0x10000000: spriteIndex = 8; break;
-                        case 0x20000000: spriteIndex = 0x10; break;
-                        case 0x30000000: spriteIndex = 0x18; break;
+                        case PED_NODE_FACING(0): spriteIndex = 0; break;
+                        case PED_NODE_FACING(1): spriteIndex = 8; break;
+                        case PED_NODE_FACING(2): spriteIndex = 0x10; break;
+                        case PED_NODE_FACING(3): spriteIndex = 0x18; break;
                     }
                 } else {
                     switch (bucket) {
-                        case 0: spriteIndex = 8; break;
-                        case 0x10000000: spriteIndex = 0; break;
-                        case 0x20000000: spriteIndex = 0x18; break;
-                        case 0x30000000: spriteIndex = 0x10; break;
+                        case PED_NODE_FACING(0): spriteIndex = 8; break;
+                        case PED_NODE_FACING(1): spriteIndex = 0; break;
+                        case PED_NODE_FACING(2): spriteIndex = 0x18; break;
+                        case PED_NODE_FACING(3): spriteIndex = 0x10; break;
                     }
                 }
                 spriteIndex = spriteIndex + ((ped->nAnimPhase_0x5c >> 2) & 7);
@@ -627,13 +627,13 @@ STATIC void pedestrianTask_8c028e00(Task *task, PedestrianState *ped)
 
     switch (ped->nState_0x64) {
     case 0:
-        if ((ped->nNodeFlags_0x60 & 0xfff) == 0) {
+        if ((ped->nNodeFlags_0x60 & PED_NODE_CROSSING_MASK) == 0) {
             /* Nothing ahead on this node: keep walking. */
             break;
         }
         ped->nState_0x64 = 1;
-        ped->nSignalIdA_0x68 = (ped->nNodeFlags_0x60 & 0xfff0000) >> 16;
-        ped->nSignalIdB_0x6c = ped->nNodeFlags_0x60 & 0xfff;
+        ped->nSignalIdA_0x68 = (ped->nNodeFlags_0x60 & PED_NODE_SIGNAL_MASK) >> PED_NODE_SIGNAL_SHIFT;
+        ped->nSignalIdB_0x6c = ped->nNodeFlags_0x60 & PED_NODE_CROSSING_MASK;
         ped->nAnimPhase_0x5c = 0;
         /* fall through */
     case 1:
@@ -653,7 +653,7 @@ STATIC void pedestrianTask_8c028e00(Task *task, PedestrianState *ped)
         }
         /* fall through */
     case 4:
-        if ((ped->nNodeFlags_0x60 & 0xfff) == 0) {
+        if ((ped->nNodeFlags_0x60 & PED_NODE_CROSSING_MASK) == 0) {
             ped->nState_0x64 = 0;
             break;
         }
@@ -780,7 +780,7 @@ STATIC void pedGroupTask_8c029078(PedGroupTask *task)
                         }
 
                         state->nNodeFlags_0x60 = node->nFlags_0x14;
-                        while ((state->nNodeFlags_0x60 & 0xfff) != 0) {
+                        while ((state->nNodeFlags_0x60 & PED_NODE_CROSSING_MASK) != 0) {
                             if (spec->nReverse_0x03 == 0) {
                                 if (node != state->pPathFirst_0x44) {
                                     node--;
@@ -877,10 +877,10 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
 
     var_activeGroundGrid_8c2264d4 = var_currentCourse_8c1bb868.atariHum_0x28;
 
-    presetField = var_busState_8c1bb9d0.scenePresetIds_0x3bc & 0xff0000;
+    presetField = var_busState_8c1bb9d0.scenePresetIds_0x3bc & ATTR_MARK_PED_PRESET_MASK;
     if (task->armed_0x0c != 0) {
         if (presetField != 0) {
-            presetField >>= 16;
+            presetField >>= ATTR_MARK_PED_PRESET_SHIFT;
             var_activePedPreset_8c22822c = (short)presetField;
             task->armed_0x0c = 0;
         }
@@ -943,7 +943,7 @@ STATIC void pedestriansTask_8c0293f6(PedestriansTask *task)
     for (pageListIndex = 0; pageListIndex < var_pedGroupCount_8c228234; pageListIndex++) {
         if (var_pedGroups_8c228230[pageListIndex].active_0x00 != 0) {
             for (node = var_pedPaths_8c228238[pageListIndex].pFirst_0x00; node->flLength_0x00 != 0.0f; node++) {
-                if ((node->nFlags_0x14 & 0xfff) != 0) {
+                if ((node->nFlags_0x14 & PED_NODE_CROSSING_MASK) != 0) {
                     next = node + 1;
                     if (IntersectSegments_8c0206f0(&var_busAxisA_8c228268, &var_busAxisB_8c228270,
                             (NJS_POINT2 *)&node->flBaseX_0x04, (NJS_POINT2 *)&next->flBaseX_0x04,

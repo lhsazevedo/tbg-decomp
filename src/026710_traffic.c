@@ -63,8 +63,8 @@ typedef struct {
  */
 
 int var_activeTrafficPreset_8c227e14;
-/* Placement runs per preset, indexed by bits 8-15 of
- * var_busState_8c1bb9d0.scenePresetIds_0x3bc. */
+/* Placement runs per preset, indexed by
+ * var_busState_8c1bb9d0.scenePresetIds_0x3bc's ATTR_MARK_TRAFFIC_PRESET. */
 STATIC Sint32 *var_trafficPresetTable_8c227e18;
 STATIC PathRecord **var_cpuPathBlocks_8c227e1c;
 
@@ -760,10 +760,10 @@ STATIC void updateTask_8c0275d4(TrafficUpdateTask *task, void *state)
     SignalClearCrossingOccupied_8c028958();
     var_occupiedGroup_8c228b44 = (Sint32 *)-1;
 
-    presetMask = var_busState_8c1bb9d0.scenePresetIds_0x3bc & 0xff00;
+    presetMask = var_busState_8c1bb9d0.scenePresetIds_0x3bc & ATTR_MARK_TRAFFIC_PRESET_MASK;
     if (task->presetState_0x0c != 0) {
         if (presetMask != 0) {
-            presetId = (Sint32)presetMask >> 8;
+            presetId = (Sint32)presetMask >> ATTR_MARK_TRAFFIC_PRESET_SHIFT;
             if (var_activeTrafficPreset_8c227e14 != presetId) {
                 var_activeTrafficPreset_8c227e14 = presetId;
                 task->queuedItem_0x18 = (TrafficPlacement *)var_trafficPresetTable_8c227e18[var_activeTrafficPreset_8c227e14];

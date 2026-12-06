@@ -126,7 +126,7 @@ found:
     out->slot = slot;
     out->vertexIds = polys[*slot].vertexIds_0x04;
     out->count = n;
-    return &polys[*slot].attr_0x08;
+    return &polys[*slot].attr0_0x08;
 }
 
 void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, float z)
@@ -153,7 +153,7 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
         dx = verts[i].x - x;
         dz = verts[i].z - z;
 
-        if (polys[*slot].shapeFlag_0x10 != 0) {
+        if (polys[*slot].attr2_0x10 != 0) {
             acc = 0;
             for (j = 0; j < n; j++, ids++) {
                 pdx = dx;
@@ -181,7 +181,7 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
             }
 
             if (acc > 0x8000) {
-                return &polys[*slot].attr_0x08;
+                return &polys[*slot].attr0_0x08;
             }
         } else {
             for (j = 0; j < n; j++, ids++) {
@@ -197,7 +197,7 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
             }
 
             if (j == n) {
-                return &polys[*slot].attr_0x08;
+                return &polys[*slot].attr0_0x08;
             }
         }
     }
@@ -228,7 +228,7 @@ void *AttrQueryFindPolygon_8c02e69c(AttrQueryResult *out, float x, float y, floa
             dx = verts[last].x - x;
             dz = verts[last].z - z;
 
-            if (polys[*slot].shapeFlag_0x10 != 0) {
+            if (polys[*slot].attr2_0x10 != 0) {
                 acc = 0;
                 for (j = 0; j < n; j++, ids++) {
                     pdx = dx;
@@ -286,7 +286,7 @@ found:
     out->slot = slot;
     out->vertexIds = polys[*slot].vertexIds_0x04;
     out->count = n;
-    return &polys[*slot].attr_0x08;
+    return &polys[*slot].attr0_0x08;
 }
 
 /* The re-test of the previous hit skips the height check. */
@@ -389,7 +389,7 @@ found:
     out->slot = slot;
     out->vertexIds = polys[*slot].vertexIds_0x04;
     out->count = n;
-    return &polys[*slot].attr_0x08;
+    return &polys[*slot].attr0_0x08;
 }
 
 /* The re-test of the previous hit skips the height check. */
@@ -417,7 +417,7 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
         dx = verts[i].x - x;
         dz = verts[i].z - z;
 
-        if (polys[*slot].shapeFlag_0x10 != 0) {
+        if (polys[*slot].attr2_0x10 != 0) {
             acc = 0;
             for (j = 0; j < n; j++, ids++) {
                 pdx = dx;
@@ -445,7 +445,7 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
             }
 
             if (acc > 0x8000) {
-                return &polys[*slot].attr_0x08;
+                return &polys[*slot].attr0_0x08;
             }
         } else {
             for (j = 0; j < n; j++, ids++) {
@@ -461,7 +461,7 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
             }
 
             if (j == n) {
-                return &polys[*slot].attr_0x08;
+                return &polys[*slot].attr0_0x08;
             }
         }
     }
@@ -495,7 +495,7 @@ void *AttrQueryFindPolygonAtHeight_8c02ec50(AttrQueryResult *out, float x, float
             dx = verts[last].x - x;
             dz = verts[last].z - z;
 
-            if (polys[*slot].shapeFlag_0x10 != 0) {
+            if (polys[*slot].attr2_0x10 != 0) {
                 acc = 0;
                 for (j = 0; j < n; j++, ids++) {
                     pdx = dx;
@@ -553,7 +553,7 @@ found:
     out->slot = slot;
     out->vertexIds = polys[*slot].vertexIds_0x04;
     out->count = n;
-    return &polys[*slot].attr_0x08;
+    return &polys[*slot].attr0_0x08;
 }
 
 int AttrQueryRegionOccupied_8c02f08a(Task *self, int id)

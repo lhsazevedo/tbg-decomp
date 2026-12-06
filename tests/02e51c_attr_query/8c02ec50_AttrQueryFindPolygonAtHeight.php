@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 // AttrQueryFindPolygonAtHeight_8c02ec50 is the AtHeight counterpart of AttrQueryFindPolygon_8c02e69c: same
-// convex/concave split by shapeFlag_0x10 (njSqrt/acosf for the concave
+// convex/concave split by attr2_0x10 (njSqrt/acosf for the concave
 // path), but the full cell search additionally rejects a candidate whose
 // first vertex's y is more than 20 units from the query point's y --
 // same idea as AttrQueryFindConvexPolygonAtHeight_8c02eab4 is to AttrQueryFindConvexPolygon_8c02e51c. The track (re-test) path

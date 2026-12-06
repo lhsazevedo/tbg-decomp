@@ -107,11 +107,12 @@ typedef struct {
     int crossingState_0x64;
     int crossingStopTimer_0x68;
 
-    /* junctionARoadFlags2_0x358 & 0xf0000001, refreshed only on frames where
-     * the A and B road probes agree. */
+    /* junctionARoadFlags2_0x358's ATTR_BUS_LANE_MASK and bit 0, refreshed
+     * only on frames where the A and B road probes agree. */
     int lane_0x6c;
 
-    /* junctionARoadFlags2_0x358 & 0xf000000, refreshed with lane_0x6c. */
+    /* junctionARoadFlags2_0x358's ATTR_BUS_LANE_COUNT_MASK, refreshed with
+     * lane_0x6c. */
     int laneFlags_0x70;
 
     int prevJunctionARoadFlags_0x74;

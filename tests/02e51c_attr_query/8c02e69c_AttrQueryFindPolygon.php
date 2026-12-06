@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Lhsazevedo\Sh4ObjTest\TestCase;
 
 // AttrQueryFindPolygon_8c02e69c is AttrQueryFindConvexPolygon_8c02e51c's concave-aware sibling: each candidate is
-// tested one of two ways, chosen by polys[slot].shapeFlag_0x10 (0 = convex
+// tested one of two ways, chosen by polys[slot].attr2_0x10 (0 = convex
 // cross-product walk; else concave angle-sum via njSqrt/acosf), same idea
 // as GroundQueryFindPolygon_8c020914's attr-sign split (020914). Same
 // track-then-search shape and return convention as AttrQueryFindConvexPolygon_8c02e51c.

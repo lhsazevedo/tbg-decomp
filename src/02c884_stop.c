@@ -380,7 +380,7 @@ void StopDrawMarker_8c02cd92(int arg0)
 }
 
 /* 0 cruising, 1 just departed, 2 approaching (marker drawn), 3 at the stop
- * (left to 02b464), 4 practice without stops: the run ends on markDriveFlags_0x3b0's top byte. */
+ * (left to 02b464), 4 practice without stops: the run ends on a demo cue. */
 void StopUpdateArrival_8c02ce48(void)
 {
     int crossedSegment;
@@ -388,8 +388,8 @@ void StopUpdateArrival_8c02ce48(void)
 
     switch (var_runState_8c2285c4.stopPhase_0x20) {
     case 0:
-        if ((crossedSegment = var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff00) != 0) {
-            crossedSegment >>= 8;
+        if ((crossedSegment = var_busState_8c1bb9d0.markCueByte_0x3b4 & ATTR_MARK_STOP_APPROACH_MASK) != 0) {
+            crossedSegment >>= ATTR_MARK_STOP_APPROACH_SHIFT;
             if (crossedSegment == var_nextStopSegment_8c228710) {
                 var_runState_8c2285c4.stopPhase_0x20 = 2;
                 var_runState_8c2285c4.stopMinDistance_0x28 = 9999.0f;
@@ -403,7 +403,7 @@ void StopUpdateArrival_8c02ce48(void)
         }
         break;
     case 1:
-        if ((var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff) != 0) {
+        if ((var_busState_8c1bb9d0.markCueByte_0x3b4 & ATTR_MARK_STOP_PASSED_MASK) != 0) {
             var_runState_8c2285c4.stopPhase_0x20 = 0;
             if (var_hudState_8c22643c.driveMarkIcon_0x14 != -1) {
                 var_runState_8c2285c4.instructionBonusPending_0x7c = 1;
@@ -440,7 +440,7 @@ void StopUpdateArrival_8c02ce48(void)
             var_runState_8c2285c4.stopPhase_0x20 = 3;
             var_runState_8c2285c4.runPhase_0x00 = 3;
             var_runState_8c2285c4.stopArrivalGrade_0x24 = 0;
-        } else if ((var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff) == var_nextStopSegment_8c228710) {
+        } else if ((var_busState_8c1bb9d0.markCueByte_0x3b4 & ATTR_MARK_STOP_PASSED_MASK) == var_nextStopSegment_8c228710) {
             var_busState_8c1bb9d0.base.driveState_0x2b4 = 4;
             var_runState_8c2285c4.stopPhase_0x20 = 3;
             var_runState_8c2285c4.runPhase_0x00 = 3;
@@ -450,7 +450,7 @@ void StopUpdateArrival_8c02ce48(void)
     case 3:
         break;
     case 4:
-        if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 0xff000000) != 0) {
+        if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & ATTR_MARK_DEMO_CUE_MASK) != 0) {
             var_busState_8c1bb9d0.base.driveState_0x2b4 = 4;
             var_runState_8c2285c4.stopPhase_0x20 = 3;
             var_runState_8c2285c4.stopArrivalGrade_0x24 = 0;

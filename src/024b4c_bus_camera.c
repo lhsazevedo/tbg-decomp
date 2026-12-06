@@ -272,10 +272,10 @@ void BusCameraUpdate_8c025078(void)
      * other nonzero value eases to that height. */
     switch (var_cameraCueState_8c227da4) {
     case 0:
-        if ((var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0x0F000000) != 0 &&
-            (var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0x0F000000) != 0x09000000) {
+        if ((var_busState_8c1bb9d0.markAudioCue_0x3b8 & ATTR_MARK_CAMERA_HEIGHT_MASK) != 0 &&
+            (var_busState_8c1bb9d0.markAudioCue_0x3b8 & ATTR_MARK_CAMERA_HEIGHT_MASK) != ATTR_MARK_CAMERA_DEFAULT) {
             var_cameraHeightTo_8c227de0 =
-                (float)(Sint8)((var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0x0F000000) >> 24);
+                (float)(Sint8)((var_busState_8c1bb9d0.markAudioCue_0x3b8 & ATTR_MARK_CAMERA_HEIGHT_MASK) >> ATTR_MARK_CAMERA_HEIGHT_SHIFT);
             switch (var_cameraMode_8c227d9c) {
             case BUS_CAMERA_COCKPIT:
             case BUS_CAMERA_FIRST_PERSON:
@@ -308,8 +308,8 @@ void BusCameraUpdate_8c025078(void)
         }
         break;
     case 2:
-        if ((var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0x0F000000) != 0 &&
-            (var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0x0F000000) == 0x09000000) {
+        if ((var_busState_8c1bb9d0.markAudioCue_0x3b8 & ATTR_MARK_CAMERA_HEIGHT_MASK) != 0 &&
+            (var_busState_8c1bb9d0.markAudioCue_0x3b8 & ATTR_MARK_CAMERA_HEIGHT_MASK) == ATTR_MARK_CAMERA_DEFAULT) {
             switch (var_cameraMode_8c227d9c) {
             case BUS_CAMERA_COCKPIT:
             case BUS_CAMERA_FIRST_PERSON:

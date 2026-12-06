@@ -365,7 +365,7 @@ STATIC void drawHud_8c01fbac(int signalMarkId) {
 /* Turns the map's marks (wipers, gear, headlights, lane change) into
  * driver-comment popups, ramps the points meter and queues drawHud_8c01fbac. */
 STATIC void updateTask_8c01ff48() {
-    unsigned int driveMark = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 7;
+    unsigned int driveMark = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & ATTR_MARK_DRIVE_ICON_MASK;
     unsigned int wiper;
     unsigned int gear;
     int lane;
@@ -382,22 +382,22 @@ STATIC void updateTask_8c01ff48() {
         var_hudState_8c22643c.driveMarkLatched_0x10 = 0;
     }
 
-    wiper = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 0x30000;
+    wiper = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & ATTR_MARK_WIPER_MASK;
     if (wiper != 0) {
         switch (wiper) {
-        case 0x20000:
+        case ATTR_MARK_WIPER(2):
             showMark_8c01fa78(0x18, 300);
 #ifdef NAOMI_ADD_HUD_OVERLAY
             setMarkArrowFrames_8c036aee(300);
 #endif
             break;
-        case 0x30000:
+        case ATTR_MARK_WIPER(3):
             showMark_8c01fa78(0x19, 300);
 #ifdef NAOMI_ADD_HUD_OVERLAY
             setMarkArrowFrames_8c036aee(300);
 #endif
             break;
-        case 0x10000:
+        case ATTR_MARK_WIPER(1):
             showMark_8c01fa78(0x17, 300);
 #ifdef NAOMI_ADD_HUD_OVERLAY
             setMarkArrowFrames_8c036aee(300);
@@ -406,19 +406,19 @@ STATIC void updateTask_8c01ff48() {
         }
     }
 
-    gear = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 0xc0000;
+    gear = var_busState_8c1bb9d0.markDriveFlags_0x3b0 & ATTR_MARK_GEAR_MASK;
     if (var_hudState_8c22643c.gearLatch_0x34 == 0) {
         if (gear != 0) {
             /* A fresh gear change skips the headlight and lane-change checks
              * for this frame. */
             switch (gear) {
-            case 0x40000:
+            case ATTR_MARK_GEAR(1):
                 showMark_8c01fa78(0x1c, 0xb4);
 #ifdef NAOMI_ADD_HUD_OVERLAY
                 setMarkArrowFrames_8c036aee(0xb4);
 #endif
                 break;
-            case 0x80000:
+            case ATTR_MARK_GEAR(2):
                 showMark_8c01fa78(0x1d, 0xb4);
 #ifdef NAOMI_ADD_HUD_OVERLAY
                 setMarkArrowFrames_8c036aee(0xb4);
@@ -432,14 +432,14 @@ STATIC void updateTask_8c01ff48() {
         var_hudState_8c22643c.gearLatch_0x34 = 0;
     }
 
-    if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 0x100) != 0) {
+    if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & ATTR_MARK_HEADLIGHTS) != 0) {
         showMark_8c01fa78(0x1b, 0xb4);
     }
 
-    lane = var_busState_8c1bb9d0.markAudioCue_0x3b8 & 0xff0000;
+    lane = var_busState_8c1bb9d0.markAudioCue_0x3b8 & ATTR_MARK_LANE_ICON_MASK;
     if (var_hudState_8c22643c.laneLatch_0x38 == 0) {
         if (lane != 0) {
-            lane >>= 0x10;
+            lane >>= ATTR_MARK_LANE_ICON_SHIFT;
             showMark_8c01fa78(lane + 0x1e, 0x78);
 #ifdef NAOMI_ADD_HUD_OVERLAY
             setMarkArrowFrames_8c036aee(0x78);
@@ -464,10 +464,10 @@ blink:
     }
 
     signalMarkId = 0;
-    if ((cue = var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000U) != 0) {
+    if ((cue = var_busState_8c1bb9d0.markCueByte_0x3b4 & ATTR_MARK_SIGNAL_MASK) != 0) {
         TrafficSignal *sig;
         int frame;
-        cue >>= 0x18;
+        cue >>= ATTR_MARK_SIGNAL_SHIFT;
         sig = SignalGet_8c0288b2(cue);
         frame = SignalGetFrame_8c028900(cue);
         signalMarkId = frame + 1;
@@ -723,12 +723,12 @@ STATIC void phaseAnnounce_8c036950(int arg)
     }
 }
 
-/* While junction A's lane field (bits 28-31) is below junction C's (bits
- * 24-27): prompt 4 with signalSide_0x25c 2, else 3. */
+/* While junction A's lane is below junction C's lane count: prompt 4 with
+ * signalSide_0x25c 2, else 3. */
 STATIC void phaseLane_8c0369a4(int arg)
 {
-    int target = (Sint8)((var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & 0x0f000000) >> 24);
-    unsigned int lane = (int)(var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & 0xf0000000) >> 28;
+    int target = (Sint8)((var_busState_8c1bb9d0.junctionCRoadFlags2_0x390 & ATTR_BUS_LANE_COUNT_MASK) >> ATTR_BUS_LANE_COUNT_SHIFT);
+    unsigned int lane = (int)(var_busState_8c1bb9d0.junctionARoadFlags2_0x358 & ATTR_BUS_LANE_MASK) >> ATTR_BUS_LANE_SHIFT;
     HudOverlayState *overlay = (HudOverlayState *)arg;
 
     if (lane < target && var_busState_8c1bb9d0.base.signalSide_0x25c == 2) {
@@ -822,7 +822,7 @@ STATIC void drawArrows_8c036b54(int arg)
     float z = -2.0f;
     float half = 6.0f;
 
-    if ((var_busState_8c1bb9d0.markCueByte_0x3b4 & 0xff000000) != 0 && !(overlay->arrowBlink_0x28 > half)) {
+    if ((var_busState_8c1bb9d0.markCueByte_0x3b4 & ATTR_MARK_SIGNAL_MASK) != 0 && !(overlay->arrowBlink_0x28 > half)) {
         draw(156.0f, 32.0f, z, &var_8c1d8d8c, 15);
     }
     if (--overlay->markArrowTimer_0x24 >= 0 && !(overlay->arrowBlink_0x28 > half)) {
@@ -832,7 +832,7 @@ STATIC void drawArrows_8c036b54(int arg)
         overlay->arrowBlink_0x28 = 0;
     }
 
-    if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & 7) != 0 && !(overlay->flags_0x00 & 2)) {
+    if ((var_busState_8c1bb9d0.markDriveFlags_0x3b0 & ATTR_MARK_DRIVE_ICON_MASK) != 0 && !(overlay->flags_0x00 & 2)) {
         overlay->driveArrowTimer_0x20 = 150;
         overlay->flags_0x00 |= 2;
     } else if (--overlay->driveArrowTimer_0x20 >= 0 && !(overlay->arrowBlink_0x28 > half)) {

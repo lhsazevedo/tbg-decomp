@@ -14,10 +14,17 @@ typedef struct {
     float flBaseZ_0x08;
     float flStepX_0x0c;
     float flStepZ_0x10;
-    /* Bits 0-11: crossing id, bits 16-27: signal id, bits 28-29: mirror-view
-     * facing bucket. */
-    int nFlags_0x14;
+    int nFlags_0x14; /* PED_NODE */
 } PedPathNode;
+
+/* facing: the mirror-view facing bucket, 0-3. */
+#define PED_NODE(facing, signalId, crossingId) \
+    (PED_NODE_FACING(facing) | (signalId) << PED_NODE_SIGNAL_SHIFT | (crossingId))
+#define PED_NODE_FACING_MASK   0x30000000
+#define PED_NODE_FACING(n)     ((n) << 28)
+#define PED_NODE_SIGNAL_MASK   0xfff0000
+#define PED_NODE_SIGNAL_SHIFT  16
+#define PED_NODE_CROSSING_MASK 0xfff
 
 /* One entry of the course's lineHum_0x2c table. */
 typedef struct {
