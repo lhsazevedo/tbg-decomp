@@ -24,8 +24,8 @@ disc folder holding a copy:
   `sh4objtest inspect`.
 
 `scripts/check_disc_data.sh` compares the outputs byte for byte with the disc
-at `$TBG_DISC_ROOT` (skipped when unset); `scripts/build_gdi.sh` copies them
-over the disc root.
+at `$TBG_DISC_ROOT`, from the environment or `.env` (skipped when unset);
+`scripts/build_gdi.sh` copies them over the disc root.
 
 ## Adding a file
 

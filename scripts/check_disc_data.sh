@@ -3,6 +3,12 @@
 # with the original disc's copy at $TBG_DISC_ROOT/root/<folder>/<file>.
 set -e
 
+if [ -f .env ]; then
+  set -a
+  . ./.env
+  set +a
+fi
+
 if [ -z "$TBG_DISC_ROOT" ]; then
   echo "TBG_DISC_ROOT is not set; skipping the disc data check"
   exit 0

@@ -1,6 +1,6 @@
 #include "029acc_scene_objects.h"
 
-DAT_BLOB(5) blob = {
+DAT_BLOB(5) alta_roppon_ani = {
     /* nNodes_0x00        */ 6,
     /* framesPerStep_0x04 */ 8,
     /* stepCount_0x08     */ 5,

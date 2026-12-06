@@ -300,6 +300,8 @@ DATA_FILES = [
     ("O_COMMON/od_on_shadow_x", "ON_SHADOW_X.DAT", O_COMMON_DIRS, NJIN),
     ("O_COMMON/op_attr_mark1", "OP_ATTR_MARK1.DAT", O_COMMON_DIRS, NJIN),
     ("O_COMMON/op_attr_mark2", "OP_ATTR_MARK2.DAT", O_COMMON_DIRS, NJIN),
+    ("O_COMMON/o_atari_bus", "O_ATARI_BUS.DAT", O_COMMON_DIRS, NJIN),
+    ("O_COMMON/o_atari_cpu", "O_ATARI_CPU.DAT", O_COMMON_DIRS, NJIN),
     ("O_COMMON/o_atari_hum", "O_ATARI_HUM.DAT", O_COMMON_DIRS, NJIN),
     ("O_COMMON/o_attr_bus", "O_ATTR_BUS.DAT", O_COMMON_DIRS, NJIN),
     ("O_COMMON/o_attr_cpu", "O_ATTR_CPU.DAT", O_COMMON_DIRS, NJIN),
@@ -456,7 +458,7 @@ VERSIONS = {
                      end=0x8C119B00, asm=Path("naomi/asm"),
                      test_asm=Path("naomi/asm/matched")),
 }
-ASMSH_FLAGS = ["-debug", "-cpu=sh4", "-endian=little", "-sjis"]
+ASMSH_FLAGS = ["-cpu=sh4", "-endian=little", "-sjis"]
 
 # shc/asmsh `file(line) : NNNN (W) message`
 COMPILER_MESSAGE_REGEX = re.compile(rb"\(\d+\) : \d+ \([IW]\) ")
@@ -574,8 +576,11 @@ class Toolchain:
         if warnings:
             print(f"{warnings} warning{'s' if warnings > 1 else ''}")
 
-    def asmsh(self, src, obj, defines=()):
+    def asmsh(self, src, obj, defines=(), debug=True):
+        """`debug` embeds the symbols, but stops asmsh at line 65536."""
         flags = [f"-define={d}=1" for d in defines] + ASMSH_FLAGS
+        if debug:
+            flags.append("-debug")
         self.run(f"asmsh {src}", self.tool("asmsh"), backslashes(src),
                  f"-object={backslashes(obj)}", *flags)
 
@@ -710,7 +715,7 @@ def build_data(sdk, out):
         asm = obj.with_suffix(".src")
         sdk.shc(src, asm, BUILD / "shc_data.sub", asm=True)
         align_data(asm)
-        sdk.asmsh(asm, obj)
+        sdk.asmsh(asm, obj, debug=False)
         work = obj.with_suffix("")
         work.mkdir(exist_ok=True)
         sdk.link([obj], work, "lnk_data.sub")

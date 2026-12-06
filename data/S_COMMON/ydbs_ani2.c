@@ -1,6 +1,6 @@
 #include "029acc_scene_objects.h"
 
-DAT_BLOB(8) blob = {
+DAT_BLOB(8) ydbs_ani2 = {
     /* nNodes_0x00        */ 3,
     /* framesPerStep_0x04 */ 60,
     /* stepCount_0x08     */ 8,

@@ -1,6 +1,6 @@
 #include "029acc_scene_objects.h"
 
-DAT_BLOB(4) blob = {
+DAT_BLOB(4) kei_ani_d = {
     /* nNodes_0x00        */ 3,
     /* framesPerStep_0x04 */ 16,
     /* stepCount_0x08     */ 4,

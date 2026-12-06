@@ -1,6 +1,6 @@
 #include "029acc_scene_objects.h"
 
-DAT_BLOB(16) blob = {
+DAT_BLOB(16) jumbo_ani = {
     /* nNodes_0x00        */ 5,
     /* framesPerStep_0x04 */ 5,
     /* stepCount_0x08     */ 16,

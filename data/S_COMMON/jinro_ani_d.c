@@ -1,6 +1,6 @@
 #include "029acc_scene_objects.h"
 
-DAT_BLOB(1) blob = {
+DAT_BLOB(1) jinro_ani_d = {
     /* nNodes_0x00        */ 6,
     /* framesPerStep_0x04 */ 30,
     /* stepCount_0x08     */ 1,
