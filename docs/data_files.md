@@ -8,11 +8,14 @@ in `data/<DIR>/<file>.c` and include the game header that owns their types.
 `./build.py` builds each into `build/output/disc/<folder>/<FILE>`, for every
 disc folder holding a copy:
 
-- `shc` with `build/shc_data.sub`: the game's flags, but `-string=data`
-  (`-string=const` pools identical literals, which the originals don't).
-- `lnk` with `build/lnk_data.sub`: section D at 0.
-- `elf2bin -s 0`, then zero-padded to a multiple of 4 bytes, as every disc
-  file is.
+- `shc -code=asm` with `build/shc_data.sub`: the game's flags, but
+  `-string=data` (`-string=const` pools identical literals, which the
+  originals don't).
+- An `.ALIGN 4` before every label and before `.END`: the originals
+  4-align every object, and their size. SHC's `.RES` padding is dropped,
+  as it is sized for its own packing.
+- `asmsh`, then `lnk` with `build/lnk_data.sub`: section D at 0.
+- `elf2bin -s 0`.
 
 `scripts/check_disc_data.sh` compares the outputs byte for byte with the disc
 at `$TBG_DISC_ROOT` (skipped when unset); `scripts/build_gdi.sh` copies them
@@ -27,5 +30,9 @@ over the disc root.
    sprite `*.DAT`s) is one struct, its indexes written as
    `offsetof(struct ending, g0) / 4`. A slot with no list (MARK.DAT) is an
    `int blankN[4]` member of -1s.
-2. Add it to `DATA_FILES` in `build.py` with its disc name and folders.
+2. Add it to `DATA_FILES` in `build.py` with its disc name and folders,
+   one entry per name if the disc has it under several (one source per
+   distinct content, named after all of them, e.g. `o_op_mac_signal`).
+   Its `data/` folder is that of its disc folders: `SYSTEM`, `COMMON` (all
+   six `*_COMMON`), or a route's pair (`S_COMMON` for `SD_`/`SN_COMMON`).
 3. Run `scripts/check_disc_data.sh`.

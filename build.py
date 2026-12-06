@@ -111,7 +111,10 @@ DECOMPILED_ASM_DIR = Path("asm/decompiled")
 NAOMI_SRC_DIR = Path("naomi/src")
 
 # Disc files built from data/<source>.c: (source, file name, disc folders)
-COMMON_DIRS = ("SD_COMMON", "SN_COMMON", "WD_COMMON", "WN_COMMON", "OD_COMMON", "ON_COMMON")
+S_COMMON_DIRS = ("SD_COMMON", "SN_COMMON")
+W_COMMON_DIRS = ("WD_COMMON", "WN_COMMON")
+O_COMMON_DIRS = ("OD_COMMON", "ON_COMMON")
+COMMON_DIRS = S_COMMON_DIRS + W_COMMON_DIRS + O_COMMON_DIRS
 SYSTEM_DIRS = ("SYSTEM",) + COMMON_DIRS
 DATA_FILES = [
     ("COMMON/s_text", "S_TEXT.DAT", COMMON_DIRS),
@@ -157,6 +160,77 @@ DATA_FILES = [
     ("SYSTEM/title_parts", "TITLE_PARTS.DAT", SYSTEM_DIRS),
     ("SYSTEM/vms", "VMS.DAT", SYSTEM_DIRS),
     ("SYSTEM/vms_parts", "VMS_PARTS.DAT", SYSTEM_DIRS),
+    ("S_COMMON/sd_mac_cpu1", "SD_MAC_CPU1.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sd_mac_cpu2", "SD_MAC_CPU2.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sd_mac_cpu3", "SD_MAC_CPU3.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sd_mac_hum_g0", "SD_MAC_HUM_G0.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sd_se_sn_mac_hum_m0", "SD_MAC_HUM_M0.DAT", S_COMMON_DIRS),
+    ("S_COMMON/se_mac_cpu1", "SE_MAC_CPU1.DAT", S_COMMON_DIRS),
+    ("S_COMMON/se_mac_cpu2", "SE_MAC_CPU2.DAT", S_COMMON_DIRS),
+    ("S_COMMON/se_mac_cpu3", "SE_MAC_CPU3.DAT", S_COMMON_DIRS),
+    ("S_COMMON/se_mac_hum_g0", "SE_MAC_HUM_G0.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sd_se_sn_mac_hum_m0", "SE_MAC_HUM_M0.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sn_mac_cpu1", "SN_MAC_CPU1.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sn_mac_cpu2", "SN_MAC_CPU2.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sn_mac_cpu3", "SN_MAC_CPU3.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sn_mac_hum_g0", "SN_MAC_HUM_G0.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sd_se_sn_mac_hum_m0", "SN_MAC_HUM_M0.DAT", S_COMMON_DIRS),
+    ("S_COMMON/so_mac_signal", "SO_MAC_SIGNAL.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sp_mac_cpu", "SP_MAC_CPU.DAT", S_COMMON_DIRS),
+    ("COMMON/sp_wp_op_mac_hum_g0", "SP_MAC_HUM_G0.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sp_mac_hum_g1", "SP_MAC_HUM_G1.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sp_mac_hum_g2", "SP_MAC_HUM_G2.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sp_mac_hum_m0", "SP_MAC_HUM_M0.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sp_mac_hum_m1", "SP_MAC_HUM_M1.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sp_mac_hum_m2", "SP_MAC_HUM_M2.DAT", S_COMMON_DIRS),
+    ("S_COMMON/sp_mac_signal", "SP_MAC_SIGNAL.DAT", S_COMMON_DIRS),
+    ("S_COMMON/s_mac_signal", "S_MAC_SIGNAL.DAT", S_COMMON_DIRS),
+    ("W_COMMON/wd_mac_cpu1", "WD_MAC_CPU1.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wd_mac_cpu2", "WD_MAC_CPU2.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wd_mac_cpu3", "WD_MAC_CPU3.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wd_we_mac_hum_g0", "WD_MAC_HUM_G0.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wd_mac_hum_m0", "WD_MAC_HUM_M0.DAT", W_COMMON_DIRS),
+    ("W_COMMON/we_mac_cpu1", "WE_MAC_CPU1.DAT", W_COMMON_DIRS),
+    ("W_COMMON/we_mac_cpu2", "WE_MAC_CPU2.DAT", W_COMMON_DIRS),
+    ("W_COMMON/we_mac_cpu3", "WE_MAC_CPU3.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wd_we_mac_hum_g0", "WE_MAC_HUM_G0.DAT", W_COMMON_DIRS),
+    ("W_COMMON/we_mac_hum_m0", "WE_MAC_HUM_M0.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wn_mac_cpu1", "WN_MAC_CPU1.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wn_mac_cpu2", "WN_MAC_CPU2.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wn_mac_cpu3", "WN_MAC_CPU3.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wn_mac_hum_g0", "WN_MAC_HUM_G0.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wn_mac_hum_m0", "WN_MAC_HUM_M0.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wo_mac_signal", "WO_MAC_SIGNAL.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wp_mac_cpu1", "WP_MAC_CPU1.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wp_mac_cpu2", "WP_MAC_CPU2.DAT", W_COMMON_DIRS),
+    ("COMMON/sp_wp_op_mac_hum_g0", "WP_MAC_HUM_G0.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wp_mac_hum_g1", "WP_MAC_HUM_G1.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wp_mac_hum_m0", "WP_MAC_HUM_M0.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wp_mac_hum_m1", "WP_MAC_HUM_M1.DAT", W_COMMON_DIRS),
+    ("W_COMMON/wp_mac_signal", "WP_MAC_SIGNAL.DAT", W_COMMON_DIRS),
+    ("W_COMMON/w_mac_signal", "W_MAC_SIGNAL.DAT", W_COMMON_DIRS),
+    ("O_COMMON/od_mac_cpu1", "OD_MAC_CPU1.DAT", O_COMMON_DIRS),
+    ("O_COMMON/od_mac_cpu2", "OD_MAC_CPU2.DAT", O_COMMON_DIRS),
+    ("O_COMMON/od_mac_cpu3", "OD_MAC_CPU3.DAT", O_COMMON_DIRS),
+    ("O_COMMON/od_mac_hum_g0", "OD_MAC_HUM_G0.DAT", O_COMMON_DIRS),
+    ("O_COMMON/od_oe_mac_hum_m0", "OD_MAC_HUM_M0.DAT", O_COMMON_DIRS),
+    ("O_COMMON/oe_mac_cpu1", "OE_MAC_CPU1.DAT", O_COMMON_DIRS),
+    ("O_COMMON/oe_mac_cpu2", "OE_MAC_CPU2.DAT", O_COMMON_DIRS),
+    ("O_COMMON/oe_mac_cpu3", "OE_MAC_CPU3.DAT", O_COMMON_DIRS),
+    ("O_COMMON/oe_mac_hum_g0", "OE_MAC_HUM_G0.DAT", O_COMMON_DIRS),
+    ("O_COMMON/od_oe_mac_hum_m0", "OE_MAC_HUM_M0.DAT", O_COMMON_DIRS),
+    ("O_COMMON/on_mac_cpu1", "ON_MAC_CPU1.DAT", O_COMMON_DIRS),
+    ("O_COMMON/on_mac_cpu2", "ON_MAC_CPU2.DAT", O_COMMON_DIRS),
+    ("O_COMMON/on_mac_cpu3", "ON_MAC_CPU3.DAT", O_COMMON_DIRS),
+    ("O_COMMON/on_mac_hum_g0", "ON_MAC_HUM_G0.DAT", O_COMMON_DIRS),
+    ("O_COMMON/on_mac_hum_m0", "ON_MAC_HUM_M0.DAT", O_COMMON_DIRS),
+    ("O_COMMON/oo_mac_signal", "OO_MAC_SIGNAL.DAT", O_COMMON_DIRS),
+    ("O_COMMON/op_mac_cpu1", "OP_MAC_CPU1.DAT", O_COMMON_DIRS),
+    ("O_COMMON/op_mac_cpu2", "OP_MAC_CPU2.DAT", O_COMMON_DIRS),
+    ("COMMON/sp_wp_op_mac_hum_g0", "OP_MAC_HUM_G0.DAT", O_COMMON_DIRS),
+    ("O_COMMON/op_mac_hum_m0", "OP_MAC_HUM_M0.DAT", O_COMMON_DIRS),
+    ("O_COMMON/o_op_mac_signal", "OP_MAC_SIGNAL.DAT", O_COMMON_DIRS),
+    ("O_COMMON/o_op_mac_signal", "O_MAC_SIGNAL.DAT", O_COMMON_DIRS),
 ]
 
 # NAOMI link order of the game objects (the libraries' is in
@@ -427,13 +501,15 @@ class Toolchain:
         self.run(f"asmsh {src}", self.tool("asmsh"), backslashes(src),
                  f"-object={backslashes(obj)}", *flags)
 
-    def shc(self, src, obj, sub, defines=()):
+    def shc(self, src, obj, sub, defines=(), asm=False):
+        """With `asm`, `obj` is assembly."""
         flags = [f"-sub={sub}"]
         if defines:
             flags.append("-define=" + ",".join(defines))
-        self.run(f"shc {src}", self.tool("shc"), backslashes(src),
+        code = ["-code=asm"] if asm else []
+        self.run(f"shc {src}", self.tool("shc"), backslashes(src), *code,
                  f"-object={backslashes(obj)}", *flags)
-        if self.listing:
+        if self.listing and not asm:
             self.run(None, self.tool("shc"), backslashes(src), "-code=asm",
                      f"-object={backslashes(obj)}.src", *flags)
 
@@ -548,21 +624,44 @@ def build_regular(sdk, args):
 
 
 def build_data(sdk, out):
-    """Into <out>/disc/, as the original's were made: linked at 0, padded to 4."""
+    """Into <out>/disc/, as the original's were made: every object 4-aligned,
+    linked at 0."""
     for source, name, dirs in DATA_FILES:
         src = Path("data") / f"{source}.c"
         obj = obj_path(out, src)
-        sdk.shc(src, obj, BUILD / "shc_data.sub")
+        asm = obj.with_suffix(".src")
+        sdk.shc(src, asm, BUILD / "shc_data.sub", asm=True)
+        align_data(asm)
+        sdk.asmsh(asm, obj)
         work = obj.with_suffix("")
         work.mkdir(exist_ok=True)
         sdk.link([obj], work, "lnk_data.sub")
         sdk.elf2bin(work / "data.elf", load=0)
         image = (work / "data.bin").read_bytes()
-        image += bytes(-len(image) % 4)
         for d in dirs:
             path = out / "disc" / d / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(image)
+
+
+ASM_SECTION = re.compile(r"^\s+\.SECTION\s+(\w+)", re.M)
+ASM_RES = re.compile(r"^\s+\.RES\.[BWL]\s+\d+\n", re.M)
+ASM_LABEL = re.compile(r"^(_\w+|L\d+):", re.M)
+ASM_END = re.compile(r"^\s+\.END\b", re.M)
+ALIGN_4 = "          .ALIGN      4\n"
+
+
+def align_data(asm):
+    """4-aligns every object in SHC's assembly of a data file. Its `.RES`es pad
+    for its own packing, so they go."""
+    text = asm.read_text(encoding="shift_jis")
+    sections = ASM_SECTION.findall(text)
+    if sections != ["D"]:
+        sys.exit(f"{asm}: a data file is one section D, not {sections}")
+    text = ASM_RES.sub("", text)
+    text = ASM_LABEL.sub(lambda m: ALIGN_4 + m[0], text)
+    text = ASM_END.sub(lambda m: ALIGN_4 + m[0], text)
+    asm.write_text(text, encoding="shift_jis")
 
 
 def build_matching(sdk, args):

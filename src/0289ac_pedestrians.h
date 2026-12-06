@@ -32,6 +32,21 @@ typedef struct {
     Task *list_0x08;
 } PedGroupEntry;
 
+typedef struct {
+    Uint16 nKindId_0x00; /* list terminator: 0xffff */
+    Uint8 nKind_0x02;
+    Uint8 nReverse_0x03;
+    float flX_0x04; /* kinds 0/1: distance along the path, 0 for random; kind 2: world X */
+    float flZ_0x08; /* kind 2 only */
+} PedGroupSpawnSpec;
+
+/* Terminated by id_0x00 == -1. */
+typedef struct {
+    int id_0x00;
+    float radius_0x04;
+    PedGroupSpawnSpec *specs_0x08;
+} PedGroupDef;
+
 extern int var_activePedPreset_8c22822c;
 extern PedGroupEntry *var_pedGroups_8c228230;
 extern int var_pedGroupCount_8c228234; /* -1 when not loaded */
