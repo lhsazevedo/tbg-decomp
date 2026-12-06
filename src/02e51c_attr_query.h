@@ -15,7 +15,7 @@ typedef struct {
 
 /* No plane normal: only used for flat (x, z) containment tests. attr0-3 are
  * the attribute record the lookups return; what they hold depends on the
- * grid (ATTR_BUS_*, ATTR_MARK_*). */
+ * grid (ATTR_BUS_*, ATTR_MARK_*, ATTR_CPU_*). */
 typedef struct {
     int vertexCount_0x00;
     int *vertexIds_0x04;
@@ -50,9 +50,11 @@ typedef struct {
 
 /* attr1: the road's direction, in 16ths of a turn. */
 #define ATTR_BUS_HEADING_MASK 0xf
+#define ATTR_BUS_HEADING(n)   (n)
 #define ATTR_BUS_NO_HEADING   0x80
 
 /* attr2 */
+#define ATTR_BUS_CONVEX  0
 #define ATTR_BUS_CONCAVE 0x80000000
 
 /* attr3. Bit 0 is unknown; it counts in telling lanes apart, not in their
@@ -80,7 +82,7 @@ typedef struct {
 #define ATTR_MARK_DEMO_CUE(n)     ((n) << ATTR_MARK_DEMO_CUE_SHIFT)
 
 /* attr1. The stop fields take a stop segment: the approach to that stop,
- * and the line past it. Byte 2 is unread; it mostly repeats the signal id. */
+ * and the line past it. */
 #define ATTR_MARK_STOP_PASSED_MASK    0xff
 #define ATTR_MARK_STOP_PASSED(n)      (n)
 #define ATTR_MARK_STOP_APPROACH_MASK  0xff00
@@ -89,6 +91,7 @@ typedef struct {
 #define ATTR_MARK_SIGNAL_MASK         0xff000000
 #define ATTR_MARK_SIGNAL_SHIFT        24
 #define ATTR_MARK_SIGNAL(id)          ((id) << ATTR_MARK_SIGNAL_SHIFT)
+#define ATTR_MARK_SIGNAL_COPY(id)     ((id) << 16) /* unread; usually equals the signal id */
 
 /* attr2 */
 #define ATTR_MARK_LANE_ICON_MASK      0xff0000 /* sprite 0x1e + n */
@@ -109,6 +112,14 @@ typedef struct {
 #define ATTR_MARK_PED_PRESET(n)         ((n) << ATTR_MARK_PED_PRESET_SHIFT)
 #define ATTR_MARK_SCENE_GATE_MASK       0xff000000 /* what a scene object waits for */
 #define ATTR_MARK_SCENE_GATE(n)         ((n) << 24)
+
+/* The CPU grid's record (attrCpu_0x20). attr2 and attr3 are always 0. */
+
+/* attr0: the id TrafficEntry.signalId_0x410 and the traffic scripts'
+ * signal ids compare against. */
+#define ATTR_CPU_SIGNAL(id) (id)
+/* attr1: at night, vehicles here fade up to the scene's lit levels. */
+#define ATTR_CPU_LIT        1
 
 typedef struct {
     int cellsX_0x00;
