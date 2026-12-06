@@ -1,41 +1,41 @@
-; 0a678c_gdRmc: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0a678c_rmc_api: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _FUN_8c04be5c
-          .IMPORT     _FUN_8c04be6a
-          .IMPORT     _FUN_8c0a7624
-          .IMPORT     _FUN_8c0a7668
-          .IMPORT     _FUN_8c0c4312
-          .IMPORT     _FUN_8c0c433a
-          .IMPORT     _FUN_8c04bca4
-          .IMPORT     _FUN_8c04bdac
-          .EXPORT     _FUN_8c0a678c
-          .EXPORT     _FUN_8c0a6794
-          .EXPORT     _FUN_8c0a67d0
-          .EXPORT     _FUN_8c0a684c
-          .EXPORT     _FUN_8c0a694a
-          .EXPORT     _FUN_8c0a69e2
-          .EXPORT     _FUN_8c0a6a12
-          .EXPORT     _FUN_8c0a6a48
-          .EXPORT     _FUN_8c0a6a7e
-          .EXPORT     _FUN_8c0a6aec
-          .EXPORT     _FUN_8c0a6b44
-          .EXPORT     _const_8c10ce28
-          .EXPORT     _var_8c113550
+          .IMPORT     _gdcCheckSemaphore
+          .IMPORT     _gdcClearSemaphore
+          .IMPORT     _knCheckG1Smph
+          .IMPORT     _knClearG1Smph
+          .IMPORT     _gdcDMA_TransCheck
+          .IMPORT     _gdcDMA_TransRequest
+          .IMPORT     _gdcJumpCmd
+          .IMPORT     _gdcWait
+          .EXPORT     _knSetGdStartAdr
+          .EXPORT     _knDescriptRomData
+          .EXPORT     _gdGdcReqCmd
+          .EXPORT     _gdGdcGetCmdStat
+          .EXPORT     _gdGdcGetDrvStat
+          .EXPORT     _gdGdcG1DmaEnd
+          .EXPORT     _gdGdcCheckDmaTrans
+          .EXPORT     _gdGdcReqDmaTrans
+          .EXPORT     _gdGdcReadAbort
+          .EXPORT     _gdGdcReset
+          .EXPORT     _gdcInit
+          .EXPORT     _gdgRmcBuild
+          .EXPORT     _gdgRmcGdStartAdr
           .AIFDEF     UNIT_TESTING
-          .EXPORT     _FUN_8c0a67c4
-          .EXPORT     _FUN_8c0a67ca
+          .EXPORT     _gdcGetGlb
+          .EXPORT     _gdcGetG1BaseAdr
           .EXPORT     _var_8c341dd4
           .AENDI
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c0a678c:
-          MOV.L       LP_8c0a6886+2,R3    ; _var_8c113550
+_knSetGdStartAdr:
+          MOV.L       LP_8c0a6886+2,R3    ; _gdgRmcGdStartAdr
           MOV.L       R4,@R3
           RTS
           MOV         #0,R0
-_FUN_8c0a6794:
+_knDescriptRomData:
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c0a6886+6,R3    ; _FUN_8c04be5c
+          MOV.L       LP_8c0a6886+6,R3    ; _gdcCheckSemaphore
           MOV.L       R4,@(4,R15)
           JSR         @R3
           MOV.L       R5,@R15
@@ -50,7 +50,7 @@ LAB_8c0a67ac:
           MOV.L       @(4,R15),R3
           MOV.L       @R2,R1
           MOV.L       R1,@R3
-          MOV.L       LP_8c0a6886+10,R3   ; _FUN_8c04be6a
+          MOV.L       LP_8c0a6886+10,R3   ; _gdcClearSemaphore
           JSR         @R3
           NOP
           MOV         #0,R0
@@ -58,19 +58,19 @@ LAB_8c0a67ac:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0a67c4:
+_gdcGetGlb:
           MOV.L       LP_8c0a6886+14,R0   ; _var_8c341dd4
           RTS
           NOP
-_FUN_8c0a67ca:
+_gdcGetG1BaseAdr:
           MOV.L       LP_8c0a6886+18,R0   ; H'A05F7000
           RTS
           NOP
-_FUN_8c0a67d0:
+_gdGdcReqCmd:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-8,R15
-          MOV.L       LP_8c0a6886+6,R3    ; _FUN_8c04be5c
+          MOV.L       LP_8c0a6886+6,R3    ; _gdcCheckSemaphore
           MOV.L       R4,@R15
           JSR         @R3
           MOV.L       R5,@(4,R15)
@@ -82,7 +82,7 @@ _FUN_8c0a67d0:
           RTS
           MOV.L       @R15+,R14
 LAB_8c0a67ec:
-          BSR         _FUN_8c0a67c4
+          BSR         _gdcGetGlb
           NOP
           MOV         R0,R4
           MOV.L       @(4,R4),R0
@@ -126,7 +126,7 @@ LAB_8c0a6818:
 LAB_8c0a683a:
           MOV.L       @(R0,R4),R14
 LAB_8c0a683c:
-          MOV.L       LP_8c0a6886+10,R2   ; _FUN_8c04be6a
+          MOV.L       LP_8c0a6886+10,R2   ; _gdcClearSemaphore
           JSR         @R2
           NOP
           MOV         R14,R0
@@ -134,12 +134,12 @@ LAB_8c0a683c:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0a684c:
+_gdGdcGetCmdStat:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a6886+6,R3    ; _FUN_8c04be5c
+          MOV.L       LP_8c0a6886+6,R3    ; _gdcCheckSemaphore
           MOV.L       R4,@R15
           JSR         @R3
           MOV         R5,R14
@@ -148,7 +148,7 @@ _FUN_8c0a684c:
           BRA         LAB_8c0a6940
           MOV         #4,R0
 LAB_8c0a6864:
-          BSR         _FUN_8c0a67c4
+          BSR         _gdcGetGlb
           NOP
           MOV         #0,R5
           MOV         R0,R4
@@ -167,9 +167,9 @@ LAB_8c0a6864:
           MOV         R5,R13
 LP_8c0a6886:
           .DATA.W     H'0090
-          .DATA.L     _var_8c113550
-          .DATA.L     _FUN_8c04be5c
-          .DATA.L     _FUN_8c04be6a
+          .DATA.L     _gdgRmcGdStartAdr
+          .DATA.L     _gdcCheckSemaphore
+          .DATA.L     _gdcClearSemaphore
           .DATA.L     _var_8c341dd4
           .DATA.L     H'A05F7000
 LAB_8c0a689c:
@@ -262,7 +262,7 @@ LAB_8c0a6932:
 LAB_8c0a6936:
           MOV         R6,R13
 LAB_8c0a6938:
-          MOV.L       LP_8c0a69a4,R3      ; _FUN_8c04be6a
+          MOV.L       LP_8c0a69a4,R3      ; _gdcClearSemaphore
           JSR         @R3
           NOP
           MOV         R13,R0
@@ -272,10 +272,10 @@ LAB_8c0a6940:
           MOV.L       @R15+,R13
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0a694a:
+_gdGdcGetDrvStat:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
-          MOV.L       LP_8c0a69a4+4,R3    ; _FUN_8c04be5c
+          MOV.L       LP_8c0a69a4+4,R3    ; _gdcCheckSemaphore
           JSR         @R3
           MOV         R4,R14
           TST         R0,R0
@@ -285,7 +285,7 @@ _FUN_8c0a694a:
           RTS
           MOV.L       @R15+,R14
 LAB_8c0a6960:
-          BSR         _FUN_8c0a67c4
+          BSR         _gdcGetGlb
           NOP
           MOV         R0,R4
           MOV         #124,R0
@@ -323,8 +323,8 @@ LAB_8c0a699c:
           BRA         LAB_8c0a69b2
           MOV.L       R6,@R14
 LP_8c0a69a4:
-          .DATA.L     _FUN_8c04be6a
-          .DATA.L     _FUN_8c04be5c
+          .DATA.L     _gdcClearSemaphore
+          .DATA.L     _gdcCheckSemaphore
 LAB_8c0a69ac:
           MOV         #100,R0
           MOV.L       R5,@(R0,R4)
@@ -351,18 +351,18 @@ LAB_8c0a69ce:
 LAB_8c0a69d2:
           MOV         R5,R14
 LAB_8c0a69d4:
-          MOV.L       LP_8c0a6aac+8,R2    ; _FUN_8c04be6a
+          MOV.L       LP_8c0a6aac+8,R2    ; _gdcClearSemaphore
           JSR         @R2
           NOP
           MOV         R14,R0
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0a69e2:
+_gdGdcG1DmaEnd:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       R4,@R15
-          BSR         _FUN_8c0a67c4
+          BSR         _gdcGetGlb
           MOV.L       R5,@(4,R15)
           MOV         R0,R4
           MOV         #88,R0
@@ -384,11 +384,11 @@ LAB_8c0a6a0a:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0a6a12:
+_gdGdcCheckDmaTrans:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       R4,@(4,R15)
-          BSR         _FUN_8c0a67c4
+          BSR         _gdcGetGlb
           MOV.L       R5,@R15
           MOV         R0,R5
           MOV         #120,R0
@@ -407,18 +407,18 @@ LAB_8c0a6a2e:
 LAB_8c0a6a36:
           MOV.L       @R15,R4
           ADD         #8,R15
-          MOV.L       LP_8c0a6aac+12,R3   ; _FUN_8c0c4312
+          MOV.L       LP_8c0a6aac+12,R3   ; _gdcDMA_TransCheck
           JMP         @R3
           LDS.L       @R15+,PR
           ADD         #8,R15
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0a6a48:
+_gdGdcReqDmaTrans:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV.L       R4,@(4,R15)
-          BSR         _FUN_8c0a67c4
+          BSR         _gdcGetGlb
           MOV.L       R5,@R15
           MOV         R0,R5
           MOV         #120,R0
@@ -437,17 +437,17 @@ LAB_8c0a6a64:
 LAB_8c0a6a6c:
           MOV.L       @R15,R4
           ADD         #8,R15
-          MOV.L       LP_8c0a6aac+16,R3   ; _FUN_8c0c433a
+          MOV.L       LP_8c0a6aac+16,R3   ; _gdcDMA_TransRequest
           JMP         @R3
           LDS.L       @R15+,PR
           ADD         #8,R15
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0a6a7e:
+_gdGdcReadAbort:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          BSR         _FUN_8c0a67c4
+          BSR         _gdcGetGlb
           MOV.L       R4,@R15
           MOV         R0,R4
           MOV         #120,R0
@@ -473,9 +473,9 @@ LP_8c0a6aac:
           .DATA.W     H'F900
           .DATA.W     H'4000
           .DATA.W     H'0000
-          .DATA.L     _FUN_8c04be6a
-          .DATA.L     _FUN_8c0c4312
-          .DATA.L     _FUN_8c0c433a
+          .DATA.L     _gdcClearSemaphore
+          .DATA.L     _gdcDMA_TransCheck
+          .DATA.L     _gdcDMA_TransRequest
 LAB_8c0a6ac0:
           MOV.L       @(4,R4),R0
           CMP/EQ      #2,R0
@@ -502,15 +502,15 @@ LAB_8c0a6ae2:
           LDS.L       @R15+,PR
           RTS
           NOP
-_FUN_8c0a6aec:
+_gdGdcReset:
           STS.L       PR,@-R15
           ADD         #-4,R15
-          MOV.L       LP_8c0a6b36+6,R3    ; _FUN_8c0a7624
+          MOV.L       LP_8c0a6b36+6,R3    ; _knCheckG1Smph
           JSR         @R3
           MOV         R15,R4
           TST         R0,R0
           BF          LAB_8c0a6b2e
-          BSR         _FUN_8c0a67c4
+          BSR         _gdcGetGlb
           NOP
           MOV         R0,R4
           MOV         #88,R0
@@ -535,7 +535,7 @@ LAB_8c0a6b1a:
           MOV         #124,R0
           MOV.L       R7,@(R0,R4)
 LAB_8c0a6b28:
-          MOV.L       LP_8c0a6b36+10,R3   ; _FUN_8c0a7668
+          MOV.L       LP_8c0a6b36+10,R3   ; _knClearG1Smph
           JSR         @R3
           MOV.L       @R15,R4
 LAB_8c0a6b2e:
@@ -547,16 +547,16 @@ LP_8c0a6b36:
           .DATA.W     H'0418
           .DATA.W     H'0414
           .DATA.W     H'0000
-          .DATA.L     _FUN_8c0a7624
-          .DATA.L     _FUN_8c0a7668
-_FUN_8c0a6b44:
-          BSR         _FUN_8c0a67c4
+          .DATA.L     _knCheckG1Smph
+          .DATA.L     _knClearG1Smph
+_gdcInit:
+          BSR         _gdcGetGlb
           NOP
           MOV         #0,R13
           MOV         R0,R14
           MOV.L       R13,@R14
           MOV.L       R13,@(16,R14)
-          BSR         _FUN_8c0a67ca
+          BSR         _gdcGetG1BaseAdr
           MOV.L       R13,@(20,R14)
           MOV         #88,R1
           MOV.W       LP_8c0a6c22,R3      ; H'2400
@@ -615,7 +615,7 @@ LAB_8c0a6bae:
           MOV.W       LP_8c0a6c22+8,R0    ; H'00D0
           MOV         #4,R4
           MOV         #2,R3
-          MOV.L       LP_8c0a6c22+18,R8   ; _FUN_8c04bca4
+          MOV.L       LP_8c0a6c22+18,R8   ; _gdcJumpCmd
           MOV.L       R4,@(R0,R14)
           ADD         #4,R0
           MOV.L       R4,@(R0,R14)
@@ -624,7 +624,7 @@ LAB_8c0a6bae:
           ADD         #4,R0
           MOV.L       R3,@(R0,R14)
           ADD         #48,R0
-          MOV.L       LP_8c0a6c22+22,R9   ; _FUN_8c04bdac
+          MOV.L       LP_8c0a6c22+22,R9   ; _gdcWait
           MOV         #3,R11
           MOV         #6,R10
           MOV.L       R12,@(R0,R14)
@@ -676,10 +676,10 @@ LP_8c0a6c22:
           .DATA.W     H'008C
           .DATA.W     H'0000
           .DATA.L     H'0000B06E
-          .DATA.L     _FUN_8c04bca4
-          .DATA.L     _FUN_8c04bdac
+          .DATA.L     _gdcJumpCmd
+          .DATA.L     _gdcWait
           .SECTION    CSG, DATA, ALIGN=4
-_const_8c10ce28:
+_gdgRmcBuild:
           .DATA.L     _const_8c10ce2c
 _const_8c10ce2c:
           .DATA.L     H'5264670A
@@ -694,7 +694,7 @@ _const_8c10ce2c:
           .DATA.L     H'3A32303A
           .DATA.B     H'32,H'30,H'0A,0
           .SECTION    DSG, DATA, ALIGN=4
-_var_8c113550:
+_gdgRmcGdStartAdr:
           .DATA.L     H'00800000
           .SECTION    BSG, DATA, ALIGN=4
 _var_8c341dd4:

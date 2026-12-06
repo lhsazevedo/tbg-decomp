@@ -1,6 +1,6 @@
 ; 09f600_sd_snd_mem_allocate_bank: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _FUN_8c0c264c
+          .IMPORT     _sdSndMemWriteSint32
           .IMPORT     _sdgWrkPtr
           .EXPORT     _sdSndMemAllocateBank
           .SECTION    PSG, CODE, ALIGN=4
@@ -177,11 +177,11 @@ LAB_8c09f748:
           BRA         LAB_8c09f768
           NOP
 LAB_8c09f74e:
-          MOV.L       LP_8c09f778+32,R3   ; _FUN_8c0c264c
+          MOV.L       LP_8c09f778+32,R3   ; _sdSndMemWriteSint32
           MOV.L       @R15,R5
           JSR         @R3
           MOV         R13,R4
-          MOV.L       LP_8c09f778+32,R3   ; _FUN_8c0c264c
+          MOV.L       LP_8c09f778+32,R3   ; _sdSndMemWriteSint32
           MOV         R13,R4
           MOV.L       @(4,R15),R5
           JSR         @R3
@@ -214,5 +214,5 @@ LP_8c09f778:
           .DATA.W     H'0000
           .DATA.L     H'09000004
           .DATA.L     H'09000101
-          .DATA.L     _FUN_8c0c264c
+          .DATA.L     _sdSndMemWriteSint32
           .END

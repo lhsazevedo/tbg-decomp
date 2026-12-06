@@ -1,8 +1,9 @@
-; 0c264c: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0c264c_sd_snd_mem_write_sint32: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
           .IMPORT     _syG2Write
-          .EXPORT     _FUN_8c0c264c
+          .EXPORT     _sdSndMemWriteSint32
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c0c264c:
+_sdSndMemWriteSint32:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
           MOV.L       R12,@-R15

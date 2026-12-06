@@ -1,18 +1,18 @@
-; 04b1ac: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 04b1ac_nlatest: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
           .IMPORT     _syCacheICI_P2_
           .IMPORT     _memcpy
-          .EXPORT     _FUN_8c04b1ac
+          .EXPORT     _nlaInitTestMode
           .AIFDEF     UNIT_TESTING
-          .EXPORT     _init_8c06fbac
+          .EXPORT     _IntInit_code
           .AENDI
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c04b1ac:
+_nlaInitTestMode:
           STS.L       PR,@-R15
           MOV.L       LP_8c04b1ca+6,R4    ; H'ADFFF000
           MOV.L       LP_8c04b1ca+10,R3   ; _memcpy
           MOV.W       LP_8c04b1ca,R6      ; H'060C
-          MOV.L       LP_8c04b1ca+2,R5    ; _init_8c06fbac
+          MOV.L       LP_8c04b1ca+2,R5    ; _IntInit_code
           JSR         @R3
           NOP
           MOV.L       LP_8c04b1ca+18,R2   ; _syCacheICI_P2_
@@ -25,14 +25,14 @@ _FUN_8c04b1ac:
           LDS.L       @R15+,PR
 LP_8c04b1ca:
           .DATA.W     H'060C
-          .DATA.L     _init_8c06fbac
+          .DATA.L     _IntInit_code
           .DATA.L     H'ADFFF000
           .DATA.L     _memcpy
           .DATA.L     H'A0000000
           .DATA.L     _syCacheICI_P2_
           .DATA.L     H'8DFFF000
           .SECTION    D, DATA, ALIGN=4
-_init_8c06fbac:
+_IntInit_code:
           .DATA.L     H'E500D301
           .DATA.L     H'6453432B
           .DATA.L     H'8DFFF02C

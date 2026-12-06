@@ -1,8 +1,8 @@
-; 0fb420: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0fb420_rmc_dmy: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .EXPORT     _FUN_8c0fb420
+          .EXPORT     _gdcDmyCmd
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c0fb420:
+_gdcDmyCmd:
           MOV         #5,R3
           RTS
           MOV.L       R3,@(16,R5)

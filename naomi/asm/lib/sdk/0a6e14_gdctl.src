@@ -1,15 +1,16 @@
-; 0a6e14: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .IMPORT     _FUN_8c04bd7c
-          .IMPORT     _FUN_8c04be04
+; 0a6e14_gdctl: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; @library
+          .IMPORT     _gdGdcInitSystem
+          .IMPORT     _gdGdcExecServer
           .IMPORT     _syCacheOCBI
           .IMPORT     _syCacheOCBP
-          .IMPORT     _FUN_8c0a67d0
-          .IMPORT     _FUN_8c0a684c
-          .IMPORT     _FUN_8c0a694a
-          .IMPORT     _FUN_8c0a6a12
-          .IMPORT     _FUN_8c0a6a48
-          .IMPORT     _FUN_8c0a6a7e
-          .IMPORT     _FUN_8c0a6aec
+          .IMPORT     _gdGdcReqCmd
+          .IMPORT     _gdGdcGetCmdStat
+          .IMPORT     _gdGdcGetDrvStat
+          .IMPORT     _gdGdcCheckDmaTrans
+          .IMPORT     _gdGdcReqDmaTrans
+          .IMPORT     _gdGdcReadAbort
+          .IMPORT     _gdGdcReset
           .IMPORT     _const_8c10d058
           .EXPORT     _FUN_8c0a6e14
           .EXPORT     _FUN_8c0a6e22
@@ -24,11 +25,11 @@
           .EXPORT     _FUN_8c0a7052
           .EXPORT     _FUN_8c0a7060
           .EXPORT     _FUN_8c0a7066
-          .EXPORT     _FUN_8c0a7084
+          .EXPORT     _gdFsGetGdDcf
           .SECTION    PSG, CODE, ALIGN=4
 _FUN_8c0a6e14:
           STS.L       PR,@-R15
-          MOV.L       LP_8c0a7004,R3      ; _FUN_8c04bd7c
+          MOV.L       LP_8c0a7004,R3      ; _gdGdcInitSystem
           JSR         @R3
           NOP
           LDS.L       @R15+,PR
@@ -70,7 +71,7 @@ LAB_8c0a6e5c:
           BRA         LAB_8c0a6e98
           MOV         #-18,R0
 LAB_8c0a6e60:
-          MOV.L       LP_8c0a7004+12,R2   ; _FUN_8c0a67d0
+          MOV.L       LP_8c0a7004+12,R2   ; _gdGdcReqCmd
           JSR         @R2
           MOV         R14,R5
           MOV         R0,R14
@@ -111,7 +112,7 @@ _FUN_8c0a6ea2:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV         R15,R14
-          MOV.L       LP_8c0a7004+12,R3   ; _FUN_8c0a67d0
+          MOV.L       LP_8c0a7004+12,R3   ; _gdGdcReqCmd
           MOV.L       R4,@R14
           MOV.L       R5,@(4,R14)
           MOV         R14,R5
@@ -128,7 +129,7 @@ _FUN_8c0a6ebe:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV         R15,R12
-          MOV.L       LP_8c0a7004+24,R3   ; _FUN_8c0a6a48
+          MOV.L       LP_8c0a7004+24,R3   ; _gdGdcReqDmaTrans
           MOV         R6,R13
           MOV         R5,R14
           MOV.L       R5,@R12
@@ -172,7 +173,7 @@ _FUN_8c0a6f16:
           MOV.L       R14,@-R15
           STS.L       PR,@-R15
           ADD         #-16,R15
-          MOV.L       LP_8c0a7004+28,R3   ; _FUN_8c0a684c
+          MOV.L       LP_8c0a7004+28,R3   ; _gdGdcGetCmdStat
           MOV         R5,R14
           JSR         @R3
           MOV         R15,R5
@@ -283,7 +284,7 @@ LAB_8c0a6fc6:
           RTS
           MOV.L       @R15+,R14
 _FUN_8c0a6fd0:
-          MOV.L       LP_8c0a7004+32,R3   ; _FUN_8c0a6a7e
+          MOV.L       LP_8c0a7004+32,R3   ; _gdGdcReadAbort
           JMP         @R3
           NOP
 _FUN_8c0a6fd6:
@@ -291,7 +292,7 @@ _FUN_8c0a6fd6:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV         #0,R3
-          MOV.L       LP_8c0a7004+12,R2   ; _FUN_8c0a67d0
+          MOV.L       LP_8c0a7004+12,R2   ; _gdGdcReqCmd
           MOV         R15,R14
           MOV         R14,R5
           MOV.L       R4,@R14
@@ -304,7 +305,7 @@ _FUN_8c0a6fd6:
           MOV.L       @R15+,R14
 _FUN_8c0a6ff4:
           STS.L       PR,@-R15
-          MOV.L       LP_8c0a7004+12,R3   ; _FUN_8c0a67d0
+          MOV.L       LP_8c0a7004+12,R3   ; _gdGdcReqCmd
           MOV         #0,R5
           JSR         @R3
           MOV         #24,R4
@@ -312,18 +313,18 @@ _FUN_8c0a6ff4:
           RTS
           NOP
 LP_8c0a7004:
-          .DATA.L     _FUN_8c04bd7c
+          .DATA.L     _gdGdcInitSystem
           .DATA.L     H'1FFFFFFF
           .DATA.L     H'A0000000
-          .DATA.L     _FUN_8c0a67d0
+          .DATA.L     _gdGdcReqCmd
           .DATA.L     _syCacheOCBI
           .DATA.L     _syCacheOCBP
-          .DATA.L     _FUN_8c0a6a48
-          .DATA.L     _FUN_8c0a684c
-          .DATA.L     _FUN_8c0a6a7e
+          .DATA.L     _gdGdcReqDmaTrans
+          .DATA.L     _gdGdcGetCmdStat
+          .DATA.L     _gdGdcReadAbort
 _FUN_8c0a7028:
           STS.L       PR,@-R15
-          MOV.L       LP_8c0a708a+2,R3    ; _FUN_8c0a694a
+          MOV.L       LP_8c0a708a+2,R3    ; _gdGdcGetDrvStat
           JSR         @R3
           NOP
           CMP/EQ      #1,R0
@@ -339,7 +340,7 @@ LAB_8c0a703c:
           NOP
 _FUN_8c0a7044:
           STS.L       PR,@-R15
-          MOV.L       LP_8c0a708a+6,R3    ; _FUN_8c0a6a12
+          MOV.L       LP_8c0a708a+6,R3    ; _gdGdcCheckDmaTrans
           JSR         @R3
           NOP
           LDS.L       @R15+,PR
@@ -347,14 +348,14 @@ _FUN_8c0a7044:
           NOP
 _FUN_8c0a7052:
           STS.L       PR,@-R15
-          MOV.L       LP_8c0a708a+10,R3   ; _FUN_8c04be04
+          MOV.L       LP_8c0a708a+10,R3   ; _gdGdcExecServer
           JSR         @R3
           NOP
           LDS.L       @R15+,PR
           RTS
           MOV         #1,R0
 _FUN_8c0a7060:
-          MOV.L       LP_8c0a708a+14,R3   ; _FUN_8c0a6aec
+          MOV.L       LP_8c0a708a+14,R3   ; _gdGdcReset
           JMP         @R3
           NOP
 _FUN_8c0a7066:
@@ -362,7 +363,7 @@ _FUN_8c0a7066:
           STS.L       PR,@-R15
           ADD         #-8,R15
           MOV         #0,R3
-          MOV.L       LP_8c0a708a+18,R2   ; _FUN_8c0a67d0
+          MOV.L       LP_8c0a708a+18,R2   ; _gdGdcReqCmd
           MOV         R15,R14
           MOV         R14,R5
           MOV.L       R4,@R14
@@ -373,16 +374,16 @@ _FUN_8c0a7066:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-_FUN_8c0a7084:
+_gdFsGetGdDcf:
           MOV.L       LP_8c0a708a+22,R0   ; _const_8c10d058
           RTS
           NOP
 LP_8c0a708a:
           .DATA.W     H'0000
-          .DATA.L     _FUN_8c0a694a
-          .DATA.L     _FUN_8c0a6a12
-          .DATA.L     _FUN_8c04be04
-          .DATA.L     _FUN_8c0a6aec
-          .DATA.L     _FUN_8c0a67d0
+          .DATA.L     _gdGdcGetDrvStat
+          .DATA.L     _gdGdcCheckDmaTrans
+          .DATA.L     _gdGdcExecServer
+          .DATA.L     _gdGdcReset
+          .DATA.L     _gdGdcReqCmd
           .DATA.L     _const_8c10d058
           .END

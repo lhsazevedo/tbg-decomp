@@ -2949,6 +2949,40 @@ Each one says what was done and how to undo it.
     and DC 488/488 tests pass; lint clean. Undo: revert the commit and
     copy the backup back.
 
+180. **Kunoichi 2.02b3 names NAOMI's own Shinobi parts; units renamed
+    after their members** (2026-12-05): its `lib.kn` (`kunoi2.lib` 2.04;
+    the ROM links Kunoichi 0.71) matched per function (relocations masked)
+    and per whole section against the ROM. Named from it: `rmc_api_`'s
+    (`gdcInit`, `gdGdc*`, `knSetGdStartAdr`, `gdgRmcGdStartAdr`, ...),
+    `rmc_srv_`'s (`gdc*`, `gdc_*`, `rmc_version`), `rmc_osif_`'s
+    (`gdGdcInitSystem`, `gdcWait`, `gdGdcExecServer`, `gdcCheckSemaphore`,
+    `gdcClearSemaphore`), `rmc_asm_`'s `gdcJumpCmd`, `rmc_dmy_`'s
+    `gdcDmyCmd`, `sg_knG1_`'s (`knG1SmphInit`, `knCheckG1Smph`,
+    `knClearG1Smph`, `knG1SmphFinish`, `kngG1SmphBuild`, `kngG1SmGlobal`),
+    `nlatest`'s `nlaInitTestMode` and `IntInit_code`, `nlam`'s
+    `nla6146Init`, `gdctl_`'s `gdFsGetGdDcf` (a 6-byte stub, confirmed by
+    the table it returns: `10d058`, `gdctl_`'s CSG layout; not merged into
+    `0a6e14_gdctl` yet). Every import of a function placed once in a gap
+    unit, read back from its relocation sites, lands on our name. `04bca4` is `rmc_asm_` then
+    `rmc_osif_` (Kunoichi's code lengths), split into `04bca4_rmc_asm` and
+    `04bd7c_rmc_osif`; `gdcJumpCmd`'s table words and `rmc_osif_`'s `braf`
+    offset carry their targets as comments (Kunoichi's table holds them as
+    absolute pointers). Renamed: `04b1ac_nlatest`, `04b554_nlajmold`,
+    `0a678c_rmc_api`, `0a6e14_gdctl`, `0a75f4_sg_knG1`, `0c3f50_rmc_srv`,
+    `0fb420_rmc_dmy`.
+    `FUN_8c0c264c` is `sdSndMemWriteSint32` (the caller's import in R10.1
+    and Kunoichi; reverses Decided 2026-12-01, for review), unit
+    `0c264c_sd_snd_mem_write_sint32`; `04b1e4` renamed `04b1e4_nlajfunc`.
+    Raw code decoded with `decode_raw.py` (fixed to take a word the file's
+    loads reach as pool data, since pools carry one label): `0705c0`
+    8C070FF0-8C071764 (`ADXT_SetReloadTime`, `ADXT_GetNumSctIbuf`,
+    `ADXT_IsIbufSafety`, `ADXT_IsCompleted`, `ADXT_ClearErrCode` labelled
+    where Kunoichi's `adx_tlk` places them; NAOMI's is an older build,
+    other offsets disagree) and `09cc00` 8C09EF4C-8C09EF80
+    (`SJUNI_GetNumChunk`, `SJUNI_GetNumChainPool`). Not linked (owner's
+    call, for now): see Open. NAOMI matching build matches; lint clean. Undo: revert the
+    commit.
+
 ## Decided (2026-12-03)
 
 - **Guesses that match are committed**, each Taken entry marked "a guess, for
@@ -2965,6 +2999,15 @@ Each one says what was done and how to undo it.
 
 ## Open (yours)
 
+- **Link Kunoichi's byte-identical members?** (2026-12-05, Taken 180).
+  Five gap units are Kunoichi 2.02b3 members byte for byte (code, data,
+  relocation targets, build string): `04b554_nlajmold`
+  (`lib.kn/nlajammak2.lib(nlajmold)`), `0a75f4_sg_knG1` and `0fb420_rmc_dmy`
+  (`kunoi2.lib(sg_knG1_)`, `(rmc_dmy_)`), `0fa0b8_sd_drv_pstm_set_pitch`
+  (`sg_sd2.lib(sd_drv_pstm_set_pitch_)`) and
+  `0c264c_sd_snd_mem_write_sint32` (`sg_sd2.lib(sd_snd_mem_write_sint32_)`). Decided 2026-12-03
+  says link them (a `KUNOICHI_SDK` entry in `build.py`'s `SDKS`); left as
+  asm for now.
 - **Name `FUN_8c0c1fbc` and `FUN_8c0c264c` from sg_sd's call sites?**
   (2026-12-03, Taken 163). Where R10.1's `sd_memblk_end_transfer_handller_`
   calls `sdMemBlkDmaTransfer`, NAOMI's calls `FUN_8c0c1fbc`; where R10.1's
@@ -2976,7 +3019,14 @@ Each one says what was done and how to undo it.
   `sd_memblk_dma_transfer_`'s place, 1.55J's/R10.1's `sdMemBlkDmaTransfer`
   less their version-specific calls, its DSG R10.1's `sdlMemBlkG2DmaErrNum`
   and its static 1.42J's `sdMemBlkG2DmaErrTrap`.
+  `FUN_8c0c264c` answered (Taken 180, for review): named
+  `sdSndMemWriteSint32`, unit `0c264c_sd_snd_mem_write_sint32`; Kunoichi's
+  successor of the caller (`sd_snd_mem_block_allocate_`) imports the same
+  name, and only the referenced object of the three is linked.
 - **Name `FUN_8c0a7084` and `FUN_8c0a69e2` now?** (2026-12-03, Taken 160).
+  Answered (Taken 180, for review): Kunoichi names them `gdFsGetGdDcf`
+  (`gdctl_`, the table it returns laid out as its CSG) and
+  `gdGdcG1DmaEnd` (`rmc_api_`, placed whole).
   Decided 2026-12-01 kept `FUN_8c0a7084` unnamed as a coincidence. GDFS_'s
   leaked source calls the two as `gdFsGetGdDcf` and `gdGdcG1DmaEnd` at the
   sites where the ROM calls them, which is relocation evidence of the
@@ -3639,4 +3689,5 @@ Each one says what was done and how to undo it.
 - naomi: `0c1fbc` and `1195a8` carved into `0c1fbc_sd_memblk_dma_transfer` (sg_sd 2.02.01's member), built from C, written from the ROM; `0c1fbc.h` retired (Taken 177).
 - naomi: `04b1ac` (NAOMI's own, `syBtExit`'s routine copier) builds from C, its routine kept as data (Taken 178).
 - naomi: library units build from asm again; their C ports backed up in `../tbg-experiments/naomi-lib-c` (Taken 179).
+- naomi: Kunoichi 2.02b3 names `rmc_api_`, `rmc_srv_`, `rmc_asm_`, `rmc_osif_`, `rmc_dmy_`, `sg_knG1_`, `nlatest`'s functions and data; `04bca4` split into `04bca4_rmc_asm` and `04bd7c_rmc_osif`, six units renamed after their members (Taken 180).
 - flags: `version.h` defines each Rev A/NAOMI flag only for the versions that have it (units test `#ifdef`); the CHANGE flags renamed verb first (`NAOMI_CHANGE_NO_PAUSE` -> `NAOMI_DROP_PAUSE`), here too.

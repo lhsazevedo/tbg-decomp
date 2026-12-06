@@ -47,8 +47,8 @@ the test build); there is no regular build.
   the units whose C is still in progress.
   `naomi/src` and `naomi/src/lib/nl` are on every build's include path.
 - Library code sits under `lib/` in `naomi/asm`: `lib/nl/` the NAOMI
-  Library (libam's `0475c4`, libjamma's `coin`, `jvs`, `04b1e4`, `04b554`,
-  nlasec's `cart`, and `04b1ac`), `lib/sdk/` the Katana SDK's (Shinobi, Ninja,
+  Library (libam's `0475c4`, libjamma's `coin`, `jvs`, `04b1e4_nlajfunc`, `04b554_nlajmold`,
+  nlasec's `cart`, and `04b1ac_nlatest`), `lib/sdk/` the Katana SDK's (Shinobi, Ninja,
   Kamui, sg_sd, CRI, the C runtime). The unit's name carries the path:
   `naomi/lib/nl/049b60_coin` is `naomi/asm/lib/nl/049b60_coin.src`. Library
   units stay asm (Taken 179); `naomi/src/lib/nl` holds only the headers the
@@ -274,6 +274,26 @@ mismatches every DC and R10.1 member, 0x1670-0x1744 bytes), `0fa268` is
 `sg_sd.lib` under other bytes) and `076b5c` the NAOMI system init (`sy*Init`,
 `nlaGetBootFlag`, called only from `@library` units).
 
+Kunoichi SDK 2.02b3 (Nov 2000; `kunoi2.lib` 2.04, NAOMI's Shinobi; the ROM
+links Kunoichi 0.71, Dec 1999) names NAOMI's own Shinobi parts no other SDK
+has: from `lib.kn`, by per-function masked search and whole-section sweep,
+`rmc_api_`, `rmc_srv_`, `rmc_asm_` and `rmc_osif_` (`04bca4`, split in
+two), `rmc_dmy_`, `sg_knG1_`, `gdctl_` (`0a6e14`, 8 bytes shorter; its CSG
+dispatch table, same layout, is `10d058`, not merged yet),
+`nlamk2.lib`'s `nlam` (`0475c4`'s `nla6146Init`) and `nlatest`; the units
+are named after them (Taken 180). The matched functions' imported
+relocations, read back from the ROM, land on the names already there. Five gap units are its members byte for
+byte (code, data, relocation targets, build string), not linked yet
+(Open): `04b554_nlajmold` (`nlajammak2.lib`), `0a75f4_sg_knG1` and
+`0fb420_rmc_dmy` (`kunoi2.lib`),
+`0fa0b8_sd_drv_pstm_set_pitch` and `0c264c_sd_snd_mem_write_sint32`
+(`sg_sd2.lib`'s `sd_drv_pstm_set_pitch_`, `sd_snd_mem_write_sint32_`). `rmc_api_`,
+`rmc_srv_` (build strings "gdRmc Ver 0.92", "RMC Version 0.92"; the ROM's
+0.90) and `nlatest` ("build:" for the ROM's "Build:") differ only there;
+`rmc_asm_`/`rmc_osif_` hold absolute pointers where NAOMI's hold
+PC-relative offsets. Its `lib/hitachi` libraries are SHC 6 ELF (`HLIB`),
+not SYSROF.
+
 NAOMI Kamui (the NAOMI SDK's `libkamui.lib`) is linked but for
 `internal_`, whose build string ("KM1Naomi Ver 1.33", Nov 15 1999) is not
 the SDK's (Ver 1.33.0.0, Feb 04 2000): it stays asm, `0b7240_internal`. The
@@ -354,7 +374,7 @@ Library units, asm (their C ports are backed up in
 - `049b60_coin` (library, libjamma's `nlacred.c`): the coin chutes and
   counters. `nlaVblankFunction` reads
   the chutes by `jvs`' board count (`nlaJAMMANodes`): none through
-  `04b554`'s `nlaJAMMAOldRead`, one or two boards through `jvs`' synchronous polls
+  `04b554_nlajmold`'s `nlaJAMMAOldRead`, one or two boards through `jvs`' synchronous polls
   (with two, board 2's then board 1's, whose slot 0 and service bit become
   chute 1 and bit 5), more through `nlaJAMMAReadNoWait` of `nlaJAMMAPrimaryNode`; and unless
   `nlaTestMode` is set adds `0475c4`'s count of them to
@@ -372,7 +392,7 @@ Library units, asm (their C ports are backed up in
   identifies each board (ID, revisions, features, up to 10 tries) and builds
   its poll from the features (`nlaJAMMAAutoCommand`: switches 0x20, coins
   0x21, analogs 0x22, rotaries 0x23, keycode 0x24, screen 0x25, hoppers
-  0x2e), then polls board 1 twice; with no boards it starts `04b554`'s reader
+  0x2e), then polls board 1 twice; with no boards it starts `04b554_nlajmold`'s reader
   instead. `nlaJAMMAReadNoWait` (reads the last reply, sends the next),
   `nlaJAMMARead` (sends and waits) and their two-board `Double` forms send each board's queued
   commands (`nlaJAMMAAddCommand`) with its poll, check the reply (bad ones
@@ -446,25 +466,27 @@ Library units, asm (their C ports are backed up in
 - `09f7d4_sd_snd_mem_get_bank_stat` (library, sg_sd 2.02.01's member,
   written from the ROM; PSG): a bank's place (pointer, size) from the
   work's bank table, by data type and number.
-- `0a75f4_knG1Smph` (library, NAOMI's "knG1Smph Ver 1.00" lock, in no
-  leak, written from the ROM; PSG/CSG/BSG): a lock taken with interrupts
-  masked, handing out a fresh key each time it is taken; given back only
-  with that key.
-- `0a678c_gdRmc` (library, NAOMI's "gdRmc Ver 0.90", in no leak, written
-  from the ROM; PSG/CSG/DSG/BSG): Sega's GD controller interface
+- `0a75f4_sg_knG1` (library, Kunoichi's `sg_knG1_`, "knG1Smph Ver 1.00",
+  byte for byte; PSG/CSG/BSG): `knG1SmphInit`, `knCheckG1Smph`,
+  `knClearG1Smph`, `knG1SmphFinish`, a lock taken with interrupts masked,
+  handing out a fresh key each time it is taken; given back only with that
+  key.
+- `0a678c_rmc_api` (library, Kunoichi's `rmc_api_`, "gdRmc Ver 0.90";
+  PSG/CSG/DSG/BSG): Sega's GD controller interface
   (`gdc.h`'s `gdGdc*`) over the ROM board: commands are queued for a
-  server loop that runs them (`04bca4`), DMA goes through the RMC object
-  (`0c3f50`).
-- `0fb420` (library, NAOMI's own, in no SDK, written from the ROM; PSG):
-  the GD commands' default handler (illegal request), named by `04bca4`'s
+  server loop that runs them (`04bd7c_rmc_osif`, dispatching through
+  `04bca4_rmc_asm`'s `gdcJumpCmd`), DMA goes through the RMC object
+  (`0c3f50_rmc_srv`).
+- `0fb420_rmc_dmy` (library, Kunoichi's `rmc_dmy_`, byte for byte; PSG):
+  `gdcDmyCmd`, the GD commands' default handler (illegal request), named by `gdcJumpCmd`'s
   table for every command RMC does not handle.
 - `0c1fbc_sd_memblk_dma_transfer` (library, sg_sd 2.02.01's member, written
   from the ROM; PSG/DSG): starts a memory block's transfer to sound memory
   by G2 DMA, counting G2 errors in a static (`FUN_8c0c1fbc`, the
   `sdMemBlkDmaTransfer` slot; name under Open).
-- `04b1ac` (library, NAOMI's own, in no SDK, written from the ROM; P/D):
-  `syBtExit`'s first step, copies a prelinked 0x60c-byte SH4 routine (its D,
-  kept as data; it ends in 1.42J's "syInt Ver 1.35" build string) to
+- `04b1ac_nlatest` (library, Kunoichi `nlamk2.lib`'s `nlatest`; P/D):
+  `nlaInitTestMode`, `syBtExit`'s first step, copies a prelinked 0x60c-byte SH4 routine (its D,
+  `IntInit_code`, kept as data; it ends in 1.42J's "syInt Ver 1.35" build string) to
   0xadfff000, invalidates the instruction cache and jumps to it at
   0x8dfff000.
 - `0475c4` (library, libam's `nlam`; all its code in C, 16 of 127 functions
@@ -557,14 +579,15 @@ Library units, asm (their C ports are backed up in
   - code no function start reaches, emitted as `.DATA.W`: game units
     `023468_io` (`io`'s part),
     `0475c4`, `021000_startup` (one halfword); library
-    units `04bca4`, `0705c0`, `076b5c`, `076fe4`,
-    `09b9a4`, `09cc00`, `0c3f50`
+    units `04bca4_rmc_asm`, `04bd7c_rmc_osif`, `0705c0`, `076b5c`, `076fe4`,
+    `09b9a4`, `09cc00`, `0c3f50_rmc_srv`
     (unreferenced functions without a prologue, data in P, or jump-table
     targets). `scripts/decode_raw.py` turns a range of them back into
     instructions, pools and labels;
-  - `04bca4`'s offsets (runtime, P): the `braf` at 8C04BDA4 goes to gdRmc's
-    `FUN_8c0a6b44` (H'0005AD9C), and `FUN_8c04bca4`'s 48 table words are
-    offsets from 8C04BCBC to RMC's handlers and `0fb420`. asmsh and lnk take
+  - `rmc_asm`'s and `rmc_osif`'s offsets (runtime, P): the `braf` at 8C04BDA4 goes to gdRmc's
+    `gdcInit` (H'0005AD9C), and `gdcJumpCmd`'s 48 table words are
+    offsets from 8C04BCBC to RMC's handlers and `gdcDmyCmd`, each named in
+    a comment (Kunoichi's `rmc_asm_` table). asmsh and lnk take
     them as `_sym-LP_8c04bcbc` (the build matches), but sh4objtest cannot
     read a two-symbol relocation, so they stay numbers;
   - pool words: only words with 0x8C in the top byte that land in a known

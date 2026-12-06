@@ -149,6 +149,8 @@
           .EXPORT     _mwRnaSetTransSw
           .EXPORT     _mwRnaStart
           .EXPORT     _mwRnaStop
+          .EXPORT     _SJUNI_GetNumChainPool
+          .EXPORT     _SJUNI_GetNumChunk
           .SECTION    PSG, CODE, ALIGN=4
 _FUN_8c09cc00:
           RTS
@@ -4881,7 +4883,7 @@ LAB_8c09ee94:
           MOV         R4,R1
           ADD         #8,R1
           MOV.L       R3,@(20,R14)
-          MOV.L       LP_8c09ef80,R3      ; __quick_evn_mvn
+          MOV.L       LP_8c09ef7e+2,R3    ; __quick_evn_mvn
           MOV.L       R2,@R4
           MOV         R13,R2
           JSR         @R3
@@ -4945,7 +4947,7 @@ LAB_8c09ef02:
           TST         R4,R4
           BT          LAB_8c09ef42
           MOV         R4,R2
-          MOV.L       LP_8c09ef80,R3      ; __quick_evn_mvn
+          MOV.L       LP_8c09ef7e+2,R3    ; __quick_evn_mvn
           MOV         R15,R5
           ADD         #8,R2
           MOV         R5,R1
@@ -4976,19 +4978,38 @@ LAB_8c09ef42:
           LDS.L       @R15+,PR
           RTS
           MOV.L       @R15+,R14
-          .DATA.L     H'63736743
-          .DATA.L     H'73186453
-          .DATA.L     H'343C4408
-          .DATA.L     H'A0026442
-          .DATA.L     H'6442E600
-          .DATA.L     H'24487601
-          .DATA.L     H'000B8BFB
-          .DATA.L     H'66436063
-          .DATA.L     H'A0025465
-          .DATA.L     H'6442E500
-          .DATA.L     H'24487501
-          .DATA.L     H'000B8BFB
-          .DATA.L     H'00006053
-LP_8c09ef80:
+_SJUNI_GetNumChunk:
+          MOV         R4,R7
+          MOV         R7,R3
+          MOV         R5,R4
+          ADD         #24,R3
+          SHLL2       R4
+          ADD         R3,R4
+          MOV.L       @R4,R4
+          BRA         LAB_8c09ef62
+          MOV         #0,R6
+LAB_8c09ef5e:
+          MOV.L       @R4,R4
+          ADD         #1,R6
+LAB_8c09ef62:
+          TST         R4,R4
+          BF          LAB_8c09ef5e
+          RTS
+          MOV         R6,R0
+_SJUNI_GetNumChainPool:
+          MOV         R4,R6
+          MOV.L       @(20,R6),R4
+          BRA         LAB_8c09ef76
+          MOV         #0,R5
+LAB_8c09ef72:
+          MOV.L       @R4,R4
+          ADD         #1,R5
+LAB_8c09ef76:
+          TST         R4,R4
+          BF          LAB_8c09ef72
+          RTS
+          MOV         R5,R0
+LP_8c09ef7e:
+          .DATA.W     H'0000
           .DATA.L     __quick_evn_mvn
           .END

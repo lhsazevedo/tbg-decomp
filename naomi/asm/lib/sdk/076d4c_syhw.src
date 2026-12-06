@@ -1,7 +1,7 @@
 ; 076d4c_syhw: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _FUN_8c0a75f4
-          .IMPORT     _FUN_8c0a76a4
+          .IMPORT     _knG1SmphInit
+          .IMPORT     _knG1SmphFinish
           .IMPORT     _syCacheInit_P2_
           .IMPORT     _syChainInit
           .IMPORT     _syG2DmaSetProtect
@@ -43,7 +43,7 @@ _syHwInit:
           OR          R3,R2
           JSR         @R2
           MOV.L       @R1,R4
-          MOV.L       LP_8c076e28+32,R3   ; _FUN_8c0a75f4
+          MOV.L       LP_8c076e28+32,R3   ; _knG1SmphInit
           JSR         @R3
           NOP
           MOV.L       LP_8c076e28+36,R2   ; _syTmrInit
@@ -75,7 +75,7 @@ _syHwFinish:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c076e28+60,R2   ; _FUN_8c0a76a4
+          MOV.L       LP_8c076e28+60,R2   ; _knG1SmphFinish
           JSR         @R2
           NOP
           MOV.L       LP_8c076e28+64,R1   ; _sySqFinish
@@ -153,14 +153,14 @@ LP_8c076e28:
           .DATA.L     H'A0000000
           .DATA.L     _syCacheInit_P2_
           .DATA.L     _sygCacheForm
-          .DATA.L     _FUN_8c0a75f4
+          .DATA.L     _knG1SmphInit
           .DATA.L     _syTmrInit
           .DATA.L     _syChainInit
           .DATA.L     _syG2SysInit
           .DATA.L     H'0DFFFFFF
           .DATA.L     H'0C000000
           .DATA.L     _syG2DmaSetProtect
-          .DATA.L     _FUN_8c0a76a4
+          .DATA.L     _knG1SmphFinish
           .DATA.L     _sySqFinish
           .DATA.L     _p2_cache_set
           .DATA.L     H'FF00001C

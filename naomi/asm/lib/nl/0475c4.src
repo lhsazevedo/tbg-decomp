@@ -89,7 +89,7 @@
           .EXPORT     _FUN_8c048f08
           .EXPORT     _nlaCheckReleaseBootROM
           .EXPORT     _nlaGetTotalTime
-          .EXPORT     _FUN_8c048f54
+          .EXPORT     _nla6146Init
           .EXPORT     _nlaJAMMAResetRequest
           .EXPORT     _nlaJAMMARequest
           .EXPORT     _nlaJAMMAAcknowledgeRequest
@@ -3626,7 +3626,7 @@ _nlaGetTotalTime:
           MOV.L       @R3,R0
           RTS
           MOV.L       @R0,R0
-_FUN_8c048f54:
+_nla6146Init:
           STS.L       PR,@-R15
           ADD         #-32,R15
           MOV.L       LP_8c048f74+52,R3   ; _njWaitVSync
@@ -4477,7 +4477,7 @@ _nlaInitSystemBoot:
           MOV.L       R2,@R1
           BSR         _FUN_8c048f08
           MOV         R4,R12
-          BSR         _FUN_8c048f54
+          BSR         _nla6146Init
           NOP
           BSR         _FUN_8c0494d6
           NOP

@@ -1,7 +1,7 @@
 ; 0756d8_gdfs: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .IMPORT     _FUN_8c0a69e2
-          .IMPORT     _FUN_8c0a7084
+          .IMPORT     _gdGdcG1DmaEnd
+          .IMPORT     _gdFsGetGdDcf
           .IMPORT     _gdDecSubcode
           .IMPORT     _gdFsClose
           .IMPORT     _gdFsCreateDirhn
@@ -454,7 +454,7 @@ _gdFsHdlG1DmaEnd:
           MOV.L       @(48,R6),R5
           MOV.L       @(44,R6),R4
 LAB_8c0759ae:
-          MOV.L       LP_8c0759c2+14,R3   ; _FUN_8c0a69e2
+          MOV.L       LP_8c0759c2+14,R3   ; _gdGdcG1DmaEnd
           JMP         @R3
           NOP
 _gdFsHdlExecServer:
@@ -471,7 +471,7 @@ LP_8c0759c2:
           .DATA.L     _gd_wk
           .DATA.L     _gdFsReopenHn
           .DATA.L     _gdFsRead
-          .DATA.L     _FUN_8c0a69e2
+          .DATA.L     _gdGdcG1DmaEnd
 _gdFsInitSub:
           MOV.L       R14,@-R15
           MOV.L       R13,@-R15
@@ -822,7 +822,7 @@ LAB_8c075c70:
           BRA         LAB_8c075d3e
           MOV         #-14,R0
 LAB_8c075c7a:
-          MOV.L       LP_8c075d72+10,R2   ; _FUN_8c0a7084
+          MOV.L       LP_8c075d72+10,R2   ; _gdFsGetGdDcf
           JSR         @R2
           NOP
           MOV         R0,R12
@@ -956,7 +956,7 @@ LP_8c075d72:
           .DATA.W     H'1080
           .DATA.W     H'0000
           .DATA.L     _gd_wk
-          .DATA.L     _FUN_8c0a7084
+          .DATA.L     _gdFsGetGdDcf
           .DATA.L     _gdFsCreateDirhn
           .DATA.L     _gdFsClose
 LAB_8c075d88:

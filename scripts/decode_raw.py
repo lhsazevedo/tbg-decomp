@@ -89,6 +89,11 @@ if not ranges:
 labels = {}
 for i, a, k, n, v in info:
     if k == "label": labels.setdefault(a, v)
+# words the file's loads already reach (`LP_<addr>+<offset>`, one label per pool)
+loaded = {}
+for i, a, k, n, v in info:
+    m = k == "insn" and re.match(r"(MOV\.[LW]|MOVA)\s+LP_([0-9a-f]{8})(?:\+(\d+))?,", v)
+    if m: loaded[int(m.group(2), 16) + int(m.group(3) or 0)] = 2 if m.group(1) == "MOV.W" else 4
 
 out_lines = {}
 new_labels = {}  # addr -> name to insert
@@ -129,8 +134,8 @@ for lo, hi in ranges:
         if new == pool: break
         pool = new
     for i, a, n, v in raw:
-        if a in symdata or any(b == a and k == "label" and vv.startswith("LP_") for j, b, k, nn, vv in info):
-            pool.setdefault(a, n)
+        if a in symdata or a in loaded or any(b == a and k == "label" and vv.startswith("LP_") for j, b, k, nn, vv in info):
+            pool.setdefault(a, loaded.get(a, n))
     def word(a, n):
         o = a - lo
         return int.from_bytes(blob[o:o + n], "little")

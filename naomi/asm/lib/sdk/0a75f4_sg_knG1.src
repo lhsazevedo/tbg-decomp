@@ -1,15 +1,15 @@
-; 0a75f4_knG1Smph: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
+; 0a75f4_sg_knG1: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
 ; @library
-          .EXPORT     _FUN_8c0a75f4
-          .EXPORT     _FUN_8c0a7624
-          .EXPORT     _FUN_8c0a7668
-          .EXPORT     _FUN_8c0a76a4
-          .EXPORT     _const_8c10d0ac
+          .EXPORT     _knG1SmphInit
+          .EXPORT     _knCheckG1Smph
+          .EXPORT     _knClearG1Smph
+          .EXPORT     _knG1SmphFinish
+          .EXPORT     _kngG1SmphBuild
           .AIFDEF     UNIT_TESTING
-          .EXPORT     _var_8c341f24
+          .EXPORT     _kngG1SmGlobal
           .AENDI
           .SECTION    PSG, CODE, ALIGN=4
-_FUN_8c0a75f4:
+_knG1SmphInit:
           STC         sr,R0
           MOV.W       LP_8c0a76a8,R3      ; H'FF0F
           SHLR2       R0
@@ -24,7 +24,7 @@ _FUN_8c0a75f4:
           AND         #15,R0
           STC         sr,R2
           SHLL2       R0
-          MOV.L       LP_8c0a76a8+4,R6    ; _var_8c341f24
+          MOV.L       LP_8c0a76a8+4,R6    ; _kngG1SmGlobal
           SHLL2       R0
           AND         R3,R2
           MOV         #0,R5
@@ -34,7 +34,7 @@ _FUN_8c0a75f4:
           LDC         R0,sr
           RTS
           NOP
-_FUN_8c0a7624:
+_knCheckG1Smph:
           STC         sr,R0
           MOV.W       LP_8c0a76a8,R3      ; H'FF0F
           SHLR2       R0
@@ -45,7 +45,7 @@ _FUN_8c0a7624:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c0a76a8+4,R5    ; _var_8c341f24
+          MOV.L       LP_8c0a76a8+4,R5    ; _kngG1SmGlobal
           MOV.L       @R5,R2
           TST         R2,R2
           BF/S        LAB_8c0a7652
@@ -71,7 +71,7 @@ LAB_8c0a7654:
           LDC         R0,sr
           RTS
           MOV         R4,R0
-_FUN_8c0a7668:
+_knClearG1Smph:
           STC         sr,R0
           MOV.W       LP_8c0a76a8,R3      ; H'FF0F
           SHLR2       R0
@@ -82,7 +82,7 @@ _FUN_8c0a7668:
           AND         R3,R0
           OR          #240,R0
           LDC         R0,sr
-          MOV.L       LP_8c0a76a8+4,R5    ; _var_8c341f24
+          MOV.L       LP_8c0a76a8+4,R5    ; _kngG1SmGlobal
           MOV.L       @(4,R5),R2
           CMP/EQ      R2,R4
           BF/S        LAB_8c0a768e
@@ -104,15 +104,15 @@ LAB_8c0a7690:
           LDC         R0,sr
           RTS
           MOV         R4,R0
-_FUN_8c0a76a4:
+_knG1SmphFinish:
           RTS
           NOP
 LP_8c0a76a8:
           .DATA.W     H'FF0F
           .DATA.W     H'0000
-          .DATA.L     _var_8c341f24
+          .DATA.L     _kngG1SmGlobal
           .SECTION    CSG, DATA, ALIGN=4
-_const_8c10d0ac:
+_kngG1SmphBuild:
           .DATA.L     _const_8c10d0b0
 _const_8c10d0b0:
           .DATA.L     H'476E6B0A
@@ -128,6 +128,6 @@ _const_8c10d0b0:
           .DATA.L     H'313A3433
           .DATA.B     H'37,H'0A,0
           .SECTION    BSG, DATA, ALIGN=4
-_var_8c341f24:
+_kngG1SmGlobal:
           .RES.B      8
           .END

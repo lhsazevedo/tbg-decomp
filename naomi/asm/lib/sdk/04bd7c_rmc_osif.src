@@ -1,75 +1,12 @@
-; 04bca4: bootstrapped from epr-23468a.ic22 (commit 59a6c41e)
-          .EXPORT     _FUN_8c04bca4
-          .EXPORT     _FUN_8c04bd7c
-          .EXPORT     _FUN_8c04bdac
-          .EXPORT     _FUN_8c04be04
-          .EXPORT     _FUN_8c04be5c
-          .EXPORT     _FUN_8c04be6a
+; 04bd7c_rmc_osif: split from 04bca4 (bootstrapped from epr-23468a.ic22, commit 59a6c41e)
+; @library
+          .EXPORT     _gdGdcInitSystem
+          .EXPORT     _gdcWait
+          .EXPORT     _gdGdcExecServer
+          .EXPORT     _gdcCheckSemaphore
+          .EXPORT     _gdcClearSemaphore
           .SECTION    P, CODE, ALIGN=4
-_FUN_8c04bca4:
-          MOV         #48,R1
-          CMP/HS      R1,R6
-          BT          LAB_8c04bcb8
-          SHLL2       R6
-          MOVA        LP_8c04bcbc,R0
-          ADD         R0,R6
-          MOV.L       @R6,R1
-          ADD         R0,R1
-          JMP         @R1
-          NOP
-LAB_8c04bcb8:
-          RTS
-          NOP
-LP_8c04bcbc:
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000782D2
-          .DATA.L     H'00078366
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'00078494
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'00078558
-          .DATA.L     H'00078588
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000782B0
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-          .DATA.L     H'000AF764
-_FUN_8c04bd7c:
+_gdGdcInitSystem:
           MOVA        LP_8c04be72+14,R0
           MOV         #1,R2
           MOV.L       R2,@R0
@@ -93,7 +30,7 @@ _FUN_8c04bd7c:
           BRAF        R1
           NOP
           .DATA.L     H'00090009
-_FUN_8c04bdac:
+_gdcWait:
           MOVA        LP_8c04be72+6,R0
           MOV.L       @R0,R2
           SUB         R15,R2
@@ -140,7 +77,7 @@ LAB_8c04bddc:
           RTS
           NOP
           .DATA.W     H'0009
-_FUN_8c04be04:
+_gdGdcExecServer:
           MOVA        LP_8c04be72+14,R0
           TAS.B       @R0
           BT          LAB_8c04be0e
@@ -188,7 +125,7 @@ LAB_8c04be3e:
           MOV.L       R2,@R0
           RTS
           NOP
-_FUN_8c04be5c:
+_gdcCheckSemaphore:
           MOVA        LP_8c04be72+14,R0
           TAS.B       @R0
           BT          LAB_8c04be66
@@ -197,14 +134,14 @@ _FUN_8c04be5c:
 LAB_8c04be66:
           RTS
           MOV         #0,R0
-_FUN_8c04be6a:
+_gdcClearSemaphore:
           MOVA        LP_8c04be72+14,R0
           MOV         #0,R2
           RTS
           MOV.L       R2,@R0
 LP_8c04be72:
           .DATA.W     H'0009
-          .DATA.L     H'0005AD9C
+          .DATA.L     H'0005AD9C     ; _gdcInit-(BRAF+4)
           .DATA.L     H'00000000
           .DATA.L     H'00000000
           .DATA.L     H'00000000

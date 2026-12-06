@@ -1,0 +1,68 @@
+; 04bca4_rmc_asm: split from 04bca4 (bootstrapped from epr-23468a.ic22, commit 59a6c41e)
+; @library
+          .EXPORT     _gdcJumpCmd
+          .SECTION    P, CODE, ALIGN=4
+_gdcJumpCmd:
+          MOV         #48,R1
+          CMP/HS      R1,R6
+          BT          LAB_8c04bcb8
+          SHLL2       R6
+          MOVA        LP_8c04bcbc,R0
+          ADD         R0,R6
+          MOV.L       @R6,R1
+          ADD         R0,R1
+          JMP         @R1
+          NOP
+LAB_8c04bcb8:
+          RTS
+          NOP
+LP_8c04bcbc:
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000782D2     ; _gdcPIO_Read-LP_8c04bcbc
+          .DATA.L     H'00078366     ; _gdcDMA_Read-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'00078494     ; _gdcDeviceInit-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'00078558     ; _gdcSeek-LP_8c04bcbc
+          .DATA.L     H'00078588     ; _gdcDMA_ReadRequest-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000782B0     ; _gdcGetVer-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .DATA.L     H'000AF764     ; _gdcDmyCmd-LP_8c04bcbc
+          .END
