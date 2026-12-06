@@ -23,6 +23,9 @@ over the disc root.
 1. Generate its C from the disc file with a throwaway script (never by hand):
    `extern` declarations for every array, then the pointer tables, then the
    arrays, in file order, with any terminators written out. Text stays raw
-   Shift-JIS.
+   Shift-JIS. A file indexed by word offsets rather than pointers (the
+   sprite `*.DAT`s) is one struct, its indexes written as
+   `offsetof(struct ending, g0) / 4`. A slot with no list (MARK.DAT) is an
+   `int blankN[4]` member of -1s.
 2. Add it to `DATA_FILES` in `build.py` with its disc name and folders.
 3. Run `scripts/check_disc_data.sh`.
