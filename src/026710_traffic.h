@@ -27,6 +27,48 @@ typedef struct {
 #define TRAFFIC_TYPE_ELEVATED  0x4000 /* ground probes match polygon height */
 #define TRAFFIC_TYPE_SLOT_MASK 0x0fff
 
+/* Traffic script opcodes. A script is SPAWN, then per path block a DRIVE
+ * and the cues armed for that block, then END; or PARK, END. Signal ids are
+ * attr ids of the junction regions (TrafficEntry.signalId_0x410). */
+#define TRAFFIC_OP_SPAWN         0
+#define TRAFFIC_OP_DRIVE         1
+#define TRAFFIC_OP_TURN_LEFT     2
+#define TRAFFIC_OP_TURN_RIGHT    3
+#define TRAFFIC_OP_NOP           4 /* 3 words, skipped; no script has one */
+#define TRAFFIC_OP_SIGNAL_WAIT   5
+#define TRAFFIC_OP_CROSSING_WAIT 6
+#define TRAFFIC_OP_MERGE_WAIT    7
+#define TRAFFIC_OP_LANE_CHANGE   8
+#define TRAFFIC_OP_END           9
+#define TRAFFIC_OP_PARK          10
+
+/* Script instructions, as the words they are made of. */
+/* On block 0, at the placement's progress. */
+#define TRAFFIC_SPAWN() TRAFFIC_OP_SPAWN
+/* block indexes lineCpu_0x1c; speed is the cruise speed * 65536. */
+#define TRAFFIC_DRIVE(block, speed) TRAFFIC_OP_DRIVE, block, speed
+/* Blink from startSignalId until endSignalId. */
+#define TRAFFIC_TURN_LEFT(startSignalId, endSignalId) \
+    TRAFFIC_OP_TURN_LEFT, startSignalId, endSignalId
+#define TRAFFIC_TURN_RIGHT(startSignalId, endSignalId) \
+    TRAFFIC_OP_TURN_RIGHT, startSignalId, endSignalId
+/* Stop at the block's end until the signal shows frame 1 and the junction
+ * is clear. */
+#define TRAFFIC_SIGNAL_WAIT(signalId) TRAFFIC_OP_SIGNAL_WAIT, signalId
+/* Stop while crossingId has pedestrians; mark it occupied until
+ * exitSignalId. */
+#define TRAFFIC_CROSSING_WAIT(crossingId, exitSignalId) \
+    TRAFFIC_OP_CROSSING_WAIT, crossingId, exitSignalId
+/* Stop while anyone else is on signalId. */
+#define TRAFFIC_MERGE_WAIT(signalId) TRAFFIC_OP_MERGE_WAIT, signalId
+/* From signalId, blink (dir 0 left) and move onto block. */
+#define TRAFFIC_LANE_CHANGE(signalId, dir, block) \
+    TRAFFIC_OP_LANE_CHANGE, signalId, dir, block
+#define TRAFFIC_END() TRAFFIC_OP_END
+/* Parked at (xTenths, zTenths) / 10, heading in BAMS. */
+#define TRAFFIC_PARK(xTenths, zTenths, heading) \
+    TRAFFIC_OP_PARK, xTenths, zTenths, heading
+
 /* One CPU-vehicle placement record from the course's *_MAC_CPU1.DAT; a run
  * of these is ended by script == NULL. `script` is stored as an offset from
  * the file base until relocated. */

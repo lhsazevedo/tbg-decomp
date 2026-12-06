@@ -126,20 +126,20 @@ void TrafficResolvePathBlocks_8c026710(TrafficEntry *entry, Uint16 *script)
     PathRecord **out;
 
     out = entry->pathBlocks_0x304;
-    for (script++; *script != 9; script += init_scriptOpWords_8c0460bc[*script]) {
-        if (*script == 1) {
+    for (script++; *script != TRAFFIC_OP_END; script += init_scriptOpWords_8c0460bc[*script]) {
+        if (*script == TRAFFIC_OP_DRIVE) {
             *out++ = var_cpuPathBlocks_8c227e1c[script[1]];
         }
     }
     *out = (PathRecord *)-1;
 }
 
-/* For opcode 0 (spawn on the path) or 10 (park at a fixed position). */
+/* For TRAFFIC_OP_SPAWN or TRAFFIC_OP_PARK. */
 STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
 {
     TrafficEntry *e = entry;
     Vehicle *v;
-    /* Left unset for opcode 10, which still stores them below, as in the
+    /* Left unset for PARK, which still stores them below, as in the
      * original. */
     PathRecord *seg;
     Uint16 *ip;
@@ -151,10 +151,10 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     GroundQueryResult ground;
     Sint32 i;
 
-    if (*e->scriptBase_0x2f8 != 10) {
+    if (*e->scriptBase_0x2f8 != TRAFFIC_OP_PARK) {
         seg = e->pathBlocks_0x304[0];
         ip = *scriptIp;
-        ip += init_scriptOpWords_8c0460bc[0];
+        ip += init_scriptOpWords_8c0460bc[TRAFFIC_OP_SPAWN];
         e->blockIndex_0x300 = 0;
         dist = e->spawnProgress_0x2e8 + 2.0f;
         while (1) {
@@ -165,17 +165,17 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
             seg++;
             if (seg->length_0x00 == 0.0f) {
                 seg = e->pathBlocks_0x304[++e->blockIndex_0x300];
-                ip += init_scriptOpWords_8c0460bc[1];
+                ip += init_scriptOpWords_8c0460bc[TRAFFIC_OP_DRIVE];
 #ifdef NAOMI_FIX_TRAFFIC_SPAWN_PAST_PATH_END
                 /* NAOMI has dead code here (it shapes the registers); the
                  * statement is a guess. */
                 if (0) {
                     ip = *scriptIp;
                 }
-                if (seg == (PathRecord *)-1 || *ip != 1) {
+                if (seg == (PathRecord *)-1 || *ip != TRAFFIC_OP_DRIVE) {
                     e->blockIndex_0x300 = 0;
                     dist = 2.0f;
-                    ip = init_scriptOpWords_8c0460bc[0] + *scriptIp;
+                    ip = init_scriptOpWords_8c0460bc[TRAFFIC_OP_SPAWN] + *scriptIp;
                     seg = e->pathBlocks_0x304[0];
                     break;
                 }
@@ -200,7 +200,7 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     v->rollAngle_0x07c = 0;
     v->blinker_0x080 = 0;
 
-    if (var_timeOfDay_8c18ad20 != TIME_OF_DAY_NIGHT || *e->scriptBase_0x2f8 != 10 ||
+    if (var_timeOfDay_8c18ad20 != TIME_OF_DAY_NIGHT || *e->scriptBase_0x2f8 != TRAFFIC_OP_PARK ||
         !(junction = AttrQueryFindConvexPolygon_8c02e51c(&e->junction_0x404, v->posX_0x0f4,
                                                          v->posY_0x0f8, v->posZ_0x0fc)) ||
         *++junction == 0) {
@@ -222,7 +222,7 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
         v->simpleLightColor_0x0cc[2] = var_nightLightColorOn_8c1bbdd0[2];
     }
 
-    if (*e->scriptBase_0x2f8 != 10) {
+    if (*e->scriptBase_0x2f8 != TRAFFIC_OP_PARK) {
         v->posX_0x0f4 = seg->x_0x04 + (dist - 2.0f) * seg->dirX_0x0c + e->originJitterX_0x2ec;
         v->posZ_0x0fc = seg->z_0x08 + (dist - 2.0f) * seg->dirZ_0x10 + e->originJitterZ_0x2f0;
     }
@@ -241,7 +241,7 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     v->pitchCos_0x270 = 1.0f;
     v->pitchSin_0x26c = 0.0f;
 
-    if (*e->scriptBase_0x2f8 != 10) {
+    if (*e->scriptBase_0x2f8 != TRAFFIC_OP_PARK) {
         v->headingDirZ_0x278 = seg->dirZ_0x10;
         v->headingDirX_0x274 = seg->dirX_0x0c;
     } else {
@@ -271,7 +271,7 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
     v->lightFadeState_0x2d8 = 0;
     v->lightFadeTrigger_0x2dc = 0;
 
-    if (*e->scriptBase_0x2f8 != 10) {
+    if (*e->scriptBase_0x2f8 != TRAFFIC_OP_PARK) {
         speed = ip[2];
         e->cruiseSpeed_0x414 = speed / 65536.0f;
         v->speed_0x27c = e->cruiseSpeed_0x414 / 2.0f;
@@ -290,7 +290,7 @@ STATIC void initEntryState_8c026748(TrafficEntry *entry, Uint16 **scriptIp)
         e->heldCrossingId_0x498 = 0;
         e->mergeWaitState_0x468 = 0;
         e->laneChangeState_0x474 = 0;
-        ip += init_scriptOpWords_8c0460bc[1];
+        ip += init_scriptOpWords_8c0460bc[TRAFFIC_OP_DRIVE];
         *scriptIp = ip;
         e->busDistance_0x490 = 9999.0f;
         e->lookaheadCacheLen_0x4ec = 0.0f;
@@ -400,8 +400,8 @@ void TrafficRelocatePlacementTable_8c026da4(void *handle)
     }
 }
 
-/* Sets var_trafficSignalFrames_8c227e24[id] to 1 for every signal id an
- * opcode-5 wait in the current segment's placement scripts names, 0 for the
+/* Sets var_trafficSignalFrames_8c227e24[id] to 1 for every signal id a
+ * SIGNAL_WAIT in the current segment's placement scripts names, 0 for the
  * rest; all ids up to maxId when the segment lists no scene object types. */
 void TrafficMarkSignalIdsInUse_8c026dcc(int maxId)
 {
@@ -420,8 +420,8 @@ void TrafficMarkSignalIdsInUse_8c026dcc(int maxId)
         for (; *typeIds != 0xff; typeIds++) {
             for (rec = ((TrafficPlacement **)var_currentCourse_8c1bb868.macCpu1_0x24)[*typeIds];
                  rec->script_0x04 != NULL; rec++) {
-                for (ip = rec->script_0x04; *ip != 9; ip += init_scriptOpWords_8c0460bc[*ip]) {
-                    if (*ip == 5) {
+                for (ip = rec->script_0x04; *ip != TRAFFIC_OP_END; ip += init_scriptOpWords_8c0460bc[*ip]) {
+                    if (*ip == TRAFFIC_OP_SIGNAL_WAIT) {
                         var_trafficSignalFrames_8c227e24[ip[1]] = 1;
                     }
                 }
@@ -527,8 +527,8 @@ void TrafficSeekPathRecord_8c026fcc(Vehicle *vehicle, PathRecord *seg)
 }
 
 
-/* Runs the script up to the next halt. Returns 0 when it reaches opcode 9
- * before any opcode 0 or 1 on this call. */
+/* Runs the script up to the next halt. Returns 0 when it reaches END
+ * before any SPAWN or DRIVE on this call. */
 Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *e)
 {
     Vehicle *v = &e->base;
@@ -540,12 +540,12 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *e)
     /* An unknown opcode hangs, as in the original. */
     while (running) {
         switch (*ip) {
-        case 0:
+        case TRAFFIC_OP_SPAWN:
             initEntryState_8c026748(e, &ip);
             e->spawnProgress_0x2e8 = 0.0f;
             spawned = TRUE;
             break;
-        case 1:
+        case TRAFFIC_OP_DRIVE:
             /* Halts without consuming itself: it runs on the next call. */
             if (spawned) {
                 running = FALSE;
@@ -562,45 +562,45 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *e)
             }
 #endif
             break;
-        case 2:
+        case TRAFFIC_OP_TURN_LEFT:
             ip++;
             e->turnState_0x42c = 1;
             e->turnDir_0x430 = 0;
             e->turnStartSignalId_0x434 = *ip++;
             e->turnEndSignalId_0x438 = *ip++;
             break;
-        case 3:
+        case TRAFFIC_OP_TURN_RIGHT:
             ip++;
             e->turnState_0x42c = 1;
             e->turnDir_0x430 = 1;
             e->turnStartSignalId_0x434 = *ip++;
             e->turnEndSignalId_0x438 = *ip++;
             break;
-        case 4:
+        case TRAFFIC_OP_NOP:
             ip++;
             ip++;
             ip++;
             break;
-        case 5:
+        case TRAFFIC_OP_SIGNAL_WAIT:
             ip++;
             e->signalWaitState_0x448 = 2;
             e->signalWaitId_0x450 = *ip++;
             e->signalWaitArmedBlock_0x454 = e->blockIndex_0x300;
             break;
-        case 6:
+        case TRAFFIC_OP_CROSSING_WAIT:
             ip++;
             e->crossingWaitState_0x458 = 2;
             e->crossingId_0x45c = *ip++;
             e->crossingExitSignalId_0x460 = *ip++;
             e->crossingArmedBlock_0x464 = e->blockIndex_0x300;
             break;
-        case 7:
+        case TRAFFIC_OP_MERGE_WAIT:
             ip++;
             e->mergeWaitState_0x468 = 2;
             e->mergeWaitSignalId_0x46c = *ip++;
             e->mergeWaitArmedBlock_0x470 = e->blockIndex_0x300;
             break;
-        case 8:
+        case TRAFFIC_OP_LANE_CHANGE:
             ip++;
             e->laneChangeState_0x474 = 1;
             e->laneChangeSignalId_0x478 = *ip++;
@@ -608,14 +608,14 @@ Sint32 TrafficRunEntryScript_8c027012(TrafficEntry *e)
             e->laneChangePath_0x484 = var_cpuPathBlocks_8c227e1c[*ip++];
             e->laneChangeArmedBlock_0x480 = e->blockIndex_0x300;
             break;
-        case 9:
+        case TRAFFIC_OP_END:
             if (spawned) {
                 running = FALSE;
             } else {
                 return 0;
             }
             break;
-        case 10:
+        case TRAFFIC_OP_PARK:
             ip++;
             v->posX_0x0f4 = (float)*ip++ / 10.0f;
             v->posZ_0x0fc = (float)*ip++ / 10.0f;
@@ -650,7 +650,7 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint16 typeCode, Uint16 *script, float progres
         }
     }
 
-    if (*script != 10) {
+    if (*script != TRAFFIC_OP_PARK) {
         if (!TaskInstall_8c014ae8(var_tasks_8c1bac28, TrafficDriveVehicleTask_8c025b98, &task, (void **)&e, 0x514)) {
             return 0;
         }
@@ -693,7 +693,7 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint16 typeCode, Uint16 *script, float progres
         }
     }
 
-    if (*script != 10) {
+    if (*script != TRAFFIC_OP_PARK) {
         TrafficResolvePathBlocks_8c026710(e, script);
 
         if (TrafficPathScanFirst_8c02f0c8(task, e, e->pathBlocks_0x304[0], 0, progress, 8.0f)) {
@@ -719,7 +719,7 @@ STATIC Sint32 spawnEntry_8c0272b8(Uint16 typeCode, Uint16 *script, float progres
     BusDrawBindVehicleParts_8c02786c(&e->base.parts, typeCode);
     TrafficRunEntryScript_8c027012(e);
 
-    if (*script != 10) {
+    if (*script != TRAFFIC_OP_PARK) {
         TrafficAdvanceOnPath_8c026ca2(v);
     }
     TrafficUpdateHeading_8c026bc4(v);
