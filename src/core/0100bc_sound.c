@@ -759,7 +759,7 @@ int SndPlayAdx_8c010cd6(int source, int fileNo) {
 
         case 2: {
             /* The original keeps this dead test. */
-            if (fileNo == 0x7fffffff) {
+            if (fileNo == SND_VOICE_NONE) {
             }
 
             ADXT_Stop(var_adxtHandles_8c0fcd20[1]);

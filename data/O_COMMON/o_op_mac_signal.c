@@ -16,9 +16,9 @@ TrafficSignalDef table[] = {
         /* id_0x04        */ 37,
         /* linkedId_0x08  */ 350,
         /* rotADeg_0x0c   */ -121,
-        /* posA_0x10      */ {0.0f, 0.0f, 0.0f},
+        /* posA_0x10      */ {   0.0f, 0.0f,    0.0f},
         /* rotBDeg_0x1c   */ 57,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {450, 30, 100},
     },
     {   /* [2] */
@@ -38,7 +38,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ 143,
         /* posA_0x10      */ {7117.8f, 0.0f, 6303.6f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {600, 90, 100},
     },
     {   /* [4] */
@@ -58,7 +58,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ 123,
         /* posA_0x10      */ {7188.5f, 0.0f, 6388.3f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {600, 90, 100},
     },
     {   /* [6] */
@@ -88,7 +88,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ 104,
         /* posA_0x10      */ {7331.2f, 0.0f, 6240.2f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {890, 90, 100},
     },
     {   /* [9] */
@@ -188,7 +188,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ -86,
         /* posA_0x10      */ {6855.0f, 0.0f, 5844.6f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {600, 90, 100},
     },
     {   /* [19] */
@@ -208,7 +208,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ 90,
         /* posA_0x10      */ {6869.2f, 0.0f, 5707.1f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {600, 90, 100},
     },
     {   /* [21] */
@@ -228,7 +228,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ 176,
         /* posA_0x10      */ {6788.4f, 0.0f, 5522.1f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {600, 90, 100},
     },
     {   /* [23] */
@@ -248,7 +248,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ -111,
         /* posA_0x10      */ {6382.3f, 0.0f, 4809.6f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {600, 90, 100},
     },
     {   /* [25] */
@@ -276,9 +276,9 @@ TrafficSignalDef table[] = {
         /* id_0x04        */ 36,
         /* linkedId_0x08  */ 26,
         /* rotADeg_0x0c   */ 0,
-        /* posA_0x10      */ {0.0f, 0.0f, 0.0f},
+        /* posA_0x10      */ {   0.0f, 0.0f,    0.0f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {50, 0, 0},
     },
     {   /* [28] */
@@ -308,7 +308,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ 130,
         /* posA_0x10      */ {5832.9f, 0.0f, 3853.8f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {600, 90, 100},
     },
     {   /* [31] */
@@ -318,7 +318,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ 64,
         /* posA_0x10      */ {4595.5f, 0.0f, 3114.7f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {540, 300, 100},
     },
     {   /* [32] */
@@ -328,7 +328,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ -176,
         /* posA_0x10      */ {4594.0f, 0.0f, 3093.4f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {750, 90, 100},
     },
     {   /* [33] */
@@ -338,7 +338,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ -103,
         /* posA_0x10      */ {4576.2f, 0.0f, 3094.3f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {540, 300, 100},
     },
     {   /* [34] */
@@ -348,7 +348,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ -31,
         /* posA_0x10      */ {4897.0f, 0.0f, 2551.3f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {560, 300, 100},
     },
     {   /* [35] */
@@ -358,7 +358,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ 90,
         /* posA_0x10      */ {4922.4f, 0.0f, 2545.2f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {830, 30, 100},
     },
     {   /* [36] */
@@ -368,7 +368,7 @@ TrafficSignalDef table[] = {
         /* rotADeg_0x0c   */ -162,
         /* posA_0x10      */ {4911.1f, 0.0f, 2525.9f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {830, 30, 100},
     },
     {   /* [37] */
@@ -376,9 +376,9 @@ TrafficSignalDef table[] = {
         /* id_0x04        */ 38,
         /* linkedId_0x08  */ 100,
         /* rotADeg_0x0c   */ 0,
-        /* posA_0x10      */ {0.0f, 0.0f, 0.0f},
+        /* posA_0x10      */ {   0.0f, 0.0f,    0.0f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {0, 300, 0},
     },
     {   /* [38] */
@@ -386,9 +386,9 @@ TrafficSignalDef table[] = {
         /* id_0x04        */ 39,
         /* linkedId_0x08  */ 100,
         /* rotADeg_0x0c   */ 0,
-        /* posA_0x10      */ {0.0f, 0.0f, 0.0f},
+        /* posA_0x10      */ {   0.0f, 0.0f,    0.0f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {0, 300, 0},
     },
     {   /* [39] */
@@ -396,9 +396,9 @@ TrafficSignalDef table[] = {
         /* id_0x04        */ 0,
         /* linkedId_0x08  */ 0,
         /* rotADeg_0x0c   */ 0,
-        /* posA_0x10      */ {0.0f, 0.0f, 0.0f},
+        /* posA_0x10      */ {   0.0f, 0.0f,    0.0f},
         /* rotBDeg_0x1c   */ 0,
-        /* posB_0x20      */ {0.0f, 0.0f, 0.0f},
+        /* posB_0x20      */ {   0.0f, 0.0f,    0.0f},
         /* durations_0x2c */ {0, 0, 0},
     },
 };

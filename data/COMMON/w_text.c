@@ -1,4 +1,5 @@
 #include "02a9fc_message_box.h"
+#include "0100bc_sound.h"
 
 extern EventLine g0[];
 extern EventLine g1[];
@@ -854,7 +855,7 @@ EventLine g0[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -869,7 +870,7 @@ EventLine g1[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -880,7 +881,7 @@ EventLine g2[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -891,18 +892,18 @@ EventLine g3[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g4[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -913,7 +914,7 @@ EventLine g5[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -924,7 +925,7 @@ EventLine g6[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -935,7 +936,7 @@ EventLine g7[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -950,7 +951,7 @@ EventLine g8[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -961,7 +962,7 @@ EventLine g9[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -972,7 +973,7 @@ EventLine g10[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -983,7 +984,7 @@ EventLine g11[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -994,7 +995,7 @@ EventLine g12[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1009,7 +1010,7 @@ EventLine g13[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1020,7 +1021,7 @@ EventLine g14[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1031,7 +1032,7 @@ EventLine g15[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1046,7 +1047,7 @@ EventLine g16[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1057,7 +1058,7 @@ EventLine g17[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1072,7 +1073,7 @@ EventLine g18[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1083,7 +1084,7 @@ EventLine g19[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1094,7 +1095,7 @@ EventLine g20[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1109,7 +1110,7 @@ EventLine g21[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1120,7 +1121,7 @@ EventLine g22[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1131,7 +1132,7 @@ EventLine g23[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1142,7 +1143,7 @@ EventLine g24[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1153,7 +1154,7 @@ EventLine g25[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1164,18 +1165,18 @@ EventLine g26[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g27[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1186,7 +1187,7 @@ EventLine g28[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1201,7 +1202,7 @@ EventLine g29[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1212,7 +1213,7 @@ EventLine g30[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1223,7 +1224,7 @@ EventLine g31[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1234,7 +1235,7 @@ EventLine g32[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1245,7 +1246,7 @@ EventLine g33[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1256,18 +1257,18 @@ EventLine g34[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g35[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1286,7 +1287,7 @@ EventLine g36[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1297,18 +1298,18 @@ EventLine g37[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g38[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1319,7 +1320,7 @@ EventLine g39[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1330,7 +1331,7 @@ EventLine g40[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1341,7 +1342,7 @@ EventLine g41[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1356,7 +1357,7 @@ EventLine g42[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1367,7 +1368,7 @@ EventLine g43[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1378,7 +1379,7 @@ EventLine g44[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1389,7 +1390,7 @@ EventLine g45[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1400,11 +1401,11 @@ EventLine g46[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1419,7 +1420,7 @@ EventLine g47[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1430,7 +1431,7 @@ EventLine g48[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1445,7 +1446,7 @@ EventLine g49[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1456,7 +1457,7 @@ EventLine g50[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1467,7 +1468,7 @@ EventLine g51[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1478,7 +1479,7 @@ EventLine g52[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1489,7 +1490,7 @@ EventLine g53[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1500,7 +1501,7 @@ EventLine g54[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1511,7 +1512,7 @@ EventLine g55[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1526,7 +1527,7 @@ EventLine g56[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1541,7 +1542,7 @@ EventLine g57[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1552,7 +1553,7 @@ EventLine g58[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1563,11 +1564,11 @@ EventLine g59[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1578,7 +1579,7 @@ EventLine g60[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1593,7 +1594,7 @@ EventLine g61[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1604,7 +1605,7 @@ EventLine g62[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1615,7 +1616,7 @@ EventLine g63[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1626,11 +1627,11 @@ EventLine g64[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1645,7 +1646,7 @@ EventLine g65[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1656,51 +1657,51 @@ EventLine g66[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g67[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g68[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g69[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g70[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1711,7 +1712,7 @@ EventLine g71[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1726,7 +1727,7 @@ EventLine g72[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1737,7 +1738,7 @@ EventLine g73[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1748,7 +1749,7 @@ EventLine g74[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1759,11 +1760,11 @@ EventLine g75[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1774,7 +1775,7 @@ EventLine g76[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1789,7 +1790,7 @@ EventLine g77[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1804,7 +1805,7 @@ EventLine g78[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1819,7 +1820,7 @@ EventLine g79[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1834,7 +1835,7 @@ EventLine g80[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1845,7 +1846,7 @@ EventLine g81[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1856,7 +1857,7 @@ EventLine g82[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1867,7 +1868,7 @@ EventLine g83[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1882,7 +1883,7 @@ EventLine g84[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1893,7 +1894,7 @@ EventLine g85[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1904,7 +1905,7 @@ EventLine g86[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1915,7 +1916,7 @@ EventLine g87[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1926,7 +1927,7 @@ EventLine g88[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1937,7 +1938,7 @@ EventLine g89[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1948,7 +1949,7 @@ EventLine g90[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1959,7 +1960,7 @@ EventLine g91[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1970,7 +1971,7 @@ EventLine g92[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1981,7 +1982,7 @@ EventLine g93[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -1992,7 +1993,7 @@ EventLine g94[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2003,7 +2004,7 @@ EventLine g95[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2014,7 +2015,7 @@ EventLine g96[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2025,7 +2026,7 @@ EventLine g97[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2036,7 +2037,7 @@ EventLine g98[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2047,7 +2048,7 @@ EventLine g99[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2058,7 +2059,7 @@ EventLine g100[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2069,7 +2070,7 @@ EventLine g101[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2080,7 +2081,7 @@ EventLine g102[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2091,7 +2092,7 @@ EventLine g103[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2102,7 +2103,7 @@ EventLine g104[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2113,7 +2114,7 @@ EventLine g105[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2124,7 +2125,7 @@ EventLine g106[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2135,7 +2136,7 @@ EventLine g107[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2150,18 +2151,18 @@ EventLine g108[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g109[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2176,7 +2177,7 @@ EventLine g110[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2187,7 +2188,7 @@ EventLine g111[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2198,7 +2199,7 @@ EventLine g112[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2209,7 +2210,7 @@ EventLine g113[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2220,7 +2221,7 @@ EventLine g114[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2231,7 +2232,7 @@ EventLine g115[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2246,7 +2247,7 @@ EventLine g116[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2257,7 +2258,7 @@ EventLine g117[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2268,7 +2269,7 @@ EventLine g118[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2279,7 +2280,7 @@ EventLine g119[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2290,7 +2291,7 @@ EventLine g120[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2301,7 +2302,7 @@ EventLine g121[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2312,7 +2313,7 @@ EventLine g122[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2323,7 +2324,7 @@ EventLine g123[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2334,7 +2335,7 @@ EventLine g124[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2345,7 +2346,7 @@ EventLine g125[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2356,7 +2357,7 @@ EventLine g126[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2367,7 +2368,7 @@ EventLine g127[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2382,7 +2383,7 @@ EventLine g128[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2393,7 +2394,7 @@ EventLine g129[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2404,7 +2405,7 @@ EventLine g130[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2423,7 +2424,7 @@ EventLine g131[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2434,7 +2435,7 @@ EventLine g132[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2445,7 +2446,7 @@ EventLine g133[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2456,7 +2457,7 @@ EventLine g134[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2467,7 +2468,7 @@ EventLine g135[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2478,7 +2479,7 @@ EventLine g136[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2489,7 +2490,7 @@ EventLine g137[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2500,7 +2501,7 @@ EventLine g138[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2511,7 +2512,7 @@ EventLine g139[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2522,7 +2523,7 @@ EventLine g140[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2533,29 +2534,29 @@ EventLine g141[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g142[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g143[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2566,7 +2567,7 @@ EventLine g144[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2577,7 +2578,7 @@ EventLine g145[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2588,7 +2589,7 @@ EventLine g146[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2599,7 +2600,7 @@ EventLine g147[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2610,7 +2611,7 @@ EventLine g148[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2621,7 +2622,7 @@ EventLine g149[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2632,7 +2633,7 @@ EventLine g150[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2643,7 +2644,7 @@ EventLine g151[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2654,7 +2655,7 @@ EventLine g152[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2665,7 +2666,7 @@ EventLine g153[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2676,7 +2677,7 @@ EventLine g154[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2691,7 +2692,7 @@ EventLine g155[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2702,7 +2703,7 @@ EventLine g156[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2713,7 +2714,7 @@ EventLine g157[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2724,7 +2725,7 @@ EventLine g158[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2735,7 +2736,7 @@ EventLine g159[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2750,7 +2751,7 @@ EventLine g160[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2761,7 +2762,7 @@ EventLine g161[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2772,7 +2773,7 @@ EventLine g162[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2787,7 +2788,7 @@ EventLine g163[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2802,7 +2803,7 @@ EventLine g164[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2817,7 +2818,7 @@ EventLine g165[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2828,7 +2829,7 @@ EventLine g166[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2839,7 +2840,7 @@ EventLine g167[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2854,7 +2855,7 @@ EventLine g168[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2865,7 +2866,7 @@ EventLine g169[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2876,7 +2877,7 @@ EventLine g170[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2887,7 +2888,7 @@ EventLine g171[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2902,7 +2903,7 @@ EventLine g172[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2913,7 +2914,7 @@ EventLine g173[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2924,7 +2925,7 @@ EventLine g174[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2939,7 +2940,7 @@ EventLine g175[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2950,7 +2951,7 @@ EventLine g176[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2961,7 +2962,7 @@ EventLine g177[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2976,7 +2977,7 @@ EventLine g178[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2987,7 +2988,7 @@ EventLine g179[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -2998,18 +2999,18 @@ EventLine g180[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g181[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3020,18 +3021,18 @@ EventLine g182[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g183[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3046,7 +3047,7 @@ EventLine g184[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3057,7 +3058,7 @@ EventLine g185[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3068,18 +3069,18 @@ EventLine g186[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g187[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3090,7 +3091,7 @@ EventLine g188[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3101,7 +3102,7 @@ EventLine g189[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3116,7 +3117,7 @@ EventLine g190[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3131,7 +3132,7 @@ EventLine g191[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3150,7 +3151,7 @@ EventLine g192[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3165,7 +3166,7 @@ EventLine g193[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3180,7 +3181,7 @@ EventLine g194[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3191,7 +3192,7 @@ EventLine g195[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3202,7 +3203,7 @@ EventLine g196[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3213,18 +3214,18 @@ EventLine g197[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g198[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3235,7 +3236,7 @@ EventLine g199[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3246,7 +3247,7 @@ EventLine g200[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3265,7 +3266,7 @@ EventLine g201[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3276,7 +3277,7 @@ EventLine g202[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3295,7 +3296,7 @@ EventLine g203[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3306,7 +3307,7 @@ EventLine g204[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3317,7 +3318,7 @@ EventLine g205[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3328,7 +3329,7 @@ EventLine g206[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3339,7 +3340,7 @@ EventLine g207[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3354,7 +3355,7 @@ EventLine g208[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3365,7 +3366,7 @@ EventLine g209[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3380,7 +3381,7 @@ EventLine g210[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3391,7 +3392,7 @@ EventLine g211[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3402,7 +3403,7 @@ EventLine g212[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3413,7 +3414,7 @@ EventLine g213[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3424,11 +3425,11 @@ EventLine g214[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3439,7 +3440,7 @@ EventLine g215[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3450,7 +3451,7 @@ EventLine g216[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3461,7 +3462,7 @@ EventLine g217[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3476,7 +3477,7 @@ EventLine g218[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3487,7 +3488,7 @@ EventLine g219[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3498,7 +3499,7 @@ EventLine g220[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3509,7 +3510,7 @@ EventLine g221[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3520,7 +3521,7 @@ EventLine g222[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3531,7 +3532,7 @@ EventLine g223[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3542,7 +3543,7 @@ EventLine g224[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3553,7 +3554,7 @@ EventLine g225[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3568,7 +3569,7 @@ EventLine g226[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3583,7 +3584,7 @@ EventLine g227[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3594,7 +3595,7 @@ EventLine g228[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3609,7 +3610,7 @@ EventLine g229[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3620,7 +3621,7 @@ EventLine g230[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3635,7 +3636,7 @@ EventLine g231[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3646,7 +3647,7 @@ EventLine g232[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3661,7 +3662,7 @@ EventLine g233[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3672,7 +3673,7 @@ EventLine g234[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3683,7 +3684,7 @@ EventLine g235[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3698,7 +3699,7 @@ EventLine g236[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3709,7 +3710,7 @@ EventLine g237[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3720,7 +3721,7 @@ EventLine g238[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3735,7 +3736,7 @@ EventLine g239[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3750,7 +3751,7 @@ EventLine g240[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3761,7 +3762,7 @@ EventLine g241[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3772,7 +3773,7 @@ EventLine g242[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3783,7 +3784,7 @@ EventLine g243[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3794,7 +3795,7 @@ EventLine g244[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3805,7 +3806,7 @@ EventLine g245[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3816,7 +3817,7 @@ EventLine g246[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3827,7 +3828,7 @@ EventLine g247[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3842,7 +3843,7 @@ EventLine g248[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3857,7 +3858,7 @@ EventLine g249[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3868,7 +3869,7 @@ EventLine g250[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3879,7 +3880,7 @@ EventLine g251[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3894,7 +3895,7 @@ EventLine g252[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3905,7 +3906,7 @@ EventLine g253[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3920,7 +3921,7 @@ EventLine g254[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3935,14 +3936,14 @@ EventLine g255[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g256[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "どうしたの？",
@@ -3954,7 +3955,7 @@ EventLine g256[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3969,7 +3970,7 @@ EventLine g257[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3980,7 +3981,7 @@ EventLine g258[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -3995,7 +3996,7 @@ EventLine g259[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4006,7 +4007,7 @@ EventLine g260[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4021,7 +4022,7 @@ EventLine g261[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4036,7 +4037,7 @@ EventLine g262[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4047,7 +4048,7 @@ EventLine g263[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4058,7 +4059,7 @@ EventLine g264[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4077,7 +4078,7 @@ EventLine g265[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4088,7 +4089,7 @@ EventLine g266[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4103,7 +4104,7 @@ EventLine g267[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4118,7 +4119,7 @@ EventLine g268[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4133,7 +4134,7 @@ EventLine g269[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4144,7 +4145,7 @@ EventLine g270[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4167,7 +4168,7 @@ EventLine g271[] = {
     },
     {   /* [4] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4186,7 +4187,7 @@ EventLine g272[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4205,7 +4206,7 @@ EventLine g273[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4216,7 +4217,7 @@ EventLine g274[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4227,7 +4228,7 @@ EventLine g275[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4242,7 +4243,7 @@ EventLine g276[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4261,7 +4262,7 @@ EventLine g277[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4272,7 +4273,7 @@ EventLine g278[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4291,7 +4292,7 @@ EventLine g279[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4302,14 +4303,14 @@ EventLine g280[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g281[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "このへんのホテルのチャペルでも<E>いいかなって思ってるんだ",
@@ -4317,7 +4318,7 @@ EventLine g281[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [3] */
         /* text_0x00    */ "どうしたの？",
@@ -4325,7 +4326,7 @@ EventLine g281[] = {
     },
     {   /* [4] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4336,7 +4337,7 @@ EventLine g282[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4347,7 +4348,7 @@ EventLine g283[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4358,7 +4359,7 @@ EventLine g284[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4369,7 +4370,7 @@ EventLine g285[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4380,7 +4381,7 @@ EventLine g286[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4391,14 +4392,14 @@ EventLine g287[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g288[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "今度の日曜日なんてどう？",
@@ -4406,7 +4407,7 @@ EventLine g288[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4417,7 +4418,7 @@ EventLine g289[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4432,7 +4433,7 @@ EventLine g290[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4451,7 +4452,7 @@ EventLine g291[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4466,7 +4467,7 @@ EventLine g292[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4481,7 +4482,7 @@ EventLine g293[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4492,7 +4493,7 @@ EventLine g294[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4503,7 +4504,7 @@ EventLine g295[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4514,18 +4515,18 @@ EventLine g296[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g297[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4536,7 +4537,7 @@ EventLine g298[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4547,7 +4548,7 @@ EventLine g299[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4558,7 +4559,7 @@ EventLine g300[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4569,18 +4570,18 @@ EventLine g301[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g302[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4595,7 +4596,7 @@ EventLine g303[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4606,7 +4607,7 @@ EventLine g304[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4617,7 +4618,7 @@ EventLine g305[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4632,7 +4633,7 @@ EventLine g306[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4643,7 +4644,7 @@ EventLine g307[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4654,7 +4655,7 @@ EventLine g308[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4665,7 +4666,7 @@ EventLine g309[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4680,7 +4681,7 @@ EventLine g310[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4691,7 +4692,7 @@ EventLine g311[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4702,7 +4703,7 @@ EventLine g312[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4717,7 +4718,7 @@ EventLine g313[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4728,7 +4729,7 @@ EventLine g314[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4739,7 +4740,7 @@ EventLine g315[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4750,7 +4751,7 @@ EventLine g316[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4761,7 +4762,7 @@ EventLine g317[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4772,7 +4773,7 @@ EventLine g318[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4783,7 +4784,7 @@ EventLine g319[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4802,7 +4803,7 @@ EventLine g320[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4813,7 +4814,7 @@ EventLine g321[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4824,7 +4825,7 @@ EventLine g322[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4839,7 +4840,7 @@ EventLine g323[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4850,7 +4851,7 @@ EventLine g324[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4861,7 +4862,7 @@ EventLine g325[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4872,7 +4873,7 @@ EventLine g326[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4883,7 +4884,7 @@ EventLine g327[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4898,29 +4899,29 @@ EventLine g328[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g329[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g330[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4935,7 +4936,7 @@ EventLine g331[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4946,14 +4947,14 @@ EventLine g332[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g333[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "でもそのバッグは、サーフボードが<E>入ってるわきゃないっすよね？　まさか…",
@@ -4965,7 +4966,7 @@ EventLine g333[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4976,7 +4977,7 @@ EventLine g334[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -4991,7 +4992,7 @@ EventLine g335[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5006,7 +5007,7 @@ EventLine g336[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5017,7 +5018,7 @@ EventLine g337[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5028,18 +5029,18 @@ EventLine g338[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g339[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5054,7 +5055,7 @@ EventLine g340[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5069,7 +5070,7 @@ EventLine g341[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5084,7 +5085,7 @@ EventLine g342[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5103,7 +5104,7 @@ EventLine g343[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5114,7 +5115,7 @@ EventLine g344[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5125,7 +5126,7 @@ EventLine g345[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5144,7 +5145,7 @@ EventLine g346[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5159,7 +5160,7 @@ EventLine g347[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5170,7 +5171,7 @@ EventLine g348[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5185,7 +5186,7 @@ EventLine g349[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5196,7 +5197,7 @@ EventLine g350[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5207,7 +5208,7 @@ EventLine g351[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5218,7 +5219,7 @@ EventLine g352[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5229,7 +5230,7 @@ EventLine g353[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5240,7 +5241,7 @@ EventLine g354[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5251,7 +5252,7 @@ EventLine g355[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5262,7 +5263,7 @@ EventLine g356[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5273,18 +5274,18 @@ EventLine g357[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g358[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5295,7 +5296,7 @@ EventLine g359[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5310,7 +5311,7 @@ EventLine g360[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5321,7 +5322,7 @@ EventLine g361[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5332,7 +5333,7 @@ EventLine g362[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5343,11 +5344,11 @@ EventLine g363[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5358,7 +5359,7 @@ EventLine g364[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5373,7 +5374,7 @@ EventLine g365[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5388,7 +5389,7 @@ EventLine g366[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5403,18 +5404,18 @@ EventLine g367[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g368[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5429,7 +5430,7 @@ EventLine g369[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5440,7 +5441,7 @@ EventLine g370[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5451,7 +5452,7 @@ EventLine g371[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5462,18 +5463,18 @@ EventLine g372[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g373[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5488,7 +5489,7 @@ EventLine g374[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5499,7 +5500,7 @@ EventLine g375[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5510,7 +5511,7 @@ EventLine g376[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5521,7 +5522,7 @@ EventLine g377[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5536,7 +5537,7 @@ EventLine g378[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5547,7 +5548,7 @@ EventLine g379[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5558,18 +5559,18 @@ EventLine g380[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g381[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5580,18 +5581,18 @@ EventLine g382[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g383[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5606,7 +5607,7 @@ EventLine g384[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5617,7 +5618,7 @@ EventLine g385[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5632,7 +5633,7 @@ EventLine g386[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5643,7 +5644,7 @@ EventLine g387[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5654,29 +5655,29 @@ EventLine g388[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g389[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g390[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5687,18 +5688,18 @@ EventLine g391[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g392[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5709,7 +5710,7 @@ EventLine g393[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5724,18 +5725,18 @@ EventLine g394[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g395[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5750,7 +5751,7 @@ EventLine g396[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5761,14 +5762,14 @@ EventLine g397[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g398[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "でもそのバッグは、サーフボードが<E>入ってるわきゃないっすよね？　まさか…",
@@ -5780,7 +5781,7 @@ EventLine g398[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5791,7 +5792,7 @@ EventLine g399[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5806,7 +5807,7 @@ EventLine g400[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5821,7 +5822,7 @@ EventLine g401[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5832,7 +5833,7 @@ EventLine g402[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5843,18 +5844,18 @@ EventLine g403[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g404[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5869,7 +5870,7 @@ EventLine g405[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5880,14 +5881,14 @@ EventLine g406[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g407[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "でもそのバッグは、サーフボードが<E>入ってるわきゃないっすよね？　まさか…",
@@ -5899,7 +5900,7 @@ EventLine g407[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5910,7 +5911,7 @@ EventLine g408[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5925,7 +5926,7 @@ EventLine g409[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5940,7 +5941,7 @@ EventLine g410[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5951,7 +5952,7 @@ EventLine g411[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5962,18 +5963,18 @@ EventLine g412[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
 EventLine g413[] = {
     {   /* [0] */
         /* text_0x00    */ "・・・・・・・・",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -5988,7 +5989,7 @@ EventLine g414[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -6003,7 +6004,7 @@ EventLine g415[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -6018,7 +6019,7 @@ EventLine g416[] = {
     },
     {   /* [2] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -6037,7 +6038,7 @@ EventLine g417[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -6048,7 +6049,7 @@ EventLine g418[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -6059,7 +6060,7 @@ EventLine g419[] = {
     },
     {   /* [1] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };
 
@@ -6078,6 +6079,6 @@ EventLine g420[] = {
     },
     {   /* [3] */
         /* text_0x00    */ "",
-        /* voiceId_0x04 */ 0x7fffffff,
+        /* voiceId_0x04 */ SND_VOICE_NONE,
     },
 };

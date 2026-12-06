@@ -36,6 +36,8 @@ void SndStopAdx_8c010ca6(Bool handle);
 /* source: 0 music (bgm.afs, handle 0), 1 announcements (bgm.afs, handle 1),
  * 2 dialogue (voice.afs, handle 1). */
 int SndPlayAdx_8c010cd6(int source, int fileNo);
+/* fileNo of a dialogue line with no recording. */
+#define SND_VOICE_NONE 0x7fffffff
 void SndPollVoiceEnd_8c0106ac();
 Bool SndPlaySfx_8c0106d2(Sint32 id);
 Bool SndPlayVoice_8c010720(Sint32 id);
